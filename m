@@ -1,32 +1,79 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] darwin.make-bootstrap-tools: remove dsymutil
-Date: Mon, 07 Jan 2019 04:18:59 +0000
-Message-ID: <53539.patch.d02bb3c1978f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] darwin: fix more *_cmds derivation
+Date: Mon, 07 Jan 2019 04:19:00 +0000
+Message-ID: <53539.patch.ed6148726b9e@nixpkgs.nixlore.dev>
 In-Reply-To: <53539@nixpkgs.nixlore.dev>
 References: <53539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53539/commits/d02bb3c1978f96259a98efcb0f280b973c756cd0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53539/commits/ed6148726b9e9b2f6edf38e889dc39c28648dda4
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This hopefully is not needed for the bootstrap tools. Needs more testing.
+Doh
 ---
- pkgs/stdenv/darwin/make-bootstrap-tools.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../darwin/apple-source-releases/adv_cmds/xcode.nix           | 3 ++-
+ .../darwin/apple-source-releases/file_cmds/default.nix        | 4 ++--
+ .../darwin/apple-source-releases/network_cmds/default.nix     | 2 +-
+ pkgs/os-specific/darwin/insert_dylib/default.nix              | 3 +--
+ 4 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/stdenv/darwin/make-bootstrap-tools.nix b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
-index eee3b1ce0759..670215a735d7 100644
---- a/pkgs/stdenv/darwin/make-bootstrap-tools.nix
-+++ b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
-@@ -98,7 +98,7 @@ in rec {
-       cp -d ${xz.out}/lib/liblzma*.*     $out/lib
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/xcode.nix b/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/xcode.nix
+index 7b1492799ddb..45912041a24c 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/xcode.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/xcode.nix
+@@ -16,7 +16,8 @@ appleDerivation {
+     substituteInPlace adv_cmds.xcodeproj/project.pbxproj \
+       --replace "FD201DC214369B4200906237 /* pkill.c in Sources */," "" \
+       --replace "FDF278D60FC6204E00D7A3C6 /* locale.cc in Sources */," "" \
+-      --replace '/usr/lib/libtermcap.dylib' 'libncurses.dylib'
++      --replace '/usr/lib/libtermcap.dylib' 'libncurses.dylib' \
++      --replace 'DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";' ""
+   '';
  
-       # Copy binutils.
--      for i in as ld ar ranlib nm strip otool install_name_tool dsymutil lipo; do
-+      for i in as ld ar ranlib nm strip otool install_name_tool lipo; do
-         cp ${cctools_}/bin/$i $out/bin
-       done
+   buildPhase = ''
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/file_cmds/default.nix b/pkgs/os-specific/darwin/apple-source-releases/file_cmds/default.nix
+index c23205253221..2f5e4f542d7e 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/file_cmds/default.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/file_cmds/default.nix
+@@ -21,8 +21,8 @@ appleDerivation rec {
+   installPhase = ''
+     for f in Products/Release/*; do
+       if [ -f $f ]; then
+-        install -D $file $out/bin/$(basename $f)
+-      done
++        install -D $f $out/bin/$(basename $f)
++      fi
+     done
  
+     for n in 1; do
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/network_cmds/default.nix b/pkgs/os-specific/darwin/apple-source-releases/network_cmds/default.nix
+index 8e69cb4bfa7e..feee054c2ac8 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/network_cmds/default.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/network_cmds/default.nix
+@@ -22,7 +22,7 @@ appleDerivation rec {
+   installPhase = ''
+     for f in Products/Release/*; do
+       if [ -f $f ]; then
+-        install -D $file $out/bin/$(basename $f)
++        install -D $f $out/bin/$(basename $f)
+       fi
+     done
+ 
+diff --git a/pkgs/os-specific/darwin/insert_dylib/default.nix b/pkgs/os-specific/darwin/insert_dylib/default.nix
+index 510c7154f2bc..0ab6a4157075 100644
+--- a/pkgs/os-specific/darwin/insert_dylib/default.nix
++++ b/pkgs/os-specific/darwin/insert_dylib/default.nix
+@@ -11,9 +11,8 @@ stdenv.mkDerivation
+     nativeBuildInputs = [ xcbuildHook ];
+     installPhase =
+       ''
+-        prog=$(find . -type f -name insert_dylib)
+         mkdir -p $out/bin
+-        install -m755 $prog $out/bin
++        install -m755 Products/Release/insert_dylib $out/bin
+       '';
+     meta.platforms = stdenv.lib.platforms.darwin;
+   }
