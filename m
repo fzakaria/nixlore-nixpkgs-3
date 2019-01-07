@@ -1,84 +1,34 @@
-From: "Robert W. Brewer" <rwb123@gmail.com>
+From: "kaven96" <kaven96@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyznap: init at 1.1.2
-Date: Mon, 07 Jan 2019 14:04:20 +0000
-Message-ID: <53563.patch.25ebdc186e6a@nixpkgs.nixlore.dev>
-In-Reply-To: <53563@nixpkgs.nixlore.dev>
-References: <53563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Adding Russian dictionary for hunspell
+Date: Mon, 07 Jan 2019 14:22:14 +0000
+Message-ID: <53564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53563/commits/25ebdc186e6a57135937794f2e1411eeb0979438
-X-GitHub-Login: rbrewer123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53564
+X-GitHub-Login: kaven96
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix      |  5 +++++
- pkgs/tools/backup/pyznap/default.nix | 28 ++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix      |  2 ++
- 3 files changed, 35 insertions(+)
- create mode 100644 pkgs/tools/backup/pyznap/default.nix
+###### Motivation for this change
+There was no Russian dictionary for hunspell. This commit adds it.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 69cdb0b47ccd..cc8dc8f4a7d4 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3773,6 +3773,11 @@
-     github = "rbasso";
-     name = "Rafael Basso";
-   };
-+  rbrewer = {
-+    email = "rwb123@gmail.com";
-+    github = "rbrewer123";
-+    name = "Rob Brewer";
-+  };
-   rdnetto = {
-     email = "rdnetto@gmail.com";
-     github = "rdnetto";
-diff --git a/pkgs/tools/backup/pyznap/default.nix b/pkgs/tools/backup/pyznap/default.nix
-new file mode 100644
-index 000000000000..e37327c429d5
---- /dev/null
-+++ b/pkgs/tools/backup/pyznap/default.nix
-@@ -0,0 +1,28 @@
-+{ lib
-+, buildPythonApplication
-+, fetchPypi
-+, paramiko
-+, configparser
-+}:
-+
-+buildPythonApplication rec {
-+  pname = "pyznap";
-+  version = "1.1.2";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "9ac0da5d7f6461d1d6f128362786e297144b415f9e3a2f1835642ab3dda82d55";
-+  };
-+
-+  propagatedBuildInputs = [ configparser paramiko ];
-+
-+  # tests aren't included in the PyPI packages
-+  doCheck = false;
-+
-+  meta = {
-+    homepage = "https://github.com/yboetz/pyznap";
-+    description = "ZFS snapshot tool written in python";
-+    license = with lib.licenses; [ gpl3 ];
-+    maintainers = with lib.maintainers; [ rbrewer ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a2a7d5185c14..7330899d9364 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1579,6 +1579,8 @@ in
- 
-   pyCA = python3Packages.callPackage ../applications/video/pyca {};
- 
-+  pyznap = python3Packages.callPackage ../tools/backup/pyznap {};
-+
-   scour = with python3Packages; toPythonApplication scour;
- 
-   s2png = callPackage ../tools/graphics/s2png { };
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53564
+base-commit: e1d98548167f52425c089b81f594dfa9c58a5e02
