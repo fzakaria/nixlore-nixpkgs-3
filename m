@@ -1,15 +1,15 @@
-From: "8573" <8573@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-unstable broken by missing `pname` attribute in vim-plugins
-Date: Mon, 07 Jan 2019 22:19:59 +0000
-Message-ID: <53112.c452102481@nixpkgs.nixlore.dev>
-In-Reply-To: <53112@nixpkgs.nixlore.dev>
-References: <53112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python37Packages.xdis: 3.8.8 -> 3.8.9
+Date: Mon, 07 Jan 2019 22:59:20 +0000
+Message-ID: <53533.c452112698@nixpkgs.nixlore.dev>
+In-Reply-To: <53533@nixpkgs.nixlore.dev>
+References: <53533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53112#issuecomment-452102481
-X-GitHub-Login: 8573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53533#issuecomment-452112698
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I confirm that this issue appears to be fixed for me. Thanks, @timokau!
+It's whatever :smile:
