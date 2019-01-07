@@ -1,49 +1,35 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: iso: error nixos-install with nur packages
-Date: Mon, 07 Jan 2019 17:46:24 +0000
-Message-ID: <53582@nixpkgs.nixlore.dev>
+Subject: services.zfs.autoScrub.enable renders system unbootable
+Date: Mon, 07 Jan 2019 17:48:47 +0000
+Message-ID: <53583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53582
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53583
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
-Error nixos-install with nur packages
-```
-building the configuration in /mnt/etc/nixos/configuration.nix...
-nix: src/libexpr/primops.cc:56: void nix::EvalState::realiseContext(const PathSet&): Assertion `store->isStorePath(ctx)' failed.
-/run/current-system/sw/bin/nixos-install: line 99:  1531 Aborted                 nix build --out-link "$outLink" --store "$mountPoint" "${extraBuildFlags[@]}" --extra-substituters "$sub" -f '<nixpkgs/nixos>' system -I "nixos-config=$NIXOS_CONFIG"
 
-```
+System hangs during boot when the timer configured via `services.zfs.autoScrub.enable` fires during the boot sequence.
+
 ### Steps to reproduce
-Add to configuration
-```
-{ config, pkgs, fetchFromGitHub, ... }:
-let
-  nur = import (builtins.fetchTarball "https://github.com/nix-community/NUR/archive/master.tar.gz") { inherit pkgs; };
 
-in {
-  environment = {
-    systemPackages = with pkgs; [
-      nur.repos.mypkgs
-    ];
-  };
-}
-```
-and run
-nixos-install --root /mnt
+1. Enable `services.zfs.autoScrub.enable` option.
+2. Configure `services.zfs.autoScrub.interval` option such that the timer will be due to run immediately upon the next reboot of the system.
+3. `nixos-rebuild boot`
+4. Shutdown; allow sufficient amount of time to pass. Boot the system, observe the system to hang during the boot sequence.
 
 ## Technical details
+
  - system: `"x86_64-linux"`
- - host os: `Linux 4.20.0, NixOS, 19.03.git.16413c0 (Koi)`
+ - host os: `Linux 4.19.13, NixOS, 19.03.git.d1fff1e (Koi)`
  - multi-user?: `yes`
  - sandbox: `yes`
- - version: `nix-env (Nix) 2.2pre6526_9f99d624`
- - channels(root): `"nixos-19.03.git.16413c0"`
+ - version: `nix-env (Nix) 2.1.3`
+ - channels(pbogdan): `""`
  - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/53582
+GitHub: https://github.com/NixOS/nixpkgs/issues/53583
