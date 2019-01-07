@@ -1,27 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "clacke" <clacke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clair: init at 2.0.7
-Date: Mon, 07 Jan 2019 00:41:30 +0000
-Message-ID: <53476.rc245530419@nixpkgs.nixlore.dev>
-In-Reply-To: <53476.rc245519566@nixpkgs.nixlore.dev>
-References: <53476@nixpkgs.nixlore.dev> <53476.rc245519566@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Racket_doesn=E2=80=99t_install_on_darwin?=
+Date: Mon, 07 Jan 2019 01:10:45 +0000
+Message-ID: <53389.c451794143@nixpkgs.nixlore.dev>
+In-Reply-To: <53389@nixpkgs.nixlore.dev>
+References: <53389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53476#discussion_r245530419
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53389#issuecomment-451794143
+X-GitHub-Login: clacke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/clair/default.nix b/pkgs/tools/admin/clair/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "coreos";
-> +    repo = "clair";
-> +    rev = "v${version}";
-> +    sha256 = "0n4pxdw71hd1rxzgf422fvycpjkrxxnvcidys0hpjy7gs88zjz5x";
-> +  };
-> +
-> +  buildInputs = [ makeWrapper ];
+Yes, it's more complicated. Racket needs to have a `config.rktd` that defines `lib-search-dirs`.
 
-Fixed, thanks!
+Until then, it is a bug that `racket` claims to support darwin. `racket-minimal` does, but `racket` doesn't.
