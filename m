@@ -1,65 +1,69 @@
 From: "Jake Waksbaum" <jake.waksbaum@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] pythonPackages.pastel: init at 0.1.0
-Date: Mon, 07 Jan 2019 21:09:46 +0000
-Message-ID: <53599.patch.1b221099042d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] pythonPackages.clikit: init at 0.2.3
+Date: Mon, 07 Jan 2019 21:09:47 +0000
+Message-ID: <53599.patch.8aa6c116f21c@nixpkgs.nixlore.dev>
 In-Reply-To: <53599@nixpkgs.nixlore.dev>
 References: <53599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53599/commits/1b221099042d18d454649ca74838858d5d5a8f42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53599/commits/8aa6c116f21c7c815e32f3ce0a55fddd3c638fd6
 X-GitHub-Login: jbaum98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pastel/default.nix         | 26 +++++++++++++++++++
+ .../python-modules/clikit/default.nix         | 30 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/python-modules/pastel/default.nix
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/clikit/default.nix
 
-diff --git a/pkgs/development/python-modules/pastel/default.nix b/pkgs/development/python-modules/pastel/default.nix
+diff --git a/pkgs/development/python-modules/clikit/default.nix b/pkgs/development/python-modules/clikit/default.nix
 new file mode 100644
-index 000000000000..2d99447f724f
+index 000000000000..0d5247c02e05
 --- /dev/null
-+++ b/pkgs/development/python-modules/pastel/default.nix
-@@ -0,0 +1,26 @@
-+{ lib, buildPythonPackage, fetchFromGitHub, isPy3k, pytest }:
++++ b/pkgs/development/python-modules/clikit/default.nix
+@@ -0,0 +1,30 @@
++{ lib, buildPythonPackage, fetchPypi
++, isPy27, isPy34
++, pylev, pastel, typing, enum34 }:
 +
 +buildPythonPackage rec {
-+  pname = "pastel";
-+  version = "0.1.0";
++  pname = "clikit";
++  version = "0.2.3";
 +
-+  # No tests in PyPi tarball
-+  src = fetchFromGitHub {
-+    owner = "sdispater";
-+    repo = "pastel";
-+    rev = version;
-+    sha256 = "1b4ag7jr7j0sxly5g29imdq8g0d4ixhbck55dblr45mlsidydx0s";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0zr1s0xhk62p9a6zcp5whvsb27lddyk8gx03k9l8q18jp7y3igbv";
 +  };
 +
-+  checkInputs = [ pytest ];
-+  checkPhase = ''
-+    pytest tests -sq
-+  '';
++  propagatedBuildInputs = [
++    pylev pastel
++  ] ++ lib.optional (isPy27 || isPy34) typing
++    ++ lib.optional isPy27 enum34;
++
++  # The Pypi tarball doesn't include tests, and the GitHub source isn't
++  # buildable until we bootstrap poetry, see
++  # https://github.com/NixOS/nixpkgs/pull/53599#discussion_r245855665
++  doCheck = false;
 +
 +  meta = with lib; {
-+    homepage = https://github.com/sdispater/pastel;
-+    description = "Bring colors to your terminal";
++    homepage = https://github.com/sdispater/clikit;
++    description = "A group of utilities to build beautiful and testable command line interfaces";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ jakewaksbaum ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7e7caa6d179c..ff81e9bc5b6c 100644
+index ff81e9bc5b6c..86603b5ebc7a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -488,6 +488,8 @@ in {
+@@ -290,6 +290,8 @@ in {
  
-   palettable = callPackage ../development/python-modules/palettable { };
+   chalice = callPackage ../development/python-modules/chalice { };
  
-+  pastel = callPackage ../development/python-modules/pastel { };
++  clikit = callPackage ../development/python-modules/clikit { };
 +
-   pathlib = callPackage ../development/python-modules/pathlib { };
+   clustershell = callPackage ../development/python-modules/clustershell { };
  
-   pdf2image = callPackage ../development/python-modules/pdf2image { };
+   cozy = callPackage ../development/python-modules/cozy { };
