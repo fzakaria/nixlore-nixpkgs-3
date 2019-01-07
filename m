@@ -1,78 +1,46 @@
-From: "KireevArtur" <kireev.artur@gmail.com>
+From: "NRHelmi" <NRHelmi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Russian dictionary added
-Date: Mon, 07 Jan 2019 14:22:18 +0000
-Message-ID: <53564.patch.d4479fae86ac@nixpkgs.nixlore.dev>
-In-Reply-To: <53564@nixpkgs.nixlore.dev>
-References: <53564@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] aws-xray-daemon-V3.0.0 | awx-xray-daemon: init at V3.0.0
+Date: Mon, 07 Jan 2019 14:27:07 +0000
+Message-ID: <53565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53564/commits/d4479fae86ac2638f06f439defecf73c3395a17a
-X-GitHub-Login: kaven96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53565
+X-GitHub-Login: NRHelmi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/hunspell/dictionaries.nix       | 44 +++++++++++++++++++
- 1 file changed, 44 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/hunspell/dictionaries.nix b/pkgs/development/libraries/hunspell/dictionaries.nix
-index 9f0a6c34512f..7338419513ca 100644
---- a/pkgs/development/libraries/hunspell/dictionaries.nix
-+++ b/pkgs/development/libraries/hunspell/dictionaries.nix
-@@ -250,6 +250,41 @@ let
-       };
-     };
+The AWS X-Ray daemon is a software application that listens for traffic on UDP port 2000, gathers raw segment data, and relays it to the AWS X-Ray API.
+
+The pull request contains the xray daemon packaged next to its nixos service.
+This should add support to aws xray daemon in nixos.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions (ubuntu 16.04)
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+```
+nix path-info -rS /nix/store/gbppfb3i7xv6lp7n5ng015x09kqmldnj-aws-xray-daemon-V3.0.0-bin
+/nix/store/794g4fijpi67xk9ri99f8i0hhmj49rr9-tzdata-2018g              	    2095096
+/nix/store/gbppfb3i7xv6lp7n5ng015x09kqmldnj-aws-xray-daemon-V3.0.0-bin	   37261432
+/nix/store/xdsjx0gba4id3yyqxv66bxnm2sqixkjj-glibc-2.27                	   25010568
+/nix/store/yzfwmssgpkff21f4xcnk2m8vav6nwlah-iana-etc-20180905         	     562856
+```
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
  
-+  mkDictFromBB =
-+    { shortName, shortDescription, dictFileName }:
-+    stdenv.mkDerivation rec {
-+      name = "hunspell-dict-${shortName}-BB-${version}";
-+      version = "20131101";
-+      folderName = "ru_RU_UTF-8_${version}";
-+
-+      src = fetchurl {
-+        url = "https://bitbucket.org/Shaman_Alex/russian-dictionary-hunspell/downloads/ru_RU_UTF-8_${version}.zip";
-+        sha256 = "024lm9cmdd69vzb5qjjkm9v0cy9v7xv3f0c1lkz92mkh0nihrhy9";
-+      };
-+
-+      buildInputs = [ ispell perl hunspell unzip ];
-+
-+      phases = ["unpackPhase" "installPhase"];
-+        unpackCmd = ''
-+        unzip $src ${dictFileName}.dic ${dictFileName}.aff -d src
-+        '';
-+      installPhase = ''
-+        # hunspell dicts
-+        install -dm755 "$out/share/hunspell"
-+        install -m644 ${dictFileName}.dic "$out/share/hunspell/"
-+        install -m644 ${dictFileName}.aff "$out/share/hunspell/"
-+      '';
-+
-+      meta = with stdenv.lib; {
-+        homepage = https://code.google.com/archive/p/hunspell-ru/;
-+        description = shortDescription;
-+        license = with licenses; [ lgpl3 ];
-+        maintainers = with maintainers; [ ];
-+        platforms = platforms.all;
-+      };
-+    };
-+
-+
- in {
- 
-   /* ENGLISH */
-@@ -544,4 +579,13 @@ in {
-     shortDescription = "German (Switzerland)";
-     dictFileName = "de_CH";
-   };
-+
-+  /* RUSSIAN */
-+
-+  ru-ru = mkDictFromBB {
-+    shortName = "ru-ru";
-+    shortDescription = "Russian (Russia)";
-+    dictFileName = "ru_RU";
-+  };
-+
- }
+##### I think I'm missing the maintainer. Don't know who to set to ?
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53565
+base-commit: e1d98548167f52425c089b81f594dfa9c58a5e02
