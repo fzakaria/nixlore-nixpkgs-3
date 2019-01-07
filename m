@@ -1,36 +1,17 @@
-From: "Kevin Rauscher" <kevin.rauscher@tomahna.fr>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mopidy-iris: 3.31.7 -> 3.31.8
-Date: Mon, 07 Jan 2019 10:23:53 +0000
-Message-ID: <53555.patch.0666d9ac5f06@nixpkgs.nixlore.dev>
-In-Reply-To: <53555@nixpkgs.nixlore.dev>
-References: <53555@nixpkgs.nixlore.dev>
+Subject: Re: zfs: not working with hardened kernel 4.20
+Date: Mon, 07 Jan 2019 10:26:40 +0000
+Message-ID: <53522.c451889953@nixpkgs.nixlore.dev>
+In-Reply-To: <53522@nixpkgs.nixlore.dev>
+References: <53522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53555/commits/0666d9ac5f060c3ebc118b854df13a7248d7a58e
-X-GitHub-Login: Tomahna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53522#issuecomment-451889953
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/mopidy/iris.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@qolii there's a zfsUnstable package that seems to build with 4.20, I expect that's what is being used.
 
-diff --git a/pkgs/applications/audio/mopidy/iris.nix b/pkgs/applications/audio/mopidy/iris.nix
-index 211e5db43c73..dc129f945fdd 100644
---- a/pkgs/applications/audio/mopidy/iris.nix
-+++ b/pkgs/applications/audio/mopidy/iris.nix
-@@ -2,11 +2,11 @@
- 
- pythonPackages.buildPythonApplication rec {
-   pname = "Mopidy-Iris";
--  version = "3.31.7";
-+  version = "3.31.8";
- 
-   src = pythonPackages.fetchPypi {
-     inherit pname version;
--    sha256 = "0z3lqjncczlddfwdsfqninh2i8dz0kis8lhqfpdzdxhhmxlgmi20";
-+    sha256 = "16rrvby6rdiz53minfqsbgmymnc4agi2iwp0pf5ahsaxp1xq0cqy";
-   };
- 
-   propagatedBuildInputs = [
+@Izorkin Alright, that indicates to me that the random seed used by randstruct is not carried over when building out-of-tree modules. I'll likely revert randstruct for now and create a tracking issue to get it working with out-of-tree modules.
