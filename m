@@ -1,36 +1,41 @@
-From: "kliu128" <kliu128@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cannot install Calico on Kubernetes
-Date: Mon, 07 Jan 2019 21:31:19 +0000
-Message-ID: <53601@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wine{Unstable,Staging}: 4.0-rc2 -> 4.0-rc5
+Date: Mon, 07 Jan 2019 21:45:39 +0000
+Message-ID: <53602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53601
-X-GitHub-Login: kliu128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53602
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-Installing Calico [for policy only](https://docs.projectcalico.org/v3.4/getting-started/kubernetes/installation/other), to get `NetworkPolicy` support, gives no error but doesn't work.
+Version bump
 
-I believe this is because kubelet doesn't look in `/etc/cni/net.d` by default, which is where Calico puts its config files, and it also [clears /opt/cni/bin](https://github.com/NixOS/nixpkgs/blob/release-18.09/nixos/modules/services/cluster/kubernetes/default.nix#L822).
+https://www.winehq.org/announce/4.0-rc3
+https://www.winehq.org/announce/4.0-rc4
+https://www.winehq.org/announce/4.0-rc5
 
-The better solution here is honestly probably to package Calico; I saw that #19023 had an implementation, but it seems to have gotten lost in a force-push.
+###### Things done
 
-### Steps to reproduce
-
-Install calico following the above instructions on a flannel-enabled cluster, with flannel enabled in NixOS.
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.12, NixOS, 19.03.git.55dfae9 (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.3`
- - channels(root): `""`
- - nixpkgs: `/etc/nixos/nixpkgs`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/53601
+
+I confirmed that foobar2000 1.4.1 works with wineUnstable 4.0-rc5, and that `winecfg` works.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53602
+base-commit: 3cfdf8eb239637bdb89c443c60f5e0c9443bbf02
