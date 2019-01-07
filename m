@@ -1,17 +1,33 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rxvt_unicode: fix build
-Date: Mon, 07 Jan 2019 20:54:00 +0000
-Message-ID: <53578.c452078124@nixpkgs.nixlore.dev>
-In-Reply-To: <53578@nixpkgs.nixlore.dev>
-References: <53578@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] atlassian updates
+Date: Mon, 07 Jan 2019 20:57:06 +0000
+Message-ID: <53598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53578#issuecomment-452078124
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53598
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Weird. I have `rxvt_unicode` installed from f27fe449b10c65830a2f27cae5d3213077b6f07e (2019-01-05)…
+###### Motivation for this change
 
-I think `alt-s` for scrollback search is implemented via Perl functionality, and it should be enabled by default.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- N/A Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53598
+base-commit: f11b1aceaae2ae87d3f5d018a3e4e6c5498b7f78
