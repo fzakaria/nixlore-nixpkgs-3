@@ -1,37 +1,34 @@
-From: "jbaum98" <jbaum98@users.noreply.github.com>
+From: "Jake Waksbaum" <jake.waksbaum@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] pythonPackages.poetry: init at 0.12.10
-Date: Mon, 07 Jan 2019 21:09:43 +0000
-Message-ID: <53599@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] Add jakewaksbaum as a maintainer
+Date: Mon, 07 Jan 2019 21:09:44 +0000
+Message-ID: <53599.patch.fb7acdec80e9@nixpkgs.nixlore.dev>
+In-Reply-To: <53599@nixpkgs.nixlore.dev>
+References: <53599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53599/commits/fb7acdec80e946c0a45231a1147a99e7c76a54b7
 X-GitHub-Login: jbaum98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add the `poetry` package and its dependencies.
-
-Closes #53132.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53599
-base-commit: 3f3fe76fecccfaeac496f32d69f68a10a6abc547
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index c76210d86a46..03753ca93f89 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1953,6 +1953,11 @@
+     github = "jakelogemann";
+     name = "Jake Logemann";
+   };
++  jakewaksbaum = {
++    email = "jake.waksbaum@gmail.com";
++    github = "jbaum98";
++    name = "Jake Waksbaum";
++  };
+   jammerful = {
+     email = "jammerful@gmail.com";
+     github = "jammerful";
