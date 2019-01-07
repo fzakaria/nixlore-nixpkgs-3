@@ -1,57 +1,35 @@
-From: "alexandergall" <alexandergall@users.noreply.github.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nix-env fails in chroot if nix.useSandbox = true
-Date: Mon, 07 Jan 2019 16:36:51 +0000
-Message-ID: <53576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gildas: 20181201_a -> 20190101_a
+Date: Mon, 07 Jan 2019 16:38:44 +0000
+Message-ID: <53577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53576
-X-GitHub-Login: alexandergall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53577
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-`nix-env` fails with `error: cloning builder process: Operation not permitted` when executed in a chroot (with `nixos-enter` in particular).
+###### Motivation for this change
 
-I'm aware that `clone(2)` is supposed to fail with `EPERM` when using `CLONE_NEWUSER`, which is what the builder is doing. But calling `nix-env` in a chroot seems like a legitimate use case to me.
+Update Gildas package to the latest upstream version.
 
-### Steps to reproduce
-```
-$ mkdir /tmp/foo
-$ NIXOS_CONFIG=/etc/nixos/configuration.nix nixos-install --root /tmp/foo/ --no-bootloader --no-root-passwd --no-bootloader --system /nix/var/nix/profiles/system
-$ mkdir /tmp/foo/tmp
-$ nixos-generate-config --root /tmp/foo
-```
-Add
-```
-  boot.loader.grub.devices = [ "/dev/vda" ];
-  fileSystems."/" =
-    { device = "foo";
-      fsType = "foo";
-    };
-```
-to `/tmp/foo/etc/nixos/hardware-configuration.nix`
-```
-# nixos-enter --root /tmp/foo -c "/run/current-system/sw/bin/nix-env --substituters '' -p /nix/var/nix/profiles/system -f '<nixpkgs/nixos>' --set -A system"
-[...]
-error: cloning builder process: Operation not permitted
-error: unable to start build process
-```
-The problem does not arise when `--option sandbox false` is passed to `nix-env`
+###### Things done
 
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.12, NixOS, 18.09.1834.9d608a6f592 (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.3`
- - channels(root): `"nixos-18.09.1834.9d608a6f592"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/53576
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53577
+base-commit: 651ee38deaecdc16a54a51331e8af0419b30a16e
