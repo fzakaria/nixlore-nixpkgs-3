@@ -1,17 +1,27 @@
-From: "eliasp" <eliasp@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] restic: 0.9.2 -> 0.9.3
-Date: Sun, 06 Jan 2019 21:30:41 +0000
-Message-ID: <48627.c451776676@nixpkgs.nixlore.dev>
-In-Reply-To: <48627@nixpkgs.nixlore.dev>
-References: <48627@nixpkgs.nixlore.dev>
+Subject: Re: nvidia 390: primusrun broken on 18.09 stable X BadMatch X_GLXSwapBuffers
+Date: Mon, 07 Jan 2019 23:52:03 +0000
+Message-ID: <48795.c452124416@nixpkgs.nixlore.dev>
+In-Reply-To: <48795@nixpkgs.nixlore.dev>
+References: <48795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48627#issuecomment-451776676
-X-GitHub-Login: eliasp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48795#issuecomment-452124416
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI: restic-0.9.4 was just released:
-- https://github.com/restic/restic/releases/v0.9.4
-- https://restic.net/blog/2019-01-06/restic-0.9.4-released
+You can fix this issue by exporting `__GLVND_DISALLOW_PATCHING=1`, for example:
+
+```nix
+{
+  environment.variables = {
+    # Workaround Bumblebee issue.
+    # https://github.com/Bumblebee-Project/Bumblebee/issues/971#issuecomment-410386426
+    __GLVND_DISALLOW_PATCHING = "1";
+  };
+}
+```
+
+Maybe Bumblebee's `default.nix` itself should export this variable?
