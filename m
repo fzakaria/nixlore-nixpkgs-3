@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jlebon" <jlebon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia_x11: 410.78 -> 415.25
-Date: Sun, 06 Jan 2019 14:06:30 +0000
-Message-ID: <50861.c451744219@nixpkgs.nixlore.dev>
-In-Reply-To: <50861@nixpkgs.nixlore.dev>
-References: <50861@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_rpm-ostree:_2018.5_=E2=86=92_2019.1?=
+Date: Mon, 07 Jan 2019 15:00:31 +0000
+Message-ID: <50953.c451962416@nixpkgs.nixlore.dev>
+In-Reply-To: <50953@nixpkgs.nixlore.dev>
+References: <50953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50861#issuecomment-451744219
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50953#issuecomment-451962416
+X-GitHub-Login: jlebon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess here's a good place to mention: 9ee8cf5177.  Would someone step up to take better care of these than me?  (It could be more people.)  I didn't manage to give it much attention anyway.
+Hmm, looks like this needs libcurl in the buildroot? We now directly use libcurl in rpm-ostree, though note that rpm-ostree previously already pulled it indirectly through libdnf -> librepo -> libcurl.
+
+> 2018.10 requires an unreleased ostree patch for projectatomic/rpm-ostree#1660.
+
+Yeah, sorry about that. In Fedora, I did https://src.fedoraproject.org/rpms/rpm-ostree/blob/97346cf78023c35149621246a419921b22b4824f/f/0001-Revert-compose-Print-devino-cache-hits-on-commit.patch. Will make sure we release a new OSTree soon.
