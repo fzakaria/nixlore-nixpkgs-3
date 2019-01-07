@@ -1,17 +1,21 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "wedens" <wedens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Introduce concept of NixOS support states
-Date: Sun, 02 Dec 2018 10:12:21 +0000
-Message-ID: <23590.c443496091@nixpkgs.nixlore.dev>
-In-Reply-To: <23590@nixpkgs.nixlore.dev>
-References: <23590@nixpkgs.nixlore.dev>
+Subject: Re: Set man page path correctly
+Date: Mon, 07 Jan 2019 04:48:29 +0000
+Message-ID: <23601.c451821112@nixpkgs.nixlore.dev>
+In-Reply-To: <23601@nixpkgs.nixlore.dev>
+References: <23601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23590#issuecomment-443496091
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23601#issuecomment-451821112
+X-GitHub-Login: wedens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Side note: the mechanism used to propagate the “supported” / “not-supported” state requires ability to figure out dynamic information about a `nixpkgs` checkout. As such, I think this mechanism would be interesting also to be able to note “this checkout's version of `apache` is vulnerable to CVE-xxxx-xxxx”, etc.
+I think `manpath -q` can be used instead of `$MANPATH`.
+Roughly:
+```sh
+export MANPATH=$HOME/.nix-profile/share/man:$(manpath -q)
+```
 
-There is some discussion about this last use case in https://github.com/NixOS/rfcs/pull/34.
+I'm not sure how portable it is, though.
