@@ -1,19 +1,15 @@
-From: "jhillyerd" <jhillyerd@users.noreply.github.com>
+From: "qolii" <qolii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: go: built-in cross compile not working for non-simple cases
-Date: Sun, 06 Jan 2019 20:33:52 +0000
-Message-ID: <52260.c451772432@nixpkgs.nixlore.dev>
-In-Reply-To: <52260@nixpkgs.nixlore.dev>
-References: <52260@nixpkgs.nixlore.dev>
+Subject: Re: Container private networking broken with hostBridge enabled
+Date: Mon, 07 Jan 2019 02:21:52 +0000
+Message-ID: <52417.c451802523@nixpkgs.nixlore.dev>
+In-Reply-To: <52417@nixpkgs.nixlore.dev>
+References: <52417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52260#issuecomment-451772432
-X-GitHub-Login: jhillyerd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52417#issuecomment-451802523
+X-GitHub-Login: qolii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After more experimentation, this is expected if CGO is enabled during cross-compile build if you don't have the correct C cross-compiler installed:
-
-https://github.com/golang/go/issues/22510
-
-I need to experiment with debian some more to figure out if it's disabling CGO by default
+@uvNikita, thanks for the fast reply! Have you been able to test it yet yourself? I think I am seeing the same behavior with this patch applied (that is, my container still comes up with only a `lo` interface)
