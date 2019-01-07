@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] pythonPackages.poetry: init at 0.12.10
-Date: Mon, 07 Jan 2019 23:04:34 +0000
-Message-ID: <53599.rc245828632@nixpkgs.nixlore.dev>
+Date: Mon, 07 Jan 2019 23:12:56 +0000
+Message-ID: <53599.rc245830267@nixpkgs.nixlore.dev>
 In-Reply-To: <53599.rc245820064@nixpkgs.nixlore.dev>
 References: <53599@nixpkgs.nixlore.dev> <53599.rc245820064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53599#discussion_r245828632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53599#discussion_r245830267
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  doCheck = !isPy3k;
 
-Also this won't build because we're missing `pytest` in `checkInputs`.
+Actually, I don't see any tests in the tarball...
