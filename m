@@ -1,15 +1,17 @@
-From: "johnalotoski" <johnalotoski@users.noreply.github.com>
+From: "nydn" <nydn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Kontact does find Kontact/Plugin service type -> empty window
-Date: Sun, 06 Jan 2019 19:16:51 +0000
-Message-ID: <41426.c451766723@nixpkgs.nixlore.dev>
+Date: Mon, 07 Jan 2019 12:29:11 +0000
+Message-ID: <41426.c451919731@nixpkgs.nixlore.dev>
 In-Reply-To: <41426@nixpkgs.nixlore.dev>
 References: <41426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41426#issuecomment-451766723
-X-GitHub-Login: johnalotoski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41426#issuecomment-451919731
+X-GitHub-Login: nydn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi nydn, I'm not sure if this will completely address your issue, but see the following references for packages.  I used to run into the same problem, but no longer do with this configuration.  See the Kontact/KDE related system packages installed at this [link](https://github.com/johnalotoski/nixos-etc/blob/6fa7d2a8ff270b3eb8d6266548219f8c5fa2e370/configuration.nix#L321) and then also the user Kontact/KDE installed packages found at this [link](https://github.com/johnalotoski/nixos-user/blob/58126afc94ea8057a01cb58abb5cda73515307da/config.nix#L29).
+Hey John,
+
+Thanks for the help, it looks like configuring a mailbox in KMail fixed this issue somehow? I did nothing particular since yesterday, in fact I just wanted to test your advice, but started Kontact before that to check the error message again and voila, it works correctly now (aside from some warning messages) and it's fully functional. The only thing I changed was configuring a mailbox in Kmail and a calendar in KOrganizer separately.
