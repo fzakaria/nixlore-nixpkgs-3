@@ -1,15 +1,15 @@
-From: "endgame" <endgame@users.noreply.github.com>
+From: "jbaum98" <jbaum98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell.packages.ghc863.hpc-coveralls fails to configure (deps too restrictive)
-Date: Tue, 08 Jan 2019 05:29:53 +0000
-Message-ID: <53626.c452180441@nixpkgs.nixlore.dev>
-In-Reply-To: <53626@nixpkgs.nixlore.dev>
-References: <53626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] pythonPackages.poetry: init at 0.12.10
+Date: Tue, 08 Jan 2019 05:30:58 +0000
+Message-ID: <53599.c452180604@nixpkgs.nixlore.dev>
+In-Reply-To: <53599@nixpkgs.nixlore.dev>
+References: <53599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53626#issuecomment-452180441
-X-GitHub-Login: endgame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53599#issuecomment-452180604
+X-GitHub-Login: jbaum98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: hpc-coveralls seems unmaintained. The correct action may be to remove it.
+Ah I got it to fail with sandbox. Nice catch.
