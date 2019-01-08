@@ -1,27 +1,22 @@
-From: "HaoZeke" <HaoZeke@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] conan: 1.6.0 -> 1.11.2
-Date: Tue, 08 Jan 2019 18:18:54 +0000
-Message-ID: <53380.rc246100495@nixpkgs.nixlore.dev>
-In-Reply-To: <53380.rc246067157@nixpkgs.nixlore.dev>
-References: <53380@nixpkgs.nixlore.dev> <53380.rc246067157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Darwin staging branch
+Date: Tue, 08 Jan 2019 19:45:18 +0000
+Message-ID: <53230.rc246127869@nixpkgs.nixlore.dev>
+In-Reply-To: <53230.patch.d387c3563b9b@nixpkgs.nixlore.dev>
+References: <53230@nixpkgs.nixlore.dev> <53230.patch.d387c3563b9b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53380#discussion_r246100495
-X-GitHub-Login: HaoZeke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53230#discussion_r246127869
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/conan/default.nix b/pkgs/development/tools/build-managers/conan/default.nix
-> @@ -16,39 +16,31 @@ let newPython = python3.override {
-> [...]
-> -
->      });
->    };
->  };
->  
->  in newPython.pkgs.buildPythonApplication rec {
-> -  version = "1.6.0";
-> +  version = "1.9.1";
+> diff --git a/pkgs/os-specific/darwin/apple-sdk/frameworks.nix b/pkgs/os-specific/darwin/apple-sdk/frameworks.nix
+> @@ -82,9 +82,7 @@ with frameworks; with libs; {
+>    PCSC                    = [ CoreData ];
+>    PreferencePanes         = [];
+>    PubSub                  = [];
+> -  QTKit                   = [ CoreMediaIO CoreMedia MediaToolbox QuickTime VideoToolbox ];
 
-Version 1.9.2 is the latest, but since I did not test it I did not add it. I could if that's preferred.
+Why did you remove a bunch of these? They are still in the SDK.
