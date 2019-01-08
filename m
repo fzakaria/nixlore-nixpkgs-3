@@ -1,17 +1,15 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "jbaum98" <jbaum98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libsForQt5.qgpgme fails tests (breaking kde/plasma)
-Date: Tue, 08 Jan 2019 19:06:51 +0000
-Message-ID: <53632.c452415225@nixpkgs.nixlore.dev>
-In-Reply-To: <53632@nixpkgs.nixlore.dev>
-References: <53632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] pythonPackages.poetry: init at 0.12.10
+Date: Tue, 08 Jan 2019 19:08:29 +0000
+Message-ID: <53599.c452415728@nixpkgs.nixlore.dev>
+In-Reply-To: <53599@nixpkgs.nixlore.dev>
+References: <53599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53632#issuecomment-452415225
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53599#issuecomment-452415728
+X-GitHub-Login: jbaum98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, strange, I'm getting the same failure on master (using `nix-build --check`), forcing single core does not fix the problem though, so probably not a race condition.
-
-I've reported the failure as you suggested: https://dev.gnupg.org/T3815#121448
+I'm happy to be the maintainer for these packages if that makes sense, but I'll need to add myself to the maintainers list.
