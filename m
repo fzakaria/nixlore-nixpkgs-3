@@ -1,15 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "wedens" <wedens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/earlyoom: add notificationsCommand option
-Date: Tue, 08 Jan 2019 15:08:17 +0000
-Message-ID: <53444.r190285224@nixpkgs.nixlore.dev>
-In-Reply-To: <53444@nixpkgs.nixlore.dev>
-References: <53444@nixpkgs.nixlore.dev>
+Date: Tue, 08 Jan 2019 15:15:02 +0000
+Message-ID: <53444.rc246032777@nixpkgs.nixlore.dev>
+In-Reply-To: <53444.rc246029866@nixpkgs.nixlore.dev>
+References: <53444@nixpkgs.nixlore.dev> <53444.rc246029866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53444#pullrequestreview-190285224
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53444#discussion_r246032777
+X-GitHub-Login: wedens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/system/earlyoom.nix b/nixos/modules/services/system/earlyoom.nix
+> @@ -63,6 +63,16 @@ in
+> [...]
+> +
+> +      notificationsCommand = mkOption {
+> +        type = types.nullOr types.str;
+> +        default = null;
+> +        example = "sudo -u example_user DISPLAY=:0 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus notify-send";
+> +        description = ''
+> +          Command used to send notifications.
+> +          See https://github.com/rfjakob/earlyoom#notifications for details.
+
+done
