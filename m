@@ -1,42 +1,118 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] readline8,bash5: init
-Date: Tue, 08 Jan 2019 06:00:33 +0000
-Message-ID: <53628@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] readline80: init
+Date: Tue, 08 Jan 2019 06:00:34 +0000
+Message-ID: <53628.patch.d18abcb3f61e@nixpkgs.nixlore.dev>
+In-Reply-To: <53628@nixpkgs.nixlore.dev>
+References: <53628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53628/commits/d18abcb3f61eb6e95558f9fc73b1d06ef52e2029
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New bash (and readline)! \o/
-
-This adds the new versions but
-doesn't change the defaults for anything.
-
-"yet". :)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+https://lists.gnu.org/archive/html/info-gnu/2019-01/msg00011.html
 ---
+ pkgs/development/libraries/readline/8.0.nix   | 66 +++++++++++++++++++
+ .../readline/readline-8.0-patches.nix         |  4 ++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 3 files changed, 72 insertions(+)
+ create mode 100644 pkgs/development/libraries/readline/8.0.nix
+ create mode 100644 pkgs/development/libraries/readline/readline-8.0-patches.nix
 
-Tested briefly, and with x86_64 musl.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53628
-base-commit: 41279233eaf8f8eeb630f66dd202062af4d7a16f
+diff --git a/pkgs/development/libraries/readline/8.0.nix b/pkgs/development/libraries/readline/8.0.nix
+new file mode 100644
+index 000000000000..8eb2fb8969b9
+--- /dev/null
++++ b/pkgs/development/libraries/readline/8.0.nix
+@@ -0,0 +1,66 @@
++{ fetchurl, stdenv, ncurses
++}:
++
++stdenv.mkDerivation rec {
++  name = "readline-${version}";
++  version = "8.0p${toString (builtins.length upstreamPatches)}";
++
++  src = fetchurl {
++    url = "mirror://gnu/readline/readline-${meta.branch}.tar.gz";
++    sha256 = "0qg4924hf4hg0r0wbx2chswsr08734536fh5iagkd3a7f4czafg3";
++  };
++
++  outputs = [ "out" "dev" "man" "doc" "info" ];
++
++  propagatedBuildInputs = [ncurses];
++
++  patchFlags = "-p0";
++
++  upstreamPatches =
++    (let
++       patch = nr: sha256:
++         fetchurl {
++           url = "mirror://gnu/readline/readline-${meta.branch}-patches/readline80-${nr}";
++           inherit sha256;
++         };
++     in
++       import ./readline-8.0-patches.nix patch);
++
++  patches =
++    [ ./link-against-ncurses.patch
++      ./no-arch_only-6.3.patch
++    ]
++    ++ upstreamPatches;
++
++  # Don't run the native `strip' when cross-compiling.
++  dontStrip = stdenv.hostPlatform != stdenv.buildPlatform;
++  bash_cv_func_sigsetjmp = if stdenv.isCygwin then "missing" else null;
++
++  meta = with stdenv.lib; {
++    description = "Library for interactive line editing";
++
++    longDescription = ''
++      The GNU Readline library provides a set of functions for use by
++      applications that allow users to edit command lines as they are
++      typed in.  Both Emacs and vi editing modes are available.  The
++      Readline library includes additional functions to maintain a
++      list of previously-entered command lines, to recall and perhaps
++      reedit those lines, and perform csh-like history expansion on
++      previous commands.
++
++      The history facilities are also placed into a separate library,
++      the History library, as part of the build process.  The History
++      library may be used without Readline in applications which
++      desire its capabilities.
++    '';
++
++    homepage = https://savannah.gnu.org/projects/readline/;
++
++    license = licenses.gpl3Plus;
++
++    maintainers = [ maintainers.vanschelven ];
++
++    platforms = platforms.unix;
++    branch = "8.0";
++  };
++}
+diff --git a/pkgs/development/libraries/readline/readline-8.0-patches.nix b/pkgs/development/libraries/readline/readline-8.0-patches.nix
+new file mode 100644
+index 000000000000..b8019fb33502
+--- /dev/null
++++ b/pkgs/development/libraries/readline/readline-8.0-patches.nix
+@@ -0,0 +1,4 @@
++# Automatically generated by `update-patch-set.sh'; do not edit.
++
++patch: [
++]
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7961a049a9a0..4e6c18356880 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12364,6 +12364,8 @@ in
+ 
+   readline70 = callPackage ../development/libraries/readline/7.0.nix { };
+ 
++  readline80 = callPackage ../development/libraries/readline/8.0.nix { };
++
+   readosm = callPackage ../development/libraries/readosm { };
+ 
+   lambdabot = callPackage ../development/tools/haskell/lambdabot {
