@@ -1,45 +1,28 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "jbaum98" <jbaum98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cups: use v2.2.6 on darwin
-Date: Tue, 08 Jan 2019 01:42:14 +0000
-Message-ID: <53615.patch.bb874163fdf8@nixpkgs.nixlore.dev>
-In-Reply-To: <53615@nixpkgs.nixlore.dev>
-References: <53615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] pythonPackages.poetry: init at 0.12.10
+Date: Tue, 08 Jan 2019 01:44:03 +0000
+Message-ID: <53599.rc245855665@nixpkgs.nixlore.dev>
+In-Reply-To: <53599.rc245830600@nixpkgs.nixlore.dev>
+References: <53599@nixpkgs.nixlore.dev> <53599.rc245830600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53615/commits/bb874163fdf8873a03623afc2eb1031b21f44087
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53599#discussion_r245855665
+X-GitHub-Login: jbaum98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the last version known to build.
+> diff --git a/pkgs/development/python-modules/clikit/default.nix b/pkgs/development/python-modules/clikit/default.nix
+> @@ -0,0 +1,25 @@
+> +{ lib, buildPythonPackage, fetchPypi,
+> +  isPy27, isPy34,
+> +  pylev, pastel, typing, enum34 }:
+> +buildPythonPackage rec {
+> +  pname = "clikit";
+> +  version = "0.2.3";
+> +
+> +  src = fetchPypi {
 
-Fixes #53609.
----
- pkgs/misc/cups/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+Although for `pylev` getting the GitHub source worked so we could run tests because it uses `setup.py`, for `clikit` I'm running into a chicken-egg problem because it wants to use `poetry` as its build system to build from `pyproject.toml`. Thoughts?
 
-diff --git a/pkgs/misc/cups/default.nix b/pkgs/misc/cups/default.nix
-index e3649bb821b3..f691444c1afb 100644
---- a/pkgs/misc/cups/default.nix
-+++ b/pkgs/misc/cups/default.nix
-@@ -10,13 +10,17 @@
- with stdenv.lib;
- stdenv.mkDerivation rec {
-   name = "cups-${version}";
--  version = "2.2.10";
-+
-+  # After 2.2.6, CUPS requires headers only available in macOS 10.12+
-+  version = if stdenv.isDarwin then "2.2.6" else "2.2.10";
- 
-   passthru = { inherit version; };
- 
-   src = fetchurl {
-     url = "https://github.com/apple/cups/releases/download/v${version}/cups-${version}-source.tar.gz";
--    sha256 = "1fq52aw1mini3ld2czv5gg37wbbvh4n7yc7wzzxvbs3zpfrv5j3p";
-+    sha256 = if version == "2.2.6"
-+             then "16qn41b84xz6khrr2pa2wdwlqxr29rrrkjfi618gbgdkq9w5ff20"
-+             else "1fq52aw1mini3ld2czv5gg37wbbvh4n7yc7wzzxvbs3zpfrv5j3p";
-   };
- 
-   outputs = [ "out" "lib" "dev" "man" ];
+My instinct is we bootstrap just by not using tests, and then somehow use that that `poetry` to rebuild its dependencies with tests, but I'm not sure how to do that.
