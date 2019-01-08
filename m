@@ -1,17 +1,29 @@
-From: "cyounkins" <cyounkins@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd: add StartLimitIntervalSec to unit config
-Date: Tue, 08 Jan 2019 03:16:11 +0000
-Message-ID: <50849.c452161020@nixpkgs.nixlore.dev>
-In-Reply-To: <50849@nixpkgs.nixlore.dev>
-References: <50849@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_rpm-ostree:_2018.5_=E2=86=92_2019.1?=
+Date: Tue, 08 Jan 2019 05:07:18 +0000
+Message-ID: <50953.c452177080@nixpkgs.nixlore.dev>
+In-Reply-To: <50953@nixpkgs.nixlore.dev>
+References: <50953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50849#issuecomment-452161020
-X-GitHub-Login: cyounkins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50953#issuecomment-452177080
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Infinisil can you elaborate? I see two references to `StartLimitIntervalSec` in the repo, but do those actually work? I don't have access to my test box right now. I thought all the unit configuration options needed to be enumerated in `nixos/modules/system/boot/systemd-unit-options.nix` for them to be usable.
+@jlebon The issue only occurs when building introspection. Apparently g-i’s `dumper.py` also needs to link the _temporary binary_ against `curl` but the flags are only passed to `PKGDEP_RPMOSTREE_RS`, not to `RpmOstree_1_0_gir_CFLAGS`. I fixed it with the following simple patch:
 
-This commit also adds the documentation in line with all the other unit configuration options.
+```patch
+--- a/configure.ac
++++ b/configure.ac
+@@ -103,7 +103,7 @@
+ 				     ostree-1 >= 2018.9
+ 				     libsystemd
+ 				     polkit-gobject-1
+-				     rpm librepo libsolv
++				     rpm librepo libsolv libcurl
+ 				     libarchive])
+ 
+ dnl -ldl: https://github.com/ostreedev/ostree/commit/1f832597fc83fda6cb8daf48c4495a9e1590774c
+```
