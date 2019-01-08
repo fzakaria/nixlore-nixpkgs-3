@@ -1,20 +1,37 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "yochai" <yochai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libsForQt5.qgpgme fails tests (breaking kde/plasma)
-Date: Tue, 08 Jan 2019 09:54:31 +0000
-Message-ID: <53632.c452239339@nixpkgs.nixlore.dev>
-In-Reply-To: <53632@nixpkgs.nixlore.dev>
-References: <53632@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] culmus: add .otf, .pfa and .afm files
+Date: Tue, 08 Jan 2019 09:56:45 +0000
+Message-ID: <53638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53632#issuecomment-452239339
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53638
+X-GitHub-Login: yochai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No didn't find that, but yeah, that sure looks exactly like the same issue. I'm guessing the qt issue were never actually fixed:
+###### Motivation for this change
 
-> [That leaves the qt issue to be done.](https://dev.gnupg.org/T3815#114105)
+DavidCLM changed from ttf to otf with the change from 0.130 to 0.133, otf files was not handled.
 
-Blame on the test gives no change at least:
-https://github.com/gpg/gpgme/blame/b182838f71d8349d6cd7be9ecfb859b893d09127/lang/qt/tests/t-tofuinfo.cpp#L458
+###### Things done
+
+Used the font successfully on NixOS
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53638
+base-commit: 3a16c617e4c688bf28ed19caf7873e88f783f399
