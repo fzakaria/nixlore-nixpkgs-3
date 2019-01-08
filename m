@@ -1,12 +1,12 @@
 From: "wedens" <wedens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/earlyoom: add notificationsCommand option
-Date: Tue, 08 Jan 2019 04:25:54 +0000
-Message-ID: <53444.rc245874351@nixpkgs.nixlore.dev>
-In-Reply-To: <53444.rc245870144@nixpkgs.nixlore.dev>
-References: <53444@nixpkgs.nixlore.dev> <53444.rc245870144@nixpkgs.nixlore.dev>
+Date: Tue, 08 Jan 2019 04:25:55 +0000
+Message-ID: <53444.rc245874355@nixpkgs.nixlore.dev>
+In-Reply-To: <53444.rc245870096@nixpkgs.nixlore.dev>
+References: <53444@nixpkgs.nixlore.dev> <53444.rc245870096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53444#discussion_r245874351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53444#discussion_r245874355
 X-GitHub-Login: wedens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,6 +20,5 @@ Content-Transfer-Encoding: 8bit
 > +
 > +      notificationsCommand = mkOption {
 > +        type = types.string;
-> +        default = null;
 
-I've added example from earlyoom's readme. I didn't want to add it because it's fairly convoluted.
+I've changed the type. What's the difference? Seems to do something with how it's merged?
