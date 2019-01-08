@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "jbaum98" <jbaum98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kwalletcli: 3.01 -> 3.02
-Date: Tue, 08 Jan 2019 05:21:54 +0000
-Message-ID: <53617.merged.1546924914@nixpkgs.nixlore.dev>
-In-Reply-To: <53617@nixpkgs.nixlore.dev>
-References: <53617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] pythonPackages.poetry: init at 0.12.10
+Date: Tue, 08 Jan 2019 05:26:03 +0000
+Message-ID: <53599.c452179857@nixpkgs.nixlore.dev>
+In-Reply-To: <53599@nixpkgs.nixlore.dev>
+References: <53599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53617
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53599#issuecomment-452179857
+X-GitHub-Login: jbaum98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b7053e7500dab58c3ce84e2593ce4c50b2ad0c3f.
+Okay, I'll add it. But why does it build okay without it? Even on Hydra?
