@@ -1,53 +1,35 @@
-From: "Timo Kaufmann" <timokau@zoho.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] vimPlugins.vim-slime: init at 2019-01-03
-Date: Tue, 08 Jan 2019 21:06:26 +0000
-Message-ID: <53670.patch.67cf32751c98@nixpkgs.nixlore.dev>
-In-Reply-To: <53670@nixpkgs.nixlore.dev>
-References: <53670@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] Yosys, nextpnr, Z3, etc updates
+Date: Tue, 08 Jan 2019 21:20:34 +0000
+Message-ID: <53671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53670/commits/67cf32751c985e36a681ff40a5ad9eea7e69c42e
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53671
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/generated.nix    | 11 +++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 12 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 628c128a3bee..c18ce070c1c0 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -3412,6 +3412,17 @@ let
-     };
-   };
- 
-+  vim-slime = buildVimPluginFrom2Nix {
-+    pname = "vim-slime";
-+    version = "2019-01-03";
-+    src = fetchFromGitHub {
-+      owner = "jpalardy";
-+      repo = "vim-slime";
-+      rev = "faad1bc20cd12ce6ac6a9966ff84d13a44b16a2c";
-+      sha256 = "0aivii3p7vw42zxpy758gq9qbsm7v8701jbig4r69vy0mwm6i2vd";
-+    };
-+  };
-+
-   vim-smalls = buildVimPluginFrom2Nix {
-     pname = "vim-smalls";
-     version = "2015-05-02";
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 11ad882897a4..262a32778878 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -113,6 +113,7 @@ jistr/vim-nerdtree-tabs
- jnurmine/zenburn
- jonbri/vim-colorstepper
- joonty/vim-xdebug
-+jpalardy/vim-slime
- JuliaEditorSupport/deoplete-julia
- JuliaEditorSupport/julia-vim
- junegunn/fzf.vim
+Various updates to core EDA tools, and some SMT touchups as well.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53671
+base-commit: 8c81099cdaf14e48943c5707fc6b3b9d6159a8e0
