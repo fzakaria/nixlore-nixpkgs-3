@@ -1,15 +1,15 @@
 From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vala_0_38, vala_0_40, vala_0_42: add configuration to disable graphviz (to reduce closure size)
-Date: Tue, 08 Jan 2019 08:20:13 +0000
-Message-ID: <53000.c452212033@nixpkgs.nixlore.dev>
-In-Reply-To: <53000@nixpkgs.nixlore.dev>
-References: <53000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh: fix zprofile configure flag
+Date: Tue, 08 Jan 2019 10:11:38 +0000
+Message-ID: <52718.merged.1546942298@nixpkgs.nixlore.dev>
+In-Reply-To: <52718@nixpkgs.nixlore.dev>
+References: <52718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53000#issuecomment-452212033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52718
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, wait, we should turn this on by default, no? Not much point in doing this without actually using it.
+Merged into master as 68982ea9383c2ea601fcb77b90d31d64b3c1b2ee.
