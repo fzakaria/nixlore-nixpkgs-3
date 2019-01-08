@@ -1,15 +1,31 @@
-From: "endgame" <endgame@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hpc-coveralls: jailbreak for GHC 8.6
-Date: Tue, 08 Jan 2019 05:37:26 +0000
-Message-ID: <53627.c452181584@nixpkgs.nixlore.dev>
-In-Reply-To: <53627@nixpkgs.nixlore.dev>
-References: <53627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] pythonPackages.poetry: init at 0.12.10
+Date: Tue, 08 Jan 2019 05:55:12 +0000
+Message-ID: <53599.c452184439@nixpkgs.nixlore.dev>
+In-Reply-To: <53599@nixpkgs.nixlore.dev>
+References: <53599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53627#issuecomment-452181584
-X-GitHub-Login: endgame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53599#issuecomment-452184439
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-AFAICT, hpc-coveralls has one revdep: scotty. scotty only wants hpc-coveralls if you set a build flag.
+Everything builds and `poetry` executes, though I haven't tested its function.
+
+One weird thing I did notice is that the help menu is showing an absolute path to `poetry`.
+```
+Help:
+ The help command displays help for a given command:
+ 
+   python /nix/store/j5lbxb7g1xg210axcjsiw7l7zlm2f2id-python3.7-poetry-0.12.10/bin/.poetry-wrapped help list
+ 
+ You can also output the help in other formats by using the --format option:
+ 
+   python /nix/store/j5lbxb7g1xg210axcjsiw7l7zlm2f2id-python3.7-poetry-0.12.10/bin/.poetry-wrapped help --format=json list
+ 
+ To display the list of available commands, please use the list command.
+```
+
+Tried setting `--argv0` to `poetry` as a hopeful fix, but to no avail.
