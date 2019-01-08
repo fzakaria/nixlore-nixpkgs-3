@@ -1,27 +1,38 @@
-From: "jbaum98" <jbaum98@users.noreply.github.com>
+From: "wizzup" <wizzup@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] pythonPackages.poetry: init at 0.12.10
-Date: Tue, 08 Jan 2019 03:35:43 +0000
-Message-ID: <53599.rc245869240@nixpkgs.nixlore.dev>
-In-Reply-To: <53599.rc245868489@nixpkgs.nixlore.dev>
-References: <53599@nixpkgs.nixlore.dev> <53599.rc245868489@nixpkgs.nixlore.dev>
+Subject: haskellPackages.gtk2hs-buildtools : failed with 'missing base >=4 && <4.12'
+Date: Tue, 08 Jan 2019 03:46:38 +0000
+Message-ID: <53619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53599#discussion_r245869240
-X-GitHub-Login: jbaum98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53619
+X-GitHub-Login: wizzup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/poetry/jsonschema.nix b/pkgs/development/python-modules/poetry/jsonschema.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  };
-> +
-> +  propagatedBuildInputs = [
-> +    attrs
-> +    pyrsistent
-> +    six
-> +    lockfile
-> +  ] ++ lib.optional (pythonOlder "3") functools32;
+## Issue description
 
-I was translating from [here](https://github.com/Julian/jsonschema/blob/8cc6a5af0b5ab343707c0c71021c477651aa479b/setup.cfg#L30), and I guess it makes a difference if we ever had multiple supported python 2 versions. But if you think it looks weird I can change it.
+Update `unstable` channel, try to build `taffybar` but stuck on `gtk2hs-buildtools`.
+Check against latest `master`, also failed.
+```
+Setup: Encountered missing dependencies:
+base >=4 && <4.12
+```
+### Steps to reproduce
+```
+nix-shell -I nixpkgs="https://github.com/NixOS/nixpkgs/archive/master.tar.gz" -p haskellPackages.gtk2hs-buildtools
+````
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.88, NixOS, 19.03pre162671.44b02b52ea6 (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.3`
+ - channels(root): `"nixos-19.03pre165037.eebd1a92637"`
+ - channels(wizzup): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/53619
