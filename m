@@ -1,17 +1,36 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boehm-gc: remove sys_select patch
-Date: Tue, 08 Jan 2019 15:17:31 +0000
-Message-ID: <53622.c452334835@nixpkgs.nixlore.dev>
-In-Reply-To: <53622@nixpkgs.nixlore.dev>
-References: <53622@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qtstyleplugin-kvantum: 0.10.6 -> 0.10.8, touchup
+Date: Tue, 08 Jan 2019 15:28:12 +0000
+Message-ID: <53654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53622#issuecomment-452334835
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53654
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The patch is indeed no longer necessary, as far as I can tell, hence it’s removal from Gentoo. You beat me to a PR, but I’ve been using an unpatched version for a few days now. 
+https://github.com/tsujan/Kvantum/releases/tag/V0.10.8
+https://github.com/tsujan/Kvantum/releases/tag/V0.10.7
 
-Could you please remove the patch and change the base of this PR to staging?
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53654
+base-commit: 2c9de98dbaddc25520296ad22c55eae961cb21a3
