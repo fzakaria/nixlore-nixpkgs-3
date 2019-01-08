@@ -1,19 +1,33 @@
-From: "jbaum98" <jbaum98@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] pythonPackages.poetry: init at 0.12.10
-Date: Tue, 08 Jan 2019 01:06:31 +0000
-Message-ID: <53599.c452138250@nixpkgs.nixlore.dev>
-In-Reply-To: <53599@nixpkgs.nixlore.dev>
-References: <53599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tinyscheme: init at 1.41
+Date: Tue, 08 Jan 2019 01:10:52 +0000
+Message-ID: <53614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53599#issuecomment-452138250
-X-GitHub-Login: jbaum98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53614
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your thorough feedback and sorry for what appears to have been a pretty sloppy PR.
+###### Motivation for this change
 
-> @jbaum98 Why `enableParallelBuilding = true;` in all the packages you've added?
+###### Things done
 
-This could be entirely misguided, but I always set `enableParallelBuilding = true;` because I think 99% you want to be using all your cores, in part based on #5489.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53614
+base-commit: 381e1ff25248e411affcf2af5fb9878e6fcad016
