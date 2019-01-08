@@ -1,15 +1,23 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtbitcointrader: 1.40.30 -> 1.40.40
-Date: Tue, 08 Jan 2019 13:37:14 +0000
-Message-ID: <53536.merged.1546954634@nixpkgs.nixlore.dev>
-In-Reply-To: <53536@nixpkgs.nixlore.dev>
-References: <53536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] (ruby-modules/gem): (refactor)
+Date: Tue, 08 Jan 2019 14:01:16 +0000
+Message-ID: <53525.rc246005475@nixpkgs.nixlore.dev>
+In-Reply-To: <53525.patch.7ff096698dd3@nixpkgs.nixlore.dev>
+References: <53525@nixpkgs.nixlore.dev> <53525.patch.7ff096698dd3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53536
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53525#discussion_r246005475
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c51472854333a1236edf71d1972a0cc528c43704.
+> diff --git a/pkgs/development/ruby-modules/gem/default.nix b/pkgs/development/ruby-modules/gem/default.nix
+> @@ -142,6 +142,13 @@ stdenv.mkDerivation ((builtins.removeAttrs attrs ["source"]) // {
+>        gempkg=$(echo "$output" | grep -oP 'File: \K(.*)')
+>  
+>        echo "gem package built: $gempkg"
+> +    elif [[ "$type" == "git" ]]; then
+> +      ls .git | head -n 10
+
+I don't get what this is for?
