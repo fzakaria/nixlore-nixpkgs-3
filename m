@@ -1,13 +1,13 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos: hardware.nvidia.package option for selecting nvidia package
-Date: Tue, 08 Jan 2019 08:31:52 +0000
-Message-ID: <49703.rc245910504@nixpkgs.nixlore.dev>
+Date: Tue, 08 Jan 2019 15:03:31 +0000
+Message-ID: <49703.rc246027962@nixpkgs.nixlore.dev>
 In-Reply-To: <49703.rc234380781@nixpkgs.nixlore.dev>
 References: <49703@nixpkgs.nixlore.dev> <49703.rc234380781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49703#discussion_r245910504
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49703#discussion_r246027962
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    hardware.nvidia.package = lib.mkOption {
 > +      type = lib.types.package;
 
-I know, I just think we should keep the `lib` prefix.
+Huh why? I know some people don't like `with`, but either we use it for the whole file or not at all. I wouldn't mind either, but this mixed style is odd.
