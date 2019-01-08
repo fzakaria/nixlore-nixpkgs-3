@@ -1,37 +1,73 @@
-From: "lo1tuma" <lo1tuma@users.noreply.github.com>
+From: "Mathias Schreck" <schreck.mathias@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libuv: 1.23.2 -> 1.24.1
-Date: Tue, 08 Jan 2019 10:56:12 +0000
-Message-ID: <53642@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libuv: 1.23.2 -> 1.24.1
+Date: Tue, 08 Jan 2019 10:56:13 +0000
+Message-ID: <53642.patch.e96e5bc0d748@nixpkgs.nixlore.dev>
+In-Reply-To: <53642@nixpkgs.nixlore.dev>
+References: <53642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53642/commits/e96e5bc0d748ee0475b2eae16e4a859d7a06dcd5
 X-GitHub-Login: lo1tuma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-[Changelog](https://github.com/libuv/libuv/blob/ee48e6e4dce77253421514a35b0fa3efd831bf25/ChangeLog)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libuv/default.nix | 14 ++++----------
+ pkgs/top-level/all-packages.nix              |  4 +++-
+ 2 files changed, 7 insertions(+), 11 deletions(-)
 
-This basically reverts the changes from 1dca19f057dbb60bafb0f572e7c343c13666ba50 since the patch doesn’t apply anymore. As @matthewbauer suggested [here](https://github.com/libuv/libuv/pull/1909#issuecomment-439140195) to use the frameworks again.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53642
-base-commit: 1c10efc912c240901b186974b8ea4f48814c7b8b
+diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
+index 4fed33a4d357..10a2124199b2 100644
+--- a/pkgs/development/libraries/libuv/default.nix
++++ b/pkgs/development/libraries/libuv/default.nix
+@@ -1,23 +1,16 @@
+-{ stdenv, lib, fetchpatch, fetchFromGitHub, autoconf, automake, libtool, pkgconfig }:
++{ stdenv, lib, fetchpatch, fetchFromGitHub, autoconf, automake, libtool, pkgconfig, ApplicationServices, CoreServices }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.23.2";
++  version = "1.24.1";
+   name = "libuv-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "libuv";
+     repo = "libuv";
+     rev = "v${version}";
+-    sha256 = "1xfggj0mbbshj7zyccnfw7wyk42qfg4ng3l4aslw014mg8gaskv7";
++    sha256 = "0lpq8anmy69pcmkhk8giyp78q8dadcy2562g4krqaq8a5xy825ab";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      url = "https://github.com/libuv/libuv/commit/1a5d4f08238dd532c3718e210078de1186a5920d.patch";
+-      sha256 = "1s2692h4dvqnzwwicrkpj0zph1i2bhv39w31z5vh7ssgvykaradj";
+-    })
+-  ];
+-
+   postPatch = let
+     toDisable = [
+       "getnameinfo_basic" "udp_send_hang_loop" # probably network-dependent
+@@ -52,6 +45,7 @@ stdenv.mkDerivation rec {
+     '';
+ 
+   nativeBuildInputs = [ automake autoconf libtool pkgconfig ];
++  buildInputs = stdenv.lib.optionals stdenv.isDarwin [ ApplicationServices CoreServices ];
+ 
+   preConfigure = ''
+     LIBTOOLIZE=libtoolize ./autogen.sh
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 72ed7c0ffc04..035584b86440 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11417,7 +11417,9 @@ in
+     then darwin.libunwind
+     else callPackage ../development/libraries/libunwind { };
+ 
+-  libuv = callPackage ../development/libraries/libuv { };
++  libuv = callPackage ../development/libraries/libuv {
++    inherit (darwin.apple_sdk.frameworks) ApplicationServices CoreServices;
++  };
+ 
+   libv4l = lowPrio (v4l_utils.override {
+     withUtils = false;
