@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jbaum98" <jbaum98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] pythonPackages.poetry: init at 0.12.10
-Date: Tue, 08 Jan 2019 02:25:59 +0000
-Message-ID: <53599.rc245861061@nixpkgs.nixlore.dev>
-In-Reply-To: <53599.patch.1b221099042d@nixpkgs.nixlore.dev>
-References: <53599@nixpkgs.nixlore.dev> <53599.patch.1b221099042d@nixpkgs.nixlore.dev>
+Date: Tue, 08 Jan 2019 02:27:09 +0000
+Message-ID: <53599.rc245861188@nixpkgs.nixlore.dev>
+In-Reply-To: <53599.rc245861061@nixpkgs.nixlore.dev>
+References: <53599@nixpkgs.nixlore.dev> <53599.rc245861061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53599#discussion_r245861061
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53599#discussion_r245861188
+X-GitHub-Login: jbaum98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  checkPhase = ''
 > +    py.test tests -sq
 
-Isn't `pytest` the new hotness?
+[Fair point](https://stackoverflow.com/a/41893170).
