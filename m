@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd-boot-builder fails when fwupd is present
-Date: Mon, 07 Jan 2019 16:33:56 +0000
-Message-ID: <47640.c451995024@nixpkgs.nixlore.dev>
-In-Reply-To: <47640@nixpkgs.nixlore.dev>
-References: <47640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Upgrade FreeCAD to qt5, maybe fix seg fault
+Date: Tue, 08 Jan 2019 11:39:40 +0000
+Message-ID: <47992.c452269181@nixpkgs.nixlore.dev>
+In-Reply-To: <47992@nixpkgs.nixlore.dev>
+References: <47992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47640#issuecomment-451995024
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47992#issuecomment-452269181
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This has been noticed [here](https://github.com/NixOS/nixpkgs/issues/39386#issuecomment-385342489), possible solution is outlined [here](https://github.com/NixOS/nixpkgs/issues/39386#issuecomment-385427627).
+It's not there just yet but there is a pending upstream 0.18 release. Qt5 will be default for it. When the time comes then we can cross FreeCAD off of https://github.com/NixOS/nixpkgs/issues/33248
