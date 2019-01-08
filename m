@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.hypothesis: 3.79.3 -> 3.81.0
-Date: Sat, 05 Jan 2019 19:55:59 +0000
-Message-ID: <49393.closed.1546718159@nixpkgs.nixlore.dev>
-In-Reply-To: <49393@nixpkgs.nixlore.dev>
-References: <49393@nixpkgs.nixlore.dev>
+Subject: Re: compilation with stack fails because argument list to hsc2hs is too long
+Date: Tue, 08 Jan 2019 03:32:14 +0000
+Message-ID: <49206.c452163463@nixpkgs.nixlore.dev>
+In-Reply-To: <49206@nixpkgs.nixlore.dev>
+References: <49206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49393
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49206#issuecomment-452163463
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@cdepillabout can you try #53618 with your project. It looks to have fixed it by I am not sure if I am reproducing exactly what you describe.
