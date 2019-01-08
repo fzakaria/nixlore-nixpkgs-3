@@ -1,39 +1,38 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xterm: 341 -> 342
-Date: Tue, 08 Jan 2019 15:31:26 +0000
-Message-ID: <53656.patch.c38ff237f254@nixpkgs.nixlore.dev>
-In-Reply-To: <53656@nixpkgs.nixlore.dev>
-References: <53656@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libinput: 1.12.4 -> 1.12.5
+Date: Tue, 08 Jan 2019 15:33:05 +0000
+Message-ID: <53657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53656/commits/c38ff237f2543ba6eaacd4050ee84174270d0c27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53657
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/xterm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://lists.freedesktop.org/archives/wayland-devel/2019-January/039804.html
 
-diff --git a/pkgs/applications/misc/xterm/default.nix b/pkgs/applications/misc/xterm/default.nix
-index e29bdd46e26a..905bff4a6727 100644
---- a/pkgs/applications/misc/xterm/default.nix
-+++ b/pkgs/applications/misc/xterm/default.nix
-@@ -3,14 +3,14 @@
- }:
- 
- stdenv.mkDerivation rec {
--  name = "xterm-341";
-+  name = "xterm-342";
- 
-   src = fetchurl {
-     urls = [
-      "ftp://ftp.invisible-island.net/xterm/${name}.tgz"
-      "https://invisible-mirror.net/archives/xterm/${name}.tgz"
-    ];
--    sha256 = "0i6b6gpr5qzbgv3jfl86q8d47bgppxr5gq503ng1ll2x5gx7v833";
-+    sha256 = "1y8ldzl4h1872fxvpvi2zwa9y3d34872vfdvfasap79lpn8208l0";
-   };
- 
-   buildInputs =
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Been using for past day or so, and minor bump so don't expect any
+problems.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53657
+base-commit: 40ce44f67562d538b397be693bda2afb0b68c323
