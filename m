@@ -1,15 +1,34 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gexiv2: 0.10.9 -> 0.10.10
-Date: Tue, 08 Jan 2019 10:17:12 +0000
-Message-ID: <53623.c452246263@nixpkgs.nixlore.dev>
-In-Reply-To: <53623@nixpkgs.nixlore.dev>
-References: <53623@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] minio: 2018-12-06T01-27-43Z -> 2018-12-27T18-33-08Z
+Date: Tue, 08 Jan 2019 10:33:05 +0000
+Message-ID: <53640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53623#issuecomment-452246263
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53640
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Or possibly duplicate in the sense that it might not contain other useful changes than support for updated exiv2: https://download.gnome.org/sources/gexiv2/0.10/gexiv2-0.10.10.news
+###### Motivation for this change
+Update minio and minio-client to latest version.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53640
+base-commit: 0e1f651795cc94999da91d30023cb1a06140bead
