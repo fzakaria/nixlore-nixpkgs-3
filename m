@@ -1,77 +1,36 @@
-From: "gnidorah" <gnidorah@users.noreply.github.com>
+From: "klntsky" <klntsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] adlplug, opnplug: init at 1.0.0-beta.5
-Date: Tue, 08 Jan 2019 15:52:13 +0000
-Message-ID: <53659.patch.5bce172b87ad@nixpkgs.nixlore.dev>
-In-Reply-To: <53659@nixpkgs.nixlore.dev>
-References: <53659@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pax: init at 0.4.0
+Date: Tue, 08 Jan 2019 15:54:50 +0000
+Message-ID: <53660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53659/commits/5bce172b87ad998a5b48df07dbb2119247da7478
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53660
+X-GitHub-Login: klntsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/adlplug/default.nix | 33 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  7 +++++
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/applications/audio/adlplug/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/applications/audio/adlplug/default.nix b/pkgs/applications/audio/adlplug/default.nix
-new file mode 100644
-index 000000000000..35c7d316dd16
---- /dev/null
-+++ b/pkgs/applications/audio/adlplug/default.nix
-@@ -0,0 +1,33 @@
-+{ stdenv, fetchFromGitHub, cmake, pkgconfig, libjack2, alsaLib
-+, freetype, libX11, libXrandr, libXinerama, libXext, libXcursor
-+, adlplugChip ? "-DADLplug_CHIP=OPL3"
-+, pname ? "ADLplug" }:
-+
-+stdenv.mkDerivation rec {
-+  name = "${pname}-${version}";
-+  version = "v1.0.0-beta.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "jpcima";
-+    repo = "ADLplug";
-+    rev = version;
-+    sha256 = "1f8v61nv33xwpzmmk38dkr3fvm2j2xf0a74agxnl9p1yvy3a9w3s";
-+    fetchSubmodules = true;
-+  };
-+
-+  cmakeFlags = [ adlplugChip ];
-+
-+  buildInputs = [
-+    libjack2 alsaLib freetype libX11 libXrandr libXinerama libXext
-+    libXcursor
-+  ];
-+  nativeBuildInputs = [ cmake pkgconfig ];
-+
-+  meta = with stdenv.lib; {
-+    description = "Synthesizer plugin for ADLMIDI and OPNMIDI (VST/LV2)";
-+    homepage = src.meta.homepage;
-+    license = licenses.boost;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ gnidorah ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7961a049a9a0..e210c4a19c80 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -464,6 +464,13 @@ in
- 
-   actkbd = callPackage ../tools/system/actkbd { };
- 
-+  adlplug = callPackage ../applications/audio/adlplug { };
-+
-+  opnplug = callPackage ../applications/audio/adlplug {
-+    adlplugChip = "-DADLplug_CHIP=OPN2";
-+    pname = "OPNplug";
-+  };
-+
-   advancecomp = callPackage ../tools/compression/advancecomp {};
- 
-   aefs = callPackage ../tools/filesystems/aefs { };
+Pax is a JS bundler, see https://pax.js.org/
+
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Not sure if including `Cargo.lock` through Github Gists is a good idea, but it is done the same way at [cargo-fuzz](https://github.com/NixOS/nixpkgs/blob/92a047a6c4d46a222e9c323ea85882d0a7a13af8/pkgs/development/tools/rust/cargo-fuzz/default.nix).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53660
+base-commit: 2c9de98dbaddc25520296ad22c55eae961cb21a3
