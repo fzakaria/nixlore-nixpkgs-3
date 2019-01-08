@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] conan: 1.6.0 -> 1.11.2
-Date: Tue, 08 Jan 2019 16:39:54 +0000
-Message-ID: <53380.r190333356@nixpkgs.nixlore.dev>
-In-Reply-To: <53380@nixpkgs.nixlore.dev>
-References: <53380@nixpkgs.nixlore.dev>
+Subject: Re: Agda fails to build due to equivalence-0.3.3 dependency failing to build
+Date: Tue, 08 Jan 2019 16:55:53 +0000
+Message-ID: <53396.c452372115@nixpkgs.nixlore.dev>
+In-Reply-To: <53396@nixpkgs.nixlore.dev>
+References: <53396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53380#pullrequestreview-190333356
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53396#issuecomment-452372115
+X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I've opened https://github.com/pa-ba/equivalence/pull/4 upstream.
