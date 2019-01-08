@@ -1,15 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] hashcash: init at 1.22
-Date: Tue, 08 Jan 2019 02:45:31 +0000
-Message-ID: <52075.c452155917@nixpkgs.nixlore.dev>
-In-Reply-To: <52075@nixpkgs.nixlore.dev>
-References: <52075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/davmail: init
+Date: Tue, 08 Jan 2019 15:21:11 +0000
+Message-ID: <52096.rc246035284@nixpkgs.nixlore.dev>
+In-Reply-To: <52096.patch.f2730d881b18@nixpkgs.nixlore.dev>
+References: <52096@nixpkgs.nixlore.dev> <52096.patch.f2730d881b18@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52075#issuecomment-452155917
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52096#discussion_r246035284
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you.
+> diff --git a/nixos/modules/services/mail/davmail.nix b/nixos/modules/services/mail/davmail.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +        DavMail is a POP/IMAP/SMTP/Caldav/Carddav/LDAP exchange gateway
+> +        allowing users to use any mail/calendar client with an Exchange server.
+> +      '';
+> +
+> +      configFile = mkOption {
+> +        default = null;
+> +        type = with types; nullOr path;
+> +        description = "Path to the davmail configuration file.";
+
+Can you explain the behavior if `configFile = null` here?
