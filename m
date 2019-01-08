@@ -1,17 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tilix: 1.8.5 -> 1.8.9
-Date: Tue, 08 Jan 2019 21:25:17 +0000
-Message-ID: <53532.c452457019@nixpkgs.nixlore.dev>
-In-Reply-To: <53532@nixpkgs.nixlore.dev>
-References: <53532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openra with extra mods
+Date: Tue, 08 Jan 2019 21:29:42 +0000
+Message-ID: <53300.rc246158046@nixpkgs.nixlore.dev>
+In-Reply-To: <53300.rc245072638@nixpkgs.nixlore.dev>
+References: <53300@nixpkgs.nixlore.dev> <53300.rc245072638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53532#issuecomment-452457019
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53300#discussion_r246158046
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks like glib is not linked, try adding `dependency('glib-2.0')` to https://github.com/gnunn1/tilix/blob/a6ea2cb08481710218de06bb55cc5d03ad3e1476/meson.build#L113
+> diff --git a/pkgs/games/openra/mod.nix b/pkgs/games/openra/mod.nix
+> @@ -0,0 +1,86 @@
+> [...]
+> +    make -C ${engine.src.name} version VERSION=${escapeShellArg engine.version}
+> +  '';
+> +
+> +  makeFlags = "PREFIX=$(out)";
+> +
+> +  checkTarget = "test";
+> +
+> +  installPhase = ''
 
-Same errors
+Well, the problem is that, if someone (maybe even future you) tries to override `preInstall`, it will not work without any warning. Nobody wants to have that kind of moment, so I think it would be better if you put those `runHook`s in.
