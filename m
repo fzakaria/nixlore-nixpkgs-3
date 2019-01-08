@@ -1,15 +1,27 @@
-From: "kisonecat" <kisonecat@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libsvg: init at 0.1.4
-Date: Tue, 08 Jan 2019 03:17:21 +0000
-Message-ID: <53581.closed.1546917441@nixpkgs.nixlore.dev>
-In-Reply-To: <53581@nixpkgs.nixlore.dev>
-References: <53581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] pythonPackages.poetry: init at 0.12.10
+Date: Tue, 08 Jan 2019 03:29:55 +0000
+Message-ID: <53599.rc245868489@nixpkgs.nixlore.dev>
+In-Reply-To: <53599.patch.53b996a62a4d@nixpkgs.nixlore.dev>
+References: <53599@nixpkgs.nixlore.dev> <53599.patch.53b996a62a4d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53581
-X-GitHub-Login: kisonecat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53599#discussion_r245868489
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/python-modules/poetry/jsonschema.nix b/pkgs/development/python-modules/poetry/jsonschema.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  };
+> +
+> +  propagatedBuildInputs = [
+> +    attrs
+> +    pyrsistent
+> +    six
+> +    lockfile
+> +  ] ++ lib.optional (pythonOlder "3") functools32;
+
+Why not `isPy27`?
