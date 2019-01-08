@@ -1,36 +1,25 @@
 From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pax: init at 0.4.0
-Date: Tue, 08 Jan 2019 17:16:07 +0000
-Message-ID: <53660.rc246080162@nixpkgs.nixlore.dev>
-In-Reply-To: <53660.patch.a0ce8e2accb6@nixpkgs.nixlore.dev>
-References: <53660@nixpkgs.nixlore.dev> <53660.patch.a0ce8e2accb6@nixpkgs.nixlore.dev>
+Date: Tue, 08 Jan 2019 17:16:22 +0000
+Message-ID: <53660.rc246080235@nixpkgs.nixlore.dev>
+In-Reply-To: <53660.patch.9d01ef98d008@nixpkgs.nixlore.dev>
+References: <53660@nixpkgs.nixlore.dev> <53660.patch.9d01ef98d008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53660#discussion_r246080162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53660#discussion_r246080235
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -2312,7 +2312,11 @@
->      email = "tierpluspluslists@gmail.com";
->      name = "Karn Kallio";
->    };
-> -
-> +  klntsky = {
+> diff --git a/pkgs/development/tools/pax/default.nix b/pkgs/development/tools/pax/default.nix
+> @@ -0,0 +1,40 @@
+> +{ stdenv, fetchFromGitHub, fetchurl, rustPlatform, runCommand } :
+> +with rustPlatform;
+> +
+> +buildRustPackage rec {
+> +  name = "pax-${version}";
 
-You can use your github name here.
-```nix
-{
-  "8084" = {
-    # ...
-  };
-}
-```
-
-```nix
-{
-  maintainers = [ maintainers."8084" ];
-}
+```suggestion
+  name = "pax-rs-${version}";
 ```
