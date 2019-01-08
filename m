@@ -1,15 +1,15 @@
-From: "jbaum98" <jbaum98@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] pythonPackages.poetry: init at 0.12.10
-Date: Tue, 08 Jan 2019 05:30:58 +0000
-Message-ID: <53599.c452180604@nixpkgs.nixlore.dev>
-In-Reply-To: <53599@nixpkgs.nixlore.dev>
-References: <53599@nixpkgs.nixlore.dev>
+Subject: Re: nix-env fails in chroot if nix.useSandbox = true
+Date: Tue, 08 Jan 2019 05:30:59 +0000
+Message-ID: <53576.c452180606@nixpkgs.nixlore.dev>
+In-Reply-To: <53576@nixpkgs.nixlore.dev>
+References: <53576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53599#issuecomment-452180604
-X-GitHub-Login: jbaum98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53576#issuecomment-452180606
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah I got it to fail with sandbox. Nice catch.
+I think this is a Linux issue. Nested chroot do not work. So you shouldn't be able to build anything within a chroot because it needs to create its own chroot.
