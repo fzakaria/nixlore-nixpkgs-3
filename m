@@ -1,15 +1,15 @@
-From: "sveitser" <sveitser@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nmon: 16g -> 16h
-Date: Tue, 08 Jan 2019 00:23:10 +0000
-Message-ID: <53604.c452130409@nixpkgs.nixlore.dev>
-In-Reply-To: <53604@nixpkgs.nixlore.dev>
-References: <53604@nixpkgs.nixlore.dev>
+Subject: Re: Package request: ungoogled chromium
+Date: Tue, 08 Jan 2019 00:26:49 +0000
+Message-ID: <53579.c452131038@nixpkgs.nixlore.dev>
+In-Reply-To: <53579@nixpkgs.nixlore.dev>
+References: <53579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53604#issuecomment-452130409
-X-GitHub-Login: sveitser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53579#issuecomment-452131038
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds and runs fine on nixos. LGTM.
+@grwlf See https://github.com/NixOS/nixpkgs/pull/51195 work continued on https://github.com/bendlas/nixpkgs/tree/chromium-ungoogled
