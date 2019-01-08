@@ -1,15 +1,27 @@
-From: "michaelpj" <michaelpj@users.noreply.github.com>
+From: "HaoZeke" <HaoZeke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Agda fails to build due to equivalence-0.3.3 dependency failing to build
-Date: Tue, 08 Jan 2019 16:55:53 +0000
-Message-ID: <53396.c452372115@nixpkgs.nixlore.dev>
-In-Reply-To: <53396@nixpkgs.nixlore.dev>
-References: <53396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] conan: 1.6.0 -> 1.11.2
+Date: Tue, 08 Jan 2019 18:18:54 +0000
+Message-ID: <53380.rc246100495@nixpkgs.nixlore.dev>
+In-Reply-To: <53380.rc246067157@nixpkgs.nixlore.dev>
+References: <53380@nixpkgs.nixlore.dev> <53380.rc246067157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53396#issuecomment-452372115
-X-GitHub-Login: michaelpj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53380#discussion_r246100495
+X-GitHub-Login: HaoZeke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've opened https://github.com/pa-ba/equivalence/pull/4 upstream.
+> diff --git a/pkgs/development/tools/build-managers/conan/default.nix b/pkgs/development/tools/build-managers/conan/default.nix
+> @@ -16,39 +16,31 @@ let newPython = python3.override {
+> [...]
+> -
+>      });
+>    };
+>  };
+>  
+>  in newPython.pkgs.buildPythonApplication rec {
+> -  version = "1.6.0";
+> +  version = "1.9.1";
+
+Version 1.9.2 is the latest, but since I did not test it I did not add it. I could if that's preferred.
