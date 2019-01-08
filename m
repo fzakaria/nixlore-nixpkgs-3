@@ -1,23 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] datadog-agent: 6.4.2 -> 6.8.3
-Date: Tue, 08 Jan 2019 08:19:05 +0000
-Message-ID: <52765.rc245907543@nixpkgs.nixlore.dev>
-In-Reply-To: <52765.rc245873696@nixpkgs.nixlore.dev>
-References: <52765@nixpkgs.nixlore.dev> <52765.rc245873696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vala_0_38, vala_0_40, vala_0_42: add configuration to disable graphviz (to reduce closure size)
+Date: Tue, 08 Jan 2019 08:20:13 +0000
+Message-ID: <53000.c452212033@nixpkgs.nixlore.dev>
+In-Reply-To: <53000@nixpkgs.nixlore.dev>
+References: <53000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52765#discussion_r245907543
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53000#issuecomment-452212033
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/datadog-agent.nix b/nixos/modules/services/monitoring/datadog-agent.nix
-> @@ -186,7 +186,7 @@ in {
->        type = types.attrs;
->        default = {
->          init_config = {};
-> -        instances = [ { use-mount = "no"; } ];
-> +        instances = [ { use-mount = "false"; } ];
-
-This parameter found in example config https://github.com/DataDog/datadog-agent/blob/master/cmd/agent/dist/conf.d/disk.d/conf.yaml.default#L6
+Ah, wait, we should turn this on by default, no? Not much point in doing this without actually using it.
