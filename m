@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Adding pkgsStatic: a fully static overlay
-Date: Tue, 08 Jan 2019 02:56:15 +0000
-Message-ID: <48803.c452157832@nixpkgs.nixlore.dev>
-In-Reply-To: <48803@nixpkgs.nixlore.dev>
-References: <48803@nixpkgs.nixlore.dev>
+Subject: Re: Containers with unified cgroup hierarchy are broken on 18.09
+Date: Tue, 08 Jan 2019 11:47:18 +0000
+Message-ID: <48749.c452270981@nixpkgs.nixlore.dev>
+In-Reply-To: <48749@nixpkgs.nixlore.dev>
+References: <48749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48803#issuecomment-452157832
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48749#issuecomment-452270981
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! I forgot to do some of the extra stdenv's. We could also just use ```...``` because we aren't using crossOverlays. Merged in 04beae0979007f5a5b99e64fc945211824a91572.
+The fix has been merged and released under version v240
