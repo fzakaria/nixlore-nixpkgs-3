@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vala_0_38, vala_0_40, vala_0_42: add configuration to disable graphviz (to reduce closure size)
-Date: Mon, 07 Jan 2019 23:28:35 +0000
-Message-ID: <53000.c452119478@nixpkgs.nixlore.dev>
-In-Reply-To: <53000@nixpkgs.nixlore.dev>
-References: <53000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Upgrade Anydesk package to version 4.0.1
+Date: Tue, 08 Jan 2019 02:47:04 +0000
+Message-ID: <52992.c452156189@nixpkgs.nixlore.dev>
+In-Reply-To: <52992@nixpkgs.nixlore.dev>
+References: <52992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53000#issuecomment-452119478
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52992#issuecomment-452156189
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build vala_0_38 vala_0_40 vala_0_42
+@GrahamcOfBorg build anydesk pkgsi686Linux.anydesk
