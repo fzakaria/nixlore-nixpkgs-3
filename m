@@ -1,37 +1,34 @@
-From: "dylex" <dylex@users.noreply.github.com>
+From: "Dylan Simon" <dylan@dylex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] boehm-gc: remove sys_select patch
-Date: Tue, 08 Jan 2019 04:31:00 +0000
-Message-ID: <53622@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] boehm-gc: remove obsolete sys_select patch
+Date: Tue, 08 Jan 2019 04:31:01 +0000
+Message-ID: <53622.patch.69466ba96a5f@nixpkgs.nixlore.dev>
+In-Reply-To: <53622@nixpkgs.nixlore.dev>
+References: <53622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53622/commits/69466ba96a5fbd78bff80b01582649400d4da488
 X-GitHub-Login: dylex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This boehm-gc patch referenced a live git repo, from which the patch was removed in
-https://gitweb.gentoo.org/proj/musl.git/commit/dev-libs?id=ea1d7393a2fc76acc9fa4f1cd5b8d88590a3a4eb
-This adds a fixed hash reference to the origin of this patch. However, given the triviality of this patch, it might make more sense to include it directly. It's also possible the patch is no longer necessary (I haven't tried, yet).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/boehm-gc/default.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53622
-base-commit: 1c10efc912c240901b186974b8ea4f48814c7b8b
+diff --git a/pkgs/development/libraries/boehm-gc/default.nix b/pkgs/development/libraries/boehm-gc/default.nix
+index 5c57f21a2286..399581400a0c 100644
+--- a/pkgs/development/libraries/boehm-gc/default.nix
++++ b/pkgs/development/libraries/boehm-gc/default.nix
+@@ -24,10 +24,7 @@ stdenv.mkDerivation rec {
+     export NIX_CFLAGS_COMPILE+="-D_GNU_SOURCE -DUSE_MMAP -DHAVE_DL_ITERATE_PHDR"
+   '';
+ 
+-  patches = [ (fetchpatch {
+-    url = "https://gitweb.gentoo.org/proj/musl.git/plain/dev-libs/boehm-gc/files/boehm-gc-7.6.0-sys_select.patch";
+-    sha256 = "1gydwlklvci30f5dpp5ccw2p2qpph5y41r55wx9idamjlq66fbb3";
+-  }) ] ++
++  patches =
+     # https://github.com/ivmai/bdwgc/pull/208
+     lib.optional stdenv.hostPlatform.isRiscV ./riscv.patch;
+ 
