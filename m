@@ -1,19 +1,35 @@
-From: "betaboon" <betaboon@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnuradio-osmosdr: 0.1.4 -> 4d83c60, Added support for Soapysdr
-Date: Tue, 08 Jan 2019 14:16:05 +0000
-Message-ID: <53646.c452313004@nixpkgs.nixlore.dev>
-In-Reply-To: <53646@nixpkgs.nixlore.dev>
-References: <53646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] readline8,bash5: init
+Date: Tue, 08 Jan 2019 14:33:24 +0000
+Message-ID: <53628.c452318989@nixpkgs.nixlore.dev>
+In-Reply-To: <53628@nixpkgs.nixlore.dev>
+References: <53628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53646#issuecomment-452313004
-X-GitHub-Login: betaboon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53628#issuecomment-452318989
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-going through the mailing-list archive i found:
-- http://lists.osmocom.org/pipermail/osmocom-sdr/2018-October/001847.html
-- http://lists.osmocom.org/pipermail/osmocom-sdr/2018-June/001766.html
+I wanted to try it without certifying it doesn't break things ;).
 
-I just hopped into irc://freenode#osmocom just asking around
+I imagine it's relatively safe?
+
+Certainly not a change to be made lightly, IMO.
+
+Behavioral differences that are subtle might break things
+not immediately apparent, for example this in the announcement:
+
+> There are a number of changes to the
+> expansion of $@ and $* in various contexts where word splitting is not
+> performed to conform to a Posix standard interpretation, and additional
+> changes to resolve corner cases for Posix conformance.
+
+On Tue, 08 Jan 2019 09:10:16 +0000 (UTC), Jörg Thalheim <notifications@github.com> wrote:
+> Why not upgrading our own bash version instead?
+>
+> --
+> You are receiving this because you authored the thread.
+> Reply to this email directly or view it on GitHub:
+> https://github.com/NixOS/nixpkgs/pull/53628#issuecomment-452225799Non-text part: text/html
