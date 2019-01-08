@@ -1,17 +1,35 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "elmarx" <elmarx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pax: init at 0.4.0
-Date: Tue, 08 Jan 2019 17:37:26 +0000
-Message-ID: <53660.r190360048@nixpkgs.nixlore.dev>
-In-Reply-To: <53660@nixpkgs.nixlore.dev>
-References: <53660@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hcloud: 1.9.1 -> 1.11.0
+Date: Tue, 08 Jan 2019 17:40:55 +0000
+Message-ID: <53661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53660#pullrequestreview-190360048
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53661
+X-GitHub-Login: elmarx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Reviewed-by: veprbl <veprbl@users.noreply.github.com>
+update hcloud 1.9.1 -> 1.11.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53661
+base-commit: f7367cbf1c0179fed1301c75a789230e431fdc4d
