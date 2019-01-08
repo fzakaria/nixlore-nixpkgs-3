@@ -1,18 +1,15 @@
-From: "hlandau" <hlandau@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freetype: 2.9 -> 2.9.1
-Date: Tue, 08 Jan 2019 11:13:58 +0000
-Message-ID: <52493.c452262517@nixpkgs.nixlore.dev>
-In-Reply-To: <52493@nixpkgs.nixlore.dev>
-References: <52493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python.pkgs.graphviz: hardcode path to graphviz's bin/
+Date: Tue, 08 Jan 2019 16:13:02 +0000
+Message-ID: <52523.c452356103@nixpkgs.nixlore.dev>
+In-Reply-To: <52523@nixpkgs.nixlore.dev>
+References: <52523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52493#issuecomment-452262517
-X-GitHub-Login: hlandau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52523#issuecomment-452356103
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI, 2.9 is breaking PDF rendering (in e.g. mupdf-x11, Okular) for some PDFs, so this is kind of high-priority. 2.9.1 confirmed to fix.
-
-Examples: https://i.imgur.com/PojSxTV.png
-              https://i.imgur.com/Ztj35oq.png
+@GrahamcOfBorg build python2.pkgs.graphviz python3.pkgs.graphviz python2.pkgs.objgraph python3.pkgs.objgraph python2.pkgs.pydot python3.pkgs.pydot
