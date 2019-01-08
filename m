@@ -1,27 +1,24 @@
-From: "ghuntley" <ghuntley@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] github-desktop: add GitHub Desktop to NixOS
-Date: Tue, 08 Jan 2019 12:57:01 +0000
-Message-ID: <53637.rc245985689@nixpkgs.nixlore.dev>
-In-Reply-To: <53637.rc245953381@nixpkgs.nixlore.dev>
-References: <53637@nixpkgs.nixlore.dev> <53637.rc245953381@nixpkgs.nixlore.dev>
+Subject: Re: [linux-hardened] RANDSTRUCT can't be enabled, issues with out of tree modules
+Date: Tue, 08 Jan 2019 13:13:28 +0000
+Message-ID: <53592.c452293525@nixpkgs.nixlore.dev>
+In-Reply-To: <53592@nixpkgs.nixlore.dev>
+References: <53592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53637#discussion_r245985689
-X-GitHub-Login: ghuntley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53592#issuecomment-452293525
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/github-desktop/default.nix b/pkgs/applications/version-management/github-desktop/default.nix
-> @@ -0,0 +1,100 @@
-> [...]
-> +
-> +    mv $out/usr/share $out/share
-> +    mv $out/opt/GitHub\ Desktop $out/libexec
-> +    rmdir $out/usr $out/opt
-> +
-> +    chmod -R g-w $out
-> +
-> +    # patch the binaries
+The seed is already being carried over:
 
-Not yet, thankyou for the recommendation.
+```
+[nix-shell:/tmp/source/src]$ cat /nix/store/78r80qai3vy34ljhnic6p5yrg60hvs0x-linux-4.20-dev/lib/modules/4.20.0/build/scripts/gcc-plugins/randomize_layout_seed.h 
+const char *randstruct_seed = "0c7d0bf9e833da5133ea89a8ccc859a297256f3ef4d8d96861fb07e2fb561942";
+```
+
+The problem is that since it's being randomly generated during kernel build time, two kernels with the same derivation hash can end up with two different seeds. Not only is this fundamentaly broken, but that means that all out-of-tree module builds are then "contaminated" by the same non-reproducibility problem: two modules with the same derivation hash ended up being built with two different RANDSTRUCT seeds, causing them to be incompatible with other kernel builds.
+
+I think the only way this can be solved is by having a fixed seed part of the kernel derivation. I'm a complete Nix noob so I'd love to be proven wrong though!
