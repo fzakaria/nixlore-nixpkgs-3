@@ -1,27 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] readline8,bash5: init
-Date: Tue, 08 Jan 2019 15:58:44 +0000
-Message-ID: <53628.rc246051164@nixpkgs.nixlore.dev>
-In-Reply-To: <53628.patch.26c7c59c0d4c@nixpkgs.nixlore.dev>
-References: <53628@nixpkgs.nixlore.dev> <53628.patch.26c7c59c0d4c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pubs: 0.7.0 -> 0.8.2
+Date: Tue, 08 Jan 2019 15:59:25 +0000
+Message-ID: <53658.r190312950@nixpkgs.nixlore.dev>
+In-Reply-To: <53658@nixpkgs.nixlore.dev>
+References: <53658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53628#discussion_r246051164
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53658#pullrequestreview-190312950
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/bash/5.0.nix b/pkgs/shells/bash/5.0.nix
-> @@ -0,0 +1,127 @@
-> [...]
-> +      Bash without modification.
-> +    '';
-> +
-> +    license = licenses.gpl3Plus;
-> +
-> +    platforms = platforms.all;
-> +
-> +    maintainers = [ maintainers.peti ];
+Approved.
 
-You might want to have your own name here instead
+Nice to see there's active development on pubs.
+
+Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
