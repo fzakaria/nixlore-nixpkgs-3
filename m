@@ -1,19 +1,17 @@
-From: "kenogo" <kenogo@users.noreply.github.com>
+From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: New jupyter service
-Date: Sun, 06 Jan 2019 21:43:35 +0000
-Message-ID: <45697.c451777667@nixpkgs.nixlore.dev>
-In-Reply-To: <45697@nixpkgs.nixlore.dev>
-References: <45697@nixpkgs.nixlore.dev>
+Subject: Re: Some applications are missing icons in gnome-shell activity and dock (not reproducible in a fresh account)
+Date: Tue, 08 Jan 2019 16:24:29 +0000
+Message-ID: <45935.c452360325@nixpkgs.nixlore.dev>
+In-Reply-To: <45935@nixpkgs.nixlore.dev>
+References: <45935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45697#issuecomment-451777667
-X-GitHub-Login: kenogo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45935#issuecomment-452360325
+X-GitHub-Login: alexeymuranov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm definitely interested in how to get python3 to work! Even when removing the logo options, the notebook still isn't able to connect to the kernel. I'm not sure what the `-f {connection_file}` is supposed to do either. Python doesn't even seem to have a `-f` flag
+After the latest upgrade to NixOS `18.09.1853.c2950341d03`, a few icons disappeared again: Chromium, Geary, VLC, and some others.  I could not reproduce the issue on another machine.
 
-Edit: Nevermind, it works on localhost so it has got to be something with my nginx config. I'll write back when I figured it out.
-
-2nd Edit: Fixed it, it must have had something to do with supporting Websocket. I just added the lines of nginx configuration from [here](http://www.albertauyeung.com/post/setup-jupyter-nginx-supervisor/)
+Reinstalling affected applications did not help.
