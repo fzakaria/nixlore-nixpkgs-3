@@ -1,12 +1,12 @@
 From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] vimPlugins.neoterm: init at 2018-12-21
-Date: Tue, 08 Jan 2019 21:06:25 +0000
-Message-ID: <53670.patch.f7113786af54@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] vimPlugins.vim-slime: init at 2019-01-03
+Date: Tue, 08 Jan 2019 21:06:26 +0000
+Message-ID: <53670.patch.67cf32751c98@nixpkgs.nixlore.dev>
 In-Reply-To: <53670@nixpkgs.nixlore.dev>
 References: <53670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53670/commits/f7113786af544323937c7d7dfe91e0acfa92f410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53670/commits/67cf32751c985e36a681ff40a5ad9eea7e69c42e
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,36 +18,36 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 12 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index cdb747daca3c..628c128a3bee 100644
+index 628c128a3bee..c18ce070c1c0 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -1156,6 +1156,17 @@ let
+@@ -3412,6 +3412,17 @@ let
      };
    };
  
-+  neoterm = buildVimPluginFrom2Nix {
-+    pname = "neoterm";
-+    version = "2018-12-21";
++  vim-slime = buildVimPluginFrom2Nix {
++    pname = "vim-slime";
++    version = "2019-01-03";
 +    src = fetchFromGitHub {
-+      owner = "kassio";
-+      repo = "neoterm";
-+      rev = "d74b342a9bc84e4ca3f7e85cd773a08d0aa26fe9";
-+      sha256 = "09ywfnm5imx98qx57vg7ih37jixzh2sm6769gvrjz7m6d8d016mn";
++      owner = "jpalardy";
++      repo = "vim-slime";
++      rev = "faad1bc20cd12ce6ac6a9966ff84d13a44b16a2c";
++      sha256 = "0aivii3p7vw42zxpy758gq9qbsm7v8701jbig4r69vy0mwm6i2vd";
 +    };
 +  };
 +
-   neovim-sensible = buildVimPluginFrom2Nix {
-     pname = "neovim-sensible";
-     version = "2017-09-20";
+   vim-smalls = buildVimPluginFrom2Nix {
+     pname = "vim-smalls";
+     version = "2015-05-02";
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 3881ea0c5df7..11ad882897a4 100644
+index 11ad882897a4..262a32778878 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -130,6 +130,7 @@ kana/vim-niceblock
- kana/vim-operator-replace
- kana/vim-operator-user
- kana/vim-tabpagecd
-+kassio/neoterm
- kchmck/vim-coffee-script
- KeitaNakamura/neodark.vim
- keith/swift.vim
+@@ -113,6 +113,7 @@ jistr/vim-nerdtree-tabs
+ jnurmine/zenburn
+ jonbri/vim-colorstepper
+ joonty/vim-xdebug
++jpalardy/vim-slime
+ JuliaEditorSupport/deoplete-julia
+ JuliaEditorSupport/julia-vim
+ junegunn/fzf.vim
