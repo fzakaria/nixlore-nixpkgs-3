@@ -1,15 +1,26 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "neilmayhew" <neilmayhew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin: basic_cmds was installing binaries in the wrong path
-Date: Tue, 08 Jan 2019 21:57:56 +0000
-Message-ID: <53675.merged.1546984676@nixpkgs.nixlore.dev>
-In-Reply-To: <53675@nixpkgs.nixlore.dev>
-References: <53675@nixpkgs.nixlore.dev>
+Subject: toggldesktop: fails to build
+Date: Tue, 08 Jan 2019 22:15:50 +0000
+Message-ID: <53676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53675
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53676
+X-GitHub-Login: neilmayhew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b40c0a21fdd73bf28ace0d048c532fa535d28b1.
+## Issue description
+
+`toggldesktop` fails to build.
+
+### Steps to reproduce
+
+https://hydra.nixos.org/job/nixpkgs/trunk/toggldesktop.x86_64-linux
+
+## Technical details
+
+The build error is in an internal dependency, `qt-oauth-lib`. The nix derivation uses the upstream version from Github but Toggl is actually using a vendored internal version that has a number of fixes in it. The build error is due to using the discontinued `QtWebKit` library. Toggl's internal version uses `QtWebEngine`. This problem has been noted in #53079.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/53676
