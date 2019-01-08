@@ -1,15 +1,15 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/duplicity: init
-Date: Tue, 08 Jan 2019 03:58:56 +0000
-Message-ID: <53463.r190083874@nixpkgs.nixlore.dev>
-In-Reply-To: <53463@nixpkgs.nixlore.dev>
-References: <53463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] backport cpufreq opts to 18.09
+Date: Tue, 08 Jan 2019 04:02:33 +0000
+Message-ID: <53187.merged.1546920153@nixpkgs.nixlore.dev>
+In-Reply-To: <53187@nixpkgs.nixlore.dev>
+References: <53187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53463#pullrequestreview-190083874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53187
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into release-18.09 as 876a2c759b93a96960930e9bb3995cf297651068.
