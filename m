@@ -1,27 +1,27 @@
-From: "HaoZeke" <HaoZeke@users.noreply.github.com>
+From: "msteen" <msteen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] conan: 1.6.0 -> 1.11.2
-Date: Tue, 08 Jan 2019 22:48:54 +0000
-Message-ID: <53380.rc246186135@nixpkgs.nixlore.dev>
-In-Reply-To: <53380.rc246067157@nixpkgs.nixlore.dev>
-References: <53380@nixpkgs.nixlore.dev> <53380.rc246067157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openra with extra mods
+Date: Tue, 08 Jan 2019 23:11:38 +0000
+Message-ID: <53300.rc246194210@nixpkgs.nixlore.dev>
+In-Reply-To: <53300.rc246154388@nixpkgs.nixlore.dev>
+References: <53300@nixpkgs.nixlore.dev> <53300.rc246154388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53380#discussion_r246186135
-X-GitHub-Login: HaoZeke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53300#discussion_r246194210
+X-GitHub-Login: msteen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/conan/default.nix b/pkgs/development/tools/build-managers/conan/default.nix
-> @@ -16,39 +16,31 @@ let newPython = python3.override {
+> diff --git a/pkgs/games/openra/default.nix b/pkgs/games/openra/default.nix
+> @@ -1,79 +1,70 @@
 > [...]
+> -  doCheck = true;
 > -
->      });
->    };
->  };
+> -  #TODO: check
+> -  checkTarget = "nunit test";
+> +  } // args)));
 >  
->  in newPython.pkgs.buildPythonApplication rec {
-> -  version = "1.6.0";
-> +  version = "1.9.1";
+> -  installTargets = [ "install" "install-linux-icons" "install-linux-desktop" "install-linux-appdata" "install-linux-mime" "install-man-page" ];
+> +in rec {
 
-Yup, and I have updated the package to reflect that. Thanks!
+Right, since they are now in their own namespace `openraPackages`, that attrset should also be marked with `recurseIntoAttrs` in order for `nix-env` to see them. I tested it and they can now be found, thank you!
