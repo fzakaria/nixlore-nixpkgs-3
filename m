@@ -1,15 +1,17 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nginx: if root is in Nix store, use path's hash as ETag
-Date: Sat, 05 Jan 2019 11:25:35 +0000
-Message-ID: <48337.c451647387@nixpkgs.nixlore.dev>
-In-Reply-To: <48337@nixpkgs.nixlore.dev>
-References: <48337@nixpkgs.nixlore.dev>
+Subject: Re: fwupd: Daemon configuration not found
+Date: Tue, 08 Jan 2019 12:48:12 +0000
+Message-ID: <48425.c452286370@nixpkgs.nixlore.dev>
+In-Reply-To: <48425@nixpkgs.nixlore.dev>
+References: <48425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48337#issuecomment-451647387
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48425#issuecomment-452286370
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pbogdan: Hm, you're right, I've missed that. So it's probably fine and we can still change that once we find nonconforming clients out there.
+Still reproducible on 18.09.1829.0396345b794.
+
+Can the fix (update) get backported?
