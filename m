@@ -1,72 +1,40 @@
-From: "Rommel MARTINEZ" <ebzzry@ebzzry.io>
+From: "jbaum98" <jbaum98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tinyscheme: init at 1.41
-Date: Tue, 08 Jan 2019 01:10:53 +0000
-Message-ID: <53614.patch.a2db494f6cec@nixpkgs.nixlore.dev>
-In-Reply-To: <53614@nixpkgs.nixlore.dev>
-References: <53614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] pythonPackages.poetry: init at 0.12.10
+Date: Tue, 08 Jan 2019 01:12:02 +0000
+Message-ID: <53599.rc245850855@nixpkgs.nixlore.dev>
+In-Reply-To: <53599.rc245820064@nixpkgs.nixlore.dev>
+References: <53599@nixpkgs.nixlore.dev> <53599.rc245820064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53614/commits/a2db494f6cec2bfbb4b517ccdcb28cd41ae18d40
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53599#discussion_r245850855
+X-GitHub-Login: jbaum98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../interpreters/tinyscheme/default.nix       | 33 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/interpreters/tinyscheme/default.nix
+> diff --git a/pkgs/development/python-modules/pastel/default.nix b/pkgs/development/python-modules/pastel/default.nix
+> @@ -0,0 +1,19 @@
+> [...]
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "1hqbm934n5yjwn31aq8h7shrr0rcy326wrqfc856vyn0gr0sy21i";
+> +  };
+> +
+> +  enableParallelBuilding = true;
+> +
+> +  doCheck = !isPy3k;
 
-diff --git a/pkgs/development/interpreters/tinyscheme/default.nix b/pkgs/development/interpreters/tinyscheme/default.nix
-new file mode 100644
-index 000000000000..f2c5fd938cec
---- /dev/null
-+++ b/pkgs/development/interpreters/tinyscheme/default.nix
-@@ -0,0 +1,33 @@
-+{ stdenv, fetchurl }:
-+
-+stdenv.mkDerivation rec {
-+  name = "tinyscheme-${version}";
-+  version = "1.41";
-+
-+  src = fetchurl {
-+    url = "mirror://sourceforge/tinyscheme/${name}.tar.gz";
-+    sha256 = "168rk4zrlhsknbvldq2jsgabpwlqkx6la44gkqmijmf7jhs11h7a";
-+  };
-+
-+  patchPhase = ''
-+    substituteInPlace scheme.c --replace "init.scm" "$out/lib/init.scm"
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $out/bin $out/lib
-+    cp init.scm $out/lib
-+    cp scheme $out/bin/tinyscheme
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Lightweight Scheme implementation";
-+    longDescription = ''
-+      TinyScheme is a lightweight Scheme interpreter that implements as large a
-+      subset of R5RS as was possible without getting very large and complicated.
-+    '';
-+    homepage = http://tinyscheme.sourceforge.net/;
-+    license = licenses.bsdOriginal;
-+    maintainers = [ maintainers.ebzzry ];
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7961a049a9a0..2b0fb4e741e4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7566,6 +7566,8 @@ in
- 
-   tinycc = callPackage ../development/compilers/tinycc { };
- 
-+  tinyscheme = callPackage ../development/interpreters/tinyscheme { };
-+
-   inherit (ocaml-ng.ocamlPackages_4_02) trv;
- 
-   bupc = callPackage ../development/compilers/bupc { };
+I can answer the `pytest` part of the mystery: it appears to be downloading test dependencies by itself:
+```
+running install tests
+running test
+Searching for pytest
+Reading https://pypi.org/simple/pytest/
+Downloading https://files.pythonhosted.org/packages/95/6a/4122affe57eb3857874ef959a73f362e51b23812b96c92e073b16e1effd0/pytest-4.1.0-py2.py3-none-any.whl#sha256=3e65a22eb0d4f1bdbc1eacccf4a3198bf8d4049dea5112d70a0c61b00e748d02
+Best match: pytest 4.1.0
+Processing pytest-4.1.0-py2.py3-none-any.whl
+Installing pytest-4.1.0-py2.py3-none-any.whl to /tmp/nix-build-python3.7-pastel-0.1.0.drv-0/pastel-0.1.0/.eggs
+writing requirements to /tmp/nix-build-python3.7-pastel-0.1.0.drv-0/pastel-0.1.0/.eggs/pytest-4.1.0-py3.7.egg/EGG-INFO/requires.txt
+```
+
+But not sure where it's getting the tests themselves, or the dependencies.
