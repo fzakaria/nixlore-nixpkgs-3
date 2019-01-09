@@ -1,15 +1,16 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openra with extra mods
-Date: Wed, 09 Jan 2019 02:31:15 +0000
-Message-ID: <53300.c452549544@nixpkgs.nixlore.dev>
-In-Reply-To: <53300@nixpkgs.nixlore.dev>
-References: <53300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] go: build each package single-threaded
+Date: Wed, 09 Jan 2019 08:19:58 +0000
+Message-ID: <53390.c452609829@nixpkgs.nixlore.dev>
+In-Reply-To: <53390@nixpkgs.nixlore.dev>
+References: <53390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53300#issuecomment-452549544
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53390#issuecomment-452609829
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg openraPackages.mods.sp
+I just re-test. I don't think it is the fault of your change.
+@GrahamcOfBorg build vgo2nix
