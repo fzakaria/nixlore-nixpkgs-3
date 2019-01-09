@@ -1,13 +1,13 @@
-From: "msteen" <msteen@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openra with extra mods
-Date: Tue, 08 Jan 2019 23:35:19 +0000
-Message-ID: <53300.rc246203791@nixpkgs.nixlore.dev>
+Date: Wed, 09 Jan 2019 01:52:44 +0000
+Message-ID: <53300.rc246237530@nixpkgs.nixlore.dev>
 In-Reply-To: <53300.rc245072638@nixpkgs.nixlore.dev>
 References: <53300@nixpkgs.nixlore.dev> <53300.rc245072638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53300#discussion_r246203791
-X-GitHub-Login: msteen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53300#discussion_r246237530
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  installPhase = ''
 
-I am still not convinced, because you will have to check the package definition anyway to make sure you are not overwriting any existing `preInstall`. And since only few packages add those `runHook` calls, it is probably better to not assume adding such a phase will just work, instead it is best to always check the package definition. Is there some guideline stating they should be added? Any other arguments to change my mind? I would love to know, so far I have asked twice on the IRC, but gotten no response. However since you seem to feel strongly about it and it does not have any other effect on the build, I have added them where possible.
+A naive override of a phase without using `runHook` calls breaks pre- and post- hooks. This is not a consistent interface and can lead to unpleasant user experience. We could say that this is a bug in stdenv and we have to work around it. There is some work on improving this treewide: https://github.com/dezgeg/rfcs/blob/phase-changes/rfcs/0032-run-phase-changes-for-better-nix-shell-use.md
+
+AFAIK there is no guideline for applying this workaround and you are right to point out the lack of consistency in its use across nixpkgs. And I do appreciate that it might make no sense for you to add it to your expression. I think, the only way to really resolve this would be to fix stdenv (e.g by means of RFC above).
