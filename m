@@ -1,15 +1,22 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Twey" <Twey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: Adds patch for fixing wifi on raspberry pi
-Date: Wed, 09 Jan 2019 10:54:35 +0000
-Message-ID: <53694.merged.1547031275@nixpkgs.nixlore.dev>
-In-Reply-To: <53694@nixpkgs.nixlore.dev>
-References: <53694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clang_{5,6,7}: add --sysroot argument pointing to gcc toolchain prefix
+Date: Wed, 09 Jan 2019 10:55:06 +0000
+Message-ID: <53668.rc246339031@nixpkgs.nixlore.dev>
+In-Reply-To: <53668.rc246179776@nixpkgs.nixlore.dev>
+References: <53668@nixpkgs.nixlore.dev> <53668.rc246179776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53694
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53668#discussion_r246339031
+X-GitHub-Login: Twey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e4fe77abc2dacf174da05398d6d986c3ff08d84.
+> diff --git a/pkgs/development/compilers/llvm/7/default.nix b/pkgs/development/compilers/llvm/7/default.nix
+> @@ -23,6 +23,7 @@ let
+>        ln -s "${cc}/lib/clang/${release_version}/include" "$rsrc"
+>        ln -s "${targetLlvmLibraries.compiler-rt.out}/lib" "$rsrc/lib"
+>        echo "-resource-dir=$rsrc" >> $out/nix-support/cc-cflags
+> +      echo "--sysroot=${tools.clang-unwrapped.gcc}" >> $out/nix-support/cc-cflags
+
+I'm a bit suspicious of these flags because I think they're included even if you want to use libc++, but I think that's the topic of a separate PR.
