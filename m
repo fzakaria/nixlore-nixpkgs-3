@@ -1,17 +1,15 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: syncthing: systemd service files are not installed
-Date: Wed, 09 Jan 2019 15:25:47 +0000
-Message-ID: <53538.c452735738@nixpkgs.nixlore.dev>
-In-Reply-To: <53538@nixpkgs.nixlore.dev>
-References: <53538@nixpkgs.nixlore.dev>
+Subject: Re: Agda fails to build due to equivalence-0.3.3 dependency failing to build
+Date: Wed, 09 Jan 2019 15:58:09 +0000
+Message-ID: <53396.c452748393@nixpkgs.nixlore.dev>
+In-Reply-To: <53396@nixpkgs.nixlore.dev>
+References: <53396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53538#issuecomment-452735738
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53396#issuecomment-452748393
+X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's because you are supposed to use the [syncthing module](https://nixos.org/nixos/options.html#services.syncthing) provided by NixOS
-
-A bit of relevant documentation : https://nixos.org/nixos/manual/index.html#sec-configuration-file
+Hm, although we don't seem to do that anywhere, so maybe it's frowned upon.
