@@ -1,35 +1,69 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "ivegotasthma" <ivegotasthma@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] djangorestframework-jwt: init at 1.11.0
-Date: Wed, 09 Jan 2019 13:47:05 +0000
-Message-ID: <53698@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] djangorestframework-jwt: init at 1.11.0
+Date: Wed, 09 Jan 2019 13:47:06 +0000
+Message-ID: <53698.patch.9cc1be5e77c9@nixpkgs.nixlore.dev>
+In-Reply-To: <53698@nixpkgs.nixlore.dev>
+References: <53698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53698/commits/9cc1be5e77c9d5e0b6028369d9beaa013357bcd8
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I'm packaging this python library because I want to use nix-shell to manage python dependencies for a project.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../djangorestframework-jwt/default.nix       | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/djangorestframework-jwt/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53698
-base-commit: c6dcccc4029ed429325af1d9e3341e35acf7ee0b
+diff --git a/pkgs/development/python-modules/djangorestframework-jwt/default.nix b/pkgs/development/python-modules/djangorestframework-jwt/default.nix
+new file mode 100644
+index 000000000000..f50fd3ff9b61
+--- /dev/null
++++ b/pkgs/development/python-modules/djangorestframework-jwt/default.nix
+@@ -0,0 +1,30 @@
++{ lib
++, fetchPypi
++, django
++, pyjwt
++, djangorestframework
++, buildPythonPackage
++}:
++
++buildPythonPackage rec {
++  pname = "djangorestframework-jwt";
++  version = "1.11.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "19rng6v1sw14mbjp5cplnrgxjnhlj8faalfw02iihi9s5w1k7zjy";
++  };
++
++  propagatedBuildInputs = [ pyjwt django djangorestframework ];
++
++  # ./runtests.py fails because the project must be tested against a django
++  # installation, there are missing database tables for User, that don't exist.
++  doCheck = false;
++
++  meta = with lib; {
++    description = "JSON Web Token Authentication support for Django REST Framework";
++    homepage = https://github.com/GetBlimp/django-rest-framework-jwt;
++    license = licenses.mit;
++    maintainers = [ maintainers.ivegotasthma ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d0d12d2ca729..b0a952d3047c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2261,6 +2261,8 @@ in {
+ 
+   djangorestframework = callPackage ../development/python-modules/djangorestframework { };
+ 
++  djangorestframework-jwt = callPackage ../development/python-modules/djangorestframework-jwt { };
++
+   django-raster = callPackage ../development/python-modules/django-raster { };
+ 
+   django_redis = callPackage ../development/python-modules/django_redis { };
