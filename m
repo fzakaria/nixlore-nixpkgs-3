@@ -1,35 +1,49 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] poppler: 0.72.0 -> 0.73.0
-Date: Wed, 09 Jan 2019 03:41:19 +0000
-Message-ID: <53686@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] poppler: 0.72.0 -> 0.73.0
+Date: Wed, 09 Jan 2019 03:41:20 +0000
+Message-ID: <53686.patch.7757e43fcb15@nixpkgs.nixlore.dev>
+In-Reply-To: <53686@nixpkgs.nixlore.dev>
+References: <53686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53686/commits/7757e43fcb15f3b3e21187787edaad54614ec7e6
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://lists.freedesktop.org/archives/poppler/2019-January/013631.html
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/poppler/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53686
-base-commit: 2a68c2c413fb227e8676a5d1eabe3c756bd12afe
+diff --git a/pkgs/development/libraries/poppler/default.nix b/pkgs/development/libraries/poppler/default.nix
+index 30f8044f32b5..eee9a813c742 100644
+--- a/pkgs/development/libraries/poppler/default.nix
++++ b/pkgs/development/libraries/poppler/default.nix
+@@ -8,7 +8,7 @@
+ }:
+ 
+ let # beware: updates often break cups-filters build
+-  version = "0.72.0";
++  version = "0.73.0";
+   mkFlag = optset: flag: "-DENABLE_${flag}=${if optset then "on" else "off"}";
+ in
+ stdenv.mkDerivation rec {
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "${meta.homepage}/poppler-${version}.tar.xz";
+-    sha256 = "0lfs1b1jfamxl13zbl5n448dqvl9n8frbv8180y7b7kfyaw7wx61";
++    sha256 = "00yv7011y40jc5iw9b7zjyg8ij5wsfbjm32kli5qha1ij11majz4";
+   };
+ 
+   outputs = [ "out" "dev" ];
+@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
+   CXXFLAGS = stdenv.lib.optionalString stdenv.cc.isClang "-std=c++14";
+ 
+   cmakeFlags = [
+-    (mkFlag true "XPDF_HEADERS")
++    (mkFlag true "UNSTABLE_API_ABI_HEADERS") # previously "XPDF_HEADERS"
+     (mkFlag (!minimal) "GLIB")
+     (mkFlag (!minimal) "CPP")
+     (mkFlag (!minimal) "LIBCURL")
