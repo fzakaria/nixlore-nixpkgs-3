@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chmod cannot operate on dangling symlink
-Date: Wed, 09 Jan 2019 18:54:28 +0000
-Message-ID: <51025.reopened.1547060068@nixpkgs.nixlore.dev>
-In-Reply-To: <51025@nixpkgs.nixlore.dev>
-References: <51025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] singularity: 2.6.0 -> 3.0.1
+Date: Wed, 09 Jan 2019 22:18:43 +0000
+Message-ID: <50939.c452890337@nixpkgs.nixlore.dev>
+In-Reply-To: <50939@nixpkgs.nixlore.dev>
+References: <50939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51025
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50939#issuecomment-452890337
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+I've updated up this pull request for a cleaner commit history and also fixed a typo. Could we re-review?
