@@ -1,15 +1,27 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.graph-tool: fix with python3.7
-Date: Wed, 09 Jan 2019 23:10:35 +0000
-Message-ID: <53719.merged.1547075435@nixpkgs.nixlore.dev>
-In-Reply-To: <53719@nixpkgs.nixlore.dev>
-References: <53719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gnome3: add GNOME Flashback sessions option
+Date: Wed, 09 Jan 2019 23:21:24 +0000
+Message-ID: <53695.rc246583914@nixpkgs.nixlore.dev>
+In-Reply-To: <53695@nixpkgs.nixlore.dev>
+References: <53695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53719
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53695#discussion_r246583914
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8dd63a67e9f5b6711614bd226c24b3cdaa0a04dc.
+> diff --git a/pkgs/desktops/gnome-3/misc/gnome-flashback-session/default.nix b/pkgs/desktops/gnome-3/misc/gnome-flashback-session/default.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +    cat << 'EOF' > $out/libexec/gnome-flashback-${wmName}
+> +    #!${bash}/bin/sh
+> +
+> +    if [ -z $XDG_CURRENT_DESKTOP ]; then
+> +      export XDG_CURRENT_DESKTOP="GNOME-Flashback:GNOME"
+> +    fi
+> +
+> +    exec ${gnome3.gnome-session}/bin/gnome-session --session=gnome-flashback-${wmName} "$@"
+
+Maybe add an option for extra arguments like the acceleration disablement.
