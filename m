@@ -1,37 +1,19 @@
-From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glib: fix libgio segfaults
-Date: Wed, 09 Jan 2019 22:06:46 +0000
-Message-ID: <53714.patch.462a6d32501b@nixpkgs.nixlore.dev>
-In-Reply-To: <53714@nixpkgs.nixlore.dev>
-References: <53714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] websocketpp: 0.7.0 -> 0.8.1
+Date: Wed, 09 Jan 2019 22:09:13 +0000
+Message-ID: <53713.r190962773@nixpkgs.nixlore.dev>
+In-Reply-To: <53713@nixpkgs.nixlore.dev>
+References: <53713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53714/commits/462a6d32501b204944a9ef3f04a6d28f28c36cbc
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53713#pullrequestreview-190962773
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In particular this fixes the libmediaart tests.
+Approved.
 
-closes https://github.com/NixOS/nixpkgs/issues/53701
----
- pkgs/development/libraries/glib/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Changes: https://github.com/zaphoyd/websocketpp/compare/0.7.0...0.8.1
 
-diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
-index 37275489cc3d..8bfca47a3b44 100644
---- a/pkgs/development/libraries/glib/default.nix
-+++ b/pkgs/development/libraries/glib/default.nix
-@@ -70,6 +70,11 @@ stdenv.mkDerivation rec {
-         url = https://gitlab.gnome.org/GNOME/glib/commit/85c4031696add9797e2334ced20678edcd96c869.patch;
-         sha256 = "1hmyvhx89wip2a26gk1rvd87k0pjfia51s0ysybjyzf5f1pzw877";
-       })
-+      # https://gitlab.gnome.org/GNOME/glib/issues/1645
-+      (fetchpatch {
-+        url = https://gitlab.gnome.org/GNOME/glib/commit/e695ca9f310c393d8f39694f77471dbcb06daa9e.diff;
-+        sha256 = "1jkb2bdnni0xdyn86xrx9z0fdwxrm7y08lagz8x5x01wglkwa26w";
-+      })
-     ];
- 
-   outputs = [ "bin" "out" "dev" "devdoc" ];
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>
