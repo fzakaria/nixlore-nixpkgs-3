@@ -1,15 +1,17 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gopass: 1.8.3 -> 1.8.4
-Date: Wed, 09 Jan 2019 21:36:12 +0000
-Message-ID: <53709.merged.1547069772@nixpkgs.nixlore.dev>
-In-Reply-To: <53709@nixpkgs.nixlore.dev>
-References: <53709@nixpkgs.nixlore.dev>
+Subject: Re: libmediaart: doesn't build on master
+Date: Wed, 09 Jan 2019 21:45:28 +0000
+Message-ID: <53701.c452879883@nixpkgs.nixlore.dev>
+In-Reply-To: <53701@nixpkgs.nixlore.dev>
+References: <53701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53709
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53701#issuecomment-452879883
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 450b512c473af8e0f0e9650547d8dd527a893065.
+Yep, that fixes the problem.
+
+Though glib is a pretty big rebuild, so not sure if we want to apply a stop gap to libmediaart on master too? (as this blocks nixos-unstable due to gnome-music).
