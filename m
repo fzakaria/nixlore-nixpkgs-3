@@ -1,33 +1,15 @@
-From: "Ding Xiang Fei" <6884440+dingxiangfei2009@users.noreply.github.com>
+From: "dingxiangfei2009" <dingxiangfei2009@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/19] use `fetchSubmodules` instead of `deepClone` (#2)
-Date: Wed, 09 Jan 2019 06:49:45 +0000
-Message-ID: <53690.patch.ff281c63dc5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/19] Merge remote-tracking branch 'upstream/master' into bump-nixpkgs
+Date: Wed, 09 Jan 2019 06:49:46 +0000
+Message-ID: <53690.patch.04a147ad9acd@nixpkgs.nixlore.dev>
 In-Reply-To: <53690@nixpkgs.nixlore.dev>
 References: <53690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53690/commits/ff281c63dc5c1230944facdd4a5a47e0ebbfdc3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53690/commits/04a147ad9acd6db551a8b2c38e26dc8ed6e4f738
 X-GitHub-Login: dingxiangfei2009
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../continuous-integration/concourse/garden-runc/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/continuous-integration/concourse/garden-runc/default.nix b/pkgs/development/tools/continuous-integration/concourse/garden-runc/default.nix
-index 5048134fc113..4a8dfae51518 100644
---- a/pkgs/development/tools/continuous-integration/concourse/garden-runc/default.nix
-+++ b/pkgs/development/tools/continuous-integration/concourse/garden-runc/default.nix
-@@ -18,8 +18,8 @@ let
-   garden_src = fetchgit {
-     rev = "v${version}";
-     url = "https://github.com/cloudfoundry/garden-runc-release.git";
--    sha256 = "0470f3bxsqdy6npvpa87ga74s7h7955g9fdkb9g8gxh0mm6jxqqg";
--    deepClone = true;
-+    sha256 = "1rk0k04r8mwabsj6pd63sc7653ahjbxs4bxmnihzsr5naihaxd4n";
-+    fetchSubmodules = true;
-   };
- 
-   nstar = callPackage ./nstar.nix { inherit garden_src; };
+[nixlore: commit 04a147ad9acd6db551a8b2c38e26dc8ed6e4f738 is a merge and has no patch of its own.]
