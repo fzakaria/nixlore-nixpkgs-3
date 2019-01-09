@@ -1,35 +1,31 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coqPackages.category-theory: bound build parallelism
-Date: Wed, 09 Jan 2019 17:13:21 +0000
-Message-ID: <53705@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coqPackages.category-theory: bound build parallelism
+Date: Wed, 09 Jan 2019 17:13:22 +0000
+Message-ID: <53705.patch.7f238e1bb4ca@nixpkgs.nixlore.dev>
+In-Reply-To: <53705@nixpkgs.nixlore.dev>
+References: <53705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53705/commits/7f238e1bb4ca525f3effafc3f46609a18af389bb
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Without setting the `JOBS` environment variable, build parallelism is unbounded (as in `make -j`). And that may quickly consume too much memory.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/coq-modules/category-theory/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53705
-base-commit: 20f9b5d10a07404a518abc331cd0bcc981944e6a
+diff --git a/pkgs/development/coq-modules/category-theory/default.nix b/pkgs/development/coq-modules/category-theory/default.nix
+index 94ed29456923..59f2295e2153 100644
+--- a/pkgs/development/coq-modules/category-theory/default.nix
++++ b/pkgs/development/coq-modules/category-theory/default.nix
+@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [ coq ] ++ (with coq.ocamlPackages; [ ocaml camlp5 findlib ]);
+   propagatedBuildInputs = [ ssreflect equations ];
+ 
+-  enableParallelBuilding = false;
++  buildFlags = [ "JOBS=$(NIX_BUILD_CORES)" ];
+ 
+   installPhase = ''
+     make -f Makefile.coq COQLIB=$out/lib/coq/${coq.coq-version}/ install
