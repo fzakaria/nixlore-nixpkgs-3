@@ -1,15 +1,15 @@
-From: "lightdiscord" <lightdiscord@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chmod cannot operate on dangling symlink
-Date: Wed, 09 Jan 2019 17:36:13 +0000
-Message-ID: <51025.c452783537@nixpkgs.nixlore.dev>
-In-Reply-To: <51025@nixpkgs.nixlore.dev>
-References: <51025@nixpkgs.nixlore.dev>
+Subject: Re: Installing nixos.way-cooler fails because of petgraph
+Date: Wed, 09 Jan 2019 18:20:48 +0000
+Message-ID: <50847.c452800901@nixpkgs.nixlore.dev>
+In-Reply-To: <50847@nixpkgs.nixlore.dev>
+References: <50847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51025#issuecomment-452783537
-X-GitHub-Login: lightdiscord
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50847#issuecomment-452800901
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthewbauer I still have the issue with your merged commit. Should we reopen the issue ?
+@loewenheim Offtopic, but I've learnt more cool way to do that: `nix-review pr 53220` (nix-review should be in packages) :smile:
