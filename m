@@ -1,44 +1,37 @@
-From: "regellosigkeitsaxiom" <regellosigkeitsaxiom@users.noreply.github.com>
+From: "dingxiangfei2009" <dingxiangfei2009@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: purescript failing to build
-Date: Wed, 09 Jan 2019 06:23:09 +0000
-Message-ID: <53597.c452585573@nixpkgs.nixlore.dev>
-In-Reply-To: <53597@nixpkgs.nixlore.dev>
-References: <53597@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/19] Concourse CI
+Date: Wed, 09 Jan 2019 06:49:43 +0000
+Message-ID: <53690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53597#issuecomment-452585573
-X-GitHub-Login: regellosigkeitsaxiom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53690
+X-GitHub-Login: dingxiangfei2009
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The following `shell.nix` fails to build because of `purescript` for already a while, against various commits:
+###### Motivation for this change
 
-```nix
-let
-pkgs = import (builtins.fetchGit {
-  name = "nixpkgs-for-hacking-with-purescript";
-  url = https://github.com/NixOS/nixpkgs.git;
-  rev = "6e3eee833d7df11a82a6119760a7b1379a0c3ffe";
-}) {}; #Unstable-small. Released on 2019-01-08 12:29:58
-f = { stdenv, nodejs, buildEnv }:
-  stdenv.mkDerivation rec {
-    name = "env";
+In this pull request, we provide Nix expression for evaluating `concourse` and `fly`, as well as `systemd` service units for setting up `concourse` ATC and/or worker.
 
-    # Mandatory boilerplate for buildable env
-    env = buildEnv { name = name; paths = buildInputs; };
-    builder = builtins.toFile "builder.sh" ''
-      source $stdenv/setup; ln -s $env $out
-    '';
+Concourse: https://concourse-ci.org
 
-    # Customizable development requirements
-    buildInputs = [
-      pkgs.psc-package
-      pkgs.purescript
-      pkgs.nodePackages.pulp
-    ];
+###### Things done
 
-};
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-in pkgs.callPackage f {}
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53690
+base-commit: 2a68c2c413fb227e8676a5d1eabe3c756bd12afe
