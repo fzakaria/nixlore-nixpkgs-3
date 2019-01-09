@@ -1,15 +1,15 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] minio: 2018-12-06T01-27-43Z -> 2018-12-27T18-33-08Z
-Date: Wed, 09 Jan 2019 11:27:23 +0000
-Message-ID: <53640.c452664077@nixpkgs.nixlore.dev>
+Date: Wed, 09 Jan 2019 11:34:25 +0000
+Message-ID: <53640.merged.1547033665@nixpkgs.nixlore.dev>
 In-Reply-To: <53640@nixpkgs.nixlore.dev>
 References: <53640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53640#issuecomment-452664077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53640
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build minio minio-client
+Merged into master as 05231c4bbf6d8e85025db868bcc959c467cd5e00.
