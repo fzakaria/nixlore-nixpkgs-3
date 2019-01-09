@@ -1,35 +1,46 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] tor: 0.3.4.9 -> 0.3.5.7, add few deps
-Date: Wed, 09 Jan 2019 03:33:12 +0000
-Message-ID: <53683@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] tor: 0.3.4.9 -> 0.3.4.10
+Date: Wed, 09 Jan 2019 03:33:13 +0000
+Message-ID: <53683.patch.91859c050471@nixpkgs.nixlore.dev>
+In-Reply-To: <53683@nixpkgs.nixlore.dev>
+References: <53683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53683/commits/91859c0504718d7734231e90cd8d605af9cde167
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+https://lists.torproject.org/pipermail/tor-announce/2019-January/000171.html
 
-https://blog.torproject.org/new-releases-tor-0357-03410-and-03311
+FWIW, in the ChangeLog (in the source, sorry) it mentions:
 
-###### Things done
+  As a reminder, the Tor 0.3.4 series will be supported until 10 June
+  2019. Some time between now and then, users should switch to the Tor
+  0.3.5 series, which will receive long-term support until at least 1
+  Feb 2022.
 
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+So we should consider moving to 0.3.5 "soon" :).
 ---
+ pkgs/tools/security/tor/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53683
-base-commit: 2a68c2c413fb227e8676a5d1eabe3c756bd12afe
+diff --git a/pkgs/tools/security/tor/default.nix b/pkgs/tools/security/tor/default.nix
+index d43b8598c18b..d78424355da0 100644
+--- a/pkgs/tools/security/tor/default.nix
++++ b/pkgs/tools/security/tor/default.nix
+@@ -14,11 +14,11 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "tor-0.3.4.9";
++  name = "tor-0.3.4.10";
+ 
+   src = fetchurl {
+     url = "https://dist.torproject.org/${name}.tar.gz";
+-    sha256 = "0jhnvnp08hsfrzgsvg5xnfxyaw3nzgg9h24cwbwnz6iby20i05qs";
++    sha256 = "12i51i6swkdpnbcpa6f1csc00q177sbjnw2x31j53glxshmwpv5d";
+   };
+ 
+   outputs = [ "out" "geoip" ];
