@@ -1,21 +1,21 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] update wavesurfer
-Date: Wed, 09 Jan 2019 21:59:22 +0000
-Message-ID: <53584.r190956888@nixpkgs.nixlore.dev>
-In-Reply-To: <53584@nixpkgs.nixlore.dev>
-References: <53584@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glib: fix libgio segfaults
+Date: Wed, 09 Jan 2019 22:06:45 +0000
+Message-ID: <53714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53584#pullrequestreview-190956888
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53714
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You need to fix meta:
+In particular this fixes the libmediaart tests.
 
-* `snack.meta.broken = true` needs to be removed
-* `wavesurfer.meta.license` needs to be set as a value from `stdenv.lib.licenses.*`
-* `snack.meta.platforms` and `wavesurfer.meta.platforms` need to be set
+closes #53701
 
-See https://nixos.org/nixpkgs/manual/#chap-meta for more information
+Built `libmediaart` successfully on x86_linux.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53714
+base-commit: d9753c6e52069e6210e900f0a17a370e42d7dbc5
