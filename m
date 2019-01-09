@@ -1,10 +1,12 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] utillinux; 2.33 -> 2.33.1
-Date: Wed, 09 Jan 2019 17:02:35 +0000
-Message-ID: <53704@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] utillinux; 2.33 -> 2.33.1
+Date: Wed, 09 Jan 2019 17:02:36 +0000
+Message-ID: <53704.patch.b836b43078d5@nixpkgs.nixlore.dev>
+In-Reply-To: <53704@nixpkgs.nixlore.dev>
+References: <53704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53704/commits/b836b43078d57998b0b8489a5ff8840e3ed05265
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,25 +14,28 @@ Content-Transfer-Encoding: 8bit
 
 https://www.kernel.org/pub/linux/utils/util-linux/v2.33/v2.33.1-ReleaseNotes
 https://www.kernel.org/pub/linux/utils/util-linux/v2.33/v2.33.1-ChangeLog
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/util-linux/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53704
-base-commit: 5611611677059039e24aba75a54518561f88e88f
+diff --git a/pkgs/os-specific/linux/util-linux/default.nix b/pkgs/os-specific/linux/util-linux/default.nix
+index 72693696494b..ec18c25ee665 100644
+--- a/pkgs/os-specific/linux/util-linux/default.nix
++++ b/pkgs/os-specific/linux/util-linux/default.nix
+@@ -5,14 +5,14 @@ let
+   version = lib.concatStringsSep "." ([ majorVersion ]
+     ++ lib.optional (patchVersion != "") patchVersion);
+   majorVersion = "2.33";
+-  patchVersion = "";
++  patchVersion = "1";
+ 
+ in stdenv.mkDerivation rec {
+   name = "util-linux-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/utils/util-linux/v${majorVersion}/${name}.tar.xz";
+-    sha256 = "12k54fj1wz1193kq619vplvzj7gf8yn42sfj0kmfxgrm7kbvjqgj";
++    sha256 = "08ggvgrb59m5jbq29950xxirsgv4xj3nwsc7vf82nyg1nvrxjjy1";
+   };
+ 
+   patches = [
