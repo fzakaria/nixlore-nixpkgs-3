@@ -1,17 +1,27 @@
-From: "msteen" <msteen@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openra with extra mods
-Date: Wed, 09 Jan 2019 20:13:05 +0000
-Message-ID: <53300.c452840643@nixpkgs.nixlore.dev>
-In-Reply-To: <53300@nixpkgs.nixlore.dev>
-References: <53300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.nipype: 1.1.5 -> 1.1.7
+Date: Wed, 09 Jan 2019 20:21:33 +0000
+Message-ID: <53254.rc246525526@nixpkgs.nixlore.dev>
+In-Reply-To: <53254.rc246365554@nixpkgs.nixlore.dev>
+References: <53254@nixpkgs.nixlore.dev> <53254.rc246365554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53300#issuecomment-452840643
-X-GitHub-Login: msteen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53254#discussion_r246525526
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I forgot to push changing the name/version of the engines. I thought it better to move the engine name part in the version, since whether it is release, playtest or bleed is saying something about the OpenRA version, not the name.
+> diff --git a/pkgs/development/python-modules/nipype/neurdflib.nix b/pkgs/development/python-modules/nipype/neurdflib.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  # Python 2 syntax
+> +  # Failing doctest
+> +  doCheck = false;
+> +
+> +  checkPhase = ''
+> +    ${python.interpreter} run_tests.py
+> +  '';
+> +}
 
-@veprbl I am sorry this push undid the results of the requested builds, but I checked before pushing and they all passed except for the Darwin builds, which where neutral since they did not apply.
+Why? It is not exposed in `python-packages.nix`.
