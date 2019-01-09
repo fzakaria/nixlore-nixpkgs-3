@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.glom: init at 18.3.1
-Date: Tue, 08 Jan 2019 19:43:29 +0000
-Message-ID: <51179.merged.1546976609@nixpkgs.nixlore.dev>
-In-Reply-To: <51179@nixpkgs.nixlore.dev>
-References: <51179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] minio/minio-client: update
+Date: Wed, 09 Jan 2019 12:03:22 +0000
+Message-ID: <51300.c452673259@nixpkgs.nixlore.dev>
+In-Reply-To: <51300@nixpkgs.nixlore.dev>
+References: <51300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51179
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51300#issuecomment-452673259
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7cd403e33128b7fc029454b7345f5768b2d04cc1.
+backported to 18.09 in ac184eea4a3 and b690ab173bf
