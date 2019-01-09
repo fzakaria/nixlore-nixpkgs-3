@@ -1,31 +1,17 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ecdsautils: updated source to new location
-Date: Wed, 09 Jan 2019 21:21:36 +0000
-Message-ID: <53711.patch.ff01f0ae1966@nixpkgs.nixlore.dev>
-In-Reply-To: <53711@nixpkgs.nixlore.dev>
-References: <53711@nixpkgs.nixlore.dev>
+Subject: Re: libmediaart: doesn't build on master
+Date: Wed, 09 Jan 2019 21:21:37 +0000
+Message-ID: <53701.c452863652@nixpkgs.nixlore.dev>
+In-Reply-To: <53701@nixpkgs.nixlore.dev>
+References: <53701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53711/commits/ff01f0ae19661bf36fca67cf637895eed49061bc
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53701#issuecomment-452863652
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/ecdsautils/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Looks like an upstream issue with glib-2.58.2: https://gitlab.gnome.org/GNOME/glib/issues/1645
 
-diff --git a/pkgs/tools/security/ecdsautils/default.nix b/pkgs/tools/security/ecdsautils/default.nix
-index 2766c2c07a4f..48a713287b8b 100644
---- a/pkgs/tools/security/ecdsautils/default.nix
-+++ b/pkgs/tools/security/ecdsautils/default.nix
-@@ -5,7 +5,7 @@ stdenv.mkDerivation rec {
-   name = "ecdsautils-${version}";
- 
-   src = pkgs.fetchFromGitHub {
--    owner = "tcatm";
-+    owner = "freifunk-gluon";
-     repo = "ecdsautils";
-     rev = "07538893fb6c2a9539678c45f9dbbf1e4f222b46";
-     sha256 = "18sr8x3qiw8s9l5pfi7r9i3ayplz4jqdml75ga9y933vj7vs0k4d";
+I'm testing the proposed fix at the moment: https://gitlab.gnome.org/GNOME/glib/merge_requests/578/diffs
