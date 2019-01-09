@@ -1,53 +1,26 @@
-From: "haslersn" <haslersn@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nvidia-x11 doesn't build on unstable
-Date: Wed, 09 Jan 2019 20:37:24 +0000
-Message-ID: <53708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] pythonPackages.poetry: init at 0.12.10
+Date: Wed, 09 Jan 2019 20:52:01 +0000
+Message-ID: <53599.rc246538581@nixpkgs.nixlore.dev>
+In-Reply-To: <53599.rc245966390@nixpkgs.nixlore.dev>
+References: <53599@nixpkgs.nixlore.dev> <53599.rc245966390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53708
-X-GitHub-Login: haslersn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53599#discussion_r246538581
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/development/python-modules/pyrsistent/default.nix b/pkgs/development/python-modules/pyrsistent/default.nix
+> @@ -15,11 +16,13 @@ buildPythonPackage rec {
+>      sha256 = "5a31f6b093da3401fefdeb53a0980e3145bb9d2bf852b579cc7b39c7f0016c87";
+>    };
+>  
+> +  nativeBuildInputs = [ pytestrunner ];
 
-I'm on unstable and `nixos-rebuild` fails because it can't build the following derivation:
+> Or am I missing something?
 
-```
-/nix/store/8220ck2qcp4yvjzvfl38qacdfn9jhza7-nvidia-x11-410.78-4.20.drv
-```
+No @Ma27 I think you have it correct. I'll make this change.
 
-### Steps to reproduce
-
-This was tested with a system featuring an Nvidia GPU and having a `configuration.nix` that uses X11.
-
-* For root, set up the channel `nixos https://nixos.org/channels/nixos-unstable`
-* `sudo nix-channel --update`
-* `sudo nixos-rebuild build`
-
-## Technical details
-
-Running
-
-```
-nix-build /nix/store/8220ck2qcp4yvjzvfl38qacdfn9jhza7-nvidia-x11-410.78-4.20.drv > build.log 2>&1 
-```
-
-yields [this](https://gist.github.com/haslersn/fedc94f85c58d4c5314befa95705a6b8).
-
-### `nix-shell -p nix-info --run "nix-info -m"`
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.9, NixOS, 19.03pre162671.44b02b52ea6 (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.3`
- - channels(haslersn): `""`
- - channels(root): `"nixos-19.03pre165037.eebd1a92637, nixos-stable-18.09.1853.c2950341d03"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/53708
+pytestrunner even talks about achieving a [conditional requirement](https://github.com/pytest-dev/pytest-runner#conditional-requirement).
