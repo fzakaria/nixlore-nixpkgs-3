@@ -1,19 +1,15 @@
-From: "ThomasMader" <ThomasMader@users.noreply.github.com>
+From: "NorfairKing" <NorfairKing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dmd: 2.083.1 -> 2.084.0, dub: 1.12.1 -> 1.13.0, dtools: 2.083.1 -> 2.084.0, Literate: 2018-12-23 -> 2019-01-08
-Date: Wed, 09 Jan 2019 07:10:50 +0000
-Message-ID: <53666.c452594692@nixpkgs.nixlore.dev>
-In-Reply-To: <53666@nixpkgs.nixlore.dev>
-References: <53666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.genvalidity-hspec: don't run tests
+Date: Wed, 09 Jan 2019 07:40:49 +0000
+Message-ID: <53682.c452600880@nixpkgs.nixlore.dev>
+In-Reply-To: <53682@nixpkgs.nixlore.dev>
+References: <53682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53666#issuecomment-452594692
-X-GitHub-Login: ThomasMader
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53682#issuecomment-452600880
+X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zyedidia Thank you for the quick fix. No problems anymore.
-
-@veprbl I updated the Literate package and also dub and dtools as they are connected to dmd. Everything should be good now.
-
-@GrahamcOfBorg build dub dtools Literate
+Hold on, this is not the right fix! This problem causes certain parts of the package to crash. It is a forward incompatibility. I'm releasing a fix today.
