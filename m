@@ -1,18 +1,15 @@
-From: "luzpaz" <luzpaz@users.noreply.github.com>
+From: "chpatrick" <chpatrick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: shotcut: update to 18.12.23
-Date: Wed, 09 Jan 2019 20:29:41 +0000
-Message-ID: <53707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gnome3: add GNOME Flashback sessions option
+Date: Wed, 09 Jan 2019 20:33:19 +0000
+Message-ID: <53695.c452846217@nixpkgs.nixlore.dev>
+In-Reply-To: <53695@nixpkgs.nixlore.dev>
+References: <53695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53707
-X-GitHub-Login: luzpaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53695#issuecomment-452846217
+X-GitHub-Login: chpatrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Latest release: https://github.com/mltframework/shotcut/releases/tag/v18.12.23
-
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/video/shotcut/
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/53707
+Done, please take a look
