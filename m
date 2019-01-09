@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "eethann" <eethann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python.pkgs.graphviz: hardcode path to graphviz's bin/
-Date: Wed, 09 Jan 2019 12:39:02 +0000
-Message-ID: <52523.merged.1547037542@nixpkgs.nixlore.dev>
-In-Reply-To: <52523@nixpkgs.nixlore.dev>
-References: <52523@nixpkgs.nixlore.dev>
+Subject: Re: Zoom is broken after update (channel 18.09 AND unstable)
+Date: Wed, 09 Jan 2019 18:02:50 +0000
+Message-ID: <52498.c452794074@nixpkgs.nixlore.dev>
+In-Reply-To: <52498@nixpkgs.nixlore.dev>
+References: <52498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52523
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52498#issuecomment-452794074
+X-GitHub-Login: eethann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f3d9915d705d312f96e99712c2136ebdf86ded9.
+I am also having this issue. Deleting the flies as noted here doesn't seem to fix.
