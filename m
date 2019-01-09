@@ -1,25 +1,31 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] pythonPackages.poetry: init at 0.12.10
-Date: Wed, 09 Jan 2019 20:59:20 +0000
-Message-ID: <53599.rc246541869@nixpkgs.nixlore.dev>
-In-Reply-To: <53599.rc246382416@nixpkgs.nixlore.dev>
-References: <53599@nixpkgs.nixlore.dev> <53599.rc246382416@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gopass: 1.8.3 -> 1.8.4
+Date: Wed, 09 Jan 2019 21:10:52 +0000
+Message-ID: <53709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53599#discussion_r246541869
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53709
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pylev/default.nix b/pkgs/development/python-modules/pylev/default.nix
-> @@ -0,0 +1,23 @@
-> +{ lib, buildPythonPackage, fetchFromGitHub }:
-> +
-> +buildPythonPackage rec {
-> +  pname = "pylev";
-> +  version = "1.3.0";
-> +
-> +  src = fetchFromGitHub {
+###### Things done
 
-I think I forgot to instruct that for `pylev` and `pastel` there should be a comment like `No tests in PyPi Tarball`.
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53709
+base-commit: a6a8712146986bceec359589712e12057d25f1ea
