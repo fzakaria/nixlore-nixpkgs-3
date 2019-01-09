@@ -1,46 +1,24 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Flash player needs update
-Date: Wed, 09 Jan 2019 23:23:22 +0000
-Message-ID: <53720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gnome3: add GNOME Flashback sessions option
+Date: Wed, 09 Jan 2019 23:25:12 +0000
+Message-ID: <53695.rc246584753@nixpkgs.nixlore.dev>
+In-Reply-To: <53695.patch.b25095bcda9a@nixpkgs.nixlore.dev>
+References: <53695@nixpkgs.nixlore.dev> <53695.patch.b25095bcda9a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53720
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53695#discussion_r246584753
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/desktops/gnome-3/default.nix b/pkgs/desktops/gnome-3/default.nix
+> @@ -332,6 +332,8 @@ lib.makeScope pkgs.newScope (self: with self; {
+>  
+>    gnome-flashback = callPackage ./misc/gnome-flashback { };
+>  
+> +  gnome-flashback-session = callPackage ./misc/gnome-flashback-session { };
 
-```
-building '/nix/store/4fn8bdxw3p0x0pzcpdd09ip3sbzh3204-source.drv'...
+Yeah, after giving it a thought, I guess `passthru.mkSessionForWm` would make more sense. After all, the package sets are supposed to contain packages, not functions.
 
-trying https://fpdownload.adobe.com/pub/flashplayer/pdc/32.0.0.101/flash_player_ppapi_linux.x86_64.tar.gz
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-curl: (22) The requested URL returned error: 404 Not Found
-error: cannot download source from any mirror
-```
-
-### Steps to reproduce
-
-```
-  nixpkgs.config.allowUnfree = true;
-  nixpkgs.config.chromium.enablePepperFlash = true;
-```
-
-## Technical details
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.13, NixOS, 19.03pre165037.eebd1a92637 (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.3`
- - channels(root): `"nixos-19.03pre165037.eebd1a92637"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/53720
+I would include here `gnome-flashback-metacity-session` and maybe `gnome-flashback-xmonad-session`, though.
