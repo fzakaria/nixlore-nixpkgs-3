@@ -1,15 +1,15 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kitty: 0.13.1 -> 0.13.2
-Date: Wed, 09 Jan 2019 23:26:37 +0000
-Message-ID: <53520.merged.1547076397@nixpkgs.nixlore.dev>
-In-Reply-To: <53520@nixpkgs.nixlore.dev>
-References: <53520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.elpy: 1.27.0 -> 1.28.0
+Date: Wed, 09 Jan 2019 23:27:31 +0000
+Message-ID: <53549.c452908434@nixpkgs.nixlore.dev>
+In-Reply-To: <53549@nixpkgs.nixlore.dev>
+References: <53549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53549#issuecomment-452908434
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87f798edc6abc6d52eb0d2609e57f181e3db91d8.
+@GrahamcOfBorg build python27Packages.elpy
