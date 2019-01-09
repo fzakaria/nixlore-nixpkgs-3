@@ -1,32 +1,36 @@
-From: "Jack Kelly" <jack@jackkelly.name>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] haskellPackages.tdigest: jailbreak
-Date: Wed, 09 Jan 2019 02:33:08 +0000
-Message-ID: <53680.patch.ed241ded325e@nixpkgs.nixlore.dev>
-In-Reply-To: <53680@nixpkgs.nixlore.dev>
-References: <53680@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] poppler: fix build on darwin
+Date: Wed, 09 Jan 2019 02:46:34 +0000
+Message-ID: <53681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53680/commits/ed241ded325e4ab469d35dafad1663976be9daab
-X-GitHub-Login: endgame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53681
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream doesn't publish releases or revisions to relax test bounds.
----
- pkgs/development/haskell-modules/configuration-common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index d879f4cf1961..f4bda72cb70e 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1198,7 +1198,7 @@ self: super: {
-   hlint = super.hlint.overrideScope (self: super: { haskell-src-exts = self.haskell-src-exts_1_21_0; });
-   hoogle = super.hoogle.overrideScope (self: super: { haskell-src-exts = self.haskell-src-exts_1_21_0; });
- 
--  # jailbreak tasty < 1.2: https://github.com/phadej/tdigest/issues/30
-+  # Jailbreak tasty < 1.2: https://github.com/phadej/tdigest/issues/30
-   tdigest = doJailbreak super.tdigest; # until tdigest > 0.2.1
- 
-   # These patches contain fixes for 8.6 that should be safe for
+Closes #53679
+https://gitlab.freedesktop.org/poppler/poppler/blob/master/CMakeLists.txt#L43
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53681
+base-commit: beaf69cee298e092698dd2da2e4758b7811859ad
