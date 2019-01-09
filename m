@@ -1,19 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fetchBower: fold arg in all-packages into the nix file
-Date: Wed, 09 Jan 2019 20:41:12 +0000
-Message-ID: <21906.r190929004@nixpkgs.nixlore.dev>
+Date: Wed, 09 Jan 2019 21:57:00 +0000
+Message-ID: <21906.c452883755@nixpkgs.nixlore.dev>
 In-Reply-To: <21906@nixpkgs.nixlore.dev>
 References: <21906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21906#pullrequestreview-190929004
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21906#issuecomment-452883755
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-For python applications we always pass `pythonPackages` and it seems to be well accepted. It would make sense to do the same with `nodePackages`
-
-Reviewed-by: veprbl <veprbl@users.noreply.github.com>
+I prefer to be specific about dependencies, so think it's fine as it is.
