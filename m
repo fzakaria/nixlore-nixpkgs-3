@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minio/minio-client: update
-Date: Wed, 09 Jan 2019 12:03:22 +0000
-Message-ID: <51300.c452673259@nixpkgs.nixlore.dev>
-In-Reply-To: <51300@nixpkgs.nixlore.dev>
-References: <51300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] konsole: fix arrow keys
+Date: Wed, 09 Jan 2019 12:11:33 +0000
+Message-ID: <51412.merged.1547035893@nixpkgs.nixlore.dev>
+In-Reply-To: <51412@nixpkgs.nixlore.dev>
+References: <51412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51300#issuecomment-452673259
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51412
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backported to 18.09 in ac184eea4a3 and b690ab173bf
+Merged into master as f0f7531d78933d760986308d51cd8431c6b155f8.
