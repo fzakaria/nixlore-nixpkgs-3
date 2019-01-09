@@ -1,38 +1,47 @@
 From: "Ding Xiang Fei" <dingxiangfei2009@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/33] version = 5.0.0
-Date: Wed, 09 Jan 2019 07:45:34 +0000
-Message-ID: <53691.patch.8a15ff3db47d@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/33] set home folder for building garden-runc
+Date: Wed, 09 Jan 2019 07:45:35 +0000
+Message-ID: <53691.patch.e25ee1a40b74@nixpkgs.nixlore.dev>
 In-Reply-To: <53691@nixpkgs.nixlore.dev>
 References: <53691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53691/commits/8a15ff3db47d6cec8380c8203f80a06d7de996b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53691/commits/e25ee1a40b74abf2f155d7f19a4bbff7c27bd924
 X-GitHub-Login: dingxiangfei2009
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/continuous-integration/concourse/default.nix     | 7 +------
- 1 file changed, 1 insertion(+), 6 deletions(-)
+ .../concourse/garden-runc/default.nix                       | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/continuous-integration/concourse/default.nix b/pkgs/development/tools/continuous-integration/concourse/default.nix
-index ac8c206c5ec5..2b398f2c3a3a 100644
---- a/pkgs/development/tools/continuous-integration/concourse/default.nix
-+++ b/pkgs/development/tools/continuous-integration/concourse/default.nix
-@@ -39,14 +39,9 @@ let
-       nativeBuildInputs = [ go-packr ];
-       inherit src passthru preBuild;
+diff --git a/pkgs/development/tools/continuous-integration/concourse/garden-runc/default.nix b/pkgs/development/tools/continuous-integration/concourse/garden-runc/default.nix
+index 4b279a8635ae..d406e99f5633 100644
+--- a/pkgs/development/tools/continuous-integration/concourse/garden-runc/default.nix
++++ b/pkgs/development/tools/continuous-integration/concourse/garden-runc/default.nix
+@@ -38,12 +38,13 @@ let
+       buildFlags = [ "-tags daemon" ];
+       dontInstall = true;
  
--      # TODO: Get Worker version
--      #-X github.com/concourse/atc/atccmd.WorkerVersion=${worker_version}
--      #-X main.WorkerVersion=${worker_version}
-       buildFlagsArray = ''
-         -ldflags=
--        -X github.com/concourse/concourse/fly/version.Version=${version}
--        -X main.Version=${version}
--        -X github.com/concourse/concourse/atc/atccmd.Version=${version}
-+        -X github.com/concourse/concourse.Version=${version}
+-      preBuild = ''
++      buildPhase = ''
+         LINUX_ASSETS=$PWD/linux
+         mkdir -p $LINUX_ASSETS/bin
+         mkdir -p $LINUX_ASSETS/sbin
+         export GOPATH=$GOPATH:$PWD
+ 
++        export HOME=$PWD
+         go install code.cloudfoundry.org/guardian/cmd/dadoo
+         cp bin/dadoo "$LINUX_ASSETS/bin"
+ 
+@@ -57,7 +58,8 @@ let
+ 
+         go-bindata -nomemcopy -pkg bindata -o src/code.cloudfoundry.org/guardian/bindata/bindata.go linux/...
+         go build -tags daemon -o $out/bin/gdn code.cloudfoundry.org/guardian/cmd/gdn
+-
++      '';
++      installPhase = ''
+         cp -r $LINUX_ASSETS/. $out/assets
        '';
- 
-       meta = {
+     };
