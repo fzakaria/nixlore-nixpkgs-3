@@ -1,15 +1,15 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glib: fix libgio segfaults
-Date: Wed, 09 Jan 2019 22:58:12 +0000
-Message-ID: <53714.c452901268@nixpkgs.nixlore.dev>
-In-Reply-To: <53714@nixpkgs.nixlore.dev>
-References: <53714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.graph-tool: fix with python3.7
+Date: Wed, 09 Jan 2019 23:10:35 +0000
+Message-ID: <53719.merged.1547075435@nixpkgs.nixlore.dev>
+In-Reply-To: <53719@nixpkgs.nixlore.dev>
+References: <53719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53714#issuecomment-452901268
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53719
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg  build libmediaart
+Merged into master as 8dd63a67e9f5b6711614bd226c24b3cdaa0a04dc.
