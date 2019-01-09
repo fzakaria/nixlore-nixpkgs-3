@@ -1,15 +1,19 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi 3 Support
-Date: Wed, 09 Jan 2019 14:08:08 +0000
-Message-ID: <22014.c452708306@nixpkgs.nixlore.dev>
-In-Reply-To: <22014@nixpkgs.nixlore.dev>
-References: <22014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchBower: fold arg in all-packages into the nix file
+Date: Wed, 09 Jan 2019 20:41:12 +0000
+Message-ID: <21906.r190929004@nixpkgs.nixlore.dev>
+In-Reply-To: <21906@nixpkgs.nixlore.dev>
+References: <21906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22014#issuecomment-452708306
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21906#pullrequestreview-190929004
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Step by step guide for RBPI 3B+: https://github.com/zupo/nix
+Approved.
+
+For python applications we always pass `pythonPackages` and it seems to be well accepted. It would make sense to do the same with `nodePackages`
+
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>
