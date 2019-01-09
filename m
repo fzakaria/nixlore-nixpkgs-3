@@ -1,27 +1,25 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] pythonPackages.poetry: init at 0.12.10
-Date: Wed, 09 Jan 2019 13:32:12 +0000
-Message-ID: <53599.rc246381979@nixpkgs.nixlore.dev>
-In-Reply-To: <53599.patch.53b996a62a4d@nixpkgs.nixlore.dev>
-References: <53599@nixpkgs.nixlore.dev> <53599.patch.53b996a62a4d@nixpkgs.nixlore.dev>
+Date: Wed, 09 Jan 2019 13:33:40 +0000
+Message-ID: <53599.rc246382416@nixpkgs.nixlore.dev>
+In-Reply-To: <53599.patch.e77c10db63af@nixpkgs.nixlore.dev>
+References: <53599@nixpkgs.nixlore.dev> <53599.patch.e77c10db63af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53599#discussion_r246381979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53599#discussion_r246382416
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/poetry/default.nix b/pkgs/development/python-modules/poetry/default.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +    pkginfo
-> +    html5lib
-> +    shellingham
-> +    tomlkit
-> +  ] ++ lib.optionals (isPy27 || isPy34) [ typing pathlib2 ]
-> +    ++ lib.optionals isPy27 [ virtualenv functools32 ];
+> diff --git a/pkgs/development/python-modules/pylev/default.nix b/pkgs/development/python-modules/pylev/default.nix
+> @@ -0,0 +1,23 @@
+> +{ lib, buildPythonPackage, fetchFromGitHub }:
 > +
-> +  doCheck = false;
+> +buildPythonPackage rec {
+> +  pname = "pylev";
+> +  version = "1.3.0";
+> +
+> +  src = fetchFromGitHub {
 
-Please add a comment with the reason.
+Why not `fetchPypi`?
