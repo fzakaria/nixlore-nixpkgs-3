@@ -1,41 +1,39 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mercurial: 4.8.1 -> 4.8.2
-Date: Wed, 09 Jan 2019 03:33:56 +0000
-Message-ID: <53684.patch.b28752f2554b@nixpkgs.nixlore.dev>
-In-Reply-To: <53684@nixpkgs.nixlore.dev>
-References: <53684@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scons: 3.0.2 -> 3.0.3
+Date: Wed, 09 Jan 2019 03:38:43 +0000
+Message-ID: <53685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53684/commits/b28752f2554bedd66cc0a924fac8f97d13a54b57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53685
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.mercurial-scm.org/wiki/WhatsNew#Mercurial_4.8.2_.282018-01-07.29
----
- pkgs/applications/version-management/mercurial/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://scons.org/scons-303-is-available.html
 
-diff --git a/pkgs/applications/version-management/mercurial/default.nix b/pkgs/applications/version-management/mercurial/default.nix
-index f5127094bc9d..67baa98d21ec 100644
---- a/pkgs/applications/version-management/mercurial/default.nix
-+++ b/pkgs/applications/version-management/mercurial/default.nix
-@@ -4,7 +4,7 @@
- 
- let
-   # if you bump version, update pkgs.tortoisehg too or ping maintainer
--  version = "4.8.1";
-+  version = "4.8.2";
-   name = "mercurial-${version}";
-   inherit (python2Packages) docutils hg-git dulwich python;
- in python2Packages.buildPythonApplication {
-@@ -13,7 +13,7 @@ in python2Packages.buildPythonApplication {
- 
-   src = fetchurl {
-     url = "https://mercurial-scm.org/release/${name}.tar.gz";
--    sha256 = "08gsn0s5802bs8ks77xqg7c8dwpbsh8df47kvb1gn14ivrf5z928";
-+    sha256 = "1cpx8nf6vcqz92kx6b5c4900pcay8zb89gvy8y33prh5rywjq83c";
-   };
- 
-   inherit python; # pass it so that the same version can be used in hg2git
+cc e1d98548167f52425c089b81f594dfa9c58a5e02
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Tested it built, nothing more, FWIW.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53685
+base-commit: 2a68c2c413fb227e8676a5d1eabe3c756bd12afe
