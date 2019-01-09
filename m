@@ -1,15 +1,17 @@
-From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [backport] rambox: update electron to 3.x
-Date: Wed, 09 Jan 2019 09:19:02 +0000
-Message-ID: <53692.c452626465@nixpkgs.nixlore.dev>
-In-Reply-To: <53692@nixpkgs.nixlore.dev>
-References: <53692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.qgpgme: fix tests after 2019-01-06
+Date: Wed, 09 Jan 2019 09:34:24 +0000
+Message-ID: <53693.r190637936@nixpkgs.nixlore.dev>
+In-Reply-To: <53693@nixpkgs.nixlore.dev>
+References: <53693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53692#issuecomment-452626465
-X-GitHub-Login: mrVanDalo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53693#pullrequestreview-190637936
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looks good to me. I tested it via `nix-review`
+Approved.
+
+Reviewed-by: bkchr <bkchr@users.noreply.github.com>
