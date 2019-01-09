@@ -1,36 +1,31 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] poppler: fix build on darwin
-Date: Wed, 09 Jan 2019 02:46:34 +0000
-Message-ID: <53681@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] poppler: fix build on darwin
+Date: Wed, 09 Jan 2019 02:46:35 +0000
+Message-ID: <53681.patch.2ca67f4d658c@nixpkgs.nixlore.dev>
+In-Reply-To: <53681@nixpkgs.nixlore.dev>
+References: <53681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53681/commits/2ca67f4d658cfc630367718a440f7e0b4f10348a
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Closes #53679
-https://gitlab.freedesktop.org/poppler/poppler/blob/master/CMakeLists.txt#L43
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/poppler/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53681
-base-commit: beaf69cee298e092698dd2da2e4758b7811859ad
+diff --git a/pkgs/development/libraries/poppler/default.nix b/pkgs/development/libraries/poppler/default.nix
+index e5b469f73956..30f8044f32b5 100644
+--- a/pkgs/development/libraries/poppler/default.nix
++++ b/pkgs/development/libraries/poppler/default.nix
+@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ cmake ninja pkgconfig ];
+ 
+   # Not sure when and how to pass it.  It seems an upstream bug anyway.
+-  CXXFLAGS = stdenv.lib.optionalString stdenv.cc.isClang "-std=c++11";
++  CXXFLAGS = stdenv.lib.optionalString stdenv.cc.isClang "-std=c++14";
+ 
+   cmakeFlags = [
+     (mkFlag true "XPDF_HEADERS")
