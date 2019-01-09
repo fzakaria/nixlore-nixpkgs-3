@@ -1,27 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.nipype: 1.1.5 -> 1.1.7
-Date: Wed, 09 Jan 2019 20:21:33 +0000
-Message-ID: <53254.rc246525526@nixpkgs.nixlore.dev>
-In-Reply-To: <53254.rc246365554@nixpkgs.nixlore.dev>
-References: <53254@nixpkgs.nixlore.dev> <53254.rc246365554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lighttpd: Unbreak on darwin, enable tests
+Date: Wed, 09 Jan 2019 21:29:16 +0000
+Message-ID: <53488.c452872066@nixpkgs.nixlore.dev>
+In-Reply-To: <53488@nixpkgs.nixlore.dev>
+References: <53488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53254#discussion_r246525526
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53488#issuecomment-452872066
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nipype/neurdflib.nix b/pkgs/development/python-modules/nipype/neurdflib.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  # Python 2 syntax
-> +  # Failing doctest
-> +  doCheck = false;
-> +
-> +  checkPhase = ''
-> +    ${python.interpreter} run_tests.py
-> +  '';
-> +}
+Indeed they do: https://nix-cache.s3.amazonaws.com/log/pxwl8pny1g2fyqipcyqrqr8v1fa2r5jd-lighttpd-1.4.52.drv
 
-Why? It is not exposed in `python-packages.nix`.
+I have a feeling that weak sandboxing on Darwin helps them pass.
