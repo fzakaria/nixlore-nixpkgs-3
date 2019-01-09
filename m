@@ -1,31 +1,38 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] websocketpp: 0.7.0 -> 0.8.1
-Date: Wed, 09 Jan 2019 21:29:28 +0000
-Message-ID: <53713@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] websocketpp: 0.7.0 -> 0.8.1
+Date: Wed, 09 Jan 2019 21:29:29 +0000
+Message-ID: <53713.patch.02b1b8eaf33d@nixpkgs.nixlore.dev>
+In-Reply-To: <53713@nixpkgs.nixlore.dev>
+References: <53713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53713/commits/02b1b8eaf33d8574d8e29c4394fe99d79c47be17
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/websocket++/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53713
-base-commit: a6a8712146986bceec359589712e12057d25f1ea
+diff --git a/pkgs/development/libraries/websocket++/default.nix b/pkgs/development/libraries/websocket++/default.nix
+index 8a0ec2523b94..d84f30aad55b 100644
+--- a/pkgs/development/libraries/websocket++/default.nix
++++ b/pkgs/development/libraries/websocket++/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "websocket++-${version}";
+-  version = "0.7.0";
++  version = "0.8.1";
+ 
+   src = fetchFromGitHub {
+     owner = "zaphoyd";
+     repo = "websocketpp";
+     rev = version;
+-    sha256 = "1i64sps52kvy8yffysjbmmbb109pi28kqai0qdxxz1dcj3xfckqd";
++    sha256 = "12ffczcrryh74c1xssww35ic6yiy2l2xgdd30lshiq9wnzl2brgy";
+   };
+ 
+   buildInputs = [ cmake ];
