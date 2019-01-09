@@ -1,31 +1,82 @@
 From: "Ding Xiang Fei" <dingxiangfei2009@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/33] fix sha for sonde-go
-Date: Wed, 09 Jan 2019 07:45:21 +0000
-Message-ID: <53691.patch.394e98b313f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/33] make garden and asset dir overridable
+Date: Wed, 09 Jan 2019 07:45:22 +0000
+Message-ID: <53691.patch.092b46ffc242@nixpkgs.nixlore.dev>
 In-Reply-To: <53691@nixpkgs.nixlore.dev>
 References: <53691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53691/commits/394e98b313f63df7bed8804b1fdbc00a31dce98a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53691/commits/092b46ffc2427a2c449ac4543a0cc83cfc22de2e
 X-GitHub-Login: dingxiangfei2009
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../concourse/garden-runc/grootfs/deps.nix                      | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../concourse/worker.nix                      | 33 ++++++++++++++-----
+ 1 file changed, 24 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/tools/continuous-integration/concourse/garden-runc/grootfs/deps.nix b/pkgs/development/tools/continuous-integration/concourse/garden-runc/grootfs/deps.nix
-index 54c00d1fc475..943beb6fc5ee 100644
---- a/pkgs/development/tools/continuous-integration/concourse/garden-runc/grootfs/deps.nix
-+++ b/pkgs/development/tools/continuous-integration/concourse/garden-runc/grootfs/deps.nix
-@@ -77,7 +77,7 @@
-       type = "git";
-       url = "https://github.com/cloudfoundry/sonde-go";
-       rev = "b33733203bb4";
--      sha256 = "1p1rw3h0pqf408kaknm0mi0xn7wzqi399mfwj419vz8n8wjy7nq1";
-+      sha256 = "0bdc33rch278vc0b54mrm4nhh725xjk4c4ckx2hybxg5ljl7i5h4";
+diff --git a/nixos/modules/services/continuous-integration/concourse/worker.nix b/nixos/modules/services/continuous-integration/concourse/worker.nix
+index f42341604c26..af5b4759970f 100644
+--- a/nixos/modules/services/continuous-integration/concourse/worker.nix
++++ b/nixos/modules/services/continuous-integration/concourse/worker.nix
+@@ -2,6 +2,9 @@
+ with lib;
+ let
+   cfg = config.services.concourse-worker;
++  garden-runc = pkgs.garden-runc.override {
++    extractDir = cfg.asset-dir;
++  };
+ in
+ {
+   options = {
+@@ -146,16 +149,30 @@ in
+           Specifies the extra environment variables supplied to `concourse web` invocation.
+         '';
+       };
++
++      garden-bin = mkOption {
++        default = "${garden-runc}/bin/gdn";
++        type = with types; attrsOf str;
++        example = [ "/bin/gdn" ];
++        description = ''
++          Specifies the `gdn` executable location.
++        '';
++      };
++
++      resource-types = mkOption {
++        default = "${pkgs.concourse.resourceDir}";
++        type = with types; attrsOf str;
++        example = "/tmp/assets";
++        description = ''
++          Specifies a directory containing the default set of `concourse` resource types.
++        '';
++      };
      };
-   }
+   };
  
+   #### implementation
+   config =
+   let
+-    garden-runc = pkgs.garden-runc.override {
+-      extractDir = cfg.asset-dir;
+-    };
+-
+     tryEvalListArg = name: value:
+       if isList value then
+         concatMap (value: [ "--${name}" value ]) value
+@@ -190,11 +207,9 @@ in
+           "tsa-public-key"
+           "tsa-worker-private-key"
+           "work-dir"
+-        ]
+-      ++ [
+-        "--garden-bin" "${garden-runc}/bin/gdn"
+-        "--resource-types" "${pkgs.concourse.resourceDir}"
+-      ];
++          "garden-bin"
++          "resource-types"
++        ];
+ 
+     args = concatStringsSep " " (map escapeShellArgs [regularArgs extraArgs extraFlags]);
+   in
