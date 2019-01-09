@@ -1,62 +1,36 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ocamlPackages.ocp-indent: 1.6.1 -> 1.7.0
-Date: Wed, 09 Jan 2019 16:49:57 +0000
-Message-ID: <53703.patch.a18ac72b4a8b@nixpkgs.nixlore.dev>
-In-Reply-To: <53703@nixpkgs.nixlore.dev>
-References: <53703@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] utillinux; 2.33 -> 2.33.1
+Date: Wed, 09 Jan 2019 17:02:35 +0000
+Message-ID: <53704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53703/commits/a18ac72b4a8b69ff625479413160cdb4425c969c
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53704
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/ocaml/ocp-indent/default.nix        | 25 ++++++-------------
- 1 file changed, 8 insertions(+), 17 deletions(-)
+https://www.kernel.org/pub/linux/utils/util-linux/v2.33/v2.33.1-ReleaseNotes
+https://www.kernel.org/pub/linux/utils/util-linux/v2.33/v2.33.1-ChangeLog
 
-diff --git a/pkgs/development/tools/ocaml/ocp-indent/default.nix b/pkgs/development/tools/ocaml/ocp-indent/default.nix
-index 2cffccdbfcdf..7ecc15da2b50 100644
---- a/pkgs/development/tools/ocaml/ocp-indent/default.nix
-+++ b/pkgs/development/tools/ocaml/ocp-indent/default.nix
-@@ -1,31 +1,22 @@
--{ stdenv, fetchzip, ocaml, findlib, dune, ocp-build, cmdliner }:
-+{ lib, fetchzip, buildDunePackage, cmdliner }:
- 
--let inherit (stdenv.lib) getVersion versionAtLeast; in
--
--assert versionAtLeast (getVersion ocaml) "3.12.1";
--assert versionAtLeast (getVersion cmdliner) "1.0.0";
--assert versionAtLeast (getVersion ocp-build) "1.99.6-beta";
--
--stdenv.mkDerivation rec {
--
--  name = "ocaml${ocaml.version}-ocp-indent-${version}";
--  version = "1.6.1";
-+buildDunePackage rec {
-+  version = "1.7.0";
-+  pname = "ocp-indent";
- 
-   src = fetchzip {
-     url = "https://github.com/OCamlPro/ocp-indent/archive/${version}.tar.gz";
--    sha256 = "0rcaa11mjqka032g94wgw9llqpflyk3ywr3lr6jyxbh1rjvnipnw";
-+    sha256 = "006x3fsd61vxnxj4chlakyk3b2s10pb0bdl46g0ghf3j8h33x7hc";
-   };
- 
--  nativeBuildInputs = [ ocp-build ];
--  buildInputs = [ ocaml findlib cmdliner ];
-+  minimumOCamlVersion = "4.02";
- 
--  inherit (dune) installPhase;
-+  buildInputs = [ cmdliner ];
- 
--  meta = with stdenv.lib; {
-+  meta = with lib; {
-     homepage = http://typerex.ocamlpro.com/ocp-indent.html;
-     description = "A customizable tool to indent OCaml code";
-     license = licenses.gpl3;
--    platforms = ocaml.meta.platforms or [];
-     maintainers = [ maintainers.jirkamarsik ];
-   };
- }
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53704
+base-commit: 5611611677059039e24aba75a54518561f88e88f
