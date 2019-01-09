@@ -1,36 +1,28 @@
-From: =?utf-8?q?Jos=C3=A9_Luis_Lafuente?= <jl@lafuente.me>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clojure: 1.10.0.403 -> 1.10.0.411
-Date: Wed, 09 Jan 2019 22:41:59 +0000
-Message-ID: <53718.patch.e82f51cded8b@nixpkgs.nixlore.dev>
-In-Reply-To: <53718@nixpkgs.nixlore.dev>
-References: <53718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glib: fix libgio segfaults
+Date: Wed, 09 Jan 2019 22:50:15 +0000
+Message-ID: <53714.rc246576490@nixpkgs.nixlore.dev>
+In-Reply-To: <53714.patch.462a6d32501b@nixpkgs.nixlore.dev>
+References: <53714@nixpkgs.nixlore.dev> <53714.patch.462a6d32501b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53718/commits/e82f51cded8bbe92150f7667001d6801b769d85c
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53714#discussion_r246576490
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/clojure/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
+> @@ -70,6 +70,11 @@ stdenv.mkDerivation rec {
+>          url = https://gitlab.gnome.org/GNOME/glib/commit/85c4031696add9797e2334ced20678edcd96c869.patch;
+>          sha256 = "1hmyvhx89wip2a26gk1rvd87k0pjfia51s0ysybjyzf5f1pzw877";
+>        })
+> +      # https://gitlab.gnome.org/GNOME/glib/issues/1645
+> +      (fetchpatch {
+> +        url = https://gitlab.gnome.org/GNOME/glib/commit/e695ca9f310c393d8f39694f77471dbcb06daa9e.diff;
 
-diff --git a/pkgs/development/interpreters/clojure/default.nix b/pkgs/development/interpreters/clojure/default.nix
-index 001f7c9abee0..6018d92bbcab 100644
---- a/pkgs/development/interpreters/clojure/default.nix
-+++ b/pkgs/development/interpreters/clojure/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "clojure-${version}";
--  version = "1.10.0.403";
-+  version = "1.10.0.411";
- 
-   src = fetchurl {
-     url = "https://download.clojure.org/install/clojure-tools-${version}.tar.gz";
--    sha256 = "0jsyd0vr1qfqs0dz560hyfya553jhr4m4msf5x0n610yzvbqym4c";
-+    sha256 = "00bhn6w9iwhgmyx89lk97q19phpm9vh45m3m1pi7d31gldb6v0zh";
-   };
- 
-   buildInputs = [ makeWrapper ];
+Why not?
+
+```suggestion
+        url = https://gitlab.gnome.org/GNOME/glib/commit/e695ca9f310c393d8f39694f77471dbcb06daa9e.patch;
+```
