@@ -1,23 +1,30 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bash,readline80: upgrade bash 4 -> 5, init readline80
-Date: Wed, 09 Jan 2019 03:59:16 +0000
-Message-ID: <53687.c452564093@nixpkgs.nixlore.dev>
-In-Reply-To: <53687@nixpkgs.nixlore.dev>
-References: <53687@nixpkgs.nixlore.dev>
+Subject: Commit access - danbst
+Date: Wed, 09 Jan 2019 05:59:25 +0000
+Message-ID: <53689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53687#issuecomment-452564093
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53689
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes it the default, per your suggestion @Mic92 :).
+## Issue description
+I'm requesting commit access to Nixpkgs.
 
-Also looks like my concerns about breakage were warranted, our stdenv's `consumeEntire` seems not to work with this:
 
-```
-consumeEntire(): ERROR: Input null bytes, won't process
-```
+### Steps to reproduce
+My field of interests include: module system, nixos refactorings, closure size reduction, containers stuff, fixing issues I have on my laptop/server, reducing nixpkgs PR count
 
-cc stdenv maintainers: @Ericson2314 @matthewbauer
+To lesser extent: package updates, documentation, triage.
+
+
+## Technical details
+- use NixOS for 5 years
+- PRs done: https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+author%3Adanbst+is%3Aclosed
+- PRs reviewed: https://github.com/NixOS/nixpkgs/pulls?utf8=%E2%9C%93&q=is%3Apr+reviewed-by%3Adanbst+
+- [Appreciated on Discourse](https://discourse.nixos.org/badges/36/appreciated): https://discourse.nixos.org/u/danbst/summary
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/53689
