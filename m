@@ -1,15 +1,27 @@
-From: "mudrii" <mudrii@users.noreply.github.com>
+From: "HaoZeke" <HaoZeke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Warning: name collision in input Nix expressions, skipping
-Date: Wed, 09 Jan 2019 12:54:30 +0000
-Message-ID: <53482.c452686494@nixpkgs.nixlore.dev>
-In-Reply-To: <53482@nixpkgs.nixlore.dev>
-References: <53482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] conan: 1.6.0 -> 1.11.2
+Date: Wed, 09 Jan 2019 13:33:49 +0000
+Message-ID: <53380.rc246382490@nixpkgs.nixlore.dev>
+In-Reply-To: <53380.rc246342201@nixpkgs.nixlore.dev>
+References: <53380@nixpkgs.nixlore.dev> <53380.rc246342201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53482#issuecomment-452686494
-X-GitHub-Login: mudrii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53380#discussion_r246382490
+X-GitHub-Login: HaoZeke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is not exactly an issue but potential problem can be in not explicitly adding by normal user new channel why nix is showing an error.
+> diff --git a/pkgs/development/tools/build-managers/conan/default.nix b/pkgs/development/tools/build-managers/conan/default.nix
+> @@ -57,24 +49,25 @@ in newPython.pkgs.buildPythonApplication rec {
+> [...]
+>      webtest
+>      codecov
+> +    node-semver
+>    ]);
+>  
+>    propagatedBuildInputs = with newPython.pkgs; [
+>      requests fasteners pyyaml pyjwt colorama patch
+>      bottle pluginbase six distro pylint node-semver
+
+These are required for the build.
