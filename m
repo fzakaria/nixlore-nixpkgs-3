@@ -1,51 +1,35 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scons: 3.0.2 -> 3.0.3
-Date: Wed, 09 Jan 2019 03:38:44 +0000
-Message-ID: <53685.patch.e69d494033d9@nixpkgs.nixlore.dev>
-In-Reply-To: <53685@nixpkgs.nixlore.dev>
-References: <53685@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] poppler: 0.72.0 -> 0.73.0
+Date: Wed, 09 Jan 2019 03:41:19 +0000
+Message-ID: <53686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53685/commits/e69d494033d9797c67cb9aca3cca1352e02af560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53686
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://scons.org/scons-303-is-available.html
+###### Motivation for this change
 
-cc e1d98548167f52425c089b81f594dfa9c58a5e02
+https://lists.freedesktop.org/archives/poppler/2019-January/013631.html
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/development/tools/build-managers/scons/default.nix | 6 +++---
- pkgs/top-level/all-packages.nix                         | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/tools/build-managers/scons/default.nix b/pkgs/development/tools/build-managers/scons/default.nix
-index 21893545c9a3..3d919be2ebaf 100644
---- a/pkgs/development/tools/build-managers/scons/default.nix
-+++ b/pkgs/development/tools/build-managers/scons/default.nix
-@@ -11,8 +11,8 @@ in {
-     version = "3.0.1";
-     sha256 = "0wzid419mlwqw9llrg8gsx4nkzhqy16m4m40r0xnh6cwscw5wir4";
-   };
--  scons_3_0_2 = mkScons {
--    version = "3.0.2";
--    sha256 = "00fyvb2rrixj9h6f2sqr6z8q677anc61qcn9ydxgm99f9j7wzbyh";
-+  scons_3_0_3 = mkScons {
-+    version = "3.0.3";
-+    sha256 = "1wwn0534d83ryfxjihvqk2ncj8wh5210pi3jxjd2cvjqa9mpkv6q";
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6e7ca1c7b8da..b4b34740b864 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9040,7 +9040,7 @@ in
-   selendroid = callPackage ../development/tools/selenium/selendroid { };
- 
-   sconsPackages = callPackage ../development/tools/build-managers/scons { };
--  scons = sconsPackages.scons_3_0_2;
-+  scons = sconsPackages.scons_3_0_3;
-   scons_2_5_1 = sconsPackages.scons_2_5_1;
- 
-   mill = callPackage ../development/tools/build-managers/mill { };
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53686
+base-commit: 2a68c2c413fb227e8676a5d1eabe3c756bd12afe
