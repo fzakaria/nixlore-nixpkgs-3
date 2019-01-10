@@ -1,17 +1,15 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] termbox: fix build
-Date: Thu, 10 Jan 2019 22:41:42 +0000
-Message-ID: <53722.c453283631@nixpkgs.nixlore.dev>
-In-Reply-To: <53722@nixpkgs.nixlore.dev>
-References: <53722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] pythonPackages.poetry: init at 0.12.10
+Date: Thu, 10 Jan 2019 22:42:36 +0000
+Message-ID: <53599.merged.1547160156@nixpkgs.nixlore.dev>
+In-Reply-To: <53599@nixpkgs.nixlore.dev>
+References: <53599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53722#issuecomment-453283631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53599
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the build, but shouldn't a python module use `buildPythonPackage`?
-
-Though that's outside the scope of this pr.
+Merged into master as 1b1ea35f74be12102f81eea9b72ccdb47bbb83ff.
