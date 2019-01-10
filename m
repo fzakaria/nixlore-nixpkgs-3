@@ -1,36 +1,36 @@
 From: "Simon Lackerbauer" <simon@lackerbauer.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] atlassian-crowd: 3.1.2 -> 3.2.5
-Date: Thu, 10 Jan 2019 20:01:22 +0000
-Message-ID: <53775.patch.f05e51abed25@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] atlassian-jira: 7.12.0 -> 7.12.1
+Date: Thu, 10 Jan 2019 20:01:23 +0000
+Message-ID: <53775.patch.a431f3e35d68@nixpkgs.nixlore.dev>
 In-Reply-To: <53775@nixpkgs.nixlore.dev>
 References: <53775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53775/commits/f05e51abed25cca570001cccd85d075c42c761e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53775/commits/a431f3e35d68debdb16537e4563dd290dbe15500
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/atlassian/crowd.nix | 4 ++--
+ pkgs/servers/atlassian/jira.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/atlassian/crowd.nix b/pkgs/servers/atlassian/crowd.nix
-index 4989c3a417a2..4ad0388e8db4 100644
---- a/pkgs/servers/atlassian/crowd.nix
-+++ b/pkgs/servers/atlassian/crowd.nix
-@@ -3,11 +3,11 @@
+diff --git a/pkgs/servers/atlassian/jira.nix b/pkgs/servers/atlassian/jira.nix
+index 1bff3ad379dd..46a78e1c5bd5 100644
+--- a/pkgs/servers/atlassian/jira.nix
++++ b/pkgs/servers/atlassian/jira.nix
+@@ -5,11 +5,11 @@
  
  stdenv.mkDerivation rec {
-   name = "atlassian-crowd-${version}";
--  version = "3.1.2";
-+  version = "3.2.5";
+   name = "atlassian-jira-${version}";
+-  version = "7.12.0";
++  version = "7.12.1";
  
    src = fetchurl {
-     url = "https://www.atlassian.com/software/crowd/downloads/binary/${name}.tar.gz";
--    sha256 = "0pnl0zl38827ckgxh4y1mnq3lr7bvd7v3ysdxxv3nfr5zya4xgki";
-+    sha256 = "1h8kxh89d2wm0hkgrzx5dnnfy8sbhpgisgdwn3srhb4js8h4qil6";
+     url = "https://downloads.atlassian.com/software/jira/downloads/atlassian-jira-software-${version}.tar.gz";
+-    sha256 = "0kpsgq54xs43rwhg9zwh869jl64ywhb4fcyp5sq1zd19y5cqfnkn";
++    sha256 = "0qk72dq53kk40m8rz7i3r45cgrka2s1682b8d3kzdmmhclnzbaym";
    };
  
    phases = [ "unpackPhase" "buildPhase" "installPhase" "fixupPhase" ];
