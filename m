@@ -1,8 +1,8 @@
 From: "f--t" <f--t@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: syncthing: systemd service files are not installed
-Date: Thu, 10 Jan 2019 00:58:48 +0000
-Message-ID: <53538.closed.1547081928@nixpkgs.nixlore.dev>
+Date: Thu, 10 Jan 2019 00:59:03 +0000
+Message-ID: <53538.reopened.1547081943@nixpkgs.nixlore.dev>
 In-Reply-To: <53538@nixpkgs.nixlore.dev>
 References: <53538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
