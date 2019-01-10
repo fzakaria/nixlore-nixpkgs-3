@@ -1,32 +1,41 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <rschuetz17@gmail.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/borgbackup: change path type to string
-Date: Thu, 10 Jan 2019 14:08:17 +0000
-Message-ID: <53756.patch.76e0c5176d74@nixpkgs.nixlore.dev>
-In-Reply-To: <53756@nixpkgs.nixlore.dev>
-References: <53756@nixpkgs.nixlore.dev>
+Subject: signal-desktop: ibus IME does not work
+Date: Thu, 10 Jan 2019 14:10:28 +0000
+Message-ID: <53757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53756/commits/76e0c5176d7496302fe0743006c18d1ba99cb1e1
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53757
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: yorickvP <yorickvanpelt@gmail.com>
----
- nixos/modules/services/backup/borgbackup.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Issue description
 
-diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
-index 042eab0ddbee..2ad116a7872a 100644
---- a/nixos/modules/services/backup/borgbackup.nix
-+++ b/nixos/modules/services/backup/borgbackup.nix
-@@ -191,7 +191,7 @@ in {
-         options = {
- 
-           paths = mkOption {
--            type = with types; coercedTo path lib.singleton (listOf str);
-+            type = with types; coercedTo str lib.singleton (listOf str);
-             description = "Path(s) to back up.";
-             example = "/home/user";
-           };
+In signal-desktop, switching to mozc with Hiragana input does not enter Hiragana; signal-desktop appears to stay with English and Latin letters.
+
+### Steps to reproduce
+
+With NixOS and nixpkgs master, install signal-desktop; add
+
+```
+  i18n.inputMethod.enabled = "ibus";
+  i18n.inputMethod.ibus.engines = with pkgs.ibus-engines; [ mozc ];
+```
+
+to configuration; rebuild; restart Xorg, switch to Japanese in ibus; switch mozc to Hiragana input; type into Signal-Desktop and observe Latin letters instead of Hiragana.
+
+I think entering Japanese with ibus-mozc worked fine with Signal-Desktop on Debian 9.6.
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+nix-info is hanging on a download here, but some relevant versions are:
+
+Signal-Desktop v1.19.0
+ibus-mozc 2.23.2815.102
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/53757
