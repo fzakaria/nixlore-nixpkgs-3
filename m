@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] pythonPackages.poetry: init at 0.12.10
-Date: Thu, 10 Jan 2019 22:44:22 +0000
-Message-ID: <53599.c453284479@nixpkgs.nixlore.dev>
-In-Reply-To: <53599@nixpkgs.nixlore.dev>
-References: <53599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thrift: fix build
+Date: Thu, 10 Jan 2019 22:46:00 +0000
+Message-ID: <53726.c453285067@nixpkgs.nixlore.dev>
+In-Reply-To: <53726@nixpkgs.nixlore.dev>
+References: <53726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53599#issuecomment-453284479
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53726#issuecomment-453285067
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jbaum98 Thanks for your contribution :fireworks:
+@worldofpeace fixed and tested with a local cassandra instance. Anything else to add? :)
