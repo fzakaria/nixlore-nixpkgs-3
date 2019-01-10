@@ -1,31 +1,38 @@
-From: "Linus Heckemann" <git@sphalerite.org>
+From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/64] aerospike: fix build with gcc8
-Date: Thu, 10 Jan 2019 15:21:51 +0000
-Message-ID: <53760.patch.747370f2ff94@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/64] mmc-utils: 2018-03-27 -> 2018-12-14
+Date: Thu, 10 Jan 2019 15:21:52 +0000
+Message-ID: <53760.patch.5aa663376243@nixpkgs.nixlore.dev>
 In-Reply-To: <53760@nixpkgs.nixlore.dev>
 References: <53760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53760/commits/747370f2ff94f3859810d481f074fc5a68b68726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53760/commits/5aa663376243c94b7b8d9030b55a54c9436bb420
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/nosql/aerospike/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/os-specific/linux/mmc-utils/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/nosql/aerospike/default.nix b/pkgs/servers/nosql/aerospike/default.nix
-index c5290709b625..36be1479efa3 100644
---- a/pkgs/servers/nosql/aerospike/default.nix
-+++ b/pkgs/servers/nosql/aerospike/default.nix
-@@ -15,6 +15,8 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ autoconf automake libtool ];
-   buildInputs = [ openssl zlib ];
+diff --git a/pkgs/os-specific/linux/mmc-utils/default.nix b/pkgs/os-specific/linux/mmc-utils/default.nix
+index 533cd90a2d3c..772f04b27f54 100644
+--- a/pkgs/os-specific/linux/mmc-utils/default.nix
++++ b/pkgs/os-specific/linux/mmc-utils/default.nix
+@@ -2,12 +2,12 @@
  
-+  NIX_CFLAGS_COMPILE = "-Wno-error=format-truncation";
-+
-   preBuild = ''
-     patchShebangs build/gen_version
-     substituteInPlace build/gen_version --replace 'git describe' 'echo ${version}'
+ stdenv.mkDerivation rec {
+   name = "mmc-utils-${version}";
+-  version = "2018-03-27";
++  version = "2018-12-14";
+ 
+   src = fetchgit {
+     url = "git://git.kernel.org/pub/scm/linux/kernel/git/cjb/mmc-utils.git";
+-    rev = "b4fe0c8c0e57a74c01755fa9362703b60d7ee49d";
+-    sha256 = "01llwan5j40mv5p867f31lm87qh0hcyhy892say60y5pxc0mzpyn";
++    rev = "aef913e31b659462fe6b9320d241676cba97f67b";
++    sha256 = "1mak9rqjp6yvqk2h5hfil5a9gfx138h62n3cryckfbhr6fmaylm7";
+   };
+ 
+   makeFlags = "CC=${stdenv.cc.targetPrefix}cc";
