@@ -1,19 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wine{Unstable,Staging}: 4.0-rc2 -> 4.0-rc5
-Date: Thu, 10 Jan 2019 23:36:37 +0000
-Message-ID: <53602.r191464948@nixpkgs.nixlore.dev>
-In-Reply-To: <53602@nixpkgs.nixlore.dev>
-References: <53602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] piep: 0.8.0 -> 0.9.2
+Date: Thu, 10 Jan 2019 23:45:51 +0000
+Message-ID: <53783.c453305059@nixpkgs.nixlore.dev>
+In-Reply-To: <53783@nixpkgs.nixlore.dev>
+References: <53783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53602#pullrequestreview-191464948
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53783#issuecomment-453305059
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested a few D3D9 and openGL games, DXVK for both staging and unstable 32bit and WoW.
-
-Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
+@GrahamcOfBorg build python2.pkgs.piep python3.pkgs.piep
