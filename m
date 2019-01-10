@@ -1,43 +1,39 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 59/64] ants: fix build with gcc8
-Date: Thu, 10 Jan 2019 15:22:20 +0000
-Message-ID: <53760.patch.de327eccf0ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 60/64] gnuapl: fix build with gcc8
+Date: Thu, 10 Jan 2019 15:22:21 +0000
+Message-ID: <53760.patch.e5acf15be499@nixpkgs.nixlore.dev>
 In-Reply-To: <53760@nixpkgs.nixlore.dev>
 References: <53760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53760/commits/de327eccf0ca076701697d415c339047a580930c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53760/commits/e5acf15be4996517de780e80fdcefe26ae616937
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/biology/ants/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/development/interpreters/gnu-apl/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/science/biology/ants/default.nix b/pkgs/applications/science/biology/ants/default.nix
-index f54bd9af0288..3d988d553dc3 100644
---- a/pkgs/applications/science/biology/ants/default.nix
-+++ b/pkgs/applications/science/biology/ants/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, cmake, makeWrapper, itk, vtk }:
-+{ stdenv, fetchFromGitHub, fetchpatch, cmake, makeWrapper, itk, vtk }:
+diff --git a/pkgs/development/interpreters/gnu-apl/default.nix b/pkgs/development/interpreters/gnu-apl/default.nix
+index f60e5d286140..39a2f507e630 100644
+--- a/pkgs/development/interpreters/gnu-apl/default.nix
++++ b/pkgs/development/interpreters/gnu-apl/default.nix
+@@ -11,9 +11,13 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
-   _name    = "ANTs";
-@@ -12,6 +12,14 @@ stdenv.mkDerivation rec {
-     sha256 = "1hrdwv3m9xh3yf7l0rm2ggxc2xzckfb8srs88g485ibfszx7i03q";
-   };
+   buildInputs = [ readline gettext ncurses ];
  
-+  patches = [
-+    # Fix build with gcc8
-+    (fetchpatch {
-+      url = "https://github.com/ANTsX/ANTs/commit/89af9b2694715bf8204993e032fa132f80cf37bd.patch";
-+      sha256 = "1glkrwa1jmxxbmzihycxr576azjqby31jwpj165qc54c91pn0ams";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ cmake makeWrapper ];
-   buildInputs = [ itk vtk ];
+-  # Needed with GCC 7
+-  NIX_CFLAGS_COMPILE = stdenv.lib.optionalString stdenv.cc.isGNU "-Wno-error=int-in-bool-context"
+-    + stdenv.lib.optionalString stdenv.cc.isClang "-Wno-error=null-dereference";
++  # Needed with GCC 8
++  NIX_CFLAGS_COMPILE = with stdenv.lib; (optionals stdenv.cc.isGNU [
++    "-Wno-error=int-in-bool-context"
++    "-Wno-error=class-memaccess"
++    "-Wno-error=restrict"
++    "-Wno-error=format-truncation"
++   ]) ++ optional stdenv.cc.isClang "-Wno-error=null-dereference";
  
+   patchPhase = stdenv.lib.optionalString stdenv.isDarwin ''
+     substituteInPlace src/LApack.cc --replace "malloc.h" "malloc/malloc.h"
