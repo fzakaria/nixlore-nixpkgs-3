@@ -1,33 +1,68 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "Lily Ballard" <lily@sb.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hexyl: init at 0.3.0
-Date: Thu, 10 Jan 2019 02:26:16 +0000
-Message-ID: <53728@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hexyl: init at 0.3.0
+Date: Thu, 10 Jan 2019 02:26:17 +0000
+Message-ID: <53728.patch.96bffeb8654e@nixpkgs.nixlore.dev>
+In-Reply-To: <53728@nixpkgs.nixlore.dev>
+References: <53728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53728/commits/96bffeb8654e6b18fd5ff80c8f23350a160fd4f2
 X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/hexyl/default.nix | 29 +++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix   |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/tools/misc/hexyl/default.nix
 
-I left the maintainers empty as I don't particularly want to be on the hook for keeping this up-to-date. I'm hoping @dywedir will consent to maintain it as they already maintain the similar `fd` and `bat` packages by the same author.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53728
-base-commit: 6b817682977cd630026c96d0352bb4afcc6af890
+diff --git a/pkgs/tools/misc/hexyl/default.nix b/pkgs/tools/misc/hexyl/default.nix
+new file mode 100644
+index 000000000000..6787549e053b
+--- /dev/null
++++ b/pkgs/tools/misc/hexyl/default.nix
+@@ -0,0 +1,29 @@
++{ stdenv, fetchFromGitHub, rustPlatform }:
++
++rustPlatform.buildRustPackage rec {
++  name    = "hexyl-${version}";
++  version = "0.3.0";
++
++  src = fetchFromGitHub {
++    owner  = "sharkdp";
++    repo   = "hexyl";
++    rev    = "v${version}";
++    sha256 = "138w6czi62dpw6gcd3yqpk7lns7m89kwbgm1d1i5lnzsqck3wb4s";
++  };
++
++  cargoSha256 = "01m8n7yl3yqr8kj0dl1wfaz724da17hs3sb1fbncv64l6qpvdka1";
++
++  meta = with stdenv.lib; {
++    description = "A command-line hex viewer";
++    longDescription = ''
++      `hexyl` is a simple hex viewer for the terminal. It uses a colored
++      output to distinguish different categories of bytes (NULL bytes,
++      printable ASCII characters, ASCII whitespace characters, other ASCII
++      characters and non-ASCII).
++    '';
++    homepage    = https://github.com/sharkdp/hexyl;
++    license     = with licenses; [ asl20 /* or */ mit ];
++    maintainers = [];
++    platforms   = platforms.linux ++ platforms.darwin;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 20d682fcedba..ffe4dda6b7fc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1498,6 +1498,8 @@ in
+ 
+   hexio = callPackage ../development/tools/hexio { };
+ 
++  hexyl = callPackage ../tools/misc/hexyl { };
++
+   hid-listen = callPackage ../tools/misc/hid-listen { };
+ 
+   home-manager = callPackage ../tools/package-management/home-manager {};
