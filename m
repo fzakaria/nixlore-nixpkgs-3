@@ -1,62 +1,71 @@
 From: "Jake Waksbaum" <jake.waksbaum@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] pythonPackages.logzero: init at 1.5.0
-Date: Thu, 10 Jan 2019 23:16:43 +0000
-Message-ID: <53782.patch.fe4f244c195d@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] google-music-scripts: init at 3.0.0
+Date: Thu, 10 Jan 2019 23:16:44 +0000
+Message-ID: <53782.patch.bc820fa1e4d8@nixpkgs.nixlore.dev>
 In-Reply-To: <53782@nixpkgs.nixlore.dev>
 References: <53782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53782/commits/fe4f244c195de29111e2f51181d6fbb09036c667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53782/commits/bc820fa1e4d84f44cf495e0b4601b4b5621257d0
 X-GitHub-Login: jbaum98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/logzero/default.nix        | 23 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/python-modules/logzero/default.nix
+ .../audio/google-music-scripts/default.nix    | 32 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/tools/audio/google-music-scripts/default.nix
 
-diff --git a/pkgs/development/python-modules/logzero/default.nix b/pkgs/development/python-modules/logzero/default.nix
+diff --git a/pkgs/tools/audio/google-music-scripts/default.nix b/pkgs/tools/audio/google-music-scripts/default.nix
 new file mode 100644
-index 000000000000..098d9f3e06d8
+index 000000000000..a718ea557469
 --- /dev/null
-+++ b/pkgs/development/python-modules/logzero/default.nix
-@@ -0,0 +1,23 @@
-+{ lib, buildPythonPackage, fetchPypi, pytest }:
++++ b/pkgs/tools/audio/google-music-scripts/default.nix
+@@ -0,0 +1,32 @@
++{ lib, python3 }:
 +
-+buildPythonPackage rec {
-+  pname = "logzero";
-+  version = "1.5.0";
++python3.pkgs.buildPythonApplication rec {
++  pname = "google-music-scripts";
++  version = "3.0.0";
 +
-+  src = fetchPypi {
++  src = python3.pkgs.fetchPypi {
 +    inherit pname version;
-+    sha256 = "0hli2wgwxxackrk1ybmlpdd0rzms6blm11zzwlvrzykd8cp1xyil";
++    sha256 = "12risivi11z3shrgs1kpi7x6lvk113cbp3dnczw9mmqhb4mmwviy";
 +  };
 +
-+  checkInputs = [ pytest ];
-+  checkPhase = ''
-+    pytest
-+  '';
++  propagatedBuildInputs = with python3.pkgs; [
++    appdirs
++    audio-metadata
++    click
++    click-default-group
++    google-music
++    google-music-utils
++    logzero
++    tomlkit
++  ];
++
++  # No tests
++  doCheck = false;
 +
 +  meta = with lib; {
-+    homepage = https://github.com/metachris/logzero;
-+    description = "Robust and effective logging for Python 2 and 3";
++    homepage = https://github.com/thebigmunch/google-music-scripts;
++    description = "A CLI utility for interacting with Google Music";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ jakewaksbaum ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0ca14480093f..fe5a6a2ad517 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -428,6 +428,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 08717d34b779..97b2788504fd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3045,6 +3045,8 @@ in
  
-   logster = callPackage ../development/python-modules/logster { };
+   google-compute-engine-oslogin = callPackage ../tools/virtualization/google-compute-engine-oslogin { };
  
-+  logzero = callPackage ../development/python-modules/logzero { };
++  google-music-scripts = callPackage ../tools/audio/google-music-scripts { };
 +
-   mail-parser = callPackage ../development/python-modules/mail-parser { };
+   gource = callPackage ../applications/version-management/gource { };
  
-   manhole = callPackage ../development/python-modules/manhole { };
+   govc = callPackage ../tools/virtualization/govc { };
