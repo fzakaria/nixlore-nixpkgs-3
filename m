@@ -1,15 +1,15 @@
-From: "AmineChikhaoui" <AmineChikhaoui@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] aws-xray-daemon-V3.0.0 | awx-xray-daemon: init at V3.0.0
-Date: Thu, 10 Jan 2019 14:49:00 +0000
-Message-ID: <53565.c453121095@nixpkgs.nixlore.dev>
-In-Reply-To: <53565@nixpkgs.nixlore.dev>
-References: <53565@nixpkgs.nixlore.dev>
+Subject: Re: [Hydra] trunk-combined fails to evaluate
+Date: Thu, 10 Jan 2019 14:51:36 +0000
+Message-ID: <53751.c453122066@nixpkgs.nixlore.dev>
+In-Reply-To: <53751@nixpkgs.nixlore.dev>
+References: <53751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53565#issuecomment-453121095
-X-GitHub-Login: AmineChikhaoui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53751#issuecomment-453122066
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build aws-xray-daemon
+I think it's possible (without any tangible proof) that we were at a tipping point, and things need to be verified with regards to memory consumption and that task. The addition of aarch64 as a supported system will need this to be fixed, since the change was backtracked until it works. What's been done is to add it as a limited supported platform, which adds some overhead, but AFAICT much less than evaluating the whole aarch64 release set.
