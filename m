@@ -1,36 +1,34 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/64] iasl: 20181213 -> 20190108
-Date: Thu, 10 Jan 2019 15:21:26 +0000
-Message-ID: <53760.patch.80c04b8adceb@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/64] pfixtools: fix build with gcc8
+Date: Thu, 10 Jan 2019 15:21:27 +0000
+Message-ID: <53760.patch.2bf5d9dad1fa@nixpkgs.nixlore.dev>
 In-Reply-To: <53760@nixpkgs.nixlore.dev>
 References: <53760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53760/commits/80c04b8adceb1e3c2d401b3cd242f3c43cf4aec1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53760/commits/2bf5d9dad1faaf4ba1373fbacceecbe257c2c281
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/iasl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/mail/postfix/pfixtools.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/iasl/default.nix b/pkgs/development/compilers/iasl/default.nix
-index 7b0b1f2fb417..422abd3cbede 100644
---- a/pkgs/development/compilers/iasl/default.nix
-+++ b/pkgs/development/compilers/iasl/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/servers/mail/postfix/pfixtools.nix b/pkgs/servers/mail/postfix/pfixtools.nix
+index 8c00bcdbee25..bf59bd8d5eea 100644
+--- a/pkgs/servers/mail/postfix/pfixtools.nix
++++ b/pkgs/servers/mail/postfix/pfixtools.nix
+@@ -41,7 +41,10 @@ stdenv.mkDerivation {
+                       --replace /bin/bash ${bash}/bin/bash;
+   '';
  
- stdenv.mkDerivation rec {
-   name = "iasl-${version}";
--  version = "20181213";
-+  version = "20190108";
+-  NIX_CFLAGS_COMPILE = "-Wno-error=unused-result -Wno-error=nonnull-compare";
++  NIX_CFLAGS_COMPILE = [
++    "-Wno-error=unused-result" "-Wno-error=nonnull-compare"
++    "-Wno-error=format-truncation"
++  ];
  
-   src = fetchurl {
-     url = "https://acpica.org/sites/acpica/files/acpica-unix-${version}.tar.gz";
--    sha256 = "1vgqlv9pvxc52faxixpgz7hi1awqmj88bw5vqn3bldf6fmkh147w";
-+    sha256 = "0bqhr3ndchvfhxb31147z8gd81dysyz5dwkvmp56832d0js2564q";
-   };
+   makeFlags = "DESTDIR=$(out) prefix=";
  
-   NIX_CFLAGS_COMPILE = "-O3";
