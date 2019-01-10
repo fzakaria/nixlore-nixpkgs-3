@@ -1,73 +1,74 @@
 From: "Jake Waksbaum" <jake.waksbaum@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/11] pythonPackages.tenacity: init at 5.0.2
-Date: Thu, 10 Jan 2019 23:16:40 +0000
-Message-ID: <53782.patch.13d5fa67205c@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/11] pythonPackages.google-music-utils: init at 2.0.0
+Date: Thu, 10 Jan 2019 23:16:41 +0000
+Message-ID: <53782.patch.e9e7c08ca6b0@nixpkgs.nixlore.dev>
 In-Reply-To: <53782@nixpkgs.nixlore.dev>
 References: <53782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53782/commits/13d5fa67205c4db0d165ae7aaaa3b075872c73d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53782/commits/e9e7c08ca6b0c77a35154e16e2cf4b0bf82263fb
 X-GitHub-Login: jbaum98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/tenacity/default.nix       | 34 +++++++++++++++++++
+ .../google-music-utils/default.nix            | 35 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/tenacity/default.nix
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/google-music-utils/default.nix
 
-diff --git a/pkgs/development/python-modules/tenacity/default.nix b/pkgs/development/python-modules/tenacity/default.nix
+diff --git a/pkgs/development/python-modules/google-music-utils/default.nix b/pkgs/development/python-modules/google-music-utils/default.nix
 new file mode 100644
-index 000000000000..596fa6b825fc
+index 000000000000..d7fb8a917076
 --- /dev/null
-+++ b/pkgs/development/python-modules/tenacity/default.nix
-@@ -0,0 +1,34 @@
-+{ lib, buildPythonPackage, fetchPypi, isPy27
-+, pbr, six, futures, monotonic
-+, pytest, sphinx, tornado
++++ b/pkgs/development/python-modules/google-music-utils/default.nix
+@@ -0,0 +1,35 @@
++{ lib, buildPythonPackage, fetchFromGitHub, pythonOlder
++, audio-metadata, multidict, wrapt
++, pytest
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "tenacity";
-+  version = "5.0.2";
++  pname = "google-music-utils";
++  version = "2.0.0";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1rjbj9wks7b7n75mbm01y0g2ngyai8yi05ck9gicmcdyix7vw42c";
++  # Pypi tarball doesn't contain tests
++  src = fetchFromGitHub {
++    owner = "thebigmunch";
++    repo = "google-music-utils";
++    rev = version;
++    sha256 = "0i5zcr1ypnxizi41s3lrplz9m9rmb56s5iihjx61kbybxcq2b6gk";
 +  };
 +
-+  nativeBuildInputs = [ pbr ];
-+  propagatedBuildInputs = [ six ]
-+    ++ lib.optionals isPy27 [ futures monotonic ];
++  propagatedBuildInputs = [
++    audio-metadata multidict wrapt
++  ];
 +
-+  checkInputs = [ pytest sphinx tornado ];
-+  checkPhase = (if isPy27 then ''
-+    pytest --ignore='tenacity/tests/test_asyncio.py'
-+  '' else ''
++  checkInputs = [ pytest ];
++  checkPhase = ''
 +    pytest
-+  '') + ''
-+    sphinx-build -a -E -W -b doctest doc/source doc/build
 +  '';
 +
++  disabled = pythonOlder "3.6";
++
 +  meta = with lib; {
-+    homepage = https://github.com/jd/tenacity;
-+    description = "Retrying library for Python";
-+    license = licenses.asl20;
++    homepage = https://github.com/thebigmunch/google-music-utils;
++    description = "A set of utility functionality for google-music and related projects";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ jakewaksbaum ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index eb70dd620a7f..164c0b99d885 100644
+index 164c0b99d885..c7a513acc26e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -772,6 +772,8 @@ in {
+@@ -1799,6 +1799,8 @@ in {
  
-   sniffio = callPackage ../development/python-modules/sniffio { };
+   google-music-proto = callPackage ../development/python-modules/google-music-proto { };
  
-+  tenacity = callPackage ../development/python-modules/tenacity { };
++  google-music-utils = callPackage ../development/python-modules/google-music-utils { };
 +
-   tokenserver = callPackage ../development/python-modules/tokenserver {};
+   gpapi = callPackage ../development/python-modules/gpapi { };
+   gplaycli = callPackage ../development/python-modules/gplaycli { };
  
-   toml = callPackage ../development/python-modules/toml { };
