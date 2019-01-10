@@ -1,15 +1,26 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "schmittlauch" <schmittlauch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: add fake hashes
-Date: Thu, 10 Jan 2019 13:31:03 +0000
-Message-ID: <53754.c453096318@nixpkgs.nixlore.dev>
-In-Reply-To: <53754@nixpkgs.nixlore.dev>
-References: <53754@nixpkgs.nixlore.dev>
+Subject: systemd-journald: fix CVE-2018-16864 and CVE-2018-16865
+Date: Thu, 10 Jan 2019 13:31:14 +0000
+Message-ID: <53755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53754#issuecomment-453096318
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53755
+X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe make them more recognisable in output? Something like all 0's or all 1's, so that you know that it isn't the hash you're looking for. (Even better would be a specialised error message that doesn't mention the place-holder, but that would probably be non-trivial to implement)
+## Issue description
+
+Recently, [3 vulnerabilities have been discovered in systemd-journald](https://www.qualys.com/2019/01/09/system-down/system-down.txt), 2 of them being memory corruptions and 1 being an information leak/ buffer overflow.
+While the 3rd vulnerability has already (accidentally) been fixed in systemd 235 (NixOS 18.09 uses 239), the 2 memory corruptions remain an issue.
+
+[Patches for systemd master are available here](https://github.com/systemd/systemd/pull/11374).
+
+These are the Debian security tracker bugs for reference: [CVE-2018-16865](https://security-tracker.debian.org/tracker/CVE-2018-16865), [CVE-2018-16864](https://security-tracker.debian.org/tracker/CVE-2018-16864)
+
+On a longer term scale we should think about enabling more security mechanisms in NixOS, as these vulnerabilities could've been made unexploitable by the `-fstack-clash-protection` gcc flag, as done in openSUSE and Fedora.
+See [this discourse thread](https://discourse.nixos.org/t/userland-hardening-with-gcc-fstack-clash-protection/1854) or #53753 for further discussion.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/53755
