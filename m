@@ -1,35 +1,30 @@
-From: "tzemanovic" <tzemanovic@users.noreply.github.com>
+From: "tzemanovic" <tzemanovic@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Node packages.elm live
-Date: Thu, 10 Jan 2019 08:28:50 +0000
-Message-ID: <53739@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nodePackages: add elm-live
+Date: Thu, 10 Jan 2019 08:28:51 +0000
+Message-ID: <53739.patch.303612e5dd7b@nixpkgs.nixlore.dev>
+In-Reply-To: <53739@nixpkgs.nixlore.dev>
+References: <53739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53739/commits/303612e5dd7bed516b84d3cc9ddc552f989ec2b2
 X-GitHub-Login: tzemanovic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Added [elm-live](https://github.com/wking-io/elm-live) node package - live dev server for Elm.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/node-packages/node-packages-v10.json | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53739
-base-commit: 63ffed17db75b5b74534d49806b83994ac1bdf52
+diff --git a/pkgs/development/node-packages/node-packages-v10.json b/pkgs/development/node-packages/node-packages-v10.json
+index c287ea6d2e61..224670341a2d 100644
+--- a/pkgs/development/node-packages/node-packages-v10.json
++++ b/pkgs/development/node-packages/node-packages-v10.json
+@@ -19,6 +19,7 @@
+ , "dhcp"
+ , "dnschain"
+ , "elasticdump"
++, "elm-live"
+ , "elm-oracle"
+ , "elm-test"
+ , "emoj"
