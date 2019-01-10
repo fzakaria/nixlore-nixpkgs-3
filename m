@@ -1,27 +1,35 @@
-From: "tbenst" <tbenst@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] bftools: init at 5.9.2
-Date: Thu, 10 Jan 2019 19:58:17 +0000
-Message-ID: <53769.rc246901138@nixpkgs.nixlore.dev>
-In-Reply-To: <53769.rc246888248@nixpkgs.nixlore.dev>
-References: <53769@nixpkgs.nixlore.dev> <53769.rc246888248@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] matrix-synapse: 0.33.9 -> 0.34.0.1 (CVE-2019-5885) [18.09 backport]
+Date: Thu, 10 Jan 2019 19:59:56 +0000
+Message-ID: <53775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53769#discussion_r246901138
-X-GitHub-Login: tbenst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53775
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/biology/bftools/default.nix b/pkgs/applications/science/biology/bftools/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +
-> +  postFixup = ''
-> +        for script in "$out"/bin/*; do
-> +          wrapProgram "$script" --prefix PATH : "${lib.makeBinPath [ openjdk ]}"
-> +        done
-> +      '';
-> +
-> +  buildInputs = [ unzip pkgs.makeWrapper ];
+###### Motivation for this change
 
-done thx
+Backport of https://github.com/NixOS/nixpkgs/pull/53772
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53775
+base-commit: 76cebbcf08fa016937ed72905cd05dd3d2c74032
