@@ -1,36 +1,30 @@
-From: "xeji" <36407913+xeji@users.noreply.github.com>
+From: "Uli Baum" <xeji@cat3.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] pythonPackages.BTrees: fix build (#46588)
-Date: Thu, 10 Jan 2019 20:00:46 +0000
-Message-ID: <53775.patch.68b7de9e2e26@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] btanks: mark as broken
+Date: Thu, 10 Jan 2019 20:00:47 +0000
+Message-ID: <53775.patch.ba757ffdc940@nixpkgs.nixlore.dev>
 In-Reply-To: <53775@nixpkgs.nixlore.dev>
 References: <53775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53775/commits/68b7de9e2e265fcec9255c729fcb152e7c71227c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53775/commits/ba757ffdc94061002e18e15d04095129c426dc56
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-a test case failed since the update to 4.5.1, disable it
+no successful hydra build since 2018-03-16, last upstream release 2009.
 ---
- pkgs/development/python-modules/btrees/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/games/btanks/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/btrees/default.nix b/pkgs/development/python-modules/btrees/default.nix
-index c96d305a7f61..665d5347bbaf 100644
---- a/pkgs/development/python-modules/btrees/default.nix
-+++ b/pkgs/development/python-modules/btrees/default.nix
-@@ -15,6 +15,12 @@ buildPythonPackage rec {
-   propagatedBuildInputs = [ persistent zope_interface ];
-   checkInputs = [ zope_testrunner ];
- 
-+  # disable a failing test that looks broken
-+  postPatch = ''
-+    substituteInPlace BTrees/tests/common.py \
-+      --replace "testShortRepr" "no_testShortRepr"
-+  '';
-+
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "dcc096c3cf92efd6b9365951f89118fd30bc209c9af83bf050a28151a9992786";
+diff --git a/pkgs/games/btanks/default.nix b/pkgs/games/btanks/default.nix
+index 8379e1aa7bb2..d606662323f3 100644
+--- a/pkgs/games/btanks/default.nix
++++ b/pkgs/games/btanks/default.nix
+@@ -32,5 +32,6 @@ stdenv.mkDerivation rec {
+     homepage = https://sourceforge.net/projects/btanks/;
+     description = "Fast 2d tank arcade game";
+     license = stdenv.lib.licenses.gpl2Plus;
++    broken = true; # 2018-09-13, no successful build since 2018-03-16
+   };
+ }
