@@ -1,15 +1,31 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] piep: 0.8.0 -> 0.9.2
-Date: Thu, 10 Jan 2019 23:47:25 +0000
-Message-ID: <53783.merged.1547164045@nixpkgs.nixlore.dev>
-In-Reply-To: <53783@nixpkgs.nixlore.dev>
-References: <53783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] google-music-scripts: init at 3.0.0
+Date: Thu, 10 Jan 2019 23:57:06 +0000
+Message-ID: <53782.rc246964776@nixpkgs.nixlore.dev>
+In-Reply-To: <53782.patch.bffc32260ffe@nixpkgs.nixlore.dev>
+References: <53782@nixpkgs.nixlore.dev> <53782.patch.bffc32260ffe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53783
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53782#discussion_r246964776
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e96bfb27cc5f4d1bf5fa32dbbeeffff4828c813.
+> diff --git a/pkgs/development/python-modules/bidict/default.nix b/pkgs/development/python-modules/bidict/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +    sortedcollections
+> +    sortedcontainers
+> +  ];
+> +
+> +  meta = with lib; {
+> +    homepage = https://github.com/jab/bidict;
+> +    description = "Efficient, Pythonic bidirectional map data structures and related functionality";
+> +    license = licenses.mpl2;
+
+```suggestion
+    license = licenses.mpl20;
+```
+
+This will fix eval. Licenses attrs can be seen https://github.com/NixOS/nixpkgs/blob/master/lib/licenses.nix
