@@ -1,31 +1,35 @@
 From: "Eric Bailey" <eric@ericb.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] noweb: use clang on darwin
-Date: Thu, 10 Jan 2019 06:39:10 +0000
-Message-ID: <53734.patch.3f2ba625d676@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] noweb: remove noweb_awk
+Date: Thu, 10 Jan 2019 06:39:11 +0000
+Message-ID: <53734.patch.6db22bca4b39@nixpkgs.nixlore.dev>
 In-Reply-To: <53734@nixpkgs.nixlore.dev>
 References: <53734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53734/commits/3f2ba625d676f96ddbfd4a83480997989e61f183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53734/commits/6db22bca4b39fe9a95e7afc3a0c1078c01eb1257
 X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/literate-programming/noweb/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/top-level/all-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/literate-programming/noweb/default.nix b/pkgs/development/tools/literate-programming/noweb/default.nix
-index 333491d9a3d2..43cb6e6c2c75 100644
---- a/pkgs/development/tools/literate-programming/noweb/default.nix
-+++ b/pkgs/development/tools/literate-programming/noweb/default.nix
-@@ -23,6 +23,8 @@ let noweb = stdenv.mkDerivation rec {
-   makeFlags = stdenv.lib.optionals (!isNull icon-lang) [
-     "LIBSRC=icon"
-     "ICONC=icont"
-+  ] ++ stdenv.lib.optionals stdenv.isDarwin [
-+    "CC=clang"
-   ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ee3fc2477eed..6b65d2441b96 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9684,9 +9684,9 @@ in
+     gconf = pkgs.gnome2.GConf;
+   };
  
-   installFlags = [
+-  noweb = noweb_icon;
+-  noweb_awk = noweb_icon.override { icon-lang = null; };
+-  noweb_icon = callPackage ../development/tools/literate-programming/noweb { };
++  # NOTE: Override and set icon-lang = null to use Awk instead of Icon.
++  noweb = callPackage ../development/tools/literate-programming/noweb { };
++
+   nuweb = callPackage ../development/tools/literate-programming/nuweb { tex = texlive.combined.scheme-small; };
+ 
+   nrfutil = callPackage ../development/tools/misc/nrfutil { };
