@@ -1,36 +1,15 @@
-From: "Simon Lackerbauer" <simon@lackerbauer.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] atlassian-jira: 7.12.0 -> 7.12.1
-Date: Thu, 10 Jan 2019 20:01:23 +0000
-Message-ID: <53775.patch.a431f3e35d68@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] Merge pull request #46566 from Mic92/ncm2
+Date: Thu, 10 Jan 2019 20:01:24 +0000
+Message-ID: <53775.patch.cfc8e26ce540@nixpkgs.nixlore.dev>
 In-Reply-To: <53775@nixpkgs.nixlore.dev>
 References: <53775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53775/commits/a431f3e35d68debdb16537e4563dd290dbe15500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53775/commits/cfc8e26ce540a02fc8cffe8d2cf0a67cd7f393ba
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/atlassian/jira.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/atlassian/jira.nix b/pkgs/servers/atlassian/jira.nix
-index 1bff3ad379dd..46a78e1c5bd5 100644
---- a/pkgs/servers/atlassian/jira.nix
-+++ b/pkgs/servers/atlassian/jira.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "atlassian-jira-${version}";
--  version = "7.12.0";
-+  version = "7.12.1";
- 
-   src = fetchurl {
-     url = "https://downloads.atlassian.com/software/jira/downloads/atlassian-jira-software-${version}.tar.gz";
--    sha256 = "0kpsgq54xs43rwhg9zwh869jl64ywhb4fcyp5sq1zd19y5cqfnkn";
-+    sha256 = "0qk72dq53kk40m8rz7i3r45cgrka2s1682b8d3kzdmmhclnzbaym";
-   };
- 
-   phases = [ "unpackPhase" "buildPhase" "installPhase" "fixupPhase" ];
+[nixlore: commit cfc8e26ce540a02fc8cffe8d2cf0a67cd7f393ba is a merge and has no patch of its own.]
