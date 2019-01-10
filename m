@@ -1,119 +1,74 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "Christopher Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] buildRustCrate: add test cases
-Date: Thu, 10 Jan 2019 20:01:31 +0000
-Message-ID: <53775.patch.0f95d0554817@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] parmetis: init at 4.0.3 (#46615)
+Date: Thu, 10 Jan 2019 20:01:32 +0000
+Message-ID: <53775.patch.3c2a74719a88@nixpkgs.nixlore.dev>
 In-Reply-To: <53775@nixpkgs.nixlore.dev>
 References: <53775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53775/commits/0f95d05548171ba14c4424c735f05633edccd1a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53775/commits/3c2a74719a8877b9129568335c14c4bb8b0eba27
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../rust/build-rust-crate/test/default.nix    | 81 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
- 2 files changed, 82 insertions(+)
- create mode 100644 pkgs/build-support/rust/build-rust-crate/test/default.nix
+ .../science/math/parmetis/default.nix         | 33 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 +++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/libraries/science/math/parmetis/default.nix
 
-diff --git a/pkgs/build-support/rust/build-rust-crate/test/default.nix b/pkgs/build-support/rust/build-rust-crate/test/default.nix
+diff --git a/pkgs/development/libraries/science/math/parmetis/default.nix b/pkgs/development/libraries/science/math/parmetis/default.nix
 new file mode 100644
-index 000000000000..e5e77c93555d
+index 000000000000..6091031a115a
 --- /dev/null
-+++ b/pkgs/build-support/rust/build-rust-crate/test/default.nix
-@@ -0,0 +1,81 @@
-+{ lib, stdenv, buildRustCrate, runCommand, writeTextFile, symlinkJoin }:
-+let
-+  mkCrate = args: let
-+      p = {
-+        crateName = "nixtestcrate";
-+        version = "0.1.0";
-+        authors = [ "Test <test@example.com>" ];
-+      } // args;
-+    in buildRustCrate p;
++++ b/pkgs/development/libraries/science/math/parmetis/default.nix
+@@ -0,0 +1,33 @@
++{ stdenv
++, fetchurl
++, cmake
++, mpi
++}:
 +
-+    mkFile = destination: text: writeTextFile {
-+      name = "src";
-+      destination = "/${destination}";
-+      inherit text;
++stdenv.mkDerivation rec {
++  name = "parmetis-${version}";
++  version = "4.0.3";
++
++  src = fetchurl {
++    url = "http://glaros.dtc.umn.edu/gkhome/fetch/sw/parmetis/parmetis-${version}.tar.gz";
++    sha256 = "0pvfpvb36djvqlcc3lq7si0c5xpb2cqndjg8wvzg35ygnwqs5ngj";
 +  };
 +
-+  mkBin = name: mkFile name ''
-+    use std::env;
-+    fn main() {
-+      let name: String = env::args().nth(0).unwrap();
-+      println!("executed {}", name);
-+    }
++  buildInputs = [ cmake mpi ];
++
++  # metis and GKlib are packaged with distribution
++  # AUR https://aur.archlinux.org/packages/parmetis/ has reported that
++  # it easier to build with the included packages as opposed to using the metis
++  # package. Compilation time is short.
++  configurePhase = ''
++    make config metis_path=$PWD/metis gklib_path=$PWD/metis/GKlib prefix=$out
 +  '';
 +
-+  mkLib = name: mkFile name "pub fn test() -> i32 { return 23; }";
-+
-+  mkTest = crateArgs: let
-+    crate = mkCrate crateArgs;
-+    binaries = map (v: ''"${v.name}"'') (crateArgs.crateBin or []);
-+    isLib = crateArgs ? libName || crateArgs ? libPath;
-+    crateName = crateArgs.crateName or "nixtestcrate";
-+    libName = crateArgs.libName or crateName;
-+
-+    libTestBinary = if !isLib then null else mkCrate {
-+      crateName = "run-test-${crateName}";
-+      dependencies = [ crate ];
-+      src = mkFile "src/main.rs" ''
-+        extern crate ${libName};
-+        fn main() {
-+          assert_eq!(${libName}::test(), 23);
-+        }
-+      '';
-+    };
-+
-+    in runCommand "run-buildRustCrate-${crateName}-test" {
-+      nativeBuildInputs = [ crate ];
-+    } ''
-+      ${lib.concatStringsSep "\n" binaries}
-+      ${lib.optionalString isLib ''
-+          test -e ${crate}/lib/*.rlib || exit 1
-+          ${libTestBinary}/bin/run-test-${crateName}
-+      ''}
-+      touch $out
-+  '';
-+  in rec {
-+
-+  tests = let
-+    cases = {
-+      libPath =  { libPath = "src/my_lib.rs"; src = mkLib "src/my_lib.rs"; };
-+      srcLib =  { src = mkLib "src/lib.rs"; };
-+      customLibName =  { libName = "test_lib"; src = mkLib "src/test_lib.rs"; };
-+      customLibNameAndLibPath =  { libName = "test_lib"; libPath = "src/best-lib.rs"; src = mkLib "src/best-lib.rs"; };
-+      crateBinWithPath =  { crateBin = [{ name = "test_binary1"; path = "src/foobar.rs"; }]; src = mkBin "src/foobar.rs"; };
-+      crateBinNoPath1 =  { crateBin = [{ name = "my-binary2"; }]; src = mkBin "src/my_binary2.rs"; };
-+      crateBinNoPath2 =  {
-+        crateBin = [{ name = "my-binary3"; } { name = "my-binary4"; }];
-+        src = symlinkJoin {
-+          name = "buildRustCrateMultipleBinariesCase";
-+          paths = [ (mkBin "src/bin/my_binary3.rs") (mkBin "src/bin/my_binary4.rs") ];
-+        };
-+      };
-+      crateBinNoPath3 =  { crateBin = [{ name = "my-binary5"; }]; src = mkBin "src/bin/main.rs"; };
-+      crateBinNoPath4 =  { crateBin = [{ name = "my-binary6"; }]; src = mkBin "src/main.rs";};
-+    };
-+  in lib.mapAttrs (key: value: mkTest (value // lib.optionalAttrs (!value?crateName) { crateName = key; })) cases;
-+  test = runCommand "run-buildRustCrate-tests" {
-+    nativeBuildInputs = builtins.attrValues tests;
-+  } "
-+    touch $out
-+  ";
++  meta = with stdenv.lib; {
++    description = "ParMETIS is an MPI-based parallel library that implements a variety of algorithms for partitioning unstructured graphs, meshes, and for computing fill-reducing orderings of sparse matrices";
++    homepage = http://glaros.dtc.umn.edu/gkhome/metis/parmetis/overview;
++    platforms = platforms.all;
++    license = licenses.cc-by-nc-sa-20;
++    maintainers = [ maintainers.costrouc ];
++  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 784a271845ae..1823fa7a12fc 100644
+index b77806ddec69..e29c2db3577c 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7178,6 +7178,7 @@ with pkgs;
-   inherit (rust) cargo rustc;
+@@ -20839,6 +20839,10 @@ with pkgs;
  
-   buildRustCrate = callPackage ../build-support/rust/build-rust-crate { };
-+  buildRustCrateTests = recurseIntoAttrs (callPackage ../build-support/rust/build-rust-crate/test { }).tests;
+   petsc = callPackage ../development/libraries/science/math/petsc { };
  
-   cargo-vendor = callPackage ../build-support/rust/cargo-vendor { };
- 
++  parmetis = callPackage ../development/libraries/science/math/parmetis {
++    mpi = openmpi;
++  };
++
+   scs = callPackage ../development/libraries/science/math/scs {
+     liblapack = liblapackWithoutAtlas;
+   };
