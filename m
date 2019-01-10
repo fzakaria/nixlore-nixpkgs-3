@@ -1,39 +1,17 @@
-From: "leo60228" <iakornfeld@gmail.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] numpy: enable on pypy (without tests) Some tests fail according to PyPy docs: http://doc.pypy.org/en/latest/faq.html#should-i-install-numpy-or-numpypy
-Date: Thu, 10 Jan 2019 19:12:57 +0000
-Message-ID: <53771.patch.f9cff8aac7bf@nixpkgs.nixlore.dev>
-In-Reply-To: <53771@nixpkgs.nixlore.dev>
-References: <53771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: tramp: detect wrapped gvfsd-fuse daemon
+Date: Thu, 10 Jan 2019 19:13:00 +0000
+Message-ID: <53763.c453217327@nixpkgs.nixlore.dev>
+In-Reply-To: <53763@nixpkgs.nixlore.dev>
+References: <53763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53771/commits/f9cff8aac7bf436d79f7cbf885110ec3d92c6190
-X-GitHub-Login: leo60228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53763#issuecomment-453217327
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/numpy/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+@Mic92 the wrapper already sets `--argv0` (via [`wrapGAppsHook`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/setup-hooks/wrap-gapps-hook.sh#L45) -> [`wrapProgram`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/setup-hooks/make-wrapper.sh#L152)).
 
-diff --git a/pkgs/development/python-modules/numpy/default.nix b/pkgs/development/python-modules/numpy/default.nix
-index d66cbd77bbc5..5efca68500a4 100644
---- a/pkgs/development/python-modules/numpy/default.nix
-+++ b/pkgs/development/python-modules/numpy/default.nix
-@@ -24,7 +24,6 @@ in buildPythonPackage rec {
-     sha256 = "3d734559db35aa3697dadcea492a423118c5c55d176da2f3be9c98d4803fc2a7";
-   };
- 
--  disabled = isPyPy;
-   nativeBuildInputs = [ gfortran pytest ];
-   buildInputs = [ blas ];
- 
-@@ -58,6 +57,8 @@ in buildPythonPackage rec {
- 
-   enableParallelBuilding = true;
- 
-+  doCheck = !isPyPy;
-+  
-   checkPhase = ''
-     runHook preCheck
-     pushd dist
+However, even if it didn’t it wouldn’t help because Tramp is specifically looking at the `comm` attribute, which comes from `/proc/<pid>/comm` which, as far as I can tell, could only be changed by the program that was `exec`ed.
