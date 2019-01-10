@@ -1,64 +1,73 @@
 From: "Jake Waksbaum" <jake.waksbaum@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] pythonPackages.click-default-group: init at 1.2
-Date: Thu, 10 Jan 2019 23:16:39 +0000
-Message-ID: <53782.patch.355d49cebbcb@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] pythonPackages.tenacity: init at 5.0.2
+Date: Thu, 10 Jan 2019 23:16:40 +0000
+Message-ID: <53782.patch.13d5fa67205c@nixpkgs.nixlore.dev>
 In-Reply-To: <53782@nixpkgs.nixlore.dev>
 References: <53782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53782/commits/355d49cebbcbcf4393d80a26174d7d35db26ac99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53782/commits/13d5fa67205c4db0d165ae7aaaa3b075872c73d9
 X-GitHub-Login: jbaum98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../click-default-group/default.nix           | 25 +++++++++++++++++++
+ .../python-modules/tenacity/default.nix       | 34 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/python-modules/click-default-group/default.nix
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tenacity/default.nix
 
-diff --git a/pkgs/development/python-modules/click-default-group/default.nix b/pkgs/development/python-modules/click-default-group/default.nix
+diff --git a/pkgs/development/python-modules/tenacity/default.nix b/pkgs/development/python-modules/tenacity/default.nix
 new file mode 100644
-index 000000000000..673a570c61f0
+index 000000000000..596fa6b825fc
 --- /dev/null
-+++ b/pkgs/development/python-modules/click-default-group/default.nix
-@@ -0,0 +1,25 @@
-+{ lib, buildPythonPackage, fetchFromGitHub, click, pytest }:
++++ b/pkgs/development/python-modules/tenacity/default.nix
+@@ -0,0 +1,34 @@
++{ lib, buildPythonPackage, fetchPypi, isPy27
++, pbr, six, futures, monotonic
++, pytest, sphinx, tornado
++}:
 +
 +buildPythonPackage rec {
-+  pname = "click-default-group";
-+  version = "1.2";
++  pname = "tenacity";
++  version = "5.0.2";
 +
-+  # No tests in Pypi tarball
-+  src = fetchFromGitHub {
-+    owner = "click-contrib";
-+    repo = "click-default-group";
-+    rev = "v${version}";
-+    sha256 = "0lm2k4jvy4ilvv91niawklfnp5mp7wa8c1bicsqdfzrxmw7jliwp";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1rjbj9wks7b7n75mbm01y0g2ngyai8yi05ck9gicmcdyix7vw42c";
 +  };
 +
-+  propagatedBuildInputs = [ click ];
++  nativeBuildInputs = [ pbr ];
++  propagatedBuildInputs = [ six ]
++    ++ lib.optionals isPy27 [ futures monotonic ];
 +
-+  checkInputs = [ pytest ];
++  checkInputs = [ pytest sphinx tornado ];
++  checkPhase = (if isPy27 then ''
++    pytest --ignore='tenacity/tests/test_asyncio.py'
++  '' else ''
++    pytest
++  '') + ''
++    sphinx-build -a -E -W -b doctest doc/source doc/build
++  '';
 +
 +  meta = with lib; {
-+    homepage = https://github.com/click-contrib/click-default-group;
-+    description = "Group to invoke a command without explicit subcommand name";
-+    license = licenses.bsd3;
++    homepage = https://github.com/jd/tenacity;
++    description = "Retrying library for Python";
++    license = licenses.asl20;
 +    maintainers = with maintainers; [ jakewaksbaum ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e52f3d53824a..eb70dd620a7f 100644
+index eb70dd620a7f..164c0b99d885 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1254,6 +1254,8 @@ in {
+@@ -772,6 +772,8 @@ in {
  
-   click-completion = callPackage ../development/python-modules/click-completion {};
+   sniffio = callPackage ../development/python-modules/sniffio { };
  
-+  click-default-group = callPackage ../development/python-modules/click-default-group { };
++  tenacity = callPackage ../development/python-modules/tenacity { };
 +
-   click-didyoumean = callPackage ../development/python-modules/click-didyoumean {};
+   tokenserver = callPackage ../development/python-modules/tokenserver {};
  
-   click-log = callPackage ../development/python-modules/click-log {};
+   toml = callPackage ../development/python-modules/toml { };
