@@ -1,38 +1,27 @@
-From: "Jorge Acereda" <jacereda@gmail.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] psc-package: 0.4.2 -> 0.5.1
-Date: Thu, 10 Jan 2019 12:15:06 +0000
-Message-ID: <53749.patch.7d154f99d906@nixpkgs.nixlore.dev>
-In-Reply-To: <53749@nixpkgs.nixlore.dev>
-References: <53749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] culmus: add .otf, .pfa and .afm files
+Date: Thu, 10 Jan 2019 12:15:49 +0000
+Message-ID: <53638.rc246736912@nixpkgs.nixlore.dev>
+In-Reply-To: <53638.patch.b3b769429d56@nixpkgs.nixlore.dev>
+References: <53638@nixpkgs.nixlore.dev> <53638.patch.b3b769429d56@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53749/commits/7d154f99d9062dc7b67dd6d7e58b8fe7198d6e07
-X-GitHub-Login: jacereda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53638#discussion_r246736912
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/purescript/psc-package/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/data/fonts/culmus/default.nix b/pkgs/data/fonts/culmus/default.nix
+> @@ -3,17 +3,24 @@
+> [...]
+> +    cp -v *.otf $out/share/fonts/truetype/
+> +    cp -v fonts.scale-ttf $out/share/fonts/truetype/fonts.scale
+> +    mkdir -p $out/etc/fonts/conf.d
+> +    cp -v culmus.conf $out/etc/fonts/conf.d/39-culmus.conf
+>    '';
+>  
+> -  sha256 = "1jxg2wf4kwasp5cia00nki2lrcdnhsyh4yy7d05l0a9bim5hq2lr";
+> +  sha256 = "1lvwv15lpk4cqarh2ncl83c43fmqxnzqaqzfm251zkx6svi1l0is";
 
-diff --git a/pkgs/development/compilers/purescript/psc-package/default.nix b/pkgs/development/compilers/purescript/psc-package/default.nix
-index 24043ce47740..68b676d5a3ef 100644
---- a/pkgs/development/compilers/purescript/psc-package/default.nix
-+++ b/pkgs/development/compilers/purescript/psc-package/default.nix
-@@ -4,13 +4,13 @@ with lib;
- 
- mkDerivation rec {
-   pname = "psc-package";
--  version = "0.4.2";
-+  version = "0.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "purescript";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0xvnmpfj4c6h4gmc2c3d4gcs44527jrgfl11l2fs4ai1mc69w5zg";
-+    sha256 = "1zadbph1vha3b5hvmjvs138dcwbab49f3v63air1l6r4cvpb6831";
-   };
- 
-   isLibrary = false;
+Something strange is going on here with the hash. It already changed during the last update: https://github.com/NixOS/nixpkgs/pull/50759
