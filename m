@@ -1,58 +1,57 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/64] libselinux: 2.7 -> 2.8
-Date: Thu, 10 Jan 2019 15:21:34 +0000
-Message-ID: <53760.patch.4c4edbba3498@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/64] setools: 2017-11-10 -> 4.2.0, fix build with gcc8
+Date: Thu, 10 Jan 2019 15:21:35 +0000
+Message-ID: <53760.patch.a5f7fce141bd@nixpkgs.nixlore.dev>
 In-Reply-To: <53760@nixpkgs.nixlore.dev>
 References: <53760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53760/commits/4c4edbba3498ef9a9313301debfae4418e5ed474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53760/commits/a5f7fce141bdc1afded1986d186246b66485cd13
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/libselinux/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/setools/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/libselinux/default.nix b/pkgs/os-specific/linux/libselinux/default.nix
-index 51e1a3220941..9a19fcb067ad 100644
---- a/pkgs/os-specific/linux/libselinux/default.nix
-+++ b/pkgs/os-specific/linux/libselinux/default.nix
-@@ -9,14 +9,14 @@ with stdenv.lib;
+diff --git a/pkgs/os-specific/linux/setools/default.nix b/pkgs/os-specific/linux/setools/default.nix
+index 89375563ae67..d7b0e5e09881 100644
+--- a/pkgs/os-specific/linux/setools/default.nix
++++ b/pkgs/os-specific/linux/setools/default.nix
+@@ -8,18 +8,18 @@ with python3.pkgs;
  
- stdenv.mkDerivation rec {
-   name = "libselinux-${version}";
--  version = "2.7";
-+  version = "2.8";
-   inherit (libsepol) se_release se_url;
+ buildPythonApplication rec {
+   pname = "setools";
+-  version = "2017-11-10";
++  version = "4.2.0";
  
-   outputs = [ "bin" "out" "dev" "man" "py" ];
- 
-   src = fetchurl {
-     url = "${se_url}/${se_release}/libselinux-${version}.tar.gz";
--    sha256 = "0mwcq78v6ngbq06xmb9dvilpg0jnl2vs9fgrpakhmmiskdvc1znh";
-+    sha256 = "1qc7c6lzvhs9sdgqalg1rxni3a88d989hgrw5f8i1kj3fvn9dnri";
+   src = fetchFromGitHub {
+-    owner = "TresysTechnology";
++    owner = "SELinuxProject";
+     repo = pname;
+-    rev = "a1aa0f33f5c428d3f9fe82960ed5de36f38047f7";
+-    sha256 = "0iyj35fff93cprjkzbkg9dn5xz8dg5h2kjx3476fl625nxxskndn";
++    rev = version;
++    sha256 = "1bjwcvr6rjx79cdcvaxn68bdrnl4f2a8gnnqsngdxhkhwpddksjy";
    };
  
-   nativeBuildInputs = [ pkgconfig ] ++ optionals enablePython [ swig python ];
-@@ -35,7 +35,6 @@ stdenv.mkDerivation rec {
-     "MAN3DIR=$(man)/share/man/man3"
-     "MAN5DIR=$(man)/share/man/man5"
-     "MAN8DIR=$(man)/share/man/man8"
--    "PYSITEDIR=$(py)/${python.sitePackages}"
-     "SBINDIR=$(bin)/sbin"
-     "SHLIBDIR=$(out)/lib"
+   nativeBuildInputs = [ bison flex ];
+   buildInputs = [ libsepol swig ];
+-  propagatedBuildInputs = [ enum34 libselinux networkx ]
++  propagatedBuildInputs = [ enum34 libselinux networkx cython ]
+     ++ optionals withGraphics [ pyqt5 ];
  
-@@ -44,6 +43,10 @@ stdenv.mkDerivation rec {
+   checkInputs = [ tox checkpolicy ];
+@@ -34,8 +34,8 @@ buildPythonApplication rec {
+   '';
  
-   installTargets = [ "install" ] ++ optional enablePython "install-pywrap";
- 
-+  postInstall = ''
-+    moveToOutput "${python.sitePackages}" "$py"
-+  '';
-+
-   meta = removeAttrs libsepol.meta ["outputsToInstall"] // {
-     description = "SELinux core library";
+   meta = {
+-    description = "SELinux Tools";
+-    homepage = https://github.com/TresysTechnology/setools/wiki;
++    description = "SELinux Policy Analysis Tools";
++    homepage = https://github.com/SELinuxProject/setools;
+     license = licenses.gpl2;
+     platforms = platforms.linux;
    };
