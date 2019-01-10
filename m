@@ -1,36 +1,45 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/64] linbox: fix build with gcc8
-Date: Thu, 10 Jan 2019 15:22:00 +0000
-Message-ID: <53760.patch.ebe500e4859f@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/64] uri: 2017-07-16 -> 1.1.0, fix build with gcc8
+Date: Thu, 10 Jan 2019 15:22:01 +0000
+Message-ID: <53760.patch.c1e29f2c6486@nixpkgs.nixlore.dev>
 In-Reply-To: <53760@nixpkgs.nixlore.dev>
 References: <53760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53760/commits/ebe500e4859fb8f9bbd3223bee9779749fd43b30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53760/commits/c1e29f2c6486eabf83aecdcb5e7dad28dfcfe2c4
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/linbox/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/uri/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/linbox/default.nix b/pkgs/development/libraries/linbox/default.nix
-index a9a649e2de76..6003ea7bdd25 100644
---- a/pkgs/development/libraries/linbox/default.nix
-+++ b/pkgs/development/libraries/linbox/default.nix
-@@ -53,7 +53,12 @@ stdenv.mkDerivation rec {
-     "--enable-sage"
-   ];
+diff --git a/pkgs/development/libraries/uri/default.nix b/pkgs/development/libraries/uri/default.nix
+index 46eac0fb88bb..61246748ac73 100644
+--- a/pkgs/development/libraries/uri/default.nix
++++ b/pkgs/development/libraries/uri/default.nix
+@@ -1,15 +1,18 @@
+ { stdenv, fetchFromGitHub, cmake, doxygen }:
  
--  patches = stdenv.lib.optionals withSage [
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/linbox-team/linbox/commit/56be8673613fff87fb2329f71bceb0c793c00b82.patch";
-+      sha256 = "0lwxaxgvs17f81qnjgd03cy5lxqgpz7vap6p19dk197kmwll75ha";
-+    })
-+  ] ++ stdenv.lib.optionals withSage [
-     # https://trac.sagemath.org/ticket/24214#comment:39
-     # Will be resolved by
-     # https://github.com/linbox-team/linbox/issues/69
+-stdenv.mkDerivation {
+-  name = "uri-2017-07-16";
++stdenv.mkDerivation rec {
++  name = "uri-${version}";
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "cpp-netlib";
+     repo = "uri";
+-    rev = "ac30f19cc7a4745667a8ebd3eac68d5e70b9a4a6";
+-    sha256 = "0ys295ij071rilwkk3xq1p3sdzgb0gyybvd3f0cahh67kh8hyk6n";
++    rev = "v${version}";
++    sha256 = "148361pixrm94q6v04k13s1msa04bx9yc3djb0lxpa7dlw19vhcd";
+   };
+ 
++  NIX_CFLAGS_COMPILE = [ "-Wno-error=parentheses" ];
++
+   nativeBuildInputs = [ cmake doxygen ];
+ 
+   cmakeFlags = [
