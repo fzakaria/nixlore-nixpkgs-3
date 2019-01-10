@@ -1,29 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgsanity: init at 0.2.9
-Date: Thu, 10 Jan 2019 10:09:11 +0000
-Message-ID: <53733.rc246700492@nixpkgs.nixlore.dev>
-In-Reply-To: <53733.rc246674394@nixpkgs.nixlore.dev>
-References: <53733@nixpkgs.nixlore.dev> <53733.rc246674394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: Adds patch for fixing wifi on raspberry pi
+Date: Thu, 10 Jan 2019 10:10:14 +0000
+Message-ID: <53694.c453041280@nixpkgs.nixlore.dev>
+In-Reply-To: <53694@nixpkgs.nixlore.dev>
+References: <53694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53733#discussion_r246700492
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53694#issuecomment-453041280
+X-GitHub-Login: kwohlfahrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pgsanity/default.nix b/pkgs/development/python-modules/pgsanity/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +, postgresql }:
-> +
-> +buildPythonPackage rec {
-> +  pname = "pgsanity";
-> +  version = "0.2.9";
-> +  rev = "3bd391be1c5f0e2ce041652bdaf1d6b54424c6d8";
-> +
-> +  src = fetchFromGitHub {
+Could this be backported to `linux_4_19` on stable (18.09)? I think I am seeing the same issue there - the wifi chip is not visible even though the `brcmfmac` module loads without issues.
 
-The unreleased commits were mainly focused on getting a Docker setup working right (and one commit about FreeBSD in the README)? Correct me if I'm wrong, but I don't think that it's worth using the GitHub tarball rather than the PyPI tarball because of those commits.
-
-(A valid reason would be missing tests in the PyPI tarball for instance)
+This is a recent regression, 4.19.9 is OK, 4.19.13 is not.
