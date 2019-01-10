@@ -1,31 +1,37 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/64] telegram-cli: fix build with gcc8
-Date: Thu, 10 Jan 2019 15:21:36 +0000
-Message-ID: <53760.patch.bb15e7c89244@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/64] gfortran8: init
+Date: Thu, 10 Jan 2019 15:21:37 +0000
+Message-ID: <53760.patch.25800e757006@nixpkgs.nixlore.dev>
 In-Reply-To: <53760@nixpkgs.nixlore.dev>
 References: <53760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53760/commits/bb15e7c892447e1f1233cf604a3d7ab684253838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53760/commits/25800e75700617134cf44ccae45998931b91e3ca
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../instant-messengers/telegram/telegram-cli/default.nix        | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/top-level/all-packages.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-cli/default.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-cli/default.nix
-index 3e9ebf3fe93f..4151961216b2 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/telegram-cli/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-cli/default.nix
-@@ -11,6 +11,8 @@ stdenv.mkDerivation rec {
-     rev = "6547c0b21b977b327b3c5e8142963f4bc246187a";
-   };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 66ac0bd074e9..ac02230a8dcd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6969,6 +6969,14 @@ in
+     profiledCompiler = false;
+   });
  
-+  NIX_CFLAGS_COMPILE = [ "-Wno-error=cast-function-type" ];
++  gfortran8 = wrapCC (gcc8.cc.override {
++    name = "gfortran";
++    langFortran = true;
++    langCC = false;
++    langC = false;
++    profiledCompiler = false;
++  });
 +
-   buildInputs = [
-     libconfig libevent openssl readline zlib
-     lua5_2 python pkgconfig jansson
+   gcj = gcj6;
+   gcj6 = wrapCC (gcc6.cc.override {
+     name = "gcj";
