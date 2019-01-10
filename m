@@ -1,35 +1,43 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] x11vnc: add license
-Date: Thu, 10 Jan 2019 20:00:24 +0000
-Message-ID: <53775.patch.72305e7eaecd@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] virtualgl[Lib]: fix license
+Date: Thu, 10 Jan 2019 20:00:25 +0000
+Message-ID: <53775.patch.239a0ea2b9d3@nixpkgs.nixlore.dev>
 In-Reply-To: <53775@nixpkgs.nixlore.dev>
 References: <53775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53775/commits/72305e7eaecddfc26c781a87b7ba3c76f020a039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53775/commits/239a0ea2b9d3aad57c9ef5c2b9a2b711c5af8529
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/X11/x11vnc/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/tools/X11/virtualgl/default.nix | 1 +
+ pkgs/tools/X11/virtualgl/lib.nix     | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/X11/x11vnc/default.nix b/pkgs/tools/X11/x11vnc/default.nix
-index 2d319cccf206..2dc6d8ffd78c 100644
---- a/pkgs/tools/X11/x11vnc/default.nix
-+++ b/pkgs/tools/X11/x11vnc/default.nix
-@@ -26,9 +26,10 @@ stdenv.mkDerivation rec {
-     sed -i -e '/#!\/bin\/sh/a"PATH=${xorg.xdpyinfo}\/bin:${xorg.xauth}\/bin:$PATH\\n"' -e 's|/bin/su|/run/wrappers/bin/su|g' x11vnc/ssltools.h
-   '';
+diff --git a/pkgs/tools/X11/virtualgl/default.nix b/pkgs/tools/X11/virtualgl/default.nix
+index b0d017acf84b..aa839e6d684d 100644
+--- a/pkgs/tools/X11/virtualgl/default.nix
++++ b/pkgs/tools/X11/virtualgl/default.nix
+@@ -19,5 +19,6 @@ stdenv.mkDerivation {
  
--  meta = {
-+  meta = with stdenv.lib; {
-     description = "A VNC server connected to a real X11 screen";
-     homepage = http://www.karlrunge.com/x11vnc/;
--    platforms = stdenv.lib.platforms.linux;
-+    platforms = platforms.linux;
-+    license = licenses.gpl2;
+   meta = {
+     platforms = stdenv.lib.platforms.linux;
++    inherit (virtualglLib.meta) license;
    };
  }
+diff --git a/pkgs/tools/X11/virtualgl/lib.nix b/pkgs/tools/X11/virtualgl/lib.nix
+index c552011f3844..4c911e756330 100644
+--- a/pkgs/tools/X11/virtualgl/lib.nix
++++ b/pkgs/tools/X11/virtualgl/lib.nix
+@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+   meta = with stdenv.lib; {
+     homepage = http://www.virtualgl.org/;
+     description = "X11 GL rendering in a remote computer with full 3D hw acceleration";
+-    license = licenses.free; # many parts under different free licenses
++    license = licenses.wxWindows;
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ abbradar ];
+   };
