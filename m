@@ -1,15 +1,15 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmediaart: turn off broken tests until fixed
-Date: Thu, 10 Jan 2019 15:28:13 +0000
-Message-ID: <53738.merged.1547134093@nixpkgs.nixlore.dev>
-In-Reply-To: <53738@nixpkgs.nixlore.dev>
-References: <53738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dmd: 2.083.1 -> 2.084.0, dub: 1.12.1 -> 1.13.0, dtools: 2.083.1 -> 2.084.0, Literate: 2018-12-23 -> 2019-01-08
+Date: Thu, 10 Jan 2019 15:29:43 +0000
+Message-ID: <53666.c453136474@nixpkgs.nixlore.dev>
+In-Reply-To: <53666@nixpkgs.nixlore.dev>
+References: <53666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53738
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53666#issuecomment-453136474
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 63b88f668b1087e0a55b40c11af457d107e39d02.
+@GrahamcOfBorg build dmd
