@@ -1,23 +1,24 @@
-From: "anderslundstedt" <anderslundstedt@users.noreply.github.com>
+From: "rht" <rht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi 3 Support
-Date: Wed, 09 Jan 2019 23:28:29 +0000
-Message-ID: <22014.c452908668@nixpkgs.nixlore.dev>
-In-Reply-To: <22014@nixpkgs.nixlore.dev>
-References: <22014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchBower: fold arg in all-packages into the nix file
+Date: Thu, 10 Jan 2019 00:16:36 +0000
+Message-ID: <21906.c452922026@nixpkgs.nixlore.dev>
+In-Reply-To: <21906@nixpkgs.nixlore.dev>
+References: <21906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22014#issuecomment-452908668
-X-GitHub-Login: anderslundstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21906#issuecomment-452922026
+X-GitHub-Login: rht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Has anyone succeeded in booting NixOS from USB without any SD-card?
+It seems that consistency is reinforced only within each language ecosystem.
 
-To enable USB boot, I followed the instructions on
-
-https://www.raspberrypi.org/documentation/hardware/raspberrypi/bootmodes/msd.md
-
-If I flash Raspbian to an USB device then it boots but if I flash a NixOS install image to the same USB device it does not boot. I am using a "Sandisk Cruzer Fit 16GB" which is a compatible USB device according to
-
-https://www.raspberrypi.org/blog/pi-3-booting-part-i-usb-mass-storage-boot/
+Though globally,
+```
+$ ag buildinput | ag '\[.*packages' | wc -l
+222
+$ ag inherit | ag 'packages\)' | wc -l
+241
+```
+the former has caught up in usage.
