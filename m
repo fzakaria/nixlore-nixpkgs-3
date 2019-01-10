@@ -1,25 +1,43 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "anderslundstedt" <anderslundstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Raspberry Pi 3 Support
-Date: Thu, 10 Jan 2019 00:50:26 +0000
-Message-ID: <22014.c452928670@nixpkgs.nixlore.dev>
+Date: Thu, 10 Jan 2019 17:36:18 +0000
+Message-ID: <22014.c453185214@nixpkgs.nixlore.dev>
 In-Reply-To: <22014@nixpkgs.nixlore.dev>
 References: <22014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22014#issuecomment-452928670
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22014#issuecomment-453185214
+X-GitHub-Login: anderslundstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@anderslundstedt yes, I successfully booted NixOS from USB without SD card on a Raspberry Pi 3B (not +).
+@samueldr thanks for offering your help, I now have somehow got USB boot to work. Unfortunately I do not know exactly what I did that made it work. But  what I have now and that works is the following boot layout:
 
-Could you elaborate on "it does not boot"?
+- `/dev/sda1`: vfat with bootable flag set
+- `/dev/sda2`: ext4 with bootable flag set
+- sda2 mounted at `/`
+- `/boot/` on the ext4 partition, with contents `/boot/extlinux` and `/boot/nixos`.
+- sda1 unmounted but with contents
+  ```
+  bootcode.bin
+  config.txt
+  fixup_cd.dat
+  fixup.dat
+  fixup_db.dat
+  fixup_x.dat
+  start_cd.elf
+  start_db.elf
+  start.elf
+  start_x.elf
+  u-boot-rpi3.bin
+  ```
+  (Note that I removed the extlinux and nixos folders from sda1. I do not know whether this mattered.)
 
-[With a specific USB drive (Cruzer Edge 32GB from Sandisk) it would fail with u-boot detecting zero USB devices and the error message "unable to get device descriptor (error -110)"](https://logs.nix.samueldr.com/nixos-aarch64/2018-09-14#1536888916-1536891376;). I am not 100% positive, but I remember it worked with other drives, one I'm unsure of, and a *Samsung 64GB BAR Plus*.
+To get to the above stage without using an SD-card I had to do a lot of trial and error to get NixOS booting. In my case, I could boot from time to time when I had a USB keyboard plugged in. With only the USB stick plugged in (and sometimes with more devices plugged in) all I got was the same error message and result as @samueldr mentions above: "unable to get device descriptor (error -110)".
 
-Noting here, as it's relevant, the way the Raspberry Pi images is built is that it first boots into u-boot, which boots into the (mainline) kernel, so it's possible that a display that works fine with another Raspberry Pi distribution has troubles being initialized by our image (that's a certainty, I have a display here with issues).
+Here are some links that helped me get this to work:
 
-If you have serial output, could you confirm that at least u-boot starts, and share the error message it returns?
-
-Alternatively, could you confirm the image work on an SD card for you? That's a much more usual way to boot, and such is pretty well tested. If somehow your image doesn't boot on an SD card for you, there might be something else than USB boot at play here.
+- https://nixos.wiki/wiki/NixOS_on_ARM#Disable_use_of_.2Fboot_partition
+- https://github.com/NixOS/nixpkgs/issues/22014#issuecomment-290152982
+- https://github.com/NixOS/nixpkgs/issues/51924
