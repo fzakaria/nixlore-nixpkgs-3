@@ -1,15 +1,27 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "tbenst" <tbenst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 0.34.0 -> 0.34.0.1 (CVE-2019-5885)
-Date: Thu, 10 Jan 2019 20:06:43 +0000
-Message-ID: <53772.c453235407@nixpkgs.nixlore.dev>
-In-Reply-To: <53772@nixpkgs.nixlore.dev>
-References: <53772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] bftools: init at 5.9.2
+Date: Thu, 10 Jan 2019 20:07:11 +0000
+Message-ID: <53769.rc246903850@nixpkgs.nixlore.dev>
+In-Reply-To: <53769.rc246888074@nixpkgs.nixlore.dev>
+References: <53769@nixpkgs.nixlore.dev> <53769.rc246888074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53772#issuecomment-453235407
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53769#discussion_r246903850
+X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Merged in fc7bbfdc40c98e6921afc106592d2fea3aafe2ce, and backported in 76cebbcf08fa016937ed72905cd05dd3d2c74032
+> diff --git a/pkgs/applications/science/biology/bftools/default.nix b/pkgs/applications/science/biology/bftools/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +        done
+> +      '';
+> +
+> +  buildInputs = [ unzip pkgs.makeWrapper ];
+> +
+> +  # phases = [ "unpackPhase" "installPhase" "fixupPhase" ];
+> +
+> +  meta = with stdenv.lib; {
+
+Should this be `platforms = platforms.linux ++ platforms.darwin;` or `platforms = platforms.all;` or `platforms = platforms.unix;` or something else? Presumably should be pretty portable thanks to java but have only tested NixOS and Ubuntu
