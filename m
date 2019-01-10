@@ -1,20 +1,27 @@
-From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
+From: "tbenst" <tbenst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [Package Request] nodePackages.textlint
-Date: Thu, 10 Jan 2019 22:15:06 +0000
-Message-ID: <53781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] bftools: init at 5.9.2
+Date: Thu, 10 Jan 2019 22:15:31 +0000
+Message-ID: <53769.rc246941088@nixpkgs.nixlore.dev>
+In-Reply-To: <53769.rc246895468@nixpkgs.nixlore.dev>
+References: <53769@nixpkgs.nixlore.dev> <53769.rc246895468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53781
-X-GitHub-Login: matthew-piziak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53769#discussion_r246941088
+X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/applications/science/biology/bftools/default.nix b/pkgs/applications/science/biology/bftools/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +
+> +  postFixup = ''
+> +        for script in "$out"/bin/*; do
+> +          wrapProgram "$script" --prefix PATH : "${lib.makeBinPath [ openjdk ]}"
+> +        done
+> +      '';
+> +
+> +  buildInputs = [ unzip pkgs.makeWrapper ];
 
-[textlint](https://www.npmjs.com/package/textlint) "is an open source pluggable linting tool for natural language text".
-
-Given the difficulty of installing npm packages on NixOS systems, it would be great to have this provided under `nodePackages.textlint`.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/53781
+your explanation is great! would love to see it replace the wiki's...
