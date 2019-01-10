@@ -1,34 +1,36 @@
-From: "christoph00" <christoph00@users.noreply.github.com>
+From: "Christoph" <christoph@asche.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bitwigstudio2: 2.3.5 -> 2.4.3
-Date: Thu, 10 Jan 2019 16:25:26 +0000
-Message-ID: <53764@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] update bitwig studio to 2.4.3
+Date: Thu, 10 Jan 2019 16:25:27 +0000
+Message-ID: <53764.patch.397b87a86a8a@nixpkgs.nixlore.dev>
+In-Reply-To: <53764@nixpkgs.nixlore.dev>
+References: <53764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53764/commits/397b87a86a8a7f8b6a73328adfe81db1047e7e75
 X-GitHub-Login: christoph00
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update bitwigstudio2 to 2.4.3
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/bitwig-studio/bitwig-studio2.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53764
-base-commit: 2ac775a0845e28956b481c67f4fda3a019d4c5f9
+diff --git a/pkgs/applications/audio/bitwig-studio/bitwig-studio2.nix b/pkgs/applications/audio/bitwig-studio/bitwig-studio2.nix
+index 829bb4c67caa..1266575e3fc3 100644
+--- a/pkgs/applications/audio/bitwig-studio/bitwig-studio2.nix
++++ b/pkgs/applications/audio/bitwig-studio/bitwig-studio2.nix
+@@ -3,11 +3,11 @@
+ 
+ bitwig-studio1.overrideAttrs (oldAttrs: rec {
+   name = "bitwig-studio-${version}";
+-  version = "2.3.5";
++  version = "2.4.3";
+ 
+   src = fetchurl {
+     url    = "https://downloads.bitwig.com/stable/${version}/bitwig-studio-${version}.deb";
+-    sha256 = "1v62z08hqla8fz5m7hl9ynf2hpr0j0arm0nb5lpd99qrv36ibrsc";
++    sha256 = "17754y4ni0zj9vjxl8ldivi33gdb0nk6sdlcmlpskgffrlx8di08";
+   };
+ 
+   buildInputs = bitwig-studio1.buildInputs ++ [ ffmpeg ];
