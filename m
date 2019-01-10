@@ -1,36 +1,42 @@
-From: "leo60228" <leo60228@users.noreply.github.com>
+From: "leo60228" <iakornfeld@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Fix Numpy on PyPy
-Date: Thu, 10 Jan 2019 19:12:53 +0000
-Message-ID: <53771@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] funcsigs: fix tests on pypy3
+Date: Thu, 10 Jan 2019 19:12:54 +0000
+Message-ID: <53771.patch.08f912e7768e@nixpkgs.nixlore.dev>
+In-Reply-To: <53771@nixpkgs.nixlore.dev>
+References: <53771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53771/commits/08f912e7768e87fbe57328259363f218ff607087
 X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Numpy works on PyPy as of October 2017, but tests fail for one of its dependencies. I applied a patch from Gentoo, disabled tests on pytest for PyPy (due to an upstream bug), and disabled tests on Numpy for PyPy (since documentation claims that they fail and I'm too impatient to test).
-
-Resolves #53752
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/funcsigs/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53771
-base-commit: af32605c095f5bda84475cd4d6495dda9b198fcd
+diff --git a/pkgs/development/python-modules/funcsigs/default.nix b/pkgs/development/python-modules/funcsigs/default.nix
+index 155f866412e5..c8cd4d32b9b9 100644
+--- a/pkgs/development/python-modules/funcsigs/default.nix
++++ b/pkgs/development/python-modules/funcsigs/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, buildPythonPackage, fetchPypi
++{ stdenv, buildPythonPackage, fetchPypi, fetchpatch
+ , unittest2 }:
+ 
+ buildPythonPackage rec {
+@@ -9,6 +9,13 @@ buildPythonPackage rec {
+     inherit pname version;
+     sha256 = "0l4g5818ffyfmfs1a924811azhjj8ax9xd1cffr1mzd3ycn0zfx7";
+   };
++  
++  patches = [
++    (fetchpatch {
++      url = "https://raw.githubusercontent.com/gentoo/gentoo/fd9a5a0a3c15d7400b936ce0f0814fd4078e900c/dev-python/funcsigs/files/funcsigs-1.0.2-fix-pypy3-tests.patch";
++      sha256 = "04pqkgglqxdkvq07mbr21zlijwiw8jarrb10r4d4yxr3swn3zsl6";
++    })
++  ];
+ 
+   buildInputs = [ unittest2 ];
+ 
