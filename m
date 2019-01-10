@@ -1,15 +1,20 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] bftools: init at 5.9.2
-Date: Thu, 10 Jan 2019 22:14:39 +0000
-Message-ID: <53769.c453275345@nixpkgs.nixlore.dev>
-In-Reply-To: <53769@nixpkgs.nixlore.dev>
-References: <53769@nixpkgs.nixlore.dev>
+Subject: [Package Request] nodePackages.textlint
+Date: Thu, 10 Jan 2019 22:15:06 +0000
+Message-ID: <53781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53769#issuecomment-453275345
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53781
+X-GitHub-Login: matthew-piziak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tbenst This is why my snippet switches `fetchurl` to `fetchzip`.
+## Issue description
+
+[textlint](https://www.npmjs.com/package/textlint) "is an open source pluggable linting tool for natural language text".
+
+Given the difficulty of installing npm packages on NixOS systems, it would be great to have this provided under `nodePackages.textlint`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/53781
