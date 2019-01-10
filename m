@@ -1,13 +1,13 @@
-From: "sphaugh" <sphaugh@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/davmail: init
-Date: Tue, 08 Jan 2019 21:50:53 +0000
-Message-ID: <52096.rc246164065@nixpkgs.nixlore.dev>
+Date: Thu, 10 Jan 2019 03:05:07 +0000
+Message-ID: <52096.rc246623975@nixpkgs.nixlore.dev>
 In-Reply-To: <52096.rc246035284@nixpkgs.nixlore.dev>
 References: <52096@nixpkgs.nixlore.dev> <52096.rc246035284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52096#discussion_r246164065
-X-GitHub-Login: sphaugh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52096#discussion_r246623975
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        type = with types; nullOr path;
 > +        description = "Path to the davmail configuration file.";
 
-davmail would be useless in this scenario. How would you suggest we provide a sane default?
+No default is needed if it doesn't make any sense without. The user will then get an error that they have to set this option.
