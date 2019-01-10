@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "sphaugh" <sphaugh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/davmail: init
-Date: Thu, 10 Jan 2019 03:05:07 +0000
-Message-ID: <52096.rc246623975@nixpkgs.nixlore.dev>
-In-Reply-To: <52096.rc246035284@nixpkgs.nixlore.dev>
-References: <52096@nixpkgs.nixlore.dev> <52096.rc246035284@nixpkgs.nixlore.dev>
+Date: Thu, 10 Jan 2019 18:23:14 +0000
+Message-ID: <52096.rc246869514@nixpkgs.nixlore.dev>
+In-Reply-To: <52096.rc246035750@nixpkgs.nixlore.dev>
+References: <52096@nixpkgs.nixlore.dev> <52096.rc246035750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52096#discussion_r246623975
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52096#discussion_r246869514
+X-GitHub-Login: sphaugh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/mail/davmail.nix b/nixos/modules/services/mail/davmail.nix
 > @@ -0,0 +1,36 @@
 > [...]
-> +        DavMail is a POP/IMAP/SMTP/Caldav/Carddav/LDAP exchange gateway
-> +        allowing users to use any mail/calendar client with an Exchange server.
-> +      '';
-> +
-> +      configFile = mkOption {
-> +        default = null;
-> +        type = with types; nullOr path;
-> +        description = "Path to the davmail configuration file.";
+> +    config = mkIf cfg.enable {
+> +      systemd.services.davmail = {
+> +        description = "DavMail POP/IMAP/SMTP Exchange Gateway";
+> +        serviceConfig = {
+> +          Type = "simple";
+> +          ExecStart = "${pkgs.davmail}/bin/davmail"
+> +            + optionalString (cfg.configFile != null) " ${cfg.configFile}";
+> +          Restart = "on-failure";
 
-No default is needed if it doesn't make any sense without. The user will then get an error that they have to set this option.
+I just pushed changes to address your other comments. I'll test out `DynamicUser` when I get a chance.
