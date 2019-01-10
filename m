@@ -1,17 +1,23 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: signal-desktop: ibus IME does not work
-Date: Thu, 10 Jan 2019 17:25:04 +0000
-Message-ID: <53757.c453181255@nixpkgs.nixlore.dev>
-In-Reply-To: <53757@nixpkgs.nixlore.dev>
-References: <53757@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnome3.gnome-system-log: remove, broken and obsolete
+Date: Thu, 10 Jan 2019 17:26:07 +0000
+Message-ID: <53768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53757#issuecomment-453181255
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53768
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reading it again I think that I misunderstood your issue. You only try to get Hiragana input to work, right?
+###### Motivation for this change
 
-Unfortunately I'm not familiar with IBus at all and probably cannot be of much help :o
+It doesn't run, and it has been supplanted by `gnome-logs`:
+https://gitlab.gnome.org/Infrastructure/Infrastructure/issues/46
+
+If it actually worked it would be fine to keep, but I don't consider it worth it
+to fix.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53768
+base-commit: 5d4f0de6891df5d211481bc9d3322aa675d615ed
