@@ -1,15 +1,27 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "tbenst" <tbenst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] matrix-synapse: 0.33.9 -> 0.34.0.1 (CVE-2019-5885) [18.09 backport]
-Date: Thu, 10 Jan 2019 20:08:31 +0000
-Message-ID: <53775.c453235939@nixpkgs.nixlore.dev>
-In-Reply-To: <53775@nixpkgs.nixlore.dev>
-References: <53775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] bftools: init at 5.9.2
+Date: Thu, 10 Jan 2019 20:09:59 +0000
+Message-ID: <53769.rc246904678@nixpkgs.nixlore.dev>
+In-Reply-To: <53769.rc246889269@nixpkgs.nixlore.dev>
+References: <53769@nixpkgs.nixlore.dev> <53769.rc246889269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53775#issuecomment-453235939
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53769#discussion_r246904678
+X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was already backported anyway.
+> diff --git a/pkgs/applications/science/biology/bftools/default.nix b/pkgs/applications/science/biology/bftools/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    for script in $(find . -maxdepth 1 -perm -111 -type f); do
+> +      ln -s $out/$script $out/bin/$script
+> +    done
+> +  '';
+> +
+> +  postFixup = ''
+> +        for script in "$out"/bin/*; do
+> +          wrapProgram "$script" --prefix PATH : "${lib.makeBinPath [ openjdk ]}"
+
+good catch thx!
