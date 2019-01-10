@@ -1,48 +1,15 @@
-From: "Tim Cuthbertson" <tim@gfxmonk.net>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] piep: 0.8.0 -> 0.9.2
-Date: Thu, 10 Jan 2019 23:29:13 +0000
-Message-ID: <53783.patch.4cb6e8f419ad@nixpkgs.nixlore.dev>
-In-Reply-To: <53783@nixpkgs.nixlore.dev>
-References: <53783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libinput: 1.12.4 -> 1.12.5
+Date: Thu, 10 Jan 2019 23:36:06 +0000
+Message-ID: <53657.merged.1547163366@nixpkgs.nixlore.dev>
+In-Reply-To: <53657@nixpkgs.nixlore.dev>
+References: <53657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53783/commits/4cb6e8f419ada6e25a15a3a28ebe5617b992303f
-X-GitHub-Login: timbertson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53657
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/piep/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/python-modules/piep/default.nix b/pkgs/development/python-modules/piep/default.nix
-index 671f631a40c6..0ef44f981757 100644
---- a/pkgs/development/python-modules/piep/default.nix
-+++ b/pkgs/development/python-modules/piep/default.nix
-@@ -1,21 +1,21 @@
- { stdenv
- , buildPythonPackage
- , fetchPypi
-+, nose
- , pygments
--, isPy3k
- }:
- 
- buildPythonPackage rec {
--  version = "0.8.0";
-+  version = "0.9.2";
-   pname = "piep";
--  disabled = isPy3k;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1wgkg1kc28jpya5k4zvbc9jmpa60b3d5c3gwxfbp15hw6smyqirj";
-+    sha256 = "0b5anpsq16xkiisws95jif5s5mplkl1kdnhy0w0i6m0zcy50jnxq";
-   };
- 
-   propagatedBuildInputs = [ pygments ];
-+  checkInputs = [ nose ];
- 
-   meta = with stdenv.lib; {
-     description = "Bringing the power of python to stream editing";
+Merged into staging as ab55daf917ce531a008322fb6ca2e46e650b4a61.
