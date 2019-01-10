@@ -1,15 +1,27 @@
-From: "pstn" <pstn@users.noreply.github.com>
+From: "tbenst" <tbenst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 0.34.0 -> 0.34.0.1 (CVE-2019-5885)
-Date: Thu, 10 Jan 2019 19:54:26 +0000
-Message-ID: <53772.c453231511@nixpkgs.nixlore.dev>
-In-Reply-To: <53772@nixpkgs.nixlore.dev>
-References: <53772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] bftools: init at 5.9.2
+Date: Thu, 10 Jan 2019 19:58:17 +0000
+Message-ID: <53769.rc246901138@nixpkgs.nixlore.dev>
+In-Reply-To: <53769.rc246888248@nixpkgs.nixlore.dev>
+References: <53769@nixpkgs.nixlore.dev> <53769.rc246888248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53772#issuecomment-453231511
-X-GitHub-Login: pstn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53769#discussion_r246901138
+X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can confirm that this patch indeed works on 18.09. I also tested it on my server.
+> diff --git a/pkgs/applications/science/biology/bftools/default.nix b/pkgs/applications/science/biology/bftools/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +
+> +  postFixup = ''
+> +        for script in "$out"/bin/*; do
+> +          wrapProgram "$script" --prefix PATH : "${lib.makeBinPath [ openjdk ]}"
+> +        done
+> +      '';
+> +
+> +  buildInputs = [ unzip pkgs.makeWrapper ];
+
+done thx
