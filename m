@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Flexget 2.17.20: add transmissionrpc as dependency
-Date: Thu, 10 Jan 2019 14:54:40 +0000
-Message-ID: <53735.merged.1547132080@nixpkgs.nixlore.dev>
-In-Reply-To: <53735@nixpkgs.nixlore.dev>
-References: <53735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: Adds patch for fixing wifi on raspberry pi
+Date: Thu, 10 Jan 2019 14:55:26 +0000
+Message-ID: <53747.c453123434@nixpkgs.nixlore.dev>
+In-Reply-To: <53747@nixpkgs.nixlore.dev>
+References: <53747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53735
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53747#issuecomment-453123434
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f1e8d40cf4da766649ddd1f3fe206ec8c678bb1.
+Why not use fetchPatch in that case?
