@@ -1,31 +1,31 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/64] facter: fix build with gcc8
-Date: Thu, 10 Jan 2019 15:22:08 +0000
-Message-ID: <53760.patch.5a7f2c59eeb1@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/64] zeroc_ice: fix build with gcc8
+Date: Thu, 10 Jan 2019 15:22:09 +0000
+Message-ID: <53760.patch.9fcdc3e8657a@nixpkgs.nixlore.dev>
 In-Reply-To: <53760@nixpkgs.nixlore.dev>
 References: <53760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53760/commits/5a7f2c59eeb130916febd46d125bdc8e5f62a61f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53760/commits/9fcdc3e8657af1526f02d419ee903ebcae8ada89
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/facter/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/zeroc-ice/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/tools/system/facter/default.nix b/pkgs/tools/system/facter/default.nix
-index 8fe8ac836ba9..33c8967bcb0c 100644
---- a/pkgs/tools/system/facter/default.nix
-+++ b/pkgs/tools/system/facter/default.nix
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
-     owner = "puppetlabs";
+diff --git a/pkgs/development/libraries/zeroc-ice/default.nix b/pkgs/development/libraries/zeroc-ice/default.nix
+index 063d64c69058..f9d1496b6dc2 100644
+--- a/pkgs/development/libraries/zeroc-ice/default.nix
++++ b/pkgs/development/libraries/zeroc-ice/default.nix
+@@ -13,6 +13,8 @@ stdenv.mkDerivation rec {
+     sha256 = "05xympbns32aalgcfcpxwfd7bvg343f16xpg6jv5s335ski3cjy2";
    };
  
--  CXXFLAGS = "-fpermissive";
-+  CXXFLAGS = "-fpermissive -Wno-error=catch-value";
-   NIX_LDFLAGS = "-lblkid";
++  NIX_CFLAGS_COMPILE = [ "-Wno-error=class-memaccess" ];
++
+   patches = [ ./makefile.patch ];
  
-   cmakeFlags = [ "-DFACTER_RUBY=${ruby}/lib/libruby.so" ];
+   buildInputs = [ mcpp bzip2 expat openssl db5 ]
