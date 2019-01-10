@@ -1,44 +1,43 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/64] trinity: 2018-06-08 -> 2018-09-21, fix build with gcc8
-Date: Thu, 10 Jan 2019 15:22:03 +0000
-Message-ID: <53760.patch.15facdae0b14@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/64] libwhereami: 0.2.0 -> 0.2.2, fix build with gcc8
+Date: Thu, 10 Jan 2019 15:22:04 +0000
+Message-ID: <53760.patch.1fce5f196c89@nixpkgs.nixlore.dev>
 In-Reply-To: <53760@nixpkgs.nixlore.dev>
 References: <53760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53760/commits/15facdae0b14dad89aa1583d217255b684bb9a6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53760/commits/1fce5f196c89c7510aebad38a3c163d1574baa22
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/trinity/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/libwhereami/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/trinity/default.nix b/pkgs/os-specific/linux/trinity/default.nix
-index 54d9a9bafe97..1d9fef988694 100644
---- a/pkgs/os-specific/linux/trinity/default.nix
-+++ b/pkgs/os-specific/linux/trinity/default.nix
-@@ -2,17 +2,17 @@
+diff --git a/pkgs/development/libraries/libwhereami/default.nix b/pkgs/development/libraries/libwhereami/default.nix
+index 880ebcc1e468..89b19a28e59f 100644
+--- a/pkgs/development/libraries/libwhereami/default.nix
++++ b/pkgs/development/libraries/libwhereami/default.nix
+@@ -2,17 +2,16 @@
  
  stdenv.mkDerivation rec {
-   name = "trinity-${version}";
--  version = "1.8-git-2018-06-08";
-+  version = "1.8-git-2018-09-21";
+   name = "libwhereami-${version}";
+-  version = "0.2.0";
++  version = "0.2.2";
  
    src = fetchFromGitHub {
-     owner = "kernelslacker";
-     repo = "trinity";
--    rev = "1b2d43cb383cef86a05acb2df046ce5e9b17a7fe";
--    sha256 = "0dsq10vmd6ii1dnpaqhizk9p8mbd6mwgpmi13b11dxwxpcvbhlar";
-+    rev = "9f6f9f916da3b42cef2e7c30101ff4b0397df736";
-+    sha256 = "09bjclgr31dhdqhyig84263q9l59x1q3ppa89sxbmg0yn6ixrc9h";
+-    sha256 = "10phq4a11m8ly6b4dc2yg3dnjzg8ad5wnjv0ilvwylnw32800pxr";
++    sha256 = "084n153jaq8fmhjififk0xlx1d1i3lclnw2j3ly8bixvc392vzly";
+     rev = version;
+     repo = "libwhereami";
+     owner = "puppetlabs";
    };
  
-   # Fails on 32-bit otherwise
--  NIX_CFLAGS_COMPILE = [
-+  NIX_CFLAGS_COMPILE = stdenv.lib.optionals stdenv.targetPlatform.is32bit [
-     "-Wno-error=int-to-pointer-cast"
-     "-Wno-error=pointer-to-int-cast"
-     "-Wno-error=incompatible-pointer-types"
+-  # post gcc7, upstream bug: https://tickets.puppetlabs.com/browse/FACT-1828
+-  NIX_CFLAGS_COMPILE = "-Wno-error=deprecated";
++  NIX_CFLAGS_COMPILE = [ "-Wno-error=catch-value" ];
+ 
+   nativeBuildInputs = [ cmake ];
+ 
