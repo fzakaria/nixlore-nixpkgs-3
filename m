@@ -1,26 +1,33 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/borgbackup: use coercedTo instead of apply on `paths`
-Date: Thu, 10 Jan 2019 14:51:36 +0000
-Message-ID: <53756.rc246787930@nixpkgs.nixlore.dev>
-In-Reply-To: <53756.patch.76e0c5176d74@nixpkgs.nixlore.dev>
-References: <53756@nixpkgs.nixlore.dev> <53756.patch.76e0c5176d74@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fontconfig: 2.12.6 -> 2.13.1
+Date: Thu, 10 Jan 2019 14:51:40 +0000
+Message-ID: <53759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53756#discussion_r246787930
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53759
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
-> @@ -191,10 +191,9 @@ in {
->          options = {
->  
->            paths = mkOption {
-> -            type = with types; either path (listOf str);
-> +            type = with types; coercedTo path lib.singleton (listOf str);
+###### Motivation for this change
 
-```suggestion
-            type = with types; coercedTo str lib.singleton (listOf str);
-```
-I seem to have forgotten this occurence when I last touched it.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53759
+base-commit: 9d08f32da6231b884483c5df016a27936cf08405
