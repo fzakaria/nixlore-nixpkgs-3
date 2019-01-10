@@ -1,15 +1,39 @@
-From: "duairc" <duairc@users.noreply.github.com>
+From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mozo (menu editor) does not work in MATE
-Date: Thu, 10 Jan 2019 17:01:40 +0000
-Message-ID: <53758.c453172238@nixpkgs.nixlore.dev>
-In-Reply-To: <53758@nixpkgs.nixlore.dev>
-References: <53758@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ssh: put custom options before generated options
+Date: Thu, 10 Jan 2019 17:02:15 +0000
+Message-ID: <53767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53758#issuecomment-453172238
-X-GitHub-Login: duairc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53767
+X-GitHub-Login: kwohlfahrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've fixed this on my system with an overlay for mozo-1.21.0. I'm not sure how to make a pull request for something this, I'm also confused if I need both `wrapGAppsHook` (because it uses `gobject-introspection` now instead of a direct binding) and `wrapPython`. If someone wants to give me some guidance, I can make the pull request myself, but for the record, upgrading to mozo-1.21.0 (and switching from Python2 to Python3) would fix this.
+Otherwise, the standard options (e.g. AddressFamily) cannot be overriden
+in extraConfig, as the option is applied on the first (not most
+specific) match. Closes #52267
+
+###### Motivation for this change
+
+See bug #52267
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53767
+base-commit: f7c6e6bbe3c325d7dcb56ff4b3356c40c8866c82
