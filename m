@@ -1,22 +1,17 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: add fake hashes
+Subject: Re: signal-desktop: ibus IME does not work
 Date: Thu, 10 Jan 2019 17:26:27 +0000
-Message-ID: <53754.rc246850961@nixpkgs.nixlore.dev>
-In-Reply-To: <53754.r191324575@nixpkgs.nixlore.dev>
-References: <53754@nixpkgs.nixlore.dev> <53754.r191324575@nixpkgs.nixlore.dev>
+Message-ID: <53757.c453181776@nixpkgs.nixlore.dev>
+In-Reply-To: <53757@nixpkgs.nixlore.dev>
+References: <53757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53754#discussion_r246850961
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53757#issuecomment-453181776
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/trivial.nix b/lib/trivial.nix
-> @@ -294,4 +294,5 @@ rec {
->    */
->    isFunction = f: builtins.isFunction f ||
->      (f ? __functor && isFunction (f.__functor f));
-> +
+My LANG is en_US.UTF-8, but this shouldn't matter; in other applications, ibus is able to enter Japanese text even when using an English locale.
 
-Probably should not touch this file if it's going in misc
+I might take a look at this later - hopefully it's something simple like a lack of linkage to ibus.
