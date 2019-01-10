@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nalbyuites" <nalbyuites@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk3: fix segfaults when opening dialogs
-Date: Thu, 10 Jan 2019 10:15:20 +0000
-Message-ID: <53736.c453042788@nixpkgs.nixlore.dev>
-In-Reply-To: <53736@nixpkgs.nixlore.dev>
-References: <53736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgsanity: init at 0.2.9
+Date: Thu, 10 Jan 2019 10:27:10 +0000
+Message-ID: <53733.rc246706427@nixpkgs.nixlore.dev>
+In-Reply-To: <53733.rc246674394@nixpkgs.nixlore.dev>
+References: <53733@nixpkgs.nixlore.dev> <53733.rc246674394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53736#issuecomment-453042788
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53733#discussion_r246706427
+X-GitHub-Login: nalbyuites
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For some reason the crashes don't happen to me (current master 829ada37bf; perhaps because of WM or something).  Have you tested this really fixes the problems for you?
+> diff --git a/pkgs/development/python-modules/pgsanity/default.nix b/pkgs/development/python-modules/pgsanity/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +, postgresql }:
+> +
+> +buildPythonPackage rec {
+> +  pname = "pgsanity";
+> +  version = "0.2.9";
+> +  rev = "3bd391be1c5f0e2ce041652bdaf1d6b54424c6d8";
+> +
+> +  src = fetchFromGitHub {
+
+Yes, I agree. Let me switch to `fetchPypi`.
