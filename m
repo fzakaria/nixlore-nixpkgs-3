@@ -1,36 +1,35 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] neovim-qt: add desktop file to wrapper
-Date: Thu, 10 Jan 2019 20:38:24 +0000
-Message-ID: <53777@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] neovim-qt: add desktop file to wrapper
+Date: Thu, 10 Jan 2019 20:38:25 +0000
+Message-ID: <53777.patch.f5e0fc9f2220@nixpkgs.nixlore.dev>
+In-Reply-To: <53777@nixpkgs.nixlore.dev>
+References: <53777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53777/commits/f5e0fc9f22202cbcf797f5ff4b7aa167da279912
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 My recent change in #53447 caused neovim-qt to no longer be recognized
 as a desktop application.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/neovim/qt.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53777
-base-commit: a4fa9e8a1d48f4118f3795408bf2bd73758d7480
+diff --git a/pkgs/applications/editors/neovim/qt.nix b/pkgs/applications/editors/neovim/qt.nix
+index d562557ae005..3004bf544c42 100644
+--- a/pkgs/applications/editors/neovim/qt.nix
++++ b/pkgs/applications/editors/neovim/qt.nix
+@@ -58,6 +58,10 @@ in
+     '' else ''
+       makeWrapper '${unwrapped}/bin/nvim-qt' "$out/bin/nvim-qt" \
+         --prefix PATH : "${neovim}/bin"
++
++      # link .desktop file
++      mkdir -p "$out/share"
++      ln -s '${unwrapped}/share/applications' "$out/share/applications"
+     '';
+ 
+     preferLocalBuild = true;
