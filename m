@@ -1,76 +1,64 @@
 From: "Jake Waksbaum" <jake.waksbaum@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] pythonPackages.google-music-proto: init at 2.2.0
-Date: Thu, 10 Jan 2019 23:16:38 +0000
-Message-ID: <53782.patch.e27bef23f133@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] pythonPackages.click-default-group: init at 1.2
+Date: Thu, 10 Jan 2019 23:16:39 +0000
+Message-ID: <53782.patch.355d49cebbcb@nixpkgs.nixlore.dev>
 In-Reply-To: <53782@nixpkgs.nixlore.dev>
 References: <53782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53782/commits/e27bef23f1339895bb0140b80ce0abe98702a728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53782/commits/355d49cebbcbcf4393d80a26174d7d35db26ac99
 X-GitHub-Login: jbaum98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../google-music-proto/default.nix            | 37 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/google-music-proto/default.nix
+ .../click-default-group/default.nix           | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/python-modules/click-default-group/default.nix
 
-diff --git a/pkgs/development/python-modules/google-music-proto/default.nix b/pkgs/development/python-modules/google-music-proto/default.nix
+diff --git a/pkgs/development/python-modules/click-default-group/default.nix b/pkgs/development/python-modules/click-default-group/default.nix
 new file mode 100644
-index 000000000000..b2196c8748ce
+index 000000000000..673a570c61f0
 --- /dev/null
-+++ b/pkgs/development/python-modules/google-music-proto/default.nix
-@@ -0,0 +1,37 @@
-+{ lib, buildPythonPackage, fetchPypi, pythonOlder
-+, attrs
-+, audio-metadata
-+, marshmallow
-+, pendulum
-+, protobuf
-+}:
++++ b/pkgs/development/python-modules/click-default-group/default.nix
+@@ -0,0 +1,25 @@
++{ lib, buildPythonPackage, fetchFromGitHub, click, pytest }:
 +
 +buildPythonPackage rec {
-+  pname = "google-music-proto";
-+  version = "2.2.0";
++  pname = "click-default-group";
++  version = "1.2";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "008nap32hcrlnkkqkf462vwnm6xzrn6fj71lbryfmrakad7rz7bc";
++  # No tests in Pypi tarball
++  src = fetchFromGitHub {
++    owner = "click-contrib";
++    repo = "click-default-group";
++    rev = "v${version}";
++    sha256 = "0lm2k4jvy4ilvv91niawklfnp5mp7wa8c1bicsqdfzrxmw7jliwp";
 +  };
 +
-+  propagatedBuildInputs = [
-+    attrs
-+    audio-metadata
-+    marshmallow
-+    pendulum
-+    protobuf
-+  ];
++  propagatedBuildInputs = [ click ];
 +
-+  # No tests
-+  doCheck = false;
-+
-+  disabled = pythonOlder "3.6";
++  checkInputs = [ pytest ];
 +
 +  meta = with lib; {
-+    homepage = https://github.com/thebigmunch/google-music-proto;
-+    description = "Sans-I/O wrapper of Google Music API calls";
-+    license = licenses.mit;
++    homepage = https://github.com/click-contrib/click-default-group;
++    description = "Group to invoke a command without explicit subcommand name";
++    license = licenses.bsd3;
 +    maintainers = with maintainers; [ jakewaksbaum ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c2aa4b77b7ea..e52f3d53824a 100644
+index e52f3d53824a..eb70dd620a7f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1793,6 +1793,8 @@ in {
+@@ -1254,6 +1254,8 @@ in {
  
-   google-compute-engine = callPackage ../tools/virtualization/google-compute-engine { };
+   click-completion = callPackage ../development/python-modules/click-completion {};
  
-+  google-music-proto = callPackage ../development/python-modules/google-music-proto { };
++  click-default-group = callPackage ../development/python-modules/click-default-group { };
 +
-   gpapi = callPackage ../development/python-modules/gpapi { };
-   gplaycli = callPackage ../development/python-modules/gplaycli { };
+   click-didyoumean = callPackage ../development/python-modules/click-didyoumean {};
  
+   click-log = callPackage ../development/python-modules/click-log {};
