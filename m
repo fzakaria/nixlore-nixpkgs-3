@@ -1,34 +1,31 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/64] nginx: fix build with gcc8
-Date: Thu, 10 Jan 2019 15:21:43 +0000
-Message-ID: <53760.patch.ebaebb6ad5e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/64] libfaketime: fix build with gcc8
+Date: Thu, 10 Jan 2019 15:21:44 +0000
+Message-ID: <53760.patch.b056848d212b@nixpkgs.nixlore.dev>
 In-Reply-To: <53760@nixpkgs.nixlore.dev>
 References: <53760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53760/commits/ebaebb6ad5e08dd1ad3e0c75e06f8ad744706f9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53760/commits/b056848d212b216a4de5c6cf649379b7e58d605f
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/http/nginx/generic.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/libfaketime/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
-index 9ea49267cf8c..5e18106bcba8 100644
---- a/pkgs/servers/http/nginx/generic.nix
-+++ b/pkgs/servers/http/nginx/generic.nix
-@@ -58,7 +58,10 @@ stdenv.mkDerivation {
-     ++ optional (with stdenv.hostPlatform; isLinux || isFreeBSD) "--with-file-aio"
-     ++ map (mod: "--add-module=${mod.src}") modules;
+diff --git a/pkgs/development/libraries/libfaketime/default.nix b/pkgs/development/libraries/libfaketime/default.nix
+index cc9db8f7e661..9b088268868e 100644
+--- a/pkgs/development/libraries/libfaketime/default.nix
++++ b/pkgs/development/libraries/libfaketime/default.nix
+@@ -25,6 +25,8 @@ stdenv.mkDerivation rec {
+     makeFlagsArray+=(PREFIX="$out" LIBDIRNAME=/lib)
+   '';
  
--  NIX_CFLAGS_COMPILE = [ "-I${libxml2.dev}/include/libxml2" ] ++ optional stdenv.isDarwin "-Wno-error=deprecated-declarations";
-+  NIX_CFLAGS_COMPILE = [
-+    "-I${libxml2.dev}/include/libxml2"
-+    "-Wno-error=implicit-fallthrough"
-+  ] ++ optional stdenv.isDarwin "-Wno-error=deprecated-declarations";
++  NIX_CFLAGS_COMPILE = "-Wno-error=cast-function-type -Wno-error=format-truncation";
++
+   checkInputs = [ perl ];
  
-   configurePlatforms = [];
- 
+   meta = with stdenv.lib; {
