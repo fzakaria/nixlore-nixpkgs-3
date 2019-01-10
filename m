@@ -1,37 +1,73 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] php71: 7.1.25 -> 7.1.26, php72: 7.2.13 -> 7.2.14
-Date: Thu, 10 Jan 2019 20:40:08 +0000
-Message-ID: <53778@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] php72: 7.2.13 -> 7.2.14
+Date: Thu, 10 Jan 2019 20:40:09 +0000
+Message-ID: <53778.patch.ab341a18ad6c@nixpkgs.nixlore.dev>
+In-Reply-To: <53778@nixpkgs.nixlore.dev>
+References: <53778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53778/commits/ab341a18ad6cf6bf9c90966151da2eb6e234061f
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Changelog: http://php.net/ChangeLog-7.php#7.1.26
 Changelog: http://php.net/ChangeLog-7.php#7.2.14
-
-There seem to be a bunch of security related changes as well.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/php/default.nix |  8 +++---
+ .../interpreters/php/fix-bug-71041.patch      | 25 -------------------
+ 2 files changed, 3 insertions(+), 30 deletions(-)
+ delete mode 100644 pkgs/development/interpreters/php/fix-bug-71041.patch
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53778
-base-commit: a4fa9e8a1d48f4118f3795408bf2bd73758d7480
+diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
+index d890b1862d3b..7040e5883942 100644
+--- a/pkgs/development/interpreters/php/default.nix
++++ b/pkgs/development/interpreters/php/default.nix
+@@ -253,13 +253,11 @@ in {
+   };
+ 
+   php72 = generic {
+-    version = "7.2.13";
+-    sha256 = "0bg9nfc250p24hxn4bdjz7ngcw75h8rpf4qjxqzcs6s9fvxlcjjv";
++    version = "7.2.14";
++    sha256 = "15v5gbdxi6jkgdflpj5rqqzzfvwdb55hls4azh71xgy793934qgm";
+ 
+-    # https://bugs.php.net/bug.php?id=71041
+     # https://bugs.php.net/bug.php?id=76826
+-    extraPatches = [ ./fix-bug-71041.patch ]
+-      ++ optional stdenv.isDarwin ./php72-darwin-isfinite.patch;
++    extraPatches = optional stdenv.isDarwin ./php72-darwin-isfinite.patch;
+   };
+ 
+   php73 = generic {
+diff --git a/pkgs/development/interpreters/php/fix-bug-71041.patch b/pkgs/development/interpreters/php/fix-bug-71041.patch
+deleted file mode 100644
+index 350b635bdf36..000000000000
+--- a/pkgs/development/interpreters/php/fix-bug-71041.patch
++++ /dev/null
+@@ -1,25 +0,0 @@
+-diff --git a/Zend/zend_signal.c b/Zend/zend_signal.c
+-index 24d454d..6307620 100644
+---- a/Zend/zend_signal.c
+-+++ b/Zend/zend_signal.c
+-@@ -399,7 +399,7 @@ void zend_signal_init(void) /* {{{ */
+- 
+- /* {{{ zend_signal_startup
+-  * alloc zend signal globals */
+--void zend_signal_startup(void)
+-+ZEND_API void zend_signal_startup(void)
+- {
+- 
+- #ifdef ZTS
+-diff --git a/Zend/zend_signal.h b/Zend/zend_signal.h
+-index e8ee7d6..462d06f 100644
+---- a/Zend/zend_signal.h
+-+++ b/Zend/zend_signal.h
+-@@ -89,7 +89,7 @@ ZEND_API void zend_signal_handler_unblock(void);
+- void zend_signal_activate(void);
+- void zend_signal_deactivate(void);
+- BEGIN_EXTERN_C()
+--void zend_signal_startup(void);
+-+ZEND_API void zend_signal_startup(void);
+- END_EXTERN_C()
+- void zend_signal_init(void);
