@@ -1,41 +1,43 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 58/64] libselinux: use PYTHONLIBDIR instead of manual copy
-Date: Thu, 10 Jan 2019 15:22:19 +0000
-Message-ID: <53760.patch.6a5d713a3219@nixpkgs.nixlore.dev>
+Subject: [PATCH 59/64] ants: fix build with gcc8
+Date: Thu, 10 Jan 2019 15:22:20 +0000
+Message-ID: <53760.patch.de327eccf0ca@nixpkgs.nixlore.dev>
 In-Reply-To: <53760@nixpkgs.nixlore.dev>
 References: <53760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53760/commits/6a5d713a32196e13d2da50ac5a58f2f2dd84e165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53760/commits/de327eccf0ca076701697d415c339047a580930c
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/libselinux/default.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ pkgs/applications/science/biology/ants/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/libselinux/default.nix b/pkgs/os-specific/linux/libselinux/default.nix
-index 9a19fcb067ad..a836d6baec11 100644
---- a/pkgs/os-specific/linux/libselinux/default.nix
-+++ b/pkgs/os-specific/linux/libselinux/default.nix
-@@ -35,6 +35,7 @@ stdenv.mkDerivation rec {
-     "MAN3DIR=$(man)/share/man/man3"
-     "MAN5DIR=$(man)/share/man/man5"
-     "MAN8DIR=$(man)/share/man/man8"
-+    "PYTHONLIBDIR=$(py)/${python.sitePackages}"
-     "SBINDIR=$(bin)/sbin"
-     "SHLIBDIR=$(out)/lib"
+diff --git a/pkgs/applications/science/biology/ants/default.nix b/pkgs/applications/science/biology/ants/default.nix
+index f54bd9af0288..3d988d553dc3 100644
+--- a/pkgs/applications/science/biology/ants/default.nix
++++ b/pkgs/applications/science/biology/ants/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, cmake, makeWrapper, itk, vtk }:
++{ stdenv, fetchFromGitHub, fetchpatch, cmake, makeWrapper, itk, vtk }:
  
-@@ -43,10 +44,6 @@ stdenv.mkDerivation rec {
- 
-   installTargets = [ "install" ] ++ optional enablePython "install-pywrap";
- 
--  postInstall = ''
--    moveToOutput "${python.sitePackages}" "$py"
--  '';
--
-   meta = removeAttrs libsepol.meta ["outputsToInstall"] // {
-     description = "SELinux core library";
+ stdenv.mkDerivation rec {
+   _name    = "ANTs";
+@@ -12,6 +12,14 @@ stdenv.mkDerivation rec {
+     sha256 = "1hrdwv3m9xh3yf7l0rm2ggxc2xzckfb8srs88g485ibfszx7i03q";
    };
+ 
++  patches = [
++    # Fix build with gcc8
++    (fetchpatch {
++      url = "https://github.com/ANTsX/ANTs/commit/89af9b2694715bf8204993e032fa132f80cf37bd.patch";
++      sha256 = "1glkrwa1jmxxbmzihycxr576azjqby31jwpj165qc54c91pn0ams";
++    })
++  ];
++
+   nativeBuildInputs = [ cmake makeWrapper ];
+   buildInputs = [ itk vtk ];
+ 
