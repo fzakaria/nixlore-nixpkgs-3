@@ -1,31 +1,45 @@
-From: "Robin Gloster" <mail@glob.in>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/64] libfaketime: fix build with gcc8
-Date: Thu, 10 Jan 2019 15:21:44 +0000
-Message-ID: <53760.patch.b056848d212b@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/64] belle-sip: fix build with gcc8
+Date: Thu, 10 Jan 2019 15:21:45 +0000
+Message-ID: <53760.patch.4dfa6c01bfd0@nixpkgs.nixlore.dev>
 In-Reply-To: <53760@nixpkgs.nixlore.dev>
 References: <53760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53760/commits/b056848d212b216a4de5c6cf649379b7e58d605f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53760/commits/4dfa6c01bfd0f2ed612ed39e950a8cdf1b866cb4
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libfaketime/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/libraries/belle-sip/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libfaketime/default.nix b/pkgs/development/libraries/libfaketime/default.nix
-index cc9db8f7e661..9b088268868e 100644
---- a/pkgs/development/libraries/libfaketime/default.nix
-+++ b/pkgs/development/libraries/libfaketime/default.nix
-@@ -25,6 +25,8 @@ stdenv.mkDerivation rec {
-     makeFlagsArray+=(PREFIX="$out" LIBDIRNAME=/lib)
-   '';
+diff --git a/pkgs/development/libraries/belle-sip/default.nix b/pkgs/development/libraries/belle-sip/default.nix
+index 09ca4908d789..9c124a62601b 100644
+--- a/pkgs/development/libraries/belle-sip/default.nix
++++ b/pkgs/development/libraries/belle-sip/default.nix
+@@ -18,7 +18,11 @@ stdenv.mkDerivation rec {
  
-+  NIX_CFLAGS_COMPILE = "-Wno-error=cast-function-type -Wno-error=format-truncation";
-+
-   checkInputs = [ perl ];
+   buildInputs = [ zlib ];
+ 
+-  NIX_CFLAGS_COMPILE = "-Wno-error=deprecated-declarations";
++  NIX_CFLAGS_COMPILE = [
++    "-Wno-error=deprecated-declarations"
++    "-Wno-error=format-truncation"
++    "-Wno-error=cast-function-type"
++  ];
+ 
+   propagatedBuildInputs = [ antlr3_4 libantlr3c polarssl bctoolbox ];
+ 
+@@ -26,7 +30,8 @@ stdenv.mkDerivation rec {
+     "--with-polarssl=${polarssl}"
+   ];
+ 
+-  enableParallelBuilding = true;
++  # Fails to build with lots of parallel jobs
++  enableParallelBuilding = false;
  
    meta = with stdenv.lib; {
+     homepage = http://www.linphone.org/index.php/eng;
