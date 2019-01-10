@@ -1,15 +1,15 @@
-From: "jacereda" <jacereda@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.aeson fails to configure on ghc < 8.6
-Date: Thu, 10 Jan 2019 12:30:19 +0000
-Message-ID: <53620.c453079759@nixpkgs.nixlore.dev>
-In-Reply-To: <53620@nixpkgs.nixlore.dev>
-References: <53620@nixpkgs.nixlore.dev>
+Subject: Re: okular warns about missing breeze icon theme
+Date: Thu, 10 Jan 2019 12:31:37 +0000
+Message-ID: <53750.c453080123@nixpkgs.nixlore.dev>
+In-Reply-To: <53750@nixpkgs.nixlore.dev>
+References: <53750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53620#issuecomment-453079759
-X-GitHub-Login: jacereda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53750#issuecomment-453080123
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There're bits in https://github.com/NixOS/nixpkgs/pull/53748 relevant to this one (adds `contravariant` as a dependency).
+Pinging @ttuegel and @vandenoever, since it looks like they are maintainers for the KDE applications.
