@@ -1,45 +1,32 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/64] belle-sip: fix build with gcc8
-Date: Thu, 10 Jan 2019 15:21:45 +0000
-Message-ID: <53760.patch.4dfa6c01bfd0@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/64] libdynd: fix build with gcc8
+Date: Thu, 10 Jan 2019 15:21:46 +0000
+Message-ID: <53760.patch.5ccf94ac0669@nixpkgs.nixlore.dev>
 In-Reply-To: <53760@nixpkgs.nixlore.dev>
 References: <53760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53760/commits/4dfa6c01bfd0f2ed612ed39e950a8cdf1b866cb4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53760/commits/5ccf94ac06691947cec172b5b9aaff888b4a6901
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/belle-sip/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libdynd/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/libraries/belle-sip/default.nix b/pkgs/development/libraries/belle-sip/default.nix
-index 09ca4908d789..9c124a62601b 100644
---- a/pkgs/development/libraries/belle-sip/default.nix
-+++ b/pkgs/development/libraries/belle-sip/default.nix
-@@ -18,7 +18,11 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ zlib ];
- 
--  NIX_CFLAGS_COMPILE = "-Wno-error=deprecated-declarations";
-+  NIX_CFLAGS_COMPILE = [
-+    "-Wno-error=deprecated-declarations"
-+    "-Wno-error=format-truncation"
-+    "-Wno-error=cast-function-type"
-+  ];
- 
-   propagatedBuildInputs = [ antlr3_4 libantlr3c polarssl bctoolbox ];
- 
-@@ -26,7 +30,8 @@ stdenv.mkDerivation rec {
-     "--with-polarssl=${polarssl}"
+diff --git a/pkgs/development/libraries/libdynd/default.nix b/pkgs/development/libraries/libdynd/default.nix
+index 93ece69cf056..93fbf380a34a 100644
+--- a/pkgs/development/libraries/libdynd/default.nix
++++ b/pkgs/development/libraries/libdynd/default.nix
+@@ -19,6 +19,9 @@ stdenv.mkDerivation {
+   NIX_CFLAGS_COMPILE = [
+     "-Wno-error=implicit-fallthrough"
+     "-Wno-error=nonnull"
++    "-Wno-error=tautological-compare"
++    "-Wno-error=class-memaccess"
++    "-Wno-error=parentheses"
    ];
  
--  enableParallelBuilding = true;
-+  # Fails to build with lots of parallel jobs
-+  enableParallelBuilding = false;
- 
-   meta = with stdenv.lib; {
-     homepage = http://www.linphone.org/index.php/eng;
+   buildInputs = [ cmake ];
