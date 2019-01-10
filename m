@@ -1,58 +1,31 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/64] zookeeper_mt: fix build with gcc8
-Date: Thu, 10 Jan 2019 15:21:39 +0000
-Message-ID: <53760.patch.a407c42e5b78@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/64] glibc: fix withGd build with gcc8
+Date: Thu, 10 Jan 2019 15:21:40 +0000
+Message-ID: <53760.patch.e35e1b6a7cc6@nixpkgs.nixlore.dev>
 In-Reply-To: <53760@nixpkgs.nixlore.dev>
 References: <53760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53760/commits/a407c42e5b78875cccfda998310a661b5e0f3a13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53760/commits/e35e1b6a7cc615f9138bdd32b039d625e6d74949
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/zookeeper_mt/default.nix        | 29 ++++++++++---------
- 1 file changed, 15 insertions(+), 14 deletions(-)
+ pkgs/development/libraries/glibc/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/libraries/zookeeper_mt/default.nix b/pkgs/development/libraries/zookeeper_mt/default.nix
-index 58e1940a3ef4..4f69c1c80790 100644
---- a/pkgs/development/libraries/zookeeper_mt/default.nix
-+++ b/pkgs/development/libraries/zookeeper_mt/default.nix
-@@ -1,20 +1,21 @@
- { stdenv, zookeeper, bash }:
+diff --git a/pkgs/development/libraries/glibc/default.nix b/pkgs/development/libraries/glibc/default.nix
+index 27a1267f0cfe..0146709d3a54 100644
+--- a/pkgs/development/libraries/glibc/default.nix
++++ b/pkgs/development/libraries/glibc/default.nix
+@@ -40,6 +40,8 @@ callPackage ./common.nix { inherit stdenv; } {
+     #      limit rebuilds by only disabling pie w/musl
+       ++ stdenv.lib.optional stdenv.hostPlatform.isMusl "pie";
  
- stdenv.mkDerivation rec {
--   name = "zookeeper_mt-${stdenv.lib.getVersion zookeeper}";
--   
--   src = zookeeper.src;
--   
--   setSourceRoot = "export sourceRoot=${zookeeper.name}/src/c";
-+  name = "zookeeper_mt-${stdenv.lib.getVersion zookeeper}";
- 
--   buildInputs = [ zookeeper bash ];
-+  src = zookeeper.src;
- 
--   meta = with stdenv.lib; {
--   	homepage = http://zookeeper.apache.org;
--   	description = "Apache Zookeeper";
--   	license = licenses.asl20;
--   	maintainers = [ maintainers.boothead ];	
--   	platforms = platforms.unix;	
--   };
--}
-+  setSourceRoot = "export sourceRoot=${zookeeper.name}/src/c";
++    NIX_CFLAGS_COMPILE = if withGd then "-Wno-error=stringop-truncation" else null;
 +
-+  NIX_CFLAGS_COMPILE = [ "-Wno-error=format-overflow" ];
- 
-+  buildInputs = [ zookeeper bash ];
-+
-+  meta = with stdenv.lib; {
-+    homepage = http://zookeeper.apache.org;
-+    description = "Apache Zookeeper";
-+    license = licenses.asl20;
-+    maintainers = [ maintainers.boothead ];
-+    platforms = platforms.unix;
-+  };
-+}
+     # When building glibc from bootstrap-tools, we need libgcc_s at RPATH for
+     # any program we run, because the gcc will have been placed at a new
+     # store path than that determined when built (as a source for the
