@@ -1,35 +1,35 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pika-pool: fix build
-Date: Thu, 10 Jan 2019 01:07:55 +0000
-Message-ID: <53723.patch.065f380e2d4b@nixpkgs.nixlore.dev>
-In-Reply-To: <53723@nixpkgs.nixlore.dev>
-References: <53723@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.xml2rfc: fix build
+Date: Thu, 10 Jan 2019 01:27:15 +0000
+Message-ID: <53724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53723/commits/065f380e2d4b77178d4dc397992484091c68cc60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53724
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Loosen version constraint to allow current `pika` as well (currently
-0.12). See also https://hydra.nixos.org/build/86116480
----
- pkgs/development/python-modules/pika-pool/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/pika-pool/default.nix b/pkgs/development/python-modules/pika-pool/default.nix
-index 5cb1e9027a90..5007fc78d10f 100644
---- a/pkgs/development/python-modules/pika-pool/default.nix
-+++ b/pkgs/development/python-modules/pika-pool/default.nix
-@@ -11,6 +11,10 @@ buildPythonPackage rec {
-     sha256 = "f3985888cc2788cdbd293a68a8b5702a9c955db6f7b8b551aeac91e7f32da397";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace setup.py --replace "pika >=0.9,<0.11" "pika"
-+  '';
-+
-   # Tests require database connections
-   doCheck = false;
- 
+Fixes the broken `xml2rfc` package by adding several python libraries to the build inputs list. The dependency `google-i18n-address` had to be packaged.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53724
+base-commit: 63ffed17db75b5b74534d49806b83994ac1bdf52
