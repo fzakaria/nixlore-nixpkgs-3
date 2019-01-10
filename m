@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant: 0.84.6 -> 0.85.0
-Date: Thu, 10 Jan 2019 12:50:55 +0000
-Message-ID: <53741.c453085225@nixpkgs.nixlore.dev>
-In-Reply-To: <53741@nixpkgs.nixlore.dev>
-References: <53741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: Adds patch for fixing wifi on raspberry pi
+Date: Thu, 10 Jan 2019 12:52:14 +0000
+Message-ID: <53747.c453085589@nixpkgs.nixlore.dev>
+In-Reply-To: <53747@nixpkgs.nixlore.dev>
+References: <53747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53741#issuecomment-453085225
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53747#issuecomment-453085589
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You might want to run ```parse-requirements.py``` - there's a lot of new stuff there.
+Okay fixed, I needed to adapt the patch to work with 4.19.
