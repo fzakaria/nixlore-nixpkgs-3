@@ -1,15 +1,15 @@
 From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: Adds patch for fixing wifi on raspberry pi
-Date: Thu, 10 Jan 2019 14:55:26 +0000
-Message-ID: <53747.c453123434@nixpkgs.nixlore.dev>
-In-Reply-To: <53747@nixpkgs.nixlore.dev>
-References: <53747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: add fake hashes
+Date: Thu, 10 Jan 2019 15:00:30 +0000
+Message-ID: <53754.c453125275@nixpkgs.nixlore.dev>
+In-Reply-To: <53754@nixpkgs.nixlore.dev>
+References: <53754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53747#issuecomment-453123434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53754#issuecomment-453125275
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why not use fetchPatch in that case?
+@edolstra @7c6f434c https://github.com/NixOS/ofborg/blob/released/factoids.toml#L10 ?
