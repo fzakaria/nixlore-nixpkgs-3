@@ -1,35 +1,45 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "Christoph Neidahl" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] obs-studio: add new optional dependencies
-Date: Thu, 10 Jan 2019 22:13:57 +0000
-Message-ID: <53780@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] obs-studio: add new optional dependencies
+Date: Thu, 10 Jan 2019 22:13:58 +0000
+Message-ID: <53780.patch.26f7df6b6a0e@nixpkgs.nixlore.dev>
+In-Reply-To: <53780@nixpkgs.nixlore.dev>
+References: <53780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53780/commits/26f7df6b6a0e4dfd2f13036d598aece17f760e6b
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+This commit adds a new set of optional dependencies introduced with version 21.0 of OBS to allow Lua and Python 3 scripts to be run.
 
-Resolves #53779.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+If this batch of new dependencies is not desired by the user, then they may set `scriptingSupport` to false to disable it.
 ---
+ pkgs/applications/video/obs-studio/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53780
-base-commit: 44a80294f7cdcddd5d3b20f0aa90e57b2e505605
+diff --git a/pkgs/applications/video/obs-studio/default.nix b/pkgs/applications/video/obs-studio/default.nix
+index c98acda9eea0..579d5566f134 100644
+--- a/pkgs/applications/video/obs-studio/default.nix
++++ b/pkgs/applications/video/obs-studio/default.nix
+@@ -21,6 +21,11 @@
+ , vlc
+ , mbedtls
+ 
++, scriptingSupport ? true
++, luajit
++, swig
++, python3
++
+ , alsaSupport ? false
+ , alsaLib
+ , pulseaudioSupport ? false
+@@ -68,6 +73,7 @@ in stdenv.mkDerivation rec {
+                   makeWrapper
+                   mbedtls
+                 ]
++                ++ optional scriptingSupport [ luajit swig python3 ]
+                 ++ optional alsaSupport alsaLib
+                 ++ optional pulseaudioSupport libpulseaudio;
+ 
