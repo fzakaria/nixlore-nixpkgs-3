@@ -1,49 +1,43 @@
-From: "Linus Heckemann" <git@sphalerite.org>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/64] cpp-gsl: unstable -> 2.0.0
-Date: Thu, 10 Jan 2019 15:21:56 +0000
-Message-ID: <53760.patch.f8b1b8aa7bb9@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/64] gem-config: fix grpc build with gcc8
+Date: Thu, 10 Jan 2019 15:21:57 +0000
+Message-ID: <53760.patch.e5b28883d225@nixpkgs.nixlore.dev>
 In-Reply-To: <53760@nixpkgs.nixlore.dev>
 References: <53760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53760/commits/f8b1b8aa7bb9c111bd1a6f33f931defa8ad8bc22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53760/commits/e5b28883d2251470be3653fb6e17828d8f62240c
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also fixes build with gcc8
 ---
- pkgs/development/libraries/cpp-gsl/default.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ .../ruby-modules/gem-config/default.nix            | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/cpp-gsl/default.nix b/pkgs/development/libraries/cpp-gsl/default.nix
-index 833275c72bd0..bf161475fd20 100644
---- a/pkgs/development/libraries/cpp-gsl/default.nix
-+++ b/pkgs/development/libraries/cpp-gsl/default.nix
-@@ -1,18 +1,21 @@
- { stdenv, fetchFromGitHub, cmake, catch }:
- 
- stdenv.mkDerivation rec {
--  pname = "GSL-unstable";
--  version = "2017-02-15";
-+  pname = "GSL";
-+  version = "2.0.0";
-   name = "${pname}-${version}";
- 
-   src = fetchFromGitHub {
-     owner = "Microsoft";
-     repo = "GSL";
--    rev = "c87c123d1b3e64ae2cf725584f0c004da4d90f1c";
--    sha256 = "0h8py468bvxnydkjs352d7a9s8hk0ihc7msjkcnzj2d7nzp5nsc1";
-+    rev = "v${version}";
-+    sha256 = "1kxfca9ik934nkzyn34ingkyvwpc09li81cg1yc6vqcrdw51l4ri";
+diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
+index 7fdf5c839013..9d34a5c4698d 100644
+--- a/pkgs/development/ruby-modules/gem-config/default.nix
++++ b/pkgs/development/ruby-modules/gem-config/default.nix
+@@ -183,7 +183,19 @@ in
+     nativeBuildInputs = [ pkgconfig ];
+     buildInputs = [ openssl ];
+     hardeningDisable = [ "format" ];
+-    NIX_CFLAGS_COMPILE = [ "-Wno-error=stringop-overflow" "-Wno-error=implicit-fallthrough" ];
++    NIX_CFLAGS_COMPILE = [
++      "-Wno-error=stringop-overflow"
++      "-Wno-error=implicit-fallthrough"
++      "-Wno-error=sizeof-pointer-memaccess"
++      "-Wno-error=cast-function-type"
++      "-Wno-error=class-memaccess"
++      "-Wno-error=ignored-qualifiers"
++    ];
++    dontBuild = false;
++    postPatch = ''
++      substituteInPlace Makefile \
++        --replace '-Wno-invalid-source-encoding' ""
++    '';
    };
  
-   NIX_CFLAGS_COMPILE = "-Wno-error=sign-conversion";
-+  postPatch = ''
-+    sed -i 's/-Wno-unknown-attributes/-Wno-error=catch-value/' tests/CMakeLists.txt
-+  '';
-   nativeBuildInputs = [ cmake catch ];
- 
-   meta = with stdenv.lib; {
+   hitimes = attrs: {
