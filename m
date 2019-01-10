@@ -1,40 +1,50 @@
-From: "baracoder" <baracoder@users.noreply.github.com>
+From: "Herman Fries" <baracoder@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.nvidia_x11*: Add maintainer: baracoder
-Date: Thu, 10 Jan 2019 11:33:41 +0000
-Message-ID: <53743@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.nvidia_x11*: Add maintainer: baracoder
+Date: Thu, 10 Jan 2019 11:33:42 +0000
+Message-ID: <53743.patch.ca1f092fe9de@nixpkgs.nixlore.dev>
+In-Reply-To: <53743@nixpkgs.nixlore.dev>
+References: <53743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53743/commits/ca1f092fe9de40c39a27338aece8cde773d16d6a
 X-GitHub-Login: baracoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I bought some recent nvidia hardware, so I am stuck with it for a couple
-of years and because of this, I have an interest in a working nvidia driver.
-
-See also https://github.com/NixOS/nixpkgs/commit/9ee8cf517713135cfe395a56fd59d107fda0103b and https://github.com/NixOS/nixpkgs/pull/50861#issuecomment-451744219
-
-/cc @vcunat @eadwu @Infinisil
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+I bought some recent nVidia hardware, so I am stuck with it for a couple
+of years and because of this, I have an interest in a working nVidia driver.
 ---
+ maintainers/maintainer-list.nix               | 5 +++++
+ pkgs/os-specific/linux/nvidia-x11/generic.nix | 2 +-
+ 2 files changed, 6 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53743
-base-commit: 5ef8b40d4dd134a285b17125db89f1e0af4e55cb
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index f72d02bcbfde..4c88458176ee 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -475,6 +475,11 @@
+     github = "bandresen";
+     name = "Benjamin Andresen";
+   };
++  baracoder = {
++    email = "baracoder@googlemail.com";
++    github = "baracoder";
++    name = "Herman Fries";
++  };
+   barrucadu = {
+     email = "mike@barrucadu.co.uk";
+     github = "barrucadu";
+diff --git a/pkgs/os-specific/linux/nvidia-x11/generic.nix b/pkgs/os-specific/linux/nvidia-x11/generic.nix
+index 906e59eb1c1f..1a08a89dc233 100644
+--- a/pkgs/os-specific/linux/nvidia-x11/generic.nix
++++ b/pkgs/os-specific/linux/nvidia-x11/generic.nix
+@@ -90,7 +90,7 @@ let
+       description = "X.org driver and kernel module for NVIDIA graphics cards";
+       license = licenses.unfreeRedistributable;
+       platforms = [ "i686-linux" "x86_64-linux" ];
+-      maintainers = [ ];
++      maintainers = with maintainers; [ baracoder ];
+       priority = 4; # resolves collision with xorg-server's "lib/xorg/modules/extensions/libglx.so"
+       inherit broken;
+     };
