@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgsanity: init at 0.2.9
-Date: Thu, 10 Jan 2019 13:12:24 +0000
-Message-ID: <53733.c453091095@nixpkgs.nixlore.dev>
-In-Reply-To: <53733@nixpkgs.nixlore.dev>
-References: <53733@nixpkgs.nixlore.dev>
+Subject: Re: Add `-fstack-clash-protection` hardening (and enable by default?)
+Date: Thu, 10 Jan 2019 13:17:38 +0000
+Message-ID: <53753.c453092616@nixpkgs.nixlore.dev>
+In-Reply-To: <53753@nixpkgs.nixlore.dev>
+References: <53753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53733#issuecomment-453091095
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53753#issuecomment-453092616
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nalbyuites thanks!
+@schmittlauch Please go ahead. I can't tell which systemd version has fixed those vulnerabilities from reading the advisory.
