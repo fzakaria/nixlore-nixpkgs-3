@@ -1,27 +1,27 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Flexget 2.17.20: add transmissionrpc as dependency
-Date: Thu, 10 Jan 2019 09:59:35 +0000
-Message-ID: <53735.rc246697379@nixpkgs.nixlore.dev>
-In-Reply-To: <53735.patch.fdfe5c28d679@nixpkgs.nixlore.dev>
-References: <53735@nixpkgs.nixlore.dev> <53735.patch.fdfe5c28d679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] pythonPackages.poetry: init at 0.12.10
+Date: Thu, 10 Jan 2019 10:01:01 +0000
+Message-ID: <53599.rc246697849@nixpkgs.nixlore.dev>
+In-Reply-To: <53599.patch.0756066b1b5d@nixpkgs.nixlore.dev>
+References: <53599@nixpkgs.nixlore.dev> <53599.patch.0756066b1b5d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53735#discussion_r246697379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53599#discussion_r246697849
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/flexget/default.nix b/pkgs/applications/networking/flexget/default.nix
-> @@ -54,7 +54,7 @@ buildPythonApplication rec {
->      flask_login flask-cors
->      pyparsing zxcvbn-python future
->      # Optional requirements
-> -    deluge-client
-> +    deluge-client transmissionrpc
+> diff --git a/pkgs/development/python-modules/pyrsistent/default.nix b/pkgs/development/python-modules/pyrsistent/default.nix
+> @@ -16,14 +16,12 @@ buildPythonPackage rec {
+> [...]
+> -  checkInputs = [ pytest hypothesis ];
+> -  checkPhase = ''
+> -    pytest
+> -  '';
+> +  checkInputs = [ pytestrunner pytest hypothesis ];
+> +
+> +  # pytestrunner is only needed to run tests
+> +  patches = [ ./no-setup-requires-pytestrunner.patch ];
 
-```suggestion
-    deluge-client
-    # Plugins
-    transmissionrpc
-```
+Did you submit that upstream?
