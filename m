@@ -1,35 +1,34 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "Yorick van Pelt" <yorick@yorickvanpelt.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/borgbackup: use coercedTo instead of apply on `paths`
-Date: Thu, 10 Jan 2019 14:08:15 +0000
-Message-ID: <53756@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/borgbackup: use coercedTo instead of apply, so multiple declarations merge properly
+Date: Thu, 10 Jan 2019 14:08:16 +0000
+Message-ID: <53756.patch.c35ea2463e7d@nixpkgs.nixlore.dev>
+In-Reply-To: <53756@nixpkgs.nixlore.dev>
+References: <53756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53756/commits/c35ea2463e7dd42be205a0571727597af9dd4fcb
 X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-We were trying to use multiple files adding paths to a borgbackup job, but this did not work, since the definition uses `either` and then uses `apply` to convert to a list.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/backup/borgbackup.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53756
-base-commit: 5d09620d83fe040aa735cef9bf54e80f2ccf73cc
+diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
+index bf41aee8fe0e..042eab0ddbee 100644
+--- a/nixos/modules/services/backup/borgbackup.nix
++++ b/nixos/modules/services/backup/borgbackup.nix
+@@ -191,10 +191,9 @@ in {
+         options = {
+ 
+           paths = mkOption {
+-            type = with types; either path (listOf str);
++            type = with types; coercedTo path lib.singleton (listOf str);
+             description = "Path(s) to back up.";
+             example = "/home/user";
+-            apply = x: if isList x then x else [ x ];
+           };
+ 
+           repo = mkOption {
