@@ -1,46 +1,36 @@
-From: "WilliButz" <wbutz@cyberfnord.de>
+From: "Simon Lackerbauer" <simon@lackerbauer.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] grafana: 5.2.3 -> 5.2.4
-Date: Thu, 10 Jan 2019 20:01:20 +0000
-Message-ID: <53775.patch.68b25008e25b@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] atlassian-confluence: 6.8.0 -> 6.11.1
+Date: Thu, 10 Jan 2019 20:01:21 +0000
+Message-ID: <53775.patch.4d962b6dcdc0@nixpkgs.nixlore.dev>
 In-Reply-To: <53775@nixpkgs.nixlore.dev>
 References: <53775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53775/commits/68b25008e25bb5c1cbba1d3d89ecaa78ebf8a374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53775/commits/4d962b6dcdc0c04dfa6a4f627498602c021bc1ac
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/monitoring/grafana/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/atlassian/confluence.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
-index fb7418551ae6..e795d74fe989 100644
---- a/pkgs/servers/monitoring/grafana/default.nix
-+++ b/pkgs/servers/monitoring/grafana/default.nix
-@@ -1,7 +1,7 @@
- { lib, buildGoPackage, fetchurl, fetchFromGitHub, phantomjs2 }:
+diff --git a/pkgs/servers/atlassian/confluence.nix b/pkgs/servers/atlassian/confluence.nix
+index c3427b8029e5..617ae3ee1d10 100644
+--- a/pkgs/servers/atlassian/confluence.nix
++++ b/pkgs/servers/atlassian/confluence.nix
+@@ -5,11 +5,11 @@
  
- buildGoPackage rec {
--  version = "5.2.3";
-+  version = "5.2.4";
-   name = "grafana-${version}";
-   goPackagePath = "github.com/grafana/grafana";
+ stdenv.mkDerivation rec {
+   name = "atlassian-confluence-${version}";
+-  version = "6.8.0";
++  version = "6.11.1";
  
-@@ -9,12 +9,12 @@ buildGoPackage rec {
-     rev = "v${version}";
-     owner = "grafana";
-     repo = "grafana";
--    sha256 = "08ws8kpqxl0rihw8xa93285gal6f6c3imymdi9iif13vsn458hiw";
-+    sha256 = "15w935i22ddx6ff32ynypjh3q670vnrj74qw0vdkxdmrlwk3q7wc";
+   src = fetchurl {
+     url = "https://www.atlassian.com/software/confluence/downloads/binary/${name}.tar.gz";
+-    sha256 = "07awdbkjxkk4rbnpbb5xfjp4125c33bwxncmydlgzgk5fzy6dg2w";
++    sha256 = "0sp1ggllvxdz0pf409yyil1x9dah1jyqspknfzgivkmwhcqj7brr";
    };
  
-   srcStatic = fetchurl {
-     url = "https://s3-us-west-2.amazonaws.com/grafana-releases/release/grafana-${version}.linux-amd64.tar.gz";
--    sha256 = "098xrzq7wkizww9552bk8cn300336y51qfzf1fkfwrn1fqf9nswl";
-+    sha256 = "187dqjahz1z1gkcx9pxnf2hri6g3b5j3ppadwfahz0rwsqj4v2lf";
-   };
- 
-   postPatch = ''
+   phases = [ "unpackPhase" "buildPhase" "installPhase" ];
