@@ -1,37 +1,30 @@
-From: "Robin Gloster" <mail@glob.in>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/64] gfortran8: init
-Date: Thu, 10 Jan 2019 15:21:37 +0000
-Message-ID: <53760.patch.25800e757006@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/64] openocd: fix build with gcc8
+Date: Thu, 10 Jan 2019 15:21:38 +0000
+Message-ID: <53760.patch.c841ae3088c5@nixpkgs.nixlore.dev>
 In-Reply-To: <53760@nixpkgs.nixlore.dev>
 References: <53760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53760/commits/25800e75700617134cf44ccae45998931b91e3ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53760/commits/c841ae3088c5660888f3ba8ae331ef42f7ac5e7d
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/development/tools/misc/openocd/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 66ac0bd074e9..ac02230a8dcd 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6969,6 +6969,14 @@ in
-     profiledCompiler = false;
-   });
+diff --git a/pkgs/development/tools/misc/openocd/default.nix b/pkgs/development/tools/misc/openocd/default.nix
+index cea86f090d6a..046006096c2d 100644
+--- a/pkgs/development/tools/misc/openocd/default.nix
++++ b/pkgs/development/tools/misc/openocd/default.nix
+@@ -29,6 +29,7 @@ stdenv.mkDerivation rec {
+     "-Wno-implicit-fallthrough"
+     "-Wno-format-truncation"
+     "-Wno-format-overflow"
++    "-Wno-error=tautological-compare"
+   ];
  
-+  gfortran8 = wrapCC (gcc8.cc.override {
-+    name = "gfortran";
-+    langFortran = true;
-+    langCC = false;
-+    langC = false;
-+    profiledCompiler = false;
-+  });
-+
-   gcj = gcj6;
-   gcj6 = wrapCC (gcc6.cc.override {
-     name = "gcj";
+   postInstall = ''
