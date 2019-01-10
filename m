@@ -2,14 +2,14 @@ From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Rustfmt: 0.9.0 -> 0.99.5
 Date: Thu, 10 Jan 2019 15:54:34 +0000
-Message-ID: <50960.c453146304@nixpkgs.nixlore.dev>
+Message-ID: <50960.closed.1547135674@nixpkgs.nixlore.dev>
 In-Reply-To: <50960@nixpkgs.nixlore.dev>
 References: <50960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50960#issuecomment-453146304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50960
 X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged, thanks.
+Closed without merging.
