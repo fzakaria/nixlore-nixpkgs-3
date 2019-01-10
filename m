@@ -1,34 +1,36 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "Julien Moutinho" <julm+nix@autogeree.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Improving integration of `nslcd`, PAM and `openldap`.
-Date: Thu, 10 Jan 2019 15:58:00 +0000
-Message-ID: <53762@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/nslcd: restart when nslcd.conf changes
+Date: Thu, 10 Jan 2019 15:58:01 +0000
+Message-ID: <53762.patch.4af7db9c731b@nixpkgs.nixlore.dev>
+In-Reply-To: <53762@nixpkgs.nixlore.dev>
+References: <53762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53762/commits/4af7db9c731ba5a41fd53b93872e9fe01037c8c7
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Restart `nslcd` service when its configuration is modified by Nix.
-And change PAM config to enable LDAP password changing through `nslcd`.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/config/ldap.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53762
-base-commit: 422b6bd489a993dbb696a2b1b62d6d3878b3eaca
+diff --git a/nixos/modules/config/ldap.nix b/nixos/modules/config/ldap.nix
+index 0693e896f715..9a84dd5f5c4a 100644
+--- a/nixos/modules/config/ldap.nix
++++ b/nixos/modules/config/ldap.nix
+@@ -242,6 +242,13 @@ in
+           ''}
+         '';
+ 
++        # NOTE: because one cannot pass a custom config path to `nslcd`
++        # (which is only able to use `/etc/nslcd.conf`)
++        # changes in `nslcdConfig` won't change `serviceConfig`,
++        # and thus won't restart `nslcd`.
++        # Therefore `restartTriggers` is used on `/etc/nslcd.conf`.
++        restartTriggers = [ nslcdConfig.source ];
++
+         serviceConfig = {
+           ExecStart = "${nss_pam_ldapd}/sbin/nslcd";
+           Type = "forking";
