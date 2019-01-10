@@ -1,57 +1,31 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/64] setools: 2017-11-10 -> 4.2.0, fix build with gcc8
-Date: Thu, 10 Jan 2019 15:21:35 +0000
-Message-ID: <53760.patch.a5f7fce141bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/64] telegram-cli: fix build with gcc8
+Date: Thu, 10 Jan 2019 15:21:36 +0000
+Message-ID: <53760.patch.bb15e7c89244@nixpkgs.nixlore.dev>
 In-Reply-To: <53760@nixpkgs.nixlore.dev>
 References: <53760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53760/commits/a5f7fce141bdc1afded1986d186246b66485cd13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53760/commits/bb15e7c892447e1f1233cf604a3d7ab684253838
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/setools/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ .../instant-messengers/telegram/telegram-cli/default.nix        | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/setools/default.nix b/pkgs/os-specific/linux/setools/default.nix
-index 89375563ae67..d7b0e5e09881 100644
---- a/pkgs/os-specific/linux/setools/default.nix
-+++ b/pkgs/os-specific/linux/setools/default.nix
-@@ -8,18 +8,18 @@ with python3.pkgs;
- 
- buildPythonApplication rec {
-   pname = "setools";
--  version = "2017-11-10";
-+  version = "4.2.0";
- 
-   src = fetchFromGitHub {
--    owner = "TresysTechnology";
-+    owner = "SELinuxProject";
-     repo = pname;
--    rev = "a1aa0f33f5c428d3f9fe82960ed5de36f38047f7";
--    sha256 = "0iyj35fff93cprjkzbkg9dn5xz8dg5h2kjx3476fl625nxxskndn";
-+    rev = version;
-+    sha256 = "1bjwcvr6rjx79cdcvaxn68bdrnl4f2a8gnnqsngdxhkhwpddksjy";
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-cli/default.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-cli/default.nix
+index 3e9ebf3fe93f..4151961216b2 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/telegram-cli/default.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-cli/default.nix
+@@ -11,6 +11,8 @@ stdenv.mkDerivation rec {
+     rev = "6547c0b21b977b327b3c5e8142963f4bc246187a";
    };
  
-   nativeBuildInputs = [ bison flex ];
-   buildInputs = [ libsepol swig ];
--  propagatedBuildInputs = [ enum34 libselinux networkx ]
-+  propagatedBuildInputs = [ enum34 libselinux networkx cython ]
-     ++ optionals withGraphics [ pyqt5 ];
- 
-   checkInputs = [ tox checkpolicy ];
-@@ -34,8 +34,8 @@ buildPythonApplication rec {
-   '';
- 
-   meta = {
--    description = "SELinux Tools";
--    homepage = https://github.com/TresysTechnology/setools/wiki;
-+    description = "SELinux Policy Analysis Tools";
-+    homepage = https://github.com/SELinuxProject/setools;
-     license = licenses.gpl2;
-     platforms = platforms.linux;
-   };
++  NIX_CFLAGS_COMPILE = [ "-Wno-error=cast-function-type" ];
++
+   buildInputs = [
+     libconfig libevent openssl readline zlib
+     lua5_2 python pkgconfig jansson
