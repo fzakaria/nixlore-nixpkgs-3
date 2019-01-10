@@ -1,99 +1,80 @@
-From: "Uli Baum" <xeji@cat3.de>
+From: "Markus J. Ankenbrand" <iimog@iimog.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] pythonPackages.zodb: fix tests
-Date: Thu, 10 Jan 2019 20:01:05 +0000
-Message-ID: <53775.patch.b54677969bbd@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] seaview: init at 4.7 (#46595)
+Date: Thu, 10 Jan 2019 20:01:06 +0000
+Message-ID: <53775.patch.e2df8e7c0f73@nixpkgs.nixlore.dev>
 In-Reply-To: <53775@nixpkgs.nixlore.dev>
 References: <53775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53775/commits/b54677969bbd5f8912b753e73603c99ce1b4fafd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53775/commits/e2df8e7c0f73e0ff22caa8fe14851cfdcf500f6a
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests failed after `persistent` was updated to 4.4.
-Apply an upstream patch to fix them.
 ---
- .../python-modules/zodb/default.nix           | 15 +++++++----
- .../zodb/fix-tests-with-persistent-4.4.patch  | 26 +++++++++++++++++++
- 2 files changed, 36 insertions(+), 5 deletions(-)
- create mode 100644 pkgs/development/python-modules/zodb/fix-tests-with-persistent-4.4.patch
+ .../science/biology/seaview/default.nix       | 41 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/applications/science/biology/seaview/default.nix
 
-diff --git a/pkgs/development/python-modules/zodb/default.nix b/pkgs/development/python-modules/zodb/default.nix
-index c23f332638d0..848da5b21717 100644
---- a/pkgs/development/python-modules/zodb/default.nix
-+++ b/pkgs/development/python-modules/zodb/default.nix
-@@ -4,7 +4,6 @@
- , zope_testrunner
- , transaction
- , six
--, wheel
- , zope_interface
- , zodbpickle
- , zconfig
-@@ -24,15 +23,16 @@ buildPythonPackage rec {
-     };
- 
-     patches = [
--      ./ZODB-5.3.0-fix-tests.patch
-+      ./ZODB-5.3.0-fix-tests.patch # still needeed with 5.4.0
-+      # Upstream patch to fix tests with persistent 4.4,
-+      # cannot fetchpatch because only one hunk of the upstream commit applies.
-+      # TODO remove on next release
-+      ./fix-tests-with-persistent-4.4.patch
-     ];
- 
-     propagatedBuildInputs = [
--      manuel
-       transaction
--      zope_testrunner
-       six
--      wheel
-       zope_interface
-       zodbpickle
-       zconfig
-@@ -41,6 +41,11 @@ buildPythonPackage rec {
-       BTrees
-     ];
- 
-+    checkInputs = [
-+      manuel
-+      zope_testrunner
-+    ];
-+
-     meta = with stdenv.lib; {
-       description = "Zope Object Database: object database and persistence";
-       homepage = https://pypi.python.org/pypi/ZODB;
-diff --git a/pkgs/development/python-modules/zodb/fix-tests-with-persistent-4.4.patch b/pkgs/development/python-modules/zodb/fix-tests-with-persistent-4.4.patch
+diff --git a/pkgs/applications/science/biology/seaview/default.nix b/pkgs/applications/science/biology/seaview/default.nix
 new file mode 100644
-index 000000000000..57946dd29863
+index 000000000000..17cf903ae49c
 --- /dev/null
-+++ b/pkgs/development/python-modules/zodb/fix-tests-with-persistent-4.4.patch
-@@ -0,0 +1,26 @@
-+From 2d0ae7199501795617a82a32bafe19b4b5ae89c3 Mon Sep 17 00:00:00 2001
-+From: Jason Madden <jamadden@gmail.com>
-+Date: Wed, 22 Aug 2018 10:43:19 -0500
-+Subject: [PATCH] Fix tests with, and depend on, persistent 4.4.
++++ b/pkgs/applications/science/biology/seaview/default.nix
+@@ -0,0 +1,41 @@
++{ stdenv, fetchurl, coreutils, fltk, libjpeg }:
 +
-+Fixes #213.
-+---
-+ src/ZODB/tests/util.py | 5 +++++
-+ 3 files changed, 9 insertions(+), 3 deletions(-)
++stdenv.mkDerivation rec {
++  version = "4.7";
++  name = "seaview-${version}";
 +
-+diff --git a/src/ZODB/tests/util.py b/src/ZODB/tests/util.py
-+index 4ffde92c1..e9bf547fa 100644
-+--- a/src/ZODB/tests/util.py
-++++ b/src/ZODB/tests/util.py
-+@@ -37,6 +37,11 @@
-+      r"\1"),
-+     (re.compile('b(".*?")'),
-+      r"\1"),
-++    # Persistent 4.4 changes the repr of persistent subclasses,
-++    # and it is slightly different with the C extension and
-++    # pure-Python module
-++    (re.compile('ZODB.tests.testcrossdatabasereferences.'),
-++     ''),
-+     # Python 3 adds module name to exceptions.
-+     (re.compile("ZODB.interfaces.BlobError"),
-+      r"BlobError"),
++  src = fetchurl {
++    url = "ftp://pbil.univ-lyon1.fr/pub/mol_phylogeny/seaview/archive/seaview_${version}.tar.gz";
++    sha256 = "0fhyq7dcn0izhwcfin9ajsr7kmmsqm9f1np1rmhzg4digfwqb29n";
++  };
++
++  buildInputs = [ fltk libjpeg ];
++
++  patchPhase = "sed -i 's#PATH=/bin:/usr/bin rm#'${coreutils}/bin/rm'#' seaview.cxx";
++  installPhase = "mkdir -p $out/bin; cp seaview $out/bin";
++
++  meta = with stdenv.lib; {
++    description = "GUI for molecular phylogeny";
++    longDescription = ''
++      SeaView is a multiplatform, graphical user interface for multiple sequence alignment and molecular phylogeny.
++        - SeaView reads and writes various file formats (NEXUS, MSF, CLUSTAL, FASTA, PHYLIP, MASE, Newick) of DNA and protein sequences and of phylogenetic trees.
++        - SeaView drives programs muscle or Clustal Omega for multiple sequence alignment, and also allows to use any external alignment algorithm able to read and write FASTA-formatted files.
++        - Seaview drives the Gblocks program to select blocks of evolutionarily conserved sites.
++        - SeaView computes phylogenetic trees by
++          + parsimony, using PHYLIP's dnapars/protpars algorithm,
++          + distance, with NJ or BioNJ algorithms on a variety of evolutionary distances,
++          + maximum likelihood, driving program PhyML 3.1.
++        - Seaview can use the Transfer Bootstrap Expectation method to compute the bootstrap support of PhyML and distance trees.
++        - SeaView prints and draws phylogenetic trees on screen, SVG, PDF or PostScript files.
++        - SeaView allows to download sequences from EMBL/GenBank/UniProt using the Internet.
++
++      Seaview is published in:
++
++          Gouy M., Guindon S. & Gascuel O. (2010) SeaView version 4 : a multiplatform graphical user interface for sequence alignment and phylogenetic tree building. Molecular Biology and Evolution 27(2):221-224.
++    '';
++    homepage = http://doua.prabi.fr/software/seaview;
++    license = licenses.gpl3;
++    maintainers = [ maintainers.iimog ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b644c531f32e..7deebde25b25 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20729,6 +20729,8 @@ with pkgs;
+ 
+   strelka = callPackage ../applications/science/biology/strelka { };
+ 
++  seaview = callPackage ../applications/science/biology/seaview { };
++
+   varscan = callPackage ../applications/science/biology/varscan { };
+ 
+   hmmer = callPackage ../applications/science/biology/hmmer { };
