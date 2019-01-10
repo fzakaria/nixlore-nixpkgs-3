@@ -1,33 +1,48 @@
-From: "timbertson" <timbertson@users.noreply.github.com>
+From: "Tim Cuthbertson" <tim@gfxmonk.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] piep: 0.8.0 -> 0.9.2
-Date: Thu, 10 Jan 2019 23:29:12 +0000
-Message-ID: <53783@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] piep: 0.8.0 -> 0.9.2
+Date: Thu, 10 Jan 2019 23:29:13 +0000
+Message-ID: <53783.patch.4cb6e8f419ad@nixpkgs.nixlore.dev>
+In-Reply-To: <53783@nixpkgs.nixlore.dev>
+References: <53783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53783/commits/4cb6e8f419ada6e25a15a3a28ebe5617b992303f
 X-GitHub-Login: timbertson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now (finally) working in python3 :tada:
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/piep/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53783
-base-commit: d34f2b9b965edce702ec1f1e0cec8b3482cd87f4
+diff --git a/pkgs/development/python-modules/piep/default.nix b/pkgs/development/python-modules/piep/default.nix
+index 671f631a40c6..0ef44f981757 100644
+--- a/pkgs/development/python-modules/piep/default.nix
++++ b/pkgs/development/python-modules/piep/default.nix
+@@ -1,21 +1,21 @@
+ { stdenv
+ , buildPythonPackage
+ , fetchPypi
++, nose
+ , pygments
+-, isPy3k
+ }:
+ 
+ buildPythonPackage rec {
+-  version = "0.8.0";
++  version = "0.9.2";
+   pname = "piep";
+-  disabled = isPy3k;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1wgkg1kc28jpya5k4zvbc9jmpa60b3d5c3gwxfbp15hw6smyqirj";
++    sha256 = "0b5anpsq16xkiisws95jif5s5mplkl1kdnhy0w0i6m0zcy50jnxq";
+   };
+ 
+   propagatedBuildInputs = [ pygments ];
++  checkInputs = [ nose ];
+ 
+   meta = with stdenv.lib; {
+     description = "Bringing the power of python to stream editing";
