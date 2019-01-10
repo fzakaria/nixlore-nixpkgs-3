@@ -1,78 +1,45 @@
 From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] litecoin: add missing framework and mark broken on darwin
-Date: Thu, 10 Jan 2019 20:00:32 +0000
-Message-ID: <53775.patch.0dff3d5c736b@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] aws-okta: mark broken on darwin
+Date: Thu, 10 Jan 2019 20:00:33 +0000
+Message-ID: <53775.patch.b8148813941f@nixpkgs.nixlore.dev>
 In-Reply-To: <53775@nixpkgs.nixlore.dev>
 References: <53775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53775/commits/0dff3d5c736ba419d2b9d5c6612322f5a6fde650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53775/commits/b8148813941f026af03b7e8a94e66a4bcfe83c64
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-    In file included from qt/bitcoin.cpp:9:
-    ./qt/bitcoingui.h:14:10: fatal error: 'QLabel' file not found
-    #include <QLabel>
-             ^~~~~~~~
-    1 error generated.
+Could be caused by our older 10.10.5 CoreFoundation.
+
+    # github.com/segmentio/aws-okta/vendor/github.com/keybase/go-keychain
+    go/src/github.com/segmentio/aws-okta/vendor/github.com/keybase/go-keychain/corefoundation_go110.go:35:33: cannot use nil as type _Ctype_CFAllocatorRef in argument to _Cfunc_CFDataCreate
+    go/src/github.com/segmentio/aws-okta/vendor/github.com/keybase/go-keychain/corefoundation_go110.go:61: cannot use nil as type _Ctype_CFAllocatorRef in argument to func literal
+    go/src/github.com/segmentio/aws-okta/vendor/github.com/keybase/go-keychain/corefoundation_go110.go:98:41: cannot use nil as type _Ctype_CFAllocatorRef in argument to _Cfunc_CFStringCreateWithBytes
+    go/src/github.com/segmentio/aws-okta/vendor/github.com/keybase/go-keychain/corefoundation_go110.go:133: cannot use nil as type _Ctype_CFAllocatorRef in argument to func literal
 
 /cc ZHF #45961
 ---
- pkgs/applications/altcoins/default.nix  | 6 ++++--
- pkgs/applications/altcoins/litecoin.nix | 9 +++++++--
- 2 files changed, 11 insertions(+), 4 deletions(-)
+ pkgs/tools/security/aws-okta/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/altcoins/default.nix b/pkgs/applications/altcoins/default.nix
-index 4236cd7910bc..90cefed13aa5 100644
---- a/pkgs/applications/altcoins/default.nix
-+++ b/pkgs/applications/altcoins/default.nix
-@@ -62,8 +62,10 @@ rec {
-     buildGoPackage = buildGo110Package;
-   };
- 
--  litecoin  = callPackage ./litecoin.nix { withGui = true; };
--  litecoind = callPackage ./litecoin.nix { withGui = false; };
-+  litecoin  = callPackage ./litecoin.nix {
-+    inherit (darwin.apple_sdk.frameworks) AppKit;
-+  };
-+  litecoind = litecoin.override { withGui = false; };
- 
-   masari = callPackage ./masari.nix { };
- 
-diff --git a/pkgs/applications/altcoins/litecoin.nix b/pkgs/applications/altcoins/litecoin.nix
-index b930923e8f45..ed268e34946f 100644
---- a/pkgs/applications/altcoins/litecoin.nix
-+++ b/pkgs/applications/altcoins/litecoin.nix
-@@ -2,9 +2,12 @@
- , pkgconfig, autoreconfHook
- , openssl, db48, boost, zlib, miniupnpc
- , glib, protobuf, utillinux, qt4, qrencode
--, withGui, libevent }:
-+, AppKit
-+, withGui ? true, libevent
-+}:
- 
- with stdenv.lib;
+diff --git a/pkgs/tools/security/aws-okta/default.nix b/pkgs/tools/security/aws-okta/default.nix
+index 7ec5b024de13..cdb35453d3d2 100644
+--- a/pkgs/tools/security/aws-okta/default.nix
++++ b/pkgs/tools/security/aws-okta/default.nix
+@@ -1,4 +1,5 @@
+ { buildGoPackage, fetchFromGitHub, stdenv }:
 +
- stdenv.mkDerivation rec {
- 
-   name = "litecoin" + (toString (optional (!withGui) "d")) + "-" + version;
-@@ -20,6 +23,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ pkgconfig autoreconfHook ];
-   buildInputs = [ openssl db48 boost zlib
-                   miniupnpc glib protobuf utillinux libevent ]
-+                  ++ optionals stdenv.isDarwin [ AppKit ]
-                   ++ optionals withGui [ qt4 qrencode ];
- 
-   configureFlags = [ "--with-boost-libdir=${boost.out}/lib" ]
-@@ -39,6 +43,7 @@ stdenv.mkDerivation rec {
-     homepage = https://litecoin.org/;
-     platforms = platforms.unix;
+ buildGoPackage rec {
+   name = "aws-okta-${version}";
+   version = "0.19.0";
+@@ -19,6 +20,7 @@ buildGoPackage rec {
+     description = "aws-vault like tool for Okta authentication";
      license = licenses.mit;
--    maintainers = with maintainers; [ offline AndersonTorres ];  
-+    broken = stdenv.isDarwin;
-+    maintainers = with maintainers; [ offline AndersonTorres ];
-   };
- }
+     maintainers = [maintainers.imalsogreg];
++    broken = stdenv.isDarwin;  # test with CoreFoundation 10.11
+     platforms = platforms.all;
+     homepage = https://github.com/segmentio/aws-okta;
+     downloadPage = "https://github.com/segmentio/aws-okta";
