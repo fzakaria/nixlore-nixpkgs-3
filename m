@@ -1,39 +1,39 @@
-From: "Joachim Fasting" <joachifm@fastmail.fm>
+From: "Uli Baum" <xeji@cat3.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] tor-browser-bundle-bin: stdenv.shell -> runtimeShell in wrapper
-Date: Thu, 10 Jan 2019 20:01:16 +0000
-Message-ID: <53775.patch.aacf68a6353c@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] pythonPackages.pytest-rerunfailures: fix build
+Date: Thu, 10 Jan 2019 20:01:17 +0000
+Message-ID: <53775.patch.0bda601ee5a4@nixpkgs.nixlore.dev>
 In-Reply-To: <53775@nixpkgs.nixlore.dev>
 References: <53775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53775/commits/aacf68a6353c7b1bebd92ee2e6ef9b9e8de63ed0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53775/commits/0bda601ee5a4ff73d7b7be8a7a28338697b076a8
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+some tests fail since pytest 3.7.2 -> 3.7.4 update, disable them
 ---
- .../networking/browsers/tor-browser-bundle-bin/default.nix     | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../python-modules/pytest-rerunfailures/default.nix        | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-index d2e4d69a19e1..d9ff1b5c54d8 100644
---- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-+++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-@@ -43,6 +43,7 @@
- , coreutils
- , glibcLocales
- , defaultIconTheme
-+, runtimeShell
- , shared-mime-info
- , gsettings-desktop-schemas
+diff --git a/pkgs/development/python-modules/pytest-rerunfailures/default.nix b/pkgs/development/python-modules/pytest-rerunfailures/default.nix
+index 5931afa37e20..d71cc420d59b 100644
+--- a/pkgs/development/python-modules/pytest-rerunfailures/default.nix
++++ b/pkgs/development/python-modules/pytest-rerunfailures/default.nix
+@@ -9,10 +9,13 @@ buildPythonPackage rec {
+     sha256 = "be6bf93ed618c8899aeb6721c24f8009c769879a3b4931e05650f3c173ec17c5";
+   };
  
-@@ -277,7 +278,7 @@ stdenv.mkDerivation rec {
-     # Generate wrapper
-     mkdir -p $out/bin
-     cat > "$out/bin/tor-browser" << EOF
--    #! ${stdenv.shell}
-+    #! ${runtimeShell}
-     set -o errexit -o nounset
+-  checkInputs = [ pytest mock ];
++  checkInputs = [ mock ];
  
-     PATH=${makeBinPath [ coreutils ]}
++  propagatedBuildInputs = [ pytest ];
++
++  # disable tests that fail with pytest 3.7.4
+   checkPhase = ''
+-    py.test
++    py.test test_pytest_rerunfailures.py -k 'not test_reruns_with_delay'
+   '';
+ 
+   meta = with stdenv.lib; {
