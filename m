@@ -1,49 +1,35 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] xpra: add license
-Date: Thu, 10 Jan 2019 20:00:22 +0000
-Message-ID: <53775.patch.0052a756d29c@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] x2vnc: add licenses
+Date: Thu, 10 Jan 2019 20:00:23 +0000
+Message-ID: <53775.patch.f24a78f67169@nixpkgs.nixlore.dev>
 In-Reply-To: <53775@nixpkgs.nixlore.dev>
 References: <53775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53775/commits/0052a756d29cb1803bdd667abe991ff0fc75abef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53775/commits/f24a78f671696a893fc6164a5e8948b3678706b6
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/X11/xpra/default.nix | 1 +
- pkgs/tools/X11/xpra/gtk3.nix    | 5 +++--
- 2 files changed, 4 insertions(+), 2 deletions(-)
+ pkgs/tools/X11/x2vnc/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/X11/xpra/default.nix b/pkgs/tools/X11/xpra/default.nix
-index fd7f70004dbf..23270793b34e 100644
---- a/pkgs/tools/X11/xpra/default.nix
-+++ b/pkgs/tools/X11/xpra/default.nix
-@@ -81,5 +81,6 @@ in buildPythonApplication rec {
-     description = "Persistent remote applications for X";
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ tstrobel offline ];
-+    license = licenses.gpl2;
-   };
- }
-diff --git a/pkgs/tools/X11/xpra/gtk3.nix b/pkgs/tools/X11/xpra/gtk3.nix
-index 16693b08e110..ceba4269e808 100644
---- a/pkgs/tools/X11/xpra/gtk3.nix
-+++ b/pkgs/tools/X11/xpra/gtk3.nix
-@@ -68,11 +68,12 @@ buildPythonApplication rec {
-   #'';
+diff --git a/pkgs/tools/X11/x2vnc/default.nix b/pkgs/tools/X11/x2vnc/default.nix
+index 2703379a23b9..f3ab23d364c5 100644
+--- a/pkgs/tools/X11/x2vnc/default.nix
++++ b/pkgs/tools/X11/x2vnc/default.nix
+@@ -15,9 +15,10 @@ stdenv.mkDerivation rec {
  
+   hardeningDisable = [ "format" ];
  
 -  meta = {
 +  meta = with stdenv.lib; {
-     homepage = http://xpra.org/;
-     downloadPage = "https://xpra.org/src/";
-     downloadURLRegexp = "xpra-.*[.]tar[.]xz$";
-     description = "Persistent remote applications for X";
--    platforms = stdenv.lib.platforms.linux;
-+    platforms = platforms.linux;
+     homepage = http://fredrik.hubbe.net/x2vnc.html;
+     description = "A program to control a remote VNC server";
+-    platforms = stdenv.lib.platforms.unix;
++    platforms = platforms.unix;
 +    license = licenses.gpl2;
    };
  }
