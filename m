@@ -1,41 +1,33 @@
-From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
+From: "dpetranek" <dpetranek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gtk3: fix segfaults when opening dialogs
-Date: Thu, 10 Jan 2019 07:02:43 +0000
-Message-ID: <53736.patch.f671ec869272@nixpkgs.nixlore.dev>
-In-Reply-To: <53736@nixpkgs.nixlore.dev>
-References: <53736@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] leiningen: 2.8.1 -> 2.8.3
+Date: Thu, 10 Jan 2019 07:07:42 +0000
+Message-ID: <53737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53736/commits/f671ec8692728d0612437811a379c381a4c25c81
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53737
+X-GitHub-Login: dpetranek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-closes https://github.com/NixOS/nixpkgs/issues/53697
----
- pkgs/development/libraries/gtk+/3.x.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/gtk+/3.x.nix b/pkgs/development/libraries/gtk+/3.x.nix
-index 5c6cd2c7eda0..01133b92ee13 100644
---- a/pkgs/development/libraries/gtk+/3.x.nix
-+++ b/pkgs/development/libraries/gtk+/3.x.nix
-@@ -35,11 +35,16 @@ stdenv.mkDerivation rec {
-       url = "https://bug757142.bugzilla-attachments.gnome.org/attachment.cgi?id=344123";
-       sha256 = "0g6fhqcv8spfy3mfmxpyji93k8d4p4q4fz1v9a1c1cgcwkz41d7p";
-     })
--    # https://gitlab.gnome.org/GNOME/gtk/issues/1521
-+    # 3.24.2: https://gitlab.gnome.org/GNOME/gtk/issues/1521
-     (fetchpatch {
-       url = https://gitlab.gnome.org/GNOME/gtk/commit/2905fc861acda3d134a198e56ef2f6c962ad3061.patch;
-       sha256 = "0y8ljny59kgdhrcfpimi2r082bax60d5kflw1qj9k1mnzjcvjjwl";
-     })
-+    # 3.24.2: https://gitlab.gnome.org/GNOME/gtk/issues/1523
-+    (fetchpatch {
-+      url = https://gitlab.gnome.org/GNOME/gtk/commit/e3a1593a0984cc0156ec1892a46af8f256a64878.patch;
-+      sha256 = "0akvp1r8xlzf5amk9gmk7b5sabr1wbmg3ak15rppsid7nf9f5dqf";
-+    })
-   ];
- 
-   buildInputs = [ libxkbcommon epoxy json-glib isocodes ]
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53737
+base-commit: bf5f85ea2e38284ef2c23bdd211ebfb7c80a002b
