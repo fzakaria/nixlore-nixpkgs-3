@@ -1,45 +1,34 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/64] uri: 2017-07-16 -> 1.1.0, fix build with gcc8
-Date: Thu, 10 Jan 2019 15:22:01 +0000
-Message-ID: <53760.patch.c1e29f2c6486@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/64] leatherman: 1.5.3 -> 1.5.4, fix build with gcc8
+Date: Thu, 10 Jan 2019 15:22:02 +0000
+Message-ID: <53760.patch.b47e433353f5@nixpkgs.nixlore.dev>
 In-Reply-To: <53760@nixpkgs.nixlore.dev>
 References: <53760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53760/commits/c1e29f2c6486eabf83aecdcb5e7dad28dfcfe2c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53760/commits/b47e433353f578bf173cf651b81d2aa07ca4a244
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/uri/default.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/leatherman/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/uri/default.nix b/pkgs/development/libraries/uri/default.nix
-index 46eac0fb88bb..61246748ac73 100644
---- a/pkgs/development/libraries/uri/default.nix
-+++ b/pkgs/development/libraries/uri/default.nix
-@@ -1,15 +1,18 @@
- { stdenv, fetchFromGitHub, cmake, doxygen }:
- 
--stdenv.mkDerivation {
--  name = "uri-2017-07-16";
-+stdenv.mkDerivation rec {
-+  name = "uri-${version}";
-+  version = "1.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "cpp-netlib";
-     repo = "uri";
--    rev = "ac30f19cc7a4745667a8ebd3eac68d5e70b9a4a6";
--    sha256 = "0ys295ij071rilwkk3xq1p3sdzgb0gyybvd3f0cahh67kh8hyk6n";
-+    rev = "v${version}";
-+    sha256 = "148361pixrm94q6v04k13s1msa04bx9yc3djb0lxpa7dlw19vhcd";
+diff --git a/pkgs/development/libraries/leatherman/default.nix b/pkgs/development/libraries/leatherman/default.nix
+index ad59674b3ed7..7e4e8af2bc10 100644
+--- a/pkgs/development/libraries/leatherman/default.nix
++++ b/pkgs/development/libraries/leatherman/default.nix
+@@ -11,7 +11,10 @@ stdenv.mkDerivation rec {
+     owner = "puppetlabs";
    };
  
-+  NIX_CFLAGS_COMPILE = [ "-Wno-error=parentheses" ];
+-  buildInputs = [ boost cmake curl ruby ];
++  NIX_CFLAGS_COMPILE = [ "-Wno-error=ignored-qualifiers" "-Wno-error=class-memaccess" "-Wno-error=catch-value" ];
 +
-   nativeBuildInputs = [ cmake doxygen ];
++  nativeBuildInputs = [ cmake ];
++  buildInputs = [ boost curl ruby ];
  
-   cmakeFlags = [
+   enableParallelBuilding = true;
+ 
