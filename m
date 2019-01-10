@@ -1,15 +1,36 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] termbox: fix build
-Date: Thu, 10 Jan 2019 01:02:01 +0000
-Message-ID: <53722.c452930955@nixpkgs.nixlore.dev>
-In-Reply-To: <53722@nixpkgs.nixlore.dev>
-References: <53722@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pika-pool: fix build
+Date: Thu, 10 Jan 2019 01:07:54 +0000
+Message-ID: <53723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53722#issuecomment-452930955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53723
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pinging @fgaz, the maintainer of this package to test.
+###### Motivation for this change
+
+Loosen version constraint to allow current `pika` as well (currently
+0.12). See also https://hydra.nixos.org/build/86116480
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53723
+base-commit: 6b817682977cd630026c96d0352bb4afcc6af890
