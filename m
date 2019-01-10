@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: Adds patch for fixing wifi on raspberry pi
-Date: Thu, 10 Jan 2019 14:17:02 +0000
-Message-ID: <53747.merged.1547129822@nixpkgs.nixlore.dev>
-In-Reply-To: <53747@nixpkgs.nixlore.dev>
-References: <53747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/borgbackup: use coercedTo instead of apply on `paths`
+Date: Thu, 10 Jan 2019 14:21:48 +0000
+Message-ID: <53756.c453112070@nixpkgs.nixlore.dev>
+In-Reply-To: <53756@nixpkgs.nixlore.dev>
+References: <53756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53747
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53756#issuecomment-453112070
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-18.09 as 4d22e46dc8ded2c49be2a2283672d33baeda34aa.
+@GrahamcOfBorg build nixosTests.borgbackup
