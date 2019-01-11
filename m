@@ -1,35 +1,31 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "Yegor Timoshenko" <yegortimoshenko@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ghc844: update hash for d8495549ba9d194815c2d0eaee6797fc7c00756a patch
-Date: Fri, 11 Jan 2019 17:07:34 +0000
-Message-ID: <53810@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ghc844: update hash for d8495549ba9d194815c2d0eaee6797fc7c00756a patch
+Date: Fri, 11 Jan 2019 17:07:35 +0000
+Message-ID: <53810.patch.bb1cb2a332d7@nixpkgs.nixlore.dev>
+In-Reply-To: <53810@nixpkgs.nixlore.dev>
+References: <53810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53810/commits/bb1cb2a332d75c4065d90583270a8ef0172762e9
 X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Hash for one of GHC patches has changed, causing `nix-shell -p pkgsCross.aarch64-multiplatform.ghc` to fail with hash mismatch. Change doesn't seem to be malicious.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/ghc/8.4.4.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53810
-base-commit: eb5d51d4cfb3559ed2e1127ff80b94396a5b438f
+diff --git a/pkgs/development/compilers/ghc/8.4.4.nix b/pkgs/development/compilers/ghc/8.4.4.nix
+index c5fe3c925f00..874580c87aab 100644
+--- a/pkgs/development/compilers/ghc/8.4.4.nix
++++ b/pkgs/development/compilers/ghc/8.4.4.nix
+@@ -112,7 +112,7 @@ stdenv.mkDerivation (rec {
+     ++ stdenv.lib.optional stdenv.isDarwin ./backport-dylib-command-size-limit.patch
+     ++ stdenv.lib.optional (targetPlatform.isAarch32 || targetPlatform.isAarch64) (fetchpatch {
+       url = "https://git.haskell.org/ghc.git/patch/d8495549ba9d194815c2d0eaee6797fc7c00756a";
+-      sha256 = "1czx12qcl088vjn7mqxvyja4b2ia2n09c28br8c777fd0xk069pm";
++      sha256 = "1yjcma507c609bcim4rnxq0gaj2dg4d001jklmbpbqpzqzxkn5sz";
+     });
+ 
+   postPatch = "patchShebangs .";
