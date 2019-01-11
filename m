@@ -1,15 +1,23 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "yochai" <yochai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] manual: document ways of obtaining source hashes
-Date: Fri, 11 Jan 2019 10:58:15 +0000
-Message-ID: <53785.c453481164@nixpkgs.nixlore.dev>
-In-Reply-To: <53785@nixpkgs.nixlore.dev>
-References: <53785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] culmus: add .otf, .pfa and .afm files
+Date: Fri, 11 Jan 2019 10:59:25 +0000
+Message-ID: <53638.rc247077052@nixpkgs.nixlore.dev>
+In-Reply-To: <53638.rc246736220@nixpkgs.nixlore.dev>
+References: <53638@nixpkgs.nixlore.dev> <53638.rc246736220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53785#issuecomment-453481164
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53638#discussion_r247077052
+X-GitHub-Login: yochai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By the way, does git verify correctness of revision hashes by default? Does `fetchgit` enable/disable this? Fetching a known-good commit hash with no certificate validation might be or not be safe, and in both cases it could be useful to mention.
+> diff --git a/pkgs/data/fonts/culmus/default.nix b/pkgs/data/fonts/culmus/default.nix
+> @@ -3,17 +3,24 @@
+>  let
+>    version = "0.133";
+>  in fetchzip {
+> -  name = "culmus-${version}";
+> +  name = "culmus-${version}-1";
+
+Done
