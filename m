@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Added some reasonable defaults to LIRC's module
-Date: Fri, 11 Jan 2019 08:26:06 +0000
-Message-ID: <53795.c453426471@nixpkgs.nixlore.dev>
-In-Reply-To: <53795@nixpkgs.nixlore.dev>
-References: <53795@nixpkgs.nixlore.dev>
+Subject: Re: libmediaart: doesn't build on master
+Date: Fri, 11 Jan 2019 08:42:20 +0000
+Message-ID: <53701.c453432097@nixpkgs.nixlore.dev>
+In-Reply-To: <53701@nixpkgs.nixlore.dev>
+References: <53701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53795#issuecomment-453426471
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53701#issuecomment-453432097
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @ck3d
+The stop gap is in master now, and the glib fix is in staging.
