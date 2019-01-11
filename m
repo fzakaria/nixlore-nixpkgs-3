@@ -1,27 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] funkwhale: init at 0.20.0
-Date: Fri, 11 Jan 2019 18:07:57 +0000
-Message-ID: <53416.rc247206381@nixpkgs.nixlore.dev>
-In-Reply-To: <53416.rc245867595@nixpkgs.nixlore.dev>
-References: <53416@nixpkgs.nixlore.dev> <53416.rc245867595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.nipype: 1.1.5 -> 1.1.7
+Date: Fri, 11 Jan 2019 20:06:35 +0000
+Message-ID: <53254.c453641357@nixpkgs.nixlore.dev>
+In-Reply-To: <53254@nixpkgs.nixlore.dev>
+References: <53254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53416#discussion_r247206381
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53254#issuecomment-453641357
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/funkwhale/funkwhale.nix b/nixos/modules/services/web-apps/funkwhale/funkwhale.nix
-> @@ -0,0 +1,329 @@
-> [...]
-> +        };
-> +
-> +      };
-> +
-> +  };
-> +
-> +  meta = {
-> +    maintainers = with lib.maintainers; [ mmai ];
-
-Oh sorry, I mixed it up with the package declaration, my fault.
+Yeah It would appear that it was "Squash and merge", GitHub and it's sillyness :rofl:
