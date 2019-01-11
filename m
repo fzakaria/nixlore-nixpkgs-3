@@ -1,51 +1,43 @@
 From: "gnidorah" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] mytetra: 1.43.27 -> 1.44.55
-Date: Fri, 11 Jan 2019 22:31:13 +0000
-Message-ID: <53818.patch.ab7065ba409b@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] vk-messenger: 3.9.0 -> 4.0.1
+Date: Fri, 11 Jan 2019 22:31:14 +0000
+Message-ID: <53818.patch.7ef94bee72f1@nixpkgs.nixlore.dev>
 In-Reply-To: <53818@nixpkgs.nixlore.dev>
 References: <53818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53818/commits/ab7065ba409bbe01b84cf755a3476f26c79a2e67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53818/commits/7ef94bee72f19f4eec17d0dd35df89d66b047042
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/mytetra/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../networking/instant-messengers/vk-messenger/default.nix  | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/office/mytetra/default.nix b/pkgs/applications/office/mytetra/default.nix
-index 5dae3c9f85c0..a7887357cd30 100644
---- a/pkgs/applications/office/mytetra/default.nix
-+++ b/pkgs/applications/office/mytetra/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl, qmake, qtsvg, makeWrapper, xdg_utils }:
+diff --git a/pkgs/applications/networking/instant-messengers/vk-messenger/default.nix b/pkgs/applications/networking/instant-messengers/vk-messenger/default.nix
+index 5642d254295e..b992263e215b 100644
+--- a/pkgs/applications/networking/instant-messengers/vk-messenger/default.nix
++++ b/pkgs/applications/networking/instant-messengers/vk-messenger/default.nix
+@@ -2,17 +2,17 @@
+ , xorg, gtk2, gnome2, nss, alsaLib, udev, libnotify }:
  
  let
--  version = "1.43.27";
-+  version = "1.44.55";
- in stdenv.mkDerivation rec {
-   name = "mytetra-${version}";
-   src = fetchurl {
-     url = "https://github.com/xintrea/mytetra_dev/archive/v.${version}.tar.gz";
--    sha256 = "1gzr11jy1bvnp28w2ar3wmh76g55jn9nra5la5qasnal6b5pg28h";
-+    sha256 = "13lmfvschm1xwr0ys2ykhs0bb83m2f39rk1jdd7zf8yxlqki4i6l";
-   };
- 
-   nativeBuildInputs = [ qmake makeWrapper ];
-@@ -15,11 +15,11 @@ in stdenv.mkDerivation rec {
-   hardeningDisable = [ "format" ];
- 
-   preBuild = ''
--    substituteInPlace mytetra.pro \
-+    substituteInPlace app/app.pro \
-       --replace /usr/local/bin $out/bin \
-       --replace /usr/share $out/share
- 
--    substituteInPlace src/views/mainWindow/MainWindow.cpp \
-+    substituteInPlace app/src/views/mainWindow/MainWindow.cpp \
-       --replace ":/resource/pic/logo.svg" "$out/share/icons/hicolor/48x48/apps/mytetra.png"
-   '';
+-  version = "3.9.0";
++  version = "4.0.1";
+ in stdenv.mkDerivation {
+   name = "vk-messenger-${version}";
+   src = {
+     i686-linux = fetchurl {
+       url = "https://desktop.userapi.com/rpm/master/vk-${version}.i686.rpm";
+-      sha256 = "150qjj6ccbdp3gxs99jbzp27in1y8qkngn7jgb9za61pm4j70va3";
++      sha256 = "0mgppa9qnhix64zp40dc05yc9klsc7qiwcgw7pwq2wm7m3fz3nm8";
+     };
+     x86_64-linux = fetchurl {
+       url = "https://desktop.userapi.com/rpm/master/vk-${version}.x86_64.rpm";
+-      sha256 = "04lavv614qhj17zccpdih4k6ghj21nd0s8qxbkxkqb1jb0z8dfz9";
++      sha256 = "0ra0y4dfx4gfa1r3lm6v42j7c9pf7a8vh12kxv3wkg3pvijwgdsm";
+     };
+   }.${stdenv.system} or (throw "Unsupported system: ${stdenv.system}");
  
