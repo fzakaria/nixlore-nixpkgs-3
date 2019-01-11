@@ -1,27 +1,25 @@
-From: "yochai" <yochai@users.noreply.github.com>
+From: "chpatrick" <chpatrick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] culmus: add .otf, .pfa and .afm files
-Date: Fri, 11 Jan 2019 10:25:57 +0000
-Message-ID: <53638.rc247067215@nixpkgs.nixlore.dev>
-In-Reply-To: <53638.rc246736912@nixpkgs.nixlore.dev>
-References: <53638@nixpkgs.nixlore.dev> <53638.rc246736912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gnome3: add GNOME Flashback sessions option
+Date: Fri, 11 Jan 2019 10:38:33 +0000
+Message-ID: <53695.rc247070806@nixpkgs.nixlore.dev>
+In-Reply-To: <53695.rc246954431@nixpkgs.nixlore.dev>
+References: <53695@nixpkgs.nixlore.dev> <53695.rc246954431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53638#discussion_r247067215
-X-GitHub-Login: yochai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53695#discussion_r247070806
+X-GitHub-Login: chpatrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/culmus/default.nix b/pkgs/data/fonts/culmus/default.nix
-> @@ -3,17 +3,24 @@
-> [...]
-> +    cp -v *.otf $out/share/fonts/truetype/
-> +    cp -v fonts.scale-ttf $out/share/fonts/truetype/fonts.scale
-> +    mkdir -p $out/etc/fonts/conf.d
-> +    cp -v culmus.conf $out/etc/fonts/conf.d/39-culmus.conf
->    '';
+> diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
+> @@ -134,7 +164,17 @@ in {
 >  
-> -  sha256 = "1jxg2wf4kwasp5cia00nki2lrcdnhsyh4yy7d05l0a9bim5hq2lr";
-> +  sha256 = "1lvwv15lpk4cqarh2ncl83c43fmqxnzqaqzfm251zkx6svi1l0is";
+>      fonts.fonts = [ pkgs.dejavu_fonts pkgs.cantarell-fonts ];
+>  
+> -    services.xserver.displayManager.extraSessionFilePackages = [ pkgs.gnome3.gnome-session ];
+> +    services.xserver.displayManager.extraSessionFilePackages = [ pkgs.gnome3.gnome-session ]
+> +      ++ map
+> +        (wm: pkgs.gnome3.gnome-flashback.mkSessionForWm {
 
-Thanks for the feedback, I will fix it
+I think it's OK this way, I wouldn't want to make it less typesafe to save a few lines. :)
