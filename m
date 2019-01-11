@@ -1,12 +1,12 @@
 From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] clightning: 0.6.2 -> 0.6.3
-Date: Fri, 11 Jan 2019 05:02:53 +0000
-Message-ID: <53732.rc247004020@nixpkgs.nixlore.dev>
-In-Reply-To: <53732.patch.ca67e6518229@nixpkgs.nixlore.dev>
-References: <53732@nixpkgs.nixlore.dev> <53732.patch.ca67e6518229@nixpkgs.nixlore.dev>
+Date: Fri, 11 Jan 2019 05:19:22 +0000
+Message-ID: <53732.rc247005733@nixpkgs.nixlore.dev>
+In-Reply-To: <53732.rc247004020@nixpkgs.nixlore.dev>
+References: <53732@nixpkgs.nixlore.dev> <53732.rc247004020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53732#discussion_r247004020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53732#discussion_r247005733
 X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 >    src = fetchFromGitHub {
 
-this should probably be using the official release zips now
+nm the zip releases are broken atm
