@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "henrytill" <henrytill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Dead link to boehm-gc-7.6.0-sys_select.patch
-Date: Fri, 11 Jan 2019 18:24:00 +0000
-Message-ID: <53809.closed.1547231040@nixpkgs.nixlore.dev>
-In-Reply-To: <53809@nixpkgs.nixlore.dev>
-References: <53809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gringo: Switch to the default SCons version
+Date: Fri, 11 Jan 2019 18:29:22 +0000
+Message-ID: <53566.c453612367@nixpkgs.nixlore.dev>
+In-Reply-To: <53566@nixpkgs.nixlore.dev>
+References: <53566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53809
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53566#issuecomment-453612367
+X-GitHub-Login: henrytill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@primeos: seem fine to me!
