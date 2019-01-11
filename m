@@ -1,27 +1,33 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] google-music-scripts: init at 3.0.0
-Date: Fri, 11 Jan 2019 00:13:51 +0000
-Message-ID: <53782.rc246967714@nixpkgs.nixlore.dev>
-In-Reply-To: <53782.rc246967324@nixpkgs.nixlore.dev>
-References: <53782@nixpkgs.nixlore.dev> <53782.rc246967324@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aminal: 0.7.12 -> 0.8.5
+Date: Fri, 11 Jan 2019 00:14:18 +0000
+Message-ID: <53786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53782#discussion_r246967714
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53786
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/audio-metadata/default.nix b/pkgs/development/python-modules/audio-metadata/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +, more-itertools
-> +, pprintpp
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "audio-metadata";
-> +  version = "0.2.0";
-> +
+###### Motivation for this change
 
-Actual constraint is here https://github.com/thebigmunch/audio-metadata/blob/d53cf68258fba959663945625eefff4fcb413280/pyproject.toml#L20
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53786
+base-commit: 9e96bfb27cc5f4d1bf5fa32dbbeeffff4828c813
