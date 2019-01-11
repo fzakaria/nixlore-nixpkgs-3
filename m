@@ -1,30 +1,18 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.HaTeX: jailbreak
-Date: Fri, 11 Jan 2019 01:27:37 +0000
-Message-ID: <53790.patch.9536ada45736@nixpkgs.nixlore.dev>
-In-Reply-To: <53790@nixpkgs.nixlore.dev>
-References: <53790@nixpkgs.nixlore.dev>
+Subject: Re: attr-2.4.48 causes various breakage due to deprecrated attr/xattr.h
+Date: Fri, 11 Jan 2019 01:31:46 +0000
+Message-ID: <53716.c453334871@nixpkgs.nixlore.dev>
+In-Reply-To: <53716@nixpkgs.nixlore.dev>
+References: <53716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53790/commits/9536ada45736d287f48d115380b13874e0d50876
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53716#issuecomment-453334871
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix | 1 +
- 1 file changed, 1 insertion(+)
+FWIW it seems that both Fedora and Gentoo are providing some sort of backward-compatibility shim for that header:
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
-index 6190dd9ab931..80033c11062c 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
-@@ -48,6 +48,7 @@ self: super: {
-   cereal = dontCheck super.cereal;
-   data-clist = doJailbreak super.data-clist;  # won't cope with QuickCheck 2.12.x
-   Diff = dontCheck super.Diff;
-+  HaTeX = doJailbreak super.HaTeX; # containers >=0.4 && <0.6 is too tight; https://github.com/Daniel-Diaz/HaTeX/issues/126
-   hpc-coveralls = doJailbreak super.hpc-coveralls; # https://github.com/guillaume-nargeot/hpc-coveralls/issues/82
-   http-api-data = doJailbreak super.http-api-data;
-   persistent-sqlite = dontCheck super.persistent-sqlite;
+- https://src.fedoraproject.org/rpms/attr/blob/7244374ddecc5a63e336b6d3a96021c9fa14f4dd/f/attr.spec#_89
+- https://gitweb.gentoo.org/repo/gentoo.git/tree/sys-apps/attr/attr-2.4.48-r3.ebuild?id=077738eb8a9905827e615ddb1ac2e788337b1291#n75
