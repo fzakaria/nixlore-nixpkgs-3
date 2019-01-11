@@ -1,138 +1,55 @@
-From: "Andrew Childs" <lorne@cons.org.nz>
+From: "wedens" <wedens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rubocop: 0.59.1 -> 0.62.0
-Date: Fri, 11 Jan 2019 03:14:08 +0000
-Message-ID: <53794.patch.42815ce8deb5@nixpkgs.nixlore.dev>
-In-Reply-To: <53794@nixpkgs.nixlore.dev>
-References: <53794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fontconfig: 2.12.6 -> 2.13.1
+Date: Fri, 11 Jan 2019 03:17:33 +0000
+Message-ID: <53759.c453362423@nixpkgs.nixlore.dev>
+In-Reply-To: <53759@nixpkgs.nixlore.dev>
+References: <53759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53794/commits/42815ce8deb5df8fefa96d5744e139b611f3e23d
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53759#issuecomment-453362423
+X-GitHub-Login: wedens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rubocop/Gemfile.lock | 12 ++++-----
- pkgs/development/tools/rubocop/gemset.nix   | 30 ++++++++++++++-------
- 2 files changed, 26 insertions(+), 16 deletions(-)
+Yeah. I've had some problems trying to use Nix app that depends on fontconfig 2.12.6 on Arch host with fontconfig 2.13.1
 
-diff --git a/pkgs/development/tools/rubocop/Gemfile.lock b/pkgs/development/tools/rubocop/Gemfile.lock
-index 9c6f2fc32d21..beee9772bebd 100644
---- a/pkgs/development/tools/rubocop/Gemfile.lock
-+++ b/pkgs/development/tools/rubocop/Gemfile.lock
-@@ -2,23 +2,23 @@ GEM
-   remote: https://rubygems.org/
-   specs:
-     ast (2.4.0)
--    jaro_winkler (1.5.1)
-+    jaro_winkler (1.5.2)
-     parallel (1.12.1)
--    parser (2.5.1.2)
-+    parser (2.5.3.0)
-       ast (~> 2.4.0)
-     powerpack (0.1.2)
-     rainbow (3.0.0)
--    rake (12.3.1)
--    rubocop (0.59.1)
-+    rake (12.3.2)
-+    rubocop (0.62.0)
-       jaro_winkler (~> 1.5.1)
-       parallel (~> 1.10)
-       parser (>= 2.5, != 2.5.1.1)
-       powerpack (~> 0.1)
-       rainbow (>= 2.2.2, < 4.0)
-       ruby-progressbar (~> 1.7)
--      unicode-display_width (~> 1.0, >= 1.0.1)
-+      unicode-display_width (~> 1.4.0)
-     ruby-progressbar (1.10.0)
--    unicode-display_width (1.4.0)
-+    unicode-display_width (1.4.1)
- 
- PLATFORMS
-   ruby
-diff --git a/pkgs/development/tools/rubocop/gemset.nix b/pkgs/development/tools/rubocop/gemset.nix
-index 862f655b49da..57146a9a15e6 100644
---- a/pkgs/development/tools/rubocop/gemset.nix
-+++ b/pkgs/development/tools/rubocop/gemset.nix
-@@ -8,12 +8,14 @@
-     version = "2.4.0";
-   };
-   jaro_winkler = {
-+    groups = ["default"];
-+    platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "0rr797nqz081bfk30m2apj5h24bg5d1jr1c8p3xwx4hbwsrbclah";
-+      sha256 = "1zz27z88qznix4r65gd9h56gl177snlfpgv10b0s69vi8qpl909l";
-       type = "gem";
-     };
--    version = "1.5.1";
-+    version = "1.5.2";
-   };
-   parallel = {
-     source = {
-@@ -25,12 +27,14 @@
-   };
-   parser = {
-     dependencies = ["ast"];
-+    groups = ["default"];
-+    platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "1zp89zg7iypncszxsjp8kiccrpbdf728jl449g6cnfkz990fyb5k";
-+      sha256 = "1zjk0w1kjj3xk8ymy1430aa4gg0k8ckphfj88br6il4pm83f0n1f";
-       type = "gem";
-     };
--    version = "2.5.1.2";
-+    version = "2.5.3.0";
-   };
-   powerpack = {
-     source = {
-@@ -49,21 +53,25 @@
-     version = "3.0.0";
-   };
-   rake = {
-+    groups = ["default"];
-+    platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "1idi53jay34ba9j68c3mfr9wwkg3cd9qh0fn9cg42hv72c6q8dyg";
-+      sha256 = "1sy5a7nh6xjdc9yhcw31jji7ssrf9v5806hn95gbrzr998a2ydjn";
-       type = "gem";
-     };
--    version = "12.3.1";
-+    version = "12.3.2";
-   };
-   rubocop = {
-     dependencies = ["jaro_winkler" "parallel" "parser" "powerpack" "rainbow" "ruby-progressbar" "unicode-display_width"];
-+    groups = ["default"];
-+    platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "0hz4slfisbq8nqs83mvvh6yv5hb7z7zx9fxvv9cka6b9ldvr2i2b";
-+      sha256 = "03narxzrpbilwbhr19qklvxhg22i8jkfar4igb1l8m73jydpxfvk";
-       type = "gem";
-     };
--    version = "0.59.1";
-+    version = "0.62.0";
-   };
-   ruby-progressbar = {
-     source = {
-@@ -74,11 +82,13 @@
-     version = "1.10.0";
-   };
-   unicode-display_width = {
-+    groups = ["default"];
-+    platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "0040bsdpcmvp8w31lqi2s9s4p4h031zv52401qidmh25cgyh4a57";
-+      sha256 = "0bq528fibi8s0jmxz0xzlgzggdq0x4fx46wfqz49478pv8gb2diq";
-       type = "gem";
-     };
--    version = "1.4.0";
-+    version = "1.4.1";
-   };
- }
-\ No newline at end of file
+errors from strace:
+```
+3651   │ access("/etc/fonts/fonts.conf", R_OK)   = 0
+3652   │ stat("/etc/fonts/fonts.conf", {st_mode=S_IFREG|0644, st_size=2565, ...}) = 0
+3653   │ openat(AT_FDCWD, "/etc/fonts/fonts.conf", O_RDONLY|O_CLOEXEC) = 7
+3654   │ read(7, "<?xml version=\"1.0\"?>\n<!DOCTYPE "..., 8192) = 2565
+3655   │ read(7, "", 8192)                       = 0
+3656   │ close(7)                                = 0
+3657   │ getrandom("\xec\x48\xb3\x7c\x90\x24\x2a\x51", 8, GRND_NONBLOCK) = 8
+3658   │ write(2, "Fontconfig warning: \"/etc/fonts/"..., 53Fontconfig warning: "/etc/fonts/fonts.conf", line 5: ) = 53
+3659   │ write(2, "unknown element \"its:rules\"", 27unknown element "its:rules") = 27
+3660   │ write(2, "\n", 1
+3661   │ )                       = 1
+3662   │ write(2, "Fontconfig warning: \"/etc/fonts/"..., 53Fontconfig warning: "/etc/fonts/fonts.conf", line 6: ) = 53
+3663   │ write(2, "unknown element \"its:translateRu"..., 35unknown element "its:translateRule") = 35
+3664   │ write(2, "\n", 1
+3665   │ )                       = 1
+3666   │ write(2, "Fontconfig error: \"/etc/fonts/fo"..., 51Fontconfig error: "/etc/fonts/fonts.conf", line 6: ) = 51
+3667   │ write(2, "invalid attribute 'translate'", 29invalid attribute 'translate') = 29
+3668   │ write(2, "\n", 1
+3669   │ )                       = 1
+3670   │ write(2, "Fontconfig error: \"/etc/fonts/fo"..., 51Fontconfig error: "/etc/fonts/fonts.conf", line 6: ) = 51
+3671   │ write(2, "invalid attribute 'selector'", 28invalid attribute 'selector') = 28
+3672   │ write(2, "\n", 1
+3673   │ )                       = 1
+3674   │ write(2, "Fontconfig error: \"/etc/fonts/fo"..., 51Fontconfig error: "/etc/fonts/fonts.conf", line 7: ) = 51
+3675   │ write(2, "invalid attribute 'xmlns:its'", 29invalid attribute 'xmlns:its') = 29
+3676   │ write(2, "\n", 1
+3677   │ )                       = 1
+3678   │ write(2, "Fontconfig error: \"/etc/fonts/fo"..., 51Fontconfig error: "/etc/fonts/fonts.conf", line 7: ) = 51
+3679   │ write(2, "invalid attribute 'version'", 27invalid attribute 'version') = 27
+3680   │ write(2, "\n", 1
+3681   │ )                       = 1
+3682   │ write(2, "Fontconfig warning: \"/etc/fonts/"..., 53Fontconfig warning: "/etc/fonts/fonts.conf", line 9: ) = 53
+3683   │ write(2, "unknown element \"description\"", 29unknown element "description") = 29
+3684   │ write(2, "\n", 1
+3685   │ ) 
+```
+I'm not sure what kind of incompatibility it is, but _perhaps_ upgrading is not just a version bump.
