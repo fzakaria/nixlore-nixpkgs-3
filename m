@@ -1,27 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] (ruby-modules/gem): (refactor)
-Date: Fri, 11 Jan 2019 13:03:43 +0000
-Message-ID: <53525.rc247108437@nixpkgs.nixlore.dev>
-In-Reply-To: <53525.patch.7ff096698dd3@nixpkgs.nixlore.dev>
-References: <53525@nixpkgs.nixlore.dev> <53525.patch.7ff096698dd3@nixpkgs.nixlore.dev>
+Subject: Re: [18.09] python3.pkgs.txaio fails to build
+Date: Fri, 11 Jan 2019 13:21:15 +0000
+Message-ID: <53474.c453514718@nixpkgs.nixlore.dev>
+In-Reply-To: <53474@nixpkgs.nixlore.dev>
+References: <53474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53525#discussion_r247108437
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53474#issuecomment-453514718
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ruby-modules/gem/default.nix b/pkgs/development/ruby-modules/gem/default.nix
-> @@ -142,6 +142,10 @@ stdenv.mkDerivation ((builtins.removeAttrs attrs ["source"]) // {
->        gempkg=$(echo "$output" | grep -oP 'File: \K(.*)')
->  
->        echo "gem package built: $gempkg"
-> +    elif [[ "$type" == "git" ]]; then
-> +      git init
-> +      rm -rf .git/logs/ .git/hooks/ .git/index .git/FETCH_HEAD .git/ORIG_HEAD .git/refs/remotes/origin/HEAD .git/config
-
-```suggestion
-      # remove variations to improve the likelihood of a bit-reproducible output
-      rm -rf .git/logs/ .git/hooks/ .git/index .git/FETCH_HEAD .git/ORIG_HEAD .git/refs/remotes/origin/HEAD .git/config
-```
+This is actually a build failure of `python3.pkgs.txaio` and was introduced by 52571d750de0f90205db62afa50dbe723e42be33.
