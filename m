@@ -1,19 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] termbox: fix build
-Date: Fri, 11 Jan 2019 08:13:13 +0000
-Message-ID: <53722.c453422263@nixpkgs.nixlore.dev>
-In-Reply-To: <53722@nixpkgs.nixlore.dev>
-References: <53722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Added some reasonable defaults to LIRC's module
+Date: Fri, 11 Jan 2019 08:26:06 +0000
+Message-ID: <53795.c453426471@nixpkgs.nixlore.dev>
+In-Reply-To: <53795@nixpkgs.nixlore.dev>
+References: <53795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53722#issuecomment-453422263
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53795#issuecomment-453426471
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 
-
-> I'm not entirely sure whether it fits into pythonPackages
-
-This only builds the C library, so no
+CC @ck3d
