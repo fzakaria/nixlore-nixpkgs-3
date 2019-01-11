@@ -1,23 +1,35 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "alex-ameen" <alex-ameen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] google-music-scripts: init at 3.0.0
-Date: Fri, 11 Jan 2019 06:32:20 +0000
-Message-ID: <53782.rc247014134@nixpkgs.nixlore.dev>
-In-Reply-To: <53782.patch.2c78b87f5eb4@nixpkgs.nixlore.dev>
-References: <53782@nixpkgs.nixlore.dev> <53782.patch.2c78b87f5eb4@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] Added some reasonable defaults to LIRC's module
+Date: Fri, 11 Jan 2019 07:28:14 +0000
+Message-ID: <53795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53782#discussion_r247014134
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53795
+X-GitHub-Login: alex-ameen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pprintpp/default.nix b/pkgs/development/python-modules/pprintpp/default.nix
-> @@ -0,0 +1,25 @@
-> +{ lib, buildPythonPackage, fetchPypi, nose, parameterized }:
+###### Motivation for this change
 
-```suggestion
-{ lib, buildPythonPackage, fetchPypi, python, nose, parameterized }:
-```
+After spending a few hours trying to install LIRC I realized that many of my issues were from a lack of default settings that could get the program up and running. This will allow many users to let LIRC run out of the box.
 
-for `${python.interpreter}`
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53795
+base-commit: b9fe609fee2fa14aa76151fcabc3721e101915e3
