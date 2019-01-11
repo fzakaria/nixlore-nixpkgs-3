@@ -1,16 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] matrix-synapse: 0.34.0.1 -> 0.34.1.1
-Date: Fri, 11 Jan 2019 12:04:16 +0000
-Message-ID: <53797.r191631406@nixpkgs.nixlore.dev>
-In-Reply-To: <53797@nixpkgs.nixlore.dev>
-References: <53797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clojure: 1.10.0.403 -> 1.10.0.411
+Date: Fri, 11 Jan 2019 12:05:09 +0000
+Message-ID: <53718.merged.1547208309@nixpkgs.nixlore.dev>
+In-Reply-To: <53718@nixpkgs.nixlore.dev>
+References: <53718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53797#pullrequestreview-191631406
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53718
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The switch to Python 3 should have been made in https://github.com/NixOS/nixpkgs/commit/35efbedce4cddd6d155fae30e33b023bdf4f11da.
-Can you please try whether it's possible to switch now?
+Merged into master as efe523725e2ca6a07282dfbf8f3126790c07c53a.
