@@ -1,35 +1,31 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] retdec: remove pycache from install dir
-Date: Fri, 11 Jan 2019 00:24:40 +0000
-Message-ID: <53788@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] retdec: remove pycache from install dir
+Date: Fri, 11 Jan 2019 00:24:41 +0000
+Message-ID: <53788.patch.e1b1dd2afe7e@nixpkgs.nixlore.dev>
+In-Reply-To: <53788@nixpkgs.nixlore.dev>
+References: <53788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53788/commits/e1b1dd2afe7e6e158bc300f9f470ef3876f1a728
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Minor cleanup.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/analysis/retdec/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53788
-base-commit: 9e96bfb27cc5f4d1bf5fa32dbbeeffff4828c813
+diff --git a/pkgs/development/tools/analysis/retdec/default.nix b/pkgs/development/tools/analysis/retdec/default.nix
+index 3e64e91d1300..fec127178f9e 100644
+--- a/pkgs/development/tools/analysis/retdec/default.nix
++++ b/pkgs/development/tools/analysis/retdec/default.nix
+@@ -221,6 +221,8 @@ in stdenv.mkDerivation rec {
+   doInstallCheck = true;
+   installCheckPhase = ''
+     ${python3.interpreter} "$out/bin/retdec-tests-runner.py"
++
++    rm -rf $out/bin/__pycache__
+   '';
+ 
+   meta = with lib; {
