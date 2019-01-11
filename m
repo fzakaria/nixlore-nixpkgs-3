@@ -1,27 +1,17 @@
-From: "jbaum98" <jbaum98@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] google-music-scripts: init at 3.0.0
-Date: Fri, 11 Jan 2019 03:22:13 +0000
-Message-ID: <53782.rc246994315@nixpkgs.nixlore.dev>
-In-Reply-To: <53782.rc246967324@nixpkgs.nixlore.dev>
-References: <53782@nixpkgs.nixlore.dev> <53782.rc246967324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pycairo: 1.16.3 -> 1.18.0
+Date: Fri, 11 Jan 2019 04:38:48 +0000
+Message-ID: <53792.r191515308@nixpkgs.nixlore.dev>
+In-Reply-To: <53792@nixpkgs.nixlore.dev>
+References: <53792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53782#discussion_r246994315
-X-GitHub-Login: jbaum98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53792#pullrequestreview-191515308
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/audio-metadata/default.nix b/pkgs/development/python-modules/audio-metadata/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +, more-itertools
-> +, pprintpp
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "audio-metadata";
-> +  version = "0.2.0";
-> +
+Approved.
 
-Thank you! I couldn't figure out how to disable python2.
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
