@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [18.09] python3.pkgs.txaio fails to build
-Date: Fri, 11 Jan 2019 13:21:15 +0000
-Message-ID: <53474.c453514718@nixpkgs.nixlore.dev>
-In-Reply-To: <53474@nixpkgs.nixlore.dev>
-References: <53474@nixpkgs.nixlore.dev>
+Subject: Re: gnome3 loses contents of "default" profile again
+Date: Fri, 11 Jan 2019 13:47:49 +0000
+Message-ID: <53448.c453521617@nixpkgs.nixlore.dev>
+In-Reply-To: <53448@nixpkgs.nixlore.dev>
+References: <53448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53474#issuecomment-453514718
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53448#issuecomment-453521617
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is actually a build failure of `python3.pkgs.txaio` and was introduced by 52571d750de0f90205db62afa50dbe723e42be33.
+OK, saw it once more when logging out. It looks like the same kind of failure. The systemd user PATH was broken (ie. inherited from GDM). I had spotify playing and it continued until I had logged in again, so it looks like some sort of failure to clean up properly, though I don't get why https://github.com/NixOS/nixpkgs/pull/48517 doesn't catch it properly.
+
+Logging out and in again got me a working environment. Tried to reproduce a few times with spotify and a some other applications running, but no «luck».
