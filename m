@@ -1,41 +1,25 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/70] [Staging] xorg: updates and cleanup
-Date: Fri, 11 Jan 2019 04:15:53 +0000
-Message-ID: <53127.c453372805@nixpkgs.nixlore.dev>
-In-Reply-To: <53127@nixpkgs.nixlore.dev>
-References: <53127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] (ruby-modules/gem): (refactor)
+Date: Fri, 11 Jan 2019 09:03:17 +0000
+Message-ID: <53525.rc247042669@nixpkgs.nixlore.dev>
+In-Reply-To: <53525.patch.7ff096698dd3@nixpkgs.nixlore.dev>
+References: <53525@nixpkgs.nixlore.dev> <53525.patch.7ff096698dd3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53127#issuecomment-453372805
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53525#discussion_r247042669
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd think this would fix `xorg.xcursorthemes`
+> diff --git a/pkgs/development/ruby-modules/gem/default.nix b/pkgs/development/ruby-modules/gem/default.nix
+> @@ -142,6 +142,10 @@ stdenv.mkDerivation ((builtins.removeAttrs attrs ["source"]) // {
+>        gempkg=$(echo "$output" | grep -oP 'File: \K(.*)')
+>  
+>        echo "gem package built: $gempkg"
+> +    elif [[ "$type" == "git" ]]; then
+> +      git init
+> +      rm -rf .git/logs/ .git/hooks/ .git/index .git/FETCH_HEAD .git/ORIG_HEAD .git/refs/remotes/origin/HEAD .git/config
+> +      git add .
 
-```diff
-diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 2f881d7f8f8..88561056989 100644
---- a/pkgs/servers/x11/xorg/default.nix
-+++ b/pkgs/servers/x11/xorg/default.nix
-@@ -1586,7 +1586,7 @@ lib.makeScope newScope (self: with self; {
-     meta.platforms = stdenv.lib.platforms.unix;
-   }) {};
- 
--  xcursorthemes = callPackage ({ stdenv, pkgconfig, fetchurl, libXcursor }: stdenv.mkDerivation {
-+  xcursorthemes = callPackage ({ stdenv, pkgconfig, utilmacros, xcursorgen, fetchurl, libXcursor, xorgproto }: stdenv.mkDerivation {
-     name = "xcursor-themes-1.0.5";
-     builder = ./builder.sh;
-     src = fetchurl {
-@@ -1594,8 +1594,8 @@ lib.makeScope newScope (self: with self; {
-       sha256 = "0whjiq6d5z4z75zh37pji6llfcyrg6q3mg9zx5zqyncnj39q30xf";
-     };
-     hardeningDisable = [ "bindnow" "relro" ];
--    nativeBuildInputs = [ pkgconfig ];
--    buildInputs = [ libXcursor ];
-+    nativeBuildInputs = [ pkgconfig utilmacros xcursorgen ];
-+    buildInputs = [ libXcursor xorgproto ];
-     meta.platforms = stdenv.lib.platforms.unix;
-   }) {};
-```
+what is the purpose of having the files in the staging area?
