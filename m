@@ -1,10 +1,12 @@
-From: "AmineChikhaoui" <AmineChikhaoui@users.noreply.github.com>
+From: "AmineChikhaoui" <amine.chikhaoui91@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] allow extending PYTHONPATH for datadog-agent
-Date: Fri, 11 Jan 2019 16:44:14 +0000
-Message-ID: <53808@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] allow extending PYTHONPATH for datadog-agent
+Date: Fri, 11 Jan 2019 16:44:15 +0000
+Message-ID: <53808.patch.c5530e0e81c3@nixpkgs.nixlore.dev>
+In-Reply-To: <53808@nixpkgs.nixlore.dev>
+References: <53808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53808/commits/c5530e0e81c3a86c31964c6ab510812d857cde69
 X-GitHub-Login: AmineChikhaoui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,25 +14,20 @@ Content-Transfer-Encoding: 8bit
 
 should be useful to allow running datadog checks that import
 different python libs.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/dd-agent/6.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53808
-base-commit: eb5d51d4cfb3559ed2e1127ff80b94396a5b438f
+diff --git a/pkgs/tools/networking/dd-agent/6.nix b/pkgs/tools/networking/dd-agent/6.nix
+index a4a3cc86f97b..ec490cce8a64 100644
+--- a/pkgs/tools/networking/dd-agent/6.nix
++++ b/pkgs/tools/networking/dd-agent/6.nix
+@@ -63,7 +63,7 @@ in buildGoPackage rec {
+     cp -R $src/pkg/status/dist/templates $bin/share/datadog-agent
+ 
+     wrapProgram "$bin/bin/agent" \
+-      --set PYTHONPATH "$bin/${python.sitePackages}" \
++      --set PYTHONPATH "$bin/${python.sitePackages}:$PYTHONPATH" \
+       --prefix LD_LIBRARY_PATH : ${systemd.lib}/lib
+   '';
+ 
