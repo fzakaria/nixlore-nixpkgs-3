@@ -1,27 +1,17 @@
-From: "yochai" <yochai@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] culmus: add .otf, .pfa and .afm files
-Date: Fri, 11 Jan 2019 10:02:52 +0000
-Message-ID: <53638.rc247060670@nixpkgs.nixlore.dev>
-In-Reply-To: <53638.rc246736912@nixpkgs.nixlore.dev>
-References: <53638@nixpkgs.nixlore.dev> <53638.rc246736912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc-arm-embedded: 7-2018-q2-update -> 8-2018-q4-major
+Date: Fri, 11 Jan 2019 10:12:15 +0000
+Message-ID: <53744.c453464985@nixpkgs.nixlore.dev>
+In-Reply-To: <53744@nixpkgs.nixlore.dev>
+References: <53744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53638#discussion_r247060670
-X-GitHub-Login: yochai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53744#issuecomment-453464985
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/culmus/default.nix b/pkgs/data/fonts/culmus/default.nix
-> @@ -3,17 +3,24 @@
-> [...]
-> +    cp -v *.otf $out/share/fonts/truetype/
-> +    cp -v fonts.scale-ttf $out/share/fonts/truetype/fonts.scale
-> +    mkdir -p $out/etc/fonts/conf.d
-> +    cp -v culmus.conf $out/etc/fonts/conf.d/39-culmus.conf
->    '';
->  
-> -  sha256 = "1jxg2wf4kwasp5cia00nki2lrcdnhsyh4yy7d05l0a9bim5hq2lr";
-> +  sha256 = "1lvwv15lpk4cqarh2ncl83c43fmqxnzqaqzfm251zkx6svi1l0is";
+@rasendubi I am fine with keeping all old versions and that's how I did this patch in the first place.
 
-Followed nix complaint about a bad hash
+Let's review this as it is then.
