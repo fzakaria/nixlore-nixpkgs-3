@@ -1,26 +1,27 @@
-From: "chpatrick" <chpatrick@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/gnome3: add GNOME Flashback sessions option
-Date: Fri, 11 Jan 2019 19:33:02 +0000
-Message-ID: <53695.rc247230915@nixpkgs.nixlore.dev>
-In-Reply-To: <53695.rc247230544@nixpkgs.nixlore.dev>
-References: <53695@nixpkgs.nixlore.dev> <53695.rc247230544@nixpkgs.nixlore.dev>
+Date: Fri, 11 Jan 2019 19:35:04 +0000
+Message-ID: <53695.rc247231506@nixpkgs.nixlore.dev>
+In-Reply-To: <53695.patch.b25095bcda9a@nixpkgs.nixlore.dev>
+References: <53695@nixpkgs.nixlore.dev> <53695.patch.b25095bcda9a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53695#discussion_r247230915
-X-GitHub-Login: chpatrick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53695#discussion_r247231506
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/desktops/gnome-3/misc/gnome-flashback/default.nix b/pkgs/desktops/gnome-3/misc/gnome-flashback/default.nix
-> @@ -80,6 +89,60 @@ in stdenv.mkDerivation rec {
->        packageName = pname;
->        attrPath = "gnome3.${pname}";
->      };
-> +
-> +    mkSessionForWm = { wmName, wmLabel, wmCommand }: stdenv.mkDerivation {
+> @@ -80,6 +89,58 @@ in stdenv.mkDerivation rec {
+> [...]
 > +      name = "gnome-flashback-${wmName}";
 > +
-> +      buildInputs = [ gnome-flashback gnome-panel bash ];
+> +      buildCommand = ''
+> +        mkdir -p $out/libexec
+> +        cat << EOF > $out/libexec/gnome-flashback-${wmName}
+> +        #!${bash}/bin/sh
+> +
+> +        if [ -z \$XDG_CURRENT_DESKTOP ]; then
 
-Done.
+Using `lib.writeScript` would allow us to avoid the need to escape this.
