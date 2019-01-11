@@ -1,24 +1,33 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mozo (menu editor) does not work in MATE
-Date: Fri, 11 Jan 2019 20:53:03 +0000
-Message-ID: <53758.c453653118@nixpkgs.nixlore.dev>
-In-Reply-To: <53758@nixpkgs.nixlore.dev>
-References: <53758@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yarn: 1.12.3 -> 1.13.0
+Date: Fri, 11 Jan 2019 21:07:35 +0000
+Message-ID: <53815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53758#issuecomment-453653118
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53815
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I've fixed this on my system with an overlay for mozo-1.21.0. I'm not sure how to make a pull request for something this, I'm also confused if I need both `wrapGAppsHook` (because it uses `gobject-introspection` now instead of a direct binding) and `wrapPython`. If someone wants to give me some guidance, I can make the pull request myself, but for the record, upgrading to mozo-1.21.0 (and switching from Python2 to Python3) would fix this.
+###### Motivation for this change
 
-Honestly none of the mate software in nixpkgs should be at `1.21` since that's a development release. That's why Debian has the older version.
+###### Things done
 
-And if you look at their [roadmap](https://wiki.mate-desktop.org/roadmap) the things they've completed so far is:
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- mozo: move to GI package of mate-menus
-- mate-menus: port to Python 3 and gobject-introspection
+---
 
-So this breakage makes sense because we're mixing a newer mate-menus.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53815
+base-commit: 70013f236b3d8e50c57de2904f0ca70da6595034
