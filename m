@@ -1,25 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "langston-barrett" <langston-barrett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gnome3: add GNOME Flashback sessions option
-Date: Fri, 11 Jan 2019 19:06:21 +0000
-Message-ID: <53695.rc247222800@nixpkgs.nixlore.dev>
-In-Reply-To: <53695.rc246954431@nixpkgs.nixlore.dev>
-References: <53695@nixpkgs.nixlore.dev> <53695.rc246954431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] folly: 2018.10.29.00 -> 2019.01.07.00
+Date: Fri, 11 Jan 2019 19:09:55 +0000
+Message-ID: <53812.c453624675@nixpkgs.nixlore.dev>
+In-Reply-To: <53812@nixpkgs.nixlore.dev>
+References: <53812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53695#discussion_r247222800
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53812#issuecomment-453624675
+X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-> @@ -134,7 +164,17 @@ in {
->  
->      fonts.fonts = [ pkgs.dejavu_fonts pkgs.cantarell-fonts ];
->  
-> -    services.xserver.displayManager.extraSessionFilePackages = [ pkgs.gnome3.gnome-session ];
-> +    services.xserver.displayManager.extraSessionFilePackages = [ pkgs.gnome3.gnome-session ]
-> +      ++ map
-> +        (wm: pkgs.gnome3.gnome-flashback.mkSessionForWm {
-
-Hmm, maybe use `inherit (wm) wmName wmLabel wmCommand;` instead then.
+Note that this commit also removes the `libiberty` dependency. Despite the fact that this is listed in the README, it doesn't appear to be necessary to build even the static libraries.
