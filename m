@@ -1,31 +1,27 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] retdec: remove pycache from install dir
-Date: Fri, 11 Jan 2019 00:24:41 +0000
-Message-ID: <53788.patch.e1b1dd2afe7e@nixpkgs.nixlore.dev>
-In-Reply-To: <53788@nixpkgs.nixlore.dev>
-References: <53788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] google-music-scripts: init at 3.0.0
+Date: Fri, 11 Jan 2019 00:25:27 +0000
+Message-ID: <53782.rc246969565@nixpkgs.nixlore.dev>
+In-Reply-To: <53782.patch.a323466604fc@nixpkgs.nixlore.dev>
+References: <53782@nixpkgs.nixlore.dev> <53782.patch.a323466604fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53788/commits/e1b1dd2afe7e6e158bc300f9f470ef3876f1a728
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53782#discussion_r246969565
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/retdec/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/development/python-modules/google-music/default.nix b/pkgs/development/python-modules/google-music/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +, requests_oauthlib
+> +, tenacity
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "google-music";
+> +  version = "2.1.0";
+> +
 
-diff --git a/pkgs/development/tools/analysis/retdec/default.nix b/pkgs/development/tools/analysis/retdec/default.nix
-index 3e64e91d1300..fec127178f9e 100644
---- a/pkgs/development/tools/analysis/retdec/default.nix
-+++ b/pkgs/development/tools/analysis/retdec/default.nix
-@@ -221,6 +221,8 @@ in stdenv.mkDerivation rec {
-   doInstallCheck = true;
-   installCheckPhase = ''
-     ${python3.interpreter} "$out/bin/retdec-tests-runner.py"
-+
-+    rm -rf $out/bin/__pycache__
-   '';
- 
-   meta = with lib; {
+Needs `disabled` for constrained python interpreter versions https://github.com/thebigmunch/google-music/blob/90e030347d3a6a492bcd6eaf119cbbb22e900d21/pyproject.toml#L20
