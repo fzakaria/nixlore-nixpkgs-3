@@ -1,19 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] zoneminder: init at 1.32.3 and add NixOS module
-Date: Fri, 11 Jan 2019 15:53:17 +0000
-Message-ID: <53495.c453562418@nixpkgs.nixlore.dev>
+Date: Fri, 11 Jan 2019 17:27:29 +0000
+Message-ID: <53495.c453593640@nixpkgs.nixlore.dev>
 In-Reply-To: <53495@nixpkgs.nixlore.dev>
 References: <53495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53495#issuecomment-453562418
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53495#issuecomment-453593640
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was able to sucessfully run this on a Raspberry Pi 3 on aarch64. However there were some issues I ran into:
-
-1. I had to disable the tests/checks for the `perlPackages.SysCPU` packages as they seems to fail on aarch64. @volth I think perl packages are not run on hydra for `aarch64`, do you know why?
-
-2. I had to figure out how to configure MySQL/MariaDB first as the service doesn't automatically configure the database. @peterhoeg This might be a nice enhancement.
+Sorry, I don't know why Hydra doesn't build the perl packages for aarch64. Perhaps @grahamc knows?
