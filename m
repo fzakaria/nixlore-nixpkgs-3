@@ -1,15 +1,25 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.nipype: 1.1.5 -> 1.1.7
-Date: Fri, 11 Jan 2019 11:34:58 +0000
-Message-ID: <53254.c453490011@nixpkgs.nixlore.dev>
-In-Reply-To: <53254@nixpkgs.nixlore.dev>
-References: <53254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] (ruby-modules/gem): (refactor)
+Date: Fri, 11 Jan 2019 11:46:10 +0000
+Message-ID: <53525.rc247088655@nixpkgs.nixlore.dev>
+In-Reply-To: <53525.rc247042669@nixpkgs.nixlore.dev>
+References: <53525@nixpkgs.nixlore.dev> <53525.rc247042669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53254#issuecomment-453490011
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53525#discussion_r247088655
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm sure I did not click on "Squash and merge". Also, why am I the author of e9b34b1? GitHub seems to have fucked up again :(
+> diff --git a/pkgs/development/ruby-modules/gem/default.nix b/pkgs/development/ruby-modules/gem/default.nix
+> @@ -142,6 +142,10 @@ stdenv.mkDerivation ((builtins.removeAttrs attrs ["source"]) // {
+>        gempkg=$(echo "$output" | grep -oP 'File: \K(.*)')
+>  
+>        echo "gem package built: $gempkg"
+> +    elif [[ "$type" == "git" ]]; then
+> +      git init
+> +      rm -rf .git/logs/ .git/hooks/ .git/index .git/FETCH_HEAD .git/ORIG_HEAD .git/refs/remotes/origin/HEAD .git/config
+> +      git add .
+
+Adding this at build time can be useful for `git ls-files` to work.
