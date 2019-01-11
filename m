@@ -1,40 +1,27 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aminal: 0.7.12 -> 0.8.5
-Date: Fri, 11 Jan 2019 00:14:19 +0000
-Message-ID: <53786.patch.fd1de3e57721@nixpkgs.nixlore.dev>
-In-Reply-To: <53786@nixpkgs.nixlore.dev>
-References: <53786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] google-music-scripts: init at 3.0.0
+Date: Fri, 11 Jan 2019 00:14:46 +0000
+Message-ID: <53782.rc246967858@nixpkgs.nixlore.dev>
+In-Reply-To: <53782.patch.e27bef23f133@nixpkgs.nixlore.dev>
+References: <53782@nixpkgs.nixlore.dev> <53782.patch.e27bef23f133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53786/commits/fd1de3e5772192e889b3d7b2abe2f1ec66e36f9c
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53782#discussion_r246967858
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/aminal/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/google-music-proto/default.nix b/pkgs/development/python-modules/google-music-proto/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +, pendulum
+> +, protobuf
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "google-music-proto";
+> +  version = "2.1.2";
+> +
 
-diff --git a/pkgs/applications/misc/aminal/default.nix b/pkgs/applications/misc/aminal/default.nix
-index e80921f46ebd..49b6de4352ce 100644
---- a/pkgs/applications/misc/aminal/default.nix
-+++ b/pkgs/applications/misc/aminal/default.nix
-@@ -12,7 +12,7 @@
- 
- buildGoPackage rec {
-   name = "aminal-${version}";
--  version = "0.7.12";
-+  version = "0.8.5";
- 
-   goPackagePath = "github.com/liamg/aminal";
- 
-@@ -36,7 +36,7 @@ buildGoPackage rec {
-     owner = "liamg";
-     repo = "aminal";
-     rev = "v${version}";
--    sha256 = "1ak5g2i4ggi00b4q7qigfwsrwb5rvswjjbr2hp9kyxd45nycb0g4";
-+    sha256 = "1m4wz08jz9lffzfm3ddmmqdj8nh05f2bxi4pfxy216637r9mr0lq";
-   };
- 
-   preBuild = ''
+Needs `disabled` for constrained python interpreter versions https://github.com/thebigmunch/google-music-proto/blob/3f7f81cced963a01bc9dfbbc7cd44ca6092c3aa9/pyproject.toml#L20
