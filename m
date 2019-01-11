@@ -1,35 +1,52 @@
-From: "alex-ameen" <alex-ameen@users.noreply.github.com>
+From: "Alex Ameen" <alex.ameen.tx@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Added some reasonable defaults to LIRC's module
-Date: Fri, 11 Jan 2019 07:28:14 +0000
-Message-ID: <53795@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] Added some reasonable defaults to LIRC's module
+Date: Fri, 11 Jan 2019 07:28:15 +0000
+Message-ID: <53795.patch.6e5ad963478e@nixpkgs.nixlore.dev>
+In-Reply-To: <53795@nixpkgs.nixlore.dev>
+References: <53795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53795/commits/6e5ad963478e3a2b5f4c58df07c918eba1cb3196
 X-GitHub-Login: alex-ameen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-After spending a few hours trying to install LIRC I realized that many of my issues were from a lack of default settings that could get the program up and running. This will allow many users to let LIRC run out of the box.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/hardware/lirc.nix | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53795
-base-commit: b9fe609fee2fa14aa76151fcabc3721e101915e3
+diff --git a/nixos/modules/services/hardware/lirc.nix b/nixos/modules/services/hardware/lirc.nix
+index 826e512c75d1..cc35657c6349 100644
+--- a/nixos/modules/services/hardware/lirc.nix
++++ b/nixos/modules/services/hardware/lirc.nix
+@@ -19,12 +19,29 @@ in {
+           [lircd]
+           nodaemon = False
+         '';
++        default = ''
++          [lircd]
++          nodaemon        = False
++          driver          = default
++          device          = /dev/lirc0
++          output          = /run/lirc/lircd
++          pidfile         = /run/lirc/lircd.pid
++          plugindir       = ${pkgs.lirc}/lib/lirc/plugins
++          permission      = 666
++          allow-simulate  = No
++          repeat-max      = 600
++
++          [lircmd]
++          uinput          = False
++          nodaemon        = False
++        '';
+         description = "LIRC default options descriped in man:lircd(8) (<filename>lirc_options.conf</filename>)";
+       };
+ 
+       configs = mkOption {
+         type = types.listOf types.lines;
+         description = "Configurations for lircd to load, see man:lircd.conf(5) for details (<filename>lircd.conf</filename>)";
++        default = [];
+       };
+ 
+       extraArguments = mkOption {
