@@ -1,27 +1,15 @@
-From: "sphaugh" <sphaugh@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/davmail: init
-Date: Thu, 10 Jan 2019 18:23:14 +0000
-Message-ID: <52096.rc246869514@nixpkgs.nixlore.dev>
-In-Reply-To: <52096.rc246035750@nixpkgs.nixlore.dev>
-References: <52096@nixpkgs.nixlore.dev> <52096.rc246035750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libgit2: drop 0.26
+Date: Fri, 11 Jan 2019 14:01:27 +0000
+Message-ID: <52068.c453525702@nixpkgs.nixlore.dev>
+In-Reply-To: <52068@nixpkgs.nixlore.dev>
+References: <52068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52096#discussion_r246869514
-X-GitHub-Login: sphaugh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52068#issuecomment-453525702
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/davmail.nix b/nixos/modules/services/mail/davmail.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +    config = mkIf cfg.enable {
-> +      systemd.services.davmail = {
-> +        description = "DavMail POP/IMAP/SMTP Exchange Gateway";
-> +        serviceConfig = {
-> +          Type = "simple";
-> +          ExecStart = "${pkgs.davmail}/bin/davmail"
-> +            + optionalString (cfg.configFile != null) " ${cfg.configFile}";
-> +          Restart = "on-failure";
-
-I just pushed changes to address your other comments. I'll test out `DynamicUser` when I get a chance.
+https://github.com/NixOS/nixpkgs/compare/10b50b661b8b...ac97ba25ae76
