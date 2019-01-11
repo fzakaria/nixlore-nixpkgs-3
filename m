@@ -1,35 +1,16 @@
-From: "eldracode" <eldracode@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Unable to start display-server at the start of installation
-Date: Fri, 11 Jan 2019 15:22:20 +0000
-Message-ID: <53804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] matrix-synapse: 0.34.0.1 -> 0.34.1.1
+Date: Fri, 11 Jan 2019 15:24:18 +0000
+Message-ID: <53797.c453552397@nixpkgs.nixlore.dev>
+In-Reply-To: <53797@nixpkgs.nixlore.dev>
+References: <53797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53804
-X-GitHub-Login: eldracode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53797#issuecomment-453552397
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-When I tried to start the display server at the time of installation, Screen goes blank for 3 times and then back to the tty .
-
-
-### Steps to reproduce
-1. Boot using LiveUSB of NixOS
-2. type "systemctl start display-server"
-
-## Technical details
-Here's the configuration of my laptop : 
-MSI GF63-8RC
-intel i5 8300H
-NVidia Geforce GTX 1050
-8GB RAM
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
-I am also attaching the output of "systemctl status display-server"
-https://imgur.com/a/t0AX5IG
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/53804
+@nyanloutre Actually, matrix-angular-sdk should also be removed from the `let` statement.
+Also, we should fine some meaningful way to squash the commits into a few less.
