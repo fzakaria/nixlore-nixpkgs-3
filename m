@@ -1,15 +1,28 @@
-From: "chpatrick" <chpatrick@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/gnome3: add GNOME Flashback sessions option
-Date: Fri, 11 Jan 2019 18:57:24 +0000
-Message-ID: <53695.c453620812@nixpkgs.nixlore.dev>
+Date: Fri, 11 Jan 2019 19:04:00 +0000
+Message-ID: <53695.c453622879@nixpkgs.nixlore.dev>
 In-Reply-To: <53695@nixpkgs.nixlore.dev>
 References: <53695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53695#issuecomment-453620812
-X-GitHub-Login: chpatrick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53695#issuecomment-453622879
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm on my desktop it doesn't work yet because `/nix/store/gnome-panel-.../share/applications` isn't in some `PATH`. Do you know where I should add it?
+That should go to `XDG_DATA_DIRS` and that is what `wrapGAppsHook` with
+
+```nix
+  preFixup = ''
+    gappsWrapperArgs+=(
+      # Session file requirements (for finding desktop files)
+      --prefix XDG_DATA_DIRS : "${gnome-panel}/share"
+    )
+  '';
+```
+
+would do. But that is pretty pointless use of `wrapGAppsHook`.
+
+I suggest that you just add the `XDG_DATA_DIRS` for the required desktop files into the session script like in the initial gist, and move `wrapGAppsHook` to the `gnome-flashback` package for finding the GSettings schemas.
