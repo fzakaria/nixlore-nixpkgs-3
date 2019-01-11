@@ -1,21 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] google-music-scripts: init at 3.0.0
-Date: Fri, 11 Jan 2019 00:33:31 +0000
-Message-ID: <53782.rc246970763@nixpkgs.nixlore.dev>
-In-Reply-To: <53782.rc246970551@nixpkgs.nixlore.dev>
-References: <53782@nixpkgs.nixlore.dev> <53782.rc246970551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinyscheme: init at 1.41
+Date: Fri, 11 Jan 2019 00:41:17 +0000
+Message-ID: <53614.merged.1547167277@nixpkgs.nixlore.dev>
+In-Reply-To: <53614@nixpkgs.nixlore.dev>
+References: <53614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53782#discussion_r246970763
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53614
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/google-music-scripts/default.nix b/pkgs/tools/audio/google-music-scripts/default.nix
-> @@ -0,0 +1,34 @@
-> +{ lib, python3 }:
-> +
-> +let click6 = python3.pkgs.callPackage ./click6 { };
-
-Also why not use `overridePythonAttrs` for `click6`?
+Merged into master as 0f69eb3e5b26f502edd1b501d1f152b9543de8bd.
