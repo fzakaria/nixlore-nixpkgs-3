@@ -1,43 +1,40 @@
 From: "Andreas Wiese" <aw-nixos@meterriblecrew.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] perlPackages.GitRepository: init at 1.323
-Date: Fri, 11 Jan 2019 22:10:59 +0000
-Message-ID: <53817.patch.193b9743445c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] perlPackages.XMLMini: init at 1.38
+Date: Fri, 11 Jan 2019 22:11:00 +0000
+Message-ID: <53817.patch.67fb9ec80cb7@nixpkgs.nixlore.dev>
 In-Reply-To: <53817@nixpkgs.nixlore.dev>
 References: <53817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53817/commits/193b9743445c7212768fff1bd15d795e789e13c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53817/commits/67fb9ec80cb70aa0b792438ec10633484d38f318
 X-GitHub-Login: herrwiese
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ pkgs/top-level/perl-packages.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index ea02a77db1f4..395168301635 100644
+index 395168301635..ad57c09037d1 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -6438,6 +6438,20 @@ let
-     };
+@@ -17619,6 +17619,17 @@ let
+     propagatedBuildInputs = [ XMLLibXML ];
    };
  
-+  GitRepository = buildPerlPackage rec {
-+    name = "Git-Repository-1.323";
++  XMLMini = buildPerlPackage rec {
++    name = "XML-Mini-1.38";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/B/BO/BOOK/${name}.tar.gz";
-+      sha256 = "966575fcecc9f56ab8739ea451b3825e278bc9179d785a20a9ae52473f33683e";
++      url = "mirror://cpan/authors/id/P/PD/PDEEGAN/${name}.tar.gz";
++      sha256 = "af803d38036a3184e124a682e5466f1bc107f48a89ef35b0c7647e11a073fe2d";
 +    };
-+    buildInputs = [ TestRequiresGit ];
-+    propagatedBuildInputs = [ GitVersionCompare SystemCommand namespaceclean ];
 +    meta = {
-+      description = "Perl interface to Git repositories";
-+      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
++      license = "unknown";
 +    };
 +  };
 +
-   GitVersionCompare = buildPerlPackage rec {
-     name = "Git-Version-Compare-1.004";
+   XMLNamespaceSupport = buildPerlPackage {
+     name = "XML-NamespaceSupport-1.12";
      src = fetchurl {
