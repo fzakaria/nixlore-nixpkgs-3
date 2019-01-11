@@ -1,15 +1,18 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yarn: 1.12.3 -> 1.13.0
-Date: Fri, 11 Jan 2019 22:00:58 +0000
-Message-ID: <53162.merged.1547244058@nixpkgs.nixlore.dev>
-In-Reply-To: <53162@nixpkgs.nixlore.dev>
-References: <53162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ledger-autosync: init at 1.0.0
+Date: Fri, 11 Jan 2019 22:40:21 +0000
+Message-ID: <53261.c453679952@nixpkgs.nixlore.dev>
+In-Reply-To: <53261@nixpkgs.nixlore.dev>
+References: <53261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53162
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53261#issuecomment-453679952
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8518f976c7d1d85938ce6168eb955b38b031356.
+> Then the user could opt against either by overriding e.g.
+pkgs.ledger-autosync.override { ledger = null; } or just override the dependency itself.
+
+But we need both for the checks...
