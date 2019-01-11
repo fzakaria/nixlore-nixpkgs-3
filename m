@@ -1,40 +1,34 @@
 From: "Andreas Wiese" <aw-nixos@meterriblecrew.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] perlPackages.XMLMini: init at 1.38
-Date: Fri, 11 Jan 2019 22:11:00 +0000
-Message-ID: <53817.patch.67fb9ec80cb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] maintainers: Add myself to maintainers list.
+Date: Fri, 11 Jan 2019 22:11:01 +0000
+Message-ID: <53817.patch.305b401ef8ac@nixpkgs.nixlore.dev>
 In-Reply-To: <53817@nixpkgs.nixlore.dev>
 References: <53817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53817/commits/67fb9ec80cb70aa0b792438ec10633484d38f318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53817/commits/305b401ef8ac0943ea2cb062171dce5c65be4975
 X-GitHub-Login: herrwiese
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 395168301635..ad57c09037d1 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -17619,6 +17619,17 @@ let
-     propagatedBuildInputs = [ XMLLibXML ];
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 438349c6453e..52118586ed3b 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -514,6 +514,11 @@
+     github = "avnik";
+     name = "Alexander V. Nikolaev";
    };
- 
-+  XMLMini = buildPerlPackage rec {
-+    name = "XML-Mini-1.38";
-+    src = fetchurl {
-+      url = "mirror://cpan/authors/id/P/PD/PDEEGAN/${name}.tar.gz";
-+      sha256 = "af803d38036a3184e124a682e5466f1bc107f48a89ef35b0c7647e11a073fe2d";
-+    };
-+    meta = {
-+      license = "unknown";
-+    };
++  aw = {
++    email = "aw-nixos@meterriblecrew.net";
++    github = "herrwiese";
++    name = "Andreas Wiese";
 +  };
-+
-   XMLNamespaceSupport = buildPerlPackage {
-     name = "XML-NamespaceSupport-1.12";
-     src = fetchurl {
+   aycanirican = {
+     email = "iricanaycan@gmail.com";
+     github = "aycanirican";
