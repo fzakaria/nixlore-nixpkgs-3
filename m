@@ -1,23 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "jbaum98" <jbaum98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] saleae-logic: 1.2.10 -> 1.2.28
-Date: Sat, 12 Jan 2019 22:52:07 +0000
-Message-ID: <53844.rc247328532@nixpkgs.nixlore.dev>
-In-Reply-To: <53844.rc247328494@nixpkgs.nixlore.dev>
-References: <53844@nixpkgs.nixlore.dev> <53844.rc247328494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] google-music-scripts: init at 3.0.0
+Date: Sat, 12 Jan 2019 22:55:10 +0000
+Message-ID: <53782.rc247328581@nixpkgs.nixlore.dev>
+In-Reply-To: <53782.rc247306286@nixpkgs.nixlore.dev>
+References: <53782@nixpkgs.nixlore.dev> <53782.rc247306286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53844#discussion_r247328532
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53782#discussion_r247328581
+X-GitHub-Login: jbaum98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/saleae-logic/default.nix b/pkgs/development/tools/misc/saleae-logic/default.nix
-> @@ -91,7 +92,7 @@ stdenv.mkDerivation rec {
->      description = "Software for Saleae logic analyzers";
->      homepage = http://www.saleae.com/;
->      license = licenses.unfree;
-> -    platforms = [ "x86_64-linux" "i686-linux" ];
-> +    platforms = subtractLists platforms.i686 platforms.linux;
+> diff --git a/pkgs/tools/audio/google-music-scripts/default.nix b/pkgs/tools/audio/google-music-scripts/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +
+> +    src = python3.pkgs.fetchPypi {
+> +      pname = "click";
+> +      inherit version;
+> +      sha256 = "02qkfpykbq35id8glfgwc38yc430427yd05z1wc5cnld8zgicmgi";
+> +    };
+> +
+> +    patches = lib.optional (lib.versionAtLeast version "6.7") (substituteAll {
 
-With the "x86_64-linux" assert at the top of the expression, I guess using "platforms = platforms.linux" is fine as well.
+You mean the version check? Sorry that was copy-pasted.
