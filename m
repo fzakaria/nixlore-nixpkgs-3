@@ -1,27 +1,34 @@
-From: "fusion809" <fusion809@users.noreply.github.com>
+From: "guillaumekoenig" <guillaumekoenig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marvin: init at 19.1.0
-Date: Sat, 12 Jan 2019 15:01:19 +0000
-Message-ID: <53839.rc247315286@nixpkgs.nixlore.dev>
-In-Reply-To: <53839.rc247312350@nixpkgs.nixlore.dev>
-References: <53839@nixpkgs.nixlore.dev> <53839.rc247312350@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] enpass: 5.6.5 -> 6.0.1
+Date: Sat, 12 Jan 2019 15:28:46 +0000
+Message-ID: <53849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53839#discussion_r247315286
-X-GitHub-Login: fusion809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53849
+X-GitHub-Login: guillaumekoenig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/chemistry/marvin/default.nix b/pkgs/applications/science/chemistry/marvin/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  '';
-> +  installPhase = ''
-> +    cp -r pkg/* $out
-> +    mkdir $out/share/applications -p
-> +    mkdir $out/share/pixmaps
-> +    mkdir $out/bin
-> +    ln -sf $out/opt/chemaxon/marvinsuite/bin/msketch $out/bin/msketch
-> +    ln -sf $out/opt/chemaxon/marvinsuite/bin/mview $out/bin/mview
+###### Motivation for this change
+Update enpass to new version 6, which is the version expected by the recent browser plugin update. They made significant changes, including the way it communicates with the browser (ie with the new helper "importer_enpass") which explains somes of the changes of this commit. I made sure to test the following before submitting for review : reusing setup from enpass 5, syncing from scratch a password db, using it to login via browser plugin (firefox and chrome).
 
-The executing command, when the variables are expanded, is incredibly complex, e.g. here is what it is when I've extracted it to a local directory at /home/fusion809/Programs/Deb/marvin: https://gist.github.com/fusion809/188669fd39c100a2cfadc42c72774fb4.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53849
+base-commit: b54d9e27cb06a1ffb54587abd016d48a2874b7eb
