@@ -1,37 +1,48 @@
-From: "schmittlauch" <schmittlauch@users.noreply.github.com>
+From: "Trolli Schmittlauch" <t.schmittlauch+nixos@orlives.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ktouch: init at 18.12.0
-Date: Sat, 12 Jan 2019 23:14:00 +0000
-Message-ID: <53859@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qt511.qtdeclarative: fix CMake `qmlcachegen` path
+Date: Sat, 12 Jan 2019 23:14:01 +0000
+Message-ID: <53859.patch.4b76c4605ecc@nixpkgs.nixlore.dev>
+In-Reply-To: <53859@nixpkgs.nixlore.dev>
+References: <53859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53859/commits/4b76c4605ecc61e22a0fce8e90a7b2f484db7f42
 X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Follow-up to #53256
-
-A small fix for qtdeclarative was necessary to get it built (see respective commit), which causes plenty of rebuilds of dependants.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This package contains several CMake files used for setting up its
+provided tools for use in other projects build with CMake.
+While packaging *ktouch* I found out that the ${_qt5Core_install_prefix}
+variable doesn't expand at all, rendering the path to the `qmlcachegen`
+binary useless. As a fix, the command itself is used instead of the path
+to the binary.
 ---
+ .../libraries/qt-5/5.11/qtdeclarative.patch         | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53859
-base-commit: a59e7297c1b864f7b5f33c234ead3a94f627d8f5
+diff --git a/pkgs/development/libraries/qt-5/5.11/qtdeclarative.patch b/pkgs/development/libraries/qt-5/5.11/qtdeclarative.patch
+index 8f5b5d4790fb..cfa68eb8102c 100644
+--- a/pkgs/development/libraries/qt-5/5.11/qtdeclarative.patch
++++ b/pkgs/development/libraries/qt-5/5.11/qtdeclarative.patch
+@@ -18,6 +18,19 @@ index 005db4248..685c5b1b2 100644
+      // env import paths
+      if (Q_UNLIKELY(!qEnvironmentVariableIsEmpty("QML2_IMPORT_PATH"))) {
+          const QString envImportPath = qEnvironmentVariable("QML2_IMPORT_PATH");
++diff --git a/tools/qmlcachegen/Qt5QuickCompilerConfig.cmake b/tools/qmlcachegen/Qt5QuickCompilerConfig.cmake
++index 56cb3fb55..74509d601 100644
++--- a/tools/qmlcachegen/Qt5QuickCompilerConfig.cmake
+++++ b/tools/qmlcachegen/Qt5QuickCompilerConfig.cmake
++@@ -17,7 +17,7 @@ function(QTQUICK_COMPILER_ADD_RESOURCES outfiles)
++ 
++     find_package(Qt5 COMPONENTS Qml Core)
++ 
++-    set(compiler_path "${_qt5Core_install_prefix}/bin/qmlcachegen")
+++    set(compiler_path "qmlcachegen")
++ 
++     get_target_property(rcc_path ${Qt5Core_RCC_EXECUTABLE} IMPORTED_LOCATION)
++ 
+ diff --git a/tools/qmlcachegen/qmlcache.prf b/tools/qmlcachegen/qmlcache.prf
+ index 537eaf62e..e21de58f6 100644
+ --- a/tools/qmlcachegen/qmlcache.prf
