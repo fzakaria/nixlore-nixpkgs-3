@@ -1,59 +1,15 @@
-From: "Timo Kaufmann" <timokau@zoho.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python.pkgs.pygal: fix build
-Date: Sat, 12 Jan 2019 10:45:25 +0000
-Message-ID: <53833.patch.c0eb99fca625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python.pkgs.pygal: fix build
+Date: Sat, 12 Jan 2019 10:45:45 +0000
+Message-ID: <53833.c453737650@nixpkgs.nixlore.dev>
 In-Reply-To: <53833@nixpkgs.nixlore.dev>
 References: <53833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53833/commits/c0eb99fca6258f8facd7209724573804ae795303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53833#issuecomment-453737650
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`pytestrunner` is a required build input.
-
-Also we need to explicitly set the locale to pass the tests on darwin.
----
- .../python-modules/pygal/default.nix          | 20 ++++++++++++++++++-
- 1 file changed, 19 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/pygal/default.nix b/pkgs/development/python-modules/pygal/default.nix
-index 8336640443bc..b0d533f5d68d 100644
---- a/pkgs/development/python-modules/pygal/default.nix
-+++ b/pkgs/development/python-modules/pygal/default.nix
-@@ -5,6 +5,7 @@
- , flask
- , pyquery
- , pytest
-+, pytestrunner
- , cairosvg
- , tinycss
- , cssselect
-@@ -22,7 +23,24 @@ buildPythonPackage rec {
-     sha256 = "9204f05380b02a8a32f9bf99d310b51aa2a932cba5b369f7a4dc3705f0a4ce83";
-   };
- 
--  buildInputs = [ flask pyquery pytest ];
-+  buildInputs = [
-+    flask
-+    pyquery
-+
-+    # Should be a check input, but upstream lists it under "setup_requires".
-+    # https://github.com/Kozea/pygal/issues/430
-+    pytestrunner
-+  ];
-+
-+  checkInputs = [
-+    pytest
-+  ];
-+
-+  preCheck = ''
-+    # necessary on darwin to pass the testsuite
-+    export LANG=en_US.UTF-8
-+  '';
-+
-   propagatedBuildInputs = [ cairosvg tinycss cssselect ]
-     ++ stdenv.lib.optionals (!isPyPy) [ lxml ];
- 
+@GrahamcOfBorg build python2.pkgs.pygal python3.pkgs.pygal
