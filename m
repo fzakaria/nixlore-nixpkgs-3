@@ -1,22 +1,17 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nix-2.2 breaks the metrics job (eg. in trunk)
-Date: Sat, 12 Jan 2019 23:06:27 +0000
-Message-ID: <53858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulseeffects: fix functionality for non-GNOME environments
+Date: Sat, 12 Jan 2019 23:11:45 +0000
+Message-ID: <53857.c453788194@nixpkgs.nixlore.dev>
+In-Reply-To: <53857@nixpkgs.nixlore.dev>
+References: <53857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53858
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53857#issuecomment-453788194
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+First of all thanks a lot for your fast feedback!
 
-`NIX_SHOW_STATS` now results in [json output](https://nixos.org/nix/manual/#ssec-relnotes-2.2):
-> The evaluator now prints profiling statistics (enabled via the NIX_SHOW_STATS and NIX_COUNT_CALLS environment variables) in JSON format.
-
-This breaks the [metrics](https://hydra.nixos.org/build/87134700) job, as it assumes the old format:
-https://github.com/NixOS/nixpkgs/blob/6ca8443c3be92457ecd4f81532687f99281cbcae/pkgs/top-level/metrics.nix#L22
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/53858
+You're right I guess. I removed the `systemPackages` statement from the `dconf` module. The change to `pulseeffects` fixes the problem for me. With having `programs.dconf.enable = true` I now can use `pulseeffects` in my desktop environments (and actually change Pulse settings).
