@@ -1,15 +1,51 @@
-From: "herrwiese" <herrwiese@users.noreply.github.com>
+From: "jethrokuan" <jethrokuan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ham: init at (unstable-)2019-01-22
-Date: Sat, 12 Jan 2019 19:02:10 +0000
-Message-ID: <53817.c453772810@nixpkgs.nixlore.dev>
-In-Reply-To: <53817@nixpkgs.nixlore.dev>
-References: <53817@nixpkgs.nixlore.dev>
+Subject: emacsPackages: forge package missing dependencies?
+Date: Sat, 12 Jan 2019 19:19:03 +0000
+Message-ID: <53853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53817#issuecomment-453772810
-X-GitHub-Login: herrwiese
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53853
+X-GitHub-Login: jethrokuan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh dear, I guess I should have opened a fresh pull request…
+## Issue description
+
+Forge not working as expected.
+
+Running `Mx - forge` gives error: `No EmacSQL SQLite binary available, aborting`
+
+I think perhaps the `emacsql` dependency requires some additional build-steps.
+
+cc @adisbladis 
+
+### Steps to reproduce
+
+`nix-shell -p emacsPackagesNg.melpaPackages.magit emacsPackagesNg.melpaPackages.forge`
+`emacs -Q`
+
+`M-x package-initialize`
+
+`M-x magit-status` on any git repository
+`M-x forge-pull`
+
+Error message:
+
+```
+Compiling EmacSQL SQLite binary ...
+emacsql-sqlite-ensure-binary: No EmacSQL SQLite binary available, aborting
+```
+
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.20.1, NixOS, 19.03.git.46717df (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2`
+ - nixpkgs: `/home/jethro/nix-config/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/53853
