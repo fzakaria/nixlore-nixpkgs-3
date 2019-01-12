@@ -1,15 +1,27 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tests: Logs timing in tests
-Date: Sat, 12 Jan 2019 17:54:57 +0000
-Message-ID: <53827.merged.1547315697@nixpkgs.nixlore.dev>
-In-Reply-To: <53827@nixpkgs.nixlore.dev>
-References: <53827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marvin: init at 19.1.0
+Date: Sat, 12 Jan 2019 18:00:25 +0000
+Message-ID: <53839.rc247320440@nixpkgs.nixlore.dev>
+In-Reply-To: <53839.rc247312350@nixpkgs.nixlore.dev>
+References: <53839@nixpkgs.nixlore.dev> <53839.rc247312350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53827
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53839#discussion_r247320440
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2646a64fbc9f8d194e6304c43230e88508ee5516.
+> diff --git a/pkgs/applications/science/chemistry/marvin/default.nix b/pkgs/applications/science/chemistry/marvin/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  '';
+> +  installPhase = ''
+> +    cp -r pkg/* $out
+> +    mkdir $out/share/applications -p
+> +    mkdir $out/share/pixmaps
+> +    mkdir $out/bin
+> +    ln -sf $out/opt/chemaxon/marvinsuite/bin/msketch $out/bin/msketch
+> +    ln -sf $out/opt/chemaxon/marvinsuite/bin/mview $out/bin/mview
+
+coreutils needs to be added to the arguments in the first line.
