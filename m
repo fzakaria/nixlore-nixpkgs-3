@@ -1,19 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "herrwiese" <herrwiese@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd's PermissionsStartOnly is deprecated
-Date: Sat, 12 Jan 2019 18:59:00 +0000
-Message-ID: <53852.c453772575@nixpkgs.nixlore.dev>
-In-Reply-To: <53852@nixpkgs.nixlore.dev>
-References: <53852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ham: init at (unstable-)2019-01-22
+Date: Sat, 12 Jan 2019 19:02:10 +0000
+Message-ID: <53817.c453772810@nixpkgs.nixlore.dev>
+In-Reply-To: <53817@nixpkgs.nixlore.dev>
+References: <53817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53852#issuecomment-453772575
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53817#issuecomment-453772810
+X-GitHub-Login: herrwiese
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For context, here are the docs that are now no longer there:
-
-> `PermissionsStartOnly`
->
-> Takes a boolean argument. If true, the permission-related execution options, as configured with `User=` and similar options (see `systemd.exec(5)` for more information), are only applied to the process started with `ExecStart=`, and not to the various other `ExecStartPre=`, `ExecStartPost=`, `ExecReload=`, `ExecStop=`, and `ExecStopPost=` commands. If `false`, the setting is applied to all configured commands the same way. Defaults to `false`.
+Oh dear, I guess I should have opened a fresh pull request…
