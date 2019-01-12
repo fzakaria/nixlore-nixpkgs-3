@@ -1,16 +1,17 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Suggestion] State of the Erlang ecosystem in NixOS
-Date: Sat, 12 Jan 2019 19:46:03 +0000
-Message-ID: <53834.c453775822@nixpkgs.nixlore.dev>
-In-Reply-To: <53834@nixpkgs.nixlore.dev>
-References: <53834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.HaTeX: jailbreak
+Date: Sat, 12 Jan 2019 19:58:47 +0000
+Message-ID: <53790.c453776698@nixpkgs.nixlore.dev>
+In-Reply-To: <53790@nixpkgs.nixlore.dev>
+References: <53790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53834#issuecomment-453775822
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53790#issuecomment-453776698
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping erlang maintainers: @gleber @couchemar @sjmackenzie @the-kenny 
-https://github.com/NixOS/nixpkgs/blob/497e6f1705107a7d60e400e3b6dd6df5ca8bcdba/pkgs/development/interpreters/erlang/generic-builder.nix#L126
+>Please add that jailbreak to the ghc 6.8.x specific configure file, not into common. Other compilers don't need it.
+
+Done.
