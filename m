@@ -1,15 +1,27 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "fusion809" <fusion809@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.pkgs.pygal: fix build
-Date: Sat, 12 Jan 2019 14:08:21 +0000
-Message-ID: <53833.merged.1547302101@nixpkgs.nixlore.dev>
-In-Reply-To: <53833@nixpkgs.nixlore.dev>
-References: <53833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marvin: init at 19.1.0
+Date: Sat, 12 Jan 2019 14:10:42 +0000
+Message-ID: <53839.rc247313920@nixpkgs.nixlore.dev>
+In-Reply-To: <53839.rc247312419@nixpkgs.nixlore.dev>
+References: <53839@nixpkgs.nixlore.dev> <53839.rc247312419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53833
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53839#discussion_r247313920
+X-GitHub-Login: fusion809
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b54d9e27cb06a1ffb54587abd016d48a2874b7eb.
+> diff --git a/pkgs/applications/science/chemistry/marvin/default.nix b/pkgs/applications/science/chemistry/marvin/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +in stdenv.mkDerivation {
+> +  inherit version;
+> +  inherit pname;
+> +  inherit src;
+> +  buildInputs = [ dpkg makeWrapper ];
+> +  unpackPhase = ''
+> +    mkdir pkg/opt -p
+> +    dpkg-deb -x $src pkg/opt
+
+Thanks, done in 1e14e08.
