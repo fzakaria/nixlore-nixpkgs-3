@@ -1,21 +1,15 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "8573" <8573@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulkan setup instructions
-Date: Fri, 11 Jan 2019 18:41:04 +0000
-Message-ID: <52639.c453615839@nixpkgs.nixlore.dev>
-In-Reply-To: <52639@nixpkgs.nixlore.dev>
-References: <52639@nixpkgs.nixlore.dev>
+Subject: Re: unstable channels have not been updated in over 10 days
+Date: Sat, 12 Jan 2019 02:25:25 +0000
+Message-ID: <52929.c453711855@nixpkgs.nixlore.dev>
+In-Reply-To: <52929@nixpkgs.nixlore.dev>
+References: <52929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52639#issuecomment-453615839
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52929#issuecomment-453711855
+X-GitHub-Login: 8573
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It seems the following packages are needed
-
-You do not need the validation layers or the tools for Vulkan to work (although the tools are useful for checking if it is indeed working).
-
-> I figured it was XDG_DATA_DIRS so I fixed by setting
-
-This is [set](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/hardware/opengl.nix#L147) when `hardware.opengl.enable = true;`, which is I think what causes `/run/opengl-driver` to exist in the first place.
+`nixos-unstable` did update, but now it's stuck on 2019-01-04.
