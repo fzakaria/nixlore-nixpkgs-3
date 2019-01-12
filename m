@@ -1,10 +1,12 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tests: Wait for shell for twice as long (10m)
-Date: Sat, 12 Jan 2019 03:44:45 +0000
-Message-ID: <53828@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tests: Wait for shell for twice as long (10m)
+Date: Sat, 12 Jan 2019 03:44:46 +0000
+Message-ID: <53828.patch.b28b37eb0076@nixpkgs.nixlore.dev>
+In-Reply-To: <53828@nixpkgs.nixlore.dev>
+References: <53828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53828/commits/b28b37eb00768da86b9be8f4a61e3a46cdb604d6
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,25 +16,20 @@ See #49441 for an earlier attempt, which was subsequently reverted. I am
 assuming that doubling the time will be sufficient if the machine is
 overloaded since so many of the tests already pass at 5 minutes, while
 still not holding back failures for needlessly long.
-
-###### Things done
-
-- ✔️ Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - ✔️ NixOS
-   - 🔲 macOS
-   - 🔲 other Linux distributions
-- ✔️ Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- ✔️ Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- 🔲 Tested execution of all binary files (usually in `./result/bin/`)
-- 🔲 Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- ✔️ Assured whether relevant documentation is up to date
-- ✔️ Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/lib/test-driver/Machine.pm | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-cc @Ekleog @timokau who were involved in discussions on #nixos-dev
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53828
-base-commit: 73625f25223b47af03a372acaa2b8044b118ad3f
+diff --git a/nixos/lib/test-driver/Machine.pm b/nixos/lib/test-driver/Machine.pm
+index a00fe25c2b8e..af076cf5ab0c 100644
+--- a/nixos/lib/test-driver/Machine.pm
++++ b/nixos/lib/test-driver/Machine.pm
+@@ -250,7 +250,7 @@ sub connect {
+         $self->start;
+ 
+         local $SIG{ALRM} = sub { die "timed out waiting for the VM to connect\n"; };
+-        alarm 300;
++        alarm 600;
+         readline $self->{socket} or die "the VM quit before connecting\n";
+         alarm 0;
+ 
