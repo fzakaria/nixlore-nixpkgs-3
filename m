@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5: use 5.11 on darwin until it's fixed
-Date: Sat, 12 Jan 2019 16:22:35 +0000
-Message-ID: <53846.merged.1547310155@nixpkgs.nixlore.dev>
-In-Reply-To: <53846@nixpkgs.nixlore.dev>
-References: <53846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qt511.qtwebengine: fix on darwin
+Date: Sat, 12 Jan 2019 16:40:19 +0000
+Message-ID: <53848.c453761725@nixpkgs.nixlore.dev>
+In-Reply-To: <53848@nixpkgs.nixlore.dev>
+References: <53848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53846
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53848#issuecomment-453761725
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d2a989b7c235964e5b6de202aec193581f873f9.
+Forgot to commit couple important patches, now ok.
