@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulseeffects: fix functionality for non-GNOME environments
-Date: Sat, 12 Jan 2019 23:22:06 +0000
-Message-ID: <53857.c453788758@nixpkgs.nixlore.dev>
-In-Reply-To: <53857@nixpkgs.nixlore.dev>
-References: <53857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ktouch: init at 18.12.0
+Date: Sat, 12 Jan 2019 23:33:30 +0000
+Message-ID: <53859.rc247329256@nixpkgs.nixlore.dev>
+In-Reply-To: <53859.patch.e93bd1d4457d@nixpkgs.nixlore.dev>
+References: <53859@nixpkgs.nixlore.dev> <53859.patch.e93bd1d4457d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53857#issuecomment-453788758
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53859#discussion_r247329256
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-so let's discuss the issue there and merge or close this PR depending on the result?
+> diff --git a/pkgs/applications/kde/ktouch.nix b/pkgs/applications/kde/ktouch.nix
+> @@ -18,9 +18,10 @@
+> [...]
+>        kitemviews kcmutils kio knewstuff ktexteditor kwidgetsaddons
+> -      kwindowsystem kxmlgui qtscript qtdeclarative kqtquickcharts
+> +      kwindowsystem kxmlgui qtscript qtdeclarative kqtquickcharts qtx11extras 
+> +      xorg.libxkbfile
+>      ]
+> -    ++ lib.optionals withX11 (with xorg; [ libxcb libxkbfile qtx11extras ]);
+> -  #propagatedUserEnvPkgs = [ kipi-plugins libkipi (lib.getBin kinit) ];
+> -  enableParallelBuilding = true;
+
+did you unset `enableParallelBuilding` on purpose?
