@@ -1,43 +1,38 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] test-driver: Logs time taken for nests
-Date: Sat, 12 Jan 2019 03:38:16 +0000
-Message-ID: <53827.patch.5d93e2c01cc4@nixpkgs.nixlore.dev>
-In-Reply-To: <53827@nixpkgs.nixlore.dev>
-References: <53827@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tests: Wait for shell for twice as long (10m)
+Date: Sat, 12 Jan 2019 03:44:45 +0000
+Message-ID: <53828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53827/commits/5d93e2c01cc422d386cb00a011e11757edbd1500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53828
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/lib/test-driver/Logger.pm | 3 +++
- 1 file changed, 3 insertions(+)
+See #49441 for an earlier attempt, which was subsequently reverted. I am
+assuming that doubling the time will be sufficient if the machine is
+overloaded since so many of the tests already pass at 5 minutes, while
+still not holding back failures for needlessly long.
 
-diff --git a/nixos/lib/test-driver/Logger.pm b/nixos/lib/test-driver/Logger.pm
-index 3fe5ef67c144..080310ea34e0 100644
---- a/nixos/lib/test-driver/Logger.pm
-+++ b/nixos/lib/test-driver/Logger.pm
-@@ -4,6 +4,7 @@ use strict;
- use Thread::Queue;
- use XML::Writer;
- use Encode qw(decode encode);
-+use Time::HiRes qw(clock_gettime CLOCK_MONOTONIC);
- 
- sub new {
-     my ($class) = @_;
-@@ -46,10 +47,12 @@ sub nest {
-     print STDERR maybePrefix("$msg\n", $attrs);
-     $self->{log}->startTag("nest");
-     $self->{log}->dataElement("head", $msg, %{$attrs});
-+    my $now = clock_gettime(CLOCK_MONOTONIC);
-     $self->drainLogQueue();
-     eval { &$coderef };
-     my $res = $@;
-     $self->drainLogQueue();
-+    $self->log(sprintf("(%.2f seconds)", clock_gettime(CLOCK_MONOTONIC) - $now));
-     $self->{log}->endTag("nest");
-     die $@ if $@;
- }
+###### Things done
+
+- ✔️ Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - ✔️ NixOS
+   - 🔲 macOS
+   - 🔲 other Linux distributions
+- ✔️ Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- ✔️ Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- 🔲 Tested execution of all binary files (usually in `./result/bin/`)
+- 🔲 Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- ✔️ Assured whether relevant documentation is up to date
+- ✔️ Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @Ekleog @timokau who were involved in discussions on #nixos-dev
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53828
+base-commit: 73625f25223b47af03a372acaa2b8044b118ad3f
