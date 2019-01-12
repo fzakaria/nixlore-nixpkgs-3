@@ -1,27 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ktouch: init at 18.12.0
-Date: Sat, 12 Jan 2019 23:33:30 +0000
-Message-ID: <53859.rc247329256@nixpkgs.nixlore.dev>
-In-Reply-To: <53859.patch.e93bd1d4457d@nixpkgs.nixlore.dev>
-References: <53859@nixpkgs.nixlore.dev> <53859.patch.e93bd1d4457d@nixpkgs.nixlore.dev>
+Subject: Re: Emacs/Firefox/thunderbird crashes on opening dialogs reproducible with a X Window System error reported by GDK
+Date: Sat, 12 Jan 2019 23:44:30 +0000
+Message-ID: <53697.closed.1547336670@nixpkgs.nixlore.dev>
+In-Reply-To: <53697@nixpkgs.nixlore.dev>
+References: <53697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53859#discussion_r247329256
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53697
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/kde/ktouch.nix b/pkgs/applications/kde/ktouch.nix
-> @@ -18,9 +18,10 @@
-> [...]
->        kitemviews kcmutils kio knewstuff ktexteditor kwidgetsaddons
-> -      kwindowsystem kxmlgui qtscript qtdeclarative kqtquickcharts
-> +      kwindowsystem kxmlgui qtscript qtdeclarative kqtquickcharts qtx11extras 
-> +      xorg.libxkbfile
->      ]
-> -    ++ lib.optionals withX11 (with xorg; [ libxcb libxkbfile qtx11extras ]);
-> -  #propagatedUserEnvPkgs = [ kipi-plugins libkipi (lib.getBin kinit) ];
-> -  enableParallelBuilding = true;
-
-did you unset `enableParallelBuilding` on purpose?
+Closed.
