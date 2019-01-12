@@ -1,13 +1,13 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "fusion809" <fusion809@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] marvin: init at 19.1.0
-Date: Sat, 12 Jan 2019 18:00:25 +0000
-Message-ID: <53839.rc247320440@nixpkgs.nixlore.dev>
+Date: Sat, 12 Jan 2019 18:12:27 +0000
+Message-ID: <53839.rc247320795@nixpkgs.nixlore.dev>
 In-Reply-To: <53839.rc247312350@nixpkgs.nixlore.dev>
 References: <53839@nixpkgs.nixlore.dev> <53839.rc247312350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53839#discussion_r247320440
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53839#discussion_r247320795
+X-GitHub-Login: fusion809
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ln -sf $out/opt/chemaxon/marvinsuite/bin/msketch $out/bin/msketch
 > +    ln -sf $out/opt/chemaxon/marvinsuite/bin/mview $out/bin/mview
 
-coreutils needs to be added to the arguments in the first line.
+Thank you, I do believe I have fixed it. I tested with an empty PATH and it launched.
