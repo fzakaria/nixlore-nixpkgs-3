@@ -1,15 +1,15 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] stdenv: prune libtool files by default
-Date: Fri, 11 Jan 2019 16:06:01 +0000
-Message-ID: <51767.c453566778@nixpkgs.nixlore.dev>
-In-Reply-To: <51767@nixpkgs.nixlore.dev>
-References: <51767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] test: set machines fqdn in /etc/hosts
+Date: Sat, 12 Jan 2019 19:41:14 +0000
+Message-ID: <51661.merged.1547322074@nixpkgs.nixlore.dev>
+In-Reply-To: <51661@nixpkgs.nixlore.dev>
+References: <51661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51767#issuecomment-453566778
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51661
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @orivej!
+Merged into master as 497e6f1705107a7d60e400e3b6dd6df5ca8bcdba.
