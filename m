@@ -1,36 +1,56 @@
-From: "fighterhero" <fighterhero@users.noreply.github.com>
+From: "fighterhero" <fighterhero@github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mediathekview: 9 -> 13.2.1
-Date: Sat, 12 Jan 2019 14:11:13 +0000
-Message-ID: <53845@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mediathekview 9 -> 13.2.1
+Date: Sat, 12 Jan 2019 14:11:14 +0000
+Message-ID: <53845.patch.0c516e5c195f@nixpkgs.nixlore.dev>
+In-Reply-To: <53845@nixpkgs.nixlore.dev>
+References: <53845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53845/commits/0c516e5c195f551b788e8486b3eef47117b69ea9
 X-GitHub-Login: fighterhero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Mediathekview has been out of date for a while. The project has its own website now https://mediathekview.de/ (warning its in german). This is my first contribution to nixpkgs so I appologize for any inconvenience in advance. I also know that this is a litte bit of a niche thing. 
-
-###### Things done
-Upgrade is from version 9 to 13.2.1. I also took the liberty to switch us to tar, since both releases are available. Further I specified oraclejre, instead of jre to avoid issues.
-I kept the maintainer as is.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ x ] NixOS
-   - [ ] macOS
-   - [ x ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../applications/video/mediathekview/default.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53845
-base-commit: b54d9e27cb06a1ffb54587abd016d48a2874b7eb
+diff --git a/pkgs/applications/video/mediathekview/default.nix b/pkgs/applications/video/mediathekview/default.nix
+index 93a8d2070542..d19561373bfc 100644
+--- a/pkgs/applications/video/mediathekview/default.nix
++++ b/pkgs/applications/video/mediathekview/default.nix
+@@ -1,14 +1,14 @@
+-{ stdenv, fetchurl, jre, unzip }:
++{ stdenv, fetchurl, oraclejre, gnutar }:
+ 
+ stdenv.mkDerivation {
+-  name = "mediathekview-9";
++  name = "mediathekview-13.2.1";
+   src = fetchurl {
+-    url = "mirror://sourceforge/zdfmediathk/MediathekView_9.zip";
+-    sha256 = "1wff0igr33z9p1mjw7yvb6658smdwnp22dv8klz0y8qg116wx7a4";
++    url = "https://github.com/mediathekview/MediathekView/releases/download/13.2.1/MediathekView-13.2.1.tar.gz";
++    sha256 = "11wg6klviig0h7pprfaygamsgqr7drqra2s4yxgfak6665033l2a";
+   };
+   unpackPhase = "true";
+ 
+-  buildInputs = [ unzip ];
++  buildInputs = [ gnutar ];
+   
+   # Could use some more love
+   # Maybe we can also preconfigure locations for vlc and the others.
+@@ -16,10 +16,10 @@ stdenv.mkDerivation {
+     mkdir -p $out/bin
+     mkdir -p $out/opt/mediathekview
+     cd $out/opt/mediathekview
+-    unzip $src
++    tar xf $src --strip 1
+     find . -iname '*.exe' -delete
+-    sed -i -e 's, java, ${jre}/bin/java,' MediathekView__Linux.sh
+-    ln -s $out/opt/mediathekview/MediathekView__Linux.sh $out/bin/mediathekview
++    sed -i -e 's, java, ${oraclejre}/bin/java,' MediathekView.sh
++    ln -s $out/opt/mediathekview/MediathekView.sh $out/bin/mediathekview
+   '';
+ 
+   meta = with stdenv.lib; {
