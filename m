@@ -1,17 +1,31 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "fusion809" <fusion809@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tests: Wait for shell for twice as long (10m)
-Date: Sat, 12 Jan 2019 17:13:48 +0000
-Message-ID: <53828.c453764329@nixpkgs.nixlore.dev>
-In-Reply-To: <53828@nixpkgs.nixlore.dev>
-References: <53828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marvin: init at 19.1.0
+Date: Sat, 12 Jan 2019 17:20:10 +0000
+Message-ID: <53839.rc247319355@nixpkgs.nixlore.dev>
+In-Reply-To: <53839.rc247312350@nixpkgs.nixlore.dev>
+References: <53839@nixpkgs.nixlore.dev> <53839.rc247312350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53828#issuecomment-453764329
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53839#discussion_r247319355
+X-GitHub-Login: fusion809
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[release-18.09 4d5935de624] tests: Wait for shell for twice as long (10m)
- Date: Fri Jan 11 22:40:19 2019 -0500
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/applications/science/chemistry/marvin/default.nix b/pkgs/applications/science/chemistry/marvin/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  '';
+> +  installPhase = ''
+> +    cp -r pkg/* $out
+> +    mkdir $out/share/applications -p
+> +    mkdir $out/share/pixmaps
+> +    mkdir $out/bin
+> +    ln -sf $out/opt/chemaxon/marvinsuite/bin/msketch $out/bin/msketch
+> +    ln -sf $out/opt/chemaxon/marvinsuite/bin/mview $out/bin/mview
+
+I added that to the wrapper commands and now building it gives:
+
+```bash
+Error: undefined variable 'makeBinPath' at /data/GitHub/mine/packaging/nixpkgs.marvin-pr/pkgs/applications/science/chemistry/marvin/default.nix:21:117
+```
