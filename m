@@ -1,41 +1,34 @@
-From: "Evan Hanson" <evhan@foldling.org>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ugarit: fix build by using CHICKEN 4.x
-Date: Sat, 12 Jan 2019 21:10:07 +0000
-Message-ID: <53854.patch.a6d39ee9dba0@nixpkgs.nixlore.dev>
-In-Reply-To: <53854@nixpkgs.nixlore.dev>
-References: <53854@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nextcloud: 15.0.0 -> 15.0.2
+Date: Sat, 12 Jan 2019 21:30:52 +0000
+Message-ID: <53855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53854/commits/a6d39ee9dba0ec547062b00d7ff5ea7fc569b17e
-X-GitHub-Login: evhan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53855
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ugarit only works with CHICKEN 4, not CHICKEN 5 (which is the default
-version in nixpkgs since 69ef0702), so use the compiler and egg tools
-from `chickenPackages_4` for ugarit and ugarit-manifest-maker.
----
- pkgs/top-level/all-packages.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+###### Motivation for this change
+This bumps nextcloud to 15.0.2, containing [various fixes]((https://nextcloud.com/changelog/)) since 15.0.0.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fb1fa5e5ebc3..0e63eb9b6963 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6502,9 +6502,13 @@ in
- 
-   xxkb = callPackage ../applications/misc/xxkb { };
- 
--  ugarit = callPackage ../tools/backup/ugarit { };
-+  ugarit = callPackage ../tools/backup/ugarit {
-+    inherit (chickenPackages_4) eggDerivation fetchegg;
-+  };
- 
--  ugarit-manifest-maker = callPackage ../tools/backup/ugarit-manifest-maker { };
-+  ugarit-manifest-maker = callPackage ../tools/backup/ugarit-manifest-maker {
-+    inherit (chickenPackages_4) eggDerivation fetchegg;
-+  };
- 
-   unar = callPackage ../tools/archivers/unar { stdenv = clangStdenv; };
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53855
+base-commit: 497e6f1705107a7d60e400e3b6dd6df5ca8bcdba
