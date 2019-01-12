@@ -1,35 +1,59 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python.pkgs.pygal: fix build
-Date: Sat, 12 Jan 2019 10:45:24 +0000
-Message-ID: <53833@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python.pkgs.pygal: fix build
+Date: Sat, 12 Jan 2019 10:45:25 +0000
+Message-ID: <53833.patch.c0eb99fca625@nixpkgs.nixlore.dev>
+In-Reply-To: <53833@nixpkgs.nixlore.dev>
+References: <53833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53833/commits/c0eb99fca6258f8facd7209724573804ae795303
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+`pytestrunner` is a required build input.
 
-Missing build input.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Also we need to explicitly set the locale to pass the tests on darwin.
 ---
+ .../python-modules/pygal/default.nix          | 20 ++++++++++++++++++-
+ 1 file changed, 19 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53833
-base-commit: 6359e9baf01a7bdc37f18a6eda7b6953e95318f0
+diff --git a/pkgs/development/python-modules/pygal/default.nix b/pkgs/development/python-modules/pygal/default.nix
+index 8336640443bc..b0d533f5d68d 100644
+--- a/pkgs/development/python-modules/pygal/default.nix
++++ b/pkgs/development/python-modules/pygal/default.nix
+@@ -5,6 +5,7 @@
+ , flask
+ , pyquery
+ , pytest
++, pytestrunner
+ , cairosvg
+ , tinycss
+ , cssselect
+@@ -22,7 +23,24 @@ buildPythonPackage rec {
+     sha256 = "9204f05380b02a8a32f9bf99d310b51aa2a932cba5b369f7a4dc3705f0a4ce83";
+   };
+ 
+-  buildInputs = [ flask pyquery pytest ];
++  buildInputs = [
++    flask
++    pyquery
++
++    # Should be a check input, but upstream lists it under "setup_requires".
++    # https://github.com/Kozea/pygal/issues/430
++    pytestrunner
++  ];
++
++  checkInputs = [
++    pytest
++  ];
++
++  preCheck = ''
++    # necessary on darwin to pass the testsuite
++    export LANG=en_US.UTF-8
++  '';
++
+   propagatedBuildInputs = [ cairosvg tinycss cssselect ]
+     ++ stdenv.lib.optionals (!isPyPy) [ lxml ];
+ 
