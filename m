@@ -1,27 +1,37 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powerdns: fix ecdsa support
-Date: Sat, 12 Jan 2019 22:44:23 +0000
-Message-ID: <53842.rc247328383@nixpkgs.nixlore.dev>
-In-Reply-To: <53842.patch.15c629334d8f@nixpkgs.nixlore.dev>
-References: <53842@nixpkgs.nixlore.dev> <53842.patch.15c629334d8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pulseeffects: fix functionality for non-GNOME environments
+Date: Sat, 12 Jan 2019 22:44:37 +0000
+Message-ID: <53857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53842#discussion_r247328383
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53857
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/dns/powerdns/default.nix b/pkgs/servers/dns/powerdns/default.nix
-> @@ -15,12 +15,7 @@ stdenv.mkDerivation rec {
-> [...]
->      boost mysql57.connector-c postgresql lua openldap sqlite protobuf geoip
-> -    libyamlcpp libsodium curl opendbx unixODBC botan2
-> -  ];
-> -
-> -  patches = [
-> -    # checksum type not found, maybe a dependency is to old?
-> -    ./skip-sha384-test.patch
-> +    libyamlcpp libsodium curl opendbx unixODBC botan2 libressl
+###### Motivation for this change
 
-@ajs124 does this explicitly need to be `libressl`, or is `openssl` ok too?
+Until now `pkgs.pulseeffects` only worked on GNOME-like environments and didn't work in different desktop environments (in my case `i3wm` as window manager and a simple X session init script).
+
+Icons now work and settings can be persisted.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53857
+base-commit: 6ca8443c3be92457ecd4f81532687f99281cbcae
