@@ -1,27 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] google-music-scripts: init at 3.0.0
-Date: Sat, 12 Jan 2019 08:05:46 +0000
-Message-ID: <53782.rc247306103@nixpkgs.nixlore.dev>
-In-Reply-To: <53782.rc246964776@nixpkgs.nixlore.dev>
-References: <53782@nixpkgs.nixlore.dev> <53782.rc246964776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] update most packages I maintain
+Date: Sat, 12 Jan 2019 08:11:14 +0000
+Message-ID: <53818.c453729052@nixpkgs.nixlore.dev>
+In-Reply-To: <53818@nixpkgs.nixlore.dev>
+References: <53818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53782#discussion_r247306103
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53818#issuecomment-453729052
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/bidict/default.nix b/pkgs/development/python-modules/bidict/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    sortedcollections
-> +    sortedcontainers
-> +  ];
-> +
-> +  meta = with lib; {
-> +    homepage = https://github.com/jab/bidict;
-> +    description = "Efficient, Pythonic bidirectional map data structures and related functionality";
-> +    license = licenses.mpl2;
-
-This is actually a special check that ofborg does. The results of the checks can be seen at the bottom of any pr.
+@gnidorah we don't build static libraries usually like most linux distributions, but they should work. There is a static overlay called pkgsStatic that enables static linking by default in some packages.
