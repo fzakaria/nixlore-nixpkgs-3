@@ -1,66 +1,68 @@
 From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] kernel: extend the RANDSTRUCT seed with a user-configurable section
-Date: Sat, 12 Jan 2019 01:26:35 +0000
-Message-ID: <53826.patch.a258015d3a0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos kernel.nix: add an option to customize the kernel RANDSTRUCT seed
+Date: Sat, 12 Jan 2019 01:26:36 +0000
+Message-ID: <53826.patch.8769d2d58cb3@nixpkgs.nixlore.dev>
 In-Reply-To: <53826@nixpkgs.nixlore.dev>
 References: <53826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53826/commits/a258015d3a0eece5cb8b17aef66d650be112de71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53826/commits/8769d2d58cb3ae0c0b66f5de6a4423109a2613e2
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/generic.nix       | 6 +++++-
- pkgs/os-specific/linux/kernel/manual-config.nix | 5 ++++-
- 2 files changed, 9 insertions(+), 2 deletions(-)
+ nixos/modules/system/boot/kernel.nix | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
-index 3f6479c572b8..459d73c62d7a 100644
---- a/pkgs/os-specific/linux/kernel/generic.nix
-+++ b/pkgs/os-specific/linux/kernel/generic.nix
-@@ -33,6 +33,10 @@
-   # NixOS to implement kernel-specific behaviour.
-   features ? {}
+diff --git a/nixos/modules/system/boot/kernel.nix b/nixos/modules/system/boot/kernel.nix
+index 8ea05ed14687..ab919099d112 100644
+--- a/nixos/modules/system/boot/kernel.nix
++++ b/nixos/modules/system/boot/kernel.nix
+@@ -5,7 +5,7 @@ with lib;
+ let
  
-+, # Custom seed used for CONFIG_GCC_PLUGIN_RANDSTRUCT if enabled. This is
-+  # automatically extended with extra per-version and per-config values.
-+  randstructSeed ? ""
+   inherit (config.boot) kernelPatches;
+-  inherit (config.boot.kernel) features;
++  inherit (config.boot.kernel) features randstructSeed;
+   inherit (config.boot.kernelPackages) kernel;
+ 
+   kernelModulesConf = pkgs.writeText "nixos.conf"
+@@ -38,6 +38,7 @@ in
+       default = pkgs.linuxPackages;
+       apply = kernelPackages: kernelPackages.extend (self: super: {
+         kernel = super.kernel.override {
++          inherit randstructSeed;
+           kernelPatches = super.kernel.kernelPatches ++ kernelPatches;
+           features = lib.recursiveUpdate super.kernel.features features;
+         };
+@@ -67,6 +68,19 @@ in
+       description = "A list of additional patches to apply to the kernel.";
+     };
+ 
++    boot.kernel.randstructSeed = mkOption {
++      type = types.str;
++      default = "";
++      example = "my secret seed";
++      description = ''
++        Provides a custom seed for the <varname>RANDSTRUCT</varname> security
++        option of the Linux kernel. Note that <varname>RANDSTRUCT</varname> is
++        only enabled in NixOS hardened kernels. Using a custom seed requires
++        building the kernel and dependent packages locally, since this
++        customization happens at build time.
++      '';
++    };
 +
- , # A list of patches to apply to the kernel.  Each element of this list
-   # should be an attribute set {name, patch} where `name' is a
-   # symbolic name and `patch' is the actual patch.  The patch may
-@@ -133,7 +137,7 @@ let
-   };
+     boot.kernelParams = mkOption {
+       type = types.listOf types.str;
+       default = [ ];
+@@ -298,7 +312,7 @@ in
+       # !!! Should this really be needed?
+       (isYes "MODULES")
+       (isYes "BINFMT_ELF")
+-    ];
++    ] ++ (optional (randstructSeed != "") (isYes "GCC_PLUGIN_RANDSTRUCT"));
  
-   kernel = (callPackage ./manual-config.nix {}) {
--    inherit version modDirVersion src kernelPatches stdenv extraMeta configfile;
-+    inherit version modDirVersion src kernelPatches randstructSeed stdenv extraMeta configfile;
- 
-     config = { CONFIG_MODULES = "y"; CONFIG_FW_LOADER = "m"; };
-   };
-diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
-index 4b570c1fe940..1512f47ade40 100644
---- a/pkgs/os-specific/linux/kernel/manual-config.nix
-+++ b/pkgs/os-specific/linux/kernel/manual-config.nix
-@@ -30,6 +30,9 @@ in {
-   # Manually specified nixexpr representing the config
-   # If unspecified, this will be autodetected from the .config
-   config ? stdenv.lib.optionalAttrs allowImportFromDerivation (readConfig configfile),
-+  # Custom seed used for CONFIG_GCC_PLUGIN_RANDSTRUCT if enabled. This is
-+  # automatically extended with extra per-version and per-config values.
-+  randstructSeed ? "",
-   # Use defaultMeta // extraMeta
-   extraMeta ? {},
-   # Whether to utilize the controversial import-from-derivation feature to parse the config
-@@ -111,7 +114,7 @@ let
-         if [ -f scripts/gcc-plugins/gen-random-seed.sh ]; then
-           substituteInPlace scripts/gcc-plugins/gen-random-seed.sh \
-             --replace NIXOS_RANDSTRUCT_SEED \
--            $(echo ${src} ${configfile} | sha256sum | cut -d ' ' -f 1 | tr -d '\n')
-+            $(echo ${randstructSeed}${src} ${configfile} | sha256sum | cut -d ' ' -f 1 | tr -d '\n')
-         fi
-       '';
- 
+     # nixpkgs kernels are assumed to have all required features
+     assertions = if config.boot.kernelPackages.kernel ? features then [] else
