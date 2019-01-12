@@ -1,43 +1,15 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "JohannesRudolph" <JohannesRudolph@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] irssi: 1.1.1 -> 1.1.2
-Date: Sat, 12 Jan 2019 11:57:36 +0000
-Message-ID: <53838.patch.1e4a763013af@nixpkgs.nixlore.dev>
-In-Reply-To: <53838@nixpkgs.nixlore.dev>
-References: <53838@nixpkgs.nixlore.dev>
+Subject: Re: yarn package pins nodes 8 and ignores node 10 installed via default.nix
+Date: Sat, 12 Jan 2019 11:58:17 +0000
+Message-ID: <53820.c453741904@nixpkgs.nixlore.dev>
+In-Reply-To: <53820@nixpkgs.nixlore.dev>
+References: <53820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53838/commits/1e4a763013afb06ec8a897fd70e2931ca7977a37
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53820#issuecomment-453741904
+X-GitHub-Login: JohannesRudolph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2019-5882 [1] and a few minor changes [2].
-
-[1] https://irssi.org/security/html/irssi_sa_2019_01/
-[2] https://irssi.org/2019/01/09/irssi-1.1.2-released/
-
-(cherry picked from commit 41ee7073dff052be731afa12d2b80a690b3d212c)
----
- pkgs/applications/networking/irc/irssi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/irc/irssi/default.nix b/pkgs/applications/networking/irc/irssi/default.nix
-index ff80df6523cb..7802a898d4c7 100644
---- a/pkgs/applications/networking/irc/irssi/default.nix
-+++ b/pkgs/applications/networking/irc/irssi/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl, pkgconfig, ncurses, glib, openssl, perl, libintl }:
- 
- stdenv.mkDerivation rec {
--  version = "1.1.1";
-+  version = "1.1.2";
-   name = "irssi-${version}";
- 
-   src = fetchurl {
-     url = "https://github.com/irssi/irssi/releases/download/${version}/${name}.tar.gz";
--    sha256 = "09a9p1yfg0m3w7n2a4axvn8874002ly8x0b543sxihzqk29radpa";
-+    sha256 = "0jbhd4aad3bn61svnb2rwa4dwj8qyrb2dmzribi2hfn1f719wzfv";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+Thanks @marsam, that did the job! Looks like there's some good stuff in nix-pills that's not immediately apparent from the main docs.
