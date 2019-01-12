@@ -1,16 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode backport: 1.30.1 -> 1.30.2
-Date: Sat, 12 Jan 2019 08:31:04 +0000
-Message-ID: <53824.c453730195@nixpkgs.nixlore.dev>
-In-Reply-To: <53824@nixpkgs.nixlore.dev>
-References: <53824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tests: Wait for shell for twice as long (10m)
+Date: Sat, 12 Jan 2019 08:51:44 +0000
+Message-ID: <53828.c453731337@nixpkgs.nixlore.dev>
+In-Reply-To: <53828@nixpkgs.nixlore.dev>
+References: <53828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53824#issuecomment-453730195
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53828#issuecomment-453731337
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eadwu backport should be the commit cherry-picked from [`master`](https://github.com/NixOS/nixpkgs/commit/6b80db3f5fae2e72f7a06943abe3cfae2791e8e8). 
-So the other pr had to be merged first for that.
+I re-ran the uefi boot test 17 times in a row. The system was under load for many of these tries. I didn't produce a single timeout. Yet hydra has timed out twice in a row now. Seems fishy.
+
+Increasing the timeout is worth another try I guess.
