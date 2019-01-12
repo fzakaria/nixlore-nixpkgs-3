@@ -1,37 +1,39 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pulseeffects: fix functionality for non-GNOME environments
-Date: Sat, 12 Jan 2019 22:44:37 +0000
-Message-ID: <53857@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pulseeffects: add `gnome.defaultIconTheme` to `buildInputs`
+Date: Sat, 12 Jan 2019 22:44:38 +0000
+Message-ID: <53857.patch.915f374d8297@nixpkgs.nixlore.dev>
+In-Reply-To: <53857@nixpkgs.nixlore.dev>
+References: <53857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53857/commits/915f374d82973ec942e7de4386e6af544b7bbc3a
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Until now `pkgs.pulseeffects` only worked on GNOME-like environments and didn't work in different desktop environments (in my case `i3wm` as window manager and a simple X session init script).
-
-Icons now work and settings can be persisted.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This fixes missing icons on non-GNOME environments.
 ---
+ pkgs/applications/audio/pulseeffects/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53857
-base-commit: 6ca8443c3be92457ecd4f81532687f99281cbcae
+diff --git a/pkgs/applications/audio/pulseeffects/default.nix b/pkgs/applications/audio/pulseeffects/default.nix
+index 36215914838d..1a1a6eadb38b 100644
+--- a/pkgs/applications/audio/pulseeffects/default.nix
++++ b/pkgs/applications/audio/pulseeffects/default.nix
+@@ -32,6 +32,7 @@
+ , rubberband
+ , mda_lv2
+ , hicolor-icon-theme
++, gnome3
+ }:
+ 
+ let
+@@ -85,6 +86,7 @@ in stdenv.mkDerivation rec {
+     fftwFloat
+     zita-convolver
+     hicolor-icon-theme
++    gnome3.defaultIconTheme
+   ];
+ 
+   postPatch = ''
