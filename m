@@ -1,41 +1,42 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] irssi: 1.1.1 -> 1.1.2
-Date: Sat, 12 Jan 2019 11:55:42 +0000
-Message-ID: <53837.patch.41ee7073dff0@nixpkgs.nixlore.dev>
-In-Reply-To: <53837@nixpkgs.nixlore.dev>
-References: <53837@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [18.09] irssi: 1.1.1 -> 1.1.2
+Date: Sat, 12 Jan 2019 11:57:35 +0000
+Message-ID: <53838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53837/commits/41ee7073dff052be731afa12d2b80a690b3d212c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53838
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+###### Motivation for this change
+
 Fixes CVE-2019-5882 [1] and a few minor changes [2].
 
 [1] https://irssi.org/security/html/irssi_sa_2019_01/
 [2] https://irssi.org/2019/01/09/irssi-1.1.2-released/
----
- pkgs/applications/networking/irc/irssi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/irc/irssi/default.nix b/pkgs/applications/networking/irc/irssi/default.nix
-index ff80df6523cb..7802a898d4c7 100644
---- a/pkgs/applications/networking/irc/irssi/default.nix
-+++ b/pkgs/applications/networking/irc/irssi/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl, pkgconfig, ncurses, glib, openssl, perl, libintl }:
- 
- stdenv.mkDerivation rec {
--  version = "1.1.1";
-+  version = "1.1.2";
-   name = "irssi-${version}";
- 
-   src = fetchurl {
-     url = "https://github.com/irssi/irssi/releases/download/${version}/${name}.tar.gz";
--    sha256 = "09a9p1yfg0m3w7n2a4axvn8874002ly8x0b543sxihzqk29radpa";
-+    sha256 = "0jbhd4aad3bn61svnb2rwa4dwj8qyrb2dmzribi2hfn1f719wzfv";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+(cherry picked from commit 41ee7073dff052be731afa12d2b80a690b3d212c)
+
+Backport of #53837.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53838
+base-commit: b3a28465165d39b599d7ef7391a5b7598c8d02b1
