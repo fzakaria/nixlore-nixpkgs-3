@@ -1,19 +1,35 @@
-From: "deepankarsharma" <deepankarsharma@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Create compilation database for C/C++ packages
-Date: Sat, 12 Jan 2019 10:44:58 +0000
-Message-ID: <53832@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python.pkgs.pygal: fix build
+Date: Sat, 12 Jan 2019 10:45:24 +0000
+Message-ID: <53833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53832
-X-GitHub-Login: deepankarsharma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53833
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-It would be very useful for developers to have a compilation database generated for C/C++ projects since having a compilation database allows many tools (like indexing, static analysis etc) to work seamlessly. More information about compilation databases can be found at https://clang.llvm.org/docs/JSONCompilationDatabase.html 
+###### Motivation for this change
 
-For packages using CMake as their build system generating a compilation database is as simple as adding CMAKE_EXPORT_COMPILE_COMMANDS as a cmake flag. Other build systems (like make) can generate compilation databases as well using a tool like https://github.com/nickdiego/compiledb
+Missing build input.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/53832
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53833
+base-commit: 6359e9baf01a7bdc37f18a6eda7b6953e95318f0
