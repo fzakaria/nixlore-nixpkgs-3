@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 57: libjpeg-turbo-2.0.1: 1 advisory
-Date: Sat, 12 Jan 2019 10:06:38 +0000
-Message-ID: <52972.c453735369@nixpkgs.nixlore.dev>
-In-Reply-To: <52972@nixpkgs.nixlore.dev>
-References: <52972@nixpkgs.nixlore.dev>
+Subject: Re: Vulkan setup instructions
+Date: Sat, 12 Jan 2019 14:21:40 +0000
+Message-ID: <52639.c453751356@nixpkgs.nixlore.dev>
+In-Reply-To: <52639@nixpkgs.nixlore.dev>
+References: <52639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52972#issuecomment-453735369
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52639#issuecomment-453751356
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, added into `staging-18.09` as well, so that it gets included on future larger rebuild.
+Oh, sorry. I figured out I was removing that value by mkForcing the variable XDG_DATA_DIRS to configure a theme. I didn't know it was possibile to use a list to let nix merge the paths.
