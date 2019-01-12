@@ -1,45 +1,35 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode: 1.30.1 -> 1.30.2
-Date: Sat, 12 Jan 2019 01:09:14 +0000
-Message-ID: <53824.patch.cffe29fcc7ce@nixpkgs.nixlore.dev>
-In-Reply-To: <53824@nixpkgs.nixlore.dev>
-References: <53824@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] root, root5: fix on darwin
+Date: Sat, 12 Jan 2019 01:13:44 +0000
+Message-ID: <53825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53824/commits/cffe29fcc7cee092059f0d16ab1379603450c73a
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53825
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6b80db3f5fae2e72f7a06943abe3cfae2791e8e8)
----
- pkgs/applications/editors/vscode/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/editors/vscode/default.nix b/pkgs/applications/editors/vscode/default.nix
-index 167a8fe7b706..b38b357126fa 100644
---- a/pkgs/applications/editors/vscode/default.nix
-+++ b/pkgs/applications/editors/vscode/default.nix
-@@ -12,9 +12,9 @@ let
-   }.${stdenv.hostPlatform.system};
- 
-   sha256 = {
--    "i686-linux" = "1xadkgqfwsl53blm2f0kdvczwmag47585dswa1hpafzc8i86009b";
--    "x86_64-linux" = "0h77kc6z9c5bkkb8svjxjabnbbv0lb835kzd1c2yypamkhag9j4a";
--    "x86_64-darwin" = "1f8grgav5capd2mm1nx0416na8c6qjh91680cfvf1jh4pjihs6g4";
-+    "i686-linux" = "1g73fay6fxlqhalkqq5m6rjbp68k9npk0rrxrkhdj8mw0cz74dpm";
-+    "x86_64-linux" = "0mil8n5i2ajdyrgq862wq59ajy2122rvvn7m7mxq4ab92sk26rix";
-+    "x86_64-darwin" = "07r52scs1sgafzxqal39r8vf9p9qqvwwx8f6z09gqcf6clr6k48q";
-   }.${stdenv.hostPlatform.system};
- 
-   archive_fmt = if stdenv.hostPlatform.system == "x86_64-darwin" then "zip" else "tar.gz";
-@@ -31,7 +31,7 @@ let
- in
-   stdenv.mkDerivation rec {
-     name = "vscode-${version}";
--    version = "1.30.1";
-+    version = "1.30.2";
- 
-     src = fetchurl {
-       name = "VSCode_${version}_${plat}.${archive_fmt}";
+root and root5 are broken on darwin. This applies the usual fix of adding `cf-private` to `buildInputs`
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53825
+base-commit: 61e57a827b84251bbe4713ea2714a99f9e6f7314
