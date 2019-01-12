@@ -1,15 +1,24 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "rain-1" <rain-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud: 15.0.0 -> 15.0.2
-Date: Sat, 12 Jan 2019 22:05:50 +0000
-Message-ID: <53855.c453784486@nixpkgs.nixlore.dev>
-In-Reply-To: <53855@nixpkgs.nixlore.dev>
-References: <53855@nixpkgs.nixlore.dev>
+Subject: mupdf .desktop file mimetype assocations
+Date: Sat, 12 Jan 2019 22:15:39 +0000
+Message-ID: <53856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53855#issuecomment-453784486
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53856
+X-GitHub-Login: rain-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backported to 18.09 in 3b7c070663b48a4ee37736e206e611bd2891cc27.
+The mupdf `.desktop` file does not provide any mimetype assocations, even though mupdf can open PDF, XPS, OpenXPS, CBZ, EPUB, and FictionBook 2.
+
+https://github.com/NixOS/nixpkgs/blob/a1aee1bd832cb708ccafefc38274b3aba7291919/pkgs/applications/misc/mupdf/default.nix
+
+Please add the following line to the `.desktop` file (line 84):
+
+```
+MimeType=application/pdf;application/x-pdf;application/x-cbz;application/oxps;application/vnd.ms-xpsdocument;application/epub+zip
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/53856
