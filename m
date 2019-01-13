@@ -1,15 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] privoxy: 3.0.26 -> 3.0.28
-Date: Sun, 13 Jan 2019 08:48:49 +0000
-Message-ID: <53244.merged.1547369329@nixpkgs.nixlore.dev>
-In-Reply-To: <53244@nixpkgs.nixlore.dev>
-References: <53244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enyo-doom: 1.05 -> 1.06
+Date: Sun, 13 Jan 2019 08:50:33 +0000
+Message-ID: <53353.merged.1547369433@nixpkgs.nixlore.dev>
+In-Reply-To: <53353@nixpkgs.nixlore.dev>
+References: <53353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53353
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d60c8c19c10f55a69516813a53b72acfa32c100.
+Merged into master as 6cc5f1e7d743c26cd69f5e66af7b6acdc3f3f097.
