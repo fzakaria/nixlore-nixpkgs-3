@@ -1,37 +1,35 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ipe: 7.2.8 -> 7.2.9
-Date: Sun, 13 Jan 2019 23:47:50 +0000
-Message-ID: <53913.patch.b5deb430a450@nixpkgs.nixlore.dev>
-In-Reply-To: <53913@nixpkgs.nixlore.dev>
-References: <53913@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] source-sans-pro: 2.040 -> 2.045
+Date: Sun, 13 Jan 2019 23:48:47 +0000
+Message-ID: <53914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53913/commits/b5deb430a450a1ab84d44c0c54cbb728373404f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53914
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://mailman.science.uu.nl/pipermail/ipe-announce/2019-January/000076.html
----
- pkgs/applications/graphics/ipe/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/adobe-fonts/source-sans-pro/releases/tag/2.045R-ro%2F1.095R-it
 
-diff --git a/pkgs/applications/graphics/ipe/default.nix b/pkgs/applications/graphics/ipe/default.nix
-index fe555c978a52..ee5c348eb6be 100644
---- a/pkgs/applications/graphics/ipe/default.nix
-+++ b/pkgs/applications/graphics/ipe/default.nix
-@@ -3,11 +3,11 @@
- }:
- 
- stdenv.mkDerivation rec {
--  name = "ipe-7.2.8";
-+  name = "ipe-7.2.9";
- 
-   src = fetchurl {
-     url = "https://dl.bintray.com/otfried/generic/ipe/7.2/${name}-src.tar.gz";
--    sha256 = "1mrk3gxrgfdv9cj1831kwlmnj179l57i2ncg6vc36wf98bdjf2gy";
-+    sha256 = "1i0h0q32xvbb0d3y2ff76jxnaw05hjf2z5gzww886z8arxwar1xn";
-   };
- 
-   # changes taken from Gentoo portage
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53914
+base-commit: 52d7d5efedd48d72e2d2abc919f1a14761ae98aa
