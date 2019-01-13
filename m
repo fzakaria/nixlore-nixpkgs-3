@@ -1,39 +1,35 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] direnv: 2.18.2 -> 2.19.0
-Date: Sun, 13 Jan 2019 23:37:00 +0000
-Message-ID: <53906.patch.a3585a6ab961@nixpkgs.nixlore.dev>
-In-Reply-To: <53906@nixpkgs.nixlore.dev>
-References: <53906@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bcc: 0.7.0 -> 0.8.0
+Date: Sun, 13 Jan 2019 23:38:15 +0000
+Message-ID: <53907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53906/commits/a3585a6ab961b91602910450566b947784e74c6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53907
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/direnv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/direnv/default.nix b/pkgs/tools/misc/direnv/default.nix
-index 089ed6ce5166..2a02b0391aeb 100644
---- a/pkgs/tools/misc/direnv/default.nix
-+++ b/pkgs/tools/misc/direnv/default.nix
-@@ -2,14 +2,14 @@
- 
- buildGoPackage rec {
-   name = "direnv-${version}";
--  version = "2.18.2";
-+  version = "2.19.0";
-   goPackagePath = "github.com/direnv/direnv";
- 
-   src = fetchFromGitHub {
-     owner = "direnv";
-     repo = "direnv";
-     rev = "v${version}";
--    sha256 = "011isxsc3byg8jd4jhi4pdfqrxa1acnzirhcv7lvw3jl0v7xnma8";
-+    sha256 = "0v5r07b5r0wmmf8wndi0z1fp979pyqg6xpx7w847bkyn4pvgpscm";
-   };
- 
-   postConfigure = ''
+Fix compat w/kernel 5.0, probably other things too (?).
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53907
+base-commit: 52d7d5efedd48d72e2d2abc919f1a14761ae98aa
