@@ -1,41 +1,61 @@
-From: "jethrokuan" <jethrokuan@users.noreply.github.com>
+From: "Jethro Kuan" <jethrokuan95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] calibre: cssutils -> css-parser
-Date: Sun, 13 Jan 2019 06:27:52 +0000
-Message-ID: <53865@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.css-parser: init at 1.0.4
+Date: Sun, 13 Jan 2019 06:27:53 +0000
+Message-ID: <53865.patch.d88fd61a4215@nixpkgs.nixlore.dev>
+In-Reply-To: <53865@nixpkgs.nixlore.dev>
+References: <53865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53865/commits/d88fd61a421564d1d751340ac7036ed971efd557
 X-GitHub-Login: jethrokuan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Updates an altered calibre dependency. Calibre now fails with:
-```
-ImportError: No module named css_parser.css
-```
-because of a recent change https://github.com/kovidgoyal/calibre/commit/dd7d8ea3c4f47e315623d882d6b68339da959ab9
-
-This also introduces a new package css-parser, which calibre uses.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/css-parser/default.nix     | 22 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/development/python-modules/css-parser/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53865
-base-commit: 77ccb1315b95fbce2d5704f74771b835b9b9779e
+diff --git a/pkgs/development/python-modules/css-parser/default.nix b/pkgs/development/python-modules/css-parser/default.nix
+new file mode 100644
+index 000000000000..8b2fe0929c7b
+--- /dev/null
++++ b/pkgs/development/python-modules/css-parser/default.nix
+@@ -0,0 +1,22 @@
++{ lib, buildPythonPackage, fetchPypi }:
++
++buildPythonPackage rec {
++  pname = "css-parser";
++  version = "1.0.4";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "c7ab355512ae51334ba6791a7e4d553f87bef17ba2026f1cc9bf3b17a7779d44";
++  };
++
++  # Test suite not included in tarball yet
++  # See https://github.com/ebook-utils/css-parser/pull/2
++  doCheck = false;
++
++  meta = with lib; {
++    description = "A CSS Cascading Style Sheets library for Python";
++    homepage = https://github.com/ebook-utils/css-parser;
++    license = licenses.lgpl3Plus;
++    maintainers = with maintainers; [ jethro ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b7eb692c4ab8..4232a167782d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1519,6 +1519,8 @@ in {
+ 
+   cssutils = callPackage ../development/python-modules/cssutils { };
+ 
++  css-parser = callPackage ../development/python-modules/css-parser { };
++
+   darcsver = callPackage ../development/python-modules/darcsver { };
+ 
+   dask = callPackage ../development/python-modules/dask { };
