@@ -1,15 +1,15 @@
 From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [18.09] openssh: apply CVE-2018-20685 patch
-Date: Sun, 13 Jan 2019 21:44:46 +0000
-Message-ID: <53899.c453868385@nixpkgs.nixlore.dev>
-In-Reply-To: <53899@nixpkgs.nixlore.dev>
-References: <53899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssh: apply CVE-2018-20685 patch
+Date: Sun, 13 Jan 2019 21:45:03 +0000
+Message-ID: <53896.c453868403@nixpkgs.nixlore.dev>
+In-Reply-To: <53896@nixpkgs.nixlore.dev>
+References: <53896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53899#issuecomment-453868385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53896#issuecomment-453868403
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build openssh openssh_hpn openssh_gssapi
+Thanks for reviewing!
