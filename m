@@ -1,35 +1,38 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openssh: apply CVE-2018-20685 patch
-Date: Sun, 13 Jan 2019 20:29:15 +0000
-Message-ID: <53896@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openssh: apply CVE-2018-20685 patch
+Date: Sun, 13 Jan 2019 20:29:16 +0000
+Message-ID: <53896.patch.6d3a653f1048@nixpkgs.nixlore.dev>
+In-Reply-To: <53896@nixpkgs.nixlore.dev>
+References: <53896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53896/commits/6d3a653f10489158e9b3c223f16c8db9b0e7bc50
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-@samueldr mentioned in #nixos-security (IRC) that there exists an issue with SCP (https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=919101; variant 1 from https://sintonen.fi/advisories/scp-client-multiple-vulnerabilities.txt).
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/openssh/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53896
-base-commit: f9bd1533773e5fd3576b07cd7a39215b0cb3dad9
+diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
+index 7b3c00894667..6ce574b9cdc4 100644
+--- a/pkgs/tools/networking/openssh/default.nix
++++ b/pkgs/tools/networking/openssh/default.nix
+@@ -41,6 +41,15 @@ stdenv.mkDerivation rec {
+ 
+       # See discussion in https://github.com/NixOS/nixpkgs/pull/16966
+       ./dont_create_privsep_path.patch
++
++      # CVE-2018-20685, can probably be dropped with next version bump
++      # See https://sintonen.fi/advisories/scp-client-multiple-vulnerabilities.txt
++      # for details
++      (fetchpatch {
++        name = "CVE-2018-20685.patch";
++        url = https://github.com/openssh/openssh-portable/commit/6010c0303a422a9c5fa8860c061bf7105eb7f8b2.patch;
++        sha256 = "0q27i9ymr97yb628y44qi4m11hk5qikb1ji1vhvax8hp18lwskds";
++      })
+     ]
+     ++ optional withGssapiPatches (assert withKerberos; gssapiPatch);
+ 
