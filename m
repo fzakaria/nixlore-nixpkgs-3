@@ -1,15 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgroonga: 2.1.6 -> 2.1.7
-Date: Sun, 13 Jan 2019 08:48:05 +0000
-Message-ID: <53253.merged.1547369285@nixpkgs.nixlore.dev>
-In-Reply-To: <53253@nixpkgs.nixlore.dev>
-References: <53253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] privoxy: 3.0.26 -> 3.0.28
+Date: Sun, 13 Jan 2019 08:48:49 +0000
+Message-ID: <53244.merged.1547369329@nixpkgs.nixlore.dev>
+In-Reply-To: <53244@nixpkgs.nixlore.dev>
+References: <53244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53244
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2b183a448c5ae51e22d3cd7a2e8d4d76ca9ac6e6.
+Merged into master as 5d60c8c19c10f55a69516813a53b72acfa32c100.
