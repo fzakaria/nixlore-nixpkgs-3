@@ -1,15 +1,15 @@
-From: "schmittlauch" <schmittlauch@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] ktouch: init at 18.12.0
-Date: Sun, 13 Jan 2019 18:59:34 +0000
-Message-ID: <53256.c453856080@nixpkgs.nixlore.dev>
-In-Reply-To: <53256@nixpkgs.nixlore.dev>
-References: <53256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.pysmi: 0.3.2 -> 0.3.3
+Date: Sun, 13 Jan 2019 19:07:53 +0000
+Message-ID: <53542.merged.1547406473@nixpkgs.nixlore.dev>
+In-Reply-To: <53542@nixpkgs.nixlore.dev>
+References: <53542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53256#issuecomment-453856080
-X-GitHub-Login: schmittlauch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53542
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor @FRidh You mean my commits broke the build of xorg.oclock, or why are you bringing this up here?
+Merged into master as 303490dec5dead7f1cf84026bac60b260a516916.
