@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssh: apply CVE-2018-20685 patch
-Date: Sun, 13 Jan 2019 20:44:19 +0000
-Message-ID: <53896.c453863992@nixpkgs.nixlore.dev>
-In-Reply-To: <53896@nixpkgs.nixlore.dev>
-References: <53896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flashplayer: 32.0.0.101 -> 32.0.0.114
+Date: Sun, 13 Jan 2019 20:46:50 +0000
+Message-ID: <53742.merged.1547412410@nixpkgs.nixlore.dev>
+In-Reply-To: <53742@nixpkgs.nixlore.dev>
+References: <53742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53896#issuecomment-453863992
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53742
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The rebuild amount sounds OK for a security fix &ndash; < 6k for all platforms together.
+Merged into master as ec507f995e12793cc9f5638482672cb5313c057f.
