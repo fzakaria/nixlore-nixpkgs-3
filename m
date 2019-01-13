@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dmd and dub, unable to run application
-Date: Sun, 13 Jan 2019 21:09:45 +0000
-Message-ID: <53885.c453865859@nixpkgs.nixlore.dev>
-In-Reply-To: <53885@nixpkgs.nixlore.dev>
-References: <53885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos-rebuild: allow to override builders
+Date: Sun, 13 Jan 2019 21:11:28 +0000
+Message-ID: <53801.c453865982@nixpkgs.nixlore.dev>
+In-Reply-To: <53801@nixpkgs.nixlore.dev>
+References: <53801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53885#issuecomment-453865859
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53801#issuecomment-453865982
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @ThomasMader
+Ah indeed, that explains my confusion.
