@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ccls: init at 0.20181225.7
-Date: Sun, 13 Jan 2019 19:17:19 +0000
-Message-ID: <53888.c453857313@nixpkgs.nixlore.dev>
-In-Reply-To: <53888@nixpkgs.nixlore.dev>
-References: <53888@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hol: Update to build from current master
+Date: Sun, 13 Jan 2019 19:17:51 +0000
+Message-ID: <53889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53888#issuecomment-453857313
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53889
+X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @dtzWill
+@laMudri Can you confirm this is the correct way to build the latest version of HOL4?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53889
+base-commit: f9bd1533773e5fd3576b07cd7a39215b0cb3dad9
