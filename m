@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trilium: 0.27.3 -> 0.27.4
-Date: Sun, 13 Jan 2019 21:59:12 +0000
-Message-ID: <53784.merged.1547416752@nixpkgs.nixlore.dev>
-In-Reply-To: <53784@nixpkgs.nixlore.dev>
-References: <53784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos-rebuild: allow to override builders
+Date: Sun, 13 Jan 2019 21:59:44 +0000
+Message-ID: <53801.merged.1547416784@nixpkgs.nixlore.dev>
+In-Reply-To: <53801@nixpkgs.nixlore.dev>
+References: <53801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53784
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53801
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a4badf3a30799f4aec2ef46a0d8b428a9db01465.
+Merged into master as bfbadab4a4dce615b2f93c4ed1cef3f836186846.
