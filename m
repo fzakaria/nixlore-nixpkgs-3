@@ -1,15 +1,23 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Skaware 2019 01 13
-Date: Sun, 13 Jan 2019 03:01:36 +0000
-Message-ID: <53862.merged.1547348496@nixpkgs.nixlore.dev>
-In-Reply-To: <53862@nixpkgs.nixlore.dev>
-References: <53862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pyment: init at 0.3.3
+Date: Sun, 13 Jan 2019 03:42:56 +0000
+Message-ID: <53830.rc247333108@nixpkgs.nixlore.dev>
+In-Reply-To: <53830.patch.94de11a8e85c@nixpkgs.nixlore.dev>
+References: <53830@nixpkgs.nixlore.dev> <53830.patch.94de11a8e85c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53862
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53830#discussion_r247333108
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c33db1e2c0cd3aa21931c794b854d93e78aae2b.
+> diff --git a/pkgs/development/python-modules/pyment/default.nix b/pkgs/development/python-modules/pyment/default.nix
+> @@ -0,0 +1,22 @@
+> +{ stdenv, lib, buildPythonPackage, fetchPypi }:
+
+```suggestion
+{ lib, buildPythonPackage, fetchPypi }:
+```
+
+Isn't used in here.
