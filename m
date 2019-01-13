@@ -1,79 +1,43 @@
-From: "Trolli Schmittlauch" <t.schmittlauch+nixos@orlives.de>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/15] kcharselect: init at 18.08.0
-Date: Sun, 13 Jan 2019 19:03:21 +0000
-Message-ID: <53887.patch.7abe13c207b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/15] irssi: 1.1.1 -> 1.1.2
+Date: Sun, 13 Jan 2019 19:03:22 +0000
+Message-ID: <53887.patch.1e4a763013af@nixpkgs.nixlore.dev>
 In-Reply-To: <53887@nixpkgs.nixlore.dev>
 References: <53887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53887/commits/7abe13c207b505427d754eb35ac5f4baed0995bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53887/commits/1e4a763013afb06ec8a897fd70e2931ca7977a37
 X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Packaging `kcharselect` because a KDE tool for inserting special
-characters is very useful.
+Fixes CVE-2019-5882 [1] and a few minor changes [2].
 
-(cherry picked from commit ec0eaca0f4453ddcd20684cafd5abf6fb21a84d1)
+[1] https://irssi.org/security/html/irssi_sa_2019_01/
+[2] https://irssi.org/2019/01/09/irssi-1.1.2-released/
+
+(cherry picked from commit 41ee7073dff052be731afa12d2b80a690b3d212c)
 ---
- pkgs/applications/kde/default.nix     |  1 +
- pkgs/applications/kde/kcharselect.nix | 19 +++++++++++++++++++
- pkgs/top-level/all-packages.nix       |  6 +++---
- 3 files changed, 23 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/applications/kde/kcharselect.nix
+ pkgs/applications/networking/irc/irssi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
-index 072b66e55638..2420b0914e43 100644
---- a/pkgs/applications/kde/default.nix
-+++ b/pkgs/applications/kde/default.nix
-@@ -93,6 +93,7 @@ let
-       kcalc = callPackage ./kcalc.nix {};
-       kcalcore = callPackage ./kcalcore.nix {};
-       kcalutils = callPackage ./kcalutils.nix {};
-+      kcharselect = callPackage ./kcharselect.nix {};
-       kcolorchooser = callPackage ./kcolorchooser.nix {};
-       kcontacts = callPackage ./kcontacts.nix {};
-       kdav = callPackage ./kdav.nix {};
-diff --git a/pkgs/applications/kde/kcharselect.nix b/pkgs/applications/kde/kcharselect.nix
-new file mode 100644
-index 000000000000..4af712b1d5a5
---- /dev/null
-+++ b/pkgs/applications/kde/kcharselect.nix
-@@ -0,0 +1,19 @@
-+{
-+  mkDerivation, lib,
-+  extra-cmake-modules, kdoctools,
-+  kbookmarks, kconfig, kconfigwidgets, kcrash, kcoreaddons, ki18n, kwidgetsaddons, kxmlgui
-+}:
-+
-+mkDerivation {
-+  name = "kcharselect";
-+  meta = {
-+    license = lib.licenses.gpl2Plus;
-+    maintainers = [ lib.maintainers.schmittlauch ];
-+    description = "A tool to select special characters from all installed fonts and copy them into the clipboard";
-+  };
-+  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-+  buildInputs = [
-+    kbookmarks kconfig kconfigwidgets kcoreaddons kcrash ki18n kwidgetsaddons kxmlgui
-+  ];
-+  enableParallelBuilding = true;
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6586b2d4fbdd..403c64ffdc46 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17232,9 +17232,9 @@ with pkgs;
+diff --git a/pkgs/applications/networking/irc/irssi/default.nix b/pkgs/applications/networking/irc/irssi/default.nix
+index ff80df6523cb..7802a898d4c7 100644
+--- a/pkgs/applications/networking/irc/irssi/default.nix
++++ b/pkgs/applications/networking/irc/irssi/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, pkgconfig, ncurses, glib, openssl, perl, libintl }:
  
-   inherit (kdeApplications)
-     akonadi akregator ark dolphin dragon ffmpegthumbs filelight gwenview k3b
--    kaddressbook kate kcachegrind kcalc kcolorchooser kcontacts kdenlive kdf kdialog keditbookmarks
--    kget kgpg khelpcenter kig kleopatra kmail kmix kolourpaint kompare konsole kpkpass kitinerary
--    kontact korganizer krdc krfb ksystemlog kwalletmanager marble minuet okular spectacle;
-+    kaddressbook kate kcachegrind kcalc kcharselect kcolorchooser kcontacts kdenlive kdf kdialog
-+    keditbookmarks kget kgpg khelpcenter kig kleopatra kmail kmix kolourpaint kompare konsole
-+    kpkpass kitinerary kontact korganizer krdc krfb ksystemlog kwalletmanager marble minuet okular spectacle;
+ stdenv.mkDerivation rec {
+-  version = "1.1.1";
++  version = "1.1.2";
+   name = "irssi-${version}";
  
-   okteta = libsForQt5.callPackage ../applications/editors/okteta { };
+   src = fetchurl {
+     url = "https://github.com/irssi/irssi/releases/download/${version}/${name}.tar.gz";
+-    sha256 = "09a9p1yfg0m3w7n2a4axvn8874002ly8x0b543sxihzqk29radpa";
++    sha256 = "0jbhd4aad3bn61svnb2rwa4dwj8qyrb2dmzribi2hfn1f719wzfv";
+   };
  
+   nativeBuildInputs = [ pkgconfig ];
