@@ -1,44 +1,54 @@
 From: "Yegor Timoshenko" <yegortimoshenko@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] dpkg: add unpackCmd hook
-Date: Sun, 13 Jan 2019 15:32:59 +0000
-Message-ID: <53879.patch.e4ec100ad1f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] fetchurl: support SRI hashes
+Date: Sun, 13 Jan 2019 15:33:00 +0000
+Message-ID: <53879.patch.6494d9c8c075@nixpkgs.nixlore.dev>
 In-Reply-To: <53879@nixpkgs.nixlore.dev>
 References: <53879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53879/commits/e4ec100ad1f410e88d647c6f1c11cc3cbdd17c02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53879/commits/6494d9c8c075fd89b01334a528d4637d55b2a1e0
 X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/package-management/dpkg/default.nix   | 2 ++
- pkgs/tools/package-management/dpkg/setup-hook.sh | 5 +++++
- 2 files changed, 7 insertions(+)
- create mode 100644 pkgs/tools/package-management/dpkg/setup-hook.sh
+ pkgs/build-support/fetchurl/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/package-management/dpkg/default.nix b/pkgs/tools/package-management/dpkg/default.nix
-index 8cb8237c538c..7105dbced98b 100644
---- a/pkgs/tools/package-management/dpkg/default.nix
-+++ b/pkgs/tools/package-management/dpkg/default.nix
-@@ -9,6 +9,8 @@ stdenv.mkDerivation rec {
-     sha256 = "0w8vhvwnhvwq3k3cw9d1jiy61v4r81wv6q5rkliq2nq6z0naxwpq";
-   };
+diff --git a/pkgs/build-support/fetchurl/default.nix b/pkgs/build-support/fetchurl/default.nix
+index 5f0c1384c79e..cbc5990ffae9 100644
+--- a/pkgs/build-support/fetchurl/default.nix
++++ b/pkgs/build-support/fetchurl/default.nix
+@@ -102,13 +102,14 @@ let
+   hash_ =
+     if md5 != "" then throw "fetchurl does not support md5 anymore, please use sha256 or sha512"
+     else if (outputHash != "" && outputHashAlgo != "") then { inherit outputHashAlgo outputHash; }
++    else if (outputHash != "") then { inherit outputHash; }
+     else if sha512 != "" then { outputHashAlgo = "sha512"; outputHash = sha512; }
+     else if sha256 != "" then { outputHashAlgo = "sha256"; outputHash = sha256; }
+     else if sha1   != "" then { outputHashAlgo = "sha1";   outputHash = sha1; }
+     else throw "fetchurl requires a hash for fixed-output derivation: ${lib.concatStringsSep ", " urls_}";
+ in
  
-+  setupHook = ./setup-hook.sh;
-+
-   configureFlags = [
-     "--disable-dselect"
-     "--with-admindir=/var/lib/dpkg"
-diff --git a/pkgs/tools/package-management/dpkg/setup-hook.sh b/pkgs/tools/package-management/dpkg/setup-hook.sh
-new file mode 100644
-index 000000000000..982c429a10ee
---- /dev/null
-+++ b/pkgs/tools/package-management/dpkg/setup-hook.sh
-@@ -0,0 +1,5 @@
-+unpackCmdHooks+=(_tryDpkgDeb)
-+_tryDpkgDeb() {
-+    if ! [[ "$curSrc" =~ \.deb$ ]]; then return 1; fi
-+    dpkg-deb -x $curSrc .
-+}
+-stdenvNoCC.mkDerivation {
++stdenvNoCC.mkDerivation (hash_ // {
+   name =
+     if showURLs then "urls"
+     else if name != "" then name
+@@ -124,9 +125,6 @@ stdenvNoCC.mkDerivation {
+   # (http://tarballs.nixos.org) over the original URLs.
+   preferHashedMirrors = true;
+ 
+-  # New-style output content requirements.
+-  inherit (hash_) outputHashAlgo outputHash;
+-
+   outputHashMode = if (recursiveHash || executable) then "recursive" else "flat";
+ 
+   inherit curlOpts showURLs mirrorsFile postFetch downloadToTemp executable;
+@@ -146,4 +144,4 @@ stdenvNoCC.mkDerivation {
+ 
+   inherit meta;
+   inherit passthru;
+-}
++})
