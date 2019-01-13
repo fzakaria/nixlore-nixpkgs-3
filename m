@@ -1,36 +1,33 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/grafana: add changelog entry for dashboard and datasource provisioning
-Date: Sun, 13 Jan 2019 12:43:29 +0000
-Message-ID: <53874.patch.d9e455a0261c@nixpkgs.nixlore.dev>
-In-Reply-To: <53874@nixpkgs.nixlore.dev>
-References: <53874@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins: Update
+Date: Sun, 13 Jan 2019 12:53:43 +0000
+Message-ID: <53875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53874/commits/d9e455a0261c8bda1e6ad79816f01e51be9de88c
-X-GitHub-Login: atopuzov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53875
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-1903.xml | 7 +++++++
- 1 file changed, 7 insertions(+)
+###### Motivation for this change
 
-diff --git a/nixos/doc/manual/release-notes/rl-1903.xml b/nixos/doc/manual/release-notes/rl-1903.xml
-index 943b9d2a6081..d84e57333e98 100644
---- a/nixos/doc/manual/release-notes/rl-1903.xml
-+++ b/nixos/doc/manual/release-notes/rl-1903.xml
-@@ -491,6 +491,13 @@
-      the Redmine 3.x series.
-     </para>
-    </listitem>
-+   <listitem>
-+    <para>
-+     The <link linkend="opt-services.grafana.enable">Grafana module</link> now supports declarative
-+     <link xlink:href="http://docs.grafana.org/administration/provisioning/">datasource and dashboard</link>
-+     provisioning.
-+    </para>
-+   </listitem>
-   </itemizedlist>
-  </section>
- </section>
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53875
+base-commit: 73ad11dd70fde3c5e8c5d5304091de91c4f6930a
