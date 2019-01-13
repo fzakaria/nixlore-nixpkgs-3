@@ -1,34 +1,34 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] blender: fix python
-Date: Sun, 13 Jan 2019 20:16:26 +0000
-Message-ID: <53894@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] blender: fix python
+Date: Sun, 13 Jan 2019 20:16:27 +0000
+Message-ID: <53894.patch.327659fb4d27@nixpkgs.nixlore.dev>
+In-Reply-To: <53894@nixpkgs.nixlore.dev>
+References: <53894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53894/commits/327659fb4d274d5f7ccd1ad37d03abfbb26947fd
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Error log is the same as the one in hydra, https://hydra.nixos.org/build/87274497/nixlog/1, if I remember correctly. Got no clue why it builds if I add `m` but it does. Extracted from diff in commit 570d84a01eb5d511b1d5b75162e97c1c347d49f2.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/blender/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53894
-base-commit: f9bd1533773e5fd3576b07cd7a39215b0cb3dad9
+diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
+index 340c08a958e1..89bd8ee4b3e0 100644
+--- a/pkgs/applications/misc/blender/default.nix
++++ b/pkgs/applications/misc/blender/default.nix
+@@ -51,9 +51,9 @@ stdenv.mkDerivation rec {
+       "-DWITH_SYSTEM_OPENJPEG=ON"
+       "-DWITH_PLAYER=ON"
+       "-DWITH_OPENSUBDIV=ON"
+-      "-DPYTHON_LIBRARY=${python.libPrefix}"
++      "-DPYTHON_LIBRARY=${python.libPrefix}m"
+       "-DPYTHON_LIBPATH=${python}/lib"
+-      "-DPYTHON_INCLUDE_DIR=${python}/include/${python.libPrefix}"
++      "-DPYTHON_INCLUDE_DIR=${python}/include/${python.libPrefix}m"
+       "-DPYTHON_VERSION=${python.pythonVersion}"
+       "-DWITH_PYTHON_INSTALL=OFF"
+       "-DWITH_PYTHON_INSTALL_NUMPY=OFF"
