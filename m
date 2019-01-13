@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos-rebuild: allow to override builders
-Date: Sun, 13 Jan 2019 22:24:21 +0000
-Message-ID: <53801.c453871249@nixpkgs.nixlore.dev>
-In-Reply-To: <53801@nixpkgs.nixlore.dev>
-References: <53801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fmt: 5.2.1 -> 5.3.0
+Date: Sun, 13 Jan 2019 22:24:22 +0000
+Message-ID: <53870.c453871252@nixpkgs.nixlore.dev>
+In-Reply-To: <53870@nixpkgs.nixlore.dev>
+References: <53870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53801#issuecomment-453871249
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53870#issuecomment-453871252
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, just a trivial typo.  I fixed it.
+@GrahamcOfBorg build fmt
