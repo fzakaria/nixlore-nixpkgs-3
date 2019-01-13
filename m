@@ -1,10 +1,12 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lzip: 1.20 -> 1.21
-Date: Sun, 13 Jan 2019 23:39:41 +0000
-Message-ID: <53909@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lzip: 1.20 -> 1.21
+Date: Sun, 13 Jan 2019 23:39:42 +0000
+Message-ID: <53909.patch.09cc811fd160@nixpkgs.nixlore.dev>
+In-Reply-To: <53909@nixpkgs.nixlore.dev>
+References: <53909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53909/commits/09cc811fd16032f4a2c39e049653a707ec60b5cb
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,25 +16,27 @@ NEWS file from tarball
 (don't see it on the mailing list for whatever reason,
 maybe I'm just blind O:))
 https://gist.github.com/dtzWill/4029f87c33939795a365939d06a8ef18
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/compression/lzip/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53909
-base-commit: f094f1d07a2199ab90fd44d468fdfe846d2d5c6d
+diff --git a/pkgs/tools/compression/lzip/default.nix b/pkgs/tools/compression/lzip/default.nix
+index 6b1d123a0668..dfd91bf37d34 100644
+--- a/pkgs/tools/compression/lzip/default.nix
++++ b/pkgs/tools/compression/lzip/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "lzip-${version}";
+-  version = "1.20";
++  version = "1.21";
+ 
+   nativeBuildInputs = [ texinfo ];
+ 
+   src = fetchurl {
+     url = "mirror://savannah/lzip/${name}.tar.gz";
+-    sha256 = "0319q59kb8g324wnj7xzbr7vvlx5bcs13lr34j0zb3kqlyjq2fy9";
++    sha256 = "12qdcw5k1cx77brv9yxi1h4dzwibhfmdpigrj43nfk8nscwm12z4";
+   };
+ 
+   configureFlags = [
