@@ -1,40 +1,32 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.virtualboxGuestAdditions: fix build after xorg 1.20
-Date: Sun, 13 Jan 2019 08:34:52 +0000
-Message-ID: <53867@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.virtualboxGuestAdditions: fix build after xorg 1.20
+Date: Sun, 13 Jan 2019 08:34:53 +0000
+Message-ID: <53867.patch.090de499648c@nixpkgs.nixlore.dev>
+In-Reply-To: <53867@nixpkgs.nixlore.dev>
+References: <53867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53867/commits/090de499648cdce89bc07c2794f7ce081ca94c87
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The build fails on trunk: https://hydra.nixos.org/build/87258883/nixlog/1 :
-> install: cannot stat 'other/vboxvideo_drv_120.so': No such file or directory
-
-This blocks the ova test on trunk-combined.
-
-So we still need to force the ABI version to 118 it seems.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+We still need to force the ABI version to 118 it seems.
 ---
+ .../virtualization/virtualbox/guest-additions/default.nix       | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53867
-base-commit: bac3e2ada9f3a6094a0c3d31fc028d03eea8da09
+diff --git a/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix b/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix
+index 2ed0fb5cabd4..4b96dee231c4 100644
+--- a/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix
++++ b/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix
+@@ -11,7 +11,7 @@ let
+   # (not via videoDrivers = ["vboxvideo"]).
+   # It's likely to work again in some future update.
+   xserverABI = let abi = xserverVListFunc 0 + xserverVListFunc 1;
+-    in if abi == "119" then "118" else abi;
++    in if abi == "120" then "118" else abi;
+ in
+ 
+ stdenv.mkDerivation {
