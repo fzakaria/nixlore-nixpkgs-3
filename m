@@ -1,37 +1,50 @@
-From: "Pascal Bach" <pascal.bach@nextrem.ch>
+From: "Trolli Schmittlauch" <t.schmittlauch+nixos@orlives.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/15] youtube-dl: 2019.01.02 -> 2019.01.10
-Date: Sun, 13 Jan 2019 19:03:31 +0000
-Message-ID: <53887.patch.919e0ada6986@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/15] qt511.qtdeclarative: fix CMake `qmlcachegen` path
+Date: Sun, 13 Jan 2019 19:03:32 +0000
+Message-ID: <53887.patch.efbf00b21091@nixpkgs.nixlore.dev>
 In-Reply-To: <53887@nixpkgs.nixlore.dev>
 References: <53887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53887/commits/919e0ada69868e3fbaaa01e350b2ccaeafad525f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53887/commits/efbf00b210919fd96e8025c159718154d2683a17
 X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 395dbf0d9a9894107b2c05c957662e9374ead287)
----
- pkgs/tools/misc/youtube-dl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This package contains several CMake files used for setting up its
+provided tools for use in other projects build with CMake.
+While packaging *ktouch* I found out that the ${_qt5Core_install_prefix}
+variable doesn't expand at all, rendering the path to the `qmlcachegen`
+binary useless. As a fix, the command itself is used instead of the path
+to the binary.
 
-diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
-index 1505fa37ea89..6d6d20f59659 100644
---- a/pkgs/tools/misc/youtube-dl/default.nix
-+++ b/pkgs/tools/misc/youtube-dl/default.nix
-@@ -19,11 +19,11 @@ buildPythonPackage rec {
-   # The websites youtube-dl deals with are a very moving target. That means that
-   # downloads break constantly. Because of that, updates should always be backported
-   # to the latest stable release.
--  version = "2019.01.02";
-+  version = "2019.01.10";
- 
-   src = fetchurl {
-     url = "https://yt-dl.org/downloads/${version}/${pname}-${version}.tar.gz";
--    sha256 = "0iw8cfzghhkx2q7m3rwnhm3xyyh88qd2553fb287shkxyg9kz96b";
-+    sha256 = "07r1y06697vhbkbf8pix4cnybaqmlf1wb2df5glj2xv8nl6f51gd";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+(cherry picked from commit 4b76c4605ecc61e22a0fce8e90a7b2f484db7f42)
+---
+ .../libraries/qt-5/5.11/qtdeclarative.patch         | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/pkgs/development/libraries/qt-5/5.11/qtdeclarative.patch b/pkgs/development/libraries/qt-5/5.11/qtdeclarative.patch
+index 8f5b5d4790fb..cfa68eb8102c 100644
+--- a/pkgs/development/libraries/qt-5/5.11/qtdeclarative.patch
++++ b/pkgs/development/libraries/qt-5/5.11/qtdeclarative.patch
+@@ -18,6 +18,19 @@ index 005db4248..685c5b1b2 100644
+      // env import paths
+      if (Q_UNLIKELY(!qEnvironmentVariableIsEmpty("QML2_IMPORT_PATH"))) {
+          const QString envImportPath = qEnvironmentVariable("QML2_IMPORT_PATH");
++diff --git a/tools/qmlcachegen/Qt5QuickCompilerConfig.cmake b/tools/qmlcachegen/Qt5QuickCompilerConfig.cmake
++index 56cb3fb55..74509d601 100644
++--- a/tools/qmlcachegen/Qt5QuickCompilerConfig.cmake
+++++ b/tools/qmlcachegen/Qt5QuickCompilerConfig.cmake
++@@ -17,7 +17,7 @@ function(QTQUICK_COMPILER_ADD_RESOURCES outfiles)
++ 
++     find_package(Qt5 COMPONENTS Qml Core)
++ 
++-    set(compiler_path "${_qt5Core_install_prefix}/bin/qmlcachegen")
+++    set(compiler_path "qmlcachegen")
++ 
++     get_target_property(rcc_path ${Qt5Core_RCC_EXECUTABLE} IMPORTED_LOCATION)
++ 
+ diff --git a/tools/qmlcachegen/qmlcache.prf b/tools/qmlcachegen/qmlcache.prf
+ index 537eaf62e..e21de58f6 100644
+ --- a/tools/qmlcachegen/qmlcache.prf
