@@ -1,29 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nicotineplus: init at 1.4.1
-Date: Sun, 13 Jan 2019 08:52:02 +0000
-Message-ID: <53861.rc247338524@nixpkgs.nixlore.dev>
-In-Reply-To: <53861.patch.080824e46580@nixpkgs.nixlore.dev>
-References: <53861@nixpkgs.nixlore.dev> <53861.patch.080824e46580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] midisheetmusic: put timidity in PATH also
+Date: Sun, 13 Jan 2019 08:53:14 +0000
+Message-ID: <53813.c453812720@nixpkgs.nixlore.dev>
+In-Reply-To: <53813@nixpkgs.nixlore.dev>
+References: <53813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53861#discussion_r247338524
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53813#issuecomment-453812720
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/p2p/nicotine-plus/default.nix b/pkgs/applications/networking/p2p/nicotine-plus/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +
-> +python2Packages.buildPythonApplication rec {
-> +  pname = "nicotine-plus";
-> +  version = "1.4.1";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "Nicotine-Plus";
-> +    repo = "nicotine-plus";
-
-```suggestion
-    repo = pname;
-```
+It's already substituted in place. If that doesn't seem to work, I think it's better to investigate first. Also, adding it to `LD_LIBRARY_PATH`?
