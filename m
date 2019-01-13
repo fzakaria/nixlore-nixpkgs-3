@@ -1,51 +1,37 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cpupower: push 'dir' suffix into generation func
-Date: Sun, 13 Jan 2019 23:15:06 +0000
-Message-ID: <53902.patch.24777fd502c8@nixpkgs.nixlore.dev>
-In-Reply-To: <53902@nixpkgs.nixlore.dev>
-References: <53902@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] torsocks: 2.2.0 -> 2.3.0
+Date: Sun, 13 Jan 2019 23:16:24 +0000
+Message-ID: <53903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53902/commits/24777fd502c8b6c62d0db3fa0c50b72eaa7f05d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53903
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bit silly for the odd-man-out "bash_completion_dir"
-but IMO easier to read.
----
- pkgs/os-specific/linux/cpupower/default.nix | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+https://github.com/dgoulet/torsocks/blob/v2.3.0/ChangeLog
 
-diff --git a/pkgs/os-specific/linux/cpupower/default.nix b/pkgs/os-specific/linux/cpupower/default.nix
-index fa6b07d4f92f..1b307da8cb80 100644
---- a/pkgs/os-specific/linux/cpupower/default.nix
-+++ b/pkgs/os-specific/linux/cpupower/default.nix
-@@ -17,16 +17,16 @@ stdenv.mkDerivation {
-   makeFlags = [ "CROSS=${stdenv.cc.targetPrefix}" ];
- 
-   installFlags = stdenv.lib.mapAttrsToList
--    (n: v: "${n}=${placeholder "out"}/${v}") {
--    bindir = "bin";
--    sbindir = "sbin";
--    mandir = "share/man";
--    includedir = "include";
--    libdir = "lib";
--    localedir = "share/locale";
--    docdir = "share/doc/cpupower";
--    confdir = "etc";
--    bash_completion_dir = "share/bash-completion/completions";
-+    (n: v: "${n}dir=${placeholder "out"}/${v}") {
-+    bin = "bin";
-+    sbin = "sbin";
-+    man = "share/man";
-+    include = "include";
-+    lib = "lib";
-+    locale = "share/locale";
-+    doc = "share/doc/cpupower";
-+    conf = "etc";
-+    bash_completion_ = "share/bash-completion/completions";
-   };
- 
-   enableParallelBuilding = true;
+###### Motivation for this change
+
+Have NOT tested functionality of this package, FWIW.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53903
+base-commit: 5285526b0fd58474de11b32eaa5e836dd2369189
