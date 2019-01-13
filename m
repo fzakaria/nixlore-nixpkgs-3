@@ -1,39 +1,32 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] asciinema: move nose to checkInputs
-Date: Sun, 13 Jan 2019 23:42:08 +0000
-Message-ID: <53911.patch.bc8e15eec4a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] asciinema: drop requests
+Date: Sun, 13 Jan 2019 23:42:09 +0000
+Message-ID: <53911.patch.66cf8c82aef3@nixpkgs.nixlore.dev>
 In-Reply-To: <53911@nixpkgs.nixlore.dev>
 References: <53911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53911/commits/bc8e15eec4a022f455995d459e7f0c302622f2c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53911/commits/66cf8c82aef31cbe84f63b54d22d261664f6ff5d
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+See: https://github.com/asciinema/asciinema/commit/4493ad454fcd0f21c621889c4cd429861b270af7
 ---
- pkgs/tools/misc/asciinema/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/tools/misc/asciinema/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
 diff --git a/pkgs/tools/misc/asciinema/default.nix b/pkgs/tools/misc/asciinema/default.nix
-index f3fe081eeae6..1915d0dc8422 100644
+index 1915d0dc8422..d42c666e9674 100644
 --- a/pkgs/tools/misc/asciinema/default.nix
 +++ b/pkgs/tools/misc/asciinema/default.nix
-@@ -4,7 +4,6 @@ python3Packages.buildPythonApplication rec {
+@@ -4,8 +4,6 @@ python3Packages.buildPythonApplication rec {
    pname = "asciinema";
    version = "2.0.2";
  
--  buildInputs = with python3Packages; [ nose ];
-   propagatedBuildInputs = with python3Packages; [ requests ];
- 
+-  propagatedBuildInputs = with python3Packages; [ requests ];
+-
    src = fetchFromGitHub {
-@@ -14,7 +13,7 @@ python3Packages.buildPythonApplication rec {
-     sha256 = "1a2pysxnp6icyd08mgf66xr6f6j0irnfxdpf3fmzcz31ix7l9kc4";
-   };
- 
--  checkInputs = [ glibcLocales ];
-+  checkInputs = [ glibcLocales python3Packages.nose ];
- 
-   checkPhase = ''
-     LC_ALL=en_US.UTF-8 nosetests
+     owner = "asciinema";
+     repo = "asciinema";
