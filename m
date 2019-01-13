@@ -1,21 +1,23 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: darcs build failure after recent haskell update
-Date: Sun, 13 Jan 2019 20:04:08 +0000
-Message-ID: <53433.c453861032@nixpkgs.nixlore.dev>
-In-Reply-To: <53433@nixpkgs.nixlore.dev>
-References: <53433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mesa: 18.1.7 -> 18.3.1 [backport]
+Date: Sun, 13 Jan 2019 20:22:21 +0000
+Message-ID: <53218.rc247361170@nixpkgs.nixlore.dev>
+In-Reply-To: <53218.patch.66af172973c7@nixpkgs.nixlore.dev>
+References: <53218@nixpkgs.nixlore.dev> <53218.patch.66af172973c7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53433#issuecomment-453861032
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53218#discussion_r247361170
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I didn't report the `MonadFail` issue because it seemed like anyone who tried with LTS 13.x would immediately run into it, and I didn't want to presume what upstream's timeframe was for that update.
+> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+> @@ -89,29 +93,22 @@ let self = stdenv.mkDerivation {
+>      ./symlink-drivers.patch
+>      ./missing-includes.patch # dev_t needs sys/stat.h, time_t needs time.h, etc.-- fixes build w/musl
+>      ./disk_cache-include-dri-driver-path-in-cache-key.patch
+> -  ];
+> +  ] ++ lib.optional stdenv.isDarwin ./darwin-clock-gettime.patch;
 
-Well, they cannot know that people are having problems because of this issue unless people tell them that they *are* having problems. If no-one contacts upstream about this, then it looks to them as if no-one cared about building darcs in a recent environment and that supporting that use-case might not be important. It's fine to remedy those kinds of issues in Nixpkgs, locally, but IMHO it's far better to get them fixed them on Hackage. Communication with upstream oftentimes goes a long way towards that end.
-
-> I didn't report the `darcs.1 ... does not exist` issue upstream because it's not clear to me what it's even complaining about (a man page, maybe??), so I didn't know if it was nix-specific or not.
-
-The build process assumes that file would exist, but it does not. That might be an Nix-specific issue or it might not be. It's hard to tell without knowing what darcs' build system does exactly. I would assume that upstream knows best and they can quickly point us into the right direction trying to figure this out.
+The file is missing, which caused the ofborg eval failure.
