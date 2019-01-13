@@ -1,45 +1,48 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/15] vscode: 1.30.1 -> 1.30.2
-Date: Sun, 13 Jan 2019 19:03:25 +0000
-Message-ID: <53887.patch.cffe29fcc7ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/15] tor: 0.3.4.9 -> 0.3.4.10
+Date: Sun, 13 Jan 2019 19:03:26 +0000
+Message-ID: <53887.patch.2427f19b91d9@nixpkgs.nixlore.dev>
 In-Reply-To: <53887@nixpkgs.nixlore.dev>
 References: <53887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53887/commits/cffe29fcc7cee092059f0d16ab1379603450c73a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53887/commits/2427f19b91d98e3de80b0043b776af501d0f63b2
 X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6b80db3f5fae2e72f7a06943abe3cfae2791e8e8)
----
- pkgs/applications/editors/vscode/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+https://lists.torproject.org/pipermail/tor-announce/2019-January/000171.html
 
-diff --git a/pkgs/applications/editors/vscode/default.nix b/pkgs/applications/editors/vscode/default.nix
-index 167a8fe7b706..b38b357126fa 100644
---- a/pkgs/applications/editors/vscode/default.nix
-+++ b/pkgs/applications/editors/vscode/default.nix
-@@ -12,9 +12,9 @@ let
-   }.${stdenv.hostPlatform.system};
+FWIW, in the ChangeLog (in the source, sorry) it mentions:
+
+  As a reminder, the Tor 0.3.4 series will be supported until 10 June
+  2019. Some time between now and then, users should switch to the Tor
+  0.3.5 series, which will receive long-term support until at least 1
+  Feb 2022.
+
+So we should consider moving to 0.3.5 "soon" :).
+
+(cherry picked from commit 91859c0504718d7734231e90cd8d605af9cde167)
+---
+ pkgs/tools/security/tor/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/tor/default.nix b/pkgs/tools/security/tor/default.nix
+index d5e74f6636af..a08e6f7206a3 100644
+--- a/pkgs/tools/security/tor/default.nix
++++ b/pkgs/tools/security/tor/default.nix
+@@ -14,11 +14,11 @@
+ }:
  
-   sha256 = {
--    "i686-linux" = "1xadkgqfwsl53blm2f0kdvczwmag47585dswa1hpafzc8i86009b";
--    "x86_64-linux" = "0h77kc6z9c5bkkb8svjxjabnbbv0lb835kzd1c2yypamkhag9j4a";
--    "x86_64-darwin" = "1f8grgav5capd2mm1nx0416na8c6qjh91680cfvf1jh4pjihs6g4";
-+    "i686-linux" = "1g73fay6fxlqhalkqq5m6rjbp68k9npk0rrxrkhdj8mw0cz74dpm";
-+    "x86_64-linux" = "0mil8n5i2ajdyrgq862wq59ajy2122rvvn7m7mxq4ab92sk26rix";
-+    "x86_64-darwin" = "07r52scs1sgafzxqal39r8vf9p9qqvwwx8f6z09gqcf6clr6k48q";
-   }.${stdenv.hostPlatform.system};
+ stdenv.mkDerivation rec {
+-  name = "tor-0.3.4.9";
++  name = "tor-0.3.4.10";
  
-   archive_fmt = if stdenv.hostPlatform.system == "x86_64-darwin" then "zip" else "tar.gz";
-@@ -31,7 +31,7 @@ let
- in
-   stdenv.mkDerivation rec {
-     name = "vscode-${version}";
--    version = "1.30.1";
-+    version = "1.30.2";
+   src = fetchurl {
+     url = "https://dist.torproject.org/${name}.tar.gz";
+-    sha256 = "0jhnvnp08hsfrzgsvg5xnfxyaw3nzgg9h24cwbwnz6iby20i05qs";
++    sha256 = "12i51i6swkdpnbcpa6f1csc00q177sbjnw2x31j53glxshmwpv5d";
+   };
  
-     src = fetchurl {
-       name = "VSCode_${version}_${plat}.${archive_fmt}";
+   outputs = [ "out" "geoip" ];
