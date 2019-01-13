@@ -1,17 +1,27 @@
-From: "jonasnick" <jonasnick@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clightning: 0.6.2 -> 0.6.3
-Date: Sun, 13 Jan 2019 14:39:10 +0000
-Message-ID: <53732.c453835099@nixpkgs.nixlore.dev>
-In-Reply-To: <53732@nixpkgs.nixlore.dev>
-References: <53732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] update most packages I maintain
+Date: Sun, 13 Jan 2019 14:55:59 +0000
+Message-ID: <53818.rc247349849@nixpkgs.nixlore.dev>
+In-Reply-To: <53818.rc247348966@nixpkgs.nixlore.dev>
+References: <53818@nixpkgs.nixlore.dev> <53818.rc247348966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53732#issuecomment-453835099
-X-GitHub-Login: jonasnick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53818#discussion_r247349849
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't work for me for the same reason as the test builder https://github.com/NixOS/nixpkgs/pull/53732/checks?check_run_id=48749093.
+> diff --git a/pkgs/applications/audio/openmpt123/default.nix b/pkgs/applications/audio/openmpt123/default.nix
+> @@ -1,24 +1,30 @@
+> [...]
+>    nativeBuildInputs = [ pkgconfig ];
+> -  buildInputs = [ SDL2 flac libsndfile ];
+> -  makeFlags = [ "NO_PULSEAUDIO=1 NO_LTDL=1 TEST=0 EXAMPLES=0" ]
+> -  ++ stdenv.lib.optional (stdenv.isDarwin) "SHARED_SONAME=0";
+> -  installFlags = "PREFIX=\${out}";
+> +  buildInputs = [ zlib mpg123 libogg libvorbis portaudio libsndfile flac ];
+> +
+> +  configureFlags = [
 
-(Quite confusing that github wrongly says "All checks have passed")
+@FRidh Done, thanks!
