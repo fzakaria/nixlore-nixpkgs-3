@@ -1,19 +1,39 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "tilpner" <tilpner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.pkgs.glances: add graph support
-Date: Sun, 13 Jan 2019 12:18:27 +0000
-Message-ID: <53847.c453824966@nixpkgs.nixlore.dev>
-In-Reply-To: <53847@nixpkgs.nixlore.dev>
-References: <53847@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tahoe-lafs: 1.12.1 -> 1.13.0
+Date: Sun, 13 Jan 2019 12:22:19 +0000
+Message-ID: <53873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53847#issuecomment-453824966
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53873
+X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Either they need to know a package name, or they need to know a flag for which they need to look at the expression, there isn't much difference. 
+###### Motivation for this change
 
-I think a better solution here is to provide a `glances` derivation in `all-packages.nix` that composes an environment. Judging from the `README` there are a lot of optional dependencies. One could have something similar as say `home-assistant`. The Python package of `glances` itself could then stay either here or be moved.
+I've never used tahoe-lafs before, 1.13 is apparently needed for wormhole invitiations.
+I bumped version and hash, and then added packages until the tests passed, but I don't
+know if any changes to the `pre*/post*` are  needed.
 
-Either `python.withPackages` is used to build the env, and then another derivation that symlinks only the parts of interest, or `PYTHONPATH` is set, using `makePythonPath`. I think here the latter is easiest.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @exarkun  @MostAwesomeDude
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53873
+base-commit: ac29d96d25ac361a083a27f2f4a57f52d2817c20
