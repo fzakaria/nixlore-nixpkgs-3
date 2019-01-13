@@ -1,27 +1,35 @@
-From: "schmittlauch" <schmittlauch@users.noreply.github.com>
+From: "6AA4FD" <6AA4FD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ktouch: init at 18.12.0
-Date: Sun, 13 Jan 2019 00:08:16 +0000
-Message-ID: <53859.rc247329925@nixpkgs.nixlore.dev>
-In-Reply-To: <53859.rc247329256@nixpkgs.nixlore.dev>
-References: <53859@nixpkgs.nixlore.dev> <53859.rc247329256@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] nicotineplus: init at 1.4.1
+Date: Sun, 13 Jan 2019 00:39:34 +0000
+Message-ID: <53861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53859#discussion_r247329925
-X-GitHub-Login: schmittlauch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53861
+X-GitHub-Login: 6AA4FD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/kde/ktouch.nix b/pkgs/applications/kde/ktouch.nix
-> @@ -18,9 +18,10 @@
-> [...]
->        kitemviews kcmutils kio knewstuff ktexteditor kwidgetsaddons
-> -      kwindowsystem kxmlgui qtscript qtdeclarative kqtquickcharts
-> +      kwindowsystem kxmlgui qtscript qtdeclarative kqtquickcharts qtx11extras 
-> +      xorg.libxkbfile
->      ]
-> -    ++ lib.optionals withX11 (with xorg; [ libxcb libxkbfile qtx11extras ]);
-> -  #propagatedUserEnvPkgs = [ kipi-plugins libkipi (lib.getBin kinit) ];
-> -  enableParallelBuilding = true;
+Added myself (6AA4FD) to maintainer list
 
-resolved now
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53861
+base-commit: 570d84a01eb5d511b1d5b75162e97c1c347d49f2
