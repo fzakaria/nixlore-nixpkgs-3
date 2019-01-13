@@ -1,12 +1,12 @@
 From: "schmittlauch" <schmittlauch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ktouch: init at 18.12.0
-Date: Sat, 12 Jan 2019 23:58:38 +0000
-Message-ID: <53859.rc247329777@nixpkgs.nixlore.dev>
+Date: Sun, 13 Jan 2019 00:08:16 +0000
+Message-ID: <53859.rc247329925@nixpkgs.nixlore.dev>
 In-Reply-To: <53859.rc247329256@nixpkgs.nixlore.dev>
 References: <53859@nixpkgs.nixlore.dev> <53859.rc247329256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53859#discussion_r247329777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53859#discussion_r247329925
 X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  #propagatedUserEnvPkgs = [ kipi-plugins libkipi (lib.getBin kinit) ];
 > -  enableParallelBuilding = true;
 
-Oops, no. Fix incoming (waiting for dependencies to build)
+resolved now
