@@ -1,37 +1,49 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "Cole Mickens" <cole.mickens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fmt: 5.2.1 -> 5.3.0
-Date: Sun, 13 Jan 2019 09:42:05 +0000
-Message-ID: <53870@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fmt: 5.2.1 -> 5.3.0
+Date: Sun, 13 Jan 2019 09:42:06 +0000
+Message-ID: <53870.patch.7720c31a20b0@nixpkgs.nixlore.dev>
+In-Reply-To: <53870@nixpkgs.nixlore.dev>
+References: <53870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53870/commits/7720c31a20b05eac4b984f3a333a3cf016f4277c
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-There's a new version of `fmt` tagged. We can drop the extra patch.
-
-Note: I haven't gone out of my way to test any downstream packages other than in so much as it's used in sway/wlroots apps.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Cole Mickens <cole.mickens@gmail.com>
 ---
+ pkgs/development/libraries/fmt/default.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53870
-base-commit: 626233eee6ea309733d2d98625750cca904799a5
+diff --git a/pkgs/development/libraries/fmt/default.nix b/pkgs/development/libraries/fmt/default.nix
+index 6c535c3b51f3..6974adf74cec 100644
+--- a/pkgs/development/libraries/fmt/default.nix
++++ b/pkgs/development/libraries/fmt/default.nix
+@@ -1,23 +1,16 @@
+ { stdenv, fetchFromGitHub, fetchpatch, cmake, enableShared ? true }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "5.2.1";
++  version = "5.3.0";
+   name = "fmt-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "fmtlib";
+     repo = "fmt";
+     rev = "${version}";
+-    sha256 = "1cd8yq8va457iir1hlf17ksx11fx2hlb8i4jml8gj1875pizm0pk";
++    sha256 = "1hl9s69a5ql5nckc0ifh2fzlgsgv1wsn6yhqkpnrhasqkhj0hgv4";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      url = "https://github.com/fmtlib/fmt/commit/9d0c9c4bb145a286f725cd38c90331eee7addc7f.patch";
+-      sha256 = "1gy93mb1s1mq746kxj4c564k2mppqp5khqdfa6im88rv29cvrl4y";
+-    })
+-  ];
+-
+   outputs = [ "out" "dev" ];
+ 
+   nativeBuildInputs = [ cmake ];
