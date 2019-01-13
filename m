@@ -1,25 +1,43 @@
-From: "msteen" <msteen@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-prefetch: init at 0.1.0
-Date: Sun, 13 Jan 2019 23:09:47 +0000
-Message-ID: <53878.c453874476@nixpkgs.nixlore.dev>
-In-Reply-To: <53878@nixpkgs.nixlore.dev>
-References: <53878@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cpupower: fix w/linux 5, rework a bit
+Date: Sun, 13 Jan 2019 23:15:04 +0000
+Message-ID: <53902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53878#issuecomment-453874476
-X-GitHub-Login: msteen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53902
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 The universal prefetch of #53436 is focused on providing a command line interface for all available fetchers within Nixpkgs, while my prefetch will just use the source as it is defined, i.e. can remain ignorant about what specific fetcher is being used.
+###### Motivation for this change
 
-They both have the same goal, to predetermine the hash of a source, but they have different interfaces that serve different use cases better. The TOFU use case should be easier with my prefetcher, because you just point to the package or its source and it will report the correct hash, instead of having to duplicate the arguments given to the fetcher on the command line. For example:
+Primarily need to specify where to install bash completions,
+or the build fails attempting to write to invalid location.
 
-The universal prefetcher:
-`nix-universal-prefetch fetchFromGitHub --owner samueldr --repo nix-universal-prefetch --rev v0.1.0`
+The rest is because I was going cross-eyed checking I didn't typo
+one of the "dir" flags, but I can see this either way.
 
-My prefetcher:
-`nix-prefetch nix-universal-prefetch`
+General trend seems to be away from "$(out)" usage here,
+in favor of the placholder builtin for the
+definitely-not-shell-escape-problem factor :).
 
-However the universal prefetcher is a better fit when all this information is already available to you in your update script, then the new hash can already be determined, while my prefetcher would require the update script to first update the package with the new version information in order for it to determine the correct new hashes for the sources.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53902
+base-commit: 5285526b0fd58474de11b32eaa5e836dd2369189
