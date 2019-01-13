@@ -1,35 +1,38 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mpop: 1.4.1 ->1.4.2
-Date: Sun, 13 Jan 2019 23:40:06 +0000
-Message-ID: <53910@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpop: 1.4.1 ->1.4.2
+Date: Sun, 13 Jan 2019 23:40:07 +0000
+Message-ID: <53910.patch.187866bffdcc@nixpkgs.nixlore.dev>
+In-Reply-To: <53910@nixpkgs.nixlore.dev>
+References: <53910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53910/commits/187866bffdcc0fc8c6a1f5178340aa4b4a8b1a41
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://marlam.de/mpop/news/mpop-1-4-2/
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/mpop/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53910
-base-commit: 52d7d5efedd48d72e2d2abc919f1a14761ae98aa
+diff --git a/pkgs/applications/networking/mpop/default.nix b/pkgs/applications/networking/mpop/default.nix
+index 912c23f107d9..4a54fcf427ef 100644
+--- a/pkgs/applications/networking/mpop/default.nix
++++ b/pkgs/applications/networking/mpop/default.nix
+@@ -3,12 +3,12 @@
+ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.4.1";
++  version = "1.4.2";
+   name = "mpop-${version}";
+ 
+   src = fetchurl {
+     url = "https://marlam.de/mpop/releases/${name}.tar.xz";
+-    sha256 = "1b9mj6yfa8vg5flxw1xb8xalifjg87dghbg523i6fbr7679zl9iy";
++    sha256 = "1rx5mhgqkm7swbynrhbsz32v85h0rydb4kqfgfs9jrznd9d14m2d";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
