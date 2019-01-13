@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nicotineplus: init at 1.4.1
-Date: Sun, 13 Jan 2019 04:18:44 +0000
-Message-ID: <53861.rc247333596@nixpkgs.nixlore.dev>
+Date: Sun, 13 Jan 2019 04:19:02 +0000
+Message-ID: <53861.rc247333598@nixpkgs.nixlore.dev>
 In-Reply-To: <53861.patch.da9ab66e0a29@nixpkgs.nixlore.dev>
 References: <53861@nixpkgs.nixlore.dev> <53861.patch.da9ab66e0a29@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53861#discussion_r247333596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53861#discussion_r247333598
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,4 +21,7 @@ Content-Transfer-Encoding: 8bit
 > +  version = "1.4.1";
 > +  src = fetchurl {
 
-Please use `fetchFromGitHub` for the fetch.
+```suggestion
+  
+  src = fetchurl {
+```
