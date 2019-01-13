@@ -1,24 +1,26 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "msteen" <msteen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openblas: fix cross-compilation
-Date: Sun, 13 Jan 2019 10:11:04 +0000
-Message-ID: <53450.c453817220@nixpkgs.nixlore.dev>
-In-Reply-To: <53450@nixpkgs.nixlore.dev>
-References: <53450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-universal-prefetch: init at 0.2.0
+Date: Sun, 13 Jan 2019 13:13:56 +0000
+Message-ID: <53436.rc247346288@nixpkgs.nixlore.dev>
+In-Reply-To: <53436.patch.b371be5298d6@nixpkgs.nixlore.dev>
+References: <53436@nixpkgs.nixlore.dev> <53436.patch.b371be5298d6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53450#issuecomment-453817220
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53436#discussion_r247346288
+X-GitHub-Login: msteen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-/nix/store/k2gsj607cl4dcmgi60n17vcsmh17gqar-aarch64-unknown-linux-gnu-binutils-2.30/bin/aarch64-unknown-linux-gnu-ld: ../libopenblasp-r0.3.4.a(saxpy.o): Relocations in generic ELF (EM: 62)
-/nix/store/k2gsj607cl4dcmgi60n17vcsmh17gqar-aarch64-unknown-linux-gnu-binutils-2.30/bin/aarch64-unknown-linux-gnu-ld: ../libopenblasp-r0.3.4.a(saxpy.o): Relocations in generic ELF (EM: 62)
-../libopenblasp-r0.3.4.a: error adding symbols: File in wrong format
-collect2: error: ld returned 1 exit status
-make[1]: *** [Makefile:134: sblat1] Error 1
-make[1]: *** Waiting for unfinished jobs....
-make[1]: Leaving directory '/build/source/test'
-make: *** [Makefile:124: tests] Error 2
-```
+> diff --git a/pkgs/tools/package-management/nix-universal-prefetch/default.nix b/pkgs/tools/package-management/nix-universal-prefetch/default.nix
+> @@ -0,0 +1,32 @@
+> +{ stdenv
+> +, fetchFromGitHub
+> +, ruby
+> +}:
+> +
+> +# No gems used, so mkDerivation is fine.
+> +stdenv.mkDerivation rec {
+> +  name = "nix-universal-prefetch-${version}";
+
+Support for `pname` and `version` [has been added to `stdenv.mkDerivation`](https://github.com/NixOS/nixpkgs/blob/c8c53fcb1154999dabac350bebe12611a0f75024/pkgs/stdenv/generic/make-derivation.nix#L84) (it is not backported), so considering you already do add `version`, you should probably split `name` in `pname` as well.
