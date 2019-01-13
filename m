@@ -1,17 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jethrokuan" <jethrokuan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mercurial: 4.8.1 -> 4.8.2
-Date: Sun, 13 Jan 2019 11:52:28 +0000
-Message-ID: <53684.r191970702@nixpkgs.nixlore.dev>
-In-Reply-To: <53684@nixpkgs.nixlore.dev>
-References: <53684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] calibre: cssutils -> css-parser
+Date: Sun, 13 Jan 2019 11:53:23 +0000
+Message-ID: <53865.c453823341@nixpkgs.nixlore.dev>
+In-Reply-To: <53865@nixpkgs.nixlore.dev>
+References: <53865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53684#pullrequestreview-191970702
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53865#issuecomment-453823341
+X-GitHub-Login: jethrokuan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-> if you bump version, update pkgs.tortoisehg too or ping maintainer
+done, thanks for reviewing again @dotlambda
