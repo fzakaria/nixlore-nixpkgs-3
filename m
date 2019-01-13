@@ -1,17 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nicotineplus: init at 1.4.1
-Date: Sun, 13 Jan 2019 04:40:20 +0000
-Message-ID: <53861.c453801687@nixpkgs.nixlore.dev>
-In-Reply-To: <53861@nixpkgs.nixlore.dev>
-References: <53861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ktouch: init at 18.12.0
+Date: Sun, 13 Jan 2019 05:21:26 +0000
+Message-ID: <53859.rc247334480@nixpkgs.nixlore.dev>
+In-Reply-To: <53859.patch.4b76c4605ecc@nixpkgs.nixlore.dev>
+References: <53859@nixpkgs.nixlore.dev> <53859.patch.4b76c4605ecc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53861#issuecomment-453801687
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53859#discussion_r247334480
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, if you intend to submit other prs in the future, they should be checked out to a branch from master and not on master itself.
+> diff --git a/pkgs/development/libraries/qt-5/5.11/qtdeclarative.patch b/pkgs/development/libraries/qt-5/5.11/qtdeclarative.patch
+> @@ -18,6 +18,19 @@ index 005db4248..685c5b1b2 100644
+> [...]
+> +--- a/tools/qmlcachegen/Qt5QuickCompilerConfig.cmake
+> ++++ b/tools/qmlcachegen/Qt5QuickCompilerConfig.cmake
+> +@@ -17,7 +17,7 @@ function(QTQUICK_COMPILER_ADD_RESOURCES outfiles)
+> + 
+> +     find_package(Qt5 COMPONENTS Qml Core)
+> + 
+> +-    set(compiler_path "${_qt5Core_install_prefix}/bin/qmlcachegen")
+> ++    set(compiler_path "qmlcachegen")
 
-Other than that it's nice to see our maintainers list grow :sparkles:
+Maybe we should also propose upstream this. It would help with cross-compilation.
