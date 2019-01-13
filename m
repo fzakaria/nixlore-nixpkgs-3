@@ -1,32 +1,35 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] asciinema: drop requests
-Date: Sun, 13 Jan 2019 23:42:09 +0000
-Message-ID: <53911.patch.66cf8c82aef3@nixpkgs.nixlore.dev>
-In-Reply-To: <53911@nixpkgs.nixlore.dev>
-References: <53911@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vlc: 3.0.5 -> 3.0.6
+Date: Sun, 13 Jan 2019 23:46:53 +0000
+Message-ID: <53912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53911/commits/66cf8c82aef31cbe84f63b54d22d261664f6ff5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53912
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See: https://github.com/asciinema/asciinema/commit/4493ad454fcd0f21c621889c4cd429861b270af7
----
- pkgs/tools/misc/asciinema/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+https://www.videolan.org/news.html#news-2019-01-10
 
-diff --git a/pkgs/tools/misc/asciinema/default.nix b/pkgs/tools/misc/asciinema/default.nix
-index 1915d0dc8422..d42c666e9674 100644
---- a/pkgs/tools/misc/asciinema/default.nix
-+++ b/pkgs/tools/misc/asciinema/default.nix
-@@ -4,8 +4,6 @@ python3Packages.buildPythonApplication rec {
-   pname = "asciinema";
-   version = "2.0.2";
- 
--  propagatedBuildInputs = with python3Packages; [ requests ];
--
-   src = fetchFromGitHub {
-     owner = "asciinema";
-     repo = "asciinema";
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53912
+base-commit: 52d7d5efedd48d72e2d2abc919f1a14761ae98aa
