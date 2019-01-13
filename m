@@ -1,15 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssh: apply CVE-2018-20685 patch
-Date: Sun, 13 Jan 2019 21:45:10 +0000
-Message-ID: <53896.merged.1547415910@nixpkgs.nixlore.dev>
-In-Reply-To: <53896@nixpkgs.nixlore.dev>
-References: <53896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [18.09] openssh: apply CVE-2018-20685 patch
+Date: Sun, 13 Jan 2019 21:46:35 +0000
+Message-ID: <53899.c453868523@nixpkgs.nixlore.dev>
+In-Reply-To: <53899@nixpkgs.nixlore.dev>
+References: <53899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53896
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53899#issuecomment-453868523
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2013d86a5d23ce5d644ef84db218dc5a9b937b2f.
+Best rebuild this at once with the rest of staging-18.09.
