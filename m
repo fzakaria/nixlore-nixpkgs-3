@@ -1,15 +1,17 @@
-From: "sjmackenzie" <sjmackenzie@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Suggestion] State of the Erlang ecosystem in NixOS
-Date: Sun, 13 Jan 2019 02:02:28 +0000
-Message-ID: <53834.c453795623@nixpkgs.nixlore.dev>
-In-Reply-To: <53834@nixpkgs.nixlore.dev>
-References: <53834@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Skaware 2019 01 13
+Date: Sun, 13 Jan 2019 02:18:56 +0000
+Message-ID: <53862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53834#issuecomment-453795623
-X-GitHub-Login: sjmackenzie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53862
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you can do it, go for it. I'm currently working on something similar whereby the dynamic OTP like system calls nix to change its state. To me this is the correct way to do it.
+Two minor version updates.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53862
+base-commit: b5c6156062789adb83bf77e15b7bb28b3a6ab750
