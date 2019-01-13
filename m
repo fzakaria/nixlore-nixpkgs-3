@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] calibre: cssutils -> css-parser
-Date: Sun, 13 Jan 2019 11:21:01 +0000
-Message-ID: <53865.rc247342513@nixpkgs.nixlore.dev>
+Date: Sun, 13 Jan 2019 11:24:01 +0000
+Message-ID: <53865.rc247342575@nixpkgs.nixlore.dev>
 In-Reply-To: <53865.patch.d88fd61a4215@nixpkgs.nixlore.dev>
 References: <53865@nixpkgs.nixlore.dev> <53865.patch.d88fd61a4215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53865#discussion_r247342513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53865#discussion_r247342575
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,16 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/css-parser/default.nix b/pkgs/development/python-modules/css-parser/default.nix
 > @@ -0,0 +1,24 @@
 > [...]
-> +  version = "1.0.4";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "c7ab355512ae51334ba6791a7e4d553f87bef17ba2026f1cc9bf3b17a7779d44";
-> +  };
 > +
 > +  buildInputs = [ mock ];
+> +
+> +  # Test suite not included in tarball yet
+> +  # See https://github.com/ebook-utils/css-parser/pull/2
+> +  doCheck = false;
+> +
+> +  meta = with stdenv.lib; {
 
 ```suggestion
-  checkInputs = [ mock ];
+  meta = with lib; {
 ```
-What do you infer this dependency from?
