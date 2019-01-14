@@ -1,79 +1,40 @@
-From: "Ning Zhang" <n.zhang.hp.au@gmail.com>
+From: "xzfc" <xzfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oci-image-tool: init at 1.0.0-rc1
-Date: Mon, 14 Jan 2019 04:56:15 +0000
-Message-ID: <53924.patch.2660bc201b4b@nixpkgs.nixlore.dev>
-In-Reply-To: <53924@nixpkgs.nixlore.dev>
-References: <53924@nixpkgs.nixlore.dev>
+Subject: findutils locate is installed by default
+Date: Mon, 14 Jan 2019 05:08:10 +0000
+Message-ID: <53925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53924/commits/2660bc201b4b7b817831a85968cb8d2366ea5207
-X-GitHub-Login: nzhang-zh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53925
+X-GitHub-Login: xzfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix            |  5 +++++
- pkgs/tools/misc/oci-image-tool/default.nix | 23 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 3 files changed, 30 insertions(+)
- create mode 100644 pkgs/tools/misc/oci-image-tool/default.nix
+I'm using `locate`/`updatedb` and just noticed that these come from `findutils` and not from `mlocate`.
+It either should not be a part of default installation or should be replaced by `mlocate` which is more secure.
+The issue is that running `updatedb` as root leaks private paths to the world:
+```
+$ ls /root
+ls: cannot open directory '/root': Permission denied
+$ locate -r ^/root/
+/root/.android
+/root/.android/adbkey
+/root/.android/adbkey.pub
+/root/.bash_history
+/root/.cache
+/root/.cache/fontconfig
+...
+```
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index c1b2345b1d74..ab99362a3c58 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3235,6 +3235,11 @@
-     github = "nyarly";
-     name = "Judson Lester";
-   };
-+  nzhang-zh = {
-+    email = "n.zhang.hp.au@gmail.com";
-+    github = "nzhang-zh";
-+    name = "Ning Zhang";
-+  };
-   obadz = {
-     email = "obadz-nixos@obadz.com";
-     github = "obadz";
-diff --git a/pkgs/tools/misc/oci-image-tool/default.nix b/pkgs/tools/misc/oci-image-tool/default.nix
-new file mode 100644
-index 000000000000..6d508a48901a
---- /dev/null
-+++ b/pkgs/tools/misc/oci-image-tool/default.nix
-@@ -0,0 +1,23 @@
-+{ lib, fetchFromGitHub, buildGoPackage }:
-+
-+buildGoPackage rec {
-+  name = "oci-image-tool-${version}";
-+  version = "1.0.0-rc1";
-+
-+  goPackagePath = "github.com/opencontainers/image-tools";
-+  subPackages = [ "cmd/oci-image-tool" ];
-+
-+  src = fetchFromGitHub {
-+    owner = "opencontainers";
-+    repo = "image-tools";
-+    rev = "v${version}";
-+    sha256 = "0c4n69smqlkf0r6khy9gbg5f810qh9g8jqsl9kibb0dyswizr14r";
-+  };
-+
-+  meta = {
-+    description = "A collection of tools for working with the OCI image format specification";
-+    homepage = https://github.com/opencontainers/image-tools;
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ nzhang-zh ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3ca24a99c18a..5fd4b2b27af5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4562,6 +4562,8 @@ in
- 
-   obexd = callPackage ../tools/bluetooth/obexd { };
- 
-+  oci-image-tool = callPackage ../tools/misc/oci-image-tool { };
-+
-   ocproxy = callPackage ../tools/networking/ocproxy { };
- 
-   ocserv = callPackage ../tools/networking/ocserv { };
+---
+
+In [Debian], `locate` is not a part of `findutils` (it's moved to it's own package).
+[Fedora], [Gentoo], and [Arch] don't even build `locate` from `findutils`.
+
+[Debian]: https://packages.debian.org/source/stretch/findutils
+[Fedora]: https://src.fedoraproject.org/rpms/findutils/blob/a6f38a9e3d68e089c61ffea3c3e8001e9b4facfe/f/findutils.spec#_14
+[Gentoo]: https://gitweb.gentoo.org/repo/gentoo.git/tree/sys-apps/findutils/findutils-4.6.0-r1.ebuild?id=c23d497c3fbdadf86cdc785f5806a36116101e5e#n30
+[Arch]: https://git.archlinux.org/svntogit/packages.git/tree/trunk/PKGBUILD?h=packages/findutils&id=18e2356820503724ddabe16e3142d8ad4a33ad17#n29
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/53925
