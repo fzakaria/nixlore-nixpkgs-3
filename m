@@ -1,37 +1,31 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/zfs: autoscrub only after boot is complete
-Date: Mon, 14 Jan 2019 20:01:52 +0000
-Message-ID: <53965@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/zfs: autoscrub only after boot is complete
+Date: Mon, 14 Jan 2019 20:01:53 +0000
+Message-ID: <53965.patch.783f2c84e863@nixpkgs.nixlore.dev>
+In-Reply-To: <53965@nixpkgs.nixlore.dev>
+References: <53965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53965/commits/783f2c84e863e6d98c5f20d83d8aa10c87e2083e
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 Fixes #53583
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/tasks/filesystems/zfs.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-cc @pbogdan
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53965
-base-commit: 0dc4a9bb5007201376548c2448ccbc04419b2563
+diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
+index 8f8c9e23e13e..37a19fb9fc8c 100644
+--- a/nixos/modules/tasks/filesystems/zfs.nix
++++ b/nixos/modules/tasks/filesystems/zfs.nix
+@@ -535,6 +535,7 @@ in
+ 
+       systemd.timers.zfs-scrub = {
+         wantedBy = [ "timers.target" ];
++        after = [ "multi-user.target" ]; # Apparently scrubbing before boot is complete hangs the system? #53583
+         timerConfig = {
+           OnCalendar = cfgScrub.interval;
+           Persistent = "yes";
