@@ -1,30 +1,36 @@
-From: "taku0" <mxxouy6x3m_github@tatapa.org>
+From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] flashplayer-standalone: mark broken
-Date: Mon, 14 Jan 2019 13:45:17 +0000
-Message-ID: <53942.patch.746d48a7afc0@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] youtube-dl: 2019.01.02 -> 2019.01.10
+Date: Mon, 14 Jan 2019 13:45:18 +0000
+Message-ID: <53942.patch.2c7f85037306@nixpkgs.nixlore.dev>
 In-Reply-To: <53942@nixpkgs.nixlore.dev>
 References: <53942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53942/commits/746d48a7afc09238389d66eefc9e59580362b76d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53942/commits/2c7f850373060fafc49630590ff1a4fded86d683
 X-GitHub-Login: voobscout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../browsers/mozilla-plugins/flashplayer/standalone.nix         | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/tools/misc/youtube-dl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/standalone.nix b/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/standalone.nix
-index 63708934fee7..81553a74e9f4 100644
---- a/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/standalone.nix
-+++ b/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/standalone.nix
-@@ -99,5 +99,7 @@ stdenv.mkDerivation rec {
-     license = stdenv.lib.licenses.unfree;
-     maintainers = [];
-     platforms = [ "x86_64-linux" ];
-+    # Application crashed with an unhandled SIGSEGV
-+    broken = true;
+diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
+index 1505fa37ea89..6d6d20f59659 100644
+--- a/pkgs/tools/misc/youtube-dl/default.nix
++++ b/pkgs/tools/misc/youtube-dl/default.nix
+@@ -19,11 +19,11 @@ buildPythonPackage rec {
+   # The websites youtube-dl deals with are a very moving target. That means that
+   # downloads break constantly. Because of that, updates should always be backported
+   # to the latest stable release.
+-  version = "2019.01.02";
++  version = "2019.01.10";
+ 
+   src = fetchurl {
+     url = "https://yt-dl.org/downloads/${version}/${pname}-${version}.tar.gz";
+-    sha256 = "0iw8cfzghhkx2q7m3rwnhm3xyyh88qd2553fb287shkxyg9kz96b";
++    sha256 = "07r1y06697vhbkbf8pix4cnybaqmlf1wb2df5glj2xv8nl6f51gd";
    };
- }
+ 
+   nativeBuildInputs = [ makeWrapper ];
