@@ -1,44 +1,35 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocrad: 0.26 -> 0.27
-Date: Mon, 14 Jan 2019 02:44:38 +0000
-Message-ID: <53918.patch.a07557311588@nixpkgs.nixlore.dev>
-In-Reply-To: <53918@nixpkgs.nixlore.dev>
-References: <53918@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bcachefs-tools: 2018-10-12 -> 2019-01-13 (fix w/attr bump, touchups)
+Date: Mon, 14 Jan 2019 02:46:27 +0000
+Message-ID: <53919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53918/commits/a075573115888e6e60aa423f139577afd71acab3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53919
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lists.gnu.org/archive/html/bug-ocrad/2019-01/msg00000.html
----
- pkgs/applications/graphics/ocrad/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/graphics/ocrad/default.nix b/pkgs/applications/graphics/ocrad/default.nix
-index 2ff62cc9eef2..80f592681110 100644
---- a/pkgs/applications/graphics/ocrad/default.nix
-+++ b/pkgs/applications/graphics/ocrad/default.nix
-@@ -1,14 +1,16 @@
- { fetchurl, stdenv, lzip, texinfo }:
- 
- stdenv.mkDerivation rec {
--  name = "ocrad-0.26";
-+  pname = "ocrad";
-+  version = "0.27";
- 
-   src = fetchurl {
--    url = "mirror://gnu/ocrad/${name}.tar.lz";
--    sha256 = "0g4fq7maybdnd1471kd05a3f5sb7spa3d26k706rk85sd5wd70y3";
-+    url = "mirror://gnu/ocrad/${pname}-${version}.tar.lz";
-+    sha256 = "0divffvcaim89g4pvqs8kslbcxi475bcl3b4ynphf284k9zfdgx9";
-   };
- 
--  buildInputs = [ lzip texinfo ];
-+  nativeBuildInputs = [ lzip /* unpack */ ];
-+  buildInputs = [ texinfo ];
- 
-   doCheck = true;
- 
+cc #53716.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53919
+base-commit: d79e351079039b4bb36b5363f45582b6dfafec1d
