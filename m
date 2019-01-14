@@ -1,24 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm_6, llvm_7: build all default targets
-Date: Mon, 14 Jan 2019 15:47:53 +0000
-Message-ID: <53941.rc247543864@nixpkgs.nixlore.dev>
-In-Reply-To: <53941.patch.ffbf4cfa4430@nixpkgs.nixlore.dev>
-References: <53941@nixpkgs.nixlore.dev> <53941.patch.ffbf4cfa4430@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mbed-cli: init at 1.8.3
+Date: Mon, 14 Jan 2019 15:58:12 +0000
+Message-ID: <53954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53941#discussion_r247543864
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53954
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/7/llvm.nix b/pkgs/development/compilers/llvm/7/llvm.nix
-> @@ -28,9 +26,6 @@ let
->    shortVersion = with stdenv.lib;
->      concatStringsSep "." (take 1 (splitString "." release_version));
->  
-> -  inherit
-> -    (import ../common.nix { inherit (stdenv) lib; })
-> -    llvmBackendList;
+###### Motivation for this change
 
-Do we still need common.nix in that case?
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53954
+base-commit: 0dc4a9bb5007201376548c2448ccbc04419b2563
