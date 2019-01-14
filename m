@@ -1,16 +1,35 @@
-From: "6AA4FD" <6AA4FD@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nicotine-plus: init at 1.4.1
-Date: Mon, 14 Jan 2019 01:59:14 +0000
-Message-ID: <53717.c453886695@nixpkgs.nixlore.dev>
-In-Reply-To: <53717@nixpkgs.nixlore.dev>
-References: <53717@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocrad: 0.26 -> 0.27
+Date: Mon, 14 Jan 2019 02:44:37 +0000
+Message-ID: <53918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53717#issuecomment-453886695
-X-GitHub-Login: 6AA4FD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53918
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wrote an expression for this, but it's less polished than yours, so I'm recommending yours be merged instead.
-Builds and runs with nix with Gentoo. Might be a good idea to pin specific versions because the last commit was in February, and the last release with a few months before that, the maintainer(s) may not be keeping up with the libraries it uses.
+https://lists.gnu.org/archive/html/bug-ocrad/2019-01/msg00000.html
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53918
+base-commit: d79e351079039b4bb36b5363f45582b6dfafec1d
