@@ -1,30 +1,36 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] haskellPackages.HaTeX: jailbreak
-Date: Mon, 14 Jan 2019 13:45:34 +0000
-Message-ID: <53942.patch.2937d26419bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] python3.pkgs.aiohttp: 3.5.3 -> 3.5.4
+Date: Mon, 14 Jan 2019 13:45:35 +0000
+Message-ID: <53942.patch.ea27f4706907@nixpkgs.nixlore.dev>
 In-Reply-To: <53942@nixpkgs.nixlore.dev>
 References: <53942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53942/commits/2937d26419bcec16a69d09cd2f74f961be1b0cb0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53942/commits/ea27f47069076aa011eabeee572a4a11f2f055e4
 X-GitHub-Login: voobscout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/python-modules/aiohttp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
-index 6190dd9ab931..80033c11062c 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
-@@ -48,6 +48,7 @@ self: super: {
-   cereal = dontCheck super.cereal;
-   data-clist = doJailbreak super.data-clist;  # won't cope with QuickCheck 2.12.x
-   Diff = dontCheck super.Diff;
-+  HaTeX = doJailbreak super.HaTeX; # containers >=0.4 && <0.6 is too tight; https://github.com/Daniel-Diaz/HaTeX/issues/126
-   hpc-coveralls = doJailbreak super.hpc-coveralls; # https://github.com/guillaume-nargeot/hpc-coveralls/issues/82
-   http-api-data = doJailbreak super.http-api-data;
-   persistent-sqlite = dontCheck super.persistent-sqlite;
+diff --git a/pkgs/development/python-modules/aiohttp/default.nix b/pkgs/development/python-modules/aiohttp/default.nix
+index 558530e5a85a..90bd7521ea41 100644
+--- a/pkgs/development/python-modules/aiohttp/default.nix
++++ b/pkgs/development/python-modules/aiohttp/default.nix
+@@ -23,11 +23,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "aiohttp";
+-  version = "3.5.3";
++  version = "3.5.4";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "7967b760d0e96eb7ac6b20a9143112ce5c03a00b4f74d8a5ee66c8e88e6b6800";
++    sha256 = "9c4c83f4fa1938377da32bc2d59379025ceeee8e24b89f72fcbccd8ca22dc9bf";
+   };
+ 
+   disabled = pythonOlder "3.5";
