@@ -1,36 +1,36 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/36] mate.mate-control-center: 1.21.0 -> 1.20.4
-Date: Mon, 14 Jan 2019 14:01:44 +0000
-Message-ID: <53944.patch.365e164fe46b@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/36] mate.mate-desktop: 1.21.0 -> 1.20.4
+Date: Mon, 14 Jan 2019 14:01:45 +0000
+Message-ID: <53944.patch.5701547d3424@nixpkgs.nixlore.dev>
 In-Reply-To: <53944@nixpkgs.nixlore.dev>
 References: <53944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53944/commits/365e164fe46b338d9d694e0c9dc4a868392ca65d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53944/commits/5701547d3424548f646b6b43f2e6f1e5dd0ba126
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/mate/mate-control-center/default.nix | 4 ++--
+ pkgs/desktops/mate/mate-desktop/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/mate/mate-control-center/default.nix b/pkgs/desktops/mate/mate-control-center/default.nix
-index bc5a78c5a4b2..8697a150881b 100644
---- a/pkgs/desktops/mate/mate-control-center/default.nix
-+++ b/pkgs/desktops/mate/mate-control-center/default.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/desktops/mate/mate-desktop/default.nix b/pkgs/desktops/mate/mate-desktop/default.nix
+index 124cd644467e..e6a43e6b457d 100644
+--- a/pkgs/desktops/mate/mate-desktop/default.nix
++++ b/pkgs/desktops/mate/mate-desktop/default.nix
+@@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
-   name = "mate-control-center-${version}";
+   name = "mate-desktop-${version}";
 -  version = "1.21.0";
 +  version = "1.20.4";
  
    src = fetchurl {
      url = "http://pub.mate-desktop.org/releases/${mate.getRelease version}/${name}.tar.xz";
--    sha256 = "0m40jr1midh5fzk3k97sydihlqfqjvzxlgmkx8w2j30a09h7230w";
-+    sha256 = "1rjxndikj0w516nlvyzcss31l9qjwkzvns7ygasnjbl02bgml9a4";
+-    sha256 = "0qd76p5zqgifiawkgv2casb9ll55j4qq4pfxgxj3j5zvjr3dgr47";
++    sha256 = "073hn68f57ahif0znbx850x6ncsq50m7jg0sy1mllxjjqf3b1fxr";
    };
  
    nativeBuildInputs = [
