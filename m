@@ -1,45 +1,32 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "Frederik Rietdijk" <freddyrietdijk@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] flow: 0.89.0 -> 0.90.0
-Date: Mon, 14 Jan 2019 13:45:39 +0000
-Message-ID: <53942.patch.8077354386ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] Update nixos/doc/manual/man-nixos-rebuild.xml
+Date: Mon, 14 Jan 2019 13:45:40 +0000
+Message-ID: <53942.patch.615e853929a9@nixpkgs.nixlore.dev>
 In-Reply-To: <53942@nixpkgs.nixlore.dev>
 References: <53942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53942/commits/8077354386eced305304f52be03fbf9fd936af53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53942/commits/615e853929a988a0b2e98144e54e87b626646d63
 X-GitHub-Login: voobscout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-Authored-By: Mic92 <Mic92@users.noreply.github.com>
 ---
- pkgs/development/tools/analysis/flow/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ nixos/doc/manual/man-nixos-rebuild.xml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/analysis/flow/default.nix b/pkgs/development/tools/analysis/flow/default.nix
-index f3a5905c14e9..0827807afef3 100644
---- a/pkgs/development/tools/analysis/flow/default.nix
-+++ b/pkgs/development/tools/analysis/flow/default.nix
-@@ -1,18 +1,19 @@
- { stdenv, fetchFromGitHub, ocamlPackages, cf-private, CoreServices }:
- 
- stdenv.mkDerivation rec {
--  version = "0.89.0";
-+  version = "0.90.0";
-   name = "flow-${version}";
- 
-   src = fetchFromGitHub {
-     owner  = "facebook";
-     repo   = "flow";
-     rev    = "refs/tags/v${version}";
--    sha256 = "1p2ix39h4g9hcsq2bm08ip9ivw5bh4w7am403mh7h6yrnanc9djv";
-+    sha256 = "12y34l4nhcmdcv91gzdrxw0cvd8w0cg69c5km1nkydgayk82a3x2";
-   };
- 
-   installPhase = ''
--    install -Dm755 -t $out/bin bin/flow
-+    install -Dm755 bin/flow $out/bin/flow
-+    install -Dm644 resources/shell/bash-completion $out/share/bash-completion/completions/flow
-   '';
- 
-   buildInputs = (with ocamlPackages; [ ocaml findlib ocamlbuild dtoa core_kernel sedlex ocaml_lwt lwt_log lwt_ppx ppx_deriving ppx_gen_rec ppx_tools_versioned visitors wtf8 ])
+diff --git a/nixos/doc/manual/man-nixos-rebuild.xml b/nixos/doc/manual/man-nixos-rebuild.xml
+index 5e66946aa5be..68d3233606f6 100644
+--- a/nixos/doc/manual/man-nixos-rebuild.xml
++++ b/nixos/doc/manual/man-nixos-rebuild.xml
+@@ -326,7 +326,7 @@ $ ./result/bin/run-*-vm
+      </term>
+      <listitem>
+        <para>
+-         Allow to specify remote builders ad-hoc for building the new system.
++         Allow ad-hoc remote builders for building the new system.
+          This requires the user executing <command>nixos-rebuild</command> (usually
+          root) to be configured as a trusted user in the Nix daemon. This can be
+          achived by using the <literal>nix.trustedUsers</literal> NixOS option.
