@@ -1,17 +1,21 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "herrwiese" <herrwiese@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libreoffice-fresh: doesn't build on master
-Date: Mon, 14 Jan 2019 08:19:34 +0000
-Message-ID: <53921.c453927383@nixpkgs.nixlore.dev>
-In-Reply-To: <53921@nixpkgs.nixlore.dev>
-References: <53921@nixpkgs.nixlore.dev>
+Subject: Re: findutils locate is installed by default
+Date: Mon, 14 Jan 2019 08:21:30 +0000
+Message-ID: <53925.c453927723@nixpkgs.nixlore.dev>
+In-Reply-To: <53925@nixpkgs.nixlore.dev>
+References: <53925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53921#issuecomment-453927383
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53925#issuecomment-453927723
+X-GitHub-Login: herrwiese
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/cc maintainer @7c6f434c.
+You can tell nixpkgs (resp. `nix-env`) to prefer the binaries of one package over another's by altering the package's priority.  Simply put the following snippet either in your `~/.config/nixpkgs/config.nix` or beneath `nixpkgs.config` in NixOS's `configuration.nix`:
 
-Nitpick: perhaps `fetchpatch` instead of copying it into nixpkgs, if it isn't too much trouble.
+    […]
+    packageOverrides = pkgs: {
+      mlocate = pkgs.lib.hiPrio pkgs.mlocate;
+    };
+    […]
