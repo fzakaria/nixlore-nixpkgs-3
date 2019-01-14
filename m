@@ -1,17 +1,41 @@
-From: "joepie91" <joepie91@users.noreply.github.com>
+From: "vmandela" <vmandela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: add fake hashes
-Date: Mon, 14 Jan 2019 09:51:05 +0000
-Message-ID: <53754.c453948905@nixpkgs.nixlore.dev>
-In-Reply-To: <53754@nixpkgs.nixlore.dev>
-References: <53754@nixpkgs.nixlore.dev>
+Subject: user fcron tasks do not have PATH set correctly
+Date: Mon, 14 Jan 2019 09:55:39 +0000
+Message-ID: <53931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53754#issuecomment-453948905
-X-GitHub-Login: joepie91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53931
+X-GitHub-Login: vmandela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I agree with @7c6f434c , this shouldn't be "official". It also doesn't belong to #chap-quick-start, newcomers shouldn't learn hacks from start. The advice to use `nix-prefetch-url` is perfectly fine there.
+## Issue description
 
-So what is the *correct* way to do this, and where is it documented? And is it actually more ergonomic than this "hack"?
+When I define an user fcron task in NixOS, the path is only set "/usr/bin:/bin". This results in even simple bash scripts failing to run as fcron task.
+
+### Steps to reproduce
+
+1. Enable fcron service in NixOS configuration.
+~~~
+services.fcron.enable = true;
+~~~
+2. Create a simple fcron task to observe the path
+
+~~~ 
+@mail(false) 1 echo $PATH >> /home/vmandela/log.txt
+~~~
+
+This simply shows the path as
+
+~~~
+/usr/bin:/bin
+~~~
+
+I have a few questions.
+
+1. Is this the expected behvaiour ?
+2. If this is the expected behaviour, what should one do to get PATH variable set correctly for the user in the fcron tasks ? Is there a single system shell file one could source? (or) do the components of $PATH need to be setup manually?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/53931
