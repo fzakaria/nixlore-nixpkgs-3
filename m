@@ -1,27 +1,17 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/displayManager: introduce defaultSession
-Date: Mon, 14 Jan 2019 12:46:58 +0000
-Message-ID: <53843.rc247478738@nixpkgs.nixlore.dev>
-In-Reply-To: <53843.patch.8dc5ff7dcfd1@nixpkgs.nixlore.dev>
-References: <53843@nixpkgs.nixlore.dev> <53843.patch.8dc5ff7dcfd1@nixpkgs.nixlore.dev>
+Subject: Re: mozo (menu editor) does not work in MATE
+Date: Mon, 14 Jan 2019 12:47:04 +0000
+Message-ID: <53758.c453993245@nixpkgs.nixlore.dev>
+In-Reply-To: <53758@nixpkgs.nixlore.dev>
+References: <53758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53843#discussion_r247478738
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53758#issuecomment-453993245
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/display-managers/default.nix b/nixos/modules/services/x11/display-managers/default.nix
-> @@ -263,11 +268,24 @@ in
-> [...]
-> +            (package.check p && p ? passthru.providedSessions
-> +            && p.providedSessions != [] && all isString p.providedSessions)
-> +            ''
-> +              Package, '${p.name}', didn't specificy any session names, as strings, in
-> +              'passthru.providedSessions'. This is required when used as a session package.
-> +
-> +              The session names can be looked up in:
-> +                ${p}/share/xsessions
+>Honestly none of the mate software in nixpkgs should be at 1.21 since that's a development release.
 
-`assertMsg` worked well, thanks. Added a proper error message for `sessionPackages` which explains what and where things go.
+@r-ryantm strikes again! @ryantm does it support even-number-is-stable versioning?
