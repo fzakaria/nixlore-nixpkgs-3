@@ -1,73 +1,35 @@
-From: "elseym" <elseym@me.com>
+From: "elseym" <elseym@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nzbget service: fix preStart script and add more options to module
-Date: Mon, 14 Jan 2019 18:19:46 +0000
-Message-ID: <53961.patch.44e1aabd02c4@nixpkgs.nixlore.dev>
-In-Reply-To: <53961@nixpkgs.nixlore.dev>
-References: <53961@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sonarr service: add more options to module
+Date: Mon, 14 Jan 2019 18:24:12 +0000
+Message-ID: <53962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53961/commits/44e1aabd02c45cf43dd22a4a977716617eb553ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53962
 X-GitHub-Login: elseym
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/nzbget.nix | 23 +++++++++++++++++++++--
- 1 file changed, 21 insertions(+), 2 deletions(-)
+###### Motivation for this change
+- fix execstart parameters, add datadir
+- add options to configure datadir, user, group, and firewall
 
-diff --git a/nixos/modules/services/misc/nzbget.nix b/nixos/modules/services/misc/nzbget.nix
-index a472b6c7157c..e24cecf20807 100644
---- a/nixos/modules/services/misc/nzbget.nix
-+++ b/nixos/modules/services/misc/nzbget.nix
-@@ -16,6 +16,20 @@ in {
-         description = "The NZBGet package to use";
-       };
- 
-+      dataDir = mkOption {
-+        type = types.str;
-+        default = "/var/lib/nzbget";
-+        description = "The directory where NZBGet stores its configuration files.";
-+      };
-+
-+      openFirewall = mkOption {
-+        type = types.bool;
-+        default = false;
-+        description = ''
-+          Open ports in the firewall for the NZBGet web interface
-+        '';
-+      };
-+
-       user = mkOption {
-         type = types.str;
-         default = "nzbget";
-@@ -40,7 +54,8 @@ in {
-         p7zip
-       ];
-       preStart = ''
--        datadir=/var/lib/nzbget
-+        datadir=${cfg.dataDir}
-+        configfile=${cfg.dataDir}/nzbget.conf
-         cfgtemplate=${cfg.package}/share/nzbget/nzbget.conf
-         test -d $datadir || {
-           echo "Creating nzbget data directory in $datadir"
-@@ -60,7 +75,7 @@ in {
-       '';
- 
-       script = ''
--        configfile=/var/lib/nzbget/nzbget.conf
-+        configfile=${cfg.dataDir}/nzbget.conf
-         args="--daemon --configfile $configfile"
-         # The script in preStart (above) copies nzbget's config template to datadir on first run, containing paths that point to the nzbget derivation installed at the time. 
-         # These paths break when nzbget is upgraded & the original derivation is garbage collected. If such broken paths are found in the config file, override them to point to 
-@@ -86,6 +101,10 @@ in {
-       };
-     };
- 
-+    networking.firewall = mkIf cfg.openFirewall {
-+      allowedTCPPorts = [ 8989 ];
-+    };
-+
-     users.users = mkIf (cfg.user == "nzbget") {
-       nzbget = {
-         group = cfg.group;
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53962
+base-commit: 0da3f6851988164e714e15ccf0204edc4594ade6
