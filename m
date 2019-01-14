@@ -1,35 +1,107 @@
-From: "elseym" <elseym@users.noreply.github.com>
+From: "elseym" <elseym@me.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sonarr service: add more options to module
-Date: Mon, 14 Jan 2019 18:24:12 +0000
-Message-ID: <53962@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sonarr service: add more options to module
+Date: Mon, 14 Jan 2019 18:24:13 +0000
+Message-ID: <53962.patch.31ad79f43243@nixpkgs.nixlore.dev>
+In-Reply-To: <53962@nixpkgs.nixlore.dev>
+References: <53962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53962/commits/31ad79f43243ef7a0b058afa2fb8f0088966b05e
 X-GitHub-Login: elseym
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-- fix execstart parameters, add datadir
-- add options to configure datadir, user, group, and firewall
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/misc/sonarr.nix | 60 ++++++++++++++++++++------
+ 1 file changed, 47 insertions(+), 13 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53962
-base-commit: 0da3f6851988164e714e15ccf0204edc4594ade6
+diff --git a/nixos/modules/services/misc/sonarr.nix b/nixos/modules/services/misc/sonarr.nix
+index 97b67a0b5033..a99445a268d7 100644
+--- a/nixos/modules/services/misc/sonarr.nix
++++ b/nixos/modules/services/misc/sonarr.nix
+@@ -9,6 +9,32 @@ in
+   options = {
+     services.sonarr = {
+       enable = mkEnableOption "Sonarr";
++
++      dataDir = mkOption {
++        type = types.str;
++        default = "/var/lib/sonarr/.config/NzbDrone";
++        description = "The directory where Sonarr stores its data files.";
++      };
++
++      openFirewall = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Open ports in the firewall for the Sonarr web interface
++        '';
++      };
++
++      user = mkOption {
++        type = types.str;
++        default = "sonarr";
++        description = "User account under which Sonaar runs.";
++      };
++
++      group = mkOption {
++        type = types.str;
++        default = "sonarr";
++        description = "Group under which Sonaar runs.";
++      };
+     };
+   };
+ 
+@@ -18,30 +44,38 @@ in
+       after = [ "network.target" ];
+       wantedBy = [ "multi-user.target" ];
+       preStart = ''
+-        test -d /var/lib/sonarr/ || {
+-          echo "Creating sonarr data directory in /var/lib/sonarr/"
+-          mkdir -p /var/lib/sonarr/
++        test -d ${cfg.dataDir} || {
++          echo "Creating sonarr data directory in ${cfg.dataDir}"
++          mkdir -p ${cfg.dataDir}
+         }
+-        chown -R sonarr:sonarr /var/lib/sonarr/
+-        chmod 0700 /var/lib/sonarr/
++        chown -R ${cfg.user}:${cfg.group} ${cfg.dataDir}
++        chmod 0700 ${cfg.dataDir}
+       '';
+ 
+       serviceConfig = {
+         Type = "simple";
+-        User = "sonarr";
+-        Group = "sonarr";
++        User = cfg.user;
++        Group = cfg.group;
+         PermissionsStartOnly = "true";
+-        ExecStart = "${pkgs.sonarr}/bin/NzbDrone --no-browser";
++        ExecStart = "${pkgs.sonarr}/bin/NzbDrone -nobrowser -data='${cfg.dataDir}'";
+         Restart = "on-failure";
+       };
+     };
+ 
+-    users.users.sonarr = {
+-      uid = config.ids.uids.sonarr;
+-      home = "/var/lib/sonarr";
+-      group = "sonarr";
++    networking.firewall = mkIf cfg.openFirewall {
++      allowedTCPPorts = [ 8989 ];
++    };
++
++    users.users = mkIf (cfg.user == "sonarr") {
++      sonarr = {
++        group = cfg.group;
++        home = cfg.dataDir;
++        uid = config.ids.uids.sonarr;
++      };
+     };
+-    users.groups.sonarr.gid = config.ids.gids.sonarr;
+ 
++    users.groups = mkIf (cfg.group == "sonarr") {
++      sonarr.gid = config.ids.gids.sonarr;
++    };
+   };
+ }
