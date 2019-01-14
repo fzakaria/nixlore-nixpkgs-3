@@ -1,23 +1,33 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] asciinema: 2.0.1 -> 2.0.2
-Date: Mon, 14 Jan 2019 19:11:21 +0000
-Message-ID: <53911.c454124777@nixpkgs.nixlore.dev>
-In-Reply-To: <53911@nixpkgs.nixlore.dev>
-References: <53911@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python37Packages.cryptography{,_vectors}: 2.3.1 -> 2.4.2
+Date: Mon, 14 Jan 2019 19:20:38 +0000
+Message-ID: <53963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53911#issuecomment-454124777
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53963
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!! <3
+###### Motivation for this change
 
-On Mon, 14 Jan 2019 05:25:22 -0800, worldofpeace <notifications@github.com> wrote:
-> Merged #53911 into master.
->
-> --
-> You are receiving this because you authored the thread.
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/pull/53911#event-2071749752Non-text part: text/html
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53963
+base-commit: f64843f0f7c0f90396a4d2794050dbd342a40358
