@@ -1,34 +1,40 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/36] mate.mate-menus: move gobject-intropection to nativeBuildInputs
-Date: Mon, 14 Jan 2019 14:02:06 +0000
-Message-ID: <53944.patch.1fa78d2fce0b@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/36] mate.mate-panel: add gobject-introspection
+Date: Mon, 14 Jan 2019 14:02:07 +0000
+Message-ID: <53944.patch.1101ebb4fe42@nixpkgs.nixlore.dev>
 In-Reply-To: <53944@nixpkgs.nixlore.dev>
 References: <53944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53944/commits/1fa78d2fce0beb17bceaceaa719546f3616cde3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53944/commits/1101ebb4fe42e365fc1401c57c30e8ee8ba0ca4c
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/mate/mate-menus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/mate/mate-panel/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/mate/mate-menus/default.nix b/pkgs/desktops/mate/mate-menus/default.nix
-index 5d3e6b88f6ec..9a0db6107e1a 100644
---- a/pkgs/desktops/mate/mate-menus/default.nix
-+++ b/pkgs/desktops/mate/mate-menus/default.nix
-@@ -9,9 +9,9 @@ stdenv.mkDerivation rec {
-     sha256 = "18y4nka38dqqxycxpf7ig4vmrk4i05xqqjk4fxr1ghkj60xxyxz2";
+diff --git a/pkgs/desktops/mate/mate-panel/default.nix b/pkgs/desktops/mate/mate-panel/default.nix
+index 7f084362add9..a7d34fc85a64 100644
+--- a/pkgs/desktops/mate/mate-panel/default.nix
++++ b/pkgs/desktops/mate/mate-panel/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, pkgconfig, intltool, itstool, glib, dbus-glib, libwnck3, librsvg, libxml2, gnome3, mate, hicolor-icon-theme, wrapGAppsHook }:
++{ stdenv, fetchurl, pkgconfig, intltool, itstool, glib, dbus-glib, libwnck3, librsvg, libxml2, gnome3, mate, hicolor-icon-theme, gobject-introspection, wrapGAppsHook }:
+ 
+ stdenv.mkDerivation rec {
+   name = "mate-panel-${version}";
+@@ -10,9 +10,10 @@ stdenv.mkDerivation rec {
    };
  
--  nativeBuildInputs = [ pkgconfig intltool ];
-+  nativeBuildInputs = [ pkgconfig intltool gobject-introspection ];
+   nativeBuildInputs = [
+-    pkgconfig
++    gobject-introspection
+     intltool
+     itstool
++    pkgconfig
+     wrapGAppsHook
+   ];
  
--  buildInputs = [ glib gobject-introspection python ];
-+  buildInputs = [ glib python ];
- 
-   makeFlags = [
-     "INTROSPECTION_GIRDIR=$(out)/share/gir-1.0/"
