@@ -1,21 +1,35 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "elseym" <elseym@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] attr: fix issues with 2.4.48
-Date: Mon, 14 Jan 2019 18:13:58 +0000
-Message-ID: <53946.c454105249@nixpkgs.nixlore.dev>
-In-Reply-To: <53946@nixpkgs.nixlore.dev>
-References: <53946@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nzbget service: fix preStart script and add more options to module
+Date: Mon, 14 Jan 2019 18:19:45 +0000
+Message-ID: <53961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53946#issuecomment-454105249
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53961
+X-GitHub-Login: elseym
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd prefer a shim that complains, like what gentoo uses:
+###### Motivation for this change
+- fixes the prestart script: adds missing variable `configfile`
+- add options to configure datadir and firewall
 
-https://gitweb.gentoo.org/repo/gentoo.git/plain/sys-apps/attr/files/xattr-shim.h?id=077738eb8a9905827e615ddb1ac2e788337b1291
+###### Things done
 
-I don't know much about the change but either it's wrong and should be reverted or it's "right" and non-compliant programs should have their usage flagged or rejected, depending on the reasons for the change.  Yes there are grays between but that's why I suggest the gentler shim/warning approach :).
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-This also avoids propagating the libc dep, although I'm not sure that is ever useful here O:).
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53961
+base-commit: 0da3f6851988164e714e15ccf0204edc4594ade6
