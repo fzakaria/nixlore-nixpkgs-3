@@ -1,15 +1,15 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] direnv: 2.18.2 -> 2.19.0
-Date: Mon, 14 Jan 2019 09:02:08 +0000
-Message-ID: <53906.merged.1547456528@nixpkgs.nixlore.dev>
-In-Reply-To: <53906@nixpkgs.nixlore.dev>
-References: <53906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] matrix-synapse: 0.34.0.1 -> 0.34.1.1
+Date: Mon, 14 Jan 2019 09:03:48 +0000
+Message-ID: <53797.merged.1547456628@nixpkgs.nixlore.dev>
+In-Reply-To: <53797@nixpkgs.nixlore.dev>
+References: <53797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53906
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53797
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2090f964176d2b982771d25b5b27f1d6062722de.
+Merged into master as 43dd721fa3d9a2ad7a1c4f05bfd2bba076d69ddf.
