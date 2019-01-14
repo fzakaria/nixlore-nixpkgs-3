@@ -1,41 +1,40 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aminal: 0.8.5 -> 0.8.6
-Date: Mon, 14 Jan 2019 22:51:54 +0000
-Message-ID: <53975.patch.dd6aae620930@nixpkgs.nixlore.dev>
-In-Reply-To: <53975@nixpkgs.nixlore.dev>
-References: <53975@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.numpy: 1.15.4 -> 1.16.0
+Date: Mon, 14 Jan 2019 22:56:00 +0000
+Message-ID: <53976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53975/commits/dd6aae6209309eaa9b8174b1a5331a859db3319f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53976
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/liamg/aminal/releases/tag/v0.8.6
----
- pkgs/applications/misc/aminal/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/aminal/default.nix b/pkgs/applications/misc/aminal/default.nix
-index 49b6de4352ce..1c769e58705a 100644
---- a/pkgs/applications/misc/aminal/default.nix
-+++ b/pkgs/applications/misc/aminal/default.nix
-@@ -12,7 +12,7 @@
- 
- buildGoPackage rec {
-   name = "aminal-${version}";
--  version = "0.8.5";
-+  version = "0.8.6";
- 
-   goPackagePath = "github.com/liamg/aminal";
- 
-@@ -36,7 +36,7 @@ buildGoPackage rec {
-     owner = "liamg";
-     repo = "aminal";
-     rev = "v${version}";
--    sha256 = "1m4wz08jz9lffzfm3ddmmqdj8nh05f2bxi4pfxy216637r9mr0lq";
-+    sha256 = "0qhjdckj2kr0vza6qssd9z8dfrsif1qxb1mal1d4wgdsy12lrmwl";
-   };
- 
-   preBuild = ''
+https://mail.python.org/pipermail/numpy-discussion/2019-January/079130.html
+
+Remove musl workarounds/fixups since they don't apply,
+haven't investigated if they're still needed yet.
+
+(Testing presently...)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53976
+base-commit: f64843f0f7c0f90396a4d2794050dbd342a40358
