@@ -1,34 +1,40 @@
-From: "Elis Hirwing" <elis@hirwing.se>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] php71: 7.1.25 -> 7.1.26
-Date: Mon, 14 Jan 2019 13:45:20 +0000
-Message-ID: <53942.patch.59d592ab87c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] aminal: 0.7.12 -> 0.8.5
+Date: Mon, 14 Jan 2019 13:45:21 +0000
+Message-ID: <53942.patch.33ae7a2139d4@nixpkgs.nixlore.dev>
 In-Reply-To: <53942@nixpkgs.nixlore.dev>
 References: <53942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53942/commits/59d592ab87c1649ef92408fde2f4961fd2734aba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53942/commits/33ae7a2139d463b756d3021634a81b562b67acf5
 X-GitHub-Login: voobscout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: http://php.net/ChangeLog-7.php#7.1.26
 ---
- pkgs/development/interpreters/php/default.nix | 4 ++--
+ pkgs/applications/misc/aminal/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-index 7040e5883942..3d9235757c6e 100644
---- a/pkgs/development/interpreters/php/default.nix
-+++ b/pkgs/development/interpreters/php/default.nix
-@@ -245,8 +245,8 @@ let
+diff --git a/pkgs/applications/misc/aminal/default.nix b/pkgs/applications/misc/aminal/default.nix
+index e80921f46ebd..49b6de4352ce 100644
+--- a/pkgs/applications/misc/aminal/default.nix
++++ b/pkgs/applications/misc/aminal/default.nix
+@@ -12,7 +12,7 @@
  
- in {
-   php71 = generic {
--    version = "7.1.25";
--    sha256 = "1b5az5vhap593ggjxirs1zdlg20hcv9h94iq5kgaxky71a4dqb00";
-+    version = "7.1.26";
-+    sha256 = "1riaaizyl0jv9p6b8sm8xxj8iqz4p4dddwdag03n1r67dfl1qdav";
+ buildGoPackage rec {
+   name = "aminal-${version}";
+-  version = "0.7.12";
++  version = "0.8.5";
  
-     # https://bugs.php.net/bug.php?id=76826
-     extraPatches = optional stdenv.isDarwin ./php71-darwin-isfinite.patch;
+   goPackagePath = "github.com/liamg/aminal";
+ 
+@@ -36,7 +36,7 @@ buildGoPackage rec {
+     owner = "liamg";
+     repo = "aminal";
+     rev = "v${version}";
+-    sha256 = "1ak5g2i4ggi00b4q7qigfwsrwb5rvswjjbr2hp9kyxd45nycb0g4";
++    sha256 = "1m4wz08jz9lffzfm3ddmmqdj8nh05f2bxi4pfxy216637r9mr0lq";
+   };
+ 
+   preBuild = ''
