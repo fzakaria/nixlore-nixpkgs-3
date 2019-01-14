@@ -1,60 +1,43 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] numpy: 1.15.4 -> 1.16.0
-Date: Mon, 14 Jan 2019 22:56:01 +0000
-Message-ID: <53976.patch.ff0e5a520958@nixpkgs.nixlore.dev>
-In-Reply-To: <53976@nixpkgs.nixlore.dev>
-References: <53976@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.cython: 0.29.1 -> 0.29.2
+Date: Mon, 14 Jan 2019 23:01:24 +0000
+Message-ID: <53977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53976/commits/ff0e5a52095814c3b16ca6e941914d53a2c3ef9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53977
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://mail.python.org/pipermail/numpy-discussion/2019-January/079130.html
+###### Motivation for this change
 
-Remove musl workarounds/fixups since they don't apply,
-haven't investigated if they're still needed yet.
+We ("we", probably our fearless python maintainer is what I mean) looked
+into 0.29.2 earlier -- I have dangling git commits indicating as much...
+but can't find discussion so submitting anyway.
+
+Apologies if not useful or if I'm blind :P.
+
+https://github.com/cython/cython/blob/0.29.2/CHANGES.rst
+
+numpy 1.16.0 mentions needing cython >= 0.29.2, FWIW (#53976)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- .../development/python-modules/numpy/default.nix | 16 ++--------------
- 1 file changed, 2 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/numpy/default.nix b/pkgs/development/python-modules/numpy/default.nix
-index d66cbd77bbc5..c9cd7f91833b 100644
---- a/pkgs/development/python-modules/numpy/default.nix
-+++ b/pkgs/development/python-modules/numpy/default.nix
-@@ -16,12 +16,12 @@ let
-   };
- in buildPythonPackage rec {
-   pname = "numpy";
--  version = "1.15.4";
-+  version = "1.16.0";
- 
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    sha256 = "3d734559db35aa3697dadcea492a423118c5c55d176da2f3be9c98d4803fc2a7";
-+    sha256 = "cb189bd98b2e7ac02df389b6212846ab20661f4bafe16b5a70a6f1728c1cc7cb";
-   };
- 
-   disabled = isPyPy;
-@@ -35,18 +35,6 @@ in buildPythonPackage rec {
-     ./numpy-distutils-C++.patch
-   ];
- 
--  postPatch = lib.optionalString stdenv.hostPlatform.isMusl ''
--    # Use fenv.h
--    sed -i \
--      numpy/core/src/npymath/ieee754.c.src \
--      numpy/core/include/numpy/ufuncobject.h \
--      -e 's/__GLIBC__/__linux__/'
--    # Don't use various complex trig functions
--    substituteInPlace numpy/core/src/private/npy_config.h \
--      --replace '#if defined(__GLIBC__)' "#if 1" \
--      --replace '#if !__GLIBC_PREREQ(2, 18)' "#if 1"
--  '';
--
-   preConfigure = ''
-     sed -i 's/-faltivec//' numpy/distutils/system_info.py
-     export NPY_NUM_BUILD_JOBS=$NIX_BUILD_CORES
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53977
+base-commit: f64843f0f7c0f90396a4d2794050dbd342a40358
