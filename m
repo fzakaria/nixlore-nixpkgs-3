@@ -1,31 +1,37 @@
-From: "Yegor Timoshenko" <yegortimoshenko@riseup.net>
+From: "Andy Chun @noneucat" <andy@lolc.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] ghc844: update hash for d8495549ba9d194815c2d0eaee6797fc7c00756a patch
-Date: Mon, 14 Jan 2019 13:45:26 +0000
-Message-ID: <53942.patch.b371efd0bc4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] polar-bookshelf: 1.7.0 -> 1.8.0
+Date: Mon, 14 Jan 2019 13:45:27 +0000
+Message-ID: <53942.patch.27ee9e68caa5@nixpkgs.nixlore.dev>
 In-Reply-To: <53942@nixpkgs.nixlore.dev>
 References: <53942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53942/commits/b371efd0bc4e216f09231e35c610719269cd2658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53942/commits/27ee9e68caa50daa7967b30872101d63a8d6f974
 X-GitHub-Login: voobscout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/ghc/8.4.4.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/misc/polar-bookshelf/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/ghc/8.4.4.nix b/pkgs/development/compilers/ghc/8.4.4.nix
-index c5fe3c925f00..874580c87aab 100644
---- a/pkgs/development/compilers/ghc/8.4.4.nix
-+++ b/pkgs/development/compilers/ghc/8.4.4.nix
-@@ -112,7 +112,7 @@ stdenv.mkDerivation (rec {
-     ++ stdenv.lib.optional stdenv.isDarwin ./backport-dylib-command-size-limit.patch
-     ++ stdenv.lib.optional (targetPlatform.isAarch32 || targetPlatform.isAarch64) (fetchpatch {
-       url = "https://git.haskell.org/ghc.git/patch/d8495549ba9d194815c2d0eaee6797fc7c00756a";
--      sha256 = "1czx12qcl088vjn7mqxvyja4b2ia2n09c28br8c777fd0xk069pm";
-+      sha256 = "1yjcma507c609bcim4rnxq0gaj2dg4d001jklmbpbqpzqzxkn5sz";
-     });
+diff --git a/pkgs/applications/misc/polar-bookshelf/default.nix b/pkgs/applications/misc/polar-bookshelf/default.nix
+index 2088f59adfac..9625c07bc016 100644
+--- a/pkgs/applications/misc/polar-bookshelf/default.nix
++++ b/pkgs/applications/misc/polar-bookshelf/default.nix
+@@ -10,12 +10,12 @@
  
-   postPatch = "patchShebangs .";
+ stdenv.mkDerivation rec {
+   name = "polar-bookshelf-${version}";
+-  version = "1.7.0";
++  version = "1.8.0";
+ 
+   # fetching a .deb because there's no easy way to package this Electron app
+   src = fetchurl {
+     url = "https://github.com/burtonator/polar-bookshelf/releases/download/v${version}/polar-bookshelf-${version}-amd64.deb";
+-    sha256 = "14xpjm5bw1jl74shnpn5pm3p1hdpf6c3wl9pkjvz90g7w8wjc942";
++    sha256 = "0zbk8msc5p6ivldkznab8klzsgd31hd4hs5kkjzw1iy082cmrjv5";
+   };
+ 
+   buildInputs = [
