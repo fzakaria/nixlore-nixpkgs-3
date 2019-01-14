@@ -1,15 +1,15 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "joepie91" <joepie91@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Declarative management of user environments and config files
-Date: Sat, 13 Oct 2018 22:35:10 +0000
-Message-ID: <1750.c429580886@nixpkgs.nixlore.dev>
-In-Reply-To: <1750@nixpkgs.nixlore.dev>
-References: <1750@nixpkgs.nixlore.dev>
+Subject: Re: Deprecate `loaOf`
+Date: Mon, 14 Jan 2019 14:19:05 +0000
+Message-ID: <1800.c454019964@nixpkgs.nixlore.dev>
+In-Reply-To: <1800@nixpkgs.nixlore.dev>
+References: <1800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1750#issuecomment-429580886
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1800#issuecomment-454019964
+X-GitHub-Login: joepie91
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-An alternative to [sheenobu/nix-home](https://github.com/sheenobu/nix-home) (mentioned in the [nix-cookbook FAQ](http://nix-cookbook.readthedocs.io/en/latest/faq.html#how-can-i-manage-dotfiles-in-home-with-nix)) is [rycee/home-manager](https://github.com/rycee/home-manager).
+What would replace this type?
