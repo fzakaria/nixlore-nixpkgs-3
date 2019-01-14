@@ -1,36 +1,36 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/36] mate.libmateweather: 1.21.0 -> 1.20.2
-Date: Mon, 14 Jan 2019 14:01:40 +0000
-Message-ID: <53944.patch.d5cdfc942d30@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/36] mate.macro: 1.21.0 -> 1.20.3
+Date: Mon, 14 Jan 2019 14:01:41 +0000
+Message-ID: <53944.patch.5c8db5646857@nixpkgs.nixlore.dev>
 In-Reply-To: <53944@nixpkgs.nixlore.dev>
 References: <53944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53944/commits/d5cdfc942d30b09d82c86189362807df74ecd1b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53944/commits/5c8db56468571af52405defc04a935ec8f7f85cf
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/mate/libmateweather/default.nix | 4 ++--
+ pkgs/desktops/mate/marco/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/mate/libmateweather/default.nix b/pkgs/desktops/mate/libmateweather/default.nix
-index e6769a2e978e..9805b8d91b5a 100644
---- a/pkgs/desktops/mate/libmateweather/default.nix
-+++ b/pkgs/desktops/mate/libmateweather/default.nix
+diff --git a/pkgs/desktops/mate/marco/default.nix b/pkgs/desktops/mate/marco/default.nix
+index e2c2a54bc748..975c80b1d0cf 100644
+--- a/pkgs/desktops/mate/marco/default.nix
++++ b/pkgs/desktops/mate/marco/default.nix
 @@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
-   name = "libmateweather-${version}";
+   name = "marco-${version}";
 -  version = "1.21.0";
-+  version = "1.20.2";
++  version = "1.20.3";
  
    src = fetchurl {
      url = "http://pub.mate-desktop.org/releases/${mate.getRelease version}/${name}.tar.xz";
--    sha256 = "1vj2pgry6wdscdcpwwagqlsjf8rkh4id67iw7d9qk1pfbhb2sznl";
-+    sha256 = "1ksp1xn13m94sjnnrx2dyv7hlbgjbnbahwdyaq35r2419b366hxv";
+-    sha256 = "1vg3dl7kqhzgspa2ykyql4j3bpki59769qrkakqfdcavb9j5c877";
++    sha256 = "192nlr4ylisxisk0ljabm8v0a5sapdncj4gbw39q2fpr938ifs32";
    };
  
-   nativeBuildInputs = [ pkgconfig intltool ];
+   nativeBuildInputs = [
