@@ -1,58 +1,50 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] openblas: more nix-ification, merge in cross attrs, prefer to always set
-Date: Mon, 14 Jan 2019 22:50:32 +0000
-Message-ID: <53972.patch.51b92b508eab@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] openblas: 0.3.4 -> 0.3.5
+Date: Mon, 14 Jan 2019 22:50:33 +0000
+Message-ID: <53972.patch.4738517cf7b0@nixpkgs.nixlore.dev>
 In-Reply-To: <53972@nixpkgs.nixlore.dev>
 References: <53972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53972/commits/51b92b508eab01e73adc063d8428a675740831f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53972/commits/4738517cf7b04f8fb4fa367a6b5e0e1d7797024e
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(but set appropriately for cross and non-cross cases both)
-
-* I'm not sure what NO_BINARY_MODE does,
-  this change now sets explicitly false in the non-cross scenario
-  (previously unset unless cross).
-* Drop musl NO_AFFINITY case, will be removed in upgrade shortly
 ---
- .../science/math/openblas/default.nix         | 23 +++++++++----------
- 1 file changed, 11 insertions(+), 12 deletions(-)
+ .../libraries/science/math/openblas/default.nix     | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
 
 diff --git a/pkgs/development/libraries/science/math/openblas/default.nix b/pkgs/development/libraries/science/math/openblas/default.nix
-index 6c9d7a6a9743..f585f4cb6bec 100644
+index f585f4cb6bec..3d516fb5d9dd 100644
 --- a/pkgs/development/libraries/science/math/openblas/default.nix
 +++ b/pkgs/development/libraries/science/math/openblas/default.nix
-@@ -115,18 +115,17 @@ stdenv.mkDerivation rec {
-     coreutils
-   ];
+@@ -72,25 +72,16 @@ let
+ in
+ stdenv.mkDerivation rec {
+   name = "openblas-${version}";
+-  version = "0.3.4";
++  version = "0.3.5";
+   src = fetchFromGitHub {
+     owner = "xianyi";
+     repo = "OpenBLAS";
+     rev = "v${version}";
+-    sha256 = "1jdq4msfyg13pdmwwfqpixf4fshss68qzls820lmn0i6y7h4aix3";
++    sha256 = "0hwfplr6ciqjvfqkya5vz92z2rx8bhdg5mkh923z246ylhs6d94k";
+   };
  
--  makeFlags =
--    [
--      "FC=${stdenv.cc.targetPrefix}gfortran"
--      "CC=${stdenv.cc.targetPrefix}cc"
--      ''PREFIX="''$(out)"''
--      "NUM_THREADS=64"
--      "INTERFACE64=${toString (if blas64 then true else false)}"
--      "NO_STATIC=1"
--    ]
--    ++ stdenv.lib.optional (stdenv.hostPlatform.libc == "musl") "NO_AFFINITY=1"
--    ++ stdenv.lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [ "NO_BINARY_MODE=1" "HOSTCC=cc" "CROSS=1" ]
--    ++ mapAttrsToList (var: val: "${var}=${toString val}") config;
-+  makeFlags = mapAttrsToList (var: val: "${var}=${toString val}") (config // {
-+    FC = "${stdenv.cc.targetPrefix}gfortran";
-+    CC = "${stdenv.cc.targetPrefix}cc";
-+    PREFIX = placeholder "out";
-+    NUM_THREADS = 64;
-+    INTERFACE64 = blas64;
-+    NO_STATIC = true;
-+    CROSS = stdenv.hostPlatform != stdenv.buildPlatform;
-+    HOSTCC = "${buildPackages.stdenv.cc.targetPrefix}cc";
-+    NO_BINARY_MODE = stdenv.hostPlatform != stdenv.buildPlatform;
-+  });
+   inherit blas64;
  
-   doCheck = true;
-   checkTarget = "tests";
+-  patches = [
+-    # Fixes build on x86_64-darwin. See:
+-    # https://github.com/xianyi/OpenBLAS/issues/1926
+-    (fetchpatch {
+-      url = https://github.com/xianyi/OpenBLAS/commit/701ea88347461e4c5d896765438dc870281b3834.patch;
+-      sha256 = "18rcfgkjsijl9d2510jn961wqvz7zdlz2fgy1yjmax29kvv8fqd9";
+-    })
+-  ];
+-
+   # Some hardening features are disabled due to sporadic failures in
+   # OpenBLAS-based programs. The problem may not be with OpenBLAS itself, but
+   # with how these flags interact with hardening measures used downstream.
