@@ -1,39 +1,49 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] openblas: 0.3.4 -> 0.3.5, rework a bit
-Date: Mon, 14 Jan 2019 22:50:29 +0000
-Message-ID: <53972@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] openblas: simplify a bit, fix doCheck so tests are enabled non-cross.
+Date: Mon, 14 Jan 2019 22:50:30 +0000
+Message-ID: <53972.patch.47ea5ad5a2fd@nixpkgs.nixlore.dev>
+In-Reply-To: <53972@nixpkgs.nixlore.dev>
+References: <53972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53972/commits/47ea5ad5a2fd0b53e565a9be1e157eda2e765894
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* prefer attributes
-* let nix string-ify for us
-* bools become the same 1/0, FWIW, in case that matters
+* doCheck should be 'true' in (at least) the non-cross case,
+  this looks like an inverted check that's largely benign
+* doCheck will be set to 'false' in the cross case anyway,
+  makeDerivation does this IIRC
+* targetPrefix can be used without checking, probably by design
 
-###### Motivation for this change
-
-https://github.com/xianyi/OpenBLAS/releases/tag/v0.3.5
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Derivation hash does change but no "real" functionality change intended.
 ---
+ .../development/libraries/science/math/openblas/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53972
-base-commit: 5a3670b83c238e1e42102b2e032566eea8c37cea
+diff --git a/pkgs/development/libraries/science/math/openblas/default.nix b/pkgs/development/libraries/science/math/openblas/default.nix
+index e4c05896125e..8b9d1d7fc8c6 100644
+--- a/pkgs/development/libraries/science/math/openblas/default.nix
++++ b/pkgs/development/libraries/science/math/openblas/default.nix
+@@ -117,8 +117,8 @@ stdenv.mkDerivation rec {
+ 
+   makeFlags =
+     [
+-      "FC=${optionalString (stdenv.hostPlatform != stdenv.buildPlatform) stdenv.cc.targetPrefix}gfortran"
+-      "CC=${optionalString (stdenv.hostPlatform != stdenv.buildPlatform) stdenv.cc.targetPrefix}cc"
++      "FC=${stdenv.cc.targetPrefix}gfortran"
++      "CC=${stdenv.cc.targetPrefix}cc"
+       ''PREFIX="''$(out)"''
+       "NUM_THREADS=64"
+       "INTERFACE64=${if blas64 then "1" else "0"}"
+@@ -128,7 +128,7 @@ stdenv.mkDerivation rec {
+     ++ stdenv.lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [ "NO_BINARY_MODE=1" "HOSTCC=cc" "CROSS=1" ]
+     ++ mapAttrsToList (var: val: var + "=" + val) config;
+ 
+-  doCheck = stdenv.hostPlatform != stdenv.buildPlatform;
++  doCheck = true;
+   checkTarget = "tests";
+ 
+   postInstall = ''
