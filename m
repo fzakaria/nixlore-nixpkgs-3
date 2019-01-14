@@ -1,15 +1,19 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libreoffice-fresh: doesn't build on master
-Date: Mon, 14 Jan 2019 03:46:56 +0000
-Message-ID: <53921.c453896424@nixpkgs.nixlore.dev>
-In-Reply-To: <53921@nixpkgs.nixlore.dev>
-References: <53921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/containers: explicitly set link up on host for extraVeths
+Date: Mon, 14 Jan 2019 03:58:57 +0000
+Message-ID: <53871.r192013014@nixpkgs.nixlore.dev>
+In-Reply-To: <53871@nixpkgs.nixlore.dev>
+References: <53871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53921#issuecomment-453896424
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53871#pullrequestreview-192013014
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For reference my local fixes are in https://github.com/NixOS/nixpkgs/compare/master...pbogdan:lo-fresh-update
+Approved.
+
+Debugged & verified with @elseym.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
