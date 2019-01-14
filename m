@@ -1,17 +1,33 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libreoffice-fresh: doesn't build on master
-Date: Mon, 14 Jan 2019 09:39:02 +0000
-Message-ID: <53921.c453945805@nixpkgs.nixlore.dev>
-In-Reply-To: <53921@nixpkgs.nixlore.dev>
-References: <53921@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wpscan: 3.4.0 -> 3.4.3
+Date: Mon, 14 Jan 2019 09:39:33 +0000
+Message-ID: <53929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53921#issuecomment-453945805
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53929
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat thanks for the ping (id did stash away the notification in email, but hadn't force-watched the issue yet).
+###### Motivation for this change
 
-Will you merge the exact change as you tested or should I do it? I guess 0.73 fixing some more bugs around broken files is useful…
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53929
+base-commit: f97baf13b05b37754d6eb4fbeb802e4ea3da9fe4
