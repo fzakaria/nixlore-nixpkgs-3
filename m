@@ -1,33 +1,31 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.pytestrunner: fix homepage
-Date: Mon, 14 Jan 2019 22:47:33 +0000
-Message-ID: <53970@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pytestrunner: fix homepage
+Date: Mon, 14 Jan 2019 22:47:34 +0000
+Message-ID: <53970.patch.7b271b3e798b@nixpkgs.nixlore.dev>
+In-Reply-To: <53970@nixpkgs.nixlore.dev>
+References: <53970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53970/commits/7b271b3e798b42d8487c9516661a9a9456f3bfb8
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/pytestrunner/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53970
-base-commit: 8b925a8f327ccdc8a54f31860ce398c9859a258d
+diff --git a/pkgs/development/python-modules/pytestrunner/default.nix b/pkgs/development/python-modules/pytestrunner/default.nix
+index 4d9b9b761577..451ad789b313 100644
+--- a/pkgs/development/python-modules/pytestrunner/default.nix
++++ b/pkgs/development/python-modules/pytestrunner/default.nix
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+ 
+   meta = with stdenv.lib; {
+     description = "Invoke py.test as distutils command with dependency resolution";
+-    homepage = https://bitbucket.org/pytest-dev/pytest-runner;
++    homepage = https://github.com/pytest-dev/pytest-runner;
+     license = licenses.mit;
+   };
+ }
