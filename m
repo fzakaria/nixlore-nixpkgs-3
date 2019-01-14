@@ -1,15 +1,15 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mbed-cli: init at 1.8.3
-Date: Mon, 14 Jan 2019 20:33:03 +0000
-Message-ID: <53954.c454151180@nixpkgs.nixlore.dev>
-In-Reply-To: <53954@nixpkgs.nixlore.dev>
-References: <53954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darktable: 2.4.4 -> 2.6.0
+Date: Mon, 14 Jan 2019 20:41:17 +0000
+Message-ID: <53799.merged.1547498477@nixpkgs.nixlore.dev>
+In-Reply-To: <53799@nixpkgs.nixlore.dev>
+References: <53799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53954#issuecomment-454151180
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53799
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda
+Merged into master as 7788e5d536bc40246a06449a96fcf5ae3dbe88b7.
