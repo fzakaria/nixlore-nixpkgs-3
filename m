@@ -1,33 +1,31 @@
-From: "Johannes Rosenberger" <johannes.rosenberger@jorsn.eu>
+From: "Jean-Philippe Braun" <eon@patapon.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] epson-workforce-635-nx625-series: use lib.fetchurl
-Date: Mon, 14 Jan 2019 13:45:05 +0000
-Message-ID: <53942.patch.71f66e4811f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] test: set machines fqdn in /etc/hosts
+Date: Mon, 14 Jan 2019 13:45:06 +0000
+Message-ID: <53942.patch.280b34ca1cf2@nixpkgs.nixlore.dev>
 In-Reply-To: <53942@nixpkgs.nixlore.dev>
 References: <53942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53942/commits/71f66e4811f4470adfe3a0aa08bd03dad5d476d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53942/commits/280b34ca1cf26bbbcd8439986fe7b3b5e60e4620
 X-GitHub-Login: voobscout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-builtins.fetchurl (was used) cannot access uris not in `allowed-uris`
-when built in restricted mode (like ofborg does)
 ---
- pkgs/misc/drivers/epson-workforce-635-nx625-series/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/lib/build-vms.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/misc/drivers/epson-workforce-635-nx625-series/default.nix b/pkgs/misc/drivers/epson-workforce-635-nx625-series/default.nix
-index 9b21645c0179..15a7ba3cd3c4 100644
---- a/pkgs/misc/drivers/epson-workforce-635-nx625-series/default.nix
-+++ b/pkgs/misc/drivers/epson-workforce-635-nx625-series/default.nix
-@@ -12,7 +12,7 @@ in stdenv.mkDerivation rec {
-   name = "epson-inkjet-printer-workforce-635-nx625-series";
-   version = "1.0.1";
+diff --git a/nixos/lib/build-vms.nix b/nixos/lib/build-vms.nix
+index 024f4414ebeb..a5580f4712eb 100644
+--- a/nixos/lib/build-vms.nix
++++ b/nixos/lib/build-vms.nix
+@@ -83,6 +83,8 @@ rec {
+                     (m': let config = (getAttr m' nodes).config; in
+                       optionalString (config.networking.primaryIPAddress != "")
+                         ("${config.networking.primaryIPAddress} " +
++                         optionalString (config.networking.domain != null)
++                           "${config.networking.hostName}.${config.networking.domain} " +
+                          "${config.networking.hostName}\n"));
  
--  src = builtins.fetchurl {
-+  src = fetchurl {
-     url = "https://download.ebz.epson.net/dsc/op/stable/SRPMS/${name}-${version}-1lsb3.2.src.rpm";
-     sha256 = "19nb2h0y9rvv6rg7j262f8sqap9kjvz8kmisxnjg1w0v19zb9zf2";
-   };
+                   virtualisation.qemu.options =
