@@ -1,27 +1,15 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "PsyanticY" <PsyanticY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vala_0_38, vala_0_40, vala_0_42: add configuration to disable graphviz (to reduce closure size)
-Date: Mon, 14 Jan 2019 16:26:59 +0000
-Message-ID: <53000.rc247560749@nixpkgs.nixlore.dev>
-In-Reply-To: <53000.rc247556197@nixpkgs.nixlore.dev>
-References: <53000@nixpkgs.nixlore.dev> <53000.rc247556197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pipreqs: init at 0.4.9 | pythonPackage.yarg: init at 0.1.9
+Date: Mon, 14 Jan 2019 16:35:05 +0000
+Message-ID: <52647.c454070310@nixpkgs.nixlore.dev>
+In-Reply-To: <52647@nixpkgs.nixlore.dev>
+References: <52647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53000#discussion_r247560749
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52647#issuecomment-454070310
+X-GitHub-Login: PsyanticY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/vala/default.nix b/pkgs/development/compilers/vala/default.nix
-> @@ -1,11 +1,46 @@
-> [...]
-> +
-> +        # NOTE: the openembedded-core project doesn't have a patch for 0.40.12
-> +        # or 0.42.4 just yet; we've fixed the single merge conflict in the
-> +        # patches below and checked them in here.
-> +        #     0.40.12: https://github.com/openembedded/openembedded-core/raw/8553c52f174af4c8c433c543f806f5ed5c1ec48c/meta/recipes-devtools/vala/vala/disable-graphviz.patch
-> +        #     0.42.4:  https://github.com/openembedded/openembedded-core/raw/dfbbff39cfd413510abbd60930232a9c6b35d765/meta/recipes-devtools/vala/vala/disable-graphviz.patch
-> +        "0.40" = ./disable-graphviz-0.40.12.patch;
-> +        "0.42" = ./disable-graphviz-0.42.4.patch;
-
-Ah, I misunderstood the comment, I read it as the patches had been checked in at those urls.
+@dotlambda Added the comment as requested, Would you please have a look. ^^
