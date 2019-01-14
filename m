@@ -1,24 +1,31 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nicotineplus: init at 1.4.1
-Date: Mon, 14 Jan 2019 01:02:08 +0000
-Message-ID: <53861.c453882211@nixpkgs.nixlore.dev>
-In-Reply-To: <53861@nixpkgs.nixlore.dev>
-References: <53861@nixpkgs.nixlore.dev>
+Subject: Re: switch-to-configuration not interpreted using perl
+Date: Mon, 14 Jan 2019 01:08:48 +0000
+Message-ID: <53672.c453882693@nixpkgs.nixlore.dev>
+In-Reply-To: <53672@nixpkgs.nixlore.dev>
+References: <53672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53861#issuecomment-453882211
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53672#issuecomment-453882693
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds locally and executes, though there is this warning
+Please report this upstream! I think https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/fs/binfmt_script.c?id=c2315c187fa0d3ab363fdebe22718170b40473e3 is the culprit but don't know enough about the kernel to fix it.
+
+If someone is able to, verify that these cases work:
+
 ```
-Nicotine+ supports a country code blocker. This requires a (GPL'ed)
-          library called GeoIP. You can find it here: C library:
-          http://www.maxmind.com/app/c Python bindings:
-          http://www.maxmind.com/app/python (the python bindings require the C
-          library)
+#!/usr/bin/env perl
+use constant;
+print 'ok';
 ```
 
-Please squash your commits into one with a message identical to your pr title aside from the changed attribute `nicotine-plus`.
+and
+
+```
+#! /usr/bin/env perl
+use constant;
+print 'ok'
+```
