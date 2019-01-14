@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] matrix-synapse: 0.34.0.1 -> 0.34.1.1
-Date: Mon, 14 Jan 2019 09:03:48 +0000
-Message-ID: <53797.merged.1547456628@nixpkgs.nixlore.dev>
-In-Reply-To: <53797@nixpkgs.nixlore.dev>
-References: <53797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blender: fix python
+Date: Mon, 14 Jan 2019 09:07:09 +0000
+Message-ID: <53894.c453937622@nixpkgs.nixlore.dev>
+In-Reply-To: <53894@nixpkgs.nixlore.dev>
+References: <53894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53797
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53894#issuecomment-453937622
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43dd721fa3d9a2ad7a1c4f05bfd2bba076d69ddf.
+The `m` indicates it should use `pymalloc`.
+https://stackoverflow.com/questions/16675865/difference-between-python3-and-python3m-executables
+I thought the `m` version was a link to the other one, apparently not.
