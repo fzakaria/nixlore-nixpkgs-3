@@ -1,34 +1,34 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.pandoc-crossref: refactor disable tests for 0.3.2.1 [backport]
-Date: Mon, 14 Jan 2019 12:47:32 +0000
-Message-ID: <53939@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.pandoc-crossref: refactor disable tests for 0.3.2.1
+Date: Mon, 14 Jan 2019 12:47:33 +0000
+Message-ID: <53939.patch.a46594aeb4c9@nixpkgs.nixlore.dev>
+In-Reply-To: <53939@nixpkgs.nixlore.dev>
+References: <53939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53939/commits/a46594aeb4c941af3e6d3f38a525993849271a00
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-backport fix in #46893 to 18.09
+Author acknowleges test failing (change when no longer 0.3.2.1).
+https://github.com/lierdakil/pandoc-crossref/issues/199
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change (none)
-- [x] Tested execution of all binary files
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit e1ed5b26c9bfb1880134ae1ee68a9f2c8026b1ed)
 ---
+ pkgs/development/haskell-modules/configuration-common.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53939
-base-commit: e02b9d79f84c7eec06442b10de7bc7ba733b4821
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index f4f8487a87cd..54a2017412a8 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -356,6 +356,7 @@ self: super: {
+   optional = dontCheck super.optional;
+   orgmode-parse = dontCheck super.orgmode-parse;
+   os-release = dontCheck super.os-release;
++  pandoc-crossref = dontCheck super.pandoc-crossref;  # (most likely change when no longer 0.3.2.1) https://github.com/lierdakil/pandoc-crossref/issues/199
+   persistent-redis = dontCheck super.persistent-redis;
+   pipes-extra = dontCheck super.pipes-extra;
+   pipes-websockets = dontCheck super.pipes-websockets;
