@@ -1,35 +1,42 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "nyanloutre" <paul@nyanlout.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.qrcode: 6.0 -> 6.1
-Date: Mon, 14 Jan 2019 08:57:32 +0000
-Message-ID: <53928@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.qrcode: 6.0 -> 6.1
+Date: Mon, 14 Jan 2019 08:57:33 +0000
+Message-ID: <53928.patch.4fc689635a42@nixpkgs.nixlore.dev>
+In-Reply-To: <53928@nixpkgs.nixlore.dev>
+References: <53928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53928/commits/4fc689635a42852dbc320a179953b596ee1e8510
 X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 This update fixes checks with python 3
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/qrcode/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53928
-base-commit: e89bf24a9b4ed11c665ad4a05725b141cfbc3bef
+diff --git a/pkgs/development/python-modules/qrcode/default.nix b/pkgs/development/python-modules/qrcode/default.nix
+index fedff05d8133..363f43c857dd 100644
+--- a/pkgs/development/python-modules/qrcode/default.nix
++++ b/pkgs/development/python-modules/qrcode/default.nix
+@@ -10,16 +10,15 @@
+ 
+ buildPythonPackage rec {
+   pname = "qrcode";
+-  version = "6.0";
++  version = "6.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "037b0db4c93f44586e37f84c3da3f763874fcac85b2974a69a98e399ac78e1bf";
++    sha256 = "505253854f607f2abf4d16092c61d4e9d511a3b4392e60bff957a68592b04369";
+   };
+ 
+   propagatedBuildInputs = [ six pillow pymaging_png ];
+   checkInputs = [ mock ];
+-  doCheck = isPy27; # https://github.com/lincolnloop/python-qrcode/issues/163
+ 
+   meta = with stdenv.lib; {
+     description = "Quick Response code generation for Python";
