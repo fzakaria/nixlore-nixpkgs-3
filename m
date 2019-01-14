@@ -1,55 +1,43 @@
-From: "duairc" <duairc@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: scribusUnstable fails to install on nixos-unstable
-Date: Mon, 14 Jan 2019 13:50:12 +0000
-Message-ID: <53943@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/36] mate updates and downgrades
+Date: Mon, 14 Jan 2019 14:01:32 +0000
+Message-ID: <53944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53943
-X-GitHub-Login: duairc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53944
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+Sometime last july r-ryantm sent prs to update mate to its unstable release.
+Unfortunately those got merged and it went under the radar.
+I noticed this in https://github.com/NixOS/nixpkgs/pull/50695
 
-`scribusUnstable` fails to install on `nixos-unstable`. It worked before the recent update. It fails late on in the build phase.
-```
-[ 89%] Generating ui_pdfimportoptions.h
-[ 89%] Generating moc_importpdf.cpp
-[ 89%] Generating moc_importpdfplugin.cpp
-[ 89%] Generating moc_pdfimportoptions.cpp
-Scanning dependencies of target importpdf
-[ 89%] Building CXX object scribus/plugins/import/pdf/CMakeFiles/importpdf.dir/importpdf.cpp.o
-In file included from /build/Scribus-r22730/scribus/plugins/import/pdf/importpdf.cpp:18:0:
-/build/Scribus-r22730/scribus/plugins/import/pdf/slaoutput.h:31:10: fatal error: poppler/goo/gtypes.h: No such file or directory
- #include <poppler/goo/gtypes.h>
-          ^~~~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-make[2]: *** [scribus/plugins/import/pdf/CMakeFiles/importpdf.dir/build.make:78: scribus/plugins/import/pdf/CMakeFiles/importpdf.dir/importpdf.cpp.o] Error 1
-make[1]: *** [CMakeFiles/Makefile2:1763: scribus/plugins/import/pdf/CMakeFiles/importpdf.dir/all] Error 2
-make[1]: *** Waiting for unfinished jobs....
-[ 89%] Linking CXX shared module libimportpages.so
-[ 89%] Linking CXX shared module libimportpct.so
-[ 89%] Built target importpages
-[ 89%] Built target importpct
-[ 89%] Linking CXX shared module libimportodg.so
-[ 89%] Built target importodg
-make: *** [Makefile:152: all] Error 2
-builder for '/nix/store/zjlpzcxymksw4l5p1kqdi9n9ycc3pz9r-scribus-unstable-2018-10-13.drv' failed with exit code 2
-```
-### Steps to reproduce
+To prevent this from happening again the `mate` attribute has been blacklisted for [nixpkgs-update](https://github.com/ryantm/nixpkgs-update/commit/102a469d94b5b4efcfa7768b191ebcf2322c94f8).
 
-Try to install `scribusUnstable` on `nixos-unstable`.
+This should undo that and also update other applications to their latest stable release.
 
-## Technical details
+Fixes #53758 #53836
 
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.13, NixOS, 19.03.git.626233e (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2`
- - channels(root): `"nixos-19.03pre166308.626233eee6e"`
- - nixpkgs: `/pkgs/nixpkgs`
+cc @romildo @lheckemann
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/53943
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53944
+base-commit: 202bee9391593f8e9a1668428e1a72d0f659023b
