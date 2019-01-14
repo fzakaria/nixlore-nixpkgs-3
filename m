@@ -1,15 +1,27 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/displayManager: introduce defaultSession
-Date: Mon, 14 Jan 2019 11:43:32 +0000
-Message-ID: <53843.c453977941@nixpkgs.nixlore.dev>
-In-Reply-To: <53843@nixpkgs.nixlore.dev>
-References: <53843@nixpkgs.nixlore.dev>
+Date: Mon, 14 Jan 2019 11:44:10 +0000
+Message-ID: <53843.rc247462314@nixpkgs.nixlore.dev>
+In-Reply-To: <53843.rc247461505@nixpkgs.nixlore.dev>
+References: <53843@nixpkgs.nixlore.dev> <53843.rc247461505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53843#issuecomment-453977941
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53843#discussion_r247462314
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should probably add some documentation too.
+> diff --git a/nixos/modules/services/x11/display-managers/default.nix b/nixos/modules/services/x11/display-managers/default.nix
+> @@ -319,6 +319,38 @@ in
+> [...]
+> +              defaultPackage
+> +            else
+> +              defaultDmWm;
+> +        example = "gnome";
+> +        description = "Default graphical session (only effective for LightDM and SDDM).";
+> +        apply = d: let
+> +            sessionNames = cfg.displayManager.session.names ++
+> +              (concatMap (p: p.providedSessions) cfg.displayManager.sessionPackages);
+
+Could we use `lib.assertMsg`?
