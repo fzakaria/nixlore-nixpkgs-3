@@ -1,39 +1,42 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Justin Humm" <justin.humm@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] scribusUnstable: fix build failure from poppler bump
-Date: Mon, 14 Jan 2019 17:33:03 +0000
-Message-ID: <53958@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] scribusUnstable: 2018-10-13 -> 2019-01-14
+Date: Mon, 14 Jan 2019 17:33:04 +0000
+Message-ID: <53958.patch.3f0fbc0e5667@nixpkgs.nixlore.dev>
+In-Reply-To: <53958@nixpkgs.nixlore.dev>
+References: <53958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53958/commits/3f0fbc0e5667d2d37bcf71b80aeb1164250baf1f
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Poppler was upgraded in https://github.com/NixOS/nixpkgs/commit/7757e43fcb15f3b3e21187787edaad54614ec7e6 and therefore `scribusUnstable` broke, as [poppler/goo/gtypes.h was moved into poppler/goo/gfile.h](https://gitlab.freedesktop.org/poppler/poppler/commit/ef3ef702bc3dc845731e43215400448c5324efd4).
-
-The patch is intended to be broght upstream and then can be reverted.
-
-###### Motivation for this change
-
-Fixes #53943.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/office/scribus/unstable.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53958
-base-commit: e8c996295762c91f9b208974a53568e3a38e588a
+diff --git a/pkgs/applications/office/scribus/unstable.nix b/pkgs/applications/office/scribus/unstable.nix
+index 4b1595db42a4..aef988964be3 100644
+--- a/pkgs/applications/office/scribus/unstable.nix
++++ b/pkgs/applications/office/scribus/unstable.nix
+@@ -4,16 +4,16 @@ podofo, poppler, poppler_data, python2, harfbuzz, qtimageformats, qttools }:
+ 
+ let
+   pythonEnv = python2.withPackages(ps: [ps.tkinter ps.pillow]);
+-  revision = "22730";
++  revision = "22805";
+ in 
+ stdenv.mkDerivation rec {
+   name = "scribus-unstable-${version}";
+-  version = "2018-10-13";
++  version = "2019-01-14";
+ 
+   src = fetchsvn {
+     url = "svn://scribus.net/trunk/Scribus";
+     rev = revision;
+-    sha256 = "1nlg4qva0fach8fi07r1pakjjlijishpwzlgpnxyaz7r31yjaw63";
++    sha256 = "18xqhxjm8dl4w3izg7202i8vicfggkcvi0p9ii28k43b5ps1akg1";
+   };
+ 
+   enableParallelBuilding = true;
