@@ -1,39 +1,123 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvm_6, llvm_7: build all default targets
-Date: Mon, 14 Jan 2019 13:14:06 +0000
-Message-ID: <53941@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvm_6, llvm_7: build all default targets
+Date: Mon, 14 Jan 2019 13:14:07 +0000
+Message-ID: <53941.patch.ffbf4cfa4430@nixpkgs.nixlore.dev>
+In-Reply-To: <53941@nixpkgs.nixlore.dev>
+References: <53941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53941/commits/ffbf4cfa443089b9a81d103dacc10c120ecc8ebe
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 This makes LLVM tools (including dependent tools such as LLD) readily useful in
-more situations, foresees such future additions as BPF and NVPTX, and brings
+more situations, foresees such needed additions as BPF and NVPTX, and brings
 llvm_6 and newer on par with the current default llvm_5.
-
-The list of targets was reduced in #52031, which was not necessary to fix cross compilation.
-BPF target is needed for BCC in #53920.
-`out` and `lib` size increases by 1/3, but the full LLVM is needed regardless, and this avoids having a partial LLVM.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/53941
-base-commit: 263bc89c1bf86f16a70e2ef374cb8ba08b1340bd
+ pkgs/development/compilers/llvm/6/llvm.nix | 12 ++++++------
+ pkgs/development/compilers/llvm/7/llvm.nix |  7 -------
+ pkgs/development/compilers/llvm/common.nix | 20 --------------------
+ 3 files changed, 6 insertions(+), 33 deletions(-)
+ delete mode 100644 pkgs/development/compilers/llvm/common.nix
+
+diff --git a/pkgs/development/compilers/llvm/6/llvm.nix b/pkgs/development/compilers/llvm/6/llvm.nix
+index 4d8666a60cbd..f16f3f721379 100644
+--- a/pkgs/development/compilers/llvm/6/llvm.nix
++++ b/pkgs/development/compilers/llvm/6/llvm.nix
+@@ -28,10 +28,6 @@ let
+   shortVersion = with stdenv.lib;
+     concatStringsSep "." (take 2 (splitString "." release_version));
+ 
+-  inherit
+-    (import ../common.nix { inherit (stdenv) lib; })
+-    llvmBackendList;
+-
+ in stdenv.mkDerivation (rec {
+   name = "llvm-${version}";
+ 
+@@ -52,11 +48,16 @@ in stdenv.mkDerivation (rec {
+   propagatedBuildInputs = [ ncurses zlib ];
+ 
+   patches = [
+-    # fixes tests, included in llvm_7
++    # Patches to fix tests, included in llvm_7
+     (fetchpatch {
+       url = "https://github.com/llvm-mirror/llvm/commit/737553be0c9c25c497b45a241689994f177d5a5d.patch";
+       sha256 = "0hnaxnkx7zy5yg98f1ggv8a9l0r6g19n6ygqsv26masrnlcbccli";
+     })
++    (fetchpatch {
++      url = "https://github.com/llvm-mirror/llvm/commit/1c0dd31a7837c3e2f1c4ac14e4d5ac640688bd1f.patch";
++      includes = [ "test/tools/gold/X86/common.ll" ];
++      sha256 = "0fxgrxmfnjx17w3lcq19rk68b2xksh1bynz3ina784kma7hp4wdb";
++    })
+   ];
+ 
+   postPatch = optionalString stdenv.isDarwin ''
+@@ -94,7 +95,6 @@ in stdenv.mkDerivation (rec {
+     "-DLLVM_ENABLE_RTTI=ON"
+     "-DLLVM_HOST_TRIPLE=${stdenv.hostPlatform.config}"
+     "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.targetPlatform.config}"
+-    "-DLLVM_TARGETS_TO_BUILD=${llvmBackendList enableTargets}"
+     "-DLLVM_EXPERIMENTAL_TARGETS_TO_BUILD=WebAssembly"
+     "-DLLVM_ENABLE_DUMP=ON"
+   ] ++ optionals enableSharedLibraries [
+diff --git a/pkgs/development/compilers/llvm/7/llvm.nix b/pkgs/development/compilers/llvm/7/llvm.nix
+index fa3252718761..50643f233225 100644
+--- a/pkgs/development/compilers/llvm/7/llvm.nix
++++ b/pkgs/development/compilers/llvm/7/llvm.nix
+@@ -14,9 +14,6 @@
+ , debugVersion ? false
+ , enableManpages ? false
+ , enableSharedLibraries ? true
+-# Mesa requires AMDGPU target
+-# BPF is used by bcc
+-, enableTargets ? [ stdenv.hostPlatform stdenv.targetPlatform "AMDGPU" "BPF" ]
+ , enablePFM ? !stdenv.isDarwin
+ }:
+ 
+@@ -29,9 +26,6 @@ let
+   shortVersion = with stdenv.lib;
+     concatStringsSep "." (take 1 (splitString "." release_version));
+ 
+-  inherit
+-    (import ../common.nix { inherit (stdenv) lib; })
+-    llvmBackendList;
+ in stdenv.mkDerivation (rec {
+   name = "llvm-${version}";
+ 
+@@ -89,7 +83,6 @@ in stdenv.mkDerivation (rec {
+     "-DLLVM_ENABLE_RTTI=ON"
+     "-DLLVM_HOST_TRIPLE=${stdenv.hostPlatform.config}"
+     "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.targetPlatform.config}"
+-    "-DLLVM_TARGETS_TO_BUILD=${llvmBackendList enableTargets}"
+     "-DLLVM_EXPERIMENTAL_TARGETS_TO_BUILD=WebAssembly"
+     "-DLLVM_ENABLE_DUMP=ON"
+   ] ++ optionals enableSharedLibraries [
+diff --git a/pkgs/development/compilers/llvm/common.nix b/pkgs/development/compilers/llvm/common.nix
+deleted file mode 100644
+index 27f48ff3f113..000000000000
+--- a/pkgs/development/compilers/llvm/common.nix
++++ /dev/null
+@@ -1,20 +0,0 @@
+-{ lib }:
+-
+-rec {
+-  llvmBackend = platform:
+-    if builtins.typeOf platform == "string" then
+-      platform
+-    else if platform.parsed.cpu.family == "x86" then
+-      "X86"
+-    else if platform.parsed.cpu.name == "aarch64" then
+-      "AArch64"
+-    else if platform.parsed.cpu.family == "arm" then
+-      "ARM"
+-    else if platform.parsed.cpu.family == "mips" then
+-      "Mips"
+-    else
+-      throw "Unsupported system";
+-
+-  llvmBackendList = platforms:
+-    lib.concatStringsSep ";" (map llvmBackend platforms);
+-}
