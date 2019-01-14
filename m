@@ -1,28 +1,37 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libreoffice-fresh: doesn't build on master
-Date: Mon, 14 Jan 2019 03:35:27 +0000
-Message-ID: <53921@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] msmtpm: 1.8.1 -> 1.8.2
+Date: Mon, 14 Jan 2019 03:40:54 +0000
+Message-ID: <53922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53921
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53922
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+https://marlam.de/msmtp/news/msmtp-1-8-2/
 
-Per issue title libreoffice-fresh doesn't build on master - https://hydra.nixos.org/build/87254766/nixlog/1. As far as I can tell this is due to upstream incompatibility with newer poppler. Upstream master appears to contain fixes for poppler up to 0.72 but not 0.73. Those don't apply cleanly to 6.1.4.2 (latest upstream release AFAICT).
+###### Motivation for this change
 
-### Steps to reproduce
+Minor
 
-```
-$ nix-build -A libreoffice-fresh
-```
+###### Things done
 
-## Technical details
-
-Nixpkgs master.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/53921
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53922
+base-commit: d79e351079039b4bb36b5363f45582b6dfafec1d
