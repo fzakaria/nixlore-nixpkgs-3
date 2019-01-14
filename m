@@ -1,27 +1,33 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "elohmeier" <elohmeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-python.python: Fix packaging.
-Date: Mon, 14 Jan 2019 12:11:07 +0000
-Message-ID: <53923.rc247469153@nixpkgs.nixlore.dev>
-In-Reply-To: <53923.patch.c6ecc653caff@nixpkgs.nixlore.dev>
-References: <53923@nixpkgs.nixlore.dev> <53923.patch.c6ecc653caff@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fava: 1.7 -> 1.9
+Date: Mon, 14 Jan 2019 12:21:05 +0000
+Message-ID: <53937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53923#discussion_r247469153
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53937
+X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vscode-extensions/python/default.nix b/pkgs/misc/vscode-extensions/python/default.nix
-> @@ -14,6 +20,40 @@ assert ctagsUseFixed -> null != ctags;
-> [...]
-> +  # The arch tag comes from 'PlatformName' defined here:
-> +  # https://github.com/Microsoft/vscode-python/blob/master/src/client/activation/types.ts
-> +  archTag =
-> +    if stdenv.isLinux && stdenv.isx86_64 then "linux-x64"
-> +    else if stdenv.isDarwin then "osx-x64"
-> +    else throw "Only x86_64 Linux and Darwin are supported.";
-> +
-> +  extractNuGet = { name, version, src, ... }:
+###### Motivation for this change
 
-Why not use https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/fetchnuget/default.nix?
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53937
+base-commit: 49db581e8c420fee33c79b7ef6a9e567fe0d8790
