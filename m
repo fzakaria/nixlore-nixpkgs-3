@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Building emacsPackages.notmuch fails with "Failed to connect to git.notmuchmail.org port 443: Connection refused" on master
-Date: Mon, 14 Jan 2019 01:14:33 +0000
-Message-ID: <53279.closed.1547428473@nixpkgs.nixlore.dev>
-In-Reply-To: <53279@nixpkgs.nixlore.dev>
-References: <53279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pasystray: 0.7.0 -> 0.7.1, cleanup
+Date: Mon, 14 Jan 2019 01:51:38 +0000
+Message-ID: <53418.c453886068@nixpkgs.nixlore.dev>
+In-Reply-To: <53418@nixpkgs.nixlore.dev>
+References: <53418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53279
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53418#issuecomment-453886068
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Update handled in #53586, cleanup been working here, merging! :)
