@@ -1,17 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "voobscout" <voobscout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: add fake hashes
-Date: Mon, 14 Jan 2019 13:46:32 +0000
-Message-ID: <53754.c454009593@nixpkgs.nixlore.dev>
-In-Reply-To: <53754@nixpkgs.nixlore.dev>
-References: <53754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Update ncurses
+Date: Mon, 14 Jan 2019 13:48:10 +0000
+Message-ID: <53942.c454010084@nixpkgs.nixlore.dev>
+In-Reply-To: <53942@nixpkgs.nixlore.dev>
+References: <53942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53754#issuecomment-454009593
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53942#issuecomment-454010084
+X-GitHub-Login: voobscout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I am generally for `fetch*` doing certificate validation by default with an option to switch off, and maybe a global config option to switch that off.
-
-Any drawbacks?
+I think that this should also be backported to 18.09, since stuff breaks because of source location change.
