@@ -1,15 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] GHCJS: Fix 8.4 and add 8.6
-Date: Mon, 14 Jan 2019 23:17:18 +0000
-Message-ID: <53978.c454200829@nixpkgs.nixlore.dev>
-In-Reply-To: <53978@nixpkgs.nixlore.dev>
-References: <53978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.munkres: 1.0.6 -> 1.0.12
+Date: Mon, 14 Jan 2019 23:19:34 +0000
+Message-ID: <53971.c454201355@nixpkgs.nixlore.dev>
+In-Reply-To: <53971@nixpkgs.nixlore.dev>
+References: <53971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53978#issuecomment-454200829
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53971#issuecomment-454201355
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this `meta.maintainers = [lib.maintainers.elvishjerricco];` all I need to do for notifications when the build breaks?
+@GrahamcOfBorg build python2.pkgs.munkres python3.pkgs.munkres
