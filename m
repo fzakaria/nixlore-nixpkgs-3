@@ -1,34 +1,28 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvm_{6,7}: enable BPF target, fix bcc
-Date: Mon, 14 Jan 2019 03:30:55 +0000
-Message-ID: <53920.c453895101@nixpkgs.nixlore.dev>
-In-Reply-To: <53920@nixpkgs.nixlore.dev>
-References: <53920@nixpkgs.nixlore.dev>
+Subject: libreoffice-fresh: doesn't build on master
+Date: Mon, 14 Jan 2019 03:35:27 +0000
+Message-ID: <53921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53920#issuecomment-453895101
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53921
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Sun, 13 Jan 2019 19:15:13 -0800, John Ericson <notifications@github.com> wrote:
-> Ericson2314 commented on this pull request.
->
->
->
-> >  , enableSharedLibraries ? true
-> +# Mesa requires AMDGPU target
-> +# BPF is used by bcc
-> +, enableTargets ? [ stdenv.hostPlatform stdenv.targetPlatform "AMDGPU" "BPF" ]
-> +, enablePFM ? !stdenv.isDarwin
->
-> Is this used? Looks like a copy-pasta.
+## Issue description
 
-Yikes, good catch ty.  Fixed!
+Per issue title libreoffice-fresh doesn't build on master - https://hydra.nixos.org/build/87254766/nixlog/1. As far as I can tell this is due to upstream incompatibility with newer poppler. Upstream master appears to contain fixes for poppler up to 0.72 but not 0.73. Those don't apply cleanly to 6.1.4.2 (latest upstream release AFAICT).
 
->
-> --
-> You are receiving this because you authored the thread.
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/pull/53920#pullrequestreview-192009410Non-text part: text/html
+### Steps to reproduce
+
+```
+$ nix-build -A libreoffice-fresh
+```
+
+## Technical details
+
+Nixpkgs master.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/53921
