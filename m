@@ -1,36 +1,59 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] python3.pkgs.aiohttp: 3.5.3 -> 3.5.4
-Date: Mon, 14 Jan 2019 13:45:35 +0000
-Message-ID: <53942.patch.ea27f4706907@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] python.pkgs.pygal: fix build (#53833)
+Date: Mon, 14 Jan 2019 13:45:36 +0000
+Message-ID: <53942.patch.ccd1468da1f0@nixpkgs.nixlore.dev>
 In-Reply-To: <53942@nixpkgs.nixlore.dev>
 References: <53942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53942/commits/ea27f47069076aa011eabeee572a4a11f2f055e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53942/commits/ccd1468da1f07f27a18e752869220ae2e846ad0c
 X-GitHub-Login: voobscout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiohttp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+`pytestrunner` is a required build input.
 
-diff --git a/pkgs/development/python-modules/aiohttp/default.nix b/pkgs/development/python-modules/aiohttp/default.nix
-index 558530e5a85a..90bd7521ea41 100644
---- a/pkgs/development/python-modules/aiohttp/default.nix
-+++ b/pkgs/development/python-modules/aiohttp/default.nix
-@@ -23,11 +23,11 @@
- 
- buildPythonPackage rec {
-   pname = "aiohttp";
--  version = "3.5.3";
-+  version = "3.5.4";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "7967b760d0e96eb7ac6b20a9143112ce5c03a00b4f74d8a5ee66c8e88e6b6800";
-+    sha256 = "9c4c83f4fa1938377da32bc2d59379025ceeee8e24b89f72fcbccd8ca22dc9bf";
+Also we need to explicitly set the locale to pass the tests on darwin.
+---
+ .../python-modules/pygal/default.nix          | 20 ++++++++++++++++++-
+ 1 file changed, 19 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/pygal/default.nix b/pkgs/development/python-modules/pygal/default.nix
+index 8336640443bc..b0d533f5d68d 100644
+--- a/pkgs/development/python-modules/pygal/default.nix
++++ b/pkgs/development/python-modules/pygal/default.nix
+@@ -5,6 +5,7 @@
+ , flask
+ , pyquery
+ , pytest
++, pytestrunner
+ , cairosvg
+ , tinycss
+ , cssselect
+@@ -22,7 +23,24 @@ buildPythonPackage rec {
+     sha256 = "9204f05380b02a8a32f9bf99d310b51aa2a932cba5b369f7a4dc3705f0a4ce83";
    };
  
-   disabled = pythonOlder "3.5";
+-  buildInputs = [ flask pyquery pytest ];
++  buildInputs = [
++    flask
++    pyquery
++
++    # Should be a check input, but upstream lists it under "setup_requires".
++    # https://github.com/Kozea/pygal/issues/430
++    pytestrunner
++  ];
++
++  checkInputs = [
++    pytest
++  ];
++
++  preCheck = ''
++    # necessary on darwin to pass the testsuite
++    export LANG=en_US.UTF-8
++  '';
++
+   propagatedBuildInputs = [ cairosvg tinycss cssselect ]
+     ++ stdenv.lib.optionals (!isPyPy) [ lxml ];
+ 
