@@ -1,25 +1,39 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] attr: fix issues with 2.4.48
-Date: Mon, 14 Jan 2019 22:04:08 +0000
-Message-ID: <53946.c454179129@nixpkgs.nixlore.dev>
-In-Reply-To: <53946@nixpkgs.nixlore.dev>
-References: <53946@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] osquery: fix build
+Date: Mon, 14 Jan 2019 22:06:51 +0000
+Message-ID: <53967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53946#issuecomment-454179129
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53967
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't know much about the change but either it's wrong and should be reverted or it's "right" and non-compliant programs should have their usage flagged or rejected
+###### Motivation for this change
 
-Upstream's reasoning (which sounds sane to me, at least since we haven't really seen tons of failures)
-> Remove <attr/xattr.h> and the syscall wrappers
-The xattr syscalls are provided by glibc since ages, so there is no need to use
-the indirect system call "syscall" anymore.  This removes the need for the
-<attr/xattr.h> header; use <sys/xattr.h> instead.
+It seems as without the appropriate linker flag `-lcrypto` the
+`libcrypto.sh` can't be found by `ld` which broke one of the linker
+processes during compilation.
 
-http://git.savannah.nongnu.org/cgit/attr.git/commit/?id=7921157890d07858d092f4003ca4c6bae9fd2c38
+See also https://hydra.nixos.org/build/87208819
 
-The syscall wrappers have been [partially reverted](http://git.savannah.nongnu.org/cgit/attr.git/commit/?id=14adc898a36948267bfe5c63b399996879e94c98), which I included as a patch.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53967
+base-commit: c74b019ab27b922e4182cc835a970098d84fe5d6
