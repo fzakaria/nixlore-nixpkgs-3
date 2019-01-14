@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] epson-workforce-635-nx625-series: init at 1.0.1
-Date: Mon, 14 Jan 2019 11:02:03 +0000
-Message-ID: <48752.merged.1547463723@nixpkgs.nixlore.dev>
-In-Reply-To: <48752@nixpkgs.nixlore.dev>
-References: <48752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.python2-pythondialog: 3.3.0 -> 3.4.0
+Date: Mon, 14 Jan 2019 23:46:49 +0000
+Message-ID: <48950.c454207369@nixpkgs.nixlore.dev>
+In-Reply-To: <48950@nixpkgs.nixlore.dev>
+References: <48950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48752
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48950#issuecomment-454207369
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff0dc34c1d36c53049a833c3e86806c846deccdb.
+This appears to be already present in master.
+
+cc @FRidh just in case, since you self-assigned this.
