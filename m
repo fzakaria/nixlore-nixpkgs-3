@@ -1,33 +1,23 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] Use Nix-builtin fetchurl where possible
-Date: Mon, 14 Jan 2019 17:50:56 +0000
-Message-ID: <41147.c454097627@nixpkgs.nixlore.dev>
+Date: Mon, 14 Jan 2019 18:58:28 +0000
+Message-ID: <41147.c454120237@nixpkgs.nixlore.dev>
 In-Reply-To: <41147@nixpkgs.nixlore.dev>
 References: <41147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41147#issuecomment-454097627
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41147#issuecomment-454120237
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So far I can't see benefits, except slightly more cleaner in some cases:
+I was thinking that eventually we want all url fetches to be done by Nix itself, instead of the curl cmdline. We still need to support some features of the curl solution, so until those are implemented in Nix, curl will need to be used as fallback. This PR was a first step towards gradually migrating all url fetches to Nix.
 
-> progress updating integration with Nix 2.0
+If 1 curl fetch spoils your build, it is because it is using features not supported by Nix. Explicit usage of builtins would be cool, but a lot of helperfunctions are already referring to the nixpkgs fetchurl.
 
-isn't it already a case? Or would it make `nix-build` to produce `nix build`-like progress bar?
+This PR isn't intended to be a really good and clean solution, but just a way to migrate over to full builtins.fetchurl coverage.
 
-> simplify bootstrapping of Nixpkgs (no more fetchurlBoot)
+As for the download progress (correct me if I'm wrong, because I haven't tried this is a while), it reports downloads using Nix fetchurl differently than using curl. Currently fetches mostly reported as builds, whereas fetches for Nix files and the lines are reported as downloads. It would be nice to have all fetches be reported the same. This PR isn't a full solution for that, but it is a step toward that goal.
 
-you've shown already it doesn't
-
-> configure once, work everywhere with Nix’s netrc. Users behind corporate firewalls may need some special options and needing to change both nix.conf and NIX_CURL_FLAGS to get this to work. That’s a little unintuitive unless you know how Nixpkgs internals work w.r.t. Nix.
-
-because this is a partial `fetchurl` replacement, it still won't work "in general case". Even 1 curl-fetchurl package can spoil a build.
-
-Also, if it gets merged, it will deprecate things like `postFetch` and `urls`, because whenever one adds those, an objection will come: "but wait, this may break someone's setup with netrc!".
-
-So, maybe it would make more sense to replace `fetchrul` with `builtins.fetchurl` only in places, that guarantee not to use any extended attribute (bundix/node2nix/mvn2nix/etc like you've described). Or deprecate extended attributes in Nixpkgs altogether? (unlikely, because we then would want to deprecate mirrors as well, which is no-no)
-
-@bobvanderlinden @matthewbauer what do you think?
+That said, I was only making this PR because of frustration regarding half-functioning netrc file for Nix and thereby the inability to fetch private files needed to set up company environments. This is one of the points blocking potential adoption at my workplace. I cannot 'sell' Nix if it doesn't have a consistent answer for fetching private files.
