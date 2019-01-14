@@ -1,33 +1,31 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "Yegor Timoshenko" <yegortimoshenko@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] matrix-synapse: use python3
-Date: Mon, 14 Jan 2019 13:45:25 +0000
-Message-ID: <53942.patch.a44e9c2a728e@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] ghc844: update hash for d8495549ba9d194815c2d0eaee6797fc7c00756a patch
+Date: Mon, 14 Jan 2019 13:45:26 +0000
+Message-ID: <53942.patch.b371efd0bc4e@nixpkgs.nixlore.dev>
 In-Reply-To: <53942@nixpkgs.nixlore.dev>
 References: <53942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53942/commits/a44e9c2a728e2e035eae2d50c580726fc0ab8323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53942/commits/b371efd0bc4e216f09231e35c610719269cd2658
 X-GitHub-Login: voobscout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/matrix-synapse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/ghc/8.4.4.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index e9d6ab235a8c..ee52b838aea9 100644
---- a/pkgs/servers/matrix-synapse/default.nix
-+++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -1,8 +1,8 @@
--{ lib, stdenv, python2
-+{ lib, stdenv, python3
- , enableSystemd ? true
- }:
+diff --git a/pkgs/development/compilers/ghc/8.4.4.nix b/pkgs/development/compilers/ghc/8.4.4.nix
+index c5fe3c925f00..874580c87aab 100644
+--- a/pkgs/development/compilers/ghc/8.4.4.nix
++++ b/pkgs/development/compilers/ghc/8.4.4.nix
+@@ -112,7 +112,7 @@ stdenv.mkDerivation (rec {
+     ++ stdenv.lib.optional stdenv.isDarwin ./backport-dylib-command-size-limit.patch
+     ++ stdenv.lib.optional (targetPlatform.isAarch32 || targetPlatform.isAarch64) (fetchpatch {
+       url = "https://git.haskell.org/ghc.git/patch/d8495549ba9d194815c2d0eaee6797fc7c00756a";
+-      sha256 = "1czx12qcl088vjn7mqxvyja4b2ia2n09c28br8c777fd0xk069pm";
++      sha256 = "1yjcma507c609bcim4rnxq0gaj2dg4d001jklmbpbqpzqzxkn5sz";
+     });
  
--with python2.pkgs;
-+with python3.pkgs;
- 
- let
-   matrix-synapse-ldap3 = buildPythonPackage rec {
+   postPatch = "patchShebangs .";
