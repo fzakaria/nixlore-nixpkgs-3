@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modules/profiles/minimal: sound is disabled by default
-Date: Sun, 13 Jan 2019 12:47:37 +0000
-Message-ID: <38647.merged.1547383657@nixpkgs.nixlore.dev>
-In-Reply-To: <38647@nixpkgs.nixlore.dev>
-References: <38647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mediathekview: 9 -> 13.2.1
+Date: Mon, 14 Jan 2019 05:35:17 +0000
+Message-ID: <38964.c453905578@nixpkgs.nixlore.dev>
+In-Reply-To: <38964@nixpkgs.nixlore.dev>
+References: <38964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38647
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38964#issuecomment-453905578
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c8c53fcb1154999dabac350bebe12611a0f75024.
+I've updated the PR so it now uses the OracleJRE. As the package isn't usable at the moment otherwise, I think this is the best way to go forward until OpenJFX is supported.
