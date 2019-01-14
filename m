@@ -1,31 +1,41 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] texlive: fix w/poppler 0.73.0
-Date: Mon, 14 Jan 2019 13:45:15 +0000
-Message-ID: <53942.patch.b2eedd6dfff7@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] libunwind: 1.3.0 -> 1.3.1
+Date: Mon, 14 Jan 2019 13:45:16 +0000
+Message-ID: <53942.patch.773f0058e70d@nixpkgs.nixlore.dev>
 In-Reply-To: <53942@nixpkgs.nixlore.dev>
 References: <53942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53942/commits/b2eedd6dfff7beb56c51a13b6c3b84f35b98acfe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53942/commits/773f0058e70de049a253d225b32491307cfd7ab1
 X-GitHub-Login: voobscout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/typesetting/tex/texlive/bin.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+single-commit release:
 
-diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
-index 209cc45eee95..4845c3703dc3 100644
---- a/pkgs/tools/typesetting/tex/texlive/bin.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/bin.nix
-@@ -56,7 +56,7 @@ let
-       cp -pv texk/web2c/pdftexdir/pdftoepdf{-poppler0.70.0,}.cc
-       cp -pv texk/web2c/pdftexdir/pdftosrc{-newpoppler,}.cc
-       # fix build with poppler 0.71
--      find texk/web2c/{lua,pdf}texdir -type f | xargs sed -e 's|gTrue|true|g' -e 's|gFalse|false|g' -e 's|GBool|bool|g' -e 's|getCString|c_str|g' -i
-+      find texk/web2c/{lua,pdf}texdir -type f | xargs sed -e 's|gTrue|true|g' -e 's|gFalse|false|g' -e 's|GBool|bool|g' -e 's|getCString|c_str|g' -e 's|Gulong|unsigned long|g' -e 's|Guint|unsigned int|g' -e 's|Gushort|unsigned short|g' -e 's|Guchar|unsigned char|g' -i
-     '';
+workaround issue with clang + static alias
+
+https://github.com/libunwind/libunwind/commits/v1.3.1
+---
+ pkgs/development/libraries/libunwind/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libunwind/default.nix b/pkgs/development/libraries/libunwind/default.nix
+index ed23aff3c27a..9bea14bd8e85 100644
+--- a/pkgs/development/libraries/libunwind/default.nix
++++ b/pkgs/development/libraries/libunwind/default.nix
+@@ -2,11 +2,11 @@
  
-     # remove when removing synctex-missing-header.patch
+ stdenv.mkDerivation rec {
+   name = "libunwind-${version}";
+-  version = "1.3.0";
++  version = "1.3.1";
+ 
+   src = fetchurl {
+     url = "mirror://savannah/libunwind/${name}.tar.gz";
+-    sha256 = "06jn720nk4qg1nyswlxdq1swn6kbx5a85kc8jw9dw84aqqvxa1zc";
++    sha256 = "1y0l08k6ak1mqbfj6accf9s5686kljwgsl4vcqpxzk5n74wpm6a3";
+   };
+ 
+   patches = [ ./backtrace-only-with-glibc.patch ];
