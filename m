@@ -1,8 +1,8 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] llvm_{6,7}: enable BPF target, fix bcc
-Date: Mon, 14 Jan 2019 14:55:40 +0000
-Message-ID: <53920.closed.1547477740@nixpkgs.nixlore.dev>
+Date: Mon, 14 Jan 2019 14:55:41 +0000
+Message-ID: <53920.merged.1547477741@nixpkgs.nixlore.dev>
 In-Reply-To: <53920@nixpkgs.nixlore.dev>
 References: <53920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into staging as f64843f0f7c0f90396a4d2794050dbd342a40358.
