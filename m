@@ -1,17 +1,16 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.pyvcd: init at 0.1.4
-Date: Mon, 14 Jan 2019 14:31:18 +0000
-Message-ID: <53947.c454023926@nixpkgs.nixlore.dev>
-In-Reply-To: <53947@nixpkgs.nixlore.dev>
-References: <53947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] attr: fix issues with 2.4.48
+Date: Mon, 14 Jan 2019 14:32:24 +0000
+Message-ID: <53946.c454024326@nixpkgs.nixlore.dev>
+In-Reply-To: <53946@nixpkgs.nixlore.dev>
+References: <53946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53947#issuecomment-454023926
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53946#issuecomment-454024326
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ran 0 tests in 0.000s
-
-Please add an appropriate `checkPhase` or - if there are no tests - set `doCheck = false` and add a comment with the reason.
+Hmm, not sure why ofborg complains about this, works locally, though perhaps there is a more portable way to refer to `libc`?
+> attribute 'dev' missing, at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/eval-1-lassulus.ewr1.nix.ci/pkgs/development/libraries/attr/default.nix:32:13
