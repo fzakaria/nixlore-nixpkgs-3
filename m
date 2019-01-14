@@ -1,12 +1,12 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/displayManager: introduce defaultSession
-Date: Mon, 14 Jan 2019 13:20:47 +0000
-Message-ID: <53843.rc247488459@nixpkgs.nixlore.dev>
+Date: Mon, 14 Jan 2019 13:22:20 +0000
+Message-ID: <53843.rc247488903@nixpkgs.nixlore.dev>
 In-Reply-To: <53843.patch.8dc5ff7dcfd1@nixpkgs.nixlore.dev>
 References: <53843@nixpkgs.nixlore.dev> <53843.patch.8dc5ff7dcfd1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53843#discussion_r247488459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53843#discussion_r247488903
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +            ''
 > +              Package, '${p.name}', didn't specificy any session names, as strings, in
 
-Perhaps the message should only be asserted to the three last conjuncts – if `package.check p` fails, there might not be `p.name`.
+```suggestion
+              Package, '${p.name}', did not specify any session names, as strings, in
+```
