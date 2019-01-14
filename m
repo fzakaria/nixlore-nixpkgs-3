@@ -1,35 +1,36 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.fs: 2.1.2 -> 2.2.1
-Date: Mon, 14 Jan 2019 22:47:02 +0000
-Message-ID: <53969@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.fs: 2.1.2 -> 2.2.1
+Date: Mon, 14 Jan 2019 22:47:03 +0000
+Message-ID: <53969.patch.ea02e0e70968@nixpkgs.nixlore.dev>
+In-Reply-To: <53969@nixpkgs.nixlore.dev>
+References: <53969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53969/commits/ea02e0e70968c0b5daae87f07e71a65e7d42a8df
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Noticed out-of-date, no particular reason.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/fs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53969
-base-commit: 80290b95b804bb9b65b1808324a5cea796308d70
+diff --git a/pkgs/development/python-modules/fs/default.nix b/pkgs/development/python-modules/fs/default.nix
+index 5b120c6af37c..04a6aad8f02d 100644
+--- a/pkgs/development/python-modules/fs/default.nix
++++ b/pkgs/development/python-modules/fs/default.nix
+@@ -18,11 +18,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "fs";
+-  version = "2.1.2";
++  version = "2.2.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "6f7e36b6381f353339957784a67bd9d440482b7eaeaff7b1f97249ceb7223f63";
++    sha256 = "2581685468e0e492466170235e1bcda5ed4359c69607c83935afee7d4945ad2d";
+   };
+ 
+   buildInputs = [ pkgs.glibcLocales ];
