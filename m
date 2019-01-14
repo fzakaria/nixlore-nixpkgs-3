@@ -1,61 +1,46 @@
-From: "Jethro Kuan" <jethrokuan95@gmail.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] pythonPackages.pyment: init at 0.3.3
-Date: Mon, 14 Jan 2019 13:45:53 +0000
-Message-ID: <53942.patch.7fc73cd21866@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] check_ssl_cert: update non-determinism patch
+Date: Mon, 14 Jan 2019 13:45:54 +0000
+Message-ID: <53942.patch.3864b47568d2@nixpkgs.nixlore.dev>
 In-Reply-To: <53942@nixpkgs.nixlore.dev>
 References: <53942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53942/commits/7fc73cd21866ce25cc62e591dda87e2d45e22e64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53942/commits/3864b47568d2cb866fcab93a9284feae914ac5e9
 X-GitHub-Login: voobscout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyment/default.nix         | 22 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyment/default.nix
+ .../monitoring/nagios/plugins/check_ssl_cert.nix    | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyment/default.nix b/pkgs/development/python-modules/pyment/default.nix
-new file mode 100644
-index 000000000000..bb27e5b3c3dd
---- /dev/null
-+++ b/pkgs/development/python-modules/pyment/default.nix
-@@ -0,0 +1,22 @@
-+{ lib, buildPythonPackage, fetchPypi }:
-+
-+buildPythonPackage rec {
-+  pname = "pyment";
-+  version = "0.3.3";
-+
-+  src = fetchPypi {
-+    pname = "Pyment";
-+    inherit version;
-+    sha256 = "951a4c52d6791ccec55bc739811169eed69917d3874f5fe722866623a697f39d";
-+  };
-+
-+  # Tests are not included in PyPI tarball
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    homepage = https://github.com/dadadel/pyment;
-+    description = "Create, update or convert docstrings in existing Python files, managing several styles";
-+    license = licenses.gpl3;
-+    maintainers = with maintainers; [ jethro ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9ef65bffa206..57e081c718d7 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3600,6 +3600,8 @@ in {
+diff --git a/pkgs/servers/monitoring/nagios/plugins/check_ssl_cert.nix b/pkgs/servers/monitoring/nagios/plugins/check_ssl_cert.nix
+index 3d811c394cf9..cdfd8ab9beeb 100644
+--- a/pkgs/servers/monitoring/nagios/plugins/check_ssl_cert.nix
++++ b/pkgs/servers/monitoring/nagios/plugins/check_ssl_cert.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, file, openssl, makeWrapper, which, curl }:
++{ stdenv, fetchFromGitHub, file, openssl, makeWrapper, which, curl, fetchpatch }:
  
-   pygpgme = callPackage ../development/python-modules/pygpgme { };
+ stdenv.mkDerivation rec {
+   name = "check_ssl_cert-${version}";
+@@ -11,10 +11,13 @@ stdenv.mkDerivation rec {
+     sha256 = "1jkwii45hynil1jail9gmz4bak066rdi8zfcczicjsa6npbz50w4";
+   };
  
-+  pyment = callPackage ../development/python-modules/pyment { };
-+
-   pylint = if isPy3k then callPackage ../development/python-modules/pylint { }
-            else callPackage ../development/python-modules/pylint/1.9.nix { };
+-  postPatch = ''
+-    substituteInPlace Makefile \
+-      --replace 'YEAR=`date +"%Y"`' 'YEAR=2018'
+-  '';
++  patches = [
++    # https://github.com/matteocorti/check_ssl_cert/pull/114
++    (fetchpatch {
++      url = "https://github.com/matteocorti/check_ssl_cert/commit/2b7aad583d507a70605dd44d918739a65b267bfd.patch";
++      sha256 = "1jk872jgm6k3qc1ks1h3v6p804spjlnxcj2wc8v0hkmwfwiwd2k4";
++    })
++  ];
+ 
+   nativeBuildInputs = [ makeWrapper ];
  
