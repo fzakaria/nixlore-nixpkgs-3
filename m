@@ -1,69 +1,35 @@
-From: "kliu128" <kliu128@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: calibre fails to start: ImportError: No module named css_parser.css
-Date: Mon, 14 Jan 2019 22:50:41 +0000
-Message-ID: <53973@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pkgconf: 1.5.4 -> 1.6.0
+Date: Mon, 14 Jan 2019 22:51:24 +0000
+Message-ID: <53974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53973
-X-GitHub-Login: kliu128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53974
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-When Calibre starts on latest nixos-unstable (3.37), it gives the error: "There was an error during calibre startup. Parts of calibre may not function." With the detailed text:
-```
-calibre, version 3.37.0
-ERROR: Startup error: There was an error during calibre startup. Parts of calibre may not function. Click Show details to learn more.
+https://git.dereferenced.org/pkgconf/pkgconf/src/tag/pkgconf-1.6.0/NEWS
 
-Traceback (most recent call last):
-  File "/nix/store/x0c3c5lb21zxlzxbw29ilv1fnvsdln1y-calibre-3.37.0/lib/calibre/calibre/gui2/main.py", line 290, in initialize_db_stage2
-    self.start_gui(db)
-  File "/nix/store/x0c3c5lb21zxlzxbw29ilv1fnvsdln1y-calibre-3.37.0/lib/calibre/calibre/gui2/main.py", line 229, in start_gui
-    main = self.main = Main(self.opts, gui_debug=self.gui_debug)
-  File "/nix/store/x0c3c5lb21zxlzxbw29ilv1fnvsdln1y-calibre-3.37.0/lib/calibre/calibre/gui2/ui.py", line 157, in __init__
-    ac = self.init_iaction(action)
-  File "/nix/store/x0c3c5lb21zxlzxbw29ilv1fnvsdln1y-calibre-3.37.0/lib/calibre/calibre/gui2/ui.py", line 171, in init_iaction
-    ac = action.load_actual_plugin(self)
-  File "/nix/store/x0c3c5lb21zxlzxbw29ilv1fnvsdln1y-calibre-3.37.0/lib/calibre/calibre/customize/__init__.py", line 612, in load_actual_plugin
-    ac = getattr(importlib.import_module(mod), cls)(gui,
-  File "/nix/store/l95nkqp7bdimqnz9ixay1aahljzsz7vc-python-2.7.15/lib/python2.7/importlib/__init__.py", line 37, in import_module
-    __import__(name)
-  File "/nix/store/x0c3c5lb21zxlzxbw29ilv1fnvsdln1y-calibre-3.37.0/lib/calibre/calibre/gui2/actions/catalog.py", line 13, in <module>
-    from calibre.gui2.tools import generate_catalog
-  File "/nix/store/x0c3c5lb21zxlzxbw29ilv1fnvsdln1y-calibre-3.37.0/lib/calibre/calibre/gui2/tools.py", line 16, in <module>
-    from calibre.gui2.convert.single import Config as SingleConfig
-  File "/nix/store/x0c3c5lb21zxlzxbw29ilv1fnvsdln1y-calibre-3.37.0/lib/calibre/calibre/gui2/convert/single.py", line 18, in <module>
-    from calibre.gui2.convert.look_and_feel import LookAndFeelWidget
-  File "/nix/store/x0c3c5lb21zxlzxbw29ilv1fnvsdln1y-calibre-3.37.0/lib/calibre/calibre/gui2/convert/look_and_feel.py", line 13, in <module>
-    from calibre.gui2.convert.look_and_feel_ui import Ui_Form
-  File "/nix/store/x0c3c5lb21zxlzxbw29ilv1fnvsdln1y-calibre-3.37.0/lib/calibre/calibre/gui2/convert/look_and_feel_ui.py", line 286, in <module>
-    from calibre.gui2.css_transform_rules import RulesWidget
-  File "/nix/store/x0c3c5lb21zxlzxbw29ilv1fnvsdln1y-calibre-3.37.0/lib/calibre/calibre/gui2/css_transform_rules.py", line 13, in <module>
-    from calibre.ebooks.css_transform_rules import (
-  File "/nix/store/x0c3c5lb21zxlzxbw29ilv1fnvsdln1y-calibre-3.37.0/lib/calibre/calibre/ebooks/css_transform_rules.py", line 11, in <module>
-    from css_parser.css import Property, CSSRule
-ImportError: No module named css_parser.css
-```
-Might be due to https://github.com/kovidgoyal/calibre/commit/dd7d8ea3c4f47e315623d882d6b68339da959ab9 switching Calibre to use css-parser, which seems like it isn't packaged in nixpkgs?
+###### Things done
 
-Seems like #53636 didn't catch the issue.
-
-### Steps to reproduce
-
-Run Calibre.
-
-## Technical details
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.14, NixOS, 19.03.git.f1cc4b7 (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2`
- - channels(root): `""`
- - nixpkgs: `/etc/nixos/nixpkgs`
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/53973
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53974
+base-commit: 8b925a8f327ccdc8a54f31860ce398c9859a258d
