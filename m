@@ -1,38 +1,36 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/36] mate.mate.polkit: move gobject-introspection to nativeBuildInputs
-Date: Mon, 14 Jan 2019 14:02:08 +0000
-Message-ID: <53944.patch.e26d22c091f1@nixpkgs.nixlore.dev>
-In-Reply-To: <53944@nixpkgs.nixlore.dev>
-References: <53944@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python.pkgs.recommonmark: 0.4.0 -> 0.5.0
+Date: Mon, 14 Jan 2019 14:03:42 +0000
+Message-ID: <53945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53944/commits/e26d22c091f187d9551d658bc9398e0de02cec7f
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53945
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/mate/mate-polkit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Sphinx was moved to `propagatedBuildInputs` becaused it's listed in `install_requires`: https://github.com/rtfd/recommonmark/blob/0.5.0/setup.py#L28
 
-diff --git a/pkgs/desktops/mate/mate-polkit/default.nix b/pkgs/desktops/mate/mate-polkit/default.nix
-index 9f5c1bb46ee8..5f1dfaa5ba4e 100644
---- a/pkgs/desktops/mate/mate-polkit/default.nix
-+++ b/pkgs/desktops/mate/mate-polkit/default.nix
-@@ -10,13 +10,13 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [
--    pkgconfig
-+    gobject-introspection
-     intltool
-+    pkgconfig
-   ];
- 
-   buildInputs = [
-     gtk3
--    gobject-introspection
-     libappindicator-gtk3
-     libindicator-gtk3
-     polkit
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @FRidh
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53945
+base-commit: 202bee9391593f8e9a1668428e1a72d0f659023b
