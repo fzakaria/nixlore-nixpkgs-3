@@ -1,38 +1,34 @@
-From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
+From: "sbourdeauducq" <sbourdeauducq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] attr: fix issues with 2.4.48
-Date: Mon, 14 Jan 2019 14:21:58 +0000
-Message-ID: <53946.patch.fa565b651012@nixpkgs.nixlore.dev>
-In-Reply-To: <53946@nixpkgs.nixlore.dev>
-References: <53946@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.pyvcd: init at 0.1.4
+Date: Mon, 14 Jan 2019 14:22:14 +0000
+Message-ID: <53947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53946/commits/fa565b651012b34cc9e154ee73906fc2839ce511
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53947
+X-GitHub-Login: sbourdeauducq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add upstream patch to fix issues with fakechroot.
----
- pkgs/development/libraries/attr/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+###### Motivation for this change
+Add the pyvcd Python package required by some electronic design automation tools.
 
-diff --git a/pkgs/development/libraries/attr/default.nix b/pkgs/development/libraries/attr/default.nix
-index 623864529f0f..497262c04d71 100644
---- a/pkgs/development/libraries/attr/default.nix
-+++ b/pkgs/development/libraries/attr/default.nix
-@@ -12,6 +12,14 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ gettext ];
- 
-+  patches = [
-+    # fix fakechroot: https://github.com/dex4er/fakechroot/issues/57
-+    (fetchurl {
-+      url = "https://git.savannah.nongnu.org/cgit/attr.git/patch/?id=14adc898a36948267bfe5c63b399996879e94c98";
-+      sha256 = "0gja54fz79a9ma6b4mprnjxq77l5yg2z9xknlwhmkcrfnam02qxp";
-+    })
-+  ];
-+
-   postPatch = ''
-     for script in install-sh include/install-sh; do
-       patchShebangs $script
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS) - Can't figure it out. Works fine with ``nix-shell --pure``.
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- N/A Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- N/A Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- N/A Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size: < 1MB
+- N/A Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53947
+base-commit: 90ed3868971b0754523f312d7e5b8c37b12b2a79
