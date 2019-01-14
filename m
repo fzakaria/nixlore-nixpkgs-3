@@ -1,30 +1,36 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] haskellPackages.dates: jailbreak
-Date: Mon, 14 Jan 2019 13:45:44 +0000
-Message-ID: <53942.patch.fb277d77cfd5@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] nextcloud: 15.0.0 -> 15.0.2
+Date: Mon, 14 Jan 2019 13:45:45 +0000
+Message-ID: <53942.patch.eed955854750@nixpkgs.nixlore.dev>
 In-Reply-To: <53942@nixpkgs.nixlore.dev>
 References: <53942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53942/commits/fb277d77cfd5be5b8c24e3cecf63274c0a127c7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53942/commits/eed955854750580b08e3a42374fc77236ef476e3
 X-GitHub-Login: voobscout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/servers/nextcloud/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
-index a70a2e309158..bb49a31c0eed 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
-@@ -47,6 +47,7 @@ self: super: {
-   # Test suite does not compile.
-   cereal = dontCheck super.cereal;
-   data-clist = doJailbreak super.data-clist;  # won't cope with QuickCheck 2.12.x
-+  dates = doJailbreak super.dates; # base >=4.9 && <4.12
-   Diff = dontCheck super.Diff;
-   HaTeX = doJailbreak super.HaTeX; # containers >=0.4 && <0.6 is too tight; https://github.com/Daniel-Diaz/HaTeX/issues/126
-   hpc-coveralls = doJailbreak super.hpc-coveralls; # https://github.com/guillaume-nargeot/hpc-coveralls/issues/82
+diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
+index 0d9533b30f25..68f1374bbdc0 100644
+--- a/pkgs/servers/nextcloud/default.nix
++++ b/pkgs/servers/nextcloud/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "nextcloud-${version}";
+-  version = "15.0.0";
++  version = "15.0.2";
+ 
+   src = fetchurl {
+     url = "https://download.nextcloud.com/server/releases/${name}.tar.bz2";
+-    sha256 = "0y7bk1588n5rmmranmmrkajh50074460hr4v052ahg9mf60wbc2v";
++    sha256 = "1shgr81hhxr2k45hqlx06qhyayhbqdi0ndvpcyzdv54rwcrwrx61";
+   };
+ 
+   installPhase = ''
