@@ -1,579 +1,246 @@
 From: "tbenst" <sol@tylerbenster.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/14] julia tests
-Date: Tue, 15 Jan 2019 23:17:05 +0000
-Message-ID: <54016.patch.7a34918a73b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/14] added openmp mkl patch from upstream pull request
+Date: Tue, 15 Jan 2019 23:17:06 +0000
+Message-ID: <54016.patch.8a824594f846@nixpkgs.nixlore.dev>
 In-Reply-To: <54016@nixpkgs.nixlore.dev>
 References: <54016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54016/commits/7a34918a73b9f0715bac01ed0debc9315e3e3e49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54016/commits/8a824594f846754534b5e25d0d95c0d4d4ac3d02
 X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix               |   5 +
- .../0001.1-use-system-utf8proc.patch          |  29 +++
- .../0002-use-system-suitesparse.patch         |  25 ++
- .../compilers/julia-mkl/0004-hardened.patch   |  25 ++
- pkgs/development/compilers/julia-mkl/1.0.nix  |   6 +
- .../compilers/julia-mkl/default.nix           |   6 +
- .../compilers/julia-mkl/shared.nix            | 220 ++++++++++++++++++
- .../compilers/julia-packages/chrootenv.nix    |  65 ++++++
- .../compilers/julia-packages/default.nix      |  25 ++
- .../compilers/julia-packages/julia.nix        |  24 ++
- pkgs/games/steam/chrootenv.nix                |   4 +-
- pkgs/top-level/all-packages.nix               |  13 ++
- 12 files changed, 445 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/development/compilers/julia-mkl/0001.1-use-system-utf8proc.patch
- create mode 100644 pkgs/development/compilers/julia-mkl/0002-use-system-suitesparse.patch
- create mode 100644 pkgs/development/compilers/julia-mkl/0004-hardened.patch
- create mode 100644 pkgs/development/compilers/julia-mkl/1.0.nix
- create mode 100644 pkgs/development/compilers/julia-mkl/default.nix
- create mode 100644 pkgs/development/compilers/julia-mkl/shared.nix
- create mode 100644 pkgs/development/compilers/julia-packages/chrootenv.nix
- create mode 100644 pkgs/development/compilers/julia-packages/default.nix
- create mode 100644 pkgs/development/compilers/julia-packages/julia.nix
+ .../libraries/science/math/mkl/default.nix    | 152 ++++++++++--------
+ .../python-modules/numexpr/default.nix        |   8 +-
+ .../python-modules/numpy/default.nix          |   3 +
+ pkgs/top-level/all-packages.nix               |   6 +-
+ 4 files changed, 101 insertions(+), 68 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index c73cda5ea1cf..17e375f46f37 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -4218,6 +4218,11 @@
-     github = "tazjin";
-     name = "Vincent Ambo";
-   };
-+  tbenst = {
-+    email = "nix@tylerbenster.com";
-+    github = "tbenst";
-+    name = "Tyler Benster";
-+  };
-   teh = {
-     email = "tehunger@gmail.com";
-     github = "teh";
-diff --git a/pkgs/development/compilers/julia-mkl/0001.1-use-system-utf8proc.patch b/pkgs/development/compilers/julia-mkl/0001.1-use-system-utf8proc.patch
-new file mode 100644
-index 000000000000..be4391399f55
---- /dev/null
-+++ b/pkgs/development/compilers/julia-mkl/0001.1-use-system-utf8proc.patch
-@@ -0,0 +1,29 @@
-+From 54a66b5728ec98f44a1768f064509be4fd3f2ef6 Mon Sep 17 00:00:00 2001
-+From: Thomas Tuegel <ttuegel@gmail.com>
-+Date: Sat, 10 Oct 2015 13:09:48 -0500
-+Subject: [PATCH 1/3] use system utf8proc
-+
-+---
-+ src/flisp/Makefile | 6 +++---
-+ 1 file changed, 3 insertions(+), 3 deletions(-)
-+
-+diff --git a/src/flisp/Makefile b/src/flisp/Makefile
-+index bec8624..5437b5c 100644
-+--- a/src/flisp/Makefile
-++++ b/src/flisp/Makefile
-+@@ -24,9 +24,9 @@ DOBJS = $(SRCS:%.c=$(BUILDDIR)/%.dbg.obj)
-+ LLTDIR := ../support
-+ LLT_release := $(BUILDDIR)/$(LLTDIR)/libsupport.a
-+ LLT_debug := $(BUILDDIR)/$(LLTDIR)/libsupport-debug.a
-+-LIBFILES_release := $(LLT_release) $(LIBUV) $(LIBUTF8PROC)
-+-LIBFILES_debug := $(LLT_debug) $(LIBUV) $(LIBUTF8PROC)
-+-LIBS :=
-++LIBFILES_release := $(LLT_release) $(LIBUV)
-++LIBFILES_debug := $(LLT_debug) $(LIBUV)
-++LIBS := $(LIBUTF8PROC)
-+ ifneq ($(OS),WINNT)
-+ LIBS += -lpthread
-+ endif
-+-- 
-+2.5.2
-+
-diff --git a/pkgs/development/compilers/julia-mkl/0002-use-system-suitesparse.patch b/pkgs/development/compilers/julia-mkl/0002-use-system-suitesparse.patch
-new file mode 100644
-index 000000000000..17f49ad5ca9f
---- /dev/null
-+++ b/pkgs/development/compilers/julia-mkl/0002-use-system-suitesparse.patch
-@@ -0,0 +1,25 @@
-+From e2b0ed6664fe4adfd0f9ce8fa14732d47b30ab5c Mon Sep 17 00:00:00 2001
-+From: Thomas Tuegel <ttuegel@gmail.com>
-+Date: Sat, 10 Oct 2015 16:18:53 -0500
-+Subject: [PATCH 2/3] use system suitesparse
-+
-+---
-+ base/sparse/cholmod.jl | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/base/sparse/cholmod.jl b/base/sparse/cholmod.jl
-+index ec7e980..f834cc1 100644
-+--- a/base/sparse/cholmod.jl
-++++ b/base/sparse/cholmod.jl
-+@@ -151,7 +151,7 @@ function __init__()
-+ 
-+         # Register gc tracked allocator if CHOLMOD is new enough
-+         if current_version >= v"3.0.0"
-+-            cnfg = cglobal((:SuiteSparse_config, :libsuitesparseconfig), Ptr{Void})
-++            cnfg = cglobal((:SuiteSparse_config, :libsuitesparse), Ptr{Void})
-+             unsafe_store!(cnfg, cglobal(:jl_malloc, Ptr{Void}), 1)
-+             unsafe_store!(cnfg, cglobal(:jl_calloc, Ptr{Void}), 2)
-+             unsafe_store!(cnfg, cglobal(:jl_realloc, Ptr{Void}), 3)
-+-- 
-+2.5.2
-+
-diff --git a/pkgs/development/compilers/julia-mkl/0004-hardened.patch b/pkgs/development/compilers/julia-mkl/0004-hardened.patch
-new file mode 100644
-index 000000000000..901f967c9d55
---- /dev/null
-+++ b/pkgs/development/compilers/julia-mkl/0004-hardened.patch
-@@ -0,0 +1,25 @@
-+From eddb251a00ace6e63e32e7dcb9e1ec632cac14e0 Mon Sep 17 00:00:00 2001
-+From: Will Dietz <w@wdtz.org>
-+Date: Wed, 1 Feb 2017 06:09:49 -0600
-+Subject: [PATCH] Set pax flags on julia binaries to disable memory protection.
-+
-+---
-+ Makefile | 2 ++
-+ 1 file changed, 2 insertions(+)
-+
-+diff --git a/Makefile b/Makefile
-+index 0e28cc87b..aab8cfa8d 100644
-+--- a/Makefile
-++++ b/Makefile
-+@@ -91,6 +91,8 @@ julia-src-release julia-src-debug : julia-src-% : julia-deps julia_flisp.boot.in
-+ 
-+ julia-ui-release julia-ui-debug : julia-ui-% : julia-src-%
-+ 	@$(MAKE) $(QUIET_MAKE) -C $(BUILDROOT)/ui julia-$*
-++	@echo "setting PaX flags on $(JULIA_EXECUTABLE_$*)"
-++	@paxctl -czexm $(JULIA_EXECUTABLE_$*)
-+ 
-+ julia-inference : julia-base julia-ui-$(JULIA_BUILD_MODE) $(build_prefix)/.examples
-+ 	@$(MAKE) $(QUIET_MAKE) -C $(BUILDROOT) $(build_private_libdir)/inference.ji JULIA_BUILD_MODE=$(JULIA_BUILD_MODE)
-+-- 
-+2.11.0
-+
-diff --git a/pkgs/development/compilers/julia-mkl/1.0.nix b/pkgs/development/compilers/julia-mkl/1.0.nix
-new file mode 100644
-index 000000000000..528a0d26d056
---- /dev/null
-+++ b/pkgs/development/compilers/julia-mkl/1.0.nix
-@@ -0,0 +1,6 @@
-+import ./shared.nix {
-+  majorVersion = "1";
-+  minorVersion = "0";
-+  maintenanceVersion = "1";
-+  src_sha256 = "0bqb5c63c7jnb753nplqj5v4k9pvh792k8y4b1n5pq8jiibr86i0";
-+}
-diff --git a/pkgs/development/compilers/julia-mkl/default.nix b/pkgs/development/compilers/julia-mkl/default.nix
-new file mode 100644
-index 000000000000..528a0d26d056
---- /dev/null
-+++ b/pkgs/development/compilers/julia-mkl/default.nix
-@@ -0,0 +1,6 @@
-+import ./shared.nix {
-+  majorVersion = "1";
-+  minorVersion = "0";
-+  maintenanceVersion = "1";
-+  src_sha256 = "0bqb5c63c7jnb753nplqj5v4k9pvh792k8y4b1n5pq8jiibr86i0";
-+}
-diff --git a/pkgs/development/compilers/julia-mkl/shared.nix b/pkgs/development/compilers/julia-mkl/shared.nix
-new file mode 100644
-index 000000000000..71f995aa4976
---- /dev/null
-+++ b/pkgs/development/compilers/julia-mkl/shared.nix
-@@ -0,0 +1,220 @@
-+{ majorVersion
-+, minorVersion
-+, maintenanceVersion
-+, src_sha256
-+}:
-+{ stdenv, fetchurl, fetchzip, pkgs
-+# build tools
-+, gfortran, m4, makeWrapper, patchelf, perl, which, python2, paxctl
-+, llvm, cmake
-+# libjulia dependencies
-+, libunwind, readline, utf8proc, zlib
-+# standard library dependencies
-+, curl, fftwSinglePrec, fftw, gmp, libgit2, mpfr, openlibm, openspecfun, pcre2
-+# linear algebra
-+, mkl, openmp
-+# Darwin frameworks
-+, CoreServices, ApplicationServices
-+}:
-+
-+with stdenv.lib;
-+
-+
+diff --git a/pkgs/development/libraries/science/math/mkl/default.nix b/pkgs/development/libraries/science/math/mkl/default.nix
+index 37814047f975..36e372bc0074 100644
+--- a/pkgs/development/libraries/science/math/mkl/default.nix
++++ b/pkgs/development/libraries/science/math/mkl/default.nix
+@@ -1,74 +1,18 @@
+-{ stdenvNoCC, writeText, fetchurl, rpmextract, undmg }:
++{ stdenvNoCC, writeText, fetchurl, rpmextract, undmg, openmp }:
+ /*
+-  Some (but not all) mkl functions require openmp, but Intel does not add these
+-  to SO_NEEDED and instructs users to put openmp on their LD_LIBRARY_PATH. If
+-  you are using mkl and your library/application is using some of the functions
+-  that require openmp, add a setupHook like this to your package:
+-
+-  setupHook = writeText "setup-hook.sh" ''
+-    addOpenmp() {
+-        addToSearchPath LD_LIBRARY_PATH ${openmp}/lib
+-    }
+-    addEnvHooks "$targetOffset" addOpenmp
+-  '';
+-
+-  We do not add the setup hook here, because avoiding it allows this large
+-  package to be a fixed-output derivation with better cache efficiency.
+- */
+-
+-stdenvNoCC.mkDerivation rec {
+-  name = "mkl-${version}";
++  Some mkl functions require openmp, but Intel does not add these to SO_NEEDED
++  and instructs users to put openmp on their LD_LIBRARY_PATH. Since the mkl
++  package is large and changes very infrequently, we make a fixed-output pkg
++  with the extracted RPM contents, then wrap it with an openmp-dependent
++  derivation with the appropriate setupHook. Note that we cannot add an
++  SO_NEEDED entry directly to the library via patchelf, since the license
++  prevents modification.
++*/
 +let
-+  dsfmtVersion = "2.2.3";
-+  dsfmt = fetchurl {
-+    url = "http://www.math.sci.hiroshima-u.ac.jp/~m-mat/MT/SFMT/dSFMT-src-${dsfmtVersion}.tar.gz";
-+    sha256 = "03kaqbjbi6viz0n33dk5jlf6ayxqlsq4804n7kwkndiga9s4hd42";
-+  };
-+
-+  libuvVersion = "ed3700c849289ed01fe04273a7bf865340b2bd7e";
-+  libuv = fetchurl {
-+    url = "https://api.github.com/repos/JuliaLang/libuv/tarball/${libuvVersion}";
-+    sha256 = "137w666zsjw1p0ma3lf94d75hr1q45sgkfmbizkyji2qm57cnxjs";
-+  };
-+
-+  rmathVersion = "0.1";
-+  rmath-julia = fetchurl {
-+    url = "https://api.github.com/repos/JuliaLang/Rmath-julia/tarball/v${rmathVersion}";
-+    sha256 = "1qyps217175qhid46l8f5i1v8i82slgp23ia63x2hzxwfmx8617p";
-+  };
-+
-+  virtualenvVersion = "15.0.0";
-+  virtualenv = fetchurl {
-+    url = "mirror://pypi/v/virtualenv/virtualenv-${virtualenvVersion}.tar.gz";
-+    sha256 = "06fw4liazpx5vf3am45q2pdiwrv0id7ckv7n6zmpml29x6vkzmkh";
-+  };
-+
-+  libwhichVersion = "81e9723c0273d78493dc8c8ed570f68d9ce7e89e";
-+  libwhich = fetchurl {
-+    url = "https://api.github.com/repos/vtjnash/libwhich/tarball/${libwhichVersion}";
-+    sha256 = "1p7zg31kpmpbmh1znrk1xrbd074agx13b9q4dcw8n2zrwwdlbz3b";
-+  };
-+
-+  llvmVersion = "6.0.0";
-+  llvm = fetchurl {
-+    url = "http://releases.llvm.org/6.0.0/llvm-${llvmVersion}.src.tar.xz";
-+    sha256 = "0224xvfg6h40y5lrbnb9qaq3grmdc5rg00xq03s1wxjfbf8krx8z";
-+  };
-+
-+  suitesparseVersion = "4.4.5";
-+  suitesparse = fetchurl {
-+    url = "http://faculty.cse.tamu.edu/davis/SuiteSparse/SuiteSparse-${suitesparseVersion}.tar.gz";
-+    sha256 = "1jcbxb8jx5wlcixzf6n5dca2rcfx6mlcms1k2rl5gp67ay3bix43";
-+  };
-+  version = "${majorVersion}.${minorVersion}.${maintenanceVersion}";
-+in
-+
-+stdenv.mkDerivation rec {
-+  pname = "julia";
-+  inherit version;
-+  name = "${pname}-${version}";
-+
-+  src = fetchzip {
-+    url = "https://github.com/JuliaLang/${pname}/releases/download/v${version}/${name}.tar.gz";
-+    sha256 = src_sha256;
-+  };
-+
-+  setupHook = pkgs.writeText "setup-hook.sh" ''
-+    addOpenmp() {
-+        addToSearchPath LD_LIBRARY_PATH ${openmp}/lib
-+    }
-+    addEnvHooks "$targetOffset" addOpenmp
-+  '';
-+
-+  prePatch = ''
-+    export PATH=$PATH:${cmake}/bin
-+    mkdir deps/srccache
-+    cp "${dsfmt}" "./deps/srccache/dsfmt-${dsfmtVersion}.tar.gz"
-+    cp "${rmath-julia}" "./deps/srccache/Rmath-julia-${rmathVersion}.tar.gz"
-+    cp "${libuv}" "./deps/srccache/libuv-${libuvVersion}.tar.gz"
-+    cp "${virtualenv}" "./deps/srccache/virtualenv-${virtualenvVersion}.tar.gz"
-+    cp "${libwhich}" "./deps/srccache/libwhich-${libwhichVersion}.tar.gz"
-+    cp "${llvm}" "./deps/srccache/llvm-${llvmVersion}.src.tar.xz"
-+    cp "${suitesparse}" "./deps/srccache/SuiteSparse-${suitesparseVersion}.tar.gz"
-+  '';
-+
-+  patches = [
-+    ./0001.1-use-system-utf8proc.patch
-+  ] ++ stdenv.lib.optional stdenv.needsPax ./0004-hardened.patch;
-+
-+  postPatch = ''
-+    patchShebangs . contrib
-+    for i in backtrace cmdlineargs; do
-+      mv test/$i.jl{,.off}
-+      touch test/$i.jl
-+    done
-+    rm stdlib/Sockets/test/runtests.jl && touch stdlib/Sockets/test/runtests.jl
-+    rm stdlib/Distributed/test/runtests.jl && touch stdlib/Distributed/test/runtests.jl
-+    sed -e 's/Invalid Content-Type:/invalid Content-Type:/g' -i ./stdlib/LibGit2/test/libgit2.jl
-+    sed -e 's/Failed to resolve /failed to resolve /g' -i ./stdlib/LibGit2/test/libgit2.jl
-+  '';
-+
-+  buildInputs = [
-+    fftw fftwSinglePrec gmp libgit2 libunwind mpfr
-+    pcre2.dev mkl openlibm openspecfun readline utf8proc
-+    zlib openmp
-+  ]
-+  ++ stdenv.lib.optionals stdenv.isDarwin [CoreServices ApplicationServices]
-+  ;
-+
-+  nativeBuildInputs = [ curl gfortran m4 makeWrapper patchelf perl python2 which ]
-+    ++ stdenv.lib.optional stdenv.needsPax paxctl;
-+
-+  makeFlags =
-+    let
-+      arch = head (splitString "-" stdenv.system);
-+      march = { "x86_64" = "x86-64"; "i686" = "pentium4"; }."${arch}"
-+              or (throw "unsupported architecture: ${arch}");
-+      # Julia requires Pentium 4 (SSE2) or better
-+      cpuTarget = { "x86_64" = "x86-64"; "i686" = "pentium4"; }."${arch}"
-+                  or (throw "unsupported architecture: ${arch}");
-+    in [
-+      "ARCH=${arch}"
-+      "MARCH=${march}"
-+      "JULIA_CPU_TARGET=${cpuTarget}"
-+      "PREFIX=$(out)"
-+      "prefix=$(out)"
-+      "SHELL=${stdenv.shell}"
-+
-+      /* "USE_SYSTEM_BLAS=1"
-+      "USE_BLAS64=${if openblas.blas64 then "1" else "0"}"
-+      "LIBBLAS=-lopenblas"
-+      "LIBBLASNAME=libopenblas" */
-+      "USE_INTEL_MKL=1"
-+
-+      /* "USE_SYSTEM_LAPACK=1"
-+      "LIBLAPACK=-lopenblas"
-+      "LIBLAPACKNAME=libopenblas" */
-+
-+      "USE_SYSTEM_FFTW=1"
-+      "USE_SYSTEM_GMP=1"
-+      "USE_SYSTEM_LIBGIT2=1"
-+      "USE_SYSTEM_LIBUNWIND=1"
-+
-+      #"USE_SYSTEM_LLVM=1"
-+      "LLVM_VER=6.0.0"
-+
-+      "USE_SYSTEM_MPFR=1"
-+      "USE_SYSTEM_OPENLIBM=1"
-+      "USE_SYSTEM_OPENSPECFUN=1"
-+      "USE_SYSTEM_PATCHELF=1"
-+      "USE_SYSTEM_PCRE=1"
-+      "PCRE_CONFIG=${pcre2.dev}/bin/pcre2-config"
-+      "PCRE_INCL_PATH=${pcre2.dev}/include/pcre2.h"
-+      "USE_SYSTEM_READLINE=1"
-+      "USE_SYSTEM_UTF8PROC=1"
-+      "USE_SYSTEM_ZLIB=1"
-+    ];
-+
-+  NIX_CFLAGS_COMPILE = [ "-fPIC" ];
-+
-+  LD_LIBRARY_PATH = makeLibraryPath [
-+    fftw fftwSinglePrec gmp libgit2 mpfr mkl openlibm
-+    openspecfun pcre2
-+  ];
-+
-+  dontStrip = true;
-+  dontPatchELF = true;
-+
-+  enableParallelBuilding = true;
-+
-+  doCheck = !stdenv.isDarwin;
-+  checkTarget = "testall";
-+  # Julia's tests require read/write access to $HOME
-+  preCheck = ''
-+    export HOME="$NIX_BUILD_TOP"
-+  '';
-+
-+  preBuild = ''
-+    sed -e '/^install:/s@[^ ]*/doc/[^ ]*@@' -i Makefile
-+    sed -e '/[$](DESTDIR)[$](docdir)/d' -i Makefile
-+    export LD_LIBRARY_PATH=${LD_LIBRARY_PATH}
-+  '';
-+
-+  postInstall = ''
-+    # Symlink shared libraries from LD_LIBRARY_PATH into lib/julia,
-+    # as using a wrapper with LD_LIBRARY_PATH causes segmentation
-+    # faults when program returns an error:
-+    #   $ julia -e 'throw(Error())'
-+    find $(echo $LD_LIBRARY_PATH | sed 's|:| |g') -maxdepth 1 -name '*.${if stdenv.isDarwin then "dylib" else "so"}*' | while read lib; do
-+      if [[ ! -e $out/lib/julia/$(basename $lib) ]]; then
-+        ln -sv $lib $out/lib/julia/$(basename $lib)
-+      fi
-+    done
-+  '';
-+
-+  passthru = {
-+    inherit majorVersion minorVersion maintenanceVersion;
-+    site = "share/julia/site/v${majorVersion}.${minorVersion}";
-+  };
-+
-+  meta = {
-+    description = "High-level performance-oriented dynamical language for technical computing";
-+    homepage = https://julialang.org/;
-+    license = stdenv.lib.licenses.mit;
-+    maintainers = with stdenv.lib.maintainers; [ raskin rob garrison ];
-+    platforms = [ "i686-linux" "x86_64-linux" "x86_64-darwin" ];
-+    broken = stdenv.isi686;
-+  };
-+}
-diff --git a/pkgs/development/compilers/julia-packages/chrootenv.nix b/pkgs/development/compilers/julia-packages/chrootenv.nix
-new file mode 100644
-index 000000000000..1a6b56368ff6
---- /dev/null
-+++ b/pkgs/development/compilers/julia-packages/chrootenv.nix
-@@ -0,0 +1,65 @@
-+{ stdenv, lib, writeScript, buildFHSUserEnv, julia-manifest }:
-+
-+with builtins;
-+let commonTargetPkgs = pkgs: with pkgs; [
-+    /* gnumake
-+    gcc
-+    clang
-+    python
-+    gfortran
-+    perl
-+    m4
-+    gawk
-+    git
-+    patch
-+    cmake
-+    pkgconfig
-+    mkl */
-+    wget
-+    julia
-+  ];
-+
-+  /* setupHook = writeText "setup-hook.sh" ''
-+    addOpenmp() {
-+        addToSearchPath LD_LIBRARY_PATH ${openmp}/lib
-+    }
-+    addEnvHooks "$targetOffset" addOpenmp
-+  ''; */
-+in
-+buildFHSUserEnv {
-+  name = "julia-chroot";
-+  targetPkgs = commonTargetPkgs;
-+  extraBuildCommands = ''
-+    FILE="${julia-manifest}"
-+    DIR="$(dirname "$FILE")"
-+    mkdir -p $DIR
-+    if [ ! -f $FILE ]; then
-+      echo "Creating empty $FILE"
-+      touch $FILE
-+    fi
-+  '';
-+
-+  passthru.run = buildFHSUserEnv {
-+    name = "julia-run";
-+
-+    targetPkgs = commonTargetPkgs;
-+
-+    runScript = writeScript "julia-run" ''
-+      #!${stdenv.shell}
-+      shift
-+      exec -- julia "$@"
-+    '';
-+  };
-+
-+  passthru.rebuild = buildFHSUserEnv {
-+    name = "julia-rebuild";
-+
-+    targetPkgs = commonTargetPkgs;
-+
-+    runScript = writeScript "julia-rebuild" ''
-+      #!${stdenv.shell}
-+      cp ${julia-manifest} ${getEnv "HOME"}/.julia/environments/v1.0/Manifest.toml
-+      julia -e "using Pkg; Pkg.instantiate()"
-+    '';
-+  };
-+}
-diff --git a/pkgs/development/compilers/julia-packages/default.nix b/pkgs/development/compilers/julia-packages/default.nix
-new file mode 100644
-index 000000000000..8aa634f8ca1f
---- /dev/null
-+++ b/pkgs/development/compilers/julia-packages/default.nix
-@@ -0,0 +1,25 @@
-+{ pkgs, newScope, writeScript, stdenv}:
-+
-+with builtins;
-+let
-+  callPackage = newScope self;
-+
-+  self = rec {
-+    julia-manifest = "${getEnv "HOME"}" + "/.config/julia-nix/Manifest.toml";
-+    /* julia-binary = callPackage ./julia.nix { }; */
-+    julia-chroot = callPackage ./chrootenv.nix { };
-+    julia-run = julia-chroot.run;
-+    julia-freeze = writeScript "julia-freeze" ''
-+    #!${stdenv.shell}
-+    cp ${getEnv "HOME"}/.julia/environments/v1.0/Manifest.toml ${julia-manifest}
-+    '';
-+    julia-rebuild = julia-chroot.rebuild;
-+  };
-+
-+in self
-+
-+/*
-+TODO
-+test rebuild / freeze with current nux Julia
-+create julia-mkl package
-+ */
-diff --git a/pkgs/development/compilers/julia-packages/julia.nix b/pkgs/development/compilers/julia-packages/julia.nix
-new file mode 100644
-index 000000000000..6a7e515086ca
---- /dev/null
-+++ b/pkgs/development/compilers/julia-packages/julia.nix
-@@ -0,0 +1,24 @@
-+{stdenv, fetchurl}:
-+
-+stdenv.mkDerivation rec {
-+  name = "julia-binary-${version}";
-+  version = "1.0.2";
-+
-+  src = fetchurl {
-+    url = "https://julialang-s3.julialang.org/bin/linux/x64/1.0/julia-1.0.2-linux-x86_64.tar.gz";
-+    sha256 = "0hpisary2n00vya6fxlfbzpkz2s82gi7lzgjsm3ari1wfm4kksg0";
-+  };
-+
-+  /* dontBuild = true; */
-+  installPhase = ''
-+    cp -r . $out
-+  '';
-+  phases = ["unpackPhase" "installPhase"];
-+
-+  meta = with stdenv.lib; {
-+    description = "The Julia Programming Language - binary distribution";
-+    homepage = https://julialang.org/;
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ tbenst ];
-+  };
-+}
-diff --git a/pkgs/games/steam/chrootenv.nix b/pkgs/games/steam/chrootenv.nix
-index 2762155d63ce..85d106db8785 100644
---- a/pkgs/games/steam/chrootenv.nix
-+++ b/pkgs/games/steam/chrootenv.nix
-@@ -193,7 +193,7 @@ in buildFHSUserEnv rec {
-     **
-     WARNING: Steam is not set up. Add the following options to /etc/nixos/configuration.nix
-     and then run \`sudo nixos-rebuild switch\`:
--    { 
-+    {
-       hardware.opengl.driSupport32Bit = true;
-       hardware.pulseaudio.support32Bit = true;
-     }
-@@ -223,7 +223,7 @@ in buildFHSUserEnv rec {
-       fi
-       shift
-       ${lib.optionalString (!nativeOnly) "export LD_LIBRARY_PATH=${lib.concatStringsSep ":" ldPath}:$LD_LIBRARY_PATH"}
--      exec -- "$run" "$@"
-+      exec -- julia "$@"
-     '';
+   version = "${date}.${rel}";
+   date = "2019.0";
+   rel = "117";
+ 
+-  src = if stdenvNoCC.isDarwin
+-    then
+-      (fetchurl {
+-        url = "http://registrationcenter-download.intel.com/akdlm/irc_nas/tec/13565/m_mkl_${version}.dmg";
+-        sha256 = "1f1jppac7vqwn00hkws0p4njx38ajh0n25bsjyb5d7jcacwfvm02";
+-      })
+-    else
+-      (fetchurl {
+-        url = "http://registrationcenter-download.intel.com/akdlm/irc_nas/tec/13575/l_mkl_${version}.tgz";
+-        sha256 = "1bf7i54iqlf7x7fn8kqwmi06g30sxr6nq3ac0r871i6g0p3y47sf";
+-      });
+-
+-  buildInputs = if stdenvNoCC.isDarwin then [ undmg ] else [ rpmextract ];
+-
+-  buildPhase = if stdenvNoCC.isDarwin then ''
+-      for f in Contents/Resources/pkg/*.tgz; do
+-          tar xzvf $f
+-      done
+-  '' else ''
+-    rpmextract rpm/intel-mkl-common-c-${date}-${rel}-${date}-${rel}.noarch.rpm
+-    rpmextract rpm/intel-mkl-core-rt-${date}-${rel}-${date}-${rel}.x86_64.rpm
+-  '';
+-
+-  installPhase = if stdenvNoCC.isDarwin then ''
+-      mkdir -p $out/lib
+-      cp -r compilers_and_libraries_${version}/mac/mkl/include $out/
+-      cp -r compilers_and_libraries_${version}/mac/mkl/lib/* $out/lib/
+-      cp -r compilers_and_libraries_${version}/licensing/mkl/en/license.txt $out/lib/
+-  '' else ''
+-      mkdir -p $out/lib
+-      cp -r opt/intel/compilers_and_libraries_${version}/linux/mkl/include $out/
+-      cp -r opt/intel/compilers_and_libraries_${version}/linux/mkl/lib/intel64_lin/* $out/lib/
+-      cp license.txt $out/lib/
+-  '';
+-
+-  # Per license agreement, do not modify the binary
+-  dontStrip = true;
+-  dontPatchELF = true;
+-
+-  # Since these are unmodified binaries from Intel, they do not depend on stdenv
+-  # and we can make them fixed-output derivations for cache efficiency.
+-  outputHashAlgo = "sha256";
+-  outputHashMode = "recursive";
+-  outputHash = if stdenvNoCC.isDarwin
+-    then "1224dln7n8px1rk8biiggf77wjhxh8mzw0hd8zlyjm8i6j8w7i12"
+-    else "0d8ai0wi8drp071acqkm1wv6vyg12010y843y56zzi1pql81xqvx";
+-
+   meta = with stdenvNoCC.lib; {
+     description = "Intel Math Kernel Library";
+     longDescription = ''
+@@ -82,4 +26,80 @@ stdenvNoCC.mkDerivation rec {
+     platforms = [ "x86_64-linux" "x86_64-darwin" ];
+     maintainers = [ maintainers.bhipple ];
    };
++
++  mkl-unwrapped = stdenvNoCC.mkDerivation rec {
++    name = "mkl-unwrapped-${version}";
++
++    src = if stdenvNoCC.isDarwin
++      then
++        (fetchurl {
++          url = "http://registrationcenter-download.intel.com/akdlm/irc_nas/tec/13565/m_mkl_${version}.dmg";
++          sha256 = "1f1jppac7vqwn00hkws0p4njx38ajh0n25bsjyb5d7jcacwfvm02";
++        })
++      else
++        (fetchurl {
++          url = "http://registrationcenter-download.intel.com/akdlm/irc_nas/tec/13575/l_mkl_${version}.tgz";
++          sha256 = "1bf7i54iqlf7x7fn8kqwmi06g30sxr6nq3ac0r871i6g0p3y47sf";
++        });
++
++    buildInputs = if stdenvNoCC.isDarwin then [ undmg ] else [ rpmextract ];
++
++    buildPhase = if stdenvNoCC.isDarwin then ''
++        for f in Contents/Resources/pkg/*.tgz; do
++            tar xzvf $f
++        done
++    '' else ''
++      rpmextract rpm/intel-mkl-common-c-${date}-${rel}-${date}-${rel}.noarch.rpm
++      rpmextract rpm/intel-mkl-core-rt-${date}-${rel}-${date}-${rel}.x86_64.rpm
++    '';
++
++    installPhase = if stdenvNoCC.isDarwin then ''
++        mkdir -p $out/lib
++        cp -r compilers_and_libraries_${version}/mac/mkl/include $out/
++        cp -r compilers_and_libraries_${version}/mac/mkl/lib/* $out/lib/
++        cp -r compilers_and_libraries_${version}/licensing/mkl/en/license.txt $out/lib/
++    '' else ''
++        mkdir -p $out/lib
++        cp -r opt/intel/compilers_and_libraries_${version}/linux/mkl/include $out/
++        cp -r opt/intel/compilers_and_libraries_${version}/linux/mkl/lib/intel64_lin/* $out/lib/
++        cp license.txt $out/lib/
++    '';
++
++    # Per license agreement, do not modify the binary
++    dontStrip = true;
++    dontPatchELF = true;
++
++    # Since these are unmodified binaries from Intel, they do not depend on stdenv
++    # and we can make them fixed-output derivations for cache efficiency.
++    outputHashAlgo = "sha256";
++    outputHashMode = "recursive";
++    outputHash = if stdenvNoCC.isDarwin
++      then "1224dln7n8px1rk8biiggf77wjhxh8mzw0hd8zlyjm8i6j8w7i12"
++      else "0d8ai0wi8drp071acqkm1wv6vyg12010y843y56zzi1pql81xqvx";
++
++    inherit meta;
++  };
++
++  libvar = if stdenvNoCC.isDarwin then "DYLD_LIBRARY_PATH" else "LD_LIBRARY_PATH";
++in {
++  inherit mkl-unwrapped;
++
++  mkl = stdenvNoCC.mkDerivation {
++    name = "mkl-${version}";
++    inherit meta;
++
++    buildCommand = ''
++      mkdir -p $out/nix-support
++      for f in ${mkl-unwrapped}/*; do
++          ln -s $f $out/
++      done
++
++      cat << EOM > $out/nix-support/setup-hook
++      addOpenmp() {
++          addToSearchPath ${libvar} ${openmp}/lib
++      }
++      addEnvHooks "$targetOffset" addOpenmp
++      EOM
++    '';
++  };
  }
+diff --git a/pkgs/development/python-modules/numexpr/default.nix b/pkgs/development/python-modules/numexpr/default.nix
+index 6e237b2bd9ed..280b11706a17 100644
+--- a/pkgs/development/python-modules/numexpr/default.nix
++++ b/pkgs/development/python-modules/numexpr/default.nix
+@@ -14,6 +14,12 @@ buildPythonPackage rec {
+     sha256 = "ee8bc7201aa2f1962c67d27c326a11eef9df887d7b87b1278a1d4e722bf44375";
+   };
+ 
++  # Remove existing site.cfg, use the one we built for numpy.
++  preBuild = ''
++    rm site.cfg
++    ln -s ${numpy.cfg} site.cfg
++  '';
++
+   propagatedBuildInputs = [ numpy ];
+ 
+   # Run the test suite.
+@@ -35,4 +41,4 @@ buildPythonPackage rec {
+     homepage = "https://github.com/pydata/numexpr";
+     license = lib.licenses.mit;
+   };
+-}
+\ No newline at end of file
++}
+diff --git a/pkgs/development/python-modules/numpy/default.nix b/pkgs/development/python-modules/numpy/default.nix
+index 87428f4563d9..5bf4bacce6ab 100644
+--- a/pkgs/development/python-modules/numpy/default.nix
++++ b/pkgs/development/python-modules/numpy/default.nix
+@@ -14,6 +14,9 @@ buildPythonPackage rec {
+   nativeBuildInputs = [ gfortran pytest ];
+   buildInputs = [ blas ];
+ 
++  # If the blas imlementation is MKL, we need to propagate it for the setup-hook.
++  propagatedBuildInputs = [ ] ++ lib.optional (blasImplementation == "mkl") blas;
++
+   patches = lib.optionals (python.hasDistutilsCxxPatch or false) [
+     # We patch cpython/distutils to fix https://bugs.python.org/issue1222585
+     # Patching of numpy.distutils is needed to prevent it from undoing the
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a79b6f8275ad..1eca1c2ac810 100644
+index 1eca1c2ac810..618b5b493dfb 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7128,6 +7128,19 @@ with pkgs;
+@@ -21283,7 +21283,11 @@ with pkgs;
  
-   julia = julia_06;
+   m4rie = callPackage ../development/libraries/science/math/m4rie { };
  
-+  julia-mkl_10 = callPackage ../development/compilers/julia-mkl/1.0.nix {
-+    gmp = gmp6;
-+    inherit (darwin.apple_sdk.frameworks) CoreServices ApplicationServices;
+-  mkl = callPackage ../development/libraries/science/math/mkl { };
++  mkl-pkgs = callPackage ../development/libraries/science/math/mkl {
 +    inherit (llvmPackages) openmp;
 +  };
 +
-+  julia-mkl = julia-mkl_10;
-+
-+  julia-packages = callPackage ../development/compilers/julia-packages { };
-+  julia-binary = julia-packages.julia-binary;
-+  julia-chroot = julia-packages.julia-chroot;
-+  julia-run = julia-chroot.run;
-+
-   jwasm =  callPackage ../development/compilers/jwasm { };
++  inherit (mkl-pkgs) mkl mkl-unwrapped;
  
-   kotlin = callPackage ../development/compilers/kotlin { };
+   nasc = callPackage ../applications/science/math/nasc { };
+ 
