@@ -1,42 +1,15 @@
-From: "tadeokondrak" <tadeokondrak@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Discord has been updated, does not work anymore
-Date: Tue, 15 Jan 2019 21:35:43 +0000
-Message-ID: <54003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] toml2nix: init at 0.1.1
+Date: Tue, 15 Jan 2019 21:36:37 +0000
+Message-ID: <53883.merged.1547588197@nixpkgs.nixlore.dev>
+In-Reply-To: <53883@nixpkgs.nixlore.dev>
+References: <53883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54003
-X-GitHub-Login: tadeokondrak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53883
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-Discord has been updated, does not work anymore.
-
-Update probably needs to be backported to stable as well as the git (?)
-
-### Steps to reproduce
-
-`nix-shell -p discord --run discord`
- 
-```
-[Modules] Checking for host updates.
-[Updates] You are out of date!
-[Modules] Host update is available. Manual update required!
-```
-![](https://hahay.es/Z90ph)
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.13, NixOS, 19.03pre165037.eebd1a92637 (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.3`
- - channels(root): `"nixos-19.03pre166308.626233eee6e"`
- - channels(tdeo): `"nixos-19.03pre165037.eebd1a92637"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/54003
+Merged into master as 121318a9b47fa6422f0e7e44343a05067c4293c6.
