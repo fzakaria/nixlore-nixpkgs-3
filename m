@@ -1,39 +1,59 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "Arian van Putten" <aeroboy94@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] build-support/make-initrd: Don't derive derivation name from file name
-Date: Tue, 15 Jan 2019 16:11:39 +0000
-Message-ID: <53991@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] build-support/make-initrd: Don't derive derivation name from file name
+Date: Tue, 15 Jan 2019 16:11:40 +0000
+Message-ID: <53991.patch.b086b342bb5f@nixpkgs.nixlore.dev>
+In-Reply-To: <53991@nixpkgs.nixlore.dev>
+References: <53991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53991/commits/b086b342bb5f443d3e98805eed60bbf76d37106c
 X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 not all valid file names are valid derivation names. This can cause
 troubles when, for example, trying to place systemd template unit
 files, which contain an '@' in their name,  in an initrd.
 
 Fixes #53987
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/kernel/make-initrd.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53991
-base-commit: 60b59c34a868f5e835e8af187b961ed328dd23e9
+diff --git a/pkgs/build-support/kernel/make-initrd.nix b/pkgs/build-support/kernel/make-initrd.nix
+index 7ad1affb65a3..7a5642e565de 100644
+--- a/pkgs/build-support/kernel/make-initrd.nix
++++ b/pkgs/build-support/kernel/make-initrd.nix
+@@ -16,10 +16,16 @@
+ , name ? "initrd"
+ , compressor ? "gzip -9n"
+ , prepend ? []
++, lib
+ }:
++let 
++  # !!! Move this into a public lib function, it is probably useful for others
++  toValidStoreName = x: with builtins; 
++    lib.concatStringsSep "-" (filter (x: !(isList x)) (split "[^a-zA-Z0-9_=.?-]+" x));
+ 
+-stdenv.mkDerivation rec {
++in stdenv.mkDerivation rec {
+   inherit name;
++
+   builder = ./make-initrd.sh;
+ 
+   makeUInitrd = stdenv.hostPlatform.platform.kernelTarget == "uImage";
+@@ -36,8 +42,12 @@ stdenv.mkDerivation rec {
+   # Note: we don't use closureInfo yet, as that won't build with nix-1.x.
+   # See #36268.
+   exportReferencesGraph =
+-    map (x: [("closure-" + baseNameOf x.symlink) x.object]) contents;
++    lib.zipListsWith 
++      (x: i: [("closure-${toValidStoreName (baseNameOf x.symlink)}-${toString i}") x.object]) 
++      contents 
++      (lib.range 0 (lib.length contents - 1));
+   pathsFromGraph = ./paths-from-graph.pl;
+ 
+   inherit compressor prepend;
+ }
++
