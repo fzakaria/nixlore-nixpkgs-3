@@ -1,15 +1,15 @@
-From: "tbenst" <tbenst@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] cmtk: init at 3.3.1
-Date: Tue, 15 Jan 2019 23:18:13 +0000
-Message-ID: <54016.c454589258@nixpkgs.nixlore.dev>
-In-Reply-To: <54016@nixpkgs.nixlore.dev>
-References: <54016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youtube-dl: 2019.01.10 -> 2019.01.16
+Date: Tue, 15 Jan 2019 23:19:18 +0000
+Message-ID: <54011.c454589490@nixpkgs.nixlore.dev>
+In-Reply-To: <54011@nixpkgs.nixlore.dev>
+References: <54011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54016#issuecomment-454589258
-X-GitHub-Login: tbenst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54011#issuecomment-454589490
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oof, sorry for the messy commit history. Let me know if you prefer that I clean this up in some fashion?
+@GrahamcOfBorg build youtube-dl
