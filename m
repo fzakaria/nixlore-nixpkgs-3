@@ -1,15 +1,15 @@
-From: "liamdawson" <liamdawson@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't compile Firefox-64.0.2 on macos
-Date: Tue, 15 Jan 2019 01:41:48 +0000
-Message-ID: <53979.c454235912@nixpkgs.nixlore.dev>
-In-Reply-To: <53979@nixpkgs.nixlore.dev>
-References: <53979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvm_6, llvm_7: build all default targets
+Date: Tue, 15 Jan 2019 01:51:39 +0000
+Message-ID: <53941.c454237790@nixpkgs.nixlore.dev>
+In-Reply-To: <53941@nixpkgs.nixlore.dev>
+References: <53941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53979#issuecomment-454235912
-X-GitHub-Login: liamdawson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53941#issuecomment-454237790
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, I'm not very knowledgeable on this level of programming, is this a) likely to be fixed by someone else quite soon, or b) realistic to pick up without already possessing deep knowledge of how glibc works across platforms etc?
+llvm_7 still builds on aarch64, but llvm_6 needs a backport of this fix: https://reviews.llvm.org/D50583. (This is similar to an older https://reviews.llvm.org/D28285.)
