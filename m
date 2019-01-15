@@ -1,16 +1,19 @@
-From: "mcandre" <mcandre@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Publish ISO's for HURD edition
-Date: Tue, 15 Jan 2019 21:38:20 +0000
-Message-ID: <54004@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Geoclue2 downgrade
+Date: Tue, 15 Jan 2019 21:39:22 +0000
+Message-ID: <54005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54004
-X-GitHub-Login: mcandre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54005
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see that the NixOS repositories now feature some early support for GNU/HURD, awesome! Could we create installer ISO's for easier access?
+Downgrades geoclue2 to fix redshift, localtime.
+
+See https://github.com/NixOS/nixpkgs/issues/44725
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/54004
+GitHub: https://github.com/NixOS/nixpkgs/pull/54005
+base-commit: 5b0d714aadc7a1736acd763bb0bf195aca9c0d93
