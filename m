@@ -1,15 +1,15 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "Gerschtli" <Gerschtli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Webpack-cli: init at 3.1.2
-Date: Mon, 14 Jan 2019 15:28:27 +0000
-Message-ID: <51324.merged.1547479707@nixpkgs.nixlore.dev>
-In-Reply-To: <51324@nixpkgs.nixlore.dev>
-References: <51324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dwm-status: add module
+Date: Tue, 15 Jan 2019 21:13:46 +0000
+Message-ID: <51319.c454553634@nixpkgs.nixlore.dev>
+In-Reply-To: <51319@nixpkgs.nixlore.dev>
+References: <51319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51324
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51319#issuecomment-454553634
+X-GitHub-Login: Gerschtli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90ed3868971b0754523f312d7e5b8c37b12b2a79.
+Any reviewers?
