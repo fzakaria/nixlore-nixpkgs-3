@@ -1,15 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Segfault in Setup when building Haskell packages
-Date: Tue, 15 Jan 2019 18:09:21 +0000
-Message-ID: <52439.c454492827@nixpkgs.nixlore.dev>
-In-Reply-To: <52439@nixpkgs.nixlore.dev>
-References: <52439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ghc: Add `enableDwarf` flag, off by default.
+Date: Tue, 15 Jan 2019 20:50:14 +0000
+Message-ID: <52255.c454546037@nixpkgs.nixlore.dev>
+In-Reply-To: <52255@nixpkgs.nixlore.dev>
+References: <52255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52439#issuecomment-454492827
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52255#issuecomment-454546037
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GHC ticket for the above: https://ghc.haskell.org/trac/ghc/ticket/16186
+@nh2 Ah ok. That's fine I suppose. Maybe just add a comment so the next person knows everything has been upstreamed in some form?
