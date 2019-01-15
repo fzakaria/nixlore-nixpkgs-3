@@ -1,36 +1,30 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <infinisil@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hackage2nix: Add megaparsec < 7.0 for idris
-Date: Tue, 15 Jan 2019 21:53:20 +0000
-Message-ID: <54006@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hackage2nix: Add megaparsec < 7.0 for idris
+Date: Tue, 15 Jan 2019 21:53:21 +0000
+Message-ID: <54006.patch.67d4b987a71f@nixpkgs.nixlore.dev>
+In-Reply-To: <54006@nixpkgs.nixlore.dev>
+References: <54006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54006/commits/67d4b987a71f1da4f6a8c50fc84abfc00026ed6a
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/issues/53406
-
-I have not run anything, I'm not even sure if I'm supposed to make updates to that file like this.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54006
-base-commit: 6d34482e04e2e7c34ca9ced50da43a8eaa9d6efd
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index 757300f3479e..765834370285 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -2366,6 +2366,7 @@ extra-packages:
+   - inline-c-cpp < 0.2                  # required on GHC 8.0.x
+   - lens-labels == 0.1.*                # required for proto-lens-descriptors
+   - mainland-pretty == 0.6.2.*          # required for tensorflow-opgen-0.1.0.0
++  - megaparsec < 7.0                    # required for idris <= 1.3.1: https://github.com/idris-lang/Idris-dev/pull/4610
+   - mtl < 2.2                           # newer versions require transformers > 0.4.x, which we cannot provide in GHC 7.8.x
+   - mtl-prelude < 2                     # required for to build postgrest on mtl 2.1.x platforms
+   - network == 2.6.3.1                  # newer versions don't compile with GHC 7.4.x and below
