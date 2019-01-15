@@ -1,34 +1,33 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Darwin GSettings support
-Date: Tue, 15 Jan 2019 22:05:58 +0000
-Message-ID: <54007@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] wrapGAppsHook: do not depend on dconf on Darwin
+Date: Tue, 15 Jan 2019 22:05:59 +0000
+Message-ID: <54007.patch.f09d193c1c25@nixpkgs.nixlore.dev>
+In-Reply-To: <54007@nixpkgs.nixlore.dev>
+References: <54007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54007/commits/f09d193c1c254e3b47f6f2866e40cfc8e17659b2
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-See https://github.com/NixOS/nixpkgs/issues/53307
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Running dconf daemon on Darwin is probably not trivial since it requires DBus.
+We are probably better of relying on GNextstepSettingsBackend.
 ---
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54007
-base-commit: 5a434d003450da336e5e1fe79363b15109e39bec
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dc50e9d44672..81982c0e6de9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -418,7 +418,7 @@ in
+   findXMLCatalogs = makeSetupHook { } ../build-support/setup-hooks/find-xml-catalogs.sh;
+ 
+   wrapGAppsHook = makeSetupHook {
+-    deps = [ gnome3.dconf.lib gnome3.gtk librsvg makeWrapper ];
++    deps = lib.optional (!stdenv.isDarwin) gnome3.dconf.lib ++ [ gtk3 librsvg makeWrapper ];
+   } ../build-support/setup-hooks/wrap-gapps-hook.sh;
+ 
+   separateDebugInfo = makeSetupHook { } ../build-support/setup-hooks/separate-debug-info.sh;
