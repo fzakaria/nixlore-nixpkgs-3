@@ -1,51 +1,29 @@
 From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] Use Nix-builtin fetchurl where possible
-Date: Tue, 15 Jan 2019 17:50:44 +0000
-Message-ID: <41147.c454486346@nixpkgs.nixlore.dev>
+Date: Tue, 15 Jan 2019 21:35:11 +0000
+Message-ID: <41147.c454560361@nixpkgs.nixlore.dev>
 In-Reply-To: <41147@nixpkgs.nixlore.dev>
 References: <41147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41147#issuecomment-454486346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41147#issuecomment-454560361
 X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've added a trace to find out how many fetchurl calls are non-standard when building my system:
+alright, I've fixed a bug in patch above, here's new result:
 ```
-    820 trace: downloadToTemp, name, postFetch, recursiveHash
-     71 trace: postFetch
-     65 trace: urls
-     51 trace: name, postFetch
-     31 trace: name
-      2 trace: curlOpts, downloadToTemp, name, postFetch, recursiveHash
+$ nix-build --no-out-link ./nixos -A system 2>&1 | grep trace | sort | uniq -c | sort -k1nr
+    817 trace: downloadToTemp, postFetch, recursiveHash
+    628 trace: isMirror
+    366 trace: NORMAL_URL
+    122 trace: postFetch
+     60 trace: urls
+      5 trace: isMirror, urls
+      3 trace: downloadToTemp, isMirror, postFetch, recursiveHash
+      2 trace: curlOpts, downloadToTemp, postFetch, recursiveHash
 ```
-Pretty much. Please review patch, maybe I've did it wrong:
-```
-diff --git a/pkgs/build-support/fetchurl/default.nix b/pkgs/build-support/fetchurl/default.nix
-index 5f0c1384c79..d4b79ce918e 100644
---- a/pkgs/build-support/fetchurl/default.nix
-+++ b/pkgs/build-support/fetchurl/default.nix
-@@ -87,9 +87,17 @@ in
+Out of ~1800 fetchurl calls only 337 will be replaced with builtin fetchurl. So, I'd say, this PR is too much ahead of time.
 
-   # Passthru information, if any.
- , passthru ? {}
--}:
-+}@args:
-
--assert sha512 != "" -> builtins.compareVersions "1.11" builtins.nixVersion <= 0;
-+let allURLs = if args ? url then [url] else urls;
-+    isMirror = lib.hasPrefix "mirror";
-+    nonStandardArgs = (builtins.removeAttrs args ["sha256" "url" "meta" "sha512"])
-+      // (if (lib.any isMirror allURLs) then { isMirror = true; } else {});
-+    nonStandardArgsString = lib.concatStringsSep ", " (builtins.attrNames nonStandardArgs);
-+    in
-+
-+assert (if nonStandardArgs != {} then (builtins.trace nonStandardArgsString) else lib.id)
-+  sha512 != "" -> builtins.compareVersions "1.11" builtins.nixVersion <= 0;
-
- let
-   urls_ =
-```
-EDIT: fix bug in script
+I wonder also if it's possible to add netrc for fetchurl via overlay.
