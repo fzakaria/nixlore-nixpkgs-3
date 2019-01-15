@@ -1,21 +1,36 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Geoclue2 downgrade
-Date: Tue, 15 Jan 2019 21:51:54 +0000
-Message-ID: <54005.r192882087@nixpkgs.nixlore.dev>
-In-Reply-To: <54005@nixpkgs.nixlore.dev>
-References: <54005@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hackage2nix: Add megaparsec < 7.0 for idris
+Date: Tue, 15 Jan 2019 21:53:20 +0000
+Message-ID: <54006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54005#pullrequestreview-192882087
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54006
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/issues/53406
 
-Seems sensible for 18.09 since we can't bump meson for the update, and I also don't have the time to deliver the nixos module that would allow a nice workaround for this issue.
+I have not run anything, I'm not even sure if I'm supposed to make updates to that file like this.
 
-Though having to downgrade to a release that is 9 months old now is unfortunate.
+###### Things done
 
-Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54006
+base-commit: 6d34482e04e2e7c34ca9ced50da43a8eaa9d6efd
