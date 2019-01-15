@@ -1,34 +1,23 @@
-From: "Patrick Mahoney" <pat@polycrystal.org>
+From: "hrdinka" <hrdinka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openfst: relax platform requirement to include darwin
-Date: Tue, 15 Jan 2019 17:39:08 +0000
-Message-ID: <53996.patch.51a586729a47@nixpkgs.nixlore.dev>
-In-Reply-To: <53996@nixpkgs.nixlore.dev>
-References: <53996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pg_tmp, ephemeralpg: fix on darwin and merge
+Date: Tue, 15 Jan 2019 17:40:25 +0000
+Message-ID: <53995.rc247993253@nixpkgs.nixlore.dev>
+In-Reply-To: <53995.patch.eec46991e209@nixpkgs.nixlore.dev>
+References: <53995@nixpkgs.nixlore.dev> <53995.patch.eec46991e209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53996/commits/51a586729a4709efcef451407366e61f6e34b7fe
-X-GitHub-Login: pmahoney
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53995#discussion_r247993253
+X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This builds on darwin. I was able to use it to compile another package
-on darwin that depends on openfst, though I have not done extensive
-testing.
----
- pkgs/development/libraries/openfst/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -11993,7 +11993,7 @@ in
+>  
+>    pg_similarity = callPackage ../servers/sql/postgresql/pg_similarity {};
+>  
+> -  pg_tmp = callPackage ../development/tools/database/pg_tmp { };
+> +  pg_tmp = ephemeralpg;
 
-diff --git a/pkgs/development/libraries/openfst/default.nix b/pkgs/development/libraries/openfst/default.nix
-index a4e15f5dbafc..6a4a033e1c27 100644
---- a/pkgs/development/libraries/openfst/default.nix
-+++ b/pkgs/development/libraries/openfst/default.nix
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
-     homepage = http://www.openfst.org/twiki/bin/view/FST/WebHome;
-     license = stdenv.lib.licenses.asl20;
-     maintainers = [ stdenv.lib.maintainers.dfordivam ];
--    platforms = stdenv.lib.platforms.linux;
-+    platforms = stdenv.lib.platforms.unix;
-   };
- }
- 
+Better add an alias in `pkgs/top-level/aliases.nix` instead of this. Everything else looks good to me :+1:
