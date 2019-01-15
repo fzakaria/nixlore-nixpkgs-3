@@ -1,39 +1,15 @@
-From: "tbenst" <sol@tylerbenster.com>
+From: "tbenst" <tbenst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/14] added cmtk
-Date: Tue, 15 Jan 2019 23:17:14 +0000
-Message-ID: <54016.patch.98f4961a1a2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/14] Merge remote-tracking branch 'upstream/master' into cmtk
+Date: Tue, 15 Jan 2019 23:17:15 +0000
+Message-ID: <54016.patch.c8c4faa6a694@nixpkgs.nixlore.dev>
 In-Reply-To: <54016@nixpkgs.nixlore.dev>
 References: <54016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54016/commits/98f4961a1a2edb86f465ac8ec73a135eed279dab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54016/commits/c8c4faa6a6944f4622a193686893c3a52880a3c0
 X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/biology/cmtk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/science/biology/cmtk/default.nix b/pkgs/applications/science/biology/cmtk/default.nix
-index 0a7970b3ef8e..30116ea56f85 100644
---- a/pkgs/applications/science/biology/cmtk/default.nix
-+++ b/pkgs/applications/science/biology/cmtk/default.nix
-@@ -1,6 +1,6 @@
- {stdenv, fetchurl, cmake}:
- 
--stdenv.mkDerivation {
-+stdenv.mkDerivation rec {
-   name = "cmtk-3.3.1";
- 
-   src = fetchurl {
-@@ -11,7 +11,7 @@ stdenv.mkDerivation {
- 
-   buildInputs = [cmake];
- 
--  meta = {
-+  meta = with stdenv.lib; {
-     description     = "Computational Morphometry Toolkit ";
-     longDescription = ''A software toolkit for computational morphometry of
-       biomedical images, CMTK comprises a set of command line tools and a
+[nixlore: commit c8c4faa6a6944f4622a193686893c3a52880a3c0 is a merge and has no patch of its own.]
