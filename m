@@ -1,17 +1,34 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Discord has been updated, does not work anymore
-Date: Tue, 15 Jan 2019 22:02:33 +0000
-Message-ID: <54003.c454568840@nixpkgs.nixlore.dev>
-In-Reply-To: <54003@nixpkgs.nixlore.dev>
-References: <54003@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Darwin GSettings support
+Date: Tue, 15 Jan 2019 22:05:58 +0000
+Message-ID: <54007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54003#issuecomment-454568840
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54007
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You're correct @tadeokondrak all updates to discord should be backported to stable because of this update block.
+###### Motivation for this change
+See https://github.com/NixOS/nixpkgs/issues/53307
 
-Though it would be really nice if we could report to discord that this is causing us constant problems and if there's a way we can disable this behavior.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54007
+base-commit: 5a434d003450da336e5e1fe79363b15109e39bec
