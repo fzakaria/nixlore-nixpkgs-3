@@ -1,15 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "elohmeier" <elohmeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [RFC] Python library wrappers
-Date: Tue, 15 Jan 2019 08:52:51 +0000
-Message-ID: <53816.c454313148@nixpkgs.nixlore.dev>
-In-Reply-To: <53816@nixpkgs.nixlore.dev>
-References: <53816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fava: 1.7 -> 1.9
+Date: Tue, 15 Jan 2019 09:07:32 +0000
+Message-ID: <53937.rc247809191@nixpkgs.nixlore.dev>
+In-Reply-To: <53937.rc247493302@nixpkgs.nixlore.dev>
+References: <53937@nixpkgs.nixlore.dev> <53937.rc247493302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53816#issuecomment-454313148
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53937#discussion_r247809191
+X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@timokau that tool looks quite nice. I suppose we could put the code to inject in `$out/nix-support`, however, consider this can also be used for executables, I think it would be better to inject the actual code instead of a path, because there one might want to inject different things.
+> diff --git a/pkgs/applications/office/fava/default.nix b/pkgs/applications/office/fava/default.nix
+> @@ -5,18 +5,18 @@ let
+> [...]
+>      inherit pname version;
+> -    sha256 = "c4eba4203bddaa7bc9d54971d2afeeebab0bc80ce89be1375a41a07c4e82b62f";
+> +    sha256 = "115r99l6xfliafgkpcf0mndqrvijix5mflg2i56s7xwqr3ch8z9k";
+>    };
+>  
+>    doCheck = false;
+>  
+>    propagatedBuildInputs = with python3.pkgs;
+
+Thanks for your review! I've updated the dependencies to reflect the setup.py.
