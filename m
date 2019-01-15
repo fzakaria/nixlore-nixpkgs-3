@@ -1,29 +1,19 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] Use Nix-builtin fetchurl where possible
-Date: Tue, 15 Jan 2019 21:35:11 +0000
-Message-ID: <41147.c454560361@nixpkgs.nixlore.dev>
+Date: Tue, 15 Jan 2019 22:24:05 +0000
+Message-ID: <41147.c454575146@nixpkgs.nixlore.dev>
 In-Reply-To: <41147@nixpkgs.nixlore.dev>
 References: <41147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41147#issuecomment-454560361
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41147#issuecomment-454575146
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-alright, I've fixed a bug in patch above, here's new result:
-```
-$ nix-build --no-out-link ./nixos -A system 2>&1 | grep trace | sort | uniq -c | sort -k1nr
-    817 trace: downloadToTemp, postFetch, recursiveHash
-    628 trace: isMirror
-    366 trace: NORMAL_URL
-    122 trace: postFetch
-     60 trace: urls
-      5 trace: isMirror, urls
-      3 trace: downloadToTemp, isMirror, postFetch, recursiveHash
-      2 trace: curlOpts, downloadToTemp, postFetch, recursiveHash
-```
-Out of ~1800 fetchurl calls only 337 will be replaced with builtin fetchurl. So, I'd say, this PR is too much ahead of time.
+@danbst That's a really good idea! It's unfortunate so little fetches will use Nix this way. Your statistics do show what has the biggest impact to tackle to get Nix fetch dependencies. `postFetch` doesn't seem like a straightforward one to resolve, but mirror support could be a good first step.
 
-I wonder also if it's possible to add netrc for fetchurl via overlay.
+Apart from those issues, I looked into getting netrc into fetchurl via overlay, but it all felt confusing and dirty to do it that way. I thought I ran into the solution that would force me to allow a sandbox to access my netrc file. As it includes really private information, that wasn't something I'd like to recommend to coworkers.
+
+That said, I'm still a bit hesitant to just close this PR, as it does give some more motivation to implement (for instance) mirror support in Nix.
