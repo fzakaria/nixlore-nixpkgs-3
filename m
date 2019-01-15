@@ -1,54 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: syncthing permission error
-Date: Tue, 15 Jan 2019 00:09:41 +0000
-Message-ID: <53932.c454212296@nixpkgs.nixlore.dev>
-In-Reply-To: <53932@nixpkgs.nixlore.dev>
-References: <53932@nixpkgs.nixlore.dev>
+Subject: Re: Can't compile Firefox-64.0.2 on macos
+Date: Tue, 15 Jan 2019 00:11:57 +0000
+Message-ID: <53979.c454212788@nixpkgs.nixlore.dev>
+In-Reply-To: <53979@nixpkgs.nixlore.dev>
+References: <53979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53932#issuecomment-454212296
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53979#issuecomment-454212788
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't reproduce this. I tried in a clean environment with this configuration and syncthing gives no error.
-```nix
- { config, pkgs, ...}:
+That's nothing new, really &ndash; the last success I see on Hydra was a few months ago: https://hydra.nixos.org/job/nixpkgs/trunk/firefox-unwrapped.x86_64-darwin/all?page=3
 
-{
-  imports = [
-    <nixpkgs/nixos/modules/virtualisation/qemu-vm.nix>
-  ];
-
-  networking.hostName = "vmhost";
- 
-  users.users.vm = {
-    isNormalUser = true;
-    password     = "vm";
-    extraGroups  = [ "wheel" ];
-  };
-
-  services.xserver = {
-    enable = true;
-    desktopManager.xfce.enable = true;
-  };
-
-  environment.systemPackages = with pkgs; [ qutebrowser ];
-
-  security.sudo = {
-    enable = true;
-    wheelNeedsPassword = false;
-  };
-
-  services.syncthing = {
-    enable = true;
-    openDefaultPorts = true;
-    systemService = true;
-    user    = "vm";
-    group   = "wheel";
-    dataDir = "/home/vm/syncthing";
-  };
-}
-```
-![screenshot](https://maxwell.ydns.eu/ipfs/QmPTXFmidveL1kjcUaHyyY1wJrmxbf2pVTLiosFgz8eABT)
+EDIT: by that I mean basically that it needs a darwin maintainer ;-)
