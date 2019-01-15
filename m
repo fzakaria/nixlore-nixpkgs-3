@@ -1,15 +1,15 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "stephengroat" <stephengroat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 51: libtiff-4.0.9
-Date: Tue, 15 Jan 2019 13:45:44 +0000
-Message-ID: <49786.c454396781@nixpkgs.nixlore.dev>
-In-Reply-To: <49786@nixpkgs.nixlore.dev>
-References: <49786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] terraform-providers.sumologic: init at 0.2.1
+Date: Tue, 15 Jan 2019 21:56:06 +0000
+Message-ID: <50047.c454566856@nixpkgs.nixlore.dev>
+In-Reply-To: <50047@nixpkgs.nixlore.dev>
+References: <50047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49786#issuecomment-454396781
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50047#issuecomment-454566856
+X-GitHub-Login: stephengroat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version tags in the NVD are not always of high quality.
+@srhb should be good to go now
