@@ -1,28 +1,15 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "andywhite37" <andywhite37@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: anki: impossible to install add-ons
-Date: Tue, 15 Jan 2019 22:17:01 +0000
-Message-ID: <54009@nixpkgs.nixlore.dev>
+Subject: Re: Rambox fails to build
+Date: Tue, 15 Jan 2019 22:20:37 +0000
+Message-ID: <53917.c454574107@nixpkgs.nixlore.dev>
+In-Reply-To: <53917@nixpkgs.nixlore.dev>
+References: <53917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54009
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53917#issuecomment-454574107
+X-GitHub-Login: andywhite37
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-When trying to install an add-on, one gets a traceback ending with `SSL_CERTIFICATE_VERIFY_FAILED`.
-
-This seems to happen for other OSes too, cf. https://ankiweb.net/shared/info/1710898344 . A solution appears to be available on this page by grepping for `Finally got it working on Mac OS High Sierra.`.
-
-This solution appears to be using `python3` and setting the correct certificates for it.
-
-### Steps to reproduce
-
-Try to install add-on 969733775 (for instance)
-
-cc @the-kenny
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/54009
+Relevant discussion here: https://github.com/NixOS/nixpkgs/commit/bf5f85ea2e38284ef2c23bdd211ebfb7c80a002b
