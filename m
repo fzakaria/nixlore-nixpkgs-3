@@ -1,34 +1,37 @@
-From: "leo60228" <leo60228@users.noreply.github.com>
+From: "/u/leo60228" <leo60228@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] youtube-dl: 2019.01.10 -> 2019.01.16
-Date: Tue, 15 Jan 2019 22:29:04 +0000
-Message-ID: <54011@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] youtube-dl: 2019.01.10 -> 2019.01.16
+Date: Tue, 15 Jan 2019 22:29:05 +0000
+Message-ID: <54011.patch.977fd3146340@nixpkgs.nixlore.dev>
+In-Reply-To: <54011@nixpkgs.nixlore.dev>
+References: <54011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54011/commits/977fd3146340b6086bfad1f78fd5800deb95de7b
 X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-closes #54010
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+See #54010
 ---
+ pkgs/tools/misc/youtube-dl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54011
-base-commit: 3956a8421f2d78bc66ad9d3c23a3b5510bc695be
+diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
+index 6d6d20f59659..54d50702dd83 100644
+--- a/pkgs/tools/misc/youtube-dl/default.nix
++++ b/pkgs/tools/misc/youtube-dl/default.nix
+@@ -19,11 +19,11 @@ buildPythonPackage rec {
+   # The websites youtube-dl deals with are a very moving target. That means that
+   # downloads break constantly. Because of that, updates should always be backported
+   # to the latest stable release.
+-  version = "2019.01.10";
++  version = "2019.01.16";
+ 
+   src = fetchurl {
+     url = "https://yt-dl.org/downloads/${version}/${pname}-${version}.tar.gz";
+-    sha256 = "07r1y06697vhbkbf8pix4cnybaqmlf1wb2df5glj2xv8nl6f51gd";
++    sha256 = "1dhbr5n0l6dgjp1620jp30kaizrzagacrj64gd9pwy1916kjm7si";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
