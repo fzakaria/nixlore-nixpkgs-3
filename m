@@ -1,10 +1,12 @@
-From: "pmahoney" <pmahoney@users.noreply.github.com>
+From: "Patrick Mahoney" <pat@polycrystal.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openfst: relax platform requirement to include darwin
-Date: Tue, 15 Jan 2019 17:39:07 +0000
-Message-ID: <53996@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openfst: relax platform requirement to include darwin
+Date: Tue, 15 Jan 2019 17:39:08 +0000
+Message-ID: <53996.patch.51a586729a47@nixpkgs.nixlore.dev>
+In-Reply-To: <53996@nixpkgs.nixlore.dev>
+References: <53996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53996/commits/51a586729a4709efcef451407366e61f6e34b7fe
 X-GitHub-Login: pmahoney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,27 +15,20 @@ Content-Transfer-Encoding: 8bit
 This builds on darwin. I was able to use it to compile another package
 on darwin that depends on openfst, though I have not done extensive
 testing.
-
-###### Motivation for this change
-
-To build/use on darwin
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/openfst/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53996
-base-commit: 89f5fbbdd2cfe1a479949d002cc70cddf4e45463
+diff --git a/pkgs/development/libraries/openfst/default.nix b/pkgs/development/libraries/openfst/default.nix
+index a4e15f5dbafc..6a4a033e1c27 100644
+--- a/pkgs/development/libraries/openfst/default.nix
++++ b/pkgs/development/libraries/openfst/default.nix
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+     homepage = http://www.openfst.org/twiki/bin/view/FST/WebHome;
+     license = stdenv.lib.licenses.asl20;
+     maintainers = [ stdenv.lib.maintainers.dfordivam ];
+-    platforms = stdenv.lib.platforms.linux;
++    platforms = stdenv.lib.platforms.unix;
+   };
+ }
+ 
