@@ -1,15 +1,15 @@
-From: "ryanfitzsimon" <ryanfitzsimon@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vagrant: Add vagrant-libvirt utility dependencies
-Date: Tue, 15 Jan 2019 09:10:21 +0000
-Message-ID: <53182.c454318404@nixpkgs.nixlore.dev>
-In-Reply-To: <53182@nixpkgs.nixlore.dev>
-References: <53182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openblas: fix cross-compilation
+Date: Tue, 15 Jan 2019 09:11:34 +0000
+Message-ID: <53450.merged.1547543494@nixpkgs.nixlore.dev>
+In-Reply-To: <53450@nixpkgs.nixlore.dev>
+References: <53450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53182#issuecomment-454318404
-X-GitHub-Login: ryanfitzsimon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53450
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mat8913, @calbrecht, @globin does this look ok to you?
+Merged into staging as 05ee1015bbbe38124444bf9de22523aaf2821998.
