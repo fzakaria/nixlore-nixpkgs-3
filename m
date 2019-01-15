@@ -1,15 +1,17 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [RFC] Python library wrappers
-Date: Tue, 15 Jan 2019 21:59:26 +0000
-Message-ID: <53816.c454567895@nixpkgs.nixlore.dev>
-In-Reply-To: <53816@nixpkgs.nixlore.dev>
-References: <53816@nixpkgs.nixlore.dev>
+Subject: Re: Discord has been updated, does not work anymore
+Date: Tue, 15 Jan 2019 22:02:33 +0000
+Message-ID: <54003.c454568840@nixpkgs.nixlore.dev>
+In-Reply-To: <54003@nixpkgs.nixlore.dev>
+References: <54003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53816#issuecomment-454567895
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54003#issuecomment-454568840
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In which of the nix phases are the `.pyc` files generated?
+You're correct @tadeokondrak all updates to discord should be backported to stable because of this update block.
+
+Though it would be really nice if we could report to discord that this is causing us constant problems and if there's a way we can disable this behavior.
