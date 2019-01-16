@@ -1,10 +1,12 @@
-From: "telotortium" <telotortium@users.noreply.github.com>
+From: "Robert Irelan" <rirelan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xrdp: fix clipboard for non-ASCII characters
-Date: Wed, 16 Jan 2019 22:20:43 +0000
-Message-ID: <54113@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xrdp: fix clipboard for non-ASCII characters
+Date: Wed, 16 Jan 2019 22:20:44 +0000
+Message-ID: <54113.patch.8844f09d53a7@nixpkgs.nixlore.dev>
+In-Reply-To: <54113@nixpkgs.nixlore.dev>
+References: <54113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54113/commits/8844f09d53a780938dfa2ae7f43b47813538169d
 X-GitHub-Login: telotortium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +19,24 @@ server to the client will not work):
 ```
 CLIPBOARD  clipboard_send_data_response_for_text: 823 : ERROR: clipboard_send_data_response_for_text: bad string
 ```
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/networking/xrdp.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54113
-base-commit: c64951515b325d01c391b83ba0c710fb0d2383f8
+diff --git a/nixos/modules/services/networking/xrdp.nix b/nixos/modules/services/networking/xrdp.nix
+index 9ed3025e47d4..a1c5d879f3cb 100644
+--- a/nixos/modules/services/networking/xrdp.nix
++++ b/nixos/modules/services/networking/xrdp.nix
+@@ -26,6 +26,12 @@ let
+     substituteInPlace $out/sesman.ini \
+       --replace LogFile=xrdp-sesman.log LogFile=/dev/null \
+       --replace EnableSyslog=1 EnableSyslog=0
++
++    # Ensure that clipboard works for non-ASCII characters
++    sed -i -e '/.*SessionVariables.*/ a\
++    LANG=${config.i18n.defaultLocale}\
++    LOCALE_ARCHIVE=${config.i18n.glibcLocales}/lib/locale/locale-archive
++    ' $out/sesman.ini
+   '';
+ in
+ {
