@@ -1,15 +1,17 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "MP2E" <MP2E@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 59: libjpeg-turbo-2.0.1: 1 advisory
-Date: Wed, 16 Jan 2019 01:26:51 +0000
-Message-ID: <53950.c454615931@nixpkgs.nixlore.dev>
-In-Reply-To: <53950@nixpkgs.nixlore.dev>
-References: <53950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] discord: 0.0.5 -> 0.0.8 [backport to release-18.09]
+Date: Wed, 16 Jan 2019 01:27:03 +0000
+Message-ID: <54018.c454615971@nixpkgs.nixlore.dev>
+In-Reply-To: <54018@nixpkgs.nixlore.dev>
+References: <54018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53950#issuecomment-454615931
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54018#issuecomment-454615971
+X-GitHub-Login: MP2E
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed in b0757da432ffc4b1e5b696b51ae81b36feb2d285 (staging) and 7b8eb4948baf5fd1a4b31db9288e2fd63a6fdfb5 (staging-18.09).
+Hmm that is strange, it built on my machine, but I'm based off of current master. I'll build the release branch and see what I can find.
+
+EDIT: Yep, seeing the exact same issue when I try to build release-18.09 with this commit! I'm not entirely sure how to proceed with fixing this, but will keep looking
