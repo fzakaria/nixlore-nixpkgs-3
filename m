@@ -1,92 +1,72 @@
-From: "Piotr Bogdan" <ppbogdan@gmail.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/55] treewide: remove references to pruneLibtoolFiles, now included by default
-Date: Wed, 16 Jan 2019 17:11:59 +0000
-Message-ID: <54073.patch.d121dd522227@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/55] gmp: don't infer build platform from uname
+Date: Wed, 16 Jan 2019 17:12:00 +0000
+Message-ID: <54073.patch.3e948470227c@nixpkgs.nixlore.dev>
 In-Reply-To: <54073@nixpkgs.nixlore.dev>
 References: <54073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54073/commits/d121dd5222274234a420d1c31732b9049a734d73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54073/commits/3e948470227c0c5cf92b587da5d66236d336d884
 X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/digitalbitbox/default.nix | 2 --
- pkgs/development/libraries/SDL2/default.nix      | 4 ++--
- pkgs/development/libraries/libheif/default.nix   | 4 ++--
- pkgs/development/libraries/webkitgtk/2.4.nix     | 4 ++--
- 4 files changed, 6 insertions(+), 8 deletions(-)
+ pkgs/development/libraries/gmp/5.1.x.nix | 11 ++++-------
+ pkgs/development/libraries/gmp/6.x.nix   | 11 ++++-------
+ 2 files changed, 8 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/applications/misc/digitalbitbox/default.nix b/pkgs/applications/misc/digitalbitbox/default.nix
-index 3e6a6ab53f77..dd7fe7b355a3 100644
---- a/pkgs/applications/misc/digitalbitbox/default.nix
-+++ b/pkgs/applications/misc/digitalbitbox/default.nix
-@@ -68,8 +68,6 @@ in stdenv.mkDerivation rec {
-   ];
+diff --git a/pkgs/development/libraries/gmp/5.1.x.nix b/pkgs/development/libraries/gmp/5.1.x.nix
+index 3b9fbc35a768..00bfb55520dc 100644
+--- a/pkgs/development/libraries/gmp/5.1.x.nix
++++ b/pkgs/development/libraries/gmp/5.1.x.nix
+@@ -29,17 +29,14 @@ let self = stdenv.mkDerivation rec {
+     #
+     # no darwin because gmp uses ASM that clang doesn't like
+     (stdenv.lib.enableFeature (!stdenv.isSunOS && stdenv.hostPlatform.isx86) "fat")
++    # The config.guess in GMP tries to runtime-detect various
++    # ARM optimization flags via /proc/cpuinfo (and is also
++    # broken on multicore CPUs). Avoid this impurity.
++    "--build=${stdenv.buildPlatform.config}"
+   ] ++ optional (cxx && stdenv.isDarwin) "CPPFLAGS=-fexceptions"
+     ++ optional (stdenv.isDarwin && stdenv.is64bit) "ABI=64"
+     ;
  
-   buildInputs = [
--    # TODO: remove libcap when pruneLibtoolFiles applies to pulseaudio.
--    libcap
-     libevent
-     libtool
-     udev
-diff --git a/pkgs/development/libraries/SDL2/default.nix b/pkgs/development/libraries/SDL2/default.nix
-index e009204133ef..4a418c134262 100644
---- a/pkgs/development/libraries/SDL2/default.nix
-+++ b/pkgs/development/libraries/SDL2/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, config, libGLSupported, fetchurl, pkgconfig, pruneLibtoolFiles
-+{ stdenv, config, libGLSupported, fetchurl, pkgconfig
- , openglSupport ? libGLSupported, libGL
- , alsaSupport ? stdenv.isLinux, alsaLib
- , x11Support ? !stdenv.isCygwin, libX11, xproto, libICE, libXi, libXScrnSaver, libXcursor, libXinerama, libXext, libXxf86vm, libXrandr
-@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
+-  # The config.guess in GMP tries to runtime-detect various
+-  # ARM optimization flags via /proc/cpuinfo (and is also
+-  # broken on multicore CPUs). Avoid this impurity.
+-  preConfigure = optionalString stdenv.isAarch32 ''
+-      configureFlagsArray+=("--build=$(./configfsf.guess)")
+-    '';
+-
+   doCheck = true;
  
-   patches = [ ./find-headers.patch ];
+   dontDisableStatic = withStatic;
+diff --git a/pkgs/development/libraries/gmp/6.x.nix b/pkgs/development/libraries/gmp/6.x.nix
+index 23a69282b41c..ce78f3230882 100644
+--- a/pkgs/development/libraries/gmp/6.x.nix
++++ b/pkgs/development/libraries/gmp/6.x.nix
+@@ -30,18 +30,15 @@ let self = stdenv.mkDerivation rec {
+     #
+     # no darwin because gmp uses ASM that clang doesn't like
+     (stdenv.lib.enableFeature (!stdenv.isSunOS && stdenv.hostPlatform.isx86) "fat")
++    # The config.guess in GMP tries to runtime-detect various
++    # ARM optimization flags via /proc/cpuinfo (and is also
++    # broken on multicore CPUs). Avoid this impurity.
++    "--build=${stdenv.buildPlatform.config}"
+   ] ++ optional (cxx && stdenv.isDarwin) "CPPFLAGS=-fexceptions"
+     ++ optional (stdenv.isDarwin && stdenv.is64bit) "ABI=64"
+     ++ optional (with stdenv.hostPlatform; useAndroidPrebuilt || useiOSPrebuilt) "--disable-assembly"
+     ;
  
--  nativeBuildInputs = [ pkgconfig pruneLibtoolFiles ];
-+  nativeBuildInputs = [ pkgconfig ];
+-  # The config.guess in GMP tries to runtime-detect various
+-  # ARM optimization flags via /proc/cpuinfo (and is also
+-  # broken on multicore CPUs). Avoid this impurity.
+-  preConfigure = optionalString stdenv.isAarch32 ''
+-      configureFlagsArray+=("--build=$(./configfsf.guess)")
+-    '';
+-
+   doCheck = true; # not cross;
  
-   propagatedBuildInputs = dlopenPropagatedBuildInputs;
- 
-diff --git a/pkgs/development/libraries/libheif/default.nix b/pkgs/development/libraries/libheif/default.nix
-index cdc03c01a022..25cee4ef8daa 100644
---- a/pkgs/development/libraries/libheif/default.nix
-+++ b/pkgs/development/libraries/libheif/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, pruneLibtoolFiles, libde265, x265, libpng, libjpeg }:
-+{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, libde265, x265, libpng, libjpeg }:
- 
- stdenv.mkDerivation rec {
-   version = "1.3.2";
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
-     sha256 = "0hk8mzig2kp5f94j4jwqxzjrm7ffk16ffvxl92rf0afsh6vgnz7w";
-   };
- 
--  nativeBuildInputs = [ autoreconfHook pkgconfig pruneLibtoolFiles ];
-+  nativeBuildInputs = [ autoreconfHook pkgconfig ];
-   buildInputs = [ libde265 x265 libpng libjpeg ];
- 
-   enableParallelBuilding = true;
-diff --git a/pkgs/development/libraries/webkitgtk/2.4.nix b/pkgs/development/libraries/webkitgtk/2.4.nix
-index 9030149fc8ad..04758ace7fa4 100644
---- a/pkgs/development/libraries/webkitgtk/2.4.nix
-+++ b/pkgs/development/libraries/webkitgtk/2.4.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchurl, fetchpatch, perl, python, ruby, bison, gperf, flex
--, pkgconfig, which, gettext, gobject-introspection, pruneLibtoolFiles
-+, pkgconfig, which, gettext, gobject-introspection
- , gtk2, gtk3, wayland, libwebp, enchant, sqlite
- , libxml2, libsoup, libsecret, libxslt, harfbuzz, xorg
- , gst-plugins-base, libobjc
-@@ -86,7 +86,7 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [
-     perl python ruby bison gperf flex
--    pkgconfig which gettext gobject-introspection pruneLibtoolFiles
-+    pkgconfig which gettext gobject-introspection
-   ];
- 
-   buildInputs = [
+   dontDisableStatic = withStatic;
