@@ -1,52 +1,35 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "swdunlop" <swdunlop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python.pkgs.jaraco_logging: add meta and run tests
-Date: Wed, 16 Jan 2019 22:40:54 +0000
-Message-ID: <54118.patch.6be3079b4750@nixpkgs.nixlore.dev>
-In-Reply-To: <54118@nixpkgs.nixlore.dev>
-References: <54118@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] saml2aws: 2.10.0 -> 2.13.0, add darwin to platforms
+Date: Wed, 16 Jan 2019 22:43:13 +0000
+Message-ID: <54119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54118/commits/6be3079b47501322a76f2ea16b8ab83c4e992f9c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54119
+X-GitHub-Login: swdunlop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/jaraco_logging/default.nix  | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/jaraco_logging/default.nix b/pkgs/development/python-modules/jaraco_logging/default.nix
-index b7bcf0015f70..68fba6bfb5fb 100644
---- a/pkgs/development/python-modules/jaraco_logging/default.nix
-+++ b/pkgs/development/python-modules/jaraco_logging/default.nix
-@@ -1,14 +1,26 @@
--{ buildPythonPackage, fetchPypi, setuptools_scm
--, tempora, six }:
-+{ lib, buildPythonPackage, fetchPypi, setuptools_scm
-+, tempora, six, pytest, pytest-flake8 }:
- 
- buildPythonPackage rec {
-   pname = "jaraco.logging";
-   version = "2.0";
-+
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "1lb846j7qs1hgqwkyifv51nhl3f8jimbc4lk8yn9nkaynw0vyzcg";
-   };
--  doCheck = false;
-+
-   buildInputs = [ setuptools_scm ];
-   propagatedBuildInputs = [ tempora six ];
-+  checkInputs = [ pytest pytest-flake8 ];
-+
-+  checkPhase = ''
-+    PYTHONPATH=".:$PYTHONPATH" pytest
-+  '';
-+
-+  meta = with lib; {
-+    description = "Support for Python logging facility";
-+    homepage = https://github.com/jaraco/jaraco.logging;
-+    license = licenses.mit;
-+  };
- }
+update to 2.13.0, fixing support for PingID and adding Darwin platform support.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54119
+base-commit: 531bba6182ef2ad2a5a13258bd75dabe6e3d391b
