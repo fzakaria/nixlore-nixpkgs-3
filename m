@@ -1,18 +1,34 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: oracle security fixes
-Date: Wed, 16 Jan 2019 13:27:37 +0000
-Message-ID: <54052@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yubikey-manager: 1.0.1 -> 2.0.0
+Date: Wed, 16 Jan 2019 13:36:39 +0000
+Message-ID: <54053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54052
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54053
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.oracle.com/technetwork/security-advisory/cpujan2019-5072801.html
+###### Motivation for this change
+Release Notes: https://developers.yubico.com/yubikey-manager/Release_Notes.html
 
-I'm not really interested personally, but let me open a thread.  I've seen our Oracle MySQL version on the list, but there might be more.  (We use MariaDB by default.)
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/54052
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54053
+base-commit: def5124ec8367efdba95a99523dd06d918cb0ae8
