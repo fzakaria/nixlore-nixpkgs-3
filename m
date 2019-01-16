@@ -1,48 +1,80 @@
 From: "Trolli Schmittlauch" <t.schmittlauch+nixos@orlives.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/55] qt511.qtdeclarative: fix CMake `qmlcachegen` path
-Date: Wed, 16 Jan 2019 17:12:23 +0000
-Message-ID: <54073.patch.4b76c4605ecc@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/55] ktouch: init at 18.12.0
+Date: Wed, 16 Jan 2019 17:12:24 +0000
+Message-ID: <54073.patch.e93bd1d4457d@nixpkgs.nixlore.dev>
 In-Reply-To: <54073@nixpkgs.nixlore.dev>
 References: <54073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54073/commits/4b76c4605ecc61e22a0fce8e90a7b2f484db7f42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54073/commits/e93bd1d4457d021312ecc42d32fa124bd4d23624
 X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package contains several CMake files used for setting up its
-provided tools for use in other projects build with CMake.
-While packaging *ktouch* I found out that the ${_qt5Core_install_prefix}
-variable doesn't expand at all, rendering the path to the `qmlcachegen`
-binary useless. As a fix, the command itself is used instead of the path
-to the binary.
+packaging the `ktouch` touch typing tutor. Due to Qt impurities, it
+needs to be installed in a profile to find it runtime dependencies.
 ---
- .../libraries/qt-5/5.11/qtdeclarative.patch         | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ pkgs/applications/kde/default.nix |  1 +
+ pkgs/applications/kde/ktouch.nix  | 26 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix   |  2 +-
+ 3 files changed, 28 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/applications/kde/ktouch.nix
 
-diff --git a/pkgs/development/libraries/qt-5/5.11/qtdeclarative.patch b/pkgs/development/libraries/qt-5/5.11/qtdeclarative.patch
-index 8f5b5d4790fb..cfa68eb8102c 100644
---- a/pkgs/development/libraries/qt-5/5.11/qtdeclarative.patch
-+++ b/pkgs/development/libraries/qt-5/5.11/qtdeclarative.patch
-@@ -18,6 +18,19 @@ index 005db4248..685c5b1b2 100644
-      // env import paths
-      if (Q_UNLIKELY(!qEnvironmentVariableIsEmpty("QML2_IMPORT_PATH"))) {
-          const QString envImportPath = qEnvironmentVariable("QML2_IMPORT_PATH");
-+diff --git a/tools/qmlcachegen/Qt5QuickCompilerConfig.cmake b/tools/qmlcachegen/Qt5QuickCompilerConfig.cmake
-+index 56cb3fb55..74509d601 100644
-+--- a/tools/qmlcachegen/Qt5QuickCompilerConfig.cmake
-++++ b/tools/qmlcachegen/Qt5QuickCompilerConfig.cmake
-+@@ -17,7 +17,7 @@ function(QTQUICK_COMPILER_ADD_RESOURCES outfiles)
-+ 
-+     find_package(Qt5 COMPONENTS Qml Core)
-+ 
-+-    set(compiler_path "${_qt5Core_install_prefix}/bin/qmlcachegen")
-++    set(compiler_path "qmlcachegen")
-+ 
-+     get_target_property(rcc_path ${Qt5Core_RCC_EXECUTABLE} IMPORTED_LOCATION)
-+ 
- diff --git a/tools/qmlcachegen/qmlcache.prf b/tools/qmlcachegen/qmlcache.prf
- index 537eaf62e..e21de58f6 100644
- --- a/tools/qmlcachegen/qmlcache.prf
+diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
+index c062db9e254a..0822e65c7c0c 100644
+--- a/pkgs/applications/kde/default.nix
++++ b/pkgs/applications/kde/default.nix
+@@ -141,6 +141,7 @@ let
+       kruler = callPackage ./kruler.nix {};
+       ksystemlog = callPackage ./ksystemlog.nix {};
+       ktnef = callPackage ./ktnef.nix {};
++      ktouch = callPackage ./ktouch.nix {};
+       kwalletmanager = callPackage ./kwalletmanager.nix {};
+       libgravatar = callPackage ./libgravatar.nix {};
+       libkcddb = callPackage ./libkcddb.nix {};
+diff --git a/pkgs/applications/kde/ktouch.nix b/pkgs/applications/kde/ktouch.nix
+new file mode 100644
+index 000000000000..75e72c0ba180
+--- /dev/null
++++ b/pkgs/applications/kde/ktouch.nix
+@@ -0,0 +1,26 @@
++{ mkDerivation, lib
++, extra-cmake-modules, kdoctools
++, kconfig, kconfigwidgets, kcoreaddons, kdeclarative, ki18n
++, kitemviews, kcmutils, kio, knewstuff, ktexteditor, kwidgetsaddons
++, kwindowsystem, kxmlgui, qtscript, qtdeclarative, kqtquickcharts
++, qtx11extras, qtgraphicaleffects, xorg
++}:
++
++
++  mkDerivation {
++    name = "ktouch";
++    meta = {
++      license = lib.licenses.gpl2;
++      maintainers = [ lib.maintainers.schmittlauch ];
++      description = "A touch typing tutor from the KDE software collection";
++    };
++    nativeBuildInputs = [ extra-cmake-modules kdoctools qtdeclarative ];
++    buildInputs = [
++      kconfig kconfigwidgets kcoreaddons kdeclarative ki18n
++      kitemviews kcmutils kio knewstuff ktexteditor kwidgetsaddons
++      kwindowsystem kxmlgui qtscript qtdeclarative kqtquickcharts
++      qtx11extras qtgraphicaleffects xorg.libxkbfile xorg.libxcb
++    ];
++
++    enableParallelBuilding = true;
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a87c442b2e77..1a4992666b71 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17811,7 +17811,7 @@ in
+     akonadi akregator ark dolphin dragon ffmpegthumbs filelight gwenview k3b
+     kaddressbook kate kcachegrind kcalc kcharselect kcolorchooser kcontacts kdenlive kdf kdialog
+     keditbookmarks kget kgpg khelpcenter kig kleopatra kmail kmix kolourpaint kompare konsole
+-    kpkpass kitinerary kontact korganizer krdc krfb ksystemlog kwalletmanager marble minuet okular spectacle;
++    kpkpass kitinerary kontact korganizer krdc krfb ksystemlog ktouch kwalletmanager marble minuet okular spectacle;
+ 
+   okteta = libsForQt5.callPackage ../applications/editors/okteta { };
+ 
