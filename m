@@ -1,17 +1,19 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "k32" <k32@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yubikey-manager: 1.0.1 -> 2.0.0
-Date: Wed, 16 Jan 2019 22:23:30 +0000
-Message-ID: <54053.r193381926@nixpkgs.nixlore.dev>
-In-Reply-To: <54053@nixpkgs.nixlore.dev>
-References: <54053@nixpkgs.nixlore.dev>
+Subject: Re: [Suggestion] State of the Erlang ecosystem in NixOS
+Date: Wed, 16 Jan 2019 22:34:40 +0000
+Message-ID: <53834.c454970299@nixpkgs.nixlore.dev>
+In-Reply-To: <53834@nixpkgs.nixlore.dev>
+References: <53834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54053#pullrequestreview-193381926
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53834#issuecomment-454970299
+X-GitHub-Login: k32
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+First step: #54115
 
-Reviewed-by: benley <benley@users.noreply.github.com>
+It eliminates a major pain point of having an up-to-date hex registry snapshot that can't be used anyway.
+
+Next step: investigate if it's possible to create an escript parsing rebar lock files and automagically turning them into derivations
