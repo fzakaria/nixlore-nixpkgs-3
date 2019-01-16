@@ -1,22 +1,23 @@
-From: "wedens" <wedens@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: problems with colorful emoji fonts
-Date: Wed, 16 Jan 2019 17:20:03 +0000
-Message-ID: <53139.c454863877@nixpkgs.nixlore.dev>
-In-Reply-To: <53139@nixpkgs.nixlore.dev>
-References: <53139@nixpkgs.nixlore.dev>
+Subject: Re: go-ipfs can't get a MIME type list
+Date: Wed, 16 Jan 2019 20:59:12 +0000
+Message-ID: <53550.c454938882@nixpkgs.nixlore.dev>
+In-Reply-To: <53550@nixpkgs.nixlore.dev>
+References: <53550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53139#issuecomment-454863877
-X-GitHub-Login: wedens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53550#issuecomment-454938882
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After I've added config file to both directories
-```
-    install -Dm644 ${./75-twemoji.conf} $out/etc/fonts/conf.d/75-twemoji.conf
-    install -Dm644 ${./75-twemoji.conf} $out/etc/fonts/2.11/conf.d/75-twemoji.conf
-```
-the font is correctly displayed everywhere with penultimate disabled. 
+`mailcap` seems reasonable small to be patched into the the go compiler.
+At runtime only programs that actually depends on it would depend on mailcap.
 
-~~UPD: After spending some time trying to get it work with penultimate enabled, it finally worked with `99-twemoji.conf` 🎉~~ (I forgot to switch a configuration 🙁. still doesn't work with penultimate (wrong size, some glyphs are not displayed) )
+$ du -sh /nix/store/7mmn8ri08z48vfj69c2h66f3g349ilq1-mailcap-2.1.48
+80K     /nix/store/7mmn8ri08z48vfj69c2h66f3g349ilq1-mailcap-2.1.48
+
+We already trigger rebuilds when updating iana-etc, I don't consider this a problem.
+Our go ecosystem does not take long to recompile and only a few applications outside
+of go depend on go applications.
