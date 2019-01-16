@@ -1,30 +1,41 @@
 From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/55] stdenv: prune libtool files by default
-Date: Wed, 16 Jan 2019 17:11:57 +0000
-Message-ID: <54073.patch.44c9c27d545c@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/55] doc/stdenv: document dontPruneLibtoolFiles
+Date: Wed, 16 Jan 2019 17:11:58 +0000
+Message-ID: <54073.patch.743d03bafc76@nixpkgs.nixlore.dev>
 In-Reply-To: <54073@nixpkgs.nixlore.dev>
 References: <54073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54073/commits/44c9c27d545c171356860580307696f47b2076fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54073/commits/743d03bafc7650aa3ac8a7291158bb835fd861e1
 X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/stdenv/generic/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ doc/stdenv.xml | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
-index be9d38f9780a..5d2c851fe1b5 100644
---- a/pkgs/stdenv/generic/default.nix
-+++ b/pkgs/stdenv/generic/default.nix
-@@ -47,6 +47,7 @@ let
-       ../../build-support/setup-hooks/compress-man-pages.sh
-       ../../build-support/setup-hooks/strip.sh
-       ../../build-support/setup-hooks/patch-shebangs.sh
-+      ../../build-support/setup-hooks/prune-libtool-files.sh
-     ]
-       # FIXME this on Darwin; see
-       # https://github.com/NixOS/nixpkgs/commit/94d164dd7#commitcomment-22030369
+diff --git a/doc/stdenv.xml b/doc/stdenv.xml
+index 4ef89991d2f2..f7e7b924f41e 100644
+--- a/doc/stdenv.xml
++++ b/doc/stdenv.xml
+@@ -1662,6 +1662,18 @@ installTargets = "install-bin install-doc";</programlisting>
+       </para>
+      </listitem>
+     </varlistentry>
++    <varlistentry>
++     <term>
++      <varname>dontPruneLibtoolFiles</varname>
++     </term>
++     <listitem>
++      <para>
++       If set, libtool <literal>.la</literal> files associated with shared
++       libraries won't have their <literal>dependency_libs</literal> field
++       cleared.
++      </para>
++     </listitem>
++    </varlistentry>
+     <varlistentry>
+      <term>
+       <varname>forceShare</varname>
