@@ -1,37 +1,51 @@
-From: "ingenieroariel" <ingenieroariel@users.noreply.github.com>
+From: "Ariel" <ingenieroariel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Tegola v0.8.1
-Date: Wed, 16 Jan 2019 19:14:21 +0000
-Message-ID: <54087@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] Tegola v0.8.1
+Date: Wed, 16 Jan 2019 19:14:22 +0000
+Message-ID: <54087.patch.88ecba7d1a31@nixpkgs.nixlore.dev>
+In-Reply-To: <54087@nixpkgs.nixlore.dev>
+References: <54087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54087/commits/88ecba7d1a31de54da3f2d56f250c1bccaa0c47e
 X-GitHub-Login: ingenieroariel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Tegola is a Vector Tile Server. It is used to create basemaps for Geospatial applications, for example from an OpenStreetMap dump.
-
-Despite the pre-1.0 version, it has been used for production workloads since 2016.
-
-###### Things done
-
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/tegola/default.nix | 26 ++++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
+ create mode 100644 pkgs/servers/tegola/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54087
-base-commit: cddd36e48a72f3b339405af03743222a828165db
+diff --git a/pkgs/servers/tegola/default.nix b/pkgs/servers/tegola/default.nix
+new file mode 100644
+index 000000000000..704e2b7f053a
+--- /dev/null
++++ b/pkgs/servers/tegola/default.nix
+@@ -0,0 +1,26 @@
++{ stdenv, buildGoPackage, fetchgit }:
++
++buildGoPackage rec {
++  name = "tegola-${version}";
++  version = "0.8.1";
++  rev = "8b2675a63624ad1d69a8d2c84a6a3f3933e25ca1";
++
++  goPackagePath = "github.com/go-spatial/tegola";
++
++  src = fetchgit {
++    inherit rev;
++    url = "https://github.com/go-spatial/tegola";
++    sha256 = "1f70vsrj3i1d0kg76a8s741nps71hrglgyyrz2xm6a8b31w833pi";
++  };
++
++  meta = with stdenv.lib; {
++    homepage = https://www.tegola.io/;
++    description = "Mapbox Vector Tile server";
++    maintainers = with maintainers; [ ingenieroariel ];
++    platforms = platforms.unix;
++    license = licenses.mit;
++  };
++
++}
++
++
