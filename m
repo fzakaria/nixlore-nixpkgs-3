@@ -1,15 +1,15 @@
-From: "schmittlauch" <schmittlauch@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: exfat is marked as broken
-Date: Wed, 16 Jan 2019 15:08:33 +0000
-Message-ID: <53678.c454812806@nixpkgs.nixlore.dev>
-In-Reply-To: <53678@nixpkgs.nixlore.dev>
-References: <53678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hackage2nix: Add megaparsec < 7.0 for idris
+Date: Wed, 16 Jan 2019 15:43:14 +0000
+Message-ID: <54006.merged.1547653394@nixpkgs.nixlore.dev>
+In-Reply-To: <54006@nixpkgs.nixlore.dev>
+References: <54006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53678#issuecomment-454812806
-X-GitHub-Login: schmittlauch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54006
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@makefu ^
+Merged into haskell-updates as .
