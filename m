@@ -1,48 +1,73 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Mathias Schreck" <schreck.mathias@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/55] iproute: 4.19.0 -> 4.20.0
-Date: Wed, 16 Jan 2019 17:12:03 +0000
-Message-ID: <54073.patch.ca91a80084b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/55] libuv: 1.23.2 -> 1.24.1
+Date: Wed, 16 Jan 2019 17:12:04 +0000
+Message-ID: <54073.patch.e96e5bc0d748@nixpkgs.nixlore.dev>
 In-Reply-To: <54073@nixpkgs.nixlore.dev>
 References: <54073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54073/commits/ca91a80084b6e02c7e3eb751072b1002c7302308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54073/commits/e96e5bc0d748ee0475b2eae16e4a859d7a06dcd5
 X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-"Update to iproute2 utility to support new features in Linux 4.20.
-This release is mostly small fixes but there are several changes
-related to ip neigh support for offloaded entries." [0]
-
-File changes:
-+share/man/man8/tc-taprio.8.gz
-
-nix path-info -S:
-4.19.0 42681224
-4.20.0 42714224
-
-[0]: https://www.spinics.net/lists/netdev/msg543288.html
 ---
- pkgs/os-specific/linux/iproute/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libuv/default.nix | 14 ++++----------
+ pkgs/top-level/all-packages.nix              |  4 +++-
+ 2 files changed, 7 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/iproute/default.nix b/pkgs/os-specific/linux/iproute/default.nix
-index 4fd2b2a9124b..506057085e0a 100644
---- a/pkgs/os-specific/linux/iproute/default.nix
-+++ b/pkgs/os-specific/linux/iproute/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
+index 4fed33a4d357..10a2124199b2 100644
+--- a/pkgs/development/libraries/libuv/default.nix
++++ b/pkgs/development/libraries/libuv/default.nix
+@@ -1,23 +1,16 @@
+-{ stdenv, lib, fetchpatch, fetchFromGitHub, autoconf, automake, libtool, pkgconfig }:
++{ stdenv, lib, fetchpatch, fetchFromGitHub, autoconf, automake, libtool, pkgconfig, ApplicationServices, CoreServices }:
  
  stdenv.mkDerivation rec {
-   name = "iproute2-${version}";
--  version = "4.19.0";
-+  version = "4.20.0";
+-  version = "1.23.2";
++  version = "1.24.1";
+   name = "libuv-${version}";
  
-   src = fetchurl {
-     url = "mirror://kernel/linux/utils/net/iproute2/${name}.tar.xz";
--    sha256 = "114rlb3bvrf7q6yr03mn1rj6gl7mrg0psvm2dx0qb2kxyjhmrv6r";
-+    sha256 = "1a7xyvqjxfnm7rk21amm0xgxa38clg7q7cmc4dmlg27q81mambf8";
+   src = fetchFromGitHub {
+     owner = "libuv";
+     repo = "libuv";
+     rev = "v${version}";
+-    sha256 = "1xfggj0mbbshj7zyccnfw7wyk42qfg4ng3l4aslw014mg8gaskv7";
++    sha256 = "0lpq8anmy69pcmkhk8giyp78q8dadcy2562g4krqaq8a5xy825ab";
    };
  
+-  patches = [
+-    (fetchpatch {
+-      url = "https://github.com/libuv/libuv/commit/1a5d4f08238dd532c3718e210078de1186a5920d.patch";
+-      sha256 = "1s2692h4dvqnzwwicrkpj0zph1i2bhv39w31z5vh7ssgvykaradj";
+-    })
+-  ];
+-
+   postPatch = let
+     toDisable = [
+       "getnameinfo_basic" "udp_send_hang_loop" # probably network-dependent
+@@ -52,6 +45,7 @@ stdenv.mkDerivation rec {
+     '';
+ 
+   nativeBuildInputs = [ automake autoconf libtool pkgconfig ];
++  buildInputs = stdenv.lib.optionals stdenv.isDarwin [ ApplicationServices CoreServices ];
+ 
    preConfigure = ''
+     LIBTOOLIZE=libtoolize ./autogen.sh
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 72ed7c0ffc04..035584b86440 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11417,7 +11417,9 @@ in
+     then darwin.libunwind
+     else callPackage ../development/libraries/libunwind { };
+ 
+-  libuv = callPackage ../development/libraries/libuv { };
++  libuv = callPackage ../development/libraries/libuv {
++    inherit (darwin.apple_sdk.frameworks) ApplicationServices CoreServices;
++  };
+ 
+   libv4l = lowPrio (v4l_utils.override {
+     withUtils = false;
