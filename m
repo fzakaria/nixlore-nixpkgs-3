@@ -1,34 +1,31 @@
 From: "Ariel" <ingenieroariel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] Added myself as maintainer
-Date: Wed, 16 Jan 2019 19:14:23 +0000
-Message-ID: <54087.patch.07435c609f2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] Added tegola to all-packages.nix
+Date: Wed, 16 Jan 2019 19:14:24 +0000
+Message-ID: <54087.patch.dbfe227f98c8@nixpkgs.nixlore.dev>
 In-Reply-To: <54087@nixpkgs.nixlore.dev>
 References: <54087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54087/commits/07435c609f2d4d807381eed279b947562be037fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54087/commits/dbfe227f98c88d6f16396ad9917c229bbc51d25d
 X-GitHub-Login: ingenieroariel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/top-level/all-packages.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 35a1296db5a9..e95a1b55892d 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1919,6 +1919,11 @@
-     github = "infinisil";
-     name = "Silvan Mosberger";
-   };
-+  ingenieroariel = {
-+    email = "ariel@nunez.co";
-+    github = "ingenieroariel";
-+    name = "Ariel Nunez";
-+  };
-   ironpinguin = {
-     email = "michele@catalano.de";
-     github = "ironpinguin";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 90ea01bd6c8b..f757cb53cf2b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6143,6 +6143,8 @@ in
+ 
+   rcm = callPackage ../tools/misc/rcm {};
+ 
++  tegola = callPackage ../servers/tegola {};
++
+   tftp-hpa = callPackage ../tools/networking/tftp-hpa {};
+ 
+   tigervnc = callPackage ../tools/admin/tigervnc {
