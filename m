@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "MP2E" <MP2E@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/36] mate updates and downgrades
-Date: Wed, 16 Jan 2019 01:04:46 +0000
-Message-ID: <53944.c454611558@nixpkgs.nixlore.dev>
-In-Reply-To: <53944@nixpkgs.nixlore.dev>
-References: <53944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] discord: 0.0.5 -> 0.0.8 [backport to release-18.09]
+Date: Wed, 16 Jan 2019 01:17:00 +0000
+Message-ID: <54018.c454614024@nixpkgs.nixlore.dev>
+In-Reply-To: <54018@nixpkgs.nixlore.dev>
+References: <54018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53944#issuecomment-454611558
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54018#issuecomment-454614024
+X-GitHub-Login: MP2E
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 since this has left stable in a pretty poor shape, do you think we should backport this?
+I have just force pushed over this branch with a commit that uses git cherry-pick -x and I will look into the proper channels to notify Discord about this, since it has been causing us issues since the early versions of Discord
