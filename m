@@ -1,27 +1,38 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oraclejdk: 8.191 -> 8.201; no longer depend on requireFile
-Date: Wed, 16 Jan 2019 12:59:56 +0000
-Message-ID: <54044.rc248271202@nixpkgs.nixlore.dev>
-In-Reply-To: <54044.rc248267813@nixpkgs.nixlore.dev>
-References: <54044@nixpkgs.nixlore.dev> <54044.rc248267813@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/prometheus: make `source_labels` optional
+Date: Wed, 16 Jan 2019 13:23:31 +0000
+Message-ID: <54051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54044#discussion_r248271202
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54051
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/oraclejdk/jdk-linux-base.nix b/pkgs/development/compilers/oraclejdk/jdk-linux-base.nix
-> @@ -67,19 +77,23 @@ let
-> [...]
-> +      x86_64-linux  = "linux-x64";
-> +      armv7l-linux  = "linux-arm32-vfp-hflt";
-> +      aarch64-linux = "linux-arm64-vfp-hflt";
->      }.${stdenv.hostPlatform.system};
-> -    url = downloadUrl;
-> -    sha256 = sha256.${stdenv.hostPlatform.system};
-> +  in fetchurl {
-> +   url = "http://download.oracle.com/otn-pub/java/jdk/${productVersion}u${patchVersion}-b${buildVersion}/${releaseToken}/jdk-${productVersion}u${patchVersion}-${platformName}.tar.gz";
+###### Motivation for this change
 
-Except `releaseToken` this is pretty standard. I could have called the latter one also magic string.
+It's possible to skip `source_labels` entirely, an example for this is
+the blackbox exporter configuration:
+
+https://github.com/prometheus/blackbox_exporter#prometheus-configuration
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54051
+base-commit: def5124ec8367efdba95a99523dd06d918cb0ae8
