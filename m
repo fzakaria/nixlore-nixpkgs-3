@@ -1,27 +1,27 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.jq: init at 0.1.6
-Date: Wed, 16 Jan 2019 20:12:41 +0000
-Message-ID: <54014.rc248434102@nixpkgs.nixlore.dev>
-In-Reply-To: <54014.rc248171874@nixpkgs.nixlore.dev>
-References: <54014@nixpkgs.nixlore.dev> <54014.rc248171874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oraclejdk: 8.191 -> 8.201; no longer depend on requireFile
+Date: Wed, 16 Jan 2019 20:19:57 +0000
+Message-ID: <54044.rc248436206@nixpkgs.nixlore.dev>
+In-Reply-To: <54044.rc248267813@nixpkgs.nixlore.dev>
+References: <54044@nixpkgs.nixlore.dev> <54044.rc248267813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54014#discussion_r248434102
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54044#discussion_r248436206
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jq/default.nix b/pkgs/development/python-modules/jq/default.nix
-> @@ -0,0 +1,27 @@
+> diff --git a/pkgs/development/compilers/oraclejdk/jdk-linux-base.nix b/pkgs/development/compilers/oraclejdk/jdk-linux-base.nix
+> @@ -67,19 +77,23 @@ let
 > [...]
-> +
-> +  nativeBuildInputs = [cython];
-> +
-> +  preBuild = ''
-> +    cython jq.pyx
-> +  '';
-> +
-> +  propagatedBuildInputs = [jq];
+> +      x86_64-linux  = "linux-x64";
+> +      armv7l-linux  = "linux-arm32-vfp-hflt";
+> +      aarch64-linux = "linux-arm64-vfp-hflt";
+>      }.${stdenv.hostPlatform.system};
+> -    url = downloadUrl;
+> -    sha256 = sha256.${stdenv.hostPlatform.system};
+> +  in fetchurl {
+> +   url = "http://download.oracle.com/otn-pub/java/jdk/${productVersion}u${patchVersion}-b${buildVersion}/${releaseToken}/jdk-${productVersion}u${patchVersion}-${platformName}.tar.gz";
 
-You're right, it does.  I'll change this to `buildInputs`; I suspect the only difference will be in the contents of `$out/nix-support/propagated-build-inputs`
+What use case do you have in mind with this?
