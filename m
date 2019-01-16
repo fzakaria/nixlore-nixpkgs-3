@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] midisheetmusic: put timidity in PATH also
-Date: Wed, 16 Jan 2019 17:25:47 +0000
-Message-ID: <53813.c454865985@nixpkgs.nixlore.dev>
-In-Reply-To: <53813@nixpkgs.nixlore.dev>
-References: <53813@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 58: curl-7.59.0: 3 advisories
+Date: Wed, 16 Jan 2019 17:28:17 +0000
+Message-ID: <53569.c454866874@nixpkgs.nixlore.dev>
+In-Reply-To: <53569@nixpkgs.nixlore.dev>
+References: <53569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53813#issuecomment-454865985
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53569#issuecomment-454866874
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whoops deleting commit made this PR auto-closed
+Ah, silly me, we have `curl_7_59` attribute :-)
