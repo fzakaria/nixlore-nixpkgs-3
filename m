@@ -1,23 +1,15 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pg_tmp, ephemeralpg: fix on darwin and merge
-Date: Wed, 16 Jan 2019 12:21:58 +0000
-Message-ID: <53995.rc248259741@nixpkgs.nixlore.dev>
-In-Reply-To: <53995.rc247993253@nixpkgs.nixlore.dev>
-References: <53995@nixpkgs.nixlore.dev> <53995.rc247993253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stubby: 0.2.4 -> 0.2.5
+Date: Wed, 16 Jan 2019 12:25:07 +0000
+Message-ID: <54048.c454760883@nixpkgs.nixlore.dev>
+In-Reply-To: <54048@nixpkgs.nixlore.dev>
+References: <54048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53995#discussion_r248259741
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54048#issuecomment-454760883
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -11993,7 +11993,7 @@ in
->  
->    pg_similarity = callPackage ../servers/sql/postgresql/pg_similarity {};
->  
-> -  pg_tmp = callPackage ../development/tools/database/pg_tmp { };
-> +  pg_tmp = ephemeralpg;
-
-:+1:
+duplicate of https://github.com/NixOS/nixpkgs/pull/53916
