@@ -1,35 +1,37 @@
-From: "elitak" <elitak@users.noreply.github.com>
+From: "Eric Litak" <elitak@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] discord: 0.0.7 -> 0.0.8
-Date: Wed, 16 Jan 2019 05:16:23 +0000
-Message-ID: <54023@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] discord: 0.0.7 -> 0.0.8
+Date: Wed, 16 Jan 2019 05:16:24 +0000
+Message-ID: <54023.patch.9442627ac475@nixpkgs.nixlore.dev>
+In-Reply-To: <54023@nixpkgs.nixlore.dev>
+References: <54023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54023/commits/9442627ac47556c887e26a836b69b03a5c03a7af
 X-GitHub-Login: elitak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Updated launcher. The app's network services mandate an up-to-date launcher to even work.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../networking/instant-messengers/discord/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54023
-base-commit: d5d5453684b06b89bc8d45f956cde3f381b463c6
+diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
+index b41924743060..d2caccd4da27 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/default.nix
++++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
+@@ -7,12 +7,12 @@
+ stdenv.mkDerivation rec {
+ 
+     pname = "discord";
+-    version = "0.0.7";
++    version = "0.0.8";
+     name = "${pname}-${version}";
+ 
+     src = fetchurl {
+         url = "https://cdn.discordapp.com/apps/linux/${version}/${pname}-${version}.tar.gz";
+-        sha256 = "1jjlwbx80vwhc8il48lb4sqzdb8zdwg28d8vnxsvhcqylfhwf8d8";
++        sha256 = "1p786ma54baljs0bw8nl9sr37ypbpjblcndxsw4djgyxkd9ii16r";
+     };
+ 
+     nativeBuildInputs = [ makeWrapper ];
