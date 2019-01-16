@@ -1,15 +1,15 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensmtpd: 6.4.0p2 -> 6.4.1p2
-Date: Wed, 16 Jan 2019 12:17:38 +0000
-Message-ID: <54046.c454758827@nixpkgs.nixlore.dev>
-In-Reply-To: <54046@nixpkgs.nixlore.dev>
-References: <54046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] subversionClient: 1.11.0 -> 1.11.1
+Date: Wed, 16 Jan 2019 12:18:29 +0000
+Message-ID: <54047.merged.1547641109@nixpkgs.nixlore.dev>
+In-Reply-To: <54047@nixpkgs.nixlore.dev>
+References: <54047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54046#issuecomment-454758827
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54047
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build opensmtpd nixosTests.opensmtpd
+Merged into master as 5a434d003450da336e5e1fe79363b15109e39bec.
