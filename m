@@ -1,48 +1,45 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/programs/dconf: link and compile schemas
-Date: Wed, 16 Jan 2019 19:08:31 +0000
-Message-ID: <54083.patch.c2ae9d967e27@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/gnome3: use dconf module
+Date: Wed, 16 Jan 2019 19:08:32 +0000
+Message-ID: <54083.patch.fb6831483459@nixpkgs.nixlore.dev>
 In-Reply-To: <54083@nixpkgs.nixlore.dev>
 References: <54083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54083/commits/c2ae9d967e273e45dd2b1192e5d00004a93376d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54083/commits/fb6831483459d3f5b850069404e1c6b02be19924
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This provides global access to the gsettigs schemas of installed packages.
 ---
- nixos/modules/programs/dconf.nix | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+ nixos/modules/services/x11/desktop-managers/gnome3.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/programs/dconf.nix b/nixos/modules/programs/dconf.nix
-index 9c9765b06b6f..1ce06b2da753 100644
---- a/nixos/modules/programs/dconf.nix
-+++ b/nixos/modules/programs/dconf.nix
-@@ -32,6 +32,24 @@ in
-     environment.etc = optionals (cfg.profiles != {})
-       (mapAttrsToList mkDconfProfile cfg.profiles);
+diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
+index 1f005b2cf044..0f2da2436aae 100644
+--- a/nixos/modules/services/x11/desktop-managers/gnome3.nix
++++ b/nixos/modules/services/x11/desktop-managers/gnome3.nix
+@@ -128,6 +128,7 @@ in {
+     services.udev.packages = [ pkgs.gnome3.gnome-settings-daemon ];
+     systemd.packages = [ pkgs.gnome3.vino ];
+     services.flatpak.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
++    programs.dconf.enable = true;
  
-+    environment.extraSetup = optionalString cfg.enable ''
-+      if [ -d  $out/share/gsettings-schemas/ ]; then
-+        # Create the standard schemas directory
-+        mkdir -p $out/share/glib-2.0/schemas
-+
-+        # symlink any schema files to the standard schema directory
-+        for d in $out/share/gsettings-schemas/*; do
-+          # Force symlink, in case there's duplicates
-+          ln -fs $d/glib-2.0/schemas/*.xml $out/share/glib-2.0/schemas
-+        done
-+
-+        # and compile them
-+        if [ -w $out/share/glib-2.0/schemas ]; then
-+          ${pkgs.glib.dev}/bin/glib-compile-schemas $out/share/glib-2.0/schemas
-+        fi
-+      fi
-+    '';
-+
-     services.dbus.packages = [ pkgs.gnome3.dconf ];
+     # If gnome3 is installed, build vim for gtk3 too.
+     nixpkgs.config.vim.gui = "gtk3";
+@@ -163,12 +164,12 @@ in {
  
-     environment.variables.GIO_EXTRA_MODULES = optional cfg.enable
+     services.xserver.updateDbusEnvironment = true;
+ 
+-    environment.variables.GIO_EXTRA_MODULES = [ "${lib.getLib pkgs.gnome3.dconf}/lib/gio/modules"
+-                                                "${pkgs.gnome3.glib-networking.out}/lib/gio/modules"
++    environment.variables.GIO_EXTRA_MODULES = [ "${pkgs.gnome3.glib-networking.out}/lib/gio/modules"
+                                                 "${pkgs.gnome3.gvfs}/lib/gio/modules" ];
+     environment.systemPackages = pkgs.gnome3.corePackages ++ cfg.sessionPath
+       ++ (removePackagesByName pkgs.gnome3.optionalPackages config.environment.gnome3.excludePackages) ++ [
+       pkgs.xdg-user-dirs # Update user dirs as described in http://freedesktop.org/wiki/Software/xdg-user-dirs/
++      pkgs.gnome3.mutter # Give eg. gnome-control-center access to schema
+     ];
+ 
+     # Use the correct gnome3 packageSet
