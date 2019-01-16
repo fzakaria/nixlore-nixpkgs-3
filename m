@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.pkgs.cypari2: 1.3.1 -> 2.0.3
-Date: Wed, 16 Jan 2019 19:40:38 +0000
-Message-ID: <54093.c454912363@nixpkgs.nixlore.dev>
-In-Reply-To: <54093@nixpkgs.nixlore.dev>
-References: <54093@nixpkgs.nixlore.dev>
+Subject: Re: DrRacket crashes when opening dialogs (?)
+Date: Wed, 16 Jan 2019 19:53:35 +0000
+Message-ID: <54085.c454916783@nixpkgs.nixlore.dev>
+In-Reply-To: <54085@nixpkgs.nixlore.dev>
+References: <54085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54093#issuecomment-454912363
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54085#issuecomment-454916783
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build sage.quicktest
+I strongly suspect it needs `wrapGAppsHook`. I can take a quick look.
