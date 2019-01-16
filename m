@@ -1,37 +1,41 @@
 From: "Herman Fries" <baracoder@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] jetbrains.pycharm-professional: 2018.3.2 -> 2018.3.3
-Date: Wed, 16 Jan 2019 16:05:12 +0000
-Message-ID: <54070.patch.126220c72f8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] jetbrains.rider: 2018.2.3 -> 2018.3.1
+Date: Wed, 16 Jan 2019 16:05:13 +0000
+Message-ID: <54070.patch.86219e251250@nixpkgs.nixlore.dev>
 In-Reply-To: <54070@nixpkgs.nixlore.dev>
 References: <54070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54070/commits/126220c72f8c8c27c772c7d375a6dcc99a28c01e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54070/commits/86219e25125096d56cda32671e6eac6cb02fc817
 X-GitHub-Login: baracoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/jetbrains/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/editors/jetbrains/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-index 69fe34740e09..7e712d49ab28 100644
+index 7e712d49ab28..f84e7e17fdc3 100644
 --- a/pkgs/applications/editors/jetbrains/default.nix
 +++ b/pkgs/applications/editors/jetbrains/default.nix
-@@ -341,12 +341,12 @@ in
+@@ -354,15 +354,15 @@ in
  
-   pycharm-professional = buildPycharm rec {
-     name = "pycharm-professional-${version}";
--    version = "2018.3.2"; /* updated by script */
-+    version = "2018.3.3"; /* updated by script */
-     description = "PyCharm Professional Edition";
+   rider = buildRider rec {
+     name = "rider-${version}";
+-    version = "2018.2.3"; /* updated by script */
++    version = "2018.3.1"; /* updated by script */
+     description = "A cross-platform .NET IDE based on the IntelliJ platform and ReSharper";
      license = stdenv.lib.licenses.unfree;
      src = fetchurl {
-       url = "https://download.jetbrains.com/python/${name}.tar.gz";
--      sha256 = "0r5mcm4rwdcc2r6r65k2y2ihivhwi79dgk5pxvms38lv04cn587c"; /* updated by script */
-+      sha256 = "0z6qjc3qh58ds338rlfzi9446y3sghpnccaachkja2q59f97dfma"; /* updated by script */
+       url = "https://download.jetbrains.com/rider/JetBrains.Rider-${version}.tar.gz";
+-      sha256 = "1g2b7wszviknzd4srgcvwmci0pxyjbcmjzb4fg5clh62wwdpa16n"; /* updated by script */
++      sha256 = "0ghk819ik28y9b61vb2h463zbvvq1n2wl778czkakc4qjba2qnks"; /* updated by script */
      };
-     wmClass = "jetbrains-pycharm";
-     update-channel = "PyCharm Release";
+     wmClass = "jetbrains-rider";
+-    update-channel = "Rider 2018.2";
++    update-channel = "Rider 2018.3";
+   };
+ 
+   ruby-mine = buildRubyMine rec {
