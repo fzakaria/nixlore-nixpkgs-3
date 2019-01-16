@@ -1,187 +1,48 @@
-From: "Daniel Goertzen" <daniel.goertzen@gmail.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/55] add generic x86_32 support (#52634)
-Date: Wed, 16 Jan 2019 17:12:02 +0000
-Message-ID: <54073.patch.1c10efc912c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/55] iproute: 4.19.0 -> 4.20.0
+Date: Wed, 16 Jan 2019 17:12:03 +0000
+Message-ID: <54073.patch.ca91a80084b6@nixpkgs.nixlore.dev>
 In-Reply-To: <54073@nixpkgs.nixlore.dev>
 References: <54073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54073/commits/1c10efc912c240901b186974b8ea4f48814c7b8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54073/commits/ca91a80084b6e02c7e3eb751072b1002c7302308
 X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* add generic x86_32 support
+"Update to iproute2 utility to support new features in Linux 4.20.
+This release is mostly small fixes but there are several changes
+related to ip neigh support for offloaded entries." [0]
 
-- Add support for i386-i586.
-- Add `isx86_32` predicate that can replace most uses of `isi686`.
-- `isi686` is reinterpreted to mean "exactly i686 arch, and not say i585 or i386".
-- This branch was used to build working i586 kernel running on i586 hardware.
+File changes:
++share/man/man8/tc-taprio.8.gz
 
-* revert `isi[345]86`, remove dead code
+nix path-info -S:
+4.19.0 42681224
+4.20.0 42714224
 
-- Remove changes to dead code in `doubles.nix` and `for-meta.nix`.
-- Remove `isi[345]86` predicates since other cpu families don't have specific model predicates.
-
-* remove i386-linux since linux not supported on that cpu
+[0]: https://www.spinics.net/lists/netdev/msg543288.html
 ---
- lib/systems/inspect.nix                         | 3 ++-
- lib/systems/platforms.nix                       | 2 ++
- pkgs/build-support/bintools-wrapper/default.nix | 2 +-
- pkgs/development/compilers/gcc/4.8/default.nix  | 2 +-
- pkgs/development/compilers/gcc/4.9/default.nix  | 2 +-
- pkgs/development/compilers/gcc/5/default.nix    | 2 +-
- pkgs/development/compilers/gcc/6/default.nix    | 2 +-
- pkgs/development/compilers/gcc/7/default.nix    | 2 +-
- pkgs/development/compilers/gcc/8/default.nix    | 2 +-
- pkgs/development/compilers/llvm/7/llvm.nix      | 2 +-
- pkgs/stdenv/generic/default.nix                 | 4 +++-
- 11 files changed, 15 insertions(+), 10 deletions(-)
+ pkgs/os-specific/linux/iproute/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/lib/systems/inspect.nix b/lib/systems/inspect.nix
-index 2fcf1afe4628..e35e7b4a1ec7 100644
---- a/lib/systems/inspect.nix
-+++ b/lib/systems/inspect.nix
-@@ -9,7 +9,8 @@ let abis = lib.mapAttrs (_: abi: builtins.removeAttrs abi [ "assertions" ]) abis
- rec {
-   patterns = rec {
-     isi686         = { cpu = cpuTypes.i686; };
--    isx86_64       = { cpu = cpuTypes.x86_64; };
-+    isx86_32       = { cpu = { family = "x86"; bits = 32; }; };
-+    isx86_64       = { cpu = { family = "x86"; bits = 64; }; };
-     isPowerPC      = { cpu = cpuTypes.powerpc; };
-     isPower = { cpu = { family = "power"; }; };
-     isx86          = { cpu = { family = "x86"; }; };
-diff --git a/lib/systems/platforms.nix b/lib/systems/platforms.nix
-index 1ed072e94645..03bfce256103 100644
---- a/lib/systems/platforms.nix
-+++ b/lib/systems/platforms.nix
-@@ -467,6 +467,8 @@ rec {
+diff --git a/pkgs/os-specific/linux/iproute/default.nix b/pkgs/os-specific/linux/iproute/default.nix
+index 4fd2b2a9124b..506057085e0a 100644
+--- a/pkgs/os-specific/linux/iproute/default.nix
++++ b/pkgs/os-specific/linux/iproute/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "iproute2-${version}";
+-  version = "4.19.0";
++  version = "4.20.0";
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/utils/net/iproute2/${name}.tar.xz";
+-    sha256 = "114rlb3bvrf7q6yr03mn1rj6gl7mrg0psvm2dx0qb2kxyjhmrv6r";
++    sha256 = "1a7xyvqjxfnm7rk21amm0xgxa38clg7q7cmc4dmlg27q81mambf8";
    };
  
-   selectBySystem = system: {
-+      "i486-linux" = pc32;
-+      "i586-linux" = pc32;
-       "i686-linux" = pc32;
-       "x86_64-linux" = pc64;
-       "armv5tel-linux" = sheevaplug;
-diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
-index 620ea530fc55..4122af898de9 100644
---- a/pkgs/build-support/bintools-wrapper/default.nix
-+++ b/pkgs/build-support/bintools-wrapper/default.nix
-@@ -177,7 +177,7 @@ stdenv.mkDerivation {
-       /**/ if targetPlatform.isAarch64 then endianPrefix + "aarch64"
-       else if targetPlatform.isAarch32     then endianPrefix + "arm"
-       else if targetPlatform.isx86_64  then "x86-64"
--      else if targetPlatform.isx86     then "i386"
-+      else if targetPlatform.isx86_32  then "i386"
-       else if targetPlatform.isMips    then {
-           "mips"     = "btsmipn32"; # n32 variant
-           "mipsel"   = "ltsmipn32"; # n32 variant
-diff --git a/pkgs/development/compilers/gcc/4.8/default.nix b/pkgs/development/compilers/gcc/4.8/default.nix
-index 6467cfc801dc..b36529ecb3cf 100644
---- a/pkgs/development/compilers/gcc/4.8/default.nix
-+++ b/pkgs/development/compilers/gcc/4.8/default.nix
-@@ -312,7 +312,7 @@ stdenv.mkDerivation ({
-     optional (!bootstrap) "--disable-bootstrap" ++
- 
-     # Platform-specific flags
--    optional (targetPlatform == hostPlatform && targetPlatform.isi686) "--with-arch=i686" ++
-+    optional (targetPlatform == hostPlatform && targetPlatform.isx86_32) "--with-arch=${stdenv.hostPlatform.parsed.cpu.name}" ++
-     optionals hostPlatform.isSunOS [
-       "--enable-long-long" "--enable-libssp" "--enable-threads=posix" "--disable-nls" "--enable-__cxa_atexit"
-       # On Illumos/Solaris GNU as is preferred
-diff --git a/pkgs/development/compilers/gcc/4.9/default.nix b/pkgs/development/compilers/gcc/4.9/default.nix
-index 1676668d9111..ee00a3aee1e1 100644
---- a/pkgs/development/compilers/gcc/4.9/default.nix
-+++ b/pkgs/development/compilers/gcc/4.9/default.nix
-@@ -325,7 +325,7 @@ stdenv.mkDerivation ({
-     optional (!bootstrap) "--disable-bootstrap" ++
- 
-     # Platform-specific flags
--    optional (targetPlatform == hostPlatform && targetPlatform.isi686) "--with-arch=i686" ++
-+    optional (targetPlatform == hostPlatform && targetPlatform.isx86_32) "--with-arch=${stdenv.hostPlatform.parsed.cpu.name}" ++
-     optionals hostPlatform.isSunOS [
-       "--enable-long-long" "--enable-libssp" "--enable-threads=posix" "--disable-nls" "--enable-__cxa_atexit"
-       # On Illumos/Solaris GNU as is preferred
-diff --git a/pkgs/development/compilers/gcc/5/default.nix b/pkgs/development/compilers/gcc/5/default.nix
-index 6049cdcb6e8a..15f95ef205eb 100644
---- a/pkgs/development/compilers/gcc/5/default.nix
-+++ b/pkgs/development/compilers/gcc/5/default.nix
-@@ -324,7 +324,7 @@ stdenv.mkDerivation ({
-     optional (!bootstrap) "--disable-bootstrap" ++
- 
-     # Platform-specific flags
--    optional (targetPlatform == hostPlatform && targetPlatform.isi686) "--with-arch=i686" ++
-+    optional (targetPlatform == hostPlatform && targetPlatform.isx86_32) "--with-arch=${stdenv.hostPlatform.parsed.cpu.name}" ++
-     optionals hostPlatform.isSunOS [
-       "--enable-long-long" "--enable-libssp" "--enable-threads=posix" "--disable-nls" "--enable-__cxa_atexit"
-       # On Illumos/Solaris GNU as is preferred
-diff --git a/pkgs/development/compilers/gcc/6/default.nix b/pkgs/development/compilers/gcc/6/default.nix
-index a467527c613e..adaf4e36ce96 100644
---- a/pkgs/development/compilers/gcc/6/default.nix
-+++ b/pkgs/development/compilers/gcc/6/default.nix
-@@ -326,7 +326,7 @@ stdenv.mkDerivation ({
-     optional (!bootstrap) "--disable-bootstrap" ++
- 
-     # Platform-specific flags
--    optional (targetPlatform == hostPlatform && targetPlatform.isi686) "--with-arch=i686" ++
-+    optional (targetPlatform == hostPlatform && targetPlatform.isx86_32) "--with-arch=${stdenv.hostPlatform.parsed.cpu.name}" ++
-     optionals hostPlatform.isSunOS [
-       "--enable-long-long" "--enable-libssp" "--enable-threads=posix" "--disable-nls" "--enable-__cxa_atexit"
-       # On Illumos/Solaris GNU as is preferred
-diff --git a/pkgs/development/compilers/gcc/7/default.nix b/pkgs/development/compilers/gcc/7/default.nix
-index 41af804e551f..956f357f84c6 100644
---- a/pkgs/development/compilers/gcc/7/default.nix
-+++ b/pkgs/development/compilers/gcc/7/default.nix
-@@ -289,7 +289,7 @@ stdenv.mkDerivation ({
-     optional (!bootstrap) "--disable-bootstrap" ++
- 
-     # Platform-specific flags
--    optional (targetPlatform == hostPlatform && targetPlatform.isi686) "--with-arch=i686" ++
-+    optional (targetPlatform == hostPlatform && targetPlatform.isx86_32) "--with-arch=${stdenv.hostPlatform.parsed.cpu.name}" ++
-     optionals hostPlatform.isSunOS [
-       "--enable-long-long" "--enable-libssp" "--enable-threads=posix" "--disable-nls" "--enable-__cxa_atexit"
-       # On Illumos/Solaris GNU as is preferred
-diff --git a/pkgs/development/compilers/gcc/8/default.nix b/pkgs/development/compilers/gcc/8/default.nix
-index 80d57c9d538c..66b98cc6d64c 100644
---- a/pkgs/development/compilers/gcc/8/default.nix
-+++ b/pkgs/development/compilers/gcc/8/default.nix
-@@ -277,7 +277,7 @@ stdenv.mkDerivation ({
-     optional (!bootstrap) "--disable-bootstrap" ++
- 
-     # Platform-specific flags
--    optional (targetPlatform == hostPlatform && targetPlatform.isi686) "--with-arch=i686" ++
-+    optional (targetPlatform == hostPlatform && targetPlatform.isx86_32) "--with-arch=${stdenv.hostPlatform.parsed.cpu.name}" ++
-     optionals hostPlatform.isSunOS [
-       "--enable-long-long" "--enable-libssp" "--enable-threads=posix" "--disable-nls" "--enable-__cxa_atexit"
-       # On Illumos/Solaris GNU as is preferred
-diff --git a/pkgs/development/compilers/llvm/7/llvm.nix b/pkgs/development/compilers/llvm/7/llvm.nix
-index bff89812cae8..6253162f254c 100644
---- a/pkgs/development/compilers/llvm/7/llvm.nix
-+++ b/pkgs/development/compilers/llvm/7/llvm.nix
-@@ -134,7 +134,7 @@ in stdenv.mkDerivation (rec {
-     ln -s $lib/lib/libLLVM.dylib $lib/lib/libLLVM-${release_version}.dylib
-   '';
- 
--  doCheck = stdenv.isLinux && (!stdenv.isi686);
-+  doCheck = stdenv.isLinux && (!stdenv.isx86_32);
- 
-   checkTarget = "check-all";
- 
-diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
-index f77f43aea886..fccab8f60ff2 100644
---- a/pkgs/stdenv/generic/default.nix
-+++ b/pkgs/stdenv/generic/default.nix
-@@ -122,7 +122,9 @@ let
-       # Utility flags to test the type of platform.
-       inherit (hostPlatform)
-         isDarwin isLinux isSunOS isCygwin isFreeBSD isOpenBSD
--        isi686 isx86_64 is64bit isAarch32 isAarch64 isMips isBigEndian;
-+        isi686 isx86_32 isx86_64
-+        is32bit is64bit
-+        isAarch32 isAarch64 isMips isBigEndian;
-       isArm = lib.warn
-         "`stdenv.isArm` is deprecated after 18.03. Please use `stdenv.isAarch32` instead"
-         hostPlatform.isAarch32;
+   preConfigure = ''
