@@ -1,15 +1,20 @@
-From: "greydot" <greydot@users.noreply.github.com>
+From: "robinp" <robinp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnuradio-osmosdr: 1.1.4 -> unstable-2018-06-26
-Date: Wed, 16 Jan 2019 22:14:25 +0000
-Message-ID: <54105.closed.1547676865@nixpkgs.nixlore.dev>
-In-Reply-To: <54105@nixpkgs.nixlore.dev>
-References: <54105@nixpkgs.nixlore.dev>
+Subject: Should linking against `curses` pick up `ncurses`?
+Date: Wed, 16 Jan 2019 22:15:55 +0000
+Message-ID: <54112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54105
-X-GitHub-Login: greydot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54112
+X-GitHub-Login: robinp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+In a `nix-shell -p ncurses.dev` shell, I would like to build something which invokes `gcc` as linker, passing `-lcurses`. Using `ldd` I see that `ncurses` was not picked up.
+
+I assume there are not many distros coming with the old curses anymore. I also wonder if other distros automatically have symlinks from `curses` to `ncurses`? I mean, if linking against `curses` should generally work, then maybe Nix's `ncurses` lib could create a symlink too?
+
+Otherwise, if you say this is bad practice and shouldn't be standard, I can try to push a change upstream to link against `ncurses`. Thanks for guidance.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/54112
