@@ -1,22 +1,28 @@
 From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Install gsettings schemas
-Date: Wed, 16 Jan 2019 19:06:40 +0000
-Message-ID: <54082@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Install gsettings schemas
+Date: Wed, 16 Jan 2019 19:08:30 +0000
+Message-ID: <54083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54083
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-We currently rely fully on wrappers to provide access to gsettings schemas. It's however often useful for various applications to have global access to the schemas of installed software. Eg. gnome-control-center uses this to provide its keybind page. There's also some plugins that can get picked up from the environment, but will then lack the required schemas. `dconf-editor` becomes a lot better, 
+Provide global access to gsettings schemas of installed packages.
 
-Cons? It will be somewhat easier to not notice if something is missing a wrapper, though realistically when making new derivations they'll be run without being installed through `systemPackages`.
+resolves https://github.com/NixOS/nixpkgs/issues/19590
+resolves  https://github.com/NixOS/nixpkgs/issues/54082
 
-I suggest we do this in `programs.dconf`.
+Will also help with various plugins that's picked up from the global environment, but which doesn't expose its own gsettings schemas properly (eg. https://github.com/NixOS/nixpkgs/issues/42176)
+
+###### Things done
+
+Running with this on my machine right now.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/54082
+GitHub: https://github.com/NixOS/nixpkgs/pull/54083
+base-commit: cddd36e48a72f3b339405af03743222a828165db
