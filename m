@@ -1,49 +1,53 @@
-From: "Scott W. Dunlop" <swdunlop@gmail.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] awless: 0.0.14 -> 0.1.11
-Date: Wed, 16 Jan 2019 22:58:11 +0000
-Message-ID: <54121.patch.c2b54316c217@nixpkgs.nixlore.dev>
-In-Reply-To: <54121@nixpkgs.nixlore.dev>
-References: <54121@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llvm7: patch to fix PR39427
+Date: Wed, 16 Jan 2019 23:03:12 +0000
+Message-ID: <54122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54121/commits/c2b54316c217f09be1e371968bc9a76e8b7c2d6a
-X-GitHub-Login: swdunlop
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54122
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/virtualization/awless/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/virtualization/awless/default.nix b/pkgs/tools/virtualization/awless/default.nix
-index ff9a13c500b3..37c3248b83e5 100644
---- a/pkgs/tools/virtualization/awless/default.nix
-+++ b/pkgs/tools/virtualization/awless/default.nix
-@@ -2,15 +2,15 @@
- 
- buildGoPackage rec {
-   name = "awless-${version}";
--  version = "0.0.14";
-+  version = "0.1.11";
- 
-   goPackagePath = "github.com/wallix/awless";
- 
-   src = fetchFromGitHub {
-     owner  = "wallix";
-     repo   = "awless";
--    rev    = version;
--    sha256 = "1syxw8d9y1b4bdb1arsx05m5mxnd0dqp3nj7fk5j1v7cnnbja3hj";
-+    rev    = "v${version}";
-+    sha256 = "187i21yrm10r3f5naj3jl0rmydr5dkhmdhxs90hhf8hjp59a89kg";
-   };
- 
-   meta = with stdenv.lib; {
-@@ -18,6 +18,6 @@ buildGoPackage rec {
-     description = "A Mighty CLI for AWS";
-     platforms = with platforms; linux ++ darwin;
-     license = licenses.asl20;
--    maintainers = with maintainers; [ pradeepchhetri ];
-+    maintainers = with maintainers; [ pradeepchhetri swdunlop ];
-   };
- }
+See linked issue for discussion,
+but key bits:
+
+* rustc breaks without this
+* fix changes ABI, may become 7.1.0
+
+My "day-job" project broke with LLVM 7
+until I found my way to this, d'oh!
+
+I don't think we need to worry about
+ABI the same way the folks on the issue do.
+
+(and aligning with GCC ABI is much more important
+than ABI-compat with previous LLVM major)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+BTW debugging this is kinda neat in a painful way,
+as the value --without any writes or instructions--
+appears to corrupt itself when passed as an argument.
+(it doesn't change but your debugger might say it does!)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54122
+base-commit: cabe7d650613f1617988eb7750b8eca336181b81
