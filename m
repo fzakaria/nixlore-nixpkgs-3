@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gap: install libgap, add packageSet option
-Date: Wed, 16 Jan 2019 23:30:27 +0000
-Message-ID: <54127.c454984096@nixpkgs.nixlore.dev>
-In-Reply-To: <54127@nixpkgs.nixlore.dev>
-References: <54127@nixpkgs.nixlore.dev>
+Subject: Re: Just updated, display-manager crashes on boot
+Date: Wed, 16 Jan 2019 23:39:53 +0000
+Message-ID: <54088.c454986109@nixpkgs.nixlore.dev>
+In-Reply-To: <54088@nixpkgs.nixlore.dev>
+References: <54088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54127#issuecomment-454984096
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54088#issuecomment-454986109
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Notably, gap now defaults to keep only standard packages instead of all packages. That is way less radical than my approach in #38754 and still saves 1G of space.
+I would suspect this has something to do with nvidia, that seems like a [common problem](https://gitlab.gnome.org/GNOME/gdm/issues?scope=all&utf8=%E2%9C%93&state=opened&search=nvidia). One thing to try is setting `services.xserver.displayManager.gdm.wayland = false`.
