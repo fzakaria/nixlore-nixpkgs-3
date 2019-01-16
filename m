@@ -1,17 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "MP2E" <MP2E@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Darwin GSettings support
-Date: Wed, 16 Jan 2019 03:52:03 +0000
-Message-ID: <54007.c454642606@nixpkgs.nixlore.dev>
-In-Reply-To: <54007@nixpkgs.nixlore.dev>
-References: <54007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] discord: 0.0.5 -> 0.0.8 [backport to release-18.09]
+Date: Wed, 16 Jan 2019 04:05:11 +0000
+Message-ID: <54018.c454644560@nixpkgs.nixlore.dev>
+In-Reply-To: <54018@nixpkgs.nixlore.dev>
+References: <54018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54007#issuecomment-454642606
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54018#issuecomment-454644560
+X-GitHub-Login: MP2E
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For some reason, meson does not detect Darwin and passes `-Wl,-O1` to the compiler:
+Argh, I feel a bit silly. The 'performance issues' were due to me trying to build and run the package from release-18.09 on my system running NixOS master. So that's a non-issue, as the package build off master works with no performance issues on my system.
 
-https://github.com/mesonbuild/meson/blob/bbcf80d7348135e0590622a7b85c30429f005c07/mesonbuild/compilers/compilers.py#L1479
+I'm guessing release-18.09 will also be just fine if I do a full system rebuild based off of it, will try that tonight and report back.
