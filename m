@@ -1,67 +1,72 @@
-From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
+From: "ivan-m" <ivan-m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mailutils: use system-sendmail instead of sendmailPath
-Date: Wed, 16 Jan 2019 12:31:51 +0000
-Message-ID: <54049.patch.a6abec9c660e@nixpkgs.nixlore.dev>
-In-Reply-To: <54049@nixpkgs.nixlore.dev>
-References: <54049@nixpkgs.nixlore.dev>
+Subject: Black screen with amdgpu
+Date: Wed, 16 Jan 2019 12:32:42 +0000
+Message-ID: <54050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54049/commits/a6abec9c660eaaf8a9885c235dda1eaeaa466286
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54050
+X-GitHub-Login: ivan-m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-system-sendmail allows all sendmail's to be auto-detected, including on
-non-NixOS systems. This is, to me, a better UX than having to manually
-override the sendmailPath argument.
+## Issue description
 
-In exchange, it is a breach of retro-compatibility. Given right now I
-can't see any uses for sendmailPath other than what is supported by
-system-sendmail, I didn't keep it, but it'd be possible to allow
-sendmailPath to override the choice of sendmail from system-sendmail.
+I last updated my nixos system (new system, Ryzen 2700X, Gigabyte Aurus X470 motherboard, Radeon Vega 64 GPU) in October 2018.  At that point in time booting worked perfectly.
+
+When I now do a `nix-channel --update` and `nixos-rebuild switch` then reboot, after some boot messages I'm left with a black screen with a non-blinking cursor in the top left corner.  Quite often not even SSH will work.
+
+(Rolling back to the channel I had in October and rebuilding fixes it again.  Using the corresponding nixos-unstable kernel version from then works as well.)
+
+I've tried changing kernel version (including what's in nixos-unstable), the solutions in #44813, etc. to no avail.
+
+Full journalctl logs from a failing boot can be found [here](https://gist.github.com/ivan-m/89faa89e2c45219ccc2a7aea6cec52ea).
+
+### Steps to reproduce
+
+Update channels and system.
+
+## Technical details
+
+Working system:
+
+```bash
+# nix-shell -p nix-info --run "nix-info -m"
+warning: Nix search path entry '$HOME/.nix-defexpr/channels' does not exist, ignoring
+these paths will be fetched (0.05 MiB download, 0.28 MiB unpacked):
+  /nix/store/kic17fw8wil74k04kzh3dha43izrr9j3-bash-interactive-4.4-p23-dev
+copying path '/nix/store/kic17fw8wil74k04kzh3dha43izrr9j3-bash-interactive-4.4-p23-dev' from 'https://cache.nixos.org'...
+warning: Nix search path entry '$HOME/.nix-defexpr/channels' does not exist, ignoring
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.18.14, NixOS, 18.09beta78.6f3bd5db2f4 (Jellyfish)`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.0.4`
+ - channels(root): `"nixos-18.09beta78.6f3bd5db2f4, unstable-19.03pre155751.45a419ab5a2"`
+ - channels(ivan): `""`
+warning: Nix search path entry '$HOME/.nix-defexpr/channels' does not exist, ignoring
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+After updating (but not rebooting):
+
+```bash
+# nix-shell -p nix-info --run "nix-info -m"
+warning: Nix search path entry '$HOME/.nix-defexpr/channels' does not exist, ignoring
+these paths will be fetched (0.05 MiB download, 0.28 MiB unpacked):
+  /nix/store/4m253khy42mqrv3l3kih6ar75fvi0wl5-bash-interactive-4.4-p23-dev
+copying path '/nix/store/4m253khy42mqrv3l3kih6ar75fvi0wl5-bash-interactive-4.4-p23-dev' from 'https://cache.nixos.org'...
+warning: Nix search path entry '$HOME/.nix-defexpr/channels' does not exist, ignoring
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.18.14, NixOS, 18.09.1922.97e0d53d669 (Jellyfish)`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.3`
+ - channels(root): `"nixos-18.09.1922.97e0d53d669, unstable-19.03pre166308.626233eee6e"`
+ - channels(ivan): `""`
+warning: Nix search path entry '$HOME/.nix-defexpr/channels' does not exist, ignoring
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
 ---
- nixos/doc/manual/release-notes/rl-1903.xml  | 8 ++++++++
- pkgs/tools/networking/mailutils/default.nix | 4 ++--
- 2 files changed, 10 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/doc/manual/release-notes/rl-1903.xml b/nixos/doc/manual/release-notes/rl-1903.xml
-index daa47ad05953..428f9bef5fbd 100644
---- a/nixos/doc/manual/release-notes/rl-1903.xml
-+++ b/nixos/doc/manual/release-notes/rl-1903.xml
-@@ -387,6 +387,14 @@
-     root CA (for example Let's Encrypt).
-    </para>
-   </listitem>
-+   <listitem>
-+    <para>
-+     <literal>mailutils</literal> now works by default when
-+     <literal>sendmail</literal> is not in a setuid wrapper. As a consequence,
-+     the <literal>sendmailPath</literal> argument, having lost its main use, has
-+     been removed.
-+    </para>
-+   </listitem>
-   </itemizedlist>
-  </section>
- 
-diff --git a/pkgs/tools/networking/mailutils/default.nix b/pkgs/tools/networking/mailutils/default.nix
-index d6c670052959..f507e4dc2872 100644
---- a/pkgs/tools/networking/mailutils/default.nix
-+++ b/pkgs/tools/networking/mailutils/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, fetchurl, fetchpatch, autoreconfHook, dejagnu, gettext, pkgconfig
- , gdbm, pam, readline, ncurses, gnutls, guile, texinfo, gnum4, sasl, fribidi, nettools
--, python, gss, mysql, sendmailPath ? "/run/wrappers/bin/sendmail" }:
-+, python, gss, mysql, system-sendmail }:
- 
- stdenv.mkDerivation rec {
-   name = "${project}-${version}";
-@@ -50,7 +50,7 @@ stdenv.mkDerivation rec {
-     "--with-gssapi"
-     "--with-gsasl"
-     "--with-mysql"
--    "--with-path-sendmail=${sendmailPath}"
-+    "--with-path-sendmail=${system-sendmail}/bin/sendmail"
-   ];
- 
-   readmsg-tests = let
+GitHub: https://github.com/NixOS/nixpkgs/issues/54050
