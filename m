@@ -1,16 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esphome: init at 1.10.1
-Date: Wed, 16 Jan 2019 13:55:11 +0000
-Message-ID: <53990.c454786638@nixpkgs.nixlore.dev>
-In-Reply-To: <53990@nixpkgs.nixlore.dev>
-References: <53990@nixpkgs.nixlore.dev>
+Subject: Re: Can't compile Firefox-64.0.2 on macos
+Date: Wed, 16 Jan 2019 14:13:29 +0000
+Message-ID: <53979.c454793379@nixpkgs.nixlore.dev>
+In-Reply-To: <53979@nixpkgs.nixlore.dev>
+References: <53979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53990#issuecomment-454786638
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53979#issuecomment-454793379
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, didn't know that. Thank you!
-As the change doesn't seem to have been made yet, I think we should keep the pname as it is but make the package available as `pks.esphome`.
+There's a fresh PR which should fix the dconf issue: #54007
