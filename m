@@ -1,81 +1,131 @@
 From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] gap: install libgap
-Date: Wed, 16 Jan 2019 23:27:25 +0000
-Message-ID: <54127.patch.bb173ec8e3e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] gap: add packageSet option
+Date: Wed, 16 Jan 2019 23:27:26 +0000
+Message-ID: <54127.patch.cf63a8c94c5f@nixpkgs.nixlore.dev>
 In-Reply-To: <54127@nixpkgs.nixlore.dev>
 References: <54127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54127/commits/bb173ec8e3e0b02a156fd4a405582312bf41a410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54127/commits/cf63a8c94c5fcc6af1e1aefb4d7d69d00b45dee1
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are some starts of a `make install`, but nothing complete yet.
-Upstream now ships a `libgap` as a replacement of the custom one used by
-sagemath.
+Two reasons for this:
+
+- more fine-grained space/functionality tradeoff
+
+- preparation for the sage 8.6 update, which finally doesn't need a
+  downgraded gap anymore but does break when unexpected (non-standard)
+  packages are installed. Details: https://trac.sagemath.org/ticket/26983
+
+The proper way to deal with gap packages would be to create a package
+set, package each one individually and have something like gap
+equivalent of `python.withPackages`. I am not willing to do that
+however.
 ---
- pkgs/applications/science/math/gap/default.nix | 11 ++++++++++-
- pkgs/top-level/all-packages.nix                | 16 +++++++++++++++-
- 2 files changed, 25 insertions(+), 2 deletions(-)
+ .../applications/science/math/gap/default.nix | 65 +++++++++++++++----
+ pkgs/top-level/all-packages.nix               |  4 +-
+ 2 files changed, 57 insertions(+), 12 deletions(-)
 
 diff --git a/pkgs/applications/science/math/gap/default.nix b/pkgs/applications/science/math/gap/default.nix
-index a7105705f380..4b4a7035e867 100644
+index 4b4a7035e867..e12353878149 100644
 --- a/pkgs/applications/science/math/gap/default.nix
 +++ b/pkgs/applications/science/math/gap/default.nix
-@@ -107,7 +107,16 @@ stdenv.mkDerivation rec {
-     popd
+@@ -5,11 +5,60 @@
+ , makeWrapper
+ , m4
+ , gmp
+-# don't remove any packages -- results in a ~1.3G size increase
+-# see https://github.com/NixOS/nixpkgs/pull/38754 for a discussion
+-, keepAllPackages ? true
++# one of
++# - "minimal" (~400M):
++#     Install the bare minimum of packages required by gap to start.
++#     This is likely to break a lot of stuff. Do not expect upstream support with
++#     this configuration.
++# - "standard" (~700M):
++#     Install the "standard packages" which gap autoloads by default. These
++#     packages are effectively considered a part of gap.
++# - "full" (~1.7G):
++#     Install all available packages. This takes a lot of space.
++, packageSet ? "standard"
++# Kept for backwards compatibility. Overrides packageSet to "full".
++, keepAllPackages ? false
+ }:
+-
++let
++  # packages absolutely required for gap to start
++  # `*` represents the version where applicable
++  requiredPackages = [
++    "GAPDoc-*"
++    "primgrp-*"
++    "SmallGrp-*"
++    "transgrp"
++  ];
++  # packages autoloaded by default if available
++  autoloadedPackages = [
++    "atlasrep"
++    "autpgrp-*"
++    "alnuth-*"
++    "crisp-*"
++    "ctbllib"
++    "FactInt-*"
++    "fga"
++    "irredsol-*"
++    "laguna-*"
++    "polenta-*"
++    "polycyclic-*"
++    "resclasses-*"
++    "sophus-*"
++    "tomlib-*"
++  ];
++  standardPackages = requiredPackages ++ autoloadedPackages;
++  keepAll = keepAllPackages || (packageSet == "full");
++  packagesToKeep = requiredPackages ++ lib.optionals (packageSet == "standard") autoloadedPackages;
++
++  # Generate bash script that removes all packages from the `pkg` subdirectory
++  # that are not on the whitelist. The whitelist consists of strings expected by
++  # `find`'s `-name`.
++  removeNonWhitelistedPkgs = whitelist: ''
++    find pkg -type d -maxdepth 1 -mindepth 1 \
++  '' + (lib.concatStringsSep "\n" (map (str: "-not -name '${str}' \\") whitelist)) + ''
++    -exec echo "Removing package {}" \; \
++    -exec rm -r '{}' \;
++  '';
++in
+ stdenv.mkDerivation rec {
+   pname = "gap";
+   # https://www.gap-system.org/Releases/
+@@ -21,14 +70,8 @@ stdenv.mkDerivation rec {
+   };
+ 
+   # remove all non-essential packages (which take up a lot of space)
+-  preConfigure = ''
++  preConfigure = lib.optionalString (!keepAll) (removeNonWhitelistedPkgs packagesToKeep) + ''
+     patchShebangs .
+-  '' + lib.optionalString (!keepAllPackages) ''
+-    find pkg -type d -maxdepth 1 -mindepth 1 \
+-       -not -name 'GAPDoc-*' \
+-       -not -name 'autpgrp*' \
+-       -exec echo "Removing package {}" \; \
+-       -exec rm -r {} \;
    '';
  
--  installPhase = ''
-+  installTargets = [
-+    "install-libgap"
-+    "install-headers"
-+  ];
-+
-+  # full `make install` is not yet implemented, just for libgap and headers
-+  postInstall = ''
-+    # Install config.h, which is not currently handled by `make install-headers`
-+    cp gen/config.h "$out/include/gap"
-+
-     mkdir -p "$out/bin" "$out/share/gap/"
- 
-     mkdir -p "$out/share/gap"
+   configureFlags = [ "--with-gmp=system" ];
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 90ea01bd6c8b..e6f44d9ab53f 100644
+index e6f44d9ab53f..9f203706e9d6 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10806,17 +10806,31 @@ in
+@@ -22003,7 +22003,9 @@ in
  
-   libgadu = callPackage ../development/libraries/libgadu { };
+   gap = callPackage ../applications/science/math/gap { };
  
-+  # Deprecated since gap itself now ships with a library component. This is
-+  # still necessary for sage 8.5 but will be removed once we switch to sage
-+  # 8.6.
-   gap-libgap-compatible = let
-     version = "4r8p6";
-     pkgVer = "2016_11_12-14_25";
-   in
--    (gap.override { keepAllPackages = false; }).overrideAttrs (oldAttrs: {
-+    (gap.override { packageSet = "minimal"; }).overrideAttrs (oldAttrs: {
-       name = "libgap-${oldAttrs.pname}-${version}";
-       inherit version;
-       src = fetchurl {
-         url = "https://www.gap-system.org/pub/gap/gap48/tar.bz2/gap${version}_${pkgVer}.tar.bz2";
-         sha256 = "19n2p1mdg33s2x9rs51iak7rgndc1cwr56jyqnah0g1ydgg1yh6b";
-       };
-+      # libgap targets not yet available for 4r8p6
-+      installPhase = ''
-+        mkdir -p "$out/bin" "$out/share/gap/"
+-  gap-minimal = lowPrio (gap.override { keepAllPackages = false; });
++  gap-minimal = lowPrio (gap.override { packageSet = "minimal"; });
 +
-+        mkdir -p "$out/share/gap"
-+        echo "Copying files to target directory"
-+        cp -ar . "$out/share/gap/build-dir"
-+
-+        makeWrapper "$out/share/gap/build-dir/bin/gap.sh" "$out/bin/gap" \
-+          --set GAP_DIR $out/share/gap/build-dir
-+      '';
-       patches = [
-         # don't install any packages by default (needed for interop with libgap, probably obsolete  with 4r10
-         (fetchpatch {
++  gap-full = lowPrio (gap.override { packageSet = "full"; });
+ 
+   geogebra = callPackage ../applications/science/math/geogebra { };
+ 
