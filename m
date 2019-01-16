@@ -1,45 +1,43 @@
-From: "Piotr Bogdan" <ppbogdan@gmail.com>
+From: "jabranham" <jabranham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 55/55] ghc: bootstrap with binary build
-Date: Wed, 16 Jan 2019 17:12:49 +0000
-Message-ID: <54073.patch.6d2fbaa91498@nixpkgs.nixlore.dev>
-In-Reply-To: <54073@nixpkgs.nixlore.dev>
-References: <54073@nixpkgs.nixlore.dev>
+Subject: snd_pcm_oss module not found
+Date: Wed, 16 Jan 2019 17:13:25 +0000
+Message-ID: <54074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54073/commits/6d2fbaa914989c41b09bba88d274bc0460989e8d
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54074
+X-GitHub-Login: jabranham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/haskell-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Issue description
+The `snd_pcm_oss` module is not found, resulting in this error on boot:
 
-diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index af9ca77d9d21..3adf05d271f7 100644
---- a/pkgs/top-level/haskell-packages.nix
-+++ b/pkgs/top-level/haskell-packages.nix
-@@ -57,19 +57,19 @@ in {
-       llvmPackages = pkgs.llvmPackages_5;
-     };
-     ghc861 = callPackage ../development/compilers/ghc/8.6.1.nix {
--      bootPkgs = packages.ghc822;
-+      bootPkgs = packages.ghc822Binary;
-       inherit (buildPackages.python3Packages) sphinx;
-       buildLlvmPackages = buildPackages.llvmPackages_6;
-       llvmPackages = pkgs.llvmPackages_6;
-     };
-     ghc862 = callPackage ../development/compilers/ghc/8.6.2.nix {
--      bootPkgs = packages.ghc822;
-+      bootPkgs = packages.ghc822Binary;
-       inherit (buildPackages.python3Packages) sphinx;
-       buildLlvmPackages = buildPackages.llvmPackages_6;
-       llvmPackages = pkgs.llvmPackages_6;
-     };
-     ghc863 = callPackage ../development/compilers/ghc/8.6.3.nix {
--      bootPkgs = packages.ghc822;
-+      bootPkgs = packages.ghc822Binary;
-       inherit (buildPackages.python3Packages) sphinx;
-       buildLlvmPackages = buildPackages.llvmPackages_6;
-       llvmPackages = pkgs.llvmPackages_6;
+```
+$ journalctl -b -p err
+[...] systemd-modules-load[532]: Failed to find module 'snd_pcm_oss'
+```
+
+I think this is because `sound.enableOSSEmulation` defaults to `True` but the corresponding kernel modules don't seem to be compiled anywhere. Or at least not anywhere I could find.
+
+
+### Steps to reproduce
+On nixos, set `sound.enableOSSEmulation` to True (the default), `nixos-rebuild switch`, reboot, then run `journalctl -b -p err`
+
+
+## Technical details
+
+```
+$ nix-shell -p nix-info --run "nix-info -m"`
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.93, NixOS, 18.09.1922.97e0d53d669 (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.3`
+ - channels(root): `"nixos-18.09.1922.97e0d53d669"`
+ - channels(alex): `"nixos-19.03pre166308.626233eee6e"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/54074
