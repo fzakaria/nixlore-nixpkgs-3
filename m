@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "L-as" <L-as@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oraclejdk: 8.191 -> 8.201; no longer depend on requireFile
-Date: Wed, 16 Jan 2019 10:57:09 +0000
-Message-ID: <54044.c454738051@nixpkgs.nixlore.dev>
-In-Reply-To: <54044@nixpkgs.nixlore.dev>
-References: <54044@nixpkgs.nixlore.dev>
+Subject: Re: switch-to-configuration not interpreted using perl
+Date: Wed, 16 Jan 2019 11:12:30 +0000
+Message-ID: <53672.c454742261@nixpkgs.nixlore.dev>
+In-Reply-To: <53672@nixpkgs.nixlore.dev>
+References: <53672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54044#issuecomment-454738051
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53672#issuecomment-454742261
+X-GitHub-Login: L-as
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @flokli
+This problem also applies to the command-not-found script. Also, for me running the scripts directly from fish (i.e. `/path/to/script` and not `fish /path/to/script`), it will give a more accurate error about the operating system not being able to execute the files. I will post the exact error I get once I can.
