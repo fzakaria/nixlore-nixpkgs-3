@@ -1,15 +1,33 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "volth" <volth@webmaster.ms>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/55] Merge pull request #53859 from schmittlauch/ktouch
-Date: Wed, 16 Jan 2019 17:12:25 +0000
-Message-ID: <54073.patch.7b7865a9738f@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/55] ninja: re2c is not for building docs
+Date: Wed, 16 Jan 2019 17:12:26 +0000
+Message-ID: <54073.patch.a4faf59aa131@nixpkgs.nixlore.dev>
 In-Reply-To: <54073@nixpkgs.nixlore.dev>
 References: <54073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54073/commits/7b7865a9738fc4f19176dbeceac43b04c9035cc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54073/commits/a4faf59aa131b9ab76c507d0158d4314815220e3
 X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 7b7865a9738fc4f19176dbeceac43b04c9035cc0 is a merge and has no patch of its own.]
+ninja sources include re2c's output files, so unless we change the sources by applying a patch, re2c is not even launched
+anyway, it is not relevant to building docs
+---
+ pkgs/development/tools/build-managers/ninja/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/build-managers/ninja/default.nix b/pkgs/development/tools/build-managers/ninja/default.nix
+index bb08ae2f3af5..e70291ce51a5 100644
+--- a/pkgs/development/tools/build-managers/ninja/default.nix
++++ b/pkgs/development/tools/build-managers/ninja/default.nix
+@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
+     sha256 = "16scq9hcq6c5ap6sy8j4qi75qps1zvrf3p79j1vbrvnqzp928i5f";
+   };
+ 
+-  nativeBuildInputs = [ python ] ++ optionals buildDocs [ asciidoc docbook_xml_dtd_45 docbook_xsl libxslt.bin re2c ];
++  nativeBuildInputs = [ python re2c ] ++ optionals buildDocs [ asciidoc docbook_xml_dtd_45 docbook_xsl libxslt.bin ];
+ 
+   buildPhase = ''
+     python configure.py --bootstrap
