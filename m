@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 58: curl-7.59.0: 3 advisories
-Date: Wed, 16 Jan 2019 17:29:14 +0000
-Message-ID: <53569.c454867221@nixpkgs.nixlore.dev>
-In-Reply-To: <53569@nixpkgs.nixlore.dev>
-References: <53569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ipe: 7.2.7 -> 7.2.9
+Date: Wed, 16 Jan 2019 17:38:46 +0000
+Message-ID: <53913.merged.1547660326@nixpkgs.nixlore.dev>
+In-Reply-To: <53913@nixpkgs.nixlore.dev>
+References: <53913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53569#issuecomment-454867221
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53913
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And we use it for nix :scream:
+Merged into master as 1dcfe5ab28af227e19d6379d23af569035e79880.
