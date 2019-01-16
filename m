@@ -1,33 +1,17 @@
-From: "FredeHoey" <FredeHoey@users.noreply.github.com>
+From: "MP2E" <MP2E@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixpkgs.irony-server needs to be updated to match melpa version (1.3.1)
-Date: Wed, 16 Jan 2019 01:50:31 +0000
-Message-ID: <54020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] discord: 0.0.5 -> 0.0.8 [backport to release-18.09]
+Date: Wed, 16 Jan 2019 01:53:36 +0000
+Message-ID: <54018.c454621316@nixpkgs.nixlore.dev>
+In-Reply-To: <54018@nixpkgs.nixlore.dev>
+References: <54018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54020
-X-GitHub-Login: FredeHoey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54018#issuecomment-454621316
+X-GitHub-Login: MP2E
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Thanks for the catch! I'm wondering if we should maybe wait on merging this into stable, just in case discord gives us another update over the next 24 hours. In the meantime, I'll try to find a means of contacting them.
 
-Irony-server mismatch when installing with nix
-
-### Steps to reproduce
-
-Install irony server with nix, and enable irony in emacs
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.91, NixOS, 18.09.1853.c2950341d03 (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.3`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-I'm not familiar with the nix language, but if someone could provide some insight, I could update it myself
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/54020
+The reason I mention this, is that while a quick test seemed to be fine, I noticed that if I go to any conversation or server with significant history, there appear to be severe performance problems where there were none with 0.0.7. And because of Discord's update policy, we can't simply revert...
