@@ -1,62 +1,87 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/55] buildPython*: fix nativeBuildInputs
-Date: Wed, 16 Jan 2019 17:12:38 +0000
-Message-ID: <54073.patch.c5d99308def0@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/55] python.pkgs.pkgconfig: hardcode path to pkg-config
+Date: Wed, 16 Jan 2019 17:12:39 +0000
+Message-ID: <54073.patch.05232abbbc65@nixpkgs.nixlore.dev>
 In-Reply-To: <54073@nixpkgs.nixlore.dev>
 References: <54073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54073/commits/c5d99308def0ec6abc12aa90685d984a72437f0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54073/commits/05232abbbc6574b31a714bc34d9639676b83c1a8
 X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python/mk-python-derivation.nix             | 17 ++++++++++-------
- .../python-modules/execnet/default.nix          |  3 ++-
- 2 files changed, 12 insertions(+), 8 deletions(-)
+ .../python-modules/pkgconfig/default.nix      |  7 +++-
+ .../python-modules/pkgconfig/executable.patch | 38 +++++++++++++++++++
+ 2 files changed, 44 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/python-modules/pkgconfig/executable.patch
 
-diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-index 7718bdfde5d3..4951ae4499f8 100644
---- a/pkgs/development/interpreters/python/mk-python-derivation.nix
-+++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
-@@ -72,14 +72,17 @@ let self = toPythonModule (python.stdenv.mkDerivation (builtins.removeAttrs attr
+diff --git a/pkgs/development/python-modules/pkgconfig/default.nix b/pkgs/development/python-modules/pkgconfig/default.nix
+index 96c0ea566821..38098b432e45 100644
+--- a/pkgs/development/python-modules/pkgconfig/default.nix
++++ b/pkgs/development/python-modules/pkgconfig/default.nix
+@@ -11,12 +11,17 @@ buildPythonPackage rec {
  
-   name = namePrefix + name;
+   checkInputs = [ nose ];
  
--  nativeBuildInputs = [ ensureNewerSourcesForZipFilesHook ]
--    ++ nativeBuildInputs;
--
--  buildInputs = [ wrapPython ]
--    ++ lib.optional (lib.hasSuffix "zip" (attrs.src.name or "")) unzip
-+  nativeBuildInputs = [
-+    python
-+    wrapPython
-+    ensureNewerSourcesForZipFilesHook
-+    setuptools
- #     ++ lib.optional catchConflicts setuptools # If we no longer propagate setuptools
--    ++ buildInputs
--    ++ pythonPath;
-+  ] ++ lib.optionals (lib.hasSuffix "zip" (attrs.src.name or "")) [
-+    unzip
-+  ] ++ nativeBuildInputs;
+-  propagatedBuildInputs = [ pkgconfig ];
++  nativeBuildInputs = [ pkgconfig ];
+ 
+   checkPhase = ''
+     nosetests
+   '';
+ 
++  patches = [ ./executable.patch ];
++  postPatch = ''
++    substituteInPlace pkgconfig/pkgconfig.py --replace 'PKG_CONFIG_EXE = "pkg-config"' 'PKG_CONFIG_EXE = "${pkgconfig}/bin/pkg-config"'
++  '';
 +
-+  buildInputs = buildInputs ++ pythonPath;
- 
-   # Propagate python and setuptools. We should stop propagating setuptools.
-   propagatedBuildInputs = propagatedBuildInputs ++ [ python setuptools ];
-diff --git a/pkgs/development/python-modules/execnet/default.nix b/pkgs/development/python-modules/execnet/default.nix
-index f38fbf25c598..6f97a2cb6bf3 100644
---- a/pkgs/development/python-modules/execnet/default.nix
-+++ b/pkgs/development/python-modules/execnet/default.nix
-@@ -15,7 +15,8 @@ buildPythonPackage rec {
-     sha256 = "a7a84d5fa07a089186a329528f127c9d73b9de57f1a1131b82bb5320ee651f6a";
-   };
- 
--  buildInputs = [ pytest setuptools_scm ];
-+  checkInputs = [ pytest  ];
-+  nativeBuildInputs = [ setuptools_scm ];
-   propagatedBuildInputs = [ apipkg ];
- 
-   # remove vbox tests
+   meta = with lib; {
+     description = "Interface Python with pkg-config";
+     homepage = https://github.com/matze/pkgconfig;
+diff --git a/pkgs/development/python-modules/pkgconfig/executable.patch b/pkgs/development/python-modules/pkgconfig/executable.patch
+new file mode 100644
+index 000000000000..79fca7a44f1b
+--- /dev/null
++++ b/pkgs/development/python-modules/pkgconfig/executable.patch
+@@ -0,0 +1,38 @@
++commit d8e0bac0c0d831510683939ec7a7b5bd72192423
++Author: Frederik Rietdijk <fridh@fridh.nl>
++Date:   Sat Jan 5 11:38:28 2019 +0100
++
++    Have a top-level attribute for the executable
++
++diff --git a/pkgconfig/pkgconfig.py b/pkgconfig/pkgconfig.py
++index 3deb97f..e7c5561 100644
++--- a/pkgconfig/pkgconfig.py
+++++ b/pkgconfig/pkgconfig.py
++@@ -30,6 +30,9 @@ from functools import wraps
++ from subprocess import call, PIPE, Popen
++ 
++ 
+++PKG_CONFIG_EXE = "pkg-config"
+++
+++
++ def _compare_versions(v1, v2):
++     """
++     Compare two version strings and return -1, 0 or 1 depending on the equality
++@@ -65,7 +68,7 @@ def _convert_error(func):
++ 
++ @_convert_error
++ def _query(package, *options):
++-    pkg_config_exe = os.environ.get('PKG_CONFIG', None) or 'pkg-config'
+++    pkg_config_exe = os.environ.get('PKG_CONFIG', None) or PKG_CONFIG_EXE
++     cmd = '{0} {1} {2}'.format(pkg_config_exe, ' '.join(options), package)
++     proc = Popen(shlex.split(cmd), stdout=PIPE, stderr=PIPE)
++     out, err = proc.communicate()
++@@ -84,7 +87,7 @@ def exists(package):
++ 
++     If ``pkg-config`` not on path, raises ``EnvironmentError``.
++     """
++-    pkg_config_exe = os.environ.get('PKG_CONFIG', None) or 'pkg-config'
+++    pkg_config_exe = os.environ.get('PKG_CONFIG', None) or PKG_CONFIG_EXE
++     cmd = '{0} --exists {1}'.format(pkg_config_exe, package).split()
++     return call(cmd) == 0
++ 
