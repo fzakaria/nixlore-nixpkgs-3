@@ -1,17 +1,28 @@
-From: "chekoopa" <chekoopa@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't run Xorg on Intel-Nvidia laptop
-Date: Wed, 16 Jan 2019 10:36:38 +0000
-Message-ID: <53269.c454732042@nixpkgs.nixlore.dev>
-In-Reply-To: <53269@nixpkgs.nixlore.dev>
-References: <53269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] go: build each package single-threaded
+Date: Wed, 16 Jan 2019 11:26:55 +0000
+Message-ID: <53390.rc248245400@nixpkgs.nixlore.dev>
+In-Reply-To: <53390.rc246291415@nixpkgs.nixlore.dev>
+References: <53390@nixpkgs.nixlore.dev> <53390.rc246291415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53269#issuecomment-454732042
-X-GitHub-Login: chekoopa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53390#discussion_r248245400
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using unstable channel helped to launch X (and even got a working I2C touchpad, which is a popular Acer laptops issue).
+> diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
+> @@ -167,7 +167,7 @@ let
+>        if [ -z "$enableParallelBuilding" ]; then
+>            export NIX_BUILD_CORES=1
+>        fi
+> -      getGoDirs "" | xargs -n1 -P $NIX_BUILD_CORES bash -c 'buildGoDir install "$@"' --
 
-Will try reproduce your configuration hint later, when get some space to keep stable packages.
+What startup time do you avoid? xargs needs to start and its bash too. A for loop stays within the same process and does not have the argument length limitation:
+
+```bash
+for pkg in getGoDirs ""; do
+  buildGoDir install "$pkg"
+done
+```
