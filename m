@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "billksun" <billksun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lsp-plugins: 1.1.4 -> 1.1.5
-Date: Wed, 16 Jan 2019 07:16:05 +0000
-Message-ID: <53306.c454676560@nixpkgs.nixlore.dev>
-In-Reply-To: <53306@nixpkgs.nixlore.dev>
-References: <53306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] conan: 1.6.0 -> 1.11.2
+Date: Wed, 16 Jan 2019 08:14:16 +0000
+Message-ID: <53380.c454689652@nixpkgs.nixlore.dev>
+In-Reply-To: <53380@nixpkgs.nixlore.dev>
+References: <53380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53306#issuecomment-454676560
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53380#issuecomment-454689652
+X-GitHub-Login: billksun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build lsp-plugins
+Can this be merged? It is blocking #53391.
