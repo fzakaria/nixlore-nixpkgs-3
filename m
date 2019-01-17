@@ -1,74 +1,62 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] cherry: init at 1.2
-Date: Thu, 17 Jan 2019 21:28:03 +0000
-Message-ID: <54211.patch.2dd48b701776@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] luculent: init at 2.0.0
+Date: Thu, 17 Jan 2019 21:28:04 +0000
+Message-ID: <54211.patch.e441581b1366@nixpkgs.nixlore.dev>
 In-Reply-To: <54211@nixpkgs.nixlore.dev>
 References: <54211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54211/commits/2dd48b7017760683a5fb5ea0997aad3901fa9f02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54211/commits/e441581b1366f0c0f335f5d5583b2661b8b9b762
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/fonts/cherry/default.nix | 35 ++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix    |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/data/fonts/cherry/default.nix
+ pkgs/data/fonts/luculent/default.nix | 23 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix      |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/data/fonts/luculent/default.nix
 
-diff --git a/pkgs/data/fonts/cherry/default.nix b/pkgs/data/fonts/cherry/default.nix
+diff --git a/pkgs/data/fonts/luculent/default.nix b/pkgs/data/fonts/luculent/default.nix
 new file mode 100644
-index 000000000000..c798c7a8ac0c
+index 000000000000..fe733359f3a8
 --- /dev/null
-+++ b/pkgs/data/fonts/cherry/default.nix
-@@ -0,0 +1,35 @@
-+{ stdenv, fetchFromGitHub, bdftopcf }:
++++ b/pkgs/data/fonts/luculent/default.nix
+@@ -0,0 +1,23 @@
++{ lib, fetchzip }:
 +
-+stdenv.mkDerivation rec {
-+  name = "${pname}-${version}";
-+  pname = "cherry";
-+  version = "1.2";
++let version = "2.0.0"; in
++fetchzip rec {
++  name = "luculent-${version}";
++  url =  http://www.eastfarthing.com/luculent/luculent.tar.xz;
 +
-+  src = fetchFromGitHub {
-+    owner = "turquoise-hexagon";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "1sfajzndv78v8hb156876i2rw3zw8xys6qi8zr4yi0isgsqj5yx5";
-+  };
-+
-+  nativeBuildInputs = [ bdftopcf ];
-+
-+  buildPhase = ''
-+    patchShebangs make.sh
-+    ./make.sh
++  postFetch = ''
++    tar -xJf $downloadedFile --strip-components=1
++    mkdir -p $out/share/fonts/truetype
++    cp *.ttf $out/share/fonts/truetype
 +  '';
 +
-+  installPhase = ''
-+    mkdir -p $out/share/fonts/misc
-+    cp *.pcf $out/share/fonts/misc
-+  '';
++  sha256 = "1m3g64galwna1xjxb1fczmfplm6c1fn3ra1ln7f0vkm0ah5m4lbv";
 +
-+  meta = with stdenv.lib; {
-+    description = "cherry font";
-+    homepage = https://github.com/turquoise-hexagon/cherry;
-+    license = licenses.mit;
++  meta = with lib; {
++    description = "luculent font";
++    homepage = http://www.eastfarthing.com/luculent/;
++    license = licenses.ofl;
 +    maintainers = with maintainers; [ dtzWill ];
 +    platforms = platforms.all;
 +  };
 +}
-+
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 68ffc3916421..4061510fa32b 100644
+index 4061510fa32b..cf591e92a637 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15422,6 +15422,8 @@ in
+@@ -15646,6 +15646,8 @@ in
+   # lohit-fonts.kashmiri lohit-fonts.konkani lohit-fonts.maithili lohit-fonts.sindhi
+   lohit-fonts = recurseIntoAttrs ( callPackages ../data/fonts/lohit-fonts { } );
  
-   charis-sil = callPackage ../data/fonts/charis-sil { };
- 
-+  cherry = callPackage ../data/fonts/cherry { };
++  luculent = callPackage ../data/fonts/luculent { };
 +
-   comfortaa = callPackage ../data/fonts/comfortaa {};
+   maia-icon-theme = callPackage ../data/icons/maia-icon-theme { };
  
-   comic-neue = callPackage ../data/fonts/comic-neue { };
+   mailcap = callPackage ../data/misc/mailcap { };
