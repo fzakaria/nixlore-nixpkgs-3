@@ -1,17 +1,17 @@
-From: "schmittlauch" <schmittlauch@users.noreply.github.com>
+From: "pinage404" <pinage404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kontact does find Kontact/Plugin service type -> empty window
-Date: Thu, 17 Jan 2019 22:47:07 +0000
-Message-ID: <41426.c455360884@nixpkgs.nixlore.dev>
-In-Reply-To: <41426@nixpkgs.nixlore.dev>
-References: <41426@nixpkgs.nixlore.dev>
+Subject: Re: Visual Studio Code Live Share does not function (missing libstdc++)
+Date: Thu, 17 Jan 2019 23:01:33 +0000
+Message-ID: <41189.c455364514@nixpkgs.nixlore.dev>
+In-Reply-To: <41189@nixpkgs.nixlore.dev>
+References: <41189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41426#issuecomment-455360884
-X-GitHub-Login: schmittlauch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41189#issuecomment-455364514
+X-GitHub-Login: pinage404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nydn Sadly setting up several mail accounts and calendars didn't fix the issue for me.
+@phryneas i would love to have this module in the main repo of `home-manager`
 
-What packages have you got installed? Just Kontact or did you also explicitly install some parts of it (e.g. KMail, korganizer)? If yes, in which profile?
+(because other users can like it too and because i don't know to use this gist)
