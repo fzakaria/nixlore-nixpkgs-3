@@ -1,27 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] pantheon: init at 5.0
-Date: Thu, 17 Jan 2019 20:48:16 +0000
-Message-ID: <48637.rc248834866@nixpkgs.nixlore.dev>
-In-Reply-To: <48637.rc248508404@nixpkgs.nixlore.dev>
-References: <48637@nixpkgs.nixlore.dev> <48637.rc248508404@nixpkgs.nixlore.dev>
+Date: Thu, 17 Jan 2019 20:52:18 +0000
+Message-ID: <48637.rc248836075@nixpkgs.nixlore.dev>
+In-Reply-To: <48637.rc248514529@nixpkgs.nixlore.dev>
+References: <48637@nixpkgs.nixlore.dev> <48637.rc248514529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48637#discussion_r248834866
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48637#discussion_r248836075
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/elementary/update.nix b/pkgs/desktops/elementary/update.nix
-> @@ -0,0 +1,20 @@
+> diff --git a/pkgs/desktops/elementary/apps/switchboard-plugs/pantheon-shell/default.nix b/pkgs/desktops/elementary/apps/switchboard-plugs/pantheon-shell/default.nix
+> @@ -0,0 +1,54 @@
 > [...]
-> +  '';
-> +
-> +  versionFlag = { "release" = "-r"; "master" = "-m"; }.${versionPolicy};
-> +
-> +in
-> +writeScript "update-${repoName}" ''
-> +  #!${stdenv.shell}
-> +  PATH=${stdenv.lib.makeBinPath [ git jq nix nix-prefetch-scripts coreutils common-updater-scripts gnugrep gnused curl ]}
+> +    gnome-desktop
+> +    elementary-settings-daemon
+> +    granite
+> +    gtk3
+> +    libgee
+> +    plank
+> +    switchboard
+> +  ];
 
-Could you do this as well, it will save us needing to have a separate update derivation for every package.
+You mean by patching the source hardcoding the gsettings?
