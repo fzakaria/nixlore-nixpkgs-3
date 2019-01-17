@@ -1,35 +1,38 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xkbmon: 0.2 -> 0.3
-Date: Thu, 17 Jan 2019 12:17:12 +0000
-Message-ID: <54172@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xkbmon: 0.2 -> 0.3
+Date: Thu, 17 Jan 2019 12:17:13 +0000
+Message-ID: <54172.patch.658c1cb18b50@nixpkgs.nixlore.dev>
+In-Reply-To: <54172@nixpkgs.nixlore.dev>
+References: <54172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54172/commits/658c1cb18b507d0474f5ee535f6e99268521316c
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [0.3](https://github.com/xkbmon/xkbmon/releases/tag/0.3)
-
-https://github.com/xkbmon/xkbmon/compare/0.2..0.3
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/54172
-base-commit: bae1a0f825008970583dbb06d132b80b14716832
+ pkgs/applications/misc/xkbmon/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/xkbmon/default.nix b/pkgs/applications/misc/xkbmon/default.nix
+index aa741a5c94f3..4fa1c833df53 100644
+--- a/pkgs/applications/misc/xkbmon/default.nix
++++ b/pkgs/applications/misc/xkbmon/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "xkbmon-${version}";
+-  version = "0.2";
++  version = "0.3";
+ 
+   src = fetchFromGitHub {
+     owner = "xkbmon";
+     repo = "xkbmon";
+     rev = version;
+-    sha256 = "1x2xwak0yp0xkl63jzz3k1pf074mh9yxgppwwm96ms3zaslq44yp";
++    sha256 = "03v8f6fijgwagjphyj8w7lgh5hlc8jk0j2n45n7fm0xwy82cxxx9";
+   };
+ 
+   buildInputs = [ libX11 ];
