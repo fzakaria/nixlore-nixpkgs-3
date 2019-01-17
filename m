@@ -1,32 +1,35 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildPython*: enable strictDeps
-Date: Thu, 17 Jan 2019 15:05:50 +0000
-Message-ID: <54182.patch.93280c9c8834@nixpkgs.nixlore.dev>
-In-Reply-To: <54182@nixpkgs.nixlore.dev>
-References: <54182@nixpkgs.nixlore.dev>
+Subject: Re: Package request: nixos-generate-config
+Date: Thu, 17 Jan 2019 15:13:41 +0000
+Message-ID: <54174.c455206832@nixpkgs.nixlore.dev>
+In-Reply-To: <54174@nixpkgs.nixlore.dev>
+References: <54174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54182/commits/93280c9c88347598f2d7d810f15d6a5b978d3b04
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54174#issuecomment-455206832
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/python/mk-python-derivation.nix | 3 +++
- 1 file changed, 3 insertions(+)
+This was previously done in https://github.com/NixOS/nixpkgs/pull/48122 but it was reverted.
 
-diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-index 4951ae4499f8..4142cb922f7f 100644
---- a/pkgs/development/interpreters/python/mk-python-derivation.nix
-+++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
-@@ -87,6 +87,9 @@ let self = toPythonModule (python.stdenv.mkDerivation (builtins.removeAttrs attr
-   # Propagate python and setuptools. We should stop propagating setuptools.
-   propagatedBuildInputs = propagatedBuildInputs ++ [ python setuptools ];
- 
-+  # Enabled to detect some (native)BuildInputs mistakes
-+  strictDeps = true;
-+
-   # Python packages don't have a checkPhase, only an installCheckPhase
-   doCheck = false;
-   doInstallCheck = doCheck;
+As a hack, you can create the following `nixos-tools.nix`:
+```nix
+{ pkgs ? import <nixpkgs> {} }:
+let
+  config.nix.package = pkgs.nix;
+  config.system.nixos = {
+    release = "Koi";
+    version = "19.03";
+    codeName = "Koi";
+    revision = "foo";
+  };
+
+  inherit (pkgs) lib;
+
+  tools = import <nixpkgs/nixos/modules/installer/tools/tools.nix> { inherit pkgs lib config; };
+
+in tools.config.system.build
+```
+and then run `nix-env -f nixos-tools.nix -iA nixos-generate-config`.
