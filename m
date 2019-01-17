@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] pantheon: init at 5.0
-Date: Thu, 17 Jan 2019 04:33:51 +0000
-Message-ID: <48637.rc248536377@nixpkgs.nixlore.dev>
+Date: Thu, 17 Jan 2019 04:35:39 +0000
+Message-ID: <48637.rc248536536@nixpkgs.nixlore.dev>
 In-Reply-To: <48637.rc248523328@nixpkgs.nixlore.dev>
 References: <48637@nixpkgs.nixlore.dev> <48637.rc248523328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48637#discussion_r248536377
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48637#discussion_r248536536
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      src = ./exec-path.patch;
 > +      file_roller = "${file-roller}";
 
-Yeah doing
-```suggestion
-      inherit file-roller gnome-bluetooth;
-```
-
-And changing the patch to use `@file-roller@` etc, doesn't work.
+That’s what we get for relying on Bash. We need https://github.com/NixOS/nixpkgs/issues/28086
