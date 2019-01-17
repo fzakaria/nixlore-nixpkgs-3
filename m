@@ -1,42 +1,17 @@
-From: "samlich" <samlich@users.noreply.github.com>
+From: "simendsjo" <simendsjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `$out` Empty when stdenv `name` Includes Question Mark
-Date: Thu, 17 Jan 2019 18:29:39 +0000
-Message-ID: <54199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] racket: fix drracket crashes on file dialogs
+Date: Thu, 17 Jan 2019 18:42:55 +0000
+Message-ID: <54163.c455282707@nixpkgs.nixlore.dev>
+In-Reply-To: <54163@nixpkgs.nixlore.dev>
+References: <54163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54199
-X-GitHub-Login: samlich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54163#issuecomment-455282707
+X-GitHub-Login: simendsjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Question mark in package name causes `$out` to be empty. This does not occur for plus symbol or equals sign.
+> @simendsjo can you have a look? (nix-shell -p nix-review --command 'nix-review pr 54163')
 
-### Steps to reproduce
-```
-{ stdenv }:
-stdenv.mkDerivation {
-  name = "a?c";
-  src = ./.;
-  installPhase =
-  ''
-  mkdir -p $out/bin/
-  '';
-}
-```
-Results in `mkdir: missing operand`, as `$out/bin/` turns into nothing (I don't know why `$out` also removes `/bin/`).
-
-## Technical details
-`nix-shell -p nix-info --run "nix-info -m"`
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.86, NixOS, 19.03pre166449.be445a9074f (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2`
- - channels(<username>): `""`
- - channels(root): `"nixos-19.03pre166449.be445a9074f"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/54199
+That took a while, but yes, it works now! Good job!
