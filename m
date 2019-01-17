@@ -1,27 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] pantheon: init at 5.0
-Date: Thu, 17 Jan 2019 02:48:20 +0000
-Message-ID: <48637.rc248523515@nixpkgs.nixlore.dev>
-In-Reply-To: <48637.r193390471@nixpkgs.nixlore.dev>
-References: <48637@nixpkgs.nixlore.dev> <48637.r193390471@nixpkgs.nixlore.dev>
+Date: Thu, 17 Jan 2019 03:00:43 +0000
+Message-ID: <48637.c455024873@nixpkgs.nixlore.dev>
+In-Reply-To: <48637@nixpkgs.nixlore.dev>
+References: <48637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48637#discussion_r248523515
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48637#issuecomment-455024873
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/elementary/desktop/wingpanel-indicators/datetime/default.nix b/pkgs/desktops/elementary/desktop/wingpanel-indicators/datetime/default.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +    libsoup
-> +    wingpanel
-> +  ];
-> +
-> +  patches = [
-> +    (substituteAll {
-> +      src = ./calendar-exec.patch;
-> +      exec = "${elementary-calendar}/bin/io.elementary.calendar";
+> If you feel this is usable, I will just give it one more review and we can merge this. No need to get rid of every bug right now.
 
-Maybe use more descriptive name.
+Indeed, and I will definitively continue to fix and maintain this.
