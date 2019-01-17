@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <freddyrietdijk@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] python: chalice: 1.6.1 -> 1.6.2
-Date: Thu, 17 Jan 2019 15:46:00 +0000
-Message-ID: <54186.patch.c8eb1da13822@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] python: cmd2: 0.9.6 -> 0.9.7
+Date: Thu, 17 Jan 2019 15:46:01 +0000
+Message-ID: <54186.patch.1e1d7d4f2413@nixpkgs.nixlore.dev>
 In-Reply-To: <54186@nixpkgs.nixlore.dev>
 References: <54186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54186/commits/c8eb1da138229b2589323851bb85cd23fafdecb8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54186/commits/1e1d7d4f24132868a40316132202732d427122ba
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/chalice/default.nix | 4 ++--
+ pkgs/development/python-modules/cmd2/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/chalice/default.nix b/pkgs/development/python-modules/chalice/default.nix
-index 70e9744058c1..fa6d8f0528c4 100644
---- a/pkgs/development/python-modules/chalice/default.nix
-+++ b/pkgs/development/python-modules/chalice/default.nix
-@@ -20,11 +20,11 @@
- 
+diff --git a/pkgs/development/python-modules/cmd2/default.nix b/pkgs/development/python-modules/cmd2/default.nix
+index 019ab4e6cdd8..612439b0656f 100644
+--- a/pkgs/development/python-modules/cmd2/default.nix
++++ b/pkgs/development/python-modules/cmd2/default.nix
+@@ -6,11 +6,11 @@
+ }:
  buildPythonPackage rec {
-   pname = "chalice";
--  version = "1.6.1";
-+  version = "1.6.2";
+   pname = "cmd2";
+-  version = "0.9.6";
++  version = "0.9.7";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "783ba3c603b944ba32f0ee39f272dc192f2097cfc520692f4dcb718bebdf940e";
-+    sha256 = "96c22f95ccc91ed3e79cc4a9a88bf27f95a13a2caf5a55137ab081d371258f0f";
+-    sha256 = "0279p76n6yny6psys9fc6yjdrqiisbpmrl59a2vxy56hi7094kaw";
++    sha256 = "b04a3421be2ae35e7e8347e29c2f3960eed38d0163e312845147d5d828a09379";
    };
  
-   checkInputs = [ watchdog pytest hypothesis mock ];
+   LC_ALL="en_US.UTF-8";
