@@ -1,29 +1,27 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Invalid installation instructions
-Date: Thu, 17 Jan 2019 16:38:23 +0000
-Message-ID: <54181.c455240296@nixpkgs.nixlore.dev>
-In-Reply-To: <54181@nixpkgs.nixlore.dev>
-References: <54181@nixpkgs.nixlore.dev>
+Subject: Re: New `nixos` executable
+Date: Thu, 17 Jan 2019 16:55:12 +0000
+Message-ID: <54188.c455246593@nixpkgs.nixlore.dev>
+In-Reply-To: <54188@nixpkgs.nixlore.dev>
+References: <54188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54181#issuecomment-455240296
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54188#issuecomment-455246593
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for opening this! I noticed this too but forgot to make an issue.
+Sounds good!
 
-So this is part of the macOS section? I think the issue is whether you are using GNU coreutils or Apple's file_cmds. Apple's file_cmds needs the lower case:
+`nixos config --edit` could open config in default $EDITOR and later open browser with interactive editor.
 
-https://opensource.apple.com/source/file_cmds/file_cmds-272.220.1/dd/args.c.auto.html
+>commit to Git by default on each rebuild, warns on used .nix files outside of git repo
 
-while GNU's coreutils needs the upper case.
+So should `/etc/nixos/` be a git repo? Could be an option for users that don't care.
 
-I propose just rewriting the instructions so that it reads:
+I have my config in `/root/nixos-config` and symlink config to `/etc/nixos/configuration.nix`.
 
-```
-sudo /usr/bin/dd bs=1m if=nix.iso of=/dev/rdiskN
-```
+I want to commit **after** a rebuild was sucessfull. Often i need multiple tries.
 
-To require the least assumptions.
+An option to not commit would be enough for me.
