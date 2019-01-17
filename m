@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <freddyrietdijk@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] python: google-cloud-dns: 0.29.0 -> 0.29.2
-Date: Thu, 17 Jan 2019 15:46:19 +0000
-Message-ID: <54186.patch.70458a97525e@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] python: google-cloud-error-reporting: 0.30.0 -> 0.30.1
+Date: Thu, 17 Jan 2019 15:46:20 +0000
+Message-ID: <54186.patch.8258c093b21e@nixpkgs.nixlore.dev>
 In-Reply-To: <54186@nixpkgs.nixlore.dev>
 References: <54186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54186/commits/70458a97525ef0d0a37c4cebc850c1dc62ce0112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54186/commits/8258c093b21e59d2f3bf05675d1ca83dfa65a866
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/google_cloud_dns/default.nix | 4 ++--
+ .../python-modules/google_cloud_error_reporting/default.nix   | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google_cloud_dns/default.nix b/pkgs/development/python-modules/google_cloud_dns/default.nix
-index 48d0c7429465..e9ff0b81ec70 100644
---- a/pkgs/development/python-modules/google_cloud_dns/default.nix
-+++ b/pkgs/development/python-modules/google_cloud_dns/default.nix
-@@ -9,11 +9,11 @@
+diff --git a/pkgs/development/python-modules/google_cloud_error_reporting/default.nix b/pkgs/development/python-modules/google_cloud_error_reporting/default.nix
+index 3ddf022d6646..d6f89aefc5fa 100644
+--- a/pkgs/development/python-modules/google_cloud_error_reporting/default.nix
++++ b/pkgs/development/python-modules/google_cloud_error_reporting/default.nix
+@@ -8,11 +8,11 @@
  
  buildPythonPackage rec {
-   pname = "google-cloud-dns";
--  version = "0.29.0";
-+  version = "0.29.2";
+   pname = "google-cloud-error-reporting";
+-  version = "0.30.0";
++  version = "0.30.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "f6ea35676c59b6bfd4a2e6aa42670c6ed3505ba46f7117cdc953094e568f404e";
-+    sha256 = "d1476115c983094f124fe8b7a1350414072c048bf236336f3ab0816912e6e6bf";
+-    sha256 = "768a5c3ed7a96b60f051717c1138e561493ab0ef4dd4acbcf9e2b1cc2d09e06a";
++    sha256 = "29d04cb6cc2053468addb78351b841df00cb56066e89b6aec0970cb003dd2fab";
    };
  
    checkInputs = [ pytest mock ];
