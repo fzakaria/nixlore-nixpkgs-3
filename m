@@ -1,35 +1,34 @@
-From: "dermetfan" <dermetfan@users.noreply.github.com>
+From: "Robin Stumm" <serverkorken@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/mysql: fix option `ensureDatabases`
-Date: Thu, 17 Jan 2019 18:16:56 +0000
-Message-ID: <54197@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/mysql: fix option `ensureDatabases`
+Date: Thu, 17 Jan 2019 18:16:57 +0000
+Message-ID: <54197.patch.429c0bf60cc6@nixpkgs.nixlore.dev>
+In-Reply-To: <54197@nixpkgs.nixlore.dev>
+References: <54197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54197/commits/429c0bf60cc6aba6e80b4528215a9494bdfaf2c3
 X-GitHub-Login: dermetfan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The database name needs to be quoted in case it contains special characters so the MySQL service does not fail to start.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- <s>Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))</s>
-- <s>Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`</s>
-- <s>Tested execution of all binary files (usually in `./result/bin/`)</s>
-- <s>Determined the impact on package closure size (by running `nix path-info -S` before and after)</s>
-- <s>Assured whether relevant documentation is up to date</s>
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The database name needs to be quoted
+in case it contains special characters
+so the MySQL service does not fail to start.
 ---
+ nixos/modules/services/databases/mysql.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54197
-base-commit: 9aa46aedfeb02b5aad7c91365a993c11776ef398
+diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
+index df6f3876585e..1ba878957ed9 100644
+--- a/nixos/modules/services/databases/mysql.nix
++++ b/nixos/modules/services/databases/mysql.nix
+@@ -362,7 +362,7 @@ in
+             ${optionalString (cfg.ensureDatabases != []) ''
+               (
+               ${concatMapStrings (database: ''
+-                echo "CREATE DATABASE IF NOT EXISTS ${database};"
++                echo "CREATE DATABASE IF NOT EXISTS \`${database}\`;"
+               '') cfg.ensureDatabases}
+               ) | ${mysql}/bin/mysql -u root -N
+             ''}
