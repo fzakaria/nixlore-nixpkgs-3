@@ -1,24 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add awk as a default tool for Bazel shell commands.
-Date: Wed, 16 Jan 2019 22:29:36 +0000
-Message-ID: <50765.c454968843@nixpkgs.nixlore.dev>
-In-Reply-To: <50765@nixpkgs.nixlore.dev>
-References: <50765@nixpkgs.nixlore.dev>
+Subject: Re: updateScript: always pass in meta.position as first argument
+Date: Thu, 17 Jan 2019 16:03:52 +0000
+Message-ID: <50984.c455226988@nixpkgs.nixlore.dev>
+In-Reply-To: <50984@nixpkgs.nixlore.dev>
+References: <50984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50765#issuecomment-454968843
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50984#issuecomment-455226988
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of [nix-review](https://github.com/Mic92/nix-review) pr 50765
-
-  2 package failed to build:
-- [bazel-deps](https://gist.github.com/f75705b89f68ea393feac2dea8941eb4)
-  - [bazel-watcher](https://gist.github.com/Mic92/eb5852f7784e952256f8aca54b6fbeb6)
-
-  1 package were build:
-- bazel
-
-However the error shown seems to be not related to this change.
+No feedback, closing.
