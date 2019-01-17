@@ -1,27 +1,27 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] pantheon: init at 5.0
-Date: Thu, 17 Jan 2019 03:21:55 +0000
-Message-ID: <48637.rc248527922@nixpkgs.nixlore.dev>
-In-Reply-To: <48637.rc230194722@nixpkgs.nixlore.dev>
-References: <48637@nixpkgs.nixlore.dev> <48637.rc230194722@nixpkgs.nixlore.dev>
+Date: Thu, 17 Jan 2019 03:24:42 +0000
+Message-ID: <48637.rc248528300@nixpkgs.nixlore.dev>
+In-Reply-To: <48637.rc248513455@nixpkgs.nixlore.dev>
+References: <48637@nixpkgs.nixlore.dev> <48637.rc248513455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48637#discussion_r248527922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48637#discussion_r248528300
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/desktop-managers/elementary.nix b/nixos/modules/services/x11/desktop-managers/elementary.nix
-> @@ -0,0 +1,230 @@
+> diff --git a/pkgs/desktops/elementary/apps/switchboard-plugs/pantheon-shell/backgrounds.patch b/pkgs/desktops/elementary/apps/switchboard-plugs/pantheon-shell/backgrounds.patch
+> @@ -0,0 +1,26 @@
 > [...]
-> +        gvfs
-> +        hicolor-icon-theme
-> +        lightlocker
-> +        plank
-> +        qgnomeplatform
-> +        shared-mime-info
-> +        xdg-user-dirs
-> +        xfce4-13.tumbler
+> +--- a/src/Views/Wallpaper.vala
+> ++++ b/src/Views/Wallpaper.vala
+> +@@ -38,7 +38,7 @@ public class Wallpaper : Gtk.Grid {
+> +         FileAttribute.THUMBNAIL_IS_VALID
+> +     };
+> +
+> +-    const string SYSTEM_BACKGROUNDS_PATH = "/usr/share/backgrounds";
+> ++    const string SYSTEM_BACKGROUNDS_PATH = "/run/current-system/sw/share/backgrounds";
 
-Not sure, I think things weren't working when I just added it to `services.dbus.packages`. Have to check the source.
+Yeah I'd like to use `XDG_DATA_DIRS` for this. I'll see if I can get a patch for that and possibly upstream it.
