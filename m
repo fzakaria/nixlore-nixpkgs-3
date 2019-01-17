@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <freddyrietdijk@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] python: process-tests: 2.0.0 -> 2.0.1
-Date: Thu, 17 Jan 2019 15:47:11 +0000
-Message-ID: <54186.patch.4241b6af352a@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] python: pyasn1: 0.4.4 -> 0.4.5
+Date: Thu, 17 Jan 2019 15:47:12 +0000
+Message-ID: <54186.patch.375f435f4373@nixpkgs.nixlore.dev>
 In-Reply-To: <54186@nixpkgs.nixlore.dev>
 References: <54186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54186/commits/4241b6af352a798ae986b972b1cbf1d0e59aa745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54186/commits/375f435f4373f687c531c563828b22713aabe0fb
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/process-tests/default.nix | 4 ++--
+ pkgs/development/python-modules/pyasn1/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/process-tests/default.nix b/pkgs/development/python-modules/process-tests/default.nix
-index dd93ac400716..c986cc6b9900 100644
---- a/pkgs/development/python-modules/process-tests/default.nix
-+++ b/pkgs/development/python-modules/process-tests/default.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/development/python-modules/pyasn1/default.nix b/pkgs/development/python-modules/pyasn1/default.nix
+index d7d266b23ff2..f44cfef8a29e 100644
+--- a/pkgs/development/python-modules/pyasn1/default.nix
++++ b/pkgs/development/python-modules/pyasn1/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "process-tests";
--  version = "2.0.0";
-+  version = "2.0.1";
+   pname = "pyasn1";
+-  version = "0.4.4";
++  version = "0.4.5";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "dd731906f8fc0b803ffe2dd5c5e4b103ec24b1f962a7b835d9533d7e9b2ca36c";
-+    sha256 = "f43f3540edd333bdc5d8741218e173b1dfdbce5b0a40066d75248911e5340a06";
+-    sha256 = "f58f2a3d12fd754aa123e9fa74fb7345333000a035f3921dbdaa08597aa53137";
++    sha256 = "da2420fe13a9452d8ae97a0e478adde1dee153b11ba832a95b223a2ba01c10f7";
    };
  
-   # No tests
+   meta = with stdenv.lib; {
