@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <freddyrietdijk@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] python: dogpile.cache: 0.6.7 -> 0.6.8
-Date: Thu, 17 Jan 2019 15:46:08 +0000
-Message-ID: <54186.patch.840cc2e38524@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] python: dulwich: 0.19.9 -> 0.19.10
+Date: Thu, 17 Jan 2019 15:46:09 +0000
+Message-ID: <54186.patch.e5fb9f7c32c6@nixpkgs.nixlore.dev>
 In-Reply-To: <54186@nixpkgs.nixlore.dev>
 References: <54186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54186/commits/840cc2e38524a7fe06d039352af9584ccb32ceff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54186/commits/e5fb9f7c32c6a12c80d84f4e58674cee065436a9
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dogpile.cache/default.nix | 4 ++--
+ pkgs/development/python-modules/dulwich/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dogpile.cache/default.nix b/pkgs/development/python-modules/dogpile.cache/default.nix
-index b830d34589bb..9f739aae4ba5 100644
---- a/pkgs/development/python-modules/dogpile.cache/default.nix
-+++ b/pkgs/development/python-modules/dogpile.cache/default.nix
-@@ -4,11 +4,11 @@
+diff --git a/pkgs/development/python-modules/dulwich/default.nix b/pkgs/development/python-modules/dulwich/default.nix
+index ca0c2b8e3d37..e852076d8a2c 100644
+--- a/pkgs/development/python-modules/dulwich/default.nix
++++ b/pkgs/development/python-modules/dulwich/default.nix
+@@ -4,12 +4,12 @@
+ , git, glibcLocales }:
  
  buildPythonPackage rec {
-   pname = "dogpile.cache";
--  version = "0.6.7";
-+  version = "0.6.8";
+-  version = "0.19.9";
++  version = "0.19.10";
+   pname = "dulwich";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "fca7deb7c276b879b01c15c5d39b3c05701dc43b263ec3fef1e52cb851cf88ab";
-+    sha256 = "e2fbe5d95e6df3fcfff2b666c69f3c06a4a3f77296142ae2bca523a176f88fa0";
+-    sha256 = "5e1e39555f594939a8aff1ca08b3bdf6c7efd4b941c2850760983a0197240974";
++    sha256 = "0330787f28c5252f12040b9a1c0f5990f19f806c12b3d510ee7ea1fa53a6f3b4";
    };
  
-   # Disable concurrency tests that often fail,
+   LC_ALL = "en_US.UTF-8";
