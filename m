@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <freddyrietdijk@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] python: google-cloud-kms: 0.2.0 -> 0.2.1
-Date: Thu, 17 Jan 2019 15:46:22 +0000
-Message-ID: <54186.patch.d977af3c3de5@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] python: google-cloud-language: 1.1.0 -> 1.1.1
+Date: Thu, 17 Jan 2019 15:46:23 +0000
+Message-ID: <54186.patch.36e668faf584@nixpkgs.nixlore.dev>
 In-Reply-To: <54186@nixpkgs.nixlore.dev>
 References: <54186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54186/commits/d977af3c3de56feb1dfd27c58ff2a8955859de8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54186/commits/36e668faf58498cda2c2f641a9628df211aedaa4
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/google_cloud_kms/default.nix | 4 ++--
+ .../python-modules/google_cloud_language/default.nix          | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google_cloud_kms/default.nix b/pkgs/development/python-modules/google_cloud_kms/default.nix
-index d5db318cef32..e04a9798e7ac 100644
---- a/pkgs/development/python-modules/google_cloud_kms/default.nix
-+++ b/pkgs/development/python-modules/google_cloud_kms/default.nix
-@@ -9,11 +9,11 @@
+diff --git a/pkgs/development/python-modules/google_cloud_language/default.nix b/pkgs/development/python-modules/google_cloud_language/default.nix
+index adf354f3bff5..60ceb9b97ae7 100644
+--- a/pkgs/development/python-modules/google_cloud_language/default.nix
++++ b/pkgs/development/python-modules/google_cloud_language/default.nix
+@@ -8,11 +8,11 @@
  
  buildPythonPackage rec {
-   pname = "google-cloud-kms";
--  version = "0.2.0";
-+  version = "0.2.1";
+   pname = "google-cloud-language";
+-  version = "1.1.0";
++  version = "1.1.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "add648f9185a8724f8632b3a006ee0af4847a5ab4ca085954ff1d00a8cd2d54c";
-+    sha256 = "3e9d9e07af8651826db5997ca0f11f02401cef42eb822d416a19df05b17c5a45";
+-    sha256 = "2450e3265df129241cb21badb9d4ce2089d2652581df38e03c14a7ec85679ecb";
++    sha256 = "e4742b98e2d69ca21864e3218805a9db7e04e06f0672f2385cf6b5361ee35605";
    };
  
    checkInputs = [ pytest ];
