@@ -1,41 +1,36 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] mercurial: 4.8.1 -> 4.8.2
-Date: Thu, 17 Jan 2019 23:05:31 +0000
-Message-ID: <54221.patch.65a68d3dd995@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] signal-desktop: 1.19.0 -> 1.20.0
+Date: Thu, 17 Jan 2019 23:05:32 +0000
+Message-ID: <54221.patch.3193870cfca3@nixpkgs.nixlore.dev>
 In-Reply-To: <54221@nixpkgs.nixlore.dev>
 References: <54221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54221/commits/65a68d3dd9959d18c16b2b40ed104da04c26e1e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54221/commits/3193870cfca3362b0131ffc60d02232f78c47da8
 X-GitHub-Login: utdemir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.mercurial-scm.org/wiki/WhatsNew#Mercurial_4.8.2_.282018-01-07.29
 ---
- pkgs/applications/version-management/mercurial/default.nix | 4 ++--
+ .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/version-management/mercurial/default.nix b/pkgs/applications/version-management/mercurial/default.nix
-index f5127094bc9d..67baa98d21ec 100644
---- a/pkgs/applications/version-management/mercurial/default.nix
-+++ b/pkgs/applications/version-management/mercurial/default.nix
-@@ -4,7 +4,7 @@
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+index 9dd9a0d33345..4bd92d56c290 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+@@ -56,11 +56,11 @@ let
  
- let
-   # if you bump version, update pkgs.tortoisehg too or ping maintainer
--  version = "4.8.1";
-+  version = "4.8.2";
-   name = "mercurial-${version}";
-   inherit (python2Packages) docutils hg-git dulwich python;
- in python2Packages.buildPythonApplication {
-@@ -13,7 +13,7 @@ in python2Packages.buildPythonApplication {
+ in stdenv.mkDerivation rec {
+   name = "signal-desktop-${version}";
+-  version = "1.19.0";
++  version = "1.20.0";
  
    src = fetchurl {
-     url = "https://mercurial-scm.org/release/${name}.tar.gz";
--    sha256 = "08gsn0s5802bs8ks77xqg7c8dwpbsh8df47kvb1gn14ivrf5z928";
-+    sha256 = "1cpx8nf6vcqz92kx6b5c4900pcay8zb89gvy8y33prh5rywjq83c";
+     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
+-    sha256 = "19a585mylbwrxd2m75hgp77ys1r350xkvawq2ysp0cxzr04l46z7";
++    sha256 = "1w75g7i7hf9b3yilnd6ivhd4xgp4z000x9wnrqcba2dgbr5pz7c7";
    };
  
-   inherit python; # pass it so that the same version can be used in hg2git
+   phases = [ "unpackPhase" "installPhase" ];
