@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <freddyrietdijk@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] python: docrep: 0.2.4 -> 0.2.5
-Date: Thu, 17 Jan 2019 15:46:07 +0000
-Message-ID: <54186.patch.df9e896bb446@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] python: dogpile.cache: 0.6.7 -> 0.6.8
+Date: Thu, 17 Jan 2019 15:46:08 +0000
+Message-ID: <54186.patch.840cc2e38524@nixpkgs.nixlore.dev>
 In-Reply-To: <54186@nixpkgs.nixlore.dev>
 References: <54186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54186/commits/df9e896bb446fc000e7dc1013ba1d7adbbdeb337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54186/commits/840cc2e38524a7fe06d039352af9584ccb32ceff
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/docrep/default.nix | 4 ++--
+ pkgs/development/python-modules/dogpile.cache/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/docrep/default.nix b/pkgs/development/python-modules/docrep/default.nix
-index fb2f84cbfe43..46106971b6e7 100644
---- a/pkgs/development/python-modules/docrep/default.nix
-+++ b/pkgs/development/python-modules/docrep/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/development/python-modules/dogpile.cache/default.nix b/pkgs/development/python-modules/dogpile.cache/default.nix
+index b830d34589bb..9f739aae4ba5 100644
+--- a/pkgs/development/python-modules/dogpile.cache/default.nix
++++ b/pkgs/development/python-modules/dogpile.cache/default.nix
+@@ -4,11 +4,11 @@
  
  buildPythonPackage rec {
-   pname = "docrep";
--  version = "0.2.4";
-+  version = "0.2.5";
+   pname = "dogpile.cache";
+-  version = "0.6.7";
++  version = "0.6.8";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "ec7598fc2497a50f2c6882803d78e3c3cc4f1a554645d2c43c58d53653a1be01";
-+    sha256 = "a67c34d3a44892d3e2a0af0ac55c02b949a37ced9d55c0d7ade76362ba6692d7";
+-    sha256 = "fca7deb7c276b879b01c15c5d39b3c05701dc43b263ec3fef1e52cb851cf88ab";
++    sha256 = "e2fbe5d95e6df3fcfff2b666c69f3c06a4a3f77296142ae2bca523a176f88fa0";
    };
  
-   checkInputs = [ pytest ];
+   # Disable concurrency tests that often fail,
