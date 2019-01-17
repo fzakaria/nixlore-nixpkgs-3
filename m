@@ -1,15 +1,26 @@
-From: "MP2E" <MP2E@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] discord: 0.0.5 -> 0.0.8 [backport to release-18.09]
-Date: Thu, 17 Jan 2019 01:39:23 +0000
-Message-ID: <54018.c455009997@nixpkgs.nixlore.dev>
-In-Reply-To: <54018@nixpkgs.nixlore.dev>
-References: <54018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] strongswan: fix up path for modprobe
+Date: Thu, 17 Jan 2019 05:04:54 +0000
+Message-ID: <54029.rc248540105@nixpkgs.nixlore.dev>
+In-Reply-To: <54029.rc248298561@nixpkgs.nixlore.dev>
+References: <54029@nixpkgs.nixlore.dev> <54029.rc248298561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54018#issuecomment-455009997
-X-GitHub-Login: MP2E
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54029#discussion_r248540105
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Found that Discord was crashing when trying to upload a file, due to not being able to find gsettings-schema. Fixed! Haven't found any other issues, and things seem to have slowed down. With that, I think this is ready to be merged, given it passes a review :)
+> diff --git a/pkgs/tools/networking/strongswan/default.nix b/pkgs/tools/networking/strongswan/default.nix
+> @@ -53,6 +54,9 @@ stdenv.mkDerivation rec {
+>      substituteInPlace src/swanctl/swanctl.h --replace "SWANCTLDIR" "\"/etc/swanctl\""
+>      # glibc-2.26 reorganized internal includes
+>      sed '1i#include <stdint.h>' -i src/libstrongswan/utils/utils/memory.h
+> +
+> +    substituteInPlace src/starter/netkey.c --replace 'modprobe ' '${kmod}/bin/modprobe '
+> +    substituteInPlace src/starter/klips.c --replace 'modprobe ' '${kmod}/bin/modprobe '
+
+@jtojnar I've made the change to use `substituteAll` with an actual `.patch` file instead of `substituteInPlace` in commit 2449f5c.
+
+I think this should be ready for one more final review and then merging.
