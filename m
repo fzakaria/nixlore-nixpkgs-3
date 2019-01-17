@@ -1,15 +1,22 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mercurial: 4.8.1 -> 4.8.2
-Date: Thu, 17 Jan 2019 20:19:03 +0000
-Message-ID: <53684.merged.1547756343@nixpkgs.nixlore.dev>
-In-Reply-To: <53684@nixpkgs.nixlore.dev>
-References: <53684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gnome3: add GNOME Flashback sessions option
+Date: Thu, 17 Jan 2019 20:23:39 +0000
+Message-ID: <53695.rc248827381@nixpkgs.nixlore.dev>
+In-Reply-To: <53695.patch.b25095bcda9a@nixpkgs.nixlore.dev>
+References: <53695@nixpkgs.nixlore.dev> <53695.patch.b25095bcda9a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53684
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53695#discussion_r248827381
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bfd31e29c81de1a66beee323a6f34ebaf6966d8a.
+> diff --git a/pkgs/desktops/gnome-3/misc/gnome-flashback/default.nix b/pkgs/desktops/gnome-3/misc/gnome-flashback/default.nix
+> @@ -6,6 +6,8 @@
+>  , glib
+>  , gnome-bluetooth
+>  , gnome-desktop
+> +, gnome-flashback # for mkSessionForWm
+
+This isn't supposed to be there anymore right?
