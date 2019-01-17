@@ -1,36 +1,33 @@
-From: "Frederik Rietdijk" <freddyrietdijk@fridh.nl>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] python: ofxtools: 0.5.1 -> 0.5.2
+Subject: [PATCH 0/1] sigal: use python3Packages
 Date: Thu, 17 Jan 2019 15:47:01 +0000
-Message-ID: <54186.patch.e3bc9f6570e2@nixpkgs.nixlore.dev>
-In-Reply-To: <54186@nixpkgs.nixlore.dev>
-References: <54186@nixpkgs.nixlore.dev>
+Message-ID: <54187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54186/commits/e3bc9f6570e2ca29cc3190dcafdeec098749f8da
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54187
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ofxtools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/ofxtools/default.nix b/pkgs/development/python-modules/ofxtools/default.nix
-index 450391ffeeb7..615c1f68f294 100644
---- a/pkgs/development/python-modules/ofxtools/default.nix
-+++ b/pkgs/development/python-modules/ofxtools/default.nix
-@@ -7,11 +7,11 @@
- 
- buildPythonPackage rec {
-   pname = "ofxtools";
--  version = "0.5.1";
-+  version = "0.5.2";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "16a6bdacadf1fcb3265fcfbe7e36002730fc8613b9490839fc0fa2e9e97a1ed7";
-+    sha256 = "520345d3b440447696b8f84a4e752573666ff8d1fe0300316cd07995ae05176f";
-   };
- 
-   checkPhase = ''
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54187
+base-commit: 23c1a234dc9b09a03bdcc8be763e65b473553753
