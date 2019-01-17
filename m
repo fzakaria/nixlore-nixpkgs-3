@@ -1,10 +1,12 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "Anthony Cowley" <acowley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qtxmlpatterns: fix dependency with qtdeclarative
-Date: Thu, 17 Jan 2019 02:02:29 +0000
-Message-ID: <54141@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qtxmlpatterns: fix dependency with qtdeclarative
+Date: Thu, 17 Jan 2019 02:02:30 +0000
+Message-ID: <54141.patch.5fc5f1520642@nixpkgs.nixlore.dev>
+In-Reply-To: <54141@nixpkgs.nixlore.dev>
+References: <54141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54141/commits/5fc5f152064297a214dc2d1276002ec21aa3855c
 X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,26 +21,39 @@ A symptom of the problem is an error like, `module
 The upstream changes that this reflects are in qtxmlpatterns
 <https://github.com/qt/qtxmlpatterns/commit/8c6e24329ecd65f364654b1ca2b6a273f0826a8b>
 and qtdeclarative <https://github.com/qt/qtdeclarative/commit/0477a057fd02050fd330760bf046f5e0e91a9331>
-
-###### Motivation for this change
-I encountered this error in the KDE Plasma Weather Widget which stopped functioning after I updated, but I believe it occurs anywhere the XmlListModel module is used in QML.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/qt-5/modules/qtdeclarative.nix | 4 ++--
+ pkgs/development/libraries/qt-5/modules/qtxmlpatterns.nix | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54141
-base-commit: ff2341afc9a10e4e59a7b62d31d93bc73b7d2e49
+diff --git a/pkgs/development/libraries/qt-5/modules/qtdeclarative.nix b/pkgs/development/libraries/qt-5/modules/qtdeclarative.nix
+index f9b8cdc8cf02..7c1fa449ebba 100644
+--- a/pkgs/development/libraries/qt-5/modules/qtdeclarative.nix
++++ b/pkgs/development/libraries/qt-5/modules/qtdeclarative.nix
+@@ -1,10 +1,10 @@
+-{ qtModule, lib, python2, qtbase, qtsvg, qtxmlpatterns }:
++{ qtModule, lib, python2, qtbase, qtsvg }:
+ 
+ with lib;
+ 
+ qtModule {
+   name = "qtdeclarative";
+-  qtInputs = [ qtbase qtsvg qtxmlpatterns ];
++  qtInputs = [ qtbase qtsvg ];
+   nativeBuildInputs = [ python2 ];
+   outputs = [ "out" "dev" "bin" ];
+   preConfigure = ''
+diff --git a/pkgs/development/libraries/qt-5/modules/qtxmlpatterns.nix b/pkgs/development/libraries/qt-5/modules/qtxmlpatterns.nix
+index ee8ef617fc8d..7ac922421f08 100644
+--- a/pkgs/development/libraries/qt-5/modules/qtxmlpatterns.nix
++++ b/pkgs/development/libraries/qt-5/modules/qtxmlpatterns.nix
+@@ -1,7 +1,7 @@
+-{ qtModule, qtbase }:
++{ qtModule, qtbase, qtdeclarative }:
+ 
+ qtModule {
+   name = "qtxmlpatterns";
+-  qtInputs = [ qtbase ];
++  qtInputs = [ qtbase qtdeclarative ];
+   devTools = [ "bin/xmlpatterns" "bin/xmlpatternsvalidator" ];
+ }
