@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] pantheon: init at 5.0
-Date: Thu, 17 Jan 2019 20:39:59 +0000
-Message-ID: <48637.rc248832326@nixpkgs.nixlore.dev>
+Date: Thu, 17 Jan 2019 20:42:34 +0000
+Message-ID: <48637.rc248833111@nixpkgs.nixlore.dev>
 In-Reply-To: <48637.rc248529696@nixpkgs.nixlore.dev>
 References: <48637@nixpkgs.nixlore.dev> <48637.rc248529696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48637#discussion_r248832326
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48637#discussion_r248833111
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +runCommand "elementary-gsettings-desktop-schemas" {}
 
-Could you add a todo comment linking the issue here?
+Sure :+1:
