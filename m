@@ -1,27 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] pantheon: init at 5.0
-Date: Thu, 17 Jan 2019 03:24:42 +0000
-Message-ID: <48637.rc248528300@nixpkgs.nixlore.dev>
-In-Reply-To: <48637.rc248513455@nixpkgs.nixlore.dev>
-References: <48637@nixpkgs.nixlore.dev> <48637.rc248513455@nixpkgs.nixlore.dev>
+Date: Thu, 17 Jan 2019 03:28:53 +0000
+Message-ID: <48637.rc248528844@nixpkgs.nixlore.dev>
+In-Reply-To: <48637@nixpkgs.nixlore.dev>
+References: <48637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48637#discussion_r248528300
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48637#discussion_r248528844
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/elementary/apps/switchboard-plugs/pantheon-shell/backgrounds.patch b/pkgs/desktops/elementary/apps/switchboard-plugs/pantheon-shell/backgrounds.patch
-> @@ -0,0 +1,26 @@
+> diff --git a/pkgs/desktops/elementary/apps/elementary-code/default.nix b/pkgs/desktops/elementary/apps/elementary-code/default.nix
+> @@ -0,0 +1,79 @@
 > [...]
-> +--- a/src/Views/Wallpaper.vala
-> ++++ b/src/Views/Wallpaper.vala
-> +@@ -38,7 +38,7 @@ public class Wallpaper : Gtk.Grid {
-> +         FileAttribute.THUMBNAIL_IS_VALID
-> +     };
+> +    libpeas
+> +    libsoup
+> +    vte
+> +    webkitgtk
+> +    zeitgeist
+> +  ];
 > +
-> +-    const string SYSTEM_BACKGROUNDS_PATH = "/usr/share/backgrounds";
-> ++    const string SYSTEM_BACKGROUNDS_PATH = "/run/current-system/sw/share/backgrounds";
+> +  LIBRARY_PATH = stdenv.lib.makeLibraryPath [ editorconfig-core-c ];
 
-Yeah I'd like to use `XDG_DATA_DIRS` for this. I'll see if I can get a patch for that and possibly upstream it.
+https://github.com/elementary/code/pull/626
