@@ -1,67 +1,96 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] agave: init at 008
-Date: Thu, 17 Jan 2019 21:28:01 +0000
-Message-ID: <54211.patch.81d3780b4772@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] ankacoder{,-condensed}: init at 1.100
+Date: Thu, 17 Jan 2019 21:28:02 +0000
+Message-ID: <54211.patch.57a46d433024@nixpkgs.nixlore.dev>
 In-Reply-To: <54211@nixpkgs.nixlore.dev>
 References: <54211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54211/commits/81d3780b4772ae0c98355d7400ef849520c9222a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54211/commits/57a46d4330243fdb39785a8febdff5398d8d12eb
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/fonts/agave/default.nix | 28 ++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix   |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/data/fonts/agave/default.nix
+ pkgs/data/fonts/ankacoder/condensed.nix | 24 ++++++++++++++++++++++++
+ pkgs/data/fonts/ankacoder/default.nix   | 24 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  3 +++
+ 3 files changed, 51 insertions(+)
+ create mode 100644 pkgs/data/fonts/ankacoder/condensed.nix
+ create mode 100644 pkgs/data/fonts/ankacoder/default.nix
 
-diff --git a/pkgs/data/fonts/agave/default.nix b/pkgs/data/fonts/agave/default.nix
+diff --git a/pkgs/data/fonts/ankacoder/condensed.nix b/pkgs/data/fonts/ankacoder/condensed.nix
 new file mode 100644
-index 000000000000..6aabf4f485da
+index 000000000000..08a46628e65e
 --- /dev/null
-+++ b/pkgs/data/fonts/agave/default.nix
-@@ -0,0 +1,28 @@
-+{ stdenv, fetchurl }:
++++ b/pkgs/data/fonts/ankacoder/condensed.nix
+@@ -0,0 +1,24 @@
++{ stdenv, fetchzip }:
 +
-+stdenv.mkDerivation rec {
-+  name = "agave-${version}";
-+  version = "008";
++let version = "1.100"; in
++fetchzip rec {
++  name = "ankacoder-condensed-${version}";
++  url = "https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/anka-coder-fonts/AnkaCoderCondensed.${version}.zip";
 +
-+  src = fetchurl {
-+    url = "https://github.com/agarick/agave/releases/download/v${version}/${name}.tar.gz";
-+    sha256 = "0g50mqpffn4dq761vibaf8dwfkbcl5da1cc89qz6pq35ircipbns";
-+  };
-+
-+  sourceRoot = ".";
-+
-+  dontBuild = true;
-+  installPhase = ''
++  postFetch = ''
++    unzip $downloadedFile
 +    mkdir -p $out/share/fonts/truetype
 +    cp *.ttf $out/share/fonts/truetype
 +  '';
 +
++  sha256 = "0i80zpr2y9368rg2i6x8jv0g7d03kdyr5h7w9yz7pjd7i9xd8439";
++
 +  meta = with stdenv.lib; {
-+    description = "truetype monospaced typeface designed for X environments";
-+    homepage = https://b.agaric.net/page/agave;
-+    license = licenses.mit;
++    description = "Anka/Coder Condensed font";
++    homepage = https://code.google.com/archive/p/anka-coder-fonts;
++    license = licenses.ofl;
++    maintainers = with maintainers; [ dtzWill ];
++    platforms = platforms.all;
++  };
++}
++
+diff --git a/pkgs/data/fonts/ankacoder/default.nix b/pkgs/data/fonts/ankacoder/default.nix
+new file mode 100644
+index 000000000000..32270607028c
+--- /dev/null
++++ b/pkgs/data/fonts/ankacoder/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, fetchzip }:
++
++let version = "1.100"; in
++fetchzip rec {
++  name = "ankacoder-${version}";
++  url = "https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/anka-coder-fonts/AnkaCoder.${version}.zip";
++
++  postFetch = ''
++    unzip $downloadedFile
++    mkdir -p $out/share/fonts/truetype
++    cp *.ttf $out/share/fonts/truetype
++  '';
++
++  sha256 = "1jqx9micfmiarqh9xp330gl96v3vxbwzz9cmg2vi845n9md4im85";
++
++  meta = with stdenv.lib; {
++    description = "Anka/Coder fonts";
++    homepage = https://code.google.com/archive/p/anka-coder-fonts;
++    license = licenses.ofl;
 +    maintainers = with maintainers; [ dtzWill ];
 +    platforms = platforms.all;
 +  };
 +}
 +
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e1f9ec2461cd..a65624f6ebc9 100644
+index a65624f6ebc9..68ffc3916421 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15373,6 +15373,8 @@ in
+@@ -15383,6 +15383,9 @@ in
  
-   adapta-backgrounds = callPackage ../data/misc/adapta-backgrounds { };
+   android-udev-rules = callPackage ../os-specific/linux/android-udev-rules { };
  
-+  agave = callPackage ../data/fonts/agave { };
++  ankacoder = callPackage ../data/fonts/ankacoder { };
++  ankacoder-condensed = callPackage ../data/fonts/ankacoder/condensed.nix { };
 +
-   aileron = callPackage ../data/fonts/aileron { };
+   anonymousPro = callPackage ../data/fonts/anonymous-pro { };
  
-   andagii = callPackage ../data/fonts/andagii { };
+   ant-theme = callPackage ../data/themes/ant-theme { };
