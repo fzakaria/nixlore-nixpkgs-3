@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <freddyrietdijk@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] python: allpairspy: 2.4.1 -> 2.4.3
-Date: Thu, 17 Jan 2019 15:45:48 +0000
-Message-ID: <54186.patch.3a8d80a64a26@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] python: awkward: 0.5.2 -> 0.5.6
+Date: Thu, 17 Jan 2019 15:45:49 +0000
+Message-ID: <54186.patch.84531cdf5fdc@nixpkgs.nixlore.dev>
 In-Reply-To: <54186@nixpkgs.nixlore.dev>
 References: <54186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54186/commits/3a8d80a64a265ce0cad33f7a45d179cce57d3856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54186/commits/84531cdf5fdcc38d6ace6a60e5ff2d4dc6e9a8d5
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/allpairspy/default.nix | 4 ++--
+ pkgs/development/python-modules/awkward/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/allpairspy/default.nix b/pkgs/development/python-modules/allpairspy/default.nix
-index d1f97d8e7c72..e64a6004b789 100644
---- a/pkgs/development/python-modules/allpairspy/default.nix
-+++ b/pkgs/development/python-modules/allpairspy/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/awkward/default.nix b/pkgs/development/python-modules/awkward/default.nix
+index 24d74f1d44fc..d02ffc4770c1 100644
+--- a/pkgs/development/python-modules/awkward/default.nix
++++ b/pkgs/development/python-modules/awkward/default.nix
+@@ -9,11 +9,11 @@
  
  buildPythonPackage rec {
-   pname = "allpairspy";
--  version = "2.4.1";
-+  version = "2.4.3";
+   pname = "awkward";
+-  version = "0.5.2";
++  version = "0.5.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "e8b35751f91692bf0318091b3f44cdf9bbbe3f37a2ff4786eaffc09dc7114fb3";
-+    sha256 = "8ce160db245375a5ccf0831be77cd98394f514c1b3501ddff5f8edb780ee1748";
+-    sha256 = "bc824882f80ae07d442a011eb6d14a6fce581e022d4ff6c73d89d93c832ee3cc";
++    sha256 = "c6b84d2356c8b1af955054bbef088c61bf87f68e062e866fa8d9ea5cb871389f";
    };
  
-   propagatedBuildInputs = [ six ];
+   buildInputs = [ pytestrunner h5py ];
