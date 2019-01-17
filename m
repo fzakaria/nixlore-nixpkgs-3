@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <freddyrietdijk@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] python: hvac: 0.7.0 -> 0.7.2
-Date: Thu, 17 Jan 2019 15:46:39 +0000
-Message-ID: <54186.patch.49b382e3e567@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] python: identify: 1.1.7 -> 1.1.8
+Date: Thu, 17 Jan 2019 15:46:40 +0000
+Message-ID: <54186.patch.4129095739d5@nixpkgs.nixlore.dev>
 In-Reply-To: <54186@nixpkgs.nixlore.dev>
 References: <54186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54186/commits/49b382e3e5678c86ef1d176c2aeb80b9bd5065dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54186/commits/4129095739d5ccfcbaabe539f4c210054a016103
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/hvac/default.nix | 4 ++--
+ pkgs/development/python-modules/identify/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hvac/default.nix b/pkgs/development/python-modules/hvac/default.nix
-index 340ba83567c2..4eda2d864c83 100644
---- a/pkgs/development/python-modules/hvac/default.nix
-+++ b/pkgs/development/python-modules/hvac/default.nix
+diff --git a/pkgs/development/python-modules/identify/default.nix b/pkgs/development/python-modules/identify/default.nix
+index 1d6b1ed0b193..991edee90e55 100644
+--- a/pkgs/development/python-modules/identify/default.nix
++++ b/pkgs/development/python-modules/identify/default.nix
 @@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "hvac";
--  version = "0.7.0";
-+  version = "0.7.2";
+   pname = "identify";
+-  version = "1.1.7";
++  version = "1.1.8";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "4fc3ca6b463200da5186a520ba7f6ce6d2873f9df0139e326665e9ea22514db3";
-+    sha256 = "773775fa827c74299abd96079eeeeb0cefbb23b484195c03cff27d04716539ba";
+-    sha256 = "5e956558a9a1e3b3891d7c6609fc9709657a11878af288ace484d1a46a93922b";
++    sha256 = "08826e68e39e7de53cc2ddd8f6228a4e463b4bacb20565e5301c3ec690e68d27";
    };
  
-   propagatedBuildInputs = [ requests ];
+   # Tests not included in PyPI tarball
