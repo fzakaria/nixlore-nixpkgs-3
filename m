@@ -1,37 +1,39 @@
 From: "Frederik Rietdijk" <freddyrietdijk@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] python: pycryptodome: 3.7.0 -> 3.7.2
-Date: Thu, 17 Jan 2019 15:47:16 +0000
-Message-ID: <54186.patch.9a57ea293acd@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] python: pycryptodomex: 3.7.0 -> 3.7.2
+Date: Thu, 17 Jan 2019 15:47:17 +0000
+Message-ID: <54186.patch.19c890d822c4@nixpkgs.nixlore.dev>
 In-Reply-To: <54186@nixpkgs.nixlore.dev>
 References: <54186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54186/commits/9a57ea293acd677c210d471fd734fe075ccc3f1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54186/commits/19c890d822c4ba0b5d3192baaa6634c23a0e532f
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pycryptodome/default.nix | 4 ++--
+ pkgs/development/python-modules/pycryptodomex/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pycryptodome/default.nix b/pkgs/development/python-modules/pycryptodome/default.nix
-index 59446a4dc485..473d81c73bd9 100644
---- a/pkgs/development/python-modules/pycryptodome/default.nix
-+++ b/pkgs/development/python-modules/pycryptodome/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchPypi, buildPythonPackage }:
+diff --git a/pkgs/development/python-modules/pycryptodomex/default.nix b/pkgs/development/python-modules/pycryptodomex/default.nix
+index 27dfd64648cc..61a0df7accda 100644
+--- a/pkgs/development/python-modules/pycryptodomex/default.nix
++++ b/pkgs/development/python-modules/pycryptodomex/default.nix
+@@ -2,7 +2,7 @@
  
  buildPythonPackage rec {
+   pname = "pycryptodomex";
 -  version = "3.7.0";
 +  version = "3.7.2";
-   pname = "pycryptodome";
+ 
+   meta = {
+     description = "A self-contained cryptographic library for Python";
+@@ -12,6 +12,6 @@ buildPythonPackage rec {
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "4444a26fc3830c0d438bca6975ff10d1eb9c0b88f747fdc25b5ab81fb46713d7";
-+    sha256 = "f5fc7e3b2d29552f0383063408ce2bd295e9d3c7ef13377599aa300a3d2baef7";
+-    sha256 = "9f11823636128acbe4e17c35ff668f4d0a9f3133450753a0675525b6413aa1b0";
++    sha256 = "5d4e10ad9ff7940da534119ef92a500dcf7c28351d15e12d74ef0ce025e37d5b";
    };
- 
-   meta = {
+ }
