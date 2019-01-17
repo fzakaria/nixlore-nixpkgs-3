@@ -1,27 +1,29 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] pantheon: init at 5.0
-Date: Thu, 17 Jan 2019 01:38:39 +0000
-Message-ID: <48637.rc248513938@nixpkgs.nixlore.dev>
+Date: Thu, 17 Jan 2019 01:42:36 +0000
+Message-ID: <48637.rc248514529@nixpkgs.nixlore.dev>
 In-Reply-To: <48637.r193390471@nixpkgs.nixlore.dev>
 References: <48637@nixpkgs.nixlore.dev> <48637.r193390471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48637#discussion_r248513938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48637#discussion_r248514529
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/elementary/services/elementary-settings-daemon/default.nix b/pkgs/desktops/elementary/services/elementary-settings-daemon/default.nix
-> @@ -0,0 +1,139 @@
+> diff --git a/pkgs/desktops/elementary/apps/switchboard-plugs/pantheon-shell/default.nix b/pkgs/desktops/elementary/apps/switchboard-plugs/pantheon-shell/default.nix
+> @@ -0,0 +1,54 @@
 > [...]
-> +
-> +  patches = [
-> +    (substituteAll {
-> +      src = ./fix-paths.patch;
-> +      inherit tzdata;
-> +    })
-> +    (fetchurl {
-> +      url = https://git.launchpad.net/~ubuntu-desktop/ubuntu/+source/gnome-settings-daemon/plain/debian/patches/45_suppress-printer-may-not-be-connected-notification.patch?id=ubuntu/3.30.1.2-1ubuntu3;
+> +    gnome-desktop
+> +    elementary-settings-daemon
+> +    granite
+> +    gtk3
+> +    libgee
+> +    plank
+> +    switchboard
+> +  ];
 
-The patches shuld probably get `name` attribute, otherwise they end up in store named `6rxh60k39d4pf8j3w0zwgnf3q46pkfzf-3.30.1.2-1ubuntu3.drv`.
+Seems to depend on `gnome3.gsettings-desktop-schemas`:
+
+https://github.com/elementary/switchboard-plug-pantheon-shell/blob/3686df04b9245c50540a4a794bf2f35b7447f651/src/Views/Wallpaper.vala#L68
