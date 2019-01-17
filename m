@@ -1,58 +1,48 @@
-From: "bbarker" <bbarker@users.noreply.github.com>
+From: "baracoder" <baracoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cannot remove '/nix/store/.../lib/libunwind-generic.a':
-Date: Thu, 17 Jan 2019 13:23:44 +0000
-Message-ID: <54176@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] smartgithg: 18_1_5 -> 18.2.4
+Date: Thu, 17 Jan 2019 13:24:20 +0000
+Message-ID: <54177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54176
-X-GitHub-Login: bbarker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54177
+X-GitHub-Login: baracoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+This PR is committed using the new version.
+The never version requires JRE 10, actually the changelog mentions
+downgrading from JDK11 to 10 because of a bug related to https
+but this seams to be fixed by now
+https://bugs.openjdk.java.net/browse/JDK-8210005
 
-This happens during the installation of a large meta derivation I have for my dev environment (not ideal, I know - I should break things up). I've had this issue many months ago, and it has cropped up again. Currently it prevents me from building my Nix docker container as I'm not sure what package is at fault for depending on libunwind, but I heard that fixing bad sym links in libunwind might be a fix.
+Also I did not find a `jre` output in jdk11, so the closure size increased due to it.
 
+###### Motivation for this change
+
+Performance improvements and new features.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested execution of all binary files (usually in `./result/bin/`) (This PR is created using the new version)
+- [x] **Determined the impact on package closure size (by running `nix path-info -S` before and after)**
 ```
-shrinking /nix/store/gm3jw08gs0wqpbg2ifj4p9jvqbz0f33j-idea-ultimate-2018.3.3/libexec/idea-ultimate-2018.3.3/fsnotifier
-shrinking /nix/store/gm3jw08gs0wqpbg2ifj4p9jvqbz0f33j-idea-ultimate-2018.3.3/libexec/idea-ultimate-2018.3.3/fsnotifier-arm
-shrinking /nix/store/gm3jw08gs0wqpbg2ifj4p9jvqbz0f33j-idea-ultimate-2018.3.3/libexec/idea-ultimate-2018.3.3/fsnotifier64
-strip is hashed (/nix/store/3xwc1ip20b0p68sxqbjjll0va4pv5hbv-binutils-2.30/bin/strip)
-stripping (with command strip and flags -S) in /nix/store/gm3jw08gs0wqpbg2ifj4p9jvqbz0f33j-idea-ultimate-2018.3.3/libexec  /nix/store/gm3jw08gs0wqpbg2ifj4p9jvqbz0f33j-idea-ultimate-2018.3.3/bin 
-patching script interpreter paths in /nix/store/gm3jw08gs0wqpbg2ifj4p9jvqbz0f33j-idea-ultimate-2018.3.3
-/nix/store/gm3jw08gs0wqpbg2ifj4p9jvqbz0f33j-idea-ultimate-2018.3.3/idea-ultimate-2018.3.3/bin/format.sh: interpreter directive changed from "/bin/sh" to "/nix/store/vs6d2fjkl4kb3jb7rwibsd76k9v2n4xy-bash-4.4-p23/bin/sh"
-/nix/store/gm3jw08gs0wqpbg2ifj4p9jvqbz0f33j-idea-ultimate-2018.3.3/idea-ultimate-2018.3.3/bin/inspect.sh: interpreter directive changed from "/bin/sh" to "/nix/store/vs6d2fjkl4kb3jb7rwibsd76k9v2n4xy-bash-4.4-p23/bin/sh"
-/nix/store/gm3jw08gs0wqpbg2ifj4p9jvqbz0f33j-idea-ultimate-2018.3.3/idea-ultimate-2018.3.3/bin/idea.sh: interpreter directive changed from "/bin/sh" to "/nix/store/vs6d2fjkl4kb3jb7rwibsd76k9v2n4xy-bash-4.4-p23/bin/sh"
-/nix/store/gm3jw08gs0wqpbg2ifj4p9jvqbz0f33j-idea-ultimate-2018.3.3/idea-ultimate-2018.3.3/plugins/Kotlin/kotlinc/bin/kotlinc: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/vs6d2fjkl4kb3jb7rwibsd76k9v2n4xy-bash-4.4-p23/bin/bash"
-/nix/store/gm3jw08gs0wqpbg2ifj4p9jvqbz0f33j-idea-ultimate-2018.3.3/idea-ultimate-2018.3.3/plugins/Kotlin/kotlinc/bin/kotlinc-jvm: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/vs6d2fjkl4kb3jb7rwibsd76k9v2n4xy-bash-4.4-p23/bin/bash"
-/nix/store/gm3jw08gs0wqpbg2ifj4p9jvqbz0f33j-idea-ultimate-2018.3.3/idea-ultimate-2018.3.3/plugins/Kotlin/kotlinc/bin/kotlin: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/vs6d2fjkl4kb3jb7rwibsd76k9v2n4xy-bash-4.4-p23/bin/bash"
-/nix/store/gm3jw08gs0wqpbg2ifj4p9jvqbz0f33j-idea-ultimate-2018.3.3/idea-ultimate-2018.3.3/plugins/Kotlin/kotlinc/bin/kotlin-dce-js: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/vs6d2fjkl4kb3jb7rwibsd76k9v2n4xy-bash-4.4-p23/bin/bash"
-/nix/store/gm3jw08gs0wqpbg2ifj4p9jvqbz0f33j-idea-ultimate-2018.3.3/idea-ultimate-2018.3.3/plugins/Kotlin/kotlinc/bin/kotlinc-js: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/vs6d2fjkl4kb3jb7rwibsd76k9v2n4xy-bash-4.4-p23/bin/bash"
-checking for references to /tmp/nix-build-idea-ultimate-2018.3.3.drv-0/ in /nix/store/gm3jw08gs0wqpbg2ifj4p9jvqbz0f33j-idea-ultimate-2018.3.3...
-building '/nix/store/xfr2rp4cynphmh716pszdlv7ia0fsygf-brandon-dev-env.drv'...
-created 991 symlinks in user environment
-rm: cannot remove '/nix/store/ikxw4x9rn43iqfkgvfaf92f6qjf0wh16-brandon-dev-env/lib/libunwind-generic.a': No such file or directory
-builder for '/nix/store/xfr2rp4cynphmh716pszdlv7ia0fsygf-brandon-dev-env.drv' failed with exit code 1
-error: build of '/nix/store/xfr2rp4cynphmh716pszdlv7ia0fsygf-brandon-dev-env.drv' failed
-installing 'brandon-dev-env'
-these derivations will be built:
-  /nix/store/xfr2rp4cynphmh716pszdlv7ia0fsygf-brandon-dev-env.drv
-building '/nix/store/xfr2rp4cynphmh716pszdlv7ia0fsygf-brandon-dev-env.drv'...
-created 991 symlinks in user environment
-rm: cannot remove '/nix/store/ikxw4x9rn43iqfkgvfaf92f6qjf0wh16-brandon-dev-env/lib/libunwind-generic.a': No such file or directory
-builder for '/nix/store/xfr2rp4cynphmh716pszdlv7ia0fsygf-brandon-dev-env.drv' failed with exit code 1
-error: build of '/nix/store/xfr2rp4cynphmh716pszdlv7ia0fsygf-brandon-dev-env.drv' failed
+18_1_5	  437357072
+18_2_4	  755698280
 ```
-
-### Steps to reproduce
-
-I'm not actually sure of a concise way to test this yet, but my exact method is to run `source build.sh` in the repo https://github.com/cornellcac/docker-nix-intellij - this will take up ~10GB or so in docker images, which can then be deleted.
-
-
-## Technical details
-
-Happens during docker build, so I'll just give the details I know of: base OS: Ubuntu 18.04 (the container image, basically). Nix version is 2.2.1 ~~2.1.3 - I wanted to try 2.2.1, but there is https://github.com/NixOS/nix/issues/2636~~
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/54176
+
+cc maintainer @jraygauthier
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54177
+base-commit: 4f832c5ad8ef3bae9ccaa8bfa7af516b159f9cb5
