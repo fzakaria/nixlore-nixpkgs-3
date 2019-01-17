@@ -1,29 +1,27 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] pantheon: init at 5.0
-Date: Thu, 17 Jan 2019 04:37:04 +0000
-Message-ID: <48637.rc248536678@nixpkgs.nixlore.dev>
+Date: Thu, 17 Jan 2019 05:36:13 +0000
+Message-ID: <48637.rc248543709@nixpkgs.nixlore.dev>
 In-Reply-To: <48637@nixpkgs.nixlore.dev>
 References: <48637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48637#discussion_r248536678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48637#discussion_r248543709
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/elementary/desktop/gala/plugins-dir.patch b/pkgs/desktops/elementary/desktop/gala/plugins-dir.patch
-> @@ -0,0 +1,22 @@
+> diff --git a/nixos/modules/services/x11/desktop-managers/elementary.nix b/nixos/modules/services/x11/desktop-managers/elementary.nix
+> @@ -0,0 +1,212 @@
 > [...]
-> +--- a/meson.build
-> ++++ b/meson.build
-> +@@ -38,7 +38,7 @@ conf.set_quoted('PACKAGE_VERSION', gala_version)
-> + conf.set_quoted('DATADIR', data_dir)
-> + conf.set_quoted('PKGDATADIR', pkgdata_dir)
-> + conf.set_quoted('PKGLIBDIR', pkglib_dir)
-> +-conf.set_quoted('PLUGINSDIR', plugins_dir)
-> ++conf.set_quoted('PLUGINSDIR',  '/var/run/current-system/sw/lib/gala/plugins')
+> +          Useful for GSettings-conditional autostart.
+> +
+> +          Note that this should be a last resort; patching the package is preferred (see GPaste).
+> +        '';
+> +        apply = list: list ++
+> +        [
+> +          pkgs.elementary.elementary-dpms-helper
+> +          pkgs.elementary.elementary-settings-daemon # TODO: I shouldn't need to do this
 
-I'm not going to do what we're doing for switchboard because additional gala plugins are rare.
-
-That last one that was popular was the picture-in-picture plugin and that's now a part of gala.
+Any ideas @jtojnar?
