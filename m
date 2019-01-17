@@ -1,15 +1,17 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "telotortium" <telotortium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sage: 8.5 -> 8.6
-Date: Thu, 17 Jan 2019 20:12:18 +0000
-Message-ID: <54202.merged.1547755938@nixpkgs.nixlore.dev>
-In-Reply-To: <54202@nixpkgs.nixlore.dev>
-References: <54202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xrdp: fix clipboard for non-ASCII characters
+Date: Thu, 17 Jan 2019 20:18:33 +0000
+Message-ID: <54113.c455317576@nixpkgs.nixlore.dev>
+In-Reply-To: <54113@nixpkgs.nixlore.dev>
+References: <54113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54202
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54113#issuecomment-455317576
+X-GitHub-Login: telotortium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 73368f468a0f1514c5eaf0974266b98be26540c0.
+@volth I don't know - I'm not sure how to set up the drive sharing yet.
+
+*Edit*: figured it out - it seems to fix your issue too.
