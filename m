@@ -1,36 +1,38 @@
 From: "Frederik Rietdijk" <freddyrietdijk@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] python: google-resumable-media: 0.3.1 -> 0.3.2
-Date: Thu, 17 Jan 2019 15:46:34 +0000
-Message-ID: <54186.patch.643aeb9b5e8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] python: graphite-web: 1.1.4 -> 1.1.5
+Date: Thu, 17 Jan 2019 15:46:35 +0000
+Message-ID: <54186.patch.a4854bf31d2c@nixpkgs.nixlore.dev>
 In-Reply-To: <54186@nixpkgs.nixlore.dev>
 References: <54186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54186/commits/643aeb9b5e8b07b5df29d7c58b5ce16c124bb3d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54186/commits/a4854bf31d2cf255ea1d2efb092631881fd5cd7c
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/google_resumable_media/default.nix         | 4 ++--
+ pkgs/development/python-modules/graphite-web/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google_resumable_media/default.nix b/pkgs/development/python-modules/google_resumable_media/default.nix
-index 430945e6dfdb..096f93b017f4 100644
---- a/pkgs/development/python-modules/google_resumable_media/default.nix
-+++ b/pkgs/development/python-modules/google_resumable_media/default.nix
-@@ -9,11 +9,11 @@
+diff --git a/pkgs/development/python-modules/graphite-web/default.nix b/pkgs/development/python-modules/graphite-web/default.nix
+index 229e35b6ca47..f49ebc3fb5d9 100644
+--- a/pkgs/development/python-modules/graphite-web/default.nix
++++ b/pkgs/development/python-modules/graphite-web/default.nix
+@@ -6,13 +6,13 @@ if django.version != "1.8.19"
+ then throw "graphite-web should be build with django_1_8 and django_tagging_0_4_3"
+ else buildPythonPackage rec {
+   pname = "graphite-web";
+-  version = "1.1.4";
++  version = "1.1.5";
  
- buildPythonPackage rec {
-   pname = "google-resumable-media";
--  version = "0.3.1";
-+  version = "0.3.2";
+   disabled = isPy3k;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "97de518f8166d442cc0b61fab308bcd319dbb970981e667ec8ded44f5ce49836";
-+    sha256 = "3e38923493ca0d7de0ad91c31acfefc393c78586db89364e91cb4f11990e51ba";
+-    sha256 = "4430929f954998d77aa0a61246c62d64a00a2f9464320f9a462294dd3448e522";
++    sha256 = "d43945d190f2b3a6d18daa6ace9a1bd3695e93dc593f50cd72c2af420883b99d";
    };
  
-   checkInputs = [ pytest mock ];
+   propagatedBuildInputs = [
