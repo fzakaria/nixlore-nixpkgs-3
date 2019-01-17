@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <freddyrietdijk@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] python: bcrypt: 3.1.4 -> 3.1.6
-Date: Thu, 17 Jan 2019 15:45:53 +0000
-Message-ID: <54186.patch.333cbfe8fef1@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] python: block-io: 1.1.8 -> 1.1.9
+Date: Thu, 17 Jan 2019 15:45:54 +0000
+Message-ID: <54186.patch.64fe178a2fb9@nixpkgs.nixlore.dev>
 In-Reply-To: <54186@nixpkgs.nixlore.dev>
 References: <54186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54186/commits/333cbfe8fef1b22646b7af6bf7c51129be1df78a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54186/commits/64fe178a2fb90384b93f013d243b011bcc769cba
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/bcrypt/default.nix | 4 ++--
+ pkgs/development/python-modules/block-io/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bcrypt/default.nix b/pkgs/development/python-modules/bcrypt/default.nix
-index ca22fab575ca..28cd08fb0fc3 100644
---- a/pkgs/development/python-modules/bcrypt/default.nix
-+++ b/pkgs/development/python-modules/bcrypt/default.nix
-@@ -4,12 +4,12 @@
- with stdenv.lib;
+diff --git a/pkgs/development/python-modules/block-io/default.nix b/pkgs/development/python-modules/block-io/default.nix
+index c0df26143ec3..da06b15f5b4e 100644
+--- a/pkgs/development/python-modules/block-io/default.nix
++++ b/pkgs/development/python-modules/block-io/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
--  version = "3.1.4";
-+  version = "3.1.6";
-   pname = "bcrypt";
+   pname = "block-io";
+-  version = "1.1.8";
++  version = "1.1.9";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "67ed1a374c9155ec0840214ce804616de49c3df9c5bc66740687c1c9b1cd9e8d";
-+    sha256 = "44636759d222baa62806bbceb20e96f75a015a6381690d1bc2eda91c01ec02ea";
+-    sha256 = "15468pvpcp41ly7kjpmikpyi4av57d9zhf5j1v01j78r1xqqk56g";
++    sha256 = "4909d58b32ab7f93d3cd83fa4bbe4edef42ab7566f016bdb6a405a0d8b1907c9";
    };
-   buildInputs = [ pycparser mock pytest py ];
-   propagatedBuildInputs = [ six ] ++ optional (!isPyPy) cffi;
+ 
+   propagatedBuildInputs = [
