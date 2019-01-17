@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "asbachb" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stage-1-init: add support for the ability of specify a name of squashfs image
-Date: Tue, 15 Jan 2019 11:40:36 +0000
-Message-ID: <9722.c454363632@nixpkgs.nixlore.dev>
-In-Reply-To: <9722@nixpkgs.nixlore.dev>
-References: <9722@nixpkgs.nixlore.dev>
+Subject: Re: Run NixOS inside LXC container on Ubuntu 14.04 as host
+Date: Thu, 17 Jan 2019 23:14:45 +0000
+Message-ID: <9735.c455367522@nixpkgs.nixlore.dev>
+In-Reply-To: <9735@nixpkgs.nixlore.dev>
+References: <9735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9722#issuecomment-454363632
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9735#issuecomment-455367522
+X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **Nix community**. There might be relevant details there:
+Just another note. When disabling sandboxing in `/etc/nix/nix.conf` there's no need to mess around with `proc`:
 
-https://discourse.nixos.org/t/easy-to-use-nixos-image-generators/1887/2
+`sandbox = false`
