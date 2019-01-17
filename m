@@ -1,42 +1,67 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] add various programming fonts (migrating from dtzWill's NUR repo)
-Date: Thu, 17 Jan 2019 21:28:00 +0000
-Message-ID: <54211@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] agave: init at 008
+Date: Thu, 17 Jan 2019 21:28:01 +0000
+Message-ID: <54211.patch.81d3780b4772@nixpkgs.nixlore.dev>
+In-Reply-To: <54211@nixpkgs.nixlore.dev>
+References: <54211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54211/commits/81d3780b4772ae0c98355d7400ef849520c9222a
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Actually, 'hermit' just had a big release today! \o/
-(version prior was in 2014)
-
-* agave
-* anka/coder
-* cherry
-* hermit
-* luculent
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/data/fonts/agave/default.nix | 28 ++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix   |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/data/fonts/agave/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54211
-base-commit: 3efab179a5dafece500541d63bcfa264268461e9
+diff --git a/pkgs/data/fonts/agave/default.nix b/pkgs/data/fonts/agave/default.nix
+new file mode 100644
+index 000000000000..6aabf4f485da
+--- /dev/null
++++ b/pkgs/data/fonts/agave/default.nix
+@@ -0,0 +1,28 @@
++{ stdenv, fetchurl }:
++
++stdenv.mkDerivation rec {
++  name = "agave-${version}";
++  version = "008";
++
++  src = fetchurl {
++    url = "https://github.com/agarick/agave/releases/download/v${version}/${name}.tar.gz";
++    sha256 = "0g50mqpffn4dq761vibaf8dwfkbcl5da1cc89qz6pq35ircipbns";
++  };
++
++  sourceRoot = ".";
++
++  dontBuild = true;
++  installPhase = ''
++    mkdir -p $out/share/fonts/truetype
++    cp *.ttf $out/share/fonts/truetype
++  '';
++
++  meta = with stdenv.lib; {
++    description = "truetype monospaced typeface designed for X environments";
++    homepage = https://b.agaric.net/page/agave;
++    license = licenses.mit;
++    maintainers = with maintainers; [ dtzWill ];
++    platforms = platforms.all;
++  };
++}
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e1f9ec2461cd..a65624f6ebc9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15373,6 +15373,8 @@ in
+ 
+   adapta-backgrounds = callPackage ../data/misc/adapta-backgrounds { };
+ 
++  agave = callPackage ../data/fonts/agave { };
++
+   aileron = callPackage ../data/fonts/aileron { };
+ 
+   andagii = callPackage ../data/fonts/andagii { };
