@@ -1,57 +1,39 @@
-From: "lylemoffitt" <lylemoffitt@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Single User Install fails on Ubuntu 16.04
-Date: Thu, 17 Jan 2019 21:59:27 +0000
-Message-ID: <54214@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] yubioath-desktop: 3.1.0 -> 4.3.4; yubikey-manager: 1.0.1 -> 2.0.0
+Date: Thu, 17 Jan 2019 22:06:16 +0000
+Message-ID: <54215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54214
-X-GitHub-Login: lylemoffitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54215
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-I was unable to perform a single-user install of Nix on my Ubuntu 16.04 computer. It repeatedly failed with error `unexpected EOF reading a line`. This was reproducible with every version of [nix-2+](https://nixos.org/releases/nix/). I tried using `bash` and `zsh` (my default shell) explicitly. 
+yubioath-desktop did not work for me before this upgrade.
+I also documented the steps needed in the wiki: https://nixos.wiki/wiki/Yubikey
+I tested both the CCID mode and the OTP mode.
 
-The multi-user install worked fine, though.
+cc @bjornfor
 
-```
-$ curl https://nixos.org/nix/install | sh
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100  2476  100  2476    0     0   1152      0  0:00:02  0:00:02 --:--:--  1152
-downloading Nix 2.2.1 binary tarball for x86_64-linux from 'https://nixos.org/releases/nix/nix-2.2.1/nix-2.2.1-x86_64-linux.tar.bz2' to '/tmp/nix-binary-tarball-unpack.yOEs7M2q4e'...
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100 22.5M  100 22.5M    0     0  2985k      0  0:00:07  0:00:07 --:--:-- 2178k
-Note: a multi-user installation is possible. See https://nixos.org/nix/manual/#sect-multi-user-installation
-performing a single-user installation of Nix...
-copying Nix to /nix/store.................................
-initialising Nix database...
-Nix: creating /home/lyle/.nix-profile
-installing 'nix-2.2.1'
-error: unexpected EOF reading a line
-/tmp/nix-binary-tarball-unpack.yOEs7M2q4e/unpack/nix-2.2.1-x86_64-linux/install: unable to install Nix into your default profile
+###### Things done
 
-```
-
-### Steps to reproduce
-
-On a normal Ubuntu 16.04 system run the prescribed install command: `curl https://nixos.org/nix/install | sh`
-
-
-## Technical details
-
-These are details as reported by the multi-user install after I couldn't get the single-user install to work.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.15.0-43-generic, Ubuntu, 16.04.5 LTS (Xenial Xerus)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.2.1`
- - channels(root): `"nixpkgs-19.03pre166613.c052da08dcb"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/54214
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54215
+base-commit: 64139656ec6054c4b8e8df457eb9db182968d662
