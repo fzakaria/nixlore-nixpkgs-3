@@ -1,38 +1,40 @@
 From: "Frederik Rietdijk" <freddyrietdijk@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] python: azure-mgmt-compute: 0.20.0 -> 0.20.1
-Date: Thu, 17 Jan 2019 15:45:51 +0000
-Message-ID: <54186.patch.4a8b28514e57@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] python: bayespy: 0.5.17 -> 0.5.18
+Date: Thu, 17 Jan 2019 15:45:52 +0000
+Message-ID: <54186.patch.3d1da7b1e742@nixpkgs.nixlore.dev>
 In-Reply-To: <54186@nixpkgs.nixlore.dev>
 References: <54186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54186/commits/4a8b28514e572b74078105f4b5748fef5e29b8dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54186/commits/3d1da7b1e742fb73219c43ef443a514e43fd273d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/azure-mgmt-compute/default.nix | 4 ++--
+ pkgs/development/python-modules/bayespy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-compute/default.nix b/pkgs/development/python-modules/azure-mgmt-compute/default.nix
-index 4ea60f2f29a5..462c9e615a13 100644
---- a/pkgs/development/python-modules/azure-mgmt-compute/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-compute/default.nix
-@@ -6,13 +6,13 @@
- }:
+diff --git a/pkgs/development/python-modules/bayespy/default.nix b/pkgs/development/python-modules/bayespy/default.nix
+index ff4b7fcb5317..430e7c3da8aa 100644
+--- a/pkgs/development/python-modules/bayespy/default.nix
++++ b/pkgs/development/python-modules/bayespy/default.nix
+@@ -4,7 +4,7 @@
  
  buildPythonPackage rec {
--  version = "0.20.0";
-+  version = "0.20.1";
-   pname = "azure-mgmt-compute";
+   pname = "bayespy";
+-  version = "0.5.17";
++  version = "0.5.18";
+ 
+   # Python 2 not supported and not some old Python 3 because MPL doesn't support
+   # them properly.
+@@ -12,7 +12,7 @@ buildPythonPackage rec {
  
    src = fetchPypi {
      inherit pname version;
-     extension = "zip";
--    sha256 = "12hr5vxdg2sk2fzr608a37f4i8nbchca7dgdmly2w5fc7x88jx2v";
-+    sha256 = "97298fc7f133f1d50a974ed6299151eda494a574b0f7fdf8192a388015c2215a";
+-    sha256 = "2e04cd9873eea6891ea8dfd5fc6d718727ea7cc416bc2ced50e00a741386925f";
++    sha256 = "86c453d827b8d6c3574ec306f6fadfc5028614e1cd46676841336e6787a7496a";
    };
  
-   preConfigure = ''
+   checkInputs = [ pytest glibcLocales ];
