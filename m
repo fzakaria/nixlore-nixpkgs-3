@@ -1,12 +1,12 @@
 From: "Vladimir Mosienko" <vm.drwowa@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] Update teamviewer version from 13.1.3026 to 14.1.3399
-Date: Fri, 18 Jan 2019 06:45:04 +0000
-Message-ID: <54259.patch.c8a2545b904f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] teamviewer: 13.1.3026 -> 14.1.3399
+Date: Fri, 18 Jan 2019 06:45:05 +0000
+Message-ID: <54259.patch.2e717bf42233@nixpkgs.nixlore.dev>
 In-Reply-To: <54259@nixpkgs.nixlore.dev>
 References: <54259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54259/commits/c8a2545b904f494d0f6249ab4cd8283cb28f14f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54259/commits/2e717bf42233dbac8719fba41abd91082db0935e
 X-GitHub-Login: DrWowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
