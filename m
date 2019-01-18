@@ -1,19 +1,15 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.jsonrpclib-pelix: 0.3.2 -> 0.4.0
-Date: Fri, 18 Jan 2019 03:37:50 +0000
-Message-ID: <54106.c455417043@nixpkgs.nixlore.dev>
-In-Reply-To: <54106@nixpkgs.nixlore.dev>
-References: <54106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glib.setupHook: fix gsettings-schemas location
+Date: Fri, 18 Jan 2019 03:44:43 +0000
+Message-ID: <54130.c455418058@nixpkgs.nixlore.dev>
+In-Reply-To: <54130@nixpkgs.nixlore.dev>
+References: <54130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54106#issuecomment-455417043
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54130#issuecomment-455418058
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good.
-
-I checked `electrum` but I don't have a ltc or cash wallet, so I couldn't really test `electron-cash` or `electrum-ltc`.
-
-@asymmetric @Lassulus can you please have a look whether it works for your packages?
+I fixed the build for now in 9e9dc22c44c551da1e12573d4e341c31c948ef30, it was probably forgotten in https://github.com/NixOS/nixpkgs/commit/5a3670b83c238e1e42102b2e032566eea8c37cea
