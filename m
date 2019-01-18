@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python package set: mostly patch updates
-Date: Fri, 18 Jan 2019 09:08:34 +0000
-Message-ID: <54186.merged.1547802514@nixpkgs.nixlore.dev>
-In-Reply-To: <54186@nixpkgs.nixlore.dev>
-References: <54186@nixpkgs.nixlore.dev>
+Subject: Re: wxPython-4.0 expression is not used
+Date: Fri, 18 Jan 2019 09:12:55 +0000
+Message-ID: <54235.c455477349@nixpkgs.nixlore.dev>
+In-Reply-To: <54235@nixpkgs.nixlore.dev>
+References: <54235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54186
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54235#issuecomment-455477349
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 824a1852ee3a0c82c9169db2a211edd2b95edec1.
+cc @FRidh
