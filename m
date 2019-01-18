@@ -1,15 +1,15 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtxmlpatterns: fix dependency with qtdeclarative
-Date: Fri, 18 Jan 2019 01:18:28 +0000
-Message-ID: <54141.c455392328@nixpkgs.nixlore.dev>
-In-Reply-To: <54141@nixpkgs.nixlore.dev>
-References: <54141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtkd: 3.8.4 -> 3.8.5
+Date: Fri, 18 Jan 2019 01:29:53 +0000
+Message-ID: <54200.c455394449@nixpkgs.nixlore.dev>
+In-Reply-To: <54200@nixpkgs.nixlore.dev>
+References: <54200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54141#issuecomment-455392328
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54200#issuecomment-455394449
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping @bkchr
+Also trying to update tilix btw https://github.com/NixOS/nixpkgs/pull/53532 :smile:
