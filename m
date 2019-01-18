@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.QuickChick: init at 1.0.2 for Coq 8.8
-Date: Fri, 18 Jan 2019 14:53:16 +0000
-Message-ID: <53798.merged.1547823196@nixpkgs.nixlore.dev>
-In-Reply-To: <53798@nixpkgs.nixlore.dev>
-References: <53798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nexus: 3.14.0-04 -> 3.15.0-01
+Date: Fri, 18 Jan 2019 15:04:38 +0000
+Message-ID: <53927.c455576138@nixpkgs.nixlore.dev>
+In-Reply-To: <53927@nixpkgs.nixlore.dev>
+References: <53927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53798
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53927#issuecomment-455576138
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 63383a6db29cca6e65aaddfb77eb0376c63b98de.
+There's a basic test at `./nixos/tests/nexus.nix`.
