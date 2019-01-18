@@ -1,15 +1,15 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xpad: 5.3.0 -> 5.4.0
-Date: Fri, 18 Jan 2019 02:05:01 +0000
-Message-ID: <54030.merged.1547777101@nixpkgs.nixlore.dev>
-In-Reply-To: <54030@nixpkgs.nixlore.dev>
-References: <54030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wavebox: 4.5.9 -> 4.5.10
+Date: Fri, 18 Jan 2019 02:08:14 +0000
+Message-ID: <54028.merged.1547777294@nixpkgs.nixlore.dev>
+In-Reply-To: <54028@nixpkgs.nixlore.dev>
+References: <54028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54028
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fda57c8aa8adbef92994a13dcd8b5c4907d753f0.
+Merged into master as 422b6bd489a993dbb696a2b1b62d6d3878b3eaca.
