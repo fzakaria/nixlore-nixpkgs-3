@@ -1,13 +1,13 @@
-From: "jbaum98" <jbaum98@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] google-music-scripts: init at 3.0.0
-Date: Fri, 18 Jan 2019 19:04:19 +0000
-Message-ID: <53782.rc249152738@nixpkgs.nixlore.dev>
+Date: Fri, 18 Jan 2019 19:18:51 +0000
+Message-ID: <53782.rc249157021@nixpkgs.nixlore.dev>
 In-Reply-To: <53782.rc249139824@nixpkgs.nixlore.dev>
 References: <53782@nixpkgs.nixlore.dev> <53782.rc249139824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53782#discussion_r249152738
-X-GitHub-Login: jbaum98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53782#discussion_r249157021
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      };
 > +    in [ nose-parameterized-patch ];
 
-What about https://github.com/wolever/pprintpp/pull/21.patch?
+That might change if you or upstream add commits or force-push.
