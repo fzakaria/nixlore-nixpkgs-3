@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gmsh: 4.0.7 -> 4.1.0
-Date: Fri, 18 Jan 2019 10:40:49 +0000
-Message-ID: <54209.merged.1547808049@nixpkgs.nixlore.dev>
-In-Reply-To: <54209@nixpkgs.nixlore.dev>
-References: <54209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.cfgv: 1.1.0 -> 1.4.0
+Date: Fri, 18 Jan 2019 10:48:00 +0000
+Message-ID: <54137.merged.1547808480@nixpkgs.nixlore.dev>
+In-Reply-To: <54137@nixpkgs.nixlore.dev>
+References: <54137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54209
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54137
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4545aaa6710e071e35daefe373fc56b5d1e811f8.
+Merged into master as c42e3f2d0f9426d0e95e0a779beb0c4f559df5eb.
