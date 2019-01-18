@@ -1,19 +1,15 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gnome3: add GNOME Flashback sessions option
-Date: Fri, 18 Jan 2019 18:33:20 +0000
-Message-ID: <53695.r194227551@nixpkgs.nixlore.dev>
-In-Reply-To: <53695@nixpkgs.nixlore.dev>
-References: <53695@nixpkgs.nixlore.dev>
+Subject: Re: overlays: not able to install derivations from an overlay
+Date: Fri, 18 Jan 2019 18:39:53 +0000
+Message-ID: <53926.c455646048@nixpkgs.nixlore.dev>
+In-Reply-To: <53926@nixpkgs.nixlore.dev>
+References: <53926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53695#pullrequestreview-194227551
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53926#issuecomment-455646048
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks fine to me.
-
-Reviewed-by: hedning <hedning@users.noreply.github.com>
+aaaaaaargh why didn't I see that at the time :man_facepalming:
