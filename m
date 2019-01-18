@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.beancount: 2.1.3 -> 2.2.0
-Date: Fri, 18 Jan 2019 11:39:38 +0000
-Message-ID: <54246.merged.1547811578@nixpkgs.nixlore.dev>
-In-Reply-To: <54246@nixpkgs.nixlore.dev>
-References: <54246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: use ${stdenv.shell} instead of /bin/sh where possible
+Date: Fri, 18 Jan 2019 11:42:57 +0000
+Message-ID: <54094.c455519247@nixpkgs.nixlore.dev>
+In-Reply-To: <54094@nixpkgs.nixlore.dev>
+References: <54094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54246
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54094#issuecomment-455519247
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 934bf46f44b531c012360ac4e3a2e72f9fc96e79.
+I see this also injects `stdenv.shell` into runtime scripts; does that Just Work when cross-compiling?
