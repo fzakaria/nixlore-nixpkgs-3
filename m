@@ -1,15 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel-watcher: 0.5.0 -> 0.9.0
-Date: Thu, 17 Jan 2019 03:24:39 +0000
-Message-ID: <51723.merged.1547695479@nixpkgs.nixlore.dev>
-In-Reply-To: <51723@nixpkgs.nixlore.dev>
-References: <51723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vsftpd: compile with OpenSSL for SSL support
+Date: Fri, 18 Jan 2019 07:46:50 +0000
+Message-ID: <51864.merged.1547797610@nixpkgs.nixlore.dev>
+In-Reply-To: <51864@nixpkgs.nixlore.dev>
+References: <51864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51723
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51864
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd29409a4594ce0fbe82e375ae921c1f6d41a7f6.
+Merged into master as 119876990e405dc5d0487242223b7c7cc8e0f9dc.
