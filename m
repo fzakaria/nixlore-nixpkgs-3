@@ -1,22 +1,21 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] teamviewer: 13.1.3026 -> 14.1.3399
-Date: Fri, 18 Jan 2019 09:39:48 +0000
-Message-ID: <54259.r194013310@nixpkgs.nixlore.dev>
+Date: Fri, 18 Jan 2019 09:44:59 +0000
+Message-ID: <54259.c455487075@nixpkgs.nixlore.dev>
 In-Reply-To: <54259@nixpkgs.nixlore.dev>
 References: <54259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54259#pullrequestreview-194013310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54259#issuecomment-455487075
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Changelog: https://community.teamviewer.com/t5/Linux/Update-14-1-3399-TeamViewer-14/m-p/46523#
 
-@DrWowa You may notice that a maintainer modified your pr title.
+> We updated our dependencies to Qt 5.5 and might go to 5.6 within the next year. This gives us many new options to create a good UI, and can help us to improve HighDPI suport.
+On the other hand, we are aware that some of our customers are still on systems that don't sport Qt 5.5 (or 5.6). 
 
-That is because it doesn't match the [contribution guidelines](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes).
-You should also change your commit msg to this.
-
-Aside from that you have performed this update correctly.
+I'm not familiar with qt, but I'd think this might be a problem for stable, as a backport is needed.
+@Mic92 Any comments?
