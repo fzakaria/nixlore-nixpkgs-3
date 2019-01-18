@@ -1,31 +1,33 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] overlays: (partially) recursive merge
-Date: Fri, 18 Jan 2019 12:11:55 +0000
-Message-ID: <54266.rc249022097@nixpkgs.nixlore.dev>
-In-Reply-To: <54266.rc249014907@nixpkgs.nixlore.dev>
-References: <54266@nixpkgs.nixlore.dev> <54266.rc249014907@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vale: 1.2.6 -> 1.3.0
+Date: Fri, 18 Jan 2019 12:12:41 +0000
+Message-ID: <54267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54266#discussion_r249022097
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54267
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/fixed-points.nix b/lib/fixed-points.nix
-> @@ -63,7 +63,19 @@ rec {
-> [...]
->    #             = self: { foo = "foo + "; bar = "bar"; foobar = self.foo + self.bar; }
->    #
-> -  extends = f: rattrs: self: let super = rattrs self; in super // f self super;
-> +  mergeUpdate = lhs: rhs:
-> +    let
-> +      merge = name: value:
-> +        if builtins.hasAttr name lhs
-> +            && (rhs."_merge_${name}" or lhs."_merge_${name}" or false)
+###### Motivation for this change
 
-Unfortunately it is not possible, because it requires evaluate.of all attributes (we want to know which attributes are sets, and which of those have `mergeInOverlays` sub-attribute).
+###### Things done
 
-And some of our attributes rely on tying the knot, so we don't want to evaluate them too soon.
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-In particular, `wrapBintoolsWith` evaluation relies on `stdenv`, which itself relies on `binutils`, which relies on `wrapBintoolsWith`... I couldn't make it play.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54267
+base-commit: 15696268c16218a20fcb235dc85e857f8ada1840
