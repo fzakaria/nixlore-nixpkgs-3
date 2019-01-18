@@ -1,33 +1,34 @@
-From: "clacke" <clacke@users.noreply.github.com>
+From: =?utf-8?b?Q2xhZXMgV2FsbGluICjpn4vlmInoqqAp?= <claes.wallin@greatsinodevelopment.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.sphinx-argparse: init at 0.2.5
-Date: Fri, 18 Jan 2019 00:51:40 +0000
-Message-ID: <54233@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add clacke
+Date: Fri, 18 Jan 2019 00:51:41 +0000
+Message-ID: <54233.patch.65671ed80b0a@nixpkgs.nixlore.dev>
+In-Reply-To: <54233@nixpkgs.nixlore.dev>
+References: <54233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54233/commits/65671ed80b0aface4715b5206f40b93eb5fafd2b
 X-GitHub-Login: clacke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54233
-base-commit: 9c507b42dafc02ca875013b6d72067b91cd84ba9
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 35a1296db5a9..b88dee6a6816 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -867,6 +867,11 @@
+     github = "cko";
+     name = "Christine Koppelt";
+   };
++  clacke = {
++    email = "claes.wallin@greatsinodevelopment.com";
++    github = "clacke";
++    name = "Claes Wallin";
++  };
+   cleverca22 = {
+     email = "cleverca22@gmail.com";
+     github = "cleverca22";
