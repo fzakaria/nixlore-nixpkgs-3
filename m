@@ -1,24 +1,15 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "smaximov" <smaximov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Gnome fixes (gnome-documents and eog)
-Date: Fri, 18 Jan 2019 13:19:10 +0000
-Message-ID: <54268.rc249039038@nixpkgs.nixlore.dev>
-In-Reply-To: <54268.rc249038417@nixpkgs.nixlore.dev>
-References: <54268@nixpkgs.nixlore.dev> <54268.rc249038417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gem-config: support rbnacl v6.0.0
+Date: Fri, 18 Jan 2019 13:20:21 +0000
+Message-ID: <54262.c455543578@nixpkgs.nixlore.dev>
+In-Reply-To: <54262@nixpkgs.nixlore.dev>
+References: <54262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54268#discussion_r249039038
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54262#issuecomment-455543578
+X-GitHub-Login: smaximov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-3/apps/gnome-documents/default.nix b/pkgs/desktops/gnome-3/apps/gnome-documents/default.nix
-> @@ -31,6 +31,11 @@ stdenv.mkDerivation rec {
->      gnome-desktop libzapojit libgepub
->    ];
->  
-> +  patches = [
-> +    # fix RPATH to libgd
-> +    ./libgd.patch
-
-Can do :+1:
+@zimbatm is there any test for gem-config that I can use as a reference?
