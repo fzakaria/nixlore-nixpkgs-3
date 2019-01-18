@@ -1,15 +1,15 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.phonon: 4.10.1 -> 4.10.2
-Date: Fri, 18 Jan 2019 12:58:17 +0000
-Message-ID: <54156.closed.1547816297@nixpkgs.nixlore.dev>
-In-Reply-To: <54156@nixpkgs.nixlore.dev>
-References: <54156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Enable memory hotplug support
+Date: Fri, 18 Jan 2019 12:59:20 +0000
+Message-ID: <54095.c455537882@nixpkgs.nixlore.dev>
+In-Reply-To: <54095@nixpkgs.nixlore.dev>
+References: <54095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54156
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54095#issuecomment-455537882
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+We usually send kernel-only changes directly to master.
