@@ -1,17 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Gerschtli" <Gerschtli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.alcotest: 0.8.2 -> 0.8.5
-Date: Fri, 18 Jan 2019 17:56:30 +0000
-Message-ID: <54282.c455633385@nixpkgs.nixlore.dev>
-In-Reply-To: <54282@nixpkgs.nixlore.dev>
-References: <54282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitAndTools.overcommit: init at 0.46.0
+Date: Fri, 18 Jan 2019 18:11:42 +0000
+Message-ID: <54263.c455637662@nixpkgs.nixlore.dev>
+In-Reply-To: <54263@nixpkgs.nixlore.dev>
+References: <54263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54282#issuecomment-455633385
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54263#issuecomment-455637662
+X-GitHub-Login: Gerschtli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-@GrahamcOfBorg build ocamlPackages.alcotest ocamlPackages.angstrom ocamlPackages.bigstringaf ocamlPackages.checkseum ocamlPackages.email_message ocamlPackages.faraday ocamlPackages.farfadet ocamlPackages.git ocamlPackages.git-http ocamlPackages.git-unix ocamlPackages.httpaf ocamlPackages.ppx_blob ocamlPackages.stog trv
-```
+To use overcommit, it will copy some files (namely `template-dir/hooks/*`) into the `.git/hooks` directory of a git repo where you want to install it. The problem is that the gem overcommit is required in these scripts (via `require 'overcommit`) but can't be found. I have no idea how to fix this. Updating the `LOAD_PATH` in gemset-config doesn't work..
+
+Does anyone have an idea?
