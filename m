@@ -1,37 +1,31 @@
 From: "Vladimir Mosienko" <vm.drwowa@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] teamviewer: 13.1.3026 -> 14.1.3399
-Date: Fri, 18 Jan 2019 06:45:05 +0000
-Message-ID: <54259.patch.2e717bf42233@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] Fix segfault with newest Qt
+Date: Fri, 18 Jan 2019 06:45:06 +0000
+Message-ID: <54259.patch.2c4172250d9d@nixpkgs.nixlore.dev>
 In-Reply-To: <54259@nixpkgs.nixlore.dev>
 References: <54259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54259/commits/2e717bf42233dbac8719fba41abd91082db0935e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54259/commits/2c4172250d9def824535b5914fb799508d6499e5
 X-GitHub-Login: DrWowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/remote/teamviewer/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/remote/teamviewer/default.nix b/pkgs/applications/networking/remote/teamviewer/default.nix
-index e4715cce8e18..9bfaad8a5bc4 100644
---- a/pkgs/applications/networking/remote/teamviewer/default.nix
-+++ b/pkgs/applications/networking/remote/teamviewer/default.nix
-@@ -3,11 +3,11 @@
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6c18c3158665..b3bf7ec9bed3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5718,7 +5718,7 @@ in
  
- stdenv.mkDerivation rec {
-   name = "teamviewer-${version}";
--  version = "13.1.3026";
-+  version = "14.1.3399";
+   ted = callPackage ../tools/typesetting/ted { };
  
-   src = fetchurl {
--    url = "https://dl.tvcdn.de/download/linux/version_13x/teamviewer_${version}_amd64.deb";
--    sha256 = "14zaa1xjdfmgbbq40is5mllqcd9zan03sblkzajswd5gps7crsik";
-+    url = "https://dl.tvcdn.de/download/linux/version_14x/teamviewer_${version}_amd64.deb";
-+    sha256 = "166ndijis2i3afz3l6nsnrdhs56v33w5cnjd0m7giqj0fbq43ws5";
-   };
+-  teamviewer = libsForQt5.callPackage ../applications/networking/remote/teamviewer { };
++  teamviewer = libsForQt56.callPackage ../applications/networking/remote/teamviewer { };
  
-   unpackPhase = ''
+   teleconsole = callPackage ../tools/misc/teleconsole { };
+ 
