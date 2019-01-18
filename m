@@ -1,21 +1,17 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nixos/dconf: Allow creating custom databases
-Date: Fri, 18 Jan 2019 11:53:26 +0000
-Message-ID: <54150.c455521810@nixpkgs.nixlore.dev>
+Date: Fri, 18 Jan 2019 11:56:22 +0000
+Message-ID: <54150.c455522516@nixpkgs.nixlore.dev>
 In-Reply-To: <54150@nixpkgs.nixlore.dev>
 References: <54150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54150#issuecomment-455521810
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54150#issuecomment-455522516
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Personally, I like your second example
+> It looks like the keyfiles use the schema path, not id. Ie. /, though that still needs to be quoted.
 
-It does look cleaner, and perhaps optimal if we support strings and attrsets.
-
-> albeit the presence of periods would mean having to quote the schema id
-
-It looks like the keyfiles use the schema path, not id. Ie. `/`, though that still needs to be quoted.
+Yeah, just realized that. dconf works on lower level so it cannot translate the ids. The benefit is that the keys are no longer demarcated.
