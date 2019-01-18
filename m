@@ -1,15 +1,16 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] msmtp: 1.8.1 -> 1.8.2
-Date: Fri, 18 Jan 2019 01:09:53 +0000
-Message-ID: <54165.merged.1547773793@nixpkgs.nixlore.dev>
-In-Reply-To: <54165@nixpkgs.nixlore.dev>
-References: <54165@nixpkgs.nixlore.dev>
+Subject: wxPython-4.0 expression is not used
+Date: Fri, 18 Jan 2019 01:17:12 +0000
+Message-ID: <54235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54165
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54235
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 167cce51867a9977b00bee83d8964f011bb44e1a.
+There is `pkgs/development/python-modules/wxPython/4.0.nix`, which however seems not to be used because `grep -r wxPython/4.0.nix pkgs/` yields no result. We should either make `pythonPackages.wxPython` point to it or remove the 4.0 expression.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/54235
