@@ -1,39 +1,39 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: =?utf-8?q?Andr=C3=A9-Patrick_Bubel?= <code@andre-bubel.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Backport: electrum: 3.2.3 -> 3.2.4 (security)
-Date: Fri, 18 Jan 2019 04:13:11 +0000
-Message-ID: <54253@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] electrum: 3.2.3 -> 3.2.4 (security)
+Date: Fri, 18 Jan 2019 04:13:12 +0000
+Message-ID: <54253.patch.20f17484af32@nixpkgs.nixlore.dev>
+In-Reply-To: <54253@nixpkgs.nixlore.dev>
+References: <54253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54253/commits/20f17484af325c94e2a41a3c9087f830f363a5fc
 X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See PR #54252 for version against master.
-
 Backports anti-phishing measures from master
 
 (cherry picked from commit cfcce55e1c87c2dff91aa7402a6864d702b5b891)
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/electrum/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54253
-base-commit: fa3dd53be846f6b401c6302553d275bb953a485b
+diff --git a/pkgs/applications/misc/electrum/default.nix b/pkgs/applications/misc/electrum/default.nix
+index 95754579c487..34faa7a92c11 100644
+--- a/pkgs/applications/misc/electrum/default.nix
++++ b/pkgs/applications/misc/electrum/default.nix
+@@ -14,11 +14,11 @@ in
+ 
+ python3Packages.buildPythonApplication rec {
+   name = "electrum-${version}";
+-  version = "3.2.3";
++  version = "3.2.4";
+ 
+   src = fetchurl {
+     url = "https://download.electrum.org/${version}/Electrum-${version}.tar.gz";
+-    sha256 = "022iw4cq0c009wvqn7wd815jc0nv8198lq3cawn8h6c28hw2mhs1";
++    sha256 = "0nwipn1alk3r54zpsv2bdwsqxw4f08bxnfmygnwakfkiaifmmhxg";
+   };
+ 
+   propagatedBuildInputs = with python3Packages; [
