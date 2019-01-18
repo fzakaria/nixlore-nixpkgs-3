@@ -1,25 +1,28 @@
 From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] terraform-providers: new providers + version bumps
-Date: Fri, 18 Jan 2019 16:49:14 +0000
-Message-ID: <52937.rc249112133@nixpkgs.nixlore.dev>
-In-Reply-To: <52937.rc249099699@nixpkgs.nixlore.dev>
-References: <52937@nixpkgs.nixlore.dev> <52937.rc249099699@nixpkgs.nixlore.dev>
+Date: Fri, 18 Jan 2019 17:32:28 +0000
+Message-ID: <52937.r194204710@nixpkgs.nixlore.dev>
+In-Reply-To: <52937@nixpkgs.nixlore.dev>
+References: <52937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52937#discussion_r249112133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52937#pullrequestreview-194204710
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.txt b/pkgs/applications/networking/cluster/terraform-providers/providers.txt
-> @@ -7,7 +7,7 @@
->  #  <organisation>/<repo>                                         - include only the named repository.
-> 
->  # include all terraform-providers
-> -terraform-providers terraform-provider- terraform-provider-\\(azure-classic\\|scaffolding\\|google-beta\\|skytap\\)
-> +terraform-providers terraform-provider- terraform-provider-\\(azure-classic\\|scaffolding\\)
+Changes requested.
 
-google-beta is also desirable to have, not sure about skytap
-
-they are pulling out all the beta features from the google provider and moving them into google-beta, but a lot of google feature stay in beta for a long time
+google and google-beta are colliding when building the full version of terraform:
+```
+$ nix-build nixpkgs/ -A terraform.full
+these derivations will be built:
+  /nix/store/yz2psm8bpcrq6nw7z5my2x903ih81km1-tf-plugin-env.drv
+  /nix/store/hv2429i5746vwqla08fh0sh3swsdzfk5-terraform-0.11.11.drv
+building '/nix/store/yz2psm8bpcrq6nw7z5my2x903ih81km1-tf-plugin-env.drv'...
+collision between `/nix/store/z673jw5bflk84chhd90iiys6w8d7pl39-terraform-provider-google-beta-1.20.0-bin/bin/scripts' and `/nix/store/g6f2qc9pp7cqk5q53sl5by4hs83dlmzn-terraform-provider-google-1.20.0-bin/bin/scripts'
+builder for '/nix/store/yz2psm8bpcrq6nw7z5my2x903ih81km1-tf-plugin-env.drv' failed with exit code 25
+cannot build derivation '/nix/store/hv2429i5746vwqla08fh0sh3swsdzfk5-terraform-0.11.11.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/hv2429i5746vwqla08fh0sh3swsdzfk5-terraform-0.11.11.drv' failed
+```
