@@ -1,31 +1,37 @@
-From: "Sean Buckley" <sean.bck@gmail.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] vmware-horizon-client: Lock unpacker script URL to specific version
-Date: Fri, 18 Jan 2019 06:47:42 +0000
-Message-ID: <54260.patch.2bd96d1878da@nixpkgs.nixlore.dev>
-In-Reply-To: <54260@nixpkgs.nixlore.dev>
-References: <54260@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] azure-storage-python
+Date: Fri, 18 Jan 2019 06:56:01 +0000
+Message-ID: <54261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54260/commits/2bd96d1878daa8837c4e3260fcd0e4684d0af470
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54261
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/remote/vmware-horizon-client/default.nix         | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/remote/vmware-horizon-client/default.nix b/pkgs/applications/networking/remote/vmware-horizon-client/default.nix
-index 3367c0333e2f..bdcfb0839333 100644
---- a/pkgs/applications/networking/remote/vmware-horizon-client/default.nix
-+++ b/pkgs/applications/networking/remote/vmware-horizon-client/default.nix
-@@ -13,7 +13,7 @@ let
-     };
- 
-     vmwareBundleUnpacker = fetchurl {
--        url = https://sources.gentoo.org/cgi-bin/viewvc.cgi/gentoo-x86/eclass/vmware-bundle.eclass;
-+        url = https://sources.gentoo.org/cgi-bin/viewvc.cgi/gentoo-x86/eclass/vmware-bundle.eclass?revision=1.2;
-         sha256 = "d8794c22229afdeb698dae5908b7b2b3880e075b19be38e0b296bb28f4555163";
-     };
- 
+This is a set of different packages all from https://github.com/Azure/azure-storage-python
+
+Note that while the set ends up working in Python 3. In Python 2, they require an extra dependency of `futures`. See the `setup.py` of each subpackage. I'm not sure how to make this work.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54261
+base-commit: 5476f592c5674fafdf34f125eac63d0090e4df53
