@@ -1,15 +1,17 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/61] Overhaul PostgreSQL packaging, native extensions, and NixOS support
-Date: Thu, 17 Jan 2019 20:42:49 +0000
-Message-ID: <38698.c455324874@nixpkgs.nixlore.dev>
-In-Reply-To: <38698@nixpkgs.nixlore.dev>
-References: <38698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mediathekview: 9 -> 13.2.1
+Date: Fri, 18 Jan 2019 03:16:21 +0000
+Message-ID: <38964.c455413862@nixpkgs.nixlore.dev>
+In-Reply-To: <38964@nixpkgs.nixlore.dev>
+References: <38964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38698#issuecomment-455324874
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38964#issuecomment-455413862
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thoughtpolice probably we can split this PR somehow, to speedup merge? Don't want to miss pg11 in 19.03
+@Mic92 I've cleaned up a few things (derivation inputs, removed java flags) and removed the obsolete `zdfmediathk` package as well.
+
+Edit: And moved the `flv.sh` helper script to the `share` folder.
