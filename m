@@ -1,12 +1,12 @@
 From: "jbaum98" <jbaum98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] google-music-scripts: init at 3.0.0
-Date: Fri, 18 Jan 2019 19:23:06 +0000
-Message-ID: <53782.rc249158223@nixpkgs.nixlore.dev>
+Date: Fri, 18 Jan 2019 19:25:41 +0000
+Message-ID: <53782.rc249159010@nixpkgs.nixlore.dev>
 In-Reply-To: <53782.rc249139824@nixpkgs.nixlore.dev>
 References: <53782@nixpkgs.nixlore.dev> <53782.rc249139824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53782#discussion_r249158223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53782#discussion_r249159010
 X-GitHub-Login: jbaum98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      };
 > +    in [ nose-parameterized-patch ];
 
-Oh but the `sha256` might change and that will break it.
+But yeah, what if the commit is garbage collected because I force push?
