@@ -1,19 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] djangorestframework-jwt: init at 1.11.0
-Date: Fri, 18 Jan 2019 09:48:10 +0000
-Message-ID: <53698.r194015316@nixpkgs.nixlore.dev>
-In-Reply-To: <53698@nixpkgs.nixlore.dev>
-References: <53698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnuradio-osmosdr: 0.1.4 -> 4d83c60, Added support for Soapysdr
+Date: Fri, 18 Jan 2019 09:49:40 +0000
+Message-ID: <53646.c455488511@nixpkgs.nixlore.dev>
+In-Reply-To: <53646@nixpkgs.nixlore.dev>
+References: <53646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53698#pullrequestreview-194015316
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53646#issuecomment-455488511
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Why are you adding `django-rest-auth` without referencing it in `python-packages.nix`?
-
-Also, please make sure the commit which adds you to the maintainer list is the first one.
+@greydot I will merge it as soon as the changes mentioned above are made.
