@@ -1,19 +1,37 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] overlays: (partially) recursive merge
-Date: Fri, 18 Jan 2019 12:21:25 +0000
-Message-ID: <54266.r194071443@nixpkgs.nixlore.dev>
-In-Reply-To: <54266@nixpkgs.nixlore.dev>
-References: <54266@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Gnome fixes (gnome-documents and eog)
+Date: Fri, 18 Jan 2019 12:28:45 +0000
+Message-ID: <54268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54266#pullrequestreview-194071443
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54268
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
 
-> pythonPackages.my-new-package = super.callPackages ./xxx { };
+Fixes gnome-documents so it can actually show documents.
 
-This isn't the documented way to achieve this. Instead, override the interpreter to pass overrides to the package set. Now, these themselves won't compose, and that was a design mistake. If we want to fix this, we should do it properly, and consider https://github.com/NixOS/nixpkgs/pull/44196.
+Fixes eog thumbnailing.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54268
+base-commit: d1ccf5bac6abeda610a03a3a92f00996becb094a
