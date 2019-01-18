@@ -1,40 +1,42 @@
 From: "Emmanuel Rosa" <goaway1000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] keybase: 2.11.0 -> 2.13.1
-Date: Fri, 18 Jan 2019 16:31:04 +0000
-Message-ID: <54277.patch.e3000eedc529@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] keybase-gui: 2.13.0 -> 2.13.1
+Date: Fri, 18 Jan 2019 16:31:05 +0000
+Message-ID: <54277.patch.7c6f1b5b5dfb@nixpkgs.nixlore.dev>
 In-Reply-To: <54277@nixpkgs.nixlore.dev>
 References: <54277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54277/commits/e3000eedc52918fea18c377e046551abe53f685b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54277/commits/7c6f1b5b5dfb7f1b50e05675be9427396c099fb5
 X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/keybase/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/security/keybase/gui.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/security/keybase/default.nix b/pkgs/tools/security/keybase/default.nix
-index b27b4ac24c0a..a8191d15fadd 100644
---- a/pkgs/tools/security/keybase/default.nix
-+++ b/pkgs/tools/security/keybase/default.nix
-@@ -5,7 +5,7 @@
+diff --git a/pkgs/tools/security/keybase/gui.nix b/pkgs/tools/security/keybase/gui.nix
+index a8c2d5ea4837..bd8166b214dc 100644
+--- a/pkgs/tools/security/keybase/gui.nix
++++ b/pkgs/tools/security/keybase/gui.nix
+@@ -3,16 +3,16 @@
+ , libnotify, nspr, nss, pango, systemd, xorg, autoPatchelfHook, wrapGAppsHook }:
  
- buildGoPackage rec {
-   name = "keybase-${version}";
--  version = "2.11.0";
-+  version = "2.13.1";
+ let
+-  versionSuffix = "20190104191034.69b3ee25b7";
++  versionSuffix = "20190115203650.eec94506e4";
+ in
  
-   goPackagePath = "github.com/keybase/client";
-   subPackages = [ "go/keybase" ];
-@@ -16,7 +16,7 @@ buildGoPackage rec {
-     owner  = "keybase";
-     repo   = "client";
-     rev    = "v${version}";
--    sha256 = "1mj78cs6j0f1f86c71j4gdphas75j3rfaqygpy87dc40kc2yj0gd";
-+    sha256 = "13mkbr99k3i03vp28ab5y0h5fa1pfnbfjqq2fhh4j87d5h74ld13";
+ stdenv.mkDerivation rec {
+   name = "keybase-gui-${version}";
+-  version = "2.13.0"; # Find latest version from https://prerelease.keybase.io/deb/dists/stable/main/binary-amd64/Packages
++  version = "2.13.1"; # Find latest version from https://prerelease.keybase.io/deb/dists/stable/main/binary-amd64/Packages
+ 
+   src = fetchurl {
+     url = "https://s3.amazonaws.com/prerelease.keybase.io/linux_binaries/deb/keybase_${version + "-" + versionSuffix}_amd64.deb";
+-    sha256 = "5b188185dc6d594cd18876a2c955bb6481598c206f048cfd80ac2e7e8022241e";
++    sha256 = "01663jknr8s4sp51mclw9llhx07ww6yh22apawxikvpwmw9yg2qr";
    };
  
-   buildInputs = lib.optionals stdenv.isDarwin [
+   nativeBuildInputs = [
