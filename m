@@ -1,40 +1,33 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/plex: allow access to hardware acceleration libraries
-Date: Fri, 18 Jan 2019 16:59:58 +0000
-Message-ID: <54279@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/plex: allow access to hardware acceleration libraries
+Date: Fri, 18 Jan 2019 16:59:59 +0000
+Message-ID: <54279.patch.834772277506@nixpkgs.nixlore.dev>
+In-Reply-To: <54279@nixpkgs.nixlore.dev>
+References: <54279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54279/commits/8347722775062719dd0557b349fdba5c62add25d
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-CUDA and OpenCL libraries are located in `/run/opengl-driver/lib` and Plex
+CUDA and OpenCL libraries are located in /run/opengldriver/lib and Plex
 can make use of them if available.
-
-I added this because Plex was complaining that it could not find `libcuda` when enabling HW transcoding. After extending the `LD_LIBRARY_PATH` CUDA was detected by Plex. However it turns out my HW is to old to support any HW transcoding so I'm unable to really test it. But it should not hurt to have it there.
-
-Maybe somebody with more recent hardware can verify it.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/misc/plex.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54279
-base-commit: d9f39b7252b082800fe634ca223eacfc0332b83a
+diff --git a/nixos/modules/services/misc/plex.nix b/nixos/modules/services/misc/plex.nix
+index 8fe5879c2764..e4810ce9f876 100644
+--- a/nixos/modules/services/misc/plex.nix
++++ b/nixos/modules/services/misc/plex.nix
+@@ -145,7 +145,7 @@ in
+         PLEX_MEDIA_SERVER_HOME="${cfg.package}/usr/lib/plexmediaserver";
+         PLEX_MEDIA_SERVER_MAX_PLUGIN_PROCS="6";
+         PLEX_MEDIA_SERVER_TMPDIR="/tmp";
+-        LD_LIBRARY_PATH="${cfg.package}/usr/lib/plexmediaserver";
++        LD_LIBRARY_PATH="/run/opengl-driver/lib:${cfg.package}/usr/lib/plexmediaserver";
+         LC_ALL="en_US.UTF-8";
+         LANG="en_US.UTF-8";
+       };
