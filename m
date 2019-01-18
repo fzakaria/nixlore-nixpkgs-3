@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python package set: mostly patch updates
-Date: Fri, 18 Jan 2019 00:21:49 +0000
-Message-ID: <54186.c455381447@nixpkgs.nixlore.dev>
-In-Reply-To: <54186@nixpkgs.nixlore.dev>
-References: <54186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3.gnome-settings-daemon: 3.30.1.2 -> 3.30.2
+Date: Fri, 18 Jan 2019 00:27:08 +0000
+Message-ID: <54220.r193904807@nixpkgs.nixlore.dev>
+In-Reply-To: <54220@nixpkgs.nixlore.dev>
+References: <54220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54186#issuecomment-455381447
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54220#pullrequestreview-193904807
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The last few fixes are all due to 05232abbbc6574b31a714bc34d9639676b83c1a8. Please have a look especially at adea7a2.
+Approved.
+
+Reviewed-by: hedning <hedning@users.noreply.github.com>
