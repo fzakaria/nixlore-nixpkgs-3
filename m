@@ -1,13 +1,13 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Enable memory hotplug support
-Date: Fri, 18 Jan 2019 13:13:13 +0000
-Message-ID: <54095.rc249037440@nixpkgs.nixlore.dev>
-In-Reply-To: <54095.patch.e63414078a7d@nixpkgs.nixlore.dev>
-References: <54095@nixpkgs.nixlore.dev> <54095.patch.e63414078a7d@nixpkgs.nixlore.dev>
+Date: Fri, 18 Jan 2019 13:18:25 +0000
+Message-ID: <54095.rc249038827@nixpkgs.nixlore.dev>
+In-Reply-To: <54095.rc249037440@nixpkgs.nixlore.dev>
+References: <54095@nixpkgs.nixlore.dev> <54095.rc249037440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54095#discussion_r249037440
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54095#discussion_r249038827
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +      # Enable memory hotplug support
 
-please add a bit more context; Eg: useful for VMware and enterprise hardware
+@zimbatm Sure thing. Please let me know if you find this new comment sufficient.
