@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] google-music-scripts: init at 3.0.0
-Date: Fri, 18 Jan 2019 18:28:10 +0000
-Message-ID: <53782.rc249141802@nixpkgs.nixlore.dev>
+Date: Fri, 18 Jan 2019 18:30:23 +0000
+Message-ID: <53782.rc249142504@nixpkgs.nixlore.dev>
 In-Reply-To: <53782.rc249139824@nixpkgs.nixlore.dev>
 References: <53782@nixpkgs.nixlore.dev> <53782.rc249139824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53782#discussion_r249141802
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53782#discussion_r249142504
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,13 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      };
 > +    in [ nose-parameterized-patch ];
 
-```
-patches = [
-  (fetchpatch {
-    url = ...
-    sha256 = ...
-  })
-];
-```
-
-Also I can't remember if the pr patch urls are stable.
+PR URLs are stable once merged. Use https://github.com/wolever/pprintpp/commit/873217674cc824b4c1cfdad4867c560c60e8d806.patch instead.
