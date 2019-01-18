@@ -1,31 +1,49 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.alcotest: 0.8.2 -> 0.8.5
-Date: Fri, 18 Jan 2019 17:13:52 +0000
-Message-ID: <54282@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.alcotest: 0.8.2 -> 0.8.5
+Date: Fri, 18 Jan 2019 17:13:53 +0000
+Message-ID: <54282.patch.f9b85b9a2c53@nixpkgs.nixlore.dev>
+In-Reply-To: <54282@nixpkgs.nixlore.dev>
+References: <54282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54282/commits/f9b85b9a2c538c1174477a911595add289269218
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/ocaml-modules/alcotest/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54282
-base-commit: 2d20e8c5f2e029606e65d2e480b5d1d961c69f50
+diff --git a/pkgs/development/ocaml-modules/alcotest/default.nix b/pkgs/development/ocaml-modules/alcotest/default.nix
+index 8723b6a1f1ff..c43ad10d7d82 100644
+--- a/pkgs/development/ocaml-modules/alcotest/default.nix
++++ b/pkgs/development/ocaml-modules/alcotest/default.nix
+@@ -1,12 +1,13 @@
+ { stdenv, fetchzip, ocaml, findlib, ocamlbuild, topkg, dune
+-, cmdliner, astring, fmt, result
++, cmdliner, astring, fmt, result, uuidm
+ }:
+ 
+ let param =
+   if stdenv.lib.versionAtLeast ocaml.version "4.02" then {
+-    version = "0.8.2";
+-    sha256 = "1zpg079v89mz2dpnh59f9hk5r03wl26skfn43llrv3kg24abjfpf";
++    version = "0.8.5";
++    sha256 = "1mhckvdcxkikbzgvy24kjz4265l15b86a6swz7m3ynbgvqdcfzqn";
+     buildInputs = [ dune ];
++    propagatedBuildInputs = [ uuidm ];
+     buildPhase = "dune build -p alcotest";
+     inherit (dune) installPhase;
+   } else {
+@@ -28,7 +29,8 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ ocaml findlib ] ++ param.buildInputs;
+ 
+-  propagatedBuildInputs = [ cmdliner astring fmt result ];
++  propagatedBuildInputs = [ cmdliner astring fmt result ]
++  ++ (param.propagatedBuildInputs or []);
+ 
+   createFindlibDestdir = true;
+ 
