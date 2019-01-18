@@ -1,39 +1,31 @@
 From: "Sean Buckley" <sean.bck@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] vmware-horizon-client: Fix missing fonts on non-NixOS installations
-Date: Fri, 18 Jan 2019 06:47:41 +0000
-Message-ID: <54260.patch.49f8624cd15b@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] vmware-horizon-client: Lock unpacker script URL to specific version
+Date: Fri, 18 Jan 2019 06:47:42 +0000
+Message-ID: <54260.patch.2bd96d1878da@nixpkgs.nixlore.dev>
 In-Reply-To: <54260@nixpkgs.nixlore.dev>
 References: <54260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54260/commits/49f8624cd15bbb276b646917b5020272c9767324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54260/commits/2bd96d1878daa8837c4e3260fcd0e4684d0af470
 X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/remote/vmware-horizon-client/default.nix        | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../networking/remote/vmware-horizon-client/default.nix         | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/networking/remote/vmware-horizon-client/default.nix b/pkgs/applications/networking/remote/vmware-horizon-client/default.nix
-index a91c02830c43..3367c0333e2f 100644
+index 3367c0333e2f..bdcfb0839333 100644
 --- a/pkgs/applications/networking/remote/vmware-horizon-client/default.nix
 +++ b/pkgs/applications/networking/remote/vmware-horizon-client/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, buildFHSUserEnv, fetchurl, makeDesktopItem, libxslt, atk
- , fontconfig, freetype, gdk_pixbuf, glib, gtk2, libudev0-shim, libxml2
- , pango, pixman, libX11, libXext, libXinerama, libXrandr , libXrender
--, libXtst, libXcursor, libXi, libxkbfile , libXScrnSaver, zlib
-+, libXtst, libXcursor, libXi, libxkbfile , libXScrnSaver, zlib, liberation_ttf
- }:
+@@ -13,7 +13,7 @@ let
+     };
  
- let
-@@ -87,6 +87,7 @@ in buildFHSUserEnv {
-         libxml2
-         pango
-         pixman
-+        liberation_ttf
-         libX11
-         libXext
-         libXinerama
+     vmwareBundleUnpacker = fetchurl {
+-        url = https://sources.gentoo.org/cgi-bin/viewvc.cgi/gentoo-x86/eclass/vmware-bundle.eclass;
++        url = https://sources.gentoo.org/cgi-bin/viewvc.cgi/gentoo-x86/eclass/vmware-bundle.eclass?revision=1.2;
+         sha256 = "d8794c22229afdeb698dae5908b7b2b3880e075b19be38e0b296bb28f4555163";
+     };
+ 
