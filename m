@@ -1,24 +1,17 @@
-From: "billksun" <billksun@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: hardware.nvidia.package option for selecting nvidia package
-Date: Wed, 16 Jan 2019 08:18:46 +0000
-Message-ID: <49703.rc248185178@nixpkgs.nixlore.dev>
-In-Reply-To: <49703.rc234380781@nixpkgs.nixlore.dev>
-References: <49703@nixpkgs.nixlore.dev> <49703.rc234380781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fetchFromGitHub: add goPackagePath similar to meta.homepage
+Date: Fri, 18 Jan 2019 03:52:19 +0000
+Message-ID: <49595.c455419078@nixpkgs.nixlore.dev>
+In-Reply-To: <49595@nixpkgs.nixlore.dev>
+References: <49595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49703#discussion_r248185178
-X-GitHub-Login: billksun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49595#issuecomment-455419078
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
-> @@ -96,6 +78,16 @@ in
->          shows the Intel GPU at "00:02.0", set this option to "PCI:0:2:0".
->        '';
->      };
-> +
-> +    hardware.nvidia.package = lib.mkOption {
-> +      type = lib.types.package;
+This seems to me like an inappropriate addition to `fetchFromGitHub`. Some casual (rip)grepping suggests nearly 10k uses, so the convenience added to around 300 packages seems hardly worth adding cruft to many more. With that said, it's not a big deal to just ignore `goPackagePath` in the remaining 9700-ish packages.
 
-Any resolution to this?
+Could we instead update `buildGoPackage` to choose a sensible default (à la `nakedUrl`) for `goPackagePath`, allowing overrides when necessary, e.g. the ["few packages" above](https://github.com/NixOS/nixpkgs/pull/49595#issuecomment-435090184)?
