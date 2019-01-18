@@ -1,36 +1,36 @@
-From: "buffet" <buffet@users.noreply.github.com>
+From: "buffet" <niclas@countingsort.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Updated default DM in NixOS manual
-Date: Fri, 18 Jan 2019 17:13:41 +0000
-Message-ID: <54281@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Updated default DM
+Date: Fri, 18 Jan 2019 17:13:42 +0000
+Message-ID: <54281.patch.5c06a4a30c57@nixpkgs.nixlore.dev>
+In-Reply-To: <54281@nixpkgs.nixlore.dev>
+References: <54281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54281/commits/5c06a4a30c57abaefecd51bd9de9483834c77b73
 X-GitHub-Login: buffet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-`18:06 < danbst> countingsort: PR a fix`
-
-Seriously though: outdated docs are just bad
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/doc/manual/configuration/x-windows.xml | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54281
-base-commit: f077a27b9c173127b35df8493ecaab3d41a0c27e
+diff --git a/nixos/doc/manual/configuration/x-windows.xml b/nixos/doc/manual/configuration/x-windows.xml
+index 703a1b8b7f09..e7d66f391f55 100644
+--- a/nixos/doc/manual/configuration/x-windows.xml
++++ b/nixos/doc/manual/configuration/x-windows.xml
+@@ -35,11 +35,11 @@
+  </para>
+  <para>
+   NixOS’s default <emphasis>display manager</emphasis> (the program that
+-  provides a graphical login prompt and manages the X server) is SLiM. You can
++  provides a graphical login prompt and manages the X server) is LightDM. You can
+   select an alternative one by picking one of the following lines:
+ <programlisting>
+ <xref linkend="opt-services.xserver.displayManager.sddm.enable"/> = true;
+-<xref linkend="opt-services.xserver.displayManager.lightdm.enable"/> = true;
++<xref linkend="opt-services.xserver.displayManager.slim.enable"/> = true;
+ </programlisting>
+  </para>
+  <para>
