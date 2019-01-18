@@ -1,24 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.pythonparser: init at 1.3
-Date: Fri, 18 Jan 2019 09:50:42 +0000
-Message-ID: <54231.rc248982284@nixpkgs.nixlore.dev>
-In-Reply-To: <54231@nixpkgs.nixlore.dev>
-References: <54231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bento4: 1.5.1-627 -> 1.5.1-628
+Date: Fri, 18 Jan 2019 09:50:55 +0000
+Message-ID: <54242.merged.1547805055@nixpkgs.nixlore.dev>
+In-Reply-To: <54242@nixpkgs.nixlore.dev>
+References: <54242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54231#discussion_r248982284
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54242
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -867,6 +867,11 @@
->      github = "cko";
->      name = "Christine Koppelt";
->    };
-> +  clacke = {
-
-Please add yourself as a maintainer in a separate commit.
-
-Like `maintainers: add clacke`.
+Merged into master as 58b6576a42dff40fa0b1df5f067b447d5b77a730.
