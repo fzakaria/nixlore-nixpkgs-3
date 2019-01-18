@@ -1,51 +1,40 @@
-From: "kyren" <kyren@users.noreply.github.com>
+From: "schmittlauch" <schmittlauch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Stepmania crashes on startup
-Date: Thu, 17 Jan 2019 23:56:24 +0000
-Message-ID: <54227@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] exfat-nofuse: backport unbreak for 4.18 and 4.20
+Date: Fri, 18 Jan 2019 00:00:24 +0000
+Message-ID: <54228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54227
-X-GitHub-Login: kyren
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54228
+X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+(cherry picked from commit eac67258437d5c128b12b724a6a7ee5ac15999a5)
 
-Stepmania crashes on startup with current nixos-unstable and nixos-18.09
+###### Motivation for this change
 
-### Steps to reproduce
+backport of #53696 to fix #53678
 
-Install stepmania on nixos-18.09 with `nix-shell -p stepmania`, start by typing `stepmania`
+This builds fine, but I found no way of actually testing this as even `mount-exfat` used exfat-fuse, even after a `modprobe exfat`. Any ideas, @makefu? (`exfat` is not in my sytem profile, but `exfat-utils` is)
 
-## Technical details
+###### Things done
 
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.93, NixOS, 18.09.1922.97e0d53d669 (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.3`
- - channels(root): `""`
- - nixpkgs: `/etc/nixpkgs`
-
-and
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.20.2, NixOS, 19.03pre166449.be445a9074f (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2`
- - channels(root): `""`
- - channels(catherine): `""`
- - nixpkgs: `/etc/nixpkgs`
-
-So I tracked this down, and I'm not 100% sure but it may be a miscompilation by gcc7 and gcc8, or gcc7 and gcc8 taking advantage of UB that I'm not seeing.
-
-After investigating this in a debugger, I determined that the crash happens [here](https://github.com/stepmania/stepmania/blob/45e0787a7457c1b9071522463aa902d59ae3a2ee/src/MessageManager.cpp#L211) seemingly accessing `m_Logging`.  `this` is null at the time, but the `!= NULL` check is apparently skipped?  I didn't dig very much deeper than that and I didn't look at the generated assembly or try and figure out what specific gcc bug it might be, if it even is a gcc bug.  I do know that it only happens at `O1` and above, though.  I don't know if this has anything to do with it, but `MessageManager` pointer is being accessed through a global static variable?  I'm really just guessing, but I couldn't find any C++ UB in a cursory look.
-
-If you instead build stepmania with clang with `nix-shell -p 'stepmania.override { stdenv = clangStdenv; }'` and run that, the crash goes away.
-
-It might be worth it to change stepmania to be compiled with clang in nixpkgs?
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+- [x] rebuilt system on this commit of nixpkgs using `nixos-rebuild switch`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/54227
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54228
+base-commit: fa3dd53be846f6b401c6302553d275bb953a485b
