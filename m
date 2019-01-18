@@ -1,27 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "memberbetty" <memberbetty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.pythonparser: init at 1.3
-Date: Fri, 18 Jan 2019 10:03:28 +0000
-Message-ID: <54231.rc248986484@nixpkgs.nixlore.dev>
-In-Reply-To: <54231.patch.16587d45c2c7@nixpkgs.nixlore.dev>
-References: <54231@nixpkgs.nixlore.dev> <54231.patch.16587d45c2c7@nixpkgs.nixlore.dev>
+Subject: Re: Invalid installation instructions
+Date: Fri, 18 Jan 2019 10:13:06 +0000
+Message-ID: <54181.c455495576@nixpkgs.nixlore.dev>
+In-Reply-To: <54181@nixpkgs.nixlore.dev>
+References: <54181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54231#discussion_r248986484
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54181#issuecomment-455495576
+X-GitHub-Login: memberbetty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pythonparser/default.nix b/pkgs/development/python-modules/pythonparser/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +buildPythonPackage rec {
-> +  pname = "pythonparser";
-> +  version = "1.3";
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "0qby6w2pcfwxi4w62rly08d9wj32amf6m7rmbrqw0xz6mirq7rrp";
-> +  };
-> +  LC_ALL = "en_US.UTF-8";
+That's exactly the same?
 
-Was this because of a unicode issue? Also for this to work you need to add  ` glibcLocales` to `nativeBuildInputs`.
+I'd try to detect the operating system and based on that render the version of interest with a link to other operating systems and show the operating system dependent version. 
+
+Or, simpler:  `dd bs=1000000 if=nix.iso of=/dev/rdiskN`. Additionally, I would display the version of the command pointing at the latest graphical stable iso.
