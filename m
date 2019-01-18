@@ -1,15 +1,27 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "jbaum98" <jbaum98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: overlays: not able to install derivations from an overlay
-Date: Fri, 18 Jan 2019 18:39:53 +0000
-Message-ID: <53926.c455646048@nixpkgs.nixlore.dev>
-In-Reply-To: <53926@nixpkgs.nixlore.dev>
-References: <53926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] google-music-scripts: init at 3.0.0
+Date: Fri, 18 Jan 2019 19:04:19 +0000
+Message-ID: <53782.rc249152738@nixpkgs.nixlore.dev>
+In-Reply-To: <53782.rc249139824@nixpkgs.nixlore.dev>
+References: <53782@nixpkgs.nixlore.dev> <53782.rc249139824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53926#issuecomment-455646048
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53782#discussion_r249152738
+X-GitHub-Login: jbaum98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-aaaaaaargh why didn't I see that at the time :man_facepalming:
+> diff --git a/pkgs/development/python-modules/pprintpp/default.nix b/pkgs/development/python-modules/pprintpp/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  patches =
+> +    let
+> +      # https://github.com/wolever/pprintpp/pull/21
+> +      nose-parameterized-patch = fetchpatch {
+> +        url = "https://patch-diff.githubusercontent.com/raw/wolever/pprintpp/pull/21.patch";
+> +        sha256 = "0k7lfbyqi3fi4zcjnv9rm4kc22ip9bq9jvc50h3dbq1r5w428y92";
+> +      };
+> +    in [ nose-parameterized-patch ];
+
+What about https://github.com/wolever/pprintpp/pull/21.patch?
