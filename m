@@ -1,37 +1,68 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.zm-py: init at 0.3.0
-Date: Sat, 19 Jan 2019 13:05:23 +0000
-Message-ID: <54317@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.zm-py: init at 0.3.0
+Date: Sat, 19 Jan 2019 13:05:24 +0000
+Message-ID: <54317.patch.a7f0a58c4b77@nixpkgs.nixlore.dev>
+In-Reply-To: <54317@nixpkgs.nixlore.dev>
+References: <54317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54317/commits/a7f0a58c4b775bf0525e1f7032c91ca7be2ca99d
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-And add it to HA - works great here!
-
-Cc: @dotlambda
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/zm-py/default.nix          | 29 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/zm-py/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54317
-base-commit: 23eb5e846d0dfd6825d788b19f6221985e074570
+diff --git a/pkgs/development/python-modules/zm-py/default.nix b/pkgs/development/python-modules/zm-py/default.nix
+new file mode 100644
+index 000000000000..d7f212f22844
+--- /dev/null
++++ b/pkgs/development/python-modules/zm-py/default.nix
+@@ -0,0 +1,29 @@
++{ lib, fetchPypi, buildPythonPackage, isPy3k
++, pytest, requests }:
++
++buildPythonPackage rec {
++  pname = "zm-py";
++  version = "0.3.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1hq83svprd21r74palhs3xq15g34135349y4lrgr7c76i3f37j2q";
++  };
++
++  disabled = !isPy3k;
++
++  propagatedBuildInputs = [ requests ];
++
++  checkInputs = [ pytest ];
++
++  checkPhase = ''
++    PYTHONPATH="./zoneminder:$PYTHONPATH" pytest
++  '';
++
++  meta = with lib; {
++    description = "A loose python wrapper around the ZoneMinder REST API";
++    homepage = https://github.com/rohankapoorcom/zm-py;
++    license = licenses.asl20;
++    maintainers = with maintainers; [ peterhoeg ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 983e5b814fbc..50c08d5e0877 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5159,6 +5159,8 @@ in {
+     inherit python;
+   })).python;
+ 
++  zm-py = callPackage ../development/python-modules/zm-py { };
++
+   rfc7464 = callPackage ../development/python-modules/rfc7464 { };
+ 
+   foundationdb51 = callPackage ../servers/foundationdb/python.nix { foundationdb = pkgs.foundationdb51; };
