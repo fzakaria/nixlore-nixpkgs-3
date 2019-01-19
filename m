@@ -1,22 +1,35 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpv: Add vulkan support
-Date: Sat, 19 Jan 2019 00:54:53 +0000
-Message-ID: <54290.rc249225024@nixpkgs.nixlore.dev>
-In-Reply-To: <54290.rc249224765@nixpkgs.nixlore.dev>
-References: <54290@nixpkgs.nixlore.dev> <54290.rc249224765@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] udocker: change homepage to documentation on gitbooks.io
+Date: Sat, 19 Jan 2019 01:19:56 +0000
+Message-ID: <54294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54290#discussion_r249225024
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54294
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
-> @@ -19,6 +19,11 @@
->    , libcdio          ? null
->    , libcdio-paranoia ? null
->  
-> +, vulkanSupport ? true
+###### Motivation for this change
 
-I was not aware this was gonna break the darwin build. Fixed :)
+[That view](https://indigo-dc.gitbooks.io/udocker), other than the currently used [gitbook.com one](https://www.gitbook.com/book/indigo-dc/udocker), is available to readers who are not logged into GitBook, too.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54294
+base-commit: 8e20de1d52010d716ddb4858f5c53b566e09d313
