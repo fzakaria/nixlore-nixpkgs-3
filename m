@@ -1,39 +1,45 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] pythonPackages.django_hijack_admin: 2.1.5 -> 2.1.10
-Date: Sat, 19 Jan 2019 15:49:54 +0000
-Message-ID: <54328.patch.72fc58b3f10d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] pythonPackages.django_hijack_admin: tweak checkPhase to ensure tests are running against installed package, not source directory
+Date: Sat, 19 Jan 2019 15:49:55 +0000
+Message-ID: <54328.patch.ed4bf383a8bf@nixpkgs.nixlore.dev>
 In-Reply-To: <54328@nixpkgs.nixlore.dev>
 References: <54328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54328/commits/72fc58b3f10d3a0e6087800d6602671e3919a267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54328/commits/ed4bf383a8bf228cf988fee331db0056aa63ae2d
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/django-hijack-admin/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/django-hijack-admin/default.nix     | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/django-hijack-admin/default.nix b/pkgs/development/python-modules/django-hijack-admin/default.nix
-index e6cd5a3482fe..aa84a0e7b83c 100644
+index aa84a0e7b83c..005d61acab9b 100644
 --- a/pkgs/development/python-modules/django-hijack-admin/default.nix
 +++ b/pkgs/development/python-modules/django-hijack-admin/default.nix
-@@ -2,14 +2,14 @@
-   django_hijack, django_nose }:
- buildPythonPackage rec {
-   pname = "django-hijack-admin";
--  version = "2.1.5";
-+  version = "2.1.10";
+@@ -17,13 +17,21 @@ buildPythonPackage rec {
  
-   # the pypi packages don't include everything required for the tests
-   src = fetchFromGitHub {
-     owner = "arteria";
-     repo = "django-hijack-admin";
-     rev = "v${version}";
--    sha256 = "02j75blvkjiz5mv5wc4jxl27rgmjsrl6l67a3p8342jwazzsm6jg";
-+    sha256 = "0m98lchp2y43886n67j4s7miyd50pg2r5r966vjnxmd7nx7qkihf";
+   checkPhase = ''
+     runHook preCheck
++
++    # we have to do a little bit of tinkering to convince the tests to run against the installed package, not the
++    # source directory
++    mkdir testbase
++    pushd testbase
++    mv ../runtests.py .
+     ${python.interpreter} runtests.py hijack_admin
++    popd
++
+     runHook postCheck
+   '';
+ 
+   meta = with stdenv.lib; {
+     description = "Admin integration for django-hijack";
+-    homepage = https://github.com/arteria/django-hijack;
++    homepage = https://github.com/arteria/django-hijack-admin;
+     license = licenses.mit;
+     maintainers = with maintainers; [ lsix ];
    };
- 
-   checkInputs = [ django_nose ];
