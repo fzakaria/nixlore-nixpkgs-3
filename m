@@ -1,33 +1,45 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ant-theme: 1.2.0 -> 1.3.0
-Date: Sat, 19 Jan 2019 19:40:35 +0000
-Message-ID: <54333@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ant-theme: 1.2.0 -> 1.3.0
+Date: Sat, 19 Jan 2019 19:40:36 +0000
+Message-ID: <54333.patch.2f519fe80fcb@nixpkgs.nixlore.dev>
+In-Reply-To: <54333@nixpkgs.nixlore.dev>
+References: <54333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54333/commits/2f519fe80fcbfd4a471acd353b92566c79b39402
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [1.3.0](https://github.com/EliverLara/Ant/releases/tag/v1.3.0)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/54333
-base-commit: 50555a6d35b5a8b0794bb1fb295f9c0af7e0956e
+ pkgs/data/themes/ant-theme/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/data/themes/ant-theme/default.nix b/pkgs/data/themes/ant-theme/default.nix
+index 8c4c865ef4ae..8ff869bc7aaa 100644
+--- a/pkgs/data/themes/ant-theme/default.nix
++++ b/pkgs/data/themes/ant-theme/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "ant-theme";
+-  version = "1.2.0";
++  version = "1.3.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/EliverLara/Ant/releases/download/v${version}/Ant.tar";
+-    sha256 = "15751pnb94g2wi6y932l3d7ksaz18402zbzp3l7ryy0lqwjnqvkj";
++    sha256 = "1r795v96ywzcb4dq08q2fdbmfia32g36cc512mhy41s8fb1a47dz";
+   };
+ 
+   propagatedUserEnvPkgs = [
+@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
+ 
+   outputHashAlgo = "sha256";
+   outputHashMode = "recursive";
+-  outputHash = "1fzy7bq5v9fzjpfxplvk0nwjgamcva83462gkz01lhr1mipb92h1";
++  outputHash = "1gpacrmi5y87shp39jgy78n0ca2xdpvbqfh0mgldlxx99ca9rvvy";
+ 
+   meta = with stdenv.lib; {
+     description = "A flat and light theme with a modern look";
