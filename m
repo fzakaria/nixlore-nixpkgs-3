@@ -1,15 +1,20 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.flocq: 2.6.0 -> {2.6.1, 3.0.0}
-Date: Sat, 19 Jan 2019 07:19:41 +0000
-Message-ID: <54305.c455756713@nixpkgs.nixlore.dev>
-In-Reply-To: <54305@nixpkgs.nixlore.dev>
-References: <54305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] teamviewer: 13.1.3026 -> 14.1.3399
+Date: Sat, 19 Jan 2019 07:43:12 +0000
+Message-ID: <54259.r194348343@nixpkgs.nixlore.dev>
+In-Reply-To: <54259@nixpkgs.nixlore.dev>
+References: <54259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54305#issuecomment-455756713
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54259#pullrequestreview-194348343
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build coqPackages.flocq
+Changes requested.
+
+In `all-packages.nix` call `teamviewer` with `libsForQt56.callPackage`.
+```
+teamviewer = libsForQt56.callPackage ...
+```
