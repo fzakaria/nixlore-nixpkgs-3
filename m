@@ -1,17 +1,15 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sway-beta: swayidle/swaylock are split out packages
-Date: Sat, 19 Jan 2019 09:38:39 +0000
-Message-ID: <54297.c455764731@nixpkgs.nixlore.dev>
-In-Reply-To: <54297@nixpkgs.nixlore.dev>
-References: <54297@nixpkgs.nixlore.dev>
+Subject: Re: Sources for ncurses-6.1-20181027 are no longer available on the mirror
+Date: Sat, 19 Jan 2019 09:42:02 +0000
+Message-ID: <54288.c455764951@nixpkgs.nixlore.dev>
+In-Reply-To: <54288@nixpkgs.nixlore.dev>
+References: <54288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54297#issuecomment-455764731
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54288#issuecomment-455764951
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> add package definitions
-
-See https://github.com/NixOS/nixpkgs/commit/8d8ed937257be1d353cc1123ab77a3de7220674e, https://github.com/NixOS/nixpkgs/commit/813164e0cddf9d243e76c25775902273bf6d3b51
+On the other hand, switching to using a minor-release tarball + patchlevel patch could make this issue impossible in future and make it a bit easier to use old Nixpkgs checkouts if needed — please mention me if you get around to making such a PR.
