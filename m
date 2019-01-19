@@ -1,36 +1,40 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] docutils: use python3Packages
-Date: Sat, 19 Jan 2019 15:15:30 +0000
-Message-ID: <54325@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] docutils: use python3Packages
+Date: Sat, 19 Jan 2019 15:15:31 +0000
+Message-ID: <54325.patch.de550224fbf1@nixpkgs.nixlore.dev>
+In-Reply-To: <54325@nixpkgs.nixlore.dev>
+References: <54325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54325/commits/de550224fbf100be7d2d58c95cb68281c4268fc2
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-See https://github.com/NixOS/nixpkgs/commit/50028b2d7c1a8e4b39de54db2cbd84c8c143a4ef.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/all-packages.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-cc @adisbladis
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54325
-base-commit: d2f39adea91aa8d682a7c3b06a08ff0050781d21
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5a5b46ed862d..8feded0ff885 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8603,7 +8603,7 @@ in
+ 
+   doclifter = callPackage ../development/tools/misc/doclifter { };
+ 
+-  docutils = pythonPackages.docutils;
++  docutils = with python3Packages; toPythonApplication docutils;
+ 
+   doctl = callPackage ../development/tools/doctl { };
+ 
+@@ -18358,8 +18358,6 @@ in
+     x11Support         = !stdenv.isDarwin;
+     xineramaSupport    = !stdenv.isDarwin;
+     xvSupport          = !stdenv.isDarwin;
+-    # Use docutils from python3 to avoid python2 in the closure
+-    inherit (python3Packages) docutils;
+   };
+ 
+   mpv-with-scripts = callPackage ../applications/video/mpv/wrapper.nix { };
