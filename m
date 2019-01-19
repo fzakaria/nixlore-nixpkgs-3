@@ -1,39 +1,45 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] shaderc: git-2018-06-01 -> 2018.0
-Date: Sat, 19 Jan 2019 12:36:40 +0000
-Message-ID: <54314@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] shaderc: Add multiple outputs
+Date: Sat, 19 Jan 2019 12:36:41 +0000
+Message-ID: <54314.patch.1d55e50fe4cc@nixpkgs.nixlore.dev>
+In-Reply-To: <54314@nixpkgs.nixlore.dev>
+References: <54314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54314/commits/1d55e50fe4cc0a70370234943c59d776c0e933b5
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This started out as just an attempt at closure size reduction for https://github.com/NixOS/nixpkgs/pull/54290.
-It turns out there is quite a lot we can do to achieve that.
-
-With this PR the vulkan-enabled `mpv` closure is reduced by ~48M.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/shaderc/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-cc @Ralith
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54314
-base-commit: ed1a8277cede1f1b4844e251b9d603f0e0a0e6d5
+diff --git a/pkgs/development/compilers/shaderc/default.nix b/pkgs/development/compilers/shaderc/default.nix
+index 1176d348d9d3..d56d939a0e05 100644
+--- a/pkgs/development/compilers/shaderc/default.nix
++++ b/pkgs/development/compilers/shaderc/default.nix
+@@ -27,6 +27,8 @@ in stdenv.mkDerivation rec {
+   name = "shaderc-git-${version}";
+   version = "2018-06-01";
+ 
++  outputs = [ "out" "lib" "bin" "dev" "static" ];
++
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = "shaderc";
+@@ -41,7 +43,12 @@ in stdenv.mkDerivation rec {
+   '';
+ 
+   buildInputs = [ cmake python ];
+-  enableParallelBuilding = true;
++
++  postInstall = ''
++    moveToOutput "lib/*.a" $static
++  '';
++
++  preConfigure = ''cmakeFlags="$cmakeFlags -DCMAKE_INSTALL_BINDIR=$bin/bin"'';
+ 
+   cmakeFlags = [ "-DSHADERC_SKIP_TESTS=ON" ];
+ 
