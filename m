@@ -1,34 +1,37 @@
-From: "steshaw" <steshaw@users.noreply.github.com>
+From: "olejorgenb" <olejorgenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't use yarn pkg on Mojave/XCode10
-Date: Sat, 19 Jan 2019 07:48:31 +0000
-Message-ID: <48705.c455758266@nixpkgs.nixlore.dev>
-In-Reply-To: <48705@nixpkgs.nixlore.dev>
-References: <48705@nixpkgs.nixlore.dev>
+Subject: Re: Conda doesn't work ("relocation error: /usr/lib/libc.so")
+Date: Sat, 19 Jan 2019 13:44:58 +0000
+Message-ID: <48780.c455781492@nixpkgs.nixlore.dev>
+In-Reply-To: <48780@nixpkgs.nixlore.dev>
+References: <48780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48705#issuecomment-455758266
-X-GitHub-Login: steshaw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48780#issuecomment-455781492
+X-GitHub-Login: olejorgenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The trick seems to be override with nodejs 10 or 11 https://github.com/NixOS/nixpkgs/issues/53820#issuecomment-453702804. I got it working with nodejs-11_x. This way you'll get a binary substitute from the cache too 😀. e.g.
+I dug a bit deeper together with @hedning 
 
-```bash
-nix-shell -p '(yarn.override { nodejs = nodejs-11_x; })'
+It seems the conda fhs user env adds some some entries to `LD_LIBRARY_PATH`:
+
+```
+conda-shell-4.3.31-chrootenv:ole@lapole:~$ echo $LD_LIBRARY_PATH 
+/run/opengl-driver/lib:/run/opengl-driver-32/lib:/usr/lib:/usr/lib32
 ```
 
-Probably nixpkgs should be updated to use a later version of nodejs than 8 by default — something more likely to be in the binary cache. Recently, I tried `nix-shell -p yarn` and nodejs-8_x failed to be found and also failed to compile. Today, (after updating my channel a few times in the meantime, unfortunately), `nix-shell -p yarn` seems to be compiling yarn without error so far (but I probably can't wait for this to finish on my machine).
+Removing `/usr/lib:/usr/lib32` and everything seems to work :)
 
-### Nix Info
+I don't understand why though... The libc symlink in /usr/lib/ resolves to the same file that `ldd` claims the conda python use after removing the `/usr/lib` entries in `LD_LIBRARY_PATH`... The linker resolved to the same file as well..
 
-```sh-session
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-darwin"`
- - host os: `Darwin 18.2.0, macOS 10.14.2`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.2`
- - channels(steshaw): `"nixpkgs-19.03pre166683.088cb13aee0"`
- - nixpkgs: `/Users/steshaw/.nix-defexpr/channels/nixpkgs`
-```
+Can a symlink chain affect how linking works?
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.93, NixOS, 18.09.1922.97e0d53d669 (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.3`
+ - channels(ole): `""`
+ - channels(root): `"nixos-18.09.1922.97e0d53d669, oldnixos-16.09.1943.25f4906da6, unstable-19.03pre166449.be445a9074f"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
