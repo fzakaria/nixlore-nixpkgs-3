@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: use ${stdenv.shell} instead of /bin/sh where possible
-Date: Sat, 19 Jan 2019 00:17:14 +0000
-Message-ID: <54094.c455728023@nixpkgs.nixlore.dev>
-In-Reply-To: <54094@nixpkgs.nixlore.dev>
-References: <54094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Install gsettings schemas
+Date: Sat, 19 Jan 2019 02:13:19 +0000
+Message-ID: <54083.c455740518@nixpkgs.nixlore.dev>
+In-Reply-To: <54083@nixpkgs.nixlore.dev>
+References: <54083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54094#issuecomment-455728023
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54083#issuecomment-455740518
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, I got everything to build. The failures were simply timed out or running out of space.
+For the record, `gst-inspect-1.0` has similar issue and we also solved it by `$NIX_PROFILE`-aware wrapper: https://github.com/NixOS/nixpkgs/issues/10559#issuecomment-455716861
