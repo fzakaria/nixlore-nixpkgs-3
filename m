@@ -1,40 +1,45 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] python37Packages.cryptography_vectors: 2.3.1 -> 2.4.2
-Date: Sat, 19 Jan 2019 08:25:45 +0000
-Message-ID: <54306.patch.178d4224d7a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] python37Packages.cryptography: 2.3.1 -> 2.4.2
+Date: Sat, 19 Jan 2019 08:25:46 +0000
+Message-ID: <54306.patch.a82557e99b56@nixpkgs.nixlore.dev>
 In-Reply-To: <54306@nixpkgs.nixlore.dev>
 References: <54306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54306/commits/178d4224d7a345fa35d935a70d723290e9d2fbba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54306/commits/a82557e99b56c1eac901fdf39181865ecea9629b
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/cryptography_vectors/default.nix         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changelog:
+https://cryptography.io/en/latest/changelog/#v2-4-2
 
-diff --git a/pkgs/development/python-modules/cryptography_vectors/default.nix b/pkgs/development/python-modules/cryptography_vectors/default.nix
-index bcb60eb0d8dd..d979f03c54df 100644
---- a/pkgs/development/python-modules/cryptography_vectors/default.nix
-+++ b/pkgs/development/python-modules/cryptography_vectors/default.nix
-@@ -5,13 +5,13 @@
+Important changes:
+- BACKWARDS INCOMPATIBLE: Dropped support for LibreSSL 2.4.x.
+- Deprecated OpenSSL 1.0.1 support. OpenSSL 1.0.1 is no longer supported
+  by the OpenSSL project. At this time there is no time table for
+  dropping support, however we strongly encourage all users to upgrade
+  or install cryptography from a wheel.
+---
+ pkgs/development/python-modules/cryptography/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
+index 603f92336c05..8cfc14a2beef 100644
+--- a/pkgs/development/python-modules/cryptography/default.nix
++++ b/pkgs/development/python-modules/cryptography/default.nix
+@@ -23,11 +23,11 @@
  buildPythonPackage rec {
-   # also bump cryptography
-   pname = "cryptography_vectors";
+   # also bump cryptography_vectors
+   pname = "cryptography";
 -  version = "2.3.1";
 +  version = "2.4.2";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "bf4d9b61dce69c49e830950aa36fad194706463b0b6dfe81425b9e0bc6644d46";
-+    sha256 = "013qx2hz0jv79yzfzpn0r2kk33i5qy3sdnzgwiv5779d18snblwi";
+-    sha256 = "8d10113ca826a4c29d5b85b2c4e045ffa8bad74fb525ee0eceb1d38d4c70dfd6";
++    sha256 = "1pc60dksi9w9mshl6cvn7gdjazbp3pmydy3qp9wgy5wzd8n0b9h5";
    };
  
-   # No tests included
-   doCheck = false;
--}
-\ No newline at end of file
-+}
+   outputs = [ "out" "dev" ];
