@@ -1,37 +1,38 @@
 From: "Frederik Rietdijk" <freddyrietdijk@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] python: dulwich: 0.19.9 -> 0.19.10
-Date: Sat, 19 Jan 2019 08:26:40 +0000
-Message-ID: <54306.patch.e5fb9f7c32c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] python: eyeD3: 0.8.8 -> 0.8.9
+Date: Sat, 19 Jan 2019 08:26:41 +0000
+Message-ID: <54306.patch.5b5a2bb68130@nixpkgs.nixlore.dev>
 In-Reply-To: <54306@nixpkgs.nixlore.dev>
 References: <54306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54306/commits/e5fb9f7c32c6a12c80d84f4e58674cee065436a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54306/commits/5b5a2bb681300586a5084bb24e4a9dfd0bad58c3
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dulwich/default.nix | 4 ++--
+ pkgs/development/python-modules/eyed3/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dulwich/default.nix b/pkgs/development/python-modules/dulwich/default.nix
-index ca0c2b8e3d37..e852076d8a2c 100644
---- a/pkgs/development/python-modules/dulwich/default.nix
-+++ b/pkgs/development/python-modules/dulwich/default.nix
-@@ -4,12 +4,12 @@
- , git, glibcLocales }:
+diff --git a/pkgs/development/python-modules/eyed3/default.nix b/pkgs/development/python-modules/eyed3/default.nix
+index b2394f0a0c3c..6f10e69c0ec7 100644
+--- a/pkgs/development/python-modules/eyed3/default.nix
++++ b/pkgs/development/python-modules/eyed3/default.nix
+@@ -14,13 +14,13 @@
+ }:
  
  buildPythonPackage rec {
--  version = "0.19.9";
-+  version = "0.19.10";
-   pname = "dulwich";
+-  version = "0.8.8";
++  version = "0.8.9";
+   pname    = "eyeD3";
+   disabled = isPyPy;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "5e1e39555f594939a8aff1ca08b3bdf6c7efd4b941c2850760983a0197240974";
-+    sha256 = "0330787f28c5252f12040b9a1c0f5990f19f806c12b3d510ee7ea1fa53a6f3b4";
+-    sha256 = "197lszkyzm377ym5r0ssryfsiz20yjx8y4rii3wc81n92d1qzlaq";
++    sha256 = "b6bb626566f2949da409d7a871576271e2d6254dfb3d416b21713dabc4b6b00f";
    };
  
-   LC_ALL = "en_US.UTF-8";
+   # https://github.com/nicfit/eyeD3/pull/284
