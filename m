@@ -1,33 +1,92 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Staging next
-Date: Sat, 19 Jan 2019 08:25:06 +0000
-Message-ID: <54306@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] treewide: remove references to pruneLibtoolFiles, now included by default
+Date: Sat, 19 Jan 2019 08:25:07 +0000
+Message-ID: <54306.patch.d121dd522227@nixpkgs.nixlore.dev>
+In-Reply-To: <54306@nixpkgs.nixlore.dev>
+References: <54306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54306/commits/d121dd5222274234a420d1c31732b9049a734d73
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/digitalbitbox/default.nix | 2 --
+ pkgs/development/libraries/SDL2/default.nix      | 4 ++--
+ pkgs/development/libraries/libheif/default.nix   | 4 ++--
+ pkgs/development/libraries/webkitgtk/2.4.nix     | 4 ++--
+ 4 files changed, 6 insertions(+), 8 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54306
-base-commit: baf6ba553f729f063359a59ceb54de11328e0aba
+diff --git a/pkgs/applications/misc/digitalbitbox/default.nix b/pkgs/applications/misc/digitalbitbox/default.nix
+index 3e6a6ab53f77..dd7fe7b355a3 100644
+--- a/pkgs/applications/misc/digitalbitbox/default.nix
++++ b/pkgs/applications/misc/digitalbitbox/default.nix
+@@ -68,8 +68,6 @@ in stdenv.mkDerivation rec {
+   ];
+ 
+   buildInputs = [
+-    # TODO: remove libcap when pruneLibtoolFiles applies to pulseaudio.
+-    libcap
+     libevent
+     libtool
+     udev
+diff --git a/pkgs/development/libraries/SDL2/default.nix b/pkgs/development/libraries/SDL2/default.nix
+index e009204133ef..4a418c134262 100644
+--- a/pkgs/development/libraries/SDL2/default.nix
++++ b/pkgs/development/libraries/SDL2/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, config, libGLSupported, fetchurl, pkgconfig, pruneLibtoolFiles
++{ stdenv, config, libGLSupported, fetchurl, pkgconfig
+ , openglSupport ? libGLSupported, libGL
+ , alsaSupport ? stdenv.isLinux, alsaLib
+ , x11Support ? !stdenv.isCygwin, libX11, xproto, libICE, libXi, libXScrnSaver, libXcursor, libXinerama, libXext, libXxf86vm, libXrandr
+@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
+ 
+   patches = [ ./find-headers.patch ];
+ 
+-  nativeBuildInputs = [ pkgconfig pruneLibtoolFiles ];
++  nativeBuildInputs = [ pkgconfig ];
+ 
+   propagatedBuildInputs = dlopenPropagatedBuildInputs;
+ 
+diff --git a/pkgs/development/libraries/libheif/default.nix b/pkgs/development/libraries/libheif/default.nix
+index cdc03c01a022..25cee4ef8daa 100644
+--- a/pkgs/development/libraries/libheif/default.nix
++++ b/pkgs/development/libraries/libheif/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, pruneLibtoolFiles, libde265, x265, libpng, libjpeg }:
++{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, libde265, x265, libpng, libjpeg }:
+ 
+ stdenv.mkDerivation rec {
+   version = "1.3.2";
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+     sha256 = "0hk8mzig2kp5f94j4jwqxzjrm7ffk16ffvxl92rf0afsh6vgnz7w";
+   };
+ 
+-  nativeBuildInputs = [ autoreconfHook pkgconfig pruneLibtoolFiles ];
++  nativeBuildInputs = [ autoreconfHook pkgconfig ];
+   buildInputs = [ libde265 x265 libpng libjpeg ];
+ 
+   enableParallelBuilding = true;
+diff --git a/pkgs/development/libraries/webkitgtk/2.4.nix b/pkgs/development/libraries/webkitgtk/2.4.nix
+index 9030149fc8ad..04758ace7fa4 100644
+--- a/pkgs/development/libraries/webkitgtk/2.4.nix
++++ b/pkgs/development/libraries/webkitgtk/2.4.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, fetchpatch, perl, python, ruby, bison, gperf, flex
+-, pkgconfig, which, gettext, gobject-introspection, pruneLibtoolFiles
++, pkgconfig, which, gettext, gobject-introspection
+ , gtk2, gtk3, wayland, libwebp, enchant, sqlite
+ , libxml2, libsoup, libsecret, libxslt, harfbuzz, xorg
+ , gst-plugins-base, libobjc
+@@ -86,7 +86,7 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [
+     perl python ruby bison gperf flex
+-    pkgconfig which gettext gobject-introspection pruneLibtoolFiles
++    pkgconfig which gettext gobject-introspection
+   ];
+ 
+   buildInputs = [
