@@ -1,22 +1,35 @@
-From: "robinp" <robinp@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nix-specific overrides in bazel 0.21 broke java compilation
-Date: Fri, 18 Jan 2019 23:27:29 +0000
-Message-ID: <54289@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mpv: Add vulkan support
+Date: Sat, 19 Jan 2019 00:07:13 +0000
+Message-ID: <54290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54289
-X-GitHub-Login: robinp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54290
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/commit/9e9fec640edab8b92e84b6dfd8ea01c585715cea sets the `default_java_toolchain` macro's default JVM settings to correspond to Java 8. But this breaks the toolchains defined, especially the embedded ones (which are Java 9) and are used to do host (tool) builds.
+###### Motivation for this change
 
-This practically broke compiling Kythe with Bazel for me. Removing override just works (what was the original problem why it was introduced?)
+###### Things done
 
-If we really want to use `--host_javabase="@local_jdk//:jdk` in order to avoid downloading the embedded jdk, the right way to configure it for Java 8 is to set  `--host_java_toolchain=@bazel_tools//tools/jdk:toolchain_hostjdk8` as well. See https://bazel.googlesource.com/bazel/+/master/tools/jdk/BUILD#221 - this just overrides the `jvm_opts` the proper way.
-
-Note: In [this branch](https://github.com/TreeTide/nixpkgs/commit/3edcd17aa9c23ebc49928a80402897e88fb1954f) removed the `jvm_opts` override and the `javabase` settings from `bazel/default.nix` locally and bazel built and tested fine for me (should I get a warning about the embedded jdk download?). I did'nt try adding both options yet.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/54289
+
+cc @AndersonTorres @fuuzetsu @fpletz @xantoz
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54290
+base-commit: 8e20de1d52010d716ddb4858f5c53b566e09d313
