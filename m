@@ -1,45 +1,49 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] freetype: re-enable freetype-config, don't break all the things
-Date: Sat, 19 Jan 2019 08:26:03 +0000
-Message-ID: <54306.patch.cabe7d650613@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] llvm7: patch to fix PR39427
+Date: Sat, 19 Jan 2019 08:26:04 +0000
+Message-ID: <54306.patch.946be0ed9943@nixpkgs.nixlore.dev>
 In-Reply-To: <54306@nixpkgs.nixlore.dev>
 References: <54306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54306/commits/cabe7d650613f1617988eb7750b8eca336181b81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54306/commits/946be0ed9943c31071e84f657f1515ae63389d23
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/freetype/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+See linked issue for discussion,
+but key bits:
 
-diff --git a/pkgs/development/libraries/freetype/default.nix b/pkgs/development/libraries/freetype/default.nix
-index b7189e26699c..76df9514cf4a 100644
---- a/pkgs/development/libraries/freetype/default.nix
-+++ b/pkgs/development/libraries/freetype/default.nix
-@@ -49,7 +49,7 @@ in stdenv.mkDerivation rec {
+* rustc breaks without this
+* fix changes ABI, may become 7.1.0
+---
+ pkgs/development/compilers/llvm/7/llvm.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/development/compilers/llvm/7/llvm.nix b/pkgs/development/compilers/llvm/7/llvm.nix
+index 50643f233225..0eb946a0a837 100644
+--- a/pkgs/development/compilers/llvm/7/llvm.nix
++++ b/pkgs/development/compilers/llvm/7/llvm.nix
+@@ -1,5 +1,6 @@
+ { stdenv
+ , fetch
++, fetchpatch
+ , cmake
+ , python
+ , libffi
+@@ -46,6 +47,14 @@ in stdenv.mkDerivation (rec {
  
-   outputs = [ "out" "dev" ];
+   propagatedBuildInputs = [ ncurses zlib ];
  
--  configureFlags = [ "--disable-static" "--bindir=$(dev)/bin" ];
-+  configureFlags = [ "--disable-static" "--bindir=$(dev)/bin" "--enable-freetype-config" ];
- 
-   # native compiler to generate building tool
-   CC_BUILD = "${buildPackages.stdenv.cc}/bin/cc";
-@@ -61,5 +61,12 @@ in stdenv.mkDerivation rec {
- 
-   doCheck = true;
- 
--  postInstall = glib.flattenInclude;
-+  postInstall = glib.flattenInclude + ''
-+    substituteInPlace $dev/bin/freetype-config \
-+      --replace ${buildPackages.pkgconfig} ${pkgconfig}
++  patches = [
++    # https://bugs.llvm.org/show_bug.cgi?id=39427
++    (fetchpatch {
++      url = "https://salsa.debian.org/pkg-llvm-team/llvm-toolchain/raw/5a7d283d4e00bc4822c7b0226e593c344c8f6050/debian/patches/pr39427-misscompile.diff";
++      sha256 = "03mpydsaw0xvcp7kb4sgjzcl5v22620r5z78kv3mz5wp7sn76fg5";
++    })
++  ];
 +
-+    wrapProgram "$dev/bin/freetype-config" \
-+      --set PKG_CONFIG_PATH "$PKG_CONFIG_PATH:$dev/lib/pkgconfig"
-+  '';
-+
- }
+   postPatch = optionalString stdenv.isDarwin ''
+     substituteInPlace cmake/modules/AddLLVM.cmake \
+       --replace 'set(_install_name_dir INSTALL_NAME_DIR "@rpath")' "set(_install_name_dir)" \
