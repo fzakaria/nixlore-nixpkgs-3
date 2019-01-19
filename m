@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blueman: 2.0.7 -> 2.0.8
-Date: Sat, 19 Jan 2019 07:52:12 +0000
-Message-ID: <54257.merged.1547884332@nixpkgs.nixlore.dev>
-In-Reply-To: <54257@nixpkgs.nixlore.dev>
-References: <54257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluidsynth: 2.0.2 -> 2.0.3
+Date: Sat, 19 Jan 2019 08:27:17 +0000
+Message-ID: <54219.merged.1547886437@nixpkgs.nixlore.dev>
+In-Reply-To: <54219@nixpkgs.nixlore.dev>
+References: <54219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54257
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54219
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1cfd006eae8e8cdf2ff292f7a69d6f0207be2eb0.
+Merged into staging as 26eaa253da75802f266f52cc104be2acc8f4b318.
