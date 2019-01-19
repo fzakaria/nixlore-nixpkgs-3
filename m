@@ -1,68 +1,49 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pythonPackages.django_compat: 1.0.14 -> 1.0.15
-Date: Sat, 19 Jan 2019 15:49:52 +0000
-Message-ID: <54328.patch.4bddac6e6763@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] pythonPackages.django_hijack: 2.1.9 -> 2.1.10
+Date: Sat, 19 Jan 2019 15:49:53 +0000
+Message-ID: <54328.patch.c9912dbf9d47@nixpkgs.nixlore.dev>
 In-Reply-To: <54328@nixpkgs.nixlore.dev>
 References: <54328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54328/commits/4bddac6e67639ebb7c829c47cb4904294de3f03b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54328/commits/c9912dbf9d47a4da109500ca788001b341f478b2
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/django-compat/default.nix  | 23 ++++++++-----------
- 1 file changed, 9 insertions(+), 14 deletions(-)
+ pkgs/development/python-modules/django-hijack/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-compat/default.nix b/pkgs/development/python-modules/django-compat/default.nix
-index d575c1b674b0..32d85cfadd71 100644
---- a/pkgs/development/python-modules/django-compat/default.nix
-+++ b/pkgs/development/python-modules/django-compat/default.nix
-@@ -1,36 +1,31 @@
- { stdenv, buildPythonPackage, fetchFromGitHub, python,
--  django, django_nose, six
-+  django, six
+diff --git a/pkgs/development/python-modules/django-hijack/default.nix b/pkgs/development/python-modules/django-hijack/default.nix
+index bdf503cd8492..f41e7d146c97 100644
+--- a/pkgs/development/python-modules/django-hijack/default.nix
++++ b/pkgs/development/python-modules/django-hijack/default.nix
+@@ -3,15 +3,14 @@
  }:
  buildPythonPackage rec {
-   pname = "django-compat";
--  version = "1.0.14";
-+  version = "1.0.15";
+   pname = "django-hijack";
+-  version = "2.1.9";
+-  name = pname + "-" + version;
++  version = "2.1.10";
  
    # the pypi packages don't include everything required for the tests
    src = fetchFromGitHub {
      owner = "arteria";
-     repo = "django-compat";
+     repo = "django-hijack";
      rev = "v${version}";
--    sha256 = "11g6ra6djkchqk44v8k7biaxd1v69qyyyask5l92vmrvb0qiwvm8";
-+    sha256 = "1pr6v38ahrsvxlgmcx69s4b5q5082f44gzi4h3c32sccdc4pwqxp";
+-    sha256 = "109xi93xj37ycdsvainybhg89pcb5sawv6w80px4r6fjvaq4732c";
++    sha256 = "01fwkjdzvw0yx2spwi7zc1yy64ndq1y72bfmk7kxnq5x803m2ak6";
    };
  
-   checkPhase = ''
-     runHook preCheck
- 
--    # we have to do a little bit of tinkering to convince the tests to run against the installed package, not the
--    # source directory
--    mkdir -p testbase/compat
--    pushd testbase
--    # note we're not copying the direct contents of compat/ (notably __init__.py) so python won't recognize this as a
--    # package, but the tests need to be in a specific path for the test templates to get picked up.
--    cp -r ../compat/tests compat/
+   checkInputs = [ django_nose ];
+@@ -24,7 +23,7 @@ buildPythonPackage rec {
+     # source directory
+     mkdir testbase
+     pushd testbase
 -    cp ../runtests.py .
--    ${python.interpreter} runtests.py compat/tests
--    popd
-+    # to convince the tests to run against the installed package, not the source directory, we extract the
-+    # tests directory from it then dispose of the actual source
-+    mv compat/tests .
-+    rm -r compat
-+    substituteInPlace runtests.py --replace compat.tests tests
-+    ${python.interpreter} runtests.py
++    mv ../runtests.py .
+     ${python.interpreter} runtests.py hijack
+     popd
  
-     runHook postCheck
-   '';
- 
--  checkInputs = [ django_nose ];
-   propagatedBuildInputs = [ django six ];
- 
-   meta = with stdenv.lib; {
