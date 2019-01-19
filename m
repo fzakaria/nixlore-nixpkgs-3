@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package upgrades: Request link to changelog in commit message?
-Date: Tue, 15 Jan 2019 20:26:12 +0000
-Message-ID: <50483.c454538481@nixpkgs.nixlore.dev>
-In-Reply-To: <50483@nixpkgs.nixlore.dev>
-References: <50483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib2geom: init at 1.0
+Date: Sat, 19 Jan 2019 07:10:05 +0000
+Message-ID: <50286.c455756235@nixpkgs.nixlore.dev>
+In-Reply-To: <50286@nixpkgs.nixlore.dev>
+References: <50286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50483#issuecomment-454538481
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50286#issuecomment-455756235
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are there actually that many packages that put their changelogs "at a different place every version"? If we accept links to summary pages such as kernel.org, I imagine 99% of cases wouldn't need manual intervention and could be handed by r-ryantm.
+I pushed the alpha version of Inkscape so we could test this better.
