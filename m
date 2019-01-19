@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <freddyrietdijk@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] python: alembic: 1.0.3 -> 1.0.6
-Date: Sat, 19 Jan 2019 08:26:18 +0000
-Message-ID: <54306.patch.216378768f1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] python: allpairspy: 2.4.1 -> 2.4.3
+Date: Sat, 19 Jan 2019 08:26:19 +0000
+Message-ID: <54306.patch.3a8d80a64a26@nixpkgs.nixlore.dev>
 In-Reply-To: <54306@nixpkgs.nixlore.dev>
 References: <54306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54306/commits/216378768f1ed5258fb0f33718e99aa26fb617fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54306/commits/3a8d80a64a265ce0cad33f7a45d179cce57d3856
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/alembic/default.nix | 4 ++--
+ pkgs/development/python-modules/allpairspy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/alembic/default.nix b/pkgs/development/python-modules/alembic/default.nix
-index cc12243ab403..b93843acea1c 100644
---- a/pkgs/development/python-modules/alembic/default.nix
-+++ b/pkgs/development/python-modules/alembic/default.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/development/python-modules/allpairspy/default.nix b/pkgs/development/python-modules/allpairspy/default.nix
+index d1f97d8e7c72..e64a6004b789 100644
+--- a/pkgs/development/python-modules/allpairspy/default.nix
++++ b/pkgs/development/python-modules/allpairspy/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "alembic";
--  version = "1.0.3";
-+  version = "1.0.6";
+   pname = "allpairspy";
+-  version = "2.4.1";
++  version = "2.4.3";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "4b6ff7433247fe80b6ef522ef3763acb959cbdef027d03f76f4cd3c7118c1872";
-+    sha256 = "35660f7e6159288e2be111126be148ef04cbf7306da73c8b8bd4400837bb08e3";
+-    sha256 = "e8b35751f91692bf0318091b3f44cdf9bbbe3f37a2ff4786eaffc09dc7114fb3";
++    sha256 = "8ce160db245375a5ccf0831be77cd98394f514c1b3501ddff5f8edb780ee1748";
    };
  
-   buildInputs = [ pytest pytestcov mock coverage ];
+   propagatedBuildInputs = [ six ];
