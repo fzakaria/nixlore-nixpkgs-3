@@ -1,39 +1,65 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] flatpak: 1.1.3 -> 1.2.3
-Date: Sat, 19 Jan 2019 03:39:48 +0000
-Message-ID: <54299.patch.a5837865c0fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] xdg-desktop-portal: fix paths
+Date: Sat, 19 Jan 2019 03:39:49 +0000
+Message-ID: <54299.patch.5a3137829126@nixpkgs.nixlore.dev>
 In-Reply-To: <54299@nixpkgs.nixlore.dev>
 References: <54299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54299/commits/a5837865c0fab46d2000a0b5cb87faa273e4b9db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54299/commits/5a31378291262030564ee42f2ea676c13dfb0943
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/flatpak/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../libraries/xdg-desktop-portal/default.nix        |  8 ++++++--
+ .../libraries/xdg-desktop-portal/fix-paths.patch    | 13 +++++++++++++
+ 2 files changed, 19 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/libraries/xdg-desktop-portal/fix-paths.patch
 
-diff --git a/pkgs/development/libraries/flatpak/default.nix b/pkgs/development/libraries/flatpak/default.nix
-index ebf55dcd194c..1c4b6ea8c722 100644
---- a/pkgs/development/libraries/flatpak/default.nix
-+++ b/pkgs/development/libraries/flatpak/default.nix
-@@ -5,14 +5,14 @@
+diff --git a/pkgs/development/libraries/xdg-desktop-portal/default.nix b/pkgs/development/libraries/xdg-desktop-portal/default.nix
+index 22b3713dd576..0fdcb684b2d5 100644
+--- a/pkgs/development/libraries/xdg-desktop-portal/default.nix
++++ b/pkgs/development/libraries/xdg-desktop-portal/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, fetchpatch, autoreconfHook, pkgconfig, libxml2, glib, pipewire, fontconfig, flatpak, acl, dbus, fuse, wrapGAppsHook, gnome3 }:
++{ stdenv, fetchFromGitHub, substituteAll, autoreconfHook, pkgconfig, libxml2, glib, pipewire, fontconfig, flatpak, gsettings-desktop-schemas, acl, dbus, fuse, wrapGAppsHook }:
  
  stdenv.mkDerivation rec {
-   pname = "flatpak";
--  version = "1.1.3";
-+  version = "1.2.3";
- 
-   # TODO: split out lib once we figure out what to do with triggerdir
-   outputs = [ "out" "man" "doc" "installedTests" ];
- 
-   src = fetchurl {
-     url = "https://github.com/flatpak/flatpak/releases/download/${version}/${pname}-${version}.tar.xz";
--    sha256 = "12xqhszx50pmw2nx7n1pym7n47z95ddwwkyx35bfgmxsd9hjpmh2";
-+    sha256 = "0i0dn3w3545lvmjlzqj3j70lk8yrq64r9frp1rk6a161gwq20ixv";
-   };
+   pname = "xdg-desktop-portal";
+@@ -15,10 +15,14 @@ stdenv.mkDerivation rec {
  
    patches = [
+     ./respect-path-env-var.patch
++    (substituteAll {
++      src = ./fix-paths.patch;
++      inherit flatpak;
++    })
+   ];
+ 
+   nativeBuildInputs = [ autoreconfHook pkgconfig libxml2 wrapGAppsHook ];
+-  buildInputs = [ glib pipewire fontconfig flatpak acl dbus fuse gnome3.gsettings-desktop-schemas ];
++  buildInputs = [ glib pipewire fontconfig flatpak acl dbus fuse gsettings-desktop-schemas ];
+ 
+   doCheck = true; # XXX: investigate!
+ 
+diff --git a/pkgs/development/libraries/xdg-desktop-portal/fix-paths.patch b/pkgs/development/libraries/xdg-desktop-portal/fix-paths.patch
+new file mode 100644
+index 000000000000..f4b103eb38b1
+--- /dev/null
++++ b/pkgs/development/libraries/xdg-desktop-portal/fix-paths.patch
+@@ -0,0 +1,13 @@
++diff --git a/src/notification.c b/src/notification.c
++index 1367114..72ba033 100644
++--- a/src/notification.c
+++++ b/src/notification.c
++@@ -401,7 +401,7 @@ validate_icon_more (GVariant *v)
++   int status;
++   g_autofree char *err = NULL;
++   g_autoptr(GError) error = NULL;
++-  const char *icon_validator = LIBEXECDIR "/flatpak-validate-icon";
+++  const char *icon_validator = "@flatpak@/libexec/flatpak-validate-icon";
++   const char *args[6];
++
++   if (G_IS_THEMED_ICON (icon))
