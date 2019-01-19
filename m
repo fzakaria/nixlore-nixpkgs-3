@@ -1,12 +1,12 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] python.pkgs.pygtk: fix build
-Date: Sat, 19 Jan 2019 08:26:13 +0000
-Message-ID: <54306.patch.9e9dc22c44c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] python.pkgs.dbus-python: fix build
+Date: Sat, 19 Jan 2019 08:26:14 +0000
+Message-ID: <54306.patch.9aad60b30fc9@nixpkgs.nixlore.dev>
 In-Reply-To: <54306@nixpkgs.nixlore.dev>
 References: <54306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54306/commits/9e9dc22c44c551da1e12573d4e341c31c948ef30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54306/commits/9aad60b30fc9522538b25d8c13b8ebf6e80eef6d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,22 +14,18 @@ Content-Transfer-Encoding: 8bit
 
 adds missing pkg-config
 ---
- pkgs/top-level/python-packages.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/top-level/python-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9c527ccf65db..80bc07816648 100644
+index 80bc07816648..2de1c11c4cc5 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -584,7 +584,10 @@ in {
+@@ -325,6 +325,7 @@ in {
+   exchangelib = callPackage ../development/python-modules/exchangelib { };
  
-   pygtail = callPackage ../development/python-modules/pygtail { };
- 
--  pygtk = callPackage ../development/python-modules/pygtk { libglade = null; };
-+  pygtk = callPackage ../development/python-modules/pygtk {
+   dbus-python = callPackage ../development/python-modules/dbus {
 +    inherit (pkgs) pkgconfig;
-+    libglade = null;
-+  };
- 
-   pygtksourceview = callPackage ../development/python-modules/pygtksourceview { };
+     dbus = pkgs.dbus;
+   };
  
