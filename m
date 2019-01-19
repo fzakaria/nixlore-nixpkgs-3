@@ -1,50 +1,66 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Help needed] energyplus: init at 9.0.1
-Date: Sat, 19 Jan 2019 09:32:17 +0000
-Message-ID: <54307@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] energyplus: init at 9.0.1
+Date: Sat, 19 Jan 2019 09:32:18 +0000
+Message-ID: <54307.patch.3e7aefae4a2f@nixpkgs.nixlore.dev>
+In-Reply-To: <54307@nixpkgs.nixlore.dev>
+References: <54307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54307/commits/3e7aefae4a2ff0ce383ab4940b0989d2e4f4caf1
 X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add EnergyPlus https://energyplus.net/
-
-This is work in progress, I opened this pull request already now so that I could perhaps get some help.
-
-I can build the package like this:
-```
-nix-build '<nixpkgs>' -A energyplus
-```
-But when I try to run the compiled binary, I get:
-```
-$ result/energyplus
-result/energyplus: symbol lookup error: /nix/store/vdj3wf599ry7ls6ghlh1mfss56vv31pm-energyplus/libenergyplusapi.so.9.0.1: undefined symbol: XXX
-```
-I have no idea what is this symbol `XXX`, why it's missing and how to make it available.. Any ideas how to fix this?
-
-Here are the official build instructions: https://github.com/NREL/EnergyPlus/wiki/BuildingEnergyPlus
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../science/misc/energyplus/default.nix       | 27 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/applications/science/misc/energyplus/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54307
-base-commit: aaff01ecbf993100a3704f843bfe27e0bc2ce0c3
+diff --git a/pkgs/applications/science/misc/energyplus/default.nix b/pkgs/applications/science/misc/energyplus/default.nix
+new file mode 100644
+index 000000000000..90cf9cc13a63
+--- /dev/null
++++ b/pkgs/applications/science/misc/energyplus/default.nix
+@@ -0,0 +1,27 @@
++{ stdenv, fetchFromGitHub, cmake, python }:
++
++stdenv.mkDerivation rec {
++
++  name = "energyplus";
++  version = "9.0.1";
++
++  src = fetchFromGitHub {
++    owner = "NREL";
++    repo = "EnergyPlus";
++    rev = "v${version}";
++    sha256 = "1578iv879dsyjssq0slfmyk1a3dpsg8xswrskwin7n6l0iasy1hc";
++  };
++
++  buildInputs = [ cmake python ];
++
++  # cmakeFlags = [
++  #   "-DBUILD_FORTRAN=ON"
++  # ];
++
++  meta = with stdenv.lib; {
++    description = "A whole building energy simulation program";
++    homepage = https://energyplus.net/;
++    maintainers = with maintainers; [ jluttine ];
++  };
++
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8d00a87c336d..56a7f7624889 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2516,6 +2516,8 @@ in
+     tinyxml2 = tinyxml-2;
+   };
+ 
++  energyplus = callPackage ../applications/science/misc/energyplus { };
++
+   enscript = callPackage ../tools/text/enscript { };
+ 
+   entr = callPackage ../tools/misc/entr { };
