@@ -1,54 +1,37 @@
-From: "Stephen" <stephengroat@users.noreply.github.com>
+From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] freetype: 2.9 -> 2.9.1
-Date: Sat, 19 Jan 2019 08:25:17 +0000
-Message-ID: <54306.patch.ff8d76ab3e9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] glib: fix libgio segfaults
+Date: Sat, 19 Jan 2019 08:25:18 +0000
+Message-ID: <54306.patch.462a6d32501b@nixpkgs.nixlore.dev>
 In-Reply-To: <54306@nixpkgs.nixlore.dev>
 References: <54306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54306/commits/ff8d76ab3e9d3ce69cb670d31825526f014fc80c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54306/commits/462a6d32501b204944a9ef3f04a6d28f28c36cbc
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-exclude freetype-config
----
- pkgs/development/libraries/freetype/default.nix | 12 +++---------
- 1 file changed, 3 insertions(+), 9 deletions(-)
+In particular this fixes the libmediaart tests.
 
-diff --git a/pkgs/development/libraries/freetype/default.nix b/pkgs/development/libraries/freetype/default.nix
-index 59ffd47c3104..b7189e26699c 100644
---- a/pkgs/development/libraries/freetype/default.nix
-+++ b/pkgs/development/libraries/freetype/default.nix
-@@ -14,7 +14,7 @@ let
+closes https://github.com/NixOS/nixpkgs/issues/53701
+---
+ pkgs/development/libraries/glib/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
+index 37275489cc3d..8bfca47a3b44 100644
+--- a/pkgs/development/libraries/glib/default.nix
++++ b/pkgs/development/libraries/glib/default.nix
+@@ -70,6 +70,11 @@ stdenv.mkDerivation rec {
+         url = https://gitlab.gnome.org/GNOME/glib/commit/85c4031696add9797e2334ced20678edcd96c869.patch;
+         sha256 = "1hmyvhx89wip2a26gk1rvd87k0pjfia51s0ysybjyzf5f1pzw877";
+       })
++      # https://gitlab.gnome.org/GNOME/glib/issues/1645
++      (fetchpatch {
++        url = https://gitlab.gnome.org/GNOME/glib/commit/e695ca9f310c393d8f39694f77471dbcb06daa9e.diff;
++        sha256 = "1jkb2bdnni0xdyn86xrx9z0fdwxrm7y08lagz8x5x01wglkwa26w";
++      })
+     ];
  
- in stdenv.mkDerivation rec {
-   name = "freetype-${version}";
--  version = "2.9";
-+  version = "2.9.1";
- 
-   meta = with stdenv.lib; {
-     description = "A font rendering engine";
-@@ -33,7 +33,7 @@ in stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "mirror://savannah/freetype/${name}.tar.bz2";
--    sha256 = "12jcdz1in20yaa55izxalg3hm1pf7nydfrzps5bzb4zgihybmzz6";
-+    sha256 = "0kg8w6qyiizlyzh4a8lpzslipcbv96hcg3rqqpnxba8ffbm8g3fv";
-   };
- 
-   propagatedBuildInputs = [ zlib bzip2 libpng ]; # needed when linking against freetype
-@@ -61,11 +61,5 @@ in stdenv.mkDerivation rec {
- 
-   doCheck = true;
- 
--  postInstall = glib.flattenInclude + ''
--    substituteInPlace $dev/bin/freetype-config \
--      --replace ${buildPackages.pkgconfig} ${pkgconfig}
--
--    wrapProgram "$dev/bin/freetype-config" \
--      --set PKG_CONFIG_PATH "$PKG_CONFIG_PATH:$dev/lib/pkgconfig"
--  '';
-+  postInstall = glib.flattenInclude;
- }
+   outputs = [ "bin" "out" "dev" "devdoc" ];
