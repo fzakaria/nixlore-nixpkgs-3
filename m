@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Nirvandil" <Nirvandil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib2geom: init at 1.0
-Date: Sat, 19 Jan 2019 07:10:05 +0000
-Message-ID: <50286.c455756235@nixpkgs.nixlore.dev>
-In-Reply-To: <50286@nixpkgs.nixlore.dev>
-References: <50286@nixpkgs.nixlore.dev>
+Subject: Re: Jetbrains IDEs don't use user cursor theme
+Date: Sat, 19 Jan 2019 22:43:08 +0000
+Message-ID: <50344.c455821371@nixpkgs.nixlore.dev>
+In-Reply-To: <50344@nixpkgs.nixlore.dev>
+References: <50344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50286#issuecomment-455756235
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50344#issuecomment-455821371
+X-GitHub-Login: Nirvandil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I pushed the alpha version of Inkscape so we could test this better.
+Same here (with Intellij IDEA). It would be nice to make them respect user cursor theme, because default one looks really ugly.
