@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <freddyrietdijk@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] python: cmd2: 0.9.6 -> 0.9.7
-Date: Sat, 19 Jan 2019 08:26:32 +0000
-Message-ID: <54306.patch.1e1d7d4f2413@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] python: cornice: 3.4.2 -> 3.4.4
+Date: Sat, 19 Jan 2019 08:26:33 +0000
+Message-ID: <54306.patch.58b4c493ab9f@nixpkgs.nixlore.dev>
 In-Reply-To: <54306@nixpkgs.nixlore.dev>
 References: <54306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54306/commits/1e1d7d4f24132868a40316132202732d427122ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54306/commits/58b4c493ab9fa7d1e8bd9a2b794d53280a80cb7e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cmd2/default.nix | 4 ++--
+ pkgs/development/python-modules/cornice/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cmd2/default.nix b/pkgs/development/python-modules/cmd2/default.nix
-index 019ab4e6cdd8..612439b0656f 100644
---- a/pkgs/development/python-modules/cmd2/default.nix
-+++ b/pkgs/development/python-modules/cmd2/default.nix
-@@ -6,11 +6,11 @@
- }:
+diff --git a/pkgs/development/python-modules/cornice/default.nix b/pkgs/development/python-modules/cornice/default.nix
+index 2c7660807d69..5a341168e8d6 100644
+--- a/pkgs/development/python-modules/cornice/default.nix
++++ b/pkgs/development/python-modules/cornice/default.nix
+@@ -9,11 +9,11 @@
+ 
  buildPythonPackage rec {
-   pname = "cmd2";
--  version = "0.9.6";
-+  version = "0.9.7";
+   pname = "cornice";
+-  version = "3.4.2";
++  version = "3.4.4";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0279p76n6yny6psys9fc6yjdrqiisbpmrl59a2vxy56hi7094kaw";
-+    sha256 = "b04a3421be2ae35e7e8347e29c2f3960eed38d0163e312845147d5d828a09379";
+-    sha256 = "c88f246aa6a84a0cdbaa8231a062c60e18ad9c0a65dc178f536ce5eb3a831418";
++    sha256 = "1355f998ac6af53bda985e13ed0695cd206b0a3f14657b83979b31bbc72f1acb";
    };
  
-   LC_ALL="en_US.UTF-8";
+   propagatedBuildInputs = [ pyramid simplejson six venusian ];
