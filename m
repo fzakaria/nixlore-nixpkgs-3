@@ -1,15 +1,15 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "pinage404" <pinage404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] msmtp: Configure sysconfdir to point to /etc
-Date: Sat, 19 Jan 2019 22:50:47 +0000
-Message-ID: <54316.c455821813@nixpkgs.nixlore.dev>
-In-Reply-To: <54316@nixpkgs.nixlore.dev>
-References: <54316@nixpkgs.nixlore.dev>
+Subject: Re: Flatpak can't install application: Peer failed to perform TLS handshake
+Date: Sat, 19 Jan 2019 23:01:15 +0000
+Message-ID: <54322.closed.1547938875@nixpkgs.nixlore.dev>
+In-Reply-To: <54322@nixpkgs.nixlore.dev>
+References: <54322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54316#issuecomment-455821813
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54322
+X-GitHub-Login: pinage404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a nit pick, but it's good to suffix commit messages with the package attribute path, ie. `mstmp: ` in this case.
+Closed.
