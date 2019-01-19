@@ -1,15 +1,27 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mpv: Add javascript support
-Date: Sat, 19 Jan 2019 13:37:50 +0000
-Message-ID: <54315.merged.1547905070@nixpkgs.nixlore.dev>
-In-Reply-To: <54315@nixpkgs.nixlore.dev>
-References: <54315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.zm-py: init at 0.3.0
+Date: Sat, 19 Jan 2019 13:37:57 +0000
+Message-ID: <54317.rc249245251@nixpkgs.nixlore.dev>
+In-Reply-To: <54317.rc249244787@nixpkgs.nixlore.dev>
+References: <54317@nixpkgs.nixlore.dev> <54317.rc249244787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54315
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54317#discussion_r249245251
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2031aaff07abb083b670abec49bfd2ada6ad0c1c.
+> diff --git a/pkgs/development/python-modules/zm-py/default.nix b/pkgs/development/python-modules/zm-py/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  };
+> +
+> +  propagatedBuildInputs = [ requests ];
+> +
+> +  # tests are not running but really should
+> +  doCheck = false;
+> +
+> +  meta = with stdenv.lib; {
+
+Fixed
