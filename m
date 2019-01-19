@@ -1,40 +1,17 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docutils: use python3Packages
-Date: Sat, 19 Jan 2019 15:15:31 +0000
-Message-ID: <54325.patch.de550224fbf1@nixpkgs.nixlore.dev>
-In-Reply-To: <54325@nixpkgs.nixlore.dev>
-References: <54325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/postgresqlBackup: add backupAll option
+Date: Sat, 19 Jan 2019 15:16:12 +0000
+Message-ID: <54310.r194359452@nixpkgs.nixlore.dev>
+In-Reply-To: <54310@nixpkgs.nixlore.dev>
+References: <54310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54325/commits/de550224fbf100be7d2d58c95cb68281c4268fc2
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54310#pullrequestreview-194359452
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5a5b46ed862d..8feded0ff885 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8603,7 +8603,7 @@ in
- 
-   doclifter = callPackage ../development/tools/misc/doclifter { };
- 
--  docutils = pythonPackages.docutils;
-+  docutils = with python3Packages; toPythonApplication docutils;
- 
-   doctl = callPackage ../development/tools/doctl { };
- 
-@@ -18358,8 +18358,6 @@ in
-     x11Support         = !stdenv.isDarwin;
-     xineramaSupport    = !stdenv.isDarwin;
-     xvSupport          = !stdenv.isDarwin;
--    # Use docutils from python3 to avoid python2 in the closure
--    inherit (python3Packages) docutils;
-   };
- 
-   mpv-with-scripts = callPackage ../applications/video/mpv/wrapper.nix { };
+Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>
