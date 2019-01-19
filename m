@@ -1,35 +1,33 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] spin: use dropbox "mirror" again to avoid problems
-Date: Sat, 19 Jan 2019 03:35:31 +0000
-Message-ID: <54298.patch.6507d48edae6@nixpkgs.nixlore.dev>
-In-Reply-To: <54298@nixpkgs.nixlore.dev>
-References: <54298@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] xdg-desktop-portal{,-gtk}: 1.1.0 -> 1.2.0
+Date: Sat, 19 Jan 2019 03:39:46 +0000
+Message-ID: <54299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54298/commits/6507d48edae6a54fa8e05b7e13638e99dbd46f19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54299
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/spin/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/analysis/spin/default.nix b/pkgs/development/tools/analysis/spin/default.nix
-index 8717c99cb46e..fbb7eca0ef51 100644
---- a/pkgs/development/tools/analysis/spin/default.nix
-+++ b/pkgs/development/tools/analysis/spin/default.nix
-@@ -11,7 +11,11 @@ in stdenv.mkDerivation rec {
-   url-version = stdenv.lib.replaceChars ["."] [""] version;
- 
-   src = fetchurl {
--    url = "http://spinroot.com/spin/Src/spin${url-version}.tar.gz";
-+    # The homepage is behind CloudFlare anti-DDoS protection, which blocks cURL.
-+    # Dropbox mirror from developers:
-+    # https://www.dropbox.com/sh/fgzipzp4wpo3qc1/AADZPqS4aoR-pjNF6OQXRLQHa
-+    # (note that this URL doesn't work aross versions and hash should come from official site)
-+    url = "https://www.dropbox.com/sh/fgzipzp4wpo3qc1/AABtxFePMJmPxsxSvU5cpxh8a/spin${url-version}.tar.gz?raw=1";
-     sha256 = "07b7wk3qyfnp4pgwicqd33l7i1krzyihx0cf9zkv81ywaklf5vll";
-   };
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54299
+base-commit: e5a937bbdf197d9b611e9b9302304a4b22f8cb28
