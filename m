@@ -1,40 +1,42 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] sudo: 1.8.26 -> 1.8.27
-Date: Sat, 19 Jan 2019 08:25:38 +0000
-Message-ID: <54306.patch.0b0284867ba8@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] lzip: 1.20 -> 1.21
+Date: Sat, 19 Jan 2019 08:25:39 +0000
+Message-ID: <54306.patch.09cc811fd160@nixpkgs.nixlore.dev>
 In-Reply-To: <54306@nixpkgs.nixlore.dev>
 References: <54306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54306/commits/0b0284867ba8f8c04c955fee1934b10b0505f2c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54306/commits/09cc811fd16032f4a2c39e049653a707ec60b5cb
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.sudo.ws/stable.html#1.8.27
+NEWS file from tarball
+(don't see it on the mailing list for whatever reason,
+maybe I'm just blind O:))
+https://gist.github.com/dtzWill/4029f87c33939795a365939d06a8ef18
 ---
- pkgs/tools/security/sudo/default.nix | 4 ++--
+ pkgs/tools/compression/lzip/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/sudo/default.nix b/pkgs/tools/security/sudo/default.nix
-index 56848af71f65..9714943b30d5 100644
---- a/pkgs/tools/security/sudo/default.nix
-+++ b/pkgs/tools/security/sudo/default.nix
-@@ -5,14 +5,14 @@
- }:
+diff --git a/pkgs/tools/compression/lzip/default.nix b/pkgs/tools/compression/lzip/default.nix
+index 6b1d123a0668..dfd91bf37d34 100644
+--- a/pkgs/tools/compression/lzip/default.nix
++++ b/pkgs/tools/compression/lzip/default.nix
+@@ -2,13 +2,13 @@
  
  stdenv.mkDerivation rec {
--  name = "sudo-1.8.26";
-+  name = "sudo-1.8.27";
+   name = "lzip-${version}";
+-  version = "1.20";
++  version = "1.21";
+ 
+   nativeBuildInputs = [ texinfo ];
  
    src = fetchurl {
-     urls =
-       [ "ftp://ftp.sudo.ws/pub/sudo/${name}.tar.gz"
-         "ftp://ftp.sudo.ws/pub/sudo/OLD/${name}.tar.gz"
-       ];
--    sha256 = "1qpyyfga8rs02p3186sns8qvh2bzwa48ka845nrcqh83dyd23nj0";
-+    sha256 = "1h1f7v9pv0rzp14cxzv8kaa8mdd717fbqv83l7c5dvvi8jwnisvv";
+     url = "mirror://savannah/lzip/${name}.tar.gz";
+-    sha256 = "0319q59kb8g324wnj7xzbr7vvlx5bcs13lr34j0zb3kqlyjq2fy9";
++    sha256 = "12qdcw5k1cx77brv9yxi1h4dzwibhfmdpigrj43nfk8nscwm12z4";
    };
  
-   prePatch = ''
+   configureFlags = [
