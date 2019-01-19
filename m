@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] attr: fix issues with 2.4.48
-Date: Sat, 19 Jan 2019 10:03:55 +0000
-Message-ID: <53946.merged.1547892235@nixpkgs.nixlore.dev>
-In-Reply-To: <53946@nixpkgs.nixlore.dev>
-References: <53946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel-remote: init at 2019-01-12
+Date: Sat, 19 Jan 2019 10:05:06 +0000
+Message-ID: <53840.c455766612@nixpkgs.nixlore.dev>
+In-Reply-To: <53840@nixpkgs.nixlore.dev>
+References: <53840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53946
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53840#issuecomment-455766612
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as fa565b651012b34cc9e154ee73906fc2839ce511.
+@GrahamcOfBorg build bazel-remote
