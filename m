@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "6AA4FD" <6AA4FD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncurses: 6.1-20181027 -> 6.1-20190112
-Date: Sat, 19 Jan 2019 08:10:26 +0000
-Message-ID: <54042.c455759445@nixpkgs.nixlore.dev>
-In-Reply-To: <54042@nixpkgs.nixlore.dev>
-References: <54042@nixpkgs.nixlore.dev>
+Subject: Re: overlays: not able to install derivations from an overlay
+Date: Sat, 19 Jan 2019 08:13:02 +0000
+Message-ID: <53926.c455759590@nixpkgs.nixlore.dev>
+In-Reply-To: <53926@nixpkgs.nixlore.dev>
+References: <53926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54042#issuecomment-455759445
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53926#issuecomment-455759590
+X-GitHub-Login: 6AA4FD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build ncurses
+man... do i feel foolish currently. thank you  for the help @matthewbauer @lheckemann
