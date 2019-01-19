@@ -1,37 +1,42 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.lablgtk: make glade support optional
-Date: Sat, 19 Jan 2019 13:54:20 +0000
-Message-ID: <54321@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.lablgtk: make glade support optional
+Date: Sat, 19 Jan 2019 13:54:21 +0000
+Message-ID: <54321.patch.6473000201a9@nixpkgs.nixlore.dev>
+In-Reply-To: <54321@nixpkgs.nixlore.dev>
+References: <54321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54321/commits/6473000201a956155385b899f80af175e7c3753c
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`gnome2.libglade` has been broken on darwin for a while (e.g., https://hydra.nixos.org/build/85407675).
-
-Disabling `Glade` and `GnomeCanvas` (which also depends on `libglade`) support breaks `monotoneViz`, and the GUI of `frama-c`.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/ocaml-modules/lablgtk/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54321
-base-commit: a7a8570eed03bec89306054bb766374dc5113eb1
+diff --git a/pkgs/development/ocaml-modules/lablgtk/default.nix b/pkgs/development/ocaml-modules/lablgtk/default.nix
+index 6b01929db768..5966e2c5e87e 100644
+--- a/pkgs/development/ocaml-modules/lablgtk/default.nix
++++ b/pkgs/development/ocaml-modules/lablgtk/default.nix
+@@ -1,4 +1,8 @@
+-{ stdenv, fetchurl, ocaml, findlib, pkgconfig, gtk2, libgnomecanvas, libglade, gtksourceview }:
++{ stdenv, fetchurl, ocaml, findlib, pkgconfig, gtk2, gtksourceview
++, gladeSupport ? !stdenv.isDarwin
++, libglade ? null
++, libgnomecanvas ? null
++}:
+ 
+ let param =
+   let check = stdenv.lib.versionAtLeast ocaml.version; in
+@@ -22,7 +26,8 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [ ocaml findlib gtk2 libgnomecanvas libglade gtksourceview ];
++  buildInputs = [ ocaml findlib gtk2 gtksourceview ]
++  ++ stdenv.lib.optionals gladeSupport [ libglade libgnomecanvas ];
+ 
+   configureFlags = [ "--with-libdir=$(out)/lib/ocaml/${ocaml.version}/site-lib" ];
+   buildFlags = "world";
