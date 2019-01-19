@@ -1,65 +1,36 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] vala: add setup hook
-Date: Sat, 19 Jan 2019 15:15:08 +0000
-Message-ID: <54324.patch.79ca7f4cb4ab@nixpkgs.nixlore.dev>
-In-Reply-To: <54324@nixpkgs.nixlore.dev>
-References: <54324@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docutils: use python3Packages
+Date: Sat, 19 Jan 2019 15:15:30 +0000
+Message-ID: <54325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54324/commits/79ca7f4cb4ab0842fd31ea3c1acfcb6f7baae55e
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54325
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add datadir containing vapidir to XDG_DATA_DIRS and move vapipdir to dev output.
----
- pkgs/development/compilers/vala/default.nix   |  7 ++++++-
- pkgs/development/compilers/vala/setup-hook.sh | 15 +++++++++++++++
- 2 files changed, 21 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/compilers/vala/setup-hook.sh
+###### Motivation for this change
+See https://github.com/NixOS/nixpkgs/commit/50028b2d7c1a8e4b39de54db2cbd84c8c143a4ef.
 
-diff --git a/pkgs/development/compilers/vala/default.nix b/pkgs/development/compilers/vala/default.nix
-index 5f21399229a5..d94437b6a167 100644
---- a/pkgs/development/compilers/vala/default.nix
-+++ b/pkgs/development/compilers/vala/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, lib, fetchurl, fetchpatch, pkgconfig, flex, bison, libxslt, autoconf, automake, autoreconfHook
--, graphviz, glib, libiconv, libintl, libtool, expat
-+, graphviz, glib, libiconv, libintl, libtool, expat, substituteAll
- }:
- 
- let
-@@ -45,6 +45,11 @@ let
-     name = "vala-${version}";
-     version = "${major}.${minor}";
- 
-+    setupHook = substituteAll {
-+      src = ./setup-hook.sh;
-+      apiVersion = major;
-+    };
-+
-     src = fetchurl {
-       url = "mirror://gnome/sources/vala/${major}/${name}.tar.xz";
-       inherit sha256;
-diff --git a/pkgs/development/compilers/vala/setup-hook.sh b/pkgs/development/compilers/vala/setup-hook.sh
-new file mode 100644
-index 000000000000..8252143e998b
---- /dev/null
-+++ b/pkgs/development/compilers/vala/setup-hook.sh
-@@ -0,0 +1,15 @@
-+make_vala_find_vapi_files() {
-+    # XDG_DATA_DIRS: required for finding .vapi files
-+    if [ -d "$1/share/vala/vapi" -o -d "$1/share/vala-@apiVersion@/vapi" ]; then
-+      addToSearchPath XDG_DATA_DIRS $1/share
-+    fi
-+}
-+
-+addEnvHooks "$hostOffset" make_vala_find_vapi_files
-+
-+_multioutMoveVapiDirs() {
-+  moveToOutput share/vala/vapi "${!outputDev}"
-+  moveToOutput share/vala-@apiVersion@/vapi "${!outputDev}"
-+}
-+
-+preFixupHooks+=(_multioutMoveVapiDirs)
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @adisbladis
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54325
+base-commit: d2f39adea91aa8d682a7c3b06a08ff0050781d21
