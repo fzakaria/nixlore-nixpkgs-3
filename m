@@ -1,15 +1,27 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] uboot: add RockPro64 support, fix Rock64 build, misc related changes
-Date: Sat, 19 Jan 2019 02:18:26 +0000
-Message-ID: <53170.c455740937@nixpkgs.nixlore.dev>
-In-Reply-To: <53170@nixpkgs.nixlore.dev>
-References: <53170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qMasterPassword: init at 1.2.2
+Date: Sat, 19 Jan 2019 18:00:23 +0000
+Message-ID: <53452.rc249252459@nixpkgs.nixlore.dev>
+In-Reply-To: <53452.patch.c53fe37d0e7f@nixpkgs.nixlore.dev>
+References: <53452@nixpkgs.nixlore.dev> <53452.patch.c53fe37d0e7f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53170#issuecomment-455740937
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53452#discussion_r249252459
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I made `ubootRock64` and `ubootRockPro64` use dtc 1.4.5. This requires some kind of ugly code but I don't see a better way of doing it.
+> diff --git a/pkgs/applications/misc/qMasterPassword/default.nix b/pkgs/applications/misc/qMasterPassword/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +    mv data/icons/* $out/share/icons/qmasterpassword
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +      description = "Stateless Master Password Manager";
+> +      homepage = https://github.com/bkueng/qMasterPassword;
+> +      license = licenses.gpl3;
+> +      maintainers = [ maintainers.tadeokondrak ];
+
+You need to define `meta.platforms` (https://nixos.org/nixpkgs/manual/#chap-meta)
