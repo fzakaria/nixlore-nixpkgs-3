@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Sources for ncurses-6.1-20181027 are no longer available on the mirror
-Date: Sat, 19 Jan 2019 08:10:08 +0000
-Message-ID: <54288.c455759426@nixpkgs.nixlore.dev>
-In-Reply-To: <54288@nixpkgs.nixlore.dev>
-References: <54288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia_x11: 415.25 -> 415.27
+Date: Sat, 19 Jan 2019 08:22:11 +0000
+Message-ID: <54296.merged.1547886131@nixpkgs.nixlore.dev>
+In-Reply-To: <54296@nixpkgs.nixlore.dev>
+References: <54296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54288#issuecomment-455759426
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54296
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#54042 should fix this
+Merged into master as aaff01ecbf993100a3704f843bfe27e0bc2ce0c3.
