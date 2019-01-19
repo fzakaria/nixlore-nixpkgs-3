@@ -1,15 +1,30 @@
-From: "lblasc" <lblasc@users.noreply.github.com>
+From: "tex" <tex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rust: 1.31.0 -> 1.32.0
-Date: Sat, 19 Jan 2019 21:21:53 +0000
-Message-ID: <54323.c455816178@nixpkgs.nixlore.dev>
-In-Reply-To: <54323@nixpkgs.nixlore.dev>
-References: <54323@nixpkgs.nixlore.dev>
+Subject: pulseeffects requires gnome3-dconf
+Date: Sat, 19 Jan 2019 21:27:22 +0000
+Message-ID: <54341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54323#issuecomment-455816178
-X-GitHub-Login: lblasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54341
+X-GitHub-Login: tex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's true for rustc, it gets jemalloc from crate now, only for selected architectures. What is relevant (see rust-lang/rust@61e8944) that they removed bundled jemalloc and option to build with external one.
+## Issue description
+'''
+dconf-WARNING **: failed to commit changes to dconf: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name ca.desrt.dconf was not provided by any .service files
+'''
+
+I know about #41886, but this is not a service and it would be awesome if installing pulseaudio bring automaticaly that programs.dconf.enable = true.
+
+### Steps to reproduce
+
+
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/54341
