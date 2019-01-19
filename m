@@ -1,12 +1,12 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluidsynth: 2.0.2 -> 2.0.3
-Date: Sat, 19 Jan 2019 08:27:17 +0000
-Message-ID: <54219.merged.1547886437@nixpkgs.nixlore.dev>
-In-Reply-To: <54219@nixpkgs.nixlore.dev>
-References: <54219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lzip: 1.20 -> 1.21
+Date: Sat, 19 Jan 2019 08:27:50 +0000
+Message-ID: <54178.merged.1547886470@nixpkgs.nixlore.dev>
+In-Reply-To: <54178@nixpkgs.nixlore.dev>
+References: <54178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54178
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
