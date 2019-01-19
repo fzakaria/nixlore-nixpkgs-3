@@ -1,15 +1,40 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <freddyrietdijk@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: 18.3.1 -> 18.3.2
+Subject: [PATCH 077/100] python: bayespy: 0.5.17 -> 0.5.18
 Date: Sat, 19 Jan 2019 08:26:23 +0000
-Message-ID: <54300.merged.1547886383@nixpkgs.nixlore.dev>
-In-Reply-To: <54300@nixpkgs.nixlore.dev>
-References: <54300@nixpkgs.nixlore.dev>
+Message-ID: <54306.patch.3d1da7b1e742@nixpkgs.nixlore.dev>
+In-Reply-To: <54306@nixpkgs.nixlore.dev>
+References: <54306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54306/commits/3d1da7b1e742fb73219c43ef443a514e43fd273d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f268eb66832d78541bf8dd3e496b8c793abe2d1b.
+---
+ pkgs/development/python-modules/bayespy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/bayespy/default.nix b/pkgs/development/python-modules/bayespy/default.nix
+index ff4b7fcb5317..430e7c3da8aa 100644
+--- a/pkgs/development/python-modules/bayespy/default.nix
++++ b/pkgs/development/python-modules/bayespy/default.nix
+@@ -4,7 +4,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "bayespy";
+-  version = "0.5.17";
++  version = "0.5.18";
+ 
+   # Python 2 not supported and not some old Python 3 because MPL doesn't support
+   # them properly.
+@@ -12,7 +12,7 @@ buildPythonPackage rec {
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "2e04cd9873eea6891ea8dfd5fc6d718727ea7cc416bc2ced50e00a741386925f";
++    sha256 = "86c453d827b8d6c3574ec306f6fadfc5028614e1cd46676841336e6787a7496a";
+   };
+ 
+   checkInputs = [ pytest glibcLocales ];
