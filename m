@@ -1,50 +1,34 @@
-From: "Herman Fries" <baracoder@googlemail.com>
+From: "witkamp" <witkamp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] springLobby: Fix TLS problems on downloads
-Date: Sat, 19 Jan 2019 00:34:42 +0000
-Message-ID: <54292.patch.42cfe5724588@nixpkgs.nixlore.dev>
-In-Reply-To: <54292@nixpkgs.nixlore.dev>
-References: <54292@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gcc-arm-embedded: fix MANPATH
+Date: Sat, 19 Jan 2019 00:35:11 +0000
+Message-ID: <54293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54292/commits/42cfe572458821bd848a81c2066a934171e89222
-X-GitHub-Login: baracoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54293
+X-GitHub-Login: witkamp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/spring/fix-certs.patch | 11 +++++++++++
- pkgs/games/spring/springlobby.nix |  2 +-
- 2 files changed, 12 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/games/spring/fix-certs.patch
+###### Motivation for this change
+Fix isssue #54291
 
-diff --git a/pkgs/games/spring/fix-certs.patch b/pkgs/games/spring/fix-certs.patch
-new file mode 100644
-index 000000000000..b31160a05cc6
---- /dev/null
-+++ b/pkgs/games/spring/fix-certs.patch
-@@ -0,0 +1,11 @@
-+--- a/src/downloader/lib/src/Downloader/CurlWrapper.cpp
-++++ b/src/downloader/lib/src/Downloader/CurlWrapper.cpp
-+@@ -108,7 +108,6 @@
-+ 		if (res != CURLE_OK) {
-+ 			LOG_WARN("Error setting CURLOPT_CAPATH: %d", res);
-+ 		}
-+-		return;
-+ 	}
-+ 
-+ 	const std::string cafile = GetCAFilePath();
-+
-diff --git a/pkgs/games/spring/springlobby.nix b/pkgs/games/spring/springlobby.nix
-index fa7fad3ecd92..8df4450d13d1 100644
---- a/pkgs/games/spring/springlobby.nix
-+++ b/pkgs/games/spring/springlobby.nix
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
-     boost libpng libX11 libnotify gtk2 doxygen makeWrapper glib minizip alure
-   ];
- 
--  patches = [ ./revert_58b423e.patch ]; # Allows springLobby to continue using system installed spring until #707 is fixed
-+  patches = [ ./revert_58b423e.patch ./fix-certs.patch ]; # Allows springLobby to continue using system installed spring until #707 is fixed
- 
-   enableParallelBuilding = true;
- 
+###### Things done
+Add symlink to fix MANPATH 
+
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54293
+base-commit: 69c050c60b97f12283a229f4e8644e5c9db9754e
