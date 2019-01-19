@@ -1,15 +1,35 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] Merge staging into staging-next
-Date: Sat, 19 Jan 2019 15:15:06 +0000
-Message-ID: <54324.patch.492f3c3faa08@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] gobject-introspection.setupHook: limit XDG_DATA_DIRS
+Date: Sat, 19 Jan 2019 15:15:07 +0000
+Message-ID: <54324.patch.b766ec29a78b@nixpkgs.nixlore.dev>
 In-Reply-To: <54324@nixpkgs.nixlore.dev>
 References: <54324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54324/commits/492f3c3faa081329d7a7667b39c53cf12811964e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54324/commits/b766ec29a78b0a90734f07d512a136b3e0e18b45
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 492f3c3faa081329d7a7667b39c53cf12811964e is a merge and has no patch of its own.]
+The setup hook was adding share directory to XDG_DATA_DIRS variable whenever
+it existed, even when gir-1.0 subdirectory did not.
+---
+ .../development/libraries/gobject-introspection/setup-hook.sh | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/gobject-introspection/setup-hook.sh b/pkgs/development/libraries/gobject-introspection/setup-hook.sh
+index a79ce05a38df..a68d544cfbe5 100644
+--- a/pkgs/development/libraries/gobject-introspection/setup-hook.sh
++++ b/pkgs/development/libraries/gobject-introspection/setup-hook.sh
+@@ -4,8 +4,8 @@ make_gobject_introspection_find_gir_files() {
+       addToSearchPath GI_TYPELIB_PATH $1/lib/girepository-1.0
+     fi
+ 
+-    # XDG_DATA_DIRS: required for .gir files?
+-    if [ -d "$1/share" ]; then
++    # XDG_DATA_DIRS: required for finding .gir files
++    if [ -d "$1/share/gir-1.0" ]; then
+       addToSearchPath XDG_DATA_DIRS $1/share
+     fi
+ }
