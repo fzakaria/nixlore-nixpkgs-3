@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zfsUnstable: 0.8.0-rc2 -> 0.8.0-rc3
-Date: Sat, 19 Jan 2019 12:30:42 +0000
-Message-ID: <54258.rc249243813@nixpkgs.nixlore.dev>
-In-Reply-To: <54258.rc248973478@nixpkgs.nixlore.dev>
-References: <54258@nixpkgs.nixlore.dev> <54258.rc248973478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: use ${stdenv.shell} instead of /bin/sh where possible
+Date: Sat, 19 Jan 2019 13:15:52 +0000
+Message-ID: <54094.merged.1547903752@nixpkgs.nixlore.dev>
+In-Reply-To: <54094@nixpkgs.nixlore.dev>
+References: <54094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54258#discussion_r249243813
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54094
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
-> @@ -180,10 +181,10 @@ in {
-> [...]
->  
->      # this package should point to a version / git revision compatible with the latest kernel release
-> -    version = "0.8.0-rc2";
-> +    version = "0.8.0-rc3";
->  
-> -    rev = "af2e8411dacbc694b1aaf9074e68a9d12270e74c";
-> -    sha256 = "0wm7x9dwrw30jnjlnz6a224h88qd6a5794pzbjsih50lqb10g2gy";
-> +    rev = "9b626c126e78cdc36200b66c7cd1dc6a06cf400d";
-
-The has should change. Just put a nonsense hash there and you should see it change.
+Merged into staging as d531da6f8ae7a8dab806bcd3211cd84d2d189d24.
