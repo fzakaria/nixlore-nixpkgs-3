@@ -1,27 +1,15 @@
 From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.zm-py: init at 0.3.0
-Date: Sat, 19 Jan 2019 13:37:57 +0000
-Message-ID: <54317.rc249245251@nixpkgs.nixlore.dev>
-In-Reply-To: <54317.rc249244787@nixpkgs.nixlore.dev>
-References: <54317@nixpkgs.nixlore.dev> <54317.rc249244787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] msmtp: Configure sysconfdir to point to /etc
+Date: Sat, 19 Jan 2019 13:39:09 +0000
+Message-ID: <54316.c455781102@nixpkgs.nixlore.dev>
+In-Reply-To: <54316@nixpkgs.nixlore.dev>
+References: <54316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54317#discussion_r249245251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54316#issuecomment-455781102
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/zm-py/default.nix b/pkgs/development/python-modules/zm-py/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +  };
-> +
-> +  propagatedBuildInputs = [ requests ];
-> +
-> +  # tests are not running but really should
-> +  doCheck = false;
-> +
-> +  meta = with stdenv.lib; {
-
-Fixed
+And ```make install``` doesn't try to put something in there?
