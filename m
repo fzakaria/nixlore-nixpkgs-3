@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <freddyrietdijk@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] python.pkgs.sphinx: 1.7.9 -> 1.8.3
-Date: Sat, 19 Jan 2019 08:26:17 +0000
-Message-ID: <54306.patch.86f646da6720@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] python: alembic: 1.0.3 -> 1.0.6
+Date: Sat, 19 Jan 2019 08:26:18 +0000
+Message-ID: <54306.patch.216378768f1e@nixpkgs.nixlore.dev>
 In-Reply-To: <54306@nixpkgs.nixlore.dev>
 References: <54306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54306/commits/86f646da6720d4fb09edac42291dc85a1225a852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54306/commits/216378768f1ed5258fb0f33718e99aa26fb617fb
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sphinx/default.nix | 4 ++--
+ pkgs/development/python-modules/alembic/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sphinx/default.nix b/pkgs/development/python-modules/sphinx/default.nix
-index 831c527af0e6..4bea277a95b3 100644
---- a/pkgs/development/python-modules/sphinx/default.nix
-+++ b/pkgs/development/python-modules/sphinx/default.nix
-@@ -26,11 +26,11 @@
+diff --git a/pkgs/development/python-modules/alembic/default.nix b/pkgs/development/python-modules/alembic/default.nix
+index cc12243ab403..b93843acea1c 100644
+--- a/pkgs/development/python-modules/alembic/default.nix
++++ b/pkgs/development/python-modules/alembic/default.nix
+@@ -5,11 +5,11 @@
  
  buildPythonPackage rec {
-   pname = "sphinx";
--  version = "1.7.9";
-+  version = "1.8.3";
-   src = fetchPypi {
-     pname = "Sphinx";
-     inherit version;
--    sha256 = "217a7705adcb573da5bbe1e0f5cab4fa0bd89fd9342c9159121746f593c2d5a4";
-+    sha256 = "c4cb17ba44acffae3d3209646b6baec1e215cad3065e852c68cc569d4df1b9f8";
-   };
-   LC_ALL = "en_US.UTF-8";
+   pname = "alembic";
+-  version = "1.0.3";
++  version = "1.0.6";
  
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "4b6ff7433247fe80b6ef522ef3763acb959cbdef027d03f76f4cd3c7118c1872";
++    sha256 = "35660f7e6159288e2be111126be148ef04cbf7306da73c8b8bd4400837bb08e3";
+   };
+ 
+   buildInputs = [ pytest pytestcov mock coverage ];
