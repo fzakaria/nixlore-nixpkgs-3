@@ -1,45 +1,16 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "majewsky" <majewsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ant-theme: 1.2.0 -> 1.3.0
-Date: Sat, 19 Jan 2019 19:40:36 +0000
-Message-ID: <54333.patch.2f519fe80fcb@nixpkgs.nixlore.dev>
-In-Reply-To: <54333@nixpkgs.nixlore.dev>
-References: <54333@nixpkgs.nixlore.dev>
+Subject: consul: cluster encryption key ends up in world-readable /nix/store
+Date: Sat, 19 Jan 2019 19:44:27 +0000
+Message-ID: <54334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54333/commits/2f519fe80fcbfd4a471acd353b92566c79b39402
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54334
+X-GitHub-Login: majewsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/ant-theme/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Consul's configuration has the field `encrypt` where an encryption key can be given ([upstream documentation](https://www.consul.io/docs/agent/options.html#_encrypt)). This key can be given in `configuration.nix` as `services.consul.extraConfig.encrypt`, but this causes the key to end up in the `/nix/store`, as described in great detail in #24288. Following the mitigation suggested in there, there should be an option (e.g. `services.consul.encryptionKeyFile`) which allows to store the secret key in a not-world-readable file.
 
-diff --git a/pkgs/data/themes/ant-theme/default.nix b/pkgs/data/themes/ant-theme/default.nix
-index 8c4c865ef4ae..8ff869bc7aaa 100644
---- a/pkgs/data/themes/ant-theme/default.nix
-+++ b/pkgs/data/themes/ant-theme/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ant-theme";
--  version = "1.2.0";
-+  version = "1.3.0";
- 
-   src = fetchurl {
-     url = "https://github.com/EliverLara/Ant/releases/download/v${version}/Ant.tar";
--    sha256 = "15751pnb94g2wi6y932l3d7ksaz18402zbzp3l7ryy0lqwjnqvkj";
-+    sha256 = "1r795v96ywzcb4dq08q2fdbmfia32g36cc512mhy41s8fb1a47dz";
-   };
- 
-   propagatedUserEnvPkgs = [
-@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
- 
-   outputHashAlgo = "sha256";
-   outputHashMode = "recursive";
--  outputHash = "1fzy7bq5v9fzjpfxplvk0nwjgamcva83462gkz01lhr1mipb92h1";
-+  outputHash = "1gpacrmi5y87shp39jgy78n0ca2xdpvbqfh0mgldlxx99ca9rvvy";
- 
-   meta = with stdenv.lib; {
-     description = "A flat and light theme with a modern look";
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/54334
