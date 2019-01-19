@@ -1,51 +1,36 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Frederik Rietdijk" <freddyrietdijk@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] python.pkgs.pyatspi: fix build
-Date: Sat, 19 Jan 2019 08:26:16 +0000
-Message-ID: <54306.patch.19a93ec14771@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] python.pkgs.sphinx: 1.7.9 -> 1.8.3
+Date: Sat, 19 Jan 2019 08:26:17 +0000
+Message-ID: <54306.patch.86f646da6720@nixpkgs.nixlore.dev>
 In-Reply-To: <54306@nixpkgs.nixlore.dev>
 References: <54306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54306/commits/19a93ec147717fd63c3832cb98bf617ef090d49b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54306/commits/86f646da6720d4fb09edac42291dc85a1225a852
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-adds missing pkg-config
 ---
- pkgs/development/python-modules/pyatspi/default.nix | 3 ++-
- pkgs/top-level/python-packages.nix                  | 4 +++-
- 2 files changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/sphinx/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyatspi/default.nix b/pkgs/development/python-modules/pyatspi/default.nix
-index 539e16abe57d..0405b979c8f9 100644
---- a/pkgs/development/python-modules/pyatspi/default.nix
-+++ b/pkgs/development/python-modules/pyatspi/default.nix
-@@ -10,9 +10,10 @@ buildPythonPackage rec {
-     sha256 = "11g7dx21brfmi5vrq289cw983rydalx0cy91afv5gigyadsmyam2";
+diff --git a/pkgs/development/python-modules/sphinx/default.nix b/pkgs/development/python-modules/sphinx/default.nix
+index 831c527af0e6..4bea277a95b3 100644
+--- a/pkgs/development/python-modules/sphinx/default.nix
++++ b/pkgs/development/python-modules/sphinx/default.nix
+@@ -26,11 +26,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "sphinx";
+-  version = "1.7.9";
++  version = "1.8.3";
+   src = fetchPypi {
+     pname = "Sphinx";
+     inherit version;
+-    sha256 = "217a7705adcb573da5bbe1e0f5cab4fa0bd89fd9342c9159121746f593c2d5a4";
++    sha256 = "c4cb17ba44acffae3d3209646b6baec1e215cad3065e852c68cc569d4df1b9f8";
    };
- 
-+  nativeBuildInputs = [ pkgconfig ];
-+
-   buildInputs = [
-     at-spi2-core
--    pkgconfig
-     pygobject3
-   ];
- 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index da37e6e7b0ac..47d463464b35 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -531,7 +531,9 @@ in {
- 
-   pyannotate = callPackage ../development/python-modules/pyannotate { };
- 
--  pyatspi = callPackage ../development/python-modules/pyatspi { };
-+  pyatspi = callPackage ../development/python-modules/pyatspi {
-+    inherit (pkgs) pkgconfig;
-+  };
- 
-   pyaxmlparser = callPackage ../development/python-modules/pyaxmlparser { };
+   LC_ALL = "en_US.UTF-8";
  
