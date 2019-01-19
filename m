@@ -1,30 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] font-manager: 0.7.3.1 -> 0.7.4.1
-Date: Sat, 19 Jan 2019 18:56:30 +0000
-Message-ID: <54272.c455805917@nixpkgs.nixlore.dev>
-In-Reply-To: <54272@nixpkgs.nixlore.dev>
-References: <54272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "Add ssh backdoor to VM tests infrastructure."
+Date: Sat, 19 Jan 2019 19:15:19 +0000
+Message-ID: <54330.c455807262@nixpkgs.nixlore.dev>
+In-Reply-To: <54330@nixpkgs.nixlore.dev>
+References: <54330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54272#issuecomment-455805917
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54330#issuecomment-455807262
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @worldofpeace I've never used meson before.
-> 
-> I've tried using meson, but I've got some errors/warnings:
-> 
-> ```
-> lib/unicode/meson.build:23: WARNING: Passed invalid keyword argument "copy".
-> WARNING: This will become a hard error in the future.
-> lib/unicode/meson.build:23:0: ERROR:  Configure_file must have either "configuration" or "command".
-> ```
-> 
-> ```
-> WARNING: Unknown command line options: "auto_features"
-> This will become a hard error in a future Meson release.
-> ```
-
-I couldn't reproduce. I've made these changes in https://github.com/NixOS/nixpkgs/pull/54272/commits/baa4b0ca57bcafce50930cf5e03a472b89f5f8de
+Welp, the combination of (1) master having things to build (2) builders having misc. issues makes the ofborg tests inconclusive. I can vouch that the `[login installer.simpleUefiSystemdBoot]` tests were fine locally, just as they were with the developer serial console access enabled.
