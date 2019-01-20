@@ -1,15 +1,15 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packagekit not compiling with Nix-backend enabled
-Date: Fri, 11 Jan 2019 04:30:48 +0000
-Message-ID: <21230.c453374916@nixpkgs.nixlore.dev>
-In-Reply-To: <21230@nixpkgs.nixlore.dev>
-References: <21230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/88] [WIP] NixOS integration of nixpart
+Date: Sun, 20 Jan 2019 18:20:26 +0000
+Message-ID: <21403.c455889743@nixpkgs.nixlore.dev>
+In-Reply-To: <21403@nixpkgs.nixlore.dev>
+References: <21403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21230#issuecomment-453374916
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21403#issuecomment-455889743
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Has anyone looked at this recently? I'm curious what the current state of packagekit is
+What's the status of this PR?
