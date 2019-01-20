@@ -1,12 +1,12 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Pb cli and capture initialization
-Date: Sun, 20 Jan 2019 19:47:43 +0000
-Message-ID: <54349.rc249292830@nixpkgs.nixlore.dev>
-In-Reply-To: <54349.patch.2fa2d55bed15@nixpkgs.nixlore.dev>
-References: <54349@nixpkgs.nixlore.dev> <54349.patch.2fa2d55bed15@nixpkgs.nixlore.dev>
+Date: Sun, 20 Jan 2019 19:48:58 +0000
+Message-ID: <54349.rc249292886@nixpkgs.nixlore.dev>
+In-Reply-To: <54349.rc249292830@nixpkgs.nixlore.dev>
+References: <54349@nixpkgs.nixlore.dev> <54349.rc249292830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54349#discussion_r249292830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54349#discussion_r249292886
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    --prefix PATH : '${stdenv.lib.makeBinPath [ slop ffmpeg ]}'
 > +  '';
 
-Indent the text between `''` quotes two spaces (same on the other package).
+Let's do the patching and wrapping before the `install` call, ideally within the `buildPhase`.
