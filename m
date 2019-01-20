@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Darwin GSettings support
-Date: Sun, 20 Jan 2019 16:41:50 +0000
-Message-ID: <54007.c455881712@nixpkgs.nixlore.dev>
-In-Reply-To: <54007@nixpkgs.nixlore.dev>
-References: <54007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oci-image-tool: init at 1.0.0-rc1
+Date: Sun, 20 Jan 2019 17:32:34 +0000
+Message-ID: <53924.merged.1548005554@nixpkgs.nixlore.dev>
+In-Reply-To: <53924@nixpkgs.nixlore.dev>
+References: <53924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54007#issuecomment-455881712
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53924
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are there any other dconf uses we need to get rid of? We can also make dconf an optional propagated input of glib to reduce duplication.
+Merged into master as bc41317e24317b0f506287f2d5bab00140b9b50e.
