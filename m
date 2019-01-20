@@ -1,39 +1,27 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nix-shell doesn't pass working directory when invoked as root
-Date: Sun, 20 Jan 2019 16:47:24 +0000
-Message-ID: <54376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Pb cli and capture initialization
+Date: Sun, 20 Jan 2019 16:57:29 +0000
+Message-ID: <54349.rc249287257@nixpkgs.nixlore.dev>
+In-Reply-To: <54349.patch.2fa2d55bed15@nixpkgs.nixlore.dev>
+References: <54349@nixpkgs.nixlore.dev> <54349.patch.2fa2d55bed15@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54376
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54349#discussion_r249287257
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-nix-shell somehow resets the working directory when invoked as root.
-It does not do so when invoked as ordinary user.
+> diff --git a/pkgs/tools/misc/capture/default.nix b/pkgs/tools/misc/capture/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  wrapProgram $out/bin/capture \
+> +    --prefix PATH : '${stdenv.lib.makeBinPath [ slop ffmpeg ]}'
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "A no bullshit screen capture tool";
+> +    homepage = "https://github.com/buhman/capture";
+> +    maintainers = [ maintainers.ar1a ];
 
-Also this appears to break `#! nix-shell -i [...]` shebangs for me, which is why I noticed this.
-When I run such a script _foo_ as root, it complains, that it can't find the file _foo_.
-
-### Steps to reproduce
-
-Execute nix-shell -p hello as root. Working directory will be changed to /
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.20.2, NixOS, 19.03pre166449.be445a9074f (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2`
- - channels(root): `"nixos-19.03pre166449.be445a9074f"`
- - channels(pantarhei): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/54376
+Needs a license https://search.nix.gsc.io/?q=license%20%3D&i=nope&files=&repos= (same with the other package.)
