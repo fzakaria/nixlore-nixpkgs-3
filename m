@@ -1,36 +1,28 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.fonttools: 3.34.2 -> 3.35.2
-Date: Sun, 20 Jan 2019 08:06:50 +0000
-Message-ID: <54362.patch.f2f5cada061e@nixpkgs.nixlore.dev>
-In-Reply-To: <54362@nixpkgs.nixlore.dev>
-References: <54362@nixpkgs.nixlore.dev>
+Subject: Darwin Go failure on staging-next
+Date: Sun, 20 Jan 2019 08:09:29 +0000
+Message-ID: <54363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54362/commits/f2f5cada061e390dfc7decf88a388b816f37b507
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54363
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fonttools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/development/python-modules/fonttools/default.nix b/pkgs/development/python-modules/fonttools/default.nix
-index 4fd2db014bab..04a6d394f2b8 100644
---- a/pkgs/development/python-modules/fonttools/default.nix
-+++ b/pkgs/development/python-modules/fonttools/default.nix
-@@ -8,11 +8,11 @@
- 
- buildPythonPackage rec {
-   pname = "fonttools";
--  version = "3.34.2";
-+  version = "3.35.2";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1ahs82jnc8f7gksh51asg9dcifhslyfdz9dry9sxq424q1p5k9lz";
-+    sha256 = "1z7gzkcg6423rdf2z8zb3ryyv00w53ma0894mzzdh2s7vdbc3lyn";
-     extension = "zip";
-   };
- 
+https://hydra.nixos.org/build/87605224
+
+### Steps to reproduce
+
+cc @NixOS/darwin-maintainers 
+
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/54363
