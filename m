@@ -1,13 +1,13 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "ar1a" <ar1a@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Pb cli and capture initialization
-Date: Sun, 20 Jan 2019 16:57:29 +0000
-Message-ID: <54349.rc249287257@nixpkgs.nixlore.dev>
-In-Reply-To: <54349.patch.2fa2d55bed15@nixpkgs.nixlore.dev>
-References: <54349@nixpkgs.nixlore.dev> <54349.patch.2fa2d55bed15@nixpkgs.nixlore.dev>
+Date: Sun, 20 Jan 2019 17:06:05 +0000
+Message-ID: <54349.rc249287557@nixpkgs.nixlore.dev>
+In-Reply-To: <54349.rc249287257@nixpkgs.nixlore.dev>
+References: <54349@nixpkgs.nixlore.dev> <54349.rc249287257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54349#discussion_r249287257
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54349#discussion_r249287557
+X-GitHub-Login: ar1a
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    homepage = "https://github.com/buhman/capture";
 > +    maintainers = [ maintainers.ar1a ];
 
-Needs a license https://search.nix.gsc.io/?q=license%20%3D&i=nope&files=&repos= (same with the other package.)
+neither packages have licenses, and as far as i could tell the default license is unfree - which would be accurate here i think.
