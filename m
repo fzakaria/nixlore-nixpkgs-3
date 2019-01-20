@@ -1,33 +1,42 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "Vladyslav Mykhailichenko" <dywedir@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] alacritty: 0.2.5 -> 0.2.6
-Date: Sun, 20 Jan 2019 08:50:16 +0000
-Message-ID: <54365@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] alacritty: 0.2.5 -> 0.2.6
+Date: Sun, 20 Jan 2019 08:50:17 +0000
+Message-ID: <54365.patch.d170db062d2f@nixpkgs.nixlore.dev>
+In-Reply-To: <54365@nixpkgs.nixlore.dev>
+References: <54365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54365/commits/d170db062d2fbc83222984fbadc07b48a7e0c02d
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[changelog](https://github.com/jwilm/alacritty/blob/master/CHANGELOG.md#version-026)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/alacritty/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54365
-base-commit: c6dcccc4029ed429325af1d9e3341e35acf7ee0b
+diff --git a/pkgs/applications/misc/alacritty/default.nix b/pkgs/applications/misc/alacritty/default.nix
+index fd4180a8dcbf..06512f6123b1 100644
+--- a/pkgs/applications/misc/alacritty/default.nix
++++ b/pkgs/applications/misc/alacritty/default.nix
+@@ -43,16 +43,16 @@ let
+   ];
+ in buildRustPackage rec {
+   name = "alacritty-${version}";
+-  version = "0.2.5";
++  version = "0.2.6";
+ 
+   src = fetchFromGitHub {
+     owner = "jwilm";
+     repo = "alacritty";
+     rev = "v${version}";
+-    sha256 = "17802fgfkp80872wr6qkjhs3gdjjw2cibigcifqnzcfzwabp07iv";
++    sha256 = "1yjmlvxs5vwqhgjlb83a4hq2b12zzhr4pp209djprgdi0cf2bbqw";
+   };
+ 
+-  cargoSha256 = "0adw5zwxy1x9laa1fx11j2bhhs2w7c9n0xnjwxw8vchqi4xwqvy5";
++  cargoSha256 = "11n5xl43l07zycdg0icv4i7mh6zy4ia6aw48i0wm59xqdl7xqn9f";
+ 
+   nativeBuildInputs = [
+     cmake
