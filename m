@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] pantheon: init at 5.0
-Date: Sat, 19 Jan 2019 22:17:33 +0000
-Message-ID: <48637.rc249259205@nixpkgs.nixlore.dev>
-In-Reply-To: <48637@nixpkgs.nixlore.dev>
-References: <48637@nixpkgs.nixlore.dev>
+Date: Sun, 20 Jan 2019 02:59:55 +0000
+Message-ID: <48637.rc249263459@nixpkgs.nixlore.dev>
+In-Reply-To: <48637.rc249259205@nixpkgs.nixlore.dev>
+References: <48637@nixpkgs.nixlore.dev> <48637.rc249259205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48637#discussion_r249259205
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48637#discussion_r249263459
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          pkgs.elementary.pantheon-agent-geoclue2
 > +          pkgs.gnome3.evolution-data-server
 
-I had to add this because `switchboard-plug-datetime` would crash with
-```
-Settings schema 'org.gnome.Evolution.DefaultSources' is not installed
-```
-when selected.
-
-Didn't find a direct reference to that key in the source though.
+I think that comes form `e-d-s` itself, we will need to patch it.
