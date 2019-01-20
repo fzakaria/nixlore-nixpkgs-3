@@ -1,34 +1,37 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] phpPackages.phpstan: 0.11 -> 0.11.1
-Date: Sun, 20 Jan 2019 07:59:18 +0000
-Message-ID: <54359@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phpPackages.phpstan: 0.11 -> 0.11.1
+Date: Sun, 20 Jan 2019 07:59:19 +0000
+Message-ID: <54359.patch.2d119a5ae4a8@nixpkgs.nixlore.dev>
+In-Reply-To: <54359@nixpkgs.nixlore.dev>
+References: <54359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54359/commits/2d119a5ae4a8a8efd8c8d0351665d98093150a5b
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Changelog: https://github.com/phpstan/phpstan/releases/tag/0.11.1
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/php-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54359
-base-commit: 555e7eb37534dd1a19c06d2d5cb9079fa6b11207
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index 3cfa8f6e6d66..a8344428f875 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -411,11 +411,11 @@ let
+ 
+   phpstan = pkgs.stdenv.mkDerivation rec {
+     name = "phpstan-${version}";
+-    version = "0.11";
++    version = "0.11.1";
+ 
+     src = pkgs.fetchurl {
+       url = "https://github.com/phpstan/phpstan/releases/download/${version}/phpstan.phar";
+-      sha256 = "09p3cg5ii862p2l44fcv7hh400nsmxvwn1jjr929y21p01wsjhkp";
++      sha256 = "0iivfp9945gv6pqhp01720rlwzfd260hbfq31a3mmimly721mnsa";
+     };
+ 
+     phases = [ "installPhase" ];
