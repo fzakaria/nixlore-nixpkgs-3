@@ -1,35 +1,37 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libwebp: 1.0.1 -> 1.0.2
-Date: Sun, 20 Jan 2019 07:58:35 +0000
-Message-ID: <54358@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libwebp: 1.0.1 -> 1.0.2
+Date: Sun, 20 Jan 2019 07:58:36 +0000
+Message-ID: <54358.patch.540ba7437607@nixpkgs.nixlore.dev>
+In-Reply-To: <54358@nixpkgs.nixlore.dev>
+References: <54358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54358/commits/540ba743760754a0968bbe6711a9fe3dee3b59a6
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/webmproject/libwebp/releases/tag/v1.0.2
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libwebp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54358
-base-commit: d531da6f8ae7a8dab806bcd3211cd84d2d189d24
+diff --git a/pkgs/development/libraries/libwebp/default.nix b/pkgs/development/libraries/libwebp/default.nix
+index 0e8533a5639f..14be410bd165 100644
+--- a/pkgs/development/libraries/libwebp/default.nix
++++ b/pkgs/development/libraries/libwebp/default.nix
+@@ -27,11 +27,11 @@ in
+ with stdenv.lib;
+ stdenv.mkDerivation rec {
+   name = "libwebp-${version}";
+-  version = "1.0.1";
++  version = "1.0.2";
+ 
+   src = fetchurl {
+     url = "http://downloads.webmproject.org/releases/webp/${name}.tar.gz";
+-    sha256 = "08nr124aqlfpmdawpfizp56x93pvhr0v741fz78s1zyv49a4lx4c";
++    sha256 = "1cb4sm6h1czvk9kqqgld3g5f0d9qv60xnbbv0kl7cr7d826b8irx";
+   };
+ 
+   configureFlags = [
