@@ -1,35 +1,36 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fonttools: 3.34.2 -> 3.35.2
-Date: Sun, 20 Jan 2019 08:06:49 +0000
-Message-ID: <54362@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.fonttools: 3.34.2 -> 3.35.2
+Date: Sun, 20 Jan 2019 08:06:50 +0000
+Message-ID: <54362.patch.f2f5cada061e@nixpkgs.nixlore.dev>
+In-Reply-To: <54362@nixpkgs.nixlore.dev>
+References: <54362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54362/commits/f2f5cada061e390dfc7decf88a388b816f37b507
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-(but not on this exact branch, FWIW)
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/fonttools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54362
-base-commit: b36794be9019292d28795a4e7bd73a82a157903c
+diff --git a/pkgs/development/python-modules/fonttools/default.nix b/pkgs/development/python-modules/fonttools/default.nix
+index 4fd2db014bab..04a6d394f2b8 100644
+--- a/pkgs/development/python-modules/fonttools/default.nix
++++ b/pkgs/development/python-modules/fonttools/default.nix
+@@ -8,11 +8,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "fonttools";
+-  version = "3.34.2";
++  version = "3.35.2";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1ahs82jnc8f7gksh51asg9dcifhslyfdz9dry9sxq424q1p5k9lz";
++    sha256 = "1z7gzkcg6423rdf2z8zb3ryyv00w53ma0894mzzdh2s7vdbc3lyn";
+     extension = "zip";
+   };
+ 
