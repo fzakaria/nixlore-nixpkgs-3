@@ -1,34 +1,31 @@
-From: "vkleen" <vkleen@users.noreply.github.com>
+From: "Viktor Kleen" <viktor@kleen.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Support PowerPC in llvm
-Date: Sun, 20 Jan 2019 02:02:49 +0000
-Message-ID: <54350@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvm: support PowerPC
+Date: Sun, 20 Jan 2019 02:02:50 +0000
+Message-ID: <54350.patch.469ecc709854@nixpkgs.nixlore.dev>
+In-Reply-To: <54350@nixpkgs.nixlore.dev>
+References: <54350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54350/commits/469ecc709854bb1fd8ff2a68dbc429647ff66f88
 X-GitHub-Login: vkleen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-llvm refuses to build on ppc64 for no apparent reason.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/llvm/common.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54350
-base-commit: 5069fa0a30273e84f68691e516e6cc297624e79d
+diff --git a/pkgs/development/compilers/llvm/common.nix b/pkgs/development/compilers/llvm/common.nix
+index 27f48ff3f113..df0cd29ad5b7 100644
+--- a/pkgs/development/compilers/llvm/common.nix
++++ b/pkgs/development/compilers/llvm/common.nix
+@@ -12,6 +12,8 @@ rec {
+       "ARM"
+     else if platform.parsed.cpu.family == "mips" then
+       "Mips"
++    else if platform.parsed.cpu.family == "power" then
++      "PowerPC"
+     else
+       throw "Unsupported system";
+ 
