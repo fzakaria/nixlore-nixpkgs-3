@@ -1,34 +1,47 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lean: 3.4.1 -> 3.4.2
-Date: Sun, 20 Jan 2019 10:32:43 +0000
-Message-ID: <54367@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lean: 3.4.1 -> 3.4.2
+Date: Sun, 20 Jan 2019 10:32:44 +0000
+Message-ID: <54367.patch.9a18d9356d12@nixpkgs.nixlore.dev>
+In-Reply-To: <54367@nixpkgs.nixlore.dev>
+References: <54367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54367/commits/9a18d9356d12c8244bd3893c37a479190993654d
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/leanprover/lean/releases/tag/v3.4.2
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/science/logic/lean/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54367
-base-commit: b71ed9c88899ecd5e6752ec43545a09fd166e911
+diff --git a/pkgs/applications/science/logic/lean/default.nix b/pkgs/applications/science/logic/lean/default.nix
+index 16fdab59ea02..407244ef1830 100644
+--- a/pkgs/applications/science/logic/lean/default.nix
++++ b/pkgs/applications/science/logic/lean/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "lean-${version}";
+-  version = "3.4.1";
++  version = "3.4.2";
+ 
+   src = fetchFromGitHub {
+     owner  = "leanprover";
+     repo   = "lean";
+     rev    = "v${version}";
+-    sha256 = "0ww8azlyy3xikhd7nh96f507sg23r53zvayij1mwv5513vmblhhw";
++    sha256 = "0zpnfg6kyg120rrdr336i1lymmzz4xgcqpn96iavhzhlaanmx55l";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with stdenv.lib; {
+     description = "Automatic and interactive theorem prover";
+-    homepage    = "http://leanprover.github.io";
++    homepage    = https://leanprover.github.io/;
+     license     = licenses.asl20;
+     platforms   = platforms.unix;
+     maintainers = with maintainers; [ thoughtpolice gebner ];
