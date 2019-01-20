@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rust 1.31.0 shared libs are bundled with jemalloc
-Date: Sun, 20 Jan 2019 14:29:53 +0000
-Message-ID: <54183.c455871044@nixpkgs.nixlore.dev>
-In-Reply-To: <54183@nixpkgs.nixlore.dev>
-References: <54183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alsaUtils: 1.1.7 -> 1.1.8
+Date: Sun, 20 Jan 2019 15:03:49 +0000
+Message-ID: <54250.merged.1547996629@nixpkgs.nixlore.dev>
+In-Reply-To: <54250@nixpkgs.nixlore.dev>
+References: <54250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54183#issuecomment-455871044
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54250
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rust was built with jemalloc before the commit you mention; only it was building jemalloc from the vendored sources. The right fix would probably not to remove jemalloc but to build it with --disable-initial-exec-tls (which is already possible https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/jemalloc/common.nix#L26) according to  https://github.com/jemalloc/jemalloc/issues/1237.
+Merged into master as eebeb363dadae5b62b312016b4bae400fe2b3a25.
