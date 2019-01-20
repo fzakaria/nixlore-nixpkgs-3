@@ -1,17 +1,33 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libhandy: 0.0.6 -> 0.0.7
-Date: Sun, 20 Jan 2019 08:32:50 +0000
-Message-ID: <54355.r194382920@nixpkgs.nixlore.dev>
-In-Reply-To: <54355@nixpkgs.nixlore.dev>
-References: <54355@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] alacritty: 0.2.5 -> 0.2.6
+Date: Sun, 20 Jan 2019 08:50:16 +0000
+Message-ID: <54365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54355#pullrequestreview-194382920
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54365
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+[changelog](https://github.com/jwilm/alacritty/blob/master/CHANGELOG.md#version-026)
 
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54365
+base-commit: c6dcccc4029ed429325af1d9e3341e35acf7ee0b
