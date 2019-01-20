@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ant-theme: 1.2.0 -> 1.3.0
-Date: Sun, 20 Jan 2019 10:59:37 +0000
-Message-ID: <54333.merged.1547981977@nixpkgs.nixlore.dev>
-In-Reply-To: <54333@nixpkgs.nixlore.dev>
-References: <54333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glib: more "trash mount points" fixes from upstream
+Date: Sun, 20 Jan 2019 11:00:17 +0000
+Message-ID: <54354.merged.1547982017@nixpkgs.nixlore.dev>
+In-Reply-To: <54354@nixpkgs.nixlore.dev>
+References: <54354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54333
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54354
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e6ae9b6a51a1ab4a182b23f5bc883e4ae7f6692.
+Merged into staging as 547efe3118c5c77d600f42effd7be108013e0729.
