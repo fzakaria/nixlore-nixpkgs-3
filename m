@@ -1,15 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "kernc" <kernc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] google-music-scripts: init at 3.0.0
-Date: Sun, 20 Jan 2019 10:09:10 +0000
-Message-ID: <53782.c455853154@nixpkgs.nixlore.dev>
-In-Reply-To: <53782@nixpkgs.nixlore.dev>
-References: <53782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xsuspender: init at 1.1
+Date: Sun, 20 Jan 2019 11:22:44 +0000
+Message-ID: <53850.rc249274391@nixpkgs.nixlore.dev>
+In-Reply-To: <53850.patch.a97966a9799c@nixpkgs.nixlore.dev>
+References: <53850@nixpkgs.nixlore.dev> <53850.patch.a97966a9799c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53782#issuecomment-455853154
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53850#discussion_r249274391
+X-GitHub-Login: kernc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe a little more than 24 hours :rofl:
+> diff --git a/pkgs/applications/misc/xsuspender/default.nix b/pkgs/applications/misc/xsuspender/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  '';
+> +
+> +  meta = {
+> +    description = "Auto-suspend inactive X11 applications.";
+> +    homepage = "https://kernc.github.io/xsuspender/";
+> +    license = licenses.wtfpl;
+> +    maintainers = with maintainers; [ offline ];
+> +    platforms = platforms.linux;
+
+The website claims the software should also work on `unix`, `gnu`, and `*bsd` (i.e. any POSIX system with X11).
