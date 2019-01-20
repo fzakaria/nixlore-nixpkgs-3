@@ -1,40 +1,30 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go: patch missing mimetype database
-Date: Sun, 20 Jan 2019 17:06:24 +0000
-Message-ID: <54377.patch.ba7266c62947@nixpkgs.nixlore.dev>
-In-Reply-To: <54377@nixpkgs.nixlore.dev>
-References: <54377@nixpkgs.nixlore.dev>
+Subject: installer iso does not boot with AMD Ryzen 7 with Vega 10 integrated graphics
+Date: Sun, 20 Jan 2019 17:10:48 +0000
+Message-ID: <54378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54377/commits/ba7266c62947752b5c391d58b5e0e03c09be75b0
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54378
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/go/1.11.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+## Issue description
 
-diff --git a/pkgs/development/compilers/go/1.11.nix b/pkgs/development/compilers/go/1.11.nix
-index ab4c7e6ae63e..ae682f8b8f87 100644
---- a/pkgs/development/compilers/go/1.11.nix
-+++ b/pkgs/development/compilers/go/1.11.nix
-@@ -1,5 +1,6 @@
- { stdenv, fetchFromGitHub, tzdata, iana-etc, go_bootstrap, runCommand, writeScriptBin
- , perl, which, pkgconfig, patch, procps, pcre, cacert, llvm, Security, Foundation
-+, mailcap
- , buildPackages, targetPackages }:
- 
- let
-@@ -56,6 +57,10 @@ stdenv.mkDerivation rec {
-     substituteInPlace misc/cgo/testcarchive/carchive_test.go \
-       --replace '#!/usr/bin/env bash' '#!${stdenv.shell}'
- 
-+    # Patch the mimetype database location which is missing on NixOS.
-+    substituteInPlace src/mime/type_unix.go \
-+      --replace '/etc/mime.types' '${mailcap}/etc/mime.types'
-+
-     # Disabling the 'os/http/net' tests (they want files not available in
-     # chroot builds)
-     rm src/net/{listen,parse}_test.go
+Using my new laptop
+https://www.lenovo.com/us/en/laptops/thinkpad/thinkpad-e-series/ThinkPad-E585/p/22TP2TEE585
+
+- AMD Ryzen™ 7 2700U quad-core (2.20GHz, up to 3.80GHz Max Boost, 4MB Cache)
+- Integrated AMD Radeon™ Vega 10 Mobile Graphics
+
+I tried using the 18.09 installer iso, the latest unstable 19.03 installer iso, the latest building `new-kernel` installer iso, and my own installer iso compiled with [nixos-generators](https://github.com/nix-community/nixos-generators) (nixos-generate -f installer-iso -c configuration.nix where configuration.nix was https://gist.github.com/ryantm/4756ab66852344007188c99a894aed51).
+
+With all of these, grub loads, but after choosing any of the options (normal, nomodeset, debug), it freezes with a white underscore in the top left corner and no other output and no ability to change TTYs.
+
+Any suggestions for how I can debug this more? Or, any suggestions for configuration to add to the installer iso to get it working?
+
+cc @etu @samueldr since you were helping me on IRC with this.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/54378
