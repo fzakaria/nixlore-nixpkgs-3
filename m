@@ -1,15 +1,34 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: installer iso does not boot with AMD Ryzen 7 with Vega 10 integrated graphics
-Date: Sun, 20 Jan 2019 19:42:00 +0000
-Message-ID: <54378.c455895715@nixpkgs.nixlore.dev>
-In-Reply-To: <54378@nixpkgs.nixlore.dev>
-References: <54378@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lego: 1.2.1 -> 2.0.1
+Date: Sun, 20 Jan 2019 19:43:25 +0000
+Message-ID: <54385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54378#issuecomment-455895715
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54385
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@arianvp Yes, but that doesn't seem to be enough. The [new-kernel](https://hydra.nixos.org/job/nixos/trunk-combined/nixos.iso_minimal_new_kernel.x86_64-linux/all) iso is on 4.20 and that doesn't work, and unstable iso is on 4.19.
+###### Motivation for this change
+Update to version 2.0.1
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54385
+base-commit: 8c11495e4751ed2bb773bae4b84f72b342c63e42
