@@ -1,33 +1,46 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "Vladyslav Mykhailichenko" <dywedir@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] termtosvg: 0.7.0 -> 0.8.0
-Date: Sun, 20 Jan 2019 15:23:25 +0000
-Message-ID: <54375@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] termtosvg: 0.7.0 -> 0.8.0
+Date: Sun, 20 Jan 2019 15:23:26 +0000
+Message-ID: <54375.patch.e90d43b389f0@nixpkgs.nixlore.dev>
+In-Reply-To: <54375@nixpkgs.nixlore.dev>
+References: <54375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54375/commits/e90d43b389f05f523ffc2909fc69be8d596f5c8c
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[changelog](https://github.com/nbedos/termtosvg/blob/develop/CHANGELOG.md#version-080-2018-01-20)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/termtosvg/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54375
-base-commit: eebeb363dadae5b62b312016b4bae400fe2b3a25
+diff --git a/pkgs/tools/misc/termtosvg/default.nix b/pkgs/tools/misc/termtosvg/default.nix
+index 1dca7f4a70bd..9912202f867e 100644
+--- a/pkgs/tools/misc/termtosvg/default.nix
++++ b/pkgs/tools/misc/termtosvg/default.nix
+@@ -2,20 +2,20 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "termtosvg";
+-  version = "0.7.0";
++  version = "0.8.0";
+ 
+   # tests are not available when fetching from pypi
+   src = fetchFromGitHub {
+     owner = "nbedos";
+     repo = pname;
+     rev = version;
+-    sha256 = "17hhdrsn9ggcrwqp2c1h2la9cwhdazfrczd7nnm5mz7w6rk25lx3";
++    sha256 = "0si5l8cdbzapcibr4yavhld2vhfrpk7qj4cy7m4ws7js8g9iwzd4";
+   };
+ 
+   propagatedBuildInputs = with python3.pkgs; [ lxml pyte ];
+ 
+   meta = with lib; {
+-    homepage = https://github.com/nbedos/termtosvg;
++    homepage = https://nbedos.github.io/termtosvg/;
+     description = "Record terminal sessions as SVG animations";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ ma27 ];
