@@ -1,15 +1,15 @@
-From: "jbaum98" <jbaum98@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] google-music-scripts: init at 3.0.0
-Date: Sun, 20 Jan 2019 16:05:57 +0000
-Message-ID: <53782.c455878782@nixpkgs.nixlore.dev>
-In-Reply-To: <53782@nixpkgs.nixlore.dev>
-References: <53782@nixpkgs.nixlore.dev>
+Subject: Re: [Hydra] nixos tests often fails due to timeouts, blocking channel updates
+Date: Sun, 20 Jan 2019 16:27:14 +0000
+Message-ID: <53935.c455880530@nixpkgs.nixlore.dev>
+In-Reply-To: <53935@nixpkgs.nixlore.dev>
+References: <53935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53782#issuecomment-455878782
-X-GitHub-Login: jbaum98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53935#issuecomment-455880530
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No problem, thanks @worldofpeace and @dotlambda for your help!
+@vcunat what were the failure modes for the three tests?
