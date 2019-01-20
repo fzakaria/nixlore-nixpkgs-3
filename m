@@ -1,69 +1,84 @@
 From: "Lorenzo Manacorda" <lorenzo@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] acts: init at 1.3
-Date: Sun, 20 Jan 2019 18:10:53 +0000
-Message-ID: <54381.patch.6c2573aa4556@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] wip module
+Date: Sun, 20 Jan 2019 18:10:54 +0000
+Message-ID: <54381.patch.ced5f1ef8456@nixpkgs.nixlore.dev>
 In-Reply-To: <54381@nixpkgs.nixlore.dev>
 References: <54381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54381/commits/6c2573aa4556e40f1006aca13585f939c1278a2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54381/commits/ced5f1ef8456ae74f843785db056e4888a3f4cb6
 X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/backup/acts/default.nix | 30 ++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix    |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/tools/backup/acts/default.nix
+ nixos/modules/module-list.nix          |  1 +
+ nixos/modules/services/backup/acts.nix | 46 ++++++++++++++++++++++++++
+ 2 files changed, 47 insertions(+)
+ create mode 100644 nixos/modules/services/backup/acts.nix
 
-diff --git a/pkgs/tools/backup/acts/default.nix b/pkgs/tools/backup/acts/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index bc8bcc0cd8f6..ac035f1d78f1 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -190,6 +190,7 @@
+   ./services/audio/snapserver.nix
+   ./services/audio/squeezelite.nix
+   ./services/audio/ympd.nix
++  ./services/backup/acts.nix
+   ./services/backup/automysqlbackup.nix
+   ./services/backup/bacula.nix
+   ./services/backup/borgbackup.nix
+diff --git a/nixos/modules/services/backup/acts.nix b/nixos/modules/services/backup/acts.nix
 new file mode 100644
-index 000000000000..42d528935212
+index 000000000000..9aff0d68700d
 --- /dev/null
-+++ b/pkgs/tools/backup/acts/default.nix
-@@ -0,0 +1,30 @@
-+{ stdenv, fetchFromGitHub }:
++++ b/nixos/modules/services/backup/acts.nix
+@@ -0,0 +1,46 @@
++{ config, lib, pkgs, ... }:
 +
-+stdenv.mkDerivation rec {
-+  pname = "acts";
-+  version = "1.3";
++let
++  cfg = config.services.acts;
++  pkg = pkgs.acts;
++  user = "acts";
++  group = "acts";
 +
-+  src = fetchFromGitHub {
-+    owner   = "alexjurkiewicz";
-+    repo    = "acts";
-+    rev     = version;
-+    sha256  = "1gmhnksbmbn0icp7vqvzkh4i5hbar0k1l144j48rrsw8035sin6a";
-+  };
++  inherit (lib) mkEnableOption mkIf mkOption types;
++in
++  {
++    # interface
++    options = {
++      services.acts = {
++        enable = mkEnableOption "acts";
 +
-+  dontBuild = true;
++        calendar = mkOption {
++          type = types.str;
++          default = "daily";
++          description = ''
++            Configures when to run the backups using systemd.time syntax
++          '';
++        };
++      };
++    };
 +
-+  installPhase = ''
-+    mkdir -p $out/{bin,etc}
++    # implementation
++    config = {
++      systemd.services.acts = {
++        description= "acts tarsnap backup service";
++        serviceConfig = {
++          Type = "simple";
++          ExecStart = "${pkg}/bin/acts";
++        };
++      };
 +
-+    mv acts $out/bin
-+    mv acts.conf.sample $out/etc
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Another Calendar-based Tarsnap Script";
-+    homepage = "https://github.com/alexjurkiewicz/acts";
-+    license = licenses.publicDomain;
-+    platforms = platforms.linux;
-+    maintainers = [ maintainers.asymmetric ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 907bc352b330..0eacca14f5f8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -449,6 +449,8 @@ in
- 
-   actkbd = callPackage ../tools/system/actkbd { };
- 
-+  acts = callPackage ../tools/backup/acts { };
-+
-   adafruit-ampy = callPackage ../tools/misc/adafruit-ampy { };
- 
-   adlplug = callPackage ../applications/audio/adlplug { };
++      systemd.timers.acts = {
++        description = "acts timer";
++        wantedBy = [ "timers.target" ];
++        timerConfig = {
++          OnCalendar = cfg.calendar;
++          Persistent = "true";
++        };
++      };
++    };
++  }
