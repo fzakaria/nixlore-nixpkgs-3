@@ -1,13 +1,13 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "ar1a" <ar1a@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Pb cli and capture initialization
-Date: Sun, 20 Jan 2019 17:30:48 +0000
-Message-ID: <54349.rc249288274@nixpkgs.nixlore.dev>
+Date: Sun, 20 Jan 2019 17:35:33 +0000
+Message-ID: <54349.rc249288426@nixpkgs.nixlore.dev>
 In-Reply-To: <54349.rc249287257@nixpkgs.nixlore.dev>
 References: <54349@nixpkgs.nixlore.dev> <54349.rc249287257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54349#discussion_r249288274
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54349#discussion_r249288426
+X-GitHub-Login: ar1a
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    homepage = "https://github.com/buhman/capture";
 > +    maintainers = [ maintainers.ar1a ];
 
-For sure we can, but they have a license saying they're unfree... but unlicensed is much less clear about rights, right?
+im not sure, i would argue that they just forgot to license the code especially because its advertised https://ptpb.pw/#shell-functions here but obviously that wouldn't really hold up. is there anyone you can ping who knows more about this stuff?
