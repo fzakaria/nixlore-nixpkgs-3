@@ -1,19 +1,35 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alacritty: 0.2.5 -> 0.2.6
-Date: Sun, 20 Jan 2019 19:25:16 +0000
-Message-ID: <54365.r194405587@nixpkgs.nixlore.dev>
-In-Reply-To: <54365@nixpkgs.nixlore.dev>
-References: <54365@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.bufexplorer: init at 2019-01-20
+Date: Sun, 20 Jan 2019 19:27:44 +0000
+Message-ID: <54382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54365#pullrequestreview-194405587
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54382
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-LGTM 👍
+I'd like to add this plugin to nixpkgs to be able to configure my vim setup in nix.
 
-Reviewed-by: bhipple <bhipple@users.noreply.github.com>
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54382
+base-commit: c3b85e875a16c22a2bb144dddedb73a4699fcf9f
