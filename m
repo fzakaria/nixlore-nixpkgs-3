@@ -1,52 +1,35 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.PyChromecast: 2.3.0 -> 2.4.0
-Date: Sun, 20 Jan 2019 08:02:07 +0000
-Message-ID: <54361.patch.fd43726ff6d8@nixpkgs.nixlore.dev>
-In-Reply-To: <54361@nixpkgs.nixlore.dev>
-References: <54361@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fonttools: 3.34.2 -> 3.35.2
+Date: Sun, 20 Jan 2019 08:06:49 +0000
+Message-ID: <54362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54361/commits/fd43726ff6d8915ffb0f40d1da4e6983b404f46a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54362
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also py2 support was dropped in 2.0 (apparently)
----
- .../python-modules/pychromecast/default.nix     | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/pychromecast/default.nix b/pkgs/development/python-modules/pychromecast/default.nix
-index 2494407766c7..bda05a58e150 100644
---- a/pkgs/development/python-modules/pychromecast/default.nix
-+++ b/pkgs/development/python-modules/pychromecast/default.nix
-@@ -1,19 +1,20 @@
--{ lib, fetchurl, buildPythonPackage, requests, six, zeroconf, protobuf, casttube }:
-+{ lib, fetchPypi, buildPythonPackage, requests, zeroconf, protobuf, casttube, isPy3k }:
- 
- buildPythonPackage rec {
-   pname = "PyChromecast";
--  version = "2.3.0";
--  name = pname + "-" + version;
-+  version = "2.4.0";
- 
--  src = fetchurl {
--    url    = "mirror://pypi/p/pychromecast/${name}.tar.gz";
--    sha256 = "f385168e34d2ef47f976c8e41bad2f58f5ca004634c0ccb1a12623d8beb2fa38";
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0q012ghssk2xhm17v28sc2lv62vk7wd5p7zzdbgxk6kywfx8yvm2";
-   };
- 
--  propagatedBuildInputs = [ requests six zeroconf protobuf casttube ];
-+  disabled = !isPy3k;
-+
-+  propagatedBuildInputs = [ requests zeroconf protobuf casttube ];
- 
-   meta = with lib; {
--    description = "Library for Python 2 and 3 to communicate with the Google Chromecast";
-+    description = "Library for Python 3.4+ to communicate with the Google Chromecast";
-     homepage    = https://github.com/balloob/pychromecast;
-     license     = licenses.mit;
-     maintainers = with maintainers; [ abbradar ];
+###### Things done
+
+(but not on this exact branch, FWIW)
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54362
+base-commit: b36794be9019292d28795a4e7bd73a82a157903c
