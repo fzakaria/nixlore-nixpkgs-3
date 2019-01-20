@@ -1,27 +1,34 @@
-From: "ar1a" <ar1a@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Pb cli and capture initialization
-Date: Sun, 20 Jan 2019 17:06:05 +0000
-Message-ID: <54349.rc249287557@nixpkgs.nixlore.dev>
-In-Reply-To: <54349.rc249287257@nixpkgs.nixlore.dev>
-References: <54349@nixpkgs.nixlore.dev> <54349.rc249287257@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go: patch missing mimetype database
+Date: Sun, 20 Jan 2019 17:06:23 +0000
+Message-ID: <54377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54349#discussion_r249287557
-X-GitHub-Login: ar1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54377
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/capture/default.nix b/pkgs/tools/misc/capture/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  wrapProgram $out/bin/capture \
-> +    --prefix PATH : '${stdenv.lib.makeBinPath [ slop ffmpeg ]}'
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "A no bullshit screen capture tool";
-> +    homepage = "https://github.com/buhman/capture";
-> +    maintainers = [ maintainers.ar1a ];
+###### Motivation for this change
+Close #53550 
 
-neither packages have licenses, and as far as i could tell the default license is unfree - which would be accurate here i think.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox))
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s)
+- [ ] Tested compilation of all pkgs that depend on this change (only go-ipfs, too many)
+- [x] Tested execution of all binary files (go-ipfs)
+- [x] Determined the impact on package closure size (negligible)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54377
+base-commit: 5a469f8218651d3dabbe56f00543b8d75f99d574
