@@ -1,17 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wrong license tag for pyaxmlparser
-Date: Sun, 20 Jan 2019 10:45:58 +0000
-Message-ID: <54338.c455855407@nixpkgs.nixlore.dev>
-In-Reply-To: <54338@nixpkgs.nixlore.dev>
-References: <54338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fonttools: 3.34.2 -> 3.35.2
+Date: Sun, 20 Jan 2019 10:53:07 +0000
+Message-ID: <54362.r194387415@nixpkgs.nixlore.dev>
+In-Reply-To: <54362@nixpkgs.nixlore.dev>
+References: <54362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54338#issuecomment-455855407
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54362#pullrequestreview-194387415
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> can we somehow pass both licenses to meta.licenses?
+Changes requested.
 
-That's what I did in 4e0f079.
+Commit msg should be `pythonPackages.fonttools: 3.34.2 -> 3.35.2`
+
+Also I don't see a need for this to got to staging.
