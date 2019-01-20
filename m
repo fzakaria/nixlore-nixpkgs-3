@@ -1,34 +1,39 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lego: 1.2.1 -> 2.0.1
-Date: Sun, 20 Jan 2019 19:43:25 +0000
-Message-ID: <54385@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lego: 1.2.1 -> 2.0.1
+Date: Sun, 20 Jan 2019 19:43:26 +0000
+Message-ID: <54385.patch.f538be5e181c@nixpkgs.nixlore.dev>
+In-Reply-To: <54385@nixpkgs.nixlore.dev>
+References: <54385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54385/commits/f538be5e181c80c93fee1f1c5cf7d658f6ec2efd
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to version 2.0.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/admin/lego/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54385
-base-commit: 8c11495e4751ed2bb773bae4b84f72b342c63e42
+diff --git a/pkgs/tools/admin/lego/default.nix b/pkgs/tools/admin/lego/default.nix
+index 4805a94e7e9e..e1964b2f1611 100644
+--- a/pkgs/tools/admin/lego/default.nix
++++ b/pkgs/tools/admin/lego/default.nix
+@@ -2,14 +2,14 @@
+ 
+ buildGoPackage rec {
+   name = "lego-${version}";
+-  version = "1.2.1";
++  version = "2.0.1";
+   rev = "v${version}";
+ 
+   src = fetchFromGitHub {
+     inherit rev;
+     owner = "xenolf";
+     repo = "lego";
+-    sha256 = "1b2cv78v54afflz3gfyidkwzq7r2h5j45rmz0ybps03pr0hs4gk3";
++    sha256 = "17q5j2zxc2c0xw8pfhnls67dmwrkicjmd2jdyim3fhi5cgxl9h93";
+   };
+ 
+   goPackagePath = "github.com/xenolf/lego";
