@@ -1,17 +1,27 @@
-From: "silverhook" <silverhook@users.noreply.github.com>
+From: "seqizz" <seqizz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: plasma-browser-integration does not work with Firefox
-Date: Sun, 20 Jan 2019 00:46:26 +0000
-Message-ID: <51020.c455827682@nixpkgs.nixlore.dev>
-In-Reply-To: <51020@nixpkgs.nixlore.dev>
-References: <51020@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Ulauncher
+Date: Sun, 20 Jan 2019 14:33:13 +0000
+Message-ID: <51049.c455871300@nixpkgs.nixlore.dev>
+In-Reply-To: <51049@nixpkgs.nixlore.dev>
+References: <51049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51020#issuecomment-455827682
-X-GitHub-Login: silverhook
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51049#issuecomment-455871300
+X-GitHub-Login: seqizz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-AFAIK the `xdg-desktop-portal-kde` is needed for open/save file dialogue. I don’t know if it’s already pulled in as a dependency or not. See https://github.com/NixOS/nixpkgs/issues/53454
-
-Changing from `firefox-bin` to `firefox` seems to enable the basic integration, yes. Thanks :)
+Very late edit, I managed to change this after the build via:
+```
+  fixupPhase = ''
+  substituteInPlace $out/lib/python2.7/site-packages/ulauncher/config.py --replace "/ulauncher-4.3.1.post4.data/data" "$out"
+  '';
+```
+But last executable still cries:
+```
+Traceback (most recent call last):
+  File "/nix/store/swibhfni1iys81y4fsvqzp5jw1aaqn31-ulauncher/bin/ulauncher", line 27, in <module>
+    from ulauncher.main import main
+ImportError: No module named ulauncher.main
+```
