@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Keybase 2.13.1
-Date: Sun, 20 Jan 2019 11:08:21 +0000
-Message-ID: <54277.c455856857@nixpkgs.nixlore.dev>
-In-Reply-To: <54277@nixpkgs.nixlore.dev>
-References: <54277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oraclejdk: 8u191 -> 8u201, 8u202 [Security fixes]
+Date: Sun, 20 Jan 2019 11:08:46 +0000
+Message-ID: <54269.merged.1547982526@nixpkgs.nixlore.dev>
+In-Reply-To: <54269@nixpkgs.nixlore.dev>
+References: <54269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54277#issuecomment-455856857
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54269
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build keybase keybase-gui
+Merged into master as 5ba532f9878b740976b18e30560a1744058f3719.
