@@ -1,15 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Hydra] nixos tests often fails due to timeouts, blocking channel updates
-Date: Sun, 20 Jan 2019 16:27:14 +0000
-Message-ID: <53935.c455880530@nixpkgs.nixlore.dev>
-In-Reply-To: <53935@nixpkgs.nixlore.dev>
-References: <53935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Darwin GSettings support
+Date: Sun, 20 Jan 2019 16:41:50 +0000
+Message-ID: <54007.c455881712@nixpkgs.nixlore.dev>
+In-Reply-To: <54007@nixpkgs.nixlore.dev>
+References: <54007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53935#issuecomment-455880530
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54007#issuecomment-455881712
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat what were the failure modes for the three tests?
+Are there any other dconf uses we need to get rid of? We can also make dconf an optional propagated input of glib to reduce duplication.
