@@ -1,84 +1,118 @@
 From: "Lorenzo Manacorda" <lorenzo@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] wip module
-Date: Sun, 20 Jan 2019 18:10:54 +0000
-Message-ID: <54381.patch.ced5f1ef8456@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] weiter
+Date: Sun, 20 Jan 2019 18:10:55 +0000
+Message-ID: <54381.patch.136a65dcb302@nixpkgs.nixlore.dev>
 In-Reply-To: <54381@nixpkgs.nixlore.dev>
 References: <54381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54381/commits/ced5f1ef8456ae74f843785db056e4888a3f4cb6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54381/commits/136a65dcb302595341b0b9f71e67ea2cf1437677
 X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix          |  1 +
- nixos/modules/services/backup/acts.nix | 46 ++++++++++++++++++++++++++
- 2 files changed, 47 insertions(+)
- create mode 100644 nixos/modules/services/backup/acts.nix
+ nixos/modules/services/backup/acts.nix | 67 ++++++++++++++++++++++++--
+ 1 file changed, 64 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index bc8bcc0cd8f6..ac035f1d78f1 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -190,6 +190,7 @@
-   ./services/audio/snapserver.nix
-   ./services/audio/squeezelite.nix
-   ./services/audio/ympd.nix
-+  ./services/backup/acts.nix
-   ./services/backup/automysqlbackup.nix
-   ./services/backup/bacula.nix
-   ./services/backup/borgbackup.nix
 diff --git a/nixos/modules/services/backup/acts.nix b/nixos/modules/services/backup/acts.nix
-new file mode 100644
-index 000000000000..9aff0d68700d
---- /dev/null
+index 9aff0d68700d..cd46184754b2 100644
+--- a/nixos/modules/services/backup/acts.nix
 +++ b/nixos/modules/services/backup/acts.nix
-@@ -0,0 +1,46 @@
-+{ config, lib, pkgs, ... }:
+@@ -2,11 +2,64 @@
+ 
+ let
+   cfg = config.services.acts;
++  cfgFile = pkgs.writeText "acts.conf" ''
++    #!/bin/sh
++    backuptargets="${concatStringsSep " " cfg.backupTargets}"
 +
-+let
-+  cfg = config.services.acts;
-+  pkg = pkgs.acts;
-+  user = "acts";
-+  group = "acts";
++    # tarsnap
++    # What command to call for 'tarsnap'.
++    # Default: tarsnap
++    tarsnap="nice -n19 ionice -c3 tarsnap"
 +
-+  inherit (lib) mkEnableOption mkIf mkOption types;
-+in
-+  {
-+    # interface
-+    options = {
-+      services.acts = {
-+        enable = mkEnableOption "acts";
++    # tarsnapbackupoptions
++    # What options to use when backing up.
++    # e.g.: --one-file-system --humanize-numbers
++    # Note: this variable will be expanded by /bin/sh.
++    # Default: unset
++    tarsnapbackupoptions="--one-file-system --humanize-numbers"
 +
-+        calendar = mkOption {
-+          type = types.str;
-+          default = "daily";
++    # verbose
++    # Log verbosity. Output is written to stderr.
++    # -1 silent. 0=normal. 1=verbose. 2=debug.
++    # Default: 0
++    verbose=1
++
++    # hostname
++    # The machine name prefixed to created archives.
++    # Default: $(hostname -s)
++    #hostname=$(hostname)
++
++    # uselocaltime
++    # Use local time instead of UTC for the archive date and timestamps.
++    # Default: 0 (i.e. use UTC)
++    #uselocaltime=1
++
++    # prebackupscript
++    # This script is run before backups are created. Make sure it's executable.
++    # Default: unset
++    #prebackupscript=/root/acts-pre.sh
++
++    # postbackupscript
++    # This script is run after acts is otherwise finished. Make sure it's executable.
++    # Default: unset
++    #postbackupscript=/root/acts-post.sh
++
++    # syslog
++    # If set, log output will be written to syslog with the given facility.
++    # eg, user, local0, ...
++    # Default: unset
++    #syslog=user
++
++    # lockfile
++    # Where acts should write its lockfile.
++    # Default: /var/run/acts
++    #lockfile=/tmp/acts
++  '';
+   pkg = pkgs.acts;
+   user = "acts";
+   group = "acts";
+ 
+-  inherit (lib) mkEnableOption mkIf mkOption types;
++  inherit (lib) concatStringsSep mkEnableOption mkIf mkOption types;
+ in
+   {
+     # interface
+@@ -14,6 +67,14 @@ in
+       services.acts = {
+         enable = mkEnableOption "acts";
+ 
++        backupTargets = mkOption {
++          type = types.listOf types.str;
++          example = [ "var" "etc" "home" "root" ];
 +          description = ''
-+            Configures when to run the backups using systemd.time syntax
++            Space-separated list of directories to backup, relative to /.
 +          '';
 +        };
-+      };
-+    };
 +
-+    # implementation
-+    config = {
-+      systemd.services.acts = {
-+        description= "acts tarsnap backup service";
-+        serviceConfig = {
-+          Type = "simple";
-+          ExecStart = "${pkg}/bin/acts";
-+        };
-+      };
-+
-+      systemd.timers.acts = {
-+        description = "acts timer";
-+        wantedBy = [ "timers.target" ];
-+        timerConfig = {
-+          OnCalendar = cfg.calendar;
-+          Persistent = "true";
-+        };
-+      };
-+    };
-+  }
+         calendar = mkOption {
+           type = types.str;
+           default = "daily";
+@@ -25,12 +86,12 @@ in
+     };
+ 
+     # implementation
+-    config = {
++    config = mkIf cfg.enable {
+       systemd.services.acts = {
+         description= "acts tarsnap backup service";
+         serviceConfig = {
+           Type = "simple";
+-          ExecStart = "${pkg}/bin/acts";
++          ExecStart = "${pkg}/bin/acts ${cfgFile}";
+         };
+       };
+ 
