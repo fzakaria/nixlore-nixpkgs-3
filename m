@@ -1,15 +1,19 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "armijnhemel" <armijnhemel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Keybase 2.13.1
-Date: Sun, 20 Jan 2019 14:39:46 +0000
-Message-ID: <54277.c455871860@nixpkgs.nixlore.dev>
-In-Reply-To: <54277@nixpkgs.nixlore.dev>
-References: <54277@nixpkgs.nixlore.dev>
+Subject: Re: Wrong license tag for pyaxmlparser
+Date: Sun, 20 Jan 2019 15:03:51 +0000
+Message-ID: <54338.c455873732@nixpkgs.nixlore.dev>
+In-Reply-To: <54338@nixpkgs.nixlore.dev>
+References: <54338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54277#issuecomment-455871860
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54338#issuecomment-455873732
+X-GitHub-Login: armijnhemel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm... there is the hash for the Darwin build supposed to go? I only see one hash in the package.
+> I originally looked at https://github.com/appknox/pyaxmlparser/blob/master/LICENSE and https://pypi.org/project/pyaxmlparser/
+> 
+> I didn't know about the issue with the sourcefiles, but as the entire package is published as MIT, can we somehow pass both licenses to `meta.licenses`?
+
+The upstream project didn't correctly identify the licenses used, so I filed an issue there as well.
