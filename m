@@ -1,15 +1,19 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "nzhang-zh" <nzhang-zh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vimb: 3.1.0 -> 3.3.0
-Date: Sun, 20 Jan 2019 08:16:30 +0000
-Message-ID: <51232.merged.1547972190@nixpkgs.nixlore.dev>
-In-Reply-To: <51232@nixpkgs.nixlore.dev>
-References: <51232@nixpkgs.nixlore.dev>
+Subject: Re: wireguard: unable to route all traffic through interface
+Date: Sun, 20 Jan 2019 13:30:55 +0000
+Message-ID: <51258.c455866808@nixpkgs.nixlore.dev>
+In-Reply-To: <51258@nixpkgs.nixlore.dev>
+References: <51258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51232
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51258#issuecomment-455866808
+X-GitHub-Login: nzhang-zh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f511d52c5ce13b0082b722d251f83d7ff96d175c.
+I was able to route (almost) all traffic, by either
+- excluding the server endpoint ip from `peers.*.allowedIPs`,
+
+or
+- running `ip route add <server_endpoint_ip> via <gateway_ip> dev <interface>` after wg interface is brought up
