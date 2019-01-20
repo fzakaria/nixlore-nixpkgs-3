@@ -1,15 +1,36 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nordic-polar: 1.3.0 -> 1.4.0
-Date: Sun, 20 Jan 2019 10:55:56 +0000
-Message-ID: <54337.merged.1547981756@nixpkgs.nixlore.dev>
-In-Reply-To: <54337@nixpkgs.nixlore.dev>
-References: <54337@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] antimony: find boost::python3
+Date: Sun, 20 Jan 2019 10:56:16 +0000
+Message-ID: <54368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54337
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54368
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 745eb87ac7dde0f6365a98892404ae7184043fc2.
+###### Motivation for this change
+Fixes https://github.com/NixOS/nixpkgs/issues/54329.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @tex
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54368
+base-commit: 745eb87ac7dde0f6365a98892404ae7184043fc2
