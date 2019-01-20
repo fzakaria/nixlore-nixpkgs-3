@@ -1,17 +1,34 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "averelld" <averelld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Keybase 2.13.1
-Date: Sun, 20 Jan 2019 23:41:49 +0000
-Message-ID: <54277.c455913695@nixpkgs.nixlore.dev>
-In-Reply-To: <54277@nixpkgs.nixlore.dev>
-References: <54277@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Rstudio fixes
+Date: Sun, 20 Jan 2019 23:42:38 +0000
+Message-ID: <54391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54277#issuecomment-455913695
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54391
+X-GitHub-Login: averelld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's interesting that the build hash failed on Mac for the same archive. Let's try again.
+###### Motivation for this change
+Fix build after #54141 and bump preview revision
 
-@GrahamcOfBorg build keybase keybase-gui
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54391
+base-commit: 2b0efd5c5ae36204dfe745b109f6a3baa99210c2
