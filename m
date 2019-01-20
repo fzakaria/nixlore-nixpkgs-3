@@ -1,15 +1,15 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] cmtk: init at 3.3.1
-Date: Sun, 20 Jan 2019 08:16:29 +0000
-Message-ID: <54016.c455846336@nixpkgs.nixlore.dev>
-In-Reply-To: <54016@nixpkgs.nixlore.dev>
-References: <54016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] google-music-scripts: init at 3.0.0
+Date: Sun, 20 Jan 2019 10:08:55 +0000
+Message-ID: <53782.merged.1547978935@nixpkgs.nixlore.dev>
+In-Reply-To: <53782@nixpkgs.nixlore.dev>
+References: <53782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54016#issuecomment-455846336
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53782
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep you got to rebase it all into 1 commit.
+Merged into master as 7e24c258d7bc82eb586a89927f0eb892fe81350c.
