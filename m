@@ -1,15 +1,15 @@
-From: "florianjacob" <florianjacob@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Declarative cups configuration
-Date: Mon, 21 Jan 2019 09:50:10 +0000
-Message-ID: <52776.c456011668@nixpkgs.nixlore.dev>
-In-Reply-To: <52776@nixpkgs.nixlore.dev>
-References: <52776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libev: 4.24 -> 4.25
+Date: Mon, 21 Jan 2019 11:16:23 +0000
+Message-ID: <52854.c456038591@nixpkgs.nixlore.dev>
+In-Reply-To: <52854@nixpkgs.nixlore.dev>
+References: <52854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52776#issuecomment-456011668
-X-GitHub-Login: florianjacob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52854#issuecomment-456038591
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I created a half-stateful solution similar to `mysql.ensureDatabases`, which uses `lpadmin` etc. to create the configured printers and force them in the right configuration, without having to touch the deep parts of cups. Works quite well, still have to see how it works on printer driver updates, though. Will pose a PR when that succeeds.
+After reading the full log of aarch64-linux failure I couldn't actually understand what failure triggers the rest of the failures…
