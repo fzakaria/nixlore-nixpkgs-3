@@ -1,39 +1,29 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/36] mate.mate.polkit: move gobjectIntrospection to nativeBuildInputs
-Date: Mon, 21 Jan 2019 08:32:32 +0000
-Message-ID: <54410.patch.e7ac65c8b151@nixpkgs.nixlore.dev>
-In-Reply-To: <54410@nixpkgs.nixlore.dev>
-References: <54410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rust: 1.31.0 -> 1.32.0
+Date: Mon, 21 Jan 2019 09:19:43 +0000
+Message-ID: <54323.c456001787@nixpkgs.nixlore.dev>
+In-Reply-To: <54323@nixpkgs.nixlore.dev>
+References: <54323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54410/commits/e7ac65c8b151672ba47a0143f46aba1ca8b7ae55
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54323#issuecomment-456001787
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e26d22c091f187d9551d658bc9398e0de02cec7f)
----
- pkgs/desktops/mate/mate-polkit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/desktops/mate/mate-polkit/default.nix b/pkgs/desktops/mate/mate-polkit/default.nix
-index 678ffe857ff4..e9c2efaa17e4 100644
---- a/pkgs/desktops/mate/mate-polkit/default.nix
-+++ b/pkgs/desktops/mate/mate-polkit/default.nix
-@@ -10,13 +10,13 @@ stdenv.mkDerivation rec {
-   };
+Will this change suffice ?
+```
+diff --git a/pkgs/development/compilers/rust/default.nix b/pkgs/development/compilers/rust/default.nix
+index 9640cd9b577..511d6e7956e 100644
+--- a/pkgs/development/compilers/rust/default.nix
++++ b/pkgs/development/compilers/rust/default.nix
+@@ -24,7 +24,7 @@ in rec {
+       #./patches/stdsimd-disable-doctest.patch
+     ];
  
-   nativeBuildInputs = [
--    pkgconfig
-+    gobjectIntrospection
-     intltool
-+    pkgconfig
-   ];
+-    withBundledLLVM = false;
++    withBundledLLVM = if stdenv.isDarwin then false else true;
  
-   buildInputs = [
-     gtk3
--    gobjectIntrospection
-     libappindicator-gtk3
-     libindicator-gtk3
-     polkit
+     configureFlags = [ "--release-channel=stable" ];
+```
