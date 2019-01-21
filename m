@@ -1,24 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gnome3: split into common, flashback and 3
-Date: Mon, 21 Jan 2019 19:25:21 +0000
-Message-ID: <54415.c456177134@nixpkgs.nixlore.dev>
-In-Reply-To: <54415@nixpkgs.nixlore.dev>
-References: <54415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smpeg: fix build by linking against libX11 explicitly
+Date: Mon, 21 Jan 2019 19:26:38 +0000
+Message-ID: <54408.c456177416@nixpkgs.nixlore.dev>
+In-Reply-To: <54408@nixpkgs.nixlore.dev>
+References: <54408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54415#issuecomment-456177134
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54408#issuecomment-456177416
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would it make sense to share some of this with elementary?
-
-I'm sure we could work it to be this way, and in the end they have very similar configuration.
-Though they don't use a lot of gnome's dbus services.
-
-I've also noticed a usecase where people would like to use less of gnome's [dbus services](https://gitlab.com/yegortimoshenko/nixos-systems/blob/master/overlay/modules/services/gnome3.nix) in general.
-
-> Also I am thinking about making the `sessionPath` option internal.
-
-Don't people need that to use extra shell extensions in nixpkgs?
+Ah, indeed I didn't realize that hadn't been merged over yet O:).  But seems like a good idea anyway, as you say.  Thanks!
