@@ -1,31 +1,40 @@
-From: "Tomahna" <Tomahna@users.noreply.github.com>
+From: "Kevin Rauscher" <kevin.rauscher@tomahna.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bloop: 1.2.3 -> 1.2.5
-Date: Mon, 21 Jan 2019 16:19:41 +0000
-Message-ID: <54427@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bloop: 1.2.3 -> 1.2.5
+Date: Mon, 21 Jan 2019 16:19:42 +0000
+Message-ID: <54427.patch.6eeb847a1a2c@nixpkgs.nixlore.dev>
+In-Reply-To: <54427@nixpkgs.nixlore.dev>
+References: <54427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54427/commits/6eeb847a1a2c7fef0d859e664f5e357820c8f47c
 X-GitHub-Login: Tomahna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/build-managers/bloop/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54427
-base-commit: 1578559e65f21d34caffc885eecfda87322f4ed2
+diff --git a/pkgs/development/tools/build-managers/bloop/default.nix b/pkgs/development/tools/build-managers/bloop/default.nix
+index 8f3622e186c7..c20985f31dc4 100644
+--- a/pkgs/development/tools/build-managers/bloop/default.nix
++++ b/pkgs/development/tools/build-managers/bloop/default.nix
+@@ -2,7 +2,7 @@
+ 
+ let
+   baseName = "bloop";
+-  version = "1.2.3";
++  version = "1.2.5";
+   deps = stdenv.mkDerivation {
+     name = "${baseName}-deps-${version}";
+     buildCommand = ''
+@@ -16,7 +16,7 @@ let
+     '';
+     outputHashMode = "recursive";
+     outputHashAlgo = "sha256";
+-    outputHash     = "0d0q4rzz21afzfclm3sjp940wk7p8cllbxsidr6rg3r1qqhzawlr";
++    outputHash     = "19373fyb0g7irrdzb1vsjmyv5xj84qwbcfb6lm076px7wfyn0w1c";
+   };
+ in
+ stdenv.mkDerivation rec {
