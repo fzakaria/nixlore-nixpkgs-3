@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ncurses: use github mirror
-Date: Mon, 21 Jan 2019 14:15:53 +0000
-Message-ID: <54419.rc249465176@nixpkgs.nixlore.dev>
+Date: Mon, 21 Jan 2019 14:17:21 +0000
+Message-ID: <54419.rc249465687@nixpkgs.nixlore.dev>
 In-Reply-To: <54419.rc249442359@nixpkgs.nixlore.dev>
 References: <54419@nixpkgs.nixlore.dev> <54419.rc249442359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54419#discussion_r249465176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54419#discussion_r249465687
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # We cannot use fetchFromGitHub (which calls fetchzip)
 > +  # because we need to be able to use fetchurlBoot.
 
-ncurses is used when doing bootstrapping stdenv, where `fetchurlBoot` is only available..
+I guess `rev` is used in case they delete releases.
