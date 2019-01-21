@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "arximboldi" <arximboldi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] singular: 4.1.1p2 -> 4.1.1p3
-Date: Mon, 21 Jan 2019 10:23:17 +0000
-Message-ID: <45439.c456022784@nixpkgs.nixlore.dev>
-In-Reply-To: <45439@nixpkgs.nixlore.dev>
-References: <45439@nixpkgs.nixlore.dev>
+Subject: Re: conan doesn't build since it was updated to 1.6.0
+Date: Mon, 21 Jan 2019 10:45:45 +0000
+Message-ID: <45395.c456029624@nixpkgs.nixlore.dev>
+In-Reply-To: <45395@nixpkgs.nixlore.dev>
+References: <45395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45439#issuecomment-456022784
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45395#issuecomment-456029624
+X-GitHub-Login: arximboldi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No hurry, I am just checking if any things GitHub shows me as pending (via its multiple inconsistent ways) are pending for transient reasons (_some_ indeed _were_, but here we'll have to see what Sage upstream does)
+However, Nix does not work on Windows so some projects need something else. It'd be nice to be able to work on NixOS on projects that use Conan for this reason. My solution now is to have a duplicate Nix environment, but it might not be possible if the build system relies too much on Conan. But yeah that is another story...
