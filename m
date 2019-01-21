@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "chpatrick" <chpatrick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/gnome3: add GNOME Flashback sessions option
-Date: Mon, 21 Jan 2019 09:51:30 +0000
-Message-ID: <53695.rc249382553@nixpkgs.nixlore.dev>
+Date: Mon, 21 Jan 2019 09:53:14 +0000
+Message-ID: <53695.rc249383194@nixpkgs.nixlore.dev>
 In-Reply-To: <53695.rc249315446@nixpkgs.nixlore.dev>
 References: <53695@nixpkgs.nixlore.dev> <53695.rc249315446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53695#discussion_r249382553
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53695#discussion_r249383194
+X-GitHub-Login: chpatrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +-DBUS_SESSION_SERVICE_DIR=`pkg-config --variable session_bus_services_dir dbus-1 | sed -e 's,/usr/share,${datarootdir},g'`
 > ++DBUS_SESSION_SERVICE_DIR=${datarootdir}/dbus-1/services
 
-We use `pkg-config` so that we can be sure we are using the correct location. Sure, we can hardcode the path but then we will need to keep it synchronized.
+Even if we override the pkg-config variable we would still need to put in /usr/share because of the sed hack that's already there. Isn't it just cleaner to get rid of the hack, set the right thing directly and forget pkg-config?
