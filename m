@@ -1,34 +1,38 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glibmm: fix darwin build
-Date: Mon, 21 Jan 2019 16:30:09 +0000
-Message-ID: <54428@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glibmm: fix darwin build
+Date: Mon, 21 Jan 2019 16:30:10 +0000
+Message-ID: <54428.patch.894e617322e6@nixpkgs.nixlore.dev>
+In-Reply-To: <54428@nixpkgs.nixlore.dev>
+References: <54428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54428/commits/894e617322e64a4efecaac2f1d848102db22a7e8
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-See https://github.com/NixOS/nixpkgs/pull/54007#issuecomment-456122303
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/glibmm/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54428
-base-commit: 0e0dd9478d857f7b058c364b037ff4c004505b49
+diff --git a/pkgs/development/libraries/glibmm/default.nix b/pkgs/development/libraries/glibmm/default.nix
+index 10d5ee275006..054e6df0e4c9 100644
+--- a/pkgs/development/libraries/glibmm/default.nix
++++ b/pkgs/development/libraries/glibmm/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, pkgconfig, gnum4, glib, libsigcxx, gnome3 }:
++{ stdenv, fetchurl, pkgconfig, gnum4, glib, libsigcxx, gnome3, darwin }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "glibmm";
+@@ -12,6 +12,9 @@ stdenv.mkDerivation rec {
+   outputs = [ "out" "dev" ];
+ 
+   nativeBuildInputs = [ pkgconfig gnum4 ];
++  buildInputs = stdenv.lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [
++    Cocoa
++  ]);
+   propagatedBuildInputs = [ glib libsigcxx ];
+ 
+   enableParallelBuilding = true;
