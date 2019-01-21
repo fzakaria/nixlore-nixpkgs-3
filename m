@@ -1,55 +1,84 @@
 From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] bam: 0.4.0 -> 0.5.1, fix licence
-Date: Mon, 21 Jan 2019 10:41:41 +0000
-Message-ID: <54412.patch.4c651d164742@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] teeworlds: 0.6.5 -> 0.7.2
+Date: Mon, 21 Jan 2019 10:41:42 +0000
+Message-ID: <54412.patch.64b9677e17c6@nixpkgs.nixlore.dev>
 In-Reply-To: <54412@nixpkgs.nixlore.dev>
 References: <54412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54412/commits/4c651d1647428225717ea35cac5efbce67f58fee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54412/commits/64b9677e17c6b586c2bd470d3d254c224d947737
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/build-managers/bam/default.nix         | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+ pkgs/games/teeworlds/default.nix | 36 +++++++++++++++++++++-----------
+ 1 file changed, 24 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/tools/build-managers/bam/default.nix b/pkgs/development/tools/build-managers/bam/default.nix
-index c20431c5e7e0..624821613465 100644
---- a/pkgs/development/tools/build-managers/bam/default.nix
-+++ b/pkgs/development/tools/build-managers/bam/default.nix
-@@ -1,15 +1,17 @@
--{ stdenv, fetchurl, lua5, python }:
-+{ stdenv, fetchFromGitHub, lua5_3, python }:
+diff --git a/pkgs/games/teeworlds/default.nix b/pkgs/games/teeworlds/default.nix
+index 58b04821e129..846054765e00 100644
+--- a/pkgs/games/teeworlds/default.nix
++++ b/pkgs/games/teeworlds/default.nix
+@@ -1,30 +1,42 @@
+-{ fetchurl, stdenv, cmake, pkgconfig, makeWrapper, python, alsaLib
+-, libX11, libGLU, SDL, lua5, zlib, freetype, wavpack
++{ fetchFromGitHub, fetchurl, stdenv, bam, pkgconfig, makeWrapper, python, alsaLib
++, libX11, libGLU, SDL2, lua5_3, zlib, freetype, wavpack
+ }:
  
  stdenv.mkDerivation rec {
-   name = "bam-${version}";
--  version = "0.4.0";
-+  version = "0.5.1";
+-  name = "teeworlds-0.6.5";
++  name = "teeworlds-0.7.2";
  
 -  src = fetchurl {
--    url = "http://github.com/downloads/matricks/bam/${name}.tar.bz2";
--    sha256 = "0z90wvyd4nfl7mybdrv9dsd4caaikc6fxw801b72gqi1m9q0c0sn";
+-    url = "https://downloads.teeworlds.com/teeworlds-0.6.5-src.tar.gz";
+-    sha256 = "07llxjc47d1gd9jqj3vf08cmw26ha6189mwcix1khwa3frfbilqb";
 +  src = fetchFromGitHub {
-+    owner = "matricks";
-+    repo = "bam";
-+    rev = "v${version}";
-+    sha256 = "13br735ig7lygvzyfd15fc2rdygrqm503j6xj5xkrl1r7w2wipq6";
++    owner = "teeworlds";
++    repo = "teeworlds";
++    rev = "0.7.2";
++    sha256 = "15l988qcsqgb6rjais0qd5sd2rjanm2708jmzvkariqzz0d6pb93";
    };
  
--  buildInputs = [ lua5 python ];
-+  buildInputs = [ lua5_3 python ];
+   postPatch = ''
+-    # we always want to use system libs instead of these
+-    rm -r other/{freetype,sdl}/{include,mac,windows}
+-
+     # set compiled-in DATA_DIR so resources can be found
+     substituteInPlace src/engine/shared/storage.cpp \
+       --replace '#define DATA_DIR "data"' \
+                 '#define DATA_DIR "${placeholder "out"}/share/teeworlds/data"'
+   '';
  
-   buildPhase = ''${stdenv.shell} make_unix.sh'';
+-  nativeBuildInputs = [ cmake pkgconfig ];
++  nativeBuildInputs = [ bam pkgconfig ];
++
++  configurePhase = ''
++    bam config
++  '';
++
++  buildPhase = ''
++    bam conf=release
++  '';
  
-@@ -29,7 +31,7 @@ stdenv.mkDerivation rec {
-       raskin
-     ];
-     platforms = platforms.linux;
--    license = licenses.free;
-+    license = licenses.zlib;
-     downloadPage = "http://matricks.github.com/bam/";
++  installPhase = ''
++    mkdir -p $out/bin $out/share/teeworlds
++    cp build/x86_64/release/teeworlds{,_srv} $out/bin
++    cp -r build/x86_64/release/data $out/share/teeworlds
++  '';
+ 
+   buildInputs = [
+-    python alsaLib libX11 libGLU SDL lua5 zlib freetype wavpack
++    python alsaLib libX11 libGLU SDL2 lua5_3 zlib freetype wavpack
+   ];
+ 
+   postInstall = ''
+@@ -45,6 +57,6 @@ stdenv.mkDerivation rec {
+     homepage = https://teeworlds.com/;
+     license = "BSD-style, see `license.txt'";
+     maintainers = with stdenv.lib.maintainers; [ astsmtl ];
+-    platforms = with stdenv.lib.platforms; linux;
++    platforms = ["x86_64-linux" "i686-linux"];
    };
  }
