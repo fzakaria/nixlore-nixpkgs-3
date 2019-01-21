@@ -1,63 +1,37 @@
-From: "Matthew Piziak" <matthew.piziak@gmail.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodePackages_10_x.textlint: init plugins
-Date: Mon, 21 Jan 2019 22:03:30 +0000
-Message-ID: <54443.patch.8e8152dde1df@nixpkgs.nixlore.dev>
-In-Reply-To: <54443@nixpkgs.nixlore.dev>
-References: <54443@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plasma-5: 5.14.4 -> 5.14.5
+Date: Mon, 21 Jan 2019 22:12:26 +0000
+Message-ID: <54444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54443/commits/8e8152dde1df125982e4481bf5cf94ceb341d831
-X-GitHub-Login: matthew-piziak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54444
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nodePackages_10_x.textlint-plugin-latex: init at 1.0.4
-nodePackages_10_x.textlint-rule-abbr-within-parentheses: init at 1.0.2
-nodePackages_10_x.textlint-rule-alex: init at 1.3.1
-nodePackages_10_x.textlint-rule-common-misspellings: init at 1.0.1
-nodePackages_10_x.textlint-rule-diacritics: init at 0.0.2
-nodePackages_10_x.textlint-rule-en-max-word-count: init at 1.0.1
-nodePackages_10_x.textlint-rule-max-comma: init at 1.0.4
-nodePackages_10_x.textlint-rule-no-start-duplicated-conjunction: init at 2.0.2
-nodePackages_10_x.textlint-rule-period-in-list-item: init at 0.2.0
-nodePackages_10_x.textlint-rule-stop-words: init at 1.0.8
-nodePackages_10_x.textlint-rule-terminology: init at 1.1.30
-nodePackages_10_x.textlint-rule-unexpanded-acronym: init at 1.2.3
-nodePackages_10_x.textlint-rule-write-good: init at 1.6.2
----
- .../node-packages/node-packages-v10.json           | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+https://www.kde.org/announcements/plasma-5.14.5.php
 
-diff --git a/pkgs/development/node-packages/node-packages-v10.json b/pkgs/development/node-packages/node-packages-v10.json
-index 69c781c1d981..da1ab235f6d9 100644
---- a/pkgs/development/node-packages/node-packages-v10.json
-+++ b/pkgs/development/node-packages/node-packages-v10.json
-@@ -106,6 +106,19 @@
- , "swagger"
- , "tern"
- , "textlint"
-+, "textlint-plugin-latex"
-+, "textlint-rule-abbr-within-parentheses"
-+, "textlint-rule-alex"
-+, "textlint-rule-common-misspellings"
-+, "textlint-rule-diacritics"
-+, "textlint-rule-en-max-word-count"
-+, "textlint-rule-max-comma"
-+, "textlint-rule-no-start-duplicated-conjunction"
-+, "textlint-rule-period-in-list-item"
-+, "textlint-rule-stop-words"
-+, "textlint-rule-terminology"
-+, "textlint-rule-unexpanded-acronym"
-+, "textlint-rule-write-good"
- , "three"
- , "tiddlywiki"
- , "triton"
-@@ -125,6 +138,7 @@
- , "webtorrent-cli"
- , "web-ext"
- , "wring"
-+, "write-good"
- , "yarn"
- , "yo"
- ]
+###### Motivation for this change
+
+Update script mostly, but what I use of it seems good so far?
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54444
+base-commit: b262be326042af34d4ac1d15722d1527ad71f68f
