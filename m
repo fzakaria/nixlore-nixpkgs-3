@@ -1,35 +1,21 @@
-From: "c0deaddict" <c0deaddict@users.noreply.github.com>
+From: "hlandau" <hlandau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: No way to configure ZFS event daemon
-Date: Mon, 21 Jan 2019 19:16:45 +0000
-Message-ID: <54435@nixpkgs.nixlore.dev>
+Subject: libreoffice build failure
+Date: Mon, 21 Jan 2019 19:23:48 +0000
+Message-ID: <54436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54435
-X-GitHub-Login: c0deaddict
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54436
+X-GitHub-Login: hlandau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+https://hydra.nixos.org/build/87671155
+https://hydra.nixos.org/build/87573744
 
-ZFS's event daemon (zed) can't be configured. The config file, together with some shell scripts, is extracted to from `zfsUser` to `/etc/zfs/zed.d/zed.rc` here: https://github.com/NixOS/nixpkgs/blob/1937f1ec06abd3522f8fe8eaf502e219a623cfc5/nixos/modules/tasks/filesystems/zfs.nix#L385
+This is causing autoupdates to try and build libreoffice locally on 18.09 (argh).
 
-### Steps to reproduce
-
-I tried to override the config file like this:
-```nix
-environment.etc."zfs/zed.d/zed.rc".text = "...";
-```
-But that fails with these errors:
-```
-duplicate entry zfs/zed.d/zed.rc -> /nix/store/g7pfqmkfzv08a9309cricwqak3lha57c-etc-zed.rc
-mismatched duplicate entry  <-> /nix/store/g7pfqmkfzv08a9309cricwqak3lha57c-etc-zed.rc
-```
-That makes sense: in `zfs.nix` a whole directory is assigned to `environment.etc."zfs/zed.d".source`, overriding a file in that directory thus becomes impossible.
-
-A possible solution would be to not copy `zed.rc`. But I can't find a way to "filter" the list of files that is copied to the `environment.etc`.
-
-Looks like this issue is related: #25566
+(The HSQLDB segfault in the logs is interesting w.r.t. https://github.com/NixOS/nixpkgs/issues/54100, although that issue relates to ODBC I had issues getting HSQLDB working too.)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/54435
+GitHub: https://github.com/NixOS/nixpkgs/issues/54436
