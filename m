@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libev: 4.24 -> 4.25
-Date: Mon, 21 Jan 2019 14:34:04 +0000
-Message-ID: <52854.c456094130@nixpkgs.nixlore.dev>
-In-Reply-To: <52854@nixpkgs.nixlore.dev>
-References: <52854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solr: 7.5.0 -> 7.6.0
+Date: Mon, 21 Jan 2019 20:40:23 +0000
+Message-ID: <52684.merged.1548103223@nixpkgs.nixlore.dev>
+In-Reply-To: <52684@nixpkgs.nixlore.dev>
+References: <52684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52854#issuecomment-456094130
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52684
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, I found it, its libpng-apng having problems on aarch64. Hoping for x86_64-linux build to say something useful…
+Merged into master as 68553b756fa2caafbb878002b8f0f6b17d4cf486.
