@@ -1,15 +1,15 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "RedL0tus" <RedL0tus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel-remote: init at 2019-01-12
-Date: Mon, 21 Jan 2019 04:41:30 +0000
-Message-ID: <53840.c455946552@nixpkgs.nixlore.dev>
-In-Reply-To: <53840@nixpkgs.nixlore.dev>
-References: <53840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/36] mate updates and downgrades
+Date: Mon, 21 Jan 2019 06:32:34 +0000
+Message-ID: <53944.c455962588@nixpkgs.nixlore.dev>
+In-Reply-To: <53944@nixpkgs.nixlore.dev>
+References: <53944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53840#issuecomment-455946552
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53944#issuecomment-455962588
+X-GitHub-Login: RedL0tus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry I updated the ubuntu box so it didn't have sandboxing configured anymore. Could repro the failure with sandboxing enabled, will fix.
+Any updates on this? I'm currently using MATE and it seems MATE 1.21 isn't fully compatible with themes like arc or materia, downgrading to 1.20 would be great!
