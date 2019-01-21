@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-review: 1.0.2 -> 1.0.4
-Date: Mon, 21 Jan 2019 14:22:32 +0000
-Message-ID: <54422.c456090289@nixpkgs.nixlore.dev>
-In-Reply-To: <54422@nixpkgs.nixlore.dev>
-References: <54422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] termtosvg: 0.7.0 -> 0.8.0
+Date: Mon, 21 Jan 2019 14:26:23 +0000
+Message-ID: <54375.r194623890@nixpkgs.nixlore.dev>
+In-Reply-To: <54375@nixpkgs.nixlore.dev>
+References: <54375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54422#issuecomment-456090289
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54375#pullrequestreview-194623890
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still needs this fix: https://github.com/Mic92/nix-review/pull/40. See the project readme for usage examples
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
