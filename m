@@ -1,27 +1,47 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncurses: use github mirror
-Date: Mon, 21 Jan 2019 13:56:08 +0000
-Message-ID: <54419.rc249458368@nixpkgs.nixlore.dev>
-In-Reply-To: <54419.rc249457589@nixpkgs.nixlore.dev>
-References: <54419@nixpkgs.nixlore.dev> <54419.rc249457589@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nginxModules.http_proxy_connect_module: init
+Date: Mon, 21 Jan 2019 13:56:19 +0000
+Message-ID: <54420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54419#discussion_r249458368
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54420
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
-> @@ -13,15 +13,18 @@
-> [...]
-> -    sha256 = "10s9r1lci2zym401ddw4w9cb3jmgprjnzpzr08djl3mmr0vpqnx2";
-> +  # We cannot use fetchFromGitHub (which calls fetchzip)
-> +  # because we need to be able to use fetchurlBoot.
-> +  src = let
-> +    # Note the version needs to be adjusted.
-> +    rev = "acb4184f8f69fddd052a3daa8c8675f4bf8ce369";
-> +  in fetchurl {
-> +    url = "https://github.com/mirror/ncurses/archive/${rev}.tar.gz";
+###### Motivation for this change
 
-If it's the case it still happens we'll just switch to fetchgit.
+This adds the nginx module `ngx_http_proxy_connect_module` which allows
+to tunnel HTTPS through an nginx proxy[1].
+
+As this module contained patches for several nginx version, some minor
+adjustments were needed:
+
+* Allowed each entry in `nginxModules` to provide patches.
+
+* Added an optional `supports` attribute to ensure that each module can
+  determine if it supports the currently built nginx version (e.g. stable
+  1.14 ATM or mainline 1.15 ATM).
+
+[1] https://github.com/chobits/ngx_http_proxy_connect_module
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54420
+base-commit: e0d114267d5b31062af94507957a9505d20de7ec
