@@ -1,15 +1,15 @@
-From: "netixx" <netixx@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Using overlays to change nixos module behaviour
-Date: Wed, 02 Jan 2019 14:38:12 +0000
-Message-ID: <46464.closed.1546439892@nixpkgs.nixlore.dev>
-In-Reply-To: <46464@nixpkgs.nixlore.dev>
-References: <46464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] musl: 1.1.19 -> 1.1.20
+Date: Mon, 21 Jan 2019 21:55:56 +0000
+Message-ID: <46064.c456208867@nixpkgs.nixlore.dev>
+In-Reply-To: <46064@nixpkgs.nixlore.dev>
+References: <46064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46464
-X-GitHub-Login: netixx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46064#issuecomment-456208867
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+FWIW another bump on the way: #54440 -- LMK if you end up testing it, problems or no :).
