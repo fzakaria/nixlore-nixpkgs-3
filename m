@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fonttools: 3.34.2 -> 3.35.2
-Date: Mon, 21 Jan 2019 19:06:17 +0000
-Message-ID: <54362.c456172661@nixpkgs.nixlore.dev>
-In-Reply-To: <54362@nixpkgs.nixlore.dev>
-References: <54362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gnome3: split into common, flashback and 3
+Date: Mon, 21 Jan 2019 19:10:06 +0000
+Message-ID: <54415.c456173516@nixpkgs.nixlore.dev>
+In-Reply-To: <54415@nixpkgs.nixlore.dev>
+References: <54415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54362#issuecomment-456172661
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54415#issuecomment-456173516
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build pythonPackages.fonttools python3Packages.fonttools
+Would it make sense to share some of this with elementary? Also I am thinking about making the `sessionPath` option internal.
