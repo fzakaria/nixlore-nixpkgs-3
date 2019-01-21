@@ -1,15 +1,27 @@
-From: "clefru" <clefru@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] electrum: 3.2.4 -> 3.3.2 plus new dependencies.
-Date: Mon, 21 Jan 2019 16:01:29 +0000
-Message-ID: <54417.closed.1548086489@nixpkgs.nixlore.dev>
-In-Reply-To: <54417@nixpkgs.nixlore.dev>
-References: <54417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] sourcehut: init
+Date: Mon, 21 Jan 2019 16:03:15 +0000
+Message-ID: <54425.rc249504667@nixpkgs.nixlore.dev>
+In-Reply-To: <54425.rc249489869@nixpkgs.nixlore.dev>
+References: <54425@nixpkgs.nixlore.dev> <54425.rc249489869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54417
-X-GitHub-Login: clefru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54425#discussion_r249504667
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/python-modules/atpublic/default.nix b/pkgs/development/python-modules/atpublic/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  };
+> +
+> +  # TypeError: calling <function public at 0x7ffff26dbb70> returned None, not a test
+> +  doCheck = false;
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage = "https://public.readthedocs.io/en/latest/";
+> +    description = "@public for populating __all__";
+
+Missing?
