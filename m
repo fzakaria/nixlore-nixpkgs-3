@@ -1,26 +1,15 @@
-From: "chpatrick" <chpatrick@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gnome3: add GNOME Flashback sessions option
-Date: Mon, 21 Jan 2019 10:20:47 +0000
-Message-ID: <53695.rc249392537@nixpkgs.nixlore.dev>
-In-Reply-To: <53695.rc249315446@nixpkgs.nixlore.dev>
-References: <53695@nixpkgs.nixlore.dev> <53695.rc249315446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] djangorestframework-jwt: init at 1.11.0
+Date: Mon, 21 Jan 2019 10:23:22 +0000
+Message-ID: <53698.c456022816@nixpkgs.nixlore.dev>
+In-Reply-To: <53698@nixpkgs.nixlore.dev>
+References: <53698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53695#discussion_r249392537
-X-GitHub-Login: chpatrick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53698#issuecomment-456022816
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-3/misc/gnome-screensaver/fix-dbus-service-dir.patch b/pkgs/desktops/gnome-3/misc/gnome-screensaver/fix-dbus-service-dir.patch
-> @@ -0,0 +1,11 @@
-> +--- a/configure.ac  2019-01-20 20:28:01.309231507 +0100
-> ++++ b/configure.ac  2019-01-20 20:31:54.927978927 +0100
-> +@@ -137,7 +137,7 @@
-> + 
-> + # Find out where the session service file goes
-> + # The sad sed hack is recomended by section 27.10 of the automake manual.
-> +-DBUS_SESSION_SERVICE_DIR=`pkg-config --variable session_bus_services_dir dbus-1 | sed -e 's,/usr/share,${datarootdir},g'`
-> ++DBUS_SESSION_SERVICE_DIR=${datarootdir}/dbus-1/services
-
-OK, in that case isn't it best to patch in the correct solution you described? I've pushed that now.
+If you plan on actively maintaining it, I think there's no harm in fetching from GitHub. Otherwise, PyPI is preferred because it allows for auto-upgrades. Best would be to file an upstream PR or issue so they include the tests in their PyPI tarball.
