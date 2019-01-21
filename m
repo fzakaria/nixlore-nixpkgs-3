@@ -1,27 +1,27 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gscan2pdf: init at 2.3.0
-Date: Mon, 21 Jan 2019 18:47:41 +0000
-Message-ID: <54434.rc249550705@nixpkgs.nixlore.dev>
-In-Reply-To: <54434.rc249546894@nixpkgs.nixlore.dev>
-References: <54434@nixpkgs.nixlore.dev> <54434.rc249546894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] sourcehut: init
+Date: Mon, 21 Jan 2019 18:51:02 +0000
+Message-ID: <54425.rc249551409@nixpkgs.nixlore.dev>
+In-Reply-To: <54425.rc249486562@nixpkgs.nixlore.dev>
+References: <54425@nixpkgs.nixlore.dev> <54425.rc249486562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54434#discussion_r249550705
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54425#discussion_r249551409
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/gscan2pdf/default.nix b/pkgs/applications/graphics/gscan2pdf/default.nix
-> @@ -0,0 +1,69 @@
+> diff --git a/pkgs/development/python-modules/sshpubkeys/default.nix b/pkgs/development/python-modules/sshpubkeys/default.nix
+> @@ -0,0 +1,30 @@
 > [...]
-> +      IOstringy
-> +      FilesysDf
-> +      ImageSane
-> +      Gtk2ExSimpleList
-> +      Gtk2ExPodViewer
-> +    ]);
 > +
-> +  propagatedBuildInputs = [ libtiff ];
+> +  propagatedBuildInputs = [
+> +    ecdsa
+> +    cryptography
+> +  ];
+> +
+> +  # ModuleNotFoundError: No module named 'tests'
+> +  doCheck = false;
 
-This build mostly consists of file copy operations, so I don't think that it would be useful.
+Please include a comment with reason for not using `fetchPyPI`.
