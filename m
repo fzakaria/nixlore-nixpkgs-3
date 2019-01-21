@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] sourcehut: init
-Date: Mon, 21 Jan 2019 15:45:46 +0000
-Message-ID: <54425.rc249497994@nixpkgs.nixlore.dev>
-In-Reply-To: <54425@nixpkgs.nixlore.dev>
-References: <54425@nixpkgs.nixlore.dev>
+Subject: Re: conda-shell: ping: socket: Operation not permitted
+Date: Mon, 21 Jan 2019 15:46:46 +0000
+Message-ID: <54401.c456117530@nixpkgs.nixlore.dev>
+In-Reply-To: <54401@nixpkgs.nixlore.dev>
+References: <54401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54425#discussion_r249497994
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54401#issuecomment-456117530
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/sr-ht/core.nix b/pkgs/applications/version-management/sr-ht/core.nix
-> @@ -0,0 +1,70 @@
-> [...]
-> +  node_modules = fetchNodeModules {
-> +    src = "${src}/srht";
-> +    nodejs = nodejs-11_x;
-> +    sha256 = "0axl50swhcw8llq8z2icwr4nkr5qsw2riih0a040f9wx4xiw4p6p";
-> +  };
-> +
-> +  patches = [
-> +    ./npm.patch
-
-What about this one? The files should have more descriptive names.
+I think the actual problem here is that at this moment, packages like `iputils` don't have any kind of metadata that would list what kind of privileges or permissions binaries inside of them need. So, creating such format and making both `buildFHSUserEnv` and NixOS `security.wrappers` consume it would be the plan in such case.
