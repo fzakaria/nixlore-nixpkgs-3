@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "chpatrick" <chpatrick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/gnome3: add GNOME Flashback sessions option
-Date: Mon, 21 Jan 2019 09:45:07 +0000
-Message-ID: <53695.rc249380417@nixpkgs.nixlore.dev>
+Date: Mon, 21 Jan 2019 09:50:25 +0000
+Message-ID: <53695.rc249382231@nixpkgs.nixlore.dev>
 In-Reply-To: <53695.rc249315446@nixpkgs.nixlore.dev>
 References: <53695@nixpkgs.nixlore.dev> <53695.rc249315446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53695#discussion_r249380417
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53695#discussion_r249382231
+X-GitHub-Login: chpatrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,6 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +-DBUS_SESSION_SERVICE_DIR=`pkg-config --variable session_bus_services_dir dbus-1 | sed -e 's,/usr/share,${datarootdir},g'`
 > ++DBUS_SESSION_SERVICE_DIR=${datarootdir}/dbus-1/services
 
-Well, `pkg-config` reads the value from `$(nix-build -A dbus.dev)/lib/pkgconfig/dbus-1.pc`, which resolves to `/etc/dbus-1/services`. We can override the returned value using the environment variable.
-
-The correct way to solve this upstream would be `pkg-config --variable session_bus_services_dir dbus-1 --define-variable 'datadir=${datadir}'`, see https://www.bassi.io/articles/2018/03/15/pkg-config-and-paths/
+On Ubuntu if they want to get the variable from dbus's pkg-config they're doing the right thing because it has `session_bus_services_dir=/usr/share/dbus-1/services`. For us I don't think there's any point using pkg-config because `services.dbus.packages` only picks up services from certain documented paths, this being one of them.
