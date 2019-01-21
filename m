@@ -1,27 +1,37 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "clefru" <clefru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncurses: use github mirror
-Date: Mon, 21 Jan 2019 14:40:55 +0000
-Message-ID: <54419.rc249474557@nixpkgs.nixlore.dev>
-In-Reply-To: <54419.rc249442359@nixpkgs.nixlore.dev>
-References: <54419@nixpkgs.nixlore.dev> <54419.rc249442359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] electrum: 3.2.4 -> 3.3.2 plus new dependencies.
+Date: Mon, 21 Jan 2019 14:42:12 +0000
+Message-ID: <54417.c456096761@nixpkgs.nixlore.dev>
+In-Reply-To: <54417@nixpkgs.nixlore.dev>
+References: <54417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54419#discussion_r249474557
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54417#issuecomment-456096761
+X-GitHub-Login: clefru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
-> @@ -13,15 +13,18 @@
-> [...]
-> -  src = fetchurl {
-> -    urls = [
-> -      "https://invisible-mirror.net/archives/ncurses/current/ncurses-${version}.tgz"
-> -      "ftp://ftp.invisible-island.net/ncurses/current/ncurses-${version}.tgz"
-> -    ];
-> -    sha256 = "10s9r1lci2zym401ddw4w9cb3jmgprjnzpzr08djl3mmr0vpqnx2";
-> +  # We cannot use fetchFromGitHub (which calls fetchzip)
-> +  # because we need to be able to use fetchurlBoot.
+@dotlambda 
 
-"releases" aren't tagged, they're actually just individual commits.
+> From https://github.com/romis2012/aiohttp-socks:
+> 
+> > Python >= 3.5.3
+> 
+> From https://github.com/kyuupichan/aiorpcX:
+> 
+> > Python (>= 3.6)
+
+Do you want `disabled = pythonOlder "3.5.3"/"3.6"` on the new aio* derivations?
+
+> The descriptions, attribute names and `pname`s need to be changed
+
+Do you mean meta.description? That's there. What's "attribute names"? pnames need to be changed to what? They seem to fall in-line with what's already there. Do you mean the name/pname switch electrum? Why do you ask me to do that for electrum? It's already there, and breaks with the rule of "Don't ask for random unrelated clean-ups in PR".
+
+> `meta.maintainers` is missing.
+
+Not going to add myself as maintainer.  I apologize to add to the prior art of 1000 default.nix files under python-modules that has no maintainer.
+
+> Should this version be backported or is our current stable version fine (i.e. it does not break with other clients of the network)?
+
+ @Mic92 No backport required, imho. 3.2.4 addresses the security issues that 3.3.2 addresses as well.
