@@ -1,15 +1,17 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "icetan" <icetan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Maven builds are not documented in nixpgs manual
-Date: Sun, 20 Jan 2019 14:13:29 +0000
-Message-ID: <19741.c455869814@nixpkgs.nixlore.dev>
+Date: Mon, 21 Jan 2019 20:33:54 +0000
+Message-ID: <19741.c456192110@nixpkgs.nixlore.dev>
 In-Reply-To: <19741@nixpkgs.nixlore.dev>
 References: <19741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19741#issuecomment-455869814
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19741#issuecomment-456192110
+X-GitHub-Login: icetan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ended up successfully using mavenix after encountering several issues with maven2nix.
+> I'm trying to package Traccar which uses Maven. I'm quite lost how to write the derivation, so any help is greatly appreciated: #54309
+
+@jluttine I made a PR (https://github.com/jluttine/nixpkgs/pull/1) on your fork with an example of how it could be written using [mavenix](https://github.com/icetan/mavenix).
