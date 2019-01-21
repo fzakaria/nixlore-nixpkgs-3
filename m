@@ -1,33 +1,15 @@
-From: "Voob of Doom" <vod@njk.li>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coreutils: fix tests failing on f2fs
-Date: Mon, 21 Jan 2019 10:11:14 +0000
-Message-ID: <54411.patch.2bcd611b7e53@nixpkgs.nixlore.dev>
-In-Reply-To: <54411@nixpkgs.nixlore.dev>
-References: <54411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Python dugong 3.5 -> 3.7.4
+Date: Mon, 21 Jan 2019 10:13:09 +0000
+Message-ID: <54406.merged.1548065589@nixpkgs.nixlore.dev>
+In-Reply-To: <54406@nixpkgs.nixlore.dev>
+References: <54406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54411/commits/2bcd611b7e531b1dcd43cac1975dee50975b1988
-X-GitHub-Login: voobscout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54406
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/coreutils/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
-index 3a3486503081..84a2735dff8f 100644
---- a/pkgs/tools/misc/coreutils/default.nix
-+++ b/pkgs/tools/misc/coreutils/default.nix
-@@ -26,8 +26,9 @@ stdenv.mkDerivation rec {
-   patches = optional stdenv.hostPlatform.isCygwin ./coreutils-8.23-4.cygwin.patch;
- 
-   postPatch = ''
--    # The test tends to fail on btrfs and maybe other unusual filesystems.
-+    # The test tends to fail on btrfs,f2fs and maybe other unusual filesystems.
-     sed '2i echo Skipping dd sparse test && exit 0' -i ./tests/dd/sparse.sh
-+    sed '2i echo Skipping du threshold test && exit 0' -i ./tests/du/threshold.sh
-     sed '2i echo Skipping cp sparse test && exit 0' -i ./tests/cp/sparse.sh
-     sed '2i echo Skipping rm deep-2 test && exit 0' -i ./tests/rm/deep-2.sh
-     sed '2i echo Skipping du long-from-unreadable test && exit 0' -i ./tests/du/long-from-unreadable.sh
+Merged into master as 99386842ea87c60a6e7a235df61462d5be57513b.
