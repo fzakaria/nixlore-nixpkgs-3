@@ -1,49 +1,33 @@
-From: "ingenieroariel" <ingenieroariel@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] postgresql: cleanup postgis
-Date: Mon, 21 Jan 2019 13:59:23 +0000
-Message-ID: <54396.c456083247@nixpkgs.nixlore.dev>
-In-Reply-To: <54396@nixpkgs.nixlore.dev>
-References: <54396@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] radare2: 3.1.3 -> 3.2.1
+Date: Mon, 21 Jan 2019 14:00:58 +0000
+Message-ID: <54421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54396#issuecomment-456083247
-X-GitHub-Login: ingenieroariel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54421
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested it and it works just as master does (but using postgresql 11). The incantation is a bit ugly (mostly based on stolen code):
+###### Motivation for this change
 
-```
-let
-  pkgs = import (fetchTarball "https://github.com/danbst/nixpkgs/archive/afb270f60a8b9721741538d8fb563a73302cd39d.tar.gz") {};
-  stdenv = pkgs.stdenv;
-  pg = (pg:
-      pkgs.buildEnv {
-        name = "postgresql-and-plugins-${(builtins.parseDrvName pg.name).version}";
-        paths = [ pg pg.lib (pkgs.postgresqlPackages.postgis.override { postgresql = pg; }) ];
-        buildInputs = [ pkgs.makeWrapper ];
-        postBuild = ''
-          mkdir -p $out/bin
-          rm $out/bin/{pg_config,postgres,pg_ctl}
-          cp --target-directory=$out/bin ${pg}/bin/{postgres,pg_config,pg_ctl}
-          wrapProgram $out/bin/postgres --set NIX_PGLIBDIR $out/lib
-        '';
-      }
-    );
-in stdenv.mkDerivation rec {
-    name = "postgistest";
-    buildInputs = with pkgs; [ (pg postgresql_11) ];
-    shellHook =
-  ''
-    export PGDATA=`pwd`/data
-    initdb --no-locale --encoding=UTF-8
-    pg_ctl -D $PGDATA -l "$PGDATA/server.log" start
-    sleep 2
-    createdb postgistest
-    psql postgistest -c "CREATE EXTENSION postgis;"
-    psql postgistest -c "CREATE EXTENSION postgis_topology;"
-    psql postgistest -c "SELECT ST_GeomFromText('POINT(1 1)');"
-  '';
-}
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54421
+base-commit: f9816bd6b0bd48504bd8ce8d89c24d647e81b539
