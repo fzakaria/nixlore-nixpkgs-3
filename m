@@ -1,35 +1,37 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libinput: 1.12.5 -> 1.12.6
-Date: Mon, 21 Jan 2019 06:30:34 +0000
-Message-ID: <54407@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libinput: 1.12.5 -> 1.12.6
+Date: Mon, 21 Jan 2019 06:30:35 +0000
+Message-ID: <54407.patch.b97044d5a25d@nixpkgs.nixlore.dev>
+In-Reply-To: <54407@nixpkgs.nixlore.dev>
+References: <54407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54407/commits/b97044d5a25dc2e4893de93dbda0378f467f3904
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://lists.freedesktop.org/archives/wayland-devel/2019-January/039864.html
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libinput/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54407
-base-commit: 78aa689b547acb90ac392168c2e878a35f185731
+diff --git a/pkgs/development/libraries/libinput/default.nix b/pkgs/development/libraries/libinput/default.nix
+index ca30fe87396f..867684f790a7 100644
+--- a/pkgs/development/libraries/libinput/default.nix
++++ b/pkgs/development/libraries/libinput/default.nix
+@@ -27,11 +27,11 @@ in
+ with stdenv.lib;
+ stdenv.mkDerivation rec {
+   name = "libinput-${version}";
+-  version = "1.12.5";
++  version = "1.12.6";
+ 
+   src = fetchurl {
+     url = "https://www.freedesktop.org/software/libinput/${name}.tar.xz";
+-    sha256 = "08vid3q1la3qiv9d5xcgxznjahzs8w01fhabvxlvzwqf04qnhjvx";
++    sha256 = "0pgla0mc6mvyr1ljy10mcqvfz8i5z6yp7dbx2bcd70y67wx05d0j";
+   };
+ 
+   outputs = [ "bin" "out" "dev" ];
