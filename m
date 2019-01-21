@@ -1,27 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] sourcehut: init
-Date: Mon, 21 Jan 2019 18:51:02 +0000
-Message-ID: <54425.rc249551409@nixpkgs.nixlore.dev>
-In-Reply-To: <54425.rc249486562@nixpkgs.nixlore.dev>
-References: <54425@nixpkgs.nixlore.dev> <54425.rc249486562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gnome3: split into common, flashback and 3
+Date: Mon, 21 Jan 2019 18:52:34 +0000
+Message-ID: <54415.rc249551762@nixpkgs.nixlore.dev>
+In-Reply-To: <54415.patch.50d15e23cd33@nixpkgs.nixlore.dev>
+References: <54415@nixpkgs.nixlore.dev> <54415.patch.50d15e23cd33@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54425#discussion_r249551409
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54415#discussion_r249551762
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sshpubkeys/default.nix b/pkgs/development/python-modules/sshpubkeys/default.nix
-> @@ -0,0 +1,30 @@
+> diff --git a/nixos/modules/services/x11/desktop-managers/gnome-common.nix b/nixos/modules/services/x11/desktop-managers/gnome-common.nix
+> @@ -0,0 +1,182 @@
 > [...]
+> +    services.flatpak.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
 > +
-> +  propagatedBuildInputs = [
-> +    ecdsa
-> +    cryptography
-> +  ];
+> +    # If gnome3 is installed, build vim for gtk3 too.
+> +    nixpkgs.config.vim.gui = "gtk3";
 > +
-> +  # ModuleNotFoundError: No module named 'tests'
-> +  doCheck = false;
+> +    fonts.fonts = [ pkgs.dejavu_fonts pkgs.cantarell-fonts ];
+> +
+> +    environment.extraInit = ''
 
-Please include a comment with reason for not using `fetchPyPI`.
+I'd like to quote https://github.com/NixOS/nixpkgs/pull/48637/files#r249038169 now for consideration
