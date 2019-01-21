@@ -1,15 +1,17 @@
-From: "luzpaz" <luzpaz@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Upgrade FreeCAD to qt5, maybe fix seg fault
-Date: Tue, 08 Jan 2019 11:39:40 +0000
-Message-ID: <47992.c452269181@nixpkgs.nixlore.dev>
-In-Reply-To: <47992@nixpkgs.nixlore.dev>
-References: <47992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] maintainers/maintainer-list.nix: add PGP/GPG fingerprints
+Date: Mon, 21 Jan 2019 07:39:37 +0000
+Message-ID: <47663.c455975361@nixpkgs.nixlore.dev>
+In-Reply-To: <47663@nixpkgs.nixlore.dev>
+References: <47663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47992#issuecomment-452269181
-X-GitHub-Login: luzpaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47663#issuecomment-455975361
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not there just yet but there is a pending upstream 0.18 release. Qt5 will be default for it. When the time comes then we can cross FreeCAD off of https://github.com/NixOS/nixpkgs/issues/33248
+@joachifm Not sure for multi-device setups: maybe adding multiple keys can be signed by just one of them?
+
+@oxij should I merge it as-is today? I don't see any objections or drawbacks.
