@@ -1,40 +1,33 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] python.pkgs.fudge_9: remove
-Date: Mon, 21 Jan 2019 17:12:44 +0000
-Message-ID: <54432.patch.6b0d85273ff2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] python.pkgs.requests2: remove
+Date: Mon, 21 Jan 2019 17:12:45 +0000
+Message-ID: <54432.patch.a3fb6d2590cc@nixpkgs.nixlore.dev>
 In-Reply-To: <54432@nixpkgs.nixlore.dev>
 References: <54432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54432/commits/6b0d85273ff2cbce299cdff07fecbd8876d5174b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54432/commits/a3fb6d2590ccbacbd2ff1a203d098566c1f3819e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is not used anywhere.
+It has been deprecated in ef4442e827af, i.e. for way over a year.
 ---
- pkgs/top-level/python-packages.nix | 10 ----------
- 1 file changed, 10 deletions(-)
+ pkgs/top-level/python-packages.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c8d6393db19d..335867ecb326 100644
+index 335867ecb326..eb6a59d0405e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1738,16 +1738,6 @@ in {
+@@ -3834,9 +3834,6 @@ in {
  
-   fudge = callPackage ../development/python-modules/fudge { };
+   reportlab = callPackage ../development/python-modules/reportlab { };
  
--  fudge_9 = self.fudge.overridePythonAttrs (old: rec {
--     version = "0.9.6";
+-  requests2 = throw "requests2 has been deprecated. Use requests instead.";
 -
--     src = fetchPypi {
--      pname = "fudge";
--      inherit version;
--      sha256 = "34690c4692e8717f4d6a2ab7d841070c93c8d0ea0d2615b47064e291f750b1a0";
--    };
--  });
--
-   funcparserlib = callPackage ../development/python-modules/funcparserlib { };
+-  # use requests, not requests_2
+   requests = callPackage ../development/python-modules/requests { };
  
-   fastcache = callPackage ../development/python-modules/fastcache { };
+   requests_download = callPackage ../development/python-modules/requests_download { };
