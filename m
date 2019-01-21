@@ -1,43 +1,33 @@
-From: "voobscout" <voobscout@users.noreply.github.com>
+From: "Voob of Doom" <vod@njk.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coreutils: fix tests failing on f2fs
-Date: Mon, 21 Jan 2019 10:11:13 +0000
-Message-ID: <54411@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coreutils: fix tests failing on f2fs
+Date: Mon, 21 Jan 2019 10:11:14 +0000
+Message-ID: <54411.patch.2bcd611b7e53@nixpkgs.nixlore.dev>
+In-Reply-To: <54411@nixpkgs.nixlore.dev>
+References: <54411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54411/commits/2bcd611b7e531b1dcd43cac1975dee50975b1988
 X-GitHub-Login: voobscout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-```nixos-rebuild switch``` fails on F2FS based install.
-
-```
-============================================================================
-Testsuite summary for GNU coreutils 8.29
-============================================================================
-# TOTAL: 603
-# PASS:  464
-# SKIP:  138
-# XFAIL: 0
-# FAIL:  1
-# XPASS: 0
-# ERROR: 0
-============================================================================
-See ./tests/test-suite.log
-Please report to bug-coreutils@gnu.org
-============================================================================
-```
-The culprit is "du threshold test" in ```tests/du/threshold.sh```
-
-###### Things done
-
-Removed failing test, as originally suggested in the comments:
-https://github.com/NixOS/nixpkgs/blob/31712afa7b08a46c8e393a1b63c9fbae576762e6/pkgs/tools/misc/coreutils/default.nix#L26
 ---
+ pkgs/tools/misc/coreutils/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54411
-base-commit: 78aa689b547acb90ac392168c2e878a35f185731
+diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
+index 3a3486503081..84a2735dff8f 100644
+--- a/pkgs/tools/misc/coreutils/default.nix
++++ b/pkgs/tools/misc/coreutils/default.nix
+@@ -26,8 +26,9 @@ stdenv.mkDerivation rec {
+   patches = optional stdenv.hostPlatform.isCygwin ./coreutils-8.23-4.cygwin.patch;
+ 
+   postPatch = ''
+-    # The test tends to fail on btrfs and maybe other unusual filesystems.
++    # The test tends to fail on btrfs,f2fs and maybe other unusual filesystems.
+     sed '2i echo Skipping dd sparse test && exit 0' -i ./tests/dd/sparse.sh
++    sed '2i echo Skipping du threshold test && exit 0' -i ./tests/du/threshold.sh
+     sed '2i echo Skipping cp sparse test && exit 0' -i ./tests/cp/sparse.sh
+     sed '2i echo Skipping rm deep-2 test && exit 0' -i ./tests/rm/deep-2.sh
+     sed '2i echo Skipping du long-from-unreadable test && exit 0' -i ./tests/du/long-from-unreadable.sh
