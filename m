@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rust: 1.31.0 -> 1.32.0
-Date: Mon, 21 Jan 2019 13:26:03 +0000
-Message-ID: <54323.c456073388@nixpkgs.nixlore.dev>
-In-Reply-To: <54323@nixpkgs.nixlore.dev>
-References: <54323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] electrum: 3.2.4 -> 3.3.2 plus new dependencies.
+Date: Mon, 21 Jan 2019 13:30:56 +0000
+Message-ID: <54417.c456074845@nixpkgs.nixlore.dev>
+In-Reply-To: <54417@nixpkgs.nixlore.dev>
+References: <54417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54323#issuecomment-456073388
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54417#issuecomment-456074845
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems to affect also other projects that have `lto=true` enabled.
+The descriptions, attribute names and `pname`s need to be changed, `meta.maintainers` is missing.
