@@ -1,15 +1,27 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox GUI unresponsive
-Date: Mon, 21 Jan 2019 02:39:19 +0000
-Message-ID: <49039.c455931215@nixpkgs.nixlore.dev>
-In-Reply-To: <49039@nixpkgs.nixlore.dev>
-References: <49039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Adding pkgsStatic: a fully static overlay
+Date: Mon, 21 Jan 2019 07:24:36 +0000
+Message-ID: <48803.rc249343913@nixpkgs.nixlore.dev>
+In-Reply-To: <48803.patch.8726f6a558ac@nixpkgs.nixlore.dev>
+References: <48803@nixpkgs.nixlore.dev> <48803.patch.8726f6a558ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49039#issuecomment-455931215
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48803#discussion_r249343913
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am surprised not more people are hit by this. An alternate failure I also see is that firefox starts with "Restart required" and then I click the firefox button to restart it but the same message appears again and again. I noticed it happens when networkmanager-applet doesn't see the network (icon shows "no network"). So far I just reboot until it works (usually just once).
+> diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
+> @@ -32,13 +32,15 @@ rec {
+> [...]
+>    makeStaticBinaries = stdenv: stdenv //
+> -    { mkDerivation = args: stdenv.mkDerivation (args // {
+> -        NIX_CFLAGS_LINK = "-static";
+> +    { mkDerivation = args:
+> +      if stdenv.hostPlatform.isDarwin
+> +      then throw "Cannot build fully static binaries on Darwin/macOS"
+> +      else stdenv.mkDerivation (args // {
+> +        NIX_CFLAGS_LINK = toString (args.NIX_CFLAGS_LINK or "") + "-static";
+
+@matthewbauer `"-static"` -> `" -static"`, right?
