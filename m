@@ -1,18 +1,35 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibmm: fix darwin build
-Date: Mon, 21 Jan 2019 16:38:08 +0000
-Message-ID: <54428.c456133818@nixpkgs.nixlore.dev>
-In-Reply-To: <54428@nixpkgs.nixlore.dev>
-References: <54428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] postgresql: cleanup postgis
+Date: Mon, 21 Jan 2019 16:38:33 +0000
+Message-ID: <54396.c456133938@nixpkgs.nixlore.dev>
+In-Reply-To: <54396@nixpkgs.nixlore.dev>
+References: <54396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54428#issuecomment-456133818
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54396#issuecomment-456133938
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's a few more failures ([the full list of](https://hydra.nixos.org/eval/1501286?filter=x86_64-darwin&compare=1501262&full=#tabs-now-fail)):
-
-- [`gtk2-x11`](https://hydra.nixos.org/build/87683679) and it's gtk3 variant, not sure if these make sense on darwin?
-- [`libfm`](https://hydra.nixos.org/build/87684553)
+@ingenieroariel much thanks for your test! BTW, with this PR you can simplify expression down to:
+```
+    let
+      pkgs = import (fetchTarball "https://github.com/danbst/nixpkgs/archive/afb270f60a8b9721741538d8fb563a73302cd39d.tar.gz") {};
+      pg = pkgs.postgresql_11.withPackages (ps: [   # ps stands for "plugins" or "packages"
+          ps.postgis
+      ]);
+    in pkgs.mkShell rec {
+        name = "postgistest";
+        buildInputs = [ pg ];
+        shellHook = ''
+            export PGDATA=$PWD/data
+            pg_ctl -D $PGDATA initdb -w
+            pg_ctl -D $PGDATA -l "$PGDATA/server.log" start -w
+            createdb postgistest
+            psql postgistest -c "CREATE EXTENSION postgis;"
+            psql postgistest -c "CREATE EXTENSION postgis_topology;"
+            psql postgistest -c "SELECT ST_GeomFromText('POINT(1 1)');"
+        '';
+    };
+```
