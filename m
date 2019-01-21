@@ -1,40 +1,39 @@
-From: "NOBLES5E" <NOBLES5E@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: conda-shell: ping: socket: Operation not permitted
-Date: Mon, 21 Jan 2019 04:36:44 +0000
-Message-ID: <54401@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] boehm-gc: fix cross build of dependent packages
+Date: Mon, 21 Jan 2019 04:39:34 +0000
+Message-ID: <54402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54401
-X-GitHub-Login: NOBLES5E
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54402
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+`boehm-gc` tries to detect whether the compiler supports C11 atomic intrinsics, and if not, it links to `libatomic_ops` to provide equivalent functionality. This check requires running a program on the host architecture, so it cannot be done when cross-compiling. In that case, the configure script assumes the intrinsics are not available and links to `libatomic_ops`. This is not new behavior, but the upgrade to 8.0.2 includes https://github.com/ivmai/bdwgc/commit/02a44ee1df8176c72e75fd706d1a8f063d3196d5, which requires that if `boehm-gc` links to `libatomic_ops`, all packages that depend on `boehm-gc` must also link to `libatomic_ops`. This broke cross-compiled `guile`, `nix` and probably anything else that depends on `boehm-gc`.
 
-In `conda-shell`, `ping` gives `ping: socket: Operation not permitted` error.
+One solution is to make `libatomic_ops` a `propagatedBuildInput`, but this is not really a great solution because most of the time `libatomic_ops` is not really needed. On `x86_64-linux`, `armv6l-linux`, `armv7l-linux` and `aarch64-linux`, native builds of `boehm-gc` do not link to `libatomic_ops` and therefore it shouldn't be needed when cross-compiling to those platforms. I do not know of any supported architectures that do not have C11 atomic intrinsics, except that `armv6l-linux` requires `libatomic` (different from `libatomic_ops`)  to support certain intrinsics. AFAICT, `libatomic` is not needed for `boehm-gc`.
 
-### Steps to reproduce
+Alternatively (and what this PR does), we can just unconditionally disable `libatomic_ops` when cross-compiling. This could possibly "break" (it would already be broken because of the missing dep) a platform I have not tested, but seems cleaner than propagating `libatomic_ops`.
 
-```
-nix-env --install conda-shell
-conda-shell-4.3.31
-> ping 1.1.1.1
-ping: socket: Operation not permitted
-```
+Note that this problem is not specific to cross-compiling, any platform that actually needs `libatomic_ops` will be broken natively right now because of the missing propagation. We should actually remove `libatomic_ops` as a build input altogether, since it can't work correctly unless it is propagated. The only reason I didn't do that in this PR is that it would cause a mass rebuild.
 
-## Technical details
+I also removed the `dontStrip` line, which I believe is a relic from the past.
 
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.15, NixOS, 19.03pre166449.be445a9074f (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2`
- - channels(root): `"nixos-19.03pre166449.be445a9074f"`
- - channels(alice): `"home-manager"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/54401
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54402
+base-commit: f4e02920e2c3967dd7101b6ffe229ef92ade99ac
