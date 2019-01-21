@@ -1,15 +1,28 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rust: 1.31.0 -> 1.32.0
-Date: Mon, 21 Jan 2019 12:26:00 +0000
-Message-ID: <54323.c456057046@nixpkgs.nixlore.dev>
-In-Reply-To: <54323@nixpkgs.nixlore.dev>
-References: <54323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Backport gitea: 1.6.3 -> 1.6.4
+Date: Mon, 21 Jan 2019 12:36:19 +0000
+Message-ID: <54364.c456059673@nixpkgs.nixlore.dev>
+In-Reply-To: <54364@nixpkgs.nixlore.dev>
+References: <54364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54323#issuecomment-456057046
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54364#issuecomment-456059673
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also reported the error upstream: https://github.com/rust-lang/rust/issues/57762
+@worldofpeace Hey,
+
+I've just built gitea on my raspberry pi. Not sure why it doesn't build on the builder bot.
+
+```
+user@rpi-ha ~/nixpkgs $ ./result-bin/bin/gitea 
+2019/01/21 13:34:38 [W] Custom config '/home/user/nixpkgs/result-bin/bin/custom/conf/app.ini' not found, ignore this if you're running first time
+2019/01/21 13:34:38 [...s/setting/setting.go:979 NewContext()] [E] Failed to create '/home/user/nixpkgs/result-bin/bin/custom/conf/app.ini': mkdir /home/user/nixpkgs/result-bin/bin/custom: read-only file system
+
+user@rpi-ha ~/nixpkgs $ ./result-bin/bin/gitea --version
+Gitea version 1.6.4 built with: sqlite
+```
+
+And I'd say that the behavior of running the binary is expected since it's not expected to run like that without any config or so. Just wanted to test that the binary works.
