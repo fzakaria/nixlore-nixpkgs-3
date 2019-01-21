@@ -1,15 +1,15 @@
-From: "lblasc" <lblasc@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rust 1.31.0 shared libs are bundled with jemalloc
-Date: Mon, 21 Jan 2019 09:07:38 +0000
-Message-ID: <54183.c455998211@nixpkgs.nixlore.dev>
-In-Reply-To: <54183@nixpkgs.nixlore.dev>
-References: <54183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.Nuitka: 0.6.0.6 -> 0.6.1
+Date: Mon, 21 Jan 2019 17:56:57 +0000
+Message-ID: <54111.merged.1548093417@nixpkgs.nixlore.dev>
+In-Reply-To: <54111@nixpkgs.nixlore.dev>
+References: <54111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54183#issuecomment-455998211
-X-GitHub-Login: lblasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54111
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree with you, haven't really explained this issue clear enough. I suspect vendored jemalloc was built with `--disable-initial-exec-tls`, that's why I didn't hit this issue.
+Merged into master as ed99f399d30d5c1f8ec28e0bd646abc1e0b59513.
