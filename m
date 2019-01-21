@@ -1,15 +1,26 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: installer iso does not boot with AMD Ryzen 7 with Vega 10 integrated graphics
-Date: Mon, 21 Jan 2019 06:39:14 +0000
-Message-ID: <54378.c455963735@nixpkgs.nixlore.dev>
-In-Reply-To: <54378@nixpkgs.nixlore.dev>
-References: <54378@nixpkgs.nixlore.dev>
+Subject: enable i3pystatus tests
+Date: Mon, 21 Jan 2019 06:58:59 +0000
+Message-ID: <54409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54378#issuecomment-455963735
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54409
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ryantm Regarding your kernel config, I think you may need `DRM_AMD_DC_DCN1_01` to get a graphical system based on this: https://github.com/torvalds/linux/blob/master/drivers/gpu/drm/amd/display/Kconfig#L14-L22
+## Issue description
+
+I am trying to update/run i3pystatus tests that rely on pulseaudio. Upon install, I get:
+```
+checking for mt... no
+checking if : is a manifest tool... no
+checking how to run the C preprocessor... gcc -E
+error: libpulse.so.0: cannot open shared object file: No such file or directory
+```
+It says here https://freedesktop.org/software/pulseaudio/doxygen/ that pkg-config files should be provided yet I could not find them in /nix/store/j94m58hwh98whjnwz4snfji3pjg3yb9a-libpulseaudio-12.2 (current nixos-unstable).
+The package seems kinda complex so I prefer to leave it to maintainers @lovek323 @wkennington .
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/54409
