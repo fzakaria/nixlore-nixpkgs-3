@@ -1,60 +1,42 @@
 From: "Clemens Fruhwirth" <clemens@endorphin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pythonPackages.aiorpcX: init at 0.10.2
-Date: Mon, 21 Jan 2019 11:52:17 +0000
-Message-ID: <54417.patch.35857b74d16c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] electrum: 3.2.4 -> 3.3.2
+Date: Mon, 21 Jan 2019 11:52:18 +0000
+Message-ID: <54417.patch.a7a843314f79@nixpkgs.nixlore.dev>
 In-Reply-To: <54417@nixpkgs.nixlore.dev>
 References: <54417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54417/commits/35857b74d16c353380c848a9131d054a31a06da2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54417/commits/a7a843314f79765f6aeafd96725c76ae1a6fe567
 X-GitHub-Login: clefru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aiorpcX/default.nix        | 21 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/python-modules/aiorpcX/default.nix
+ pkgs/applications/misc/electrum/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiorpcX/default.nix b/pkgs/development/python-modules/aiorpcX/default.nix
-new file mode 100644
-index 000000000000..92a5753e9843
---- /dev/null
-+++ b/pkgs/development/python-modules/aiorpcX/default.nix
-@@ -0,0 +1,21 @@
-+{ lib, fetchPypi, buildPythonPackage, pythonOlder, attrs }:
-+
-+buildPythonPackage rec {
-+  pname = "aiorpcX";
-+  version = "0.10.2";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1p88k15jh0d2a18pnnbfcamsqi2bxvmmhpizmdlxfdxf8vy5ggyj";
-+  };
-+
-+  disabled = pythonOlder "3.6";
-+
-+  propagatedBuildInputs = [ attrs ];
-+
-+  meta = {
-+    description = "Transport, protocol and framing-independent async RPC client and server implementation.";
-+    license = lib.licenses.mit;
-+    homepage = https://github.com/kyuupichan/aiorpcX;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 629a4c55ad94..50fb6860795d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5195,6 +5195,8 @@ in {
+diff --git a/pkgs/applications/misc/electrum/default.nix b/pkgs/applications/misc/electrum/default.nix
+index 4ca82f1adc32..93f73a82a322 100644
+--- a/pkgs/applications/misc/electrum/default.nix
++++ b/pkgs/applications/misc/electrum/default.nix
+@@ -14,14 +14,17 @@ in
  
-   casttube = callPackage ../development/python-modules/casttube { };
+ python3Packages.buildPythonApplication rec {
+   name = "electrum-${version}";
+-  version = "3.2.4";
++  version = "3.3.2";
  
-+  aiorpcX = callPackage ../development/python-modules/aiorpcX { };
-+
- });
+   src = fetchurl {
+     url = "https://download.electrum.org/${version}/Electrum-${version}.tar.gz";
+-    sha256 = "0nwipn1alk3r54zpsv2bdwsqxw4f08bxnfmygnwakfkiaifmmhxg";
++    sha256 = "0vgfdhwvrrl6dr4rd4hhxr8304bxm00sh7fw4nalm4hf7gfsbcji";
+   };
  
- in fix' (extends overrides packages)
+   propagatedBuildInputs = with python3Packages; [
++    aiorpcX
++    aiohttp
++    aiohttp-socks
+     dnspython
+     ecdsa
+     jsonrpclib-pelix
