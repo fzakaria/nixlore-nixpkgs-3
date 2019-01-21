@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/36] mate updates and downgrades
-Date: Mon, 21 Jan 2019 06:47:27 +0000
-Message-ID: <53944.c455965061@nixpkgs.nixlore.dev>
+Date: Mon, 21 Jan 2019 06:48:56 +0000
+Message-ID: <53944.c455965339@nixpkgs.nixlore.dev>
 In-Reply-To: <53944@nixpkgs.nixlore.dev>
 References: <53944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53944#issuecomment-455965061
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53944#issuecomment-455965339
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That looks fine to me.
+> That looks fine to me.
+
+Great, as I've already tested this in a vm and determined It looked good, I'm going for it :smile:
