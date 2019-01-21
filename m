@@ -1,12 +1,12 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ncurses: use github mirror
-Date: Mon, 21 Jan 2019 13:55:39 +0000
-Message-ID: <54419.rc249458194@nixpkgs.nixlore.dev>
+Date: Mon, 21 Jan 2019 13:56:08 +0000
+Message-ID: <54419.rc249458368@nixpkgs.nixlore.dev>
 In-Reply-To: <54419.rc249457589@nixpkgs.nixlore.dev>
 References: <54419@nixpkgs.nixlore.dev> <54419.rc249457589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54419#discussion_r249458194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54419#discussion_r249458368
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  in fetchurl {
 > +    url = "https://github.com/mirror/ncurses/archive/${rev}.tar.gz";
 
-As far as I know the times where the generated archives could have different hashes is already some years ago.
+If it's the case it still happens we'll just switch to fetchgit.
