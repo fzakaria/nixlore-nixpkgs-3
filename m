@@ -1,24 +1,17 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Hydra] nixos tests often fails due to timeouts, blocking channel updates
-Date: Mon, 21 Jan 2019 02:01:03 +0000
-Message-ID: <53935.c455926373@nixpkgs.nixlore.dev>
-In-Reply-To: <53935@nixpkgs.nixlore.dev>
-References: <53935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Darwin GSettings support
+Date: Mon, 21 Jan 2019 03:05:15 +0000
+Message-ID: <54007.c455934718@nixpkgs.nixlore.dev>
+In-Reply-To: <54007@nixpkgs.nixlore.dev>
+References: <54007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53935#issuecomment-455926373
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54007#issuecomment-455934718
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like reverting the serial backdoor did it.
+In general, packages should not depend on dconf (unless they explicitly need libdconf for low-level access). Instead, they should pick up the dconf-based GSettings backend module from the environment (passed by `wrapGAppsHook`). We should probably add the `!isDarwin` condition to all manual `wrapProgram` invocations (or change them to `wrapGAppsHook`).
 
-  * In the other tests, no failures at connecting to the serial port *except* one where it looks like the timeout was legit.
-  * [small had a bunch of good evals](https://hydra.nixos.org/job/nixos/unstable-small/tested#tabs-constituents)
-
-This was backported to 18.09.
-
-@hedning does it sound "fixed" enough for the current issue?
-
-We might want to create a tracking issue to re-add the serial backdoor as an optional feature.
+I am not sure what duplication do you mean but dconf depends on glib so we definitely cannot propagate it from there.
