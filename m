@@ -1,13 +1,13 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "PsyanticY" <PsyanticY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] amazon-image: amazon-init script checks for nix expressions in userdata correctly
-Date: Mon, 21 Jan 2019 18:57:27 +0000
-Message-ID: <50763.rc249552808@nixpkgs.nixlore.dev>
+Date: Mon, 21 Jan 2019 19:13:15 +0000
+Message-ID: <50763.rc249556227@nixpkgs.nixlore.dev>
 In-Reply-To: <50763.rc249300652@nixpkgs.nixlore.dev>
 References: <50763@nixpkgs.nixlore.dev> <50763.rc249300652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50763#discussion_r249552808
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50763#discussion_r249556227
+X-GitHub-Login: PsyanticY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        else
 > +          echo "user data does not appear to be a Nix expression; ignoring"
 
-Ok, maybe, evaluate wasn't a right word here. How about "user data is not a valid Nix expression; ignoring"?
+@veprbl yeah thats wayy better.
