@@ -1,17 +1,44 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] electrum: 3.2.4 -> 3.3.2 plus new dependencies.
-Date: Mon, 21 Jan 2019 16:06:57 +0000
-Message-ID: <54417.c456124088@nixpkgs.nixlore.dev>
-In-Reply-To: <54417@nixpkgs.nixlore.dev>
-References: <54417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] sourcehut: init
+Date: Mon, 21 Jan 2019 16:08:40 +0000
+Message-ID: <54425.rc249506603@nixpkgs.nixlore.dev>
+In-Reply-To: <54425.rc249486562@nixpkgs.nixlore.dev>
+References: <54425@nixpkgs.nixlore.dev> <54425.rc249486562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54417#issuecomment-456124088
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54425#discussion_r249506603
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You do have a point regarding the Python packaging guide. That's too long if your only goal is to update some package. Sorry about that. Must have been my prejudice against anything Bitcoin-related.
+> diff --git a/pkgs/development/python-modules/sshpubkeys/default.nix b/pkgs/development/python-modules/sshpubkeys/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +
+> +  propagatedBuildInputs = [
+> +    ecdsa
+> +    cryptography
+> +  ];
+> +
+> +  # ModuleNotFoundError: No module named 'tests'
+> +  doCheck = false;
 
-However, one could at least have expected you to read https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes since you ticked that box.
+Included
+```nix
+  preCheck = ''
+    export PYTHONPATH="$(pwd):$PYTHONPATH"
+    echo $PYTHONPATH
+  '';
+```
+but 
+```
+======================================================================
+ERROR: tests (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: tests
+Traceback (most recent call last):
+  File "/nix/store/ydk0mfpvn9smcmn72wc9i20slv1d2b79-python3-3.7.2/lib/python3.7/unittest/loader.py", line 154, in loadTestsFromName
+    module = __import__(module_name)
+ModuleNotFoundError: No module named 'tests'
+```
