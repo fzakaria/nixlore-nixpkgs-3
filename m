@@ -1,30 +1,27 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] sourcehut: init
-Date: Mon, 21 Jan 2019 18:31:58 +0000
-Message-ID: <54425.rc249547355@nixpkgs.nixlore.dev>
-In-Reply-To: <54425@nixpkgs.nixlore.dev>
-References: <54425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gscan2pdf: init at 2.3.0
+Date: Mon, 21 Jan 2019 18:47:41 +0000
+Message-ID: <54434.rc249550705@nixpkgs.nixlore.dev>
+In-Reply-To: <54434.rc249546894@nixpkgs.nixlore.dev>
+References: <54434@nixpkgs.nixlore.dev> <54434.rc249546894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54425#discussion_r249547355
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54434#discussion_r249550705
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/sr-ht.nix b/nixos/modules/services/misc/sr-ht.nix
-> @@ -0,0 +1,221 @@
+> diff --git a/pkgs/applications/graphics/gscan2pdf/default.nix b/pkgs/applications/graphics/gscan2pdf/default.nix
+> @@ -0,0 +1,69 @@
 > [...]
-> +in {
-> +  options = {
-> +    services.sr-ht = {
-> +      enable = mkOption {
-> +        type = types.bool;
-> +        default = false;
-> +        description = ''
-> +          Enable the sr-ht service
+> +      IOstringy
+> +      FilesysDf
+> +      ImageSane
+> +      Gtk2ExSimpleList
+> +      Gtk2ExPodViewer
+> +    ]);
+> +
+> +  propagatedBuildInputs = [ libtiff ];
 
-maybe better 
-```
-Enable sr.ht - git hosting, continuous integration, mailing list, ticket tracking, task dispatching, wiki and account management services.
-```
+This build mostly consists of file copy operations, so I don't think that it would be useful.
