@@ -1,69 +1,38 @@
 From: "ivegotasthma" <ivegotasthma@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] pythonPackages.djangorestframework-jwt: init at 1.11.0
-Date: Mon, 21 Jan 2019 11:06:30 +0000
-Message-ID: <54413.patch.40d07176d238@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] maintainers-list: add myself to maintainers
+Date: Mon, 21 Jan 2019 11:06:31 +0000
+Message-ID: <54413.patch.90f4df8a4da8@nixpkgs.nixlore.dev>
 In-Reply-To: <54413@nixpkgs.nixlore.dev>
 References: <54413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54413/commits/40d07176d2388dc10dc140c293e9be4641a0369c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54413/commits/90f4df8a4da80ac92fc25525bc468dedf86e946d
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../djangorestframework-jwt/default.nix       | 30 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/python-modules/djangorestframework-jwt/default.nix
+ maintainers/maintainer-list.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/development/python-modules/djangorestframework-jwt/default.nix b/pkgs/development/python-modules/djangorestframework-jwt/default.nix
-new file mode 100644
-index 000000000000..f50fd3ff9b61
---- /dev/null
-+++ b/pkgs/development/python-modules/djangorestframework-jwt/default.nix
-@@ -0,0 +1,30 @@
-+{ lib
-+, fetchPypi
-+, django
-+, pyjwt
-+, djangorestframework
-+, buildPythonPackage
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "djangorestframework-jwt";
-+  version = "1.11.0";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "19rng6v1sw14mbjp5cplnrgxjnhlj8faalfw02iihi9s5w1k7zjy";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 2da8781cfa60..7bd75b8082a9 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1943,6 +1943,15 @@
+     email = "tkatchev@gmail.com";
+     name = "Ivan Tkatchev";
+   };
++  ivegotasthma = {
++    email = "ivegotasthma@protonmail.com";
++    github = "ivegotasthma";
++    name = "John Doe";
++    keys = [{
++      longkeyid = "rsa4096/09AC52AEA87817A4";
++      fingerprint = "4008 2A5B 56A4 79B9 83CB  95FD 09AC 52AE A878 17A4";
++    }];
 +  };
-+
-+  propagatedBuildInputs = [ pyjwt django djangorestframework ];
-+
-+  # ./runtests.py fails because the project must be tested against a django
-+  # installation, there are missing database tables for User, that don't exist.
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "JSON Web Token Authentication support for Django REST Framework";
-+    homepage = https://github.com/GetBlimp/django-rest-framework-jwt;
-+    license = licenses.mit;
-+    maintainers = [ maintainers.ivegotasthma ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 279b22788a38..0fd90d35582d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2289,6 +2289,8 @@ in {
- 
-   djangorestframework = callPackage ../development/python-modules/djangorestframework { };
- 
-+  djangorestframework-jwt = callPackage ../development/python-modules/djangorestframework-jwt { };
-+
-   django-raster = callPackage ../development/python-modules/django-raster { };
- 
-   django_redis = callPackage ../development/python-modules/django_redis { };
+   ixmatus = {
+     email = "parnell@digitalmentat.com";
+     github = "ixmatus";
