@@ -1,21 +1,36 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "andrewchambers" <andrewchambers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.asciimatics: init at 1.10.0
-Date: Mon, 21 Jan 2019 06:14:01 +0000
-Message-ID: <54404.c455959525@nixpkgs.nixlore.dev>
-In-Reply-To: <54404@nixpkgs.nixlore.dev>
-References: <54404@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Python dugong 3.5 -> 3.7.4
+Date: Mon, 21 Jan 2019 06:28:56 +0000
+Message-ID: <54406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54404#issuecomment-455959525
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54406
+X-GitHub-Login: andrewchambers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should I remove the checkInputs then?
+###### Motivation for this change
 
-I think you can leave them in the possibility of a tarball being distributed.
+The version of the dugong library was very outdated, causing bugs in another package update. (latest s3ql).
 
-> Also I notice that pytestrunner is actually part of setup_requires so that should be in buildInputs and not propagatedBuildInputs right?
+###### Things done
 
-See https://github.com/NixOS/nixpkgs/pull/54403#pullrequestreview-194452601
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54406
+base-commit: 09b815ebf4531e0f4a445c28610b426802d26c3c
