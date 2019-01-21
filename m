@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Package multiple python modules
-Date: Mon, 21 Jan 2019 11:22:59 +0000
-Message-ID: <54413.rc249413024@nixpkgs.nixlore.dev>
-In-Reply-To: <54413.patch.2a7bcb7b3df1@nixpkgs.nixlore.dev>
-References: <54413@nixpkgs.nixlore.dev> <54413.patch.2a7bcb7b3df1@nixpkgs.nixlore.dev>
+Date: Mon, 21 Jan 2019 11:28:58 +0000
+Message-ID: <54413.rc249414743@nixpkgs.nixlore.dev>
+In-Reply-To: <54413.rc249413024@nixpkgs.nixlore.dev>
+References: <54413@nixpkgs.nixlore.dev> <54413.rc249413024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54413#discussion_r249413024
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54413#discussion_r249414743
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  meta = with lib; {
 > +    description = "Python library for integration with Braintree.";
 
-No period: https://nixos.org/nixpkgs/manual/#sec-standard-meta-attributes
+Fixed, there and at a couple other places.
