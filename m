@@ -1,15 +1,27 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Backport gitea: 1.6.3 -> 1.6.4
-Date: Mon, 21 Jan 2019 18:28:59 +0000
-Message-ID: <54364.c456163661@nixpkgs.nixlore.dev>
-In-Reply-To: <54364@nixpkgs.nixlore.dev>
-References: <54364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] sourcehut: init
+Date: Mon, 21 Jan 2019 18:29:19 +0000
+Message-ID: <54425.rc249546813@nixpkgs.nixlore.dev>
+In-Reply-To: <54425.rc249491776@nixpkgs.nixlore.dev>
+References: <54425@nixpkgs.nixlore.dev> <54425.rc249491776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54364#issuecomment-456163661
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54425#discussion_r249546813
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace Oh, wasn't aware of the -x flag. I use magit but it's available from there as well. I'll remember it for the next time :-)
+> diff --git a/pkgs/applications/version-management/sr-ht/meta.nix b/pkgs/applications/version-management/sr-ht/meta.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  ];
+> +
+> +  PKGVER = version;
+> +  SRHT_PATH = "${srht}/${python3Packages.python.sitePackages}/srht";
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage = "https://git.sr.ht/~sircmpwn/meta.sr.ht";
+> +    description = "meta.sr.ht website";
+
+Uh sorry, I'll try to come up with better descriptions.
