@@ -1,17 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ncurses: use github mirror
-Date: Mon, 21 Jan 2019 13:52:45 +0000
-Message-ID: <54419.r194609103@nixpkgs.nixlore.dev>
-In-Reply-To: <54419@nixpkgs.nixlore.dev>
-References: <54419@nixpkgs.nixlore.dev>
+Date: Mon, 21 Jan 2019 13:53:50 +0000
+Message-ID: <54419.rc249457589@nixpkgs.nixlore.dev>
+In-Reply-To: <54419.patch.11fb1aab3bf5@nixpkgs.nixlore.dev>
+References: <54419@nixpkgs.nixlore.dev> <54419.patch.11fb1aab3bf5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54419#pullrequestreview-194609103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54419#discussion_r249457589
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
+> @@ -13,15 +13,18 @@
+> [...]
+> -    sha256 = "10s9r1lci2zym401ddw4w9cb3jmgprjnzpzr08djl3mmr0vpqnx2";
+> +  # We cannot use fetchFromGitHub (which calls fetchzip)
+> +  # because we need to be able to use fetchurlBoot.
+> +  src = let
+> +    # Note the version needs to be adjusted.
+> +    rev = "acb4184f8f69fddd052a3daa8c8675f4bf8ce369";
+> +  in fetchurl {
+> +    url = "https://github.com/mirror/ncurses/archive/${rev}.tar.gz";
 
-Reviewed-by: Mic92 <Mic92@users.noreply.github.com>
+Is there a documented case where this broke our checksum?
