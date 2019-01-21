@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] termtosvg: 0.7.0 -> 0.8.0
-Date: Mon, 21 Jan 2019 14:26:30 +0000
-Message-ID: <54375.merged.1548080790@nixpkgs.nixlore.dev>
-In-Reply-To: <54375@nixpkgs.nixlore.dev>
-References: <54375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radare2: 3.1.3 -> 3.2.1
+Date: Mon, 21 Jan 2019 14:27:45 +0000
+Message-ID: <54421.merged.1548080865@nixpkgs.nixlore.dev>
+In-Reply-To: <54421@nixpkgs.nixlore.dev>
+References: <54421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54375
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54421
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cf024f9a7471338cc9eb24ffe893573feaf68c9e.
+Merged into master as 5754e0e0394ec0f53f30985dee22a89a86629324.
