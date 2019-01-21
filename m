@@ -1,21 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] sourcehut: init
-Date: Mon, 21 Jan 2019 15:25:05 +0000
-Message-ID: <54425.rc249490187@nixpkgs.nixlore.dev>
-In-Reply-To: <54425.patch.4adaa3c31383@nixpkgs.nixlore.dev>
-References: <54425@nixpkgs.nixlore.dev> <54425.patch.4adaa3c31383@nixpkgs.nixlore.dev>
+Subject: Re: conda-shell: ping: socket: Operation not permitted
+Date: Mon, 21 Jan 2019 15:25:43 +0000
+Message-ID: <54401.c456110693@nixpkgs.nixlore.dev>
+In-Reply-To: <54401@nixpkgs.nixlore.dev>
+References: <54401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54425#discussion_r249490187
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54401#issuecomment-456110693
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/atpublic/default.nix b/pkgs/development/python-modules/atpublic/default.nix
-> @@ -0,0 +1,29 @@
-> +{ stdenv, fetchPypi, buildPythonPackage }:
-> +
-> +# python3 only
+Yeps, seeing that `/run/wrappers/bin` is put in the PATH I'd think it's intended to work. 
 
-`disabled = !isPy3k`
+cc @abbradar and @yegortimoshenko, they're the ones who've written most of `buildFHSUserEnv`.
