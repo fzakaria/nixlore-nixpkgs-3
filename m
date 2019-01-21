@@ -1,13 +1,13 @@
-From: "chpatrick" <chpatrick@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/gnome3: add GNOME Flashback sessions option
-Date: Mon, 21 Jan 2019 09:50:25 +0000
-Message-ID: <53695.rc249382231@nixpkgs.nixlore.dev>
+Date: Mon, 21 Jan 2019 09:51:30 +0000
+Message-ID: <53695.rc249382553@nixpkgs.nixlore.dev>
 In-Reply-To: <53695.rc249315446@nixpkgs.nixlore.dev>
 References: <53695@nixpkgs.nixlore.dev> <53695.rc249315446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53695#discussion_r249382231
-X-GitHub-Login: chpatrick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53695#discussion_r249382553
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +-DBUS_SESSION_SERVICE_DIR=`pkg-config --variable session_bus_services_dir dbus-1 | sed -e 's,/usr/share,${datarootdir},g'`
 > ++DBUS_SESSION_SERVICE_DIR=${datarootdir}/dbus-1/services
 
-On Ubuntu if they want to get the variable from dbus's pkg-config they're doing the right thing because it has `session_bus_services_dir=/usr/share/dbus-1/services`. For us I don't think there's any point using pkg-config because `services.dbus.packages` only picks up services from certain documented paths, this being one of them.
+We use `pkg-config` so that we can be sure we are using the correct location. Sure, we can hardcode the path but then we will need to keep it synchronized.
