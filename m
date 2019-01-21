@@ -1,26 +1,27 @@
 From: "chpatrick" <chpatrick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/gnome3: add GNOME Flashback sessions option
-Date: Mon, 21 Jan 2019 09:21:22 +0000
-Message-ID: <53695.rc249372528@nixpkgs.nixlore.dev>
-In-Reply-To: <53695.rc249315446@nixpkgs.nixlore.dev>
-References: <53695@nixpkgs.nixlore.dev> <53695.rc249315446@nixpkgs.nixlore.dev>
+Date: Mon, 21 Jan 2019 09:21:45 +0000
+Message-ID: <53695.rc249372654@nixpkgs.nixlore.dev>
+In-Reply-To: <53695.rc249315858@nixpkgs.nixlore.dev>
+References: <53695@nixpkgs.nixlore.dev> <53695.rc249315858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53695#discussion_r249372528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53695#discussion_r249372654
 X-GitHub-Login: chpatrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-3/misc/gnome-screensaver/fix-dbus-service-dir.patch b/pkgs/desktops/gnome-3/misc/gnome-screensaver/fix-dbus-service-dir.patch
-> @@ -0,0 +1,11 @@
-> +--- a/configure.ac  2019-01-20 20:28:01.309231507 +0100
-> ++++ b/configure.ac  2019-01-20 20:31:54.927978927 +0100
-> +@@ -137,7 +137,7 @@
-> + 
-> + # Find out where the session service file goes
-> + # The sad sed hack is recomended by section 27.10 of the automake manual.
-> +-DBUS_SESSION_SERVICE_DIR=`pkg-config --variable session_bus_services_dir dbus-1 | sed -e 's,/usr/share,${datarootdir},g'`
-> ++DBUS_SESSION_SERVICE_DIR=${datarootdir}/dbus-1/services
+> diff --git a/pkgs/desktops/gnome-3/misc/gnome-screensaver/default.nix b/pkgs/desktops/gnome-3/misc/gnome-screensaver/default.nix
+> @@ -0,0 +1,98 @@
+> [...]
+> +, intltool
+> +, pam
+> +, systemd
+> +, wrapGAppsHook
+> +}:
+> +
+> +let
+> +  pname = "gnome-screensaver";
 
-I don't understand what that's for, I want to set the path directly instead of using the sed hack.
+This seems to be what most packages use so you can put `pname` in `updateScript`, is it really a problem?
