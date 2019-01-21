@@ -1,15 +1,76 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "nydn" <nydn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpfpm: allow configuring PHP package per-pool
-Date: Mon, 21 Jan 2019 07:35:50 +0000
-Message-ID: <41440.merged.1548056150@nixpkgs.nixlore.dev>
-In-Reply-To: <41440@nixpkgs.nixlore.dev>
-References: <41440@nixpkgs.nixlore.dev>
+Subject: Re: Kontact does find Kontact/Plugin service type -> empty window
+Date: Mon, 21 Jan 2019 12:08:33 +0000
+Message-ID: <41426.c456052683@nixpkgs.nixlore.dev>
+In-Reply-To: <41426@nixpkgs.nixlore.dev>
+References: <41426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41440
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41426#issuecomment-456052683
+X-GitHub-Login: nydn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e445eabbe845dbbaa266f9f00d3be34a2d5abd20.
+Yes, I explicitly stated all the packages, in my system configuration because I wasn't sure. Half of them probably doesn't need to be in there, but I haven't got the time to check all the dependencies and clean it up.
+```
+{ 
+    ...
+    systemPackages = with pkgs; with plasma5; with kdeApplications;
+    [
+     ...
+      # KDE Apps
+      akonadi
+      akonadi-calendar
+      akonadi-contacts
+      akonadi-import-wizard
+      akonadi-mime
+      akonadi-notes
+      akonadi-search
+      akonadiconsole
+      akregator
+      ark
+      gwenview
+      kaddressbook
+      kalarm
+      kalarmcal
+      kate
+      kcalcore
+      kcalutils
+      kcontacts
+      kdav
+      kdepim-addons
+      kdepim-apps-libs
+      kdepim-runtime
+      kdialog
+      kidentitymanagement
+      kldap
+      kmail
+      kmailtransport
+      kmbox
+      kmime
+      kmix
+      kontact
+      kontactinterface
+      korganizer
+      konversation
+      kpimtextedit
+      libkdepim
+      libksieve
+      mailcommon
+      messagelib
+      pimcommon
+      pim-sieve-editor
+      okular
+      oxygen
+      oxygen-icons5
+      oxygenfonts
+      redshift-plasma-applet
+      spectacle
+      # End of KDE Apps
+    ];
+    ...
+}
+```
+
+Strangely, I have encountered this same issue on a brand new Arch install last week and adding a New Account solved it there too.
