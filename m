@@ -1,27 +1,27 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] sourcehut: init
-Date: Mon, 21 Jan 2019 22:37:57 +0000
-Message-ID: <54425.rc249595330@nixpkgs.nixlore.dev>
-In-Reply-To: <54425.patch.eaa81a4cced8@nixpkgs.nixlore.dev>
-References: <54425@nixpkgs.nixlore.dev> <54425.patch.eaa81a4cced8@nixpkgs.nixlore.dev>
+Date: Mon, 21 Jan 2019 22:40:32 +0000
+Message-ID: <54425.rc249595744@nixpkgs.nixlore.dev>
+In-Reply-To: <54425.r194779062@nixpkgs.nixlore.dev>
+References: <54425@nixpkgs.nixlore.dev> <54425.r194779062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54425#discussion_r249595330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54425#discussion_r249595744
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sqlalchemy-utils/default.nix b/pkgs/development/python-modules/sqlalchemy-utils/default.nix
-> @@ -0,0 +1,40 @@
+> diff --git a/pkgs/development/python-modules/weasyprint/default.nix b/pkgs/development/python-modules/weasyprint/default.nix
+> @@ -0,0 +1,47 @@
 > [...]
-> +
-> +  propagatedBuildInputs = [
-> +    six
-> +    sqlalchemy
+> +    cairosvg
+> +    html5lib
+> +    tinycss2
+> +    cairocffi
+> +    cssselect2
 > +  ];
 > +
-> +  # TypeError: sort_query() missing 1 required positional argument: 'query'
-> +  doCheck = !isPy3k;
+> +  # OSError: cannot load library 'libgobject-2.0.so.0': libgobject-2.0.so.0: cannot open shared object file: No such file or directory
 
-If I build `python2.pkgs.sqlalchemy-utils`, I get `Ran 0 tests in 0.000s`. A custom `checkPhase` might be needed, probably `py.test sqlalchemy_utils tests`
+You may need to add `gobject-introspection` to `nativeBuildInputs`. I'm not sure if something like `gtk` is needed in `buildInputs` though.
