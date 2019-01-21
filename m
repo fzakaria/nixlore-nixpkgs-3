@@ -1,15 +1,27 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnustep.back: 0.26.2 -> 0.27.0
-Date: Mon, 21 Jan 2019 22:48:37 +0000
-Message-ID: <54216.merged.1548110917@nixpkgs.nixlore.dev>
-In-Reply-To: <54216@nixpkgs.nixlore.dev>
-References: <54216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nanomsg-python: init at 1.0.20190114
+Date: Mon, 21 Jan 2019 23:25:13 +0000
+Message-ID: <54075.rc249601913@nixpkgs.nixlore.dev>
+In-Reply-To: <54075.rc249592365@nixpkgs.nixlore.dev>
+References: <54075@nixpkgs.nixlore.dev> <54075.rc249592365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54216
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54075#discussion_r249601913
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2b7c085b95cfc6c2f6324f760cc77a28c2491802.
+> diff --git a/pkgs/development/python-modules/nanomsg-python/default.nix b/pkgs/development/python-modules/nanomsg-python/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "tonysimpson";
+> +    repo = "nanomsg-python";
+> +    rev = "3acd9160f90f91034d4a43ce603aaa19fbaf1f2e";
+> +    sha256 = "1qgybcpmm9xxrn39alcgdcpvwphgm1glkbnwx0ljpz4nd1jsnyrl";
+> +  };
+> +
+> +  propagatedBuildInputs = [ nanomsg ];
+
+fixed, indeed, no need to propagate
