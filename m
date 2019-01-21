@@ -1,17 +1,26 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Darwin GSettings support
-Date: Mon, 21 Jan 2019 03:05:15 +0000
-Message-ID: <54007.c455934718@nixpkgs.nixlore.dev>
-In-Reply-To: <54007@nixpkgs.nixlore.dev>
-References: <54007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gnome3: add GNOME Flashback sessions option
+Date: Mon, 21 Jan 2019 03:12:56 +0000
+Message-ID: <53695.rc249315446@nixpkgs.nixlore.dev>
+In-Reply-To: <53695.patch.b25095bcda9a@nixpkgs.nixlore.dev>
+References: <53695@nixpkgs.nixlore.dev> <53695.patch.b25095bcda9a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54007#issuecomment-455934718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53695#discussion_r249315446
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In general, packages should not depend on dconf (unless they explicitly need libdconf for low-level access). Instead, they should pick up the dconf-based GSettings backend module from the environment (passed by `wrapGAppsHook`). We should probably add the `!isDarwin` condition to all manual `wrapProgram` invocations (or change them to `wrapGAppsHook`).
+> diff --git a/pkgs/desktops/gnome-3/misc/gnome-screensaver/fix-dbus-service-dir.patch b/pkgs/desktops/gnome-3/misc/gnome-screensaver/fix-dbus-service-dir.patch
+> @@ -0,0 +1,11 @@
+> +--- a/configure.ac  2019-01-20 20:28:01.309231507 +0100
+> ++++ b/configure.ac  2019-01-20 20:31:54.927978927 +0100
+> +@@ -137,7 +137,7 @@
+> + 
+> + # Find out where the session service file goes
+> + # The sad sed hack is recomended by section 27.10 of the automake manual.
+> +-DBUS_SESSION_SERVICE_DIR=`pkg-config --variable session_bus_services_dir dbus-1 | sed -e 's,/usr/share,${datarootdir},g'`
+> ++DBUS_SESSION_SERVICE_DIR=${datarootdir}/dbus-1/services
 
-I am not sure what duplication do you mean but dconf depends on glib so we definitely cannot propagate it from there.
+You can use `PKG_CONFIG_DBUS_1_SESSION_BUS_SERVICES_DIR = "${placeholder "out"}/share/dbus-1/services";` in the expression.
