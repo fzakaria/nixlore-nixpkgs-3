@@ -1,19 +1,27 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smpeg: fix build by linking against libX11 explicitly
-Date: Mon, 21 Jan 2019 12:52:21 +0000
-Message-ID: <54408.r194585561@nixpkgs.nixlore.dev>
-In-Reply-To: <54408@nixpkgs.nixlore.dev>
-References: <54408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Package multiple python modules
+Date: Mon, 21 Jan 2019 12:57:09 +0000
+Message-ID: <54413.rc249440293@nixpkgs.nixlore.dev>
+In-Reply-To: <54413.patch.90f4df8a4da8@nixpkgs.nixlore.dev>
+References: <54413@nixpkgs.nixlore.dev> <54413.patch.90f4df8a4da8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54408#pullrequestreview-194585561
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54413#discussion_r249440293
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -1943,6 +1943,15 @@
+> [...]
+> +  ivegotasthma = {
+> +    email = "ivegotasthma@protonmail.com";
+> +    github = "ivegotasthma";
+> +    name = "John Doe";
+> +    keys = [{
+> +      longkeyid = "rsa4096/09AC52AEA87817A4";
+> +      fingerprint = "4008 2A5B 56A4 79B9 83CB  95FD 09AC 52AE A878 17A4";
+> +    }];
 
-Probably «caused» by https://github.com/NixOS/nixpkgs/pull/51767. The `-lX11` was provided by SDL's .la files before. (this only affects staging-next for now, but just as well to push it to master).
-
-Reviewed-by: hedning <hedning@users.noreply.github.com>
+Where is this format for `maintainer-list.nix` documented?
