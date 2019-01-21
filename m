@@ -1,36 +1,38 @@
-From: "andrewchambers" <andrewchambers@users.noreply.github.com>
+From: "Andrew Chambers" <andrewchambers@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Python dugong 3.5 -> 3.7.4
-Date: Mon, 21 Jan 2019 06:28:56 +0000
-Message-ID: <54406@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.dugong: 3.5 -> 3.7.4
+Date: Mon, 21 Jan 2019 06:28:57 +0000
+Message-ID: <54406.patch.fe035d3eb84e@nixpkgs.nixlore.dev>
+In-Reply-To: <54406@nixpkgs.nixlore.dev>
+References: <54406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54406/commits/fe035d3eb84e27465d25ddd74d17912e1c1cfa1c
 X-GitHub-Login: andrewchambers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The version of the dugong library was very outdated, causing bugs in another package update. (latest s3ql).
-
-###### Things done
-
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/dugong/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54406
-base-commit: 09b815ebf4531e0f4a445c28610b426802d26c3c
+diff --git a/pkgs/development/python-modules/dugong/default.nix b/pkgs/development/python-modules/dugong/default.nix
+index 20f4bc7e0c33..09faabb98cc6 100644
+--- a/pkgs/development/python-modules/dugong/default.nix
++++ b/pkgs/development/python-modules/dugong/default.nix
+@@ -2,12 +2,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "dugong";
+-  version = "3.5";
++  version = "3.7.4";
+ 
+   disabled = pythonOlder "3.3"; # Library does not support versions older than 3.3
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0y0rdxbiwm03zv6vpvapqilrird3h8ijz7xmb0j7ds5j4p6q3g24";
++    extension = "tar.bz2";
++    sha256 = "1fb9kwib6jsd09bxiz70av6g0blscygkx7xzaz1b7ibd28ms77zd";
+   };
+ }
