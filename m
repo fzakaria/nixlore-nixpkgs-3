@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] LLVM: fix cross compilation (llvm_6 & llvm_7)
-Date: Mon, 14 Jan 2019 11:44:08 +0000
-Message-ID: <52031.c453978084@nixpkgs.nixlore.dev>
-In-Reply-To: <52031@nixpkgs.nixlore.dev>
-References: <52031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simgear: 2018.2.2 -> 2018.3.1
+Date: Mon, 21 Jan 2019 07:26:15 +0000
+Message-ID: <52020.c455972577@nixpkgs.nixlore.dev>
+In-Reply-To: <52020@nixpkgs.nixlore.dev>
+References: <52020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52031#issuecomment-453978084
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52020#issuecomment-455972577
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@orivej closure size maybe? My intention was that it is also used for jit-compiling like in mesa and for cross-compiling we would have to rebuild it anyway as the default target changes. I have not measured the size difference though.
+@GrahamcOfBorg build flightgear
+
+(maybe it was transient?) — right now FlightGear builds on master, at least…
