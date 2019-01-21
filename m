@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "arximboldi" <arximboldi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] singular: 4.1.1p2 -> 4.1.1p3
-Date: Mon, 21 Jan 2019 07:30:56 +0000
-Message-ID: <45439.c455973571@nixpkgs.nixlore.dev>
-In-Reply-To: <45439@nixpkgs.nixlore.dev>
-References: <45439@nixpkgs.nixlore.dev>
+Subject: Re: conan doesn't build since it was updated to 1.6.0
+Date: Mon, 21 Jan 2019 08:10:03 +0000
+Message-ID: <45395.c455982164@nixpkgs.nixlore.dev>
+In-Reply-To: <45395@nixpkgs.nixlore.dev>
+References: <45395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45439#issuecomment-455973571
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45395#issuecomment-455982164
+X-GitHub-Login: arximboldi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does https://trac.sagemath.org/ticket/25993#comment:30 give us hope for the next Sage release?
+Yeah after trying to use Conan inside NixOS I am realising it is kinda hard since dependencies fetched through Conan often don't work because either a) if they are binaries, they have link time dependencies or b) when they are built from source they need patches to build inside Nixos (e.g. Qt).
