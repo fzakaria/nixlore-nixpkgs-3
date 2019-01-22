@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] electrum: 3.2.4 -> 3.3.2 plus new dependencies
-Date: Tue, 22 Jan 2019 15:51:58 +0000
-Message-ID: <54466.rc249840169@nixpkgs.nixlore.dev>
-In-Reply-To: <54466.rc249831423@nixpkgs.nixlore.dev>
-References: <54466@nixpkgs.nixlore.dev> <54466.rc249831423@nixpkgs.nixlore.dev>
+Subject: Re: libreoffice build failure
+Date: Tue, 22 Jan 2019 15:53:39 +0000
+Message-ID: <54436.c456451028@nixpkgs.nixlore.dev>
+In-Reply-To: <54436@nixpkgs.nixlore.dev>
+References: <54436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54466#discussion_r249840169
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54436#issuecomment-456451028
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aiohttp-socks/default.nix b/pkgs/development/python-modules/aiohttp-socks/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +    inherit version;
-> +    pname = "aiohttp_socks";
-> +    sha256 = "0473702jk66xrgpm28wbdgpnak4v0dh2qmdjw7ky7hf3lwwqkggf";
-> +  };
-> +
-> +  propagatedBuildInputs = [ aiohttp ];
-> +
-> +  # Checks needs internet access
-
-Indeed, it is. Sorry.
+I hope it was some rare random problem.
