@@ -1,106 +1,64 @@
 From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] luarocks: support more usage
-Date: Tue, 22 Jan 2019 06:53:21 +0000
-Message-ID: <54454.patch.d7a48fc80d5d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] luarocks-nix: init
+Date: Tue, 22 Jan 2019 06:53:22 +0000
+Message-ID: <54454.patch.15a8719d40a4@nixpkgs.nixlore.dev>
 In-Reply-To: <54454@nixpkgs.nixlore.dev>
 References: <54454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54454/commits/d7a48fc80d5d5a45385315a285e6e2644f1c5705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54454/commits/15a8719d40a4ef7d295047a3fafd8887b36b5b61
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-better support for luarocks in a shell (helpful to develop on luarocks).
-Also adds unpacker for src.rock/rockspec files.
-Also allows to use luarocks to build cmake based rocks.
+luarocks-nix is a fork of luarocks that adds a "nix" command capable of
+converting luarocks package descriptions into nix derivations (though nixpkgs is
+still missing the lua infrastructure).
 ---
- .../tools/misc/luarocks/default.nix           | 37 +++++++++++++++----
- .../tools/misc/luarocks/setup-hook.sh         | 20 ++++++++++
- 2 files changed, 50 insertions(+), 7 deletions(-)
- create mode 100644 pkgs/development/tools/misc/luarocks/setup-hook.sh
+ pkgs/development/tools/misc/luarocks/luarocks-nix.nix | 9 +++++++++
+ pkgs/top-level/all-packages.nix                       | 1 +
+ pkgs/top-level/lua-packages.nix                       | 2 ++
+ 3 files changed, 12 insertions(+)
+ create mode 100644 pkgs/development/tools/misc/luarocks/luarocks-nix.nix
 
-diff --git a/pkgs/development/tools/misc/luarocks/default.nix b/pkgs/development/tools/misc/luarocks/default.nix
-index afe026359e53..8b9bf453c468 100644
---- a/pkgs/development/tools/misc/luarocks/default.nix
-+++ b/pkgs/development/tools/misc/luarocks/default.nix
-@@ -1,4 +1,11 @@
--{stdenv, fetchurl, lua, curl, makeWrapper, which, unzip}:
-+{stdenv, fetchurl
-+, curl, makeWrapper, which, unzip
-+, lua
-+# for 'luarocks pack'
-+, zip
-+# some packages need to be compiled with cmake
-+, cmake
-+}:
- let
-   s = # Generated upstream information
-   rec {
-@@ -36,17 +43,33 @@ stdenv.mkDerivation {
-     for i in "$out"/bin/*; do
-         test -L "$i" || {
- 	    wrapProgram "$i" \
--	      --prefix LUA_PATH ";" "$(echo "$out"/share/lua/*/)?.lua" \
--	      --prefix LUA_PATH ";" "$(echo "$out"/share/lua/*/)?/init.lua" \
-+	      --suffix LUA_PATH ";" "$(echo "$out"/share/lua/*/)?.lua" \
-+	      --suffix LUA_PATH ";" "$(echo "$out"/share/lua/*/)?/init.lua" \
-+	      --suffix LUA_CPATH ";" "$(echo "$out"/lib/lua/*/)?.so" \
-+	      --suffix LUA_CPATH ";" "$(echo "$out"/share/lua/*/)?/init.lua"
- 
- 	}
-     done
-   '';
--  meta = {
-+
-+  propagatedBuildInputs = [ zip unzip cmake ];
-+
-+  # unpack hook for src.rock and rockspec files
-+  setupHook = ./setup-hook.sh;
-+
-+  # cmake is just to compile packages with "cmake" buildType, not luarocks itself
-+  dontUseCmakeConfigure = true;
-+
-+  shellHook = ''
-+    export PATH="src/bin:''${PATH:-}"
-+    export LUA_PATH="src/?.lua;''${LUA_PATH:-}"
-+  '';
-+
-+  meta = with stdenv.lib; {
-     inherit (s) version;
-     description = ''A package manager for Lua'';
--    license = stdenv.lib.licenses.mit ;
--    maintainers = [stdenv.lib.maintainers.raskin];
--    platforms = stdenv.lib.platforms.linux ++ stdenv.lib.platforms.darwin;
-+    license = licenses.mit ;
-+    maintainers = with maintainers; [raskin teto];
-+    platforms = platforms.linux ++ platforms.darwin;
-   };
- }
-diff --git a/pkgs/development/tools/misc/luarocks/setup-hook.sh b/pkgs/development/tools/misc/luarocks/setup-hook.sh
+diff --git a/pkgs/development/tools/misc/luarocks/luarocks-nix.nix b/pkgs/development/tools/misc/luarocks/luarocks-nix.nix
 new file mode 100644
-index 000000000000..593ee8bbe83e
+index 000000000000..3728caf193ae
 --- /dev/null
-+++ b/pkgs/development/tools/misc/luarocks/setup-hook.sh
-@@ -0,0 +1,20 @@
-+unpackCmdHooks+=(_trySourceRock)
-+unpackCmdHooks+=(_tryRockSpec)
++++ b/pkgs/development/tools/misc/luarocks/luarocks-nix.nix
+@@ -0,0 +1,9 @@
++{ luarocks, fetchFromGitHub }:
++luarocks.overrideAttrs(old: {
++  src = fetchFromGitHub {
++    owner = "teto";
++    repo = "luarocks";
++    rev = "d669e8e118e6ca8bff05f32dbc9e5589e6ac45d2";
++    sha256 = "1lay3905a5sx2a4y68lbys0913qs210hcj9kn2lbqinw86c1vyc3";
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 86a75c06a632..e8dde47b5bee 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7860,6 +7860,7 @@ in
+     luajit luajit_2_0 luajit_2_1;
+ 
+   luarocks = luaPackages.luarocks;
++  luarocks-nix = luaPackages.luarocks-nix;
+ 
+   toluapp = callPackage ../development/tools/toluapp {
+     lua = lua5_1; # doesn't work with any other :(
+diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
+index ec2ced52eb4c..628a3f6aa45c 100644
+--- a/pkgs/top-level/lua-packages.nix
++++ b/pkgs/top-level/lua-packages.nix
+@@ -43,6 +43,8 @@ let
+     inherit lua;
+   };
+ 
++  luarocks-nix = callPackage ../development/tools/misc/luarocks/luarocks-nix.nix { };
 +
-+_tryRockSpec() {
-+    if ! [[ "$curSrc" =~ \.rockspec$ ]]; then return 1; fi
-+}
-+
-+_trySourceRock() {
-+
-+    if ! [[ "$curSrc" =~ \.src.rock$ ]]; then return 1; fi
-+
-+    export PATH=${unzip}/bin:$PATH
-+
-+    # luarocks expects a clean <name>.rock.spec name to be the package name
-+    # so we have to strip the hash
-+    renamed="$(stripHash $curSrc)"
-+    cp "$curSrc" "$renamed"
-+    luarocks unpack --force "$renamed"
-+}
-+
+   basexx = buildLuaPackage rec {
+     version = "0.4.0";
+     name = "basexx-${version}";
