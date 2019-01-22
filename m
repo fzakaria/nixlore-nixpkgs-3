@@ -1,15 +1,15 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.grandalf: init at 0.6
-Date: Tue, 22 Jan 2019 00:44:02 +0000
-Message-ID: <54403.c456233882@nixpkgs.nixlore.dev>
-In-Reply-To: <54403@nixpkgs.nixlore.dev>
-References: <54403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gscan2pdf: init at 2.3.0
+Date: Tue, 22 Jan 2019 00:48:41 +0000
+Message-ID: <54434.c456234500@nixpkgs.nixlore.dev>
+In-Reply-To: <54434@nixpkgs.nixlore.dev>
+References: <54434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54403#issuecomment-456233882
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54434#issuecomment-456234500
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace There are so many python packages that just stick `pytestrunner` into the `setup_requires` without conditional requirement. Are we suggesting to patch all of them? Or should we tell the `pytestrunner` author to change their README to always choose conditional requirement.
+Amended to init gscan2pdf at 2.2.2 instead of 1.8.11.
