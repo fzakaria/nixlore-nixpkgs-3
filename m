@@ -1,27 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gst-plugins-good: Add missing xfixes/xdamage dependencies
-Date: Tue, 22 Jan 2019 19:26:03 +0000
-Message-ID: <54463.rc249926793@nixpkgs.nixlore.dev>
-In-Reply-To: <54463.rc249921888@nixpkgs.nixlore.dev>
-References: <54463@nixpkgs.nixlore.dev> <54463.rc249921888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] binutils: unbreak w/musl via upstream commits
+Date: Tue, 22 Jan 2019 19:27:47 +0000
+Message-ID: <54464.c456530659@nixpkgs.nixlore.dev>
+In-Reply-To: <54464@nixpkgs.nixlore.dev>
+References: <54464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54463#discussion_r249926793
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54464#issuecomment-456530659
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/srt/default.nix b/pkgs/development/libraries/srt/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +    sha256 = "0cv73j9c8024p6pg16c4hiryiv4jpgrfj2xhfdaprsikmkdnygmz";
-> +  };
-> +
-> +  nativeBuildInputs = [ cmake ];
-> +
-> +  buildInputs = [ openssl ];
-> +
-> +  configurePhase = "cmake . -DCMAKE_INSTALL_PREFIX=$out";
-
-@jtojnar Nice! If you understand what it's doing wrong, would you mind opening an issue at https://github.com/Haivision/srt/issues so I can link that and they'll fix it?
+I just hope we won't need many iterations to make binutils usable.  Otherwise I can't really see why switching _the default_ version.  Have you considered taking the whole 2.31 maintenance branch [they have in git](https://sourceware.org/git/gitweb.cgi?p=binutils-gdb.git;a=shortlog;h=refs/heads/binutils-2_31-branch)?
