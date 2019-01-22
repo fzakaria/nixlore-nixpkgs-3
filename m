@@ -1,17 +1,24 @@
-From: "robinp" <robinp@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add gzip and gnutar to default bazel-bash tools.
-Date: Tue, 22 Jan 2019 12:28:28 +0000
-Message-ID: <54459.c456382261@nixpkgs.nixlore.dev>
-In-Reply-To: <54459@nixpkgs.nixlore.dev>
-References: <54459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gst-plugins-good: Add missing xfixes/xdamage dependencies
+Date: Tue, 22 Jan 2019 12:37:42 +0000
+Message-ID: <54463.rc249761918@nixpkgs.nixlore.dev>
+In-Reply-To: <54463@nixpkgs.nixlore.dev>
+References: <54463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54459#issuecomment-456382261
-X-GitHub-Login: robinp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54463#discussion_r249761918
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ivegotasthma Good you ask, I added a test, also cleaned up the other test a bit. Could you take a look on the changes, as well try the local test command mentioned? I don't expect it to behave differently, but who knows.
+> diff --git a/pkgs/development/libraries/srt/default.nix b/pkgs/development/libraries/srt/default.nix
+> @@ -0,0 +1,29 @@
+> +{ stdenv, fetchFromGitHub, cmake, openssl
+> +}:
+> +
+> +with stdenv.lib;
+> +stdenv.mkDerivation rec {
+> +  name = "srt-${version}";
 
-By the way, why are these tests in passthru? Are they executed by some integration tool?
+I'm new to `nix` and I'm wondering, when is a `pname` attribute necessary? I notice it in some packages, but not in others. Shouldn't it be here?
