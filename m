@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] glibc: C.UTF-8 locales
-Date: Tue, 22 Jan 2019 21:45:41 +0000
-Message-ID: <54485.rc249972538@nixpkgs.nixlore.dev>
-In-Reply-To: <54485@nixpkgs.nixlore.dev>
-References: <54485@nixpkgs.nixlore.dev>
+Date: Tue, 22 Jan 2019 21:49:03 +0000
+Message-ID: <54485.rc249973668@nixpkgs.nixlore.dev>
+In-Reply-To: <54485.rc249972538@nixpkgs.nixlore.dev>
+References: <54485@nixpkgs.nixlore.dev> <54485.rc249972538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54485#discussion_r249972538
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54485#discussion_r249973668
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,5 +18,4 @@ Content-Transfer-Encoding: 8bit
 > +--- /dev/null
 > ++++ b/localedata/locales/C
 
-Maybe I can outsource this rather large file.
-Since `fetchpatch` is not available while stdenv bootstrapping maybe fetchurl works.
+`fetchurl` certainly does work.  All sources are fetched that way even during bootstrapping.
