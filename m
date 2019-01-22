@@ -1,35 +1,40 @@
-From: "jirkadanek" <jirkadanek@users.noreply.github.com>
+From: "Jiri Danek" <jdanek@redhat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] packer: 1.3.1 -> 1.3.3
-Date: Tue, 22 Jan 2019 16:26:04 +0000
-Message-ID: <54473@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] packer: 1.3.1 -> 1.3.3
+Date: Tue, 22 Jan 2019 16:26:05 +0000
+Message-ID: <54473.patch.786ac26b860c@nixpkgs.nixlore.dev>
+In-Reply-To: <54473@nixpkgs.nixlore.dev>
+References: <54473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54473/commits/786ac26b860c934fc69f5c29cfbe7f234e73c879
 X-GitHub-Login: jirkadanek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-1.3.2 adds `image_disk_format` option for openstack builder, I want to use that
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/packer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54473
-base-commit: ebb370f6800c4d595fccbe1cbbf327407182bb62
+diff --git a/pkgs/development/tools/packer/default.nix b/pkgs/development/tools/packer/default.nix
+index 25ec443be42b..5e54a8b37058 100644
+--- a/pkgs/development/tools/packer/default.nix
++++ b/pkgs/development/tools/packer/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, buildGoPackage, fetchFromGitHub }:
+ buildGoPackage rec {
+   name = "packer-${version}";
+-  version = "1.3.1";
++  version = "1.3.3";
+ 
+   goPackagePath = "github.com/hashicorp/packer";
+ 
+@@ -11,7 +11,7 @@ buildGoPackage rec {
+     owner = "hashicorp";
+     repo = "packer";
+     rev = "v${version}";
+-    sha256 = "0aif4ilzfv8qyqk4mn525r38xw2w34ryknzd2vrg6mcjcarm8myq";
++    sha256 = "1b1yp5k2apccyqw9zb2xclnm16gfnnkaiwh2s0p79prsy6gjkp7y";
+   };
+ 
+   meta = with stdenv.lib; {
