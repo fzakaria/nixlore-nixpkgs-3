@@ -1,45 +1,37 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] python.pkgs.3to2: remove alias
-Date: Tue, 22 Jan 2019 11:45:41 +0000
-Message-ID: <54462.patch.79c0d1a90829@nixpkgs.nixlore.dev>
-In-Reply-To: <54462@nixpkgs.nixlore.dev>
-References: <54462@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gst-plugins-good: Add missing xfixes/xdamage dependencies
+Date: Tue, 22 Jan 2019 12:01:20 +0000
+Message-ID: <54463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54462/commits/79c0d1a9082962a9823201e52c47d453a7bf02dd
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54463
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/rictydiminished-with-firacode/default.nix | 2 +-
- pkgs/top-level/python-packages.nix                        | 2 --
- 2 files changed, 1 insertion(+), 3 deletions(-)
+Based on #54380, merge that first (done).
 
-diff --git a/pkgs/data/fonts/rictydiminished-with-firacode/default.nix b/pkgs/data/fonts/rictydiminished-with-firacode/default.nix
-index 45618972c348..10d4678de059 100644
---- a/pkgs/data/fonts/rictydiminished-with-firacode/default.nix
-+++ b/pkgs/data/fonts/rictydiminished-with-firacode/default.nix
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
-     fontforge
-     (pythonFull.withPackages (ps: [
-       ps.jinja2
--      ps."3to2"
-+      ps.py3to2
-       ps.fonttools
-     ]))
-   ];
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index bcdf66e5096e..82ac9fdfae35 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -143,8 +143,6 @@ in {
-   acoustics = callPackage ../development/python-modules/acoustics { };
- 
-   py3to2 = callPackage ../development/python-modules/3to2 { };
--  # Left for backwards compatibility
--  "3to2" = self.py3to2;
- 
-   absl-py = callPackage ../development/python-modules/absl-py { };
- 
+###### Motivation for this change
+
+Fixes mouse curser not being visible (show-pointer=true and use-damage=true having no effect) in `ximagesrc`.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54463
+base-commit: ef047e711cca9dd8ba5ea1c90c1ba3d307703814
