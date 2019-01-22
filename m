@@ -1,35 +1,33 @@
-From: "averelld" <averelld@users.noreply.github.com>
+From: "Averell Dalton" <averell+nixpkgs@rxd4.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python: sysconfig: fix paths
-Date: Tue, 22 Jan 2019 21:49:34 +0000
-Message-ID: <54486@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python: sysconfig: fix paths
+Date: Tue, 22 Jan 2019 21:49:35 +0000
+Message-ID: <54486.patch.9ce03a5429ad@nixpkgs.nixlore.dev>
+In-Reply-To: <54486@nixpkgs.nixlore.dev>
+References: <54486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54486/commits/9ce03a5429ada4b116f213c586a7c974a7fd1194
 X-GitHub-Login: averelld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#51668 nukes too much, and the out path can probably be excluded without much risk. This fixes reticulate in r-modules for example.
-
-Can be verified via ```python -c'import sysconfig;print(sysconfig.get_config_var("LIBDIR"))'```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/python/cpython/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54486
-base-commit: 2d381653e280c9b4907620b7dfa5e036edd143b7
+diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+index 1b4a5e751377..ed6c8c9893b4 100644
+--- a/pkgs/development/interpreters/python/cpython/default.nix
++++ b/pkgs/development/interpreters/python/cpython/default.nix
+@@ -209,8 +209,8 @@ in with passthru; stdenv.mkDerivation {
+     done
+ 
+     # Further get rid of references. https://github.com/NixOS/nixpkgs/issues/51668
+-    find $out/lib/python*/config-* -type f -print -exec nuke-refs '{}' +
+-    find $out/lib -name '_sysconfigdata*.py*' -print -exec nuke-refs '{}' +
++    find $out/lib/python*/config-* -type f -print -exec nuke-refs -e $out '{}' +
++    find $out/lib -name '_sysconfigdata*.py*' -print -exec nuke-refs -e $out '{}' +
+ 
+     # Determinism: rebuild all bytecode
+     # We exclude lib2to3 because that's Python 2 code which fails
