@@ -1,15 +1,23 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "BananchickPasha" <BananchickPasha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] binutils: unbreak w/musl via upstream commits
-Date: Tue, 22 Jan 2019 19:48:42 +0000
-Message-ID: <54464.c456537847@nixpkgs.nixlore.dev>
-In-Reply-To: <54464@nixpkgs.nixlore.dev>
-References: <54464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim: added custom aliases
+Date: Tue, 22 Jan 2019 20:04:13 +0000
+Message-ID: <54476.rc249940093@nixpkgs.nixlore.dev>
+In-Reply-To: <54476.rc249928341@nixpkgs.nixlore.dev>
+References: <54476@nixpkgs.nixlore.dev> <54476.rc249928341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54464#issuecomment-456537847
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54476#discussion_r249940093
+X-GitHub-Login: BananchickPasha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe we can easily afford a stdenv rebuild every month.  Human time is more of a problem for me here &ndash; just deciding whether patches are mutually independent (and I don't mean failures of applying them) and which of them matter for us.
+> diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
+> @@ -90,6 +91,8 @@ let
+>          ln -s $out/bin/nvim $out/bin/vim
+>        '' + optionalString viAlias ''
+>          ln -s $out/bin/nvim $out/bin/vi
+> +      '' + optionalString (customAlias != "") ''
+> +        ln -s $out/bin/nvim $out/bin/${customAlias}
+
+Thanks. I didn't know about this feature. Sorry of wasting your time on useless pull request.
