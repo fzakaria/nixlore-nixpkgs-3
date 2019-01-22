@@ -1,29 +1,22 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] sourcehut: init
-Date: Tue, 22 Jan 2019 13:43:03 +0000
-Message-ID: <54425.rc249782988@nixpkgs.nixlore.dev>
-In-Reply-To: <54425.rc249664754@nixpkgs.nixlore.dev>
-References: <54425@nixpkgs.nixlore.dev> <54425.rc249664754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] electrum: 3.2.4 -> 3.3.2 plus new dependencies
+Date: Tue, 22 Jan 2019 13:50:39 +0000
+Message-ID: <54466.rc249785757@nixpkgs.nixlore.dev>
+In-Reply-To: <54466.patch.4b7600185ca3@nixpkgs.nixlore.dev>
+References: <54466@nixpkgs.nixlore.dev> <54466.patch.4b7600185ca3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54425#discussion_r249782988
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54466#discussion_r249785757
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pgpy/default.nix b/pkgs/development/python-modules/pgpy/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +  checkInputs = [
-> +    flake8
-> +    pytest
-> +    pytestcov
-> +  ];
-> +
-> +  # Exclude test in root directory from 5 years ago, test_load_asc_bench.py
-> +  # Has progressbar dependency that doesn't look like even supports Python 3.x
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -5193,6 +5195,8 @@ in {
+>  
+>    casttube = callPackage ../development/python-modules/casttube { };
+>  
+> +  aiorpcx = callPackage ../development/python-modules/aiorpcx { };
 
-It looks like it is just an outdated test, polyfilled `progressbar` with `progressbar33` and I get an error of `ImportError: cannot import name 'Exportable' from 'pgpy.types' (/build/source/pgpy/types.py)` and checking `pgpy/types.py` there doesn't seem to any object called `Exportable` there.
-
-Though `progressbar2` seems to be blocked by a single test with no blunt error I can make out, https://hydra.nixos.org/build/87231550/nixlog/1.
+This has to be moved up.
