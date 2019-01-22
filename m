@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] WIP: Sign systemd boot EFI images for secure booting.
-Date: Tue, 22 Jan 2019 18:01:41 +0000
-Message-ID: <53901.rc249895963@nixpkgs.nixlore.dev>
+Date: Tue, 22 Jan 2019 18:02:34 +0000
+Message-ID: <53901.rc249896280@nixpkgs.nixlore.dev>
 In-Reply-To: <53901.rc249895176@nixpkgs.nixlore.dev>
 References: <53901@nixpkgs.nixlore.dev> <53901.rc249895176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53901#discussion_r249895963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53901#discussion_r249896280
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +        initrd
 > +    )
 
-Ah, ok because of `append-secrets`. Still it would be a good to keep the initrd out of `/boot` to decrease the likely hood of going out of disk-space and because fat32 is not the best filesystem ...
+```
+with tempfile.TemporaryDirectory() as tmp:
+    # here the code goes
+```
