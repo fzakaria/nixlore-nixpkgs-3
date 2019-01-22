@@ -1,27 +1,35 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "larkery" <larkery@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx, postgresql: give corresponding groups permission to read
-Date: Thu, 17 Jan 2019 20:36:29 +0000
-Message-ID: <46670.c455322922@nixpkgs.nixlore.dev>
-In-Reply-To: <46670@nixpkgs.nixlore.dev>
-References: <46670@nixpkgs.nixlore.dev>
+Subject: Re: SDDM Autologin issues after update
+Date: Tue, 22 Jan 2019 17:42:22 +0000
+Message-ID: <46912.c456492837@nixpkgs.nixlore.dev>
+In-Reply-To: <46912@nixpkgs.nixlore.dev>
+References: <46912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46670#issuecomment-455322922
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46912#issuecomment-456492837
+X-GitHub-Login: larkery
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've worked around the problem of PG with a hack:
+I also experience this problem with lightdm auto-login. I think the issue is that logind believes that I am logging out as soon as I have logged in:
+
 ```
-      systemd.services.postgresql.script = lib.mkForce ''
-         ...
-         ${initConfigScript}
-         chmod 700 ${cfg.dataDir}
-         exec postgres
-      '';
-      systemd.services.postgresql.postStart = lib.mkAfter ''
-          chmod 750 -R ${cfg.dataDir}
-      '';
+$ loginctl session-status 1           
+1 - hinton (1000)
+           Since: Fri 2019-01-18 18:39:26 GMT; 3 days ago
+          Leader: 1172 (lightdm)
+            Seat: seat0; vc7
+         Display: :0
+         Service: lightdm-autologin; type x11; class user
+         Desktop: none+i3
+           State: closing
+            Unit: session-1.scope
+                  └─1172 lightdm --session-child 12 15
+
+Jan 18 18:39:55 limiting-factor systemd[1]: Started Session 1 of user hinton.
 ```
-They must have fixed this problem in PG11 (https://paquier.xyz/postgresql-2/postgres-11-group-access/)
+
+If I disable autologin, it doesn't go into state:closing, and lists all the child processes in the session.
+
+This degree of systemd/logind voodoo is beyond me, so I haven't been able to understand what it's doing.
