@@ -1,27 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] efitools: init at 1.9.2
-Date: Tue, 22 Jan 2019 15:04:38 +0000
-Message-ID: <54471.rc249817160@nixpkgs.nixlore.dev>
-In-Reply-To: <54471.rc249816679@nixpkgs.nixlore.dev>
-References: <54471@nixpkgs.nixlore.dev> <54471.rc249816679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] electrum: 3.2.4 -> 3.3.2 plus new dependencies
+Date: Tue, 22 Jan 2019 15:21:25 +0000
+Message-ID: <54466.c456438397@nixpkgs.nixlore.dev>
+In-Reply-To: <54466@nixpkgs.nixlore.dev>
+References: <54466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54471#discussion_r249817160
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54466#issuecomment-456438397
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/efitools/default.nix b/pkgs/tools/security/efitools/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +
-> +  buildInputs = [
-> +    gnu-efi
-> +    openssl
-> +    sbsigntool
-> +    perl
-> +    perlPackages.FileSlurp
-> +    help2man
-
-Fixed up!
+@dotlambda I enabled the tests for electrum but I am not sure if it will work on MacOS. Could you trigger a borg build ?
