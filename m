@@ -1,22 +1,15 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] pythonPackages.poetry: init at 0.12.10
-Date: Tue, 22 Jan 2019 00:41:51 +0000
-Message-ID: <53599.rc249610755@nixpkgs.nixlore.dev>
-In-Reply-To: <53599.rc245966390@nixpkgs.nixlore.dev>
-References: <53599@nixpkgs.nixlore.dev> <53599.rc245966390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel-remote: init at 2019-01-12
+Date: Tue, 22 Jan 2019 01:07:29 +0000
+Message-ID: <53840.c456237044@nixpkgs.nixlore.dev>
+In-Reply-To: <53840@nixpkgs.nixlore.dev>
+References: <53840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53599#discussion_r249610755
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53840#issuecomment-456237044
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyrsistent/default.nix b/pkgs/development/python-modules/pyrsistent/default.nix
-> @@ -15,11 +16,13 @@ buildPythonPackage rec {
->      sha256 = "5a31f6b093da3401fefdeb53a0980e3145bb9d2bf852b579cc7b39c7f0016c87";
->    };
->  
-> +  nativeBuildInputs = [ pytestrunner ];
-
-I realised now, that I do that in my Python packages, doing conditional requirement for pytestrunner in the `setup.py`. Although I wonder why is pytestrunner needed in `setup_requires` anyway? Why not just `test_requires`. Maybe some technical limitation in pytestrunner/setup.py.
+Can't figure out why it's failing. Is there a way to run the sandboxed build in an interactive way? https://github.com/NixOS/nix/issues/903 seems to imply there isn't.
