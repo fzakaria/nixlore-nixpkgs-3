@@ -1,47 +1,106 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] glibc: C.UTF-8 locales
-Date: Tue, 22 Jan 2019 21:43:51 +0000
-Message-ID: <54485@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] glibc: remove installLocales argument
+Date: Tue, 22 Jan 2019 21:43:52 +0000
+Message-ID: <54485.patch.5e24fccba45a@nixpkgs.nixlore.dev>
+In-Reply-To: <54485@nixpkgs.nixlore.dev>
+References: <54485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54485/commits/5e24fccba45a7c72aff47cdbe305182352623124
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This makes it possible to switch from C to C.utf-8 locales in stdenv and our glibc package as many applications now expect unicode locales (i.e. python). [Debian](https://manpages.debian.org/unstable/open-infrastructure-locales-c.utf-8/locales-c.utf-8.7.en.html) and [Fedora](https://bugzilla.redhat.com/show_bug.cgi?id=902094)  are already on board with this. Also systemd has now support for [this](https://github.com/systemd/systemd/blob/master/tools/choose-default-locale.sh).
-
-Current status: works!
-```
-LOCALE_ARCHIVE= python -c 'import locale; locale.setlocale(locale.LC_ALL, "C.UTF-8")'
-LOCALE_ARCHIVE= python -c 'import locale; locale.setlocale(locale.LC_ALL, "en_US.UTF-8")'
-Traceback (most recent call last):
-  File "<string>", line 1, in <module>
-  File "/nix/store/pxz7gzhgdyh5h3r0n09q6kik1dx9s0hx-python3-3.7.2-env/lib/python3.7/locale.py", line 604, in setlocale
-    return _setlocale(category, locale)
-locale.Error: unsupported locale setting
-```
-cc @FRidh
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Since we now install a sane default this should be no longer necessary.
+If it is still needed, it should be easy enough to do this in an overlay.
 ---
+ pkgs/development/libraries/glibc/common.nix  | 3 +--
+ pkgs/development/libraries/glibc/default.nix | 3 +--
+ pkgs/development/libraries/glibc/locales.nix | 2 --
+ pkgs/top-level/all-packages.nix              | 6 +-----
+ 4 files changed, 3 insertions(+), 11 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54485
-base-commit: 9b055427f5d6070a9cd3d2c7aa65c4989b0a78d7
+diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
+index 50d8c6e268c2..2e06af2c5948 100644
+--- a/pkgs/development/libraries/glibc/common.nix
++++ b/pkgs/development/libraries/glibc/common.nix
+@@ -28,7 +28,6 @@
+ { name
+ , withLinuxHeaders ? false
+ , profilingLibraries ? false
+-, installLocales ? false
+ , withGd ? false
+ , meta
+ , ...
+@@ -44,7 +43,7 @@ assert withLinuxHeaders -> linuxHeaders != null;
+ assert withGd -> gd != null && libpng != null;
+ 
+ stdenv.mkDerivation ({
+-  inherit version installLocales;
++  inherit version;
+   linuxHeaders = if withLinuxHeaders then linuxHeaders else null;
+ 
+   inherit (stdenv) is64bit;
+diff --git a/pkgs/development/libraries/glibc/default.nix b/pkgs/development/libraries/glibc/default.nix
+index 27a1267f0cfe..5d04337f732a 100644
+--- a/pkgs/development/libraries/glibc/default.nix
++++ b/pkgs/development/libraries/glibc/default.nix
+@@ -1,6 +1,5 @@
+ { stdenv, callPackage
+ , withLinuxHeaders ? true
+-, installLocales ? true
+ , profilingLibraries ? false
+ , withGd ? false
+ }:
+@@ -8,7 +7,7 @@
+ callPackage ./common.nix { inherit stdenv; } {
+     name = "glibc" + stdenv.lib.optionalString withGd "-gd";
+ 
+-    inherit withLinuxHeaders profilingLibraries installLocales withGd;
++    inherit withLinuxHeaders profilingLibraries withGd;
+ 
+     # Note:
+     # Things you write here override, and do not add to,
+diff --git a/pkgs/development/libraries/glibc/locales.nix b/pkgs/development/libraries/glibc/locales.nix
+index 7090c5ceceec..2b20c17d4500 100644
+--- a/pkgs/development/libraries/glibc/locales.nix
++++ b/pkgs/development/libraries/glibc/locales.nix
+@@ -13,8 +13,6 @@
+ callPackage ./common.nix { inherit stdenv; } {
+   name = "glibc-locales";
+ 
+-  installLocales = true;
+-
+   builder = ./locales-builder.sh;
+ 
+   outputs = [ "out" ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3cc3a4626c91..7c92c3b11553 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9955,9 +9955,7 @@ in
+     inherit (darwin.apple_sdk.frameworks) Cocoa Kernel;
+   };
+ 
+-  glibc = callPackage ../development/libraries/glibc {
+-    installLocales = config.glibc.locales or false;
+-  };
++  glibc = callPackage ../development/libraries/glibc { };
+ 
+   # Provided by libc on Operating Systems that use the Extensible Linker Format.
+   elf-header =
+@@ -9968,13 +9966,11 @@ in
+   elf-header-real = callPackage ../development/libraries/elf-header { };
+ 
+   glibc_memusage = callPackage ../development/libraries/glibc {
+-    installLocales = false;
+     withGd = true;
+   };
+ 
+   # Being redundant to avoid cycles on boot. TODO: find a better way
+   glibcCross = callPackage ../development/libraries/glibc {
+-    installLocales = config.glibc.locales or false;
+     stdenv = crossLibcStdenv;
+   };
+ 
