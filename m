@@ -1,37 +1,35 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nextcloud-client: fix qt error at startup
-Date: Tue, 22 Jan 2019 21:34:38 +0000
-Message-ID: <54484@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nextcloud-client: fix qt error at startup
+Date: Tue, 22 Jan 2019 21:34:39 +0000
+Message-ID: <54484.patch.b52549325311@nixpkgs.nixlore.dev>
+In-Reply-To: <54484@nixpkgs.nixlore.dev>
+References: <54484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54484/commits/b52549325311f75d2fe478bd4223e92c7edb3473
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 The QT_PLUGIN_PATH couldn't find the needed xcb plugin.
 
 See also #51044
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/nextcloud-client/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54484
-base-commit: 7be4f4523bc5d98815ccf6f92d514019c769b471
+diff --git a/pkgs/applications/networking/nextcloud-client/default.nix b/pkgs/applications/networking/nextcloud-client/default.nix
+index 7ece1375793a..624c5472ddcd 100644
+--- a/pkgs/applications/networking/nextcloud-client/default.nix
++++ b/pkgs/applications/networking/nextcloud-client/default.nix
+@@ -44,7 +44,8 @@ stdenv.mkDerivation rec {
+     $out/share/applications/nextcloud.desktop
+ 
+     wrapProgram "$out/bin/nextcloud" \
+-      --prefix LD_LIBRARY_PATH : ${stdenv.lib.makeLibraryPath [ libsecret ]}
++      --prefix LD_LIBRARY_PATH : ${stdenv.lib.makeLibraryPath [ libsecret ]} \
++      --prefix QT_PLUGIN_PATH : ${qtbase}/${qtbase.qtPluginPrefix}
+   '';
+ 
+   meta = with stdenv.lib; {
