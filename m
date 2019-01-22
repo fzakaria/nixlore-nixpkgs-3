@@ -1,22 +1,19 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "lippirk" <lippirk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gst-plugins-good: Add missing xfixes/xdamage dependencies
-Date: Tue, 22 Jan 2019 13:22:20 +0000
-Message-ID: <54463.rc249775946@nixpkgs.nixlore.dev>
-In-Reply-To: <54463.rc249772397@nixpkgs.nixlore.dev>
-References: <54463@nixpkgs.nixlore.dev> <54463.rc249772397@nixpkgs.nixlore.dev>
+Subject: Re: Can't build haddock-library with ghc863
+Date: Tue, 22 Jan 2019 13:24:41 +0000
+Message-ID: <54456.c456397825@nixpkgs.nixlore.dev>
+In-Reply-To: <54456@nixpkgs.nixlore.dev>
+References: <54456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54463#discussion_r249775946
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54456#issuecomment-456397825
+X-GitHub-Login: lippirk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gstreamer/good/default.nix b/pkgs/development/libraries/gstreamer/good/default.nix
-> @@ -6,6 +6,7 @@
->  , libsoup, libpulseaudio, libintl
->  , darwin, lame, mpg123, twolame
->  , gtkSupport ? false, gtk3 ? null
-> +, xorg
+Okay, so `nix-shell -p haskell.packages.ghc863.cabal-install` doesn't work either. The error is the same: `Encountered missing dependencies: base >=4.5 && <4.12`. I realised that this certainly makes sense ghc863 comes with `base-4.12.0.0`.
 
-Is that better though? I find it very implicit / non-obvious that this works, given that `libXfixes` is not in a top-level `all-packages` entry.
+Overriding `cabal-install`, `cryptohash-sha256` and `resolv` with `doJailbreak` in turn leads me to different error messages, but it doesn't seem to be going anywhere (I have finally reached a compilation error). This cannot *possibly* be what I'm supposed to be doing.
+
+What am I doing wrong? I feel `nix-shell -p haskell.packages.ghc863.cabal-install` should 'just work' but it doesn't (for me)
