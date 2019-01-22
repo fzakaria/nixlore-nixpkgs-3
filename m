@@ -1,15 +1,15 @@
-From: "lblasc" <lblasc@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rust: 1.31.0 -> 1.32.0
-Date: Tue, 22 Jan 2019 08:22:19 +0000
-Message-ID: <54323.c456310106@nixpkgs.nixlore.dev>
-In-Reply-To: <54323@nixpkgs.nixlore.dev>
-References: <54323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdeApplications.kdepim-runtime: Fixes build
+Date: Tue, 22 Jan 2019 08:24:21 +0000
+Message-ID: <54423.c456310655@nixpkgs.nixlore.dev>
+In-Reply-To: <54423@nixpkgs.nixlore.dev>
+References: <54423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54323#issuecomment-456310106
-X-GitHub-Login: lblasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54423#issuecomment-456310655
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased on latest staging, build is running fine.
+@Mic92 ping
