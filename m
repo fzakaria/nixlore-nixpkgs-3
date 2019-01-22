@@ -1,27 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "silverhook" <silverhook@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/duplicity: init
-Date: Tue, 22 Jan 2019 14:38:57 +0000
-Message-ID: <53463.rc249805244@nixpkgs.nixlore.dev>
-In-Reply-To: <53463.rc245870769@nixpkgs.nixlore.dev>
-References: <53463@nixpkgs.nixlore.dev> <53463.rc245870769@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Enhance_Firefox=E2=80=99_Plasma_integration_with_file_open/?= =?utf-8?q?save_dialogs?=
+Date: Tue, 22 Jan 2019 19:42:49 +0000
+Message-ID: <53454.c456535936@nixpkgs.nixlore.dev>
+In-Reply-To: <53454@nixpkgs.nixlore.dev>
+References: <53454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53463#discussion_r249805244
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53454#issuecomment-456535936
+X-GitHub-Login: silverhook
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/duplicity.nix b/nixos/modules/services/backup/duplicity.nix
-> @@ -0,0 +1,99 @@
-> [...]
-> +      '';
-> +    };
-> +  };
-> +
-> +  config = mkIf cfg.enable {
-> +    systemd.services.duplicity = {
-> +      description = "Backup files with duplicity.";
-> +      script =
+@hedning Where? In:
 
-Ah yeah, good point. These options can still be applied when the user is root though, so even though it might need to run as root, we can lock it out of the things it shouldn't see (and deny it to write anything).
+```
+nixpkgs.config.firefox.enablePlasmaBrowserIntegration = true;
+```
