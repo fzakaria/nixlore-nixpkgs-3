@@ -1,43 +1,41 @@
-From: "andrew-d" <andrew-d@users.noreply.github.com>
+From: "karolchmist" <karolchmist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: No way to configure ZFS event daemon
-Date: Tue, 22 Jan 2019 07:59:29 +0000
-Message-ID: <54435.c456304208@nixpkgs.nixlore.dev>
-In-Reply-To: <54435@nixpkgs.nixlore.dev>
-References: <54435@nixpkgs.nixlore.dev>
+Subject: ProtonMail Desktop-Bridge 1.1.0 segmentation fault
+Date: Tue, 22 Jan 2019 08:03:51 +0000
+Message-ID: <54457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54435#issuecomment-456304208
-X-GitHub-Login: andrew-d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54457
+X-GitHub-Login: karolchmist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, I bet this is because one option is defined as ”.text” and the other as
-“.source”. I’m on a phone and can’t test it out, but try something like:
+## Issue description
 
-environment.etc."zfs/zed.d/zed.rc" = lib.mkOverride 99 { text = “...”; };
+I can't open ProtonMail Bridge 1.1.0 for the last couple of days because of segmentation fault. It worked before, presumably with the previous version of Desktop-Bridge
 
-Or something like that?
+### Steps to reproduce
 
-On Mon, Jan 21, 2019 at 11:56 PM Jos van Bakel <notifications@github.com>
-wrote:
+- Open terminal
+- type `Desktop-Bridge`
 
-> Thanks for your quick response :)
->
-> Unfortunately the error remains the same:
->
-> environment.etc."zfs/zed.d/zed.rc".text = lib.mkOverride 99 "...";
->
-> ...
-> duplicate entry zfs/zed.d/zed.rc -> /nix/store/9mkizvi55k5dj5k0iikljgbfgqkd8fnw-etc-zed.rc
-> mismatched duplicate entry  <-> /nix/store/9mkizvi55k5dj5k0iikljgbfgqkd8fnw-etc-zed.rc
-> ...
->
-> —
-> You are receiving this because you commented.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/issues/54435#issuecomment-456303471>,
-> or mute the thread
-> <https://github.com/notifications/unsubscribe-auth/ABB3hS5BT17whGKyStQqlywU5aViRmoSks5vFsQggaJpZM4aLZKF>
-> .
->
+I get the output message in the terminal :
+```
+DEBU[0000] main init                                     goroutine=1 pid=3850 pkg=init
+INFO[0003] init error: <nil>                             goroutine=1 pid=3850 pkg=init
+[1]    3850 segmentation fault  Desktop-Bridge
+```
+I can run the command line client by typing `Desktop-Bridge --cli`, and then it works, so the problem is with GUI I'd guess. I use i3 with XFCE4 if it helps.
+
+## Technical details
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.16, NixOS, 19.03.git.56507df (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2`
+ - channels(karol): `""`
+ - channels(root): `""`
+ - nixpkgs: `/etc/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/54457
