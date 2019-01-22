@@ -1,33 +1,46 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xorg.luit: fix darwin build
-Date: Tue, 22 Jan 2019 20:47:13 +0000
-Message-ID: <54481@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xorg.luit: fix darwin build
+Date: Tue, 22 Jan 2019 20:47:14 +0000
+Message-ID: <54481.patch.8c0cc98600b1@nixpkgs.nixlore.dev>
+In-Reply-To: <54481@nixpkgs.nixlore.dev>
+References: <54481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54481/commits/8c0cc98600b1be6162e3063996db87733a4ccfb4
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/x11/xorg/overrides.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54481
-base-commit: 7be4f4523bc5d98815ccf6f92d514019c769b471
+diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+index 27fc33e764bf..bd529c178f4f 100644
+--- a/pkgs/servers/x11/xorg/overrides.nix
++++ b/pkgs/servers/x11/xorg/overrides.nix
+@@ -1,7 +1,7 @@
+ { abiCompat ? null,
+   stdenv, makeWrapper, lib, fetchurl, fetchpatch, buildPackages,
+ 
+-  automake, autoconf, libtool, intltool, mtdev, libevdev, libinput,
++  automake, autoconf, libiconv, libtool, intltool, mtdev, libevdev, libinput,
+   freetype, tradcpp, fontconfig, meson, ninja,
+   libGL, spice-protocol, zlib, libGLU, dbus, libunwind, libdrm,
+   mesa_noglu, udev, bootstrap_cmds, bison, flex, clangStdenv, autoreconfHook,
+@@ -143,10 +143,12 @@ self: super:
+     outputs = [ "out" "dev" "devdoc" ];
+   });
+ 
+-  # See https://bugs.freedesktop.org/show_bug.cgi?id=47792
+-  # Once the bug is fixed upstream, this can be removed.
+   luit = super.luit.overrideAttrs (attrs: {
++    # See https://bugs.freedesktop.org/show_bug.cgi?id=47792
++    # Once the bug is fixed upstream, this can be removed.
+     configureFlags = [ "--disable-selective-werror" ];
++
++    buildInputs = attrs.buildInputs ++ [libiconv];
+   });
+ 
+   libICE = super.libICE.overrideAttrs (attrs: {
