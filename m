@@ -1,121 +1,64 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] dd-agent: override python packages inside expression
-Date: Tue, 22 Jan 2019 11:45:37 +0000
-Message-ID: <54462.patch.5bee7acfe414@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] python.pkgs.pymongo_2_9_1: remove
+Date: Tue, 22 Jan 2019 11:45:38 +0000
+Message-ID: <54462.patch.bf3f26a0ebce@nixpkgs.nixlore.dev>
 In-Reply-To: <54462@nixpkgs.nixlore.dev>
 References: <54462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54462/commits/5bee7acfe4141f370499ff592f0ab958df55cab3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54462/commits/bf3f26a0ebce19a34d942252a5c4883e8d20bdd6
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It is no longer used.
 ---
- pkgs/tools/networking/dd-agent/5.nix | 81 ++++++++++++++++------------
- 1 file changed, 46 insertions(+), 35 deletions(-)
+ .../python-modules/pymongo/2_9_1.nix          | 24 -------------------
+ pkgs/top-level/python-packages.nix            |  2 --
+ 2 files changed, 26 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/pymongo/2_9_1.nix
 
-diff --git a/pkgs/tools/networking/dd-agent/5.nix b/pkgs/tools/networking/dd-agent/5.nix
-index d3c4a2af7652..02bdb3e2a460 100644
---- a/pkgs/tools/networking/dd-agent/5.nix
-+++ b/pkgs/tools/networking/dd-agent/5.nix
-@@ -1,30 +1,41 @@
--{ stdenv, fetchFromGitHub, pythonPackages
-+{ stdenv, fetchFromGitHub, python
- , unzip, makeWrapper }:
- let
--  inherit (pythonPackages) python;
--  docker_1_10 = pythonPackages.buildPythonPackage rec {
--    name = "docker-${version}";
--    version = "1.10.6";
-+  python' = python.override {
-+    packageOverrides = self: super: {
-+      docker = self.buildPythonPackage rec {
-+        name = "docker-${version}";
-+        version = "1.10.6";
+diff --git a/pkgs/development/python-modules/pymongo/2_9_1.nix b/pkgs/development/python-modules/pymongo/2_9_1.nix
+deleted file mode 100644
+index 8e0b0858754d..000000000000
+--- a/pkgs/development/python-modules/pymongo/2_9_1.nix
++++ /dev/null
+@@ -1,24 +0,0 @@
+-{ stdenv
+-, buildPythonPackage
+-, fetchPypi
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "pymongo";
+-  version = "2.9.5";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "912516ac6a355d7624374a38337b8587afe3eb535c0a5456b3bd12df637a6e70";
+-  };
+-
+-  # Tests call a running mongodb instance
+-  doCheck = false;
+-
+-  meta = with stdenv.lib; {
+-    homepage = https://github.com/mongodb/mongo-python-driver;
+-    license = licenses.asl20;
+-    description = "Python driver for MongoDB ";
+-  };
+-
+-}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 22b927513c49..9f30e68331a3 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3787,8 +3787,6 @@ in {
  
--    src = fetchFromGitHub {
--      owner = "docker";
--      repo = "docker-py";
--      rev = version;
--      sha256 = "1awzpbrkh4fympqzddz5i3ml81b7f0i0nwkvbpmyxjjfqx6l0m4m";
--    };
-+        src = fetchFromGitHub {
-+          owner = "docker";
-+          repo = "docker-py";
-+          rev = version;
-+          sha256 = "1awzpbrkh4fympqzddz5i3ml81b7f0i0nwkvbpmyxjjfqx6l0m4m";
-+        };
-+
-+        propagatedBuildInputs = with self; [
-+          six
-+          requests
-+          websocket_client
-+          ipaddress
-+          backports_ssl_match_hostname
-+          docker_pycreds
-+          uptime
-+        ];
+   pymongo = callPackage ../development/python-modules/pymongo {};
  
--    propagatedBuildInputs = with pythonPackages; [
--      six
--      requests
--      websocket_client
--      ipaddress
--      backports_ssl_match_hostname
--      docker_pycreds
--      uptime
--    ];
-+        # due to flake8
-+        doCheck = false;
-+      };
+-  pymongo_2_9_1 = callPackage ../development/python-modules/pymongo/2_9_1.nix { };
+-
+   pyperclip = callPackage ../development/python-modules/pyperclip { };
  
--    # due to flake8
--    doCheck = false;
-+      pymongo = super.pymongo.overridePythonAttrs (oldAttrs: rec {
-+        version = "2.9.5";
-+        src = oldAttrs.src.override {
-+          inherit version;
-+          sha256 = "912516ac6a355d7624374a38337b8587afe3eb535c0a5456b3bd12df637a6e70";
-+        };
-+      });
-+    };
-   };
- 
- in stdenv.mkDerivation rec {
-@@ -41,21 +52,21 @@ in stdenv.mkDerivation rec {
-   patches = [ ./40103-iostat-fix.patch ];
- 
-   buildInputs = [
--    python
-     unzip
-     makeWrapper
--    pythonPackages.requests
--    pythonPackages.psycopg2
--    pythonPackages.psutil
--    pythonPackages.ntplib
--    pythonPackages.simplejson
--    pythonPackages.pyyaml
--    pythonPackages.pymongo_2_9_1
--    pythonPackages.python-etcd
--    pythonPackages.consul
--    docker_1_10
--  ];
--  propagatedBuildInputs = with pythonPackages; [ python tornado ];
-+  ] ++ (with python'.pkgs; [
-+    requests
-+    psycopg2
-+    psutil
-+    ntplib
-+    simplejson
-+    pyyaml
-+    pymongo
-+    python-etcd
-+    consul
-+    docker
-+  ]);
-+  propagatedBuildInputs = with python'.pkgs; [ python tornado ];
- 
-   buildCommand = ''
-     mkdir -p $out/bin
+   pysqlite = callPackage ../development/python-modules/pysqlite { };
