@@ -1,27 +1,27 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gst-plugins-good: Add missing xfixes/xdamage dependencies
-Date: Tue, 22 Jan 2019 16:41:10 +0000
-Message-ID: <54463.rc249863912@nixpkgs.nixlore.dev>
-In-Reply-To: <54463.rc249851557@nixpkgs.nixlore.dev>
-References: <54463@nixpkgs.nixlore.dev> <54463.rc249851557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] sourcehut: init
+Date: Tue, 22 Jan 2019 16:41:28 +0000
+Message-ID: <54425.rc249864035@nixpkgs.nixlore.dev>
+In-Reply-To: <54425.rc249861111@nixpkgs.nixlore.dev>
+References: <54425@nixpkgs.nixlore.dev> <54425.rc249861111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54463#discussion_r249863912
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54425#discussion_r249864035
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/srt/default.nix b/pkgs/development/libraries/srt/default.nix
-> @@ -0,0 +1,29 @@
+> diff --git a/nixos/modules/services/misc/sr-ht.nix b/nixos/modules/services/misc/sr-ht.nix
+> @@ -0,0 +1,771 @@
 > [...]
-> +    sha256 = "0cv73j9c8024p6pg16c4hiryiv4jpgrfj2xhfdaprsikmkdnygmz";
-> +  };
-> +
-> +  nativeBuildInputs = [ cmake ];
-> +
-> +  buildInputs = [ openssl ];
-> +
-> +  configurePhase = "cmake . -DCMAKE_INSTALL_PREFIX=$out";
+> +    # Specifies the protocol (usually http or https) meta.sr.ht runs with.
+> +    protocol=http
+> +    #
+> +    # Specifies the domain name meta.sr.ht is running on.
+> +    domain=man.sr.ht.local
+> +    #
+> +    # A secret key to encrypt session cookies with.
+> +    secret-key=CHANGEME
 
-CMAKE_INSTALL_PREFIX should be added automatically by the cmake hook
+Yeah, working on the module still.
