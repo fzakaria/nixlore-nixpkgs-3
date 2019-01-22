@@ -1,35 +1,35 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "Joe Hermaszewski" <git@monoid.al>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] proot: 20171015 -> 20181214
-Date: Tue, 22 Jan 2019 14:28:15 +0000
-Message-ID: <54468@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] proot: 20171015 -> 20181214
+Date: Tue, 22 Jan 2019 14:28:16 +0000
+Message-ID: <54468.patch.096ea6d24f06@nixpkgs.nixlore.dev>
+In-Reply-To: <54468@nixpkgs.nixlore.dev>
+References: <54468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54468/commits/096ea6d24f067c98e460264bbb450f756896b26a
 X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Proot now includes a fix for the seccomp bug on recent kernels
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/system/proot/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54468
-base-commit: 115cf2e2cf7f665332affa8767a2aaada60b07c4
+diff --git a/pkgs/tools/system/proot/default.nix b/pkgs/tools/system/proot/default.nix
+index 63e135075b9c..5cea514c606f 100644
+--- a/pkgs/tools/system/proot/default.nix
++++ b/pkgs/tools/system/proot/default.nix
+@@ -49,8 +49,8 @@
+     })
+   ];
+ } else {
+-  version = "5.1.0.20171015";
+-  sha256 = "0jam87msh5jx8vpb19n6xwxw1xlig5amdcqif7gn2rc8nhswpxif";
+-  rev = "0bf2ee17daafeeadfed079cec97fe1ac781e696a";
++  version = "5.1.0.20181214";
++  sha256 = "07g1gfyjq7rypjdwxw495sk8k1y2i3y3nsm1rh9kgx3z47z28aah";
++  rev = "11972c0dab34e088c55c16a94d26c399ca7a26d8";
+   patches = [];
+ })
