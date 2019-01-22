@@ -1,27 +1,27 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gscan2pdf: init at 2.3.0
-Date: Tue, 22 Jan 2019 15:49:03 +0000
-Message-ID: <54434.rc249838791@nixpkgs.nixlore.dev>
-In-Reply-To: <54434.rc249546894@nixpkgs.nixlore.dev>
-References: <54434@nixpkgs.nixlore.dev> <54434.rc249546894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] sourcehut: init
+Date: Tue, 22 Jan 2019 15:49:32 +0000
+Message-ID: <54425.rc249839015@nixpkgs.nixlore.dev>
+In-Reply-To: <54425.rc249593432@nixpkgs.nixlore.dev>
+References: <54425@nixpkgs.nixlore.dev> <54425.rc249593432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54434#discussion_r249838791
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54425#discussion_r249839015
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/gscan2pdf/default.nix b/pkgs/applications/graphics/gscan2pdf/default.nix
-> @@ -0,0 +1,69 @@
+> diff --git a/pkgs/applications/version-management/sr-ht/core.nix b/pkgs/applications/version-management/sr-ht/core.nix
+> @@ -0,0 +1,61 @@
 > [...]
-> +      IOstringy
-> +      FilesysDf
-> +      ImageSane
-> +      Gtk2ExSimpleList
-> +      Gtk2ExPodViewer
-> +    ]);
+> +    requests
+> +    beautifulsoup4
+> +    pgpy
+> +    misaka
+> +    pygments
 > +
-> +  propagatedBuildInputs = [ libtiff ];
+> +    sassc
+> +    nodejs-11_x
 
-Added.
+No, because there might some package depending on e.g. sr-ht-git but not requiring them. You should put them in each package's `buildInputs`.
