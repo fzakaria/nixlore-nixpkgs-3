@@ -1,34 +1,30 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mysql: add restartTrigger for my.cnf
-Date: Tue, 22 Jan 2019 18:07:03 +0000
-Message-ID: <54475@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mysql: add restartTrigger for my.cnf
+Date: Tue, 22 Jan 2019 18:07:04 +0000
+Message-ID: <54475.patch.ea02ddc0be53@nixpkgs.nixlore.dev>
+In-Reply-To: <54475@nixpkgs.nixlore.dev>
+References: <54475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54475/commits/ea02ddc0be53f4e4ca62561c9d8f22f729caaba2
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Allow restart mysql.service on change config my.cnf
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/databases/mysql.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54475
-base-commit: c64951515b325d01c391b83ba0c710fb0d2383f8
+diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
+index 1ba878957ed9..8e2a7e47602c 100644
+--- a/nixos/modules/services/databases/mysql.nix
++++ b/nixos/modules/services/databases/mysql.nix
+@@ -249,6 +249,7 @@ in
+ 
+         after = [ "network.target" ];
+         wantedBy = [ "multi-user.target" ];
++        restartTriggers = [ config.environment.etc."my.cnf".source ];
+ 
+         unitConfig.RequiresMountsFor = "${cfg.dataDir}";
+ 
