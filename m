@@ -1,21 +1,17 @@
-From: "Gerschtli" <Gerschtli@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitAndTools.overcommit: init at 0.46.0
-Date: Tue, 22 Jan 2019 14:44:44 +0000
-Message-ID: <54263.rc249807948@nixpkgs.nixlore.dev>
-In-Reply-To: <54263.rc249281567@nixpkgs.nixlore.dev>
-References: <54263@nixpkgs.nixlore.dev> <54263.rc249281567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] electrum: 3.2.4 -> 3.3.2 plus new dependencies
+Date: Tue, 22 Jan 2019 14:45:16 +0000
+Message-ID: <54466.c456424812@nixpkgs.nixlore.dev>
+In-Reply-To: <54466@nixpkgs.nixlore.dev>
+References: <54466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54263#discussion_r249807948
-X-GitHub-Login: Gerschtli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54466#issuecomment-456424812
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-and-tools/overcommit/.bundle/config b/pkgs/applications/version-management/git-and-tools/overcommit/.bundle/config
-> @@ -0,0 +1,3 @@
-> +---
-> +BUNDLE_PATH: "vendor/bundle"
-> +BUNDLE_CACHE_ALL: "true"
+> @dotlambda I could also fetch the libraries from GitHub to get the tests
 
-We don't, I have removed this file
+That's up to you. However, I suspect at least the aiohttp-socks tests to fail due to accessing the network.
