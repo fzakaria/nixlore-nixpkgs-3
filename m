@@ -1,87 +1,47 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] python.pkgs.pygame-git: remove
-Date: Tue, 22 Jan 2019 11:45:35 +0000
-Message-ID: <54462.patch.7298764b9fa8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] python.pkgs.pymongo: improve expression
+Date: Tue, 22 Jan 2019 11:45:36 +0000
+Message-ID: <54462.patch.d53cee4b0be2@nixpkgs.nixlore.dev>
 In-Reply-To: <54462@nixpkgs.nixlore.dev>
 References: <54462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54462/commits/7298764b9fa833c0d5c4ed0a8819582e55aa6e88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54462/commits/d53cee4b0be27e1b7fd369bde6b2156ca4f141c2
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is broken and no longer used.
 ---
- .../development/python-modules/pygame/git.nix | 47 -------------------
- pkgs/top-level/python-packages.nix            |  2 -
- 2 files changed, 49 deletions(-)
- delete mode 100644 pkgs/development/python-modules/pygame/git.nix
+ pkgs/development/python-modules/pymongo/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pygame/git.nix b/pkgs/development/python-modules/pygame/git.nix
-deleted file mode 100644
-index 1d8ba697f38b..000000000000
---- a/pkgs/development/python-modules/pygame/git.nix
-+++ /dev/null
-@@ -1,47 +0,0 @@
--{ stdenv, lib, fetchFromBitbucket, buildPythonPackage, python, smpeg, libX11
--, SDL, SDL_image, SDL_mixer, SDL_ttf, libpng, libjpeg, portmidi
--}:
--
--buildPythonPackage rec {
--  pname = "pygame";
--  version = "2016-05-17";
--  name = pname + "-" + version;
--
--  src = fetchFromBitbucket {
--    owner = "pygame";
--    repo = "pygame";
--    rev = "575c7a74d85a37db7c645421c02cf0b6b78a889f";
--    sha256 = "1i5xqmw93kfidcji2wacgkm5y4mcnbksy8iimih0729k19rbhznc";
--  };
--
--  buildInputs = [
--    SDL SDL_image SDL_mixer SDL_ttf libpng libjpeg
--    smpeg portmidi libX11
--  ];
--
--  # Tests fail because of no audio device and display.
--  doCheck = false;
--
--  preConfigure = ''
--    sed \
--      -e "s/^origincdirs = .*/origincdirs = []/" \
--      -e "s/^origlibdirs = .*/origlibdirs = []/" \
--      -i config_unix.py
--    ${lib.concatMapStrings (dep: ''
--      sed \
--        -e "/^origincdirs =/aorigincdirs += ['${lib.getDev dep}/include']" \
--        -e "/^origlibdirs =/aoriglibdirs += ['${lib.getLib dep}/lib']" \
--        -i config_unix.py
--      '') buildInputs
--    }
--    LOCALBASE=/ ${python.interpreter} config.py
--  '';
--
+diff --git a/pkgs/development/python-modules/pymongo/default.nix b/pkgs/development/python-modules/pymongo/default.nix
+index 392a0ec580fe..792b8b1bd5b4 100644
+--- a/pkgs/development/python-modules/pymongo/default.nix
++++ b/pkgs/development/python-modules/pymongo/default.nix
+@@ -1,20 +1,20 @@
+-{ stdenv, buildPythonPackage, fetchPypi }:
++{ lib, buildPythonPackage, fetchPypi }:
+ 
+ buildPythonPackage rec {
+   pname = "pymongo";
+   version = "3.7.2";
+-  name  = "${pname}-${version}";
+ 
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "8c74e2a9b594f7962c62cef7680a4cb92a96b4e6e3c2f970790da67cc0213a7e";
+   };
+ 
++  # Tests call a running mongodb instance
+   doCheck = false;
+ 
 -  meta = with stdenv.lib; {
--    description = "Python library for games";
--    homepage = http://www.pygame.org/;
--    license = licenses.lgpl21Plus;
--    platforms = platforms.linux;
--    broken = true;
--  };
--}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6f2cd76f5bf9..22b927513c49 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -584,8 +584,6 @@ in {
- 
-   pygame = callPackage ../development/python-modules/pygame { };
- 
--  pygame-git = callPackage ../development/python-modules/pygame/git.nix { };
--
-   pygame_sdl2 = callPackage ../development/python-modules/pygame_sdl2 { };
- 
-   pygdbmi = callPackage ../development/python-modules/pygdbmi { };
++  meta = with lib; {
+     homepage = https://github.com/mongodb/mongo-python-driver;
+     license = licenses.asl20;
+-    description = "Python driver for MongoDB ";
++    description = "Python driver for MongoDB";
+   };
+ }
