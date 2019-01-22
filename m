@@ -1,33 +1,36 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python37Packages.cryptography{,_vectors}: 2.4.2 -> 2.5
-Date: Tue, 22 Jan 2019 22:56:21 +0000
-Message-ID: <54488@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python37Packages.cryptography_vectors: 2.4.2 -> 2.5
+Date: Tue, 22 Jan 2019 22:56:22 +0000
+Message-ID: <54488.patch.27d83462b190@nixpkgs.nixlore.dev>
+In-Reply-To: <54488@nixpkgs.nixlore.dev>
+References: <54488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54488/commits/27d83462b190555d149bdacd41739b6febdcf07e
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/cryptography_vectors/default.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54488
-base-commit: 2d381653e280c9b4907620b7dfa5e036edd143b7
+diff --git a/pkgs/development/python-modules/cryptography_vectors/default.nix b/pkgs/development/python-modules/cryptography_vectors/default.nix
+index d979f03c54df..c0ea00c87454 100644
+--- a/pkgs/development/python-modules/cryptography_vectors/default.nix
++++ b/pkgs/development/python-modules/cryptography_vectors/default.nix
+@@ -5,11 +5,11 @@
+ buildPythonPackage rec {
+   # also bump cryptography
+   pname = "cryptography_vectors";
+-  version = "2.4.2";
++  version = "2.5";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "013qx2hz0jv79yzfzpn0r2kk33i5qy3sdnzgwiv5779d18snblwi";
++    sha256 = "15qfl3pnw2f11r0z0zhwl56f6pb60ysav8fxmpnz5p80cfwljdik";
+   };
+ 
+   # No tests included
