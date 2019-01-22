@@ -1,27 +1,27 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] sourcehut: init
-Date: Tue, 22 Jan 2019 01:58:50 +0000
-Message-ID: <54425.rc249620278@nixpkgs.nixlore.dev>
-In-Reply-To: <54425.rc249593432@nixpkgs.nixlore.dev>
-References: <54425@nixpkgs.nixlore.dev> <54425.rc249593432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.grandalf: init at 0.6
+Date: Tue, 22 Jan 2019 02:10:03 +0000
+Message-ID: <54403.rc249621647@nixpkgs.nixlore.dev>
+In-Reply-To: <54403.rc249390593@nixpkgs.nixlore.dev>
+References: <54403@nixpkgs.nixlore.dev> <54403.rc249390593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54425#discussion_r249620278
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54403#discussion_r249621647
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/sr-ht/core.nix b/pkgs/applications/version-management/sr-ht/core.nix
-> @@ -0,0 +1,61 @@
+> diff --git a/pkgs/development/python-modules/grandalf/default.nix b/pkgs/development/python-modules/grandalf/default.nix
+> @@ -0,0 +1,34 @@
 > [...]
-> +    requests
-> +    beautifulsoup4
-> +    pgpy
-> +    misaka
-> +    pygments
+> +  ];
 > +
-> +    sassc
-> +    nodejs-11_x
+> +  # tests are not packaged as part of the source distribution
+> +  # however setup.py requires these dependencies
+> +  checkInputs = [ pytest pytestrunner ];
+> +
+> +  meta = with lib; {
+> +    description = "Grandalf is a python package made for experimentations with graphs and drawing algorithms";
 
-Every package that calls `srht` as a dependency then calls its `Makefile` which requires `sassc` and `node` to compile so shouldn't it be propagated?
+Done.
