@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tradcpp: improved aarch64 support
-Date: Tue, 22 Jan 2019 17:08:49 +0000
-Message-ID: <51585.rc249875974@nixpkgs.nixlore.dev>
+Date: Tue, 22 Jan 2019 17:42:08 +0000
+Message-ID: <51585.rc249888593@nixpkgs.nixlore.dev>
 In-Reply-To: <51585.rc239586309@nixpkgs.nixlore.dev>
 References: <51585@nixpkgs.nixlore.dev> <51585.rc239586309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51585#discussion_r249875974
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51585#discussion_r249888593
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,14 +24,4 @@ Content-Transfer-Encoding: 8bit
 > ++#elif defined(__aarch64__)
 > ++#define CONFIG_CPU "__aarch64__"
 
-I got a response:
-
-```
-On Fri, Dec 07, 2018 at 10:51:46AM +0000, J?rg Thalheim wrote:
- > This has been added in https://github.com/NixOS/nixpkgs/pull/51585
-
-Several people sent this in more or less at once... anyway I just
-posted a new tarball (0.5.3) with this and a few other similar bits.
-
-Thanks.
-```
+@Mic92 The other person must be me.
