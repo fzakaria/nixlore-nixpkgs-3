@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] b612-font: init at 1.003
-Date: Tue, 22 Jan 2019 12:05:50 +0000
-Message-ID: <54433.merged.1548158750@nixpkgs.nixlore.dev>
-In-Reply-To: <54433@nixpkgs.nixlore.dev>
-References: <54433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pythonPackages: remove some packages representing outdated versions
+Date: Tue, 22 Jan 2019 12:26:00 +0000
+Message-ID: <54462.c456381539@nixpkgs.nixlore.dev>
+In-Reply-To: <54462@nixpkgs.nixlore.dev>
+References: <54462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54433
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54462#issuecomment-456381539
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 69ed5942fcf73b069a9b28c3cf8161dff7ed9ac3.
+Packages often still declare they depend on `argparse` so some patches might be needed.
