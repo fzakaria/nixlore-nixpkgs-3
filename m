@@ -1,17 +1,24 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] proot: 20171015 -> 20181214
-Date: Tue, 22 Jan 2019 16:49:17 +0000
-Message-ID: <54468.c456473020@nixpkgs.nixlore.dev>
-In-Reply-To: <54468@nixpkgs.nixlore.dev>
-References: <54468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gst-plugins-good: Add missing xfixes/xdamage dependencies
+Date: Tue, 22 Jan 2019 16:50:22 +0000
+Message-ID: <54463.rc249868046@nixpkgs.nixlore.dev>
+In-Reply-To: <54463.rc249772397@nixpkgs.nixlore.dev>
+References: <54463@nixpkgs.nixlore.dev> <54463.rc249772397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54468#issuecomment-456473020
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54463#discussion_r249868046
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/proot-me/PRoot/compare/0bf2ee17daafeeadfed079cec97fe1ac781e696a...11972c0dab34e088c55c16a94d26c399ca7a26d8
+> diff --git a/pkgs/development/libraries/gstreamer/good/default.nix b/pkgs/development/libraries/gstreamer/good/default.nix
+> @@ -6,6 +6,7 @@
+>  , libsoup, libpulseaudio, libintl
+>  , darwin, lame, mpg123, twolame
+>  , gtkSupport ? false, gtk3 ? null
+> +, xorg
 
-Other notable changes include handling of renameat2 syscall and musl support.
+Where is it described how that works and what it will pass?
+
+Unless it's described somewhere so it's obvious to readers where it comes from, I'd like to use the current approach which leaves no doubt.
