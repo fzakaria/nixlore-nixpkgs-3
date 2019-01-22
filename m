@@ -1,15 +1,20 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/plex: allow access to hardware acceleration libraries
-Date: Tue, 22 Jan 2019 14:34:30 +0000
-Message-ID: <54279.c456420866@nixpkgs.nixlore.dev>
-In-Reply-To: <54279@nixpkgs.nixlore.dev>
-References: <54279@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers/maintainer-list: Add my GPG/PGP key
+Date: Tue, 22 Jan 2019 14:34:36 +0000
+Message-ID: <54469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54279#issuecomment-456420866
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54469
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh one thing @bachp, please format your commit message according to the guidelines linked in the issue template, this means it should look like "nixos/plex: allow .."
+###### Motivation for this change
+Got inspired to do this when I saw #54467.
+
+And I always sign my commits and emails using this key.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54469
+base-commit: 115cf2e2cf7f665332affa8767a2aaada60b07c4
