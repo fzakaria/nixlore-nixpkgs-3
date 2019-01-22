@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "sphaugh" <sphaugh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kernal panics when virtualbox installed
-Date: Tue, 22 Jan 2019 05:24:32 +0000
-Message-ID: <54450.c456275178@nixpkgs.nixlore.dev>
-In-Reply-To: <54450@nixpkgs.nixlore.dev>
-References: <54450@nixpkgs.nixlore.dev>
+Subject: Re: res missing from texlive
+Date: Tue, 22 Jan 2019 05:29:36 +0000
+Message-ID: <54451.c456275905@nixpkgs.nixlore.dev>
+In-Reply-To: <54451@nixpkgs.nixlore.dev>
+References: <54451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54450#issuecomment-456275178
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54451#issuecomment-456275905
+X-GitHub-Login: sphaugh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Meanwhile you can try with an older or newer kernel via setting `boot.kernelPackages = linuxPackages_4_20  for instance.`
+Ah, thanks for the clarification. I'll go ahead and close this then. :)
