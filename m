@@ -1,20 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "andrew-d" <andrew-d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] azure-storage-python
-Date: Tue, 22 Jan 2019 04:16:01 +0000
-Message-ID: <54261.c456265838@nixpkgs.nixlore.dev>
-In-Reply-To: <54261@nixpkgs.nixlore.dev>
-References: <54261@nixpkgs.nixlore.dev>
+Subject: Re: No way to configure ZFS event daemon
+Date: Tue, 22 Jan 2019 04:27:18 +0000
+Message-ID: <54435.c456267313@nixpkgs.nixlore.dev>
+In-Reply-To: <54435@nixpkgs.nixlore.dev>
+References: <54435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54261#issuecomment-456265838
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54435#issuecomment-456267313
+X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@CMCDragonkai Sorry, I forgot to tell that we need a comment at every `doCheck = false;` like
-```
-# Has no tests
-```
-
-I'm always forget that one :smile:
+You can maybe solve the "duplicate entry" error by using something like `environment.etc."zfs/zed.d/zed.rc".text = lib.mkOverride "...";`?
