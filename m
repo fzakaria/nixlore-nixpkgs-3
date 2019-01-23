@@ -1,15 +1,22 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "tbenst" <tbenst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux-steam-integration: 0.7.2 -> 0.7.3
-Date: Wed, 23 Jan 2019 23:54:15 +0000
-Message-ID: <54356.merged.1548287655@nixpkgs.nixlore.dev>
-In-Reply-To: <54356@nixpkgs.nixlore.dev>
-References: <54356@nixpkgs.nixlore.dev>
+Subject: Instructions on ZFS fail on NixOS unstable
+Date: Wed, 23 Jan 2019 23:56:06 +0000
+Message-ID: <54521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54356
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54521
+X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f925289abf1c45e610fa72c8d59b243bb2c405a.
+## Issue description
+I created a zpool with: `sudo zpool create -f data raidz2 /dev/disk/by-id/ata-TOSHIBA*` and subsequently followed the instructions at `https://nixos.wiki/wiki/NixOS_on_ZFS`.
+
+### Steps to reproduce
+`mount -t zfs <pool>/<fs> <mountpoint>` fails. Instead, I restored the normal non-legacy mountpoint used `boot.zfs.extraPools = ["data"];` in `configuration.nix`, and this worked.
+
+Perhaps wiki should be updated to this latter approach as the former is no longer working?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/54521
