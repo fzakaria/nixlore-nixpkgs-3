@@ -1,29 +1,34 @@
-From: "jamii" <jamii@users.noreply.github.com>
+From: "buffet" <buffet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: In firefox-devedition-bin, no-auto-update policy doesn't appear
-Date: Wed, 23 Jan 2019 13:13:11 +0000
-Message-ID: <54477.c456796381@nixpkgs.nixlore.dev>
-In-Reply-To: <54477@nixpkgs.nixlore.dev>
-References: <54477@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] grim: init at 1.0
+Date: Wed, 23 Jan 2019 13:37:48 +0000
+Message-ID: <54498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54477#issuecomment-456796381
-X-GitHub-Login: jamii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54498
+X-GitHub-Login: buffet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the same update prompt with `firefox-devedition`. 
+###### Motivation for this change
+Screenshots are neat.
 
-```
-[nix-shell:~]$ ls -n /nix/store/ | grep firefox-devedition-bin-unwrapped 
-dr-xr-xr-x   4     0     0       4096 Jan  1  1970 gizv506v78cqi25n7di71c43nlgly01p-firefox-devedition-bin-unwrapped-64.0b5
-dr-xr-xr-x   4     0     0       4096 Jan  1  1970 hnclgrymli9nfnqqdig06hc50wi7mf1j-firefox-devedition-bin-unwrapped-64.0b5
--r--r--r--   1     0     0       8726 Jan  1  1970 k2k1yr3wabxgrjd0bjgmrnljgfk57j95-firefox-devedition-bin-unwrapped-64.0b5.drv
--r--r--r--   1     0     0       8744 Jan  1  1970 r7jbg532fh8ycl3wg5ndixq3mbfpcnb7-firefox-devedition-bin-unwrapped-64.0b5.drv
+###### Things done
 
-[nix-shell:~]$ ls /nix/store/gizv506v78cqi25n7di71c43nlgly01p-firefox-devedition-bin-unwrapped-64.0b5/lib/firefox-bin-64.0b5/distribution
-ls: cannot access '/nix/store/gizv506v78cqi25n7di71c43nlgly01p-firefox-devedition-bin-unwrapped-64.0b5/lib/firefox-bin-64.0b5/distribution': No such file or directory
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-[nix-shell:~]$ ls /nix/store/hnclgrymli9nfnqqdig06hc50wi7mf1j-firefox-devedition-bin-unwrapped-64.0b5/lib/firefox-bin-64.0b5/distribution
-ls: cannot access '/nix/store/hnclgrymli9nfnqqdig06hc50wi7mf1j-firefox-devedition-bin-unwrapped-64.0b5/lib/firefox-bin-64.0b5/distribution': No such file or directory
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54498
+base-commit: 5237df5186a78bf3d2be326177694ccf80a66cee
