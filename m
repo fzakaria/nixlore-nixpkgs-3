@@ -1,78 +1,41 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] icu63: init at 63.1
-Date: Wed, 23 Jan 2019 18:13:32 +0000
-Message-ID: <54505.patch.335f87f88c80@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] nss: 3.40.1 -> 3.41
+Date: Wed, 23 Jan 2019 18:13:33 +0000
+Message-ID: <54505.patch.577aa817e63a@nixpkgs.nixlore.dev>
 In-Reply-To: <54505@nixpkgs.nixlore.dev>
 References: <54505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54505/commits/335f87f88c80b050be56877b2b04ba6e5a74267b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54505/commits/577aa817e63acf80f4eacf90b7633f3b4b44c107
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 70b8ab6e7265561afa0f80a2f3cfb9c079579f2a)
+(cherry picked from commit fdc6caf14497fab306b09c794adce6582c128d21)
 ---
- pkgs/development/libraries/icu/63.nix   | 14 ++++++++++++++
- pkgs/development/libraries/icu/base.nix |  4 ++--
- pkgs/top-level/all-packages.nix         |  5 +++++
- 3 files changed, 21 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/development/libraries/icu/63.nix
+ pkgs/development/libraries/nss/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/icu/63.nix b/pkgs/development/libraries/icu/63.nix
-new file mode 100644
-index 000000000000..719318990c62
---- /dev/null
-+++ b/pkgs/development/libraries/icu/63.nix
-@@ -0,0 +1,14 @@
-+{ stdenv, lib, fetchurl, fetchpatch, fixDarwinDylibNames, nativeBuildRoot }:
-+
-+import ./base.nix {
-+  version = "63.1";
-+  sha256 = "17fbk0lm2clsxbmjzvyp245ayx0n4chji3ky1f3fbz2ljjv91i05";
-+  patches = [
-+    # https://bugzilla.mozilla.org/show_bug.cgi?id=1499398
-+    (fetchpatch {
-+      url = https://github.com/unicode-org/icu/commit/8baff8f03e07d8e02304d0c888d0bb21ad2eeb01.patch;
-+      sha256 = "1awfa98ljcf95a85cssahw6bvdnpbq5brf1kgspy14w4mlmhd0jb";
-+    })
-+  ];
-+  patchFlags = [ "-p3" ];
-+} { inherit stdenv lib fetchurl fixDarwinDylibNames nativeBuildRoot; }
-diff --git a/pkgs/development/libraries/icu/base.nix b/pkgs/development/libraries/icu/base.nix
-index 8ad58c5f90b0..0a8cb7d46843 100644
---- a/pkgs/development/libraries/icu/base.nix
-+++ b/pkgs/development/libraries/icu/base.nix
-@@ -1,5 +1,5 @@
- { version, sha256, patches ? [], patchFlags ? "" }:
--{ stdenv, fetchurl, fixDarwinDylibNames
-+{ stdenv, lib, fetchurl, fixDarwinDylibNames
-   # Cross-compiled icu4c requires a build-root of a native compile
- , buildRootOnly ? false, nativeBuildRoot
- }:
-@@ -20,7 +20,7 @@ let
-     '';
+diff --git a/pkgs/development/libraries/nss/default.nix b/pkgs/development/libraries/nss/default.nix
+index 4d48ae0b12bd..f8b993d202ab 100644
+--- a/pkgs/development/libraries/nss/default.nix
++++ b/pkgs/development/libraries/nss/default.nix
+@@ -5,7 +5,7 @@ let
+     url = http://dev.gentoo.org/~polynomial-c/mozilla/nss-3.15.4-pem-support-20140109.patch.xz;
+     sha256 = "10ibz6y0hknac15zr6dw4gv9nb5r5z9ym6gq18j3xqx7v7n3vpdw";
+   };
+-  version = "3.40.1";
++  version = "3.41";
+   underscoreVersion = builtins.replaceStrings ["."] ["_"] version;
  
-     # https://sourceware.org/glibc/wiki/Release/2.26#Removal_of_.27xlocale.h.27
--    postPatch = if (stdenv.hostPlatform.libc == "glibc" || stdenv.hostPlatform.libc == "musl")
-+    postPatch = if (stdenv.hostPlatform.libc == "glibc" || stdenv.hostPlatform.libc == "musl") && lib.versionOlder version "62.1"
-       then "substituteInPlace i18n/digitlst.cpp --replace '<xlocale.h>' '<locale.h>'"
-       else null; # won't find locale_t on darwin
+ in stdenv.mkDerivation rec {
+@@ -14,7 +14,7 @@ in stdenv.mkDerivation rec {
  
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a4531f670745..7b8743cff1b4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10004,6 +10004,11 @@ with pkgs;
-   } // (stdenv.lib.optionalAttrs (stdenv.cc.isGNU && stdenv.hostPlatform.isi686) {
-       stdenv = overrideCC stdenv gcc6; # with gcc-7: undefined reference to `__divmoddi4'
-     }));
-+  icu63 = callPackage ../development/libraries/icu/63.nix ({
-+    nativeBuildRoot = buildPackages.icu63.override { buildRootOnly = true; };
-+  } // (stdenv.lib.optionalAttrs (stdenv.cc.isGNU && stdenv.hostPlatform.isi686) {
-+      stdenv = overrideCC stdenv gcc6; # with gcc-7: undefined reference to `__divmoddi4'
-+    }));
+   src = fetchurl {
+     url = "mirror://mozilla/security/nss/releases/NSS_${underscoreVersion}_RTM/src/${name}.tar.gz";
+-    sha256 = "1wf8qapd2lh8pbjd6pp9m32mx1zyddrmv5c4cr86xj3r5ap6n3jy";
++    sha256 = "0bbif42fzz5gk451sv3yphdrl7m4p6zgk5jk0307j06xs3sihbmb";
+   };
  
-   icu = icu59;
- 
+   buildInputs = [ perl zlib sqlite ]
