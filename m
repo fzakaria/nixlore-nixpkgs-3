@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] WIP: Sign systemd boot EFI images for secure booting.
-Date: Wed, 23 Jan 2019 12:27:28 +0000
-Message-ID: <53901.rc250174153@nixpkgs.nixlore.dev>
+Date: Wed, 23 Jan 2019 12:58:43 +0000
+Message-ID: <53901.rc250183536@nixpkgs.nixlore.dev>
 In-Reply-To: <53901.rc250064586@nixpkgs.nixlore.dev>
 References: <53901@nixpkgs.nixlore.dev> <53901.rc250064586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53901#discussion_r250174153
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53901#discussion_r250183536
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        "--cert", "@signingCertificate@",
 > +        "--output", output,
 
-If there was a way to change `cmdline` without rebuilding kernel/initrd the situation would be less worse. One dirty hack would be to a static `/sbin/init` as a second layer of indirection or find a way to detach the cmdline from the binary i.e. put it in separate signed file.
+Good grief, @redfish64! Thank you!
