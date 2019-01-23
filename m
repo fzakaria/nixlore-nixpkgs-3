@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unixtools.utillinux: add column
-Date: Wed, 23 Jan 2019 21:37:46 +0000
-Message-ID: <54516.c456975999@nixpkgs.nixlore.dev>
-In-Reply-To: <54516@nixpkgs.nixlore.dev>
-References: <54516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncurses: use github mirror
+Date: Wed, 23 Jan 2019 21:59:06 +0000
+Message-ID: <54419.c456982793@nixpkgs.nixlore.dev>
+In-Reply-To: <54419@nixpkgs.nixlore.dev>
+References: <54419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54516#issuecomment-456975999
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54419#issuecomment-456982793
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:heart_eyes_cat:
+ping @samueldr for backport request
