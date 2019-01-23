@@ -1,25 +1,27 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nix-universal-prefetch: init at 0.2.0
-Date: Wed, 23 Jan 2019 18:40:39 +0000
-Message-ID: <53436.c456918150@nixpkgs.nixlore.dev>
+Date: Wed, 23 Jan 2019 19:21:59 +0000
+Message-ID: <53436.c456932236@nixpkgs.nixlore.dev>
 In-Reply-To: <53436@nixpkgs.nixlore.dev>
 References: <53436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53436#issuecomment-456918150
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53436#issuecomment-456932236
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Though, to be honest, it is not true:
+You're right, not not-TOFU since it's TOFU, but automated for you, but isn't `nix-prefetch` TOFU in that sense (in the current implementation)?
 
-> Additionally, I ate my own dogfood when making this PR, and did not TOFU the hash, but instead ran:
+And right again, this would need the implementation details of *further checks* to be made in nixpkgs, since there is no introspection possible here as to making further checks.
 
-This prefetcher is TOFU, but hidden from eyes. What would be extra awesome, if in next iteration:
-- some support for **checking** TLS certificates is added to nixpkgs (I can think of a configuration parameter, which when passed to nixpkgs makes `fetch*` check certificates). Requested by @7c6f434c 
-- this prefetcher then applies that config by default when prefetching things. When certificates check fail, it should fail as well and point to MITM attack page in docs
-- then rename this to `nix-prefetch`
-- autocomplete!
+[samueldr/nix-universal-prefetch#1](https://github.com/samueldr/nix-universal-prefetch/issues/1) is a tracking issue if you want to reference it in the future.
 
-Then we can make this an "officially blessed" prefetcher and mention in docs.
+* * *
+
+As for autocomplete, there's an annoying hard problem here: there is no way to introspect deep enough to show all arguments. Let's use `fetchFromGitHub` as an example, all of *its* arguments are discoverable, but it will pass-through some arguments to either `fetchurl` or `fetchgit`, depending on some conditions. What could be done, though, is to supplement the list of discovered arguments with a list of known arguments, either through making "dumb" passthrough arguments inside nixpkgs, or inside nix-universal-prefetch. (Implementation inside nixpkgs is probably preferrable.)
+
+* * *
+
+And thanks for the interest :).
