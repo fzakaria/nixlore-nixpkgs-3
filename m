@@ -1,47 +1,48 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rust: 1.31.0 -> 1.32.0
-Date: Wed, 23 Jan 2019 18:08:42 +0000
-Message-ID: <54323.c456906895@nixpkgs.nixlore.dev>
-In-Reply-To: <54323@nixpkgs.nixlore.dev>
-References: <54323@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [18.09] firefox 65
+Date: Wed, 23 Jan 2019 18:13:31 +0000
+Message-ID: <54505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54323#issuecomment-456906895
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54505
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failed to build:
-```
-make  check-TESTS
-make[1]: Entering directory '/private/tmp/nix-build-libuv-1.24.1.drv-0/source'
-1..292
-ok 1 - platform_output
+This is the stable counterpart to #54504. It is a bit more intrusive and therefore targeted towards staging-18.09.
 
-[snip]
+I had to bump the usual suspects (`nss`, `rust`) and a newcomer(?) icu in order to make Firefox happy with the system libraries we are providing.
 
-not ok 110 - hrtime
-# exit code 6
-# Output from process `hrtime`:
-# Assertion failed in test/test-hrtime.c on line 50: diff < (uint64_t) 80 * NANOSEC / MILLISEC
+The rust upgrade is just importing the current version of rust 1.31 from stable into the tree. It replaces the previously backported version 1.29. All the previous versions of Firefox (and derived packages) build fine using the bumped versions.
 
-[snip]
+The latest / last commit in this branch (052bed9) should be dropped before this is being merged.
 
-FAIL: test/run-tests
-======================================================
-1 of 1 test failed
-Please report to https://github.com/libuv/libuv/issues
-======================================================
-make[1]: *** [Makefile:4928: check-TESTS] Error 1
-make[1]: Leaving directory '/private/tmp/nix-build-libuv-1.24.1.drv-0/source'
-make: *** [Makefile:5188: check-am] Error 2
-builder for '/nix/store/5whbiq00jjw9jkpnv3x5vpg0whdr593c-libuv-1.24.1.drv' failed with exit code 2
-cannot build derivation '/nix/store/3l00iv04iiw1si9mildd67jrn7j5yy43-cmake-3.12.1.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/j0hh5rr36vkk1k1ryjsjxmpjg263s9b2-libgit2-0.26.6.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/6l471jlhm5qwif45kjib9xlxcrlrdk6h-llvm-7.0.1.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/yp3yf9mi3d9cwqlwld3xx4qwziaisyvx-rustc-1.32.0.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/cr3df5hx291sw2bf78j92zsdnc5gkq3i-cargo-1.32.0.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/0xdd7b12s9sshn2n7fndijjam680pqkl-fd-7.2.0.drv': 2 dependencies couldn't be built
-error: build of '/nix/store/0xdd7b12s9sshn2n7fndijjam680pqkl-fd-7.2.0.drv' failed
-```
+This PR just serves the purpose of putting the changes out there and collect some initial feedback on the approach I took here.
+
+I rebuild all the Firefox packages and executed the nixos tests for firefox. No unexpected failures.
+
+If the general feedback is positive we should merge this into staging-18.09 before 2019-01-29 to be able to build the upcoming release version on 18.09.
+
+cc'ing the release managers @vcunat @samueldr
+and @taku0
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54505
+base-commit: a35ecf097358c067e7c2a0133dfec873577aee84
