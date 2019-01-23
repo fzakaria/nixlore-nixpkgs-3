@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/mysql: Support bootstrapping a Galera cluster
-Date: Wed, 23 Jan 2019 20:47:36 +0000
-Message-ID: <49497.rc250365831@nixpkgs.nixlore.dev>
-In-Reply-To: <49497.patch.9a1b53304a39@nixpkgs.nixlore.dev>
-References: <49497@nixpkgs.nixlore.dev> <49497.patch.9a1b53304a39@nixpkgs.nixlore.dev>
+Date: Wed, 23 Jan 2019 21:55:28 +0000
+Message-ID: <49497.rc250387708@nixpkgs.nixlore.dev>
+In-Reply-To: <49497.rc250365831@nixpkgs.nixlore.dev>
+References: <49497@nixpkgs.nixlore.dev> <49497.rc250365831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49497#discussion_r250365831
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49497#discussion_r250387708
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,6 @@ Content-Transfer-Encoding: 8bit
 > +          # The last two environment variables are used for starting Galera clusters
 > +          ExecStart = "${mysql}/bin/mysqld --defaults-file=/etc/my.cnf ${mysqldOptions} ''$_WSREP_NEW_CLUSTER ''$_WSREP_START_POSITION";
 
-What are these two `'`'s for?
+> $ can be escaped by prefixing it with ''
+
+[source](https://nixos.org/nix/manual/#ssec-values)
