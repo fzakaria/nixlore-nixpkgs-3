@@ -1,27 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] create_ap: init at 0.4.6
-Date: Wed, 23 Jan 2019 22:44:42 +0000
-Message-ID: <54000.rc250402608@nixpkgs.nixlore.dev>
-In-Reply-To: <54000.rc250374874@nixpkgs.nixlore.dev>
-References: <54000@nixpkgs.nixlore.dev> <54000.rc250374874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] synergy: fix compilation on macOS
+Date: Wed, 23 Jan 2019 22:59:24 +0000
+Message-ID: <53805.merged.1548284364@nixpkgs.nixlore.dev>
+In-Reply-To: <53805@nixpkgs.nixlore.dev>
+References: <53805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54000#discussion_r250402608
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53805
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/create_ap/default.nix b/pkgs/tools/networking/create_ap/default.nix
-> @@ -0,0 +1,90 @@
-> [...]
-> +, useHaveged ? false
-> +
-> +# nmcli is not required for create_ap.
-> +# (defaulting to true because it is very likely already present)
-> +, useNetworkManager ? true
-> +
-> +# You only need this if 'iw' can not recognize your adapter
-> +, useWirelessTools ? false }:
-
-Alright, then I think let's leave haveged turned off, but wirelesstools can be turned on.
+Merged into master as 8449cc5b11a4f4c11772b83174c09f9aef7eb9b7.
