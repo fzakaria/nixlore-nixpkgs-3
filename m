@@ -1,15 +1,15 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Request For Testing] pkgs: libpulseaudio -> libcardiacarrest; nixos: override when running PA daemon
-Date: Mon, 21 Jan 2019 00:58:19 +0000
-Message-ID: <36881.closed.1548032299@nixpkgs.nixlore.dev>
-In-Reply-To: <36881@nixpkgs.nixlore.dev>
-References: <36881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] glibc: don't use bootstrap libgcc_s
+Date: Wed, 23 Jan 2019 22:12:56 +0000
+Message-ID: <36948.merged.1548281576@nixpkgs.nixlore.dev>
+In-Reply-To: <36948@nixpkgs.nixlore.dev>
+References: <36948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36881
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36948
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into staging as 80ff19a45f40ddb3a3c55dbd929295fcb946eabb.
