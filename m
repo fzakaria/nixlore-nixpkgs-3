@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postgresql: minor rearrangements
-Date: Wed, 23 Jan 2019 14:13:22 +0000
-Message-ID: <54344.c456815712@nixpkgs.nixlore.dev>
-In-Reply-To: <54344@nixpkgs.nixlore.dev>
-References: <54344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] postgresql: reorganize package and its extensions
+Date: Wed, 23 Jan 2019 14:13:23 +0000
+Message-ID: <54319.c456815716@nixpkgs.nixlore.dev>
+In-Reply-To: <54319@nixpkgs.nixlore.dev>
+References: <54319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54344#issuecomment-456815712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54319#issuecomment-456815716
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
