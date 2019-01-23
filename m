@@ -1,15 +1,25 @@
-From: "nmattia" <nmattia@users.noreply.github.com>
+From: "larkery" <larkery@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GHC on macOS fails with undefined symbols related to iconv.
-Date: Wed, 23 Jan 2019 10:32:49 +0000
-Message-ID: <46814.c456751511@nixpkgs.nixlore.dev>
-In-Reply-To: <46814@nixpkgs.nixlore.dev>
-References: <46814@nixpkgs.nixlore.dev>
+Subject: Re: SDDM Autologin issues after update
+Date: Wed, 23 Jan 2019 14:53:30 +0000
+Message-ID: <46912.c456830678@nixpkgs.nixlore.dev>
+In-Reply-To: <46912@nixpkgs.nixlore.dev>
+References: <46912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46814#issuecomment-456751511
-X-GitHub-Login: nmattia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46912#issuecomment-456830678
+X-GitHub-Login: larkery
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! I'll patch my nixpkgs for now.
+Furthermore, switching to 
+
+```
+      displayManager.slim = {
+         enable = true;
+         autoLogin = true;
+         defaultUser = "hinton";
+      };
+```
+
+Has made it work for me, so I'm alright now.
