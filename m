@@ -1,19 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jemalloc nitpick: better semantics for stripPrefix
-Date: Wed, 23 Jan 2019 23:15:28 +0000
-Message-ID: <54512.r195791280@nixpkgs.nixlore.dev>
-In-Reply-To: <54512@nixpkgs.nixlore.dev>
-References: <54512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lego: 1.2.1 -> 2.0.1
+Date: Wed, 23 Jan 2019 23:15:44 +0000
+Message-ID: <54385.c457003803@nixpkgs.nixlore.dev>
+In-Reply-To: <54385@nixpkgs.nixlore.dev>
+References: <54385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54512#pullrequestreview-195791280
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54385#issuecomment-457003803
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-:+1:
-
-Reviewed-by: andir <andir@users.noreply.github.com>
+@GrahamcOfBorg build lego
