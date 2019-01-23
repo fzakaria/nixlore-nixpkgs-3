@@ -1,18 +1,27 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: fx_cast
-Date: Wed, 23 Jan 2019 20:15:30 +0000
-Message-ID: <54513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [18.09] firefox 65
+Date: Wed, 23 Jan 2019 20:29:34 +0000
+Message-ID: <54505.rc250360031@nixpkgs.nixlore.dev>
+In-Reply-To: <54505.rc250317656@nixpkgs.nixlore.dev>
+References: <54505@nixpkgs.nixlore.dev> <54505.rc250317656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54513
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54505#discussion_r250360031
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`fx_cast` appears to be a binary component used to help Firefox use cast to Chromecast devices:
+> diff --git a/pkgs/development/libraries/jemalloc/common.nix b/pkgs/development/libraries/jemalloc/common.nix
+> @@ -1,6 +1,13 @@
+> [...]
+> +{ version, sha256 }:
+> +{ stdenv, fetchurl,
+> +# By default, jemalloc puts a je_ prefix onto all its symbols on OSX, which
+> +# then stops downstream builds (mariadb in particular) from detecting it. This
+> +# option should remove the prefix and give us a working jemalloc.
+> +# Causes segfaults with some software (ex. rustc), but defaults to true for backward
+> +# compatibility. Ignored on non OSX.
+> +stripPrefix ? true }:
 
-https://hensm.github.io/fx_cast/
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/54513
+Right: https://github.com/NixOS/nixpkgs/pull/54512
