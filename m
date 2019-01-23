@@ -1,37 +1,44 @@
-From: "leotaku" <leotaku@users.noreply.github.com>
+From: "LeOtaku" <leo.gaskin@brg-feldkirchen.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/restic: change type of timerConfig option
-Date: Wed, 23 Jan 2019 21:00:32 +0000
-Message-ID: <54514@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/restic: change type of timerConfig option to attrsOf unitOption
+Date: Wed, 23 Jan 2019 21:00:33 +0000
+Message-ID: <54514.patch.63ed962e4b6c@nixpkgs.nixlore.dev>
+In-Reply-To: <54514@nixpkgs.nixlore.dev>
+References: <54514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54514/commits/63ed962e4b6c37065e83721744128729633586e1
 X-GitHub-Login: leotaku
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This is needed for correctly passing the option to "systemd.timer"
-
-###### Motivation for this change
-
-The restic module currently uses `attrsOf type.str` as the type for its `timerConfig` option. However the underlying `systemd.timers` uses the more complex `unitOption` type which allows for a more nuanced configuration of the timer.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/backup/restic.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54514
-base-commit: d9f39b7252b082800fe634ca223eacfc0332b83a
+diff --git a/nixos/modules/services/backup/restic.nix b/nixos/modules/services/backup/restic.nix
+index 6ece5a9b5ad6..7e8e91e4b9c3 100644
+--- a/nixos/modules/services/backup/restic.nix
++++ b/nixos/modules/services/backup/restic.nix
+@@ -1,6 +1,11 @@
+ { config, lib, pkgs, ... }:
+ 
+ with lib;
++
++let
++  # Type for a valid systemd unit option. Needed for correctly passing "timerConfig" to "systemd.timers"
++  unitOption = (import ../../system/boot/systemd-unit-options.nix { inherit config lib; }).unitOption;
++in
+ {
+   options.services.restic.backups = mkOption {
+     description = ''
+@@ -47,7 +52,7 @@ with lib;
+         };
+ 
+         timerConfig = mkOption {
+-          type = types.attrsOf types.str;
++          type = types.attrsOf unitOption;
+           default = {
+             OnCalendar = "daily";
+           };
