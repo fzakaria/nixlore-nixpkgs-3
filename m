@@ -1,15 +1,27 @@
-From: "jabranham" <jabranham@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redshift: Install systemd user unit files
-Date: Wed, 23 Jan 2019 00:02:44 +0000
-Message-ID: <54480.c456613359@nixpkgs.nixlore.dev>
-In-Reply-To: <54480@nixpkgs.nixlore.dev>
-References: <54480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gst-plugins-good: Add missing xfixes/xdamage dependencies
+Date: Wed, 23 Jan 2019 00:08:54 +0000
+Message-ID: <54463.rc250010935@nixpkgs.nixlore.dev>
+In-Reply-To: <54463.rc249921888@nixpkgs.nixlore.dev>
+References: <54463@nixpkgs.nixlore.dev> <54463.rc249921888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54480#issuecomment-456613359
-X-GitHub-Login: jabranham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54463#discussion_r250010935
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I didn't know about the redshift options on NixOS. I usually use these at the user level because I have two accounts, one of which uses redshift and the other doesn't. There's currently no way to specify that in NixOS, though, as far as I can tell.
+> diff --git a/pkgs/development/libraries/srt/default.nix b/pkgs/development/libraries/srt/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    sha256 = "0cv73j9c8024p6pg16c4hiryiv4jpgrfj2xhfdaprsikmkdnygmz";
+> +  };
+> +
+> +  nativeBuildInputs = [ cmake ];
+> +
+> +  buildInputs = [ openssl ];
+> +
+> +  configurePhase = "cmake . -DCMAKE_INSTALL_PREFIX=$out";
+
+Great, I applied it in #54380 (which this PR is based upon).
