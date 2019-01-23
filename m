@@ -1,29 +1,35 @@
-From: "jackTaw88" <jackTaw88@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Could not find the Qt platform (When I open speedcrunch)
-Date: Wed, 23 Jan 2019 19:03:36 +0000
-Message-ID: <54507@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/overlayfs: add test
+Date: Wed, 23 Jan 2019 19:32:24 +0000
+Message-ID: <54508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54507
-X-GitHub-Login: jackTaw88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54508
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
+###### Motivation for this change
 
-I installed nix today on my Ubuntu 18.04. I installed speedcrunch and I get this error when I open speedcrunch:
+Make sure overlayfs is bahving as intended
 
-```
-qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
-This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
-```
+###### Things done
 
-Exactly same problem applicable for krename.
-
-I would be happy if someone help me.
-
-Thank you
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/54507
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54508
+base-commit: dc80bf520e4e933b54cc5911871ee472e02ed1da
