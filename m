@@ -1,27 +1,53 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: krita: crashes when used with wacom stylus
-Date: Wed, 23 Jan 2019 01:48:53 +0000
-Message-ID: <54470.c456636549@nixpkgs.nixlore.dev>
-In-Reply-To: <54470@nixpkgs.nixlore.dev>
-References: <54470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.asciimatics: init at 1.10.0
+Date: Wed, 23 Jan 2019 01:49:38 +0000
+Message-ID: <54404.c456636722@nixpkgs.nixlore.dev>
+In-Reply-To: <54404@nixpkgs.nixlore.dev>
+References: <54404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54470#issuecomment-456636549
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54404#issuecomment-456636722
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Ok so there are 36 errors due to:
 
-> Have you tried filing this issue upstream https://krita.org/en/get-involved/report-a-bug/ ?
+```
+    curses.initscr()
+  File "/nix/store/pz585g2lrcy87sbligvfr0cwa8c8c88k-python3-3.6.8/lib/python3.6/curses/__init__.py", line 30, in initscr
+    fd=_sys.__stdout__.fileno())
+ValueError: underlying buffer has been detached
+```
 
-No. Because I did not experience this issue when I last used Krita a few days ago on Arch Linux, I thought it might be a packaging issue.
+1 error due to:
+```
+_curses.error: must call (at least) setupterm() first
+```
 
-> I've also noticed some issues in this update #52247.
-> Were these present in the current version? @petabyteboy
-> 
-> ###### This techincially isn't issue hijacking
+There's 1 FAIL:
 
-4.1.7 resolves the problem, so it is indeed an issue that needs to be resolved in nixpkgs.
+```
+FAIL: test_image_files (tests.test_renderers.TestRenderers)
+Check that the ImageFile renderer works.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/build/asciimatics-1.10.0/tests/test_renderers.py", line 178, in test_image_files
+    '     ..:::;Gr::s    '])
+AssertionError: Lists differ: ['', '     sA3h3h3Hr2     ', '  ;:;G#99G@&2;;;r   ',[187 chars]   '] != ['', '        .:;rA       ', '    :2HG#;H2;s;;2   ',[187 chars]   ']
 
-Also I noticed I made a mistake when I tried to test the stable Krita derivation, now that I actually tested 4.1.1 from stable, it works flawlessly. A bugfix for stable will not be necessary.
+First differing element 1:
+'     sA3h3h3Hr2     '
+'        .:;rA       '
+
+Diff is 691 characters long. Set self.maxDiff to None to see it.
+```
+
+It might be that the last 1 FAIL is actually expected to fail due to incompatible Pillow version. While the 36 errors are due to some weird STDOUT issue.
+
+The `curses.initscr()` is a standard function from the `curses` module in Python standard library.
+
+When running on NixOS or nix-shell it just works without errors. However it appears when running the test here it fails. Here's one of the test failure locations: https://github.com/peterbrittain/asciimatics/blob/master/tests/test_effects.py#L48
+
+Is there a way to step into a nix-build here, and simulate the same build environment and run that command? I have a feeling that this is because nix-build has a "non-standard terminal environment".
