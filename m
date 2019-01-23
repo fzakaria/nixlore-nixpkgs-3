@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gdb does not work on macOS Mojave
-Date: Wed, 23 Jan 2019 22:21:41 +0000
-Message-ID: <51293.c456989490@nixpkgs.nixlore.dev>
-In-Reply-To: <51293@nixpkgs.nixlore.dev>
-References: <51293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] all-packages.nix: Use pkgs ("self") instead of res (next stage super)
+Date: Wed, 23 Jan 2019 22:54:56 +0000
+Message-ID: <51527.c456998679@nixpkgs.nixlore.dev>
+In-Reply-To: <51527@nixpkgs.nixlore.dev>
+References: <51527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51293#issuecomment-456989490
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51527#issuecomment-456998679
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe 53e1db960a0663313e950f4ad45c98a82ad7d2c3 will work?
+`pkgs.` is redundant as well
