@@ -1,13 +1,13 @@
-From: "bgamari" <bgamari@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] ghc: Add `enableDwarf` flag, off by default.
-Date: Wed, 23 Jan 2019 23:19:15 +0000
-Message-ID: <52255.rc250411927@nixpkgs.nixlore.dev>
-In-Reply-To: <52255.patch.c93080b9ec3f@nixpkgs.nixlore.dev>
-References: <52255@nixpkgs.nixlore.dev> <52255.patch.c93080b9ec3f@nixpkgs.nixlore.dev>
+Date: Wed, 23 Jan 2019 23:58:37 +0000
+Message-ID: <52255.rc250420702@nixpkgs.nixlore.dev>
+In-Reply-To: <52255.rc250411927@nixpkgs.nixlore.dev>
+References: <52255@nixpkgs.nixlore.dev> <52255.rc250411927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52255#discussion_r250411927
-X-GitHub-Login: bgamari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52255#discussion_r250420702
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    # with all packages compiled with `-g` debugging info.
 > +    dwarf = pkgs.lib.genAttrs normalGhcCompilers (name: packages."${name}".override {
 
-@nh2, I just realized that with the current construction it is not possible to apply further overrides to the `dwarf` package set. This seems like a major limitation that I will inevitably run into.
+Hmm, anybody have an idea what can be done about this?
+
+Wouldn't that problem exist for all other package sets as well, e.g. the `integer-simple` one?
