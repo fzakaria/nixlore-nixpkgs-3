@@ -1,57 +1,40 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] firefoxPackages: support building with firefox 65
-Date: Wed, 23 Jan 2019 17:37:28 +0000
-Message-ID: <54504.patch.08ba4f13c97b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] nss: 3.41 -> 3.42
+Date: Wed, 23 Jan 2019 17:37:29 +0000
+Message-ID: <54504.patch.604bd482d1d8@nixpkgs.nixlore.dev>
 In-Reply-To: <54504@nixpkgs.nixlore.dev>
 References: <54504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54504/commits/08ba4f13c97b41079fac5440f059e09ff56e23ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54504/commits/604bd482d1d8ecb4639c50429b3a87947589106c
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Firefox >=65 will depend on icu >=63. All the older firefox versions
-(and derived packages) seem to work fine with this change.
-
-Also the system path environment patch will fail to apply since there
-was a trivial whitespace change in the source file. By adding `-l` to
-patch we can avoid having to track two patches that do basically the
-same. Having patchFlags per file without resorting to pre-/postPatch
-would be nicer but there doesn't seem to be a facility for that right
-now.
 ---
- pkgs/applications/networking/browsers/firefox/common.nix | 5 +++++
- pkgs/top-level/all-packages.nix                          | 2 +-
- 2 files changed, 6 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/nss/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index b3719e841e58..933d16c027ee 100644
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -87,6 +87,11 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/nss/default.nix b/pkgs/development/libraries/nss/default.nix
+index f8b993d202ab..57eab750695b 100644
+--- a/pkgs/development/libraries/nss/default.nix
++++ b/pkgs/development/libraries/nss/default.nix
+@@ -5,7 +5,7 @@ let
+     url = http://dev.gentoo.org/~polynomial-c/mozilla/nss-3.15.4-pem-support-20140109.patch.xz;
+     sha256 = "10ibz6y0hknac15zr6dw4gv9nb5r5z9ym6gq18j3xqx7v7n3vpdw";
+   };
+-  version = "3.41";
++  version = "3.42";
+   underscoreVersion = builtins.replaceStrings ["."] ["_"] version;
  
-   inherit src unpackPhase patches meta;
+ in stdenv.mkDerivation rec {
+@@ -14,7 +14,7 @@ in stdenv.mkDerivation rec {
  
-+  # Ignore trivial whitespace changes in patches, this fixes compatibility of
-+  # ./env_var_for_system_dir.patch with Firefox >=65 without having to track
-+  # two patches.
-+  patchFlags = [ "-p1" "-l" ];
-+
-   buildInputs = [
-     gtk2 perl zip libIDL libjpeg zlib bzip2
-     dbus dbus-glib pango freetype fontconfig xorg.libXi xorg.libXcursor
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9621ca428aa6..e407c9dc44e7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17130,7 +17130,7 @@ in
-       libpng = libpng_apng;
-       python = python2;
-       gnused = gnused_422;
--      icu = icu59;
-+      icu = icu63;
-       inherit (darwin.apple_sdk.frameworks) CoreMedia ExceptionHandling
-                                             Kerberos AVFoundation MediaToolbox
-                                             CoreLocation Foundation AddressBook;
+   src = fetchurl {
+     url = "mirror://mozilla/security/nss/releases/NSS_${underscoreVersion}_RTM/src/${name}.tar.gz";
+-    sha256 = "0bbif42fzz5gk451sv3yphdrl7m4p6zgk5jk0307j06xs3sihbmb";
++    sha256 = "04rg0yar0plbx1sajrzywprqyhlskczkqxxsgxmcc0qqy64y8g2x";
+   };
+ 
+   buildInputs = [ perl zlib sqlite ]
