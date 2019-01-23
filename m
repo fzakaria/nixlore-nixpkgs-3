@@ -1,38 +1,45 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.faker: 1.0.1 -> 1.0.2
-Date: Wed, 23 Jan 2019 14:41:03 +0000
-Message-ID: <54501@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.faker: 1.0.1 -> 1.0.2
+Date: Wed, 23 Jan 2019 14:41:04 +0000
+Message-ID: <54501.patch.4ecd09ecb803@nixpkgs.nixlore.dev>
+In-Reply-To: <54501@nixpkgs.nixlore.dev>
+References: <54501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54501/commits/4ecd09ecb803e3459c1ab09220b5a63c9f411847
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes tests for at least Python 3.6
-
-###### Motivation for this change
-#54425 for testing `todo.sr.ht`.
-
-`nix-build -A python2Packages.faker -A python35Packages.fake -A python36Packages.faker -A python3Packages.faker`
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/faker/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54501
-base-commit: be89ca5564979200609025f7c2e56ed120bc0e00
+diff --git a/pkgs/development/python-modules/faker/default.nix b/pkgs/development/python-modules/faker/default.nix
+index 9a46d9611e08..548c7a59bc6f 100644
+--- a/pkgs/development/python-modules/faker/default.nix
++++ b/pkgs/development/python-modules/faker/default.nix
+@@ -8,11 +8,11 @@ assert pythonOlder "3.3" -> ipaddress != null;
+ 
+ buildPythonPackage rec {
+   pname = "Faker";
+-  version = "1.0.1";
++  version = "1.0.2";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "067mdy9p1vbkypr3vazmrb0sga6maqbk542hr7hmzcb5lp3dr8sj";
++    sha256 = "0v1pjzn9z20ckgv3kji7c8nwcsm7670z4i43ic9skjrdbcqylwfq";
+   };
+ 
+   buildInputs = [ pytestrunner ];
+@@ -30,6 +30,7 @@ buildPythonPackage rec {
+   ] ++ lib.optional (pythonOlder "3.3") ipaddress;
+ 
+   postPatch = ''
++    find tests -type d -name "__pycache__" | xargs rm -r
+     substituteInPlace setup.py --replace "pytest>=3.8.0,<3.9" "pytest"
+   '';
+ 
