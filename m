@@ -1,23 +1,35 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.asciimatics: init at 1.10.0
-Date: Wed, 23 Jan 2019 05:58:46 +0000
-Message-ID: <54404.r195356968@nixpkgs.nixlore.dev>
-In-Reply-To: <54404@nixpkgs.nixlore.dev>
-References: <54404@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] krita: 4.1.5 -> 4.1.7.101
+Date: Wed, 23 Jan 2019 06:18:38 +0000
+Message-ID: <54493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54404#pullrequestreview-195356968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54493
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+Fix https://github.com/NixOS/nixpkgs/issues/54470
+Also no longer see the issue I noticed in https://github.com/NixOS/nixpkgs/pull/52247
 
-Ran tests locally but they obviously will still fail because of the issues with pillow.
-Though I think it should be fine.
+###### Things done
 
-Thanks a lot for your investigation on trying to run tests that need a pty emulator.
-Your suggested setup could still be useful elsewhere in nixpkgs, and I will use this as a reference if the need arise.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54493
+base-commit: 1578559e65f21d34caffc885eecfda87322f4ed2
