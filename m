@@ -1,15 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] create_ap: init at 0.4.6
-Date: Wed, 23 Jan 2019 21:27:56 +0000
-Message-ID: <54000.r195746057@nixpkgs.nixlore.dev>
-In-Reply-To: <54000@nixpkgs.nixlore.dev>
-References: <54000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prometheus-dovecot-exporter: enhance `socketPath` documentation
+Date: Wed, 23 Jan 2019 21:40:54 +0000
+Message-ID: <53986.rc250382963@nixpkgs.nixlore.dev>
+In-Reply-To: <53986.rc250372819@nixpkgs.nixlore.dev>
+References: <53986@nixpkgs.nixlore.dev> <53986.rc250372819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54000#pullrequestreview-195746057
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53986#discussion_r250382963
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/dovecot.nix b/nixos/modules/services/monitoring/prometheus/exporters/dovecot.nix
+> @@ -18,12 +18,34 @@ in
+> [...]
+>          Path under which the stats socket is placed.
+>          The user/group under which the exporter runs,
+>          should be able to access the socket in order
+>          to scrape the metrics successfully.
+> +
+> +        Please keep in mind that the stats module has changed in
+> +        <link xlink:href="https://wiki2.dovecot.org/Upgrading/2.3">Dovecot 2.3+</link> which
+> +        is not <link xlink:href="https://github.com/kumina/dovecot_exporter/issues/8">incompatible with this exporter</link>.
+
+uhm... yes :sweat_smile:
