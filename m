@@ -1,15 +1,20 @@
-From: "lblasc" <lblasc@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rust: 1.31.0 -> 1.32.0
-Date: Wed, 23 Jan 2019 15:42:23 +0000
-Message-ID: <54323.c456850334@nixpkgs.nixlore.dev>
-In-Reply-To: <54323@nixpkgs.nixlore.dev>
-References: <54323@nixpkgs.nixlore.dev>
+Subject: Get rid of "infixSalt" hacks, use proper roles
+Date: Wed, 23 Jan 2019 15:58:22 +0000
+Message-ID: <54502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54323#issuecomment-456850334
-X-GitHub-Login: lblasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54502
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 anything else needed?
+## Issue description
+
+infixSalt is used in bintools-wrapper & cc-wrapper to separate flags for the build / host / target. The issue is that it messes up doing native cross compilation. We will have the same system triple for all three of (build, host, target) but we still want to separate these based on their role.
+
+For instance, consider static packages, we don't want to pull in flags meant for static packages when building for non-static packages.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/54502
