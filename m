@@ -1,48 +1,24 @@
-From: "telotortium" <telotortium@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: services.samba.syncPasswordsByPam broken because pam_smbpass.so doesn't exist
-Date: Wed, 23 Jan 2019 05:24:43 +0000
-Message-ID: <54492@nixpkgs.nixlore.dev>
+Subject: Re: Darwin llvm failure on staging-next
+Date: Wed, 23 Jan 2019 05:27:07 +0000
+Message-ID: <54370.c456675063@nixpkgs.nixlore.dev>
+In-Reply-To: <54370@nixpkgs.nixlore.dev>
+References: <54370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54492
-X-GitHub-Login: telotortium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54370#issuecomment-456675063
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Haha, well that's good to know! :laughing: 
 
-I tried to enable syncing Unix passwords to Samba via PAM using the `services.samba.syncPasswordsByPam` option. However, I see a bunch of errors in the logs because the library PAM is looking for, `pam_smbpass.so`, doesn't exist.
+FWIW this is apparently a pain to fix "properly", it looked to be finally settled today:
+https://bugs.llvm.org/show_bug.cgi?id=36651#c9
 
-```
-Jan 22 21:22:50 knuth sudo[32758]: PAM unable to dlopen(/nix/store/ib5shcyxd5bhyj9p2s0iyf4lc0pc0nxl-samba-4.7.10/lib/security/pam_smbpass.so): /nix/store/ib5shcyxd5bhyj9p2s0iyf4lc0pc0nxl-samba-4.7.10/lib/security/pam_smbpass.so: cannot open shared object file: No such file or directory
-Jan 22 21:22:50 knuth sudo[32758]: PAM adding faulty module: /nix/store/ib5shcyxd5bhyj9p2s0iyf4lc0pc0nxl-samba-4.7.10/lib/security/pam_smbpass.so
-```
+But on mailing list folks are saying this fix causes breakage w/their toolchains :(.
 
-### Steps to reproduce
+So far those are both based on GCC 4.8 (!) which is supposed to work but I think for our purposes that's ... an acceptable loss, especially if it's only temporary while upstream sorts it out.
 
-Use the following config:
-
-```
-cfg.services.samba = {
-  enable = true;
-  syncPasswordsByPam = true;
-};
-```
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
-- system: `"x86_64-linux"`
- - host os: `Linux 4.14.85, NixOS, 19.03pre166987.bc41317e243 (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2`
- - channels(USER): `"nixpkgs-19.03pre166683.088cb13aee0"`
- - channels(root): `"nixos-19.03pre166987.bc41317e243, nixos-unstable-19.03pre161545.7c73f53d836"`
- - nixpkgs: `/home/USER/.nix-defexpr/channels/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/54492
+Not sure the changes backport easily, they certainly can't just be cherry-picked unfortunately.  Should revisit in a few or when someone on our end has time to port them/investigate :).
