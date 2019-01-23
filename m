@@ -1,36 +1,49 @@
-From: "Tobias Happ" <tobias.happ@gmx.de>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpPackges.php-cs-fixer: 2.13.1 -> 2.14.0
-Date: Wed, 23 Jan 2019 14:08:24 +0000
-Message-ID: <54499.patch.c4811263c88c@nixpkgs.nixlore.dev>
-In-Reply-To: <54499@nixpkgs.nixlore.dev>
-References: <54499@nixpkgs.nixlore.dev>
+Subject: teensyduino: Doesn't build
+Date: Wed, 23 Jan 2019 14:12:08 +0000
+Message-ID: <54500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54499/commits/c4811263c88c014b0790d03660aa605c7be1b961
-X-GitHub-Login: Gerschtli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54500
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/php-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
+The package teensyduino uses some very shady and dark magic for it's install process that involves starting up an X11 instance to run a graphical installer to go through the installation process.
 
-diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index a8344428f875..da301df65cb0 100644
---- a/pkgs/top-level/php-packages.nix
-+++ b/pkgs/top-level/php-packages.nix
-@@ -297,11 +297,11 @@ let
- 
-   php-cs-fixer = pkgs.stdenv.mkDerivation rec {
-     name = "php-cs-fixer-${version}";
--    version = "2.13.1";
-+    version = "2.14.0";
- 
-     src = pkgs.fetchurl {
-       url = "https://github.com/FriendsOfPHP/PHP-CS-Fixer/releases/download/v${version}/php-cs-fixer.phar";
--      sha256 = "0yy9q140jd63h9qz5jvplh7ls3j7y1hf25dkxk0h4mx9cbxdzkq4";
-+      sha256 = "0ap5bhm1h2ldyzlch7bz5n3jj2bpm4wd6bzw51g414pk9vksswc1";
-     };
- 
-     phases = [ "installPhase" ];
+Here's the code for this:
+https://github.com/NixOS/nixpkgs/blob/2b5659dc04c4d163aca087bb0653337845bbdf34/pkgs/development/arduino/arduino-core/default.nix#L137-L175
+
+And based on the comments it seems to be based on this script:
+https://aur.archlinux.org/cgit/aur.git/tree/teensyduino.sh?h=teensyduino&id=f77cdf6bff83bf9b0a8edd2073881745f39777ff
+
+But AUR manage to install this without that hacky way of doing it anymore:
+https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=teensyduino
+
+So we should probably go through and migrate from the old hacky way of doing this.
+
+Latest build of this on hydra was about 2 years ago so it seems to have been broken for a while now: https://hydra.nixos.org/job/nixos/staging/nixpkgs.teensyduino.x86_64-linux
+
+### Steps to reproduce
+```
+nix-shell -p teensyduino
+```
+
+Here's a build log that was pasted on IRC by another user: https://paste.ee/p/hz6he
+
+## Technical details
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.94, NixOS, 19.03pre166987.bc41317e243 (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2`
+ - channels(etu): `""`
+ - channels(root): `"nixos-19.03pre166987.bc41317e243, home-manager"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+cc @eHammarstrom
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/54500
