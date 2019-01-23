@@ -1,27 +1,23 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg.luit: fix darwin build
-Date: Wed, 23 Jan 2019 05:39:37 +0000
-Message-ID: <54481.rc250061208@nixpkgs.nixlore.dev>
-In-Reply-To: <54481.patch.8c0cc98600b1@nixpkgs.nixlore.dev>
-References: <54481@nixpkgs.nixlore.dev> <54481.patch.8c0cc98600b1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.asciimatics: init at 1.10.0
+Date: Wed, 23 Jan 2019 05:58:46 +0000
+Message-ID: <54404.r195356968@nixpkgs.nixlore.dev>
+In-Reply-To: <54404@nixpkgs.nixlore.dev>
+References: <54404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54481#discussion_r250061208
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54404#pullrequestreview-195356968
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-> @@ -143,10 +143,12 @@ self: super:
-> [...]
-> -  # See https://bugs.freedesktop.org/show_bug.cgi?id=47792
-> -  # Once the bug is fixed upstream, this can be removed.
->    luit = super.luit.overrideAttrs (attrs: {
-> +    # See https://bugs.freedesktop.org/show_bug.cgi?id=47792
-> +    # Once the bug is fixed upstream, this can be removed.
->      configureFlags = [ "--disable-selective-werror" ];
-> +
-> +    buildInputs = attrs.buildInputs ++ [libiconv];
+Approved.
 
-Is libiconv null on other platforms?
+Ran tests locally but they obviously will still fail because of the issues with pillow.
+Though I think it should be fine.
+
+Thanks a lot for your investigation on trying to run tests that need a pty emulator.
+Your suggested setup could still be useful elsewhere in nixpkgs, and I will use this as a reference if the need arise.
+
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
