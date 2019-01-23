@@ -1,12 +1,12 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] WIP: Sign systemd boot EFI images for secure booting.
-Date: Wed, 23 Jan 2019 12:58:43 +0000
-Message-ID: <53901.rc250183536@nixpkgs.nixlore.dev>
+Date: Wed, 23 Jan 2019 13:28:12 +0000
+Message-ID: <53901.rc250193155@nixpkgs.nixlore.dev>
 In-Reply-To: <53901.rc250064586@nixpkgs.nixlore.dev>
 References: <53901@nixpkgs.nixlore.dev> <53901.rc250064586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53901#discussion_r250183536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53901#discussion_r250193155
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        "--cert", "@signingCertificate@",
 > +        "--output", output,
 
-Good grief, @redfish64! Thank you!
+@Mic92 I don't think systemd-boot supports detached signatures.
