@@ -1,47 +1,22 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] krita: 4.1.5 -> 4.1.7.101
-Date: Wed, 23 Jan 2019 06:18:39 +0000
-Message-ID: <54493.patch.8a2aef753db8@nixpkgs.nixlore.dev>
-In-Reply-To: <54493@nixpkgs.nixlore.dev>
-References: <54493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gst-plugins-good: Add missing xfixes/xdamage dependencies
+Date: Wed, 23 Jan 2019 07:33:48 +0000
+Message-ID: <54463.rc250080045@nixpkgs.nixlore.dev>
+In-Reply-To: <54463.rc249772397@nixpkgs.nixlore.dev>
+References: <54463@nixpkgs.nixlore.dev> <54463.rc249772397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54493/commits/8a2aef753db847ad1f696bf8af5c800f59044356
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54463#discussion_r250080045
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/krita/default.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/libraries/gstreamer/good/default.nix b/pkgs/development/libraries/gstreamer/good/default.nix
+> @@ -6,6 +6,7 @@
+>  , libsoup, libpulseaudio, libintl
+>  , darwin, lame, mpg123, twolame
+>  , gtkSupport ? false, gtk3 ? null
+> +, xorg
 
-diff --git a/pkgs/applications/graphics/krita/default.nix b/pkgs/applications/graphics/krita/default.nix
-index ce2bdcbd298c..c9fdbd255d46 100644
---- a/pkgs/applications/graphics/krita/default.nix
-+++ b/pkgs/applications/graphics/krita/default.nix
-@@ -8,13 +8,21 @@
- , python3
- }:
- 
-+let
-+
-+major = "4.1";
-+minor = "7";
-+patch = "101";
-+
-+in
-+
- mkDerivation rec {
-   name = "krita-${version}";
--  version = "4.1.5";
-+  version = "${major}.${minor}.${patch}";
- 
-   src = fetchurl {
--    url = "https://download.kde.org/stable/krita/${version}/${name}.tar.gz";
--    sha256 = "1by8p8ifdp03f05bhg8ygdd1j036anfpjjnzbx63l2fbmy9k6q10";
-+    url = "https://download.kde.org/stable/krita/${major}.${minor}/${name}.tar.gz";
-+    sha256 = "0pvghb17vj3y19wa1n1zfg3yl5206ir3y45znrgdgdw076m5pjav";
-   };
- 
-   nativeBuildInputs = [ cmake extra-cmake-modules ];
+`callPackage`, and especially what it actually does — let alone how, is basically not described well anywhere (I could say https://github.com/NixOS/nixpkgs/blob/1578559e65f21d34caffc885eecfda87322f4ed2/lib/customisation.nix#L87 and https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/splice.nix#L124 and the second place does mention `xorg`, but it is not exactly easy to find without having an idea in advance)
