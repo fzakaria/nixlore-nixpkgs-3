@@ -1,15 +1,18 @@
-From: "dylex" <dylex@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scons: update 3.0.4 hash
-Date: Wed, 23 Jan 2019 20:14:10 +0000
-Message-ID: <54511.c456949574@nixpkgs.nixlore.dev>
-In-Reply-To: <54511@nixpkgs.nixlore.dev>
-References: <54511@nixpkgs.nixlore.dev>
+Subject: Package request: fx_cast
+Date: Wed, 23 Jan 2019 20:15:30 +0000
+Message-ID: <54513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54511#issuecomment-456949574
-X-GitHub-Login: dylex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54513
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Was just released #54461
+`fx_cast` appears to be a binary component used to help Firefox use cast to Chromecast devices:
+
+https://hensm.github.io/fx_cast/
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/54513
