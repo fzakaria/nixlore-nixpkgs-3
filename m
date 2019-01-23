@@ -1,35 +1,47 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] krita: 4.1.5 -> 4.1.7.101
-Date: Wed, 23 Jan 2019 06:18:38 +0000
-Message-ID: <54493@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] krita: 4.1.5 -> 4.1.7.101
+Date: Wed, 23 Jan 2019 06:18:39 +0000
+Message-ID: <54493.patch.8a2aef753db8@nixpkgs.nixlore.dev>
+In-Reply-To: <54493@nixpkgs.nixlore.dev>
+References: <54493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54493/commits/8a2aef753db847ad1f696bf8af5c800f59044356
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix https://github.com/NixOS/nixpkgs/issues/54470
-Also no longer see the issue I noticed in https://github.com/NixOS/nixpkgs/pull/52247
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/graphics/krita/default.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54493
-base-commit: 1578559e65f21d34caffc885eecfda87322f4ed2
+diff --git a/pkgs/applications/graphics/krita/default.nix b/pkgs/applications/graphics/krita/default.nix
+index ce2bdcbd298c..c9fdbd255d46 100644
+--- a/pkgs/applications/graphics/krita/default.nix
++++ b/pkgs/applications/graphics/krita/default.nix
+@@ -8,13 +8,21 @@
+ , python3
+ }:
+ 
++let
++
++major = "4.1";
++minor = "7";
++patch = "101";
++
++in
++
+ mkDerivation rec {
+   name = "krita-${version}";
+-  version = "4.1.5";
++  version = "${major}.${minor}.${patch}";
+ 
+   src = fetchurl {
+-    url = "https://download.kde.org/stable/krita/${version}/${name}.tar.gz";
+-    sha256 = "1by8p8ifdp03f05bhg8ygdd1j036anfpjjnzbx63l2fbmy9k6q10";
++    url = "https://download.kde.org/stable/krita/${major}.${minor}/${name}.tar.gz";
++    sha256 = "0pvghb17vj3y19wa1n1zfg3yl5206ir3y45znrgdgdw076m5pjav";
+   };
+ 
+   nativeBuildInputs = [ cmake extra-cmake-modules ];
