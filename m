@@ -1,27 +1,15 @@
 From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rmlint: 2.6.1 -> 2.8.0
-Date: Wed, 23 Jan 2019 22:15:11 +0000
-Message-ID: <52738.rc250393889@nixpkgs.nixlore.dev>
-In-Reply-To: <52738.rc243776182@nixpkgs.nixlore.dev>
-References: <52738@nixpkgs.nixlore.dev> <52738.rc243776182@nixpkgs.nixlore.dev>
+Date: Wed, 23 Jan 2019 22:15:34 +0000
+Message-ID: <52738.c456987676@nixpkgs.nixlore.dev>
+In-Reply-To: <52738@nixpkgs.nixlore.dev>
+References: <52738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52738#discussion_r250393889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52738#issuecomment-456987676
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/rmlint/blkid-hack.patch b/pkgs/tools/misc/rmlint/blkid-hack.patch
-> @@ -0,0 +1,18 @@
-> [...]
-> +--- a/lib/utilities.c
-> ++++ b/lib/utilities.c
-> +@@ -76,7 +76,7 @@
-> + #endif
-> +
-> + #if HAVE_BLKID
-> +-#include <blkid/blkid.h>
-> ++#include <blkid.h>
-
-@Mic92 thanks.
+@Mic92 Anything missing to get this merged?
