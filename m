@@ -1,27 +1,27 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] create_ap: init at 0.4.6
-Date: Wed, 23 Jan 2019 21:15:38 +0000
-Message-ID: <54000.rc250374874@nixpkgs.nixlore.dev>
-In-Reply-To: <54000.patch.3f8973139471@nixpkgs.nixlore.dev>
-References: <54000@nixpkgs.nixlore.dev> <54000.patch.3f8973139471@nixpkgs.nixlore.dev>
+Date: Wed, 23 Jan 2019 21:17:46 +0000
+Message-ID: <54000.rc250375538@nixpkgs.nixlore.dev>
+In-Reply-To: <54000.patch.53a238770d9c@nixpkgs.nixlore.dev>
+References: <54000@nixpkgs.nixlore.dev> <54000.patch.53a238770d9c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54000#discussion_r250374874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54000#discussion_r250375538
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/create_ap/default.nix b/pkgs/tools/networking/create_ap/default.nix
-> @@ -0,0 +1,90 @@
+> diff --git a/nixos/modules/services/networking/create_ap.nix b/nixos/modules/services/networking/create_ap.nix
+> @@ -0,0 +1,141 @@
 > [...]
-> +, useHaveged ? false
+> +in {
 > +
-> +# nmcli is not required for create_ap.
-> +# (defaulting to true because it is very likely already present)
-> +, useNetworkManager ? true
+> +  ###### interface
+> +  options.services.create_ap = {
+> +    enable = mkEnableOption "Enable Create Access Point Service";
 > +
-> +# You only need this if 'iw' can not recognize your adapter
-> +, useWirelessTools ? false }:
+> +    extraConfig = mkOption {
+> +      description = "Extra config (see https://github.com/oblique/create_ap/blob/master/create_ap.conf).";
 
-How big is the closure size difference if all these options are set to true instead of just network managers? Because if this difference isn't big, might as well set them to true. `nix path-info -S` to query closure size.
+Use `<link xlink:href="https://..."/>` to get the link to be clickable in the docs
