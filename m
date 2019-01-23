@@ -1,27 +1,27 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] sourcehut: init
-Date: Wed, 23 Jan 2019 14:51:18 +0000
-Message-ID: <54425.rc250225989@nixpkgs.nixlore.dev>
-In-Reply-To: <54425.rc250116825@nixpkgs.nixlore.dev>
-References: <54425@nixpkgs.nixlore.dev> <54425.rc250116825@nixpkgs.nixlore.dev>
+Date: Wed, 23 Jan 2019 14:55:19 +0000
+Message-ID: <54425.rc250227715@nixpkgs.nixlore.dev>
+In-Reply-To: <54425.rc249829217@nixpkgs.nixlore.dev>
+References: <54425@nixpkgs.nixlore.dev> <54425.rc249829217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54425#discussion_r250225989
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54425#discussion_r250227715
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/sr-ht/builds.nix b/nixos/modules/services/misc/sr-ht/builds.nix
-> @@ -0,0 +1,202 @@
+> diff --git a/pkgs/development/python-modules/pgpy/default.nix b/pkgs/development/python-modules/pgpy/default.nix
+> @@ -0,0 +1,57 @@
 > [...]
-> +        default = "CHANGEME";
-> +        description = ''
-> +          OAuth client secret for meta.sr.ht from builds.sr.ht, register your client at
-> +          meta.example.org/oauth.
-> +        '';
-> +      };
+> +, gpgme, flake8, pytest, pytestcov, pep8-naming, pytest-ordering }:
 > +
-> +      worker.user = mkOption {
+> +buildPythonPackage rec {
+> +  pname = "pgpy";
+> +  version = "0.4.3";
+> +
+> +  patches = [
+> +    ./disable-failing-tests.patch
 
-Do note that `DynamicUser` is currently broken in `18.09`   (I fixed it in `master` and `18.09`)
+Expanded https://github.com/SecurityInnovation/PGPy/issues/250.
