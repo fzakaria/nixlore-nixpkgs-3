@@ -1,110 +1,59 @@
-From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] rustc: fix build with unbundled jemalloc and llvm on darwin
-Date: Wed, 23 Jan 2019 18:13:35 +0000
-Message-ID: <54505.patch.5a0116e4c307@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] firefoxPackages: support building with firefox 65
+Date: Wed, 23 Jan 2019 18:13:36 +0000
+Message-ID: <54505.patch.e76e8909c689@nixpkgs.nixlore.dev>
 In-Reply-To: <54505@nixpkgs.nixlore.dev>
 References: <54505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54505/commits/5a0116e4c307265850b825bf1949c81dca6da3d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54505/commits/e76e8909c689e62b2dceefc8733ff6b9875a50c8
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-jemalloc with stripped prefix would cause segfaults in free:
-https://github.com/NixOS/nixpkgs/pull/49557#issuecomment-436734677
+Firefox >=65 will depend on icu >=63. All the older firefox versions
+(and derived packages) seem to work fine with this change.
 
-This commit has been adjusted from the one on master to only carry the
-relevant changes (the new optional `stripPrefix`) flag while still
-keeping the other flags that were removed on master since they are no
-loner supported by the version used there.
+Also the system path environment patch will fail to apply since there
+was a trivial whitespace change in the source file. By adding `-l` to
+patch we can avoid having to track two patches that do basically the
+same. Having patchFlags per file without resorting to pre-/postPatch
+would be nicer but there doesn't seem to be a facility for that right
+now.
 
-(cherry picked from commit 973eca740bec22df9760f9db9e1e66f3e5f6c164)
+(cherry picked from commit e37b765e7897c015153552d4e33a8571ab9c5457)
 ---
- pkgs/development/compilers/rust/rustc.nix      |  2 ++
- pkgs/development/libraries/jemalloc/common.nix | 18 +++++++++++-------
- .../development/libraries/jemalloc/default.nix | 10 ++--------
- .../libraries/jemalloc/jemalloc450.nix         |  4 +---
- 4 files changed, 16 insertions(+), 18 deletions(-)
+ pkgs/applications/networking/browsers/firefox/common.nix | 5 +++++
+ pkgs/top-level/all-packages.nix                          | 2 +-
+ 2 files changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
-index 9c9788ff4834..b300327dab5e 100644
---- a/pkgs/development/compilers/rust/rustc.nix
-+++ b/pkgs/development/compilers/rust/rustc.nix
-@@ -20,6 +20,8 @@ let
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index 65cef3da9687..1431034cd5e8 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -86,6 +86,11 @@ stdenv.mkDerivation (rec {
  
-   llvmShared = llvm.override { enableSharedLibraries = true; };
+   inherit src patches meta;
  
-+  prefixedJemalloc = jemalloc.override { stripPrefix = false; };
++  # Ignore trivial whitespace changes in patches, this fixes compatibility of
++  # ./env_var_for_system_dir.patch with Firefox >=65 without having to track
++  # two patches.
++  patchFlags = [ "-p1" "-l" ];
 +
-   target = builtins.replaceStrings [" "] [","] (builtins.toString targets);
- in
- 
-diff --git a/pkgs/development/libraries/jemalloc/common.nix b/pkgs/development/libraries/jemalloc/common.nix
-index d8866ae3ff89..2cca02a1af30 100644
---- a/pkgs/development/libraries/jemalloc/common.nix
-+++ b/pkgs/development/libraries/jemalloc/common.nix
-@@ -1,6 +1,13 @@
--{ stdenv, fetchurl, version, sha256, ... }@args:
-+{ version, sha256 }:
-+{ stdenv, fetchurl,
-+# By default, jemalloc puts a je_ prefix onto all its symbols on OSX, which
-+# then stops downstream builds (mariadb in particular) from detecting it. This
-+# option should remove the prefix and give us a working jemalloc.
-+# Causes segfaults with some software (ex. rustc), but defaults to true for backward
-+# compatibility. Ignored on non OSX.
-+stripPrefix ? true }:
- 
--stdenv.mkDerivation (rec {
-+stdenv.mkDerivation rec {
-   name = "jemalloc-${version}";
-   inherit version;
- 
-@@ -9,10 +16,7 @@ stdenv.mkDerivation (rec {
-     inherit sha256;
-   };
- 
--  # By default, jemalloc puts a je_ prefix onto all its symbols on OSX, which
--  # then stops downstream builds (mariadb in particular) from detecting it. This
--  # option should remove the prefix and give us a working jemalloc.
--  configureFlags = stdenv.lib.optional stdenv.isDarwin "--with-jemalloc-prefix="
-+  configureFlags = stdenv.lib.optional (stdenv.isDarwin && stripPrefix)  "--with-jemalloc-prefix="
-                    # jemalloc is unable to correctly detect transparent hugepage support on
-                    # ARM (https://github.com/jemalloc/jemalloc/issues/526), and the default
-                    # kernel ARMv6/7 kernel does not enable it, so we explicitly disable support
-@@ -32,4 +36,4 @@ stdenv.mkDerivation (rec {
-     platforms = platforms.all;
-     maintainers = with maintainers; [ wkennington ];
-   };
--} // (builtins.removeAttrs args [ "stdenv" "fetchurl" "version" "sha256" ]))
-+}
-diff --git a/pkgs/development/libraries/jemalloc/default.nix b/pkgs/development/libraries/jemalloc/default.nix
-index 40c06cbffdf0..7ea7bccd6b87 100644
---- a/pkgs/development/libraries/jemalloc/default.nix
-+++ b/pkgs/development/libraries/jemalloc/default.nix
-@@ -1,10 +1,4 @@
--{ stdenv, fetchurl, fetchpatch }:
- import ./common.nix {
--  inherit stdenv fetchurl;
--  version = "5.0.1";
--  sha256 = "4814781d395b0ef093b21a08e8e6e0bd3dab8762f9935bbfb71679b0dea7c3e9";
--  patches = stdenv.lib.optional stdenv.isAarch64 (fetchpatch {
--    url = "https://patch-diff.githubusercontent.com/raw/jemalloc/jemalloc/pull/1035.patch";
--    sha256 = "02y0q3dp253bipxv4r954nqipbjbj92p6ww9bx5bk3d8pa81wkqq";
--  });
-+  version = "5.1.0";
-+  sha256 = "0s3jpcyhzia8d4k0xyc67is78kg416p9yc3c2f9w6fhhqqffd5jk";
- }
-diff --git a/pkgs/development/libraries/jemalloc/jemalloc450.nix b/pkgs/development/libraries/jemalloc/jemalloc450.nix
-index 00b38a855532..d328ab8016a1 100644
---- a/pkgs/development/libraries/jemalloc/jemalloc450.nix
-+++ b/pkgs/development/libraries/jemalloc/jemalloc450.nix
-@@ -1,6 +1,4 @@
--{ stdenv, fetchurl }:
- import ./common.nix {
--  inherit stdenv fetchurl;
-   version = "4.5.0";
-   sha256 = "10373xhpc10pgmai9fkc1z0rs029qlcb3c0qfnvkbwdlcibdh2cl";
--}
-+} 
+   buildInputs = [
+     gtk2 perl zip libIDL libjpeg zlib bzip2
+     dbus dbus-glib pango freetype fontconfig xorg.libXi xorg.libXcursor
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 50d452177f3b..078f6b800bd5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16571,7 +16571,7 @@ with pkgs;
+       libpng = libpng_apng;
+       python = python2;
+       gnused = gnused_422;
+-      icu = icu59;
++      icu = icu63;
+       inherit (darwin.apple_sdk.frameworks) CoreMedia ExceptionHandling
+                                             Kerberos AVFoundation MediaToolbox
+                                             CoreLocation Foundation AddressBook;
