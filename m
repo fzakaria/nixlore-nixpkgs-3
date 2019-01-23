@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.asciimatics: init at 1.10.0
-Date: Wed, 23 Jan 2019 09:31:45 +0000
-Message-ID: <54404.merged.1548235905@nixpkgs.nixlore.dev>
-In-Reply-To: <54404@nixpkgs.nixlore.dev>
-References: <54404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] sourcehut: init
+Date: Wed, 23 Jan 2019 09:39:38 +0000
+Message-ID: <54425.rc250116825@nixpkgs.nixlore.dev>
+In-Reply-To: <54425@nixpkgs.nixlore.dev>
+References: <54425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54404
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54425#discussion_r250116825
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c645b4b8a54f902137e702f6f5f24c969c3505a.
+> diff --git a/nixos/modules/services/misc/sr-ht/builds.nix b/nixos/modules/services/misc/sr-ht/builds.nix
+> @@ -0,0 +1,202 @@
+> [...]
+> +        default = "CHANGEME";
+> +        description = ''
+> +          OAuth client secret for meta.sr.ht from builds.sr.ht, register your client at
+> +          meta.example.org/oauth.
+> +        '';
+> +      };
+> +
+> +      worker.user = mkOption {
+
+Does the user need to be a "real" user or would a systemd `DynamicUser` be fine?
