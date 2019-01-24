@@ -1,56 +1,34 @@
-From: "(cdep)illabout" <cdep.illabout@gmail.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Fix the documentation for the tests to reflect what is actually happening.
-Date: Thu, 24 Jan 2019 04:08:56 +0000
-Message-ID: <54528.patch.dcbd13631964@nixpkgs.nixlore.dev>
-In-Reply-To: <54528@nixpkgs.nixlore.dev>
-References: <54528@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/httpd: rename apache log files to have a .log file extension
+Date: Thu, 24 Jan 2019 04:19:39 +0000
+Message-ID: <54529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54528/commits/dcbd13631964cc2977df7faead75deb3bee749a8
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54529
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/tests/modules/alias-with-priority-can-override.nix | 7 +++++--
- lib/tests/modules/alias-with-priority.nix              | 3 +++
- 2 files changed, 8 insertions(+), 2 deletions(-)
+###### Motivation for this change
+I'd like to be able to easily logrotate apache logs. Other main distros give their apache logs a .log file extension so easy logrotate rules can be written (like /var/log/httpd/*.log). Currently with the way virtual host logs are named there is no straight forward way to logrotate files.
 
-diff --git a/lib/tests/modules/alias-with-priority-can-override.nix b/lib/tests/modules/alias-with-priority-can-override.nix
-index ccb70b779a06..9a18c9d9f613 100644
---- a/lib/tests/modules/alias-with-priority-can-override.nix
-+++ b/lib/tests/modules/alias-with-priority-can-override.nix
-@@ -1,5 +1,8 @@
- # This is a test to show that mkAliasOptionModule sets the priority correctly
- # for aliased options.
-+#
-+# This test shows that an alias with a high priority is able to override
-+# a non-aliased option.
- 
- { config, lib, ... }:
- 
-@@ -34,8 +37,8 @@ with lib;
-     # Create an alias for the "enable" option.
-     (mkAliasOptionModule [ "enableAlias" ] [ "enable" ])
- 
--    # Disable the aliased option, but with a default (low) priority so it
--    # should be able to be overridden by the next import.
-+    # Disable the aliased option with a high priority so it
-+    # should override the next import.
-     ( { config, lib, ... }:
-       {
-         enableAlias = lib.mkForce false;
-diff --git a/lib/tests/modules/alias-with-priority.nix b/lib/tests/modules/alias-with-priority.nix
-index ba25b527aa2d..a35a06fc6974 100644
---- a/lib/tests/modules/alias-with-priority.nix
-+++ b/lib/tests/modules/alias-with-priority.nix
-@@ -1,5 +1,8 @@
- # This is a test to show that mkAliasOptionModule sets the priority correctly
- # for aliased options.
-+#
-+# This test shows that an alias with a low priority is able to be overridden
-+# with a non-aliased option.
- 
- { config, lib, ... }:
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54529
+base-commit: 6b27008fb5a096864a5532cc7d9c0db4a45e735a
