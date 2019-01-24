@@ -1,13 +1,13 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] sourcehut: init
-Date: Thu, 24 Jan 2019 16:12:45 +0000
-Message-ID: <54425.rc250673071@nixpkgs.nixlore.dev>
+Date: Thu, 24 Jan 2019 16:19:00 +0000
+Message-ID: <54425.rc250675900@nixpkgs.nixlore.dev>
 In-Reply-To: <54425.rc250643998@nixpkgs.nixlore.dev>
 References: <54425@nixpkgs.nixlore.dev> <54425.rc250643998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54425#discussion_r250673071
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54425#discussion_r250675900
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      });
 > +    };
 
-If I interpret this correctly, switch `buildPythonApplication` to `buildPythonPackage`, find a way to index the new `python` with the modules and then use `withPackages` in it?
+Exactly. And you can make `python` know about the modules by putting them in `packageOverrides`.
