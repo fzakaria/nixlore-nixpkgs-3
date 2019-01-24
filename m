@@ -1,16 +1,18 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Reilithion" <Reilithion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grub2: add patch for CVE-2026-92728
-Date: Mon, 14 Dec 2026 10:48:58 +0000
-Message-ID: <600231.c7696051526@nixpkgs.nixlore.dev>
-In-Reply-To: <600231@nixpkgs.nixlore.dev>
-References: <600231@nixpkgs.nixlore.dev>
+Subject: Revive Coq 8.4
+Date: Thu, 24 Jan 2019 21:40:59 +0000
+Message-ID: <54556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600231#issuecomment-7696051526
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54556
+X-GitHub-Login: Reilithion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-nixos-26.11`:
-- #602274
+Commit 8df0ca2b removed the Coq 8.4 package. My colleagues and I still depend on that version of Coq for research. We do intend to eventually port our work to a newer version of Coq, but for now, having to use an old nixpkgs or have our own overlay to build our project would be inconvenient.
+
+If having Coq 8.4 in nixpkgs isn't too big a burden, it'd be nice to have it back.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/54556
