@@ -1,38 +1,39 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.python-gnupg: 0.4.3 -> 0.4.4
-Date: Thu, 24 Jan 2019 21:13:49 +0000
-Message-ID: <54553.patch.464cbda38611@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.python-gnupg: remove name, remove propagatedBuildInputs
+Date: Thu, 24 Jan 2019 21:13:50 +0000
+Message-ID: <54553.patch.026ec75df522@nixpkgs.nixlore.dev>
 In-Reply-To: <54553@nixpkgs.nixlore.dev>
 References: <54553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54553/commits/464cbda38611fa33e00c4994c4b50d74b2cf028c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54553/commits/026ec75df522411cf963ba56d619d0072c645557
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2019-6690:
-https://blog.hackeriet.no/cve-2019-6690-python-gnupg-vulnerability/
 ---
- pkgs/development/python-modules/python-gnupg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/python-gnupg/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/python-gnupg/default.nix b/pkgs/development/python-modules/python-gnupg/default.nix
-index 86e58d489a61..8bba1dda99f1 100644
+index 8bba1dda99f1..1ecf5fe10618 100644
 --- a/pkgs/development/python-modules/python-gnupg/default.nix
 +++ b/pkgs/development/python-modules/python-gnupg/default.nix
-@@ -3,11 +3,11 @@
- buildPythonPackage rec {
-   name    = "${pname}-${version}";
-   pname   = "python-gnupg";
--  version = "0.4.3";
-+  version = "0.4.4";
+@@ -1,7 +1,6 @@
+ { stdenv, buildPythonPackage, fetchPypi, gnupg1 }:
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "2d158dfc6b54927752b945ebe57e6a0c45da27747fa3b9ae66eccc0d2147ac0d";
-+    sha256 = "45daf020b370bda13a1429c859fcdff0b766c0576844211446f9266cae97fb0e";
+ buildPythonPackage rec {
+-  name    = "${pname}-${version}";
+   pname   = "python-gnupg";
+   version = "0.4.4";
+ 
+@@ -10,8 +9,6 @@ buildPythonPackage rec {
+     sha256 = "45daf020b370bda13a1429c859fcdff0b766c0576844211446f9266cae97fb0e";
    };
  
-   propagatedBuildInputs = [ gnupg1 ];
+-  propagatedBuildInputs = [ gnupg1 ];
+-
+   # Let's make the library default to our gpg binary
+   patchPhase = ''
+     substituteInPlace gnupg.py \
