@@ -1,17 +1,34 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Something happened to some part of font rendering on 17.09
-Date: Mon, 21 Jan 2019 23:18:10 +0000
-Message-ID: <31294.c456222640@nixpkgs.nixlore.dev>
+Date: Thu, 24 Jan 2019 02:42:35 +0000
+Message-ID: <31294.c457045667@nixpkgs.nixlore.dev>
 In-Reply-To: <31294@nixpkgs.nixlore.dev>
 References: <31294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31294#issuecomment-456222640
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31294#issuecomment-457045667
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Was there any attempt at adding Iosevka Term, either in the same or a separate derivation yet? Just upgraded to unstable from 17.09 and fonts being completely wrong (due to missing the Term variant) led me to this issue.
+The `iosevka` expression is overridable. For example, in my `packageOverrides` I have
+```.nix
 
-For possibly similar reasons I ended up making an Iosevka Term specifically, having problems using it with my terminal emulator.  It's on my NUR repo: https://github.com/dtzWill/nur-packages , here: https://github.com/dtzWill/nur-packages/blob/master/pkgs/iosevka-term/default.nix .
+    iosevka-term = self.iosevka.override {
+      set = "term";
+      design = [
+        "term" "v-l-italic" "v-i-italic" "v-g-singlestorey" "v-zero-dotted"
+        "v-asterisk-high" "v-at-long" "v-brace-straight"
+      ];
+    };
+
+    iosevka-type = self.iosevka.override {
+      set = "type";
+      design = [
+        "type" "v-l-italic" "v-i-italic" "v-g-singlestorey" "v-zero-dotted"
+        "v-asterisk-high" "v-at-long" "v-brace-straight"
+      ];
+    };
+```
+Obviously, I have a lot of variants enabled. :grinning: Should we put an override in Nixpkgs for the plain `type` and `term` variants, though?
