@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib/modules: Change mkAliasOptionModule to use the priority for the alias
-Date: Thu, 24 Jan 2019 05:14:45 +0000
-Message-ID: <54528.c457069728@nixpkgs.nixlore.dev>
-In-Reply-To: <54528@nixpkgs.nixlore.dev>
-References: <54528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] redmine: add missing 'migrate' command prior to starting the application
+Date: Thu, 24 Jan 2019 05:14:46 +0000
+Message-ID: <54524.c457069732@nixpkgs.nixlore.dev>
+In-Reply-To: <54524@nixpkgs.nixlore.dev>
+References: <54524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54528#issuecomment-457069728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54524#issuecomment-457069732
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
