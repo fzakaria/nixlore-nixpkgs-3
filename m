@@ -1,29 +1,27 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] sourcehut: init
-Date: Thu, 24 Jan 2019 15:11:57 +0000
-Message-ID: <54425.rc250644382@nixpkgs.nixlore.dev>
-In-Reply-To: <54425@nixpkgs.nixlore.dev>
-References: <54425@nixpkgs.nixlore.dev>
+Date: Thu, 24 Jan 2019 15:12:12 +0000
+Message-ID: <54425.rc250644492@nixpkgs.nixlore.dev>
+In-Reply-To: <54425.rc250533104@nixpkgs.nixlore.dev>
+References: <54425@nixpkgs.nixlore.dev> <54425.rc250533104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54425#discussion_r250644382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54425#discussion_r250644492
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/sr-ht/default.nix b/pkgs/applications/version-management/sr-ht/default.nix
-> @@ -0,0 +1,31 @@
+> diff --git a/nixos/modules/services/misc/sr-ht/git.nix b/nixos/modules/services/misc/sr-ht/git.nix
+> @@ -0,0 +1,115 @@
 > [...]
-> +  srht = fakePython.pkgs.callPackage ./core.nix { inherit fetchNodeModules; };
-> +in {
-> +  builds = fakePython.pkgs.callPackage ./builds.nix { inherit srht; };
-> +  dispatch = fakePython.pkgs.callPackage ./dispatch.nix { inherit srht; };
-> +  git = fakePython.pkgs.callPackage ./git.nix { inherit srht; };
-> +  lists = fakePython.pkgs.callPackage ./lists.nix { inherit srht; };
-> +  man = fakePython.pkgs.callPackage ./man.nix { inherit srht; };
-> +  meta = fakePython.pkgs.callPackage ./meta.nix { inherit srht; };
+> +
+> +    systemd.services."git.sr.ht" = {
+> +      after = [ "redis.service" "postgresql.service" "network.target" ];
+> +      requires = [ "redis.service" "postgresql.service" ];
+> +      wantedBy = [ "multi-user.target" ];
+> +
+> +      description = "git.sr.ht website service";
+> +      path = with pkgs; [ (python36Packages.gunicorn.overridePythonAttrs (oldAttrs: {
 
-```suggestion
-  meta = with python.pkgs; toPythonApplication meta-sr-ht;
-```
+Makes sense since meta-sr-ht is using `buildPythonApplication`.
