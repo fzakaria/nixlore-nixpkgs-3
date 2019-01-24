@@ -1,61 +1,27 @@
-From: "Matthieu Coudron" <mattator@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.Kconfiglib: init at 10.36.0
-Date: Thu, 24 Jan 2019 13:13:49 +0000
-Message-ID: <54537.patch.8b822e55d763@nixpkgs.nixlore.dev>
-In-Reply-To: <54537@nixpkgs.nixlore.dev>
-References: <54537@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/spotify: init
+Date: Thu, 24 Jan 2019 13:17:35 +0000
+Message-ID: <54538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54537/commits/8b822e55d76313d3f4987b319a0b94aa3ea96ee9
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54538
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-python library to deal with kernel Kconfig system.
----
- .../python-modules/kconfiglib/default.nix     | 21 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/python-modules/kconfiglib/default.nix
+###### Motivation for this change
+Syncing only locally available tracks from a desktop computer to mobile devices via the local network requires an opened port to work.
+When testing this module please mind that the desktop client may have to be restarted once or twice for successful discovery.
 
-diff --git a/pkgs/development/python-modules/kconfiglib/default.nix b/pkgs/development/python-modules/kconfiglib/default.nix
-new file mode 100644
-index 000000000000..7d83d2c4338f
---- /dev/null
-+++ b/pkgs/development/python-modules/kconfiglib/default.nix
-@@ -0,0 +1,21 @@
-+{ lib, buildPythonPackage, fetchPypi }:
-+
-+buildPythonPackage rec {
-+  pname = "kconfiglib";
-+  version = "10.36.0";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1qhy4vv1rpgx4r1la14symxv3cpz7klqakn1rqdagwyaqp667g9b";
-+  };
-+
-+  # doesnt work out of the box but might be possible
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "A flexible Python 2/3 Kconfig implementation and library";
-+    homepage = https://github.com/ulfalizer/Kconfiglib;
-+    license = licenses.isc;
-+    maintainers = with maintainers; [ teto ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 279b22788a38..a78f50ce6cdd 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -418,6 +418,8 @@ in {
- 
-   jwcrypto = callPackage ../development/python-modules/jwcrypto { };
- 
-+  kconfiglib = callPackage ../development/python-modules/kconfiglib { };
-+
-   lammps-cython = callPackage ../development/python-modules/lammps-cython {
-     mpi = pkgs.openmpi;
-   };
+###### Things done
+
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54538
+base-commit: be89ca5564979200609025f7c2e56ed120bc0e00
