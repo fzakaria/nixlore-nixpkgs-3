@@ -1,27 +1,17 @@
-From: "OlivierMarty" <OlivierMarty@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/duplicity: init
-Date: Thu, 24 Jan 2019 05:21:26 +0000
-Message-ID: <53463.rc250469383@nixpkgs.nixlore.dev>
-In-Reply-To: <53463.rc245871623@nixpkgs.nixlore.dev>
-References: <53463@nixpkgs.nixlore.dev> <53463.rc245871623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-universal-prefetch: init at 0.2.0
+Date: Thu, 24 Jan 2019 06:47:45 +0000
+Message-ID: <53436.c457086307@nixpkgs.nixlore.dev>
+In-Reply-To: <53436@nixpkgs.nixlore.dev>
+References: <53436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53463#discussion_r250469383
-X-GitHub-Login: OlivierMarty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53436#issuecomment-457086307
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/duplicity.nix b/nixos/modules/services/backup/duplicity.nix
-> @@ -0,0 +1,99 @@
-> [...]
-> +  };
-> +
-> +  config = mkIf cfg.enable {
-> +    systemd.services.duplicity = {
-> +      description = "Backup files with duplicity.";
-> +      script =
-> +        ''
-> +          ${optionalString (cfg.secretFile != null) ''source "${toString cfg.secretFile}"''}
+@msteen it is basically set here: https://github.com/NixOS/nix/blob/800cd55ab74fffe9a1d212c2b8caf4024ebd98b6/src/libstore/download.hh#L16
 
-Thanks!
+Pretty impressed, that there are now 2 implementations of same concept!
