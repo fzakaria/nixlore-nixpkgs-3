@@ -1,38 +1,25 @@
-From: "klntsky" <klntsky@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] create_ap: init at 0.4.6
-Date: Thu, 24 Jan 2019 12:02:51 +0000
-Message-ID: <54000.rc250577829@nixpkgs.nixlore.dev>
-In-Reply-To: <54000.rc250378843@nixpkgs.nixlore.dev>
-References: <54000@nixpkgs.nixlore.dev> <54000.rc250378843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.qgpgme: fix tests after 2019-01-06
+Date: Thu, 24 Jan 2019 15:02:24 +0000
+Message-ID: <53693.rc250640413@nixpkgs.nixlore.dev>
+In-Reply-To: <53693.patch.96bfa255001f@nixpkgs.nixlore.dev>
+References: <53693@nixpkgs.nixlore.dev> <53693.patch.96bfa255001f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54000#discussion_r250577829
-X-GitHub-Login: klntsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53693#discussion_r250640413
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/create_ap.nix b/nixos/modules/services/networking/create_ap.nix
-> @@ -0,0 +1,141 @@
-> [...]
-> +                  "sys-subsystem-net-devices-${cfg.internet-iface}.device" ];
-> +      serviceConfig = {
-> +        Type="simple";
-> +        KillSignal="SIGINT";
-> +        Restart="on-failure";
-> +        RestartSec=5;
-> +        ExecStart = "${pkgs.create_ap}/bin/create_ap --config ${configFile}";
-> +      };
+> diff --git a/pkgs/development/libraries/gpgme/default.nix b/pkgs/development/libraries/gpgme/default.nix
+> @@ -31,6 +31,14 @@ stdenv.mkDerivation rec {
+>    nativeBuildInputs = [ file pkgconfig gnupg autoreconfHook git texinfo ]
+>    ++ lib.optionals pythonSupport [ python swig2 which ncurses ];
+>  
+> +  patches = [
+> +    (fetchpatch {
+> +      name = "fix-key-expiry.patch";
+> +      url = "https://files.gnupg.net/file/data/fehgbjmataj5tc2pnfhj/PHID-FILE-aqck6l4elhw53tjanrie/file";
 
-Sadly, it isn't quite easy: the script checks the user id.
-
-```bash
-if [[ $(id -u) -ne 0 ]]; then
-    echo "You must run it as root." >&2
-    exit 1
-fi
-```
-
-https://github.com/oblique/create_ap/blob/016fd2b38f87d56344b87b588a6c887628884482/create_ap#L1270
-
-I can dedicate some more time to patching it, though, if running as a separate user is required.
+Am I missing a reason why no one actually changed this (it would e.g. cause a few rebuilds but IMO it would definitely make sense, not sure if everyone uses https://hydra.nixos.org)? If not I would suggest we use the URL from @volth (as the patch is more compact and this commit is from the master branch). If no one changes this and/or responds I'll change it in a couple of hours (before we forget about it and it causes some issues (cache misses, etc.)).
