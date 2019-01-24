@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mirakurun: init at 3.3.0
-Date: Wed, 23 Jan 2019 19:12:43 +0000
-Message-ID: <48740.r195688479@nixpkgs.nixlore.dev>
-In-Reply-To: <48740@nixpkgs.nixlore.dev>
-References: <48740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oraclejdk: 8u191 -> 8u192
+Date: Thu, 24 Jan 2019 00:15:02 +0000
+Message-ID: <48708.c457017076@nixpkgs.nixlore.dev>
+In-Reply-To: <48708@nixpkgs.nixlore.dev>
+References: <48708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48740#pullrequestreview-195688479
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48708#issuecomment-457017076
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+It is 8u202 already
