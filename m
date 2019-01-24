@@ -1,32 +1,29 @@
-From: "zimbatm" <zimbatm@zimbatm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/google-compute-image: don't use <nixpkgs>
-Date: Thu, 24 Jan 2019 13:51:20 +0000
-Message-ID: <54539.patch.622f97ac2b94@nixpkgs.nixlore.dev>
-In-Reply-To: <54539@nixpkgs.nixlore.dev>
-References: <54539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] sourcehut: init
+Date: Thu, 24 Jan 2019 13:53:11 +0000
+Message-ID: <54425.rc250612557@nixpkgs.nixlore.dev>
+In-Reply-To: <54425.rc250536562@nixpkgs.nixlore.dev>
+References: <54425@nixpkgs.nixlore.dev> <54425.rc250536562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54539/commits/622f97ac2b94dc3b2be38fce8de7ab6524daba00
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54425#discussion_r250612557
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Avoid loading code from the NIX_PATH as it prevents pinning
----
- nixos/modules/virtualisation/google-compute-image.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/weasyprint/default.nix b/pkgs/development/python-modules/weasyprint/default.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +
+> +    rm weasyprint/tests/test_{api,pdf,unicode}.py
+> +    rm weasyprint/tests/test_layout/test_inline.py
+> +  '';
+> +
+> +  postInstall = ''
+> +    wrapProgram $out/bin/weasyprint \
+> +      --set LD_LIBRARY_PATH $LD_LIBRARY_PATH
 
-diff --git a/nixos/modules/virtualisation/google-compute-image.nix b/nixos/modules/virtualisation/google-compute-image.nix
-index 2cd64e8e2e41..b2bdab0c8d32 100644
---- a/nixos/modules/virtualisation/google-compute-image.nix
-+++ b/nixos/modules/virtualisation/google-compute-image.nix
-@@ -18,7 +18,7 @@ in
-       rm $out/disk.raw
-       popd
-     '';
--    configFile = <nixpkgs/nixos/modules/virtualisation/google-compute-config.nix>;
-+    configFile = ./google-compute-config.nix;
-     format = "raw";
-     inherit diskSize;
-     inherit config lib pkgs;
+If you're at it, yes, fonconfig should be patched in as well.
+
+There's no value in running flake8 tests and you can hence safely disable them. However, that might be more work than just adding an exception for the respective lines. See http://flake8.pycqa.org/en/3.1.1/user/ignoring-errors.html#in-line-ignoring-errors.
