@@ -1,35 +1,42 @@
-From: "tadeokondrak" <tadeokondrak@users.noreply.github.com>
+From: "Tadeo Kondrak" <me@tadeo.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Update wine{stable,unstable,staging,mono}
-Date: Thu, 24 Jan 2019 01:13:04 +0000
-Message-ID: <54522@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] wine{unstable,staging}: 4.0-rc5 -> 4.0
+Date: Thu, 24 Jan 2019 01:13:05 +0000
+Message-ID: <54522.patch.1838df987faf@nixpkgs.nixlore.dev>
+In-Reply-To: <54522@nixpkgs.nixlore.dev>
+References: <54522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54522/commits/1838df987fafba190f3dc8bfc11a6acec7db89f9
 X-GitHub-Login: tadeokondrak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Wine 4 was released.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/emulators/wine/sources.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54522
-base-commit: 6373854017d64e9a1a00488a6543a1f4dd39637d
+diff --git a/pkgs/misc/emulators/wine/sources.nix b/pkgs/misc/emulators/wine/sources.nix
+index 2fcb38c0a1eb..1d898da08404 100644
+--- a/pkgs/misc/emulators/wine/sources.nix
++++ b/pkgs/misc/emulators/wine/sources.nix
+@@ -39,16 +39,16 @@ in rec {
+ 
+   unstable = fetchurl rec {
+     # NOTE: Don't forget to change the SHA256 for staging as well.
+-    version = "4.0-rc5";
++    version = "4.0";
+     url = "https://dl.winehq.org/wine/source/4.0/wine-${version}.tar.xz";
+-    sha256 = "0nx5ahahfnmimd2b7zh2wx36b877vad10i2kr2zib9m9b2w8wyfd";
++    sha256 = "0k8d90mgjzv8vjspmnxzr3i5mbccxnbr9hf03q1bpf5jjppcsdk7";
+     inherit (stable) mono gecko32 gecko64;
+   };
+ 
+   staging = fetchFromGitHub rec {
+     # https://github.com/wine-staging/wine-staging/releases
+     inherit (unstable) version;
+-    sha256 = "0smp6ngs77vk1yg0saavhhn7kmi9ri8y8gc3vcgg837ycwg5i5qb";
++    sha256 = "1xfbmpjvzkgjg95x5d36raz3hp0qcdaim0n5hw9im0xjnwb83am9";
+     owner = "wine-staging";
+     repo = "wine-staging";
+     rev = "v${version}";
