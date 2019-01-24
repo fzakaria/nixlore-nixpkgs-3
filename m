@@ -1,27 +1,57 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "hyperfekt" <adni.online@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/spotify: init
-Date: Thu, 24 Jan 2019 13:17:35 +0000
-Message-ID: <54538@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/spotify: init This module enables local track sync via LAN.
+Date: Thu, 24 Jan 2019 13:17:36 +0000
+Message-ID: <54538.patch.7b079eab58fb@nixpkgs.nixlore.dev>
+In-Reply-To: <54538@nixpkgs.nixlore.dev>
+References: <54538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54538/commits/7b079eab58fb1cd1f4aafd7742ba9923e6fcf272
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Syncing only locally available tracks from a desktop computer to mobile devices via the local network requires an opened port to work.
-When testing this module please mind that the desktop client may have to be restarted once or twice for successful discovery.
-
-###### Things done
-
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/programs/spotify.nix | 32 ++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 nixos/modules/programs/spotify.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54538
-base-commit: be89ca5564979200609025f7c2e56ed120bc0e00
+diff --git a/nixos/modules/programs/spotify.nix b/nixos/modules/programs/spotify.nix
+new file mode 100644
+index 000000000000..2b5563431ff6
+--- /dev/null
++++ b/nixos/modules/programs/spotify.nix
+@@ -0,0 +1,32 @@
++{ config, pkgs, lib, ... }:
++
++with lib;
++
++let
++  cfg = config.programs.spotify;
++
++  localDiscoveryPort = 57621;
++in
++{
++  options.programs.spotify = {
++    enable = mkEnableOption ''
++      The first party client for the Spotify music streaming service.
++    '';
++
++    package = mkOption {
++      type = types.package;
++      default = pkgs.spotify;
++      defaultText = "pkgs.spotify";
++      description = ''
++        The Spotify client package to be used.
++      '';
++    };
++  };
++
++  config = mkIf cfg.enable {
++    environment.systemPackages = [ cfg.package ];
++
++    # Needed to sync local tracks with devices in the LAN.
++    networking.firewall.allowedTCPPorts = [ localDiscoveryPort ];
++  };
++}
