@@ -1,35 +1,17 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/httpd: add details of log filename change to 19.03 release notes
-Date: Thu, 24 Jan 2019 04:19:42 +0000
-Message-ID: <54529.patch.8569be933509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/httpd: rename apache log files to have a .log file extension
+Date: Thu, 24 Jan 2019 04:25:37 +0000
+Message-ID: <54529.c457062641@nixpkgs.nixlore.dev>
 In-Reply-To: <54529@nixpkgs.nixlore.dev>
 References: <54529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54529/commits/8569be93350974cdd59194113404b10cbc1c13a8
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54529#issuecomment-457062641
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-1903.xml | 6 ++++++
- 1 file changed, 6 insertions(+)
+This pull request has been mentioned on **Nix community**. There might be relevant details there:
 
-diff --git a/nixos/doc/manual/release-notes/rl-1903.xml b/nixos/doc/manual/release-notes/rl-1903.xml
-index c90702cb3884..7ccbf65dd46a 100644
---- a/nixos/doc/manual/release-notes/rl-1903.xml
-+++ b/nixos/doc/manual/release-notes/rl-1903.xml
-@@ -430,6 +430,12 @@
-        of maintainers.
-      </para>
-    </listitem>
-+   <listitem>
-+     <para>
-+       The httpd service now saves log files with a .log file extension by default for
-+       easier integration with the logrotate service.
-+     </para>
-+   </listitem>
-    <listitem>
-      <para>
-        The owncloud server packages and httpd subservice module were removed
+https://discourse.nixos.org/t/nixos-19-03-feature-freeze/1950/6
