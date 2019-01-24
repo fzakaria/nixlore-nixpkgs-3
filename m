@@ -1,15 +1,27 @@
-From: "leo60228" <leo60228@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Remove old Julia versions
-Date: Thu, 24 Jan 2019 18:09:14 +0000
-Message-ID: <51506.c457298709@nixpkgs.nixlore.dev>
-In-Reply-To: <51506@nixpkgs.nixlore.dev>
-References: <51506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dwm-status: add module
+Date: Thu, 24 Jan 2019 18:59:39 +0000
+Message-ID: <51319.rc250736051@nixpkgs.nixlore.dev>
+In-Reply-To: <51319.rc250388329@nixpkgs.nixlore.dev>
+References: <51319@nixpkgs.nixlore.dev> <51319.rc250388329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51506#issuecomment-457298709
-X-GitHub-Login: leo60228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51319#discussion_r250736051
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It'd be nice if a less hacky version of this gist was in Nixpkgs master. https://gist.github.com/leo60228/24a12d56f69e654ddd0903c41fd137bf
+> diff --git a/nixos/modules/programs/dwm-status.nix b/nixos/modules/programs/dwm-status.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +        description = ''
+> +          Whether to enable dwm-status user service.
+> +        '';
+> +      };
+> +
+> +      order = mkOption {
+> +        type = types.listOf (types.enum [ "audio" "backlight" "battery" "cpu_load" "network" "time" ]);
+> +        description = ''
+
+Hmm alright let's leave it without at default
