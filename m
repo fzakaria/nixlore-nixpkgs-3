@@ -1,48 +1,17 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dvc: init at 0.24.3
-Date: Thu, 24 Jan 2019 04:59:30 +0000
-Message-ID: <54530.c457067491@nixpkgs.nixlore.dev>
-In-Reply-To: <54530@nixpkgs.nixlore.dev>
-References: <54530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib/modules: Change mkAliasOptionModule to use the priority for the alias
+Date: Thu, 24 Jan 2019 05:14:45 +0000
+Message-ID: <54528.c457069728@nixpkgs.nixlore.dev>
+In-Reply-To: <54528@nixpkgs.nixlore.dev>
+References: <54528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54530#issuecomment-457067491
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54528#issuecomment-457069728
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should it be like:
+This pull request has been mentioned on **Nix community**. There might be relevant details there:
 
-```
-  propagatedBuildInputs = [
-    ply
-    configparser
-    zc_lockfile
-    future
-    colorama
-    configobj
-    networkx
-    pyyaml
-    GitPython
-    setuptools
-    nanotime
-    pyasn1
-    schema
-    jsonpath_rw
-    requests
-    grandalf
-    asciimatics
-    distro
-    appdirs
-  ]
-  ++ lib.optional enableGoogle google_cloud_storage
-  ++ lib.optional enableAWS boto3
-  ++ lib.optional enableAzure azure-storage-blob
-  ++ lib.optional enableSSH paramiko;
-```
-?
-
----
-
-I have done this with option flags.
+https://discourse.nixos.org/t/nix-online-meetup/1919/4
