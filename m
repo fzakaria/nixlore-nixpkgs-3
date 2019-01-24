@@ -1,27 +1,30 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] sourcehut: init
-Date: Thu, 24 Jan 2019 15:16:46 +0000
-Message-ID: <54425.rc250646489@nixpkgs.nixlore.dev>
-In-Reply-To: <54425@nixpkgs.nixlore.dev>
-References: <54425@nixpkgs.nixlore.dev>
+Date: Thu, 24 Jan 2019 15:17:57 +0000
+Message-ID: <54425.rc250647003@nixpkgs.nixlore.dev>
+In-Reply-To: <54425.r196082928@nixpkgs.nixlore.dev>
+References: <54425@nixpkgs.nixlore.dev> <54425.r196082928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54425#discussion_r250646489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54425#discussion_r250647003
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/weasyprint/default.nix b/pkgs/development/python-modules/weasyprint/default.nix
-> @@ -0,0 +1,68 @@
+> diff --git a/pkgs/development/python-modules/weasyprint/ld-library-path.patch b/pkgs/development/python-modules/weasyprint/ld-library-path.patch
+> @@ -0,0 +1,36 @@
 > [...]
-> +    substituteInPlace weasyprint/fonts.py \
-> +      --subst-var-by libpangoft2-1-0 ${lib.makeLibraryPath [ pango ]}/libpangoft2-1.0.so \
-> +      --subst-var-by libfontconfig ${lib.makeLibraryPath [ fontconfig ]}/libfontconfig.so.1
-> +
-> +    substituteInPlace weasyprint/text.py \
-> +      --subst-var-by libgobject-2-0 ${lib.makeLibraryPath [ glib ]}/libgobject-2.0.so \
-> +      --subst-var-by libpango-1-0 ${lib.makeLibraryPath [ pango ]}/libpango-1.0.so \
-> +      --subst-var-by libpangocairo-1-0 ${lib.makeLibraryPath [ pango ]}/libpangocairo-1.0.so
+> +     return ffi.dlopen(names[0])  # pragma: no cover
+> + 
+> + 
+> +-gobject = dlopen(ffi, 'gobject-2.0', 'libgobject-2.0-0', 'libgobject-2.0.so',
+> ++gobject = dlopen(ffi, 'gobject-2.0', 'libgobject-2.0-0', '@libgobject-2-0@', # noqa: E261,E501
+> +                  'libgobject-2.0.dylib')
+> +-pango = dlopen(ffi, 'pango-1.0', 'libpango-1.0-0', 'libpango-1.0.so',
+> ++pango = dlopen(ffi, 'pango-1.0', 'libpango-1.0-0', '@libpango-1-0@', # noqa: E261,E501
 
-Why not use `substituteAll`? That's at least what I usually do but it's up to personal preference.
+```suggestion
++pango = dlopen(ffi, '@libpango-1-0@') # noqa: E261,E501
+```
+No need to have multiple options if we already know the one.
