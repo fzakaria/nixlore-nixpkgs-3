@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dvc: init at 0.24.3
-Date: Thu, 24 Jan 2019 09:35:51 +0000
-Message-ID: <54530.c457129773@nixpkgs.nixlore.dev>
-In-Reply-To: <54530@nixpkgs.nixlore.dev>
-References: <54530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncurses: use github mirror
+Date: Thu, 24 Jan 2019 09:38:53 +0000
+Message-ID: <54419.c457130719@nixpkgs.nixlore.dev>
+In-Reply-To: <54419@nixpkgs.nixlore.dev>
+References: <54419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54530#issuecomment-457129773
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54419#issuecomment-457130719
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Theres's a problem here: iterative/dvc#1509 (comment)
-
-I don't have any problem executing dvc.
+I've cherry-picked it to `staging-18.09`.
