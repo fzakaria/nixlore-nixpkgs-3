@@ -1,33 +1,36 @@
-From: "Tadeo Kondrak" <me@tadeo.ca>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers/maintainer-list: add PGP fingerprint
-Date: Thu, 24 Jan 2019 01:21:58 +0000
-Message-ID: <54523.patch.ba8b4121f5ec@nixpkgs.nixlore.dev>
-In-Reply-To: <54523@nixpkgs.nixlore.dev>
-References: <54523@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] redmine: add missing 'migrate' command prior to starting the application
+Date: Thu, 24 Jan 2019 02:06:43 +0000
+Message-ID: <54524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54523/commits/ba8b4121f5ec808e0b276a8a1473f7988ccc2d8d
-X-GitHub-Login: tadeokondrak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54524
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+required for plugins with a database component
+see: http://www.redmine.org/projects/redmine/wiki/Plugins
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 520ab24117a5..038be8137b40 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -4381,6 +4381,10 @@
-     email = "me@tadeo.ca";
-     github = "tadeokondrak";
-     name = "Tadeo Kondrak";
-+    keys = [{
-+      longkeyid = "ed25519/0xFBE607FCC49516D3";
-+      fingerprint = "0F2B C0C7 E77C 5B42 AC5B  4C18 FBE6 07FC C495 16D3";
-+    }];
-   };
-   tadfisher = {
-     email = "tadfisher@gmail.com";
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54524
+base-commit: 9310fc3e1345d35afec56e2ba3261f5f627576c6
