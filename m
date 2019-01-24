@@ -1,12 +1,12 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/lidarr: Add test for lidarr to ensure startup
-Date: Thu, 24 Jan 2019 22:13:58 +0000
-Message-ID: <54559.patch.eb356ef3f890@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/jackett: Add test for jackett to ensure startup
+Date: Thu, 24 Jan 2019 22:13:59 +0000
+Message-ID: <54559.patch.3df02c6c03f8@nixpkgs.nixlore.dev>
 In-Reply-To: <54559@nixpkgs.nixlore.dev>
 References: <54559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54559/commits/eb356ef3f890065b7ce650c41988870b83b36a6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54559/commits/3df02c6c03f88bf1db14950feccb79300712fe41
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,43 +14,43 @@ Content-Transfer-Encoding: 8bit
 
 ---
  nixos/tests/all-tests.nix |  1 +
- nixos/tests/lidarr.nix    | 18 ++++++++++++++++++
+ nixos/tests/jackett.nix   | 18 ++++++++++++++++++
  2 files changed, 19 insertions(+)
- create mode 100644 nixos/tests/lidarr.nix
+ create mode 100644 nixos/tests/jackett.nix
 
 diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index d679c4e6e068..4a7235b748b5 100644
+index 4a7235b748b5..7bc2f3076f1e 100644
 --- a/nixos/tests/all-tests.nix
 +++ b/nixos/tests/all-tests.nix
-@@ -120,6 +120,7 @@ in
-   latestKernel.login = handleTest ./login.nix { latestKernel = true; };
-   ldap = handleTest ./ldap.nix {};
-   leaps = handleTest ./leaps.nix {};
-+  lidarr = handleTest ./lidarr.nix {};
-   #lightdm = handleTest ./lightdm.nix {};
-   login = handleTest ./login.nix {};
-   #logstash = handleTest ./logstash.nix {};
-diff --git a/nixos/tests/lidarr.nix b/nixos/tests/lidarr.nix
+@@ -107,6 +107,7 @@ in
+   initrdNetwork = handleTest ./initrd-network.nix {};
+   installer = handleTest ./installer.nix {};
+   ipv6 = handleTest ./ipv6.nix {};
++  jackett = handleTest ./jackett.nix {};
+   jenkins = handleTest ./jenkins.nix {};
+   #kafka = handleTest ./kafka.nix {}; # broken since openjdk: 8u181 -> 8u192
+   kerberos = handleTest ./kerberos/default.nix {};
+diff --git a/nixos/tests/jackett.nix b/nixos/tests/jackett.nix
 new file mode 100644
-index 000000000000..58bf82503f8c
+index 000000000000..399a0c272327
 --- /dev/null
-+++ b/nixos/tests/lidarr.nix
++++ b/nixos/tests/jackett.nix
 @@ -0,0 +1,18 @@
 +import ./make-test.nix ({ lib, ... }:
 +
 +with lib;
 +
 +rec {
-+  name = "lidarr";
++  name = "jackett";
 +  meta.maintainers = with maintainers; [ etu ];
 +
 +  nodes.machine =
 +    { pkgs, ... }:
-+    { services.lidarr.enable = true; };
++    { services.jackett.enable = true; };
 +
 +  testScript = ''
-+    $machine->waitForUnit('lidarr.service');
-+    $machine->waitForOpenPort('8686');
-+    $machine->succeed("curl --fail http://localhost:8686/");
++    $machine->waitForUnit('jackett.service');
++    $machine->waitForOpenPort('9117');
++    $machine->succeed("curl --fail http://localhost:9117/");
 +  '';
 +})
