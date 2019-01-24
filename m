@@ -1,38 +1,35 @@
-From: "Roman Volosatovs" <rvolosatovs@riseup.net>
+From: "vidbina" <vidbina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] go_1_11: 1.11.4 -> 1.11.5
-Date: Thu, 24 Jan 2019 11:45:27 +0000
-Message-ID: <54535.patch.0372ae74b05d@nixpkgs.nixlore.dev>
-In-Reply-To: <54535@nixpkgs.nixlore.dev>
-References: <54535@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Update ganttproject-bin from 2.7.2 to 2.8.10
+Date: Thu, 24 Jan 2019 11:46:39 +0000
+Message-ID: <54536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54535/commits/0372ae74b05d06930e571a03042e2a656e29708b
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54536
+X-GitHub-Login: vidbina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/go/1.11.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/go/1.11.nix b/pkgs/development/compilers/go/1.11.nix
-index ab4c7e6ae63e..402fa520f48b 100644
---- a/pkgs/development/compilers/go/1.11.nix
-+++ b/pkgs/development/compilers/go/1.11.nix
-@@ -28,13 +28,13 @@ in
- 
- stdenv.mkDerivation rec {
-   name = "go-${version}";
--  version = "1.11.4";
-+  version = "1.11.5";
- 
-   src = fetchFromGitHub {
-     owner = "golang";
-     repo = "go";
-     rev = "go${version}";
--    sha256 = "036nc17hffy0gcfs9j64qzwpjry65znbm4klf2h0xn81dp8d6mxk";
-+    sha256 = "0d45057rc0bngq0nja847cagxji42qmlywr68f0dkg51im8nyr9y";
-   };
- 
-   # perl is used for testing go vet
+I'm starting to use GanttProject and needed the latest update, then I also added a configuration option for anti-aliasing because I'm on a high-res display but don't want to force everyone to deal with AA as well.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54536
+base-commit: a2736d27d16aecd1f2179e07db23bf1b6c0c4c46
