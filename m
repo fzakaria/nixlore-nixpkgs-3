@@ -1,27 +1,27 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] sourcehut: init
-Date: Thu, 24 Jan 2019 16:29:29 +0000
-Message-ID: <54425.rc250680467@nixpkgs.nixlore.dev>
-In-Reply-To: <54425.rc250646489@nixpkgs.nixlore.dev>
-References: <54425@nixpkgs.nixlore.dev> <54425.rc250646489@nixpkgs.nixlore.dev>
+Date: Thu, 24 Jan 2019 16:38:33 +0000
+Message-ID: <54425.rc250684293@nixpkgs.nixlore.dev>
+In-Reply-To: <54425.rc250643998@nixpkgs.nixlore.dev>
+References: <54425@nixpkgs.nixlore.dev> <54425.rc250643998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54425#discussion_r250680467
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54425#discussion_r250684293
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/weasyprint/default.nix b/pkgs/development/python-modules/weasyprint/default.nix
-> @@ -0,0 +1,68 @@
+> diff --git a/pkgs/applications/version-management/sr-ht/default.nix b/pkgs/applications/version-management/sr-ht/default.nix
+> @@ -0,0 +1,31 @@
 > [...]
-> +    substituteInPlace weasyprint/fonts.py \
-> +      --subst-var-by libpangoft2-1-0 ${lib.makeLibraryPath [ pango ]}/libpangoft2-1.0.so \
-> +      --subst-var-by libfontconfig ${lib.makeLibraryPath [ fontconfig ]}/libfontconfig.so.1
+> +        version = "2.10.6";
 > +
-> +    substituteInPlace weasyprint/text.py \
-> +      --subst-var-by libgobject-2-0 ${lib.makeLibraryPath [ glib ]}/libgobject-2.0.so \
-> +      --subst-var-by libpango-1-0 ${lib.makeLibraryPath [ pango ]}/libpango-1.0.so \
-> +      --subst-var-by libpangocairo-1-0 ${lib.makeLibraryPath [ pango ]}/libpangocairo-1.0.so
+> +        src = oldAttrs.src.override {
+> +          inherit version;
+> +          sha256 = "03vcgklykny0g0wpvqmy8p6azi2s078317wgb2xjv5m2rs9sjb52";
+> +        };
+> +      });
+> +    };
 
-Like instead of doing `@libgobject-2-0@` do `@glib@/lib/libgobject-2.0.so`? That would be fine but the `fontconfig` would still have to be manually patched since it resides in `fontconfig.lib`.
+All of them? I had the impression only core and meta would ever be used as modules. And no, I really don't think there's any use in having them in `python-packages.nix`.
