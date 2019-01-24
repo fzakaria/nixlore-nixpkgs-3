@@ -1,18 +1,31 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "pjones" <pjones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Loads qt plugin paths as registered...
-Date: Thu, 24 Jan 2019 16:00:14 +0000
-Message-ID: <44047.c457250444@nixpkgs.nixlore.dev>
-In-Reply-To: <44047@nixpkgs.nixlore.dev>
-References: <44047@nixpkgs.nixlore.dev>
+Subject: Re: Restarting containers is broken
+Date: Thu, 24 Jan 2019 18:01:29 +0000
+Message-ID: <43652.c457295548@nixpkgs.nixlore.dev>
+In-Reply-To: <43652@nixpkgs.nixlore.dev>
+References: <43652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44047#issuecomment-457250444
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43652#issuecomment-457295548
+X-GitHub-Login: pjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Extending @timokau's comment a bit:
-Especially when [looking at the history](https://github.com/NixOS/nixpkgs/search?q=wrapGappsHook&type=Commits) and how often packages somehow broken, because `wrapGAppsHook` wasn't there, I'd also favour fixing this in our version of `qt` itself, rather than in a wrapper.
+I'm experiencing this with NixOps created containers.  `journalctl` reports:
 
-There might be users not very deep into packaging for NixOS (so for sure don't know about the wrapper) trying to get binaries linked with qt to work - it would be good if qt just did the right thing (tm).
+```
+-- Unit container@eic.service has begun starting up.
+Jan 24 10:58:36 elphaba systemd[1]: Requested transaction contradicts existing jobs: Transaction is destructive.
+Jan 24 10:58:36 elphaba systemd-machined[1089]: Failed to stop machine scope: Transaction is destructive.
+Jan 24 10:58:36 elphaba container eic[27807]: Spawning container eic on /var/lib/containers/eic.
+Jan 24 10:58:36 elphaba container eic[27807]: Press ^] three times within 1s to kill container.
+Jan 24 10:58:36 elphaba container eic[27807]: /etc/localtime does not point into /usr/share/zoneinfo/, not updating co>
+Jan 24 10:58:36 elphaba container eic[27807]: Failed to register machine: Machine 'eic' already exists
+Jan 24 10:58:36 elphaba systemd[1]: container@eic.service: Main process exited, code=exited, status=1/FAILURE
+Jan 24 10:58:36 elphaba systemd[1]: container@eic.service: Failed with result 'exit-code'.
+Jan 24 10:58:36 elphaba systemd[1]: Failed to start Container 'eic'.
+-- Subject: Unit container@eic.service has failed
+```
+
+I'm running the latest build of NixOS 18.09.
