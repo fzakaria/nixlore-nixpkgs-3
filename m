@@ -1,31 +1,31 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Networkmanager: rename service to match upstream
-Date: Thu, 24 Jan 2019 00:25:59 +0000
-Message-ID: <51382.rc250425852@nixpkgs.nixlore.dev>
-In-Reply-To: <51382.patch.3f9ac24d5310@nixpkgs.nixlore.dev>
-References: <51382@nixpkgs.nixlore.dev> <51382.patch.3f9ac24d5310@nixpkgs.nixlore.dev>
+Subject: Re: gdb does not work on macOS Mojave
+Date: Thu, 24 Jan 2019 09:03:25 +0000
+Message-ID: <51293.c457119536@nixpkgs.nixlore.dev>
+In-Reply-To: <51293@nixpkgs.nixlore.dev>
+References: <51293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51382#discussion_r250425852
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51293#issuecomment-457119536
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/modem-manager/default.nix b/pkgs/tools/networking/modem-manager/default.nix
-> @@ -27,30 +27,16 @@ stdenv.mkDerivation rec {
-> [...]
-> -    while rmdir $DIR 2>/dev/null; do
-> -      DIR="$(dirname "$DIR")"
-> -    done
-> -
->      # systemd in NixOS doesn't use `systemctl enable`, so we need to establish
->      # aliases ourselves.
-> -    ln -s $out/etc/systemd/system/modem-manager.service \
-> +    ln -s $out/etc/systemd/system/ModemManager.service \
+Still not working.
 
-While you are here
-```suggestion
-    ln --relative -s $out/etc/systemd/system/ModemManager.service \
+I'm not sure how `gdb` uses `binutils`. The binary isn't linked against it:
+
 ```
-This should fix https://github.com/NixOS/nixpkgs/issues/41055.
+% otool -L gdb
+gdb:
+	/nix/store/idgg2ss7a457f6mj5vq8pmhj31a2dmdv-readline-6.3p08/lib/libreadline.6.dylib (compatibility version 6.0.0, current version 6.3.0)
+	/nix/store/14r7mlpqpmyasbfvccskzld7lzh48572-zlib-1.2.11/lib/libz.dylib (compatibility version 1.0.0, current version 1.2.11)
+	/nix/store/mxw8k3jjag288cjk7qk4aycvcqsh000y-ncurses-6.1-20190112/lib/libncursesw.6.dylib (compatibility version 6.0.0, current version 6.0.0)
+	/nix/store/4n305f16w7z7csw2lsflr379biid9aph-Libsystem-osx-10.11.6/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1226.10.1)
+	/nix/store/x6vai6pdzmmr5mqhwbr86qz76ffxqsl4-python3-3.7.2/lib/libpython3.7m.dylib (compatibility version 3.7.0, current version 3.7.0)
+	@rpath/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 1454.90.0)
+	/nix/store/hm91n39fnhp2nn6njpnmr66b91yd1sl5-expat-2.2.6/lib/libexpat.1.dylib (compatibility version 8.0.0, current version 8.8.0)
+	/nix/store/06pj3piyaxryxd6sasrdmz45m6chchvv-mpfr-4.0.1/lib/libmpfr.6.dylib (compatibility version 7.0.0, current version 7.1.0)
+	/nix/store/7b8af3z6pp4v89h8b350afchsh0c534r-libc++-5.0.2/lib/libc++.1.0.dylib (compatibility version 1.0.0, current version 1.0.0)
+```
