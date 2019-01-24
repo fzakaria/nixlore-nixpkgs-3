@@ -1,15 +1,24 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] llvmPackages: 5 -> 7 on Linux, keep Darwin at 5 until fixed
-Date: Thu, 24 Jan 2019 15:10:08 +0000
-Message-ID: <49402.c457231151@nixpkgs.nixlore.dev>
-In-Reply-To: <49402@nixpkgs.nixlore.dev>
-References: <49402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mysql: Support bootstrapping a Galera cluster
+Date: Thu, 24 Jan 2019 16:39:50 +0000
+Message-ID: <49497.rc250684816@nixpkgs.nixlore.dev>
+In-Reply-To: <49497.rc250365831@nixpkgs.nixlore.dev>
+References: <49497@nixpkgs.nixlore.dev> <49497.rc250365831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49402#issuecomment-457231151
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49497#discussion_r250684816
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can hardly guess the amount of breakage, but I'd hope almost all will be built-time.  It might be worth creating a separate x86_64-linux -only jobset on Hydra just for this, so that these regressions get separated from others.
+> diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
+> @@ -274,7 +274,8 @@ in
+>          serviceConfig = {
+>            Type = if hasNotify then "notify" else "simple";
+>            RuntimeDirectory = "mysqld";
+> -          ExecStart = "${mysql}/bin/mysqld --defaults-file=/etc/my.cnf ${mysqldOptions}";
+> +          # The last two environment variables are used for starting Galera clusters
+> +          ExecStart = "${mysql}/bin/mysqld --defaults-file=/etc/my.cnf ${mysqldOptions} ''$_WSREP_NEW_CLUSTER ''$_WSREP_START_POSITION";
+
+@Infinisil Fixed and rebased again. Should be good this time.
