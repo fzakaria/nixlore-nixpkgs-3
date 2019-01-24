@@ -1,19 +1,24 @@
-From: "luzpaz" <luzpaz@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update SweetHome3D to 6.2
-Date: Thu, 24 Jan 2019 18:49:21 +0000
-Message-ID: <54549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: patch missing mimetype database
+Date: Thu, 24 Jan 2019 18:49:47 +0000
+Message-ID: <54377.rc250732772@nixpkgs.nixlore.dev>
+In-Reply-To: <54377.rc250414720@nixpkgs.nixlore.dev>
+References: <54377@nixpkgs.nixlore.dev> <54377.rc250414720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54549
-X-GitHub-Login: luzpaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54377#discussion_r250732772
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-http://sweethome3d.com/blog/2019/01/24/sweet_home_3d_6_1.html  
-http://sweethome3d.com/history.jsp  
+> diff --git a/pkgs/development/compilers/go/1.11.nix b/pkgs/development/compilers/go/1.11.nix
+> @@ -56,6 +57,10 @@ stdenv.mkDerivation rec {
+>      substituteInPlace misc/cgo/testcarchive/carchive_test.go \
+>        --replace '#!/usr/bin/env bash' '#!${stdenv.shell}'
+>  
+> +    # Patch the mimetype database location which is missing on NixOS.
+> +    substituteInPlace src/mime/type_unix.go \
+> +      --replace '/etc/mime.types' '${mailcap}/etc/mime.types'
 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/misc/sweethome3d/default.nix
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/54549
+Ah I see, didn't know that
