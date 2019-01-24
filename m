@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Gerschtli" <Gerschtli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] usbutils: patch hashbang of lsusb.py
-Date: Thu, 24 Jan 2019 13:31:42 +0000
-Message-ID: <51312.c457197215@nixpkgs.nixlore.dev>
-In-Reply-To: <51312@nixpkgs.nixlore.dev>
-References: <51312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dwm-status: add module
+Date: Thu, 24 Jan 2019 14:00:15 +0000
+Message-ID: <51319.rc250615240@nixpkgs.nixlore.dev>
+In-Reply-To: <51319.rc250388329@nixpkgs.nixlore.dev>
+References: <51319@nixpkgs.nixlore.dev> <51319.rc250388329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51312#issuecomment-457197215
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51319#discussion_r250615240
+X-GitHub-Login: Gerschtli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The other binary is also called `lsusb` but without `.py` extension. That would be a bit confusing.
+> diff --git a/nixos/modules/programs/dwm-status.nix b/nixos/modules/programs/dwm-status.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +        description = ''
+> +          Whether to enable dwm-status user service.
+> +        '';
+> +      };
+> +
+> +      order = mkOption {
+> +        type = types.listOf (types.enum [ "audio" "backlight" "battery" "cpu_load" "network" "time" ]);
+> +        description = ''
+
+I can't think of a sensible default.. I could probably enable all, or only time, I don't know
