@@ -1,27 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] iwd: 0.12 -> 0.14
-Date: Wed, 23 Jan 2019 23:30:37 +0000
-Message-ID: <54125.rc250414523@nixpkgs.nixlore.dev>
-In-Reply-To: <54125.rc248559404@nixpkgs.nixlore.dev>
-References: <54125@nixpkgs.nixlore.dev> <54125.rc248559404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autoconf-archive: 2018.03.13 -> 2019.01.06
+Date: Thu, 24 Jan 2019 00:02:53 +0000
+Message-ID: <54256.merged.1548288173@nixpkgs.nixlore.dev>
+In-Reply-To: <54256@nixpkgs.nixlore.dev>
+References: <54256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54125#discussion_r250414523
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54256
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/iwd/default.nix b/pkgs/os-specific/linux/iwd/default.nix
-> @@ -32,9 +32,6 @@ in stdenv.mkDerivation rec {
-> [...]
->    ];
->  
-> -  # Enable when it works again
-> -  enableParallelBuilding = false;
-> -
->    configureFlags = [
->      "--with-dbus-datadir=$(out)/etc/"
->      "--with-dbus-busdir=$(out)/usr/share/dbus-1/system-services/"
-
-Also maybe use `placeholder`.
+Merged into master as 44a660e54e06a310019ecb302b1b6ff27a1539b3.
