@@ -1,23 +1,36 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/google-compute-image: don't use <nixpkgs>
-Date: Thu, 24 Jan 2019 14:34:07 +0000
-Message-ID: <54539.rc250628223@nixpkgs.nixlore.dev>
-In-Reply-To: <54539.rc250626895@nixpkgs.nixlore.dev>
-References: <54539@nixpkgs.nixlore.dev> <54539.rc250626895@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [WIP] home-assistant: 0.85.1 -> 0.86.4
+Date: Thu, 24 Jan 2019 14:40:48 +0000
+Message-ID: <54541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54539#discussion_r250628223
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54541
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/google-compute-config.nix b/nixos/modules/virtualisation/google-compute-config.nix
-> @@ -1,5 +1,5 @@
->  { ... }:
-> 
->  {
-> -  imports = [ <nixpkgs/nixos/modules/virtualisation/google-compute-image.nix> ];
-> +  imports = [ ./google-compute-image.nix ];
+###### Motivation for this change
+https://www.home-assistant.io/blog/2019/01/23/release-86/
 
-Okay, maybe we should rename this file to `google-compute-config.nix.tpl` in that case to make it clear that it's not meant to be used?
+I'm still in the process of adding a `lovelaceConfig` option to the NixOS module. I have however no experience with Lovelace and hope one of you guys might have some insight into wether this seems useful and what to think about when adding it.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54541
+base-commit: 5ba46866cf9d40ac2bd07c3beef332f8822767ad
