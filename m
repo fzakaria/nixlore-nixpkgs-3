@@ -1,31 +1,15 @@
-From: "pjones" <pjones@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Restarting containers is broken
-Date: Thu, 24 Jan 2019 18:01:29 +0000
-Message-ID: <43652.c457295548@nixpkgs.nixlore.dev>
-In-Reply-To: <43652@nixpkgs.nixlore.dev>
-References: <43652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Loads qt plugin paths as registered...
+Date: Thu, 24 Jan 2019 18:53:53 +0000
+Message-ID: <44047.c457313590@nixpkgs.nixlore.dev>
+In-Reply-To: <44047@nixpkgs.nixlore.dev>
+References: <44047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43652#issuecomment-457295548
-X-GitHub-Login: pjones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44047#issuecomment-457313590
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm experiencing this with NixOps created containers.  `journalctl` reports:
-
-```
--- Unit container@eic.service has begun starting up.
-Jan 24 10:58:36 elphaba systemd[1]: Requested transaction contradicts existing jobs: Transaction is destructive.
-Jan 24 10:58:36 elphaba systemd-machined[1089]: Failed to stop machine scope: Transaction is destructive.
-Jan 24 10:58:36 elphaba container eic[27807]: Spawning container eic on /var/lib/containers/eic.
-Jan 24 10:58:36 elphaba container eic[27807]: Press ^] three times within 1s to kill container.
-Jan 24 10:58:36 elphaba container eic[27807]: /etc/localtime does not point into /usr/share/zoneinfo/, not updating co>
-Jan 24 10:58:36 elphaba container eic[27807]: Failed to register machine: Machine 'eic' already exists
-Jan 24 10:58:36 elphaba systemd[1]: container@eic.service: Main process exited, code=exited, status=1/FAILURE
-Jan 24 10:58:36 elphaba systemd[1]: container@eic.service: Failed with result 'exit-code'.
-Jan 24 10:58:36 elphaba systemd[1]: Failed to start Container 'eic'.
--- Subject: Unit container@eic.service has failed
-```
-
-I'm running the latest build of NixOS 18.09.
+I still need to *test* an assumption before speaking (and I hate to comment before testing it), but I think the hook might not solve the most damaging bug (#47552) where installing through nix-env can break the whole plasma session. (This is 100% an assumption and not verified, I have not even checked the wrapper's implementation and may be 100% wrong and kinda hope to be wrong here.) I also need to re-check whether this PR (#44047) fixes it, I think I verified and it did, but I need to re-check. The main issue here is that I need to go back to a 5.11 Qt world since it needs to happen between two minor releases (and maybe other factors?).
