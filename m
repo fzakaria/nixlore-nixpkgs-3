@@ -1,25 +1,19 @@
-From: "larkery" <larkery@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SDDM Autologin issues after update
-Date: Wed, 23 Jan 2019 14:53:30 +0000
-Message-ID: <46912.c456830678@nixpkgs.nixlore.dev>
-In-Reply-To: <46912@nixpkgs.nixlore.dev>
-References: <46912@nixpkgs.nixlore.dev>
+Subject: Re: glibc 2.27 -> 2.27+fixes, 2.28?
+Date: Thu, 24 Jan 2019 01:50:36 +0000
+Message-ID: <46890.c457035924@nixpkgs.nixlore.dev>
+In-Reply-To: <46890@nixpkgs.nixlore.dev>
+References: <46890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46912#issuecomment-456830678
-X-GitHub-Login: larkery
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46890#issuecomment-457035924
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Furthermore, switching to 
+Just noting that 2.29 is scheduled for release on the 1st of February. To make things more "interesting" re: bootstrapping notable changes include:
 
-```
-      displayManager.slim = {
-         enable = true;
-         autoLogin = true;
-         defaultUser = "hinton";
-      };
-```
-
-Has made it work for me, so I'm alright now.
+> Changes to build and runtime requirements:
+> 
+> * Python 3.4 or later is required to build the GNU C Library.
