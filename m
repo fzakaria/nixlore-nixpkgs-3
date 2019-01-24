@@ -1,37 +1,66 @@
-From: "pjones" <pjones@users.noreply.github.com>
+From: "Peter Jones" <pjones@devalot.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/netdata: Add option to include extra plugins
-Date: Thu, 24 Jan 2019 23:56:39 +0000
-Message-ID: <54562@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/netdata: Add option to include extra plugins
+Date: Thu, 24 Jan 2019 23:56:40 +0000
+Message-ID: <54562.patch.0da9489c6a42@nixpkgs.nixlore.dev>
+In-Reply-To: <54562@nixpkgs.nixlore.dev>
+References: <54562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54562/commits/0da9489c6a4227b1a360626db13509ef4260798b
 X-GitHub-Login: pjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 New option `extraPluginPaths' that allows users to supply additional
 paths for netdata plugins.  Very useful for when you want to use
 custom collection scripts.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/monitoring/netdata.nix | 25 ++++++++++++++++++-
+ 1 file changed, 24 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54562
-base-commit: 0ef85cca2e20a50991c2b77ded300445089ea464
+diff --git a/nixos/modules/services/monitoring/netdata.nix b/nixos/modules/services/monitoring/netdata.nix
+index 4873ab1fc608..1d86c5d893de 100644
+--- a/nixos/modules/services/monitoring/netdata.nix
++++ b/nixos/modules/services/monitoring/netdata.nix
+@@ -10,9 +10,14 @@ let
+     ln -s /run/wrappers/bin/apps.plugin $out/libexec/netdata/plugins.d/apps.plugin
+   '';
+ 
++  plugins = [
++    "${pkgs.netdata}/libexec/netdata/plugins.d"
++    "${wrappedPlugins}/libexec/netdata/plugins.d"
++  ] ++ cfg.extraPluginPaths;
++
+   localConfig = {
+     global = {
+-      "plugins directory" = "${pkgs.netdata}/libexec/netdata/plugins.d ${wrappedPlugins}/libexec/netdata/plugins.d";
++      "plugins directory" = concatStringsSep " " plugins;
+     };
+     web = {
+       "web files owner" = "root";
+@@ -78,6 +83,24 @@ in {
+         };
+       };
+ 
++      extraPluginPaths = mkOption {
++        type = types.listOf types.path;
++        default = [ ];
++        example = literalExample ''
++          [ "/path/to/plugins.d" ]
++        '';
++        description = ''
++          Extra paths to add to the netdata global "plugins directory"
++          option.  Useful for when you want to include your own
++          collection scripts.
++          </para><para>
++          Details about writing a custom netdata plugin are available at:
++          <link xlink:href="https://docs.netdata.cloud/collectors/plugins.d/"/>
++          </para><para>
++          Cannot be combined with configText.
++        '';
++      };
++
+       config = mkOption {
+         type = types.attrsOf types.attrs;
+         default = {};
