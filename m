@@ -1,15 +1,16 @@
-From: "rain-1" <rain-1@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pcsx2: GS plugin failed to open
-Date: Wed, 16 Jan 2019 16:03:37 +0000
-Message-ID: <40834.c454834325@nixpkgs.nixlore.dev>
-In-Reply-To: <40834@nixpkgs.nixlore.dev>
-References: <40834@nixpkgs.nixlore.dev>
+Subject: Re: Can't disable NixOS service modem-manager
+Date: Thu, 24 Jan 2019 00:27:24 +0000
+Message-ID: <41055.c457019569@nixpkgs.nixlore.dev>
+In-Reply-To: <41055@nixpkgs.nixlore.dev>
+References: <41055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40834#issuecomment-454834325
-X-GitHub-Login: rain-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41055#issuecomment-457019569
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes that file exists, and I did provide a BIOS.
+I believe there is solution - make link relative.
+https://github.com/NixOS/nixpkgs/pull/51382/files#r250425852
