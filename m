@@ -1,24 +1,36 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go: patch missing mimetype database
-Date: Thu, 24 Jan 2019 08:45:00 +0000
-Message-ID: <54377.rc250508409@nixpkgs.nixlore.dev>
-In-Reply-To: <54377.rc250414720@nixpkgs.nixlore.dev>
-References: <54377@nixpkgs.nixlore.dev> <54377.rc250414720@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] elvish: a small fixup
+Date: Thu, 24 Jan 2019 08:52:44 +0000
+Message-ID: <54531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54377#discussion_r250508409
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54531
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/go/1.11.nix b/pkgs/development/compilers/go/1.11.nix
-> @@ -56,6 +57,10 @@ stdenv.mkDerivation rec {
->      substituteInPlace misc/cgo/testcarchive/carchive_test.go \
->        --replace '#!/usr/bin/env bash' '#!${stdenv.shell}'
->  
-> +    # Patch the mimetype database location which is missing on NixOS.
-> +    substituteInPlace src/mime/type_unix.go \
-> +      --replace '/etc/mime.types' '${mailcap}/etc/mime.types'
+###### Motivation for this change
 
-According to #50987 mime-types is outdated, so I used this instead.
+Fixing version variable in order to properly download the source code.
+Also, some minor stylistical modifications and additions.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54531
+base-commit: f93650448c105ffd4a1e73e341f2089bc5d12825
