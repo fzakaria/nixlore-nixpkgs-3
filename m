@@ -1,37 +1,34 @@
-From: "ar1a" <ar1a@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: haskellPackages.brittany fails to build
-Date: Thu, 24 Jan 2019 11:36:53 +0000
-Message-ID: <54534@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Go 1.10.8 and 1.11.5
+Date: Thu, 24 Jan 2019 11:45:25 +0000
+Message-ID: <54535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54534
-X-GitHub-Login: ar1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54535
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+Upstream update
 
-haskellPackages.brittany fails to build https://github.com/lspitzner/brittany
-```
-Setup: Encountered missing dependencies:
-hspec >=2 && <2.6
-```
-### Steps to reproduce
+###### Things done
 
-nix-env -f "<nixpkgs>" -iA haskellPackages.brittany
-
-## Technical details
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.20.3, NixOS, 19.03pre167225.1b3affcbaa8 (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2`
- - channels(root): `"nixos-19.03pre167225.1b3affcbaa8"`
- - channels(aria): `"home-manager"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/54534
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54535
+base-commit: be89ca5564979200609025f7c2e56ed120bc0e00
