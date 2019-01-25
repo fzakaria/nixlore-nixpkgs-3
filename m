@@ -1,91 +1,76 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/gnome-settings-daemon: init
-Date: Fri, 25 Jan 2019 17:27:30 +0000
-Message-ID: <54584.patch.b1758881e134@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gnome3.gnome-settings-daemon: bypass polkit by using an suid wrapper
+Date: Fri, 25 Jan 2019 17:27:31 +0000
+Message-ID: <54584.patch.a9776a1f3db1@nixpkgs.nixlore.dev>
 In-Reply-To: <54584@nixpkgs.nixlore.dev>
 References: <54584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54584/commits/b1758881e1343ab2086edf963d863dbe2b6efeff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54584/commits/a9776a1f3db1920d3ae80a9d37aafb52cd8a9cfb
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/module-list.nix                 |  1 +
- .../desktops/gnome3/gnome-settings-daemon.nix | 32 +++++++++++++++++++
- .../services/x11/desktop-managers/gnome3.nix  |  2 +-
- 3 files changed, 34 insertions(+), 1 deletion(-)
- create mode 100644 nixos/modules/services/desktops/gnome3/gnome-settings-daemon.nix
+This is intended to fix #14168 untli we have a better solution from
+upstream GNOME.
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 1a8bd9cccb18..cd3e344335d6 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -255,6 +255,7 @@
-   ./services/desktops/gnome3/gnome-online-accounts.nix
-   ./services/desktops/gnome3/gnome-remote-desktop.nix
-   ./services/desktops/gnome3/gnome-online-miners.nix
-+  ./services/desktops/gnome3/gnome-settings-daemon.nix
-   ./services/desktops/gnome3/gnome-terminal-server.nix
-   ./services/desktops/gnome3/gnome-user-share.nix
-   ./services/desktops/gnome3/gpaste.nix
+The issue in brief is caused by the fact that gnome-settings-daemon is
+non-restartable and if the policy definitions change in any way
+it won't propagate to the running system because of that.
+
+Also take note that we're abusing a debugging envar
+`GSD_BACKLIGHT_HELPER` as it was never intended
+for use outside testing.
+---
+ .../desktops/gnome3/gnome-settings-daemon.nix        | 12 ++++++++++++
+ .../gnome-3/core/gnome-settings-daemon/default.nix   |  6 +++++-
+ 2 files changed, 17 insertions(+), 1 deletion(-)
+
 diff --git a/nixos/modules/services/desktops/gnome3/gnome-settings-daemon.nix b/nixos/modules/services/desktops/gnome3/gnome-settings-daemon.nix
-new file mode 100644
-index 000000000000..f7c292479916
---- /dev/null
+index f7c292479916..db3ca376bf4c 100644
+--- a/nixos/modules/services/desktops/gnome3/gnome-settings-daemon.nix
 +++ b/nixos/modules/services/desktops/gnome3/gnome-settings-daemon.nix
-@@ -0,0 +1,32 @@
-+# GNOME Settings Daemon
-+
-+{ config, lib, pkgs, ... }:
-+
-+with lib;
-+
-+{
-+
-+  ###### interface
-+
-+  options = {
-+
-+    services.gnome3.gnome-settings-daemon = {
-+
-+      enable = mkEnableOption "GNOME Settings Daemon";
-+
-+    };
-+
-+  };
-+
-+
-+  ###### implementation
-+
-+  config = mkIf config.services.gnome3.gnome-settings-daemon.enable {
-+
-+    environment.systemPackages = [ pkgs.gnome3.gnome-settings-daemon ];
-+
-+    services.udev.packages = [ pkgs.gnome3.gnome-settings-daemon ];
-+
-+  };
-+
-+}
-diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-index 7544ba4638ac..2e8c7fef3b98 100644
---- a/nixos/modules/services/x11/desktop-managers/gnome3.nix
-+++ b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-@@ -133,6 +133,7 @@ in {
-     services.gnome3.gnome-keyring.enable = true;
-     services.gnome3.gnome-online-accounts.enable = mkDefault true;
-     services.gnome3.gnome-remote-desktop.enable = mkDefault true;
-+    services.gnome3.gnome-settings-daemon.enable = true;
-     services.gnome3.gnome-terminal-server.enable = mkDefault true;
-     services.gnome3.gnome-user-share.enable = mkDefault true;
-     services.gnome3.gvfs.enable = true;
-@@ -152,7 +153,6 @@ in {
-     services.packagekit.enable = mkDefault true;
-     hardware.bluetooth.enable = mkDefault true;
-     services.xserver.libinput.enable = mkDefault true; # for controlling touchpad settings via gnome control center
--    services.udev.packages = [ pkgs.gnome3.gnome-settings-daemon ];
-     systemd.packages = [ pkgs.gnome3.vino ];
-     services.flatpak.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+@@ -27,6 +27,18 @@ with lib;
  
+     services.udev.packages = [ pkgs.gnome3.gnome-settings-daemon ];
+ 
++    security.wrappers.gsd-backlight-helper.source = "${pkgs.gnome3.gnome-settings-daemon}/libexec/gsd-backlight-helper";
++
++    nixpkgs.overlays = [
++      (self: super: {
++        gnome3 = super.gnome3.overrideScope' (gself: gsuper: {
++          gnome-settings-daemon = gsuper.gnome-settings-daemon.override {
++            inherit (config.security) wrapperDir;
++          };
++        });
++      })
++    ];
++
+   };
+ 
+ }
+diff --git a/pkgs/desktops/gnome-3/core/gnome-settings-daemon/default.nix b/pkgs/desktops/gnome-3/core/gnome-settings-daemon/default.nix
+index c76ba218c9ac..1345cd8c804e 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-settings-daemon/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-settings-daemon/default.nix
+@@ -1,7 +1,7 @@
+ { fetchurl, substituteAll, stdenv, meson, ninja, pkgconfig, gnome3, perl, gettext, glib, libnotify, lcms2, libXtst
+ , libxkbfile, libpulseaudio, alsaLib, libcanberra-gtk3, upower, colord, libgweather, polkit
+ , geoclue2, librsvg, xf86_input_wacom, udev, libgudev, libwacom, libxslt, libxml2, networkmanager
+-, docbook_xsl, wrapGAppsHook, python3, ibus, xkeyboard_config, tzdata, nss }:
++, docbook_xsl, wrapGAppsHook, python3, ibus, xkeyboard_config, tzdata, nss, wrapperDir ? "/run/wrappers/bin" }:
+ 
+ stdenv.mkDerivation rec {
+   name = "gnome-settings-daemon-${version}";
+@@ -32,6 +32,10 @@ stdenv.mkDerivation rec {
+     "-Dudev_dir=${placeholder "out"}/lib/udev"
+   ];
+ 
++  preFixup = ''
++    gappsWrapperArgs+=(--set GSD_BACKLIGHT_HELPER "${wrapperDir}/gsd-backlight-helper")
++  '';
++
+   postPatch = ''
+     for f in gnome-settings-daemon/codegen.py plugins/power/gsd-power-constants-update.pl meson_post_install.py; do
+       chmod +x $f
