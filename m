@@ -1,15 +1,19 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Using clang is impure
-Date: Thu, 24 Jan 2019 23:04:36 +0000
-Message-ID: <24697.c457391891@nixpkgs.nixlore.dev>
+Date: Fri, 25 Jan 2019 13:49:13 +0000
+Message-ID: <24697.c457578179@nixpkgs.nixlore.dev>
 In-Reply-To: <24697@nixpkgs.nixlore.dev>
 References: <24697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24697#issuecomment-457391891
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24697#issuecomment-457578179
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems reasonable to search /usr/lib for libraries IMO. I don't think we want to handicap our compilers just for the sake of purity. The sandbox should make these inaccessible in Nix builds, but outside of Nix, users may have legitimate reasons for needing /usr/lib.
+It's difficult though. What should happen if you use a nix-built `clang` in a `nix-shell` on Ubuntu?
+
+It may be desirable that it _can_ pick up libraries from `/usr/lib` in general (so you can use it like a normal `clang` on Ubuntu), but when in a `nix-shell`, it'll probably be undesirable that it picks those up instead of libraries you provide in your `nix-shell`. To get reliable, desired behaviour, you'd have to sandbox the `nix-shell` too.
+
+That's why I'd argue these tools work best in "no-baked-in-paths" mode. `lld` already follows this concept already apparently.
