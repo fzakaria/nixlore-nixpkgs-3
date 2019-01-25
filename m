@@ -1,29 +1,27 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] paperless: add package and service
-Date: Fri, 25 Jan 2019 14:23:39 +0000
-Message-ID: <44086.rc251001243@nixpkgs.nixlore.dev>
-In-Reply-To: <44086.patch.80c3ddbad814@nixpkgs.nixlore.dev>
-References: <44086@nixpkgs.nixlore.dev> <44086.patch.80c3ddbad814@nixpkgs.nixlore.dev>
+Date: Fri, 25 Jan 2019 14:29:45 +0000
+Message-ID: <44086.rc251003426@nixpkgs.nixlore.dev>
+In-Reply-To: <44086.rc244167259@nixpkgs.nixlore.dev>
+References: <44086@nixpkgs.nixlore.dev> <44086.rc244167259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44086#discussion_r251001243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44086#discussion_r251003426
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
-> @@ -0,0 +1,194 @@
+> diff --git a/pkgs/applications/office/paperless/withConfig.nix b/pkgs/applications/office/paperless/withConfig.nix
+> @@ -0,0 +1,58 @@
 > [...]
-> +          install -o ${cfg.user} -g $(id -gn ${cfg.user}) -m 777 -d "${cfg.consumptionDir}"
-> +        fi
-> +      '' + ''
-> +        exec ${pkgs.libuuid}/bin/runuser -u "${cfg.user}" -- ${setupDB}
-> +      '';
+> +#
+> +# Start web interface
+> +# ./paperless runserver --noreload localhost:8000
 > +
-> +      # Auto-migrate on first run or if the package has changed
-> +      setupDB = pkgs.writeScript "setupDB" ''
+> +{ config ? {}, dataDir ? null, paperlessPkg ? paperless, extraCmds ? "" }:
+> +with lib;
+> +let
+> +  dir = toString dataDir;
 
-```suggestion
-      setupDB = pkgs.writeBash "setupDB" ''
-```
+Yes, I don't think we usually do this.
