@@ -1,17 +1,27 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "buffet" <buffet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mediathekview depends on OracleJRE
-Date: Fri, 25 Jan 2019 09:01:17 +0000
-Message-ID: <54560.c457503056@nixpkgs.nixlore.dev>
-In-Reply-To: <54560@nixpkgs.nixlore.dev>
-References: <54560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] slurp: init at 1.0
+Date: Fri, 25 Jan 2019 09:07:46 +0000
+Message-ID: <54568.rc250910341@nixpkgs.nixlore.dev>
+In-Reply-To: <54568.rc250908553@nixpkgs.nixlore.dev>
+References: <54568@nixpkgs.nixlore.dev> <54568.rc250908553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54560#issuecomment-457503056
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54568#discussion_r250910341
+X-GitHub-Login: buffet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, sorry, that is a bit unfortunate at the moment due to the issue @7c6f434c cited. I thought it would be better to have a working package using OracleJRE in the meantime, as older versions of mediathekview don't work anymore.
+> diff --git a/pkgs/tools/misc/slurp/default.nix b/pkgs/tools/misc/slurp/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +    cairo
+> +    wayland
+> +    wayland-protocols
+> +  ];
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Grab images from a Wayland compositor";
+> +    homepage = https://github.com/emersion/grim;
 
-qmediathekview might be an alternative, but I haven't tried playing a video yet.
+No, it's not. Eventually there will be the day, when I make a PR without at least 2 errors in it.
