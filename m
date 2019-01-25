@@ -1,36 +1,89 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gcj: fix build on Darwin
-Date: Fri, 25 Jan 2019 15:17:20 +0000
-Message-ID: <54578@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gcj: fix build on Darwin
+Date: Fri, 25 Jan 2019 15:17:21 +0000
+Message-ID: <54578.patch.b9b83748f32b@nixpkgs.nixlore.dev>
+In-Reply-To: <54578@nixpkgs.nixlore.dev>
+References: <54578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54578/commits/b9b83748f32b105b2cca0242ae4131521ad18290
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Partially addresses https://github.com/NixOS/nixpkgs/issues/29715.
-Part of #54573.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../setup-hooks/fix-darwin-dylib-names.sh     |  9 +++++-
+ pkgs/development/compilers/gcc/6/default.nix  | 31 +++++++++++--------
+ 2 files changed, 26 insertions(+), 14 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54578
-base-commit: 2d381653e280c9b4907620b7dfa5e036edd143b7
+diff --git a/pkgs/build-support/setup-hooks/fix-darwin-dylib-names.sh b/pkgs/build-support/setup-hooks/fix-darwin-dylib-names.sh
+index 1b36f5f555da..af2ff0cc9662 100644
+--- a/pkgs/build-support/setup-hooks/fix-darwin-dylib-names.sh
++++ b/pkgs/build-support/setup-hooks/fix-darwin-dylib-names.sh
+@@ -23,7 +23,14 @@ fixDarwinDylibNames() {
+     for fn in "$@"; do
+         if [ -L "$fn" ]; then continue; fi
+         echo "$fn: fixing dylib"
+-        install_name_tool -id "$fn" "${flags[@]}" "$fn"
++        int_out=$(install_name_tool -id "$fn" "${flags[@]}" "$fn" 2>&1)
++        result=$?
++        if [ "$result" -ne 0 ] &&
++            ! grep "shared library stub file and can't be changed" <<< "$out"
++        then
++            echo "$int_out" >&2
++            exit "$result"
++        fi
+     done
+ }
+ 
+diff --git a/pkgs/development/compilers/gcc/6/default.nix b/pkgs/development/compilers/gcc/6/default.nix
+index adaf4e36ce96..6fd1995354f6 100644
+--- a/pkgs/development/compilers/gcc/6/default.nix
++++ b/pkgs/development/compilers/gcc/6/default.nix
+@@ -180,18 +180,23 @@ stdenv.mkDerivation ({
+ 
+   hardeningDisable = [ "format" "pie" ];
+ 
+-  # This should kill all the stdinc frameworks that gcc and friends like to
+-  # insert into default search paths.
+-  prePatch = stdenv.lib.optionalString hostPlatform.isDarwin ''
+-    substituteInPlace gcc/config/darwin-c.c \
+-      --replace 'if (stdinc)' 'if (0)'
+-
+-    substituteInPlace libgcc/config/t-slibgcc-darwin \
+-      --replace "-install_name @shlib_slibdir@/\$(SHLIB_INSTALL_NAME)" "-install_name $lib/lib/\$(SHLIB_INSTALL_NAME)"
+-
+-    substituteInPlace libgfortran/configure \
+-      --replace "-install_name \\\$rpath/\\\$soname" "-install_name $lib/lib/\\\$soname"
+-  '';
++  prePatch =
++    (stdenv.lib.optionalString (langJava || langGo) ''
++      export lib=$out
++    '')
++
++    # This should kill all the stdinc frameworks that gcc and friends like to
++    # insert into default search paths.
++    + stdenv.lib.optionalString hostPlatform.isDarwin ''
++      substituteInPlace gcc/config/darwin-c.c \
++        --replace 'if (stdinc)' 'if (0)'
++
++      substituteInPlace libgcc/config/t-slibgcc-darwin \
++        --replace "-install_name @shlib_slibdir@/\$(SHLIB_INSTALL_NAME)" "-install_name $lib/lib/\$(SHLIB_INSTALL_NAME)"
++
++      substituteInPlace libgfortran/configure \
++        --replace "-install_name \\\$rpath/\\\$soname" "-install_name $lib/lib/\\\$soname"
++    '';
+ 
+   postPatch =
+     if targetPlatform != hostPlatform || stdenv.cc.libc != null then
+@@ -447,7 +452,7 @@ stdenv.mkDerivation ({
+ 
+ // optionalAttrs (enableMultilib) { dontMoveLib64 = true; }
+ 
+-// optionalAttrs (langJava) {
++// optionalAttrs (langJava && !stdenv.hostPlatform.isDarwin) {
+      postFixup = ''
+        target="$(echo "$out/libexec/gcc"/*/*/ecj*)"
+        patchelf --set-rpath "$(patchelf --print-rpath "$target"):$out/lib" "$target"
