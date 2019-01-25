@@ -1,37 +1,37 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ruby: 2.5.3 -> 2.6.1
-Date: Fri, 25 Jan 2019 16:59:37 +0000
-Message-ID: <54582@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ruby: 2.5.3 -> 2.6.0
+Date: Fri, 25 Jan 2019 16:59:38 +0000
+Message-ID: <54582.patch.8f222001e8a3@nixpkgs.nixlore.dev>
+In-Reply-To: <54582@nixpkgs.nixlore.dev>
+References: <54582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54582/commits/8f222001e8a3724daa93d2ed944e90f61bd1f1a5
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+I tested this with nix-review a little while ago and everything built
+okay, but breakages are likely to occur at runtime anyway.
 
-I tested this with nix-review a little while ago and everything built okay, but breakages are likely to occur at runtime anyway.
-
-Since I'm not going to go through every Ruby package one at a time, I think the best thing to do is bump this so we can get bug reports of breakages from people who actually use those packages.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Since I'm not going to go through every Ruby package one at a time, I
+think the best thing to do is bump this so we can get bug reports of
+breakages from people who actually use those packages.
 ---
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54582
-base-commit: 3567b1390fde8681a0f0b4581f2babbe863ede9a
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e79903446740..edb0b4a1053e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8141,7 +8141,7 @@ in
+     ruby_2_5
+     ruby_2_6;
+ 
+-  ruby = ruby_2_5;
++  ruby = ruby_2_6;
+ 
+   mruby = callPackage ../development/compilers/mruby { };
+ 
