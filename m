@@ -1,89 +1,54 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "ar1a" <ar1a@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gcj: fix build on Darwin
-Date: Fri, 25 Jan 2019 15:17:21 +0000
-Message-ID: <54578.patch.b9b83748f32b@nixpkgs.nixlore.dev>
-In-Reply-To: <54578@nixpkgs.nixlore.dev>
-References: <54578@nixpkgs.nixlore.dev>
+Subject: idris package missing gmp.h, can't compile hello world.
+Date: Fri, 25 Jan 2019 15:17:24 +0000
+Message-ID: <54579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54578/commits/b9b83748f32b105b2cca0242ae4131521ad18290
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54579
+X-GitHub-Login: ar1a
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Partially addresses https://github.com/NixOS/nixpkgs/issues/29715.
----
- .../setup-hooks/fix-darwin-dylib-names.sh     |  9 +++++-
- pkgs/development/compilers/gcc/6/default.nix  | 31 +++++++++++--------
- 2 files changed, 26 insertions(+), 14 deletions(-)
+## Issue description
 
-diff --git a/pkgs/build-support/setup-hooks/fix-darwin-dylib-names.sh b/pkgs/build-support/setup-hooks/fix-darwin-dylib-names.sh
-index 1b36f5f555da..af2ff0cc9662 100644
---- a/pkgs/build-support/setup-hooks/fix-darwin-dylib-names.sh
-+++ b/pkgs/build-support/setup-hooks/fix-darwin-dylib-names.sh
-@@ -23,7 +23,14 @@ fixDarwinDylibNames() {
-     for fn in "$@"; do
-         if [ -L "$fn" ]; then continue; fi
-         echo "$fn: fixing dylib"
--        install_name_tool -id "$fn" "${flags[@]}" "$fn"
-+        int_out=$(install_name_tool -id "$fn" "${flags[@]}" "$fn" 2>&1)
-+        result=$?
-+        if [ "$result" -ne 0 ] &&
-+            ! grep "shared library stub file and can't be changed" <<< "$out"
-+        then
-+            echo "$int_out" >&2
-+            exit "$result"
-+        fi
-     done
- }
- 
-diff --git a/pkgs/development/compilers/gcc/6/default.nix b/pkgs/development/compilers/gcc/6/default.nix
-index adaf4e36ce96..6fd1995354f6 100644
---- a/pkgs/development/compilers/gcc/6/default.nix
-+++ b/pkgs/development/compilers/gcc/6/default.nix
-@@ -180,18 +180,23 @@ stdenv.mkDerivation ({
- 
-   hardeningDisable = [ "format" "pie" ];
- 
--  # This should kill all the stdinc frameworks that gcc and friends like to
--  # insert into default search paths.
--  prePatch = stdenv.lib.optionalString hostPlatform.isDarwin ''
--    substituteInPlace gcc/config/darwin-c.c \
--      --replace 'if (stdinc)' 'if (0)'
--
--    substituteInPlace libgcc/config/t-slibgcc-darwin \
--      --replace "-install_name @shlib_slibdir@/\$(SHLIB_INSTALL_NAME)" "-install_name $lib/lib/\$(SHLIB_INSTALL_NAME)"
--
--    substituteInPlace libgfortran/configure \
--      --replace "-install_name \\\$rpath/\\\$soname" "-install_name $lib/lib/\\\$soname"
--  '';
-+  prePatch =
-+    (stdenv.lib.optionalString (langJava || langGo) ''
-+      export lib=$out
-+    '')
-+
-+    # This should kill all the stdinc frameworks that gcc and friends like to
-+    # insert into default search paths.
-+    + stdenv.lib.optionalString hostPlatform.isDarwin ''
-+      substituteInPlace gcc/config/darwin-c.c \
-+        --replace 'if (stdinc)' 'if (0)'
-+
-+      substituteInPlace libgcc/config/t-slibgcc-darwin \
-+        --replace "-install_name @shlib_slibdir@/\$(SHLIB_INSTALL_NAME)" "-install_name $lib/lib/\$(SHLIB_INSTALL_NAME)"
-+
-+      substituteInPlace libgfortran/configure \
-+        --replace "-install_name \\\$rpath/\\\$soname" "-install_name $lib/lib/\\\$soname"
-+    '';
- 
-   postPatch =
-     if targetPlatform != hostPlatform || stdenv.cc.libc != null then
-@@ -447,7 +452,7 @@ stdenv.mkDerivation ({
- 
- // optionalAttrs (enableMultilib) { dontMoveLib64 = true; }
- 
--// optionalAttrs (langJava) {
-+// optionalAttrs (langJava && !stdenv.hostPlatform.isDarwin) {
-      postFixup = ''
-        target="$(echo "$out/libexec/gcc"/*/*/ecj*)"
-        patchelf --set-rpath "$(patchelf --print-rpath "$target"):$out/lib" "$target"
+Trying to compile fails with
+```
+~/projects/idrissandbox 2m 6s
+❯ idris -o main Main.idr
+In file included from /nix/store/4sbvpzm6lvjr9cz8cmghjhb35i60irhj-idris-1.3.1-data/share/ghc-8.6.3/x86_64-linux-ghc-8.6.3/idris-1.3.1/rts/idris_rts.h:522:0,
+                 from /tmp/idris5886-0.c:2:
+/nix/store/4sbvpzm6lvjr9cz8cmghjhb35i60irhj-idris-1.3.1-data/share/ghc-8.6.3/x86_64-linux-ghc-8.6.3/idris-1.3.1/rts/idris_gmp.h:5:10: fatal error: gmp.h: No such file or directory
+ #include <gmp.h>
+          ^~~~~~~
+compilation terminated.
+FAILURE: "/nix/store/isg8rxaxkijl9x3hr2gzsf8pqfnqxg3k-gcc-wrapper-7.4.0/bin/gcc" ["-fwrapv","-fno-strict-overflow","-std=c99","-pipe","-fdata-sections","-ffunction-sections","-D_POSIX_C_SOURCE=200809L","-DHAS_PTHREAD","-DIDRIS_ENABLE_STATS","-I.","-Wl,-gc-sections","/tmp/idris5886-0.c","-L/nix/store/4sbvpzm6lvjr9cz8cmghjhb35i60irhj-idris-1.3.1-data/share/ghc-8.6.3/x86_64-linux-ghc-8.6.3/idris-1.3.1/rts","-lidris_rts","-lgmp","-DIDRIS_GMP","-lpthread","-I/nix/store/4sbvpzm6lvjr9cz8cmghjhb35i60irhj-idris-1.3.1-data/share/ghc-8.6.3/x86_64-linux-ghc-8.6.3/idris-1.3.1/rts","-lm","-I.","-I/nix/store/mma2ff9v5c7s50r9md8xxfw9qv58bfh3-idris-1.3.1/libs/prelude","-I/nix/store/mma2ff9v5c7s50r9md8xxfw9qv58bfh3-idris-1.3.1/libs/base","-I.","-I/nix/store/wsm1zzcrhlc0scs4hfsrv05ba1932d75-idris-1.3.1/libs/prelude","-I/nix/store/wsm1zzcrhlc0scs4hfsrv05ba1932d75-idris-1.3.1/libs/base","-o","main"]
+
+```
+### Steps to reproduce
+Install `idris` (not `idrisPackages.idris`)
+Create Main.idr with
+```
+module Main
+
+main : IO ()
+main = putStrLn "Hello, World"
+```
+run `idris -o main Main.idr`
+
+observe error
+
+## Technical details
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.20.3, NixOS, 19.03pre167225.1b3affcbaa8 (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2`
+ - channels(root): `"nixos-19.03pre167225.1b3affcbaa8"`
+ - channels(aria): `"home-manager"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/54579
