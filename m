@@ -1,34 +1,36 @@
-From: "Vskilet" <Vskilet@users.noreply.github.com>
+From: "Victor SENE" <victor@sene.ovh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jackett: 0.10.622 -> 0.10.660
-Date: Fri, 25 Jan 2019 13:49:45 +0000
-Message-ID: <54575@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jackett: 0.10.622 -> 0.10.660
+Date: Fri, 25 Jan 2019 13:49:46 +0000
+Message-ID: <54575.patch.bc8ef0ea7bb9@nixpkgs.nixlore.dev>
+In-Reply-To: <54575@nixpkgs.nixlore.dev>
+References: <54575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54575/commits/bc8ef0ea7bb9875d2eb9d58db2f1a9ca2f44161b
 X-GitHub-Login: Vskilet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update Jackett
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/jackett/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54575
-base-commit: 21bb1b0aac572be5dffdb6d326c4c6fc30406aa9
+diff --git a/pkgs/servers/jackett/default.nix b/pkgs/servers/jackett/default.nix
+index edd4921e77d9..064cbb407beb 100644
+--- a/pkgs/servers/jackett/default.nix
++++ b/pkgs/servers/jackett/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "jackett-${version}";
+-  version = "0.10.622";
++  version = "0.10.660";
+ 
+   src = fetchurl {
+     url = "https://github.com/Jackett/Jackett/releases/download/v${version}/Jackett.Binaries.Mono.tar.gz";
+-    sha256 = "0q9p6wd3br10ym3y013bmkw9z1859h92w2f6xj4h5dkzwg5h4fs1";
++    sha256 = "04dh3cdd0k0xjrhifshniwnkhwddis6y7z6az1fg9gzm3ivwyyi7";
+   };
+ 
+   buildInputs = [ makeWrapper ];
