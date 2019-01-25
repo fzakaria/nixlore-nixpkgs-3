@@ -1,26 +1,27 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add tests for Sonarr, Radarr, Lidarr and Jackett
-Date: Fri, 25 Jan 2019 06:15:12 +0000
-Message-ID: <54559.c457467848@nixpkgs.nixlore.dev>
-In-Reply-To: <54559@nixpkgs.nixlore.dev>
-References: <54559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/netdata: Add option to include extra plugins
+Date: Fri, 25 Jan 2019 06:18:18 +0000
+Message-ID: <54562.rc250877198@nixpkgs.nixlore.dev>
+In-Reply-To: <54562.patch.0da9489c6a42@nixpkgs.nixlore.dev>
+References: <54562@nixpkgs.nixlore.dev> <54562.patch.0da9489c6a42@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54559#issuecomment-457467848
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54562#discussion_r250877198
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You also need to add them to `nixos/tests/all-tests.nix` in order to reach them via `nixosTests`
+> diff --git a/nixos/modules/services/monitoring/netdata.nix b/nixos/modules/services/monitoring/netdata.nix
+> @@ -78,6 +83,21 @@ in {
+> [...]
+> +        default = [ ];
+> +        example = literalExample ''
+> +          [ "/path/to/plugins.d" ]
+> +        '';
+> +        description = ''
+> +          Extra paths to add to the netdata global "plugins directory"
+> +          option.  Useful for when you want to include your own
+> +          collection scripts.
 
-Fixed
-
-
-
-> > I haven't seen breakage yet, but I'm always a bit scared when it comes to these three.
-> 
-> I feel the same way about these. Mind adding one for jackett also?
-> It should be pretty similar.
-
-Wasn't aware of that packet, but I've added a test for it as well :)
+Can you add a link to some docs regarding that?
