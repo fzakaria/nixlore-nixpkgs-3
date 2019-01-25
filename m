@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] paperless: add package and service
-Date: Fri, 25 Jan 2019 15:46:35 +0000
-Message-ID: <44086.rc251031428@nixpkgs.nixlore.dev>
+Date: Fri, 25 Jan 2019 15:47:08 +0000
+Message-ID: <44086.rc251031654@nixpkgs.nixlore.dev>
 In-Reply-To: <44086@nixpkgs.nixlore.dev>
 References: <44086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44086#discussion_r251031428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44086#discussion_r251031654
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,9 +18,12 @@ Content-Transfer-Encoding: 8bit
 > +
 > +buildPythonPackage rec {
 > +  pname = "inotify_simple";
-
-I don't like this being `inotify_simple`.
+> +  version = "1.1.8";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
 
 ```suggestion
-  pname = "inotify-simple";
+    pname = "inotify_simple";
+    inherit version;
 ```
