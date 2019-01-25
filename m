@@ -1,37 +1,33 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: =?utf-8?q?Kristoffer_S=C3=B8holm?= <k.soeholm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [18.09] buildFHSUserEnv: use runScript in env
-Date: Fri, 25 Jan 2019 01:51:54 +0000
-Message-ID: <54565@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildFHSUserEnv: use runScript in env (#49077)
+Date: Fri, 25 Jan 2019 01:51:55 +0000
+Message-ID: <54565.patch.6f05dea39076@nixpkgs.nixlore.dev>
+In-Reply-To: <54565@nixpkgs.nixlore.dev>
+References: <54565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54565/commits/6f05dea390768f1750912fbc72e8526dd29d91d3
 X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This is a backport of https://github.com/NixOS/nixpkgs/pull/49077.
-
-I ran into this problem when following [the manual for 18.09](https://nixos.org/nixpkgs/manual/#sec-fhs-environments) on NixOS master - `nix-shell` used NixOS 18.09 and `runScript` didn't work.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This makes its behaviour conform to what is implied in the
+documentation.
 ---
+ pkgs/build-support/build-fhs-userenv/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54565
-base-commit: b7088935d6ed7119d7b5a11564303fccfca014f2
+diff --git a/pkgs/build-support/build-fhs-userenv/default.nix b/pkgs/build-support/build-fhs-userenv/default.nix
+index c733556de45c..2bad200efc4d 100644
+--- a/pkgs/build-support/build-fhs-userenv/default.nix
++++ b/pkgs/build-support/build-fhs-userenv/default.nix
+@@ -28,7 +28,7 @@ in runCommand name {
+   passthru = passthru // {
+     env = runCommand "${name}-shell-env" {
+       shellHook = ''
+-        exec ${chrootenv} ${init "bash"} "$(pwd)"
++        exec ${chrootenv} ${init runScript} "$(pwd)"
+       '';
+     } ''
+       echo >&2 ""
