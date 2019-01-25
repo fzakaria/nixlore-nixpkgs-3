@@ -1,15 +1,27 @@
-From: "periklis" <periklis@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: coredns: How to handle manual deps in parallel to vendored deps
-Date: Fri, 25 Jan 2019 15:58:01 +0000
-Message-ID: <54369.c457620080@nixpkgs.nixlore.dev>
-In-Reply-To: <54369@nixpkgs.nixlore.dev>
-References: <54369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gnome3: split into common, flashback and 3
+Date: Fri, 25 Jan 2019 16:51:48 +0000
+Message-ID: <54415.rc251055193@nixpkgs.nixlore.dev>
+In-Reply-To: <54415.patch.50d15e23cd33@nixpkgs.nixlore.dev>
+References: <54415@nixpkgs.nixlore.dev> <54415.patch.50d15e23cd33@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54369#issuecomment-457620080
-X-GitHub-Login: periklis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54415#discussion_r251055193
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@DeltaEvo Amazing! Would you like to open two PRs for the above, one for the update and one for the module?
+> diff --git a/nixos/modules/services/x11/desktop-managers/gnome-common.nix b/nixos/modules/services/x11/desktop-managers/gnome-common.nix
+> @@ -0,0 +1,182 @@
+> [...]
+> +
+> +  options = {
+> +
+> +    services.xserver.desktopManager.gnome-common = {
+> +      enable = mkOption {
+> +        default = false;
+> +        internal = true;
+> +        description = "Enable Gnome 3 desktop manager.";
+
+Should probably be something like «Enable common gnome services».
