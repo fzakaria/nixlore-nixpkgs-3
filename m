@@ -1,19 +1,25 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Wrap Qt applications
-Date: Fri, 25 Jan 2019 04:22:29 +0000
-Message-ID: <54525.c457450784@nixpkgs.nixlore.dev>
-In-Reply-To: <54525@nixpkgs.nixlore.dev>
-References: <54525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.kconfiglib: init at 10.36.0
+Date: Fri, 25 Jan 2019 06:00:13 +0000
+Message-ID: <54537.rc250874669@nixpkgs.nixlore.dev>
+In-Reply-To: <54537.rc250666673@nixpkgs.nixlore.dev>
+References: <54537@nixpkgs.nixlore.dev> <54537.rc250666673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54525#issuecomment-457450784
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54537#discussion_r250874669
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- I kind of thought that was an intentional design decision in qt infra to allow different qt runtimes…
+> diff --git a/pkgs/development/python-modules/Kconfiglib/default.nix b/pkgs/development/python-modules/Kconfiglib/default.nix
+> @@ -0,0 +1,22 @@
+> +{ lib, buildPythonPackage, fetchFromGitHub }:
+> +
+> +buildPythonPackage rec {
+> +  pname = "kconfiglib";
+> +  version = "10.36.0";
+> +
+> +  src = fetchFromGitHub {
 
-This goes back to the debate on wrapping vs propagatedUserEnvPkgs. Wrapping seems like a simpler way to do things to me, but I’m not sure if everyone agrees. See discussion on this issue by @edolstra:
-
-https://github.com/NixOS/nixpkgs/issues/43049#issuecomment-411713026
+fixed
