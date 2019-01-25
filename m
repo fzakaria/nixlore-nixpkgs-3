@@ -1,35 +1,30 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] WIP: Bogus patch to efitools
-Date: Fri, 25 Jan 2019 01:41:33 +0000
-Message-ID: <54564@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Update default.nix
+Date: Fri, 25 Jan 2019 01:41:34 +0000
+Message-ID: <54564.patch.7f077dcdc5a4@nixpkgs.nixlore.dev>
+In-Reply-To: <54564@nixpkgs.nixlore.dev>
+References: <54564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54564/commits/7f077dcdc5a464a779b1d27411777e0336412618
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-(disregard)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/efitools/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54564
-base-commit: 2b8ca280202c26a71db608a5f8db4545f5b8e937
+diff --git a/pkgs/tools/security/efitools/default.nix b/pkgs/tools/security/efitools/default.nix
+index 1d983cb8599a..692e014203e0 100644
+--- a/pkgs/tools/security/efitools/default.nix
++++ b/pkgs/tools/security/efitools/default.nix
+@@ -27,6 +27,7 @@ stdenv.mkDerivation rec {
+     sed -i -e 's#/usr/lib64/gnuefi#${gnu-efi}/lib/#g' Make.rules
+     sed -i -e 's#$(DESTDIR)/usr#$(out)#g' Make.rules
+     patchShebangs .
++    # bogus
+   '';
+ 
+   meta = with stdenv.lib; {
