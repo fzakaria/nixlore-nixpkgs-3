@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "pjones" <pjones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opam: fix issue and upgrade
-Date: Fri, 25 Jan 2019 14:13:33 +0000
-Message-ID: <54566.merged.1548425613@nixpkgs.nixlore.dev>
-In-Reply-To: <54566@nixpkgs.nixlore.dev>
-References: <54566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/netdata: Add option to include extra plugins
+Date: Fri, 25 Jan 2019 14:58:19 +0000
+Message-ID: <54562.rc251013543@nixpkgs.nixlore.dev>
+In-Reply-To: <54562.rc250877198@nixpkgs.nixlore.dev>
+References: <54562@nixpkgs.nixlore.dev> <54562.rc250877198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54566
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54562#discussion_r251013543
+X-GitHub-Login: pjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f9e5b73178e2b99af48492d0b8e73a1d2956beb6.
+> diff --git a/nixos/modules/services/monitoring/netdata.nix b/nixos/modules/services/monitoring/netdata.nix
+> @@ -78,6 +83,21 @@ in {
+> [...]
+> +        default = [ ];
+> +        example = literalExample ''
+> +          [ "/path/to/plugins.d" ]
+> +        '';
+> +        description = ''
+> +          Extra paths to add to the netdata global "plugins directory"
+> +          option.  Useful for when you want to include your own
+> +          collection scripts.
+
+Unfortunately this is terribly documented. Let me look at the upstream docs and see if I can find anything useful.
