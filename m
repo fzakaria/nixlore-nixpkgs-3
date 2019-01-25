@@ -1,16 +1,15 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't disable NixOS service modem-manager
-Date: Thu, 24 Jan 2019 00:27:24 +0000
-Message-ID: <41055.c457019569@nixpkgs.nixlore.dev>
-In-Reply-To: <41055@nixpkgs.nixlore.dev>
-References: <41055@nixpkgs.nixlore.dev>
+Subject: Re: ld: -rpath can only be used when targeting Mac OS X 10.5 or later
+Date: Fri, 25 Jan 2019 03:54:43 +0000
+Message-ID: <40787.c457447050@nixpkgs.nixlore.dev>
+In-Reply-To: <40787@nixpkgs.nixlore.dev>
+References: <40787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41055#issuecomment-457019569
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40787#issuecomment-457447050
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe there is solution - make link relative.
-https://github.com/NixOS/nixpkgs/pull/51382/files#r250425852
+Closing as unsupported.
