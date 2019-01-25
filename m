@@ -1,12 +1,12 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/14] libe-book: broaden platforms
-Date: Fri, 25 Jan 2019 15:13:06 +0000
-Message-ID: <54577.patch.5aad87c91933@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/14] libcmis: broaden platforms
+Date: Fri, 25 Jan 2019 15:13:07 +0000
+Message-ID: <54577.patch.a825424fb639@nixpkgs.nixlore.dev>
 In-Reply-To: <54577@nixpkgs.nixlore.dev>
 References: <54577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54577/commits/5aad87c919338c92bb39b5316b1261013175abd1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54577/commits/a825424fb63952c12a787016a8c6f1b46e2a3353
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,18 +14,18 @@ Content-Transfer-Encoding: 8bit
 
 Builds fine on Darwin.
 ---
- pkgs/development/libraries/libe-book/default.nix | 2 +-
+ pkgs/development/libraries/libcmis/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/libe-book/default.nix b/pkgs/development/libraries/libe-book/default.nix
-index 6c52f2c0b1a6..805b1869ac38 100644
---- a/pkgs/development/libraries/libe-book/default.nix
-+++ b/pkgs/development/libraries/libe-book/default.nix
-@@ -36,6 +36,6 @@ stdenv.mkDerivation {
-     description = ''Library for import of reflowable e-book formats'';
-     license = stdenv.lib.licenses.lgpl21Plus ;
-     maintainers = [stdenv.lib.maintainers.raskin];
--    platforms = stdenv.lib.platforms.linux;
-+    platforms = stdenv.lib.platforms.unix;
+diff --git a/pkgs/development/libraries/libcmis/default.nix b/pkgs/development/libraries/libcmis/default.nix
+index d62d1a802645..f1e57272d0b8 100644
+--- a/pkgs/development/libraries/libcmis/default.nix
++++ b/pkgs/development/libraries/libcmis/default.nix
+@@ -22,6 +22,6 @@ stdenv.mkDerivation rec {
+     description = "C++ client library for the CMIS interface";
+     homepage = https://sourceforge.net/projects/libcmis/;
+     license = licenses.gpl2;
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
    };
  }
