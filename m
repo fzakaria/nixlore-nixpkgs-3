@@ -1,31 +1,35 @@
-From: "Kosyrev Serge" <_deepfire@feelingofgreen.ru>
+From: "nightkr" <nightkr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] haskell generic-builder.nix: adapt to package config files having more spaces
-Date: Fri, 25 Jan 2019 10:22:35 +0000
-Message-ID: <54569.patch.5cd375aa5f70@nixpkgs.nixlore.dev>
-In-Reply-To: <54569@nixpkgs.nixlore.dev>
-References: <54569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kops: 1.10.0 -> 1.11.0
+Date: Fri, 25 Jan 2019 10:26:35 +0000
+Message-ID: <54570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54569/commits/5cd375aa5f709002728eb50100f1ebc2773925fc
-X-GitHub-Login: deepfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54570
+X-GitHub-Login: nightkr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/generic-builder.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-index 77bde5c85b72..2a71e7e92d1e 100644
---- a/pkgs/development/haskell-modules/generic-builder.nix
-+++ b/pkgs/development/haskell-modules/generic-builder.nix
-@@ -391,7 +391,7 @@ stdenv.mkDerivation ({
-         rmdir "$packageConfFile"
-       fi
-       for packageConfFile in "$packageConfDir/"*; do
--        local pkgId=$( ${gnused}/bin/sed -n -e 's|^id: ||p' $packageConfFile )
-+        local pkgId=$( ${gnused}/bin/sed -n -e 's|^id:[ ]\+||p' $packageConfFile )
-         mv $packageConfFile $packageConfDir/$pkgId.conf
-       done
- 
+New upstream release.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54570
+base-commit: 19a5fa9323019b62c430d25af2203208b6e4aeb7
