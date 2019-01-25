@@ -1,16 +1,29 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Please also check the log file at "/dev/null" for additional information.
-Date: Sun, 20 Jan 2019 15:09:43 +0000
-Message-ID: <44348.c455874171@nixpkgs.nixlore.dev>
-In-Reply-To: <44348@nixpkgs.nixlore.dev>
-References: <44348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] paperless: add package and service
+Date: Fri, 25 Jan 2019 14:23:39 +0000
+Message-ID: <44086.rc251001243@nixpkgs.nixlore.dev>
+In-Reply-To: <44086.patch.80c3ddbad814@nixpkgs.nixlore.dev>
+References: <44086@nixpkgs.nixlore.dev> <44086.patch.80c3ddbad814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44348#issuecomment-455874171
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44086#discussion_r251001243
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It should be all in the journal logs. See the commit d84741a4bfb6ed2531ec7154479c147d2c9a737c
-Although unhelpful, the message about /dev/null is quite funny I agree :-)
+> diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
+> @@ -0,0 +1,194 @@
+> [...]
+> +          install -o ${cfg.user} -g $(id -gn ${cfg.user}) -m 777 -d "${cfg.consumptionDir}"
+> +        fi
+> +      '' + ''
+> +        exec ${pkgs.libuuid}/bin/runuser -u "${cfg.user}" -- ${setupDB}
+> +      '';
+> +
+> +      # Auto-migrate on first run or if the package has changed
+> +      setupDB = pkgs.writeScript "setupDB" ''
+
+```suggestion
+      setupDB = pkgs.writeBash "setupDB" ''
+```
