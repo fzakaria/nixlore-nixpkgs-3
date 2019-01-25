@@ -1,37 +1,31 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] Mark LibreOffice dependencies as Darwin-compatible
-Date: Fri, 25 Jan 2019 15:13:03 +0000
-Message-ID: <54577@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/14] iasl: broaden platforms
+Date: Fri, 25 Jan 2019 15:13:04 +0000
+Message-ID: <54577.patch.b17035126d31@nixpkgs.nixlore.dev>
+In-Reply-To: <54577@nixpkgs.nixlore.dev>
+References: <54577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54577/commits/b17035126d31bf5b3de15cc275141faed9f81e58
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Part of #54573.
-
-These all build fine on Darwin -- I don't think there's any reason for them to have been marked Linux-only.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Builds fine on Darwin.
 ---
+ pkgs/development/compilers/iasl/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54577
-base-commit: da15123e37407724c95823f6cecd5971bf7f529c
+diff --git a/pkgs/development/compilers/iasl/default.nix b/pkgs/development/compilers/iasl/default.nix
+index 7b0b1f2fb417..2b5891256043 100644
+--- a/pkgs/development/compilers/iasl/default.nix
++++ b/pkgs/development/compilers/iasl/default.nix
+@@ -25,6 +25,6 @@ stdenv.mkDerivation rec {
+     description = "Intel ACPI Compiler";
+     homepage = http://www.acpica.org/;
+     license = stdenv.lib.licenses.iasl;
+-    platforms = stdenv.lib.platforms.linux;
++    platforms = stdenv.lib.platforms.unix;
+   };
+ }
