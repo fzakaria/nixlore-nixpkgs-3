@@ -1,15 +1,15 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: WIP gscan2pdf package
-Date: Sat, 19 Jan 2019 22:24:52 +0000
-Message-ID: <34744.c455820322@nixpkgs.nixlore.dev>
-In-Reply-To: <34744@nixpkgs.nixlore.dev>
-References: <34744@nixpkgs.nixlore.dev>
+Subject: Re: ccacheStdenv cannot find libcxx on Darwin
+Date: Fri, 25 Jan 2019 20:17:37 +0000
+Message-ID: <34817.c457712660@nixpkgs.nixlore.dev>
+In-Reply-To: <34817@nixpkgs.nixlore.dev>
+References: <34817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34744#issuecomment-455820322
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34817#issuecomment-457712660
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any progress on this?
+Yes, I think ccacheWrapper is broken right now...
