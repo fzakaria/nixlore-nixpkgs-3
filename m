@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] binutils: unbreak w/musl via upstream commits
-Date: Fri, 25 Jan 2019 17:10:25 +0000
-Message-ID: <54464.c457644549@nixpkgs.nixlore.dev>
-In-Reply-To: <54464@nixpkgs.nixlore.dev>
-References: <54464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/overlayfs: add test
+Date: Fri, 25 Jan 2019 17:31:36 +0000
+Message-ID: <54508.c457651257@nixpkgs.nixlore.dev>
+In-Reply-To: <54508@nixpkgs.nixlore.dev>
+References: <54508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54464#issuecomment-457644549
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54508#issuecomment-457651257
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ok then.
+I remove the rmlint commit. And fixed the append test case. It was wrong before.
+
+The test now successfully runs with Kernel 4.14.
