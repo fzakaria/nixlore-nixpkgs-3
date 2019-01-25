@@ -1,72 +1,35 @@
-From: "ThomasMader" <ThomasMader@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: undeclared identifier '__inline_isnanl' on Darwin
-Date: Fri, 25 Jan 2019 19:10:53 +0000
-Message-ID: <54586@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] toggldesktop: bump qt-oauth-lib (see #53676)
+Date: Fri, 25 Jan 2019 19:13:40 +0000
+Message-ID: <54587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54586
-X-GitHub-Login: ThomasMader
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54587
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-Compiling a C file with clang fails on Darwin if `__inline_isnanl` is used.
-Other `__inline_isnan*` symbols can be found which is strange because they all are in the same math.h header file provided by the MacOS SDK (https://github.com/NixOS/nixpkgs/blob/c7ab795274fab9206de81f4ad81bc544d2c9fd1b/pkgs/os-specific/darwin/apple-sdk/default.nix)
+Fixes #53676.
 
-### Steps to reproduce
+###### Things done
 
-Insert following code into file `test.nix` and run with `nix-build test.nix`.
-The compilation fails because `__inline_isnanl` can not be found.
-```
-let
-  nixpkgsRev = "6ad1271a4c285500268f3315f3f519ff6bedb8e5";
-  nixpkgs = builtins.fetchTarball "github.com/NixOS/nixpkgs/archive/${nixpkgsRev}.tar.gz";
-  pkgs = import nixpkgs {};
-
-  file = pkgs.writeText "test.cpp" ''
-    // From /nix/store/gxfgp163zd6v3jzksyg6rgxdjwlxhggc-MacOS_SDK-10.10/include/math.h
-    #include <math.h>
-    int test1(float r)
-    {
-      return __inline_isnanf(r);
-    }
-    int test2(double r)
-    {
-      return __inline_isnand(r);
-    }
-    int test3(long double r)
-    {
-      return isnan(r);
-    }
-    int test4(long double r)
-    {
-      // This fails
-      return __inline_isnanl(r);
-    }
-  '';
-in
-  pkgs.runCommand "compile" {} ''
-    mkdir $out
-    cd $out
-    pwd
-    ${pkgs.clang}/bin/clang -c ${file} -o $out/test.o
-  ''
-```
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
- - system: `"x86_64-darwin"`
- - host os: `Darwin 17.7.0, macOS 10.13.6`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0.2`
- - channels(root): `"nixpkgs-18.03-darwin"`
- - channels(thomad): `"nixpkgs-18.03-darwin"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/54586
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54587
+base-commit: 72dba7b70dee162a08f8a5d023ee1ec02dad1f20
