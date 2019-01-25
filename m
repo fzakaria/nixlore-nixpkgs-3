@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot install Firefox 57 on i686-linux
-Date: Sat, 05 Jan 2019 17:24:57 +0000
-Message-ID: <32074.closed.1546709097@nixpkgs.nixlore.dev>
-In-Reply-To: <32074@nixpkgs.nixlore.dev>
-References: <32074@nixpkgs.nixlore.dev>
+Subject: Re: Document fetchFromGitHub & friends
+Date: Fri, 25 Jan 2019 20:57:18 +0000
+Message-ID: <32439.c457725387@nixpkgs.nixlore.dev>
+In-Reply-To: <32439@nixpkgs.nixlore.dev>
+References: <32439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32074
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32439#issuecomment-457725387
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+While we're at it, I think it might make sense to move them out of all-packages.nix?
