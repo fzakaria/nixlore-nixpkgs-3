@@ -1,15 +1,43 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kops: 1.10.0 -> 1.11.0
-Date: Fri, 25 Jan 2019 14:01:17 +0000
-Message-ID: <54570.c457581541@nixpkgs.nixlore.dev>
-In-Reply-To: <54570@nixpkgs.nixlore.dev>
-References: <54570@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] adoptopenjdk-bin: 11.0.1 -> 11.0.2 (hotspot aarch64-linux, x86_64-mac)
+Date: Fri, 25 Jan 2019 14:03:06 +0000
+Message-ID: <54576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54570#issuecomment-457581541
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54576
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build kops
+###### Motivation for this change
+
+- Security fixes
+- Other updates
+
+https://www.oracle.com/technetwork/java/javase/11-0-2-relnotes-5188746.html
+https://www.oracle.com/technetwork/security-advisory/cpujan2019-5072801.html#AppendixJAVA
+
+Related: #54496
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Tested only on `x86_64-mac`.
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54576
+base-commit: 5aecdfcdfcff7840603ecb95b038414db888e081
