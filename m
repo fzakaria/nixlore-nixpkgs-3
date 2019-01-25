@@ -1,17 +1,33 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zxing-cpp: init at git-20180320
-Date: Fri, 25 Jan 2019 12:01:16 +0000
-Message-ID: <54572.c457551875@nixpkgs.nixlore.dev>
-In-Reply-To: <54572@nixpkgs.nixlore.dev>
-References: <54572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] [WIP] libreoffice,libreoffice-fresh: fix build on Darwin
+Date: Fri, 25 Jan 2019 12:42:48 +0000
+Message-ID: <54573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54572#issuecomment-457551875
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54573
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(tried to search for ZXing-cpp) argh, apparently there are multiple forks of ZXing C++ code around, with apparently unrelated further development histories.
+Months of work later, there are lots of nice fixes here that are useful not just for LibreOffice, but for Darwin builds in general.
 
-Do we want to disambiguate/prevent future ambiguity?
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54573
+base-commit: 21d991b1fd78214023551a0dada17b129cbd5cd5
