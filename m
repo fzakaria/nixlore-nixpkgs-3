@@ -1,15 +1,27 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea: 1.6.4 -> 1.7.0
-Date: Fri, 25 Jan 2019 11:54:29 +0000
-Message-ID: <54571.c457550329@nixpkgs.nixlore.dev>
-In-Reply-To: <54571@nixpkgs.nixlore.dev>
-References: <54571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zxing-cpp: init at git-20180320
+Date: Fri, 25 Jan 2019 11:55:31 +0000
+Message-ID: <54572.rc250959715@nixpkgs.nixlore.dev>
+In-Reply-To: <54572.patch.ff84ef3305a6@nixpkgs.nixlore.dev>
+References: <54572@nixpkgs.nixlore.dev> <54572.patch.ff84ef3305a6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54571#issuecomment-457550329
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54572#discussion_r250959715
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build gitea nixosTests.gitea
+> diff --git a/pkgs/tools/graphics/zxing-cpp/default.nix b/pkgs/tools/graphics/zxing-cpp/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "glassechidna";
+> +    repo = "zxing-cpp";
+> +    rev = "5aad4744a3763d814df98a18886979893e638274";
+> +    sha256 = "07xshbh656a26bi8bii6ffw3fahnfj6755f6ybmmmplk55xxnlg8";
+> +  };
+> +
+> +  nativeBuildInputs = [ pkgconfig cmake makeWrapper ];
+
+makeWrapper seems unused
