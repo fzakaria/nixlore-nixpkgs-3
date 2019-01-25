@@ -1,15 +1,28 @@
-From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add textlint rules and plugins
-Date: Fri, 25 Jan 2019 21:26:50 +0000
-Message-ID: <54443.c457734964@nixpkgs.nixlore.dev>
-In-Reply-To: <54443@nixpkgs.nixlore.dev>
-References: <54443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gscan2pdf: init at 2.3.0
+Date: Fri, 25 Jan 2019 21:51:03 +0000
+Message-ID: <54434.rc251147789@nixpkgs.nixlore.dev>
+In-Reply-To: <54434.rc249630076@nixpkgs.nixlore.dev>
+References: <54434@nixpkgs.nixlore.dev> <54434.rc249630076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54443#issuecomment-457734964
-X-GitHub-Login: matthew-piziak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54434#discussion_r251147789
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this sufficient? This is all I did in the previous PR. However I'm also happy to go through the checklist—is there documentation on how to "test using sandboxing"?
+> diff --git a/pkgs/applications/graphics/gscan2pdf/default.nix b/pkgs/applications/graphics/gscan2pdf/default.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +  '';
+> +
+> +  postFixup = ''
+> +    wrapGAppsHook
+> +  '';
+> +
+> +  outputs = [ "out" "man" ];
+> +  doCheck = false; # Unable to run graphical tests
+
+I opened another pull request to enable support for the DJVU format in ImageMagick (#54592).
+This change allows all tests to pass.
