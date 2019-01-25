@@ -1,15 +1,22 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Mark LibreOffice dependencies as Darwin-compatible
-Date: Fri, 25 Jan 2019 23:05:28 +0000
-Message-ID: <54577.merged.1548457528@nixpkgs.nixlore.dev>
-In-Reply-To: <54577@nixpkgs.nixlore.dev>
-References: <54577@nixpkgs.nixlore.dev>
+Subject: Re: Pantheon DE: volume get's turned up to max randomly
+Date: Fri, 25 Jan 2019 23:18:02 +0000
+Message-ID: <54594.c457768064@nixpkgs.nixlore.dev>
+In-Reply-To: <54594@nixpkgs.nixlore.dev>
+References: <54594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54577
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54594#issuecomment-457768064
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 2b57e9fdd3f47dee3e0cabced06f38cb97a4ebce.
+So if we all can agree that having ear splitting volume isn't user friendly to ever happen
+no matter what the solution is, we can add
+
+```
+flat-volumes = no
+```
+
+to https://github.com/NixOS/nixpkgs/blob/f3e03ff43876eaf033555d8db6930ee945b186d0/nixos/modules/config/pulseaudio.nix#L181
