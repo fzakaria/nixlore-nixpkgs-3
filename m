@@ -1,12 +1,12 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/14] iasl: broaden platforms
-Date: Fri, 25 Jan 2019 15:13:04 +0000
-Message-ID: <54577.patch.b17035126d31@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/14] libabw: broaden platforms
+Date: Fri, 25 Jan 2019 15:13:05 +0000
+Message-ID: <54577.patch.38bacf8aa20d@nixpkgs.nixlore.dev>
 In-Reply-To: <54577@nixpkgs.nixlore.dev>
 References: <54577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54577/commits/b17035126d31bf5b3de15cc275141faed9f81e58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54577/commits/38bacf8aa20df5affdc32b31830226ca892357c5
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,18 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 Builds fine on Darwin.
 ---
- pkgs/development/compilers/iasl/default.nix | 2 +-
+ pkgs/development/libraries/libabw/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/iasl/default.nix b/pkgs/development/compilers/iasl/default.nix
-index 7b0b1f2fb417..2b5891256043 100644
---- a/pkgs/development/compilers/iasl/default.nix
-+++ b/pkgs/development/compilers/iasl/default.nix
-@@ -25,6 +25,6 @@ stdenv.mkDerivation rec {
-     description = "Intel ACPI Compiler";
-     homepage = http://www.acpica.org/;
-     license = stdenv.lib.licenses.iasl;
--    platforms = stdenv.lib.platforms.linux;
-+    platforms = stdenv.lib.platforms.unix;
+diff --git a/pkgs/development/libraries/libabw/default.nix b/pkgs/development/libraries/libabw/default.nix
+index fe2229bcea6a..aa4a40cf32dd 100644
+--- a/pkgs/development/libraries/libabw/default.nix
++++ b/pkgs/development/libraries/libabw/default.nix
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+   meta = with stdenv.lib; {
+     homepage = https://wiki.documentfoundation.org/DLP/Libraries/libabw;
+     description = "Library parsing abiword documents";
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+     license = licenses.mpl20;
    };
  }
