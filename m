@@ -1,22 +1,35 @@
-From: "jethrokuan" <jethrokuan@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package Request: lldb-vscode
-Date: Fri, 25 Jan 2019 00:15:36 +0000
-Message-ID: <54563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] WIP: Bogus patch to efitools
+Date: Fri, 25 Jan 2019 01:41:33 +0000
+Message-ID: <54564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54563
-X-GitHub-Login: jethrokuan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54564
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-Package request for providing `lldb-vscode`
+(disregard)
 
-https://github.com/llvm-mirror/lldb/tree/master/tools/lldb-vscode
+###### Things done
 
-This provides an interface that works with language server protocols, for debugging purposes.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/54563
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54564
+base-commit: 2b8ca280202c26a71db608a5f8db4545f5b8e937
