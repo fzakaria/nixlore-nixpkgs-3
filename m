@@ -1,15 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Use Software Heritage as a fallback download location
-Date: Sat, 26 Jan 2019 00:36:57 +0000
-Message-ID: <53653.c457781730@nixpkgs.nixlore.dev>
-In-Reply-To: <53653@nixpkgs.nixlore.dev>
-References: <53653@nixpkgs.nixlore.dev>
+Subject: Re: exfat is marked as broken
+Date: Sat, 26 Jan 2019 08:28:21 +0000
+Message-ID: <53678.c457813241@nixpkgs.nixlore.dev>
+In-Reply-To: <53678@nixpkgs.nixlore.dev>
+References: <53678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53653#issuecomment-457781730
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53678#issuecomment-457813241
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I like the idea! Do they support such usage of their system?
+@tbenst no problem really, glad i could help.
