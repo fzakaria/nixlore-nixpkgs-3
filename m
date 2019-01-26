@@ -1,19 +1,27 @@
-From: "memberbetty" <memberbetty@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/amazon-init: add ec2.userData option to copy config only once (closes #41826)
-Date: Sat, 26 Jan 2019 15:58:17 +0000
-Message-ID: <52945.r196792784@nixpkgs.nixlore.dev>
-In-Reply-To: <52945@nixpkgs.nixlore.dev>
-References: <52945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nginx-sso: init at 0.15.1 (+ nixos service/test)
+Date: Sat, 26 Jan 2019 20:17:27 +0000
+Message-ID: <53002.rc251211397@nixpkgs.nixlore.dev>
+In-Reply-To: <53002.patch.43fcfc274d5b@nixpkgs.nixlore.dev>
+References: <53002@nixpkgs.nixlore.dev> <53002.patch.43fcfc274d5b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52945#pullrequestreview-196792784
-X-GitHub-Login: memberbetty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53002#discussion_r251211397
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/security/nginx-sso.nix b/nixos/modules/services/security/nginx-sso.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +
+> +  config = mkIf cfg.enable {
+> +    systemd.services.nginx-sso = {
+> +      description = "Nginx SSO Backend";
+> +      after = [ "network.target" ];
+> +      wantedBy = [ "multi-user.target" ];
+> +      script = ''
+> +        ${pkg.bin}/bin/nginx-sso \
 
-The nonce file location should be below some nix hierarchy. I.e. a descendant of `/nix` or `/etc/nixos` to reduce clashing with third party software that would also use `/root/.initialized`. 
-
-Additionally the nonce file should have some text that points at this code with the reason described in the file.
+Use `pkg = lib.getBin pkgs.nginx-sso;`. `getBin` falls back to standard output if there's no `bin` one.
