@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.pythonparser: init at 1.3
-Date: Sat, 26 Jan 2019 11:59:53 +0000
-Message-ID: <54231.r196785845@nixpkgs.nixlore.dev>
-In-Reply-To: <54231@nixpkgs.nixlore.dev>
-References: <54231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/55] ghc: bootstrap with binary build
+Date: Sat, 26 Jan 2019 21:27:23 +0000
+Message-ID: <54073.r196803204@nixpkgs.nixlore.dev>
+In-Reply-To: <54073@nixpkgs.nixlore.dev>
+References: <54073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54231#pullrequestreview-196785845
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54073#pullrequestreview-196803204
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+LGTM, not sure why these weren't used originally though.
+
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>
