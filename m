@@ -1,57 +1,26 @@
-From: "Stefan Wiehler" <me@sephalon.net>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.limitlessled: init at 1.1.3
-Date: Sat, 26 Jan 2019 14:06:27 +0000
-Message-ID: <54623.patch.3e0088e68f61@nixpkgs.nixlore.dev>
-In-Reply-To: <54623@nixpkgs.nixlore.dev>
-References: <54623@nixpkgs.nixlore.dev>
+Subject: Re: vim-addon-nix seems to no longer work with neovim
+Date: Sat, 26 Jan 2019 14:06:46 +0000
+Message-ID: <54585.c457833888@nixpkgs.nixlore.dev>
+In-Reply-To: <54585@nixpkgs.nixlore.dev>
+References: <54585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54623/commits/3e0088e68f6185dce82539eb038ff10dd0c33c33
-X-GitHub-Login: sephalon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54585#issuecomment-457833888
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/limitlessled/default.nix    | 18 ++++++++++++++++++
- pkgs/top-level/python-packages.nix             |  2 ++
- 2 files changed, 20 insertions(+)
- create mode 100644 pkgs/development/python-modules/limitlessled/default.nix
+> Do you have any idea why it would try to write to $HOME?
 
-diff --git a/pkgs/development/python-modules/limitlessled/default.nix b/pkgs/development/python-modules/limitlessled/default.nix
-new file mode 100644
-index 000000000000..c2029aa6d6bd
---- /dev/null
-+++ b/pkgs/development/python-modules/limitlessled/default.nix
-@@ -0,0 +1,18 @@
-+{ lib, buildPythonPackage, fetchPypi }:
-+
-+buildPythonPackage rec {
-+  pname = "limitlessled";
-+  version = "1.1.3";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0pd71wxqjvznx10brsj1sgy3420bz7awbzk9jlj422rrdxql754j";
-+  };
-+
-+  meta = with lib; {
-+    description = "Control LimitlessLED products";
-+    homepage = https://github.com/happyleavesaoc/python-limitlessled/;
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ sephalon ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 46f5e6c7f100..05618cc5fb70 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -440,6 +440,8 @@ in {
- 
-   libmr = callPackage ../development/python-modules/libmr { };
- 
-+  limitlessled = callPackage ../development/python-modules/limitlessled { };
-+
-   lmtpd = callPackage ../development/python-modules/lmtpd { };
- 
-   logster = callPackage ../development/python-modules/logster { };
+```
+Source URL: https://bitbucket.org/vimcommunity/vim-pi/get/master.tar.bz2 (type archive)
+name: 'vim-pi'
+archive_name: 'vim-pi.tar.gz'
+Target: /homeless-shelter/.vim/vim-addons/vim-pi
+```
+this suggests vam is installing all missing plugins (in $HOME)
+If this is the case, I don't understand how it could work if you comment vim-addon-nix. You still have three plugins vam would install.
+
+Maybe vam plugin installation should be disabled when generating rplugins manifest ?
