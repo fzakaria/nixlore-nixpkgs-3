@@ -1,15 +1,15 @@
-From: "fare" <fare@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Update gambit and gerbil from upstream
-Date: Sat, 26 Jan 2019 17:17:26 +0000
-Message-ID: <54632.c457848324@nixpkgs.nixlore.dev>
-In-Reply-To: <54632@nixpkgs.nixlore.dev>
-References: <54632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virt-viewer: Fix USB redirection
+Date: Sat, 26 Jan 2019 17:24:26 +0000
+Message-ID: <54628.merged.1548523466@nixpkgs.nixlore.dev>
+In-Reply-To: <54628@nixpkgs.nixlore.dev>
+References: <54628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54632#issuecomment-457848324
-X-GitHub-Login: fare
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54628
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thoughtpolice @7c6f434c
+Merged into master as 841a6838ff7c99fe68befb3b5f56ad31656ca7a0.
