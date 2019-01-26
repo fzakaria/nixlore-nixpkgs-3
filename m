@@ -1,27 +1,34 @@
-From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
+From: "ecoughlan" <ecoughlan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grub: Support 32bit EFI on 64bit platforms
-Date: Sat, 26 Jan 2019 16:11:09 +0000
-Message-ID: <54625.rc251204116@nixpkgs.nixlore.dev>
-In-Reply-To: <54625.rc251203645@nixpkgs.nixlore.dev>
-References: <54625@nixpkgs.nixlore.dev> <54625.rc251203645@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openfortivpn: fix pppd location after 0.8.0 upgrade
+Date: Sat, 26 Jan 2019 16:12:42 +0000
+Message-ID: <54629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54625#discussion_r251204116
-X-GitHub-Login: FlorianFranzen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54629
+X-GitHub-Login: ecoughlan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/loader.nix b/nixos/modules/system/boot/loader/loader.nix
-> @@ -4,6 +4,15 @@ with lib;
-> [...]
->      options = {
-> +        boot.loader.force32Bit = mkOption {
-> +            default = false;
-> +            type = types.bool;
-> +            description = ''
-> +              Whether to force the use of a ia32 boot loader. Only supported by grub.
-> +              Can be used to install and run NixOS on 64bit systems with 32bit UEFI.
-> +            ''
+###### Motivation for this change
+Needed after #52160, pppd location no longer hardcoded.
 
-Yep, damn last minute changes. Fixed and forced.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54629
+base-commit: 5aeaedc6e4385be43bb93e0cb4f0bad3666bddf4
