@@ -1,15 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-client: fix qt error at startup
-Date: Sat, 26 Jan 2019 12:26:18 +0000
-Message-ID: <54484.c457827230@nixpkgs.nixlore.dev>
-In-Reply-To: <54484@nixpkgs.nixlore.dev>
-References: <54484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sshguard: fix syslog identifiers and pid file
+Date: Sat, 26 Jan 2019 13:05:56 +0000
+Message-ID: <54495.rc251198840@nixpkgs.nixlore.dev>
+In-Reply-To: <54495.rc250783416@nixpkgs.nixlore.dev>
+References: <54495@nixpkgs.nixlore.dev> <54495.rc250783416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54484#issuecomment-457827230
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54495#discussion_r251198840
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 The bug is about running QT applications from its nix-store path that were built against another qt version than the one part of the current system closure. This is easily reproducible by building the unstable version from a 18.09 system, but the bug should also exists on 18.09.
+> diff --git a/nixos/modules/services/security/sshguard.nix b/nixos/modules/services/security/sshguard.nix
+> @@ -90,52 +90,49 @@ in {
+> [...]
+> -            RuntimeDirectory = "sshguard";
+> -            StateDirectory = "sshguard";
+> -            CapabilityBoundingSet = "CAP_NET_ADMIN CAP_NET_RAW";
+> -         };
+> +      unitConfig.Documentation = "man:sshguard(8)";
+> +
+> +      serviceConfig = {
+> +        Type = "simple";
+
+Is there a reason "exec" wouldn't work though? I doubt they'll make a change that breaks every such service.
