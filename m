@@ -1,35 +1,38 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Justin Humm" <justin.humm@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] notmuch-bower: 0.9 -> 0.10
-Date: Sat, 26 Jan 2019 13:14:41 +0000
-Message-ID: <54621@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] notmuch-bower: 0.9 -> 0.10
+Date: Sat, 26 Jan 2019 13:14:42 +0000
+Message-ID: <54621.patch.eb304e57b60e@nixpkgs.nixlore.dev>
+In-Reply-To: <54621@nixpkgs.nixlore.dev>
+References: <54621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54621/commits/eb304e57b60edd4ce1d173fddf1cedb15fcfe586
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-Also added my PGP key to maintainers-list.nix.
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../networking/mailreaders/notmuch-bower/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54621
-base-commit: 92a44bd1008cb3adb79f8e4cd427a65c438fa730
+diff --git a/pkgs/applications/networking/mailreaders/notmuch-bower/default.nix b/pkgs/applications/networking/mailreaders/notmuch-bower/default.nix
+index 84466f7cd3d6..e2b56f3b8afd 100644
+--- a/pkgs/applications/networking/mailreaders/notmuch-bower/default.nix
++++ b/pkgs/applications/networking/mailreaders/notmuch-bower/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "notmuch-bower-${version}";
+-  version = "0.9";
++  version = "0.10";
+ 
+   src = fetchFromGitHub {
+     owner = "wangp";
+     repo = "bower";
+     rev = version;
+-    sha256 = "0f8djiclq4rz9isbx18bpzymbvb2q0spvjp982b149hr1my6klaf";
++    sha256 = "0jpaxlfxz7mj76z3cyj8sq053p0mkp46kaw05nimzwaq5yx923fv";
+   };
+ 
+   nativeBuildInputs = [ gawk mercury pandoc ];
