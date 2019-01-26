@@ -1,17 +1,27 @@
-From: "memberbetty" <memberbetty@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick: add djvu support
-Date: Sat, 26 Jan 2019 16:07:58 +0000
-Message-ID: <54592.r196793074@nixpkgs.nixlore.dev>
-In-Reply-To: <54592@nixpkgs.nixlore.dev>
-References: <54592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnome3.gnome-settings-daemon: bypass polkit by using an suid wrapper
+Date: Sat, 26 Jan 2019 16:09:04 +0000
+Message-ID: <54584.rc251204041@nixpkgs.nixlore.dev>
+In-Reply-To: <54584.patch.a9776a1f3db1@nixpkgs.nixlore.dev>
+References: <54584@nixpkgs.nixlore.dev> <54584.patch.a9776a1f3db1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54592#pullrequestreview-196793074
-X-GitHub-Login: memberbetty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54584#discussion_r251204041
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/desktops/gnome3/gnome-settings-daemon.nix b/nixos/modules/services/desktops/gnome3/gnome-settings-daemon.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +
+> +    environment.systemPackages = [ pkgs.gnome3.gnome-settings-daemon ];
+> +
+> +    services.udev.packages = [ pkgs.gnome3.gnome-settings-daemon ];
+> +
+> +    security.wrappers.gsd-backlight-helper.source = "${pkgs.gnome3.gnome-settings-daemon}/libexec/gsd-backlight-helper";
+> +
+> +    nixpkgs.overlays = [
 
-Reviewed-by: memberbetty <memberbetty@users.noreply.github.com>
+I think we probably don't want to be setting overlays in NixOS modules.
