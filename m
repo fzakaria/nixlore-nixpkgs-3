@@ -1,15 +1,27 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "memberbetty" <memberbetty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby: 2.5.3 -> 2.6.1
-Date: Sat, 26 Jan 2019 15:58:28 +0000
-Message-ID: <54582.c457842312@nixpkgs.nixlore.dev>
-In-Reply-To: <54582@nixpkgs.nixlore.dev>
-References: <54582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.coq-extensible-records: init at 1.2.0
+Date: Sat, 26 Jan 2019 16:04:59 +0000
+Message-ID: <54602.rc251203949@nixpkgs.nixlore.dev>
+In-Reply-To: <54602.rc251186870@nixpkgs.nixlore.dev>
+References: <54602@nixpkgs.nixlore.dev> <54602.rc251186870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54582#issuecomment-457842312
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54602#discussion_r251203949
+X-GitHub-Login: memberbetty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI, Ruby 2.6.0 has a known bug that affects http. Details at [Ruby Bug #15468](https://bugs.ruby-lang.org/issues/15468) and https://github.com/ruby/ruby/pull/2058.
+> diff --git a/pkgs/development/coq-modules/coq-extensible-records/default.nix b/pkgs/development/coq-modules/coq-extensible-records/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +    sha256 = "031yiwsy7zkm9nr0nk5cj3h069bjkymc6z5fx84q4l1n9xqp1ysq";
+> +  };
+> +
+> +  buildInputs = [ coq ];
+> +  enableParallelBuilding = false;
+> +
+> +  installPhase = ''
+> +    make Makefile.coq
+
+It's an optimization (see: https://github.com/gmalecha/coq-extensible-records/blob/master/Makefile). Not sure whether every user would want to have that optimization.
