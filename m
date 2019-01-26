@@ -1,19 +1,17 @@
 From: "memberbetty" <memberbetty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: zoneminder: declarative camera support
-Date: Sat, 26 Jan 2019 16:34:40 +0000
-Message-ID: <54631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openfortivpn: fix pppd location after 0.8.0 upgrade
+Date: Sat, 26 Jan 2019 16:39:25 +0000
+Message-ID: <54629.r196794088@nixpkgs.nixlore.dev>
+In-Reply-To: <54629@nixpkgs.nixlore.dev>
+References: <54629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54629#pullrequestreview-196794088
 X-GitHub-Login: memberbetty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Zoneminder manages cameras in a database. On NixOS it would be more natural to configure it in `configuration.nix`. 
+Approved.
 
-Since Zoneminder has an API, using https://zoneminder.readthedocs.io/en/stable/api.html#add-a-monitor would be an alternative to direct database access (mentioned at https://github.com/NixOS/nixpkgs/pull/53495#issuecomment-454520965).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/54631
+Reviewed-by: memberbetty <memberbetty@users.noreply.github.com>
