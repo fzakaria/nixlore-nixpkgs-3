@@ -1,42 +1,33 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] numix-icon-theme-square: 18.09.19 -> 19.01.24
-Date: Sat, 26 Jan 2019 01:23:02 +0000
-Message-ID: <54604.patch.4565f4cd2ec8@nixpkgs.nixlore.dev>
-In-Reply-To: <54604@nixpkgs.nixlore.dev>
-References: <54604@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] elm: fix UnsafePath error downloading dependencies
+Date: Sat, 26 Jan 2019 01:28:16 +0000
+Message-ID: <54605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54604/commits/4565f4cd2ec86e0c0097c40b788d1e1d87f86239
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54605
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/icons/numix-icon-theme-square/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/data/icons/numix-icon-theme-square/default.nix b/pkgs/data/icons/numix-icon-theme-square/default.nix
-index 03c1ba0f827a..967c629324c2 100644
---- a/pkgs/data/icons/numix-icon-theme-square/default.nix
-+++ b/pkgs/data/icons/numix-icon-theme-square/default.nix
-@@ -1,15 +1,14 @@
- { stdenv, fetchFromGitHub, gtk3, numix-icon-theme }:
- 
- stdenv.mkDerivation rec {
--  name = "${package-name}-${version}";
--  package-name = "numix-icon-theme-square";
--  version = "18.09.19";
-+  pname = "numix-icon-theme-square";
-+  version = "19.01.24";
- 
-   src = fetchFromGitHub {
-     owner = "numixproject";
--    repo = package-name;
-+    repo = pname;
-     rev = version;
--    sha256 = "0q5p901qj3gyzgpy5kk9q5sqb13ka5cfg6wvazlfch1k3kaqksz1";
-+    sha256 = "0x3d21snfp4v9ippny1jmf2hw5dcscwrlasxvr5bgxhff1idf81c";
-   };
- 
-   nativeBuildInputs = [ gtk3 numix-icon-theme ];
+fixes #54384
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54605
+base-commit: 9310fc3e1345d35afec56e2ba3261f5f627576c6
