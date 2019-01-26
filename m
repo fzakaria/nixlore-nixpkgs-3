@@ -1,15 +1,37 @@
-From: "bgamari" <bgamari@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnumeric: fix wrapping
-Date: Sat, 26 Jan 2019 20:31:01 +0000
-Message-ID: <54638.c457863584@nixpkgs.nixlore.dev>
-In-Reply-To: <54638@nixpkgs.nixlore.dev>
-References: <54638@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sxiv: 24 -> 25
+Date: Sat, 26 Jan 2019 20:52:59 +0000
+Message-ID: <54639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54638#issuecomment-457863584
-X-GitHub-Login: bgamari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54639
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder if this is why `gnumeric`'s toolbars are all blank on my machine.
+> Support font fallback for missing glyphs
+>
+> Fix busy loop when built without inotify
+>
+> Use background/foreground colors from X resource database
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54639
+base-commit: 9130c1d592b74d52165b953f95ff8f6d1027632b
