@@ -1,15 +1,32 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [18.09] firefox 65
-Date: Sat, 26 Jan 2019 16:18:59 +0000
-Message-ID: <54505.merged.1548519539@nixpkgs.nixlore.dev>
-In-Reply-To: <54505@nixpkgs.nixlore.dev>
-References: <54505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add textlint rules and plugins
+Date: Sat, 26 Jan 2019 16:43:11 +0000
+Message-ID: <54443.c457845620@nixpkgs.nixlore.dev>
+In-Reply-To: <54443@nixpkgs.nixlore.dev>
+References: <54443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54505
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54443#issuecomment-457845620
+X-GitHub-Login: matthew-piziak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-18.09 as 73c0c699ebadaffa3c11771f36896115bbe21db7.
+@Mic92 Hi! Like this:  
+``` 
+textlint \
+--rule write-good \
+--rule no-start-duplicated-conjunction \
+--rule max-comma \
+--rule terminology \
+--rule period-in-list-item \
+--rule period-in-list-item \
+--rule unexpanded-acronym \
+--rule abbr-within-parentheses \
+--rule alex \
+--rule common-misspellings \
+--rule en-max-word-count \
+--rule diacritics \
+--rule stop-words \
+file_to_check
+```
