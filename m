@@ -1,36 +1,36 @@
 From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/13] netsurf.libhubbub: 0.3.3 -> 0.3.5
-Date: Sat, 26 Jan 2019 03:08:02 +0000
-Message-ID: <54610.patch.4300f67dff34@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/13] netsurf.libdom: 0.3.0 -> 0.3.3
+Date: Sat, 26 Jan 2019 03:08:03 +0000
+Message-ID: <54610.patch.872d771eb60a@nixpkgs.nixlore.dev>
 In-Reply-To: <54610@nixpkgs.nixlore.dev>
 References: <54610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54610/commits/4300f67dff34727888f412d6b7f10aae5bd334ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54610/commits/872d771eb60ad68ca594e8826231fed4481c0c50
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/netsurf/libhubbub/default.nix | 4 ++--
+ pkgs/applications/misc/netsurf/libdom/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/netsurf/libhubbub/default.nix b/pkgs/applications/misc/netsurf/libhubbub/default.nix
-index 715196871512..20b5fe5273bb 100644
---- a/pkgs/applications/misc/netsurf/libhubbub/default.nix
-+++ b/pkgs/applications/misc/netsurf/libhubbub/default.nix
-@@ -7,11 +7,11 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/applications/misc/netsurf/libdom/default.nix b/pkgs/applications/misc/netsurf/libdom/default.nix
+index 50a6dadadb5c..4a4e43fcd97e 100644
+--- a/pkgs/applications/misc/netsurf/libdom/default.nix
++++ b/pkgs/applications/misc/netsurf/libdom/default.nix
+@@ -9,11 +9,11 @@ stdenv.mkDerivation rec {
  
    name = "netsurf-${libname}-${version}";
-   libname = "libhubbub";
--  version = "0.3.3";
-+  version = "0.3.5";
+   libname = "libdom";
+-  version = "0.3.0";
++  version = "0.3.3";
  
    src = fetchurl {
      url = "http://download.netsurf-browser.org/libs/releases/${libname}-${version}-src.tar.gz";
--    sha256 = "101781iw32p47386fxqr01nrkywi12w17ajh02k2vlga4z8zyv86";
-+    sha256 = "13yq1k96a7972x4r71i9bcsz9yiglj0yx7lj0ziq5r94w5my70ma";
+-    sha256 = "1kk6qbqagx5ypiy9kf0059iqdzyz8fqaw336vzhb5gnrzjw3wv4a";
++    sha256 = "1919757mdl3gii2pl6kzm8b1cal0h06r5nqd2y0kny6hc5yrhsp0";
    };
  
    nativeBuildInputs = [ pkgconfig ];
