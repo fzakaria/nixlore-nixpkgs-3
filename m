@@ -1,15 +1,15 @@
-From: "hsenag" <hsenag@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: darcs build failure after recent haskell update
-Date: Sat, 26 Jan 2019 21:45:04 +0000
-Message-ID: <53433.c457868539@nixpkgs.nixlore.dev>
-In-Reply-To: <53433@nixpkgs.nixlore.dev>
-References: <53433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] medfile: 3.3.1 -> 4.0.0
+Date: Sat, 26 Jan 2019 23:54:41 +0000
+Message-ID: <53528.merged.1548546881@nixpkgs.nixlore.dev>
+In-Reply-To: <53528@nixpkgs.nixlore.dev>
+References: <53528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53433#issuecomment-457868539
-X-GitHub-Login: hsenag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53528
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-2.14.2 is released, as mentioned above I'll need help to investigate the darcs.1 copying problem some more.
+Merged into master as 252d20f97dee37e667a5beef46428171c622de4f.
