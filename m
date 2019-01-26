@@ -1,87 +1,111 @@
-From: "Valentin Robert" <valentin.robert.42@gmail.com>
+From: "fmpwizard" <fmpwizard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coqPackages.coq-extensible-records: init at 1.2.0
-Date: Sat, 26 Jan 2019 01:09:32 +0000
-Message-ID: <54602.patch.93f3b5333eea@nixpkgs.nixlore.dev>
-In-Reply-To: <54602@nixpkgs.nixlore.dev>
-References: <54602@nixpkgs.nixlore.dev>
+Subject: Go: update path to zoneinfo.zip
+Date: Sat, 26 Jan 2019 01:09:55 +0000
+Message-ID: <54603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54602/commits/93f3b5333eea7c8f1529b6a6412a1fa27ed8a9b0
-X-GitHub-Login: Ptival
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54603
+X-GitHub-Login: fmpwizard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix               |  5 +++
- .../coq-extensible-records/default.nix        | 32 +++++++++++++++++++
- pkgs/top-level/coq-packages.nix               |  1 +
- 3 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/coq-modules/coq-extensible-records/default.nix
+## Issue description
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 38037c22b37f..f9ab6beab108 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3661,6 +3661,11 @@
-     github = "PsyanticY";
-     name = "Psyanticy";
-   };
-+  ptival = {
-+    email = "valentin.robert.42@gmail.com";
-+    github = "Ptival";
-+    name = "Valentin Robert";
-+  };
-   puffnfresh = {
-     email = "brian@brianmckenna.org";
-     github = "puffnfresh";
-diff --git a/pkgs/development/coq-modules/coq-extensible-records/default.nix b/pkgs/development/coq-modules/coq-extensible-records/default.nix
-new file mode 100644
-index 000000000000..513b046c0fee
---- /dev/null
-+++ b/pkgs/development/coq-modules/coq-extensible-records/default.nix
-@@ -0,0 +1,32 @@
-+{ stdenv, fetchFromGitHub, coq }:
-+
-+stdenv.mkDerivation {
-+  name = "coq${coq.coq-version}-coq-extensible-records-1.2.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "gmalecha";
-+    repo = "coq-extensible-records";
-+    rev = "1.2.0";
-+    sha256 = "0h5m04flqfk0v577syw0v1dw2wf7xrx6jaxv5gpmqzssf5hxafy4";
-+  };
-+
-+  buildInputs = [ coq ];
-+
-+  enableParallelBuilding = true;
-+
-+  installPhase = ''
-+    make -f Makefile.coq COQLIB=$out/lib/coq/${coq.coq-version}/ install
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://github.com/gmalecha/coq-extensible-records;
-+    description = "Implementation of extensible records in Coq";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ ptival ];
-+    platforms = coq.meta.platforms;
-+  };
-+
-+  passthru = {
-+    compatibleCoqVersions = v: builtins.elem v [ "8.5" "8.6" "8.7" "8.8" ];
-+  };
-+}
-diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
-index 591c9db9d122..a624211f79f8 100644
---- a/pkgs/top-level/coq-packages.nix
-+++ b/pkgs/top-level/coq-packages.nix
-@@ -17,6 +17,7 @@ let
-       Cheerios = callPackage ../development/coq-modules/Cheerios {};
-       CoLoR = callPackage ../development/coq-modules/CoLoR {};
-       coq-ext-lib = callPackage ../development/coq-modules/coq-ext-lib {};
-+      coq-extensible-records = callPackage ../development/coq-modules/coq-extensible-records {};
-       coq-haskell = callPackage ../development/coq-modules/coq-haskell { };
-       coqprime = callPackage ../development/coq-modules/coqprime {};
-       coquelicot = callPackage ../development/coq-modules/coquelicot {};
+A Go program compiled using nix-shell returns an error when running on a separate server and trying to load a timezone file.
+
+### Steps to reproduce
+
+1. write `main,go` file with:
+```
+package main
+
+import (
+	"log"
+)
+
+func main() {
+	l, err := time.LoadLocation("America/New_York")
+	if err != nil {
+		log.Fatalln("failed to read timezone file: ", err)
+	}
+	log.Println("All went well: " + l.String())
+}
+```
+default.nix:
+```
+# This pins the packages to certain versions
+with import (builtins.fetchTarball {
+  # Descriptive name to make the store path easier to identify
+  name = "nixos-unstable-2019-01-22";
+  # Commit hash for nixos-unstable as of 2019-01-22
+  url = https://github.com/NixOS/nixpkgs/archive/51d88f7d20ea6f992934927539bd3caea28bcec6.tar.gz;
+  # Hash obtained using `nix-prefetch-url --unpack <url>`
+  sha256 = "198c54x34c03pv48xq7sh3b81q5wl0h3g7gq240s31q56zc6jpr3";
+}) {};
+
+stdenv.mkDerivation rec {
+  name = "env";
+  env = buildEnv { name = name; paths = buildInputs; };
+  buildInputs = [
+    go
+  ];
+}
+```
+$nix-shell
+$<inside shell>go build
+$exit
+$ ./app # name of the app you just created
+2019/01/25 20:04:58 All went well: America/New_York
+
+Now copy this file to another computer
+
+#./app
+2019/01/26 01:01:34 could not load new york locationopen /nix/store/0596k27r6pacyx4jp1bcn8zqyjhji52l-go-1.11.4/share/go/lib/time/zoneinfo.zip: no such file or directory
+
+The error includes the zip name due to internal reasons the Go team has, but the real problem is that nix replaced
+
+`/usr/share/zoneinfo/`
+with
+`/nix/store/bgzqg5q8q1gpsbmpy4mavvnjzy528c8l-tzdata-2018g/share/zoneinfo/`
+
+I would be more than happy to send a Pull Request if you agree with the proposed solution of prepending instead of replacing.
+
+## Technical details
+
+$ nix-shell -p nix-info --run "nix-info -m"
+these paths will be fetched (0.00 MiB download, 0.00 MiB unpacked):
+  /nix/store/dzvh4f6ihkwg44mmf2awxg564k1s8khg-nix-info
+copying path '/nix/store/dzvh4f6ihkwg44mmf2awxg564k1s8khg-nix-info' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.4.0-141-generic, Ubuntu, 16.04.5 LTS (Xenial Xerus)`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0`
+ - channels(diego): `"nixpkgs-18.03pre130569.7a04c2ca296"`
+ - nixpkgs: `/home/diego/.nix-defexpr/channels/nixpkgs`
+
+version is nixos-unstable-2019-01-22
+
+The file `pkgs/development/compilers/go/1.11.nix` replaces the path that the go runtime looks for the timezone information.
+
+Original Go code is:
+```
+var zoneSources = []string{
+        "/usr/share/zoneinfo/",
+        "/usr/share/lib/zoneinfo/",
+        "/usr/lib/locale/TZ/",
+        runtime.GOROOT() + "/lib/time/zoneinfo.zip",
+```
+But nix changes the first entry, `"/usr/share/zoneinfo/"` for `${tzdata}/share/zoneinfo/`
+
+This works fine if you end up running your go application in the same nix env you compiled it, but when you deploy your go program to a separate server, the path, that can look like `/nix/store/bgzqg5q8q1gpsbmpy4mavvnjzy528c8l-tzdata-2018g/share/zoneinfo/`
+
+isn't present on the separate server and then the lookup fails.
+
+`"/usr/share/zoneinfo/"` is a very common path in Linux distributions. A better way to solve this would be to **prepend** the nix only path, as the first entry, and then keep `"/usr/share/zoneinfo/"` and the other entries as they are in the original go source code.
+
+The benefits are that those who compile and run in the same nix environment will use the nix path, but those who deploy somewhere else won't have to do any extra work.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/54603
