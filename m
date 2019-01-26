@@ -1,36 +1,32 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "danbst" <abcz2.uprola@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] module system: small eval optimization
-Date: Sat, 26 Jan 2019 19:53:49 +0000
-Message-ID: <54637@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] lib/types.nix: small eval optimization (listToAttrs + mapAttrsToList -> mapAttrs)
+Date: Sat, 26 Jan 2019 19:53:50 +0000
+Message-ID: <54637.patch.f32987d45162@nixpkgs.nixlore.dev>
+In-Reply-To: <54637@nixpkgs.nixlore.dev>
+References: <54637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54637/commits/f32987d451621a5215a449f8d47fc6f8c05e7ddc
 X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Small NixOS eval optimization (~2.5% runtime, ~5% memory)
-
-1. Replace `foldl'`+`foldl'`+ `attrNames` -> `foldl'` + `mapAttrs`
-2. Replace `listToAttrs` + `mapAttrsToList` -> `mapAttrs`
-3. Deprecate finally `types.optionSet` and remove some (most?) related code
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/54637
-base-commit: 475d748073c12f263657836c371d7151389d4002
+ lib/types.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/lib/types.nix b/lib/types.nix
+index d1ece2402ad7..2ec8fd987c1a 100644
+--- a/lib/types.nix
++++ b/lib/types.nix
+@@ -284,8 +284,7 @@ rec {
+             (mergeDefinitions (loc ++ [name]) elemType defs).optionalValue
+           )
+           # Push down position info.
+-          (map (def: listToAttrs (mapAttrsToList (n: def':
+-            { name = n; value = { inherit (def) file; value = def'; }; }) def.value)) defs)));
++          (map (def: mapAttrs (n: v: { inherit (def) file; value = v; }) def.value) defs)));
+       getSubOptions = prefix: elemType.getSubOptions (prefix ++ ["<name>"]);
+       getSubModules = elemType.getSubModules;
+       substSubModules = m: attrsOf (elemType.substSubModules m);
