@@ -1,34 +1,25 @@
-From: "Marica Odagaki" <ento.entotto@gmail.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gem-config: add semian
-Date: Sat, 26 Jan 2019 05:40:27 +0000
-Message-ID: <54613.patch.0b0958314a5c@nixpkgs.nixlore.dev>
-In-Reply-To: <54613@nixpkgs.nixlore.dev>
-References: <54613@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_libstdcxx:_don=E2=80=99t_set_stdlib_automatically?=
+Date: Sat, 26 Jan 2019 06:56:30 +0000
+Message-ID: <54614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54613/commits/0b0958314a5c0897b8ae54397a6b3ed19a3d6a63
-X-GitHub-Login: ento
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54614
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: on macOS, it works without this config. Testing on Ubuntu/Debian with the parent sha will produce an error about extconf.rb failing to find openssl/sha.h.
----
- pkgs/development/ruby-modules/gem-config/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+We don’t need to set -stdlib=libstdc++. This only works on Clang so it
+is not good to set it globally. In addition, Clang knows to use
+libstdc++ on Linux by default if no stdlib is set:
 
-diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
-index cde0b90d6fe9..724435c01ca2 100644
---- a/pkgs/development/ruby-modules/gem-config/default.nix
-+++ b/pkgs/development/ruby-modules/gem-config/default.nix
-@@ -358,6 +358,10 @@ in
-       '';
-     } else {};
- 
-+  semian = attrs: {
-+    buildInputs = [ openssl ];
-+  };
-+
-   sequel_pg = attrs: {
-     buildInputs = [ postgresql ];
-   };
+https://github.com/llvm-mirror/clang/blob/324f918438715b4a0d024af5930628c1674f4fcd/lib/Driver/ToolChains/Linux.cpp#L456
+
+It’s a good policy to just leave off stdlib for now.
+
+Fixes #29877.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54614
+base-commit: 249eccb2761c2ba1038dd22a72cd176fc6cb5d44
