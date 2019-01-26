@@ -1,34 +1,44 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] numix-icon-theme-{circle,square}: 18.09.19 -> 19.01.24
-Date: Sat, 26 Jan 2019 01:23:00 +0000
-Message-ID: <54604@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] numix-icon-theme-circle: 18.09.19 -> 19.01.24
+Date: Sat, 26 Jan 2019 01:23:01 +0000
+Message-ID: <54604.patch.e71d88eb4267@nixpkgs.nixlore.dev>
+In-Reply-To: <54604@nixpkgs.nixlore.dev>
+References: <54604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54604/commits/e71d88eb42676d579ff898ea2f94d1602ac739e6
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- numix-icon-theme-circle: 18.09.19 -> [19.01.24](https://github.com/numixproject/numix-icon-theme-circle/releases)
-- numix-icon-theme-square: 18.09.19 -> [19.01.24](https://github.com/numixproject/numix-icon-theme-square/releases)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/54604
-base-commit: c71e6fa79bfe5f1734e161fc9a6b4f9ecc6fac9f
+ pkgs/data/icons/numix-icon-theme-circle/default.nix | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/data/icons/numix-icon-theme-circle/default.nix b/pkgs/data/icons/numix-icon-theme-circle/default.nix
+index ebda6d4428c1..4ad036278700 100644
+--- a/pkgs/data/icons/numix-icon-theme-circle/default.nix
++++ b/pkgs/data/icons/numix-icon-theme-circle/default.nix
+@@ -1,17 +1,14 @@
+ { stdenv, fetchFromGitHub, gtk3, numix-icon-theme }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "18.09.19";
+-
+-  package-name = "numix-icon-theme-circle";
+-
+-  name = "${package-name}-${version}";
++  pname = "numix-icon-theme-circle";
++  version = "19.01.24";
+ 
+   src = fetchFromGitHub {
+     owner = "numixproject";
+-    repo = package-name;
++    repo = pname;
+     rev = version;
+-    sha256 = "1a1ack4kpngnb3c281pssmp3snn2idcn2c5cv3l38a0dl5g5w8nq";
++    sha256 = "18asihcv41jlysb2ynbvbk6fn0lnj7ckaz1nyx1w25a7nk413dnm";
+   };
+ 
+   nativeBuildInputs = [ gtk3 numix-icon-theme ];
