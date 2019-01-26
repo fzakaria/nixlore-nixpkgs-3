@@ -1,10 +1,12 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: =?utf-8?q?Milan_P=C3=A4ssler?= <me@pbb.lc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/prosody: add ExecReload
-Date: Sat, 26 Jan 2019 02:15:35 +0000
-Message-ID: <54609@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/prosody: add ExecReload
+Date: Sat, 26 Jan 2019 02:15:36 +0000
+Message-ID: <54609.patch.24d5e30b5fcb@nixpkgs.nixlore.dev>
+In-Reply-To: <54609@nixpkgs.nixlore.dev>
+References: <54609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54609/commits/24d5e30b5fcbcd27121047ed210f506273755832
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,25 +19,19 @@ certificates without restarting the server. This is exactly how the
 
 Note: Currently there is a bug which prevents mod_http from reloading the
 certificates properly: https://issues.prosody.im/1216.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/networking/prosody.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54609
-base-commit: 9310fc3e1345d35afec56e2ba3261f5f627576c6
+diff --git a/nixos/modules/services/networking/prosody.nix b/nixos/modules/services/networking/prosody.nix
+index 25b7d6dbeba2..de316e5f4669 100644
+--- a/nixos/modules/services/networking/prosody.nix
++++ b/nixos/modules/services/networking/prosody.nix
+@@ -513,6 +513,7 @@ in
+         RuntimeDirectory = [ "prosody" ];
+         PIDFile = "/run/prosody/prosody.pid";
+         ExecStart = "${cfg.package}/bin/prosodyctl start";
++        ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
+       };
+     };
+ 
