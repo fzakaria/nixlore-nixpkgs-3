@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove wkennington as maintainer
-Date: Sat, 26 Jan 2019 23:37:28 +0000
-Message-ID: <54619.merged.1548545848@nixpkgs.nixlore.dev>
-In-Reply-To: <54619@nixpkgs.nixlore.dev>
-References: <54619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [WIP] libreoffice,libreoffice-fresh: fix build on Darwin
+Date: Sat, 26 Jan 2019 23:50:27 +0000
+Message-ID: <54573.r196806819@nixpkgs.nixlore.dev>
+In-Reply-To: <54573@nixpkgs.nixlore.dev>
+References: <54573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54619
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54573#pullrequestreview-196806819
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba34ffc6657d502322733837695d0b5b1ce87202.
+Approved.
+
+Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
