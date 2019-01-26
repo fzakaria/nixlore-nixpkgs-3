@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "klntsky" <klntsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] create_ap: init at 0.4.6
-Date: Sat, 26 Jan 2019 19:22:14 +0000
-Message-ID: <54000.rc251209822@nixpkgs.nixlore.dev>
+Date: Sat, 26 Jan 2019 19:50:08 +0000
+Message-ID: <54000.rc251210630@nixpkgs.nixlore.dev>
 In-Reply-To: <54000.rc250378843@nixpkgs.nixlore.dev>
 References: <54000@nixpkgs.nixlore.dev> <54000.rc250378843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54000#discussion_r251209822
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54000#discussion_r251210630
+X-GitHub-Login: klntsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +        ExecStart = "${pkgs.create_ap}/bin/create_ap --config ${configFile}";
 > +      };
 
-Ah I see, in this case I think root is fine, but the security related systemd settings would be very much appreciated (`ProtectSystem`, `ProtectHome` and the `Private*` settings, see `man systemd.exec`).
+> We're trying not to have services run as root in general after all
 
-If patching is simple and it works pretty much out of the box with non-root, then that would be even better. We're trying not to have services run as root in general after all, see https://github.com/NixOS/nixpkgs/issues/41092
+I'm all for this and I am sure that it is possible - it's just that I have had not enough experience with systemd to get it working right now.
 
-What do you think would be better?
+Please wait until I finally figure out how to set it up with `DynamicUser` on.
