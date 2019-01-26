@@ -1,31 +1,57 @@
-From: "sephalon" <sephalon@users.noreply.github.com>
+From: "Stefan Wiehler" <me@sephalon.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.limitlessled: init at 1.1.3
-Date: Sat, 26 Jan 2019 14:06:26 +0000
-Message-ID: <54623@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.limitlessled: init at 1.1.3
+Date: Sat, 26 Jan 2019 14:06:27 +0000
+Message-ID: <54623.patch.3e0088e68f61@nixpkgs.nixlore.dev>
+In-Reply-To: <54623@nixpkgs.nixlore.dev>
+References: <54623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54623/commits/3e0088e68f6185dce82539eb038ff10dd0c33c33
 X-GitHub-Login: sephalon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/limitlessled/default.nix    | 18 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix             |  2 ++
+ 2 files changed, 20 insertions(+)
+ create mode 100644 pkgs/development/python-modules/limitlessled/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54623
-base-commit: 2c226107cb544c1f9baf08f9cfa149023cda78e4
+diff --git a/pkgs/development/python-modules/limitlessled/default.nix b/pkgs/development/python-modules/limitlessled/default.nix
+new file mode 100644
+index 000000000000..c2029aa6d6bd
+--- /dev/null
++++ b/pkgs/development/python-modules/limitlessled/default.nix
+@@ -0,0 +1,18 @@
++{ lib, buildPythonPackage, fetchPypi }:
++
++buildPythonPackage rec {
++  pname = "limitlessled";
++  version = "1.1.3";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0pd71wxqjvznx10brsj1sgy3420bz7awbzk9jlj422rrdxql754j";
++  };
++
++  meta = with lib; {
++    description = "Control LimitlessLED products";
++    homepage = https://github.com/happyleavesaoc/python-limitlessled/;
++    license = licenses.mit;
++    maintainers = with maintainers; [ sephalon ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 46f5e6c7f100..05618cc5fb70 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -440,6 +440,8 @@ in {
+ 
+   libmr = callPackage ../development/python-modules/libmr { };
+ 
++  limitlessled = callPackage ../development/python-modules/limitlessled { };
++
+   lmtpd = callPackage ../development/python-modules/lmtpd { };
+ 
+   logster = callPackage ../development/python-modules/logster { };
