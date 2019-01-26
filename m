@@ -1,17 +1,37 @@
-From: "tollb" <tollb@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnumeric: fix wrapping
-Date: Sat, 26 Jan 2019 21:04:27 +0000
-Message-ID: <54638.c457865858@nixpkgs.nixlore.dev>
-In-Reply-To: <54638@nixpkgs.nixlore.dev>
-References: <54638@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] defaultGemConfig.rbczmq: init
+Date: Sat, 26 Jan 2019 21:16:48 +0000
+Message-ID: <54640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54638#issuecomment-457865858
-X-GitHub-Login: tollb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54640
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I wonder if this is why `gnumeric`'s toolbars are all blank on my machine.
+###### Motivation for this change
 
-I didn't observe an issue with blank toolbars on my system, before or after the patch, so it may be unrelated.
+Fixes https://github.com/manveru/bundix/issues/42.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @MMesch
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54640
+base-commit: d359b5df5489630fcbe165f09897cd1b602c1691
