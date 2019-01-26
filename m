@@ -1,31 +1,21 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Programs using gdk_pixbuf 2.38 crash with 2.36 loaders from system
-Date: Sat, 26 Jan 2019 00:06:50 +0000
-Message-ID: <54278.c457776954@nixpkgs.nixlore.dev>
-In-Reply-To: <54278@nixpkgs.nixlore.dev>
-References: <54278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitAndTools.overcommit: init at 0.46.0
+Date: Sat, 26 Jan 2019 01:25:18 +0000
+Message-ID: <54263.c457787994@nixpkgs.nixlore.dev>
+In-Reply-To: <54263@nixpkgs.nixlore.dev>
+References: <54263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54278#issuecomment-457776954
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54263#issuecomment-457787994
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have seen the same segmentation fault on other pixbuf-using software running on an 18.09 system using unstable-built software.
+> The problem is that ruby needs to be installed along with overcommit to get this working. How can I tell nix to do so?
 
-This is because pixbuf 2.38 tries to use a 2.36 library.
+The way to fix this is to make the overcommit hook a wrapper that sets the RubyGems environment variables, and then loads the real hook.
 
-Just before segfault in dbeaver,
+Now, doing this is easier said than done, and it’s taken me a whole evening to figure out how to, because I don’t think we’ve ever had a situation like this before, but I have it working now.
 
-```
-24047 32148 openat(AT_FDCWD, "/nix/store/2csk60d9iy25r84hlz2kdbzlxq4a706b-gdk-pixbuf-2.36.12/lib/gdk-pixbuf-2.0/2.10.0/loaders/libpixbufloader-bmp.so", O_RDONLY) = 31
-```
-
-Just before segfault in (unreleased) netsurf update
-
-```
-3931 32313 openat(AT_FDCWD, "/nix/store/2csk60d9iy25r84hlz2kdbzlxq4a706b-gdk-pixbuf-2.36.12/lib/gdk-pixbuf-2.0/2.10.0/loaders/libpixbufloader-png.so", O_RDONLY|O_CLOEXEC) = 5 
-```
-
-Looks like the same class of bug than #24256.
+Do you mind if I just push a commit to your branch?
