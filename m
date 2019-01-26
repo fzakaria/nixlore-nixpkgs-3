@@ -1,25 +1,41 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] numix-icon-theme-{circle,square}: 18.09.19 -> 19.01.24
-Date: Sat, 26 Jan 2019 02:09:54 +0000
-Message-ID: <54604.rc251183838@nixpkgs.nixlore.dev>
-In-Reply-To: <54604.patch.e71d88eb4267@nixpkgs.nixlore.dev>
-References: <54604@nixpkgs.nixlore.dev> <54604.patch.e71d88eb4267@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/prosody: add ExecReload
+Date: Sat, 26 Jan 2019 02:15:35 +0000
+Message-ID: <54609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54604#discussion_r251183838
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54609
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/icons/numix-icon-theme-circle/default.nix b/pkgs/data/icons/numix-icon-theme-circle/default.nix
-> @@ -1,7 +1,7 @@
->  { stdenv, fetchFromGitHub, gtk3, numix-icon-theme }:
->  
->  stdenv.mkDerivation rec {
-> -  version = "18.09.19";
-> +  version = "19.01.24";
->  
->    package-name = "numix-icon-theme-circle";
+Add an ExecReload command to the prosody service, to allow reloading
+prosody by sending SIGHUP to the main process, for example to update
+certificates without restarting the server. This is exactly how the
+`prosodyctl` tool does it.
 
-Probably should switch to using `pname`.
+Note: Currently there is a bug which prevents mod_http from reloading the
+certificates properly: https://issues.prosody.im/1216.
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54609
+base-commit: 9310fc3e1345d35afec56e2ba3261f5f627576c6
