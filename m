@@ -1,19 +1,19 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-specific overrides in bazel 0.21 broke java compilation
-Date: Sat, 26 Jan 2019 20:46:49 +0000
-Message-ID: <54289.c457864691@nixpkgs.nixlore.dev>
-In-Reply-To: <54289@nixpkgs.nixlore.dev>
-References: <54289@nixpkgs.nixlore.dev>
+Subject: Re: installer iso does not boot with AMD Ryzen 7 with Vega 10 integrated graphics
+Date: Sat, 26 Jan 2019 20:49:56 +0000
+Message-ID: <54378.c457864872@nixpkgs.nixlore.dev>
+In-Reply-To: <54378@nixpkgs.nixlore.dev>
+References: <54378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54289#issuecomment-457864691
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54378#issuecomment-457864872
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Removing override just works (what was the original problem why it was introduced?)
+[ArchWiki to the rescue](https://wiki.archlinux.org/index.php/Laptop/Lenovo#E_series) 
 
-It cannot work, because there is no network in sandboxed nix builds. I’ll try it out with your proposal.
+>Missing IVRS map in ACPI Table, add amd_iommu=pt ivrs_ioapic[32]=00:14.0 in kernel parameters. In order to get X to work correctly, add iommu=soft in kernel parameters (Linux 4.20 only). In order to get microsd (SDHCI) working, echo 'options sdhci debug_quirks2="0x8000"' > /etc/modprobe.d/sdhci.conf and change module load order MODULES=(sdhci sdhci_pci) in /etc/mkinitcpio.conf (line 7). Don't forget to run mkinitcpio -p linux afterwards.
 
-We should also add a simple compilation test for Java, as we did with python.
+I was also able to remove `noapic` and it now boots to GNOME.
