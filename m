@@ -1,15 +1,15 @@
-From: "robinp" <robinp@users.noreply.github.com>
+From: "terlar" <terlar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-specific overrides in bazel 0.21 broke java compilation
-Date: Sat, 26 Jan 2019 22:52:13 +0000
-Message-ID: <54289.c457872933@nixpkgs.nixlore.dev>
-In-Reply-To: <54289@nixpkgs.nixlore.dev>
-References: <54289@nixpkgs.nixlore.dev>
+Subject: Re: androidenv.composeAndroidPackages with toolsVersion 26.1.1 can't find libfontconfig.so.1 and fails
+Date: Sat, 26 Jan 2019 23:05:11 +0000
+Message-ID: <54474.c457873846@nixpkgs.nixlore.dev>
+In-Reply-To: <54474@nixpkgs.nixlore.dev>
+References: <54474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54289#issuecomment-457872933
-X-GitHub-Login: robinp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54474#issuecomment-457873846
+X-GitHub-Login: terlar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Profpatsch it shouldn't replace it. You can keep the `host_javabase`, and then specify `host_java_toolchain` to the `jdk8` one. The latter change replaces the need for the manual override hack of the `JVM` setting (which will in turn break other toolchains).
+Thank you, that worked better.
