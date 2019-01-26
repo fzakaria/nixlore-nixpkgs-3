@@ -1,15 +1,33 @@
-From: "bchallenor" <bchallenor@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd resolved's resolvconf compatibility is broken
-Date: Sat, 26 Jan 2019 09:53:33 +0000
-Message-ID: <54617.c457818086@nixpkgs.nixlore.dev>
-In-Reply-To: <54617@nixpkgs.nixlore.dev>
-References: <54617@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] watchexec: 1.9.0 -> 1.10.0
+Date: Sat, 26 Jan 2019 09:58:40 +0000
+Message-ID: <54618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54617#issuecomment-457818086
-X-GitHub-Login: bchallenor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54618
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fpletz @vcunat
+https://github.com/watchexec/watchexec/releases/tag/1.10.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54618
+base-commit: 18a2cdf424c1dfdb2075f667e0c3bef53322dcc9
