@@ -1,15 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amazon-ecr-credential-helper: 0.1.0 -> 0.3.0
-Date: Sat, 26 Jan 2019 15:37:06 +0000
-Message-ID: <54607.merged.1548517026@nixpkgs.nixlore.dev>
-In-Reply-To: <54607@nixpkgs.nixlore.dev>
-References: <54607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnome3.gnome-settings-daemon: bypass polkit by using an suid wrapper
+Date: Sat, 26 Jan 2019 15:47:00 +0000
+Message-ID: <54584.c457841422@nixpkgs.nixlore.dev>
+In-Reply-To: <54584@nixpkgs.nixlore.dev>
+References: <54584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54607
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54584#issuecomment-457841422
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1ddb5fcbd53a4bc245f849f430f93328353ba43.
+@GrahamcOfBorg test gnome3
