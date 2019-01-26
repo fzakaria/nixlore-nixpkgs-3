@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.coq-extensible-records: init at 1.2.0
-Date: Sat, 26 Jan 2019 03:45:34 +0000
-Message-ID: <54602.r196774513@nixpkgs.nixlore.dev>
-In-Reply-To: <54602@nixpkgs.nixlore.dev>
-References: <54602@nixpkgs.nixlore.dev>
+Subject: Re: idris package missing gmp.h, can't compile hello world.
+Date: Sat, 26 Jan 2019 04:02:00 +0000
+Message-ID: <54579.c457799466@nixpkgs.nixlore.dev>
+In-Reply-To: <54579@nixpkgs.nixlore.dev>
+References: <54579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54602#pullrequestreview-196774513
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54579#issuecomment-457799466
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+For reference, I think this issue is related: #52796
