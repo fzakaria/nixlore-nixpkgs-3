@@ -1,57 +1,41 @@
 From: "Francois-Rene Rideau" <fare@tunes.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] gambit: 4.9.1 -> 4.9.2
-Date: Sat, 26 Jan 2019 17:10:27 +0000
-Message-ID: <54632.patch.d9e452d8eb98@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] gambit-unstable : 2018-11-19 -> 2019-01-18
+Date: Sat, 26 Jan 2019 17:10:28 +0000
+Message-ID: <54632.patch.83a48f7ac45b@nixpkgs.nixlore.dev>
 In-Reply-To: <54632@nixpkgs.nixlore.dev>
 References: <54632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54632/commits/d9e452d8eb986b4e1bcc2767c3fb94e8667642f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54632/commits/83a48f7ac45b0f9131fb7b6462686d1096725c27
 X-GitHub-Login: fare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is actually the same as the stable version 4.9.2.
 ---
- pkgs/development/compilers/gambit/bootstrap.nix | 6 +++---
- pkgs/development/compilers/gambit/default.nix   | 6 +++---
- 2 files changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/compilers/gambit/unstable.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/compilers/gambit/bootstrap.nix b/pkgs/development/compilers/gambit/bootstrap.nix
-index 0bd1dd0237b4..aae7c61c6f9f 100644
---- a/pkgs/development/compilers/gambit/bootstrap.nix
-+++ b/pkgs/development/compilers/gambit/bootstrap.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation rec {
-   name    = "gambit-bootstrap-${version}";
--  version = "4.9.1";
--  tarball_version = "v4_9_1";
-+  version = "4.9.2";
-+  tarball_version = "v4_9_2";
- 
-   src = fetchurl {
-     url    = "http://www.iro.umontreal.ca/~gambit/download/gambit/v4.9/source/gambit-${tarball_version}.tgz";
--    sha256 = "14x9xa0yh7187alzw2m937jnh4csj0dyywi3va8bhi7aaw4p5qai";
-+    sha256 = "1cpganh3jgjdw6qsapcbwxdbp1xwgx5gvdl4ymwf8p2c5k018dwy";
-   };
- 
-   buildInputs = [ autoconf ];
-diff --git a/pkgs/development/compilers/gambit/default.nix b/pkgs/development/compilers/gambit/default.nix
-index 19297a6e68eb..275d4785a2ca 100644
---- a/pkgs/development/compilers/gambit/default.nix
-+++ b/pkgs/development/compilers/gambit/default.nix
-@@ -1,10 +1,10 @@
- { stdenv, callPackage, fetchurl }:
+diff --git a/pkgs/development/compilers/gambit/unstable.nix b/pkgs/development/compilers/gambit/unstable.nix
+index 15db82fc9fb2..a907de017408 100644
+--- a/pkgs/development/compilers/gambit/unstable.nix
++++ b/pkgs/development/compilers/gambit/unstable.nix
+@@ -1,13 +1,13 @@
+ { stdenv, callPackage, fetchFromGitHub }:
  
  callPackage ./build.nix {
--  version = "4.9.1";
-+  version = "4.9.2";
-   src = fetchurl {
--    url = "http://www.iro.umontreal.ca/~gambit/download/gambit/v4.9/source/gambit-v4_9_1-devel.tgz";
--    sha256 = "10kzv568gimp9nzh5xw0h01vw50wi68z3awfp9ibqrpq2l0n7mw7";
-+    url = "http://www.iro.umontreal.ca/~gambit/download/gambit/v4.9/source/gambit-v4_9_2-devel.tgz";
-+    sha256 = "1xpjm3m1pxwj3n0g36lbb3p6wx2nc1iry95xc22pnq3m2374gjxv";
+-  version = "unstable-2018-11-19";
+-# git-version = "4.9.1-8-g61c6cb50";
++  version = "unstable-2019-01-18";
++# git-version = "4.9.2";
+   src = fetchFromGitHub {
+     owner = "feeley";
+     repo = "gambit";
+-    rev = "61c6cb500f4756be1e52095d5ab4501752525a70";
+-    sha256 = "1knpb40y1g09c6yqd2fsxm3bk56bl5xrrwfsd7nqa497x6ngm5pn";
++    rev = "cf5688ecf35d85b9355c645f535c1e057b3064e7";
++    sha256 = "1xr7j4iws6hlrdbvlii4n98apr78k4adbnmy4ggzyik65bynh1kl";
    };
    inherit stdenv;
  }
