@@ -1,17 +1,27 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PackageKit daemon fails at startup because of missing libpk_backend_nix.so
-Date: Fri, 18 Jan 2019 23:24:58 +0000
-Message-ID: <49793.c455719633@nixpkgs.nixlore.dev>
-In-Reply-To: <49793@nixpkgs.nixlore.dev>
-References: <49793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] getdp: init at 3.0.4
+Date: Sun, 27 Jan 2019 11:59:59 +0000
+Message-ID: <49871.rc251232926@nixpkgs.nixlore.dev>
+In-Reply-To: <49871.patch.4f40b5e00e40@nixpkgs.nixlore.dev>
+References: <49871@nixpkgs.nixlore.dev> <49871.patch.4f40b5e00e40@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49793#issuecomment-455719633
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49871#discussion_r251232926
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backporting a7afcff928421b17c2c4b23ddd6e630c54f48854 to my 18.09-based machine didn't work. PackageKit still complains about not being able to load the `auto` backend.
+> diff --git a/pkgs/applications/science/math/getdp/default.nix b/pkgs/applications/science/math/getdp/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  name = "getdp-${version}";
+> +  version = "3.0.4";
+> +  src = fetchurl {
+> +    url = "http://getdp.info/src/getdp-${version}-source.tgz";
+> +    sha256 = "0v3hg03lzw4hz28hm45hpv0gyydqz0wav7xvb5n0v0jrm47mrspv";
+> +  };
+> +
+> +  buildInputs = [ cmake gfortran blas liblapack openmpi python3 ];
 
-I fixed it by setting the default backend to `test_nop` instead of `nix`.
+`cmake` belongs into `nativeBuildInputs`. I would also recommend to try `openblas` here instead of `blas` and `liblapack`.
