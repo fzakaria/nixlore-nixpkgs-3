@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vim-addon-nix seems to no longer work with neovim
-Date: Sun, 27 Jan 2019 19:46:51 +0000
-Message-ID: <54585.c457948019@nixpkgs.nixlore.dev>
-In-Reply-To: <54585@nixpkgs.nixlore.dev>
-References: <54585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pulseaudio: disable flat-volumes by default
+Date: Sun, 27 Jan 2019 19:51:11 +0000
+Message-ID: <54622.c457948367@nixpkgs.nixlore.dev>
+In-Reply-To: <54622@nixpkgs.nixlore.dev>
+References: <54622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54585#issuecomment-457948019
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54622#issuecomment-457948367
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Weird. I thought the point of managing plugins through nix was that plugins are fetched by nix.
+I think I'm going to merge this right away because the conclusion to do this has been already reached several times in other places. So we really don't need comuntity feedback for a solution that's already substantiated.
