@@ -1,15 +1,40 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] emacsPackagesNg.racer-mode: fix default value for RUST_SRC_PATH
-Date: Sun, 27 Jan 2019 19:38:01 +0000
-Message-ID: <54194.c457947276@nixpkgs.nixlore.dev>
-In-Reply-To: <54194@nixpkgs.nixlore.dev>
-References: <54194@nixpkgs.nixlore.dev>
+Date: Sun, 27 Jan 2019 19:41:55 +0000
+Message-ID: <54194.rc251251787@nixpkgs.nixlore.dev>
+In-Reply-To: <54194.patch.95cc144a5fbc@nixpkgs.nixlore.dev>
+References: <54194@nixpkgs.nixlore.dev> <54194.patch.95cc144a5fbc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54194#issuecomment-457947276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54194#discussion_r251251787
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm I see. Alright I think this is fine then, even though it does increase closure size considerably. Currently probably most people won't take advantage of this, as everybody either uses `rustup` or has `RUST_SRC_PATH` set, but for everybody that installs it for the first time, this will be a nice change.
+> diff --git a/pkgs/applications/editors/emacs-modes/melpa-packages.nix b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
+> @@ -207,6 +207,17 @@ self:
+> [...]
+> +          patches =
+> +            (attrs.patches or []) ++ [
+> +              (external.substituteAll {
+> +                src = ./racer-mode/rust-src.patch;
+> +                inherit (external.rustPlatform) rustcSrc;
+> +              })
+> +            ];
+> +        }));
+
+I suggest this instead (untested, but should work):
+
+```nix
+{
+  racer = super.racer.overrideAttrs (attrs: {
+    postPatch = attrs.postPatch or "" + ''
+      substituteInPlace racer.el \
+        --replace /usr/local/src/rust/src ${external.rustPlatform.rustcSrc}
+    '';
+  });
+}
+```
+
+This is simpler and more resiliant to changes upstream.
