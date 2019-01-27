@@ -1,29 +1,29 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argo: init at 2.2.1
-Date: Sun, 27 Jan 2019 11:53:06 +0000
-Message-ID: <54601.rc251232702@nixpkgs.nixlore.dev>
-In-Reply-To: <54601.patch.acb9168aa7b0@nixpkgs.nixlore.dev>
-References: <54601@nixpkgs.nixlore.dev> <54601.patch.acb9168aa7b0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Nixpkgs documentation additions for 19.03
+Date: Sun, 27 Jan 2019 11:53:08 +0000
+Message-ID: <54659.rc251232704@nixpkgs.nixlore.dev>
+In-Reply-To: <54659.patch.d7b62cb601b4@nixpkgs.nixlore.dev>
+References: <54659@nixpkgs.nixlore.dev> <54659.patch.d7b62cb601b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54601#discussion_r251232702
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54659#discussion_r251232704
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/argo/default.nix b/pkgs/applications/networking/cluster/argo/default.nix
-> @@ -0,0 +1,24 @@
+> diff --git a/doc/stdenv.xml b/doc/stdenv.xml
+> @@ -2302,6 +2420,15 @@ addEnvHooks "$hostOffset" myBashFunction
 > [...]
-> +    rev = "v${version}";
-> +    sha256 = "0x3aizwbqkg2712021wcq4chmwjhw2df702wbr6zd2a2cdypwb67";
-> +  };
+> +    </variablelist>
+> +  </para>
 > +
-> +  goDeps = ./deps.nix;
-> +  goPackagePath = "github.com/argoproj/argo";
-> +
-> +  meta = {
+> +  <para>
+> +   Here are some more packages that provide a setup hook. Since the
+> +   mechanism is modular, this probably isn't an exhaustive list. Then
+> +   again, since the mechanism is only to be used as a last resort, it
+> +   might be.
 
-Most packages will do `with lib;` here so that they don’t have to repeat `lib` in this section.
-
-Up to you, but thought I’d mention. :)
+```suggestion
+   might cover most uses.
+```
