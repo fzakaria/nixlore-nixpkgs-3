@@ -1,29 +1,36 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Nadrieril" <Nadrieril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] waybar: init at 0.4.0
-Date: Sun, 27 Jan 2019 14:54:32 +0000
-Message-ID: <54627.rc251240400@nixpkgs.nixlore.dev>
-In-Reply-To: <54627@nixpkgs.nixlore.dev>
-References: <54627@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] exa: 0.8.0 -> 2019-01-26
+Date: Sun, 27 Jan 2019 15:06:00 +0000
+Message-ID: <54702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54627#discussion_r251240400
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54702
+X-GitHub-Login: Nadrieril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/waybar/sysconfdir.patch b/pkgs/applications/misc/waybar/sysconfdir.patch
-> @@ -0,0 +1,13 @@
-> [...]
-> +index 9bf5c43..fa8bdbd 100644
-> +--- a/meson.build
-> ++++ b/meson.build
-> +@@ -128,7 +128,7 @@ executable(
-> + install_data(
-> +     './resources/config',
-> +     './resources/style.css',
-> +-    install_dir: join_paths(get_option('out'), 'etc/xdg/waybar')
+###### Motivation for this change
+`exa` has not had a release in more than a year, but the master branch seems stable. A new release has been requested (https://github.com/ogham/exa/issues/441) but still not here.
+This updates `exa` to the latest master version.
+Ping maintainer @ehegnes if you think this is legitimate.
 
-This is actually correct and we would want [more applications](https://github.com/hughsie/fwupd/pull/824) to do this.
+###### Things done
 
-You should add `"-Dout=${placeholder "out"}"` and `"--sysconfdir=/etc"` to `mesonFlags`.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54702
+base-commit: 9c2c5eec14d1bdf53137a6a57e063296f399b02d
