@@ -1,93 +1,67 @@
 From: "Bas van Dijk" <v.dijk.bas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/prometheus: add new ec2_sd_config options for prometheus2
-Date: Sun, 27 Jan 2019 12:20:35 +0000
-Message-ID: <54691.patch.a23db5db0820@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/prometheus: filter out empty srcape_configs attributes
+Date: Sun, 27 Jan 2019 12:20:36 +0000
+Message-ID: <54691.patch.a913d0891cae@nixpkgs.nixlore.dev>
 In-Reply-To: <54691@nixpkgs.nixlore.dev>
 References: <54691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54691/commits/a23db5db08206e77c2861107bfaf600b8ff7f5ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54691/commits/a913d0891cae7557bf6b56d6fc7b251aff373b2e
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This results in a smaller prometheus.yml config file.
+
+It also allows us to use the same options for both prometheus-1 and
+prometheus-2 since the new options for prometheus-2 default to null
+and will be filtered out if they are not set.
 ---
- .../monitoring/prometheus/default.nix         | 38 +++++++++++++++++--
- 1 file changed, 35 insertions(+), 3 deletions(-)
+ .../monitoring/prometheus/default.nix         | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/modules/services/monitoring/prometheus/default.nix b/nixos/modules/services/monitoring/prometheus/default.nix
-index 41519fe548fe..525b0b18cecf 100644
+index 525b0b18cecf..e7ac12c07d33 100644
 --- a/nixos/modules/services/monitoring/prometheus/default.nix
 +++ b/nixos/modules/services/monitoring/prometheus/default.nix
-@@ -322,12 +322,19 @@ let
-           The AWS Region.
-         '';
-       };
-+      endpoint = mkOption {
-+        type = types.nullOr types.str;
-+        default = null;
-+        description = ''
-+          Custom endpoint to be used.
-+        '';
-+      };
-       access_key = mkOption {
-         type = types.nullOr types.str;
-         default = null;
-         description = ''
-           The AWS API key id. If blank, the environment variable
--          `AWS_ACCESS_KEY_ID` is used.
-+          <literal>AWS_ACCESS_KEY_ID</literal> is used.
-         '';
-       };
-       secret_key = mkOption {
-@@ -335,7 +342,7 @@ let
-         default = null;
-         description = ''
-           The AWS API key secret. If blank, the environment variable
--          `AWS_SECRET_ACCESS_KEY` is used.
-+           <literal>AWS_SECRET_ACCESS_KEY</literal> is used.
-         '';
-       };
-       profile = mkOption {
-@@ -368,6 +375,32 @@ let
-           rule.
-         '';
-       };
-+      filters = mkOption {
-+        type = types.nullOr (types.listOf promTypes.filter);
-+        default = null;
-+        description = ''
-+          Filters can be used optionally to filter the instance list by other criteria.
-+        '';
-+      };
-+    };
-+  };
+@@ -54,7 +54,7 @@ let
+     rule_files = map (promtoolCheck "check-rules" "rules") (cfg.ruleFiles ++ [
+       (pkgs.writeText "prometheus.rules" (concatStringsSep "\n" cfg.rules))
+     ]);
+-    scrape_configs = cfg.scrapeConfigs;
++    scrape_configs = filterEmpty cfg.scrapeConfigs;
+   };
+ 
+   generatedPrometheusYml = writePrettyJSON "prometheus.yml" promConfig;
+@@ -81,7 +81,7 @@ let
+     rule_files = map (prom2toolCheck "check rules" "rules") (cfg2.ruleFiles ++ [
+       (pkgs.writeText "prometheus.rules" (concatStringsSep "\n" cfg2.rules))
+     ]);
+-    scrape_configs = cfg2.scrapeConfigs;
++    scrape_configs = filterEmpty cfg2.scrapeConfigs;
+     alerting = optionalAttrs (cfg2.alertmanagerURL != []) {
+       alertmanagers = [{
+         static_configs = [{
+@@ -108,6 +108,21 @@ let
+   ] ++
+   optional (cfg2.webExternalUrl != null) "--web.external-url=${cfg2.webExternalUrl}";
+ 
++  filterEmpty = filterAttrsListRecursive (_n: v: !(v == null || v == [] || v == {}));
++  filterAttrsListRecursive = pred: x:
++    if isAttrs x then
++      listToAttrs (
++        concatMap (name:
++          let v = x.${name}; in
++          if pred name v then [
++            (nameValuePair name (filterAttrsListRecursive pred v))
++          ] else []
++        ) (attrNames x)
++      )
++    else if isList x then
++      map (filterAttrsListRecursive pred) x
++    else x;
 +
-+  promTypes.filter = types.submodule {
-+    options = {
-+      name = mkOption {
-+        type = types.str;
-+        description = ''
-+          See <link xlink:href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeInstances.html">this list</link>
-+          for the available filters.
-+        '';
-+      };
-+      value = mkOption {
-+        type = types.listOf types.str;
-+        default = [];
-+        description = ''
-+          Value of the filter.
-+        '';
-+      };
-     };
-   };
- 
-@@ -545,7 +578,6 @@ let
-     };
-   };
- 
-- 
- in {
-   options = {
-     services.prometheus = {
+   promTypes.globalConfig = types.submodule {
+     options = {
+       scrape_interval = mkOption {
