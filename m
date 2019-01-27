@@ -1,15 +1,35 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "MikePlayle" <MikePlayle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] defaultGemConfig.rbczmq: init
-Date: Sun, 27 Jan 2019 14:31:26 +0000
-Message-ID: <54640.merged.1548599486@nixpkgs.nixlore.dev>
-In-Reply-To: <54640@nixpkgs.nixlore.dev>
-References: <54640@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libamqpcpp: 3.0.0 -> 4.1.3
+Date: Sun, 27 Jan 2019 14:46:20 +0000
+Message-ID: <54699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54640
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54699
+X-GitHub-Login: MikePlayle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c2c5eec14d1bdf53137a6a57e063296f399b02d.
+###### Motivation for this change
+
+Upgrade to most recent release.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54699
+base-commit: 9c2c5eec14d1bdf53137a6a57e063296f399b02d
