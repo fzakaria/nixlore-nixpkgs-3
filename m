@@ -1,15 +1,27 @@
 From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fontconfig: fix FC_ARCHITECTURE to match use elsewhere
-Date: Sun, 27 Jan 2019 21:49:45 +0000
-Message-ID: <54733.c457957517@nixpkgs.nixlore.dev>
-In-Reply-To: <54733@nixpkgs.nixlore.dev>
-References: <54733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnutls: 3.6.5 -> 3.6.6
+Date: Sun, 27 Jan 2019 22:04:20 +0000
+Message-ID: <54711.rc251257470@nixpkgs.nixlore.dev>
+In-Reply-To: <54711.rc251248121@nixpkgs.nixlore.dev>
+References: <54711@nixpkgs.nixlore.dev> <54711.rc251248121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54733#issuecomment-457957517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54711#discussion_r251257470
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would be nice to upgrade to 2.13.1 as well (and review if `penultimate` is still relevant/correct), but that's perhaps best handled separately...
+> diff --git a/pkgs/development/libraries/gnutls/3.6.nix b/pkgs/development/libraries/gnutls/3.6.nix
+> @@ -1,11 +1,11 @@
+> [...]
+>  callPackage ./generic.nix (args // rec {
+> -  version = "3.6.5";
+> +  version = "3.6.6";
+>  
+>    src = fetchurl {
+>      url = "mirror://gnupg/gnutls/v3.6/gnutls-${version}.tar.xz";
+> -    sha256 = "0ddvg97dyrh8dkffv1mdc0knxx5my3qdbzv97s4a6jggmk9wwgh7"; # 3.6.5
+> +    sha256 = "19rcfgsfxb01cyz8jxmmgkjqc7y5s97amajzyknk1i1amywcm6mv"; # 3.6.6
+
+Fixed!
