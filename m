@@ -1,19 +1,39 @@
-From: "evhan" <evhan@users.noreply.github.com>
+From: "vanzef" <vanzef@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chicken: fix egg installation by preserving compiled libdir
-Date: Sun, 27 Jan 2019 01:37:22 +0000
-Message-ID: <54109.c457881214@nixpkgs.nixlore.dev>
-In-Reply-To: <54109@nixpkgs.nixlore.dev>
-References: <54109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackagesNg.racer-mode: fix default value for RUST_SRC_PATH
+Date: Sun, 27 Jan 2019 06:56:56 +0000
+Message-ID: <54194.c457893883@nixpkgs.nixlore.dev>
+In-Reply-To: <54194@nixpkgs.nixlore.dev>
+References: <54194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54109#issuecomment-457881214
-X-GitHub-Login: evhan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54194#issuecomment-457893883
+X-GitHub-Login: vanzef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't recall changing it, but it's possible I did! In any case, I'll remember to test with a read-only store in the future, sorry about that.
+>  lots of people probably aren't using nixpkgs' rust anyways, so the source won't be accurate.
 
-I've just made `/nix/store` read-only using the instructions [here](https://nixos.org/nix/manual/#ssec-relnotes-1.2) and I see the same error you do, which makes sense as `chicken-install` is attempting to write to files under the package's install path.
+I don't think this would be a problem -- `/usr/local/src/rust/src` is a fallback path and normally the proper path would be obtained with `rustc --print sysroot` which, I guess, works perfectly fine for those who installed `rustc` via `rustup` despite the hardcoded path in `racer-mode`
 
-Either way, I think the current build instructions are slightly more complicated than they need to be, and having that install/load path mismatch in the result isn't ideal (even if most people won't come up against it since they'll be stopped short by the read-only store).
+```
+(defcustom racer-rust-src-path
+  (or
+   (getenv "RUST_SRC_PATH")
+   (when (executable-find "rustc")
+     (let* ((sysroot (s-trim-right
+                      (shell-command-to-string
+                       (format "%s --print sysroot" (executable-find "rustc")))))
+            (src-path (f-join sysroot "lib/rustlib/src/rust/src")))
+       (when (file-exists-p src-path)
+         src-path)
+       src-path))
+   "/usr/local/src/rust/src")
+```
+
+> Can you do a closure size measurement?
+```
+/nix/store/4fqbdg0d5jagndzkjhns6j6kppwzv08a-emacs-racer-20181023.1604     385828576
+/nix/store/xqdaf1zm726h1031zb6zdv9sa9ns74q5-emacs-racer-20181023.1604     641303584
+```
+The former is the `nix path-info -S` for `./result` without the patch and the latter -- with one.
