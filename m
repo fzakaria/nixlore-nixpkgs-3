@@ -1,34 +1,86 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode: update desktop items
-Date: Sun, 27 Jan 2019 15:10:17 +0000
-Message-ID: <54703@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode: update desktop items
+Date: Sun, 27 Jan 2019 15:10:18 +0000
+Message-ID: <54703.patch.a516c49ee7c2@nixpkgs.nixlore.dev>
+In-Reply-To: <54703@nixpkgs.nixlore.dev>
+References: <54703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54703/commits/a516c49ee7c295f322c9279ab570effe20806a16
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Wanted to make these desktop files identical to the templates at https://github.com/Microsoft/vscode/tree/master/resources/linux
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+These should now be identical to the templates at
+https://github.com/Microsoft/vscode/tree/master/resources/linux
 ---
+ pkgs/applications/editors/vscode/default.nix | 38 ++++++++++++++++++--
+ 1 file changed, 35 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54703
-base-commit: 9c2c5eec14d1bdf53137a6a57e063296f399b02d
+diff --git a/pkgs/applications/editors/vscode/default.nix b/pkgs/applications/editors/vscode/default.nix
+index b38b357126fa..08c8561abeda 100644
+--- a/pkgs/applications/editors/vscode/default.nix
++++ b/pkgs/applications/editors/vscode/default.nix
+@@ -4,6 +4,8 @@
+ 
+ let
+   executableName = "code" + lib.optionalString isInsiders "-insiders";
++  longName = "Visual Studio Code" + lib.optionalString isInsiders " - Insiders";
++  shortName = "Code" + lib.optionalString isInsiders " - Insiders";
+ 
+   plat = {
+     "i686-linux" = "linux-ia32";
+@@ -45,12 +47,40 @@ in
+ 
+     desktopItem = makeDesktopItem {
+       name = executableName;
++      desktopName = longName;
++      comment = "Code Editing. Redefined.";
++      genericName = "Text Editor";
+       exec = executableName;
+       icon = "@out@/share/pixmaps/code.png";
+-      comment = "Code editor redefined and optimized for building and debugging modern web and cloud applications";
+-      desktopName = "Visual Studio Code" + lib.optionalString isInsiders " Insiders";
++      startupNotify = "true";
++      categories = "Utility;TextEditor;Development;IDE;";
++      mimeType = "text/plain;inode/directory;";
++      extraEntries = ''
++        StartupWMClass=${shortName}
++        Actions=new-empty-window;
++        Keywords=vscode;
++
++        [Desktop Action new-empty-window]
++        Name=New Empty Window
++        Exec=${executableName} --new-window %F
++        Icon=@out@/share/pixmaps/code.png
++      '';
++    };
++
++    urlHandlerDesktopItem = makeDesktopItem {
++      name = executableName + "-url-handler";
++      desktopName = longName + " - URL Handler";
++      comment = "Code Editing. Redefined.";
+       genericName = "Text Editor";
+-      categories = "GNOME;GTK;Utility;TextEditor;Development;";
++      exec = executableName + " --open-url %U";
++      icon = "@out@/share/pixmaps/code.png";
++      startupNotify = "true";
++      categories = "Utility;TextEditor;Development;IDE;";
++      mimeType = "x-scheme-handler/vscode;";
++      extraEntries = ''
++        NoDisplay=true
++        Keywords=vscode;
++      '';
+     };
+ 
+     buildInputs = if stdenv.hostPlatform.system == "x86_64-darwin"
+@@ -73,6 +103,8 @@ in
+         mkdir -p $out/share/applications
+         substitute $desktopItem/share/applications/${executableName}.desktop $out/share/applications/${executableName}.desktop \
+           --subst-var out
++        substitute $urlHandlerDesktopItem/share/applications/${executableName}-url-handler.desktop $out/share/applications/${executableName}-url-handler.desktop \
++          --subst-var out
+ 
+         mkdir -p $out/share/pixmaps
+         cp $out/lib/vscode/resources/app/resources/linux/code.png $out/share/pixmaps/code.png
