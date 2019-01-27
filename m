@@ -1,19 +1,27 @@
-From: "tilpner" <tilpner@users.noreply.github.com>
+From: "mmai" <mmai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] patchbay, patchwork: init with appimage-run
-Date: Sun, 27 Jan 2019 11:12:10 +0000
-Message-ID: <53156.r196822572@nixpkgs.nixlore.dev>
-In-Reply-To: <53156@nixpkgs.nixlore.dev>
-References: <53156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] funkwhale: init at 0.20.0
+Date: Sun, 27 Jan 2019 12:58:37 +0000
+Message-ID: <53416.rc251235303@nixpkgs.nixlore.dev>
+In-Reply-To: <53416.rc245867066@nixpkgs.nixlore.dev>
+References: <53416@nixpkgs.nixlore.dev> <53416.rc245867066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53156#pullrequestreview-196822572
-X-GitHub-Login: tilpner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53416#discussion_r251235303
+X-GitHub-Login: mmai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/web-apps/funkwhale/requirements.nix b/nixos/modules/services/web-apps/funkwhale/requirements.nix
+> @@ -0,0 +1,1788 @@
+> [...]
+> +      };
+> +    };
+> +
+> +
+> +
+> +    "rsa" = python.mkDerivation {
+> +      name = "rsa-4.0";
+> +      src = pkgs.fetchurl { url = "https://files.pythonhosted.org/packages/cb/d0/8f99b91432a60ca4b1cd478fd0bdf28c1901c58e3a9f14f4ba3dba86b57f/rsa-4.0.tar.gz"; sha256 = "1a83640640573
 
-This is not how appimage-run is meant to be used, it's meant to be a quick escape hatch, like steam-run. appimage-run unnecessarily extracts into the users home directory.
-
-I built an alternative at some point, ~~I'll see if I can find and fix it~~ pr'd as #54693. For the moment, I'd like to find a better option instead of merging this
+I've removed pypi2nix generated file. I've created packages for missing python dependencies when the version needed is the last from pypi. Other dependencies are in the funkwhale.nix file with a comment explaining why I didn't make a independent package.
