@@ -1,31 +1,20 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gnutls: drop comment, no longer needed
-Date: Sun, 27 Jan 2019 16:49:38 +0000
-Message-ID: <54711.patch.4fe53f33a659@nixpkgs.nixlore.dev>
-In-Reply-To: <54711@nixpkgs.nixlore.dev>
-References: <54711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: update desktop items
+Date: Sun, 27 Jan 2019 16:49:42 +0000
+Message-ID: <54703.rc251245054@nixpkgs.nixlore.dev>
+In-Reply-To: <54703.patch.a516c49ee7c2@nixpkgs.nixlore.dev>
+References: <54703@nixpkgs.nixlore.dev> <54703.patch.a516c49ee7c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54711/commits/4fe53f33a659b549712f2a687ee3aaea0ee813d2
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54703#discussion_r251245054
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gnutls/3.6.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/applications/editors/vscode/default.nix b/pkgs/applications/editors/vscode/default.nix
+> @@ -45,12 +47,40 @@ in
+>  
+>      desktopItem = makeDesktopItem {
 
-diff --git a/pkgs/development/libraries/gnutls/3.6.nix b/pkgs/development/libraries/gnutls/3.6.nix
-index e00854835924..513f20fd835a 100644
---- a/pkgs/development/libraries/gnutls/3.6.nix
-+++ b/pkgs/development/libraries/gnutls/3.6.nix
-@@ -5,7 +5,7 @@ callPackage ./generic.nix (args // rec {
- 
-   src = fetchurl {
-     url = "mirror://gnupg/gnutls/v3.6/gnutls-${version}.tar.xz";
--    sha256 = "19rcfgsfxb01cyz8jxmmgkjqc7y5s97amajzyknk1i1amywcm6mv"; # 3.6.6
-+    sha256 = "19rcfgsfxb01cyz8jxmmgkjqc7y5s97amajzyknk1i1amywcm6mv";
-   };
- 
-   # Skip some tests:
+Should we just take the upstream one, and just replace the executable path?
