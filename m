@@ -1,15 +1,15 @@
 From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] getdns: 1.5.0 -> 1.5.1, stubby: 0.2.4 -> 0.2.5
-Date: Sun, 27 Jan 2019 19:33:27 +0000
-Message-ID: <53916.merged.1548617607@nixpkgs.nixlore.dev>
-In-Reply-To: <53916@nixpkgs.nixlore.dev>
-References: <53916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bcc: 0.7.0 -> 0.8.0
+Date: Sun, 27 Jan 2019 19:36:04 +0000
+Message-ID: <53907.merged.1548617764@nixpkgs.nixlore.dev>
+In-Reply-To: <53907@nixpkgs.nixlore.dev>
+References: <53907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53907
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2b0108482e10fbff51994d7ff6ec74b67b440814.
+Merged into master as 022c0165c293fd74d908ce1355edf9e23de3fad3.
