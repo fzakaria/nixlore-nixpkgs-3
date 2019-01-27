@@ -1,35 +1,38 @@
-From: "MikePlayle" <MikePlayle@users.noreply.github.com>
+From: "Mike Playle" <mike@mythik.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libamqpcpp: 3.0.0 -> 4.1.3
-Date: Sun, 27 Jan 2019 14:46:20 +0000
-Message-ID: <54699@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libamqpcpp: 3.0.0 -> 4.1.3
+Date: Sun, 27 Jan 2019 14:46:21 +0000
+Message-ID: <54699.patch.449b7101ff18@nixpkgs.nixlore.dev>
+In-Reply-To: <54699@nixpkgs.nixlore.dev>
+References: <54699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54699/commits/449b7101ff18f255508807072953935fa69c1b85
 X-GitHub-Login: MikePlayle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upgrade to most recent release.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libamqpcpp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54699
-base-commit: 9c2c5eec14d1bdf53137a6a57e063296f399b02d
+diff --git a/pkgs/development/libraries/libamqpcpp/default.nix b/pkgs/development/libraries/libamqpcpp/default.nix
+index 85972e67e103..cc6c9464de36 100644
+--- a/pkgs/development/libraries/libamqpcpp/default.nix
++++ b/pkgs/development/libraries/libamqpcpp/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "libamqpcpp-${version}";
+-  version = "3.0.0";
++  version = "4.1.3";
+ 
+   src = fetchFromGitHub {
+     owner = "CopernicaMarketingSoftware";
+     repo = "AMQP-CPP";
+     rev = "v${version}";
+-    sha256 = "0n93wy2v2hx9zalpyn8zxsxihh0xpgcd472qwvwsc253y97v8ngv";
++    sha256 = "0qk431ra7vcklc67fdaddrj5a7j50znjr79zrwvhkcfy82fd56zw";
+   };
+ 
+   buildInputs = [ openssl ];
