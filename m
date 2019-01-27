@@ -1,13 +1,13 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Better documentation for python.buildEnv / virtualenv
-Date: Sun, 24 Jun 2018 13:31:53 +0000
-Message-ID: <5623.closed.1529847113@nixpkgs.nixlore.dev>
-In-Reply-To: <5623@nixpkgs.nixlore.dev>
-References: <5623@nixpkgs.nixlore.dev>
+Subject: Re: PulseAudio: Disable flat volume?
+Date: Sun, 27 Jan 2019 19:51:27 +0000
+Message-ID: <5632.closed.1548618687@nixpkgs.nixlore.dev>
+In-Reply-To: <5632@nixpkgs.nixlore.dev>
+References: <5632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5623
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5632
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
