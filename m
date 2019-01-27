@@ -1,39 +1,31 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gnutls: 3.6.5 -> 3.6.6
-Date: Sun, 27 Jan 2019 16:49:37 +0000
-Message-ID: <54711.patch.5eca7642ade3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gnutls: drop comment, no longer needed
+Date: Sun, 27 Jan 2019 16:49:38 +0000
+Message-ID: <54711.patch.4fe53f33a659@nixpkgs.nixlore.dev>
 In-Reply-To: <54711@nixpkgs.nixlore.dev>
 References: <54711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54711/commits/5eca7642ade3e7f23180283c416fc311b9493cb4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54711/commits/4fe53f33a659b549712f2a687ee3aaea0ee813d2
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-"bug fix release on the stable branch"
-
-https://lists.gnupg.org/pipermail/gnutls-help/2019-January/004484.html
 ---
- pkgs/development/libraries/gnutls/3.6.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/gnutls/3.6.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/gnutls/3.6.nix b/pkgs/development/libraries/gnutls/3.6.nix
-index 4ec93cf26a86..e00854835924 100644
+index e00854835924..513f20fd835a 100644
 --- a/pkgs/development/libraries/gnutls/3.6.nix
 +++ b/pkgs/development/libraries/gnutls/3.6.nix
-@@ -1,11 +1,11 @@
- { callPackage, fetchurl, ... } @ args:
- 
- callPackage ./generic.nix (args // rec {
--  version = "3.6.5";
-+  version = "3.6.6";
+@@ -5,7 +5,7 @@ callPackage ./generic.nix (args // rec {
  
    src = fetchurl {
      url = "mirror://gnupg/gnutls/v3.6/gnutls-${version}.tar.xz";
--    sha256 = "0ddvg97dyrh8dkffv1mdc0knxx5my3qdbzv97s4a6jggmk9wwgh7"; # 3.6.5
-+    sha256 = "19rcfgsfxb01cyz8jxmmgkjqc7y5s97amajzyknk1i1amywcm6mv"; # 3.6.6
+-    sha256 = "19rcfgsfxb01cyz8jxmmgkjqc7y5s97amajzyknk1i1amywcm6mv"; # 3.6.6
++    sha256 = "19rcfgsfxb01cyz8jxmmgkjqc7y5s97amajzyknk1i1amywcm6mv";
    };
  
    # Skip some tests:
