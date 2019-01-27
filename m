@@ -1,15 +1,29 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argo: init at 2.2.1
-Date: Sun, 27 Jan 2019 11:51:34 +0000
-Message-ID: <54601.c457911144@nixpkgs.nixlore.dev>
-In-Reply-To: <54601@nixpkgs.nixlore.dev>
-References: <54601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Nixpkgs documentation additions for 19.03
+Date: Sun, 27 Jan 2019 11:52:19 +0000
+Message-ID: <54659.rc251232680@nixpkgs.nixlore.dev>
+In-Reply-To: <54659.patch.d7b62cb601b4@nixpkgs.nixlore.dev>
+References: <54659@nixpkgs.nixlore.dev> <54659.patch.d7b62cb601b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54601#issuecomment-457911144
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54659#discussion_r251232680
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build argo
+> diff --git a/doc/stdenv.xml b/doc/stdenv.xml
+> @@ -2302,6 +2420,15 @@ addEnvHooks "$hostOffset" myBashFunction
+> [...]
+>       </listitem>
+>      </varlistentry>
+> +    </variablelist>
+> +  </para>
+> +
+> +  <para>
+> +   Here are some more packages that provide a setup hook. Since the
+> +   mechanism is modular, this probably isn't an exhaustive list. Then
+
+```suggestion
+   list of hooks is extensible, this is not an exhaustive list. Then
+```
