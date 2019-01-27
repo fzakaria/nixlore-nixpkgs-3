@@ -1,15 +1,15 @@
-From: "waxlamp" <waxlamp@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Brother HL-L2390 prints as if set to A4 when set to letter
-Date: Sun, 27 Jan 2019 21:27:11 +0000
-Message-ID: <53027.c457955867@nixpkgs.nixlore.dev>
-In-Reply-To: <53027@nixpkgs.nixlore.dev>
-References: <53027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add a callHackage variant that doesn't require all-cabal-hashes
+Date: Sun, 27 Jan 2019 22:13:42 +0000
+Message-ID: <52848.merged.1548627222@nixpkgs.nixlore.dev>
+In-Reply-To: <52848@nixpkgs.nixlore.dev>
+References: <52848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53027#issuecomment-457955867
-X-GitHub-Login: waxlamp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52848
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for figuring out this fix, @eadwu. It worked for my HL-L2395DW, but I'd also love to see a more general fix.
+Merged into master as 15e8d1d3149dea3bd76dfbb26f71396fef0227d3.
