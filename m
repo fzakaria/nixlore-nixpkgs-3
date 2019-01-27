@@ -1,15 +1,15 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/88] [WIP] NixOS integration of nixpart
-Date: Mon, 21 Jan 2019 19:01:16 +0000
-Message-ID: <21403.c456171504@nixpkgs.nixlore.dev>
-In-Reply-To: <21403@nixpkgs.nixlore.dev>
-References: <21403@nixpkgs.nixlore.dev>
+Subject: Re: patchShebangs doesn't select correct /bin/sh for cross builds
+Date: Sun, 27 Jan 2019 18:57:34 +0000
+Message-ID: <21138.reopened.1548615454@nixpkgs.nixlore.dev>
+In-Reply-To: <21138@nixpkgs.nixlore.dev>
+References: <21138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21403#issuecomment-456171504
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21138
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rvolosatovs: I still intend to rebase and put this forward within the next two months if possible.
+Reopened.
