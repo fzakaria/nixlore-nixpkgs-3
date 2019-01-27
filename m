@@ -1,16 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/wpa_supplicant: escape interface names to listen on
-Date: Sun, 27 Jan 2019 10:12:48 +0000
-Message-ID: <54681@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/wpa_supplicant: escape interface names to listen on
+Date: Sun, 27 Jan 2019 10:12:49 +0000
+Message-ID: <54681.patch.acbadcdbba3e@nixpkgs.nixlore.dev>
+In-Reply-To: <54681@nixpkgs.nixlore.dev>
+References: <54681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54681/commits/acbadcdbba3e768a936c88e45a843bd72ecf247c
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 Systemd provides some functionality to escape strings that are supposed
 to be part of a unit name[1]. This seems to be used for interface names
@@ -24,23 +24,26 @@ interface for `wpa_supplicant` and another one for `hostapd`.
 
 [1] https://www.freedesktop.org/software/systemd/man/systemd-escape.html
 [2] https://nixos.org/nixos/options.html#networking.wlaninterfaces
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/networking/wpa_supplicant.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54681
-base-commit: eb965a4b3821af91c5988580fbb6624b9d22072e
+diff --git a/nixos/modules/services/networking/wpa_supplicant.nix b/nixos/modules/services/networking/wpa_supplicant.nix
+index c788528fa47b..8622212f0856 100644
+--- a/nixos/modules/services/networking/wpa_supplicant.nix
++++ b/nixos/modules/services/networking/wpa_supplicant.nix
+@@ -1,4 +1,4 @@
+-{ config, lib, pkgs, ... }:
++{ config, lib, pkgs, utils, ... }:
+ 
+ with lib;
+ 
+@@ -193,7 +193,7 @@ in {
+     # FIXME: start a separate wpa_supplicant instance per interface.
+     systemd.services.wpa_supplicant = let
+       ifaces = cfg.interfaces;
+-      deviceUnit = interface: [ "sys-subsystem-net-devices-${interface}.device" ];
++      deviceUnit = interface: [ "sys-subsystem-net-devices-${utils.escapeSystemdPath interface}.device" ];
+     in {
+       description = "WPA Supplicant";
+ 
