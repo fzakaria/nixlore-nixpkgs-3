@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-generate-config: Include extraGroups "wheel"
-Date: Sun, 27 Jan 2019 19:56:50 +0000
-Message-ID: <54519.c457948830@nixpkgs.nixlore.dev>
-In-Reply-To: <54519@nixpkgs.nixlore.dev>
-References: <54519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xdg-desktop-portal{,-gtk}: 1.1.0 -> 1.2.0
+Date: Sun, 27 Jan 2019 20:01:34 +0000
+Message-ID: <54299.c457949236@nixpkgs.nixlore.dev>
+In-Reply-To: <54299@nixpkgs.nixlore.dev>
+References: <54299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54519#issuecomment-457948830
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54299#issuecomment-457949236
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I thought just `jane`, `janedoe` is a bit weird as a username
+`gdk_pixbuf` should not be needed now by `xdg-desktop-portal`, since the validator is part of flatpak. Instead, we need to hard code the path to `@flatpak@/libexec` https://github.com/flatpak/xdg-desktop-portal/blob/f8e4054997a077bb7ab6bebe3dfc65145ec6941f/src/notification.c#L404
