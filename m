@@ -1,15 +1,15 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ccacheStdenv cannot find libcxx on Darwin
-Date: Fri, 25 Jan 2019 20:17:37 +0000
-Message-ID: <34817.c457712660@nixpkgs.nixlore.dev>
-In-Reply-To: <34817@nixpkgs.nixlore.dev>
-References: <34817@nixpkgs.nixlore.dev>
+Subject: Re: ./lib64 --> ./lib fixup hook not documented in nixpkgs manual
+Date: Sun, 27 Jan 2019 18:58:40 +0000
+Message-ID: <34857.closed.1548615520@nixpkgs.nixlore.dev>
+In-Reply-To: <34857@nixpkgs.nixlore.dev>
+References: <34857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34817#issuecomment-457712660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34857
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I think ccacheWrapper is broken right now...
+Closed.
