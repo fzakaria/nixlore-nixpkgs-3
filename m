@@ -1,64 +1,85 @@
 From: "Alec Snyder" <linuxbash8@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] git-town: init at 7.2.0 add some newlines
-Date: Sun, 27 Jan 2019 21:37:10 +0000
-Message-ID: <54732.patch.1407b31c6fc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] git-town: init at 7.2.0 use buildGoPackage
+Date: Sun, 27 Jan 2019 21:37:11 +0000
+Message-ID: <54732.patch.3705ba5612b9@nixpkgs.nixlore.dev>
 In-Reply-To: <54732@nixpkgs.nixlore.dev>
 References: <54732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54732/commits/1407b31c6fc1f583b7a32483380668f27e347d13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54732/commits/3705ba5612b9f41b41c911b7d872d3e10098295d
 X-GitHub-Login: allonsy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/git-town/default.nix  | 3 ++-
- pkgs/tools/misc/git-town/install.bash | 4 +++-
- pkgs/tools/misc/git-town/sha.nix      | 3 ++-
- pkgs/tools/misc/git-town/version.nix  | 3 ++-
- 4 files changed, 9 insertions(+), 4 deletions(-)
+ pkgs/tools/misc/git-town/default.nix | 36 ++++++++++++++++++----------
+ pkgs/tools/misc/git-town/sha.nix     |  2 --
+ pkgs/tools/misc/git-town/version.nix |  2 --
+ 3 files changed, 24 insertions(+), 16 deletions(-)
+ delete mode 100644 pkgs/tools/misc/git-town/sha.nix
+ delete mode 100644 pkgs/tools/misc/git-town/version.nix
 
 diff --git a/pkgs/tools/misc/git-town/default.nix b/pkgs/tools/misc/git-town/default.nix
-index f3428f046b57..5e354229ebc5 100644
+index 5e354229ebc5..f35c5ffc9eb4 100644
 --- a/pkgs/tools/misc/git-town/default.nix
 +++ b/pkgs/tools/misc/git-town/default.nix
-@@ -14,4 +14,5 @@ in
-     };
-     go = go;
-     version = version;
--  }
-\ No newline at end of file
-+  }
+@@ -1,18 +1,30 @@
+-let 
+-  sha_hash = (import ./sha.nix);
+-  version = (import ./version.nix);
++{ stdenv, buildGoPackage, fetchFromGitHub }: 
 +
-diff --git a/pkgs/tools/misc/git-town/install.bash b/pkgs/tools/misc/git-town/install.bash
-index 883582f27cc9..4dd34d56062e 100755
---- a/pkgs/tools/misc/git-town/install.bash
-+++ b/pkgs/tools/misc/git-town/install.bash
-@@ -17,4 +17,6 @@ cd $GOPATH/src/github.com/Originate/git-town
- make build
++let
++  version = "7.2.0";
+ in
++  buildGoPackage rec {
++    name = "git-town-${version}";
++    version = "7.2.0";
++
++    goPackagePath = "github.com/Originate/git-town";
++
++    src = fetchFromGitHub {
++      owner = "Originate";
++      repo = "git-town";
++      rev = "v${version}";
++      sha256 = "0hr0c6iya34lanfhsg9kj03l4ajalcfxkbn4bgwh0749smhi6mrj";
++    };
  
- mkdir -p $out/bin
--install -m 0555 $GOPATH/bin/git-town $out/bin
-\ No newline at end of file
-+install -m 0555 $GOPATH/bin/git-town $out/bin
-+
-+
+-{ stdenv, fetchurl, go}:
++    buildFlagsArray = ''
++    -ldflags=-X github.com/Originate/git-town/src/cmd.version=v${version} -X github.com/Originate/git-town/src/cmd.buildDate=nix
++    '';
+ 
+-  stdenv.mkDerivation { 
+-    name = "git-town-7.2.0";
+-    builder = ./install.bash;
+-    src = fetchurl {
+-      url = https://github.com/Originate/git-town/archive/v7.2.0.tar.gz;
+-      sha256 = sha_hash;
++    meta = {
++      description = "Generic, high-level git support for git-flow workflows";
++      homepage = http://www.git-town.com/;
++      maintainers = [ "Originate" "allonsy" ];
++      license = stdenv.lib.licenses.mit;
+     };
+-    go = go;
+-    version = version;
+   }
+ 
 diff --git a/pkgs/tools/misc/git-town/sha.nix b/pkgs/tools/misc/git-town/sha.nix
-index f747afd3074b..4593fcb1b2df 100644
+deleted file mode 100644
+index 4593fcb1b2df..000000000000
 --- a/pkgs/tools/misc/git-town/sha.nix
-+++ b/pkgs/tools/misc/git-town/sha.nix
-@@ -1 +1,2 @@
++++ /dev/null
+@@ -1,2 +0,0 @@
 -"00zim9fp90bfpvagyq6di3s6v7f97azcrpxm8879ccj3jl8ysqh4"
-\ No newline at end of file
-+"00zim9fp90bfpvagyq6di3s6v7f97azcrpxm8879ccj3jl8ysqh4"
-+
+-
 diff --git a/pkgs/tools/misc/git-town/version.nix b/pkgs/tools/misc/git-town/version.nix
-index 95d0f246b65e..a3a3dae2e03d 100644
+deleted file mode 100644
+index a3a3dae2e03d..000000000000
 --- a/pkgs/tools/misc/git-town/version.nix
-+++ b/pkgs/tools/misc/git-town/version.nix
-@@ -1 +1,2 @@
++++ /dev/null
+@@ -1,2 +0,0 @@
 -"7.2.0"
-\ No newline at end of file
-+"7.2.0"
-+
+-
