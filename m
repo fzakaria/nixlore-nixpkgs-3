@@ -1,40 +1,34 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "allonsy" <allonsy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] meson: 0.49.0 -> 0.49.1
-Date: Sun, 27 Jan 2019 21:29:40 +0000
-Message-ID: <54731.patch.5aaf597df38b@nixpkgs.nixlore.dev>
-In-Reply-To: <54731@nixpkgs.nixlore.dev>
-References: <54731@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/12] Add Git-Town Package
+Date: Sun, 27 Jan 2019 21:37:07 +0000
+Message-ID: <54732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54731/commits/5aaf597df38b323f85784203195413d0056e6a2e
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54732
+X-GitHub-Login: allonsy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://groups.google.com/d/msg/mesonbuild/xRXQatmXIwo/-2lqsOIXGAAJ
+###### Motivation for this change
+Add the git-town package to the nixpkgs channel: [https://github.com/originate/git-town](git-town)
 
-https://github.com/mesonbuild/meson/milestone/33
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/development/tools/build-managers/meson/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/build-managers/meson/default.nix b/pkgs/development/tools/build-managers/meson/default.nix
-index 96e044073259..3651884253ad 100644
---- a/pkgs/development/tools/build-managers/meson/default.nix
-+++ b/pkgs/development/tools/build-managers/meson/default.nix
-@@ -1,12 +1,12 @@
- { lib, python3Packages, stdenv, writeTextDir, substituteAll, targetPackages }:
- 
- python3Packages.buildPythonApplication rec {
--  version = "0.49.0";
-+  version = "0.49.1";
-   pname = "meson";
- 
-   src = python3Packages.fetchPypi {
-     inherit pname version;
--    sha256 = "0895igla1qav8k250z2qv03a0fg491wzzkfpbk50wwq848vmbkd0";
-+    sha256 = "05wr4kn88aqq2cbzqx59zj56410c9d42wracb4cjs70mvq0lp50s";
-   };
- 
-   postFixup = ''
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54732
+base-commit: c259cbe19fe943efbf948ce8d433b22efb325e7c
