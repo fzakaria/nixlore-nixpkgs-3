@@ -1,15 +1,37 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bison: 3.2.4 -> 3.3
-Date: Sun, 27 Jan 2019 16:29:19 +0000
-Message-ID: <54635.c457932351@nixpkgs.nixlore.dev>
-In-Reply-To: <54635@nixpkgs.nixlore.dev>
-References: <54635@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unifi, nixos/unifi: add erictapen as maintainer
+Date: Sun, 27 Jan 2019 16:30:10 +0000
+Message-ID: <54708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54635#issuecomment-457932351
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54708
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build bison nix
+###### Motivation for this change
+
+`nixpkgs.unifi` was left without maintainer after #54619.
+
+I use the UniFi Controller by myself and could take care of it.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54708
+base-commit: 88fac8aa40e7804ba54c2548c1a9423bbf6741a8
