@@ -1,16 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnome3.gnome-settings-daemon: bypass polkit by using an suid wrapper
-Date: Sun, 27 Jan 2019 11:40:32 +0000
-Message-ID: <54584.c457910426@nixpkgs.nixlore.dev>
-In-Reply-To: <54584@nixpkgs.nixlore.dev>
-References: <54584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.rlp: 1.0.3 -> 1.1.0
+Date: Sun, 27 Jan 2019 11:41:11 +0000
+Message-ID: <54687.merged.1548589271@nixpkgs.nixlore.dev>
+In-Reply-To: <54687@nixpkgs.nixlore.dev>
+References: <54687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54584#issuecomment-457910426
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54687
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I just realized that the code that allows us to do this in is 3.31.
-I could just patch this feature into the latest release.
+Merged into master as 022fe62e43f926a106323291d7e515cd693653b5.
