@@ -1,35 +1,38 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/lightdm: inherit DPI settings from xserver config
-Date: Sun, 27 Jan 2019 16:41:28 +0000
-Message-ID: <54709@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/lightdm: inherit DPI settings from xserver config
+Date: Sun, 27 Jan 2019 16:41:29 +0000
+Message-ID: <54709.patch.6e581656d1ec@nixpkgs.nixlore.dev>
+In-Reply-To: <54709@nixpkgs.nixlore.dev>
+References: <54709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54709/commits/6e581656d1ec489c8ba17b9e4a6332fb98235e75
 X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Scales the UI based on the settings configured for the xserver.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../services/x11/display-managers/lightdm-greeters/gtk.nix      | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54709
-base-commit: a2aacc9c1a2d75fa33a8be924bcfcd5f2bf27042
+diff --git a/nixos/modules/services/x11/display-managers/lightdm-greeters/gtk.nix b/nixos/modules/services/x11/display-managers/lightdm-greeters/gtk.nix
+index d1ee076e9185..505c90ea95ca 100644
+--- a/nixos/modules/services/x11/display-managers/lightdm-greeters/gtk.nix
++++ b/nixos/modules/services/x11/display-managers/lightdm-greeters/gtk.nix
+@@ -6,6 +6,7 @@ let
+ 
+   dmcfg = config.services.xserver.displayManager;
+   ldmcfg = dmcfg.lightdm;
++  xcfg = config.services.xserver;
+   cfg = ldmcfg.greeters.gtk;
+ 
+   inherit (pkgs) writeText;
+@@ -47,6 +48,7 @@ let
+     background = ${ldmcfg.background}
+     ${optionalString (cfg.clock-format != null) "clock-format = ${cfg.clock-format}"}
+     ${optionalString (cfg.indicators != null) "indicators = ${concatStringsSep ";" cfg.indicators}"}
++    ${optionalString (xcfg.dpi != null) "xft-dpi=${toString xcfg.dpi}"}
+     ${cfg.extraConfig}
+     '';
+ 
