@@ -1,13 +1,13 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/sks: Add option to configure database settings
-Date: Sun, 27 Jan 2019 20:41:59 +0000
-Message-ID: <54726.rc251254319@nixpkgs.nixlore.dev>
-In-Reply-To: <54726.patch.ab5dcc7068bf@nixpkgs.nixlore.dev>
-References: <54726@nixpkgs.nixlore.dev> <54726.patch.ab5dcc7068bf@nixpkgs.nixlore.dev>
+Date: Sun, 27 Jan 2019 20:51:24 +0000
+Message-ID: <54726.rc251254722@nixpkgs.nixlore.dev>
+In-Reply-To: <54726.rc251254319@nixpkgs.nixlore.dev>
+References: <54726@nixpkgs.nixlore.dev> <54726.rc251254319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54726#discussion_r251254319
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54726#discussion_r251254722
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,8 @@ Content-Transfer-Encoding: 8bit
 > +              ln -sfT ${dbConfig} PTree/DB_CONFIG
 > +            ''}
 
-This is not quite correct, as going from some extradbconfig to an empty one will cause the old (stale/wrong) config to persist.
+What this does is that if you don't set the extraDbConfig option, it changes nothing at all. And if you set it you'll get a symlink in each place to the config you defined.
+
+This was to not break existing installs.
+
+But maybe it's worth setting something by default, like all the time?
