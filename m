@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whois: 5.4.0 -> 5.4.1
-Date: Sun, 27 Jan 2019 18:30:01 +0000
-Message-ID: <54712.merged.1548613801@nixpkgs.nixlore.dev>
-In-Reply-To: <54712@nixpkgs.nixlore.dev>
-References: <54712@nixpkgs.nixlore.dev>
+Subject: Re: Building Firefox overlay fails on 18.09
+Date: Sun, 27 Jan 2019 18:32:41 +0000
+Message-ID: <54714.c457942189@nixpkgs.nixlore.dev>
+In-Reply-To: <54714@nixpkgs.nixlore.dev>
+References: <54714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54712
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54714#issuecomment-457942189
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9bbb7d01c5f0dcac64108f613406fc6dc12e2be6.
+Well, that's a problem in the overlay, apparently :-)  We have a pre-caution check that the firefox output doesn't retain references to compiler, and that gets broken (looking at the error).
