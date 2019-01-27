@@ -1,41 +1,44 @@
-From: "Vladyslav Mykhailichenko" <dywedir@pm.me>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fff: 1.5 -> 1.7
-Date: Sun, 27 Jan 2019 17:01:39 +0000
-Message-ID: <54713.patch.773f1a7a57d4@nixpkgs.nixlore.dev>
-In-Reply-To: <54713@nixpkgs.nixlore.dev>
-References: <54713@nixpkgs.nixlore.dev>
+Subject: Building Firefox overlay fails on 18.09
+Date: Sun, 27 Jan 2019 17:17:03 +0000
+Message-ID: <54714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54713/commits/773f1a7a57d441594d2d122807c84fe1c43babec
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54714
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/fff/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Issue description
 
-diff --git a/pkgs/applications/misc/fff/default.nix b/pkgs/applications/misc/fff/default.nix
-index 7a89f6952f21..664c06b74f6f 100644
---- a/pkgs/applications/misc/fff/default.nix
-+++ b/pkgs/applications/misc/fff/default.nix
-@@ -1,14 +1,14 @@
- { stdenv, fetchFromGitHub, makeWrapper, xdg_utils, file, coreutils }:
- 
- stdenv.mkDerivation rec {
--  name = "fff";
--  version = "1.5";
-+  pname = "fff";
-+  version = "1.7";
- 
-   src = fetchFromGitHub {
-     owner = "dylanaraps";
--    repo = name;
-+    repo = pname;
-     rev = version;
--    sha256 = "0jvv9mwj0qw3rmg1f17wbvx9fl5kxzmkp6j1113l3a6w1na83js0";
-+    sha256 = "0jhb68ba6ka94bn45h2caw58hn3lpbisr3ma0lcd66qa8jx7i9l1";
-   };
- 
-   pathAdd = stdenv.lib.makeSearchPath "bin" [ xdg_utils file coreutils ];
+When trying to build Firefox using an overlay, the build fails with 
+```
+checking for references to /build in /nix/store/zncsw3cy28783r1fwaaxm6psqlcdw8i3-firefox-unwrapped-64.0...
+running install tests
+Mozilla Firefox 64.0
+building '/nix/store/y7hpcn55yn23ayyh63a4v0r9qy5hrrs9-firefox-64.0.drv'...
+output '/nix/store/dbhm9bzgps2957zmgxamz7mblvydsf2a-firefox-64.0' is not allowed to refer to the following paths:
+      /nix/store/nwy73lby94rv8jql92xhxp0wx6gxwjb2-gcc-wrapper-7.3.0
+cannot build derivation '/nix/store/hjd8fr6c7qdgvbc3pqqx4c59wznq341n-user-environment.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/pa41fwq8cbgjk78xxn3zfxpn2yrlqp6i-etc.drv': 1 dependencies couldn't be built
+```
+
+### Steps to reproduce
+
+Enable this overlay:
+https://gist.github.com/kampka/73e9b20fc0419ae549a5ac508bcf578d
+
+Run `nixos-rebuils switch`
+
+## Technical details
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.93, NixOS, 18.09.1985.749a3a0d00b (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.3`
+ - channels(root): `"nixos-18.09.1985.749a3a0d00b, nixos-hardware, unstable-19.03pre166987.bc41317e243"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/54714
