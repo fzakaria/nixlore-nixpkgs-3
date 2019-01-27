@@ -1,10 +1,12 @@
-From: "allowthere" <allowthere@users.noreply.github.com>
+From: "allowthere" <31812983+allowthere@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] go: 1.11.4 -> 1.11.5
-Date: Sun, 27 Jan 2019 02:59:57 +0000
-Message-ID: <54658@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] go: 1.11.4 -> 1.11.5
+Date: Sun, 27 Jan 2019 02:59:58 +0000
+Message-ID: <54658.patch.d803da845f86@nixpkgs.nixlore.dev>
+In-Reply-To: <54658@nixpkgs.nixlore.dev>
+References: <54658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54658/commits/d803da845f866b9ff0fcbb4aea341d28fd59655a
 X-GitHub-Login: allowthere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,25 +21,27 @@ This DoS vulnerability in the crypto/elliptic implementations of the P-521 and P
 These inputs might be delivered via TLS handshakes, X.509 certificates, JWT tokens, ECDH shares or ECDSA signatures. In some cases, if an ECDH private key is reused more than once, the attack can also lead to key recovery.
 
 The issue is CVE-2019-6486 and Go issue golang.org/issue/29903. See the Go issue for more details.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/go/1.11.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54658
-base-commit: cc74c0399ecee6291b25084c17a5e355671263d9
+diff --git a/pkgs/development/compilers/go/1.11.nix b/pkgs/development/compilers/go/1.11.nix
+index ae682f8b8f87..1c9bc0a30091 100644
+--- a/pkgs/development/compilers/go/1.11.nix
++++ b/pkgs/development/compilers/go/1.11.nix
+@@ -29,13 +29,13 @@ in
+ 
+ stdenv.mkDerivation rec {
+   name = "go-${version}";
+-  version = "1.11.4";
++  version = "1.11.5";
+ 
+   src = fetchFromGitHub {
+     owner = "golang";
+     repo = "go";
+     rev = "go${version}";
+-    sha256 = "036nc17hffy0gcfs9j64qzwpjry65znbm4klf2h0xn81dp8d6mxk";
++    sha256 = "0d45057rc0bngq0nja847cagxji42qmlywr68f0dkg51im8nyr9y";
+   };
+ 
+   # perl is used for testing go vet
