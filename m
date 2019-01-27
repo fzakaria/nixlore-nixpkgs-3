@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caddy: 0.11.1 -> 0.11.2
-Date: Sun, 27 Jan 2019 07:58:12 +0000
-Message-ID: <54662.c457897406@nixpkgs.nixlore.dev>
-In-Reply-To: <54662@nixpkgs.nixlore.dev>
-References: <54662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tiled: 1.2.1 -> 1.2.2
+Date: Sun, 27 Jan 2019 09:14:07 +0000
+Message-ID: <54660.merged.1548580447@nixpkgs.nixlore.dev>
+In-Reply-To: <54660@nixpkgs.nixlore.dev>
+References: <54660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54662#issuecomment-457897406
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54660
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build caddy
+Merged into master as 27cd4804eb8dec37ad4958c5b4e8e7205f2a34a5.
