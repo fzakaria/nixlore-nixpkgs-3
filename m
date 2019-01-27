@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xdg-desktop-portal{,-gtk}: 1.1.0 -> 1.2.0
-Date: Sun, 27 Jan 2019 20:01:34 +0000
-Message-ID: <54299.c457949236@nixpkgs.nixlore.dev>
-In-Reply-To: <54299@nixpkgs.nixlore.dev>
-References: <54299@nixpkgs.nixlore.dev>
+Subject: Re: [staging] dejagnu tests fail
+Date: Sun, 27 Jan 2019 20:19:49 +0000
+Message-ID: <54540.c457950619@nixpkgs.nixlore.dev>
+In-Reply-To: <54540@nixpkgs.nixlore.dev>
+References: <54540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54299#issuecomment-457949236
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54540#issuecomment-457950619
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`gdk_pixbuf` should not be needed now by `xdg-desktop-portal`, since the validator is part of flatpak. Instead, we need to hard code the path to `@flatpak@/libexec` https://github.com/flatpak/xdg-desktop-portal/blob/f8e4054997a077bb7ab6bebe3dfc65145ec6941f/src/notification.c#L404
+https://github.com/NixOS/nixpkgs/pull/36948 was reverted https://github.com/NixOS/nixpkgs/commit/319ebef3a361a914fc2e3b90bc9ff66ed8d2e107
+
+So that should at least resolve this for now.
