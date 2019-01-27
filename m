@@ -1,27 +1,17 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "groodt" <groodt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnutls: 3.6.5 -> 3.6.6
-Date: Sun, 27 Jan 2019 22:04:20 +0000
-Message-ID: <54711.rc251257470@nixpkgs.nixlore.dev>
-In-Reply-To: <54711.rc251248121@nixpkgs.nixlore.dev>
-References: <54711@nixpkgs.nixlore.dev> <54711.rc251248121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argo: init at 2.2.1
+Date: Sun, 27 Jan 2019 22:13:56 +0000
+Message-ID: <54601.c457959250@nixpkgs.nixlore.dev>
+In-Reply-To: <54601@nixpkgs.nixlore.dev>
+References: <54601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54711#discussion_r251257470
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54601#issuecomment-457959250
+X-GitHub-Login: groodt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gnutls/3.6.nix b/pkgs/development/libraries/gnutls/3.6.nix
-> @@ -1,11 +1,11 @@
-> [...]
->  callPackage ./generic.nix (args // rec {
-> -  version = "3.6.5";
-> +  version = "3.6.6";
->  
->    src = fetchurl {
->      url = "mirror://gnupg/gnutls/v3.6/gnutls-${version}.tar.xz";
-> -    sha256 = "0ddvg97dyrh8dkffv1mdc0knxx5my3qdbzv97s4a6jggmk9wwgh7"; # 3.6.5
-> +    sha256 = "19rcfgsfxb01cyz8jxmmgkjqc7y5s97amajzyknk1i1amywcm6mv"; # 3.6.6
+Thanks @alyssais 
 
-Fixed!
+Done!
