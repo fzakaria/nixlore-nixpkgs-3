@@ -1,33 +1,77 @@
-From: "abhi18av" <abhi18av@users.noreply.github.com>
+From: "Abhinav Sharma" <abhi18av@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Adding the sed replacement sd, written in rust
-Date: Mon, 28 Jan 2019 05:49:22 +0000
-Message-ID: <54761@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] updated the text message and configs
+Date: Mon, 28 Jan 2019 05:49:23 +0000
+Message-ID: <54761.patch.9eebb7cc20bd@nixpkgs.nixlore.dev>
+In-Reply-To: <54761@nixpkgs.nixlore.dev>
+References: <54761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54761/commits/9eebb7cc20bd781daeda110c5da1174e59aed192
 X-GitHub-Login: abhi18av
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [X ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/default.nix | 52 +++++++++++++++++++++++++++++++++++++
+ 1 file changed, 52 insertions(+)
+ create mode 100644 pkgs/tools/misc/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54761
-base-commit: 5094de98f0998980d20efa1bce488ee89e922224
+diff --git a/pkgs/tools/misc/default.nix b/pkgs/tools/misc/default.nix
+new file mode 100644
+index 000000000000..80a6e61b9f39
+--- /dev/null
++++ b/pkgs/tools/misc/default.nix
+@@ -0,0 +1,52 @@
++{ stdenv, fetchFromGitHub, rustPlatform, cmake, perl, pkgconfig, zlib
++, darwin, libiconv
++}:
++
++with rustPlatform;
++
++buildRustPackage rec {
++  name = "sd-${version}";
++  version = "0.4.3";
++
++  cargoSha256 = "08zzn3a32xfjkmpawcjppn1mr26ws3iv40cckiz8ldz4qc8y9gdh";
++
++  src = fetchFromGitHub {
++    owner = "chmln";
++    repo = "sd";
++    rev = "v${version}";
++    sha256 = "0jy11a3xfnfnmyw1kjmv4ffavhijs8c940kw24vafklnacx5n88m";
++  };
++
++  nativeBuildInputs = [ cmake pkgconfig perl ];
++  buildInputs = [ zlib ]
++  ++ stdenv.lib.optionals stdenv.isDarwin [
++    libiconv darwin.apple_sdk.frameworks.Security ]
++  ;
++
++  postInstall = ''
++    mkdir -p $out/share/man/man1
++    cp contrib/man/exa.1 $out/share/man/man1/
++
++    mkdir -p $out/share/bash-completion/completions
++    cp contrib/completions.bash $out/share/bash-completion/completions/exa
++
++    mkdir -p $out/share/fish/vendor_completions.d
++    cp contrib/completions.fish $out/share/fish/vendor_completions.d/exa.fish
++
++    mkdir -p $out/share/zsh/site-functions
++    cp contrib/completions.zsh $out/share/zsh/site-functions/_exa
++  '';
++
++  # Some tests fail, but Travis ensures a proper build
++  doCheck = false;
++
++  meta = with stdenv.lib; {
++    description = "Intuitive find & replace CLI (sed alternative) ";
++    longDescription = ''
++      sd uses regex syntax that you already know from JavaScript and Python. Forget about dealing with quirks of sed or awk - get productive immediately.
++    '';
++    homepage = https://github.com/chmln/sd;
++    license = licenses.mit;
++    maintainers = [ maintainers.abhi18av ];
++  };
++}
