@@ -1,15 +1,22 @@
-From: "devhell" <devhell@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox: 5.2.28 -> 6.0.6
-Date: Mon, 28 Jan 2019 08:28:59 +0000
-Message-ID: <53120.c458037180@nixpkgs.nixlore.dev>
-In-Reply-To: <53120@nixpkgs.nixlore.dev>
-References: <53120@nixpkgs.nixlore.dev>
+Subject: Re: _module.args.name gets merged on assignment
+Date: Mon, 28 Jan 2019 09:29:24 +0000
+Message-ID: <53458.c458054715@nixpkgs.nixlore.dev>
+In-Reply-To: <53458@nixpkgs.nixlore.dev>
+References: <53458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53120#issuecomment-458037180
-X-GitHub-Login: devhell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53458#issuecomment-458054715
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does 3D Accel work again with this version of VBox? Does anyone know?
+The problem might be located here: https://github.com/NixOS/nixpkgs/blob/master/lib/types.nix#L375
+
+But then the question becomes, should the `name` be inherited? What about:
+```
+  o2.foo = config.o1.bar;
+```
+
+Surely `foo` is expected to be the name.
