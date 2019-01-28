@@ -1,13 +1,13 @@
-From: "baracoder" <baracoder@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] smartgithg: 18_1_5 -> 18.2.4
-Date: Mon, 28 Jan 2019 13:49:16 +0000
-Message-ID: <54177.rc251420656@nixpkgs.nixlore.dev>
+Date: Mon, 28 Jan 2019 14:03:56 +0000
+Message-ID: <54177.rc251426390@nixpkgs.nixlore.dev>
 In-Reply-To: <54177.rc251214553@nixpkgs.nixlore.dev>
 References: <54177@nixpkgs.nixlore.dev> <54177.rc251214553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54177#discussion_r251420656
-X-GitHub-Login: baracoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54177#discussion_r251426390
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  version = "18_1_5";
 > +  version = "18_2_4";
 
-Amended: I have used `builtins.replaceStrings` to get underscores back for the URL. `replaceStrings` is included since nix 1.10
+Ah I didn't notice it was used in the url, but yeah I prefer it the way it's now, there's a bunch of other packages doing this too.
