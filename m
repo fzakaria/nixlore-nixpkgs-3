@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gajim: 1.0.3 -> 1.1.2
-Date: Mon, 28 Jan 2019 16:37:13 +0000
-Message-ID: <54817.c458204365@nixpkgs.nixlore.dev>
-In-Reply-To: <54817@nixpkgs.nixlore.dev>
-References: <54817@nixpkgs.nixlore.dev>
+Subject: Re: cuneiform broken on aarch64-linux due to incomplete RUNPATH
+Date: Mon, 28 Jan 2019 16:38:04 +0000
+Message-ID: <54793.c458204722@nixpkgs.nixlore.dev>
+In-Reply-To: <54793@nixpkgs.nixlore.dev>
+References: <54793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54817#issuecomment-458204365
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54793#issuecomment-458204722
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, you should add the `pythonPackages.` prefix to two of the commit messages.
+Weird, don't we add "$out/lib" ro RPATH by default??
