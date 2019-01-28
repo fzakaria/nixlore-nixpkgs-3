@@ -1,20 +1,27 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 60: libtiff-4.0.10: 1 advisory
-Date: Mon, 28 Jan 2019 14:24:49 +0000
-Message-ID: <54797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] waybar: init at 0.4.0
+Date: Mon, 28 Jan 2019 14:26:27 +0000
+Message-ID: <54627.rc251435294@nixpkgs.nixlore.dev>
+In-Reply-To: <54627.rc251217431@nixpkgs.nixlore.dev>
+References: <54627@nixpkgs.nixlore.dev> <54627.rc251217431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54797
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54627#discussion_r251435294
+X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=libtiff&i=fosho&repos=nixos-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=libtiff+in%3Apath&type=Code)
+> diff --git a/pkgs/applications/misc/waybar/default.nix b/pkgs/applications/misc/waybar/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +      "-Ddbusmenu-gtk=${ if traySupport then "enabled" else "disabled" }"
+> +      "-Dpulseaudio=${ if pulseSupport then "enabled" else "disabled" }"
+> +      "-Dlibnl=${ if nlSupport then "enabled" else "fisabled" }"
+> +    ];
+> +
+> +    postInstall = if swaySupport then ''
+> +      wrapProgram $out/bin/waybar \
+> +        --prefix PATH : "${sway}/bin"
 
-* [ ] [CVE-2019-6128](https://nvd.nist.gov/vuln/detail/CVE-2019-6128) (nixos-unstable, nixos-18.09)
-
-Scanned versions: nixos-unstable: bc41317e243; nixos-18.09: 749a3a0d00b. May contain false positives.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/54797
+This is no longer needed, at least with sway-beta. The latest version of the bar does not work with sway < 1.0 anyway, so I dropped the the ```postInstall``` step completely.
