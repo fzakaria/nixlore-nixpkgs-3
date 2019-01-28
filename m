@@ -1,37 +1,37 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: minimal.nix: deprecated option use for NixOS manual
-Date: Mon, 28 Jan 2019 13:59:25 +0000
-Message-ID: <54791@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pybind11: 2.2.2 -> 2.2.4
+Date: Mon, 28 Jan 2019 14:00:34 +0000
+Message-ID: <54792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54791
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54792
+X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-When building configurations/images with minimal.nix, the warning appears:
+Update pybind11 to latest release.
 
-```
-warning: The option `services.nixosManual.enable' defined in `/home/local/ck/code/fc/nixpkgs-channels/nixos/modules/profiles/minimal.nix' has been renamed to `documentation.nixos.enable'.
-````
+Also enable the included test suite again, apart from mock install based test_cmake_build test, which always fails.
 
-### Steps to reproduce
+###### Things done
 
-`nix-instantiate nixos/release-combined.nix`
-
-Tested on bc41317e24317b0f506287f2d5bab00140b9b50e
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.15.0-43-generic, Ubuntu, 18.04.1 LTS (Bionic Beaver)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.3`
- - nixpkgs: `/home/local/ck/code/fc/nixpkgs-channels`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/54791
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54792
+base-commit: 53a73b0914b33407d966575528f5358b90e635b8
