@@ -1,20 +1,15 @@
-From: "wedens" <wedens@users.noreply.github.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] font-manager: 0.7.3.1 -> 0.7.4.1
-Date: Mon, 28 Jan 2019 14:19:05 +0000
-Message-ID: <54272.c458148796@nixpkgs.nixlore.dev>
-In-Reply-To: <54272@nixpkgs.nixlore.dev>
-References: <54272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rust: 1.31.0 -> 1.32.0
+Date: Mon, 28 Jan 2019 14:21:13 +0000
+Message-ID: <54323.c458149592@nixpkgs.nixlore.dev>
+In-Reply-To: <54323@nixpkgs.nixlore.dev>
+References: <54323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54272#issuecomment-458148796
-X-GitHub-Login: wedens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54323#issuecomment-458149592
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like meson build introduced this problem when font-manager is installed with file-roller:
-```
-collision between `/nix/store/nds8x5h7i4v08618hyzi9pmk0knmsm23-font-manager-0.7.4.1/share/applications/mimeinfo.cache' and `/nix/store/vmrdln2j9pwkxmv4yw5b3xi0h8lfa1s3-file-roller-3.28.1/share/applications/mimeinfo.cache'
-```
-
-I suspect [this](https://github.com/FontManager/master/blob/master/meson_post_install.py) file is why it doesn't happen with `make`.
+@Mic92 @grahamc any progress on this? I'll be glad to help but I don't have any darwin machines available..
