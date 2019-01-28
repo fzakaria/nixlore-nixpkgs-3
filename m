@@ -1,20 +1,18 @@
-From: "Nadrieril" <Nadrieril@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Fix firefox sync-server
-Date: Mon, 28 Jan 2019 16:00:31 +0000
-Message-ID: <54739.rc251478185@nixpkgs.nixlore.dev>
-In-Reply-To: <54739.rc251312778@nixpkgs.nixlore.dev>
-References: <54739@nixpkgs.nixlore.dev> <54739.rc251312778@nixpkgs.nixlore.dev>
+Subject: Re: borgbackup configuration creates borg-repo before filesystems are mounted
+Date: Mon, 28 Jan 2019 16:01:03 +0000
+Message-ID: <54747.c458189638@nixpkgs.nixlore.dev>
+In-Reply-To: <54747@nixpkgs.nixlore.dev>
+References: <54747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54739#discussion_r251478185
-X-GitHub-Login: Nadrieril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54747#issuecomment-458189638
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/syncserver/default.nix b/pkgs/development/python-modules/syncserver/default.nix
-> @@ -16,18 +17,26 @@
->  
->  buildPythonPackage rec {
+> I guess we can't put directory creation in ExecStartPre because RequiresMountsFor is checked before any of the precommands run, right?
 
-Ohh, `packageOverrides` would work for the whole closure I see
+If I remember correctly, `ReadWritePaths` must exist in `ExecStartPre` too so this is probably also the case.
+Hence, you're right, the one-shot unit is the way to go. We can add the `RequiresMountsFor` option to it. However, I'm not sure if we should run `borg init` in that unit since that would make borg have access to the whole system after all.
