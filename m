@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/netdata: Add option to include extra plugins
-Date: Mon, 28 Jan 2019 18:56:25 +0000
-Message-ID: <54562.merged.1548701785@nixpkgs.nixlore.dev>
-In-Reply-To: <54562@nixpkgs.nixlore.dev>
-References: <54562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gzdoom: 3.7.1 -> 3.7.2
+Date: Mon, 28 Jan 2019 18:57:40 +0000
+Message-ID: <54815.r197203541@nixpkgs.nixlore.dev>
+In-Reply-To: <54815@nixpkgs.nixlore.dev>
+References: <54815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54562
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54815#pullrequestreview-197203541
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2146511740502a46c0effbbfe37653a498623e38.
+Approved.
+
+Reviewed-by: lassulus <lassulus@users.noreply.github.com>
