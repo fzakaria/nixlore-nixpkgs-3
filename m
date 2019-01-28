@@ -1,25 +1,25 @@
 From: "robinp" <robinp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bazel: fix java toolchain regression
-Date: Mon, 28 Jan 2019 11:19:33 +0000
-Message-ID: <54780.rc251373919@nixpkgs.nixlore.dev>
+Date: Mon, 28 Jan 2019 11:19:39 +0000
+Message-ID: <54780.rc251373954@nixpkgs.nixlore.dev>
 In-Reply-To: <54780.patch.214e08b7e460@nixpkgs.nixlore.dev>
 References: <54780@nixpkgs.nixlore.dev> <54780.patch.214e08b7e460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54780#discussion_r251373919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54780#discussion_r251373954
 X-GitHub-Login: robinp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/bazel/default.nix b/pkgs/development/tools/build-managers/bazel/default.nix
-> @@ -268,7 +269,9 @@ stdenv.mkDerivation rec {
->      export TEST_TMPDIR=$(pwd)
->  
->      hello_test () {
-> -      $out/bin/bazel test --test_output=errors \
-> +      $out/bin/bazel test \
-> +        --test_output=errors \
-> +        --java_toolchain='${javaToolchain}' \
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -8279,6 +8279,8 @@ in
+>    bazel = callPackage ../development/tools/build-managers/bazel {
+>      inherit (darwin) cctools;
+>      inherit (darwin.apple_sdk.frameworks) CoreFoundation CoreServices Foundation;
+> +    buildJdk = jdk8;
+> +    buildJdkName = "jdk8";
 
-Somewhat orthogonal question: should this nix derivation provide among its outputs a `.bazelrc` file ready to import into the user's own `.bazelrc`, setting up all these flags? They are needed anyway for compilations to succeed in a nix env.
+Seems a bit out of context here - it is not guaranteed that concating jdkX with this will result in a valid toolchain name. Could either pass in the full bazel target name for the toolchain, not expose it at all and derive from some version attribute of `buildJdk`, if that's possible?
+
+That said, I don't see how different users of bazel-nix would want to configure their various toolchains, so it is hard to come up with any sensible parameter api.
