@@ -1,37 +1,39 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "Vincent Demeester" <vincent@sbr.pm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] containerd: 1.2.1 -> 1.2.2
-Date: Mon, 28 Jan 2019 14:52:11 +0000
-Message-ID: <54811@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] containerd: 1.2.1 -> 1.2.2
+Date: Mon, 28 Jan 2019 14:52:12 +0000
+Message-ID: <54811.patch.bd51ec497ca3@nixpkgs.nixlore.dev>
+In-Reply-To: <54811@nixpkgs.nixlore.dev>
+References: <54811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54811/commits/bd51ec497ca34601e0719f1d759e73b6c0368579
 X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Vincent Demeester <vincent@sbr.pm>
-
-###### Motivation for this change
-
-Update to latest minor release
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/virtualization/containerd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54811
-base-commit: 8474c24343af4b6d0cab2333c16c158f4366fdac
+diff --git a/pkgs/applications/virtualization/containerd/default.nix b/pkgs/applications/virtualization/containerd/default.nix
+index 8babf2acd7e9..94b21a77a702 100644
+--- a/pkgs/applications/virtualization/containerd/default.nix
++++ b/pkgs/applications/virtualization/containerd/default.nix
+@@ -4,13 +4,13 @@ with lib;
+ 
+ buildGoPackage rec {
+   name = "containerd-${version}";
+-  version = "1.2.1";
++  version = "1.2.2";
+ 
+   src = fetchFromGitHub {
+     owner = "containerd";
+     repo = "containerd";
+     rev = "v${version}";
+-    sha256 = "16zn6p1ky3yrgn53z8h9wza53ch91fj47wj5xgz6w4c57j30f66p";
++    sha256 = "065snv0s3v3z0ghadlii4w78qnhchcbx2kfdrvm8fk8gb4pkx1ya";
+   };
+ 
+   goPackagePath = "github.com/containerd/containerd";
