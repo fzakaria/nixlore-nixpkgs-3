@@ -1,45 +1,37 @@
-From: "Vincent Demeester" <vincent@sbr.pm>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] skaffold: 0.19.0 -> 0.21.1
-Date: Mon, 28 Jan 2019 14:42:35 +0000
-Message-ID: <54809.patch.d1107907ca5a@nixpkgs.nixlore.dev>
-In-Reply-To: <54809@nixpkgs.nixlore.dev>
-References: <54809@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kustomize: 1.0.10 -> 1.0.11
+Date: Mon, 28 Jan 2019 14:47:19 +0000
+Message-ID: <54810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54809/commits/d1107907ca5ac97b824f54a9f92bd36ddb162927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54810
 X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Vincent Demeester <vincent@sbr.pm>
----
- pkgs/development/tools/skaffold/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/tools/skaffold/default.nix b/pkgs/development/tools/skaffold/default.nix
-index 11de0bec425b..2e9093bfae6c 100644
---- a/pkgs/development/tools/skaffold/default.nix
-+++ b/pkgs/development/tools/skaffold/default.nix
-@@ -2,9 +2,9 @@
- 
- buildGoPackage rec {
-   name = "skaffold-${version}";
--  version = "0.19.0";
--  # rev is the 0.19.0 commit, mainly for skaffold version command output
--  rev = "9eb0dfc1bf634b97462c66b4dfb80e4cea378ade";
-+  version = "0.21.1";
-+  # rev is the 0.21.1 commit, mainly for skaffold version command output
-+  rev = "a73671cb547a80d3437f78d046bc500269673ea3";
- 
-   goPackagePath = "github.com/GoogleContainerTools/skaffold";
-   subPackages = ["cmd/skaffold"];
-@@ -20,7 +20,7 @@ buildGoPackage rec {
-     owner = "GoogleContainerTools";
-     repo = "skaffold";
-     rev = "v${version}";
--    sha256 = "0s7dyfdmgslwnmbkzyqvf2622gj5d7vx9igwz3bf6dpaz382mk6h";
-+    sha256 = "0n4gqri4rmah1brckj9d4vidm6faabvwfy5smhpl3f6flyv3slsy";
-   };
- 
-   meta = {
+###### Motivation for this change
+
+Bump to latest security release
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54810
+base-commit: 8474c24343af4b6d0cab2333c16c158f4366fdac
