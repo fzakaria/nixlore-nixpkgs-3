@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] monkeysphere: 0.42 -> 0.43
-Date: Mon, 28 Jan 2019 15:26:36 +0000
-Message-ID: <54768.merged.1548689196@nixpkgs.nixlore.dev>
-In-Reply-To: <54768@nixpkgs.nixlore.dev>
-References: <54768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gajim: 1.0.3 -> 1.1.2
+Date: Mon, 28 Jan 2019 15:31:38 +0000
+Message-ID: <54817.c458176913@nixpkgs.nixlore.dev>
+In-Reply-To: <54817@nixpkgs.nixlore.dev>
+References: <54817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54768
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54817#issuecomment-458176913
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e53065a7fa08ffd3cea0543a7e8eb7c14b02235f.
+@GrahamcOfBorg build python37Packages.precis-i18n python37Packages.nbxmpp python27Packages.nbxmpp gajim python27Packages.precis-i18n
