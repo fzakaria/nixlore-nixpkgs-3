@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cuneiform broken on aarch64-linux due to incomplete RUNPATH
-Date: Mon, 28 Jan 2019 16:38:04 +0000
-Message-ID: <54793.c458204722@nixpkgs.nixlore.dev>
-In-Reply-To: <54793@nixpkgs.nixlore.dev>
-References: <54793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.immutables: 0.6 -> 0.9
+Date: Mon, 28 Jan 2019 16:40:53 +0000
+Message-ID: <54719.merged.1548693653@nixpkgs.nixlore.dev>
+In-Reply-To: <54719@nixpkgs.nixlore.dev>
+References: <54719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54793#issuecomment-458204722
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54719
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Weird, don't we add "$out/lib" ro RPATH by default??
+Merged into master as f8865ae0be104bb9cc7827d5bc105ed0652dd06b.
