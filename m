@@ -1,42 +1,23 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Revert "qt59-qtbase: fix darwin build with clang-5"
-Date: Mon, 28 Jan 2019 12:34:39 +0000
-Message-ID: <54787.patch.fd75bbccb947@nixpkgs.nixlore.dev>
-In-Reply-To: <54787@nixpkgs.nixlore.dev>
-References: <54787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel: fix java toolchain regression
+Date: Mon, 28 Jan 2019 12:43:28 +0000
+Message-ID: <54780.rc251398511@nixpkgs.nixlore.dev>
+In-Reply-To: <54780.rc251373954@nixpkgs.nixlore.dev>
+References: <54780@nixpkgs.nixlore.dev> <54780.rc251373954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54787/commits/fd75bbccb94746d93ffc9f50e2cff7388c0dd390
-X-GitHub-Login: FlorianFranzen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54780#discussion_r251398511
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The fix is already included in Qt 5.9.7
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -8279,6 +8279,8 @@ in
+>    bazel = callPackage ../development/tools/build-managers/bazel {
+>      inherit (darwin) cctools;
+>      inherit (darwin.apple_sdk.frameworks) CoreFoundation CoreServices Foundation;
+> +    buildJdk = jdk8;
+> +    buildJdkName = "jdk8";
 
-This reverts commit 0bf153f9c08c7284f68808b9e9e475ed9469c8b3.
----
- .../libraries/qt-5/5.9/qtbase-darwin.patch          | 13 -------------
- 1 file changed, 13 deletions(-)
-
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtbase-darwin.patch b/pkgs/development/libraries/qt-5/5.9/qtbase-darwin.patch
-index 1c3a9b05cb24..875fba12e2fb 100644
---- a/pkgs/development/libraries/qt-5/5.9/qtbase-darwin.patch
-+++ b/pkgs/development/libraries/qt-5/5.9/qtbase-darwin.patch
-@@ -1,16 +1,3 @@
--diff --git a/src/platformsupport/fontdatabases/mac/qfontengine_coretext.mm b/src/platformsupport/fontdatabases/mac/qfontengine_coretext.mm
--index 66baf16..89794ef 100644
----- a/src/platformsupport/fontdatabases/mac/qfontengine_coretext.mm
--+++ b/src/platformsupport/fontdatabases/mac/qfontengine_coretext.mm
--@@ -830,7 +830,7 @@ void QCoreTextFontEngine::getUnscaledGlyph(glyph_t glyph, QPainterPath *path, gl
-- 
-- QFixed QCoreTextFontEngine::emSquareSize() const
-- {
---    return QFixed::QFixed(int(CTFontGetUnitsPerEm(ctfont)));
--+    return QFixed(int(CTFontGetUnitsPerEm(ctfont)));
-- }
-- 
-- QFontEngine *QCoreTextFontEngine::cloneWithSize(qreal pixelSize) const
- diff --git a/src/plugins/bearer/corewlan/qcorewlanengine.mm b/src/plugins/bearer/corewlan/qcorewlanengine.mm
- index 341d3bc..3368234 100644
- --- a/src/plugins/bearer/corewlan/qcorewlanengine.mm
+There’s nothing to configure. This is just a codified reminder to change both the jdk and the toolchain when updating bazel.
