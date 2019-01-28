@@ -1,38 +1,53 @@
-From: "Tadeo Kondrak" <me@tadeo.ca>
+From: "pmahoney" <pmahoney@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fff: 1.7 -> 1.8
-Date: Mon, 28 Jan 2019 18:09:48 +0000
-Message-ID: <54825.patch.f188417cce81@nixpkgs.nixlore.dev>
-In-Reply-To: <54825@nixpkgs.nixlore.dev>
-References: <54825@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fetchgit: allow configuring credential.helper for private git repos
+Date: Mon, 28 Jan 2019 18:11:25 +0000
+Message-ID: <54826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54825/commits/f188417cce8148e2b0bef55e827b5fe53f46f0b8
-X-GitHub-Login: tadeokondrak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54826
+X-GitHub-Login: pmahoney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/fff/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Allows running something like this:
 
-diff --git a/pkgs/applications/misc/fff/default.nix b/pkgs/applications/misc/fff/default.nix
-index 664c06b74f6f..9858527c25d9 100644
---- a/pkgs/applications/misc/fff/default.nix
-+++ b/pkgs/applications/misc/fff/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fff";
--  version = "1.7";
-+  version = "1.8";
- 
-   src = fetchFromGitHub {
-     owner = "dylanaraps";
-     repo = pname;
-     rev = version;
--    sha256 = "0jhb68ba6ka94bn45h2caw58hn3lpbisr3ma0lcd66qa8jx7i9l1";
-+    sha256 = "1xwvycxyk34c5szhil5d1iby449fdahdgmpibn6raglkbkwfk7a1";
-   };
- 
-   pathAdd = stdenv.lib.makeSearchPath "bin" [ xdg_utils file coreutils ];
+    $ export NIX_PREFETCH_GIT_CREDENTIAL_HELPER="netrc -f $HOME/.netrc"
+    $ nix-build -A something-with-private-git-repo
+
+such that fetchgit can obtain credentials to a private git
+repository. Tested successfully on darwin with GitHub using an API key
+password to fetch a private repo over https. See gitcredentials [1].
+
+Alternative is something like fetchgitPrivate [2] which requires SSH keys.
+
+[1] https://git-scm.com/docs/gitcredentials
+[2] https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/fetchgit/private.nix
+
+###### Motivation for this change
+
+Want to fetch private git repositories over https using username/password (rather than ssh keys).
+
+Seeking feedback on this approach.
+
+This probably requires mass rebuild...?
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54826
+base-commit: bafa7b0c03be06933efcadcd2e0300d470a8911e
