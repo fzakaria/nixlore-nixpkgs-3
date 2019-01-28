@@ -1,27 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "zfnmxt" <zfnmxt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sshguard: fix syslog identifiers and pid file
-Date: Mon, 28 Jan 2019 09:36:34 +0000
-Message-ID: <54495.rc251336702@nixpkgs.nixlore.dev>
-In-Reply-To: <54495.patch.ee472e4521f8@nixpkgs.nixlore.dev>
-References: <54495@nixpkgs.nixlore.dev> <54495.patch.ee472e4521f8@nixpkgs.nixlore.dev>
+Subject: Re: ProtonMail Desktop-Bridge 1.1.0 segmentation fault
+Date: Mon, 28 Jan 2019 09:40:32 +0000
+Message-ID: <54457.c458058803@nixpkgs.nixlore.dev>
+In-Reply-To: <54457@nixpkgs.nixlore.dev>
+References: <54457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54495#discussion_r251336702
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54457#issuecomment-458058803
+X-GitHub-Login: zfnmxt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/sshguard.nix b/nixos/modules/services/security/sshguard.nix
-> @@ -77,65 +78,65 @@ in {
-> [...]
->    };
->  
-> -
->    ###### implementation
->  
->    config = mkIf cfg.enable {
->  
-> -    environment.systemPackages = [ pkgs.sshguard pkgs.iptables pkgs.ipset ];
+Same issue on the `unstable` channel. Paging @lightdiscord . 
 
-Is `sshguard` useless on the command line? Is that the reason for the removal of this?
+Also, does anyone have any advice on setting up `Desktop-Bridge` under `systemd`? I've tried running `Desktop-Bridge -c` in all sorts of different invocations under `screen`, `tmux`, etc but it just doesn't seem to work. I wish there was a way to run it non-interactively.
