@@ -1,33 +1,38 @@
-From: "tadeokondrak" <tadeokondrak@users.noreply.github.com>
+From: "Tadeo Kondrak" <me@tadeo.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fff: 1.7 -> 1.8
-Date: Mon, 28 Jan 2019 18:09:47 +0000
-Message-ID: <54825@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fff: 1.7 -> 1.8
+Date: Mon, 28 Jan 2019 18:09:48 +0000
+Message-ID: <54825.patch.f188417cce81@nixpkgs.nixlore.dev>
+In-Reply-To: <54825@nixpkgs.nixlore.dev>
+References: <54825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54825/commits/f188417cce8148e2b0bef55e827b5fe53f46f0b8
 X-GitHub-Login: tadeokondrak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/fff/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54825
-base-commit: bafa7b0c03be06933efcadcd2e0300d470a8911e
+diff --git a/pkgs/applications/misc/fff/default.nix b/pkgs/applications/misc/fff/default.nix
+index 664c06b74f6f..9858527c25d9 100644
+--- a/pkgs/applications/misc/fff/default.nix
++++ b/pkgs/applications/misc/fff/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "fff";
+-  version = "1.7";
++  version = "1.8";
+ 
+   src = fetchFromGitHub {
+     owner = "dylanaraps";
+     repo = pname;
+     rev = version;
+-    sha256 = "0jhb68ba6ka94bn45h2caw58hn3lpbisr3ma0lcd66qa8jx7i9l1";
++    sha256 = "1xwvycxyk34c5szhil5d1iby449fdahdgmpibn6raglkbkwfk7a1";
+   };
+ 
+   pathAdd = stdenv.lib.makeSearchPath "bin" [ xdg_utils file coreutils ];
