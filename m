@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] qt511.qtwebengine: fix on darwin
-Date: Mon, 28 Jan 2019 01:41:55 +0000
-Message-ID: <53848.merged.1548639715@nixpkgs.nixlore.dev>
-In-Reply-To: <53848@nixpkgs.nixlore.dev>
-References: <53848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/modules/system/boot/stage-1.nix: Add support for mounting files encrypted with luks
+Date: Mon, 28 Jan 2019 11:17:54 +0000
+Message-ID: <53600.c458090948@nixpkgs.nixlore.dev>
+In-Reply-To: <53600@nixpkgs.nixlore.dev>
+References: <53600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53848
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53600#issuecomment-458090948
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ddcf01bca6c7a7a7f096bec836a1e6a707ad473d.
+related #54494
