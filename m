@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] fdroidserver: 2016-05-31 -> 1.1
-Date: Mon, 28 Jan 2019 15:11:16 +0000
-Message-ID: <54813.rc251454610@nixpkgs.nixlore.dev>
+Date: Mon, 28 Jan 2019 15:11:21 +0000
+Message-ID: <54813.rc251454651@nixpkgs.nixlore.dev>
 In-Reply-To: <54813.patch.48377df06390@nixpkgs.nixlore.dev>
 References: <54813@nixpkgs.nixlore.dev> <54813.patch.48377df06390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54813#discussion_r251454610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54813#discussion_r251454651
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,8 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,23 @@
 > +{ stdenv, buildPythonPackage, vagrant, fetchPypi, lib }:
 > +buildPythonPackage rec {
-> +  version = "0.5.15";
-> +  pname = "python-vagrant";
-> +
-> +  src = fetchPypi {
-> +      inherit pname version;
 
 ```suggestion
-    inherit pname version;
+
+buildPythonPackage rec {
 ```
