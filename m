@@ -1,22 +1,17 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "uvNikita" <uvNikita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: _module.args.name gets merged on assignment
-Date: Mon, 28 Jan 2019 09:29:24 +0000
-Message-ID: <53458.c458054715@nixpkgs.nixlore.dev>
-In-Reply-To: <53458@nixpkgs.nixlore.dev>
-References: <53458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/containers: add bridge without address specified
+Date: Mon, 28 Jan 2019 10:03:23 +0000
+Message-ID: <53419.c458066591@nixpkgs.nixlore.dev>
+In-Reply-To: <53419@nixpkgs.nixlore.dev>
+References: <53419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53458#issuecomment-458054715
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53419#issuecomment-458066591
+X-GitHub-Login: uvNikita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem might be located here: https://github.com/NixOS/nixpkgs/blob/master/lib/types.nix#L375
+@flokli I see you have been doing some work in nixos containers, maybe you can review and merge this PR?
 
-But then the question becomes, should the `name` be inherited? What about:
-```
-  o2.foo = config.o1.bar;
-```
-
-Surely `foo` is expected to be the name.
+Sorry for bothering, but it would be nice to merge it quite quickly since it's breaking some people's set up.
