@@ -1,45 +1,41 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] Revert "mingw: use current package set for headers"
-Date: Mon, 28 Jan 2019 14:29:59 +0000
-Message-ID: <54801.patch.febda2b127ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] make-derivation: fix ordering of conditionals
+Date: Mon, 28 Jan 2019 14:30:00 +0000
+Message-ID: <54801.patch.e2fe4c2d4967@nixpkgs.nixlore.dev>
 In-Reply-To: <54801@nixpkgs.nixlore.dev>
 References: <54801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54801/commits/febda2b127ce34b6b408fe65a7c6b86923e97114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54801/commits/e2fe4c2d496764b4dbfa5af78d58741efe3ddfa4
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 03072036937c250976f0522b070eefe96e8ab0f1.
+cross should have higher precedence
 ---
- pkgs/os-specific/windows/mingw-w64/default.nix | 2 +-
- pkgs/top-level/all-packages.nix                | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ pkgs/stdenv/generic/make-derivation.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/windows/mingw-w64/default.nix b/pkgs/os-specific/windows/mingw-w64/default.nix
-index 61a7fb149427..a7d4f09b90e9 100644
---- a/pkgs/os-specific/windows/mingw-w64/default.nix
-+++ b/pkgs/os-specific/windows/mingw-w64/default.nix
-@@ -21,6 +21,6 @@ in stdenv.mkDerivation {
-   patches = [ ./osvi.patch ];
- 
-   meta = {
--    platforms = stdenv.lib.platforms.all;
-+    platforms = stdenv.lib.platforms.windows;
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index eae1a744f1d5..735f69bad491 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6762,7 +6762,7 @@ in
-   # built with, and use, that cross-compiled libc.
-   gccCrossStageStatic = assert stdenv.targetPlatform != stdenv.hostPlatform; let
-     libcCross1 =
--      if stdenv.targetPlatform.libc == "msvcrt" then windows.mingw_w64_headers
-+      if stdenv.targetPlatform.libc == "msvcrt" then targetPackages.windows.mingw_w64_headers
-       else if stdenv.targetPlatform.libc == "libSystem" then darwin.xcode
-       else null;
-     binutils1 = wrapBintoolsWith {
+diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+index f9792aaf01f4..1cb5639debe6 100644
+--- a/pkgs/stdenv/generic/make-derivation.nix
++++ b/pkgs/stdenv/generic/make-derivation.nix
+@@ -177,14 +177,14 @@ rec {
+            "checkInputs" "installCheckInputs"
+            "__impureHostDeps" "__propagatedImpureHostDeps"
+            "sandboxProfile" "propagatedSandboxProfile"])
+-        // (lib.optionalAttrs (stdenv.hostPlatform != stdenv.buildPlatform && !dontAddHostSuffix)) {
++        // (lib.optionalAttrs (name == "")) {
++          name = "${attrs.pname}-${attrs.version}";
++        } // (lib.optionalAttrs (stdenv.hostPlatform != stdenv.buildPlatform && !dontAddHostSuffix)) {
+           # Fixed-output derivations like source tarballs shouldn't get a host
+           # suffix. But we have some weird ones with run-time deps that are
+           # just used for their side-affects. Those might as well since the
+           # hash can't be the same. See #32986.
+           name = "${if name != "" then name else "${attrs.pname}-${attrs.version}"}-${stdenv.hostPlatform.config}";
+-        } // (lib.optionalAttrs (name == "")) {
+-          name = "${attrs.pname}-${attrs.version}";
+         } // {
+           builder = attrs.realBuilder or stdenv.shell;
+           args = attrs.args or ["-e" (attrs.builder or ./default-builder.sh)];
