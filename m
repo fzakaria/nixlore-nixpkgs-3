@@ -1,15 +1,15 @@
-From: "robinp" <robinp@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-specific overrides in bazel 0.21 broke java compilation
-Date: Mon, 28 Jan 2019 13:57:14 +0000
-Message-ID: <54289.c458141340@nixpkgs.nixlore.dev>
-In-Reply-To: <54289@nixpkgs.nixlore.dev>
-References: <54289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildkite-agent3: 3.0.1 -> 3.8.2
+Date: Mon, 28 Jan 2019 14:08:36 +0000
+Message-ID: <54430.c458144973@nixpkgs.nixlore.dev>
+In-Reply-To: <54430@nixpkgs.nixlore.dev>
+References: <54430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54289#issuecomment-458141340
-X-GitHub-Login: robinp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54430#issuecomment-458144973
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't mean it has to be added, just mentioned. Looks fine this way, thank you for the change.
+Updated! :)
