@@ -1,15 +1,27 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bcc: 0.7.0 -> 0.8.0
-Date: Sun, 27 Jan 2019 19:36:04 +0000
-Message-ID: <53907.merged.1548617764@nixpkgs.nixlore.dev>
-In-Reply-To: <53907@nixpkgs.nixlore.dev>
-References: <53907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qt511.qtwebengine: fix on darwin
+Date: Mon, 28 Jan 2019 00:02:44 +0000
+Message-ID: <53848.rc251261047@nixpkgs.nixlore.dev>
+In-Reply-To: <53848.rc251211916@nixpkgs.nixlore.dev>
+References: <53848@nixpkgs.nixlore.dev> <53848.rc251211916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53907
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53848#discussion_r251261047
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 022c0165c293fd74d908ce1355edf9e23de3fad3.
+> diff --git a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
+> @@ -173,8 +210,28 @@ EOF
+> [...]
+>    ]);
+>  
+> +  buildInputs = optionals stdenv.isDarwin (with darwin; [
+> +    cups
+> +
+> +    # For sandbox.h include
+> +    (runCommand "MacOS_SDK_sandbox.h" {} ''
+> +      install -Dm444 "${lib.getDev darwin.apple_sdk.sdk}"/include/sandbox.h "$out"/include/sandbox.h
+
+Because other includes from it will break the build. IIRC the offender is `math.h`.
