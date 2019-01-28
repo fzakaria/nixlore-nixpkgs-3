@@ -1,15 +1,15 @@
 From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] visidata: 1.5.1 -> 1.5.2
-Date: Mon, 28 Jan 2019 10:32:24 +0000
-Message-ID: <54661.merged.1548671544@nixpkgs.nixlore.dev>
-In-Reply-To: <54661@nixpkgs.nixlore.dev>
-References: <54661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Update gambit and gerbil from upstream
+Date: Mon, 28 Jan 2019 10:33:30 +0000
+Message-ID: <54632.merged.1548671610@nixpkgs.nixlore.dev>
+In-Reply-To: <54632@nixpkgs.nixlore.dev>
+References: <54632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54632
 X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 02e58a066f23679629b581f2b2b7b46a0b9f313a.
+Merged into master as 545cbf1bc31cd287d722800ac6b0989a0b3a9792.
