@@ -1,33 +1,34 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.ms-vscode.cpptools: 0.20.1 -> 0.21.0
-Date: Mon, 28 Jan 2019 02:01:13 +0000
-Message-ID: <54751.patch.88e3645568dd@nixpkgs.nixlore.dev>
-In-Reply-To: <54751@nixpkgs.nixlore.dev>
-References: <54751@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] linux_testing_bcachefs,bcachefs-tools: 20190123
+Date: Mon, 28 Jan 2019 02:04:11 +0000
+Message-ID: <54752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54751/commits/88e3645568dd43481f1f6b2a1a85056cb5683b92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54752
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vscode-extensions/cpptools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Turns out the version have to be in sync in order for `mount -t bcachefs` to work, sad 2 days. `bcachefs format --encrypted` is still broken so yeah.
 
-diff --git a/pkgs/misc/vscode-extensions/cpptools/default.nix b/pkgs/misc/vscode-extensions/cpptools/default.nix
-index 06f86582d535..e5b83511e72e 100644
---- a/pkgs/misc/vscode-extensions/cpptools/default.nix
-+++ b/pkgs/misc/vscode-extensions/cpptools/default.nix
-@@ -68,8 +68,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "cpptools";
-     publisher = "ms-vscode";
--    version = "0.20.1";
--    sha256 = "1gmnkrn26n57vx2nm5hhalkkl2irak38m2lklgja0bi10jb6y08l";
-+    version = "0.21.0";
-+    sha256 = "0zq81xfj4hyz01kcw131fmql1mfs9yrjzcmw8i0yha0hymrgwngv";
-   };
- 
-   buildInputs = [
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54752
+base-commit: e1ddb90ca8c99749d573054c0fc0b23372630ff1
