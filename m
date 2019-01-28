@@ -1,29 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "pmiddend" <pmiddend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gajim: 1.0.3 -> 1.1.2
-Date: Mon, 28 Jan 2019 15:40:12 +0000
-Message-ID: <54817.rc251468557@nixpkgs.nixlore.dev>
-In-Reply-To: <54817.patch.32b3615f6001@nixpkgs.nixlore.dev>
-References: <54817@nixpkgs.nixlore.dev> <54817.patch.32b3615f6001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fdroidserver: 2016-05-31 -> 1.1
+Date: Mon, 28 Jan 2019 15:40:32 +0000
+Message-ID: <54813.rc251468737@nixpkgs.nixlore.dev>
+In-Reply-To: <54813.rc251452845@nixpkgs.nixlore.dev>
+References: <54813@nixpkgs.nixlore.dev> <54813.rc251452845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54817#discussion_r251468557
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54813#discussion_r251468737
+X-GitHub-Login: pmiddend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/gajim/default.nix b/pkgs/applications/networking/instant-messengers/gajim/default.nix
-> @@ -31,37 +38,37 @@ buildPythonApplication rec {
+> diff --git a/pkgs/development/python-modules/fdroidserver/default.nix b/pkgs/development/python-modules/fdroidserver/default.nix
+> @@ -1,30 +1,72 @@
 > [...]
-> +    ++ lib.optional enableSpelling gspell
-> +    ++ lib.optional enableUPnP gupnp-igd;
+> +, qrcode
+> +, requests
+> +, ruamel_yaml
+> +, stdenv }:
 >  
->    nativeBuildInputs = [
->      gettext wrapGAppsHook
->    ];
->  
->    propagatedBuildInputs = [
+>  buildPythonPackage rec {
+> -  version = "2016-05-31";
+> +  version = "1.1a";
 
-```suggestion
-  propagatedBuildInputs = with python3.pkgs; [
-```
+Actually, using that commit was deliberate. With 1.0.10, I get a weird `AttributeError`. The commit I specified works (with Python 3.7) at least.
