@@ -1,71 +1,51 @@
-From: "Antoine Eiche" <lewo@abesis.fr>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] nixos/tests/ec2: reuse ssh keys from ssh-keys.nix
-Date: Mon, 28 Jan 2019 14:28:52 +0000
-Message-ID: <54800.patch.ff310146870a@nixpkgs.nixlore.dev>
-In-Reply-To: <54800@nixpkgs.nixlore.dev>
-References: <54800@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] make-derivation: fix position in trace
+Date: Mon, 28 Jan 2019 14:29:55 +0000
+Message-ID: <54801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54800/commits/ff310146870a130477a4fe47e5f53bfe2a77bc74
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54801
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/common/ec2.nix      | 12 ------------
- nixos/tests/ec2.nix             |  4 ++++
- nixos/tests/openstack-image.nix |  4 ++++
- 3 files changed, 8 insertions(+), 12 deletions(-)
+For a long time now, tracing has been broken in Nixpkgs. So when you
+have an eval error you would get something like this:
+```
+  error: while evaluating the attribute 'buildInputs' of the derivation 'hello-2.10' at /home/mbauer/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:185:11:
+  while evaluating 'chooseDevOutputs' at /home/mbauer/nixpkgs/lib/attrsets.nix:474:22, called from undefined position:
+  while evaluating 'optionals' at /home/mbauer/nixpkgs/lib/lists.nix:257:5, called from /home/mbauer/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:132:17:
+```
+This is coming from how Nix handles string context and how
+make-derivation messes with the "name" attribute. This commit should
+restore the old behavior so you get a nice line number like:
+```
+  error: while evaluating the attribute 'buildInputs' of the derivation 'hello-2.10' at /home/mbauer/nixpkgs/pkgs/applications/misc/hello/default.nix:4:3:
+  while evaluating 'chooseDevOutputs' at /home/mbauer/nixpkgs/lib/attrsets.nix:474:22, called from undefined position:
+  while evaluating 'optionals' at /home/mbauer/nixpkgs/lib/lists.nix:257:5, called from /home/mbauer/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:132:17:
+```
+NOTE: This will still be broken for cross compilation due to the
+prefixes we are adding to name. It might also still be broken if you use "pname" & "version".
 
-diff --git a/nixos/tests/common/ec2.nix b/nixos/tests/common/ec2.nix
-index 99a39473b617..1e69b63191a7 100644
---- a/nixos/tests/common/ec2.nix
-+++ b/nixos/tests/common/ec2.nix
-@@ -46,16 +46,4 @@ with pkgs.lib;
-           ${script}
-         '';
-     };
--
--  snakeOilPrivateKey = ''
--    -----BEGIN OPENSSH PRIVATE KEY-----
--    b3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW
--    QyNTUxOQAAACDEPmwZv5dDPrMUaq0dDP+6eBTTe+QNrz14KBEIdhHd1QAAAJDufJ4S7nye
--    EgAAAAtzc2gtZWQyNTUxOQAAACDEPmwZv5dDPrMUaq0dDP+6eBTTe+QNrz14KBEIdhHd1Q
--    AAAECgwbDlYATM5/jypuptb0GF/+zWZcJfoVIFBG3LQeRyGsQ+bBm/l0M+sxRqrR0M/7p4
--    FNN75A2vPXgoEQh2Ed3VAAAADEVDMiB0ZXN0IGtleQE=
--    -----END OPENSSH PRIVATE KEY-----
--  '';
--
--  snakeOilPublicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMQ+bBm/l0M+sxRqrR0M/7p4FNN75A2vPXgoEQh2Ed3V EC2 test key";
- }
-diff --git a/nixos/tests/ec2.nix b/nixos/tests/ec2.nix
-index db959a63e40f..384fce67c227 100644
---- a/nixos/tests/ec2.nix
-+++ b/nixos/tests/ec2.nix
-@@ -41,6 +41,10 @@ let
-       ];
-     }).config.system.build.amazonImage;
- 
-+  sshKeys = import ./ssh-keys.nix pkgs;
-+  snakeOilPrivateKey = sshKeys.snakeOilPrivateKey.text;
-+  snakeOilPublicKey = sshKeys.snakeOilPublicKey;
-+
- in {
-   boot-ec2-nixops = makeEc2Test {
-     name         = "nixops-userdata";
-diff --git a/nixos/tests/openstack-image.nix b/nixos/tests/openstack-image.nix
-index c7b28126e508..d0225016ab76 100644
---- a/nixos/tests/openstack-image.nix
-+++ b/nixos/tests/openstack-image.nix
-@@ -19,6 +19,10 @@ let
-       ];
-     }).config.system.build.openstackImage;
- 
-+  sshKeys = import ./ssh-keys.nix pkgs;
-+  snakeOilPrivateKey = sshKeys.snakeOilPrivateKey.text;
-+  snakeOilPublicKey = sshKeys.snakeOilPublicKey;
-+
- in {
-   metadata = makeEc2Test {
-     name = "openstack-ec2-metadata";
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54801
+base-commit: e53065a7fa08ffd3cea0543a7e8eb7c14b02235f
