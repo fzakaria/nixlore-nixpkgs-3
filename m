@@ -1,15 +1,15 @@
-From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qt59: 5.9.3 -> 5.9.7
-Date: Mon, 28 Jan 2019 20:29:04 +0000
-Message-ID: <54787.c458289095@nixpkgs.nixlore.dev>
-In-Reply-To: <54787@nixpkgs.nixlore.dev>
-References: <54787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python37Packages.ftfy: 5.5.0 -> 5.5.1
+Date: Mon, 28 Jan 2019 20:33:47 +0000
+Message-ID: <54725.merged.1548707627@nixpkgs.nixlore.dev>
+In-Reply-To: <54725@nixpkgs.nixlore.dev>
+References: <54725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54787#issuecomment-458289095
-X-GitHub-Login: FlorianFranzen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54725
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like I will have to reworks some of the Darwin patches.
+Merged into master as c259cbe19fe943efbf948ce8d433b22efb325e7c.
