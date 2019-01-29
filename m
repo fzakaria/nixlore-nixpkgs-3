@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.qscintilla: enable for python3
-Date: Tue, 29 Jan 2019 22:07:24 +0000
-Message-ID: <54834.rc252038129@nixpkgs.nixlore.dev>
+Date: Tue, 29 Jan 2019 22:08:45 +0000
+Message-ID: <54834.rc252038572@nixpkgs.nixlore.dev>
 In-Reply-To: <54834.patch.6c2bb2a3d067@nixpkgs.nixlore.dev>
 References: <54834@nixpkgs.nixlore.dev> <54834.patch.6c2bb2a3d067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54834#discussion_r252038129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54834#discussion_r252038572
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,11 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/python-modules/qscintilla-qt5/default.nix b/pkgs/development/python-modules/qscintilla-qt5/default.nix
 > @@ -0,0 +1,34 @@
-> +{ pkgs, buildPythonPackage, qscintillaCpp,
-> +  lndir, sip, python, pyqt5 }:
-> +buildPythonPackage rec {
-> +  name = "qscintilla-${version}";
+> [...]
+> +      --qsci-sipdir=$out/share/sip/PyQt5
+> +  '';
+> +
+> +  meta = with pkgs.lib; {
+> +    description = "A Python binding to QScintilla, Qt based text editing control";
+> +    license = licenses.lgpl21Plus;
+> +    maintainers = with maintainers; [ lsix ];
+> +    platforms = platforms.unix;
 
-```suggestion
-  pname = "qscintilla";
-```
+Is there a reason for specifying this? `buildPythonPackage` will set an appropriate default.
