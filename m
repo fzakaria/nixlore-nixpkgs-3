@@ -1,32 +1,33 @@
-From: "ajevans" <github@agileand.me>
+From: "tadeokondrak" <tadeokondrak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Transmission: Bug fix Appamor Transmission startup errors
-Date: Tue, 29 Jan 2019 06:48:52 +0000
-Message-ID: <54873.patch.b51ff45df887@nixpkgs.nixlore.dev>
-In-Reply-To: <54873@nixpkgs.nixlore.dev>
-References: <54873@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fff: 1.8 -> 2.0
+Date: Tue, 29 Jan 2019 07:09:45 +0000
+Message-ID: <54874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54873/commits/b51ff45df88760cd234173fc7bba82774855f30b
-X-GitHub-Login: forficate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54874
+X-GitHub-Login: tadeokondrak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/torrent/transmission.nix | 3 +++
- 1 file changed, 3 insertions(+)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/torrent/transmission.nix b/nixos/modules/services/torrent/transmission.nix
-index 719eb76f42c2..f544928fb6b1 100644
---- a/nixos/modules/services/torrent/transmission.nix
-+++ b/nixos/modules/services/torrent/transmission.nix
-@@ -143,6 +143,9 @@ in
-           ${getLib pkgs.lz4}/lib/liblz4*.so*               mr,
-           ${getLib pkgs.libkrb5}/lib/lib*.so*              mr,
-           ${getLib pkgs.keyutils}/lib/libkeyutils*.so*     mr,
-+          ${getLib pkgs.utillinuxMinimal.out}/lib/libblkid.so.* mr,
-+          ${getLib pkgs.utillinuxMinimal.out}/lib/libmount.so.* mr,
-+          ${getLib pkgs.utillinuxMinimal.out}/lib/libuuid.so.* mr,
- 
-           @{PROC}/sys/kernel/random/uuid   r,
-           @{PROC}/sys/vm/overcommit_memory r,
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54874
+base-commit: e528435b2bc55aceacdcfe0e297092ea9e162ce2
