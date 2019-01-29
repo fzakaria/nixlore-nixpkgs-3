@@ -1,44 +1,34 @@
-From: "Will Fancher" <elvishjerricco@gmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shellFor: Don't suck in src to compare to deps. [Fixes #51079]
-Date: Tue, 29 Jan 2019 21:34:19 +0000
-Message-ID: <54900.patch.24ccaf65dff3@nixpkgs.nixlore.dev>
-In-Reply-To: <54900@nixpkgs.nixlore.dev>
-References: <54900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update to Go 1.11.5
+Date: Tue, 29 Jan 2019 21:35:10 +0000
+Message-ID: <54657.c458716179@nixpkgs.nixlore.dev>
+In-Reply-To: <54657@nixpkgs.nixlore.dev>
+References: <54657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54900/commits/24ccaf65dff3b918c194a4e9282675da16458103
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54657#issuecomment-458716179
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/make-package-set.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+backported in:
 
-diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
-index b4cd7fee311b..e33ac7c5f852 100644
---- a/pkgs/development/haskell-modules/make-package-set.nix
-+++ b/pkgs/development/haskell-modules/make-package-set.nix
-@@ -272,7 +272,10 @@ in package-set { inherit pkgs stdenv callPackage; } self // {
-     #     bash$ nix-shell --run "cabal new-build all"
-     shellFor = { packages, withHoogle ? false, ... } @ args:
-       let
--        selected = packages self;
-+        nullSrc = p: overrideCabal p (_: { src = null; });
-+
-+        # Make sure we *never* accidentally suck in src.
-+        selected = map nullSrc (packages self);
- 
-         packageInputs = map getBuildInputs selected;
- 
-@@ -284,7 +287,8 @@ in package-set { inherit pkgs stdenv callPackage; } self // {
-         # because cabal will end up ignoring that built version, assuming
-         # new-style commands.
-         haskellInputs = pkgs.lib.filter
--          (input: pkgs.lib.all (p: input.outPath != p.outPath) selected)
-+          # nullSrc in case a dep is one of the selected packages.
-+          (input: pkgs.lib.all (p: (nullSrc input).outPath != p.outPath) selected)
-           (pkgs.lib.concatMap (p: p.haskellBuildInputs) packageInputs);
-         systemInputs = pkgs.lib.concatMap (p: p.systemBuildInputs) packageInputs;
- 
+[detached HEAD ef8659b7edc] go: 1.11.4 -> 1.11.5
+ Author: allowthere <31812983+allowthere@users.noreply.github.com>
+ Date: Sun Jan 27 02:59:44 2019 +0000
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+warning: inexact rename detection was skipped due to too many files.
+warning: you may want to set your merge.renamelimit variable to at least 2097 and retry the command.
+[detached HEAD 374f74c1399] go_1_10: 1.10.7 -> 1.10.8 (security)
+ Author: Vladimír Čunát <vcunat@gmail.com>
+ Date: Sun Jan 27 11:29:13 2019 +0100
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+Press Enter to continue
+warning: inexact rename detection was skipped due to too many files.
+warning: you may want to set your merge.renamelimit variable to at least 2097 and retry the command.
+[detached HEAD 5a3e195bcb3] go_1_9: mark as insecure (see the parent commit)
+ Author: Vladimír Čunát <vcunat@gmail.com>
+ Date: Sun Jan 27 11:32:22 2019 +0100
+ 1 file changed, 1 insertion(+)
+Press Enter to continue
