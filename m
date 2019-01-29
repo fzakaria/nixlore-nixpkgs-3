@@ -1,15 +1,23 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "vidbina" <vidbina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl_1_1: use the same default CA path as 1.0.*
-Date: Tue, 29 Jan 2019 13:07:59 +0000
-Message-ID: <54438.merged.1548767279@nixpkgs.nixlore.dev>
-In-Reply-To: <54438@nixpkgs.nixlore.dev>
-References: <54438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Update ganttproject-bin from 2.7.2 to 2.8.10
+Date: Tue, 29 Jan 2019 14:06:16 +0000
+Message-ID: <54536.rc251845970@nixpkgs.nixlore.dev>
+In-Reply-To: <54536.rc250802547@nixpkgs.nixlore.dev>
+References: <54536@nixpkgs.nixlore.dev> <54536.rc250802547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54438
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54536#discussion_r251845970
+X-GitHub-Login: vidbina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f61d8b0f65ff6514114008cfef35b5e979850f8.
+> diff --git a/pkgs/applications/misc/ganttproject-bin/default.nix b/pkgs/applications/misc/ganttproject-bin/default.nix
+> @@ -28,18 +30,20 @@ stdenv.mkDerivation rec {
+>        categories = "Office;Application;";
+>      };
+>  
+> +    javaOptions = []
+> +      ++ lib.optional enableAntiAliasing "-Dawt.useSystemAAFontSettings=on";
+
+Hey @Mic92, I know some users that are still on some Thinkpads, wasn't too sure if they would prefer the anti-aliasing thing by default. In my case it all looks pleasant on my 4K display, but when I had a lower-res machine, I often preferred keeping AA disabled because it just fuzzied up the screen. But yeah... I could just keep AA on as a default.
