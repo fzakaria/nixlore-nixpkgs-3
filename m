@@ -1,15 +1,15 @@
 From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-specific overrides in bazel 0.21 broke java compilation
-Date: Tue, 29 Jan 2019 13:03:55 +0000
-Message-ID: <54289.closed.1548767035@nixpkgs.nixlore.dev>
-In-Reply-To: <54289@nixpkgs.nixlore.dev>
-References: <54289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl_1_1: use the same default CA path as 1.0.*
+Date: Tue, 29 Jan 2019 13:07:59 +0000
+Message-ID: <54438.merged.1548767279@nixpkgs.nixlore.dev>
+In-Reply-To: <54438@nixpkgs.nixlore.dev>
+References: <54438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54438
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 6f61d8b0f65ff6514114008cfef35b5e979850f8.
