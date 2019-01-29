@@ -1,61 +1,67 @@
 From: "nyanloutre" <paul@nyanlout.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] pythonPackages.future-fstrings: init at 0.4.5
-Date: Tue, 29 Jan 2019 17:56:35 +0000
-Message-ID: <54893.patch.ee6dd6acb4be@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] pythonPackages.mautrix-appservice: init at 0.3.7
+Date: Tue, 29 Jan 2019 17:56:36 +0000
+Message-ID: <54893.patch.7993fa60b8ff@nixpkgs.nixlore.dev>
 In-Reply-To: <54893@nixpkgs.nixlore.dev>
 References: <54893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54893/commits/ee6dd6acb4be663a17d21250859e9ed67bfa79e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54893/commits/7993fa60b8ff96138d638ff7d1476863ddf833c6
 X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../future-fstrings/default.nix               | 22 +++++++++++++++++++
+ .../mautrix-appservice/default.nix            | 28 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/python-modules/future-fstrings/default.nix
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mautrix-appservice/default.nix
 
-diff --git a/pkgs/development/python-modules/future-fstrings/default.nix b/pkgs/development/python-modules/future-fstrings/default.nix
+diff --git a/pkgs/development/python-modules/mautrix-appservice/default.nix b/pkgs/development/python-modules/mautrix-appservice/default.nix
 new file mode 100644
-index 000000000000..7df148df09c9
+index 000000000000..1420f1880a31
 --- /dev/null
-+++ b/pkgs/development/python-modules/future-fstrings/default.nix
-@@ -0,0 +1,22 @@
-+{ lib, buildPythonPackage, fetchPypi, pythonOlder }:
++++ b/pkgs/development/python-modules/mautrix-appservice/default.nix
+@@ -0,0 +1,28 @@
++{ lib, buildPythonPackage, fetchPypi, aiohttp, future-fstrings, pythonOlder }:
 +
 +buildPythonPackage rec {
-+  pname = "future-fstrings";
-+  version = "0.4.5";
++  pname = "mautrix-appservice";
++  version = "0.3.7";
 +
 +  src = fetchPypi {
-+    inherit version;
-+    pname = "future_fstrings";
-+    sha256 = "891c5d5f073b3e3ff686bebde0a4c45c479065f45c8cbd6de19323d5a50738a8";
++    inherit pname version;
++    sha256 = "1615220f5bb75e2093ad1e30f4c2e1243499b0b20caef014fd73faadd3bfea6c";
 +  };
 +
-+  # No tests included in Pypi archive
++  propagatedBuildInputs = [
++    aiohttp
++    future-fstrings
++  ];
++
++  # No tests available
 +  doCheck = false;
 +
++  disabled = pythonOlder "3.5";
++
 +  meta = with lib; {
-+    homepage = https://github.com/asottile/future-fstrings;
-+    description = "A backport of fstrings to python<3.6";
++    homepage = https://github.com/tulir/mautrix-appservice-python;
++    description = "A Python 3 asyncio-based Matrix application service framework";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ nyanloutre ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 279b22788a38..f260b6ad2117 100644
+index f260b6ad2117..9c4b9a806a1b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1752,6 +1752,8 @@ in {
+@@ -3003,6 +3003,8 @@ in {
  
-   functools32 = callPackage ../development/python-modules/functools32 { };
+   matrix-client = callPackage ../development/python-modules/matrix-client { };
  
-+  future-fstrings = callPackage ../development/python-modules/future-fstrings { };
++  mautrix-appservice = callPackage ../development/python-modules/mautrix-appservice { };
 +
-   gateone = callPackage ../development/python-modules/gateone { };
+   maya = callPackage ../development/python-modules/maya { };
  
-   # TODO: Remove after 19.03 is branched off:
+   mccabe = callPackage ../development/python-modules/mccabe { };
