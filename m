@@ -1,27 +1,18 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mautrix-telegram: init at 0.4.0.post1
-Date: Tue, 29 Jan 2019 21:56:26 +0000
-Message-ID: <54893.rc252034361@nixpkgs.nixlore.dev>
-In-Reply-To: <54893.patch.ee6dd6acb4be@nixpkgs.nixlore.dev>
-References: <54893@nixpkgs.nixlore.dev> <54893.patch.ee6dd6acb4be@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fdroidserver: 2016-05-31 -> 1.1
+Date: Tue, 29 Jan 2019 21:57:41 +0000
+Message-ID: <54813.c458723392@nixpkgs.nixlore.dev>
+In-Reply-To: <54813@nixpkgs.nixlore.dev>
+References: <54813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54893#discussion_r252034361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54813#issuecomment-458723392
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/future-fstrings/default.nix b/pkgs/development/python-modules/future-fstrings/default.nix
-> @@ -0,0 +1,21 @@
-> [...]
-> +
-> +  src = fetchPypi {
-> +    inherit version;
-> +    pname = "future_fstrings";
-> +    sha256 = "891c5d5f073b3e3ff686bebde0a4c45c479065f45c8cbd6de19323d5a50738a8";
-> +  };
-> +
-> +  doCheck = false;
+Building androguard, I get
+> Ran 0 tests in 0.000s
 
-Why?
+Hence, a proper `checkPhase` needs to be added or - if there are no tests - `doCheck = false` should be set and a comment with the reason be added.
