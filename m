@@ -1,29 +1,27 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Fix firefox sync-server
-Date: Tue, 29 Jan 2019 22:16:13 +0000
-Message-ID: <54739.rc252040990@nixpkgs.nixlore.dev>
-In-Reply-To: <54739.patch.957d0589ad71@nixpkgs.nixlore.dev>
-References: <54739@nixpkgs.nixlore.dev> <54739.patch.957d0589ad71@nixpkgs.nixlore.dev>
+Date: Tue, 29 Jan 2019 22:17:43 +0000
+Message-ID: <54739.rc252041452@nixpkgs.nixlore.dev>
+In-Reply-To: <54739.rc251892791@nixpkgs.nixlore.dev>
+References: <54739@nixpkgs.nixlore.dev> <54739.rc251892791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54739#discussion_r252040990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54739#discussion_r252041452
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/servers/syncserver/default.nix b/pkgs/servers/syncserver/default.nix
-> @@ -0,0 +1,46 @@
+> @@ -0,0 +1,45 @@
 > [...]
-> +  propagatedBuildInputs = with python.pkgs; [
-> +    cornice gunicorn pyramid requests simplejson sqlalchemy mozsvc tokenserver
-> +    serversyncstorage configparser
-> +  ];
+> +  src = fetchFromGitHub {
+> +    owner = "mozilla-services";
+> +    repo = "syncserver";
+> +    rev = version;
+> +    sha256 = "0hxjns9hz7a8r87iqr1yfvny4vwj1rlhwcf8bh7j6lsf92mkmgy8";
+> +  };
 > +
-> +  meta = with lib; {
-> +    description = "Run-Your-Own Firefox Sync Server";
-> +    homepage = "https://github.com/mozilla-services/syncserver";
+> +  buildInputs = with python.pkgs; [ unittest2 ];
 
-```suggestion
-    homepage = https://github.com/mozilla-services/syncserver;
-```
+I can't reproduce this.
