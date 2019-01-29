@@ -1,15 +1,17 @@
-From: "waxlamp" <waxlamp@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Brother HL-L2390 prints as if set to A4 when set to letter
-Date: Mon, 28 Jan 2019 15:21:09 +0000
-Message-ID: <53027.c458172884@nixpkgs.nixlore.dev>
-In-Reply-To: <53027@nixpkgs.nixlore.dev>
-References: <53027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [18.09] wget: disable feature responsible for CVE-2018-20483
+Date: Tue, 29 Jan 2019 02:43:55 +0000
+Message-ID: <52979.c458386124@nixpkgs.nixlore.dev>
+In-Reply-To: <52979@nixpkgs.nixlore.dev>
+References: <52979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53027#issuecomment-458172884
-X-GitHub-Login: waxlamp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52979#issuecomment-458386124
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I wasn't very clear about this: using `lpd -o` did NOT work for me, nor did changing default options for paper size via the CUPS interface. What did work was the sed hack. I know next to nothing about printer drivers but the sed hack makes me think that the A4 size is for whatever reason hard-coded into the script and therefore ignores runtime options.
+@samueldr it might be, but upstream's decision was to implement both fixes as part of their security release, which is why I also decided to do both here. It seems like upstream is basically saying that this was a misfeature in the first place to have enabled by default.
+
+I don't use 18.09 on any of my systems and this has been dragging on for a while -- closing because I don't really want to spend more time on this. Feel free to pick this up.
