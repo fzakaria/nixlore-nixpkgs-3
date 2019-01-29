@@ -1,17 +1,16 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "PsyanticY" <PsyanticY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.cfn-lip: init at 1.1.0
-Date: Tue, 29 Jan 2019 10:49:09 +0000
-Message-ID: <52944.r197487260@nixpkgs.nixlore.dev>
+Date: Tue, 29 Jan 2019 12:49:42 +0000
+Message-ID: <52944.c458527800@nixpkgs.nixlore.dev>
 In-Reply-To: <52944@nixpkgs.nixlore.dev>
 References: <52944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52944#pullrequestreview-197487260
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52944#issuecomment-458527800
+X-GitHub-Login: PsyanticY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Judging from their [README](https://github.com/awslabs/aws-cfn-template-flip#python-package) it looks this should be moved into `python-packages.nix`. Shouldn't it?
+@dotlambda  I think `nativeBuildInputs` would do the job ?
+I think it should not be in `python-packages.nix`,  since most of the people would use it as a binary to convert form Json to yaml and not  as a package in other python code. But, it is up to you and @FRidh to decide.
