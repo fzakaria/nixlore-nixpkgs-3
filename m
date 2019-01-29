@@ -1,15 +1,27 @@
-From: "Reilithion" <Reilithion@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] retroshare: 0.6.2 -> 0.6.4
-Date: Mon, 28 Jan 2019 20:56:32 +0000
-Message-ID: <54213.c458297951@nixpkgs.nixlore.dev>
-In-Reply-To: <54213@nixpkgs.nixlore.dev>
-References: <54213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] iwd: 0.12 -> 0.14
+Date: Tue, 29 Jan 2019 03:48:41 +0000
+Message-ID: <54125.rc251683329@nixpkgs.nixlore.dev>
+In-Reply-To: <54125.rc248559404@nixpkgs.nixlore.dev>
+References: <54125@nixpkgs.nixlore.dev> <54125.rc248559404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54213#issuecomment-458297951
-X-GitHub-Login: Reilithion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54125#discussion_r251683329
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had to make these patches myself. At some point, I'd like to send them upstream, but I need to figure out how RetroShare handles library version stuff first. So it comes down to starting a dialogue with that community.
+> diff --git a/pkgs/os-specific/linux/iwd/default.nix b/pkgs/os-specific/linux/iwd/default.nix
+> @@ -32,9 +32,6 @@ in stdenv.mkDerivation rec {
+> [...]
+>    ];
+>  
+> -  # Enable when it works again
+> -  enableParallelBuilding = false;
+> -
+>    configureFlags = [
+>      "--with-dbus-datadir=$(out)/etc/"
+>      "--with-dbus-busdir=$(out)/usr/share/dbus-1/system-services/"
+
+Fixed, sorry for delay :).
