@@ -1,34 +1,25 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <rschuetz17@gmail.com>
+From: "robinp" <robinp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] crex: touchup description as suggested
-Date: Tue, 29 Jan 2019 13:03:25 +0000
-Message-ID: <54883.patch.c50468a01ec2@nixpkgs.nixlore.dev>
-In-Reply-To: <54883@nixpkgs.nixlore.dev>
-References: <54883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel: fix java toolchain regression
+Date: Tue, 29 Jan 2019 13:03:54 +0000
+Message-ID: <54780.rc251822594@nixpkgs.nixlore.dev>
+In-Reply-To: <54780.rc251373919@nixpkgs.nixlore.dev>
+References: <54780@nixpkgs.nixlore.dev> <54780.rc251373919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54883/commits/c50468a01ec25a0d535f3d0fd3ca246e7f44b27b
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54780#discussion_r251822594
+X-GitHub-Login: robinp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+> diff --git a/pkgs/development/tools/build-managers/bazel/default.nix b/pkgs/development/tools/build-managers/bazel/default.nix
+> @@ -268,7 +269,9 @@ stdenv.mkDerivation rec {
+>      export TEST_TMPDIR=$(pwd)
+>  
+>      hello_test () {
+> -      $out/bin/bazel test --test_output=errors \
+> +      $out/bin/bazel test \
+> +        --test_output=errors \
+> +        --java_toolchain='${javaToolchain}' \
 
-Co-Authored-By: dtzWill <github@wdtz.org>
----
- pkgs/tools/misc/crex/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/misc/crex/default.nix b/pkgs/tools/misc/crex/default.nix
-index da644e9622b3..696fbe863832 100644
---- a/pkgs/tools/misc/crex/default.nix
-+++ b/pkgs/tools/misc/crex/default.nix
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ cmake ];
- 
-   meta = with stdenv.lib; {
--    description = "Explore, test, and check regular expressions in the terminal.";
-+    description = "Explore, test, and check regular expressions in the terminal";
-     homepage = https://octobanana.com/software/crex;
-     license = licenses.mit;
-     maintainers = with maintainers; [ dtzWill ];
+Sorry, I had in my mind all the other non-Java flags as well, like gcc and linker flags. But that's a separate issue.
