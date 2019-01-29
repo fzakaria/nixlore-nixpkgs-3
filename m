@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "laMudri" <laMudri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh.syntaxHighlighting: add option to customize styles
-Date: Tue, 29 Jan 2019 17:30:28 +0000
-Message-ID: <53245.c458631648@nixpkgs.nixlore.dev>
-In-Reply-To: <53245@nixpkgs.nixlore.dev>
-References: <53245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ibus-engines.table: 1.9.20 -> 1.9.21
+Date: Tue, 29 Jan 2019 22:50:02 +0000
+Message-ID: <53080.c458739126@nixpkgs.nixlore.dev>
+In-Reply-To: <53080@nixpkgs.nixlore.dev>
+References: <53080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53245#issuecomment-458631648
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53080#issuecomment-458739126
+X-GitHub-Login: laMudri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Aah, okay, I understand what you're intending now. I'll make those changes to this PR shortly...
