@@ -1,42 +1,46 @@
 From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] openmpi: 3.1.3 -> 4.0.0
-Date: Tue, 29 Jan 2019 10:43:58 +0000
-Message-ID: <54877.patch.3ed9664827cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] release-notes: add note about openmpi-4.0.0 upgrade.
+Date: Tue, 29 Jan 2019 10:43:59 +0000
+Message-ID: <54877.patch.c26a79a5568a@nixpkgs.nixlore.dev>
 In-Reply-To: <54877@nixpkgs.nixlore.dev>
 References: <54877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54877/commits/3ed9664827cd81c4fc1622bcb328a68e26422624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54877/commits/c26a79a5568aec6dadf962d5a20121bbfee73461
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-openmpi-4.0.0 removes deprecated MPI-1 symbols.
-For upgrade guide see:
-https://www.open-mpi.org/faq/?category=mpi-removed
+Add link to openmpi upgrade guide, regarding deprecated MPI-1 symbols.
 ---
- pkgs/development/libraries/openmpi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/doc/manual/release-notes/rl-1903.xml | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/openmpi/default.nix b/pkgs/development/libraries/openmpi/default.nix
-index 345dffa87f5b..4bd7e76494ad 100644
---- a/pkgs/development/libraries/openmpi/default.nix
-+++ b/pkgs/development/libraries/openmpi/default.nix
-@@ -9,14 +9,14 @@
- }:
- 
- let
--  version = "3.1.3";
-+  version = "4.0.0";
- 
- in stdenv.mkDerivation rec {
-   name = "openmpi-${version}";
- 
-   src = with stdenv.lib.versions; fetchurl {
-     url = "http://www.open-mpi.org/software/ompi/v${major version}.${minor version}/downloads/${name}.tar.bz2";
--    sha256 = "1dks11scivgaskjs5955y9wprsl12wr3gn5r7wfl0l8gq03l7q4b";
-+    sha256 = "0srnjwzsmyhka9hhnmqm86qck4w3xwjm8g6sbns58wzbrwv8l2rg";
-   };
- 
-   postPatch = ''
+diff --git a/nixos/doc/manual/release-notes/rl-1903.xml b/nixos/doc/manual/release-notes/rl-1903.xml
+index fc3d75f32cf0..c32c0fc14cb8 100644
+--- a/nixos/doc/manual/release-notes/rl-1903.xml
++++ b/nixos/doc/manual/release-notes/rl-1903.xml
+@@ -618,7 +618,7 @@
+         The kubernetes module does no longer add the kubernetes package to
+         <varname>environment.systemPackages</varname> implicitly.
+       </para>
+-    </listitem>    
++    </listitem>
+     <listitem>
+       <para>
+         The <literal>intel</literal> driver has been removed from the default list of
+@@ -634,6 +634,13 @@
+         details in an existing one)
+       </para>
+    </listitem>
++   <listitem>
++     <para>
++       Openmpi has been updated to version 4.0.0, which removes some deprecated MPI-1 symbols.
++       This may break some older applications that still rely on those symbols.
++       An upgrade guide can be found <link xlink:href="https://www.open-mpi.org/faq/?category=mpi-removed">here</link>.
++     </para>
++   </listitem>
+   </itemizedlist>
+  </section>
+ </section>
