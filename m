@@ -1,17 +1,26 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.qscintilla: enable for python3
-Date: Tue, 29 Jan 2019 10:23:54 +0000
-Message-ID: <54834.c458487122@nixpkgs.nixlore.dev>
-In-Reply-To: <54834@nixpkgs.nixlore.dev>
-References: <54834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel: fix java toolchain regression
+Date: Tue, 29 Jan 2019 10:36:29 +0000
+Message-ID: <54780.rc251776947@nixpkgs.nixlore.dev>
+In-Reply-To: <54780.rc251373919@nixpkgs.nixlore.dev>
+References: <54780@nixpkgs.nixlore.dev> <54780.rc251373919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54834#issuecomment-458487122
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54780#discussion_r251776947
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda I used this approach (python2+pyqt4 / python3+pyqt5) to minimize the impact on existing derivations. I did not check yet what would be the impact of migrating the python2 binding to qt5 inside nixpkgs, but it will be a breaking change for people relying on it outside of nixpkgs.
+> diff --git a/pkgs/development/tools/build-managers/bazel/default.nix b/pkgs/development/tools/build-managers/bazel/default.nix
+> @@ -268,7 +269,9 @@ stdenv.mkDerivation rec {
+>      export TEST_TMPDIR=$(pwd)
+>  
+>      hello_test () {
+> -      $out/bin/bazel test --test_output=errors \
+> +      $out/bin/bazel test \
+> +        --test_output=errors \
+> +        --java_toolchain='${javaToolchain}' \
 
-I’ll have a look ASAP at it and let you know what are the impacts within nixpkgs.
+Hm, which flags would be interesting except for `--java_toolchain`?
+The user codebases I know of are mostly rather large company repositories, with custom toolchains and everything.
