@@ -1,74 +1,76 @@
-From: "Leroy Hopson" <git@leroy.geek.nz>
+From: "afrubin" <afrubin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.shodan: init at 1.10.4
-Date: Tue, 29 Jan 2019 04:43:34 +0000
-Message-ID: <54871.patch.935296f56897@nixpkgs.nixlore.dev>
-In-Reply-To: <54871@nixpkgs.nixlore.dev>
-References: <54871@nixpkgs.nixlore.dev>
+Subject: rstudioWrapper not exporting environment variables in nix-shell
+Date: Tue, 29 Jan 2019 05:06:44 +0000
+Message-ID: <54872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54871/commits/935296f568979a19a0a60d3cdb6586c2dd1eac9a
-X-GitHub-Login: lihop
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54872
+X-GitHub-Login: afrubin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/shodan/default.nix         | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/shodan/default.nix
+## Issue description
 
-diff --git a/pkgs/development/python-modules/shodan/default.nix b/pkgs/development/python-modules/shodan/default.nix
-new file mode 100644
-index 000000000000..0fde898ca04f
---- /dev/null
-+++ b/pkgs/development/python-modules/shodan/default.nix
-@@ -0,0 +1,35 @@
-+{ lib
-+, fetchPypi
-+, buildPythonPackage
-+, click-plugins
-+, colorama
-+, requests
-+, XlsxWriter
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "shodan";
-+  version = "1.10.4";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "13966vqxww7v2b5hf2kjismdzvqyjvxlcdvpkzpbsrpxy9pvn2n4";
-+  };
-+
-+  propagatedBuildInputs = [
-+    click-plugins
-+    colorama
-+    requests
-+    XlsxWriter
-+  ];
-+
-+  # The tests require a shodan api key, so skip them.
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "Python library and command-line utility for Shodan";
-+    homepage = https://github.com/achillean/shodan-python;
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ lihop ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1e5a3c65a284..ef6b3f857db5 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4005,6 +4005,8 @@ in {
- 
-   simplegeneric = callPackage ../development/python-modules/simplegeneric { };
- 
-+  shodan = callPackage ../development/python-modules/shodan { };
-+
-   should-dsl = callPackage ../development/python-modules/should-dsl { };
- 
-   simplejson = callPackage ../development/python-modules/simplejson { };
+`rstudio` won't open correctly when built using `nix-shell` as part of `pkgs.rstudioWrapper.override` on the master branch.
+
+Starting `rstudio` returns the following error:
+
+```
+$ rstudio
+qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
+This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+
+Aborted
+```
+
+However, when the same `.nix` file is passed to `nix-build`, the application starts as expected.
+
+It appears that when built with `nix-shell`, the environment variables are not being set correctly:
+
+```
+$ cat $(which rstudio)
+#! /nix/store/vs6d2fjkl4kb3jb7rwibsd76k9v2n4xy-bash-4.4-p23/bin/bash -e
+export PATH=$PATH${PATH:+':'}'/nix/store/nj0aq4p4m55ci500x1flh8v2cc6snwh7-gnumake-4.2.1/bin'
+exec -a "$0" "/nix/store/j5jvvi3sbpydji910xkb0xwyby078kwx-RStudio-1.1.463/bin/.rstudio-wrapped"  "${extraFlagsArray[@]}" "$@"
+```
+
+But they are being set correctly when built with `nix-build`:
+
+```
+$ cat result/bin/rstudio 
+#! /nix/store/vs6d2fjkl4kb3jb7rwibsd76k9v2n4xy-bash-4.4-p23/bin/bash -e
+export R_PROFILE_USER='/nix/store/slidksdja1p10im345m3mbkj8dsc54cb-RStudio-1.1.463-wrapper/fix_libs.R'
+export QT_PLUGIN_PATH='/nix/store/kq10gqm6fx1r8k5402bkabc094n92flg-qtbase-5.12.0-bin/lib/qt-5.12/plugins'${QT_PLUGIN_PATH:+':'}$QT_PLUGIN_PATH
+exec "/nix/store/j5jvvi3sbpydji910xkb0xwyby078kwx-RStudio-1.1.463/bin/rstudio"  "${extraFlagsArray[@]}" "$@"
+```
+
+According to the [Nixpkgs documentation](https://nixos.org/nixpkgs/manual/#rstudio), using `nix-shell` with the `rstudioWrapper` should work correctly.
+
+Using the stable version of Nixpkgs, both `nix-shell` and `nix-build` allow RStudio to start correctly.
+
+### Steps to reproduce
+
+Use the example `shell.nix` from the [Nixpkgs RStudio documentation](https://nixos.org/nixpkgs/manual/#rstudio) with `nix-shell` on the master branch of Nixpkgs:
+
+```
+$ cat shell.nix 
+{ pkgs ? import ../nixpkgs {}
+}:
+
+pkgs.rstudioWrapper.override {
+  packages = with pkgs.rPackages; [ dplyr ggplot2 reshape2 ];
+}
+```
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.94, NixOS, 18.09.1972.5d9024da9b9 (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.3`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/54872
