@@ -1,16 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: package update: papis
-Date: Tue, 29 Jan 2019 07:29:33 +0000
-Message-ID: <54821.c458435549@nixpkgs.nixlore.dev>
-In-Reply-To: <54821@nixpkgs.nixlore.dev>
-References: <54821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ahoviewer: 1.6.4 -> 1.6.5
+Date: Tue, 29 Jan 2019 07:34:00 +0000
+Message-ID: <54868.merged.1548747240@nixpkgs.nixlore.dev>
+In-Reply-To: <54868@nixpkgs.nixlore.dev>
+References: <54868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54821#issuecomment-458435549
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54868
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda thanks for the tip, I am definitely interested though just looking at screenshots, I am still more interested in papis. I really like mendeley apart from some things where plugins could have made it tons better. I think zotero is nice (FOSS, some paid developers, lots of functionalities) but I can't help disliking the UI that looks like typical FOSS and the tech stack (also it has some problems on nixos).
-I as I already have a heavy terminal workflow, I can see myself using papis (or pubs) instead of zotero.
+Merged into master as 5ba46866cf9d40ac2bd07c3beef332f8822767ad.
