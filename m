@@ -1,40 +1,21 @@
-From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rdma-core: 21 -> 22
-Date: Tue, 29 Jan 2019 11:53:40 +0000
-Message-ID: <54879.patch.ef729e46d0b4@nixpkgs.nixlore.dev>
-In-Reply-To: <54879@nixpkgs.nixlore.dev>
-References: <54879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emby: 3.5.3.0 -> 4.0.1.0
+Date: Tue, 29 Jan 2019 12:10:43 +0000
+Message-ID: <54833.c458517498@nixpkgs.nixlore.dev>
+In-Reply-To: <54833@nixpkgs.nixlore.dev>
+References: <54833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54879/commits/ef729e46d0b40ca974787fd3c6122cf6af2ae24b
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54833#issuecomment-458517498
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/rdma-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This shouldn't be merged as is because Emby has changed their license from GPL to something else.
 
-diff --git a/pkgs/os-specific/linux/rdma-core/default.nix b/pkgs/os-specific/linux/rdma-core/default.nix
-index 8f2c834672f5..1316775775ee 100644
---- a/pkgs/os-specific/linux/rdma-core/default.nix
-+++ b/pkgs/os-specific/linux/rdma-core/default.nix
-@@ -3,7 +3,7 @@
- } :
- 
- let
--  version = "21";
-+  version = "22";
- 
- in stdenv.mkDerivation {
-   name = "rdma-core-${version}";
-@@ -12,7 +12,7 @@ in stdenv.mkDerivation {
-     owner = "linux-rdma";
-     repo = "rdma-core";
-     rev = "v${version}";
--    sha256 = "0q4hdm14f1xz2h0m5d821fdyp7i917rvmkas5axmfr1myv5422fl";
-+    sha256 = "1xkd51bz6p85gahsw18knrvirn404ca98lqmp1assyn4irs7khx8";
-   };
- 
-   nativeBuildInputs = [ cmake pkgconfig pandoc ];
+Wikipedia calls it plain "Proprietary": https://en.wikipedia.org/wiki/Emby
+
+The 4.x is also not in https://github.com/MediaBrowser/Emby where I think the actual development was.
+
+This has also been discussed in #51832.
