@@ -1,15 +1,27 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pybind11: init at 2.2.4
-Date: Tue, 29 Jan 2019 14:36:49 +0000
-Message-ID: <54888.c458562583@nixpkgs.nixlore.dev>
-In-Reply-To: <54888@nixpkgs.nixlore.dev>
-References: <54888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fdroidserver: 2016-05-31 -> 1.1
+Date: Tue, 29 Jan 2019 14:41:49 +0000
+Message-ID: <54813.rc251860620@nixpkgs.nixlore.dev>
+In-Reply-To: <54813.rc251453230@nixpkgs.nixlore.dev>
+References: <54813@nixpkgs.nixlore.dev> <54813.rc251453230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54888#issuecomment-458562583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54813#discussion_r251860620
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you please explain what the difference to the package added in https://github.com/NixOS/nixpkgs/pull/35027 is and why we don't need cmake for building this one?
+> diff --git a/pkgs/development/python-modules/python-vagrant/default.nix b/pkgs/development/python-modules/python-vagrant/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +
+> +  src = fetchPypi {
+> +      inherit pname version;
+> +      sha256 = "1ikrh6canhcxg5y7pzmkcnnydikppv7s6sm9prfx90nk0ac8m6mg";
+> +  };
+> +
+> +  checkInputs = [ vagrant ];
+> +  checkPhase = ''
+
+This has not been changed.
