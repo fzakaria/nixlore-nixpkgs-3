@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibus-engines.typing-booster-unwrapped: 2.4.1 -> 2.5.0
-Date: Tue, 29 Jan 2019 02:19:36 +0000
-Message-ID: <54820.merged.1548728376@nixpkgs.nixlore.dev>
-In-Reply-To: <54820@nixpkgs.nixlore.dev>
-References: <54820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.eradicate: 0.2.1 -> 1.0
+Date: Tue, 29 Jan 2019 02:29:35 +0000
+Message-ID: <54710.merged.1548728975@nixpkgs.nixlore.dev>
+In-Reply-To: <54710@nixpkgs.nixlore.dev>
+References: <54710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54820
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54710
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0988c94f2d496eaf65a5207bf07d8996ce0229ec.
+Merged into master as 25e9bfd895df6d906d2f5e917d28703ee1661a03.
