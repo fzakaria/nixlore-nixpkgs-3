@@ -1,17 +1,19 @@
-From: "icetan" <icetan@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Maven builds are not documented in nixpgs manual
-Date: Mon, 21 Jan 2019 20:33:54 +0000
-Message-ID: <19741.c456192110@nixpkgs.nixlore.dev>
-In-Reply-To: <19741@nixpkgs.nixlore.dev>
-References: <19741@nixpkgs.nixlore.dev>
+Subject: Re: Use .tbd files for pure Darwin builds even against impure runtimes
+Date: Tue, 29 Jan 2019 23:24:19 +0000
+Message-ID: <19906.c458748115@nixpkgs.nixlore.dev>
+In-Reply-To: <19906@nixpkgs.nixlore.dev>
+References: <19906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19741#issuecomment-456192110
-X-GitHub-Login: icetan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19906#issuecomment-458748115
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm trying to package Traccar which uses Maven. I'm quite lost how to write the derivation, so any help is greatly appreciated: #54309
+I have a branch trying to get this in for iOS SDK support:
 
-@jluttine I made a PR (https://github.com/jluttine/nixpkgs/pull/1) on your fork with an example of how it could be written using [mavenix](https://github.com/icetan/mavenix).
+https://github.com/matthewbauer/nixpkgs/commit/69347697d3336d4b6add8276d9f75daf6f0cacf3
+
+Unfortunately I get infinite recursion if I enableTapiSupport everywhere.
