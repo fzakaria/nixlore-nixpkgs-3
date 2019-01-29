@@ -1,17 +1,15 @@
-From: "vmandela" <vmandela@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ssh to nixos guest running in vmware fails on master
-Date: Mon, 28 Jan 2019 08:24:44 +0000
-Message-ID: <50943.c458036124@nixpkgs.nixlore.dev>
-In-Reply-To: <50943@nixpkgs.nixlore.dev>
-References: <50943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmpi: 3.1.3 -> 4.0.0
+Date: Tue, 29 Jan 2019 11:31:41 +0000
+Message-ID: <50675.c458507145@nixpkgs.nixlore.dev>
+In-Reply-To: <50675@nixpkgs.nixlore.dev>
+References: <50675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50943#issuecomment-458036124
-X-GitHub-Login: vmandela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50675#issuecomment-458507145
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- SSH client logs are attached. 18.09 release branch uses openssh 7.7 while the master branch has openssh 7.9. 
-[nixos-ssh-client-log-master.txt](https://github.com/NixOS/nixpkgs/files/2801992/nixos-ssh-client-log-master.txt)
-[nixos-ssh-client-log-release-18.09.txt](https://github.com/NixOS/nixpkgs/files/2801993/nixos-ssh-client-log-release-18.09.txt)
+Closing this PR in favor of https://github.com/NixOS/nixpkgs/pull/54877
