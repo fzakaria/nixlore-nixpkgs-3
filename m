@@ -1,17 +1,24 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.sphinx-argparse: init at 0.2.5
-Date: Tue, 29 Jan 2019 15:40:49 +0000
-Message-ID: <54233.c458587771@nixpkgs.nixlore.dev>
-In-Reply-To: <54233@nixpkgs.nixlore.dev>
-References: <54233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.pythonparser: init at 1.3
+Date: Tue, 29 Jan 2019 15:44:12 +0000
+Message-ID: <54231.rc251889212@nixpkgs.nixlore.dev>
+In-Reply-To: <54231.rc251197254@nixpkgs.nixlore.dev>
+References: <54231@nixpkgs.nixlore.dev> <54231.rc251197254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54233#issuecomment-458587771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54231#discussion_r251889212
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@clacke Please squash the new commits into the initial one.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -692,6 +692,8 @@ in {
+>  
+>    python-utils = callPackage ../development/python-modules/python-utils { };
+>  
+> +  pythonparser = disabledIf (pythonAtLeast "3.7") (callPackage ../development/python-modules/pythonparser { });
 
-@GrahamcOfBorg build python2.pkgs.sphinx-argparse python3.pkgs.sphinx-argparse
+> I documented the reason in the commit message
+
+Please add a comment in the expression as you will have to squash the new commits into the initial one.
