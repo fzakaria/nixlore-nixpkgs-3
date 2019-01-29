@@ -1,15 +1,37 @@
-From: "christoph00" <christoph00@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bitwig-studio2: 2.3.5 -> 2.4.3
-Date: Tue, 29 Jan 2019 15:27:18 +0000
-Message-ID: <53451.c458582298@nixpkgs.nixlore.dev>
-In-Reply-To: <53451@nixpkgs.nixlore.dev>
-References: <53451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh.syntaxHighlighting: add option to customize styles
+Date: Tue, 29 Jan 2019 17:24:19 +0000
+Message-ID: <53245.r197682085@nixpkgs.nixlore.dev>
+In-Reply-To: <53245@nixpkgs.nixlore.dev>
+References: <53245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53451#issuecomment-458582298
-X-GitHub-Login: christoph00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53245#pullrequestreview-197682085
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have still no Dialogs. Do I need some gtk stuff? Im using plasma5
+Approved.
+
+Tested functionality with `nixos-shell` and `config`, sane defaults and examples
+```nix
+{ pkgs, ...}: {
+  programs.zsh = {
+    enable = true;
+    syntaxHighlighting = {
+      enable = true;
+      styles = {
+        alias = "fg=magenta,bold";
+      };
+    };
+  };
+  users.users.test = {
+    initialPassword = "lol";
+    isNormalUser = true;
+    shell = "/run/current-system/sw/bin/zsh";
+  };
+}
+```
+
+Reviewed-by: makefu <makefu@users.noreply.github.com>
