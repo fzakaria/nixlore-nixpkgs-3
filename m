@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] redmine: add missing 'migrate' command prior to starting the application
-Date: Tue, 29 Jan 2019 21:17:40 +0000
-Message-ID: <54524.c458710472@nixpkgs.nixlore.dev>
-In-Reply-To: <54524@nixpkgs.nixlore.dev>
-References: <54524@nixpkgs.nixlore.dev>
+Subject: Re: OverlayFS broken on NixOS Kernel 4.19 and 4.20
+Date: Tue, 29 Jan 2019 21:50:13 +0000
+Message-ID: <54509.c458720915@nixpkgs.nixlore.dev>
+In-Reply-To: <54509@nixpkgs.nixlore.dev>
+References: <54509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54524#issuecomment-458710472
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54509#issuecomment-458720915
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@7c6f434c any interest on merging this, as you're the only person with any context on this package since it was brought back? Fairly straight forward.
+Should we revert #52942? Maybe there's a better way to fix the test failures.
