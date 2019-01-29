@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] duply: 2.1 -> 2.2
-Date: Mon, 28 Jan 2019 23:54:52 +0000
-Message-ID: <54854.c458350515@nixpkgs.nixlore.dev>
-In-Reply-To: <54854@nixpkgs.nixlore.dev>
-References: <54854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meson: 0.49.0 -> 0.49.1
+Date: Tue, 29 Jan 2019 00:00:09 +0000
+Message-ID: <54731.r197320729@nixpkgs.nixlore.dev>
+In-Reply-To: <54731@nixpkgs.nixlore.dev>
+References: <54731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54854#issuecomment-458350515
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54731#pullrequestreview-197320729
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+Approved.
+
+Reviewed-by: rasendubi <rasendubi@users.noreply.github.com>
