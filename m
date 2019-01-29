@@ -1,17 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "dingxiangfei2009" <dingxiangfei2009@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] GHC 8.6 fixes and bound relaxation
-Date: Tue, 29 Jan 2019 09:20:33 +0000
-Message-ID: <53680.c458466071@nixpkgs.nixlore.dev>
-In-Reply-To: <53680@nixpkgs.nixlore.dev>
-References: <53680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/33] Concourse
+Date: Tue, 29 Jan 2019 10:02:29 +0000
+Message-ID: <53691.c458480442@nixpkgs.nixlore.dev>
+In-Reply-To: <53691@nixpkgs.nixlore.dev>
+References: <53691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53680#issuecomment-458466071
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53691#issuecomment-458480442
+X-GitHub-Login: dingxiangfei2009
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I can add an "until servant-0.whatever is released" comment instead?
-
-Yes, that would be nice!
+@GrahamcOfBorg build concourse
