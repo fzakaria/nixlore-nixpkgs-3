@@ -1,23 +1,17 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulseaudio-dlna: downgrade dep zeroconf to 0.19.1
-Date: Tue, 29 Jan 2019 14:51:18 +0000
-Message-ID: <54880.rc251864760@nixpkgs.nixlore.dev>
-In-Reply-To: <54880.rc251836226@nixpkgs.nixlore.dev>
-References: <54880@nixpkgs.nixlore.dev> <54880.rc251836226@nixpkgs.nixlore.dev>
+Subject: Re: Build fails with 8GB space on /tmp - No space left on device
+Date: Tue, 29 Jan 2019 14:52:26 +0000
+Message-ID: <54707.c458568528@nixpkgs.nixlore.dev>
+In-Reply-To: <54707@nixpkgs.nixlore.dev>
+References: <54707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54880#discussion_r251864760
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54707#issuecomment-458568528
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/pulseaudio-dlna/default.nix b/pkgs/applications/audio/pulseaudio-dlna/default.nix
-> @@ -30,7 +30,7 @@ pythonPackages.buildPythonApplication rec {
->  
->    propagatedBuildInputs = with pythonPackages; [
->      dbus-python docopt requests setproctitle protobuf psutil futures
-> -    chardet notify2 netifaces pyroute2 pygobject2 lxml zeroconf ]
-> +    chardet notify2 netifaces pyroute2 pygobject2 lxml zeroconf_19 ]
+@jtojnar oh, thanks! i didn't know that staging is also build since there is no channel.
 
-Thanks, I'll do as you said.
+Do you know the workflow with staging and staging-next? What is merged into what and when? (especially when will staging get merged in master which is hopefully less broken?) I didn't found that documented.
