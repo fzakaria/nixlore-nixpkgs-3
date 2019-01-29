@@ -1,45 +1,35 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyspark: 2.3.2 -> 2.4.0, fix version bounds
-Date: Tue, 29 Jan 2019 21:15:42 +0000
-Message-ID: <54898.patch.c0f82700ee25@nixpkgs.nixlore.dev>
-In-Reply-To: <54898@nixpkgs.nixlore.dev>
-References: <54898@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.pyarrow: redo fix on darwin
+Date: Tue, 29 Jan 2019 21:20:22 +0000
+Message-ID: <54899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54898/commits/c0f82700ee25f4151bfbc787416cde9098b3ad40
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54899
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-py4j seems to work fine with this version
----
- pkgs/development/python-modules/pyspark/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/pyspark/default.nix b/pkgs/development/python-modules/pyspark/default.nix
-index 29dd344a34cb..0eca6c5ddf05 100644
---- a/pkgs/development/python-modules/pyspark/default.nix
-+++ b/pkgs/development/python-modules/pyspark/default.nix
-@@ -2,16 +2,19 @@
- 
- buildPythonPackage rec {
-   pname = "pyspark";
--  version = "2.3.2";
-+  version = "2.4.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "7fb3b4fe47edb0fb78cecec37e0f2a728590f17ef6a49eae55141a7a374c07c8";
-+    sha256 = "1p7z5f1a20l7xkjkh88q9cvjw2x8jbrlydkycn5lh4qvx72vgmy9";
-   };
- 
-   # pypandoc is broken with pandoc2, so we just lose docs.
-   postPatch = ''
-     sed -i "s/'pypandoc'//" setup.py
-+
-+    # Current release works fine with py4j 0.10.8.1
-+    substituteInPlace setup.py --replace py4j==0.10.7 'py4j>=0.10.7,<0.11'
-   '';
- 
-   propagatedBuildInputs = [ py4j ];
+Updated fix for darwin build to target #54606
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54899
+base-commit: 7897dadbbf58b19926370096567d79175d9e4be8
