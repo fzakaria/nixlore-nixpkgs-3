@@ -1,17 +1,17 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] firefox 65
-Date: Tue, 29 Jan 2019 23:12:06 +0000
-Message-ID: <54504.c458745071@nixpkgs.nixlore.dev>
+Date: Tue, 29 Jan 2019 23:27:09 +0000
+Message-ID: <54504.c458748794@nixpkgs.nixlore.dev>
 In-Reply-To: <54504@nixpkgs.nixlore.dev>
 References: <54504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54504#issuecomment-458745071
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54504#issuecomment-458748794
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I completely agree with you. It is just the question about how fast staging is in regards to how urgent an upgrade might be. Not saying this one is particular urgent.
+This PR is actually what motivated me to start the discussion initially (in #nixos-borg). [#nixos-borg logs](https://logs.nix.samueldr.com/nixos-borg/2019-01-29#1548800467-1548803881;), [#nixos-dev logs](https://logs.nix.samueldr.com/nixos-dev/2019-01-29#1548802048-1548804038;)
 
-There is at this very moment a discussion on IRC (#nixos-dev) regarding what amount of rebuilds might be okay for hitting master. By those rules this would be too large for master and must go through a staging process. (I omitted values here since they might change).
+@LnL7 counted ~25k packages for x86_64-linux. I think as a general rule, above 5k packages should go to staging. By this logic (this PR has 2.5k x64_64-linux rebuilds), and because we'd like to have Firefox as fast as possible, I think this can go to master.
