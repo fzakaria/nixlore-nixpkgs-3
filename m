@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mautrix-telegram: init at 0.4.0.post1
-Date: Tue, 29 Jan 2019 21:59:33 +0000
-Message-ID: <54893.rc252035498@nixpkgs.nixlore.dev>
-In-Reply-To: <54893.r197805176@nixpkgs.nixlore.dev>
-References: <54893@nixpkgs.nixlore.dev> <54893.r197805176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.qscintilla: enable for python3
+Date: Tue, 29 Jan 2019 21:59:34 +0000
+Message-ID: <54834.c458724041@nixpkgs.nixlore.dev>
+In-Reply-To: <54834@nixpkgs.nixlore.dev>
+References: <54834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54893#discussion_r252035498
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54834#issuecomment-458724041
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mautrix-telegram/default.nix b/pkgs/development/python-modules/mautrix-telegram/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +    ruamel_yaml
-> +    future-fstrings
-> +    python_magic
-> +    telethon
-> +    telethon-session-sqlalchemy
-> +  ];
-> +
-> +  doCheck = false;
-
-Why?
+@dotlambda I have pushed an updated version, with both `qscintilla-qt4` and `qscintilla-qt5`.
