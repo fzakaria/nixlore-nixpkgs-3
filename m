@@ -1,19 +1,21 @@
-From: "klntsky" <klntsky@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] create_ap: init at 0.4.6
-Date: Mon, 28 Jan 2019 20:29:26 +0000
-Message-ID: <54000.c458289231@nixpkgs.nixlore.dev>
-In-Reply-To: <54000@nixpkgs.nixlore.dev>
-References: <54000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] source-serif-pro: 1.017 -> 2.010, sync w/source-sans-pro expression
+Date: Tue, 29 Jan 2019 03:39:07 +0000
+Message-ID: <53915.r197365959@nixpkgs.nixlore.dev>
+In-Reply-To: <53915@nixpkgs.nixlore.dev>
+References: <53915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54000#issuecomment-458289231
-X-GitHub-Login: klntsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53915#pullrequestreview-197365959
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, everything works as it should:
+Approved.
 
-> Paths listed in ReadWritePaths= are accessible from within the namespace with the same access modes as from outside of it.
+Should be good :+1: 
 
-It is impossible to modify files in /etc/ while under DynamicUser without CAP_DAC_OVERRIDE.
+As long as this isn't already out of date that is :smile:
+
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
