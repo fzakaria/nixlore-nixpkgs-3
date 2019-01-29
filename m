@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_testing_bcachefs,bcachefs-tools: 20190123
-Date: Tue, 29 Jan 2019 21:00:04 +0000
-Message-ID: <54752.c458704737@nixpkgs.nixlore.dev>
-In-Reply-To: <54752@nixpkgs.nixlore.dev>
-References: <54752@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pyspark: 2.3.2 -> 2.4.0, fix version bounds
+Date: Tue, 29 Jan 2019 21:15:41 +0000
+Message-ID: <54898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54752#issuecomment-458704737
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54898
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test bcachefs
+py4j seems to work fine with this version
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54898
+base-commit: 293a5c90ca245a16a79ed475e9c6fe99114e1115
