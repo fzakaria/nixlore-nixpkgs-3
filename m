@@ -1,34 +1,18 @@
-From: "baracoder" <baracoder@users.noreply.github.com>
+From: "outergod" <outergod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ihaskell fails to build
-Date: Mon, 28 Jan 2019 22:58:27 +0000
-Message-ID: <22047.c458336367@nixpkgs.nixlore.dev>
-In-Reply-To: <22047@nixpkgs.nixlore.dev>
-References: <22047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/gdm: use provided PAM login configuration wherever possible
+Date: Tue, 29 Jan 2019 10:50:42 +0000
+Message-ID: <21860.c458495582@nixpkgs.nixlore.dev>
+In-Reply-To: <21860@nixpkgs.nixlore.dev>
+References: <21860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22047#issuecomment-458336367
-X-GitHub-Login: baracoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21860#issuecomment-458495582
+X-GitHub-Login: outergod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am experiencing a similar error on current nixos-unstable channel
-```
-nix-env -iA ihaskell -f https://github.com/NixOS/nixpkgs-channels/archive/nixos-unstable.tar.gz 
-```
-...
-```
-Configuring gtk2hs-buildtools-0.13.4.0...
-CallStack (from HasCallStack):
-  die', called at libraries/Cabal/Cabal/Distribution/Simple/Configure.hs:950:20 in Cabal-2.4.0.1:Distribution.Simple.Configure
-  configureFinalizedPackage, called at libraries/Cabal/Cabal/Distribution/Simple/Configure.hs:460:12 in Cabal-2.4.0.1:Distribution.Simple.Configure
-  configure, called at libraries/Cabal/Cabal/Distribution/Simple.hs:596:20 in Cabal-2.4.0.1:Distribution.Simple
-  confHook, called at libraries/Cabal/Cabal/Distribution/Simple/UserHooks.hs:67:5 in Cabal-2.4.0.1:Distribution.Simple.UserHooks
-  configureAction, called at libraries/Cabal/Cabal/Distribution/Simple.hs:178:19 in Cabal-2.4.0.1:Distribution.Simple
-  defaultMainHelper, called at libraries/Cabal/Cabal/Distribution/Simple.hs:115:27 in Cabal-2.4.0.1:Distribution.Simple
-  defaultMain, called at Setup.hs:6:8 in main:Main
-Setup: Encountered missing dependencies:
-base >=4 && <4.12
-
-builder for '/nix/store/4776fq3wwchhb1bnpznxb5fqwbm1zp1g-gtk2hs-buildtools-0.13.4.0.drv' failed with exit code 1
-```
+Ugh, guys. After two years, there's finally interest in this.  
+I don't even have a NixOS installation right now, even though I'm using Nix on many systems.  
+Can't promise much, but if I get around to install a VM in the near future, I'm happy to pick this up a again, no promises.  
+What I can tell you however is that PAM is not difficult to grasp, after reading its manuals, esp. `pam(8)` and `pam.d(5)`. In a nutshell, it works like this: Whenever a service authenticates against PAM, PAM looks up the matching service name in `/etc/pam.d/$NAME`, e.g. `ssh`, `login` or `gdm`. There are four "groups" in each such definition, *account*, *auth*(entication), *password* and *session*. These groups are made up of references to PAM "modules", i.e. plugins, with or without parameters, which are processed in the order defined, each within the respective group. For the authentication to succeed, all checks in *accounts* (which includes authorization aspects) have to pass, plus the checks in *auth*. *password* is only for updating passwords AFAIK and *session* for supplementary actions. Each module can implement functionalities in up to any four of those groups. Lastly, there are *control* keywords which define success and failure are being handled.
