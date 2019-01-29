@@ -1,27 +1,21 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] fdroidserver: 2016-05-31 -> 1.1
-Date: Tue, 29 Jan 2019 14:41:49 +0000
-Message-ID: <54813.rc251860620@nixpkgs.nixlore.dev>
-In-Reply-To: <54813.rc251453230@nixpkgs.nixlore.dev>
-References: <54813@nixpkgs.nixlore.dev> <54813.rc251453230@nixpkgs.nixlore.dev>
+Date: Tue, 29 Jan 2019 14:42:01 +0000
+Message-ID: <54813.rc251860710@nixpkgs.nixlore.dev>
+In-Reply-To: <54813.patch.72857e28506f@nixpkgs.nixlore.dev>
+References: <54813@nixpkgs.nixlore.dev> <54813.patch.72857e28506f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54813#discussion_r251860620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54813#discussion_r251860710
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-vagrant/default.nix b/pkgs/development/python-modules/python-vagrant/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +
-> +  src = fetchPypi {
-> +      inherit pname version;
-> +      sha256 = "1ikrh6canhcxg5y7pzmkcnnydikppv7s6sm9prfx90nk0ac8m6mg";
-> +  };
-> +
-> +  checkInputs = [ vagrant ];
-> +  checkPhase = ''
+> diff --git a/pkgs/development/tools/fdroidserver/default.nix b/pkgs/development/tools/fdroidserver/default.nix
+> @@ -0,0 +1,59 @@
+> +{ pythonPackages
 
-This has not been changed.
+```suggestion
+{
+```
