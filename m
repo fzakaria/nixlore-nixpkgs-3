@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyspark: 2.3.2 -> 2.4.0, fix version bounds
-Date: Tue, 29 Jan 2019 23:04:52 +0000
-Message-ID: <54898.rc252055527@nixpkgs.nixlore.dev>
-In-Reply-To: <54898.patch.c0f82700ee25@nixpkgs.nixlore.dev>
-References: <54898@nixpkgs.nixlore.dev> <54898.patch.c0f82700ee25@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbcl updated, tested on nixos x86_64
+Date: Tue, 29 Jan 2019 23:10:47 +0000
+Message-ID: <54902.merged.1548803447@nixpkgs.nixlore.dev>
+In-Reply-To: <54902@nixpkgs.nixlore.dev>
+References: <54902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54898#discussion_r252055527
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54902
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyspark/default.nix b/pkgs/development/python-modules/pyspark/default.nix
-> @@ -2,16 +2,19 @@
-> [...]
->    };
->  
->    # pypandoc is broken with pandoc2, so we just lose docs.
->    postPatch = ''
->      sed -i "s/'pypandoc'//" setup.py
-> +
-> +    # Current release works fine with py4j 0.10.8.1
-> +    substituteInPlace setup.py --replace py4j==0.10.7 py4j==0.10.8.1
-
-Wouldn't it make sense to specify something like `py4j>=0.10.7,<0.11`?
+Merged into master as 2ecf0b716e4a46c2e235ff4749bea1894d59002d.
