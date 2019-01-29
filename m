@@ -1,35 +1,34 @@
-From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
+From: "Florian Franzen" <Florian.Franzen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.scikit-build: init at 0.8.1
-Date: Tue, 29 Jan 2019 15:20:36 +0000
-Message-ID: <54890@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add FlorianFranzen (Florian Franzen)
+Date: Tue, 29 Jan 2019 15:20:37 +0000
+Message-ID: <54890.patch.94c4df6f57e8@nixpkgs.nixlore.dev>
+In-Reply-To: <54890@nixpkgs.nixlore.dev>
+References: <54890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54890/commits/94c4df6f57e8a89b3e2890fb67b4235629b99108
 X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation
-
-Tool to build easily build Python extensions with CMake.
-
-###### Things done
-
-Included patch was submitted upstream and is part of next release.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/54890
-base-commit: d576825130cd8f165db9fd21817d963e77aa1c65
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index a56c8819dddd..9827766f1fba 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1535,6 +1535,11 @@
+     github = "flokli";
+     name = "Florian Klink";
+   };
++  FlorianFranzen = {
++    email = "Florian.Franzen@gmail.com";
++    github = "FlorianFranzen";
++    name = "Florian Franzen";
++  };
+   florianjacob = {
+     email = "projects+nixos@florianjacob.de";
+     github = "florianjacob";
