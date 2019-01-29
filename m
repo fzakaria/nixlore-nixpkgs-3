@@ -1,15 +1,17 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] source-serif-pro: 1.017 -> 2.010, sync w/source-sans-pro expression
-Date: Tue, 29 Jan 2019 03:50:04 +0000
-Message-ID: <53915.merged.1548733804@nixpkgs.nixlore.dev>
-In-Reply-To: <53915@nixpkgs.nixlore.dev>
-References: <53915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] GHC 8.6 fixes and bound relaxation
+Date: Tue, 29 Jan 2019 09:20:33 +0000
+Message-ID: <53680.c458466071@nixpkgs.nixlore.dev>
+In-Reply-To: <53680@nixpkgs.nixlore.dev>
+References: <53680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53915
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53680#issuecomment-458466071
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f6f22fa31163421749c286880534e69c07cfd8d.
+> I can add an "until servant-0.whatever is released" comment instead?
+
+Yes, that would be nice!
