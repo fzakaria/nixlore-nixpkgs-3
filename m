@@ -1,27 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sshguard: fix syslog identifiers and pid file
-Date: Tue, 29 Jan 2019 04:09:40 +0000
-Message-ID: <54495.rc251686085@nixpkgs.nixlore.dev>
-In-Reply-To: <54495.rc251336702@nixpkgs.nixlore.dev>
-References: <54495@nixpkgs.nixlore.dev> <54495.rc251336702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xdg-desktop-portal{,-gtk}: 1.1.0 -> 1.2.0
+Date: Tue, 29 Jan 2019 06:29:31 +0000
+Message-ID: <54299.c458423055@nixpkgs.nixlore.dev>
+In-Reply-To: <54299@nixpkgs.nixlore.dev>
+References: <54299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54495#discussion_r251686085
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54299#issuecomment-458423055
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/sshguard.nix b/nixos/modules/services/security/sshguard.nix
-> @@ -77,65 +78,65 @@ in {
-> [...]
->    };
->  
-> -
->    ###### implementation
->  
->    config = mkIf cfg.enable {
->  
-> -    environment.systemPackages = [ pkgs.sshguard pkgs.iptables pkgs.ipset ];
-
-Correct, you don't interact with sshguard. You could argue that ```ipset``` should be there in case you want to manually inspect the ipset that sshguard manipulates but for all normal uses, neither of these are needed.
+I’d update with these since they are mutually dependent.
