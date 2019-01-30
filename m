@@ -1,36 +1,51 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] django: [18.09] CVE-2019-3498
-Date: Wed, 30 Jan 2019 13:57:01 +0000
-Message-ID: <54941@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] pythonPackages.django_1_11: 1.11.16 -> 1.11.17 (#52636)
+Date: Wed, 30 Jan 2019 13:57:02 +0000
+Message-ID: <54941.patch.8f9bbbe1cb02@nixpkgs.nixlore.dev>
+In-Reply-To: <54941@nixpkgs.nixlore.dev>
+References: <54941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54941/commits/8f9bbbe1cb02731917d674697a8ec2ea658dd84d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Backport of https://github.com/NixOS/nixpkgs/pull/54940.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit ddd91fcfabbcfb2439bd4107d1efc01346dfb5aa)
 ---
+ pkgs/development/python-modules/django/1_11.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-cc @georgewhewell
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54941
-base-commit: 23806968dad23611d8c881341d506723b96fc284
+diff --git a/pkgs/development/python-modules/django/1_11.nix b/pkgs/development/python-modules/django/1_11.nix
+index c8c9267265d9..131c6b3ef1bf 100644
+--- a/pkgs/development/python-modules/django/1_11.nix
++++ b/pkgs/development/python-modules/django/1_11.nix
+@@ -6,13 +6,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "Django";
+-  version = "1.11.16";
++  version = "1.11.17";
+ 
+   disabled = pythonOlder "2.7";
+ 
+   src = fetchurl {
+-    url = "http://www.djangoproject.com/m/releases/1.11/${pname}-${version}.tar.gz";
+-    sha256 = "14apywfi8mfy50xh07cagp24kx9mlqfzfq4f60klz90ng328q9i9";
++    url = "https://www.djangoproject.com/m/releases/1.11/${pname}-${version}.tar.gz";
++    sha256 = "10xlpm21ll8mgz5py41sz9vrd603qv7an736agbqxkxlyikfx1x7";
+   };
+ 
+   patches = stdenv.lib.optionals withGdal [
+@@ -34,8 +34,9 @@ buildPythonPackage rec {
+   # too complicated to setup
+   doCheck = false;
+ 
+-  meta = {
++  meta = with stdenv.lib; {
+     description = "A high-level Python Web framework";
+     homepage = https://www.djangoproject.com/;
++    license = licenses.bsd3;
+   };
+ }
