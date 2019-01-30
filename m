@@ -1,83 +1,99 @@
 From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mpv: use lua environments
-Date: Wed, 30 Jan 2019 14:32:48 +0000
-Message-ID: <54942.patch.ba939473a73c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] neovim-unwrapped: now use lua environments
+Date: Wed, 30 Jan 2019 14:32:49 +0000
+Message-ID: <54942.patch.5d1fb7c136c0@nixpkgs.nixlore.dev>
 In-Reply-To: <54942@nixpkgs.nixlore.dev>
 References: <54942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54942/commits/ba939473a73c79be0b3bb75188fadb041b6f965d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54942/commits/5d1fb7c136c02e3f3a5fcd01c85b2d280d58c226
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/mpv/default.nix | 19 +++++++------------
- pkgs/top-level/all-packages.nix         |  2 +-
- 2 files changed, 8 insertions(+), 13 deletions(-)
+ pkgs/applications/editors/neovim/default.nix | 23 ++++++++------------
+ pkgs/top-level/all-packages.nix              |  2 +-
+ 2 files changed, 10 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
-index 4e4c623ca607..ffbaa9fffdf7 100644
---- a/pkgs/applications/video/mpv/default.nix
-+++ b/pkgs/applications/video/mpv/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchurl, fetchFromGitHub, makeWrapper
- , docutils, perl, pkgconfig, python3, which, ffmpeg_4
- , freefont_ttf, freetype, libass, libpthreadstubs, mujs
--, lua, luasocket, libuchardet, libiconv ? null, darwin
-+, lua, libuchardet, libiconv ? null, darwin
+diff --git a/pkgs/applications/editors/neovim/default.nix b/pkgs/applications/editors/neovim/default.nix
+index d7932dc4dcfc..3692e5d701d7 100644
+--- a/pkgs/applications/editors/neovim/default.nix
++++ b/pkgs/applications/editors/neovim/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchFromGitHub, cmake, gettext, msgpack, libtermkey, libiconv
+-, libuv, luaPackages, ncurses, pkgconfig
++, libuv, lua, ncurses, pkgconfig
+ , unibilium, xsel, gperf
+ , libvterm-neovim
+ , withJemalloc ? true, jemalloc
+@@ -8,8 +8,10 @@
+ with stdenv.lib;
  
- , waylandSupport ? false
-   , wayland           ? null
-@@ -92,6 +92,8 @@ let
-              "http://www.freehackers.org/~tnagy/release/waf-${wafVersion}" ];
-     sha256 = "0j7sbn3w6bgslvwwh5v9527w3gi2sd08kskrgxamx693y0b0i3ia";
-   };
-+  luaEnv = lua.withPackages(ps: with ps; [ luasocket]);
-+
- in stdenv.mkDerivation rec {
-   name = "mpv-${version}";
-   version = "0.29.1";
-@@ -139,7 +141,7 @@ in stdenv.mkDerivation rec {
+ let
+-
+-  neovim = stdenv.mkDerivation rec {
++  neovimLuaEnv = lua.withPackages(ps:
++    (with ps; [ mpack lpeg luabitop ]));
++in
++  stdenv.mkDerivation rec {
+     name = "neovim-unwrapped-${version}";
+     version = "0.3.4";
  
-   buildInputs = [
-     ffmpeg_4 freetype libass libpthreadstubs
--    lua luasocket libuchardet mujs
-+    luaEnv libuchardet mujs
-   ] ++ optional alsaSupport        alsaLib
-     ++ optional archiveSupport     libarchive
-     ++ optional bluraySupport      libbluray
-@@ -183,16 +185,9 @@ in stdenv.mkDerivation rec {
+@@ -36,11 +38,11 @@ let
+       ncurses
+       libvterm-neovim
+       unibilium
+-      luaPackages.lua
+       gperf
++      neovimLuaEnv
+     ] ++ optional withJemalloc jemalloc
+       ++ optional stdenv.isDarwin libiconv
+-      ++ lualibs;
++      ;
  
-   # Ensure youtube-dl is available in $PATH for mpv
-   wrapperFlags =
--  let
--    getPath  = type : "${luasocket}/lib/lua/${lua.luaversion}/?.${type};" +
--                      "${luasocket}/share/lua/${lua.luaversion}/?.${type}";
--    luaPath  = getPath "lua";
--    luaCPath = getPath "so";
--  in
--  ''
--      --prefix LUA_PATH : "${luaPath}" \
--      --prefix LUA_CPATH : "${luaCPath}" \
--  '' + optionalString youtubeSupport ''
-+
-+    ''--prefix PATH : "${luaEnv}/bin" \''
-+  + optionalString youtubeSupport ''
-       --prefix PATH : "${youtube-dl}/bin" \
-   '' + optionalString vapoursynthSupport ''
-       --prefix PYTHONPATH : "${vapoursynth}/lib/${python3.libPrefix}/site-packages:$PYTHONPATH"
+     nativeBuildInputs = [
+       cmake
+@@ -48,10 +50,6 @@ let
+       pkgconfig
+     ];
+ 
+-    LUA_PATH = stdenv.lib.concatStringsSep ";" (map luaPackages.getLuaPath lualibs);
+-    LUA_CPATH = stdenv.lib.concatStringsSep ";" (map luaPackages.getLuaCPath lualibs);
+-
+-    lualibs = [ luaPackages.mpack luaPackages.lpeg luaPackages.luabitop ];
+ 
+     # nvim --version output retains compilation flags and references to build tools
+     postPatch = ''
+@@ -61,7 +59,7 @@ let
+     disallowedReferences = [ stdenv.cc ];
+ 
+     cmakeFlags = [
+-      "-DLUA_PRG=${luaPackages.lua}/bin/lua"
++      "-DLUA_PRG=${neovimLuaEnv}/bin/lua"
+       "-DGPERF_PRG=${gperf}/bin/gperf"
+     ];
+ 
+@@ -104,7 +102,4 @@ let
+       # https://nix-cache.s3.amazonaws.com/log/9ahcb52905d9d417zsskjpc331iailpq-neovim-unwrapped-0.2.2.drv
+       broken = stdenv.isAarch64;
+     };
+-  };
+-
+-in
+-  neovim
++  }
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7b372412533b..481bf5ef2549 100644
+index 481bf5ef2549..52ca2cf544a3 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -18314,7 +18314,7 @@ in
-     };
+@@ -19776,7 +19776,7 @@ in
+   wrapNeovim = callPackage ../applications/editors/neovim/wrapper.nix { };
  
-   mpv = callPackage ../applications/video/mpv rec {
--    inherit (luaPackages) luasocket;
-+    inherit lua;
-     waylandSupport     = stdenv.isLinux;
-     alsaSupport        = !stdenv.isDarwin;
-     pulseSupport       = !stdenv.isDarwin;
+   neovim-unwrapped = callPackage ../applications/editors/neovim {
+-    luaPackages = luajitPackages;
++    lua = luajit;
+   };
+ 
+   neovim = wrapNeovim neovim-unwrapped { };
