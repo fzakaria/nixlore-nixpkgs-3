@@ -1,31 +1,75 @@
-From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] munge: fix module munge.key permissions from 0700 -> 0400 readonly
-Date: Wed, 30 Jan 2019 17:57:25 +0000
-Message-ID: <54954.patch.5a5def3753f0@nixpkgs.nixlore.dev>
-In-Reply-To: <54954@nixpkgs.nixlore.dev>
-References: <54954@nixpkgs.nixlore.dev>
+Subject: dockerTools.buildLayeredImage: files modified time are lost
+Date: Wed, 30 Jan 2019 17:58:48 +0000
+Message-ID: <54955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54954/commits/5a5def3753f050ba104ccd160d1cba501ad577ff
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54955
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/security/munge.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Issue description
 
-diff --git a/nixos/modules/services/security/munge.nix b/nixos/modules/services/security/munge.nix
-index fda864f2c30a..504bc66c6d10 100644
---- a/nixos/modules/services/security/munge.nix
-+++ b/nixos/modules/services/security/munge.nix
-@@ -50,7 +50,7 @@ in
-       path = [ pkgs.munge pkgs.coreutils ];
- 
-       preStart = ''
--        chmod 0700 ${cfg.password}
-+        chmod 0400 ${cfg.password}
-         mkdir -p /var/lib/munge -m 0711
-         chown -R munge:munge /var/lib/munge
-         mkdir -p /run/munge -m 0755
+Maybe it's a limitation of the nix store but I'm using `dockerTools.buildLayeredImage` to ship web apps and the static files are served with `last-modified: Thu, 01 Jan 1970 00:00:01 GMT` which caused problems with a web server that would return 304 if the last-modified date matched but not the etag.
+
+### Steps to reproduce
+
+default.nix
+```nix
+with (import <nixpkgs> {});
+stdenv.mkDerivation {
+  name = "test-docker-mtime";
+
+  src = /home/me/dev/nix-docker/staging;
+
+  installPhase = ''
+    mkdir -p $out
+    cp $src/test $out/test
+  '';
+}
+```
+docker.nix
+```nix
+with import <nixpkgs> {};
+
+let
+  test-docker-mtime = import ./default.nix;
+in pkgs.dockerTools.buildLayeredImage {
+  created = "now";
+  name = "test-docker-mtime";
+  tag = "latest";
+
+  contents = [
+     test-docker-mtime
+     pkgs.bash
+     pkgs.coreutils
+  ];
+}
+```
+mkdir staging
+touch staging/test
+
+nix-build docker.nix && docker load < ./result
+docker run -it --rm test-docker-mtime bash
+
+**inside the container:**
+bash-4.4# ls -l test
+lrwxrwxrwx 1 0 0 66 Jan  1  1970 test -> /nix/store/99jka132ijzvvgxag0mlimvdim4k0d4f-test-docker-mtime/test
+bash-4.4# ls -l /nix/store/99jka132ijzvvgxag0mlimvdim4k0d4f-test-docker-mtime/test
+-r--r--r-- 1 0 0 0 Jan  1  1970 /nix/store/99jka132ijzvvgxag0mlimvdim4k0d4f-test-docker-mtime/test
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.16, NixOS, 19.03.git.bc41317 (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2`
+ - channels(root): `"nixos-18.09.1985.749a3a0d00b, nixos-unstable-19.03pre166987.bc41317e243"`
+ - channels(bbigras2): `"home-manager-18.09"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/54955
