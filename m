@@ -1,15 +1,35 @@
-From: "Nadrieril" <Nadrieril@users.noreply.github.com>
+From: "sphaugh" <sphaugh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Fix firefox sync-server
-Date: Tue, 29 Jan 2019 23:36:36 +0000
-Message-ID: <54739.c458751163@nixpkgs.nixlore.dev>
-In-Reply-To: <54739@nixpkgs.nixlore.dev>
-References: <54739@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] epson-escpr2: init at 1.0.29
+Date: Wed, 30 Jan 2019 00:05:41 +0000
+Message-ID: <54906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54739#issuecomment-458751163
-X-GitHub-Login: Nadrieril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54906
+X-GitHub-Login: sphaugh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You're nitpicking a lot, I feel like you're wasting both our times. I appreciate the effort though. I'll see if I have time to look at this tomorrow. I'll add myself to the maintainers as well.
+###### Motivation for this change
+
+Printer drivers for e.g. EPSON WF-2860 were missing and require epson-escpr2.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54906
+base-commit: 39104c2e676810a85c4a2995e3bb8a0b8417e121
