@@ -1,35 +1,30 @@
-From: "DeltaEvo" <DeltaEvo@users.noreply.github.com>
+From: "Duarte David" <deltaduartedavid@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] beam-packages: add erlang_nox
-Date: Wed, 30 Jan 2019 11:46:50 +0000
-Message-ID: <54928@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] beam-packages: add erlang_nox
+Date: Wed, 30 Jan 2019 11:46:51 +0000
+Message-ID: <54928.patch.fa7822980df2@nixpkgs.nixlore.dev>
+In-Reply-To: <54928@nixpkgs.nixlore.dev>
+References: <54928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54928/commits/fa7822980df28582b92b1f020f762f55acaea23e
 X-GitHub-Login: DeltaEvo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add beam package with erlang_nox variation, this is useful to have an elixir without x dependencies
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/beam-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54928
-base-commit: f5dbe5de072a7595949f27adbd8955af2927a3db
+diff --git a/pkgs/top-level/beam-packages.nix b/pkgs/top-level/beam-packages.nix
+index f05cf3d9290e..f5a5fc28b4a9 100644
+--- a/pkgs/top-level/beam-packages.nix
++++ b/pkgs/top-level/beam-packages.nix
+@@ -75,6 +75,7 @@ rec {
+ 
+     # Packages built with default Erlang version.
+     erlang = packagesWith interpreters.erlang;
++    erlang_nox = packagesWith interpreters.erlang_nox;
+     erlangR18 = packagesWith interpreters.erlangR18;
+     erlangR19 = packagesWith interpreters.erlangR19;
+     erlangR20 = packagesWith interpreters.erlangR20;
