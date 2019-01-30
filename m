@@ -1,15 +1,27 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.posix-pty: dontCheck
-Date: Wed, 30 Jan 2019 08:08:23 +0000
-Message-ID: <54918.merged.1548835703@nixpkgs.nixlore.dev>
-In-Reply-To: <54918@nixpkgs.nixlore.dev>
-References: <54918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mautrix-telegram: init at 0.4.0.post1
+Date: Wed, 30 Jan 2019 08:08:31 +0000
+Message-ID: <54893.rc252149877@nixpkgs.nixlore.dev>
+In-Reply-To: <54893.patch.7993fa60b8ff@nixpkgs.nixlore.dev>
+References: <54893@nixpkgs.nixlore.dev> <54893.patch.7993fa60b8ff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54918
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54893#discussion_r252149877
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f89f1c6f45df6b7458270936e81bba1dd99fd008.
+> diff --git a/pkgs/development/python-modules/mautrix-appservice/default.nix b/pkgs/development/python-modules/mautrix-appservice/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  };
+> +
+> +  propagatedBuildInputs = [
+> +    aiohttp
+> +    future-fstrings
+> +  ];
+> +
+> +  doCheck = false;
+
+Why?
