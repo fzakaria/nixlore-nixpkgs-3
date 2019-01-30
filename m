@@ -1,15 +1,17 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [18.09] nss 3.41 -> 3.42, firefox 64 -> 65
-Date: Wed, 30 Jan 2019 02:12:39 +0000
-Message-ID: <54912.merged.1548814359@nixpkgs.nixlore.dev>
-In-Reply-To: <54912@nixpkgs.nixlore.dev>
-References: <54912@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] androidenv: move licenseAccepted condition to androidsdk
+Date: Wed, 30 Jan 2019 02:15:29 +0000
+Message-ID: <54915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54912
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54915
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-18.09 as 2fddd79df68f962828b2fd75582cf1f0ff3b1870.
+I noticed that the Android stuff was not being built on hydra. The NDK can be used without accepting the SDK license. This moves that condition to androidsdk.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54915
+base-commit: 853bea47e3564b2916c932a126f3eba1f45f8619
