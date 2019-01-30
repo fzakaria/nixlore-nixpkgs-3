@@ -1,19 +1,39 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: link libXcursor when using lucid toolkit
-Date: Wed, 30 Jan 2019 05:30:30 +0000
-Message-ID: <54916.r197909520@nixpkgs.nixlore.dev>
-In-Reply-To: <54916@nixpkgs.nixlore.dev>
-References: <54916@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vmware: move from services to virtualisation and add support for paravirtual controller
+Date: Wed, 30 Jan 2019 06:20:59 +0000
+Message-ID: <54917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54916#pullrequestreview-197909520
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54917
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-if this works correctly then it looks OK to me!
+Shuffle the vmware guest settings into ```virtualisation``` instead of ```services```.
 
-Reviewed-by: benley <benley@users.noreply.github.com>
+Also add the paravirtual controller.
+
+Been using this for ages (part of "let's get local stuff upstream for the upcoming release")
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54917
+base-commit: f2a1a4e93be2d76720a6b96532b5b003cc769312
