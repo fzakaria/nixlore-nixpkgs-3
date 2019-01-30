@@ -1,24 +1,17 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "mstone" <mstone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libgcc_s is from bootstrap tools??
-Date: Mon, 28 Jan 2019 02:28:48 +0000
-Message-ID: <36947.c457980855@nixpkgs.nixlore.dev>
-In-Reply-To: <36947@nixpkgs.nixlore.dev>
-References: <36947@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild switch fails with error: Nix daemon out of memory
+Date: Wed, 30 Jan 2019 20:47:40 +0000
+Message-ID: <36799.c459102718@nixpkgs.nixlore.dev>
+In-Reply-To: <36799@nixpkgs.nixlore.dev>
+References: <36799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36947#issuecomment-457980855
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36799#issuecomment-459102718
+X-GitHub-Login: mstone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR fixing this was merged but reverted because of breakage re:packages needing `libgcc_s` and not having it.  
+I am also running into this issue on an 8GB machine (w/o swap).
 
-PR: https://github.com/NixOS/nixpkgs/pull/36948
-Revert: https://github.com/NixOS/nixpkgs/commit/319ebef3a361a914fc2e3b90bc9ff66ed8d2e107
-
-Also, found discussion of this from back in 2013:
-https://nixos.org/nix-dev/2013-October/011891.html
-
-Also in 2009:
-https://nixos.org/nix-dev/2009-September/002852.html
+As a workaround, I am `nixos-rebuild build`ing a smaller version of my actual target configuration from which I am going to try to either build the full version (with an up-to-date `nix-daemon`) or revert.
