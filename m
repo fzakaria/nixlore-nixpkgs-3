@@ -1,19 +1,27 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.favicon: init at 0.5.1
-Date: Wed, 30 Jan 2019 09:37:02 +0000
-Message-ID: <54920.r197979005@nixpkgs.nixlore.dev>
-In-Reply-To: <54920@nixpkgs.nixlore.dev>
-References: <54920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.qscintilla: enable for python3
+Date: Wed, 30 Jan 2019 09:41:05 +0000
+Message-ID: <54834.rc252179430@nixpkgs.nixlore.dev>
+In-Reply-To: <54834.patch.6c2bb2a3d067@nixpkgs.nixlore.dev>
+References: <54834@nixpkgs.nixlore.dev> <54834.patch.6c2bb2a3d067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54920#pullrequestreview-197979005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54834#discussion_r252179430
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/qscintilla-qt5/default.nix b/pkgs/development/python-modules/qscintilla-qt5/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +
+> +buildPythonPackage rec {
+> +  pname = "qscintilla";
+> +  version = qscintillaCpp.version;
+> +  src = qscintillaCpp.src;
+> +  format = "other";
+> +
+> +  buildInputs = [ lndir qscintillaCpp sip ];
 
-> distutils.errors.DistutilsError: Could not find suitable distribution for Requirement.parse('pytest-runner')
-
-`pytestrunner` needs to be added to `buildInputs`.
+Shouldn't `sip` be propagated?
