@@ -1,15 +1,22 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "DeltaEvo" <DeltaEvo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/coredns: init
-Date: Wed, 30 Jan 2019 12:42:21 +0000
-Message-ID: <54931.r198055460@nixpkgs.nixlore.dev>
-In-Reply-To: <54931@nixpkgs.nixlore.dev>
-References: <54931@nixpkgs.nixlore.dev>
+Date: Wed, 30 Jan 2019 12:45:51 +0000
+Message-ID: <54931.rc252240529@nixpkgs.nixlore.dev>
+In-Reply-To: <54931.rc252239053@nixpkgs.nixlore.dev>
+References: <54931@nixpkgs.nixlore.dev> <54931.rc252239053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54931#pullrequestreview-198055460
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54931#discussion_r252240529
+X-GitHub-Login: DeltaEvo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+> @@ -339,6 +339,7 @@
+>        rss2email = 312;
+>        cockroachdb = 313;
+>        zoneminder = 314;
+> +      corends = 315;
+
+Ah yeah thanks :smile:
