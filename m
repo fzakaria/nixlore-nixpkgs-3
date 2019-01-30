@@ -1,15 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] compton-git: 2 -> 5
-Date: Wed, 30 Jan 2019 08:07:51 +0000
-Message-ID: <54914.c458849680@nixpkgs.nixlore.dev>
-In-Reply-To: <54914@nixpkgs.nixlore.dev>
-References: <54914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mautrix-telegram: init at 0.4.0.post1
+Date: Wed, 30 Jan 2019 08:08:15 +0000
+Message-ID: <54893.rc252149801@nixpkgs.nixlore.dev>
+In-Reply-To: <54893.rc252035956@nixpkgs.nixlore.dev>
+References: <54893@nixpkgs.nixlore.dev> <54893.rc252035956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54914#issuecomment-458849680
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54893#discussion_r252149801
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build compton-git
+> diff --git a/pkgs/development/python-modules/future-fstrings/default.nix b/pkgs/development/python-modules/future-fstrings/default.nix
+> @@ -0,0 +1,21 @@
+> +{ lib, stdenv, buildPythonPackage, fetchPypi }:
+
+Please do this for *all* packages!
