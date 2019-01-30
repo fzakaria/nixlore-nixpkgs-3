@@ -1,15 +1,39 @@
-From: "tex" <tex@users.noreply.github.com>
+From: "baracoder" <baracoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Clang can't find C++ header files
-Date: Tue, 29 Jan 2019 10:48:50 +0000
-Message-ID: <30670.c458495085@nixpkgs.nixlore.dev>
-In-Reply-To: <30670@nixpkgs.nixlore.dev>
-References: <30670@nixpkgs.nixlore.dev>
+Subject: Re: Firefox developer edition package runs as "firefox"
+Date: Wed, 30 Jan 2019 11:18:15 +0000
+Message-ID: <30905.c458908104@nixpkgs.nixlore.dev>
+In-Reply-To: <30905@nixpkgs.nixlore.dev>
+References: <30905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30670#issuecomment-458495085
-X-GitHub-Login: tex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30905#issuecomment-458908104
+X-GitHub-Login: baracoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this can be also closed as fixed by #54624.
+I tried to reproduce and found some unexpected behavior:
+```
+nix-env -i firefox-devedition-bin
+which firefox
+/run/current-system/sw/bin/firefox  (installed by system)
+which firefox-devedition          
+/home/bara/.nix-profile/bin/firefox-devedition
+```
+This is OK, but
+```
+nix-env -i firefox-devedition-bin-unwrapped
+which firefox                              
+/home/bara/.nix-profile/bin/firefox
+realpath `which firefox`
+/nix/store/4y5fvaw7j8kiybbgzv196n22l5xm8ral-firefox-devedition-bin-unwrapped-65.0b9/bin/firefox
+nix-env -e firefox-devedition-bin-unwrapped
+which firefox                    
+/home/bara/.nix-profile/bin/firefox
+realpath `which firefox`
+/nix/store/4y5fvaw7j8kiybbgzv196n22l5xm8ral-firefox-devedition-bin-unwrapped-65.0b9/bin/firefox
+nix-env -e firefox-devedition-bin 
+which firefox           
+/run/current-system/sw/bin/firefox
+```
+So after installing `firefox-devedition-bin-unwrapped` I had to remove both before the `firefox` symlink was gone.
