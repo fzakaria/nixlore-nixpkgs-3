@@ -1,32 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "baracoder" <baracoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bitwig-studio2: 2.3.5 -> 2.4.3
-Date: Wed, 30 Jan 2019 08:46:55 +0000
-Message-ID: <53451.rc252160706@nixpkgs.nixlore.dev>
-In-Reply-To: <53451.patch.d8b08e7ea6e6@nixpkgs.nixlore.dev>
-References: <53451@nixpkgs.nixlore.dev> <53451.patch.d8b08e7ea6e6@nixpkgs.nixlore.dev>
+Subject: Re: dockerTools.buildLayeredImage: layers should have a consistent order
+Date: Wed, 30 Jan 2019 12:06:15 +0000
+Message-ID: <53515.c458920749@nixpkgs.nixlore.dev>
+In-Reply-To: <53515@nixpkgs.nixlore.dev>
+References: <53515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53451#discussion_r252160706
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53515#issuecomment-458920749
+X-GitHub-Login: baracoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/bitwig-studio/bitwig-studio1.nix b/pkgs/applications/audio/bitwig-studio/bitwig-studio1.nix
-> @@ -67,22 +76,11 @@ stdenv.mkDerivation rec {
-> [...]
-> -      patchelf \
-> -        --set-interpreter $(cat ${stdenv.cc}/nix-support/dynamic-linker) \
-> -        $f && \
->        wrapProgram $f \
->          --prefix PATH : "${binPath}" \
-> -        --prefix LD_LIBRARY_PATH : "${libPath}" \
-> +        "''${gappsWrapperArgs[@]}" \
->          --set LD_PRELOAD "${libxkbcommon.out}/lib/libxkbcommon.so" || true
+Correct me if I am wrong, this is how I understand it:
 
-It might be a bit cleaner though to just extend `gappsWrapperArgs` and remove `dontWrapGApps`
+So even if the order is consistent and has no effect on interaction with a registry, it might be not optimal when docker need to merge the layers.
 
+In the worst case the most frequently changing layer is on top:
 ```
-gappsWrapperArgs+=("--prefix" "PATH" ":" "${binPath}")
-gappsWrapperArgs+=("--set" "LD_PRELOAD" "${libxkbcommon.out}/lib/libxkbcommon.so")
+Layer A < - This is the project that changes 
+Layer B < - Big package like JDK 
+Layer C < - Other dependency
 ```
+On `docker pull`, only A will be pulled transferred, yet while merging layers, docker will have to start from scratch and extract A, then overlay B and C on every change.
+
+Is there some way to improve this case? Maybe an explicit option to put a certain path at the end?
