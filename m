@@ -1,23 +1,35 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "jpotier" <jpotier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mautrix-telegram: init at 0.4.0.post1
-Date: Wed, 30 Jan 2019 13:31:31 +0000
-Message-ID: <54893.rc252255966@nixpkgs.nixlore.dev>
-In-Reply-To: <54893.rc252035638@nixpkgs.nixlore.dev>
-References: <54893@nixpkgs.nixlore.dev> <54893.rc252035638@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nomad: 0.8.6 -> 0.8.7
+Date: Wed, 30 Jan 2019 13:34:01 +0000
+Message-ID: <54936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54893#discussion_r252255966
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54936
+X-GitHub-Login: jpotier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mautrix-telegram/default.nix b/pkgs/development/python-modules/mautrix-telegram/default.nix
-> @@ -0,0 +1,51 @@
-> +{ lib, stdenv, python3 }:
-> +
-> +let
-> +
-> +  localPython = python3.override {
+###### Motivation for this change
 
-I applied patches so I don't need packageOverrides anymore, and the manual is suggesting that this is the preferred method when a python library is also a application.
+Nomad was updated.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54936
+base-commit: c995ad005e71c9638fcb7216b42c2db740a2ff82
