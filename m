@@ -1,20 +1,15 @@
 From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update nomad v0.8.6 -> v0.8.7
-Date: Wed, 30 Jan 2019 22:40:09 +0000
-Message-ID: <54656.c459139074@nixpkgs.nixlore.dev>
-In-Reply-To: <54656@nixpkgs.nixlore.dev>
-References: <54656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] module system: small eval optimization
+Date: Wed, 30 Jan 2019 22:42:25 +0000
+Message-ID: <54637.merged.1548888145@nixpkgs.nixlore.dev>
+In-Reply-To: <54637@nixpkgs.nixlore.dev>
+References: <54637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54656#issuecomment-459139074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54637
 X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nitpick: use
-
-```
-package: XXX -> YYY
-```
-commit naming scheme when you update a package. See https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md
+Merged into master as 30c312341fbe435349f364fcd306a12c28fcde8d.
