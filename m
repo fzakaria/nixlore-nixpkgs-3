@@ -1,19 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gtksourceview build broken on staging
-Date: Wed, 30 Jan 2019 00:19:34 +0000
-Message-ID: <54894.c458761190@nixpkgs.nixlore.dev>
-In-Reply-To: <54894@nixpkgs.nixlore.dev>
-References: <54894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tt-rss: 2018-04-05 -> 2019-01-29
+Date: Wed, 30 Jan 2019 00:29:31 +0000
+Message-ID: <54896.c458763239@nixpkgs.nixlore.dev>
+In-Reply-To: <54896@nixpkgs.nixlore.dev>
+References: <54896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54894#issuecomment-458761190
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54896#issuecomment-458763239
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Click it and you'll see! :stuck_out_tongue: 
-
-It's on my repo, sorry.  You can add it as a remote, that's probably most straightforward?
-
-Linky: http://github.com/dtzWill/nixpkgs
+I see, thanks :)
