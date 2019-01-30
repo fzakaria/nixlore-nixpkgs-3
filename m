@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wrap-gapps-hook.sh: only wrap links when required
-Date: Wed, 30 Jan 2019 09:15:05 +0000
-Message-ID: <54909.rc252170028@nixpkgs.nixlore.dev>
-In-Reply-To: <54909.patch.bbb2f93cee60@nixpkgs.nixlore.dev>
-References: <54909@nixpkgs.nixlore.dev> <54909.patch.bbb2f93cee60@nixpkgs.nixlore.dev>
+Date: Wed, 30 Jan 2019 09:18:33 +0000
+Message-ID: <54909.rc252171183@nixpkgs.nixlore.dev>
+In-Reply-To: <54909.rc252170028@nixpkgs.nixlore.dev>
+References: <54909@nixpkgs.nixlore.dev> <54909.rc252170028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54909#discussion_r252170028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54909#discussion_r252171183
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,12 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        linkPathReal=$(realpath "${linkPath}")
 > +        for targetPath in "${targetDirsRealPath[@]}"; do
 
-Making targetDirsRealPath an associative array would be preferable here to avoid
-quadratic complexity.
-
-```bash
-if [[ -n ${targetDirsRealPath[$linkpath]} ]]; then
-   echo "Not wrapping link: '$linkPath' (already wrapped)"
-   continue
-fi
-```
+The alternative would be to memoize each wrapped programs once.
