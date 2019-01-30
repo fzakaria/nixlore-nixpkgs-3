@@ -1,15 +1,25 @@
-From: "pmiddend" <pmiddend@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fdroidserver: 2016-05-31 -> 1.1
-Date: Wed, 30 Jan 2019 08:04:44 +0000
-Message-ID: <54813.c458848834@nixpkgs.nixlore.dev>
-In-Reply-To: <54813@nixpkgs.nixlore.dev>
-References: <54813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mautrix-telegram: init at 0.4.0.post1
+Date: Wed, 30 Jan 2019 08:05:30 +0000
+Message-ID: <54893.rc252149161@nixpkgs.nixlore.dev>
+In-Reply-To: <54893.rc252035638@nixpkgs.nixlore.dev>
+References: <54893@nixpkgs.nixlore.dev> <54893.rc252035638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54813#issuecomment-458848834
-X-GitHub-Login: pmiddend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54893#discussion_r252149161
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda Thanks for the thorough review. Fixed.
+> diff --git a/pkgs/development/python-modules/mautrix-telegram/default.nix b/pkgs/development/python-modules/mautrix-telegram/default.nix
+> @@ -0,0 +1,51 @@
+> +{ lib, stdenv, python3 }:
+> +
+> +let
+> +
+> +  localPython = python3.override {
+
+> What would be suggested to force the dependency version ?
+
+There is none as long as this is in `pythonPackages`. The suggested way to deal with this is to make an upstream PR that fixes it.
