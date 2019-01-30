@@ -1,59 +1,119 @@
-From: "bbarker" <bbarker@users.noreply.github.com>
+From: "Brandon Elam Barker" <beb82@cornell.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pythonPackages.coconut init at 1.4.0
-Date: Wed, 30 Jan 2019 16:47:36 +0000
-Message-ID: <54952@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] coconut init at 1.4.0; prompt-toolkit init at 2.0.8
+Date: Wed, 30 Jan 2019 16:47:37 +0000
+Message-ID: <54952.patch.c47eee756765@nixpkgs.nixlore.dev>
+In-Reply-To: <54952@nixpkgs.nixlore.dev>
+References: <54952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54952/commits/c47eee756765ed6ea8f562810a2ed56d1eeba8b1
 X-GitHub-Login: bbarker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adding the coconut extension language for python.
-
-Currently not surewhy this version check error occurs, as `nix-shell` seems to pull in the only version of `pyparsing` that might be satisfied (2.2.0):
-```
-adding 'coconut-1.4.0.dist-info/top_level.txt'
-adding 'coconut-1.4.0.dist-info/RECORD'
-removing build/bdist.linux-x86_64/wheel
-installing
-/tmp/nix-build-python3.6-coconut-1.4.0.drv-0/coconut-1.4.0/dist /tmp/nix-build-python3.6-coconut-1.4.0.drv-0/coconut-1.4.0
-Processing ./coconut-1.4.0-py2.py3-none-any.whl
-Requirement already satisfied: prompt-toolkit>=1; python_version >= "2.7" in /nix/store/dvrxlf62vllil9p1zyx5a5lj552fsjsc-python3.6-prompt-toolkit-2.0.8/lib/python3.6/site-packages (from coconut==1.4.0) (2.0.8)
-Requirement already satisfied: pygments>=2.2; python_version >= "2.7" in /nix/store/87cxgia0p8xywxvfyn0x76gcra1hwbin-python3.6-Pygments-2.2.0/lib/python3.6/site-packages (from coconut==1.4.0) (2.2.0)
-Collecting pyparsing<2.2.1,>=2.2.0 (from coconut==1.4.0)
-  Could not find a version that satisfies the requirement pyparsing<2.2.1,>=2.2.0 (from coconut==1.4.0) (from versions: )
-No matching distribution found for pyparsing<2.2.1,>=2.2.0 (from coconut==1.4.0)
-builder for '/nix/store/rjbwkkws2928jc6hsh1xyidygnmgqk9d-python3.6-coconut-1.4.0.drv' failed with exit code 1
-error: build of '/nix/store/rjbwkkws2928jc6hsh1xyidygnmgqk9d-python3.6-coconut-1.4.0.drv' failed
-brandon@beb82dell0-DevContainer:~/workspace/nixpkgs
-$ nix-shell -p python36Packages.pyparsing
-these paths will be fetched (0.08 MiB download, 0.42 MiB unpacked):
-  /nix/store/ify31q1k4784f6jv5d8mrbdy322ijffj-python3.6-pyparsing-2.2.0
-copying path '/nix/store/ify31q1k4784f6jv5d8mrbdy322ijffj-python3.6-pyparsing-2.2.0' from 'https://cache.nixos.org'...
-
-[nix-shell:~/workspace/nixpkgs]$ exit
-
-```
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/coconut/default.nix        | 32 +++++++++++++++++++
+ .../python-modules/prompt-toolkit/default.nix | 28 ++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  5 +++
+ 3 files changed, 65 insertions(+)
+ create mode 100644 pkgs/development/python-modules/coconut/default.nix
+ create mode 100644 pkgs/development/python-modules/prompt-toolkit/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54952
-base-commit: 5b622c115d132772dc9739d35561e184d3375a5d
+diff --git a/pkgs/development/python-modules/coconut/default.nix b/pkgs/development/python-modules/coconut/default.nix
+new file mode 100644
+index 000000000000..dbb726bbe58c
+--- /dev/null
++++ b/pkgs/development/python-modules/coconut/default.nix
+@@ -0,0 +1,32 @@
++{ stdenv
++, buildPythonPackage
++, fetchurl
++, prompt-toolkit
++, pygments
++, pyparsing
++}:
++
++buildPythonPackage rec {
++  pname = "coconut";
++  version = "1.4.0";
++
++  src = fetchurl {
++    url = "https://files.pythonhosted.org/packages/12/44/83d1db0d6a48a16ae53cc7bfa78e21bbccfc9df598fbc9de49a55df02c57/coconut-1.4.0.tar.gz";
++    sha256 = "b192c71022702b60b4c8c8dac06321a4a82e21c237ba2bb71d2edebb7540b8a9";
++  };
++
++  doCheck = false;
++
++  propagatedBuildInputs = [
++    pygments
++    prompt-toolkit
++    pyparsing
++  ];
++
++  meta = with stdenv.lib; {
++    homepage = "http://coconut-lang.org";
++    license = "Apache-2.0";
++    description = "Simple, elegant, Pythonic functional programming.";
++    maintainers = with lib.maintainers; [ bbarker ];
++  };
++}
+\ No newline at end of file
+diff --git a/pkgs/development/python-modules/prompt-toolkit/default.nix b/pkgs/development/python-modules/prompt-toolkit/default.nix
+new file mode 100644
+index 000000000000..224b02189666
+--- /dev/null
++++ b/pkgs/development/python-modules/prompt-toolkit/default.nix
+@@ -0,0 +1,28 @@
++{ stdenv
++, buildPythonPackage
++, fetchurl
++, six
++, wcwidth
++}:
++
++buildPythonPackage rec {
++  pname = "prompt-toolkit";
++  version = "2.0.8";
++  src = fetchurl {
++    url = "https://files.pythonhosted.org/packages/0d/f7/571edf48b2e11678fa21245369678815a965bac1d96e09fa60fe365ff79d/prompt_toolkit-2.0.8.tar.gz";
++    sha256 = "c6655a12e9b08edb8cf5aeab4815fd1e1bdea4ad73d3bbf269cf2e0c4eb75d5e";
++  };
++
++  doCheck = false;
++
++  propagatedBuildInputs = [
++    six
++    wcwidth
++  ];
++  meta = with stdenv.lib; {
++    homepage = "https://github.com/jonathanslenders/python-prompt-toolkit";
++    license = "BSD-3-Clause";
++    description = "Library for building powerful interactive command lines in Python";
++    maintainers = with lib.maintainers; [ bbarker ];
++  };
++}
+\ No newline at end of file
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8fbddff342a2..9ba50bc7eccb 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1301,6 +1301,8 @@ in {
+ 
+   cmdline = callPackage ../development/python-modules/cmdline { };
+ 
++  coconut = callPackage ../development/python-modules/coconut {};
++
+   codecov = callPackage ../development/python-modules/codecov {};
+ 
+   cogapp = callPackage ../development/python-modules/cogapp {};
+@@ -1429,6 +1431,9 @@ in {
+ 
+   pretend = callPackage ../development/python-modules/pretend { };
+ 
++  prompt-toolkit = callPackage ../development/python-modules/prompt-toolkit {};
++
++
+   detox = callPackage ../development/python-modules/detox { };
+ 
+   pbkdf2 = callPackage ../development/python-modules/pbkdf2 { };
