@@ -1,15 +1,28 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby: 2.5.3 -> 2.6.1
-Date: Wed, 30 Jan 2019 18:09:31 +0000
-Message-ID: <54582.c459048347@nixpkgs.nixlore.dev>
-In-Reply-To: <54582@nixpkgs.nixlore.dev>
-References: <54582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] usbmuxd: 2018-07-22 -> 2018-10-10
+Date: Wed, 30 Jan 2019 18:09:37 +0000
+Message-ID: <54953.rc252373964@nixpkgs.nixlore.dev>
+In-Reply-To: <54953.patch.54cb062ac91f@nixpkgs.nixlore.dev>
+References: <54953@nixpkgs.nixlore.dev> <54953.patch.54cb062ac91f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54582#issuecomment-459048347
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54953#discussion_r252373964
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just merged #54939, but it doesn’t include the RubyGems fix. I don’t think we should merge this without it. Perhaps we could just update the RubyGems we ship with Ruby…
+> diff --git a/pkgs/tools/misc/usbmuxd/default.nix b/pkgs/tools/misc/usbmuxd/default.nix
+> @@ -2,15 +2,15 @@
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "usbmuxd";
+> -  version = "2018-07-22";
+> +  version = "2018-10-10";
+>  
+>    name = "${pname}-${version}";
+
+```suggestion
+```
+
+This is done automatically now in `stdenv.mkDerivation`,
