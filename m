@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] singularity: 2.6.0 -> 3.0.1
-Date: Wed, 30 Jan 2019 08:55:24 +0000
-Message-ID: <50939.rc252163415@nixpkgs.nixlore.dev>
-In-Reply-To: <50939.patch.5611397f336d@nixpkgs.nixlore.dev>
-References: <50939@nixpkgs.nixlore.dev> <50939.patch.5611397f336d@nixpkgs.nixlore.dev>
+Date: Wed, 30 Jan 2019 08:55:46 +0000
+Message-ID: <50939.rc252163606@nixpkgs.nixlore.dev>
+In-Reply-To: <50939.rc252163415@nixpkgs.nixlore.dev>
+References: <50939@nixpkgs.nixlore.dev> <50939.rc252163415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50939#discussion_r252163415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50939#discussion_r252163606
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  buildInputs = [ go removeReferencesTo utillinux openssl which makeWrapper ];
 
-```suggestion
-  buildInputs = [ openssl ];
-  nativeBuildInputs = [ makeWrapper which utillinux ];
-```
+`utillinux` and `which` are only used at build time, right?
