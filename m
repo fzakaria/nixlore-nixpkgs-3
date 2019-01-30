@@ -1,38 +1,34 @@
-From: "peterromfeldhk" <peterromfeldhk@users.noreply.github.com>
+From: "elohmeier" <elohmeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: minio regression OSX
-Date: Wed, 30 Jan 2019 08:42:47 +0000
-Message-ID: <54919@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.favicon: init at 0.5.1
+Date: Wed, 30 Jan 2019 08:43:52 +0000
+Message-ID: <54920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54919
-X-GitHub-Login: peterromfeldhk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54920
+X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-minio-2018-12-27T18-33-08Z stoped working on osx
-```
-go/src/github.com/minio/minio/vendor/github.com/rjeczalik/notify/watcher_fsevents_cgo.go:51: cannot use refZero (type *_Ctype_struct___CFAllocator) as type _Ctype_CFAllocatorRef in argument to func literal
-```
+###### Motivation for this change
+add the favicon package to nixpkgs
 
-(previous working version is minio-2018-07-31T02-11-47Z - `nix-shell -I nixpkgs=https://github.com/nixos/nixpkgs-channels/archive/4927a248b57efbebac03c1a21f904e281d0b95ed.tar.gz -p minio`)
-### Steps to reproduce
+###### Things done
 
-```
-nix-shell -I nixpkgs=https://github.com/nixos/nixpkgs-channels/archive/0abf1810668ec8df0321156b0675519610513100.tar.gz -p minio
-```
-
-## Technical details
-
- - system: `"x86_64-darwin"`
- - host os: `Darwin 17.7.0, macOS 10.13.6`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.2`
- - channels(peter): `""`
- - channels(root): `"nixpkgs-19.03pre167327.11cf7d6e1ff"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/54919
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54920
+base-commit: 4a200fbbf0a26c55e5ecb280cf173569bd813197
