@@ -1,26 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mautrix-telegram: init at 0.4.0.post1
-Date: Wed, 30 Jan 2019 14:03:31 +0000
-Message-ID: <54893.rc252267893@nixpkgs.nixlore.dev>
-In-Reply-To: <54893.rc252035638@nixpkgs.nixlore.dev>
-References: <54893@nixpkgs.nixlore.dev> <54893.rc252035638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thunderbird, thunderbird-bin: 60.4.0 -> 60.5.0
+Date: Wed, 30 Jan 2019 14:16:37 +0000
+Message-ID: <54935.merged.1548857797@nixpkgs.nixlore.dev>
+In-Reply-To: <54935@nixpkgs.nixlore.dev>
+References: <54935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54893#discussion_r252267893
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54935
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mautrix-telegram/default.nix b/pkgs/development/python-modules/mautrix-telegram/default.nix
-> @@ -0,0 +1,51 @@
-> +{ lib, stdenv, python3 }:
-> +
-> +let
-> +
-> +  localPython = python3.override {
-
-> the manual is suggesting that this is the preferred method when a python library is also a application
-
-I'd say it's not actually a library, just a strange requirement of using alembic.
-What's your stance @worldofpeace?
+Merged into master as 3106cbe8c3874fbe3aa0af8e06a417d9c58ffcdc.
