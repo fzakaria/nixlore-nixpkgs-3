@@ -1,15 +1,26 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.pkgs.django_1_8: mark as insecure
-Date: Wed, 30 Jan 2019 14:00:22 +0000
-Message-ID: <54937.c458953595@nixpkgs.nixlore.dev>
-In-Reply-To: <54937@nixpkgs.nixlore.dev>
-References: <54937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mautrix-telegram: init at 0.4.0.post1
+Date: Wed, 30 Jan 2019 14:03:31 +0000
+Message-ID: <54893.rc252267893@nixpkgs.nixlore.dev>
+In-Reply-To: <54893.rc252035638@nixpkgs.nixlore.dev>
+References: <54893@nixpkgs.nixlore.dev> <54893.rc252035638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54937#issuecomment-458953595
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54893#discussion_r252267893
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yikes. Okay. Thanks. We should keep #52679 open until we can delete it.
+> diff --git a/pkgs/development/python-modules/mautrix-telegram/default.nix b/pkgs/development/python-modules/mautrix-telegram/default.nix
+> @@ -0,0 +1,51 @@
+> +{ lib, stdenv, python3 }:
+> +
+> +let
+> +
+> +  localPython = python3.override {
+
+> the manual is suggesting that this is the preferred method when a python library is also a application
+
+I'd say it's not actually a library, just a strange requirement of using alembic.
+What's your stance @worldofpeace?
