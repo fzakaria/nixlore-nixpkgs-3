@@ -1,10 +1,12 @@
-From: "tollb" <tollb@users.noreply.github.com>
+From: "Bruce Toll" <4109762+tollb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wrap-gapps-hook.sh: only wrap links when required
-Date: Wed, 30 Jan 2019 00:32:53 +0000
-Message-ID: <54909@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wrap-gapps-hook.sh: only wrap links when required
+Date: Wed, 30 Jan 2019 00:32:54 +0000
+Message-ID: <54909.patch.bbb2f93cee60@nixpkgs.nixlore.dev>
+In-Reply-To: <54909@nixpkgs.nixlore.dev>
+References: <54909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54909/commits/bbb2f93cee60f21224b16fce2f777f5fe9e21095
 X-GitHub-Login: tollb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -41,21 +43,18 @@ an executable "yelp" and a symbolic link "gnome-help" -> "yelp".
 
 Prior to this commit, the bin directory would contain these files
 after wrapping:
-```
+
   gnome-help          -- wrapper to exec .gnome-help-wrapped
   .gnome-help-wrapped -- a symbolic link to yelp
   yelp                -- wrapper to exec .yelp-wrapped
   .yelp-wrapped       -- the original yelp binary
 
-```
 After this commit, the bin directory will instead contain:
 
- ```
- gnome-help          -- a symbolic link to yelp
+  gnome-help          -- a symbolic link to yelp
   yelp                -- wrapper to exec .yelp-wrapped
   .yelp-wrapped       -- the original yelp binary
 
-```
 NOTE: The primary motivation for this commit is to avoid obscuring
 the fact that two or more paths are simple aliases and expected to
 behave identically. It also reduces the likelihood of hitting
@@ -64,46 +63,54 @@ limits related to environment variable size.
 LIMITATION: The method used above is intended to be conservative
 and will still wrap symbolic links to other symbolic links when
 the ultimate target is outside of bin or libexec.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../setup-hooks/wrap-gapps-hook.sh            | 28 +++++++++++++++++--
+ 1 file changed, 26 insertions(+), 2 deletions(-)
 
-NOTE: Tested with nix-review. Used grep on logs to find packages with symbolic links that would no longer be wrapped after this commit. Here's a list:
-```
-package                         symbolic link -- no longer wrapped
-===========================     ===========================================
-cozy                            cozy-0.6.7/bin/cozy
-emacs25                         emacs-25.3/bin/emacs
-emacs                           emacs-26.1/bin/emacs
-gksu                            gksu-2.0.2/bin/gksudo
-gnome3.gedit                    gedit-3.30.2/bin/gnome-text-editor
-gnome3.gucharmap                gucharmap-11.0.3/bin/charmap
-gnome3.gucharmap                gucharmap-11.0.3/bin/gnome-character-map
-gnome3.yelp                     yelp-3.30.0/bin/gnome-help
-gnumeric                        gnumeric-1.12.44/bin/gnumeric
-libreoffice-fresh-unwrapped     libreoffice-6.1.4.2/bin/libreoffice
-libreoffice-still-unwrapped     libreoffice-6.0.7.3/bin/libreoffice
-lumina                          lumina-1.4.0-p1/bin/lte
-mate.mate-calc                  mate-calc-1.20.3/bin/mate-calculator
-mate.mate-utils                 mate-utils-1.20.2/bin/mate-panel-screenshot
-xfce.thunar-bare                thunar-build-1.6.10/bin/Thunar
-
-sgtpuzzles                      [ 39 symbolic links not wrapped]
-```
-You can build any of these packages to test this commit. Also, there is a default.nix that can be used to test link wrapping more comprehensively here:
-https://gist.github.com/tollb/4a21b890058ca3ab7d44618e345d0e28
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54909
-base-commit: 2183d3167eda2c3bdaafffb123512873fde46a96
+diff --git a/pkgs/build-support/setup-hooks/wrap-gapps-hook.sh b/pkgs/build-support/setup-hooks/wrap-gapps-hook.sh
+index 25ac12996cc1..b5ceb4a13d85 100644
+--- a/pkgs/build-support/setup-hooks/wrap-gapps-hook.sh
++++ b/pkgs/build-support/setup-hooks/wrap-gapps-hook.sh
+@@ -36,16 +36,40 @@ wrapGAppsHook() {
+   done
+ 
+   if [[ -z "$dontWrapGApps" ]]; then
++    targetDirsThatExist=()
++    targetDirsRealPath=()
++
++    # wrap binaries
+     targetDirs=( "${prefix}/bin" "${prefix}/libexec" )
+     for targetDir in "${targetDirs[@]}"; do
+       if [[ -d "${targetDir}" ]]; then
+-        find -L "${targetDir}" -type f -executable -print0 \
++        targetDirsThatExist+=("${targetDir}")
++        targetDirsRealPath+=("$(realpath "${targetDir}")/")
++        find "${targetDir}" -type f -executable -print0 \
+           | while IFS= read -r -d '' file; do
+-          echo "Wrapping program ${file}"
++          echo "Wrapping program '${file}'"
+           wrapProgram "${file}" "${gappsWrapperArgs[@]}"
+         done
+       fi
+     done
++
++    # wrap links to binaries that point outside targetDirs
++    # Note: links to binaries within targetDirs do not need
++    #       to be wrapped as the binaries have already been wrapped
++    if [[ ${#targetDirsThatExist[@]} -ne 0 ]]; then
++      find "${targetDirsThatExist[@]}" -type l -xtype f -executable -print0 \
++        | while IFS= read -r -d '' linkPath; do
++        linkPathReal=$(realpath "${linkPath}")
++        for targetPath in "${targetDirsRealPath[@]}"; do
++          if [[ "$linkPathReal" == "$targetPath"* ]]; then
++            echo "Not wrapping link: '$linkPath' (already wrapped)"
++            continue 2
++          fi
++        done
++        echo "Wrapping link: '$linkPath'"
++        wrapProgram "${linkPath}" "${gappsWrapperArgs[@]}"
++      done
++    fi
+   fi
+ }
+ 
