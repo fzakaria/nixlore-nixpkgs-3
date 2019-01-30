@@ -1,81 +1,59 @@
-From: "Alexandre Esteves" <2335822+alexfmpe@users.noreply.github.com>
+From: "bbarker" <bbarker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fix typos in docker tools docs
-Date: Wed, 30 Jan 2019 16:37:57 +0000
-Message-ID: <54951.patch.9e7625983b29@nixpkgs.nixlore.dev>
-In-Reply-To: <54951@nixpkgs.nixlore.dev>
-References: <54951@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] pythonPackages.coconut init at 1.4.0
+Date: Wed, 30 Jan 2019 16:47:36 +0000
+Message-ID: <54952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54951/commits/9e7625983b29be725504515d4a8f5265c6772fc8
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54952
+X-GitHub-Login: bbarker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/functions/dockertools.xml | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+###### Motivation for this change
 
-diff --git a/doc/functions/dockertools.xml b/doc/functions/dockertools.xml
-index 501f46a967c3..ff446cbfffdd 100644
---- a/doc/functions/dockertools.xml
-+++ b/doc/functions/dockertools.xml
-@@ -24,7 +24,7 @@
- 
-   <para>
-    This function is analogous to the <command>docker build</command> command,
--   in that can used to build a Docker-compatible repository tarball containing
-+   in that it can be used to build a Docker-compatible repository tarball containing
-    a single image with one or multiple layers. As such, the result is suitable
-    for being loaded in Docker with <command>docker load</command>.
-   </para>
-@@ -190,11 +190,11 @@ buildImage {
-     By default <function>buildImage</function> will use a static date of one
-     second past the UNIX Epoch. This allows <function>buildImage</function> to
-     produce binary reproducible images. When listing images with
--    <command>docker list images</command>, the newly created images will be
-+    <command>docker images</command>, the newly created images will be
-     listed like this:
-    </para>
- <screen><![CDATA[
--$ docker image list
-+$ docker images
- REPOSITORY   TAG      IMAGE ID       CREATED        SIZE
- hello        latest   08c791c7846e   48 years ago   25.2MB
- ]]></screen>
-@@ -217,7 +217,7 @@ pkgs.dockerTools.buildImage {
-     and now the Docker CLI will display a reasonable date and sort the images
-     as expected:
- <screen><![CDATA[
--$ docker image list
-+$ docker images
- REPOSITORY   TAG      IMAGE ID       CREATED              SIZE
- hello        latest   de2bf4786de6   About a minute ago   25.2MB
- ]]></screen>
-@@ -402,7 +402,7 @@ pkgs.dockerTools.buildLayeredImage {
- 
-   <para>
-    This function is analogous to the <command>docker pull</command> command, in
--   that can be used to pull a Docker image from a Docker registry. By default
-+   that it can be used to pull a Docker image from a Docker registry. By default
-    <link xlink:href="https://hub.docker.com/">Docker Hub</link> is used to pull
-    images.
-   </para>
-@@ -484,7 +484,7 @@ sha256:20d9485b25ecfd89204e843a962c1bd70e9cc6858d65d7f5fadc340246e2116b
- 
-   <para>
-    This function is analogous to the <command>docker export</command> command,
--   in that can used to flatten a Docker image that contains multiple layers. It
-+   in that it can be used to flatten a Docker image that contains multiple layers. It
-    is in fact the result of the merge of all the layers of the image. As such,
-    the result is suitable for being imported in Docker with <command>docker
-    import</command>.
-@@ -557,7 +557,7 @@ buildImage {
- 
-   <para>
-    Creating base files like <literal>/etc/passwd</literal> or
--   <literal>/etc/login.defs</literal> are necessary for shadow-utils to
-+   <literal>/etc/login.defs</literal> is necessary for shadow-utils to
-    manipulate users and groups.
-   </para>
-  </section>
+Adding the coconut extension language for python.
+
+Currently not surewhy this version check error occurs, as `nix-shell` seems to pull in the only version of `pyparsing` that might be satisfied (2.2.0):
+```
+adding 'coconut-1.4.0.dist-info/top_level.txt'
+adding 'coconut-1.4.0.dist-info/RECORD'
+removing build/bdist.linux-x86_64/wheel
+installing
+/tmp/nix-build-python3.6-coconut-1.4.0.drv-0/coconut-1.4.0/dist /tmp/nix-build-python3.6-coconut-1.4.0.drv-0/coconut-1.4.0
+Processing ./coconut-1.4.0-py2.py3-none-any.whl
+Requirement already satisfied: prompt-toolkit>=1; python_version >= "2.7" in /nix/store/dvrxlf62vllil9p1zyx5a5lj552fsjsc-python3.6-prompt-toolkit-2.0.8/lib/python3.6/site-packages (from coconut==1.4.0) (2.0.8)
+Requirement already satisfied: pygments>=2.2; python_version >= "2.7" in /nix/store/87cxgia0p8xywxvfyn0x76gcra1hwbin-python3.6-Pygments-2.2.0/lib/python3.6/site-packages (from coconut==1.4.0) (2.2.0)
+Collecting pyparsing<2.2.1,>=2.2.0 (from coconut==1.4.0)
+  Could not find a version that satisfies the requirement pyparsing<2.2.1,>=2.2.0 (from coconut==1.4.0) (from versions: )
+No matching distribution found for pyparsing<2.2.1,>=2.2.0 (from coconut==1.4.0)
+builder for '/nix/store/rjbwkkws2928jc6hsh1xyidygnmgqk9d-python3.6-coconut-1.4.0.drv' failed with exit code 1
+error: build of '/nix/store/rjbwkkws2928jc6hsh1xyidygnmgqk9d-python3.6-coconut-1.4.0.drv' failed
+brandon@beb82dell0-DevContainer:~/workspace/nixpkgs
+$ nix-shell -p python36Packages.pyparsing
+these paths will be fetched (0.08 MiB download, 0.42 MiB unpacked):
+  /nix/store/ify31q1k4784f6jv5d8mrbdy322ijffj-python3.6-pyparsing-2.2.0
+copying path '/nix/store/ify31q1k4784f6jv5d8mrbdy322ijffj-python3.6-pyparsing-2.2.0' from 'https://cache.nixos.org'...
+
+[nix-shell:~/workspace/nixpkgs]$ exit
+
+```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54952
+base-commit: 5b622c115d132772dc9739d35561e184d3375a5d
