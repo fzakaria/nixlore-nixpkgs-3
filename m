@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pyu2f: init at 0.1.4
-Date: Wed, 30 Jan 2019 18:56:00 +0000
-Message-ID: <52590.c459064786@nixpkgs.nixlore.dev>
-In-Reply-To: <52590@nixpkgs.nixlore.dev>
-References: <52590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet-sdk: 2.1.402 -> 2.2.103
+Date: Wed, 30 Jan 2019 19:04:35 +0000
+Message-ID: <52655.c459067891@nixpkgs.nixlore.dev>
+In-Reply-To: <52655@nixpkgs.nixlore.dev>
+References: <52655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52590#issuecomment-459064786
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52655#issuecomment-459067891
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh All comments were addressed except for enabling the tests (which seem broken somehow). Any ideas? Or we'll merge this w/o the tests?
+@GrahamcOfBorg build dotnet-sdk
