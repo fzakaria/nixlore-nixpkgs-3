@@ -1,22 +1,15 @@
-From: "DeltaEvo" <DeltaEvo@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/coredns: init
-Date: Wed, 30 Jan 2019 12:45:51 +0000
-Message-ID: <54931.rc252240529@nixpkgs.nixlore.dev>
-In-Reply-To: <54931.rc252239053@nixpkgs.nixlore.dev>
-References: <54931@nixpkgs.nixlore.dev> <54931.rc252239053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.django-sesame: init at 1.4
+Date: Wed, 30 Jan 2019 12:55:37 +0000
+Message-ID: <54926.c458933645@nixpkgs.nixlore.dev>
+In-Reply-To: <54926@nixpkgs.nixlore.dev>
+References: <54926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54931#discussion_r252240529
-X-GitHub-Login: DeltaEvo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54926#issuecomment-458933645
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
-> @@ -339,6 +339,7 @@
->        rss2email = 312;
->        cockroachdb = 313;
->        zoneminder = 314;
-> +      corends = 315;
-
-Ah yeah thanks :smile:
+@GrahamcOfBorg build python2.pkgs.django-sesame python3.pkgs.django-sesame
