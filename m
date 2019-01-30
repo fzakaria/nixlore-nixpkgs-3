@@ -1,27 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lua: add withPackages function
-Date: Wed, 30 Jan 2019 13:00:58 +0000
-Message-ID: <54460.rc252245362@nixpkgs.nixlore.dev>
-In-Reply-To: <54460.rc252237891@nixpkgs.nixlore.dev>
-References: <54460@nixpkgs.nixlore.dev> <54460.rc252237891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adoptopenjdk: 11.0.1 -> 11.0.2 (x86_64-linux only)
+Date: Wed, 30 Jan 2019 13:03:00 +0000
+Message-ID: <54496.c458935702@nixpkgs.nixlore.dev>
+In-Reply-To: <54496@nixpkgs.nixlore.dev>
+References: <54496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54460#discussion_r252245362
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54496#issuecomment-458935702
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/lua-5/setup-hook.sh b/pkgs/development/interpreters/lua-5/setup-hook.sh
-> @@ -0,0 +1,50 @@
-> [...]
-> +    local pattern="$2"
-> +    # delete longest match starting from
-> +    local topDir="${pattern%%\?*}"
-> +
-> +    # export only if the folder exists else LUA_PATH grows too big
-> +    if  [ ! -d "$topDir" ]; then return; fi
-> +    # check for duplicate
-> +    if [[ $LUA_PATH = *"$pattern"* ]]; then return; fi
-
-checking just against topdir would not be enough since several patterns are checked against the same topdir. The first matching pattern would discard others while they may be valid as well.
+My understanding is that `platforms` doesn't contain `i686-linux` if it is not available in `sources.json`, so `nix-build` will refuse to start to build it. But the log shows that it tried to build the package, then failed to build it.
