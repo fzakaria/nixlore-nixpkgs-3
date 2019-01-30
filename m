@@ -1,36 +1,37 @@
-From: "Jeff Slight" <jslight90@gmail.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitlab: add openssh dependency to gitaly
-Date: Wed, 30 Jan 2019 19:36:16 +0000
-Message-ID: <54959.patch.059e5e0ba01d@nixpkgs.nixlore.dev>
-In-Reply-To: <54959@nixpkgs.nixlore.dev>
-References: <54959@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] chromium: 71.0.3578.98 -> 72.0.3626.81
+Date: Wed, 30 Jan 2019 19:48:46 +0000
+Message-ID: <54960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54959/commits/059e5e0ba01d720cadd6678230c13a47f438e4ad
-X-GitHub-Login: jslight90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54960
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/gitlab.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-index 769a9526cf64..25c258ebe134 100644
---- a/nixos/modules/services/misc/gitlab.nix
-+++ b/nixos/modules/services/misc/gitlab.nix
-@@ -497,7 +497,12 @@ in {
-     systemd.services.gitaly = {
-       after = [ "network.target" ];
-       wantedBy = [ "multi-user.target" ];
--      path = with pkgs; [ gitAndTools.git cfg.packages.gitaly.rubyEnv cfg.packages.gitaly.rubyEnv.wrappedRuby ];
-+      path = with pkgs; [
-+        openssh
-+        gitAndTools.git
-+        cfg.packages.gitaly.rubyEnv
-+        cfg.packages.gitaly.rubyEnv.wrappedRuby
-+      ];
-       serviceConfig = {
-         Type = "simple";
-         User = cfg.user;
+https://chromereleases.googleblog.com/2019/01/stable-channel-update-for-desktop.html
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+The updated `chromium` is working fine here, I did not test `chromiumDev`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54960
+base-commit: 18ad447b6fdfffaf461bc3a8192e71a0b839ef83
