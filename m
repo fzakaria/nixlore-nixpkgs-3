@@ -1,19 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mautrix-telegram: init at 0.4.0.post1
-Date: Wed, 30 Jan 2019 08:08:15 +0000
-Message-ID: <54893.rc252149801@nixpkgs.nixlore.dev>
-In-Reply-To: <54893.rc252035956@nixpkgs.nixlore.dev>
-References: <54893@nixpkgs.nixlore.dev> <54893.rc252035956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.posix-pty: dontCheck
+Date: Wed, 30 Jan 2019 08:08:23 +0000
+Message-ID: <54918.merged.1548835703@nixpkgs.nixlore.dev>
+In-Reply-To: <54918@nixpkgs.nixlore.dev>
+References: <54918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54893#discussion_r252149801
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54918
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/future-fstrings/default.nix b/pkgs/development/python-modules/future-fstrings/default.nix
-> @@ -0,0 +1,21 @@
-> +{ lib, stdenv, buildPythonPackage, fetchPypi }:
-
-Please do this for *all* packages!
+Merged into master as f89f1c6f45df6b7458270936e81bba1dd99fd008.
