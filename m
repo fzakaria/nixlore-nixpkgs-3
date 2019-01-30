@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/httpd: rename apache log files to have a .log file extension
-Date: Wed, 30 Jan 2019 23:46:34 +0000
-Message-ID: <54529.c459157154@nixpkgs.nixlore.dev>
+Date: Wed, 30 Jan 2019 23:51:17 +0000
+Message-ID: <54529.c459158266@nixpkgs.nixlore.dev>
 In-Reply-To: <54529@nixpkgs.nixlore.dev>
 References: <54529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54529#issuecomment-459157154
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54529#issuecomment-459158266
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That doesn't account for virtual hosts as those log files don't end in _log but instead the host name.
+oh crap. Ok then, waiting for release doc and then can be merged.
