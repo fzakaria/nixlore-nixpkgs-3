@@ -1,116 +1,41 @@
-From: "Bruce Toll" <4109762+tollb@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wrap-gapps-hook.sh: only wrap links when required
-Date: Wed, 30 Jan 2019 00:32:54 +0000
-Message-ID: <54909.patch.bbb2f93cee60@nixpkgs.nixlore.dev>
-In-Reply-To: <54909@nixpkgs.nixlore.dev>
-References: <54909@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [18.09] prometheus-node-exporter: remove go 1.9 pinning
+Date: Wed, 30 Jan 2019 00:39:24 +0000
+Message-ID: <54910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54909/commits/bbb2f93cee60f21224b16fce2f777f5fe9e21095
-X-GitHub-Login: tollb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54910
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unless dontWrapGapps is set, the wrap-gapps-hook.sh will currently
-wrap all executables (and symbolic links to executables) found under
-the target directories: bin and libexec.
+###### Motivation for this change
 
-As a result, if a symbolic link in a target directory points to an
-executable in a target directory, both will get wrapped.  This
-causes an extra shell/exec when following the symbolic link,
-as well as increasing the size of the final executable's environment.
+Since Go1.9 has been marked as insecure (5a3e195) all setups relying on the prometheus-node-exporter would fail to build a new generation.
 
-To avoid wrapping a link to an already wrapped executable, this
-commit splits the determination of what gets wrapped into two phases:
+With Go1.11 the daemon seems to work just fine. I was unable to observe
+any crashes (due to the wifi module being loaded).
 
-1. All binaries under the target directories are wrapped and logged
-   with "Wrapping program ..."
+cc @WilliButz, can you verify that it also runs for you?
 
-2. All links to executables under the target directories are
-   identified and checked to see if they reference an executable
-   under one of the target directories.
+###### Things done
 
-   If yes, the required wrapping has already been performed on
-   the associated binary (in phase 1), so no wrapping is done
-   and "Not wrapping link: ... (already wrapped)" is logged.
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+    - The `varnish` exporter test failed but the others succeded. It did not look like this change could have potentially introduced the varnish error so I ignored it.
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-   If no, the link points at an executable that hasn't been
-   wrapped, so the link is wrapped and "Wrapping link: ..." is logged.
-
-As an example, the yelp package has a bin directory that contains
-an executable "yelp" and a symbolic link "gnome-help" -> "yelp".
-
-Prior to this commit, the bin directory would contain these files
-after wrapping:
-
-  gnome-help          -- wrapper to exec .gnome-help-wrapped
-  .gnome-help-wrapped -- a symbolic link to yelp
-  yelp                -- wrapper to exec .yelp-wrapped
-  .yelp-wrapped       -- the original yelp binary
-
-After this commit, the bin directory will instead contain:
-
-  gnome-help          -- a symbolic link to yelp
-  yelp                -- wrapper to exec .yelp-wrapped
-  .yelp-wrapped       -- the original yelp binary
-
-NOTE: The primary motivation for this commit is to avoid obscuring
-the fact that two or more paths are simple aliases and expected to
-behave identically. It also reduces the likelihood of hitting
-limits related to environment variable size.
-
-LIMITATION: The method used above is intended to be conservative
-and will still wrap symbolic links to other symbolic links when
-the ultimate target is outside of bin or libexec.
 ---
- .../setup-hooks/wrap-gapps-hook.sh            | 28 +++++++++++++++++--
- 1 file changed, 26 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/setup-hooks/wrap-gapps-hook.sh b/pkgs/build-support/setup-hooks/wrap-gapps-hook.sh
-index 25ac12996cc1..b5ceb4a13d85 100644
---- a/pkgs/build-support/setup-hooks/wrap-gapps-hook.sh
-+++ b/pkgs/build-support/setup-hooks/wrap-gapps-hook.sh
-@@ -36,16 +36,40 @@ wrapGAppsHook() {
-   done
- 
-   if [[ -z "$dontWrapGApps" ]]; then
-+    targetDirsThatExist=()
-+    targetDirsRealPath=()
-+
-+    # wrap binaries
-     targetDirs=( "${prefix}/bin" "${prefix}/libexec" )
-     for targetDir in "${targetDirs[@]}"; do
-       if [[ -d "${targetDir}" ]]; then
--        find -L "${targetDir}" -type f -executable -print0 \
-+        targetDirsThatExist+=("${targetDir}")
-+        targetDirsRealPath+=("$(realpath "${targetDir}")/")
-+        find "${targetDir}" -type f -executable -print0 \
-           | while IFS= read -r -d '' file; do
--          echo "Wrapping program ${file}"
-+          echo "Wrapping program '${file}'"
-           wrapProgram "${file}" "${gappsWrapperArgs[@]}"
-         done
-       fi
-     done
-+
-+    # wrap links to binaries that point outside targetDirs
-+    # Note: links to binaries within targetDirs do not need
-+    #       to be wrapped as the binaries have already been wrapped
-+    if [[ ${#targetDirsThatExist[@]} -ne 0 ]]; then
-+      find "${targetDirsThatExist[@]}" -type l -xtype f -executable -print0 \
-+        | while IFS= read -r -d '' linkPath; do
-+        linkPathReal=$(realpath "${linkPath}")
-+        for targetPath in "${targetDirsRealPath[@]}"; do
-+          if [[ "$linkPathReal" == "$targetPath"* ]]; then
-+            echo "Not wrapping link: '$linkPath' (already wrapped)"
-+            continue 2
-+          fi
-+        done
-+        echo "Wrapping link: '$linkPath'"
-+        wrapProgram "${linkPath}" "${gappsWrapperArgs[@]}"
-+      done
-+    fi
-   fi
- }
- 
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54910
+base-commit: 5a3e195bcb32a3d8c73b3d597ea316cd51d421ef
