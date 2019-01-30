@@ -1,27 +1,52 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] betterlockscreen: init at 3.0.1
-Date: Wed, 30 Jan 2019 22:16:04 +0000
-Message-ID: <54966.rc252460613@nixpkgs.nixlore.dev>
-In-Reply-To: <54966.rc252458596@nixpkgs.nixlore.dev>
-References: <54966@nixpkgs.nixlore.dev> <54966.rc252458596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chromium: 71.0.3578.98 -> 72.0.3626.81
+Date: Wed, 30 Jan 2019 22:17:24 +0000
+Message-ID: <54960.c459132230@nixpkgs.nixlore.dev>
+In-Reply-To: <54960@nixpkgs.nixlore.dev>
+References: <54960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54966#discussion_r252460613
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54960#issuecomment-459132230
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/screensavers/betterlockscreen/default.nix b/pkgs/misc/screensavers/betterlockscreen/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +    repo = "betterlockscreen";
-> +    rev = version;
-> +    sha256 = "0jc8ifb69shmd0avx6vny4m1w5dfxkkf5vnm7qcrmc8yflb0s3z6";
-> +  };
-> +
-> +  nativeBuildInputs = [ makeWrapper ];
-> +
-> +  patches = [ (substituteAll {
+https://chromium.googlesource.com/chromium/src/+/f2fc90bb74a05cffde6b4363ee575fcca7c45197
 
-Just do: `patches = [ ./replace-i3lock.patch ];`
+https://github.com/chromium/chromium/blob/master/services/audio/audio_sandbox_hook_linux.cc might need to be patched
+
+I am currently testing
+
+```patch
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index 5af8fa60cec..1748387787c 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -12,6 +12,7 @@
+ , utillinux, alsaLib
+ , bison, gperf
+ , glib, gtk2, gtk3, dbus-glib
++, glibc
+ , libXScrnSaver, libXcursor, libXtst, libGLU_combined
+ , protobuf, speechd, libXdamage, cups
+ , ffmpeg, libxslt, libxml2, at-spi2-core
+@@ -169,6 +170,17 @@ let
+           'return sandbox_binary;' \
+           'return base::FilePath(GetDevelSandboxPath());'
+
++      substituteInPlace services/audio/audio_sandbox_hook_linux.cc \
++        --replace \
++          '/usr/share/alsa/' \
++          '${alsaLib}/share/alsa/' \
++        --replace \
++          '/usr/lib/x86_64-linux-gnu/gconv/' \
++          '${glibc}/lib/gconv/' \
++        --replace \
++          '/usr/share/locale/' \
++          '${glibc}/share/locale/'
++
+       sed -i -e 's@"\(#!\)\?.*xdg-@"\1${xdg_utils}/bin/xdg-@' \
+         chrome/browser/shell_integration_linux.cc
+
+```
