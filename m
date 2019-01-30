@@ -1,15 +1,15 @@
 From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] getdp: init at 3.0.4
-Date: Tue, 29 Jan 2019 09:31:58 +0000
-Message-ID: <49871.c458470092@nixpkgs.nixlore.dev>
+Date: Wed, 30 Jan 2019 23:43:09 +0000
+Message-ID: <49871.merged.1548891789@nixpkgs.nixlore.dev>
 In-Reply-To: <49871@nixpkgs.nixlore.dev>
 References: <49871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49871#issuecomment-458470092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49871
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build getdp
+Merged into master as ca13dc163b85a534669d50b293e3045207a17cf9.
