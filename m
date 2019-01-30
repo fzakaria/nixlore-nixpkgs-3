@@ -1,41 +1,41 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] LanguageCLient-neovim: virttext support
-Date: Wed, 30 Jan 2019 15:54:29 +0000
-Message-ID: <54948@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] LanguageCLient-neovim: virttext support
+Date: Wed, 30 Jan 2019 15:54:30 +0000
+Message-ID: <54948.patch.c6dd5e21f394@nixpkgs.nixlore.dev>
+In-Reply-To: <54948@nixpkgs.nixlore.dev>
+References: <54948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54948/commits/c6dd5e21f394365fe615ae3e11d5ae0e713480c2
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-There has been a new release of languageclient-neovim today with
-support for neovim's virttext:
-https://github.com/autozimu/LanguageClient-neovim/commit/273e5dc44cf1f860e40999ee47ad9cb214ffd94c
-
-I am really eager to test it so I tried updating the package but I get
-I get "error: no matching package named `crossbeam-channel` found"
-I don't know the rust ecosystem so looking for help here.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+a new release with nvim virttext support !
 ---
+ pkgs/misc/vim-plugins/overrides.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54948
-base-commit: 8b85a86023a62800370c52e2068226eb4207f046
+diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
+index 9a29ba82dae6..b0a79e848431 100644
+--- a/pkgs/misc/vim-plugins/overrides.nix
++++ b/pkgs/misc/vim-plugins/overrides.nix
+@@ -40,14 +40,14 @@ self: super: {
+   LanguageClient-neovim = let
+     LanguageClient-neovim-src = fetchgit {
+       url = "https://github.com/autozimu/LanguageClient-neovim";
+-      rev = "59f0299e8f7d7edd0653b5fc005eec74c4bf4aba";
+-      sha256 = "0x6729w7v3bxlpvm8jz1ybn23qa0zqfgxl88q2j0bbs6rvp0w1jq";
++      rev = "273e5dc44cf1f860e40999ee47ad9cb214ffd94c";
++      sha256 = "18df1lx3bwm1xm3p0abwr7k9b1a3jvchi0ij6gs2bgadv2082zki";
+     };
+     LanguageClient-neovim-bin = rustPlatform.buildRustPackage {
+       name = "LanguageClient-neovim-bin";
+       src = LanguageClient-neovim-src;
+ 
+-      cargoSha256 = "1afmz14j7ma2nrsx0njcqbh2wa430dr10hds78c031286ppgwjls";
++      cargoSha256 = "0f591zv4f7spks2hx22nkq78sj42259gi7flnnpr1nfs40d7n13n";
+       buildInputs = stdenv.lib.optionals stdenv.isDarwin [ CoreServices ];
+ 
+       # FIXME: Use impure version of CoreFoundation because of missing symbols.
