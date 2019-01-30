@@ -1,35 +1,36 @@
-From: "mmlb" <mmlb@users.noreply.github.com>
+From: "Manuel Mendez" <mmendez534@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] iperf2: 2.0.12 -> 2.0.13
-Date: Wed, 30 Jan 2019 13:42:19 +0000
-Message-ID: <54938@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] iperf2: 2.0.12 -> 2.0.13
+Date: Wed, 30 Jan 2019 13:42:20 +0000
+Message-ID: <54938.patch.b99cc81d49d7@nixpkgs.nixlore.dev>
+In-Reply-To: <54938@nixpkgs.nixlore.dev>
+References: <54938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54938/commits/b99cc81d49d7136eca28d350a3033a855234535d
 X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New release
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/iperf/2.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54938
-base-commit: c995ad005e71c9638fcb7216b42c2db740a2ff82
+diff --git a/pkgs/tools/networking/iperf/2.nix b/pkgs/tools/networking/iperf/2.nix
+index 6d26cf591bae..0c90047e05e4 100644
+--- a/pkgs/tools/networking/iperf/2.nix
++++ b/pkgs/tools/networking/iperf/2.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "iperf-2.0.12";
++  name = "iperf-2.0.13";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/iperf2/files/${name}.tar.gz";
+-    sha256 = "0ii6sgp62x9ly2gyk00w58dy9qwcw2kvhhcfa7v16jr6n4gnazrn";
++    sha256 = "1bbq6xr0vrd88zssfiadvw3awyn236yv94fsdl9q2sh9cv4xx2n8";
+   };
+ 
+   hardeningDisable = [ "format" ];
