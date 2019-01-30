@@ -1,15 +1,17 @@
-From: "dlifanov" <dlifanov@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/grafana:_add_provisioning_of_pre-configur?= =?utf-8?q?ed_Grafana_with_dashb=E2=80=A6?=
-Date: Wed, 30 Jan 2019 11:21:51 +0000
-Message-ID: <54561.c458909105@nixpkgs.nixlore.dev>
-In-Reply-To: <54561@nixpkgs.nixlore.dev>
-References: <54561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.coq-extensible-records: init at 1.2.0
+Date: Wed, 30 Jan 2019 11:22:29 +0000
+Message-ID: <54602.r198025311@nixpkgs.nixlore.dev>
+In-Reply-To: <54602@nixpkgs.nixlore.dev>
+References: <54602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54561#issuecomment-458909105
-X-GitHub-Login: dlifanov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54602#pullrequestreview-198025311
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there something to change here or add?
+Approved.
+
+Reviewed-by: vbgl <vbgl@users.noreply.github.com>
