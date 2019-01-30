@@ -1,27 +1,22 @@
-From: "Nadrieril" <Nadrieril@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Fix firefox sync-server
-Date: Wed, 30 Jan 2019 15:04:12 +0000
-Message-ID: <54739.rc252293800@nixpkgs.nixlore.dev>
-In-Reply-To: <54739.rc252040795@nixpkgs.nixlore.dev>
-References: <54739@nixpkgs.nixlore.dev> <54739.rc252040795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vmware: move from services to virtualisation and add support for paravirtual controller
+Date: Wed, 30 Jan 2019 15:08:57 +0000
+Message-ID: <54917.rc252295868@nixpkgs.nixlore.dev>
+In-Reply-To: <54917.patch.d5d3184e2465@nixpkgs.nixlore.dev>
+References: <54917@nixpkgs.nixlore.dev> <54917.patch.d5d3184e2465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54739#discussion_r252293800
-X-GitHub-Login: Nadrieril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54917#discussion_r252295868
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/serversyncstorage/default.nix b/pkgs/development/python-modules/serversyncstorage/default.nix
-> @@ -35,7 +37,9 @@ buildPythonPackage rec {
-> [...]
+> diff --git a/nixos/modules/virtualisation/vmware-guest.nix b/nixos/modules/virtualisation/vmware-guest.nix
+> @@ -25,6 +23,8 @@ in
+>        message = "VMWare guest is not currently supported on ${pkgs.stdenv.system}";
+>      } ];
 >  
-> -  meta = {
-> -    broken = true; # 2018-11-04
-> +  meta = with stdenv.lib; {
-> +    description = "The SyncServer server software, as used by Firefox Sync";
-> +    homepage = "https://github.com/mozilla-services/server-syncstorage";
-> +    license = licenses.mpl20;
->    };
+> +    boot.initrd.kernelModules = [ "vmw_pvscsi" ];
 
-Yes. I added myself to `meta.maintainers`.
+this is more than just renaming
