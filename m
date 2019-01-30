@@ -1,19 +1,18 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] django: CVE-2019-3498
-Date: Wed, 30 Jan 2019 14:42:54 +0000
-Message-ID: <54940.r198112616@nixpkgs.nixlore.dev>
-In-Reply-To: <54940@nixpkgs.nixlore.dev>
-References: <54940@nixpkgs.nixlore.dev>
+Subject: Remove pythonPackages.django_2_0 before 19.03 release
+Date: Wed, 30 Jan 2019 14:43:29 +0000
+Message-ID: <54943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54940#pullrequestreview-198112616
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54943
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+According to https://www.djangoproject.com/download/#supported-versions, Django 2.0 will reach EOL in April 2019, i.e. just after the release of 19.03. Better not include it in the first place.
 
-Looks good to me. I have  built locally the different versions, not tested them.
+cc @georgewhewell @lsix
 
-Reviewed-by: lsix <lsix@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/54943
