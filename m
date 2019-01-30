@@ -1,21 +1,25 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/httpd: rename apache log files to have a .log file extension
-Date: Wed, 30 Jan 2019 23:05:29 +0000
-Message-ID: <54529.c459146298@nixpkgs.nixlore.dev>
-In-Reply-To: <54529@nixpkgs.nixlore.dev>
-References: <54529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib/modules: Change mkAliasOptionModule to use the priority for the alias
+Date: Wed, 30 Jan 2019 23:11:06 +0000
+Message-ID: <54528.rc252476694@nixpkgs.nixlore.dev>
+In-Reply-To: <54528.patch.dcbd13631964@nixpkgs.nixlore.dev>
+References: <54528@nixpkgs.nixlore.dev> <54528.patch.dcbd13631964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54529#issuecomment-459146298
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54528#discussion_r252476694
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@danbst sure logrotate understands it, but then logrotate will start rotating the rotation files as they end up in the same directory.
+> diff --git a/lib/tests/modules/alias-with-priority-can-override.nix b/lib/tests/modules/alias-with-priority-can-override.nix
+> @@ -32,7 +32,7 @@ with lib;
+>  
+>    imports = [
+>      # Create an alias for the "enable" option.
+> -    (mkAliasOptionModuleWithPriority [ "enableAlias" ] [ "enable" ])
+> +    (mkAliasOptionModule [ "enableAlias" ] [ "enable" ])
+>  
+>      # Disable the aliased option, but with a default (low) priority so it
 
-Yeah mod_journald isn't out until apache 2.5 and this change would sure make things better until then...
-
-Let me write up some release notes mentioning the change in file names and we can leave the journald stuff alone until 2.5 is out.
-
-Sound reasonable?
+the comment says `with a default (low) priority`, but actual code is `enableAlias = lib.mkForce false;`
