@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: link libXcursor when using lucid toolkit
-Date: Wed, 30 Jan 2019 08:15:05 +0000
-Message-ID: <54916.r197946596@nixpkgs.nixlore.dev>
-In-Reply-To: <54916@nixpkgs.nixlore.dev>
-References: <54916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] compton-git: 2 -> 5
+Date: Wed, 30 Jan 2019 08:15:10 +0000
+Message-ID: <54914.merged.1548836110@nixpkgs.nixlore.dev>
+In-Reply-To: <54914@nixpkgs.nixlore.dev>
+References: <54914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54916#pullrequestreview-197946596
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54914
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as b35cee11605f1e45a66863f411295496b0db4c4b.
