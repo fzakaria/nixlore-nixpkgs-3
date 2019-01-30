@@ -1,59 +1,86 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pydantic: init at 0.23
-Date: Wed, 30 Jan 2019 00:12:13 +0000
-Message-ID: <54907.patch.abbac54cdcde@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.just-start: init at 2019-03-30
+Date: Wed, 30 Jan 2019 00:12:14 +0000
+Message-ID: <54907.patch.0a3adf79329c@nixpkgs.nixlore.dev>
 In-Reply-To: <54907@nixpkgs.nixlore.dev>
 References: <54907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54907/commits/abbac54cdcded64f041097e006c7d1e9ace9c331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54907/commits/0a3adf79329c37d16ea4cd7d82ad6da20b3dc3c7
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+* updated for review feedback, thanks!
+* update to latest, since been while since submitted :)
+* now using poetry/pyproject (TIL about those)
 ---
- .../python-modules/pydantic/default.nix       | 20 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/development/python-modules/pydantic/default.nix
+ pkgs/applications/misc/just-start/default.nix | 44 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/applications/misc/just-start/default.nix
 
-diff --git a/pkgs/development/python-modules/pydantic/default.nix b/pkgs/development/python-modules/pydantic/default.nix
+diff --git a/pkgs/applications/misc/just-start/default.nix b/pkgs/applications/misc/just-start/default.nix
 new file mode 100644
-index 000000000000..0244656eeb34
+index 000000000000..426ce49fec2f
 --- /dev/null
-+++ b/pkgs/development/python-modules/pydantic/default.nix
-@@ -0,0 +1,20 @@
-+{ buildPythonPackage, fetchPypi, lib, ujson, email_validator }:
++++ b/pkgs/applications/misc/just-start/default.nix
+@@ -0,0 +1,44 @@
++{ stdenv, lib, buildPythonApplication, fetchFromGitHub, isPy3k, pexpect, urwid, toml, pydantic, poetry
++, pytest, pytest-mock, coverage
++ }:
 +
-+buildPythonPackage rec {
-+  pname = "pydantic";
-+  version = "0.23";
++buildPythonApplication rec {
++  pname = "just-start";
++  version = "2019-03-30";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "13k8mysyrqp2jsd23sjv9r4lpkzrq2lbrnxkz36f3d56x421idsq";
++  src = fetchFromGitHub {
++    owner = "AliGhahraei";
++    repo = pname;
++    rev = "3c4a6102f304d1e58b8f0e116b607a1355c6544a";
++    sha256 = "0wg0nc7xglj1dw6c95nw08hvnxgqzdr4rc8cgv94yyx3ibfnscz6";
 +  };
 +
-+  buildInputs = [ ujson email_validator ];
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace 'pydantic = "^0.21.0"' \
++                'pydantic = ">=0.21.0"'
++  '';
++
++  format = "pyproject";
++
++  buildInputs = [ poetry ];
++  propagatedBuildInputs = [ pexpect urwid toml pydantic ];
++
++  LC_ALL = "C.UTF-8";
++
++  preCheck = ''
++    export HOME=$(mktemp -d)
++  '';
++
++  checkInputs = [ pytest pytest-mock coverage ];
++  doCheck = false; # check phase?
++
++  disabled = !isPy3k;
 +
 +  meta = with lib; {
-+    description = "Data validation and settings management using python type hinting";
-+    homepage = https://pydantic-docs.helpmanual.io/;
-+    license = licenses.mit;
++    description = "An app to defeat procrastination (terminal pomodoro w/taskwarrior)";
++    license = licenses.gpl3;
++    homepage = https://github.com/AliGhahraei/just-start;
 +    maintainers = with maintainers; [ dtzWill ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 201ae974b910..d4820cb30ec9 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3772,6 +3772,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5d86322a3508..ddf700200e1c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3737,6 +3737,8 @@ in
+   jupyter = callPackage ../applications/editors/jupyter { };
  
-   pycurl2 = callPackage ../development/python-modules/pycurl2 { };
+   jupyter-kernel = callPackage ../applications/editors/jupyter/kernel.nix { };
++  
++  just-start = python3Packages.callPackage ../applications/misc/just-start { };
  
-+  pydantic = callPackage ../development/python-modules/pydantic { };
-+
-   pydispatcher = callPackage ../development/python-modules/pydispatcher { };
+   jwhois = callPackage ../tools/networking/jwhois { };
  
-   pydot = callPackage ../development/python-modules/pydot {
