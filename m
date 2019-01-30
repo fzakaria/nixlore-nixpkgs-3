@@ -1,29 +1,25 @@
 From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] mautrix-telegram: init at 0.4.0.post1
-Date: Wed, 30 Jan 2019 08:47:11 +0000
-Message-ID: <54893.rc252160775@nixpkgs.nixlore.dev>
-In-Reply-To: <54893.rc252035218@nixpkgs.nixlore.dev>
-References: <54893@nixpkgs.nixlore.dev> <54893.rc252035218@nixpkgs.nixlore.dev>
+Date: Wed, 30 Jan 2019 08:48:45 +0000
+Message-ID: <54893.rc252161240@nixpkgs.nixlore.dev>
+In-Reply-To: <54893.rc252035638@nixpkgs.nixlore.dev>
+References: <54893@nixpkgs.nixlore.dev> <54893.rc252035638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54893#discussion_r252160775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54893#discussion_r252161240
 X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/future-fstrings/default.nix b/pkgs/development/python-modules/future-fstrings/default.nix
-> @@ -0,0 +1,21 @@
-> [...]
-> +    sha256 = "891c5d5f073b3e3ff686bebde0a4c45c479065f45c8cbd6de19323d5a50738a8";
-> +  };
+> diff --git a/pkgs/development/python-modules/mautrix-telegram/default.nix b/pkgs/development/python-modules/mautrix-telegram/default.nix
+> @@ -0,0 +1,51 @@
+> +{ lib, stdenv, python3 }:
 > +
-> +  doCheck = false;
+> +let
 > +
-> +  meta = with stdenv.lib; {
-> +    homepage = https://github.com/asottile/future-fstrings;
-> +    description = "A backport of fstrings to python<3.6";
+> +  localPython = python3.override {
 
-This will also don't work: https://github.com/tulir/mautrix-telegram/pull/272
+https://github.com/tulir/mautrix-telegram/wiki/Bridge-setup
 
-It's because this library rely on a particular encoding header
+It's the `alembic upgrade head` step that is importing mautrix-telegram
