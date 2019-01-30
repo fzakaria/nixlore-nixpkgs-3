@@ -1,34 +1,34 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "eyjhbb@gmail.com" <eyjhbb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] betterlockscreen: init at 3.0.1
-Date: Wed, 30 Jan 2019 22:01:59 +0000
-Message-ID: <54966@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: added eyJhb to the maintainers list
+Date: Wed, 30 Jan 2019 22:02:00 +0000
+Message-ID: <54966.patch.e4d2bc657e48@nixpkgs.nixlore.dev>
+In-Reply-To: <54966@nixpkgs.nixlore.dev>
+References: <54966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54966/commits/e4d2bc657e48f32af1f2dbd0866751bf98a3c953
 X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Getting betterlockscreen into the repo
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54966
-base-commit: e27e11480323db005ab62ef477eb1fd28b6b62f5
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index cf02bc641518..6670b44f6409 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1495,6 +1495,11 @@
+     github = "expipiplus1";
+     name = "Joe Hermaszewski";
+   };
++  eyjhb = {
++    email = "eyjhbb@gmail.com";
++    github = "eyJhb";
++    name = "eyJhb";
++  };
+   f--t = {
+     email = "git@f-t.me";
+     github = "f--t";
