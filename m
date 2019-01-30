@@ -1,27 +1,27 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] betterlockscreen: init at 3.0.1
-Date: Wed, 30 Jan 2019 22:07:09 +0000
-Message-ID: <54966.rc252457746@nixpkgs.nixlore.dev>
-In-Reply-To: <54966.patch.16a360099da9@nixpkgs.nixlore.dev>
-References: <54966@nixpkgs.nixlore.dev> <54966.patch.16a360099da9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chromium: 71.0.3578.98 -> 72.0.3626.81
+Date: Wed, 30 Jan 2019 22:09:46 +0000
+Message-ID: <54960.c459129846@nixpkgs.nixlore.dev>
+In-Reply-To: <54960@nixpkgs.nixlore.dev>
+References: <54960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54966#discussion_r252457746
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54960#issuecomment-459129846
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/screensavers/betterlockscreen/default.nix b/pkgs/misc/screensavers/betterlockscreen/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +  patches = [ (substituteAll {
-> +    src = ./replace-i3lock.patch;
-> +  })];
-> +
-> +  # unpack fetches and unpatcks
-> +  # patch patches for i3lock to i3lock-color
-> +  # install wraps the program, with all the dependencies
-> +  phases = ["unpackPhase" "patchPhase" "postInstall"];
+Do not merge, I am not hearing any sound output with ALSA in Chromium 72:
 
-it is not good to override phases, you should be able to  just drop this line.
+```
+ALSA lib conf.c:3943:(snd_config_update_r) Cannot access file /nix/store/z6xww8cyf59sld729qinzh6ji51kq6ap-alsa-lib-1.1.7/share/alsa/alsa.conf
+ALSA lib conf.c:3943:(snd_config_update_r) Cannot access file /nix/store/z6xww8cyf59sld729qinzh6ji51kq6ap-alsa-lib-1.1.7/share/alsa/alsa.conf
+[...]
+ALSA lib conf.c:3943:(snd_config_update_r) Cannot access file /nix/store/z6xww8cyf59sld729qinzh6ji51kq6ap-alsa-lib-1.1.7/share/alsa/alsa.conf
+ALSA lib pcm.c:2636:(snd_pcm_open_noupdate) Unknown PCM default
+ALSA lib conf.c:3943:(snd_config_update_r) Cannot access file /nix/store/z6xww8cyf59sld729qinzh6ji51kq6ap-alsa-lib-1.1.7/share/alsa/alsa.conf
+ALSA lib pcm.c:2636:(snd_pcm_open_noupdate) Unknown PCM plug:default
+```
+
+71 works fine.
