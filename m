@@ -1,36 +1,32 @@
-From: "endgame" <endgame@users.noreply.github.com>
+From: "Jack Kelly" <jack@jackkelly.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.posix-pty: dontCheck
-Date: Wed, 30 Jan 2019 08:02:52 +0000
-Message-ID: <54918@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.posix-pty: dontCheck
+Date: Wed, 30 Jan 2019 08:02:53 +0000
+Message-ID: <54918.patch.ff3c60b338cf@nixpkgs.nixlore.dev>
+In-Reply-To: <54918@nixpkgs.nixlore.dev>
+References: <54918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54918/commits/ff3c60b338cfecdd6c80db77ac5c28ec1f9adad2
 X-GitHub-Login: endgame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 The test program does not exit gracefully.
 See https://github.com/merijn/posix-pty/issues/12
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-common.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54918
-base-commit: 37a4dce98264cc34d71ed3412445de1039f55361
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 74457868da2d..3ff96bf25449 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -358,6 +358,7 @@ self: super: {
+   persistent-redis = dontCheck super.persistent-redis;
+   pipes-extra = dontCheck super.pipes-extra;
+   pipes-websockets = dontCheck super.pipes-websockets;
++  posix-pty = dontCheck super.posix-pty; # https://github.com/merijn/posix-pty/issues/12
+   postgresql-binary = dontCheck super.postgresql-binary; # needs a running postgresql server
+   postgresql-simple-migration = dontCheck super.postgresql-simple-migration;
+   process-streaming = dontCheck super.process-streaming;
