@@ -1,15 +1,21 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "ToxicFrog" <ToxicFrog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] nixos/munin: New options (and some bugfixes) for service configuration
-Date: Mon, 28 Jan 2019 19:28:46 +0000
-Message-ID: <51980.c458268033@nixpkgs.nixlore.dev>
+Date: Wed, 30 Jan 2019 23:27:47 +0000
+Message-ID: <51980.c459152294@nixpkgs.nixlore.dev>
 In-Reply-To: <51980@nixpkgs.nixlore.dev>
 References: <51980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51980#issuecomment-458268033
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51980#issuecomment-459152294
+X-GitHub-Login: ToxicFrog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can agree with everything in this PR, but d2de4ccab1551fc04d206fa1ab967d7e09e4665a is a bit of an oddball. I've never seen an option do such auto-patching in the hopes that it works, but I guess it can't hurt to try it. Are you using those options yourself and have found those patches to be enough for your stuff?
+I am using those options, yes, and I found that to be sufficient. I have a checkout of munin-contrib that I point `extraAutoPlugins` at, and while hardcoded `/bin/` and `/sbin/` paths aren't really used in the mainline munin plugins, they are extremely common in munin-contrib (either directly, or by manually setting `PATH=/bin/:/usr/bin/:/sbin/:/usr/sbin/` at the start of the file or similar).
+
+This quick and dirty patch probably doesn't catch _everything_, but it's sufficient to get the plugins I wanted working and it doesn't seem to break anything that wasn't already not working.
+
+That said, I think the _right_ approach here is to have a separate munin-contrib Nix package and apply these fixes as part of the build process, and/or try to get patches upstreamed to remove hardcoded executable paths from contrib. This was just much faster to do, since I was already working in this file.
+
+I don't feel particularly strongly about `internAndFixPlugins`; if you think it's too gross and/or dangerous to be part of the options, I can apply it to my checkout of munin-contrib in place and remove the autopatching behaviour from `extraPlugins` and `extraAutoPlugins`.
