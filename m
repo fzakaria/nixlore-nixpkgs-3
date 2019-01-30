@@ -1,35 +1,36 @@
-From: "tollb" <tollb@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wrap-gapps-hook.sh: only wrap links when required
-Date: Wed, 30 Jan 2019 13:56:39 +0000
-Message-ID: <54909.rc252265254@nixpkgs.nixlore.dev>
-In-Reply-To: <54909.rc252170028@nixpkgs.nixlore.dev>
-References: <54909@nixpkgs.nixlore.dev> <54909.rc252170028@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] django: [18.09] CVE-2019-3498
+Date: Wed, 30 Jan 2019 13:57:01 +0000
+Message-ID: <54941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54909#discussion_r252265254
-X-GitHub-Login: tollb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54941
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/wrap-gapps-hook.sh b/pkgs/build-support/setup-hooks/wrap-gapps-hook.sh
-> @@ -36,16 +36,38 @@ wrapGAppsHook() {
-> [...]
-> +
-> +    # wrap links to binaries that point outside targetDirs
-> +    # Note: links to binaries within targetDirs do not need
-> +    #       to be wrapped as the binaries have already been wrapped
-> +    find "${targetDirsThatExist[@]}" -type l -xtype f -executable -print0 \
-> +      | while IFS= read -r -d '' linkPath; do
-> +        linkPathReal=$(realpath "${linkPath}")
-> +        for targetPath in "${targetDirsRealPath[@]}"; do
+###### Motivation for this change
+Backport of https://github.com/NixOS/nixpkgs/pull/54940.
 
-@Mic92 Thanks for the review and for the nix-review program which proved very helpful in testing.
+###### Things done
 
-I'm not sure if an associative array will help here as the comparison at line 63 is intended to match any linkPathReal that starts with the prefix targetPath:
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-`if [[ "$linkPathReal" == "$targetPath"* ]]; then`
+---
 
-In the context of this script, targetDirsRealPath should have at most two elements, so performance should remain linear with respect to iterating over the symbolic links.
+cc @georgewhewell
 
-That said, your comment prompted me to review the code again and I think that there is a bug if neither /bin or /libexec exists in a package. I'll need to fix that!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54941
+base-commit: 23806968dad23611d8c881341d506723b96fc284
