@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant-cli: 0.3.0 -> 0.4.2
-Date: Wed, 30 Jan 2019 07:53:10 +0000
-Message-ID: <54904.c458845901@nixpkgs.nixlore.dev>
-In-Reply-To: <54904@nixpkgs.nixlore.dev>
-References: <54904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidenv: move licenseAccepted condition to androidsdk
+Date: Wed, 30 Jan 2019 07:53:14 +0000
+Message-ID: <54915.r197940449@nixpkgs.nixlore.dev>
+In-Reply-To: <54915@nixpkgs.nixlore.dev>
+References: <54915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54904#issuecomment-458845901
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54915#pullrequestreview-197940449
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build nixosTests.home-assistant
+Approved.
+
+Reviewed-by: Mic92 <Mic92@users.noreply.github.com>
