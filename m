@@ -1,12 +1,12 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python37Packages.django_2_1: 2.1.3 -> 2.1.4
-Date: Wed, 30 Jan 2019 13:57:06 +0000
-Message-ID: <54941.patch.a38319be0501@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python37Packages.django_2_1: 2.1.4 -> 2.1.5
+Date: Wed, 30 Jan 2019 13:57:07 +0000
+Message-ID: <54941.patch.e9a99dd6ccd0@nixpkgs.nixlore.dev>
 In-Reply-To: <54941@nixpkgs.nixlore.dev>
 References: <54941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54941/commits/a38319be0501ea0982719f65eebaaa95b05967b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54941/commits/e9a99dd6ccd0ae1c93a474abcc5c20a99c590918
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,28 +17,28 @@ https://github.com/ryantm/nixpkgs-update tools. This update was made
 based on information from
 https://repology.org/metapackage/python3.7-django/versions
 
-(cherry picked from commit 375f2c23dd5cf56d07a5352081d3d0bd7a247e3e)
+(cherry picked from commit 0f5b4ecbeadaf26aeded2eb791a5739d9db18fba)
 ---
  pkgs/development/python-modules/django/2_1.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/django/2_1.nix b/pkgs/development/python-modules/django/2_1.nix
-index adda83ce7158..57a3198b4d1f 100644
+index 57a3198b4d1f..ab2e83e33705 100644
 --- a/pkgs/development/python-modules/django/2_1.nix
 +++ b/pkgs/development/python-modules/django/2_1.nix
 @@ -6,13 +6,13 @@
  
  buildPythonPackage rec {
    pname = "Django";
--  version = "2.1.3";
-+  version = "2.1.4";
+-  version = "2.1.4";
++  version = "2.1.5";
  
    disabled = !isPy3k;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "05k990b9zbj0nfkdcn13f5hg7ppfx9vffz5s0m66imd3mmlb5yhz";
-+    sha256 = "1mxbrqdzim3xcy18dmd08xh2am0q7whbf0nf6bmnrl43802m3386";
+-    sha256 = "1mxbrqdzim3xcy18dmd08xh2am0q7whbf0nf6bmnrl43802m3386";
++    sha256 = "1hwqqsfg8jgnn039yxrq6xrksk11y7vwpfvba6lk01c3v8c3jffn";
    };
  
    patches = stdenv.lib.optionals withGdal [
