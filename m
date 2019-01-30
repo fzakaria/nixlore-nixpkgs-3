@@ -1,25 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mautrix-telegram: init at 0.4.0.post1
-Date: Wed, 30 Jan 2019 09:28:26 +0000
-Message-ID: <54893.rc252174885@nixpkgs.nixlore.dev>
-In-Reply-To: <54893.rc252035638@nixpkgs.nixlore.dev>
-References: <54893@nixpkgs.nixlore.dev> <54893.rc252035638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fdroidserver: 2016-05-31 -> 1.1
+Date: Wed, 30 Jan 2019 09:33:01 +0000
+Message-ID: <54813.merged.1548840781@nixpkgs.nixlore.dev>
+In-Reply-To: <54813@nixpkgs.nixlore.dev>
+References: <54813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54893#discussion_r252174885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54813
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mautrix-telegram/default.nix b/pkgs/development/python-modules/mautrix-telegram/default.nix
-> @@ -0,0 +1,51 @@
-> +{ lib, stdenv, python3 }:
-> +
-> +let
-> +
-> +  localPython = python3.override {
-
-> It's the alembic upgrade head step that is importing mautrix-telegram
-
-You can use `toPythonModule` for that.
+Merged into master as dfc8ec8da7dac4096a2c2311de5acf6a8b2a9b19.
