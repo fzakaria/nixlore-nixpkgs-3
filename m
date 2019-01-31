@@ -1,15 +1,21 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snpeff: 4.3q -> 4.3t
-Date: Thu, 31 Jan 2019 09:36:33 +0000
-Message-ID: <53677.merged.1548927393@nixpkgs.nixlore.dev>
-In-Reply-To: <53677@nixpkgs.nixlore.dev>
-References: <53677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyznap: init at 1.1.2
+Date: Thu, 31 Jan 2019 10:14:48 +0000
+Message-ID: <53563.rc252606316@nixpkgs.nixlore.dev>
+In-Reply-To: <53563.patch.25ebdc186e6a@nixpkgs.nixlore.dev>
+References: <53563@nixpkgs.nixlore.dev> <53563.patch.25ebdc186e6a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53677
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53563#discussion_r252606316
+X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e27e11480323db005ab62ef477eb1fd28b6b62f5.
+> diff --git a/pkgs/tools/backup/pyznap/default.nix b/pkgs/tools/backup/pyznap/default.nix
+> @@ -0,0 +1,28 @@
+> +{ lib
+> +, buildPythonApplication
+> +, pythonOlder
+
+```pythonOlder``` is not used anywhere and probably should be removed from inputs.
