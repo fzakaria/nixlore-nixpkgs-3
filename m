@@ -1,17 +1,15 @@
-From: "peterromfeldhk" <peterromfeldhk@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.minio: init at 4.0.11
-Date: Thu, 31 Jan 2019 09:17:32 +0000
-Message-ID: <54972.c459272644@nixpkgs.nixlore.dev>
-In-Reply-To: <54972@nixpkgs.nixlore.dev>
-References: <54972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.tableaudocumentapi: init at 0.6
+Date: Thu, 31 Jan 2019 09:18:02 +0000
+Message-ID: <54956.merged.1548926282@nixpkgs.nixlore.dev>
+In-Reply-To: <54956@nixpkgs.nixlore.dev>
+References: <54956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54972#issuecomment-459272644
-X-GitHub-Login: peterromfeldhk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54956
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @peterromfeldhk You are packaging multiple Python packages. Will this lead up to packaging some specific application? If so, please replace these PRs by a single one.
-
-oh ok.. will do.. yes the goal is to have all our project deps managed by nix to make easy nice containers :)
+Merged into master as 518a7b0f8e9dfd26d7bbd2a9f9a1d58131250bc1.
