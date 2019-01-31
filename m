@@ -1,40 +1,63 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: =?utf-8?q?Josef_Kemetm=C3=BCller?= <josef.kemetmueller@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] WIP: Init mayavi at 4.6.1
-Date: Thu, 31 Jan 2019 22:22:52 +0000
-Message-ID: <55016@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] pythonPackages.pyface: init at 6.1.1
+Date: Thu, 31 Jan 2019 22:22:53 +0000
+Message-ID: <55016.patch.ec3f00382d54@nixpkgs.nixlore.dev>
+In-Reply-To: <55016@nixpkgs.nixlore.dev>
+References: <55016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55016/commits/ec3f00382d54a8bf04610f29806678d80f9493e8
 X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This adds the mayavi package. I originally based this on a commit in June 2018 (1d1a4bfb392c7d5d2ca5e0ccd66624b7c9f3aa7e), where the mayavi GUI worked. When I rebased it onto current master, something did break, which now leads to a segmentation fault.
-
-Help is very much appreciated.
-
-Edit:
-The segfault seems to be due to some environment impurity (QT maybe?), since it runs fine when inside a `nix-shell -I nixpkgs=$PWD -p python2Packages.mayavi --pure`,
-Could probably be fixed via: #54525
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pyface/default.nix         | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyface/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55016
-base-commit: 05521bc61b40da18b6169a3ee42f974d8f9f9ad5
+diff --git a/pkgs/development/python-modules/pyface/default.nix b/pkgs/development/python-modules/pyface/default.nix
+new file mode 100644
+index 000000000000..a26d0bdc1a9c
+--- /dev/null
++++ b/pkgs/development/python-modules/pyface/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, fetchPypi, buildPythonPackage
++, setuptools, six, traits, wxPython
++}:
++
++buildPythonPackage rec {
++  pname = "pyface";
++  version = "6.1.1";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1q5rihmhcdyyp44p31f5l4a0mc9m3293rvcnma5p8w0v8j7dbrm7";
++  };
++
++  propagatedBuildInputs = [ setuptools six traits wxPython ];
++
++  doCheck = false; # Needs X server
++
++  meta = with stdenv.lib; {
++    description = "Traits-capable windowing framework";
++    homepage = https://github.com/enthought/pyface;
++    maintainers = with stdenv.lib.maintainers; [ knedlsepp ];
++    license = licenses.bsdOriginal;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 666df8ee53dd..d3980b4959d3 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4610,6 +4610,8 @@ in {
+ 
+   pyext = callPackage ../development/python-modules/pyext { };
+ 
++  pyface = callPackage ../development/python-modules/pyface { };
++
+   pyfantom = callPackage ../development/python-modules/pyfantom { };
+ 
+   pyfma = callPackage ../development/python-modules/pyfma { };
