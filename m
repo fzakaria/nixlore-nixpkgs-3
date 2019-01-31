@@ -1,15 +1,16 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boehm-gc: remove sys_select patch
-Date: Thu, 31 Jan 2019 20:02:24 +0000
-Message-ID: <53622.c459485597@nixpkgs.nixlore.dev>
-In-Reply-To: <53622@nixpkgs.nixlore.dev>
-References: <53622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] litecli: init at 1.0.0
+Date: Thu, 31 Jan 2019 20:45:36 +0000
+Message-ID: <53585.c459499920@nixpkgs.nixlore.dev>
+In-Reply-To: <53585@nixpkgs.nixlore.dev>
+References: <53585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53622#issuecomment-459485597
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53585#issuecomment-459499920
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorted out the merge conflict myself here just to get it over the line.
+@GrahamcOfBorg eval
+@GrahamcOfBorg build litecli
