@@ -1,10 +1,12 @@
-From: "clacke" <clacke@users.noreply.github.com>
+From: =?utf-8?b?Q2xhZXMgV2FsbGluICjpn4vlmInoqqAp?= <claes.wallin@greatsinodevelopment.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] racket{,-minimal}: add cacert to nativeBuildInputs, silence warnings
-Date: Thu, 31 Jan 2019 17:27:49 +0000
-Message-ID: <55004@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] racket{,-minimal}: add cacert to nativeBuildInputs, silence warnings
+Date: Thu, 31 Jan 2019 17:27:50 +0000
+Message-ID: <55004.patch.f0fbed569035@nixpkgs.nixlore.dev>
+In-Reply-To: <55004@nixpkgs.nixlore.dev>
+References: <55004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55004/commits/f0fbed569035513397324e1845a4e118c39906a2
 X-GitHub-Login: clacke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,21 +18,26 @@ While compiling the bundled packages, this happens over and over and
 pollutes the logs.
 
 Having a correct SSL configuration prevents the warnings.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/racket/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55004
-base-commit: 73d5530661783d79f8264e7802d7a4c108053479
+diff --git a/pkgs/development/interpreters/racket/default.nix b/pkgs/development/interpreters/racket/default.nix
+index efe14da5834f..b18ad56da8e0 100644
+--- a/pkgs/development/interpreters/racket/default.nix
++++ b/pkgs/development/interpreters/racket/default.nix
+@@ -1,4 +1,5 @@
+ { stdenv, fetchurl, makeFontsConf, makeWrapper
++, cacert
+ , cairo, coreutils, fontconfig, freefont_ttf
+ , glib, gmp
+ , gtk3
+@@ -60,7 +61,7 @@ stdenv.mkDerivation rec {
+     (stdenv.lib.optionalString stdenv.isDarwin "-framework CoreFoundation")
+   ];
+ 
+-  nativeBuildInputs = [ wrapGAppsHook ];
++  nativeBuildInputs = [ cacert wrapGAppsHook ];
+ 
+   buildInputs = [ fontconfig libffi libtool sqlite gsettings-desktop-schemas gtk3 ]
+     ++ stdenv.lib.optionals stdenv.isDarwin [ libiconv CoreFoundation ];
