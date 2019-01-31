@@ -1,13 +1,13 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vmware: move from services to virtualisation and add support for paravirtual controller
-Date: Thu, 31 Jan 2019 02:05:42 +0000
-Message-ID: <54917.rc252512446@nixpkgs.nixlore.dev>
+Date: Thu, 31 Jan 2019 02:19:16 +0000
+Message-ID: <54917.rc252514399@nixpkgs.nixlore.dev>
 In-Reply-To: <54917.rc252295868@nixpkgs.nixlore.dev>
 References: <54917@nixpkgs.nixlore.dev> <54917.rc252295868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54917#discussion_r252512446
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54917#discussion_r252514399
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,8 @@ Content-Transfer-Encoding: 8bit
 >  
 > +    boot.initrd.kernelModules = [ "vmw_pvscsi" ];
 
-If you did a normal install of NixOS, it would be auto-detected by the installer and placed in ```hardware-configuration.nix``` - did you check that file?
+@peterhoeg ah that makes sense now. I'm using nixops, but I had copied the contents of hardware-configuration.nix onto my nixops box which manages the machine. So I did add it via copy & paste as opposed to explicitly.
 
-So as long as you run a local ```nixos-rebuild``` in the VM, this will not change anything. It becomes necessary when using something like ```nixops``` to push out changes where locally generated/installed .nix files are ignored.
+Are you deploying to vmware over ssh? If so, do you not copy relevant details of hardware-configuration.nix into your nixops server?
+
+PS. sorry for thread hijacking...
