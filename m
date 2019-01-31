@@ -1,35 +1,73 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [18.09] Signal-Desktop backport
-Date: Thu, 31 Jan 2019 11:20:42 +0000
-Message-ID: <54987@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] signal-desktop: 1.18.1 -> 1.19.0
+Date: Thu, 31 Jan 2019 11:20:43 +0000
+Message-ID: <54987.patch.44fc32dca9b4@nixpkgs.nixlore.dev>
+In-Reply-To: <54987@nixpkgs.nixlore.dev>
+References: <54987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54987/commits/44fc32dca9b4c388c890c7ef17407b9914f2a989
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+A new dependency (at-spi2-atk) is required for libatk-bridge-2.0.so.
 
-The current version will expire in 25 days.
+Also libstdc++.so.6 is now required from stdenv.cc.cc.lib (stdenv.cc.cc
+doesn't offer it). The binary will only find libstdc++.so.6 via
+$LD_LIBRARY_PATH (i.e. not via rpath, the run-time search path).
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit e01209f2c7b06fc896ba2af90f83be8b078027cc)
 ---
+ .../instant-messengers/signal-desktop/default.nix        | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54987
-base-commit: 5769ebc21a2ff2e0a88d38c65b0e56241bb57dcb
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+index 2f7f3c5836af..9dd9a0d33345 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, lib, fetchurl, dpkg, wrapGAppsHook
+-, gnome2, gtk3, atk, cairo, pango, gdk_pixbuf, glib, freetype, fontconfig
++, gnome2, gtk3, atk, at-spi2-atk, cairo, pango, gdk_pixbuf, glib, freetype, fontconfig
+ , dbus, libX11, xorg, libXi, libXcursor, libXdamage, libXrandr, libXcomposite
+ , libXext, libXfixes, libXrender, libXtst, libXScrnSaver, nss, nspr, alsaLib
+ , cups, expat, udev, libnotify
+@@ -24,6 +24,7 @@ let
+   rpath = lib.makeLibraryPath [
+     alsaLib
+     atk
++    at-spi2-atk
+     cairo
+     cups
+     dbus
+@@ -49,18 +50,17 @@ let
+     libXtst
+     nspr
+     nss
+-    stdenv.cc.cc
+     udev
+     xorg.libxcb
+   ];
+ 
+ in stdenv.mkDerivation rec {
+   name = "signal-desktop-${version}";
+-  version = "1.18.1";
++  version = "1.19.0";
+ 
+   src = fetchurl {
+     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
+-    sha256 = "1gak6nhv5gk37iv1bfmjx6wf0p1vcln5y29i6fkzmvcrp3j2cmfh";
++    sha256 = "19a585mylbwrxd2m75hgp77ys1r350xkvawq2ysp0cxzr04l46z7";
+   };
+ 
+   phases = [ "unpackPhase" "installPhase" ];
+@@ -84,6 +84,7 @@ in stdenv.mkDerivation rec {
+              --set-rpath ${rpath}:$out/libexec $out/libexec/signal-desktop
+     wrapProgram $out/libexec/signal-desktop \
+       --prefix XDG_DATA_DIRS : "${gtk3}/share/gsettings-schemas/${gtk3.name}/" \
++      --prefix LD_LIBRARY_PATH : "${stdenv.cc.cc.lib}/lib" \
+       ${customLanguageWrapperArgs} \
+       "''${gappsWrapperArgs[@]}"
+ 
