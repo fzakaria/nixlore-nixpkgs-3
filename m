@@ -1,13 +1,13 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dvc: init at 0.24.3
-Date: Thu, 31 Jan 2019 04:46:18 +0000
-Message-ID: <54530.rc252533839@nixpkgs.nixlore.dev>
+Date: Thu, 31 Jan 2019 08:58:27 +0000
+Message-ID: <54530.rc252580695@nixpkgs.nixlore.dev>
 In-Reply-To: <54530.rc250649961@nixpkgs.nixlore.dev>
 References: <54530@nixpkgs.nixlore.dev> <54530.rc250649961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54530#discussion_r252533839
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54530#discussion_r252580695
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  dvc = callPackage ../applications/version-management/dvc { };
 
-What do you mean?
+I mean you shouldn't use `pythonPackages.callPackage` in `all-packages.nix`.
