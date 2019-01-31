@@ -1,76 +1,37 @@
-From: =?utf-8?q?Josef_Kemetm=C3=BCller?= <josef.kemetmueller@gmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] pythonPackages.mayavi: init at 4.7.0
-Date: Thu, 31 Jan 2019 22:22:58 +0000
-Message-ID: <55016.patch.eb01e6133993@nixpkgs.nixlore.dev>
-In-Reply-To: <55016@nixpkgs.nixlore.dev>
-References: <55016@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] roundcube: add support for third-party plugins
+Date: Thu, 31 Jan 2019 22:31:34 +0000
+Message-ID: <55017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55016/commits/eb01e6133993b2f1a31153af7187728f48b53c48
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55017
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/mayavi/default.nix         | 37 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/mayavi/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/mayavi/default.nix b/pkgs/development/python-modules/mayavi/default.nix
-new file mode 100644
-index 000000000000..d7a821915f20
---- /dev/null
-+++ b/pkgs/development/python-modules/mayavi/default.nix
-@@ -0,0 +1,37 @@
-+{ stdenv, fetchPypi, buildPythonPackage
-+, wxPython, pygments, numpy, vtk, traitsui, envisage, apptools
-+, nose, mock
-+, isPy3k
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "mayavi";
-+  version = "4.7.0";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    extension = "tar.bz2";
-+    sha256 = "02rg4j1vkny2piqn3f728kg34m54kgx396g6h5y7ykz2lk3f3h44";
-+  };
-+
-+  # Discovery of 'vtk' in setuptools is not working properly, due to a missing
-+  # .egg-info in the vtk package. It does however import and run just fine.
-+  postPatch = ''
-+    substituteInPlace mayavi/__init__.py --replace "'vtk'" ""
-+  '';
-+
-+  propagatedBuildInputs = [ wxPython pygments numpy vtk traitsui envisage apptools ];
-+
-+  checkInputs = [ nose mock ];
-+
-+  disabled = isPy3k; # TODO: This would need pyqt5 instead of wxPython
-+
-+  doCheck = false; # Needs X server
-+
-+  meta = with stdenv.lib; {
-+    description = "3D visualization of scientific data in Python";
-+    homepage = https://github.com/enthought/mayavi;
-+    maintainers = with stdenv.lib.maintainers; [ knedlsepp ];
-+    license = licenses.bsdOriginal;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7f4c264921b1..b191f4ea656d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3928,6 +3928,8 @@ in {
- 
-   maya = callPackage ../development/python-modules/maya { };
- 
-+  mayavi = callPackage ../development/python-modules/mayavi { };
-+
-   mccabe = callPackage ../development/python-modules/mccabe { };
- 
-   mechanize = callPackage ../development/python-modules/mechanize { };
+This aims to support roundcube with third-party plugins. Those plugins should be listed in the meta-package `roundcubePlugins` and can be added to the roundcube using `roundcube.withPlugins`.
+
+I also packaged the `persistent_login` plugin to support a remember me checkbox in roundcube.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55017
+base-commit: 65e6d80ecd2bad9db6a3c857060d2cb167a63f93
