@@ -1,46 +1,35 @@
-From: "terlar" <terlar@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchFromGitHub output changed -- cannot build lua-mode
-Date: Thu, 31 Jan 2019 11:37:53 +0000
-Message-ID: <54641.c459313343@nixpkgs.nixlore.dev>
-In-Reply-To: <54641@nixpkgs.nixlore.dev>
-References: <54641@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] percona-server56: 5.6.35-80.0 -> 5.6.43-84.3
+Date: Thu, 31 Jan 2019 11:55:05 +0000
+Message-ID: <54988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54641#issuecomment-459313343
-X-GitHub-Login: terlar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54988
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Trying to debug this I checked this, which I guess is one of the steps which I guess is what @Infinisil was doing:
-```
-$ nix-prefetch-git --no-deepClone git://github.com/immerrr/lua-mode.git 95c64bb5634035630e8c59d10d4a1d1003265743
-Initialized empty Git repository in /tmp/git-checkout-tmp-ONpIaN9L/lua-mode-95c64bb/.git/
-remote: Enumerating objects: 24, done.
-remote: Counting objects: 100% (24/24), done.
-remote: Compressing objects: 100% (21/21), done.
-remote: Total 24 (delta 0), reused 10 (delta 0), pack-reused 0
-Unpacking objects: 100% (24/24), done.
-From git://github.com/immerrr/lua-mode
- * branch            HEAD       -> FETCH_HEAD
-Switched to a new branch 'fetchgit'
-removing `.git'...
+###### Motivation for this change
 
-git revision is 95c64bb5634035630e8c59d10d4a1d1003265743
-path is /nix/store/k8q2802zz5y6x4zk6nkxcdfybgpj7qs5-lua-mode-95c64bb
-git human-readable version is -- none --
-Commit date is 2019-01-13 13:50:39 +0300
-hash is 1mra4db25ds64526dsj8m5yv0kfq3lgggjh1x6xmqypdaryddbcp
-{
-  "url": "git://github.com/immerrr/lua-mode.git",
-  "rev": "95c64bb5634035630e8c59d10d4a1d1003265743",
-  "date": "2019-01-13T13:50:39+03:00",
-  "sha256": "1mra4db25ds64526dsj8m5yv0kfq3lgggjh1x6xmqypdaryddbcp",
-  "fetchSubmodules": false
-}
-```
+Update and unbreak package. Tested by setting `services.mysql.package = pkgs.percona-server56` in `nixos/tests/mysql.nix` (and increasing `virtualisation.memorySize`).
 
-When I searched for the new hash on github I found @jwiegley had added the new hash as an override:
-https://github.com/jwiegley/nix-config/commit/103bcb6f9233ad28f55c297f87ec53d82e704987#diff-1fbf255f21bddf22c0f9c81fbe448bcfR823
+###### Things done
 
-So I am doing the same for now. In case anyone wants a temporary workaround.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54988
+base-commit: f94e0252f387c644bd28d62401b7d7470fb45eca
