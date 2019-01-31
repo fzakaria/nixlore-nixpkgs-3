@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm7: replace patch with official upstream commit
-Date: Thu, 31 Jan 2019 19:44:41 +0000
-Message-ID: <54998.merged.1548963881@nixpkgs.nixlore.dev>
-In-Reply-To: <54998@nixpkgs.nixlore.dev>
-References: <54998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: (re)take into account extraConfig
+Date: Thu, 31 Jan 2019 19:46:12 +0000
+Message-ID: <54977.merged.1548963972@nixpkgs.nixlore.dev>
+In-Reply-To: <54977@nixpkgs.nixlore.dev>
+References: <54977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54998
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54977
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 442a74bdf896db0ddcb750c57e9d58eb17d06769.
+Merged into master as bc84a22989c872bc514a78981eb025fd378af3ca.
