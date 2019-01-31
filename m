@@ -1,15 +1,15 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "jcrben" <jcrben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/networking: add hostname to /etc/hosts by default, simplify
-Date: Wed, 30 Jan 2019 15:03:59 +0000
-Message-ID: <47241.c458976529@nixpkgs.nixlore.dev>
-In-Reply-To: <47241@nixpkgs.nixlore.dev>
-References: <47241@nixpkgs.nixlore.dev>
+Subject: Re: Clear reproduction of Qt versions mismatch causing plasma failure
+Date: Thu, 31 Jan 2019 06:42:24 +0000
+Message-ID: <47552.c459234240@nixpkgs.nixlore.dev>
+In-Reply-To: <47552@nixpkgs.nixlore.dev>
+References: <47552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47241#issuecomment-458976529
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47552#issuecomment-459234240
+X-GitHub-Login: jcrben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So by no means a problem with this PR but I wanted to note that this broke my dnsmasq configuration. The server that had dnsmasq running would return its ip address along with `127.0.1.1`. which would cause that when I would try to ssh into the dnsmasq server it would instead ssh into localhost. This was my fault for using `/etc/hosts` in the `addn-hosts` option. Hope this may help someone in the future if they run into this issue. I instead created another `/etc/dnsmasq.hosts` file with `environment.etc = { "dnsmasq.hosts".text = ''..........''};`
+fyi, followed your steps and it went down exactly as you described - I saw a message `The option `virtualisation.memorySize' defined in `/home/ben/repro-kde-plugins/configuration.nix' does not exist` but it didn't seem to affect the build.
