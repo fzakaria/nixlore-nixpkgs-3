@@ -1,15 +1,27 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lua-5 setup-hook: quiet noisy 'cd -' printing path repeatedly
-Date: Thu, 31 Jan 2019 04:54:34 +0000
-Message-ID: <54961.merged.1548910474@nixpkgs.nixlore.dev>
-In-Reply-To: <54961@nixpkgs.nixlore.dev>
-References: <54961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Backport fixes to Dask and Distributed to release-18.09
+Date: Thu, 31 Jan 2019 04:55:46 +0000
+Message-ID: <54974.rc252534949@nixpkgs.nixlore.dev>
+In-Reply-To: <54974.patch.fcd7df5ea83c@nixpkgs.nixlore.dev>
+References: <54974@nixpkgs.nixlore.dev> <54974.patch.fcd7df5ea83c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54961
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54974#discussion_r252534949
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5a891890913d22278048c7280f489851fa48081.
+> diff --git a/pkgs/development/python-modules/pytest-repeat/default.nix b/pkgs/development/python-modules/pytest-repeat/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +, fetchPypi
+> +, setuptools_scm
+> +, pytest
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "pytest-repeat";
+> +  version = "0.6.0";
+
+similarly for this package.
