@@ -1,25 +1,37 @@
 From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] compton-git: 2 -> 5
-Date: Thu, 31 Jan 2019 23:19:44 +0000
-Message-ID: <54914.c459544611@nixpkgs.nixlore.dev>
-In-Reply-To: <54914@nixpkgs.nixlore.dev>
-References: <54914@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mesa: 18.3.2 -> 18.3.3
+Date: Thu, 31 Jan 2019 23:21:08 +0000
+Message-ID: <55019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54914#issuecomment-459544611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55019
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Kinda, yeah O:).  Development is moderately active upstream,
-hopefully a new release is cut soon.. that doesn't have these problems
-:).
+https://www.mesa3d.org/relnotes/18.3.3.html
 
-On Wed, 30 Jan 2019 00:16:49 -0800, Jörg Thalheim <notifications@github.com> wrote:
-> Did I merge this too fast?
->
-> --
-> You are receiving this because you authored the thread.
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/pull/54914#issuecomment-458852034Non-text part: text/html
+###### Motivation for this change
+
+Bug fixes primarily, it looks like! :)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55019
+base-commit: 2183d3167eda2c3bdaafffb123512873fde46a96
