@@ -1,27 +1,15 @@
-From: "peterromfeldhk" <peterromfeldhk@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.yubico-client: init at 1.10.0
-Date: Thu, 31 Jan 2019 04:49:23 +0000
-Message-ID: <54973.rc252534202@nixpkgs.nixlore.dev>
-In-Reply-To: <54973.rc252529093@nixpkgs.nixlore.dev>
-References: <54973@nixpkgs.nixlore.dev> <54973.rc252529093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua-5 setup-hook: quiet noisy 'cd -' printing path repeatedly
+Date: Thu, 31 Jan 2019 04:54:34 +0000
+Message-ID: <54961.merged.1548910474@nixpkgs.nixlore.dev>
+In-Reply-To: <54961@nixpkgs.nixlore.dev>
+References: <54961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54973#discussion_r252534202
-X-GitHub-Login: peterromfeldhk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54961
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/yubico-client/default.nix b/pkgs/development/python-modules/yubico-client/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "0skkmrpvpb1pwyqjf3lh9vq46xagvwdx9kagpdbba2v5dgrk34d1";
-> +  };
-> +
-> +  propagatedBuildInputs = [ requests ];
-> +
-> +  doCheck = false;
-
-i guess i can do anther fetchfromgit
+Merged into master as e5a891890913d22278048c7280f489851fa48081.
