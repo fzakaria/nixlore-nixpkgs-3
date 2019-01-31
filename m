@@ -1,15 +1,17 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireguard-tools: 0.0.20181218 -> 0.0.20190123
-Date: Thu, 31 Jan 2019 15:28:46 +0000
-Message-ID: <54654.merged.1548948526@nixpkgs.nixlore.dev>
-In-Reply-To: <54654@nixpkgs.nixlore.dev>
-References: <54654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidenv: move licenseAccepted condition to androidsdk
+Date: Thu, 31 Jan 2019 15:31:20 +0000
+Message-ID: <54915.c459387261@nixpkgs.nixlore.dev>
+In-Reply-To: <54915@nixpkgs.nixlore.dev>
+References: <54915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54654
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54915#issuecomment-459387261
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 74ee7f73f83ac9bdc5e723c332b4149b61481b06.
+Yeah it gets kind of awkward with determining each of these right now. I think the situation can improve over time though.
+
+The end goal will be to make a fully built Android toolchain. We are already like 90% of the way there. The big thing left is building BIONIC from source. But until then I want to make sure we keep most of Nixpkgs at least partly Android-compatible.
