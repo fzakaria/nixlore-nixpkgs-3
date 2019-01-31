@@ -1,35 +1,27 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zoom-us: 2.6.149990.1216 -> 2.7.162522.0121
-Date: Thu, 31 Jan 2019 22:32:21 +0000
-Message-ID: <54969.c459532306@nixpkgs.nixlore.dev>
-In-Reply-To: <54969@nixpkgs.nixlore.dev>
-References: <54969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wrap-gapps-hook.sh: only wrap links when required
+Date: Thu, 31 Jan 2019 22:44:22 +0000
+Message-ID: <54909.rc252871383@nixpkgs.nixlore.dev>
+In-Reply-To: <54909.patch.bbb2f93cee60@nixpkgs.nixlore.dev>
+References: <54909@nixpkgs.nixlore.dev> <54909.patch.bbb2f93cee60@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54969#issuecomment-459532306
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54909#discussion_r252871383
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Strange, I used it for a meeting earlier today!
+> diff --git a/pkgs/build-support/setup-hooks/wrap-gapps-hook.sh b/pkgs/build-support/setup-hooks/wrap-gapps-hook.sh
+> @@ -36,16 +36,40 @@ wrapGAppsHook() {
+> [...]
+> +          linkPathReal=$(realpath "${linkPath}")
+> +          for targetPath in "${targetDirsRealPath[@]}"; do
+> +            if [[ "$linkPathReal" == "$targetPath"* ]]; then
+> +              echo "Not wrapping link: '$linkPath' (already wrapped)"
+> +              continue 2
+> +            fi
+> +          done
+> +        echo "Wrapping link: '$linkPath'"
 
-Does zoom-us from the same tree but without the update also crash?
-
-My best/only guess is that it's the classic Qt-version mixup,
-but if so I'd expect crashing regardless of version of zoom-us...
-
-Does that explain what you're seeing? *hopeful face*
-
-On Thu, 31 Jan 2019 13:45:17 -0800, Danylo Hlynskyi <notifications@github.com> wrote:
-> @dtzWill I get this:
-> ```
-> [nix-shell:~/.cache/nix-review/pr-54969]$ zoom-us
-> zoom started.
-> Segmentation fault
-> ```
->
-> --
-> You are receiving this because you were mentioned.
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/pull/54969#issuecomment-459517978Non-text part: text/html
+The indentation here is off.
