@@ -1,27 +1,19 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snpeff: 4.3q -> 4.3t
-Date: Thu, 31 Jan 2019 04:16:28 +0000
-Message-ID: <53677.rc252530194@nixpkgs.nixlore.dev>
-In-Reply-To: <53677.rc246323886@nixpkgs.nixlore.dev>
-References: <53677@nixpkgs.nixlore.dev> <53677.rc246323886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openblas: 0.3.4 -> 0.3.5, rework a bit
+Date: Thu, 31 Jan 2019 05:11:25 +0000
+Message-ID: <53972.c459217926@nixpkgs.nixlore.dev>
+In-Reply-To: <53972@nixpkgs.nixlore.dev>
+References: <53972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53677#discussion_r252530194
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53972#issuecomment-459217926
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/biology/snpeff/default.nix b/pkgs/applications/science/biology/snpeff/default.nix
-> @@ -2,11 +2,11 @@
-> [...]
->    name = "snpeff-${version}";
-> -  version = "4.3q";
-> +  version = "4.3t";
->  
->    src = fetchurl {
-> -    url = "mirror://sourceforge/project/snpeff/snpEff_v4_3q_core.zip";
-> -    sha256 = "0sxz8zy8wrzcy01hyb1cirwbxqyjw30a2x3q6p4l7zmw2szi7mn1";
-> +    url = "mirror://sourceforge/project/snpeff/snpEff_v4_3t_core.zip";
+FWIW #54886 conflicts with this, I resolved it in my tree with this result: https://github.com/dtzWill/nixpkgs/blob/1c5bfc30a7fcf22138adb8f8441d2c40dda201e1/pkgs/development/libraries/science/math/openblas/default.nix
 
-Thanks, didn't catch that because of caching.
+Quick notes about what was done and why: https://github.com/dtzWill/nixpkgs/commit/1c5bfc30a7fcf22138adb8f8441d2c40dda201e1
+
+Thought I'd share for whoever/whenever master and staging get merged.
