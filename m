@@ -1,15 +1,25 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redmine: 3.4.6 -> 3.4.8
-Date: Thu, 31 Jan 2019 23:07:50 +0000
-Message-ID: <54933.c459541666@nixpkgs.nixlore.dev>
-In-Reply-To: <54933@nixpkgs.nixlore.dev>
-References: <54933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] compton-git: 2 -> 5
+Date: Thu, 31 Jan 2019 23:19:44 +0000
+Message-ID: <54914.c459544611@nixpkgs.nixlore.dev>
+In-Reply-To: <54914@nixpkgs.nixlore.dev>
+References: <54914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54933#issuecomment-459541666
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54914#issuecomment-459544611
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse I've been trying to run `nix-build nixos/tests/redmine.nix` locally and it fails (both before and after the change on both release-18.09 and master). Could you open a PR for the backport (done with `git cherry-pick -x`) so that ofborg could run against it?
+Kinda, yeah O:).  Development is moderately active upstream,
+hopefully a new release is cut soon.. that doesn't have these problems
+:).
+
+On Wed, 30 Jan 2019 00:16:49 -0800, Jörg Thalheim <notifications@github.com> wrote:
+> Did I merge this too fast?
+>
+> --
+> You are receiving this because you authored the thread.
+> Reply to this email directly or view it on GitHub:
+> https://github.com/NixOS/nixpkgs/pull/54914#issuecomment-458852034Non-text part: text/html
