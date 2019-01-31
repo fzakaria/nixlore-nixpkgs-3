@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-generate-config: account for mount points & devices with spaces & tabs in the name
-Date: Thu, 31 Jan 2019 01:46:26 +0000
-Message-ID: <50234.c459182594@nixpkgs.nixlore.dev>
-In-Reply-To: <50234@nixpkgs.nixlore.dev>
-References: <50234@nixpkgs.nixlore.dev>
+Subject: Re: can't open files from gvfs mount
+Date: Thu, 31 Jan 2019 19:09:29 +0000
+Message-ID: <50254.c459467560@nixpkgs.nixlore.dev>
+In-Reply-To: <50254@nixpkgs.nixlore.dev>
+References: <50254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50234#issuecomment-459182594
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50254#issuecomment-459467560
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **Nix community**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review-january/2002/2
+Since the upgrade to 18.09, I have added this logon script, and this has not been an issue for me. It's a little bit cleaner than pkill:
+`sleep 3 ; systemctl --user stop gvfs-daemon`
