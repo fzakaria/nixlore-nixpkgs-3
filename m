@@ -1,26 +1,34 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vmware: move from services to virtualisation and add support for paravirtual controller
-Date: Thu, 31 Jan 2019 02:19:16 +0000
-Message-ID: <54917.rc252514399@nixpkgs.nixlore.dev>
-In-Reply-To: <54917.rc252295868@nixpkgs.nixlore.dev>
-References: <54917@nixpkgs.nixlore.dev> <54917.rc252295868@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] racket: 7.1 -> 7.2
+Date: Thu, 31 Jan 2019 02:29:49 +0000
+Message-ID: <54971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54917#discussion_r252514399
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54971
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/vmware-guest.nix b/nixos/modules/virtualisation/vmware-guest.nix
-> @@ -25,6 +23,8 @@ in
->        message = "VMWare guest is not currently supported on ${pkgs.stdenv.system}";
->      } ];
->  
-> +    boot.initrd.kernelModules = [ "vmw_pvscsi" ];
+###### Motivation for this change
+https://blog.racket-lang.org/2019/01/racket-v7-2.html
 
-@peterhoeg ah that makes sense now. I'm using nixops, but I had copied the contents of hardware-configuration.nix onto my nixops box which manages the machine. So I did add it via copy & paste as opposed to explicitly.
+###### Things done
 
-Are you deploying to vmware over ssh? If so, do you not copy relevant details of hardware-configuration.nix into your nixops server?
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-PS. sorry for thread hijacking...
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54971
+base-commit: c6cd07707bb3488e6a0610ee3db1dab93b25d1ec
