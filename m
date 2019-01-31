@@ -1,38 +1,33 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "peterromfeldhk" <peterromfeldhk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] python: distributed: 1.23.1 -> 1.23.3
-Date: Thu, 31 Jan 2019 03:53:53 +0000
-Message-ID: <54974.patch.5272775da644@nixpkgs.nixlore.dev>
-In-Reply-To: <54974@nixpkgs.nixlore.dev>
-References: <54974@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.python-logstash: init at 0.4.6
+Date: Thu, 31 Jan 2019 03:56:02 +0000
+Message-ID: <54975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54974/commits/5272775da644892b013816af2ade04c75710d61d
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54975
+X-GitHub-Login: peterromfeldhk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e8783b82841b60709e34ebbff9f685b9c7239f33)
----
- pkgs/development/python-modules/distributed/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/distributed/default.nix b/pkgs/development/python-modules/distributed/default.nix
-index 694bc2ce4f94..65d0b1ab77f1 100644
---- a/pkgs/development/python-modules/distributed/default.nix
-+++ b/pkgs/development/python-modules/distributed/default.nix
-@@ -26,12 +26,12 @@
- 
- buildPythonPackage rec {
-   pname = "distributed";
--  version = "1.23.1";
-+  version = "1.23.3";
- 
-   # get full repository need conftest.py to run tests
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "9d4693442efe40e05e4304fe6d8174989c6eb4bad1afe70480c98263ef8e1cdb";
-+    sha256 = "2d48a4de280fd7243ca76f9b12db5fe2486fc89dcdb510c77fa51f51733a04cc";
-   };
- 
-   checkInputs = [ pytest pytest-repeat pytest-faulthandler pytest-timeout mock joblib ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54975
+base-commit: ce8c243699808355e0a550c7bdebf4ca94f0480d
