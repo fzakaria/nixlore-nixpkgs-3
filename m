@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] default to including "man" in outputsToInstall
-Date: Thu, 31 Jan 2019 19:55:13 +0000
-Message-ID: <35884.merged.1548964513@nixpkgs.nixlore.dev>
+Date: Thu, 31 Jan 2019 19:58:32 +0000
+Message-ID: <35884.c459484308@nixpkgs.nixlore.dev>
 In-Reply-To: <35884@nixpkgs.nixlore.dev>
 References: <35884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35884
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35884#issuecomment-459484308
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8020bd6869032e65a55428fa04f2efb81af1e9df.
+!!!! :confetti_ball: :+1: :smile_cat:
