@@ -1,36 +1,36 @@
-From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
+From: "Florian Franzen" <Florian.Franzen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cmake: disable package registry
-Date: Thu, 31 Jan 2019 09:28:56 +0000
-Message-ID: <54982@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cmake: disable package registry
+Date: Thu, 31 Jan 2019 09:28:57 +0000
+Message-ID: <54982.patch.e0e4577c0f4c@nixpkgs.nixlore.dev>
+In-Reply-To: <54982@nixpkgs.nixlore.dev>
+References: <54982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54982/commits/e0e4577c0f4c5ac2353ff36b3f6b6c74f3592dad
 X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Following CMakes own recommendation, we should disable the package registry in nix builds:
-https://cmake.org/cmake/help/latest/manual/cmake-packages.7.html#disabling-the-package-registry
-
-For builds were no home folder is available, the change seems to be mostly cosmetic, as it just removes warning messages, but in the opposite case the package registry would allow CMake to build against arbitrary packages in the registry.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/54982
-base-commit: c2707983ec3fc5f342586d879c5c1a9f6385ddc4
+ pkgs/development/tools/build-managers/cmake/setup-hook.sh | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/tools/build-managers/cmake/setup-hook.sh b/pkgs/development/tools/build-managers/cmake/setup-hook.sh
+index f095103ee044..c21e10bb0616 100755
+--- a/pkgs/development/tools/build-managers/cmake/setup-hook.sh
++++ b/pkgs/development/tools/build-managers/cmake/setup-hook.sh
+@@ -75,6 +75,13 @@ cmakeConfigurePhase() {
+     # And build always Release, to ensure optimisation flags
+     cmakeFlags="-DCMAKE_BUILD_TYPE=${cmakeBuildType:-Release} -DCMAKE_SKIP_BUILD_RPATH=ON $cmakeFlags"
+ 
++    # Disable user package registry to avoid potential side effects
++    # and unecessary attempts to access non-existent home folder
++    # https://cmake.org/cmake/help/latest/manual/cmake-packages.7.html#disabling-the-package-registry
++    cmakeFlags="-DCMAKE_EXPORT_NO_PACKAGE_REGISTRY=ON $cmakeFlags"
++    cmakeFlags="-DCMAKE_FIND_PACKAGE_NO_PACKAGE_REGISTRY=ON $cmakeFlags"
++    cmakeFlags="-DCMAKE_FIND_PACKAGE_NO_SYSTEM_PACKAGE_REGISTRY=ON $cmakeFlags"
++
+     if [ "$buildPhase" = ninjaBuildPhase ]; then
+         cmakeFlags="-GNinja $cmakeFlags"
+     fi
