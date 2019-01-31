@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] roundcube: add support for third-party plugins
-Date: Thu, 31 Jan 2019 22:53:03 +0000
-Message-ID: <55017.c459537880@nixpkgs.nixlore.dev>
-In-Reply-To: <55017@nixpkgs.nixlore.dev>
-References: <55017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redmine: 3.4.6 -> 3.4.8
+Date: Thu, 31 Jan 2019 22:54:04 +0000
+Message-ID: <54933.rc252874164@nixpkgs.nixlore.dev>
+In-Reply-To: <54933.rc252464664@nixpkgs.nixlore.dev>
+References: <54933@nixpkgs.nixlore.dev> <54933.rc252464664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55017#issuecomment-459537880
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54933#discussion_r252874164
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also tested with my personal roundcube instance.
+> diff --git a/pkgs/applications/version-management/redmine/Gemfile.lock b/pkgs/applications/version-management/redmine/Gemfile.lock
+> @@ -1,71 +1,71 @@
+> [...]
+>        tzinfo (~> 1.1)
+> -    addressable (2.5.2)
+> +    addressable (2.6.0)
+>        public_suffix (>= 2.0.2, < 4.0)
+>      arel (6.0.4)
+>      builder (3.2.3)
+> -    capybara (3.9.0)
+> +    capybara (2.18.0)
+
+Sounds right, thank you!
