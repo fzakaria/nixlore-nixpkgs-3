@@ -1,26 +1,40 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcj: fix build on Darwin
-Date: Thu, 31 Jan 2019 20:09:29 +0000
-Message-ID: <54578.rc252821912@nixpkgs.nixlore.dev>
-In-Reply-To: <54578.patch.b9b83748f32b@nixpkgs.nixlore.dev>
-References: <54578@nixpkgs.nixlore.dev> <54578.patch.b9b83748f32b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wine: 4.0-rc5, 3.0.4 -> 4.0
+Date: Thu, 31 Jan 2019 20:13:36 +0000
+Message-ID: <55011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54578#discussion_r252821912
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55011
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/fix-darwin-dylib-names.sh b/pkgs/build-support/setup-hooks/fix-darwin-dylib-names.sh
-> @@ -23,7 +23,14 @@ fixDarwinDylibNames() {
->      for fn in "$@"; do
->          if [ -L "$fn" ]; then continue; fi
->          echo "$fn: fixing dylib"
-> -        install_name_tool -id "$fn" "${flags[@]}" "$fn"
-> +        int_out=$(install_name_tool -id "$fn" "${flags[@]}" "$fn" 2>&1)
-> +        result=$?
-> +        if [ "$result" -ne 0 ] &&
-> +            ! grep "shared library stub file and can't be changed" <<< "$out"
+Update all wine to 4.0 (new stable)
 
-Is there a way to filter out these cases instead of ignoring potential other problems?
+Unstable and staging branches also pinned to 4.0 until next unstable
+release.
+
+###### Motivation for this change
+
+New wine releases.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55011
+base-commit: 6190c120a60a4cf8fbd8f2b060f00b86379cfad8
