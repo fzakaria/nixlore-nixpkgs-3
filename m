@@ -1,74 +1,69 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python.pkgs.isbnlib: init at 3.9.4
-Date: Thu, 31 Jan 2019 18:46:46 +0000
-Message-ID: <55009.patch.451c11f89fe6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python.pkgs.filetype: init at 1.0.2
+Date: Thu, 31 Jan 2019 18:46:47 +0000
+Message-ID: <55009.patch.902809eac682@nixpkgs.nixlore.dev>
 In-Reply-To: <55009@nixpkgs.nixlore.dev>
 References: <55009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55009/commits/451c11f89fe69b5b92bf11b81fc14eca7e9be506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55009/commits/902809eac682daf687d11f630d92b46b30d8612c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/isbnlib/default.nix        | 35 +++++++++++++++++++
+ .../python-modules/filetype/default.nix       | 30 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/isbnlib/default.nix
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/filetype/default.nix
 
-diff --git a/pkgs/development/python-modules/isbnlib/default.nix b/pkgs/development/python-modules/isbnlib/default.nix
+diff --git a/pkgs/development/python-modules/filetype/default.nix b/pkgs/development/python-modules/filetype/default.nix
 new file mode 100644
-index 000000000000..1d16265242a9
+index 000000000000..e47c007b9678
 --- /dev/null
-+++ b/pkgs/development/python-modules/isbnlib/default.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/development/python-modules/filetype/default.nix
+@@ -0,0 +1,30 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, nose
-+, coverage
++, python
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "isbnlib";
-+  version = "3.9.4";
++  pname = "filetype";
++  version = "1.0.2";
 +
-+  # PyPI tarball is missing LICENSE file
-+  # See https://github.com/xlcnd/isbnlib/pull/53
++  # No tests in PyPI tarball
++  # See https://github.com/h2non/filetype.py/pull/33
 +  src = fetchFromGitHub {
-+    owner = "xlcnd";
-+    repo = "isbnlib";
++    owner = "h2non";
++    repo = "filetype.py";
 +    rev = "v${version}";
-+    sha256 = "0gc0k5khf34b4zz56a9zc3rscdhj3bx849lbzgmzpji30sbyy1fh";
++    sha256 = "000gl3q2cadfnmqnbxg31ppc3ak8blzb4nfn75faxbp7b6r5qgr2";
 +  };
 +
-+  checkInputs = [
-+    nose
-+    coverage
-+  ];
-+
-+  # requires network connection
-+  doCheck = false;
++  checkPhase = ''
++    ${python.interpreter} -m unittest discover
++  '';
 +
 +  meta = with lib; {
-+    description = "Extract, clean, transform, hyphenate and metadata for ISBNs";
-+    homepage = https://github.com/xlcnd/isbnlib;
-+    license = licenses.lgpl3;
++    description = "Infer file type and MIME type of any file/buffer";
++    homepage = https://github.com/h2non/filetype.py;
++    license = licenses.mit;
 +    maintainers = with maintainers; [ dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 94253962ba15..6d672834dd3b 100644
+index 6d672834dd3b..7f29e7eace3b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1879,6 +1879,8 @@ in {
+@@ -1745,6 +1745,8 @@ in {
  
-   ipfsapi = callPackage ../development/python-modules/ipfsapi { };
+   fb-re2 = callPackage ../development/python-modules/fb-re2 { };
  
-+  isbnlib = callPackage ../development/python-modules/isbnlib { };
++  filetype = callPackage ../development/python-modules/filetype { };
 +
-   itsdangerous = callPackage ../development/python-modules/itsdangerous { };
+   flexmock = callPackage ../development/python-modules/flexmock { };
  
-   iniparse = callPackage ../development/python-modules/iniparse { };
+   flit = callPackage ../development/python-modules/flit { };
