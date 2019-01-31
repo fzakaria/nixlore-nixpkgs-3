@@ -1,12 +1,12 @@
 From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vmware: move from services to virtualisation and add support for paravirtual controller
-Date: Thu, 31 Jan 2019 01:46:26 +0000
-Message-ID: <54917.rc252509123@nixpkgs.nixlore.dev>
+Date: Thu, 31 Jan 2019 01:46:45 +0000
+Message-ID: <54917.rc252509183@nixpkgs.nixlore.dev>
 In-Reply-To: <54917.rc252295868@nixpkgs.nixlore.dev>
 References: <54917@nixpkgs.nixlore.dev> <54917.rc252295868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54917#discussion_r252509123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54917#discussion_r252509183
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +    boot.initrd.kernelModules = [ "vmw_pvscsi" ];
 
-Well, technically, yes, you're right but this doesn't remove any functionality or change behavior. It only adds something which may be necessary to boot.
+I have updated the PR title to be better reflect this.
