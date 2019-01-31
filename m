@@ -1,31 +1,42 @@
-From: "MP2E" <MP2E@users.noreply.github.com>
+From: "Cray Elliott" <MP2E@archlinux.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openjdk11: 11.0.1+13 -> 11.0.2+9
-Date: Thu, 31 Jan 2019 10:09:46 +0000
-Message-ID: <54984@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openjdk11: 11.0.1+13 -> 11.0.2+9
+Date: Thu, 31 Jan 2019 10:09:47 +0000
+Message-ID: <54984.patch.2806baad67d9@nixpkgs.nixlore.dev>
+In-Reply-To: <54984@nixpkgs.nixlore.dev>
+References: <54984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54984/commits/2806baad67d9bb1ae15d9b1ef90874dc56271ffc
 X-GitHub-Login: MP2E
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Simple version bump, worked with a few Java programs I have
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/openjdk/11.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54984
-base-commit: e27e11480323db005ab62ef477eb1fd28b6b62f5
+diff --git a/pkgs/development/compilers/openjdk/11.nix b/pkgs/development/compilers/openjdk/11.nix
+index a389f0f5ca1a..f2a566c87df6 100644
+--- a/pkgs/development/compilers/openjdk/11.nix
++++ b/pkgs/development/compilers/openjdk/11.nix
+@@ -18,8 +18,8 @@ let
+     else "amd64";
+ 
+   major = "11";
+-  update = ".0.1";
+-  build = "13";
++  update = ".0.2";
++  build = "9";
+   repover = "jdk-${major}${update}+${build}";
+ 
+   openjdk = stdenv.mkDerivation {
+@@ -27,7 +27,7 @@ let
+ 
+     src = fetchurl {
+       url = "http://hg.openjdk.java.net/jdk-updates/jdk${major}u/archive/${repover}.tar.gz";
+-      sha256 = "1ri3fv67rvs9xxhc3ynklbprhxbdsgpwafbw6wqj950xy5crgysm";
++      sha256 = "0xc7nksvj72cgw8zrmvlcwaasinpij1j1959398a4nqvzpvpxg30";
+     };
+ 
+     nativeBuildInputs = [ pkgconfig ];
