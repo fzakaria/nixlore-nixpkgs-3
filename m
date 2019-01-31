@@ -1,22 +1,16 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] setup.sh: avoid running the same hook twice
-Date: Wed, 30 Jan 2019 22:29:54 +0000
-Message-ID: <49552.rc252464859@nixpkgs.nixlore.dev>
-In-Reply-To: <49552.rc252410442@nixpkgs.nixlore.dev>
-References: <49552@nixpkgs.nixlore.dev> <49552.rc252410442@nixpkgs.nixlore.dev>
+Subject: Re: Please update to vtk 8.2.0
+Date: Thu, 31 Jan 2019 11:23:25 +0000
+Message-ID: <49531.c459309699@nixpkgs.nixlore.dev>
+In-Reply-To: <49531@nixpkgs.nixlore.dev>
+References: <49531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49552#discussion_r252464859
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49531#issuecomment-459309699
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-> @@ -574,7 +578,11 @@ _addToEnv() {
->                      ${pkgsHostTarget+"${pkgsHostTarget[@]}"} \
->                      ${pkgsTargetTarget+"${pkgsTargetTarget[@]}"}
->                  do
-> +                    if [[ "$visitedPkgs" = *"$pkg"* ]]; then
-
-Yeah I forgot to leave in the spaces here
+New upstream release 8.2.0  
+https://blog.kitware.com/vtk-8-2-0/
