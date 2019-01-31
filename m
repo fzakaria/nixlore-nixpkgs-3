@@ -1,71 +1,76 @@
 From: =?utf-8?q?Josef_Kemetm=C3=BCller?= <josef.kemetmueller@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] pythonPackages.vtk: init at 7.0.0
-Date: Thu, 31 Jan 2019 22:22:57 +0000
-Message-ID: <55016.patch.8318c3958394@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] pythonPackages.mayavi: init at 4.7.0
+Date: Thu, 31 Jan 2019 22:22:58 +0000
+Message-ID: <55016.patch.eb01e6133993@nixpkgs.nixlore.dev>
 In-Reply-To: <55016@nixpkgs.nixlore.dev>
 References: <55016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55016/commits/8318c3958394063e34a8ee937a93b5effe236295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55016/commits/eb01e6133993b2f1a31153af7187728f48b53c48
 X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/vtk/default.nix | 10 +++++++---
- pkgs/top-level/python-packages.nix         |  5 +++++
- 2 files changed, 12 insertions(+), 3 deletions(-)
+ .../python-modules/mayavi/default.nix         | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mayavi/default.nix
 
-diff --git a/pkgs/development/libraries/vtk/default.nix b/pkgs/development/libraries/vtk/default.nix
-index 482d691fc7c6..4acb2b38b81c 100644
---- a/pkgs/development/libraries/vtk/default.nix
-+++ b/pkgs/development/libraries/vtk/default.nix
-@@ -1,5 +1,6 @@
- { stdenv, fetchurl, cmake, libGLU, libGL, libX11, xorgproto, libXt, libtiff
- , qtLib ? null
-+, enablePython ? false, python ? null
- # Darwin support
- , Cocoa, CoreServices, DiskArbitration, IOKit, CFNetwork, Security, GLUT, OpenGL
- , ApplicationServices, CoreText, IOSurface, ImageIO, xpc, libobjc }:
-@@ -27,10 +28,12 @@ stdenv.mkDerivation rec {
-     ++ optionals stdenv.isLinux [ libGLU libGL libX11 xorgproto libXt ]
-     ++ optionals stdenv.isDarwin [ xpc Cocoa CoreServices DiskArbitration IOKit
-                                    CFNetwork Security ApplicationServices CoreText
--                                   IOSurface ImageIO OpenGL GLUT ];
-+                                   IOSurface ImageIO OpenGL GLUT ]
-+    ++ optional enablePython [
-+      python
-+    ];
-   propagatedBuildInputs = stdenv.lib.optionals stdenv.isDarwin [ libobjc ];
- 
--
-   preBuild = ''
-     export LD_LIBRARY_PATH="$(pwd)/lib";
-   '';
-@@ -42,7 +45,8 @@ stdenv.mkDerivation rec {
-   # objects.
-   cmakeFlags = [ "-DCMAKE_C_FLAGS=-fPIC" "-DCMAKE_CXX_FLAGS=-fPIC" "-DVTK_USE_SYSTEM_TIFF=1" "-DOPENGL_INCLUDE_DIR=${libGL}/include" ]
-     ++ optional (qtLib != null) [ "-DVTK_USE_QT:BOOL=ON" ]
--    ++ optional stdenv.isDarwin "-DOPENGL_INCLUDE_DIR=${OpenGL}/Library/Frameworks";
-+    ++ optional stdenv.isDarwin [ "-DOPENGL_INCLUDE_DIR=${OpenGL}/Library/Frameworks" ]
-+    ++ optional enablePython [ "-DVTK_WRAP_PYTHON:BOOL=ON" ];
- 
-   postPatch = stdenv.lib.optionalString stdenv.isDarwin ''
-     sed -i 's|COMMAND vtkHashSource|COMMAND "DYLD_LIBRARY_PATH=''${VTK_BINARY_DIR}/lib" ''${VTK_BINARY_DIR}/bin/vtkHashSource-7.0|' ./Parallel/Core/CMakeLists.txt
+diff --git a/pkgs/development/python-modules/mayavi/default.nix b/pkgs/development/python-modules/mayavi/default.nix
+new file mode 100644
+index 000000000000..d7a821915f20
+--- /dev/null
++++ b/pkgs/development/python-modules/mayavi/default.nix
+@@ -0,0 +1,37 @@
++{ stdenv, fetchPypi, buildPythonPackage
++, wxPython, pygments, numpy, vtk, traitsui, envisage, apptools
++, nose, mock
++, isPy3k
++}:
++
++buildPythonPackage rec {
++  pname = "mayavi";
++  version = "4.7.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    extension = "tar.bz2";
++    sha256 = "02rg4j1vkny2piqn3f728kg34m54kgx396g6h5y7ykz2lk3f3h44";
++  };
++
++  # Discovery of 'vtk' in setuptools is not working properly, due to a missing
++  # .egg-info in the vtk package. It does however import and run just fine.
++  postPatch = ''
++    substituteInPlace mayavi/__init__.py --replace "'vtk'" ""
++  '';
++
++  propagatedBuildInputs = [ wxPython pygments numpy vtk traitsui envisage apptools ];
++
++  checkInputs = [ nose mock ];
++
++  disabled = isPy3k; # TODO: This would need pyqt5 instead of wxPython
++
++  doCheck = false; # Needs X server
++
++  meta = with stdenv.lib; {
++    description = "3D visualization of scientific data in Python";
++    homepage = https://github.com/enthought/mayavi;
++    maintainers = with stdenv.lib.maintainers; [ knedlsepp ];
++    license = licenses.bsdOriginal;
++  };
++}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c8e0c18ed975..7f4c264921b1 100644
+index 7f4c264921b1..b191f4ea656d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6337,6 +6337,11 @@ in {
+@@ -3928,6 +3928,8 @@ in {
  
-   visitor = callPackage ../development/python-modules/visitor { };
+   maya = callPackage ../development/python-modules/maya { };
  
-+  vtk = toPythonModule (pkgs.vtk.override {
-+    inherit (self) python;
-+    enablePython = true;
-+  });
++  mayavi = callPackage ../development/python-modules/mayavi { };
 +
-   whitenoise = callPackage ../development/python-modules/whitenoise { };
+   mccabe = callPackage ../development/python-modules/mccabe { };
  
-   XlsxWriter = callPackage ../development/python-modules/XlsxWriter { };
+   mechanize = callPackage ../development/python-modules/mechanize { };
