@@ -1,15 +1,29 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gajim: 1.0.3 -> 1.1.2
-Date: Thu, 31 Jan 2019 10:40:02 +0000
-Message-ID: <54817.merged.1548931202@nixpkgs.nixlore.dev>
-In-Reply-To: <54817@nixpkgs.nixlore.dev>
-References: <54817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gem-config: add ruby-vips
+Date: Thu, 31 Jan 2019 10:48:01 +0000
+Message-ID: <54979.rc252617855@nixpkgs.nixlore.dev>
+In-Reply-To: <54979.patch.58f6729e565a@nixpkgs.nixlore.dev>
+References: <54979@nixpkgs.nixlore.dev> <54979.patch.58f6729e565a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54817
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54979#discussion_r252617855
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f94e0252f387c644bd28d62401b7d7470fb45eca.
+> diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
+> @@ -346,6 +346,22 @@ in
+> [...]
+>    };
+> +
+> +  ruby-vips = attrs: {
+> +    postInstall = ''
+> +      cd "$(cat $out/nix-support/gem-meta/install-path)"
+> +
+> +      substituteInPlace lib/vips.rb \
+> +        --replace "glib-2.0" "${glib.out}/lib/libglib-2.0${stdenv.hostPlatform.extensions.sharedLibrary}"
+
+```suggestion
+        --replace "glib-2.0" "${glib}/lib/libglib-2.0${stdenv.targetPlatform.extensions.sharedLibrary}"
+```
