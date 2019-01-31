@@ -1,15 +1,29 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] picard: 2.1.0 -> 2.1.2
-Date: Thu, 31 Jan 2019 18:58:27 +0000
-Message-ID: <55000.merged.1548961107@nixpkgs.nixlore.dev>
-In-Reply-To: <55000@nixpkgs.nixlore.dev>
-References: <55000@nixpkgs.nixlore.dev>
+Subject: Re: Linux VFIO modules
+Date: Thu, 31 Jan 2019 18:59:31 +0000
+Message-ID: <55007.c459464133@nixpkgs.nixlore.dev>
+In-Reply-To: <55007@nixpkgs.nixlore.dev>
+References: <55007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55000
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55007#issuecomment-459464133
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52eb2c45f6a075b8ae8c2f40310cabc5b23939ec.
+`boot.kernelPatches` mysteriously works now, sorry for wasting anybody who read this dumb issue's time.
+
+```nix
+{
+  kernelPatches = lib.singleton {
+    name = "enable-vfio";
+    patch = null;
+
+    extraConfig = ''
+      VFIO y
+      VFIO_PCI y
+    '';
+  };
+}
+```
