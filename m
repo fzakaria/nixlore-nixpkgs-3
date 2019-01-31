@@ -1,170 +1,162 @@
 From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] removed packages already available in nixpkgs
-Date: Thu, 31 Jan 2019 06:40:34 +0000
-Message-ID: <54978.patch.8cd85ffece9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] adressing reviews
+Date: Thu, 31 Jan 2019 06:40:35 +0000
+Message-ID: <54978.patch.237d674a04ba@nixpkgs.nixlore.dev>
 In-Reply-To: <54978@nixpkgs.nixlore.dev>
 References: <54978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54978/commits/8cd85ffece9a109d7fece0be1fd8b572af6c49c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54978/commits/237d674a04ba70cf293b69a8357941f49e9ea553
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+update script can now accept another csv file as input with -c
 ---
- maintainers/scripts/luarocks-packages.csv  | 23 -------
- pkgs/development/lua-modules/overrides.nix | 72 ----------------------
- 2 files changed, 95 deletions(-)
+ maintainers/scripts/update-luarocks-packages  | 69 +++++++++----------
+ .../lua-modules/generated-packages.nix        | 10 +--
+ 2 files changed, 34 insertions(+), 45 deletions(-)
 
-diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
-index 8ea7176fc799..e7c42925c5b2 100644
---- a/maintainers/scripts/luarocks-packages.csv
-+++ b/maintainers/scripts/luarocks-packages.csv
-@@ -1,38 +1,16 @@
- ansicolors,
- argparse,
--basexx,
--cqueues
- dkjson
--fifo
--lgi
--lpeg_patterns
--lpty,
- lrexlib-gnu,
- lrexlib-posix,
- ltermbox,
--lua-cjson,
- lua-cmsgpack,
- lua_cliargs,
--lua-iconv,
- lua-term,
--lua-zlib,
--luacheck,
--luadbi,
--luaexpat,
- luaffi,http://luarocks.org/dev,
--luaevent,
--luabitop,
--luasocket,
--luafilesystem,
--luaposix,
--luasec,
--luazip,
- luuid,
--http,
- penlight,
- say,
--std.normalize,
--std._debug,
- luv,
- luasystem,
- mediator_lua,http://luarocks.org/manifests/teto
-@@ -41,4 +19,3 @@ nvim-client,http://luarocks.org/manifests/teto
- busted,http://luarocks.org/manifests/teto
- luassert,http://luarocks.org/manifests/teto
- coxpcall,https://luarocks.org/manifests/hisham,1.17.0-1
--lpeg,https://luarocks.org/manifests/gvvaughan
-diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
-index 0f8e26199aa2..20a24681b6ae 100644
---- a/pkgs/development/lua-modules/overrides.nix
-+++ b/pkgs/development/lua-modules/overrides.nix
-@@ -6,89 +6,21 @@ with super;
-   #### manual fixes for generated packages
-   ##########################################3
+diff --git a/maintainers/scripts/update-luarocks-packages b/maintainers/scripts/update-luarocks-packages
+index af125fc99efd..ec058e6a0a69 100755
+--- a/maintainers/scripts/update-luarocks-packages
++++ b/maintainers/scripts/update-luarocks-packages
+@@ -13,38 +13,47 @@
+ set -eu -o pipefail
  
--  lgi = super.lgi.overrideAttrs(oa: {
--    nativeBuildInputs = [ pkgs.pkgconfig ];
--    buildInputs = with pkgs; oa.buildInputs ++  [ glib gobjectIntrospection];
--    patches = [
--        (pkgs.fetchpatch {
--            name = "lgi-find-cairo-through-typelib.patch";
--            url = "https://github.com/psychon/lgi/commit/46a163d9925e7877faf8a4f73996a20d7cf9202a.patch";
--            sha256 = "0gfvvbri9kyzhvq3bvdbj2l6mwvlz040dk4mrd5m9gz79f7w109c";
--        })
--    ];
--  });
--
-   ltermbox = super.ltermbox.override( {
-     disabled = !isLua51 || isLuaJIT;
-   });
+ if [ $# -lt 1 ]; then
+-    echo "Usage: $0 GENERATED_FILENAME"
+-    echo "(most likely pkgs/development/lua-modules/generated-packages.nix)"
++	print_help
+     exit 1
+ fi
  
--  luazip = super.luazip.overrideAttrs(old: {
--    buildInputs = old.buildInputs ++ [ pkgs.zziplib ];
--  });
--
-   lua-cmsgpack = super.lua-cmsgpack.override({
-     # TODO this should work with luajit once we fix luajit headers ?
-     disabled = (!isLua51) || isLuaJIT;
-   });
+-GENERATED_NIXFILE="$1"
+-PACKAGE=""
+-# we have to use a temp file else
++CSV_FILE="maintainers/scripts/luarocks-packages.csv"
+ TMP_FILE="$(mktemp)"
  
--  luazlib = lua-zlib;
--  lua-zlib = super.lua-zlib.override({
--    buildInputs = [ pkgs.zlib.dev ];
--    disabled = luaOlder "5.1" || luaAtLeast "5.4";
--  });
+ exit_trap()
+ {
+   local lc="$BASH_COMMAND" rc=$?
+-  test $rc -eq 0 || echo "*** error $rc: $lc"
++  test $rc -eq 0 || echo -e "*** error $rc: $lc.\nGenerated temporary file in $TMP_FILE" >&2
+ }
 -
--  lua-iconv = super.lua-iconv.override({
--    buildInputs = [ pkgs.libiconv ];
--    disabled = !isLua51;
--  });
--  luaexpat = super.luaexpat.override({
--    buildInputs = [ pkgs.expat.dev ];
--    disabled = isLuaJIT;
--  });
--  luaevent = super.luaevent.override({
--    buildInputs = with pkgs; [ libevent.dev libevent ];
--    extraConfig = with pkgs; ''
--      variables={
--        EVENT_INCDIR="${libevent.dev}/include";
--        EVENT_LIBDIR="${libevent}/lib";
--      }
--      '';
--    disabled = luaOlder "5.1" || luaAtLeast "5.4" || isLuaJIT;
--  });
-   lrexlib-posix = super.lrexlib-posix.override({
-     buildInputs = [ pkgs.glibc.dev ];
-   });
-   lrexlib-gnu = super.lrexlib-gnu.override({
-     buildInputs = [ pkgs.gnulib ];
-   });
--  lua-cjson = super.lua-cjson.override({
--    disabled = isLuaJIT;
--  });
--  cjson = lua-cjson;
--  luadbi = super.luadbi.override({
--    buildInputs = with pkgs; [ mysql.connector-c postgresql sqlite ];
--  });
--  luasec = super.luasec.override({
--    extraConfig = with pkgs; ''
--      variables={
--        OPENSSL_INCDIR="${openssl.dev}/include";
--        OPENSSL_LIBDIR="${openssl.out}/lib";
--      }
--      '';
--  });
--  cqueues = super.cqueues.override({
--    nativeBuildInputs = [ pkgs.gnum4 ];
--    buildInputs = [ pkgs.openssl ];
--    extraConfig = with pkgs; ''
--      variables={
--        CRYPTO_INCDIR="${openssl.dev}/include";
--        CRYPTO_LIBDIR="${openssl.out}/lib";
--        OPENSSL_INCDIR="${openssl.dev}/include";
--        OPENSSL_LIBDIR="${openssl.out}/lib";
--      }
--      '';
--  });
--
-   luv = super.luv.overrideAttrs(oa: {
-     propagatedBuildInputs = oa.propagatedBuildInputs ++ [ pkgs.libuv ];
-   });
-@@ -98,8 +30,4 @@ with super;
-       install -D completions/zsh/_busted $out/share/zsh/site-functions/_busted
-     '';
-   });
--
--  # for backwards compatibility
--  std._debug = super.std__debug;
--  std._normalize = super.std__normalize;
-  }
+ trap exit_trap EXIT
+ 
++print_help() {
++    echo "Usage: $0 <GENERATED_FILE>"
++    echo "(most likely pkgs/development/lua-modules/generated-packages.nix)"
++	echo ""
++	echo " -c <CSV_FILE> to set the list of luarocks package to generate"
++	exit 1
++}
++
+ 
+-# -p <PKG> package
+-while getopts "p:" opt; do
++while getopts ":hc:" opt; do
+   case $opt in
+-    p)
+-      echo "Generating nix derivation for $OPTARG !" >&2
+-      PACKAGE="$OPTARG"
++    h)
++      print_help
++      ;;
++    c)
++      echo "Loading package list from $OPTARG !" >&2
++      CSV_FILE="$OPTARG"
+       ;;
+     \?)
+       echo "Invalid option: -$OPTARG" >&2
+       ;;
+   esac
++  shift $((OPTIND-1))
+ done
+ 
++GENERATED_NIXFILE="$1"
++
+ # read returns a non-zero return code when it reaches EOF
+ # so disable the checks just for the 2 read
+ HEADER="
+@@ -54,15 +63,7 @@ nixpkgs$ ${0} ${GENERATED_NIXFILE}
+ 
+ These packages are manually refined in lua-overrides.nix
+ */
+-{
+-self
+-, lua
+-, stdenv
+-, fetchurl
+-, fetchgit
+-, pkgs
+-, ...
+-} @ args:
++{ self, lua, stdenv, fetchurl, fetchgit, pkgs, ... } @ args:
+ self: super:
+ with self;
+ {
+@@ -83,7 +84,7 @@ function convert_pkg () {
+ 
+     version="${3:-}"
+ 
+-    echo "looking at $pkg (version $version) from server $server" >&2
++    echo "looking at $pkg (version $version) from server [$server]" >&2
+     cmd="luarocks nix $server $pkg $version"
+     drv="$($cmd)"
+     if [ $? -ne 0 ]; then
+@@ -97,20 +98,16 @@ function convert_pkg () {
+ # params needed when called via callPackage
+ echo "$HEADER" | tee "$TMP_FILE"
+ 
+-if [ ! -z "$PACKAGE" ]; then
+-    convert_pkg "$PACKAGE"
+-else
+-    # list of packages with format
+-    # name,server,version
+-    while IFS=, read -r pkg_name server version
+-    do
+-        if [ -z "$pkg_name" ]; then
+-            echo "Skipping empty package name" >&2
+-        fi
+-        echo "PKG $pkg_name version $version from server $server" >&2
+-        convert_pkg "$pkg_name" "$server" "$version"
+-    done < maintainers/scripts/luarocks-packages.csv
+-fi
++# list of packages with format
++# name,server,version
++while IFS=, read -r pkg_name server version
++do
++	if [ -z "$pkg_name" ]; then
++		echo "Skipping empty package name" >&2
++	fi
++	convert_pkg "$pkg_name" "$server" "$version"
++done < "$CSV_FILE"
++
+ # close the set
+ echo "$FOOTER" | tee -a "$TMP_FILE"
+ 
+diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+index a46d504265bd..353eaa6e9601 100644
+--- a/pkgs/development/lua-modules/generated-packages.nix
++++ b/pkgs/development/lua-modules/generated-packages.nix
+@@ -5,15 +5,7 @@ nixpkgs$ maintainers/scripts/update-luarocks-packages pkgs/development/lua-modul
+ 
+ These packages are manually refined in lua-overrides.nix
+ */
+-{
+-self
+-, lua
+-, stdenv
+-, fetchurl
+-, fetchgit
+-, pkgs
+-, ...
+-} @ args:
++{ self, lua, stdenv, fetchurl, fetchgit, pkgs, ... } @ args:
+ self: super:
+ with self;
+ {
