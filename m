@@ -1,27 +1,29 @@
-From: "peterromfeldhk" <peterromfeldhk@users.noreply.github.com>
+From: "MP2E" <MP2E@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.azure-keyvault: init at 1.1.0
-Date: Thu, 31 Jan 2019 10:01:14 +0000
-Message-ID: <54976.rc252601493@nixpkgs.nixlore.dev>
-In-Reply-To: <54976.rc252583568@nixpkgs.nixlore.dev>
-References: <54976@nixpkgs.nixlore.dev> <54976.rc252583568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mgba: 0.6.3 -> 0.7.0
+Date: Thu, 31 Jan 2019 10:09:02 +0000
+Message-ID: <54983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54976#discussion_r252601493
-X-GitHub-Login: peterromfeldhk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54983
+X-GitHub-Login: MP2E
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/msrestazure/default.nix b/pkgs/development/python-modules/msrestazure/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +  };
-> +
-> +  propagatedBuildInputs = [ adal msrest ];
-> +
-> +  doCheck = false;
-> +
-> +  meta = with lib; {
-> +    description = "MS: AutoRest: Python Client Runtime - Azure Module";
+New upstream update with lots of accuracy improvements and bugfixes
 
-this is a dependency of azure-keyvault and has no description.. i mean i can come up with some bs myself but i dont use this crap directly and would love to rip out the rest of MS...
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54983
+base-commit: e27e11480323db005ab62ef477eb1fd28b6b62f5
