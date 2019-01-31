@@ -1,31 +1,35 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-upgrade.service: error: executing 'git': No such file or directory
-Date: Thu, 31 Jan 2019 14:51:14 +0000
-Message-ID: <54946.c459372040@nixpkgs.nixlore.dev>
-In-Reply-To: <54946@nixpkgs.nixlore.dev>
-References: <54946@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wayland: separateDebugInfo = true
+Date: Thu, 31 Jan 2019 14:51:42 +0000
+Message-ID: <54993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54946#issuecomment-459372040
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54993
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there any argument against the obvious solution?
-```
-diff --git a/nixos/modules/tasks/auto-upgrade.nix b/nixos/modules/tasks/auto-upgrade.nix
-index 7b756b70e2f..712c520ca26 100644
---- a/nixos/modules/tasks/auto-upgrade.nix
-+++ b/nixos/modules/tasks/auto-upgrade.nix
-@@ -78,7 +78,7 @@ let cfg = config.system.autoUpgrade; in
-           HOME = "/root";
-         } // config.networking.proxy.envVars;
- 
--      path = [ pkgs.gnutar pkgs.xz.bin config.nix.package.out ];
-+      path = [ pkgs.gnutar pkgs.xz.bin pkgs.git config.nix.package.out ];
- 
-       script = ''
-         ${config.system.build.nixos-rebuild}/bin/nixos-rebuild switch ${toString cfg.flags}
+###### Motivation for this change
 
-```
+A lot of my software crashes are happening in libwayland. It would be good to be able to debug this better using debug symbols. Since enabling this is a mass rebuild, I'd rather do it upstream :).
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/54993
+base-commit: ae3e8355ab4bfbd971973c809b3effa6750199e7
