@@ -1,41 +1,40 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "ghuntley" <ghuntley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] harfbuzz: 2.3.0 -> 2.3.1
-Date: Thu, 31 Jan 2019 20:16:43 +0000
-Message-ID: <55012.patch.c2bb029133a7@nixpkgs.nixlore.dev>
-In-Reply-To: <55012@nixpkgs.nixlore.dev>
-References: <55012@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] dotnet-sdk: 2.1.403 -> 2.1.503 and add dotnet: 2.1.7
+Date: Thu, 31 Jan 2019 20:21:24 +0000
+Message-ID: <55013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55012/commits/c2bb029133a725fe58813f2f19380719fb7178a3
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55013
+X-GitHub-Login: ghuntley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/harfbuzz/harfbuzz/releases/tag/2.3.1
----
- pkgs/development/libraries/harfbuzz/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/harfbuzz/default.nix b/pkgs/development/libraries/harfbuzz/default.nix
-index 198e26b39dd6..7368cb2c2362 100644
---- a/pkgs/development/libraries/harfbuzz/default.nix
-+++ b/pkgs/development/libraries/harfbuzz/default.nix
-@@ -8,7 +8,7 @@
- }:
- 
- let
--  version = "2.3.0";
-+  version = "2.3.1";
-   inherit (stdenv.lib) optional optionals optionalString;
- in
- 
-@@ -17,7 +17,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "https://www.freedesktop.org/software/harfbuzz/release/harfbuzz-${version}.tar.bz2";
--    sha256 = "0r37z5cn04ig0q47y8c26gvadz15z9jj8c8q3r41j7d4anv4sc9v";
-+    sha256 = "0s74ramsbfa183rxkidqgfd2vbhrwicnrqzqsq440dwibffnj1gj";
-   };
- 
-   postPatch = ''
+Opening early.
+
+- dotnet-sdk: 2.1.403 -> 2.1.503  is ready for review
+- dotnet: 2.1.7 is ready for review
+
+the dotnet runtime is a cutdown version of the sdk and does not need to be installed if the sdk is present.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55013
+base-commit: 823107038bdc66d6868b4469fb19573ef8cd7c17
