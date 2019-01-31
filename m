@@ -1,15 +1,15 @@
-From: "clacke" <clacke@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't use Racket's OpenGL FFI
-Date: Thu, 31 Jan 2019 17:14:54 +0000
-Message-ID: <52990.c459427340@nixpkgs.nixlore.dev>
-In-Reply-To: <52990@nixpkgs.nixlore.dev>
-References: <52990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet-sdk: 2.1.402 -> 2.2.103
+Date: Thu, 31 Jan 2019 18:18:08 +0000
+Message-ID: <52655.merged.1548958688@nixpkgs.nixlore.dev>
+In-Reply-To: <52655@nixpkgs.nixlore.dev>
+References: <52655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52990#issuecomment-459427340
-X-GitHub-Login: clacke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52655
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The answer is yes. I will add `libGL` and `libGLU` to racket's lib dependencies.
+Merged into master as cbd63a5517f38414d651d28e025d59159a412560.
