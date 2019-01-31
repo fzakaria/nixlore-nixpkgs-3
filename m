@@ -1,23 +1,17 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fetchFromGitHub: add goPackagePath similar to meta.homepage
-Date: Sat, 19 Jan 2019 21:03:33 +0000
-Message-ID: <49595.rc249257331@nixpkgs.nixlore.dev>
-In-Reply-To: <49595.rc249239180@nixpkgs.nixlore.dev>
-References: <49595@nixpkgs.nixlore.dev> <49595.rc249239180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: hardware.nvidia.package option for selecting nvidia package
+Date: Thu, 31 Jan 2019 01:24:36 +0000
+Message-ID: <49703.c459177958@nixpkgs.nixlore.dev>
+In-Reply-To: <49703@nixpkgs.nixlore.dev>
+References: <49703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49595#discussion_r249257331
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49703#issuecomment-459177958
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -290,7 +291,7 @@ in
->          then { inherit rev fetchSubmodules; url = "${baseUrl}.git"; }
->          else ({ url = "${baseUrl}/archive/${rev}.tar.gz"; } // privateAttrs)
->        ) // passthruAttrs // { inherit name; };
-> -  in fetcher fetcherArgs // { meta.homepage = baseUrl; inherit rev; };
-> +  in fetcher fetcherArgs // { meta.homepage = baseUrl; inherit nakedUrl rev; };
+This pull request has been mentioned on **Nix community**. There might be relevant details there:
 
-Agreed. `go get` has some heuristic to translate goPackagePath to URLs, I don't know how uniform that is. It would be better to detect the src.url in buildGoPackage.
+https://discourse.nixos.org/t/use-nvidia-410-drivers-on-nixos/1364/16
