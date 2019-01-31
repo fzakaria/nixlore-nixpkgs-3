@@ -1,15 +1,15 @@
-From: "MP2E" <MP2E@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Discord has been updated, does not work anymore
-Date: Thu, 31 Jan 2019 07:00:02 +0000
-Message-ID: <54003.c459237825@nixpkgs.nixlore.dev>
-In-Reply-To: <54003@nixpkgs.nixlore.dev>
-References: <54003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snpeff: 4.3q -> 4.3t
+Date: Thu, 31 Jan 2019 07:55:23 +0000
+Message-ID: <53677.c459250171@nixpkgs.nixlore.dev>
+In-Reply-To: <53677@nixpkgs.nixlore.dev>
+References: <53677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54003#issuecomment-459237825
-X-GitHub-Login: MP2E
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53677#issuecomment-459250171
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you! Somehow missed that :)
+@GrahamcOfBorg build snpeff
