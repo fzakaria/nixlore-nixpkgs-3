@@ -1,8 +1,8 @@
 From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lua-5 setup-hook: quiet noisy 'cd -' printing path repeatedly
-Date: Thu, 31 Jan 2019 00:12:08 +0000
-Message-ID: <54961.closed.1548893528@nixpkgs.nixlore.dev>
+Date: Thu, 31 Jan 2019 00:13:39 +0000
+Message-ID: <54961.reopened.1548893619@nixpkgs.nixlore.dev>
 In-Reply-To: <54961@nixpkgs.nixlore.dev>
 References: <54961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
