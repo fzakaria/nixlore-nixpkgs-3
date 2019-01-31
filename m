@@ -1,30 +1,61 @@
-From: "sbourdeauducq" <sbourdeauducq@users.noreply.github.com>
+From: "Sebastien Bourdeauducq" <sb@m-labs.hk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvm: support overriding experimental targets
-Date: Thu, 31 Jan 2019 15:06:30 +0000
-Message-ID: <54995@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvm: support overriding experimental targets
+Date: Thu, 31 Jan 2019 15:06:31 +0000
+Message-ID: <54995.patch.3372f43b9443@nixpkgs.nixlore.dev>
+In-Reply-To: <54995@nixpkgs.nixlore.dev>
+References: <54995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54995/commits/3372f43b944330ffaa17b6f6f43f9698fc2d435a
 X-GitHub-Login: sbourdeauducq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Allow building LLVM with support for experimental targets and RISC-V in particular.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/llvm/6/llvm.nix | 3 ++-
+ pkgs/development/compilers/llvm/7/llvm.nix | 3 ++-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/54995
-base-commit: 46415c186c7b17b70ddadacc6addccee186cb234
+diff --git a/pkgs/development/compilers/llvm/6/llvm.nix b/pkgs/development/compilers/llvm/6/llvm.nix
+index 54617a075734..4754411110dd 100644
+--- a/pkgs/development/compilers/llvm/6/llvm.nix
++++ b/pkgs/development/compilers/llvm/6/llvm.nix
+@@ -15,6 +15,7 @@
+ , enableManpages ? false
+ # Mesa requires AMDGPU target
+ , enableTargets ? [ stdenv.hostPlatform stdenv.targetPlatform "AMDGPU" ]
++, enableExperimentalTargets ? [ "WebAssembly" ]
+ , enableSharedLibraries ? true
+ }:
+ 
+@@ -94,7 +95,7 @@ in stdenv.mkDerivation (rec {
+     "-DLLVM_HOST_TRIPLE=${stdenv.hostPlatform.config}"
+     "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.targetPlatform.config}"
+     "-DLLVM_TARGETS_TO_BUILD=${llvmBackendList enableTargets}"
+-    "-DLLVM_EXPERIMENTAL_TARGETS_TO_BUILD=WebAssembly"
++    "-DLLVM_EXPERIMENTAL_TARGETS_TO_BUILD=${llvmBackendList enableExperimentalTargets}"
+     "-DLLVM_ENABLE_DUMP=ON"
+   ] ++ optionals enableSharedLibraries [
+     "-DLLVM_LINK_LLVM_DYLIB=ON"
+diff --git a/pkgs/development/compilers/llvm/7/llvm.nix b/pkgs/development/compilers/llvm/7/llvm.nix
+index bff89812cae8..45c62c706984 100644
+--- a/pkgs/development/compilers/llvm/7/llvm.nix
++++ b/pkgs/development/compilers/llvm/7/llvm.nix
+@@ -16,6 +16,7 @@
+ , enableSharedLibraries ? true
+ # Mesa requires AMDGPU target
+ , enableTargets ? [ stdenv.hostPlatform stdenv.targetPlatform "AMDGPU" ]
++, enableExperimentalTargets ? [ "WebAssembly" ]
+ , enablePFM ? !stdenv.isDarwin
+ }:
+ 
+@@ -89,7 +90,7 @@ in stdenv.mkDerivation (rec {
+     "-DLLVM_HOST_TRIPLE=${stdenv.hostPlatform.config}"
+     "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.targetPlatform.config}"
+     "-DLLVM_TARGETS_TO_BUILD=${llvmBackendList enableTargets}"
+-    "-DLLVM_EXPERIMENTAL_TARGETS_TO_BUILD=WebAssembly"
++    "-DLLVM_EXPERIMENTAL_TARGETS_TO_BUILD=${llvmBackendList enableExperimentalTargets}"
+     "-DLLVM_ENABLE_DUMP=ON"
+   ] ++ optionals enableSharedLibraries [
+     "-DLLVM_LINK_LLVM_DYLIB=ON"
