@@ -1,15 +1,27 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build of NixPkgs manual is broken
-Date: Thu, 31 Jan 2019 20:46:43 +0000
-Message-ID: <55014.c459500277@nixpkgs.nixlore.dev>
-In-Reply-To: <55014@nixpkgs.nixlore.dev>
-References: <55014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_12: init at 1.12beta2
+Date: Thu, 31 Jan 2019 20:47:35 +0000
+Message-ID: <54950.rc252834542@nixpkgs.nixlore.dev>
+In-Reply-To: <54950.patch.ce7e6e16b085@nixpkgs.nixlore.dev>
+References: <54950@nixpkgs.nixlore.dev> <54950.patch.ce7e6e16b085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55014#issuecomment-459500277
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54950#discussion_r252834542
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe this is due to manual being built on the current stable branch?
+> diff --git a/pkgs/development/compilers/go/1.12.nix b/pkgs/development/compilers/go/1.12.nix
+> @@ -0,0 +1,239 @@
+> [...]
+> +
+> +    sed -i 's/unrecognized/unknown/' src/cmd/link/internal/ld/lib.go
+> +
+> +    touch $TMPDIR/group $TMPDIR/hosts $TMPDIR/passwd
+> +  '';
+> +
+> +  patches = [
+> +    ./gocache-move-1.12.patch
+
+What is the purpose of this one?
