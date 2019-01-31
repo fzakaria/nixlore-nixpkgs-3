@@ -1,17 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gtksourceview build broken on staging
-Date: Thu, 31 Jan 2019 12:18:58 +0000
-Message-ID: <54894.c459323834@nixpkgs.nixlore.dev>
-In-Reply-To: <54894@nixpkgs.nixlore.dev>
-References: <54894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] txr: init at 208
+Date: Thu, 31 Jan 2019 12:25:11 +0000
+Message-ID: <54882.merged.1548937511@nixpkgs.nixlore.dev>
+In-Reply-To: <54882@nixpkgs.nixlore.dev>
+References: <54882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54894#issuecomment-459323834
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54882
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Finally the rebuild of my system using staging branch (ed63bd949d897c1203251b00ec06dc8492cd362f) finished sucessfully!
-
-So i can also confirm this fix works.
+Merged into master as bc8c060a3b8245fdde9c79e8d6ea62102b1658e9.
