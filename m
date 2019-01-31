@@ -1,15 +1,35 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] firefoxPackages: add icecat, update tor-browser, misc cleanups
-Date: Thu, 31 Jan 2019 18:44:21 +0000
-Message-ID: <55001.c459458698@nixpkgs.nixlore.dev>
-In-Reply-To: <55001@nixpkgs.nixlore.dev>
-References: <55001@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] papis: 0.6 -> 0.7.5
+Date: Thu, 31 Jan 2019 18:46:45 +0000
+Message-ID: <55009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55001#issuecomment-459458698
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55009
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @teto @dtzWill @nico202
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55009
+base-commit: 0c4786cf764907d3faa914204bbd9c637667735e
