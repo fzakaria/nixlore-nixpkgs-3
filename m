@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sage: python-openid: move django and twill to checkInputs
-Date: Thu, 31 Jan 2019 09:14:37 +0000
-Message-ID: <54949.merged.1548926077@nixpkgs.nixlore.dev>
-In-Reply-To: <54949@nixpkgs.nixlore.dev>
-References: <54949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.tableaudocumentapi: init at 0.6
+Date: Thu, 31 Jan 2019 09:15:19 +0000
+Message-ID: <54956.c459271990@nixpkgs.nixlore.dev>
+In-Reply-To: <54956@nixpkgs.nixlore.dev>
+References: <54956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54949
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54956#issuecomment-459271990
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 052acfe930e7d9c3a494f10c995e8c066eb848b0.
+We usually go with the PyPI name.
