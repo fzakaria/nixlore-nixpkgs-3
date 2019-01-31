@@ -1,31 +1,24 @@
-From: "danbst" <abcz2.uprola@gmail.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] :facepalm:
-Date: Thu, 31 Jan 2019 08:02:10 +0000
-Message-ID: <54980.patch.3ae5420c9da7@nixpkgs.nixlore.dev>
-In-Reply-To: <54980@nixpkgs.nixlore.dev>
-References: <54980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Lua generate nix packages from luarocks
+Date: Thu, 31 Jan 2019 08:04:07 +0000
+Message-ID: <54978.rc252566066@nixpkgs.nixlore.dev>
+In-Reply-To: <54978.patch.0c0aae60cf30@nixpkgs.nixlore.dev>
+References: <54978@nixpkgs.nixlore.dev> <54978.patch.0c0aae60cf30@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54980/commits/3ae5420c9da797a4d57ea3e14e51be5920375dbb
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54978#discussion_r252566066
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/lib/make-system-tarball.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/maintainers/scripts/update-luarocks-packages b/maintainers/scripts/update-luarocks-packages
+> @@ -0,0 +1,121 @@
+> +#!/usr/bin/env nix-shell
+> +#!nix-shell -p nix-prefetch-scripts luarocks-nix -i bash
+> +
+> +# You'll likely want to use
+> +# ``
+> +# nixpkgs $ maintainers/scripts/update-luarocks-packages.sh > pkgs/development/lua-modules/generated-packages.nix
 
-diff --git a/nixos/lib/make-system-tarball.sh b/nixos/lib/make-system-tarball.sh
-index 80b1db3f4640..1a0017a1799a 100644
---- a/nixos/lib/make-system-tarball.sh
-+++ b/nixos/lib/make-system-tarball.sh
-@@ -40,7 +40,7 @@ for ((n = 0; n < ${#objects[*]}; n++)); do
-     symlink=${symlinks[$n]}
-     if test "$symlink" != "none"; then
-         mkdir -p $(dirname ./$symlink)
--        ln -s ./$object ./$symlink
-+        ln -s $object ./$symlink
-     fi
- done
- 
+This comment recommends an invocation without `$1`, but there is an assertion that `$1` is non-empty.
