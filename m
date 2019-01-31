@@ -1,27 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.azure-keyvault: init at 1.1.0
-Date: Thu, 31 Jan 2019 09:08:10 +0000
-Message-ID: <54976.rc252583568@nixpkgs.nixlore.dev>
-In-Reply-To: <54976.patch.376b7fd8141a@nixpkgs.nixlore.dev>
-References: <54976@nixpkgs.nixlore.dev> <54976.patch.376b7fd8141a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: (re)take into account extraConfig
+Date: Thu, 31 Jan 2019 09:08:16 +0000
+Message-ID: <54977.r198484012@nixpkgs.nixlore.dev>
+In-Reply-To: <54977@nixpkgs.nixlore.dev>
+References: <54977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54976#discussion_r252583568
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54977#pullrequestreview-198484012
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/msrestazure/default.nix b/pkgs/development/python-modules/msrestazure/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +  };
-> +
-> +  propagatedBuildInputs = [ adal msrest ];
-> +
-> +  doCheck = false;
-> +
-> +  meta = with lib; {
-> +    description = "MS: AutoRest: Python Client Runtime - Azure Module";
+Approved.
 
-also not optimal
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>
