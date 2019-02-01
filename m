@@ -1,38 +1,49 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] neo4j: 3.4.10 -> 3.5.2
-Date: Fri, 01 Feb 2019 13:47:55 +0000
-Message-ID: <55047@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] neo4j: 3.4.10 -> 3.5.2
+Date: Fri, 01 Feb 2019 13:47:56 +0000
+Message-ID: <55047.patch.2436c97cbed6@nixpkgs.nixlore.dev>
+In-Reply-To: <55047@nixpkgs.nixlore.dev>
+References: <55047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55047/commits/2436c97cbed621a848b87769e21749fdeefff3f7
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I noticed neo4j in nixpkgs was outdated (most likely because `neo4j-admin` was removed and @r-ryantm couldn't autobump anymore).
-
-Also added a test.
-
-cc @offlinehacker
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+neo4j-shell is gone
 ---
+ pkgs/servers/nosql/neo4j/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55047
-base-commit: 6dea8fe56e0341b57f441be9d1dcfb59cfe59b1c
+diff --git a/pkgs/servers/nosql/neo4j/default.nix b/pkgs/servers/nosql/neo4j/default.nix
+index dd84ae5732d0..0aa2101e951c 100644
+--- a/pkgs/servers/nosql/neo4j/default.nix
++++ b/pkgs/servers/nosql/neo4j/default.nix
+@@ -4,21 +4,22 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "neo4j-${version}";
+-  version = "3.4.10";
++  version = "3.5.2";
+ 
+   src = fetchurl {
+     url = "https://neo4j.com/artifact.php?name=neo4j-community-${version}-unix.tar.gz";
+-    sha256 = "0wxcwsnnwk08w3zaz67aa93ysrl61lsy41xynq1sy6z31a7gx9jr";
++    sha256 = "0i36vgs6b24bdhckgkhw23g59x1f2zg6h07c73jv55sdmxmcdpn1";
+   };
+ 
+   buildInputs = [ makeWrapper jre8 which gawk ];
+ 
++
+   installPhase = ''
+     mkdir -p "$out/share/neo4j"
+     cp -R * "$out/share/neo4j"
+ 
+     mkdir -p "$out/bin"
+-    for NEO4J_SCRIPT in neo4j neo4j-admin neo4j-import neo4j-shell cypher-shell
++    for NEO4J_SCRIPT in neo4j neo4j-admin neo4j-import cypher-shell
+     do
+         makeWrapper "$out/share/neo4j/bin/$NEO4J_SCRIPT" \
+             "$out/bin/$NEO4J_SCRIPT" \
