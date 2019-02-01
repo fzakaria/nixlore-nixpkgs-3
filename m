@@ -1,15 +1,16 @@
-From: "Nadrieril" <Nadrieril@users.noreply.github.com>
+From: "immae" <immae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/wallabag: init
-Date: Fri, 01 Feb 2019 14:02:22 +0000
-Message-ID: <54863.c459731937@nixpkgs.nixlore.dev>
+Date: Fri, 01 Feb 2019 14:11:18 +0000
+Message-ID: <54863.c459734538@nixpkgs.nixlore.dev>
 In-Reply-To: <54863@nixpkgs.nixlore.dev>
 References: <54863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54863#issuecomment-459731937
-X-GitHub-Login: Nadrieril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54863#issuecomment-459734538
+X-GitHub-Login: immae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, well spotted ! The assets get stored correctly under `$WALLABAG_DATA`, but the nginx config I wrote did not serve them correctly. That's now fixed, thanks.
+Thanks for the confirmation @Nadrieril 
+May I ask how you learned about this environment variable? I see it nowhere in the documentation, nor does a grep return anything (I suppose there are string concatenation somewhere), so I’m a bit puzzled as to how you found it.
