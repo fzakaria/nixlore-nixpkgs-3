@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet-sdk: 2.1.402 -> 2.2.103
-Date: Thu, 31 Jan 2019 18:18:08 +0000
-Message-ID: <52655.merged.1548958688@nixpkgs.nixlore.dev>
-In-Reply-To: <52655@nixpkgs.nixlore.dev>
-References: <52655@nixpkgs.nixlore.dev>
+Subject: Re: Restarting network-manager.service breaks plasma-nm of running session
+Date: Fri, 01 Feb 2019 15:59:12 +0000
+Message-ID: <52984.c459770886@nixpkgs.nixlore.dev>
+In-Reply-To: <52984@nixpkgs.nixlore.dev>
+References: <52984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52655
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52984#issuecomment-459770886
+X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cbd63a5517f38414d651d28e025d59159a412560.
+Yes, this is quite annoying.
