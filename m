@@ -1,36 +1,38 @@
-From: "Florian Franzen" <Florian.Franzen@gmail.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cmake: disable package registry
-Date: Fri, 01 Feb 2019 13:45:36 +0000
-Message-ID: <55046.patch.e0e4577c0f4c@nixpkgs.nixlore.dev>
-In-Reply-To: <55046@nixpkgs.nixlore.dev>
-References: <55046@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] neo4j: 3.4.10 -> 3.5.2
+Date: Fri, 01 Feb 2019 13:47:55 +0000
+Message-ID: <55047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55046/commits/e0e4577c0f4c5ac2353ff36b3f6b6c74f3592dad
-X-GitHub-Login: FlorianFranzen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55047
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/cmake/setup-hook.sh | 7 +++++++
- 1 file changed, 7 insertions(+)
+###### Motivation for this change
+I noticed neo4j in nixpkgs was outdated (most likely because `neo4j-admin` was removed and @r-ryantm couldn't autobump anymore).
 
-diff --git a/pkgs/development/tools/build-managers/cmake/setup-hook.sh b/pkgs/development/tools/build-managers/cmake/setup-hook.sh
-index f095103ee044..c21e10bb0616 100755
---- a/pkgs/development/tools/build-managers/cmake/setup-hook.sh
-+++ b/pkgs/development/tools/build-managers/cmake/setup-hook.sh
-@@ -75,6 +75,13 @@ cmakeConfigurePhase() {
-     # And build always Release, to ensure optimisation flags
-     cmakeFlags="-DCMAKE_BUILD_TYPE=${cmakeBuildType:-Release} -DCMAKE_SKIP_BUILD_RPATH=ON $cmakeFlags"
- 
-+    # Disable user package registry to avoid potential side effects
-+    # and unecessary attempts to access non-existent home folder
-+    # https://cmake.org/cmake/help/latest/manual/cmake-packages.7.html#disabling-the-package-registry
-+    cmakeFlags="-DCMAKE_EXPORT_NO_PACKAGE_REGISTRY=ON $cmakeFlags"
-+    cmakeFlags="-DCMAKE_FIND_PACKAGE_NO_PACKAGE_REGISTRY=ON $cmakeFlags"
-+    cmakeFlags="-DCMAKE_FIND_PACKAGE_NO_SYSTEM_PACKAGE_REGISTRY=ON $cmakeFlags"
-+
-     if [ "$buildPhase" = ninjaBuildPhase ]; then
-         cmakeFlags="-GNinja $cmakeFlags"
-     fi
+Also added a test.
+
+cc @offlinehacker
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55047
+base-commit: 6dea8fe56e0341b57f441be9d1dcfb59cfe59b1c
