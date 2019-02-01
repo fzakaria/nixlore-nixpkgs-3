@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] LanguageCLient-neovim: virttext support
-Date: Fri, 01 Feb 2019 06:29:13 +0000
-Message-ID: <54948.c459621182@nixpkgs.nixlore.dev>
-In-Reply-To: <54948@nixpkgs.nixlore.dev>
-References: <54948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zoom-us: 2.6.149990.1216 -> 2.7.162522.0121
+Date: Fri, 01 Feb 2019 07:03:41 +0000
+Message-ID: <54969.c459627522@nixpkgs.nixlore.dev>
+In-Reply-To: <54969@nixpkgs.nixlore.dev>
+References: <54969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54948#issuecomment-459621182
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54969#issuecomment-459627522
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-arf I was sure I had updated the hash already :/ Fixed. Tried in neovim and the virttext feature works o/
+bisected down to https://github.com/nixos/nixpkgs/commit/776c96272c5e812324f9d370276eac1b8c47441f
