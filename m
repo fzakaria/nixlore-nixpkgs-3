@@ -1,17 +1,25 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "saulshanabrook" <saulshanabrook@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [WIP] jupyter editor including extensions
-Date: Fri, 01 Feb 2019 19:38:58 +0000
-Message-ID: <50858.c459842758@nixpkgs.nixlore.dev>
+Date: Fri, 01 Feb 2019 20:53:24 +0000
+Message-ID: <50858.c459864073@nixpkgs.nixlore.dev>
 In-Reply-To: <50858@nixpkgs.nixlore.dev>
 References: <50858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50858#issuecomment-459842758
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50858#issuecomment-459864073
+X-GitHub-Login: saulshanabrook
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MMesch thanks for posting here! I was looking at your work over the weekend and I REALLY appreciate it. Wish that I had more time at the moment to help with that specific project. Yes when I was working it on it in the past I too remember `jupyter labextension install` to be the step that is going to be really hard to deal with. If I understand it correctly you install a set of extensions say `jupyterlab-git, jupyterlab-xkcd, jupyterlab-toc, jupyterlab-latex`. The easy part is that several of these extensions require python packages installed. But the **hard** part is that jupyter will download the npm packages for each of these extensions and compile then with yarn into a `static` folder. This means that a unique `yarn install` build is needed for every subset of packages a user wants of the jupyterlab extension ecosystem.  @MMesch does this state the hard part of the problem?
+Hey all, I work on JupyterLab and wanted to chime in here. You both seem to understand the situation pretty well.
 
-I have some connections with jupyterlab development and I would like to talk to the people there about this problem.
+> This means that a unique yarn install build is needed for every subset of packages a user wants of the jupyterlab extension ecosystem. @MMesch does this state the hard part of the problem?
+
+Exactly. Every combination of package versions and JupyterLab versions requires a new build and they are not composable. What I mean is that you can't build a package with a certain version of jupyterlab and somehow combine that with building another package with that some version of jupyterlab. The only way to combine it is to install both extensions and run build.
+
+We have many related issues open around this topic, but I think the most relevent is https://github.com/jupyterlab/jupyterlab/issues/5672 "Create and install extensions without Webpack".
+
+The TLDR is that when we install multiple extensions we de-duplicate and flatten the resulting dependency tree and then build that all together into one output. This means changing one extension requires rebuilding everything.
+
+If anyone wants to put cycles towards fixing that in core, or wants to explore that space, I will happily help them get up to speed on that and work with them.
