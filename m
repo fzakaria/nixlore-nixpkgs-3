@@ -1,15 +1,27 @@
-From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake: disable package registry
-Date: Fri, 01 Feb 2019 13:48:22 +0000
-Message-ID: <54982.closed.1549028902@nixpkgs.nixlore.dev>
-In-Reply-To: <54982@nixpkgs.nixlore.dev>
-References: <54982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neo4j: 3.4.10 -> 3.5.2
+Date: Fri, 01 Feb 2019 13:49:09 +0000
+Message-ID: <55047.rc253054967@nixpkgs.nixlore.dev>
+In-Reply-To: <55047.patch.2436c97cbed6@nixpkgs.nixlore.dev>
+References: <55047@nixpkgs.nixlore.dev> <55047.patch.2436c97cbed6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54982
-X-GitHub-Login: FlorianFranzen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55047#discussion_r253054967
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/servers/nosql/neo4j/default.nix b/pkgs/servers/nosql/neo4j/default.nix
+> @@ -4,21 +4,22 @@ with stdenv.lib;
+> [...]
+>  
+> +
+>    installPhase = ''
+>      mkdir -p "$out/share/neo4j"
+>      cp -R * "$out/share/neo4j"
+>  
+>      mkdir -p "$out/bin"
+> -    for NEO4J_SCRIPT in neo4j neo4j-admin neo4j-import neo4j-shell cypher-shell
+
+Guessing this was removed upstream?
