@@ -1,39 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "apeyroux" <apeyroux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.rsl-rl-lib: 6.0.0 -> 6.1.0
-Date: Mon, 14 Dec 2026 10:44:49 +0000
-Message-ID: <602272.patch.e4f349c2d328@nixpkgs.nixlore.dev>
-In-Reply-To: <602272@nixpkgs.nixlore.dev>
-References: <602272@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.grammalecte: 0.6.1 -> 0.6.5
+Date: Fri, 01 Feb 2019 18:15:26 +0000
+Message-ID: <55056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602272/commits/e4f349c2d328ccbf4c60dcab035f4e4200a45b47
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55056
+X-GitHub-Login: apeyroux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rsl-rl-lib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/rsl-rl-lib/default.nix b/pkgs/development/python-modules/rsl-rl-lib/default.nix
-index d48deeaa3331..51f2b95d8fb1 100644
---- a/pkgs/development/python-modules/rsl-rl-lib/default.nix
-+++ b/pkgs/development/python-modules/rsl-rl-lib/default.nix
-@@ -25,14 +25,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "rsl-rl-lib";
--  version = "6.0.0";
-+  version = "6.1.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "leggedrobotics";
-     repo = "rsl_rl";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-XTrRus4D6BxQU1KriKQscvRu//JepBH0Q8WqslGYzT8=";
-+    hash = "sha256-R/XcSvzjr2SrL2nzNXmB6LBxXTHz2IheOcqWl1FNeMs=";
-   };
- 
-   build-system = [
+up grammalecte to 0.6.5
+
+###### Things done
+
+- [] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55056
+base-commit: 212e78f7f19f710072afba1b4dc06908e991db62
