@@ -1,17 +1,25 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dune: 1.6.2 -> 1.6.3
-Date: Fri, 01 Feb 2019 17:04:29 +0000
-Message-ID: <54852.c459793247@nixpkgs.nixlore.dev>
-In-Reply-To: <54852@nixpkgs.nixlore.dev>
-References: <54852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mkDerivation: cleaner handling of the `name` argument
+Date: Fri, 01 Feb 2019 17:20:08 +0000
+Message-ID: <55053.rc253131170@nixpkgs.nixlore.dev>
+In-Reply-To: <55053.patch.c6f8f8d98de0@nixpkgs.nixlore.dev>
+References: <55053@nixpkgs.nixlore.dev> <55053.patch.c6f8f8d98de0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54852#issuecomment-459793247
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55053#discussion_r253131170
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This breaks `ocaml-top` (see https://logs.nix.ci/?key=nixos/nixpkgs.54852&attempt_id=f692e52c-2014-4c94-9cc0-9fbca8e16f5c).
+> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+> @@ -177,14 +177,14 @@ rec {
+>             "checkInputs" "installCheckInputs"
+>             "__impureHostDeps" "__propagatedImpureHostDeps"
+>             "sandboxProfile" "propagatedSandboxProfile"])
+> -        // (lib.optionalAttrs (name == "")) {
+> +        // (lib.optionalAttrs (!(attrs ? name))) {
 
-Is someone willing to investigate the issue?
+We probably should also do ```&& attrs ? pname && attrs ? version``` to let Nix show it's default message if name is missing:
+
+https://github.com/NixOS/nix/blob/6024dc1d97212130c19d3ff5ce6b1d102837eee6/src/libexpr/primops.cc#L530
