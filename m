@@ -1,19 +1,33 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "peterromfeldhk" <peterromfeldhk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] NetBSD cross compiling
-Date: Fri, 01 Feb 2019 04:56:52 +0000
-Message-ID: <55023.r198926576@nixpkgs.nixlore.dev>
-In-Reply-To: <55023@nixpkgs.nixlore.dev>
-References: <55023@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.django-proxy: init at 1.1.0
+Date: Fri, 01 Feb 2019 05:00:01 +0000
+Message-ID: <55032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55023#pullrequestreview-198926576
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55032
+X-GitHub-Login: peterromfeldhk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Awesome!!
+###### Things done
 
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55032
+base-commit: 8b85a86023a62800370c52e2068226eb4207f046
