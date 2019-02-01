@@ -1,43 +1,35 @@
-From: "tv" <tv@krebsco.de>
+From: "4z3" <4z3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] urlwatch: 2.15 -> 2.16
-Date: Fri, 01 Feb 2019 10:15:07 +0000
-Message-ID: <55037.patch.5666ad288519@nixpkgs.nixlore.dev>
-In-Reply-To: <55037@nixpkgs.nixlore.dev>
-References: <55037@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers.tv: update email address
+Date: Fri, 01 Feb 2019 10:20:18 +0000
+Message-ID: <55038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55037/commits/5666ad28851956205868ffb75ef11783900c0875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55038
 X-GitHub-Login: 4z3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/urlwatch/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/urlwatch/default.nix b/pkgs/tools/networking/urlwatch/default.nix
-index c9de3f8ea574..fc77846efc39 100644
---- a/pkgs/tools/networking/urlwatch/default.nix
-+++ b/pkgs/tools/networking/urlwatch/default.nix
-@@ -2,17 +2,18 @@
- 
- python3Packages.buildPythonApplication rec {
-   name = "urlwatch-${version}";
--  version = "2.15";
-+  version = "2.16";
- 
-   src = fetchFromGitHub {
-     owner  = "thp";
-     repo   = "urlwatch";
-     rev    = version;
--    sha256 = "1bkd0r5arzdvinpn1n23cw1gf7byxml95hl6qvvf6mnggb1ifcwg";
-+    sha256 = "1bkwr151bnv72aka2r9jwaq8lkz1p6031wr5pss4sij978qn5xld";
-   };
- 
-   propagatedBuildInputs = with python3Packages; [
-     appdirs
-+    cssselect
-     keyring
-     lxml
-     minidb
+Update my email address.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55038
+base-commit: 3613654a1fe8b49704f34c40047e6e1392164ead
