@@ -1,15 +1,17 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "typetetris" <typetetris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zoom-us: 2.6.149990.1216 -> 2.7.162522.0121
-Date: Fri, 01 Feb 2019 07:03:41 +0000
-Message-ID: <54969.c459627522@nixpkgs.nixlore.dev>
-In-Reply-To: <54969@nixpkgs.nixlore.dev>
-References: <54969@nixpkgs.nixlore.dev>
+Subject: Re: common-updater-scripts: incorrect handling of latest nix's hash mismatch messages
+Date: Fri, 01 Feb 2019 07:42:27 +0000
+Message-ID: <54962.c459634721@nixpkgs.nixlore.dev>
+In-Reply-To: <54962@nixpkgs.nixlore.dev>
+References: <54962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54969#issuecomment-459627522
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54962#issuecomment-459634721
+X-GitHub-Login: typetetris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bisected down to https://github.com/nixos/nixpkgs/commit/776c96272c5e812324f9d370276eac1b8c47441f
+What about adding a flag to nix, which turns on machine readable error messages with a guaranty that those messages will not change in a backward incompatible way?
+Would need someone to add that.
+But wouldn't that be better to parse error messages intended for human readers with shell tools?
