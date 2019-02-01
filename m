@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "alexvorobiev" <alexvorobiev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] singularity: 2.6.0 -> 3.0.1
-Date: Thu, 31 Jan 2019 11:12:05 +0000
-Message-ID: <50939.c459306673@nixpkgs.nixlore.dev>
-In-Reply-To: <50939@nixpkgs.nixlore.dev>
-References: <50939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] jupyter editor including extensions
+Date: Fri, 01 Feb 2019 00:23:23 +0000
+Message-ID: <50858.c459559025@nixpkgs.nixlore.dev>
+In-Reply-To: <50858@nixpkgs.nixlore.dev>
+References: <50858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50939#issuecomment-459306673
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50858#issuecomment-459559025
+X-GitHub-Login: alexvorobiev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works! Thanks for your effort.
+Does this recent work by TweagIO help? https://github.com/tweag/jupyterWith
