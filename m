@@ -1,19 +1,21 @@
-From: "sbourdeauducq" <sbourdeauducq@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm: support overriding experimental targets
-Date: Fri, 01 Feb 2019 01:51:14 +0000
-Message-ID: <54995.c459576150@nixpkgs.nixlore.dev>
-In-Reply-To: <54995@nixpkgs.nixlore.dev>
-References: <54995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Backport fixes to Dask and Distributed to release-18.09
+Date: Fri, 01 Feb 2019 01:57:04 +0000
+Message-ID: <54974.c459577173@nixpkgs.nixlore.dev>
+In-Reply-To: <54974@nixpkgs.nixlore.dev>
+References: <54974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54995#issuecomment-459576150
-X-GitHub-Login: sbourdeauducq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54974#issuecomment-459577173
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Quick question: is there currently a good way to interact with these arguments?
+@kalbasit I've added 2 more commits of distributed until the date that dask got updated as well. These 2 commits were additional to just distributed. I think that's safe, unless I introduce more bugs due to version incompatibilities.
 
-Not really, building the additional targets has the problems you describe.
+Basically I stopped at 1st Nov 2018. That goes for pytest-repeat as well.
 
-If the direction where you're going is to build LLVM with all targets, then I'm happy with RISCV added alongside WebAssembly instead of this patch.
+https://github.com/NixOS/nixpkgs/commits/816cc6dc8384af52f050090be2529c7ffaf44145/pkgs/development/python-modules/distributed/default.nix
+
+https://github.com/NixOS/nixpkgs/commits/1a51abe9c12d1093527fec48edaac1e6f61f04d7/pkgs/development/python-modules/dask/default.nix
