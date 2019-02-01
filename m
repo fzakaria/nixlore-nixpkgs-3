@@ -1,48 +1,49 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] libva-utils: meson, add x11 and wayland deps
-Date: Fri, 01 Feb 2019 23:39:17 +0000
-Message-ID: <55063.patch.63d2dbfe892a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] intel-media-driver: 18.3.0 -> 18.4.0
+Date: Fri, 01 Feb 2019 23:39:18 +0000
+Message-ID: <55063.patch.ebf4f63ff04d@nixpkgs.nixlore.dev>
 In-Reply-To: <55063@nixpkgs.nixlore.dev>
 References: <55063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55063/commits/63d2dbfe892ac3e8c5b986e84c5bacb180ee8802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55063/commits/ebf4f63ff04d2fc8b709830c138c50da468a63bf
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libva-utils/default.nix | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+ .../libraries/intel-media-driver/default.nix        | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/libraries/libva-utils/default.nix b/pkgs/development/libraries/libva-utils/default.nix
-index e7216e2e4274..e41ca206c510 100644
---- a/pkgs/development/libraries/libva-utils/default.nix
-+++ b/pkgs/development/libraries/libva-utils/default.nix
-@@ -1,5 +1,5 @@
--{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig
--, libdrm, libva
-+{ stdenv, fetchFromGitHub, pkgconfig
-+, libdrm, libva, libX11, libXext, libXfixes, wayland, meson, ninja
- }:
+diff --git a/pkgs/development/libraries/intel-media-driver/default.nix b/pkgs/development/libraries/intel-media-driver/default.nix
+index 45a90ff520f9..c15a42e3f404 100644
+--- a/pkgs/development/libraries/intel-media-driver/default.nix
++++ b/pkgs/development/libraries/intel-media-driver/default.nix
+@@ -5,20 +5,19 @@
  
  stdenv.mkDerivation rec {
-@@ -13,9 +13,15 @@ stdenv.mkDerivation rec {
-     sha256 = "1yk9bg1wg4nqva3l01s6bghcvc3hb02gp62p1sy5qk0r9mn5kpik";
+   name = "intel-media-driver-${version}";
+-  version = "18.3.0";
++  version = "18.4.0";
+ 
+   src = fetchFromGitHub {
+     owner  = "intel";
+     repo   = "media-driver";
+     rev    = "intel-media-${version}";
+-    sha256 = "15kcyg9ss2v1bbw6yvxqb833h1vs0h659n8ix0x5x03cfm1wsi57";
++    sha256 = "0mvb1dq2014gc60lz22dag230flqw859dcqi08hdmmci30qgw88x";
    };
  
--  nativeBuildInputs = [ autoreconfHook pkgconfig ];
-+  nativeBuildInputs = [ meson ninja pkgconfig ];
- 
--  buildInputs = [ libdrm libva ];
-+  buildInputs = [ libdrm libva libX11 libXext libXfixes wayland ];
-+
-+  mesonFlags = [
-+    "-Ddrm=true"
-+    "-Dx11=true"
-+    "-Dwayland=true"
+-  cmakeFlags = [ "-DINSTALL_DRIVER_SYSCONF=OFF" ];
+-
+-  preConfigure = ''
+-    cmakeFlags="$cmakeFlags -DLIBVA_DRIVERS_PATH=$out/lib/dri"
+-  '';
++  cmakeFlags = [
++    "-DINSTALL_DRIVER_SYSCONF=OFF"
++    "-DLIBVA_DRIVERS_PATH=${placeholder "out"}/lib/dri"
 +  ];
  
-   enableParallelBuilding = true;
+   nativeBuildInputs = [ cmake pkgconfig ];
  
