@@ -1,25 +1,17 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] mkDerivation: cleaner handling of the `name` argument
-Date: Fri, 01 Feb 2019 17:20:08 +0000
-Message-ID: <55053.rc253131170@nixpkgs.nixlore.dev>
-In-Reply-To: <55053.patch.c6f8f8d98de0@nixpkgs.nixlore.dev>
-References: <55053@nixpkgs.nixlore.dev> <55053.patch.c6f8f8d98de0@nixpkgs.nixlore.dev>
+Date: Fri, 01 Feb 2019 17:20:16 +0000
+Message-ID: <55053.r199179620@nixpkgs.nixlore.dev>
+In-Reply-To: <55053@nixpkgs.nixlore.dev>
+References: <55053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55053#discussion_r253131170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55053#pullrequestreview-199179620
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-> @@ -177,14 +177,14 @@ rec {
->             "checkInputs" "installCheckInputs"
->             "__impureHostDeps" "__propagatedImpureHostDeps"
->             "sandboxProfile" "propagatedSandboxProfile"])
-> -        // (lib.optionalAttrs (name == "")) {
-> +        // (lib.optionalAttrs (!(attrs ? name))) {
+Approved.
 
-We probably should also do ```&& attrs ? pname && attrs ? version``` to let Nix show it's default message if name is missing:
-
-https://github.com/NixOS/nix/blob/6024dc1d97212130c19d3ff5ce6b1d102837eee6/src/libexpr/primops.cc#L530
+Reviewed-by: matthewbauer <matthewbauer@users.noreply.github.com>
