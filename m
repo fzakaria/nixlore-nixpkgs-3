@@ -1,17 +1,17 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Link subdirs.el into emacs-packages-deps site-lisp
-Date: Sat, 02 Feb 2019 21:15:05 +0000
-Message-ID: <55081.r199362843@nixpkgs.nixlore.dev>
-In-Reply-To: <55081@nixpkgs.nixlore.dev>
-References: <55081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgconfig: rename to pkg-config
+Date: Sat, 02 Feb 2019 21:26:52 +0000
+Message-ID: <55094.c460000486@nixpkgs.nixlore.dev>
+In-Reply-To: <55094@nixpkgs.nixlore.dev>
+References: <55094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55081#pullrequestreview-199362843
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55094#issuecomment-460000486
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Ok, glad to see that I am not alone :) There are more packages that don't map 1:1 with their pname by the way.
 
-Reviewed-by: matthewbauer <matthewbauer@users.noreply.github.com>
+I think you are right, since pkg-config is used in the bootstrap, evaluation fails if it's in in the aliases.nix.
