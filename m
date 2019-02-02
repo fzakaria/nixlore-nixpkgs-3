@@ -1,10 +1,12 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.sly: init at 0.3
-Date: Sat, 02 Feb 2019 18:17:28 +0000
-Message-ID: <55093@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.sly: init at 0.3
+Date: Sat, 02 Feb 2019 18:17:29 +0000
+Message-ID: <55093.patch.93f02e6a01a6@nixpkgs.nixlore.dev>
+In-Reply-To: <55093@nixpkgs.nixlore.dev>
+References: <55093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55093/commits/93f02e6a01a616333272613da8be081420a7e883
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,27 +16,57 @@ tests will be included with the next release
 https://github.com/dabeaz/sly/pull/25
 this is why I have not disabled tests (currently they pass with 0
 tests run).
-
-###### Motivation for this change
-
-Saw a great talk on this package. Looking to toy around with an LALR parser.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/sly/default.nix            | 29 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sly/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55093
-base-commit: 70765af1a695c06e5cbab64945faaab2bdaeeba7
+diff --git a/pkgs/development/python-modules/sly/default.nix b/pkgs/development/python-modules/sly/default.nix
+new file mode 100644
+index 000000000000..011fa1799abd
+--- /dev/null
++++ b/pkgs/development/python-modules/sly/default.nix
+@@ -0,0 +1,29 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pytest
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "sly";
++  version = "0.3";
++  disabled = pythonOlder "3.6";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "be6a3825b042a9e1b6f5730fc747e6d983c917f0f002d798d0b9f86ca5c05ad9";
++  };
++
++  checkInputs = [ pytest ];
++
++  # tests not included with pypi release
++  doCheck = false;
++
++  meta = with lib; {
++    description = "An improved PLY implementation of lex and yacc for Python 3";
++    homepage = https://github.com/dabeaz/sly;
++    license = licenses.bsd3;
++    maintainers = [ maintainers.costrouc ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 061674d31b20..a1cf7c2d32c3 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -778,6 +778,8 @@ in {
+ 
+   slither-analyzer = callPackage ../development/python-modules/slither-analyzer { };
+ 
++  sly = callPackage ../development/python-modules/sly { };
++
+   snapcast = callPackage ../development/python-modules/snapcast { };
+ 
+   spglib = callPackage ../development/python-modules/spglib { };
