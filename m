@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smplayer: 18.10.0 -> 19.1.0
-Date: Sat, 02 Feb 2019 20:15:37 +0000
-Message-ID: <55095.merged.1549138537@nixpkgs.nixlore.dev>
-In-Reply-To: <55095@nixpkgs.nixlore.dev>
-References: <55095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [18.09] qt511: 5.11.1 -> 5.11.3, qt56 & qt59 security fixes
+Date: Sat, 02 Feb 2019 20:35:52 +0000
+Message-ID: <55089.c459997225@nixpkgs.nixlore.dev>
+In-Reply-To: <55089@nixpkgs.nixlore.dev>
+References: <55089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55095
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55089#issuecomment-459997225
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 54f5507dee62e029472cc8e2c0af769d4f00f192.
+@veprbl I picked the additional patch, will re-run my recompilation now.
