@@ -1,39 +1,54 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.ocp-index: 1.1.7 -> 1.1.8
-Date: Sat, 02 Feb 2019 17:13:27 +0000
-Message-ID: <55090.patch.b9bc7a10dc4e@nixpkgs.nixlore.dev>
-In-Reply-To: <55090@nixpkgs.nixlore.dev>
-References: <55090@nixpkgs.nixlore.dev>
+Subject: syncthing service fails to build
+Date: Sat, 02 Feb 2019 17:22:04 +0000
+Message-ID: <55091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55090/commits/b9bc7a10dc4e9870625ed306546992cec1e4fb0f
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55091
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/ocaml/ocp-index/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/development/tools/ocaml/ocp-index/default.nix b/pkgs/development/tools/ocaml/ocp-index/default.nix
-index 23aeceb41a75..6bc397cffcbe 100644
---- a/pkgs/development/tools/ocaml/ocp-index/default.nix
-+++ b/pkgs/development/tools/ocaml/ocp-index/default.nix
-@@ -2,14 +2,14 @@
- 
- stdenv.mkDerivation rec {
- 
--  version = "1.1.7";
-+  version = "1.1.8";
-   name = "ocaml${ocaml.version}-ocp-index-${version}";
- 
-   src = fetchFromGitHub {
-     owner = "OCamlPro";
-     repo = "ocp-index";
-     rev = version;
--    sha256 = "0i50y033y78wcfgz3b81d34p98azahl94w4b63ac0zyczlwlhvkf";
-+    sha256 = "0hfiwqi60xnwsmj7fmv1sk2gzr6wxdzbgd5zli2xnfrjvb4ydv12";
-   };
- 
-   buildInputs = [ ocaml findlib dune ocp-build cmdliner re ];
+Syncthing builds fine with `nix-shell -p syncthing`, but enabling the systemd service fails to build:
+
+```
+...
+github.com/syncthing/syncthing/vendor/github.com/gogo/protobuf/gogoproto
+github.com/syncthing/syncthing/lib/protocol
+exit status 1
+exit status 1
+builder for '/nix/store/js8qh3h8qnpmmi4bh1rpyi7p99klbkxq-syncthing-1.0.0.drv' failed with exit code 1
+cannot build derivation '/nix/store/m5wkj2bxyz9zhklhgslh42ygz8hbvm2v-unit-syncthing.service.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/x33mazwixag33hxmjfjxyc38c6ykg7gx-user-units.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/9s1c4mgkfh3y4gb6vj0r9ssp334dsz0z-system-units.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/hxrn9mj7r7avs1ckcasiaxpwadbhwl2z-etc.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/xilyyhag7n5hvd7257fbvfnjvfzmligd-nixos-system-leevi-19.03.git.f2a1a4e.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/xilyyhag7n5hvd7257fbvfnjvfzmligd-nixos-system-leevi-19.03.git.f2a1a4e.drv' failed
+```
+
+### Steps to reproduce
+
+Enable syncthing systemd service in configuration.nix:
+```
+config.services.syncthing.enable = true;
+```
+
+Rebuild with `nixos-rebuild build`.
+
+## Technical details
+
+```
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.13, NixOS, 19.03.git.eebd1a9 (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.3`
+ - nixpkgs: `/etc/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/55091
