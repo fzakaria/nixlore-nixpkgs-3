@@ -1,41 +1,70 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Reverts kernel bump + patch
-Date: Sat, 02 Feb 2019 17:54:50 +0000
-Message-ID: <55092@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Revert "linuxPackages_4_{19,20}: works around bug with overlayfs."
+Date: Sat, 02 Feb 2019 17:54:51 +0000
+Message-ID: <55092.patch.196af4b359eb@nixpkgs.nixlore.dev>
+In-Reply-To: <55092@nixpkgs.nixlore.dev>
+References: <55092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55092/commits/196af4b359eb9dc9a9d59937c2f8058e5c247a23
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This affected users of the unstable branch in an "untenable" way. #54508, once merged, will allow us to catch similar regressions.
+This reverts commit de86af48faa03a824917ac90f4776481c7ce9e54.
 
-See
+(Manual revert due to conflicts.)
 
- * #48828
- * #54509 
+See #54509
 
-Hopefully we can have a resolution for the issues before the 19.03 release.
-
-cc @peti @bachp
-
-We don't have "unstable" release notes, but if we had some, we'd include something along the line:
-
-> The default kernel has been downgraded back to the 4.14 LTS. This will affect all the default images built by the project, especially notable the sd_card image for aarch64 has never previously been built with the 4.14 kernel. End-users of either new hardware or fussy hardware might want to verify which kernel they are using before rebuilding and rebooting to keep track of potential regressions after boot.
->
-> Please note that the `new_kernel` variants, which would help with this issue for users needing an installation media with a new kernel, haven't been build since the addition of ZFS to the default build for the installers. cc @grahamc / PR #51090
->
-> ```
-> in job ‘nixos.***_new_kernel.***-linux’:
-> Linux v4.20.6 is not yet supported by zfsonlinux v0.7.12.
-> Try zfsUnstable or set the NixOS option boot.zfs.enableUnstable.
-> ```
-
-* * *
- * ✔️ Fits CONTRIBUTING.md
-
+The patch is causing overlayfs to misbehave.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/55092
-base-commit: 3b698b537c506eeb1e50edc87bb990f84d6eccc7
+ pkgs/os-specific/linux/kernel/patches.nix | 11 ++++-------
+ pkgs/top-level/all-packages.nix           |  3 +--
+ 2 files changed, 5 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/patches.nix b/pkgs/os-specific/linux/kernel/patches.nix
+index 2ff0d5d26205..f09b9d6ea5b1 100644
+--- a/pkgs/os-specific/linux/kernel/patches.nix
++++ b/pkgs/os-specific/linux/kernel/patches.nix
+@@ -58,14 +58,11 @@ rec {
+     };
+   };
+ 
+-  # Reverts a change related to the overlayfs overhaul in 4.19
+-  # https://github.com/NixOS/nixpkgs/issues/48828#issuecomment-445208626
+-  revert-vfs-dont-open-real = rec {
+-    name = "revert-vfs-dont-open-real";
++  raspberry_pi_wifi_fix = rec {
++    name = "raspberry-pi-wifi-fix";
+     patch = fetchpatch {
+-      name = name + ".patch";
+-      url = https://github.com/samueldr/linux/commit/ee23fa215caaa8102f4ab411d39fcad5858147f2.patch;
+-      sha256 = "0bp4jryihg1y2sl8zlj6w7vvnxj0kmb6xdy42hpvdv43kb6ngiaq";
++      url = https://raw.githubusercontent.com/archlinuxarm/PKGBUILDs/730522ae76aa57b89fa317c5084613d3d50cf3b8/core/linux-aarch64/0005-mmc-sdhci-iproc-handle-mmc_of_parse-errors-during-pr.patch;
++      sha256 = "0gbfycky28vbdjgys1z71wl5q073dmbrkvbnr6693jsda3qhp6za";
+     };
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9eb901ff3070..e6c96fabf908 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14556,7 +14556,6 @@ in
+     kernelPatches =
+       [ kernelPatches.bridge_stp_helper
+         kernelPatches.modinst_arg_list_too_long
+-        kernelPatches.revert-vfs-dont-open-real
+       ];
+   };
+ 
+@@ -14564,7 +14563,7 @@ in
+     kernelPatches =
+       [ kernelPatches.bridge_stp_helper
+         kernelPatches.modinst_arg_list_too_long
+-        kernelPatches.revert-vfs-dont-open-real
++        kernelPatches.raspberry_pi_wifi_fix
+       ];
+   };
+ 
