@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "yurkobb" <yurkobb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Racket_doesn=E2=80=99t_install_on_darwin?=
-Date: Fri, 01 Feb 2019 16:37:31 +0000
-Message-ID: <53389.closed.1549039051@nixpkgs.nixlore.dev>
-In-Reply-To: <53389@nixpkgs.nixlore.dev>
-References: <53389@nixpkgs.nixlore.dev>
+Subject: Re: tasty-rerun build failure
+Date: Sat, 02 Feb 2019 00:06:53 +0000
+Message-ID: <53384.c459910064@nixpkgs.nixlore.dev>
+In-Reply-To: <53384@nixpkgs.nixlore.dev>
+References: <53384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53389
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53384#issuecomment-459910064
+X-GitHub-Login: yurkobb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+With a recent `nix-channel --update`, `nix-env -u` runs successfully with `git-annex` in the profile. Should we close this issue?
