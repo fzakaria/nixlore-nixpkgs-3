@@ -1,44 +1,52 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "locallycompact" <locallycompact@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: dockerTools.buildImage libgmp.so.10 cannot open shared object file
-Date: Sat, 02 Feb 2019 15:18:01 +0000
-Message-ID: <55085@nixpkgs.nixlore.dev>
+Subject: idris glfw failing to link/run
+Date: Sat, 02 Feb 2019 15:37:50 +0000
+Message-ID: <55086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55085
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55086
+X-GitHub-Login: locallycompact
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
-Using `dockerTools.buildImage` to build docker image for Haskell program is broken. It's possible to build the image but it's not possible to run a Haskell program within the container due to:
+
+Running the idris-glfw example at https://github.com/eckart/glfw-idris/tree/master/example/hello fails on nix.
 
 ```
-error while loading shared libraries: libgmp.so.10: cannot open shared object file: No such file or directory
+[nix-shell:~/glfw-idris/example/hello]$ make
+idris --install example.ipkg
+/run/user/1001/ccsCavWg.o: In function `_idris_Graphics_46_Util_46_Glfw_46_glfwDestroyWindow':
+idris29951-0.c:(.text._idris_Graphics_46_Util_46_Glfw_46_glfwDestroyWindow+0x32): undefined reference to `glfwDestroyWindow'
+/run/user/1001/ccsCavWg.o: In function `_idris_Graphics_46_Util_46_Glfw_46_glfwInit':
+idris29951-0.c:(.text._idris_Graphics_46_Util_46_Glfw_46_glfwInit+0x29): undefined reference to `glfwInit'
+/run/user/1001/ccsCavWg.o: In function `_idris_Graphics_46_Util_46_Glfw_46_glfwMakeContextCurrent':
+idris29951-0.c:(.text._idris_Graphics_46_Util_46_Glfw_46_glfwMakeContextCurrent+0x32): undefined reference to `glfwMakeContextCurrent'
+/run/user/1001/ccsCavWg.o: In function `_idris_Graphics_46_Util_46_Glfw_46_glfwPollEvents':
+idris29951-0.c:(.text._idris_Graphics_46_Util_46_Glfw_46_glfwPollEvents+0x27): undefined reference to `glfwPollEvents'
+/run/user/1001/ccsCavWg.o: In function `_idris_Graphics_46_Util_46_Glfw_46_glfwTerminate':
+idris29951-0.c:(.text._idris_Graphics_46_Util_46_Glfw_46_glfwTerminate+0x27): undefined reference to `glfwTerminate'
+/run/user/1001/ccsCavWg.o: In function `_idris_Graphics_46_Util_46_Glfw_46_glfwWindowShouldClose':
+idris29951-0.c:(.text._idris_Graphics_46_Util_46_Glfw_46_glfwWindowShouldClose+0x34): undefined reference to `glfwWindowShouldClose'
+/run/user/1001/ccsCavWg.o: In function `_idris_Graphics_46_Util_46_Glfw_46_glfwCreateWindow':
+idris29951-0.c:(.text._idris_Graphics_46_Util_46_Glfw_46_glfwCreateWindow+0xcb): undefined reference to `glfwCreateWindow'
+idris29951-0.c:(.text._idris_Graphics_46_Util_46_Glfw_46_glfwCreateWindow+0x1c7): undefined reference to `glfwCreateWindow'
+/run/user/1001/ccsCavWg.o: In function `_idris_Graphics_46_Util_46_Glfw_46_glfwGetFunctionKey':
+idris29951-0.c:(.text._idris_Graphics_46_Util_46_Glfw_46_glfwGetFunctionKey+0x97): undefined reference to `glfwGetKey'
+/run/user/1001/ccsCavWg.o: In function `_idris_Graphics_46_Util_46_Glfw_46_glfwSetInputMode':
+idris29951-0.c:(.text._idris_Graphics_46_Util_46_Glfw_46_glfwSetInputMode+0x9e): undefined reference to `glfwSetInputMode'
+/run/user/1001/ccsCavWg.o: In function `_idris_Graphics_46_Util_46_Glfw_46_glfwWindowHint':
+idris29951-0.c:(.text._idris_Graphics_46_Util_46_Glfw_46_glfwWindowHint+0x97): undefined reference to `glfwWindowHint'
+collect2: error: ld returned 1 exit status
+FAILURE: "/nix/store/isg8rxaxkijl9x3hr2gzsf8pqfnqxg3k-gcc-wrapper-7.4.0/bin/gcc" ["-fwrapv","-fno-strict-overflow","-std=c99","-pipe","-fdata-sections","-ffunction-sections","-D_POSIX_C_SOURCE=200809L","-DHAS_PTHREAD","-DIDRIS_ENABLE_STATS","-I.","-Wl,-gc-sections","/run/user/1001/idris29951-0.c","-L/nix/store/mdbpr32kzamgayyvfr5wq2qc5cwmkv90-idris-1.3.1-data/share/ghc-8.6.3/x86_64-linux-ghc-8.6.3/idris-1.3.1/rts","-lidris_rts","-lgmp","-DIDRIS_GMP","-lpthread","-I/nix/store/mdbpr32kzamgayyvfr5wq2qc5cwmkv90-idris-1.3.1-data/share/ghc-8.6.3/x86_64-linux-ghc-8.6.3/idris-1.3.1/rts","-lm","-I.","-I/nix/store/nhrb649m7wjsljbc2cxx3w9gpw4iprbz-idris-1.3.1/libs/prelude","-I/nix/store/nhrb649m7wjsljbc2cxx3w9gpw4iprbz-idris-1.3.1/libs/base","-I/nix/store/nhrb649m7wjsljbc2cxx3w9gpw4iprbz-idris-1.3.1/libs/effects","-I/nix/store/nhrb649m7wjsljbc2cxx3w9gpw4iprbz-idris-1.3.1/libs/glfw","-I/nix/store/jiai43fv8pq2v4ybz18363yxwh8cqgkk-idris-1.3.1/libs/prelude","-I/nix/store/jiai43fv8pq2v4ybz18363yxwh8cqgkk-idris-1.3.1/libs/base","-I/nix/store/jiai43fv8pq2v4ybz18363yxwh8cqgkk-idris-1.3.1/libs/effects","-I/nix/store/jiai43fv8pq2v4ybz18363yxwh8cqgkk-idris-1.3.1/libs/glfw","-I/nix/store/sb4vzx6daid29198l2n63lxbz8vl27kj-idris-1.3.1/libs/prelude","-I/nix/store/sb4vzx6daid29198l2n63lxbz8vl27kj-idris-1.3.1/libs/base","-I/nix/store/sb4vzx6daid29198l2n63lxbz8vl27kj-idris-1.3.1/libs/effects","-I.","-I/nix/store/gpalrwhq5pdbidsa1r9563nrsfm9zrrr-idris-1.3.1/libs/prelude","-I/nix/store/gpalrwhq5pdbidsa1r9563nrsfm9zrrr-idris-1.3.1/libs/base","-o","/home/lc/glfw-idris/example/hello/hello"]
 ```
 
 ### Steps to reproduce
 
-define simple build using buildImage with Haskell program.
+    nix-shell -p 'idrisPackages.with-packages (with idrisPackages; [ contrib glfw  ])' -p gmp -p glfw
 
-[example](https://github.com/turboMaCk/planning-game/blob/master/default.nix#L12-L20)
-
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.96, NixOS, 18.09.2095.7e15417e423 (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.1.3`
- - channels(marek): `"nixos-19.03pre166987.bc41317e243"`
- - channels(root): `"nixos-18.09.2095.7e15417e423"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+Followed by trying to build the example at https://github.com/eckart/glfw-idris/tree/master/example/hello
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/55085
+GitHub: https://github.com/NixOS/nixpkgs/issues/55086
