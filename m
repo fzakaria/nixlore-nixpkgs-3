@@ -1,35 +1,36 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] smplayer: 18.10.0 -> 19.1.0
-Date: Sat, 02 Feb 2019 19:16:28 +0000
-Message-ID: <55095@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] smplayer: 18.10.0 -> 19.1.0
+Date: Sat, 02 Feb 2019 19:16:29 +0000
+Message-ID: <55095.patch.e856fb31158d@nixpkgs.nixlore.dev>
+In-Reply-To: <55095@nixpkgs.nixlore.dev>
+References: <55095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55095/commits/e856fb31158dd176d58003f4d0723cd2c9f0bf61
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New features and bug fixes.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/video/smplayer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55095
-base-commit: 2433ec33e4c57f942e2395758e6fa48e929f10de
+diff --git a/pkgs/applications/video/smplayer/default.nix b/pkgs/applications/video/smplayer/default.nix
+index 52876bb1bbc8..00c0d7b6dc22 100644
+--- a/pkgs/applications/video/smplayer/default.nix
++++ b/pkgs/applications/video/smplayer/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, qmake, qtscript }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "smplayer-18.10.0";
++  name = "smplayer-19.1.0";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/smplayer/${name}.tar.bz2";
+-    sha256 = "1sql1rd4h74smkapjf5c686zbdqqaf44h7k7z5bxfvfcsad7rzrd";
++    sha256 = "0q23nsmmdhj4kb90axaqrzv5pyj7szbwy8l3skl53yi8r4j3sj3s";
+   };
+ 
+   buildInputs = [ qtscript ];
