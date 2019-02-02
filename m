@@ -1,10 +1,12 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tasks/encrypted-devices: fix regression from #54637
-Date: Sat, 02 Feb 2019 16:36:43 +0000
-Message-ID: <55088@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tasks/encrypted-devices: fix regression from #54637
+Date: Sat, 02 Feb 2019 16:36:44 +0000
+Message-ID: <55088.patch.3674bdf204a8@nixpkgs.nixlore.dev>
+In-Reply-To: <55088@nixpkgs.nixlore.dev>
+References: <55088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55088/commits/3674bdf204a8d9b2ae800c0f35528a4084a7fc5e
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,25 +17,36 @@ refactoring the encrypted-devices module, causing some encrypted
 filesystem options to not be recognized anymore.
 
 See e.g. https://hydra.nixos.org/build/88145490
-
-FYI @danbst
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/tasks/encrypted-devices.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55088
-base-commit: 0cb74f6f1400bc7550c1d2ab6a7ccb667b489678
+diff --git a/nixos/modules/tasks/encrypted-devices.nix b/nixos/modules/tasks/encrypted-devices.nix
+index 2ffbb8777068..2c9231f55236 100644
+--- a/nixos/modules/tasks/encrypted-devices.nix
++++ b/nixos/modules/tasks/encrypted-devices.nix
+@@ -19,21 +19,21 @@ let
+         description = "The block device is backed by an encrypted one, adds this device as a initrd luks entry.";
+       };
+ 
+-      options.blkDev = mkOption {
++      blkDev = mkOption {
+         default = null;
+         example = "/dev/sda1";
+         type = types.nullOr types.str;
+         description = "Location of the backing encrypted device.";
+       };
+ 
+-      options.label = mkOption {
++      label = mkOption {
+         default = null;
+         example = "rootfs";
+         type = types.nullOr types.str;
+         description = "Label of the unlocked encrypted device. Set <literal>fileSystems.&lt;name?&gt;.device</literal> to <literal>/dev/mapper/&lt;label&gt;</literal> to mount the unlocked device.";
+       };
+ 
+-      options.keyFile = mkOption {
++      keyFile = mkOption {
+         default = null;
+         example = "/mnt-root/root/.swapkey";
+         type = types.nullOr types.str;
