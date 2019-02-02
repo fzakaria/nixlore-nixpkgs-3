@@ -1,15 +1,15 @@
-From: "Ninlives" <Ninlives@users.noreply.github.com>
+From: "florianjacob" <florianjacob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xen dom0 doesn't build with efi
-Date: Fri, 25 Jan 2019 06:00:55 +0000
-Message-ID: <12225.c457465571@nixpkgs.nixlore.dev>
-In-Reply-To: <12225@nixpkgs.nixlore.dev>
-References: <12225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] network-manager: declarative config
+Date: Sat, 02 Feb 2019 08:44:37 +0000
+Message-ID: <12219.c459947682@nixpkgs.nixlore.dev>
+In-Reply-To: <12219@nixpkgs.nixlore.dev>
+References: <12219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12225#issuecomment-457465571
-X-GitHub-Login: Ninlives
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/12219#issuecomment-459947682
+X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any progress on this topic?
+I'm working on a NixOS module for declarative low-level NetworkManager configuration, i.e. through `networking.networkmanager` instead of `networking.wireless`, but allowing to configure all kinds of network connections, i.e. no limit to wireless connections. Once I'm done with that, we could use that as backend for this patch.
