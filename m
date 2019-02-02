@@ -1,17 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: switch-to-configuration not interpreted using perl
-Date: Sat, 02 Feb 2019 17:04:43 +0000
-Message-ID: <53672.c459981069@nixpkgs.nixlore.dev>
-In-Reply-To: <53672@nixpkgs.nixlore.dev>
-References: <53672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openblas: 0.3.4 -> 0.3.5, rework a bit
+Date: Sat, 02 Feb 2019 17:11:05 +0000
+Message-ID: <53972.c459981602@nixpkgs.nixlore.dev>
+In-Reply-To: <53972@nixpkgs.nixlore.dev>
+References: <53972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53672#issuecomment-459981069
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53972#issuecomment-459981602
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Has anyone contacted upstream yet? Is there a report (maybe from another project) that is relevant to follow?
-
-Fixing it in the nixos kernels *is probably not enough*; kernel 5.x from other distros may still have issues with Nixpkgs stuff.
+This commit (1f046700) broke openblas build on aarch64-linux.  (I re-tried the commit itself and its parent.)  Error logs e.g. on Hydra: https://hydra.nixos.org/build/87629037
