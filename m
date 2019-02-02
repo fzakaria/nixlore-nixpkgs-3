@@ -1,38 +1,36 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] qownnotes: 19.1.11 -> 19.2.0
-Date: Sat, 02 Feb 2019 02:16:46 +0000
-Message-ID: <55068.patch.f7cc6340c859@nixpkgs.nixlore.dev>
-In-Reply-To: <55068@nixpkgs.nixlore.dev>
-References: <55068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] trilium: 0.27.4 -> 0.28.3
+Date: Sat, 02 Feb 2019 02:42:24 +0000
+Message-ID: <55069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55068/commits/f7cc6340c8591a7e66b5c342bf898ab7c01b3b89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55069
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/qownnotes/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+* Fetch svg icon since no longer included.
+* Move to xz so don't need p7zip
 
-diff --git a/pkgs/applications/office/qownnotes/default.nix b/pkgs/applications/office/qownnotes/default.nix
-index 1f5c002fff4c..45cefbf06632 100644
---- a/pkgs/applications/office/qownnotes/default.nix
-+++ b/pkgs/applications/office/qownnotes/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "qownnotes";
--  version = "19.1.11";
-+  version = "19.2.0";
- 
-   src = fetchurl {
-     url = "https://download.tuxfamily.org/${pname}/src/${pname}-${version}.tar.xz";
-     # Can grab official version like so:
-     # $ curl https://download.tuxfamily.org/qownnotes/src/qownnotes-19.1.8.tar.xz.sha256
--    sha256 = "fef90401c2de4cf4c69dae30d0799be13c047fa244d08de9c06b7b6cc74bd655";
-+    sha256 = "0n60cnzdfvwn126k8mh5m3wms9avjrnzfrpsvyfhg6l7vm6sbhdi";
-   };
- 
-   nativeBuildInputs = [ qmake qttools ];
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55069
+base-commit: ece22b62bb563a618386a771bb35e20d6eedb553
