@@ -1,41 +1,15 @@
-From: =?utf-8?q?Milan_P=C3=A4ssler?= <me@pbb.lc>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cbfstool: 4.7 -> 4.9
-Date: Sat, 02 Feb 2019 12:14:50 +0000
-Message-ID: <55080.patch.53df740e17cc@nixpkgs.nixlore.dev>
-In-Reply-To: <55080@nixpkgs.nixlore.dev>
-References: <55080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxipng: 2.1.8 -> 2.2.0
+Date: Sat, 02 Feb 2019 13:00:43 +0000
+Message-ID: <55072.c459963361@nixpkgs.nixlore.dev>
+In-Reply-To: <55072@nixpkgs.nixlore.dev>
+References: <55072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55080/commits/53df740e17cc41e1324ba329bd2e629878d1d57b
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55072#issuecomment-459963361
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/cbfstool/default.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/applications/virtualization/cbfstool/default.nix b/pkgs/applications/virtualization/cbfstool/default.nix
-index e10d54148977..13060a50290b 100644
---- a/pkgs/applications/virtualization/cbfstool/default.nix
-+++ b/pkgs/applications/virtualization/cbfstool/default.nix
-@@ -1,13 +1,12 @@
--{ stdenv, fetchgit, iasl, flex, bison }:
-+{ stdenv, fetchurl, iasl, flex, bison }:
- 
- stdenv.mkDerivation rec {
-   name = "cbfstool-${version}";
--  version = "4.7";
-+  version = "4.9";
- 
--  src = fetchgit {
--    url = "http://review.coreboot.org/p/coreboot";
--    rev = "refs/tags/${version}";
--    sha256 = "02k63013vf7wgsilslj68fs1x81clvqpn91dydaqhv5aymh73zpi";
-+  src = fetchurl {
-+    url = "https://coreboot.org/releases/coreboot-${version}.tar.xz";
-+    sha256 = "0xkai65d3z9fivwscbkm7ndcw2p9g794xz8fwdv979w77n5qsdij";
-   };
- 
-   nativeBuildInputs = [ flex bison ];
+LGTM, thanks! Failures/netural checks above are from unrelated issues/timeouts.
