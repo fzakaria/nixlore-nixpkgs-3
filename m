@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "sbourdeauducq" <sbourdeauducq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpfr: 4.0.1 -> 4.0.2
-Date: Sat, 02 Feb 2019 07:05:18 +0000
-Message-ID: <55020.c459942211@nixpkgs.nixlore.dev>
-In-Reply-To: <55020@nixpkgs.nixlore.dev>
-References: <55020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvm: support overriding experimental targets
+Date: Sat, 02 Feb 2019 08:55:13 +0000
+Message-ID: <54995.c459948328@nixpkgs.nixlore.dev>
+In-Reply-To: <54995@nixpkgs.nixlore.dev>
+References: <54995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55020#issuecomment-459942211
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54995#issuecomment-459948328
+X-GitHub-Login: sbourdeauducq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Want to make sure this at least passes self-test on various platforms, not sure can convince builders to persist that long? We'll see :).
+OK, let's close this PR then.
