@@ -1,15 +1,27 @@
-From: "sbourdeauducq" <sbourdeauducq@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rink: init at 0.4.4
-Date: Sat, 02 Feb 2019 11:14:34 +0000
-Message-ID: <55077.c459956884@nixpkgs.nixlore.dev>
-In-Reply-To: <55077@nixpkgs.nixlore.dev>
-References: <55077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ifdtool: init at 4.9
+Date: Sat, 02 Feb 2019 11:28:27 +0000
+Message-ID: <55066.rc253262835@nixpkgs.nixlore.dev>
+In-Reply-To: <55066.rc253260283@nixpkgs.nixlore.dev>
+References: <55066@nixpkgs.nixlore.dev> <55066.rc253260283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55077#issuecomment-459956884
-X-GitHub-Login: sbourdeauducq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55066#discussion_r253262835
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixed
+> diff --git a/pkgs/tools/misc/ifdtool/default.nix b/pkgs/tools/misc/ifdtool/default.nix
+> @@ -0,0 +1,29 @@
+> +{ stdenv, fetchgit }:
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "ifdtool-${version}";
+> +  version = "4.9";
+> +
+> +  src = fetchgit {
+> +    url = "http://review.coreboot.org/p/coreboot";
+
+Thanks for your review. I copied this from cbfstool, so it should also be fixed there. 
+Interestingly the package built fine locally.
