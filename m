@@ -1,41 +1,36 @@
-From: "Meghea Iulian" <iulian.meghea@gmail.com>
+From: "roosemberth" <roosemberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lxd: add bash to makeBinPath
-Date: Sat, 02 Feb 2019 08:49:26 +0000
-Message-ID: <55073.patch.6e66402a6f96@nixpkgs.nixlore.dev>
-In-Reply-To: <55073@nixpkgs.nixlore.dev>
-References: <55073@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] youtube-dl: 2019.01.17 -> 2019.01.30.1
+Date: Sat, 02 Feb 2019 09:26:06 +0000
+Message-ID: <55074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55073/commits/6e66402a6f968ac5796d4ffd03be5fe659ea663c
-X-GitHub-Login: megheaiulian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55074
+X-GitHub-Login: roosemberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/lxd/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Signed-off-by: Roosembert Palacios <roosembert.palacios@epfl.ch>
 
-diff --git a/pkgs/tools/admin/lxd/default.nix b/pkgs/tools/admin/lxd/default.nix
-index b11a121f0a2a..e48b525caba6 100644
---- a/pkgs/tools/admin/lxd/default.nix
-+++ b/pkgs/tools/admin/lxd/default.nix
-@@ -3,6 +3,7 @@
- , squashfsTools, iproute, iptables, ebtables, libcap, dqlite
- , sqlite-replication
- , writeShellScriptBin, apparmor-profiles, apparmor-parser
-+, bash
- }:
- 
- buildGoPackage rec {
-@@ -30,8 +31,8 @@ buildGoPackage rec {
-     # binaries from test/
-     rm $bin/bin/{deps,macaroon-identity}
- 
--    wrapProgram $bin/bin/lxd --prefix PATH : /bin/:${stdenv.lib.makeBinPath [
--      acl rsync gnutar xz btrfs-progs gzip dnsmasq squashfsTools iproute iptables ebtables
-+    wrapProgram $bin/bin/lxd --prefix PATH : ${stdenv.lib.makeBinPath [
-+      acl rsync gnutar xz btrfs-progs gzip dnsmasq squashfsTools iproute iptables ebtables bash
-       (writeShellScriptBin "apparmor_parser" ''
-         exec '${apparmor-parser}/bin/apparmor_parser' -I '${apparmor-profiles}/etc/apparmor.d' "$@"
-       '')
+###### Motivation for this change
+Fixes broken youtube.com extractor
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55074
+base-commit: bdc70034399d3863d7c4f0f4351efe3a8c606c50
