@@ -1,17 +1,17 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pkgconfig: rename to pkg-config
-Date: Sat, 02 Feb 2019 21:26:52 +0000
-Message-ID: <55094.c460000486@nixpkgs.nixlore.dev>
+Date: Sat, 02 Feb 2019 22:02:42 +0000
+Message-ID: <55094.c460002927@nixpkgs.nixlore.dev>
 In-Reply-To: <55094@nixpkgs.nixlore.dev>
 References: <55094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55094#issuecomment-460000486
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55094#issuecomment-460002927
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, glad to see that I am not alone :) There are more packages that don't map 1:1 with their pname by the way.
+Hmm, repology displays the same name for nixpkgs: https://repology.org/metapackage/pkg-config/versions
 
-I think you are right, since pkg-config is used in the bootstrap, evaluation fails if it's in in the aliases.nix.
+Also a side note: [pkgconf](http://pkgconf.org/) is a competing project that implements pkg-config command for compatibility.
