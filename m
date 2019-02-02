@@ -1,28 +1,38 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rink: init at 0.4.4
-Date: Sat, 02 Feb 2019 10:24:47 +0000
-Message-ID: <55077.c459953831@nixpkgs.nixlore.dev>
-In-Reply-To: <55077@nixpkgs.nixlore.dev>
-References: <55077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sage: add compatibility for sphinx 1.8.3
+Date: Sat, 02 Feb 2019 10:32:53 +0000
+Message-ID: <55078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55077#issuecomment-459953831
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55078
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
---- a/pkgs/applications/science/misc/rink/default.nix
-+++ b/pkgs/applications/science/misc/rink/default.nix
-@@ -23,7 +23,7 @@ rustPlatform.buildRustPackage rec {
-   meta = with stdenv.lib; {
-     description = "Unit-aware calculator";
-     homepage = http://rink.tiffnix.com;
--    license = [ licenses.mpl2 licenses.gpl3 ];
--    maintainers = maintainers.sb0;
-+    license = with licenses; [ mpl20 gpl3 ];
-+    maintainers = [ maintainers.sb0 ];
-   };
- }
-```
+
+###### Motivation for this change
+
+Since https://github.com/NixOS/nixpkgs/pull/48841 was replaced by
+https://github.com/NixOS/nixpkgs/pull/54186, this needs to be done
+separately.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55078
+base-commit: b6e50b3a3c46da85c1b3e03c8340d78fb0900a6f
