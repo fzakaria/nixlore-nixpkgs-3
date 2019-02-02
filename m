@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qt59: 5.9.3 -> 5.9.7
-Date: Sat, 02 Feb 2019 17:05:23 +0000
-Message-ID: <54787.c459981121@nixpkgs.nixlore.dev>
-In-Reply-To: <54787@nixpkgs.nixlore.dev>
-References: <54787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] parity: 2.2.7 -> 2.2.8
+Date: Sat, 02 Feb 2019 19:14:08 +0000
+Message-ID: <55054.merged.1549134848@nixpkgs.nixlore.dev>
+In-Reply-To: <55054@nixpkgs.nixlore.dev>
+References: <55054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54787#issuecomment-459981121
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55054
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~In light of #54986 this needs to be backported~ Backported in #55089
+Merged into master as 2433ec33e4c57f942e2395758e6fa48e929f10de.
