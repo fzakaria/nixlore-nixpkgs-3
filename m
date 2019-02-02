@@ -1,15 +1,15 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Correctly importing ZFS pools, and nixos-generate-config perl-ness
-Date: Fri, 25 Jan 2019 13:27:56 +0000
-Message-ID: <42178.c457572420@nixpkgs.nixlore.dev>
-In-Reply-To: <42178@nixpkgs.nixlore.dev>
-References: <42178@nixpkgs.nixlore.dev>
+Subject: Re: stack overflow (possible infinite recursion) depending on type of git checkout
+Date: Sat, 02 Feb 2019 01:53:02 +0000
+Message-ID: <42379.c459924030@nixpkgs.nixlore.dev>
+In-Reply-To: <42379@nixpkgs.nixlore.dev>
+References: <42379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42178#issuecomment-457572420
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42379#issuecomment-459924030
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not really. It's on my todo-list... somewhere, but I found other work that has a higher reward-to-effort ratio. If you want to take over, be my guest; otherwise it'll happen _eventually_.
+I've run into this on occasion as well. Today I figured out that `mv -iv .git .gitout` makes the rebuild work; then `mv -iv .gitout .git` to put it back after.  No real insight on *why* it sometimes fails when it's a git repo though.  :-/
