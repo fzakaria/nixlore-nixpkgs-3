@@ -1,15 +1,35 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] intel-media-driver: 18.3.0 -> 18.4.0
-Date: Sat, 02 Feb 2019 00:22:33 +0000
-Message-ID: <55063.c459912722@nixpkgs.nixlore.dev>
-In-Reply-To: <55063@nixpkgs.nixlore.dev>
-References: <55063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ifdtool: init at 4.9
+Date: Sat, 02 Feb 2019 01:49:29 +0000
+Message-ID: <55066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55063#issuecomment-459912722
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55066
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(rebased onto that PR and now it works :))
+###### Motivation for this change
+
+###### Things done
+
+ifdtool: init at 4.9
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55066
+base-commit: 230d55edc8120af49000a95bde23e5b1a424d456
