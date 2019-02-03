@@ -1,15 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] urbit: 0.6.0 -> 0.7.1
-Date: Sun, 03 Feb 2019 09:59:47 +0000
-Message-ID: <55100.c460038196@nixpkgs.nixlore.dev>
-In-Reply-To: <55100@nixpkgs.nixlore.dev>
-References: <55100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.these: jailbreak
+Date: Sun, 03 Feb 2019 10:15:06 +0000
+Message-ID: <55108.merged.1549188906@nixpkgs.nixlore.dev>
+In-Reply-To: <55108@nixpkgs.nixlore.dev>
+References: <55108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55100#issuecomment-460038196
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55108
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The build failure seems to be new on aarch64: https://hydra.nixos.org/job/nixpkgs/staging/urbit.aarch64-linux
+Merged into master as 448b3c8e8c14eda85f73ec73bb12bf07cb0ac9b6.
