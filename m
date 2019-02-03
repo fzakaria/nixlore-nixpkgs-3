@@ -1,15 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-generate-config: account for mount points & devices with spaces & tabs in the name
-Date: Sat, 02 Feb 2019 17:26:02 +0000
-Message-ID: <50234.c459982757@nixpkgs.nixlore.dev>
-In-Reply-To: <50234@nixpkgs.nixlore.dev>
-References: <50234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonota: init at 2018-10-07
+Date: Sun, 03 Feb 2019 05:20:55 +0000
+Message-ID: <50257.rc253287893@nixpkgs.nixlore.dev>
+In-Reply-To: <50257.rc232893896@nixpkgs.nixlore.dev>
+References: <50257@nixpkgs.nixlore.dev> <50257.rc232893896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50234#issuecomment-459982757
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50257#discussion_r253287893
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@timokau created a folder on my drive with a tab in the name, mounted something tot it, and ran nixos-generate-config.pl - the script picked up the new mount point and wrote out the proper entry.
+> diff --git a/pkgs/tools/misc/sonota/default.nix b/pkgs/tools/misc/sonota/default.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +  core = fetchurl {
+> +    url    = "https://github.com/xoseperez/espurna/releases/download/${coreVersion}/espurna-${coreVersion}-espurna-core-${coreSize}.bin";
+> +    sha256 = coreSha256;
+> +  };
+> +
+> +in buildPythonApplication rec {
+> +  name = "sonota-${version}";
+> +  version = "20181007";
+
+Done.
