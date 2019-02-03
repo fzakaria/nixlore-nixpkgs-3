@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yoshimi: 1.5.10 -> 1.5.10.1
-Date: Sun, 03 Feb 2019 13:17:00 +0000
-Message-ID: <54648.merged.1549199820@nixpkgs.nixlore.dev>
-In-Reply-To: <54648@nixpkgs.nixlore.dev>
-References: <54648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulseaudio-dlna: downgrade dep zeroconf to 0.19.1
+Date: Sun, 03 Feb 2019 13:57:19 +0000
+Message-ID: <54880.c460053746@nixpkgs.nixlore.dev>
+In-Reply-To: <54880@nixpkgs.nixlore.dev>
+References: <54880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54648
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54880#issuecomment-460053746
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a394e4150d546f6d6101fc7d6b056d17c07c3c8.
+Upsteream actually started working on Python 3 support: https://github.com/masmu/pulseaudio-dlna/issues/374 Maybe we could use that if it is stable enough.
