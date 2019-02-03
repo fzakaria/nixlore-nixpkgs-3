@@ -1,48 +1,40 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/38] dwm: cleanup whitespace
-Date: Sun, 03 Feb 2019 15:58:21 +0000
-Message-ID: <55129.patch.1ad836b326e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/38] dysnomia: cleanup whitespace
+Date: Sun, 03 Feb 2019 15:58:22 +0000
+Message-ID: <55129.patch.d35c19942232@nixpkgs.nixlore.dev>
 In-Reply-To: <55129@nixpkgs.nixlore.dev>
 References: <55129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55129/commits/1ad836b326e36700f9e9cefe8f7933ad87d165d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55129/commits/d35c199422325a1a125096cd45a79241819d1c84
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/window-managers/dwm/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/tools/package-management/disnix/dysnomia/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/window-managers/dwm/default.nix b/pkgs/applications/window-managers/dwm/default.nix
-index f18afb935278..e8b8fe0eb95e 100644
---- a/pkgs/applications/window-managers/dwm/default.nix
-+++ b/pkgs/applications/window-managers/dwm/default.nix
-@@ -5,21 +5,21 @@ let
- in
- stdenv.mkDerivation {
-   inherit name;
-- 
-+
-   src = fetchurl {
-     url = "https://dl.suckless.org/dwm/${name}.tar.gz";
-     sha256 = "1zkmwb6df6m254shx06ly90c0q4jl70skk1pvkixpb7hcxhwbxn2";
+diff --git a/pkgs/tools/package-management/disnix/dysnomia/default.nix b/pkgs/tools/package-management/disnix/dysnomia/default.nix
+index ab0ce5d75216..14c07df6ffa8 100644
+--- a/pkgs/tools/package-management/disnix/dysnomia/default.nix
++++ b/pkgs/tools/package-management/disnix/dysnomia/default.nix
+@@ -27,7 +27,7 @@ stdenv.mkDerivation {
    };
-- 
-+
-   buildInputs = [ libX11 libXinerama libXft ];
-- 
-+
-   prePatch = ''sed -i "s@/usr/local@$out@" config.mk'';
  
-   # Allow users set their own list of patches
-   inherit patches;
- 
-   buildPhase = " make ";
-- 
+   preConfigure = if enableEjabberdDump then "export PATH=$PATH:${ejabberd}/sbin" else "";
+-  
 +
-   meta = {
-     homepage = https://suckless.org/;
-     description = "Dynamic window manager for X";
+   configureFlags = [
+      (if enableApacheWebApplication then "--with-apache" else "--without-apache")
+      (if enableAxis2WebService then "--with-axis2" else "--without-axis2")
+@@ -39,7 +39,7 @@ stdenv.mkDerivation {
+      (if enableMongoDatabase then "--with-mongodb" else "--without-mongodb")
+      "--with-job-template=${jobTemplate}"
+    ];
+-  
++
+   buildInputs = [ getopt ]
+     ++ stdenv.lib.optional enableEjabberdDump ejabberd
+     ++ stdenv.lib.optional enableMySQLDatabase mysql.out
