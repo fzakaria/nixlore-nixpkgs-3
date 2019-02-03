@@ -1,42 +1,37 @@
-From: "Jan Malakhovski" <oxij@oxij.org>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/38] cplex: move defaults to package file
-Date: Sun, 03 Feb 2019 15:58:58 +0000
-Message-ID: <55129.patch.88ca6dd78a32@nixpkgs.nixlore.dev>
-In-Reply-To: <55129@nixpkgs.nixlore.dev>
-References: <55129@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sdnotify-wrapper: init at unversioned
+Date: Sun, 03 Feb 2019 16:02:57 +0000
+Message-ID: <55130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55129/commits/88ca6dd78a320d8eb8ee99a074e7ffceedeabc1e
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55130
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/cplex/default.nix | 2 +-
- pkgs/top-level/all-packages.nix                  | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/science/math/cplex/default.nix b/pkgs/applications/science/math/cplex/default.nix
-index fe3913648f87..dae5e1b76d35 100644
---- a/pkgs/applications/science/math/cplex/default.nix
-+++ b/pkgs/applications/science/math/cplex/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, makeWrapper, openjdk, gtk2, xorg, glibcLocales, releasePath }:
-+{ stdenv, makeWrapper, openjdk, gtk2, xorg, glibcLocales, releasePath ? null }:
- 
- # To use this package, you need to download your own cplex installer from IBM
- # and override the releasePath attribute to point to the location of the file.  
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 73112b71d1fd..a9c07edc2c87 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1156,7 +1156,7 @@ in
- 
-   coprthr = callPackage ../development/libraries/coprthr { };
- 
--  cplex = callPackage ../applications/science/math/cplex { releasePath = config.cplex.releasePath or null; };
-+  cplex = callPackage ../applications/science/math/cplex (config.cplex or {});
- 
-   cpulimit = callPackage ../tools/misc/cpulimit { };
- 
+A small CLI utility around libsystemd’s `sd_notify` feature. Useful for daemons that should not depend on libsystemd.
+
+I decided to commit the few lines of source code because upstream is an unversioned HTTP endpoint.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55130
+base-commit: abac6afe93a60c6078c7d86b93fbbace4da3b363
