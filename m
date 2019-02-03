@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 18.09 Zero Hydra Failures
-Date: Fri, 01 Feb 2019 13:34:00 +0000
-Message-ID: <45960.closed.1549028040@nixpkgs.nixlore.dev>
-In-Reply-To: <45960@nixpkgs.nixlore.dev>
-References: <45960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] firefox-esr-52: remove, it's EOL around now
+Date: Sun, 03 Feb 2019 16:02:03 +0000
+Message-ID: <45787.c460064000@nixpkgs.nixlore.dev>
+In-Reply-To: <45787@nixpkgs.nixlore.dev>
+References: <45787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45960
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45787#issuecomment-460064000
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I propose closing this.
