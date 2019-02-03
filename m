@@ -1,26 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/38] all-packages.nix: move defaults to package files
-Date: Sun, 03 Feb 2019 16:44:09 +0000
-Message-ID: <55129.rc253309537@nixpkgs.nixlore.dev>
-In-Reply-To: <55129.rc253308226@nixpkgs.nixlore.dev>
-References: <55129@nixpkgs.nixlore.dev> <55129.rc253308226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xlog: 2.0.15 -> 2.0.17
+Date: Sun, 03 Feb 2019 16:46:15 +0000
+Message-ID: <55120.c460067500@nixpkgs.nixlore.dev>
+In-Reply-To: <55120@nixpkgs.nixlore.dev>
+References: <55120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55129#discussion_r253309537
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55120#issuecomment-460067500
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/ghostscript/default.nix b/pkgs/misc/ghostscript/default.nix
-> @@ -1,12 +1,13 @@
-> -{ stdenv, lib, fetchurl, pkgconfig, zlib, expat, openssl, autoconf
-> +{ config, stdenv, lib, fetchurl, pkgconfig, zlib, expat, openssl, autoconf
->  , libjpeg, libpng, libtiff, freetype, fontconfig, libpaper, jbig2dec
->  , libiconv, ijs
-> -, x11Support ? false, xlibsWrapper ? null
-> -, cupsSupport ? false, cups ? null
-> +, cupsSupport ? config.ghostscript.cups or (!stdenv.isDarwin), cups ? null
-> +, x11Support ? cupsSupport, xlibsWrapper ? null # with CUPS, X11 only adds very little
-
-I tried to comment on the entire two-line combo — `…Support ? …Support` but together with `…Support ? config.…`
+Build failure https://hydra.nixos.org/job/nixpkgs/staging/xlog.x86_64-darwin isn't new so I'll merge it
