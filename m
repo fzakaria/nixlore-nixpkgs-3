@@ -1,37 +1,103 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mpw: point upgrade and minor cleanups
-Date: Sun, 03 Feb 2019 05:23:48 +0000
-Message-ID: <55105@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpw: point upgrade and minor cleanups
+Date: Sun, 03 Feb 2019 05:23:49 +0000
+Message-ID: <55105.patch.31e4f1dbf6ea@nixpkgs.nixlore.dev>
+In-Reply-To: <55105@nixpkgs.nixlore.dev>
+References: <55105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55105/commits/31e4f1dbf6ea58f581287cb875673415b7389b1f
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- Upstream changed to gitlab
-- Tidy up the build process
-- Package documentation and bash command completion
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/mpw/default.nix | 61 ++++++++++++++++++++---------
+ 1 file changed, 42 insertions(+), 19 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55105
-base-commit: 7691d57cd21a6ec27c2b4a81009fee2b6b6f1201
+diff --git a/pkgs/tools/security/mpw/default.nix b/pkgs/tools/security/mpw/default.nix
+index 0994c649c83e..4cff17ef8495 100644
+--- a/pkgs/tools/security/mpw/default.nix
++++ b/pkgs/tools/security/mpw/default.nix
+@@ -1,38 +1,61 @@
+-{ stdenv, cmake, fetchFromGitHub, ncurses, libsodium, json_c }:
++{ stdenv, cmake, fetchFromGitLab
++, json_c, libsodium, libxml2, ncurses }:
+ 
+-stdenv.mkDerivation rec {
+-  name = "mpw-2.6-f8043ae";
++let
++  rev = "22796663dcad81684ab24308d9db570f6781ba2c";
+ 
+-  src = fetchFromGitHub {
+-    owner = "Lyndir";
+-    repo = "MasterPassword";
+-    rev = "f8043ae16d73ddfb205aadd25c35cd9c5e95b228";
+-    sha256 = "0hy02ri7y3sca85z3ff5i68crwav5cjd7rrdqj7jrnpp1bw4yapi";
++in stdenv.mkDerivation rec {
++  name = "mpw-${version}-${builtins.substring 0 8 rev}";
++  version = "2.6";
++
++  src = fetchFromGitLab {
++    owner  = "MasterPassword";
++    repo   = "MasterPassword";
++    sha256 = "1f2vqacgbyam1mazawrfim8zwp38gnwf5v3xkkficsfnv789g6fw";
++    inherit rev;
+   };
+ 
+-  postUnpack = ''
+-    sourceRoot+=/platform-independent/cli-c
+-  '';
++  sourceRoot = "./source/platform-independent/c/cli";
+ 
+-  preConfigure = ''
+-    substituteInPlace CMakeLists.txt --replace curses ncurses
+-    echo ${name} > VERSION
++  postPatch = ''
++    rm build
++    substituteInPlace mpw-cli-tests \
++      --replace '/usr/bin/env bash' ${stdenv.shell} \
++      --replace ./mpw ./build/mpw
+   '';
+ 
+-  dontUseCmakeBuildDir = true;
++  cmakeFlags = [
++    "-Dmpw_version=${version}"
++    "-DBUILD_MPW_TESTS=ON"
++  ];
+ 
+   nativeBuildInputs = [ cmake ];
+ 
+-  buildInputs = [ ncurses libsodium json_c ];
++  buildInputs = [ json_c libxml2 libsodium ncurses ];
+ 
+   installPhase = ''
+-    mkdir -p $out/bin
+-    mv mpw $out/bin/mpw
++    runHook preInstall
++
++    install -Dm755 mpw                    $out/bin/mpw
++    install -Dm644 ../mpw.completion.bash $out/share/bash-completion/completions/_mpw
++    install -Dm644 ../../../../README.md  $out/share/doc/mpw/README.md
++
++    runHook postInstall
++  '';
++
++  doCheck = true;
++
++  checkPhase = ''
++    runHook preCheck
++
++    ../mpw-cli-tests
++
++    runHook postCheck
+   '';
+ 
+   meta = with stdenv.lib; {
+-    homepage = https://masterpasswordapp.com/;
+     description = "A stateless password management solution";
++    homepage = https://masterpasswordapp.com/;
+     license = licenses.gpl3;
+     platforms = platforms.unix;
+   };
