@@ -1,18 +1,22 @@
-From: "ptrhlm" <ptrhlm@users.noreply.github.com>
+From: "elitak" <elitak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox: 5.2.28 -> 6.0.6
-Date: Sat, 02 Feb 2019 18:06:32 +0000
-Message-ID: <53120.c459985987@nixpkgs.nixlore.dev>
-In-Reply-To: <53120@nixpkgs.nixlore.dev>
-References: <53120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cjdns: add extraConfig option
+Date: Sun, 03 Feb 2019 02:21:06 +0000
+Message-ID: <53502.rc253284995@nixpkgs.nixlore.dev>
+In-Reply-To: <53502.rc245872774@nixpkgs.nixlore.dev>
+References: <53502@nixpkgs.nixlore.dev> <53502.rc245872774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53120#issuecomment-459985987
-X-GitHub-Login: ptrhlm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53502#discussion_r253284995
+X-GitHub-Login: elitak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I removed the WIP status, but I couldn't get the tests to work.
-Most likely it's because nested virtualization stopped working (tests run VirtualBox guest inside of QEMU host). 
+> diff --git a/nixos/modules/services/networking/cjdns.nix b/nixos/modules/services/networking/cjdns.nix
+> @@ -91,6 +89,16 @@ in
+>          '';
+>        };
+>  
+> +      extraConfig = mkOption {
 
-Everything else should work, including 3D accel.
+I support that recommendation, but why not file it as its own feature request, since it can apply to many other modules? I fail to understand why it's crucial for this one.
