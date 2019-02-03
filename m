@@ -1,44 +1,56 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/38] ssmtp: move defaults to package file
-Date: Sun, 03 Feb 2019 15:58:40 +0000
-Message-ID: <55129.patch.546c8ffef81e@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/38] urjtag: move defaults to package file
+Date: Sun, 03 Feb 2019 15:58:41 +0000
+Message-ID: <55129.patch.6e1e0bb21317@nixpkgs.nixlore.dev>
 In-Reply-To: <55129@nixpkgs.nixlore.dev>
 References: <55129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55129/commits/546c8ffef81ebd375252bb31c15620a0801eadeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55129/commits/6e1e0bb21317df8d063c51fe1c2e9233b62b981f
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/ssmtp/default.nix | 2 +-
- pkgs/top-level/all-packages.nix         | 4 +---
- 2 files changed, 2 insertions(+), 4 deletions(-)
+ pkgs/tools/misc/urjtag/default.nix | 8 ++++----
+ pkgs/top-level/all-packages.nix    | 7 +------
+ 2 files changed, 5 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/tools/networking/ssmtp/default.nix b/pkgs/tools/networking/ssmtp/default.nix
-index 22f60bfcee55..ebe31dc8b5a9 100644
---- a/pkgs/tools/networking/ssmtp/default.nix
-+++ b/pkgs/tools/networking/ssmtp/default.nix
-@@ -1,4 +1,4 @@
--{stdenv, fetchurl, tlsSupport ? false, openssl ? null}:
-+{stdenv, fetchurl, tlsSupport ? true, openssl ? null}:
+diff --git a/pkgs/tools/misc/urjtag/default.nix b/pkgs/tools/misc/urjtag/default.nix
+index 60a1ab325b13..545d7c554acc 100644
+--- a/pkgs/tools/misc/urjtag/default.nix
++++ b/pkgs/tools/misc/urjtag/default.nix
+@@ -1,10 +1,10 @@
+ { stdenv, autoconf, automake, pkgconfig, gettext, libtool, bison
+ , flex, which, subversion, fetchsvn, makeWrapper, libftdi, libusb, readline
+ , python3
+-, svfSupport ? false
+-, bsdlSupport ? false
+-, staplSupport ? false
+-, jedecSupport ? false
++, svfSupport ? true
++, bsdlSupport ? true
++, staplSupport ? true
++, jedecSupport ? true
+ }:
  
- assert tlsSupport -> openssl != null;
- 
+ stdenv.mkDerivation rec {
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9fdb03560d0a..bee9676158bc 100644
+index bee9676158bc..b26c7634ad71 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -5551,9 +5551,7 @@ in
+@@ -6197,12 +6197,7 @@ in
  
-   sslmate = callPackage ../development/tools/sslmate { };
+   uptimed = callPackage ../tools/system/uptimed { };
  
--  ssmtp = callPackage ../tools/networking/ssmtp {
--    tlsSupport = true;
+-  urjtag = callPackage ../tools/misc/urjtag {
+-    svfSupport = true;
+-    bsdlSupport = true;
+-    staplSupport = true;
+-    jedecSupport = true;
 -  };
-+  ssmtp = callPackage ../tools/networking/ssmtp { };
++  urjtag = callPackage ../tools/misc/urjtag { };
  
-   ssocr = callPackage ../applications/misc/ssocr { };
+   urlwatch = callPackage ../tools/networking/urlwatch { };
  
