@@ -1,46 +1,68 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/38] wireshark: move defaults to package file
-Date: Sun, 03 Feb 2019 15:58:54 +0000
-Message-ID: <55129.patch.56ee5bca693b@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/38] quassel: move defaults to package file
+Date: Sun, 03 Feb 2019 15:58:55 +0000
+Message-ID: <55129.patch.4f066da1de2f@nixpkgs.nixlore.dev>
 In-Reply-To: <55129@nixpkgs.nixlore.dev>
 References: <55129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55129/commits/56ee5bca693b8e845ca9008edc12f06165d7af75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55129/commits/4f066da1de2f443bcc606b75f781d5da0d3ab987
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/sniffers/wireshark/default.nix | 2 +-
- pkgs/top-level/all-packages.nix                             | 2 --
- 2 files changed, 1 insertion(+), 3 deletions(-)
+ pkgs/applications/networking/irc/quassel/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix                      | 9 ++-------
+ 2 files changed, 4 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/applications/networking/sniffers/wireshark/default.nix b/pkgs/applications/networking/sniffers/wireshark/default.nix
-index 99e442698988..db093310ca1a 100644
---- a/pkgs/applications/networking/sniffers/wireshark/default.nix
-+++ b/pkgs/applications/networking/sniffers/wireshark/default.nix
-@@ -2,7 +2,7 @@
- , gnutls, libgcrypt, libgpgerror, geoip, openssl, lua5, python, libcap, glib
- , libssh, zlib, cmake, extra-cmake-modules, fetchpatch, makeWrapper
- , withGtk ? false, gtk3 ? null, librsvg ? null, gsettings-desktop-schemas ? null, wrapGAppsHook ? null
--, withQt ? false, qt5 ? null
-+, withQt ? true, qt5 ? null
- , ApplicationServices, SystemConfiguration, gmp
- }:
+diff --git a/pkgs/applications/networking/irc/quassel/default.nix b/pkgs/applications/networking/irc/quassel/default.nix
+index ce6215908ae2..75645fdb33aa 100644
+--- a/pkgs/applications/networking/irc/quassel/default.nix
++++ b/pkgs/applications/networking/irc/quassel/default.nix
+@@ -1,14 +1,14 @@
+ { monolithic ? true # build monolithic Quassel
+ , daemon ? false # build Quassel daemon
+ , client ? false # build Quassel client
+-, tag ? "" # tag added to the package name
++, tag ? "-kf5" # tag added to the package name
+ , static ? false # link statically
  
+ , stdenv, fetchFromGitHub, cmake, makeWrapper, dconf
+ , qtbase, qtscript
+ , phonon, libdbusmenu, qca-qt5
+ 
+-, withKDE ? stdenv.isLinux # enable KDE integration
++, withKDE ? true # enable KDE integration
+ , extra-cmake-modules
+ , kconfigwidgets
+ , kcoreaddons
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d1f0749075a6..d2cb636f91d6 100644
+index d2cb636f91d6..9b241008a760 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -17107,9 +17107,7 @@ in
-   welle-io = libsForQt5.callPackage ../applications/misc/welle-io { };
+@@ -18932,12 +18932,7 @@ in
+   quantomatic = callPackage ../applications/science/physics/quantomatic { };
  
-   wireshark = callPackage ../applications/networking/sniffers/wireshark {
--    withQt = true;
-     qt5 = qt59;
--    withGtk = false;
-     inherit (darwin.apple_sdk.frameworks) ApplicationServices SystemConfiguration;
+   quassel = libsForQt5.callPackage ../applications/networking/irc/quassel {
+-    monolithic = true;
+-    daemon = false;
+-    client = false;
+-    withKDE = true;
+-    dconf = gnome3.dconf;
+-    tag = "-kf5";
++    inherit (gnome3) dconf;
    };
-   wireshark-qt = wireshark;
+ 
+   quasselClient = quassel.override {
+@@ -18949,8 +18944,8 @@ in
+   quasselDaemon = quassel.override {
+     monolithic = false;
+     daemon = true;
+-    tag = "-daemon-qt5";
+     withKDE = false;
++    tag = "-daemon-qt5";
+   };
+ 
+   quirc = callPackage ../tools/graphics/quirc {};
