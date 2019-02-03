@@ -1,33 +1,52 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/38] stoken: move defaults to package file
-Date: Sun, 03 Feb 2019 15:58:52 +0000
-Message-ID: <55129.patch.ce753447923a@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/38] uwsgi: move defaults to package file
+Date: Sun, 03 Feb 2019 15:58:53 +0000
+Message-ID: <55129.patch.f56be70f3f45@nixpkgs.nixlore.dev>
 In-Reply-To: <55129@nixpkgs.nixlore.dev>
 References: <55129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55129/commits/ce753447923a12e3fb9bda021df717c143de6923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55129/commits/f56be70f3f4549c9dac929cc34b308dc78e6d40c
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/servers/uwsgi/default.nix  | 6 +++---
+ pkgs/top-level/all-packages.nix | 6 +-----
+ 2 files changed, 4 insertions(+), 8 deletions(-)
 
+diff --git a/pkgs/servers/uwsgi/default.nix b/pkgs/servers/uwsgi/default.nix
+index 91053019ac12..99eac2760dd1 100644
+--- a/pkgs/servers/uwsgi/default.nix
++++ b/pkgs/servers/uwsgi/default.nix
+@@ -1,8 +1,8 @@
+ { stdenv, lib, fetchurl, pkgconfig, jansson, pcre
+ # plugins: list of strings, eg. [ "python2" "python3" ]
+-, plugins
+-, pam, withPAM ? false
+-, systemd, withSystemd ? false
++, plugins ? []
++, pam, withPAM ? stdenv.isLinux
++, systemd, withSystemd ? stdenv.isLinux
+ , python2, python3, ncurses
+ , ruby, php-embed, mysql
+ }:
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6e181cc8f5c9..b9e1b3c61fb6 100644
+index b9e1b3c61fb6..d1f0749075a6 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -5557,9 +5557,7 @@ in
+@@ -5916,11 +5916,7 @@ in
  
-   stress-ng = callPackage ../tools/system/stress-ng { };
+   usync = callPackage ../applications/misc/usync { };
  
--  stoken = callPackage ../tools/security/stoken {
--    withGTK3 = config.stoken.withGTK3 or true;
+-  uwsgi = callPackage ../servers/uwsgi {
+-    plugins = [];
+-    withPAM = stdenv.isLinux;
+-    withSystemd = stdenv.isLinux;
 -  };
-+  stoken = callPackage ../tools/security/stoken (config.stoken or {});
++  uwsgi = callPackage ../servers/uwsgi { };
  
-   storeBackup = callPackage ../tools/backup/store-backup { };
+   vacuum = callPackage ../applications/networking/instant-messengers/vacuum {};
  
