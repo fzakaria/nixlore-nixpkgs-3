@@ -1,68 +1,60 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] ocamlPackages.ocsigen-toolkit: 1.1.0 -> 2.0.0
-Date: Sun, 03 Feb 2019 14:30:03 +0000
-Message-ID: <55127.patch.5a2f6b08bf79@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] ocamlPackages.ocsigen-start: 1.1.0 -> 1.2.0
+Date: Sun, 03 Feb 2019 14:30:04 +0000
+Message-ID: <55127.patch.c3ddb39adea0@nixpkgs.nixlore.dev>
 In-Reply-To: <55127@nixpkgs.nixlore.dev>
 References: <55127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55127/commits/5a2f6b08bf79e5e271bb8bd6ac42f940cf0b11f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55127/commits/c3ddb39adea004d02104b537e28ae98941b4bdf8
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/ocsigen-toolkit/default.nix | 23 +++++++++++--------
- 1 file changed, 14 insertions(+), 9 deletions(-)
+ .../ocaml-modules/ocsigen-start/default.nix     | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/ocsigen-toolkit/default.nix b/pkgs/development/ocaml-modules/ocsigen-toolkit/default.nix
-index 37c8c8f76c95..4e46c1534d80 100644
---- a/pkgs/development/ocaml-modules/ocsigen-toolkit/default.nix
-+++ b/pkgs/development/ocaml-modules/ocsigen-toolkit/default.nix
-@@ -1,14 +1,14 @@
--{ stdenv, fetchurl, buildOcaml, ocaml, opaline
-+{ stdenv, fetchFromGitHub, ocaml, findlib, opaline
- , calendar, eliom, js_of_ocaml-ppx_deriving_json
+diff --git a/pkgs/development/ocaml-modules/ocsigen-start/default.nix b/pkgs/development/ocaml-modules/ocsigen-start/default.nix
+index ba7e3e93c989..3efd4b61b8bd 100644
+--- a/pkgs/development/ocaml-modules/ocsigen-start/default.nix
++++ b/pkgs/development/ocaml-modules/ocsigen-start/default.nix
+@@ -1,14 +1,15 @@
+-{ stdenv, fetchurl, buildOcaml, ocsigen-toolkit, eliom, ocaml_pcre, pgocaml, macaque, safepass, yojson, ocsigen_deriving, ocsigen_server
++{ stdenv, fetchFromGitHub, buildOcaml, ocsigen-toolkit, eliom, ocaml_pcre, pgocaml, macaque, safepass, yojson, ocsigen_deriving, ocsigen_server
+ , js_of_ocaml-camlp4
++, resource-pooling
  }:
  
--buildOcaml rec
--{
-- name = "ocsigen-toolkit";
-- version = "1.1.0";
-+stdenv.mkDerivation rec {
-+ pname = "ocsigen-toolkit";
-+ name = "ocaml${ocaml.version}-${pname}-${version}";
-+ version = "2.0.0";
+ buildOcaml rec
+ {
+   name = "ocsigen-start";
+-  version = "1.1.0";
++  version = "1.2.0";
  
-  propagatedBuildInputs = [ calendar eliom js_of_ocaml-ppx_deriving_json ];
-- buildInputs = [ opaline ];
-+ buildInputs = [ ocaml findlib opaline ];
+   buildInputs = [ eliom js_of_ocaml-camlp4 ];
+-  propagatedBuildInputs = [ pgocaml macaque safepass ocaml_pcre ocsigen-toolkit yojson ocsigen_deriving ocsigen_server ];
++  propagatedBuildInputs = [ pgocaml macaque safepass ocaml_pcre ocsigen-toolkit yojson ocsigen_deriving ocsigen_server resource-pooling ];
  
-  installPhase =
-   ''
-@@ -17,16 +17,21 @@ buildOcaml rec
-     opaline -prefix $out
+   patches = [ ./templates-dir.patch ];
+ 
+@@ -16,13 +17,13 @@ buildOcaml rec
+   substituteInPlace "src/os_db.ml" --replace "citext" "text"
    '';
- 
+   
 -  src = fetchurl {
--    sha256 = "1i5806gaqqllgsgjz3lf9fwlffqg3vfl49msmhy7xvq2sncbxp8a";
 -    url = "https://github.com/ocsigen/${name}/archive/${version}.tar.gz";
+-    sha256 = "09cw6qzcld0m1qm66mbjg9gw8l6dynpw3fzhm3kfx5ldh0afgvjq";
 +  src = fetchFromGitHub {
 +    owner = "ocsigen";
-+    repo = pname;
++    repo = name;
 +    rev = version;
-+    sha256 = "0gkiqw3xi31l9q9h89fnr5gfmxi9w9lg9rlv16h4ssjgrgq3y5cw";
++    sha256 = "11sn673vhs08z8dq7ajnaz923kg82vvz9z5v6zq171y4zgg901zj";
    };
  
-+  createFindlibDestdir = true;
-+
+-  createFindlibDestdir = true;
+-
    meta = {
-     homepage = http://ocsigen.org/ocsigen-toolkit/;
-     description = " User interface widgets for Ocsigen applications";
-     license = stdenv.lib.licenses.lgpl21;
-     maintainers = [ stdenv.lib.maintainers.gal_bolle ];
-+    inherit (ocaml.meta) platforms;
-   };
- 
- 
+     homepage = http://ocsigen.org/ocsigen-start;
+     description = "Eliom application skeleton";
