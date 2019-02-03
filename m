@@ -1,27 +1,27 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] add bazel-remote as a go package and a nixos module
-Date: Sun, 03 Feb 2019 17:10:23 +0000
-Message-ID: <54996.rc253310535@nixpkgs.nixlore.dev>
+Date: Sun, 03 Feb 2019 17:11:35 +0000
+Message-ID: <54996.rc253310577@nixpkgs.nixlore.dev>
 In-Reply-To: <54996.patch.37558a2c5c2c@nixpkgs.nixlore.dev>
 References: <54996@nixpkgs.nixlore.dev> <54996.patch.37558a2c5c2c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54996#discussion_r253310535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54996#discussion_r253310577
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/bazel-remote.nix b/nixos/modules/services/misc/bazel-remote.nix
-> @@ -0,0 +1,146 @@
+> diff --git a/pkgs/servers/bazel-remote/default.nix b/pkgs/servers/bazel-remote/default.nix
+> @@ -0,0 +1,25 @@
 > [...]
-> +        default = null;
-> +        description = "Path to a pem encoded certificate file";
-> +      };
+> +  goPackagePath = "github.com/buchgr/bazel-remote";
 > +
-> +      idleTimeout = mkOption {
-> +        type = types.int;
-> +        default = 0;
-> +        description = "The maximum period in seconds of having received no request after which the server will shut itself down. Disabled by default";
+> +  meta = with stdenv.lib; {
+> +    homepage = https://github.com/buchgr/bazel-remote;
+> +    description = "A remote HTTP/1.1 cache for Bazel https://bazel.build";
+> +    license = licenses.asl20;
+> +    maintainers = [ maintainers.shmish111 ];
+> +    platforms = platforms.all;
 
-You should indicate that `0` stands for it being disabled.
+No need to add platforms, `buildGoPackage` does that automatically.
