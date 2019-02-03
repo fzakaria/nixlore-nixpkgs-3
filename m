@@ -1,30 +1,49 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/38] mercurial: move defaults to package file
-Date: Sun, 03 Feb 2019 15:58:45 +0000
-Message-ID: <55129.patch.a4cebde4f6ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/38] rxvt_unicode: move defaults to package file
+Date: Sun, 03 Feb 2019 15:58:46 +0000
+Message-ID: <55129.patch.b5e511db7c45@nixpkgs.nixlore.dev>
 In-Reply-To: <55129@nixpkgs.nixlore.dev>
 References: <55129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55129/commits/a4cebde4f6caf5f298dad1aac049dba442aaef18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55129/commits/b5e511db7c45a55da1d4dc2c00b441d17e36146f
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/applications/misc/rxvt_unicode/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix                 | 6 +-----
+ 2 files changed, 3 insertions(+), 7 deletions(-)
 
+diff --git a/pkgs/applications/misc/rxvt_unicode/default.nix b/pkgs/applications/misc/rxvt_unicode/default.nix
+index 2ae33a1eaa51..d198c5951359 100644
+--- a/pkgs/applications/misc/rxvt_unicode/default.nix
++++ b/pkgs/applications/misc/rxvt_unicode/default.nix
+@@ -1,6 +1,6 @@
+-{ stdenv, fetchurl, makeDesktopItem, perlSupport, libX11, libXt, libXft,
++{ stdenv, fetchurl, makeDesktopItem, perlSupport ? true, libX11, libXt, libXft,
+   ncurses, perl, fontconfig, freetype, pkgconfig, libXrender,
+-  gdkPixbufSupport, gdk_pixbuf, unicode3Support }:
++  gdkPixbufSupport ? true, gdk_pixbuf, unicode3Support ? true }:
+ 
+ let
+   pname = "rxvt-unicode";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 41af1c17d675..d88d1abf2da4 100644
+index d88d1abf2da4..ab21195a7948 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -18128,7 +18128,6 @@ in
+@@ -19108,11 +19108,7 @@ in
+   rxvt = callPackage ../applications/misc/rxvt { };
  
-   mercurial = callPackage ../applications/version-management/mercurial {
-     inherit (darwin.apple_sdk.frameworks) ApplicationServices;
--    guiSupport = false; # use mercurialFull to get hgk GUI
-   };
+   # urxvt
+-  rxvt_unicode = callPackage ../applications/misc/rxvt_unicode {
+-    perlSupport = true;
+-    gdkPixbufSupport = true;
+-    unicode3Support = true;
+-  };
++  rxvt_unicode = callPackage ../applications/misc/rxvt_unicode { };
  
-   mercurialFull = appendToName "full" (pkgs.mercurial.override { guiSupport = true; });
+   rxvt_unicode-with-plugins = callPackage ../applications/misc/rxvt_unicode/wrapper.nix {
+     plugins = [
