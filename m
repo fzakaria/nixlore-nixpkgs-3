@@ -1,37 +1,86 @@
-From: "elseym" <elseym@users.noreply.github.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] ndppd module: refactor and fix
-Date: Sun, 03 Feb 2019 13:41:10 +0000
-Message-ID: <55122@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] nixos/tests: add ndppd test
+Date: Sun, 03 Feb 2019 13:41:11 +0000
+Message-ID: <55122.patch.f1b91b5726c9@nixpkgs.nixlore.dev>
+In-Reply-To: <55122@nixpkgs.nixlore.dev>
+References: <55122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55122/commits/f1b91b5726c901ccb7056836d0882c7532883b36
 X-GitHub-Login: elseym
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-implements more options for the ndppd module and marks the previous interface as 'soon to be removed' while keeping backward compatibility in order to keep config options closer to ndppd.conf syntax.
-
-thanks to @fpletz for the test and the package fix :)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/tests/ndppd.nix | 61 +++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 61 insertions(+)
+ create mode 100644 nixos/tests/ndppd.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55122
-base-commit: c01eeda8e96c0fa63eb23df3df51403cc0589672
+diff --git a/nixos/tests/ndppd.nix b/nixos/tests/ndppd.nix
+new file mode 100644
+index 000000000000..9f24eb6d9d45
+--- /dev/null
++++ b/nixos/tests/ndppd.nix
+@@ -0,0 +1,61 @@
++import ./make-test.nix ({ pkgs, lib, ...} : {
++  name = "ndppd";
++  meta = with pkgs.stdenv.lib.maintainers; {
++    maintainers = [ fpletz ];
++  };
++
++  nodes = {
++    upstream = { pkgs, ... }: {
++      environment.systemPackages = [ pkgs.tcpdump ];
++      networking.useDHCP = false;
++      networking.interfaces = {
++        eth1 = {
++          ipv6.addresses = [
++            { address = "fd23::1"; prefixLength = 112; }
++          ];
++          ipv6.routes = [
++            { address = "fd42::";
++              prefixLength = 112;
++            }
++          ];
++        };
++      };
++    };
++    server = { pkgs, ... }: {
++      boot.kernel.sysctl = {
++        "net.ipv6.conf.all.forwarding" = "1";
++        "net.ipv6.conf.default.forwarding" = "1";
++      };
++      environment.systemPackages = [ pkgs.tcpdump ];
++      networking.useDHCP = false;
++      networking.interfaces = {
++        eth1 = {
++          ipv6.addresses = [
++            { address = "fd23::2"; prefixLength = 112; }
++          ];
++        };
++      };
++      services.ndppd = {
++        enable = true;
++        interface = "eth1";
++        network = "fd42::/112";
++      };
++      containers.client = {
++        autoStart = true;
++        privateNetwork = true;
++        hostAddress = "192.168.255.1";
++        localAddress = "192.168.255.2";
++        hostAddress6 = "fd42::1";
++        localAddress6 = "fd42::2";
++        config = {};
++      };
++    };
++  };
++
++  testScript = ''
++    startAll;
++    $server->waitForUnit("multi-user.target");
++    $upstream->waitForUnit("multi-user.target");
++    $upstream->waitUntilSucceeds("ping -c5 fd42::2");
++  '';
++})
