@@ -1,35 +1,44 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/38] grub: move defaults to package file
-Date: Sun, 03 Feb 2019 15:58:39 +0000
-Message-ID: <55129.patch.4bc9404b158a@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/38] ssmtp: move defaults to package file
+Date: Sun, 03 Feb 2019 15:58:40 +0000
+Message-ID: <55129.patch.546c8ffef81e@nixpkgs.nixlore.dev>
 In-Reply-To: <55129@nixpkgs.nixlore.dev>
 References: <55129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55129/commits/4bc9404b158a3b10417e955b482a5c84008f4843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55129/commits/546c8ffef81ebd375252bb31c15620a0801eadeb
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/tools/networking/ssmtp/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix         | 4 +---
+ 2 files changed, 2 insertions(+), 4 deletions(-)
 
+diff --git a/pkgs/tools/networking/ssmtp/default.nix b/pkgs/tools/networking/ssmtp/default.nix
+index 22f60bfcee55..ebe31dc8b5a9 100644
+--- a/pkgs/tools/networking/ssmtp/default.nix
++++ b/pkgs/tools/networking/ssmtp/default.nix
+@@ -1,4 +1,4 @@
+-{stdenv, fetchurl, tlsSupport ? false, openssl ? null}:
++{stdenv, fetchurl, tlsSupport ? true, openssl ? null}:
+ 
+ assert tlsSupport -> openssl != null;
+ 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 31220caacc00..9fdb03560d0a 100644
+index 9fdb03560d0a..bee9676158bc 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3066,10 +3066,9 @@ in
+@@ -5551,9 +5551,7 @@ in
  
-   grpcurl = callPackage ../tools/networking/grpcurl { };
+   sslmate = callPackage ../development/tools/sslmate { };
  
--  grub = pkgsi686Linux.callPackage ../tools/misc/grub {
--    buggyBiosCDSupport = config.grub.buggyBiosCDSupport or true;
-+  grub = pkgsi686Linux.callPackage ../tools/misc/grub ({
-     stdenv = overrideCC stdenv pkgsi686Linux.gcc6;
+-  ssmtp = callPackage ../tools/networking/ssmtp {
+-    tlsSupport = true;
 -  };
-+  } // (config.grub or {}));
++  ssmtp = callPackage ../tools/networking/ssmtp { };
  
-   trustedGrub = pkgsi686Linux.callPackage ../tools/misc/grub/trusted.nix { };
+   ssocr = callPackage ../applications/misc/ssocr { };
  
