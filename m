@@ -1,40 +1,44 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/38] sane-backends, sane-backends-git: move defaults to package file
-Date: Sun, 03 Feb 2019 15:58:37 +0000
-Message-ID: <55129.patch.bdd69a9b0c99@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/38] fetchsvnssh: move defaults to package file
+Date: Sun, 03 Feb 2019 15:58:38 +0000
+Message-ID: <55129.patch.a4f20976fbd8@nixpkgs.nixlore.dev>
 In-Reply-To: <55129@nixpkgs.nixlore.dev>
 References: <55129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55129/commits/bdd69a9b0c99757a9dc6eccc66177a38d91dad4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55129/commits/a4f20976fbd8b118f02e2a897de186e59054ba71
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ pkgs/build-support/fetchsvnssh/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix            | 4 +---
+ 2 files changed, 2 insertions(+), 4 deletions(-)
 
+diff --git a/pkgs/build-support/fetchsvnssh/default.nix b/pkgs/build-support/fetchsvnssh/default.nix
+index f76bd10247ba..fbd74efd750a 100644
+--- a/pkgs/build-support/fetchsvnssh/default.nix
++++ b/pkgs/build-support/fetchsvnssh/default.nix
+@@ -1,4 +1,4 @@
+-{stdenvNoCC, subversion, sshSupport ? false, openssh ? null, expect}: 
++{stdenvNoCC, subversion, sshSupport ? true, openssh ? null, expect}:
+ {username, password, url, rev ? "HEAD", md5 ? "", sha256 ? ""}:
+ 
+ 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fe03d940973c..5d0eede6ba30 100644
+index 5d0eede6ba30..31220caacc00 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -22780,15 +22780,9 @@ in
-   samsung-unified-linux-driver_4_01_17 = callPackage ../misc/cups/drivers/samsung/4.01.17.nix { };
-   samsung-unified-linux-driver = res.samsung-unified-linux-driver_4_01_17;
+@@ -230,9 +230,7 @@ in
  
--  sane-backends = callPackage ../applications/graphics/sane/backends {
--    gt68xxFirmware = config.sane.gt68xxFirmware or null;
--    snapscanFirmware = config.sane.snapscanFirmware or null;
+   fetchsvnrevision = import ../build-support/fetchsvnrevision runCommand subversion;
+ 
+-  fetchsvnssh = callPackage ../build-support/fetchsvnssh {
+-    sshSupport = true;
 -  };
-+  sane-backends = callPackage ../applications/graphics/sane/backends (config.sane or {});
++  fetchsvnssh = callPackage ../build-support/fetchsvnssh { };
  
--  sane-backends-git = callPackage ../applications/graphics/sane/backends/git.nix {
--    gt68xxFirmware = config.sane.gt68xxFirmware or null;
--    snapscanFirmware = config.sane.snapscanFirmware or null;
--  };
-+  sane-backends-git = callPackage ../applications/graphics/sane/backends/git.nix (config.sane or {});
- 
-   brlaser = callPackage ../misc/cups/drivers/brlaser { };
+   fetchhg = callPackage ../build-support/fetchhg { };
  
