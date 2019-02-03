@@ -1,37 +1,36 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nixos/ndppd: add short changelog entry
-Date: Sun, 03 Feb 2019 13:41:15 +0000
-Message-ID: <55122.patch.722af384ea49@nixpkgs.nixlore.dev>
-In-Reply-To: <55122@nixpkgs.nixlore.dev>
-References: <55122@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] WIP: nixos/netboot: netboot_minimal downloads the iso and extacts it
+Date: Sun, 03 Feb 2019 13:42:08 +0000
+Message-ID: <55123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55122/commits/722af384ea4979c3245161f25abf8463d405f507
-X-GitHub-Login: elseym
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55123
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-1903.xml | 8 ++++++++
- 1 file changed, 8 insertions(+)
+###### Motivation for this change
 
-diff --git a/nixos/doc/manual/release-notes/rl-1903.xml b/nixos/doc/manual/release-notes/rl-1903.xml
-index 6c45301b91e1..eca280afdf18 100644
---- a/nixos/doc/manual/release-notes/rl-1903.xml
-+++ b/nixos/doc/manual/release-notes/rl-1903.xml
-@@ -476,6 +476,14 @@
-      </para>
-     </note>
-    </listitem>
-+   <listitem>
-+    <para>
-+     The <link xlink:href="https://github.com/DanielAdolfsson/ndppd"><literal>ndppd</literal></link> module
-+     now supports <link linkend="opt-services.ndppd.enable">all config options</link> provided by the current
-+     upstream version as service options. Additionally the <literal>ndppd</literal> package doesn't contain
-+     the systemd unit configuration from upstream anymore, the unit is completely configured by the NixOS module now.
-+    </para>
-+   </listitem>
-   </itemizedlist>
-  </section>
- </section>
+get netboot.xyz support.
+I wasn't able to test this, because I don't know how to evaluate release.nix
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55123
+base-commit: c01eeda8e96c0fa63eb23df3df51403cc0589672
