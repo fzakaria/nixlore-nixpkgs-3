@@ -1,17 +1,23 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: switch-to-configuration not interpreted using perl
-Date: Sat, 02 Feb 2019 23:30:23 +0000
-Message-ID: <53672.c460008609@nixpkgs.nixlore.dev>
-In-Reply-To: <53672@nixpkgs.nixlore.dev>
-References: <53672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openblas: 0.3.4 -> 0.3.5, rework a bit
+Date: Sun, 03 Feb 2019 02:40:31 +0000
+Message-ID: <53972.c460017818@nixpkgs.nixlore.dev>
+In-Reply-To: <53972@nixpkgs.nixlore.dev>
+References: <53972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53672#issuecomment-460008609
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53972#issuecomment-460017818
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also think this could break more than just our use case, especially because Perl seems to expect that the hashbang is truncated by `BINPRM_BUF_SIZE`. It [parses the hashbang and `execve()`s itself](https://perl5.git.perl.org/perl.git/blob/04db542212fdad3a62f13afe741c99028f4bf799:/toke.c#l5524), so that multiple arguments are possible and the length limitation doesn't affect it, so I guess it's expected behavior even on other Unices.
+Hmm, two things I noticed:
 
-So even if our bug report doesn't get noticed, I'd suspect that this change will get reverted eventually, hopefully before 5.0 gets its final release.
+1) While `builtins.toString true` is `"1"`, apparently `builtins.toString false` is `""`.  So the values that used to be "0" are now empty, which likely has a different meaning to openblas's build system.  Sorry, I really thought i checked that :/.
+
+2) Why is fortran a buildPackages like HOSTCC? Is that correct? Whatever the right answer is, we may need to fix/change the prefix used to match its role.
+
+3) I don't know if this is the trouble but FWIW this enables tests in the non-cross case (as usual), we were apparently previously disabling them unless it was cross... which got overridden to disabled by mkDerivation anyway >.<.
+
+Very sorry re:1, although it's a shame because I like this much better.  But broken is worse than ugly! :P
