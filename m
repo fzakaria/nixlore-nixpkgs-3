@@ -1,39 +1,40 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/38] dysnomia: move defaults to package file
-Date: Sun, 03 Feb 2019 15:58:36 +0000
-Message-ID: <55129.patch.ec122ccfb8a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/38] sane-backends, sane-backends-git: move defaults to package file
+Date: Sun, 03 Feb 2019 15:58:37 +0000
+Message-ID: <55129.patch.bdd69a9b0c99@nixpkgs.nixlore.dev>
 In-Reply-To: <55129@nixpkgs.nixlore.dev>
 References: <55129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55129/commits/ec122ccfb8a52ea31cbd583b74cc92d59f895995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55129/commits/bdd69a9b0c99757a9dc6eccc66177a38d91dad4a
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 10 +---------
- 1 file changed, 1 insertion(+), 9 deletions(-)
+ pkgs/top-level/all-packages.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 27b1242a6bd9..fe03d940973c 100644
+index fe03d940973c..5d0eede6ba30 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -22638,15 +22638,7 @@ in
+@@ -22780,15 +22780,9 @@ in
+   samsung-unified-linux-driver_4_01_17 = callPackage ../misc/cups/drivers/samsung/4.01.17.nix { };
+   samsung-unified-linux-driver = res.samsung-unified-linux-driver_4_01_17;
  
-   disnix = callPackage ../tools/package-management/disnix { };
- 
--  dysnomia = callPackage ../tools/package-management/disnix/dysnomia {
--    enableApacheWebApplication = config.disnix.enableApacheWebApplication or false;
--    enableAxis2WebService = config.disnix.enableAxis2WebService or false;
--    enableEjabberdDump = config.disnix.enableEjabberdDump or false;
--    enableMySQLDatabase = config.disnix.enableMySQLDatabase or false;
--    enablePostgreSQLDatabase = config.disnix.enablePostgreSQLDatabase or false;
--    enableSubversionRepository = config.disnix.enableSubversionRepository or false;
--    enableTomcatWebApplication = config.disnix.enableTomcatWebApplication or false;
+-  sane-backends = callPackage ../applications/graphics/sane/backends {
+-    gt68xxFirmware = config.sane.gt68xxFirmware or null;
+-    snapscanFirmware = config.sane.snapscanFirmware or null;
 -  };
-+  dysnomia = callPackage ../tools/package-management/disnix/dysnomia (config.disnix or {});
++  sane-backends = callPackage ../applications/graphics/sane/backends (config.sane or {});
  
-   disnixos = callPackage ../tools/package-management/disnix/disnixos { };
+-  sane-backends-git = callPackage ../applications/graphics/sane/backends/git.nix {
+-    gt68xxFirmware = config.sane.gt68xxFirmware or null;
+-    snapscanFirmware = config.sane.snapscanFirmware or null;
+-  };
++  sane-backends-git = callPackage ../applications/graphics/sane/backends/git.nix (config.sane or {});
+ 
+   brlaser = callPackage ../misc/cups/drivers/brlaser { };
  
