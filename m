@@ -1,39 +1,35 @@
-From: "endgame" <endgame@users.noreply.github.com>
+From: "Jack Kelly" <jack@jackkelly.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.these: jailbreak
-Date: Sun, 03 Feb 2019 09:34:52 +0000
-Message-ID: <55108@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.these: jailbreak
+Date: Sun, 03 Feb 2019 09:34:53 +0000
+Message-ID: <55108.patch.65bb12e337f0@nixpkgs.nixlore.dev>
+In-Reply-To: <55108@nixpkgs.nixlore.dev>
+References: <55108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55108/commits/65bb12e337f0f6b473783ec60c782e677194100a
 X-GitHub-Login: endgame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Test require tasty >= 1.2, which isn't in hackage-packages. Maintainer
 has a stated policy of not publishing revisions/new versions for test
 dependency changes.
 
-0.7.6 is in hackage with fixed deps, but not yet in nixpkgs.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+0.7.6 is in hackage but not yet in nixpkgs.
 ---
+ pkgs/development/haskell-modules/configuration-common.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55108
-base-commit: 14dd9ca1b212d7f10b459e7ff62a2866cdfeaba9
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 58f1f90977a1..4b54ec5685bf 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1185,6 +1185,7 @@ self: super: {
+ 
+   # Jailbreak tasty < 1.2: https://github.com/phadej/tdigest/issues/30
+   tdigest = doJailbreak super.tdigest; # until tdigest > 0.2.1
++  these = doJailbreak super.these; # until these >= 0.7.6
+ 
+   # These patches contain fixes for 8.6 that should be safe for
+   # earlier versions, but we need the relaxed version bounds in GHC
