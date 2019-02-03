@@ -1,33 +1,39 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fldigi: 4.0.18 -> 4.1.00
-Date: Sun, 03 Feb 2019 10:31:38 +0000
-Message-ID: <55110@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fldigi: 4.0.18 -> 4.1.00
+Date: Sun, 03 Feb 2019 10:31:39 +0000
+Message-ID: <55110.patch.d96d17eecad5@nixpkgs.nixlore.dev>
+In-Reply-To: <55110@nixpkgs.nixlore.dev>
+References: <55110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55110/commits/d96d17eecad56cba3fc137989b88e8eb78eb2006
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/fldigi/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55110
-base-commit: 448b3c8e8c14eda85f73ec73bb12bf07cb0ac9b6
+diff --git a/pkgs/applications/audio/fldigi/default.nix b/pkgs/applications/audio/fldigi/default.nix
+index fb4454269d78..ad5b120b7883 100644
+--- a/pkgs/applications/audio/fldigi/default.nix
++++ b/pkgs/applications/audio/fldigi/default.nix
+@@ -2,13 +2,12 @@
+   libsamplerate, libpulseaudio, libXinerama, gettext, pkgconfig, alsaLib }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "4.0.18";
++  version = "4.1.00";
+   pname = "fldigi";
+-  name = "${pname}-${version}";
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/${pname}/${name}.tar.gz";
+-    sha256 = "0a3z9xj9gsa6fskiai9410kwqfb6156km59y36a31mhyddzk27p7";
++    url = "mirror://sourceforge/${pname}/${pname}-${version}.tar.gz";
++    sha256 = "1hm2n4p3pdd029kizgzwf3zzgsy1m6z83z7rr2kyjhrq2vp5gf0s";
+   };
+ 
+   buildInputs = [ libXinerama gettext hamlib fltk13 libjpeg libpng portaudio
