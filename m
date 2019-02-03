@@ -1,46 +1,56 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/38] rsync: move defaults to package file
-Date: Sun, 03 Feb 2019 15:58:29 +0000
-Message-ID: <55129.patch.5da88a18c9fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/38] ghostscript: move defaults to package file
+Date: Sun, 03 Feb 2019 15:58:30 +0000
+Message-ID: <55129.patch.d064592f368a@nixpkgs.nixlore.dev>
 In-Reply-To: <55129@nixpkgs.nixlore.dev>
 References: <55129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55129/commits/5da88a18c9fc30d3926c1ff10acfa1082abaddcc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55129/commits/d064592f368a26fb4860edeaa870d6b769597bba
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/sync/rsync/default.nix | 2 +-
- pkgs/top-level/all-packages.nix                     | 5 +----
- 2 files changed, 2 insertions(+), 5 deletions(-)
+ pkgs/misc/ghostscript/default.nix | 7 ++++---
+ pkgs/top-level/all-packages.nix   | 5 +----
+ 2 files changed, 5 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/networking/sync/rsync/default.nix b/pkgs/applications/networking/sync/rsync/default.nix
-index 0b4d580cd209..4045c1f0fc51 100644
---- a/pkgs/applications/networking/sync/rsync/default.nix
-+++ b/pkgs/applications/networking/sync/rsync/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchurl, perl, libiconv, zlib, popt
--, enableACLs ? true, acl ? null
-+, enableACLs ? !(stdenv.isDarwin || stdenv.isSunOS || stdenv.isFreeBSD), acl ? null
- , enableCopyDevicesPatch ? false
+diff --git a/pkgs/misc/ghostscript/default.nix b/pkgs/misc/ghostscript/default.nix
+index 722f5344905f..cd944a6788f3 100644
+--- a/pkgs/misc/ghostscript/default.nix
++++ b/pkgs/misc/ghostscript/default.nix
+@@ -1,12 +1,13 @@
+-{ stdenv, lib, fetchurl, pkgconfig, zlib, expat, openssl, autoconf
++{ config, stdenv, lib, fetchurl, pkgconfig, zlib, expat, openssl, autoconf
+ , libjpeg, libpng, libtiff, freetype, fontconfig, libpaper, jbig2dec
+ , libiconv, ijs
+-, x11Support ? false, xlibsWrapper ? null
+-, cupsSupport ? false, cups ? null
++, cupsSupport ? config.ghostscript.cups or (!stdenv.isDarwin), cups ? null
++, x11Support ? cupsSupport, xlibsWrapper ? null # with CUPS, X11 only adds very little
  }:
  
+ assert x11Support -> xlibsWrapper != null;
+ assert cupsSupport -> cups != null;
++
+ let
+   version = "9.${ver_min}";
+   ver_min = "26";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0e600648f69a..db91b61ac35b 100644
+index db91b61ac35b..98d98e9e524e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -19117,10 +19117,7 @@ in
-     llvmPackages = llvmPackages_7;
-   };
+@@ -22347,10 +22347,7 @@ in
  
--  rsync = callPackage ../applications/networking/sync/rsync {
--    enableACLs = !(stdenv.isDarwin || stdenv.isSunOS || stdenv.isFreeBSD);
--    enableCopyDevicesPatch = (config.rsync.enableCopyDevicesPatch or false);
+   gensgs = pkgsi686Linux.callPackage ../misc/emulators/gens-gs { };
+ 
+-  ghostscript = callPackage ../misc/ghostscript rec {
+-    cupsSupport = config.ghostscript.cups or (!stdenv.isDarwin);
+-    x11Support = cupsSupport; # with CUPS, X11 only adds very little
 -  };
-+  rsync = callPackage ../applications/networking/sync/rsync (config.rsync or {});
-   rrsync = callPackage ../applications/networking/sync/rsync/rrsync.nix {};
++  ghostscript = callPackage ../misc/ghostscript { };
  
-   rtl_433 = callPackage ../applications/misc/rtl_433 { };
+   ghostscriptX = appendToName "with-X" (ghostscript.override {
+     cupsSupport = true;
