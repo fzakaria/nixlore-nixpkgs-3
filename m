@@ -1,37 +1,30 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/38] mpd: move defaults to package file
-Date: Sun, 03 Feb 2019 15:58:44 +0000
-Message-ID: <55129.patch.866944ff5232@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/38] mercurial: move defaults to package file
+Date: Sun, 03 Feb 2019 15:58:45 +0000
+Message-ID: <55129.patch.a4cebde4f6ca@nixpkgs.nixlore.dev>
 In-Reply-To: <55129@nixpkgs.nixlore.dev>
 References: <55129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55129/commits/866944ff52322989ff751147a3eced64ea87547e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55129/commits/a4cebde4f6caf5f298dad1aac049dba442aaef18
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 8 +-------
- 1 file changed, 1 insertion(+), 7 deletions(-)
+ pkgs/top-level/all-packages.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 62fa902778d3..41af1c17d675 100644
+index 41af1c17d675..d88d1abf2da4 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13601,13 +13601,7 @@ in
-   mod_python = pkgs.apacheHttpdPackages.mod_python;
-   mod_wsgi = pkgs.apacheHttpdPackages.mod_wsgi;
+@@ -18128,7 +18128,6 @@ in
  
--  mpd = callPackage ../servers/mpd {
--    aacSupport    = config.mpd.aacSupport or true;
--    clientSupport = config.mpd.clientSupport or true;
--    ffmpegSupport = config.mpd.ffmpegSupport or true;
--    opusSupport   = config.mpd.opusSupport or true;
--
--  };
-+  mpd = callPackage ../servers/mpd (config.mpd or {});
+   mercurial = callPackage ../applications/version-management/mercurial {
+     inherit (darwin.apple_sdk.frameworks) ApplicationServices;
+-    guiSupport = false; # use mercurialFull to get hgk GUI
+   };
  
-   mpd_clientlib = callPackage ../servers/mpd/clientlib.nix { };
- 
+   mercurialFull = appendToName "full" (pkgs.mercurial.override { guiSupport = true; });
