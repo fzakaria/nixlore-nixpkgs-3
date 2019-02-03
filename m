@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Lua generate nix packages from luarocks
-Date: Sun, 03 Feb 2019 16:22:45 +0000
-Message-ID: <54978.c460065699@nixpkgs.nixlore.dev>
-In-Reply-To: <54978@nixpkgs.nixlore.dev>
-References: <54978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk-doc: 1.28 -> 1.29
+Date: Sun, 03 Feb 2019 16:27:40 +0000
+Message-ID: <55051.merged.1549211260@nixpkgs.nixlore.dev>
+In-Reply-To: <55051@nixpkgs.nixlore.dev>
+References: <55051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54978#issuecomment-460065699
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55051
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In general, maybe generate a small whitelisted package set of things we lack, then expand to handle more corner cases (nontrivial native dependencies etc.), then replace the current packages when everything is fine?
+Merged into master as 5eebe431eafe1cf132f97ca63677e75b32221a12.
