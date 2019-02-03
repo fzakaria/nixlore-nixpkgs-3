@@ -1,12 +1,12 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] add bazel-remote as a go package and a nixos module
-Date: Sun, 03 Feb 2019 17:02:40 +0000
-Message-ID: <54996.rc253310217@nixpkgs.nixlore.dev>
+Date: Sun, 03 Feb 2019 17:04:27 +0000
+Message-ID: <54996.rc253310274@nixpkgs.nixlore.dev>
 In-Reply-To: <54996.patch.37558a2c5c2c@nixpkgs.nixlore.dev>
 References: <54996@nixpkgs.nixlore.dev> <54996.patch.37558a2c5c2c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54996#discussion_r253310217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54996#discussion_r253310274
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/misc/bazel-remote.nix b/nixos/modules/services/misc/bazel-remote.nix
 > @@ -0,0 +1,146 @@
 > [...]
-> +      { description = "Bazel Remote Cache";
+> +        type = types.str;
+> +        default = "bazel";
+> +        description = "User account under which Bazel Remote runs.";
+> +      };
 > +
-> +        wantedBy = [ "multi-user.target" ];
-> +        after = [ "network.target" ];
-> +
-> +        serviceConfig = {
-> +          ExecStart = "${cfg.package}/bin/bazel-remote ${bazelRemoteConfig}";
-> +          User = cfg.user;
+> +      pidFile = mkOption {
+> +        type = types.path;
+> +        default = "/var/lib/bazelRemote/bazelRemote.pid";
 
-Try using `DynamicUser = true;`, then there's no need to create a user
+I don't think there's a need to have this as an option, no reason to ever want to change this.
