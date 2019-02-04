@@ -1,17 +1,17 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Remove cloud-init from the Openstack image configuration
-Date: Mon, 04 Feb 2019 17:23:21 +0000
-Message-ID: <54800.c460334946@nixpkgs.nixlore.dev>
-In-Reply-To: <54800@nixpkgs.nixlore.dev>
-References: <54800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/redmine: add an extraEnv option, enable automatic log rotation
+Date: Mon, 04 Feb 2019 17:38:51 +0000
+Message-ID: <55050.c460340415@nixpkgs.nixlore.dev>
+In-Reply-To: <55050@nixpkgs.nixlore.dev>
+References: <55050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54800#issuecomment-460334946
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55050#issuecomment-460340415
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The ec2 tests failure is not related to these patch (same error without my patches).
+@7c6f434c that makes sense. I hope you don't mind me bugging you for relatively simple merges, because as mentioned previously you do have the most context on this...
 
-ping @flokli :)
+Thanks for the merge!
