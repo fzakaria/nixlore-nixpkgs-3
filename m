@@ -1,12 +1,12 @@
 From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] fortune: 1.99.1 -> 2.6.2
-Date: Mon, 04 Feb 2019 09:35:57 +0000
-Message-ID: <55171.rc253395629@nixpkgs.nixlore.dev>
+Date: Mon, 04 Feb 2019 09:36:53 +0000
+Message-ID: <55171.rc253395938@nixpkgs.nixlore.dev>
 In-Reply-To: <55171.patch.63878ce00554@nixpkgs.nixlore.dev>
 References: <55171@nixpkgs.nixlore.dev> <55171.patch.63878ce00554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55171#discussion_r253395629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55171#discussion_r253395938
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/tools/misc/fortune/default.nix b/pkgs/tools/misc/fortune/default.nix
 > @@ -1,26 +1,39 @@
 > [...]
->  
-> -  src = fetchurl {
-> -    url = http://ftp.de.debian.org/debian/pool/main/f/fortune-mod/fortune-mod_1.99.1.orig.tar.gz;
 > -    sha256 = "1kpa2hgbglj5dbfasvl9wc1q3xpl91mqn3sfby46r4rwyzhswlgw";
 > -  };
 > +  src = srcs.fortune;
 > +
 > +  sourceRoot = "fortune-mod-fortune-mod-2.6.2/fortune-mod";
+>  
+> -  buildInputs = [ recode ];
+> +  buildInputs = [ cmake recode perl ];
 
-```suggestion
-  sourceRoot = "fortune-mod-fortune-mod-${version}/fortune-mod";
-```
+`cmake` should be in `nativeBuildInputs`. Is perl needed to run the program or only during the build phase?
