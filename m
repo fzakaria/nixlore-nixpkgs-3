@@ -1,33 +1,40 @@
-From: "benwaffle" <benwaffle@users.noreply.github.com>
+From: "Ben Iofel" <ben@flow.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hub: update to 2.8.4
-Date: Mon, 04 Feb 2019 16:02:56 +0000
-Message-ID: <55211@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hub: update to 2.8.4
+Date: Mon, 04 Feb 2019 16:02:57 +0000
+Message-ID: <55211.patch.a82058f4adf6@nixpkgs.nixlore.dev>
+In-Reply-To: <55211@nixpkgs.nixlore.dev>
+References: <55211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55211/commits/a82058f4adf68ea5dbc044efef6a03bbc40496ae
 X-GitHub-Login: benwaffle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../version-management/git-and-tools/hub/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55211
-base-commit: 2c31b950e1932da49074a92006a015fd7632caed
+diff --git a/pkgs/applications/version-management/git-and-tools/hub/default.nix b/pkgs/applications/version-management/git-and-tools/hub/default.nix
+index c6e62265b95b..16308666daf9 100644
+--- a/pkgs/applications/version-management/git-and-tools/hub/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/hub/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   name = "hub-${version}";
+-  version = "2.7.0";
++  version = "2.8.4";
+ 
+   goPackagePath = "github.com/github/hub";
+ 
+@@ -10,7 +10,7 @@ buildGoPackage rec {
+     owner = "github";
+     repo = "hub";
+     rev = "v${version}";
+-    sha256 = "1p90m1xp3jahs5y0lp0qfmfa7wqn7gxyygn7x45a6cbf2zzlb86l";
++    sha256 = "0fn87ngisbpl40r8jmpaa9c4bhx06mqrn80zsv597kvrm3vd4gki";
+   };
+ 
+   nativeBuildInputs = [ groff ronn utillinux ];
