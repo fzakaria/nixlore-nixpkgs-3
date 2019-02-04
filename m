@@ -1,17 +1,15 @@
-From: "mkaito" <mkaito@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/grafana:_add_provisioning_of_pre-configur?= =?utf-8?q?ed_Grafana_with_dashb=E2=80=A6?=
-Date: Mon, 04 Feb 2019 15:58:07 +0000
-Message-ID: <54561.r199660803@nixpkgs.nixlore.dev>
-In-Reply-To: <54561@nixpkgs.nixlore.dev>
-References: <54561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/redmine: add an extraEnv option, enable automatic log rotation
+Date: Mon, 04 Feb 2019 16:22:05 +0000
+Message-ID: <55050.c460311484@nixpkgs.nixlore.dev>
+In-Reply-To: <55050@nixpkgs.nixlore.dev>
+References: <55050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54561#pullrequestreview-199660803
-X-GitHub-Login: mkaito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55050#issuecomment-460311484
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mkaito <mkaito@users.noreply.github.com>
+@7c6f434c just in case you're willing and able :)
