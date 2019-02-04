@@ -1,15 +1,32 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-generate-config: account for mount points & devices with spaces & tabs in the name
-Date: Sun, 03 Feb 2019 13:33:31 +0000
-Message-ID: <50234.merged.1549200811@nixpkgs.nixlore.dev>
-In-Reply-To: <50234@nixpkgs.nixlore.dev>
-References: <50234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonota: init at 2018-10-07
+Date: Mon, 04 Feb 2019 04:05:14 +0000
+Message-ID: <50257.rc253343607@nixpkgs.nixlore.dev>
+In-Reply-To: <50257.rc232894217@nixpkgs.nixlore.dev>
+References: <50257@nixpkgs.nixlore.dev> <50257.rc232894217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50234
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50257#discussion_r253343607
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c01eeda8e96c0fa63eb23df3df51403cc0589672.
+> diff --git a/pkgs/tools/misc/sonota/default.nix b/pkgs/tools/misc/sonota/default.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner  = "mirko";
+> +    repo   = "SonOTA";
+> +    rev    = "d7f4b353858aae7ac403f95475a35560fb7ffeae";
+> +    sha256 = "0jd9xrhcyk8d2plbjnrlpn87536zr6n708797n0k5blf109q3c1z";
+> +  };
+> +
+> +  patches = [ ./set_resource_path.patch ];
+
+But it works though. This is the output:
+
+```
+def resource_path(relative_path):
+    return os.path.join("/nix/store/9x9ahhb32yg2i4izxz9f250yi9vsc61n-set_resource_path.patch/share/sonota", relative_path)
+```
