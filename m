@@ -1,27 +1,15 @@
 From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Office Code Pro: init at 1.004
-Date: Mon, 04 Feb 2019 04:19:13 +0000
-Message-ID: <55154.rc253344606@nixpkgs.nixlore.dev>
-In-Reply-To: <55154.patch.787a73639e1d@nixpkgs.nixlore.dev>
-References: <55154@nixpkgs.nixlore.dev> <55154.patch.787a73639e1d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binutils: 2.31.1 -> 2.32
+Date: Mon, 04 Feb 2019 04:25:50 +0000
+Message-ID: <55165.c460127651@nixpkgs.nixlore.dev>
+In-Reply-To: <55165@nixpkgs.nixlore.dev>
+References: <55165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55154#discussion_r253344606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55165#issuecomment-460127651
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/office-code-pro/default.nix b/pkgs/data/fonts/office-code-pro/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +    longDescription = ''
-> +      Office Code Pro is a customized version of Source Code Pro, the monospaced
-> +      sans serif originally created by Paul D. Hunt for Adobe Systems
-> +      Incorporated. The customizations were made specifically for text editors
-> +      and coding environments, but are still very usable in other applications.
-> +    '';
-> +    homepage = https://github.com/nathco/Office-Code-Pro;
-> +    license = licenses.sil;
-
-sil -> ofl
+cc folks from #54464 .
