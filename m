@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] odpic: 2.4.2 -> 3.1.0
-Date: Mon, 04 Feb 2019 14:28:43 +0000
-Message-ID: <55204.closed.1549290523@nixpkgs.nixlore.dev>
-In-Reply-To: <55204@nixpkgs.nixlore.dev>
-References: <55204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perl: make reproducible
+Date: Mon, 04 Feb 2019 14:32:48 +0000
+Message-ID: <55158.merged.1549290768@nixpkgs.nixlore.dev>
+In-Reply-To: <55158@nixpkgs.nixlore.dev>
+References: <55158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55204
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55158
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into staging as e3c36178feec69c3f6dc011ac261a3be82df4718.
