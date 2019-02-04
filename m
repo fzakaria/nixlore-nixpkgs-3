@@ -1,38 +1,36 @@
-From: "Graham Christensen" <graham@grahamc.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perl: make reproducible
-Date: Mon, 04 Feb 2019 03:26:10 +0000
-Message-ID: <55158.patch.df8b6728a8e9@nixpkgs.nixlore.dev>
-In-Reply-To: <55158@nixpkgs.nixlore.dev>
-References: <55158@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [18.09] buildbot: fix CVE-2019-7313
+Date: Mon, 04 Feb 2019 03:29:25 +0000
+Message-ID: <55159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55158/commits/df8b6728a8e93cd97dccb1cbc9ab269c3e46d4e6
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55159
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perl likes to capture impure data, needlessly.
+###### Motivation for this change
 
- - Configure time (cf_time): make 1 second past epoch
- - Target system (uname): use less uname information
+https://github.com/buildbot/buildbot/wiki/CRLF-injection-in-Buildbot-login-and-logout-redirect-code
+Fix for master comes as bump to 1.8.1 #52536
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/development/interpreters/perl/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/interpreters/perl/default.nix b/pkgs/development/interpreters/perl/default.nix
-index 5e8f5e2d59b6..ecec2f11fc82 100644
---- a/pkgs/development/interpreters/perl/default.nix
-+++ b/pkgs/development/interpreters/perl/default.nix
-@@ -88,7 +88,10 @@ let
- 
-     enableParallelBuilding = !crossCompiling;
- 
--    preConfigure = optionalString (!crossCompiling) ''
-+    preConfigure = ''
-+        substituteInPlace ./Configure --replace '`LC_ALL=C; LANGUAGE=C; export LC_ALL; export LANGUAGE; $date 2>&1`' 'Thu Jan  1 00:00:01 UTC 1970'
-+        substituteInPlace ./Configure --replace '$uname -a' '$uname --kernel-name --machine --operating-system'
-+      '' + optionalString (!crossCompiling) ''
-         configureFlags="$configureFlags -Dprefix=$out -Dman1dir=$out/share/man/man1 -Dman3dir=$out/share/man/man3"
-       '' + optionalString (stdenv.isAarch32 || stdenv.isMips) ''
-         configureFlagsArray=(-Dldflags="-lm -lrt")
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55159
+base-commit: 2ff7ef373e50c220f824d04a3bb5b819c3484b12
