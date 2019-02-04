@@ -1,24 +1,23 @@
-From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] waybar: init at 0.4.0
-Date: Sun, 03 Feb 2019 22:43:27 +0000
-Message-ID: <54627.rc253323568@nixpkgs.nixlore.dev>
-In-Reply-To: <54627.rc253090650@nixpkgs.nixlore.dev>
-References: <54627@nixpkgs.nixlore.dev> <54627.rc253090650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] racket, racket-minimal: 7.1 -> 7.2
+Date: Mon, 04 Feb 2019 02:24:01 +0000
+Message-ID: <54994.rc253335552@nixpkgs.nixlore.dev>
+In-Reply-To: <54994.patch.085797a86884@nixpkgs.nixlore.dev>
+References: <54994@nixpkgs.nixlore.dev> <54994.patch.085797a86884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54627#discussion_r253323568
-X-GitHub-Login: FlorianFranzen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54994#discussion_r253335552
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/waybar/default.nix b/pkgs/applications/misc/waybar/default.nix
-> @@ -0,0 +1,43 @@
-> +{ stdenv, fetchFromGitHub, meson, pkgconfig, ninja
-> +, wayland, wlroots, gtkmm3, libinput, libsigcxx, jsoncpp, fmt
-> +, traySupport  ? true,  libdbusmenu-gtk3
-> +, pulseSupport ? false, libpulseaudio
-> +, nlSupport    ? true,  libnl
-> +, swaySupport  ? false, sway-beta
+> diff --git a/pkgs/development/interpreters/racket/default.nix b/pkgs/development/interpreters/racket/default.nix
+> @@ -67,7 +67,7 @@ stdenv.mkDerivation rec {
+>  
+>    preConfigure = ''
+>      unset AR
+> -    for f in src/configure src/racket/src/string.c; do
+> +    for f in src/lt/configure src/cs/c/configure src/racket/src/string.c; do
 
-According to ```nix path-info -S ...```, this would change the size from 287,863,928 to 294,567,016.
+Racket was updated in https://github.com/NixOS/nixpkgs/pull/54971, but this change is valid
