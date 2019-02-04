@@ -1,17 +1,17 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "mkaito" <mkaito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix manual Makefile by including function doc generation
-Date: Mon, 04 Feb 2019 14:55:25 +0000
-Message-ID: <55040.r199625615@nixpkgs.nixlore.dev>
-In-Reply-To: <55040@nixpkgs.nixlore.dev>
-References: <55040@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/grafana:_add_provisioning_of_pre-configur?= =?utf-8?q?ed_Grafana_with_dashb=E2=80=A6?=
+Date: Mon, 04 Feb 2019 15:58:07 +0000
+Message-ID: <54561.r199660803@nixpkgs.nixlore.dev>
+In-Reply-To: <54561@nixpkgs.nixlore.dev>
+References: <54561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55040#pullrequestreview-199625615
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54561#pullrequestreview-199660803
+X-GitHub-Login: mkaito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: matthewbauer <matthewbauer@users.noreply.github.com>
+Reviewed-by: mkaito <mkaito@users.noreply.github.com>
