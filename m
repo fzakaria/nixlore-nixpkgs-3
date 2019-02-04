@@ -1,37 +1,58 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libvdpau: pull a few upstream commits
-Date: Mon, 04 Feb 2019 10:41:55 +0000
-Message-ID: <55189@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libvdpau: pull a few upstream commits
+Date: Mon, 04 Feb 2019 10:41:56 +0000
+Message-ID: <55189.patch.c6566f2c24a1@nixpkgs.nixlore.dev>
+In-Reply-To: <55189@nixpkgs.nixlore.dev>
+References: <55189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55189/commits/c6566f2c24a13d29388b4f1ff8a3a261f3ffa798
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- :-1:  I mainly wanted to try if it fixes the [Darwin failure](https://hydra.nixos.org/build/87621696) by accident.
-- [ ] Also, I've been getting a line from `vlc`:
-  `postproc filter error: Unsupported input chroma (VDV0)`
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after; no difference)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../libraries/libvdpau/default.nix            | 23 +++++++++++++++----
+ 1 file changed, 18 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55189
-base-commit: c3f6a178b1891e9bff706f000daf9296c927f069
+diff --git a/pkgs/development/libraries/libvdpau/default.nix b/pkgs/development/libraries/libvdpau/default.nix
+index dd3703e6aebd..a46b15efc810 100644
+--- a/pkgs/development/libraries/libvdpau/default.nix
++++ b/pkgs/development/libraries/libvdpau/default.nix
+@@ -1,17 +1,30 @@
+-{ stdenv, fetchurl, pkgconfig, xorg, libGL_driver }:
++{ stdenv, fetchurl, pkgconfig, xorg, libGL_driver
++, fetchFromGitLab, autoreconfHook
++}:
+ 
+ stdenv.mkDerivation rec {
+   name = "libvdpau-${version}";
+-  version = "1.1.1";
+-
++  version = "1.1.1.p1";
++
++  src = fetchFromGitLab {
++    domain = "gitlab.freedesktop.org";
++    owner = "vdpau";
++    repo = "libvdpau";
++    # The only "more substatial" change atop 1.1.1 is
++    # https://gitlab.freedesktop.org/vdpau/libvdpau/commit/53eeb07f
++    rev = "52a6ea26";
++    sha256 = "02bz5w789vyzrfs3hvl698faa8ayy8ads7j6l418dalhfwz3q550";
++  };
++  /*
+   src = fetchurl {
+     url = "https://people.freedesktop.org/~aplattner/vdpau/${name}.tar.bz2";
+-    sha256 = "857a01932609225b9a3a5bf222b85e39b55c08787d0ad427dbd9ec033d58d736";
++    sha256 = "857a01932609225b9a3a5bf222b85e39b55c08787d0ad427dbd9ec033d58d736"; # 1.1.1
+   };
++  */
+ 
+   outputs = [ "out" "dev" ];
+ 
+-  nativeBuildInputs = [ pkgconfig ];
++  nativeBuildInputs = [ pkgconfig autoreconfHook ];
+   buildInputs = with xorg; [ xorgproto libXext ];
+ 
+   propagatedBuildInputs = [ xorg.libX11 ];
