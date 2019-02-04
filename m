@@ -1,15 +1,15 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh: 5.7 -> 5.7.1
-Date: Mon, 04 Feb 2019 11:39:01 +0000
-Message-ID: <55151.merged.1549280341@nixpkgs.nixlore.dev>
-In-Reply-To: <55151@nixpkgs.nixlore.dev>
-References: <55151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fortune: 1.99.1 -> 2.6.2
+Date: Mon, 04 Feb 2019 11:55:08 +0000
+Message-ID: <55171.c460222042@nixpkgs.nixlore.dev>
+In-Reply-To: <55171@nixpkgs.nixlore.dev>
+References: <55171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55151
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55171#issuecomment-460222042
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3bd7a3b3b9607818de0f20cb0b1035994a0856ea.
+You checked `Tested via one or more NixOS test(s) [...]`. Which test did you use here (I can't find a test in `nixos/tests`)? How does the closure size change with the upgrade?
