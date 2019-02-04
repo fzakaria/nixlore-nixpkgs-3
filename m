@@ -1,17 +1,23 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "antislava" <antislava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: use matching nginx package when configuring nginx
-Date: Mon, 04 Feb 2019 23:42:18 +0000
-Message-ID: <55222.r199862939@nixpkgs.nixlore.dev>
-In-Reply-To: <55222@nixpkgs.nixlore.dev>
-References: <55222@nixpkgs.nixlore.dev>
+Subject: Files with names matching "nix-shell*" with shebangs exhibit unexpected behaviour
+Date: Mon, 04 Feb 2019 23:45:28 +0000
+Message-ID: <55239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55222#pullrequestreview-199862939
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55239
+X-GitHub-Login: antislava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+For example, none of the examples of nix-shell shebangs usage from the `nixpkgs` manual work as expected if put in a file matching `nix-shell*` (usually with `error: undefined variable ...`)
 
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+The problems disappear after the name is changed to any other. 
+
+$ nixos-version
+19.03pre167858.f2a1a4e93be (Koi)
+$ nix --version
+nix (Nix) 2.2
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/55239
