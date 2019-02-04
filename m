@@ -1,44 +1,33 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "p4block" <p4block@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildbot: fix CVE-2019-7313
-Date: Mon, 04 Feb 2019 03:29:39 +0000
-Message-ID: <55160.patch.4be41ac6beb2@nixpkgs.nixlore.dev>
-In-Reply-To: <55160@nixpkgs.nixlore.dev>
-References: <55160@nixpkgs.nixlore.dev>
+Subject: transmission daemon chmods download folder on start
+Date: Mon, 04 Feb 2019 03:30:22 +0000
+Message-ID: <55161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55160/commits/4be41ac6beb202120123f65aefb2f6f375cafc99
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55161
+X-GitHub-Login: p4block
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/build-managers/buildbot/default.nix         | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+## Issue description
+For some reason, the package clearly chmods the download folder at service start, making me unable to manage user access to it properly. 
 
-diff --git a/pkgs/development/tools/build-managers/buildbot/default.nix b/pkgs/development/tools/build-managers/buildbot/default.nix
-index 3e994227ef05..1c2f7126e520 100644
---- a/pkgs/development/tools/build-managers/buildbot/default.nix
-+++ b/pkgs/development/tools/build-managers/buildbot/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, openssh, buildbot-worker, buildbot-pkg, pythonPackages, runCommand, makeWrapper }:
-+{ stdenv, lib, fetchpatch, openssh, buildbot-worker, buildbot-pkg, pythonPackages, runCommand, makeWrapper }:
- 
- let
-   withPlugins = plugins: runCommand "wrapped-${package.name}" {
-@@ -74,6 +74,15 @@ let
-       # This patch disables the test that tries to read /etc/os-release which
-       # is not accessible in sandboxed builds.
-       ./skip_test_linux_distro.patch
-+
-+      # CVE-2019-7313
-+      # https://github.com/buildbot/buildbot/wiki/CRLF-injection-in-Buildbot-login-and-logout-redirect-code
-+      # https://github.com/buildbot/buildbot/compare/v1.8.0...v1.8.1
-+      (fetchpatch {
-+        url = "https://github.com/buildbot/buildbot/commit/bdae9fea4e8978b19e12425776b2d083febd91a6.diff";
-+        sha256 = "18fbcbqphs8jjmfvjjcbcnv5wj87mj6jv9lmx17lfhpi5hg2axph";
-+        stripLen = 1;
-+      })
-     ];
- 
-     postPatch = ''
+Furthermore it's 770 so it's completely unusable even for simple "share this folder" setups.
+
+There are ways to work around this, but there shouldn't be a reason to. 
+
+### Steps to reproduce
+Chmod transmission's downloads folder so it's world readable, nixos rebuild, it won't be anymore.
+
+## Technical details
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.17, NixOS, 18.09.2096.2ff7ef373e5 (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.3`
+ - channels(root): `"nixos-18.09.2096.2ff7ef373e5"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/55161
