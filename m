@@ -1,35 +1,39 @@
-From: "svniemeijer" <svniemeijer@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Use pyhome instead of pythonpath for uwsgi vassals
-Date: Mon, 04 Feb 2019 18:11:28 +0000
-Message-ID: <55221@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nextcloud: use matching nginx package when configuring nginx
+Date: Mon, 04 Feb 2019 18:15:25 +0000
+Message-ID: <55222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55221
-X-GitHub-Login: svniemeijer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55222
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-The request is to change `pythonpath = "${pythonEnv}/${python.sitePackages}";` into `pyhome = "${pythonEnv}";`in [uwsgi.nix](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/web-servers/uwsgi.nix)
+NixOS currently defaults services.nginx.package to
+nginxStable. Including configuration files from nginxMainline could
+potentially cause incompatible configuration.
 
-This is needed for python environments that contain .pth files. These .pth files will only be picked up if the python environment that is used for the uwsgi vassal is set as a python home.
+Also should reduce closure size, as a typical system will no longer depend on two versions of nginx.
 
-## Technical details
+###### Things done
 
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
-  /nix/store/ial8a56ys2rswfq4j2abm3cl99li5b6p-bash-interactive-4.4-p23-dev
-copying path '/nix/store/ial8a56ys2rswfq4j2abm3cl99li5b6p-bash-interactive-4.4-p23-dev' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.93, NixOS, 18.09.2097.dbb9f8818af (Jellyfish)`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.3`
- - channels(root): `"nixos-18.09.2097.dbb9f8818af"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/55221
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55222
+base-commit: b015c68deffba99822620b5f3ba091c2d9d03d27
