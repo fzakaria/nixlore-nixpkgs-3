@@ -1,40 +1,37 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bison: 3.3.1 -> 3.3.2
-Date: Mon, 04 Feb 2019 04:55:35 +0000
-Message-ID: <55166@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bison: 3.3.1 -> 3.3.2
+Date: Mon, 04 Feb 2019 04:55:36 +0000
+Message-ID: <55166.patch.b3d8b2d6ec93@nixpkgs.nixlore.dev>
+In-Reply-To: <55166@nixpkgs.nixlore.dev>
+References: <55166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55166/commits/b3d8b2d6ec936555e0b5d40380373f669bf47a21
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 http://lists.gnu.org/archive/html/bison-announce/2019-02/msg00000.html
-
-> Bison 3.3.2 fixes failures to generate parsers for grammars with
-> unused nonterminal symbols (regression introduced in Bison 3.3).
-
-###### Things done
-
-I've only build-tested bison itself so far, FWIW.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/parsing/bison/3.x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55166
-base-commit: 2d381653e280c9b4907620b7dfa5e036edd143b7
+diff --git a/pkgs/development/tools/parsing/bison/3.x.nix b/pkgs/development/tools/parsing/bison/3.x.nix
+index 09d7daa97bff..57fed5c9e8d1 100644
+--- a/pkgs/development/tools/parsing/bison/3.x.nix
++++ b/pkgs/development/tools/parsing/bison/3.x.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "bison";
+-  version = "3.3.1";
++  version = "3.3.2";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/${pname}/${pname}-${version}.tar.gz";
+-    sha256 = "0sz6rzmfz5scian0a28lrvkrsd0108dmxrxpqh4nyi2ahlglbma1";
++    sha256 = "1lfvns1f6xamz9905fakzkxh4zmk1wa9w33vxcq78fc5841ivnhg";
+   };
+ 
+   nativeBuildInputs = [ m4 perl ] ++ stdenv.lib.optional stdenv.isSunOS help2man;
