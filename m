@@ -1,36 +1,44 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [18.03] buildbot: fix CVE-2019-7313
-Date: Mon, 04 Feb 2019 03:29:38 +0000
-Message-ID: <55160@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildbot: fix CVE-2019-7313
+Date: Mon, 04 Feb 2019 03:29:39 +0000
+Message-ID: <55160.patch.4be41ac6beb2@nixpkgs.nixlore.dev>
+In-Reply-To: <55160@nixpkgs.nixlore.dev>
+References: <55160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55160/commits/4be41ac6beb202120123f65aefb2f6f375cafc99
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/buildbot/buildbot/wiki/CRLF-injection-in-Buildbot-login-and-logout-redirect-code
-Fix for master comes as bump to 1.8.1 #52536
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../tools/build-managers/buildbot/default.nix         | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55160
-base-commit: 138f2cc707d7ee13d93c86db3285460e244c402c
+diff --git a/pkgs/development/tools/build-managers/buildbot/default.nix b/pkgs/development/tools/build-managers/buildbot/default.nix
+index 3e994227ef05..1c2f7126e520 100644
+--- a/pkgs/development/tools/build-managers/buildbot/default.nix
++++ b/pkgs/development/tools/build-managers/buildbot/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, openssh, buildbot-worker, buildbot-pkg, pythonPackages, runCommand, makeWrapper }:
++{ stdenv, lib, fetchpatch, openssh, buildbot-worker, buildbot-pkg, pythonPackages, runCommand, makeWrapper }:
+ 
+ let
+   withPlugins = plugins: runCommand "wrapped-${package.name}" {
+@@ -74,6 +74,15 @@ let
+       # This patch disables the test that tries to read /etc/os-release which
+       # is not accessible in sandboxed builds.
+       ./skip_test_linux_distro.patch
++
++      # CVE-2019-7313
++      # https://github.com/buildbot/buildbot/wiki/CRLF-injection-in-Buildbot-login-and-logout-redirect-code
++      # https://github.com/buildbot/buildbot/compare/v1.8.0...v1.8.1
++      (fetchpatch {
++        url = "https://github.com/buildbot/buildbot/commit/bdae9fea4e8978b19e12425776b2d083febd91a6.diff";
++        sha256 = "18fbcbqphs8jjmfvjjcbcnv5wj87mj6jv9lmx17lfhpi5hg2axph";
++        stripLen = 1;
++      })
+     ];
+ 
+     postPatch = ''
