@@ -1,15 +1,24 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/grafana:_add_provisioning_of_pre-configur?= =?utf-8?q?ed_Grafana_with_dashb=E2=80=A6?=
-Date: Mon, 04 Feb 2019 21:36:09 +0000
-Message-ID: <54561.r199816549@nixpkgs.nixlore.dev>
-In-Reply-To: <54561@nixpkgs.nixlore.dev>
-References: <54561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] airsonic: Add virtualHost option to set up nginx virtual host
+Date: Mon, 04 Feb 2019 21:46:20 +0000
+Message-ID: <55024.rc253658782@nixpkgs.nixlore.dev>
+In-Reply-To: <55024.patch.027d4188b27f@nixpkgs.nixlore.dev>
+References: <55024@nixpkgs.nixlore.dev> <55024.patch.027d4188b27f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54561#pullrequestreview-199816549
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55024#discussion_r253658782
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/misc/airsonic.nix b/nixos/modules/services/misc/airsonic.nix
+> @@ -25,6 +25,14 @@ in {
+>          '';
+>        };
+>  
+> +      virtualHost = mkOption {
+> +        type = types.nullOr types.str;
+> +        default = "airsonic";
+
+The default should be `null`, right?
