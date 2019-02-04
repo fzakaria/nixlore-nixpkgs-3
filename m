@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcj: use from gcc6
-Date: Fri, 01 Feb 2019 05:22:37 +0000
-Message-ID: <29758.c459609833@nixpkgs.nixlore.dev>
-In-Reply-To: <29758@nixpkgs.nixlore.dev>
-References: <29758@nixpkgs.nixlore.dev>
+Subject: Re: Automatically generate LUA_PATH
+Date: Mon, 04 Feb 2019 16:01:01 +0000
+Message-ID: <29957.c460303190@nixpkgs.nixlore.dev>
+In-Reply-To: <29957@nixpkgs.nixlore.dev>
+References: <29957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29758#issuecomment-459609833
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29957#issuecomment-460303190
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@schmittlauch thanks, ineteresting — I can only hope background and stamp will work at some point…
+work has been merged recently to achieve this and more is going to follow. Thus closing.
