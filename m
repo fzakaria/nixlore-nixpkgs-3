@@ -1,15 +1,15 @@
-From: "danielfullmer" <danielfullmer@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] k2pdfopt: 2.42 -> 2.50
-Date: Mon, 04 Feb 2019 01:07:08 +0000
-Message-ID: <53063.closed.1549242428@nixpkgs.nixlore.dev>
-In-Reply-To: <53063@nixpkgs.nixlore.dev>
-References: <53063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitAndTools.git-annex: wrap binary on not-Linux to use Nixpkgs' coreutils
+Date: Mon, 04 Feb 2019 07:33:17 +0000
+Message-ID: <53480.c460154069@nixpkgs.nixlore.dev>
+In-Reply-To: <53480@nixpkgs.nixlore.dev>
+References: <53480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53063
-X-GitHub-Login: danielfullmer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53480#issuecomment-460154069
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Wouldn't it be a good idea in general to have `coreutils` in `$PATH` before the default utilities? I reckon there's more than one program in Nix that would be confused by seeing one toolset at configuration-time and another toolset at runtime.
