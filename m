@@ -1,15 +1,24 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "guibou" <guibou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.httmock: 1.2.6 -> 1.3.0
-Date: Mon, 04 Feb 2019 12:50:28 +0000
-Message-ID: <55195.c460238077@nixpkgs.nixlore.dev>
-In-Reply-To: <55195@nixpkgs.nixlore.dev>
-References: <55195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Introduce the primesieve package
+Date: Mon, 04 Feb 2019 12:52:06 +0000
+Message-ID: <55196.rc253456775@nixpkgs.nixlore.dev>
+In-Reply-To: <55196.rc253446075@nixpkgs.nixlore.dev>
+References: <55196@nixpkgs.nixlore.dev> <55196.rc253446075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55195#issuecomment-460238077
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55196#discussion_r253456775
+X-GitHub-Login: guibou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't have rights on the bot, but it should try to `build python2.pkgs.python-gitlab python3.pkgs.python-gitlab` to check if tests are still working
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1196,4 +1196,7 @@ self: super: {
+>    beam-migrate = appendPatch super.beam-migrate ./patches/beam-migrate-fix-ghc-8.6.x-build.patch;
+>    beam-postgres = appendPatch super.beam-postgres ./patches/beam-postgres-fix-ghc-8.6.x-build.patch;
+>    beam-sqlite = appendPatch super.beam-sqlite ./patches/beam-sqlite-fix-ghc-8.6.x-build.patch;
+> +
+> +  # https://github.com/sighingnow/computations/pull/1
+> +  primesieve = appendPatch super.primesieve ./patches/primesieve-fix-external-libraries.patch;
+
+Patch downloaded from upstream pull request.
