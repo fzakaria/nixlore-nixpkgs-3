@@ -1,60 +1,37 @@
 From: "Guillaume Bouchard" <guillaume.bouchard@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] primesieve: init at 7.3
-Date: Mon, 04 Feb 2019 12:10:40 +0000
-Message-ID: <55196.patch.9f0ee6c60640@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] haskellPackages.primesieve: fix build
+Date: Mon, 04 Feb 2019 12:10:41 +0000
+Message-ID: <55196.patch.3652cfec28a7@nixpkgs.nixlore.dev>
 In-Reply-To: <55196@nixpkgs.nixlore.dev>
 References: <55196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55196/commits/9f0ee6c60640e8da18dda4db547ea867b76b18a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55196/commits/3652cfec28a7694b3608614e0b8773bad463fa52
 X-GitHub-Login: guibou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Temporaries changes in `configuration-common.nix` to fix the cabal
+file which does not specify that the haskell library depends on the
+C++ shared library. Pull request had been sent upstream.
 ---
- .../science/math/primesieve/default.nix       | 21 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/libraries/science/math/primesieve/default.nix
+ pkgs/development/haskell-modules/configuration-common.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/libraries/science/math/primesieve/default.nix b/pkgs/development/libraries/science/math/primesieve/default.nix
-new file mode 100644
-index 000000000000..65569b9f3bdb
---- /dev/null
-+++ b/pkgs/development/libraries/science/math/primesieve/default.nix
-@@ -0,0 +1,21 @@
-+{ stdenv, fetchurl, cmake }:
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 4b54ec5685bf..c5ddd18ff49b 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1196,4 +1196,11 @@ self: super: {
+   beam-migrate = appendPatch super.beam-migrate ./patches/beam-migrate-fix-ghc-8.6.x-build.patch;
+   beam-postgres = appendPatch super.beam-postgres ./patches/beam-postgres-fix-ghc-8.6.x-build.patch;
+   beam-sqlite = appendPatch super.beam-sqlite ./patches/beam-sqlite-fix-ghc-8.6.x-build.patch;
 +
-+stdenv.mkDerivation rec {
-+  name = "primesieve-${version}";
-+  version = "7.3";
-+
-+  nativeBuildInputs = [cmake];
-+
-+  src = fetchurl {
-+    url = "https://github.com/kimwalisch/primesieve/archive/v${version}.tar.gz";
-+    sha256 = "0l7h5r4c7hijh0c0nsdxvjqzc9dbhlx535b87fglf2i2p9la1x5v";
-+  };
-+
-+  meta = with stdenv.lib; {
-+    description = "Fast C/C++ prime number generator";
-+    homepage = "https://primesieve.org/";
-+    license = licenses.bsd2;
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [ abbradar ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c2ead70e50d7..6808df9f0c10 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12014,6 +12014,8 @@ in
- 
-   portmidi = callPackage ../development/libraries/portmidi {};
- 
-+  primesieve = callPackage ../development/libraries/science/math/primesieve { };
-+
-   prison = callPackage ../development/libraries/prison { };
- 
-   proj = callPackage ../development/libraries/proj { };
++  # https://github.com/sighingnow/computations/pull/1
++  primesieve = appendPatch super.primesieve (pkgs.fetchpatch {
++    url = "https://github.com/sighingnow/computations/commit/1f96788367c879b999afe733e2fe28d919d17702.patch";
++    sha256 = "0lrcmcrxp9imj9rfaq7mb0fn9mxms4gq4sz95n4san3dpd0qmj9x";
++    stripLen = 1;
++    });
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
