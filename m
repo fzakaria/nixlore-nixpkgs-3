@@ -1,36 +1,35 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] iw: 5.0 -> 5.0.1
-Date: Mon, 04 Feb 2019 04:08:47 +0000
-Message-ID: <55164.patch.17ac9070b42c@nixpkgs.nixlore.dev>
-In-Reply-To: <55164@nixpkgs.nixlore.dev>
-References: <55164@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] binutils: 2.31.1 -> 2.32
+Date: Mon, 04 Feb 2019 04:13:09 +0000
+Message-ID: <55165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55164/commits/17ac9070b42c3e6a27686e1cef0e73defaaef28e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55165
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/iw/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/iw/default.nix b/pkgs/os-specific/linux/iw/default.nix
-index 94ba595343ae..387792b86313 100644
---- a/pkgs/os-specific/linux/iw/default.nix
-+++ b/pkgs/os-specific/linux/iw/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "iw";
--  version = "5.0";
-+  version = "5.0.1";
- 
-   src = fetchurl {
-     url = "https://www.kernel.org/pub/software/network/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "1ydgdsf3iycg3mx96aygwa7gcfddi5srxinlws5yxsa2rllnq5y7";
-+    sha256 = "03awbfrr9i78vgwsa6z2c8g14mia9z8qzrvzxar2ad9299wylf0y";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+Submitting so folks can test or discuss :).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55165
+base-commit: 2d381653e280c9b4907620b7dfa5e036edd143b7
