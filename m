@@ -1,27 +1,37 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "MostAwesomeDude" <MostAwesomeDude@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fortune: 1.99.1 -> 2.6.2
-Date: Mon, 04 Feb 2019 09:36:53 +0000
-Message-ID: <55171.rc253395938@nixpkgs.nixlore.dev>
-In-Reply-To: <55171.patch.63878ce00554@nixpkgs.nixlore.dev>
-References: <55171@nixpkgs.nixlore.dev> <55171.patch.63878ce00554@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/13] PyPy: Update interpreter, unbreak many packages
+Date: Mon, 04 Feb 2019 09:38:24 +0000
+Message-ID: <55182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55171#discussion_r253395938
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55182
+X-GitHub-Login: MostAwesomeDude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/fortune/default.nix b/pkgs/tools/misc/fortune/default.nix
-> @@ -1,26 +1,39 @@
-> [...]
-> -    sha256 = "1kpa2hgbglj5dbfasvl9wc1q3xpl91mqn3sfby46r4rwyzhswlgw";
-> -  };
-> +  src = srcs.fortune;
-> +
-> +  sourceRoot = "fortune-mod-fortune-mod-2.6.2/fortune-mod";
->  
-> -  buildInputs = [ recode ];
-> +  buildInputs = [ cmake recode perl ];
+###### Motivation for this change
 
-`cmake` should be in `nativeBuildInputs`. Is perl needed to run the program or only during the build phase?
+I like PyPy.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+This PR updates the PyPy interpreter versions and unbreaks many packages, including the ubiquitous Numpy.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55182
+base-commit: 6e3582c9fdc822abb2d094635174316039f3c131
