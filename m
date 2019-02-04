@@ -1,37 +1,54 @@
-From: "MostAwesomeDude" <MostAwesomeDude@users.noreply.github.com>
+From: "Corbin" <cds@corbinsimpson.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] PyPy: Update interpreter, unbreak many packages
-Date: Mon, 04 Feb 2019 09:38:24 +0000
-Message-ID: <55182@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] python: Make .isPyPy flag more accurate.
+Date: Mon, 04 Feb 2019 09:38:25 +0000
+Message-ID: <55182.patch.2e928a333523@nixpkgs.nixlore.dev>
+In-Reply-To: <55182@nixpkgs.nixlore.dev>
+References: <55182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55182/commits/2e928a3335239766d62667445a5434430778d521
 X-GitHub-Login: MostAwesomeDude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I like PyPy.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+nix-repl> map (s: s.isPyPy) [ python python3 pypy pypy3 ]
+[ false false true true ]
 ---
+ lib/default.nix                                  | 2 +-
+ pkgs/development/interpreters/python/default.nix | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-This PR updates the PyPy interpreter versions and unbreaks many packages, including the ubiquitous Numpy.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55182
-base-commit: 6e3582c9fdc822abb2d094635174316039f3c131
+diff --git a/lib/default.nix b/lib/default.nix
+index dbb90081b2c3..091b4939c1fb 100644
+--- a/lib/default.nix
++++ b/lib/default.nix
+@@ -81,7 +81,7 @@ let
+       intersperse concatStringsSep concatMapStringsSep
+       concatImapStringsSep makeSearchPath makeSearchPathOutput
+       makeLibraryPath makeBinPath optionalString
+-      hasPrefix hasSuffix stringToCharacters stringAsChars escape
++      hasInfix hasPrefix hasSuffix stringToCharacters stringAsChars escape
+       escapeShellArg escapeShellArgs replaceChars lowerChars
+       upperChars toLower toUpper addContextFrom splitString
+       removePrefix removeSuffix versionOlder versionAtLeast getVersion
+diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+index f1461d784be0..4e82fee75542 100644
+--- a/pkgs/development/interpreters/python/default.nix
++++ b/pkgs/development/interpreters/python/default.nix
+@@ -30,7 +30,7 @@ with pkgs;
+         isPy2 = lib.strings.substring 0 1 pythonVersion == "2";
+         isPy3 = lib.strings.substring 0 1 pythonVersion == "3";
+         isPy3k = isPy3;
+-        isPyPy = interpreter == "pypy";
++        isPyPy = lib.hasInfix "pypy" interpreter;
+ 
+         buildEnv = callPackage ./wrapper.nix { python = self; inherit (pythonPackages) requiredPythonModules; };
+         withPackages = import ./with-packages.nix { inherit buildEnv pythonPackages;};
+@@ -153,4 +153,4 @@ in {
+     ncurses = ncurses5;
+   };
+ 
+-})
+\ No newline at end of file
++})
