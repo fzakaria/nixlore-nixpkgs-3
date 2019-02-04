@@ -1,36 +1,30 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/postgresql: fix regression from #55106
-Date: Mon, 04 Feb 2019 02:58:38 +0000
-Message-ID: <55157@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/postgresql: fix regression from #55106
+Date: Mon, 04 Feb 2019 02:58:39 +0000
+Message-ID: <55157.patch.a8da72b01213@nixpkgs.nixlore.dev>
+In-Reply-To: <55157@nixpkgs.nixlore.dev>
+References: <55157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55157/commits/a8da72b01213af6eb40cbea94290ae1c3b0f1600
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Current version does not evaluate ("name" undefined). @danbst
-
-This is blocking hydra evaluations of trunk-combined.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/tests/postgresql.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55157
-base-commit: c77728de7b8b0d42c3f1f961cc55999e82eb52e2
+diff --git a/nixos/tests/postgresql.nix b/nixos/tests/postgresql.nix
+index cf1de2f6acbf..ae5d6d095ea2 100644
+--- a/nixos/tests/postgresql.nix
++++ b/nixos/tests/postgresql.nix
+@@ -68,6 +68,6 @@ let
+   };
+ in
+   (mapAttrs' (name: package: { inherit name; value=make-postgresql-test name package false;}) postgresql-versions) // {
+-    postgresql_11-backup-all = make-postgresql-test name postgresql-versions.postgresql_11 true;
++    postgresql_11-backup-all = make-postgresql-test "postgresql_11-backup-all" postgresql-versions.postgresql_11 true;
+   }
+ 
