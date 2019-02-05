@@ -1,15 +1,23 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: provide nss modules globally instead of hacking them with nscd
-Date: Tue, 05 Feb 2019 17:13:41 +0000
-Message-ID: <55276.c460722492@nixpkgs.nixlore.dev>
-In-Reply-To: <55276@nixpkgs.nixlore.dev>
-References: <55276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fff: 2.0 -> 2.1
+Date: Tue, 05 Feb 2019 17:16:19 +0000
+Message-ID: <55249.rc253961968@nixpkgs.nixlore.dev>
+In-Reply-To: <55249.rc253731668@nixpkgs.nixlore.dev>
+References: <55249@nixpkgs.nixlore.dev> <55249.rc253731668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55276#issuecomment-460722492
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55249#discussion_r253961968
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I mean, `nscd` *is* how we provide NSS modules globally, in a standard, ABI-neutral way.
+> diff --git a/pkgs/applications/misc/fff/default.nix b/pkgs/applications/misc/fff/default.nix
+> @@ -1,24 +1,30 @@
+> -{ stdenv, fetchFromGitHub, makeWrapper, xdg_utils, file, coreutils }:
+> +
+> +{ stdenv, fetchFromGitHub, makeWrapper,
+> +  bashInteractive, xdg_utils, file, coreutils, w3m, xdotool,
+> +  imageDisplaySupport ? true
+
+Yet it includes `xdg_utils` unconditionally. My idea was that if you don't use and test this option you probably don't need to add it for the sake of "just in case". Figuring out that some of these dependencies are optional is not so difficult for the end user, I believe. And then it can be always overridden like `fff.override { xdg_utils = null; w3m = null; xdotool = null; }`.
