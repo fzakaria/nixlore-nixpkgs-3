@@ -1,15 +1,20 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ranger: add pillow dependency
-Date: Tue, 05 Feb 2019 20:17:10 +0000
-Message-ID: <55270.c460787491@nixpkgs.nixlore.dev>
+Date: Tue, 05 Feb 2019 20:34:29 +0000
+Message-ID: <55270.c460793032@nixpkgs.nixlore.dev>
 In-Reply-To: <55270@nixpkgs.nixlore.dev>
 References: <55270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55270#issuecomment-460787491
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55270#issuecomment-460793032
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm sorry if I'm missing something, but image previews already work for me without your change in Kitty 0.11.3 and XTerm 335.
+Maybe you have only `set preview_images true` but not `set preview_images_method kitty`?
+In that case, ranger uses `w3m`, that works for me too (more or less, some images are not properly displayed)
+If you want to use kitty directly to preview the images, pillow is required:
+https://github.com/ranger/ranger/blob/ffee23a4d92a6f71cd62a6c763b13163e1bfae4a/doc/ranger.pod#kitty
+
+On my tests, kitty does a better job that w3m
