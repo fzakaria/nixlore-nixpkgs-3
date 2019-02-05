@@ -1,41 +1,17 @@
-From: "chekoopa" <chekoopa@users.noreply.github.com>
+From: "shlomif" <shlomif@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: API_ID_PUBLISHED_FLOOD at Telegram Desktop (api_id override?)
-Date: Tue, 05 Feb 2019 14:06:08 +0000
-Message-ID: <55271@nixpkgs.nixlore.dev>
+Subject: Re: fortune-mod update from 1.99.1 to 2.6.2
+Date: Tue, 05 Feb 2019 14:08:16 +0000
+Message-ID: <55107.c460650092@nixpkgs.nixlore.dev>
+In-Reply-To: <55107@nixpkgs.nixlore.dev>
+References: <55107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55271
-X-GitHub-Login: chekoopa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55107#issuecomment-460650092
+X-GitHub-Login: shlomif
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Hi all!
 
-The issue and not nixos-related solution are described here in detail: https://github.com/telegramdesktop/tdesktop/issues/4717
-
-The problem is an `API_ID_PUBLISHED_FLOOD` error on any login, which is caused by 'compromised' `api_id`, which AFAIK is being produced at per-user basis and not intended to be used by distro maintainers.
-
-There's not much disk space and confidence to keep unstable channel constantly upgraded just because of one particular parameter.
-
-I suggest implementing an override for the `tdesktop` package, which enables for users to provide their own `api_id` and `api_hash` just to comply with Telegram's terms of use.
-
-### Steps to reproduce
-
-- install `tdesktop` from stable or unstable channel
-- try logging in with your phone number
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.14, NixOS, 19.03pre166331.f9bd1533773 (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2`
- - channels(root): `"nixos-18.09.1922.97e0d53d669, nixpkgs-19.03pre166331.f9bd1533773"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/55271
+Note that I provide release tar.xz s here: https://www.shlomifish.org/open-source/projects/fortune-mod/arcs/ . Perhaps I should attach them to the github tags.
