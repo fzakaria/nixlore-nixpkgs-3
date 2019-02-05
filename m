@@ -1,27 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] betaflight-configurator: init at 10.5.1
-Date: Tue, 05 Feb 2019 17:54:12 +0000
-Message-ID: <53013.rc253976468@nixpkgs.nixlore.dev>
-In-Reply-To: <53013.patch.fd121cdd8806@nixpkgs.nixlore.dev>
-References: <53013@nixpkgs.nixlore.dev> <53013.patch.fd121cdd8806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] syncthing: Fix systemd service
+Date: Tue, 05 Feb 2019 18:38:36 +0000
+Message-ID: <52852.c460753224@nixpkgs.nixlore.dev>
+In-Reply-To: <52852@nixpkgs.nixlore.dev>
+References: <52852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53013#discussion_r253976468
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52852#issuecomment-460753224
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/robotics/betaflight-configurator/default.nix b/pkgs/applications/science/robotics/betaflight-configurator/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +  installPhase = ''
-> +    mkdir -p $out/bin \
-> +             $out/opt/${strippedName} \
-> +             $out/share/icons
-> +
-> +    cp -r . $out/opt/${strippedName}/
-> +
-> +    cat <<EOF > $out/bin/${strippedName}
-
-`writeShellScriptBin` might be useful for this
+Oh, can you format your last commit message with the `nixos/syncthing:` prefix?
