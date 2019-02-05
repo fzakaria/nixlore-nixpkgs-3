@@ -1,34 +1,29 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nix search runs out of memory on VirtualBox ova
-Date: Tue, 05 Feb 2019 17:06:54 +0000
-Message-ID: <55278@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tinycdb: init at 0.7.8
+Date: Tue, 05 Feb 2019 17:09:54 +0000
+Message-ID: <55279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55278
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55279
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-For a good user experience, these basic Nix command should work out of the box. Here is what happens with the OVA VirtualBox image:
-
-```
-$ nix search
-GC Warning: Out of memory - trying to allocate requested amount (336 bytes)...
-GC Warning: Out of memory - trying to allocate requested amount (336 bytes)...
-GC Warning: Out of memory - trying to allocate requested amount (336 bytes)...
-GC Warning: Out of memory - trying to allocate requested amount (336 bytes)...
-GC Warning: Out of memory - trying to allocate requested amount (336 bytes)...
-GC Warning: Header allocation failed: dropping block
-GC Warning: Failed to expand heap by 16777216 bytes
-GC Warning: Failed to expand heap by 262144 bytes
-GC Warning: Out of Memory! Heap size: 630 MiB. Returning NULL!
-error: executing 'less -R': Cannot allocate memory
-```
-
-You can always just increase the memory, but this seems a little bit inconvenient. Perhaps we should ship with a .json file included with the channel?
+- [+] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [+] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [+] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [+] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/55278
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55279
+base-commit: a12bea5a3a086dc3622fc038c84870f939d0b4e1
