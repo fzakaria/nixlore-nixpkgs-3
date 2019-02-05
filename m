@@ -1,40 +1,27 @@
-From: "scalavision" <scalavision@gmail.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] singularity: 2.6.0 -> 2.6.1
-Date: Tue, 05 Feb 2019 16:06:31 +0000
-Message-ID: <55275.patch.1456d870814c@nixpkgs.nixlore.dev>
-In-Reply-To: <55275@nixpkgs.nixlore.dev>
-References: <55275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: init vim-prettier
+Date: Tue, 05 Feb 2019 16:08:43 +0000
+Message-ID: <55242.c460696739@nixpkgs.nixlore.dev>
+In-Reply-To: <55242@nixpkgs.nixlore.dev>
+References: <55242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55275/commits/1456d870814c207693bd5a8eab755ce83722feb7
-X-GitHub-Login: scalavision
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55242#issuecomment-460696739
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/singularity/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I'd look at how other plugins do it--there are a few IIRC.
 
-diff --git a/pkgs/applications/virtualization/singularity/default.nix b/pkgs/applications/virtualization/singularity/default.nix
-index cc543d2e94a1..f56c15d0b99c 100644
---- a/pkgs/applications/virtualization/singularity/default.nix
-+++ b/pkgs/applications/virtualization/singularity/default.nix
-@@ -19,7 +19,7 @@
- 
- stdenv.mkDerivation rec {
-   name = "singularity-${version}";
--  version = "2.6.0";
-+  version = "2.6.1";
- 
-   enableParallelBuilding = true;
- 
-@@ -47,7 +47,7 @@ stdenv.mkDerivation rec {
-     owner = "singularityware";
-     repo = "singularity";
-     rev = version;
--    sha256 = "0bi7acgppbkfbra8r29s1ldq02lazdww0z2h1rfvv8spr8dzzi94";
-+    sha256 = "0q8qq9l3s6mv74km9h8gsn5mpd0m98dhmx8vph1jp6wnrr4xyfqf";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook makeWrapper ];
+This can be done on a follow-up (if at all), don't mean to block this
+for that reason :).
+
+On Mon, 04 Feb 2019 21:54:42 -0800, Zach Coyle <notifications@github.com> wrote:
+> The `prettier` devs' recommendation is to use a version that is installed as part of a project's npm dependencies, as the formatting is not necessarily consistent between versions. That being said, I think that pulling it in here would be ideal as a fallback, but I'm not sure how to get `prettier` into the path from here.
+>
+>
+> --
+> You are receiving this because you commented.
+> Reply to this email directly or view it on GitHub:
+> https://github.com/NixOS/nixpkgs/pull/55242#issuecomment-460522238Non-text part: text/html
