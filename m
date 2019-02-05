@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hydra: 2018-08-07 -> 2019-02-01
-Date: Tue, 05 Feb 2019 12:40:25 +0000
-Message-ID: <55101.c460623595@nixpkgs.nixlore.dev>
-In-Reply-To: <55101@nixpkgs.nixlore.dev>
-References: <55101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncdu: 1.13 -> 1.14
+Date: Tue, 05 Feb 2019 12:43:37 +0000
+Message-ID: <55260.merged.1549370617@nixpkgs.nixlore.dev>
+In-Reply-To: <55260@nixpkgs.nixlore.dev>
+References: <55260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55101#issuecomment-460623595
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55260
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I updated the test accordingly: instead of a single test with multiple nodes and subtests, a dedicated testcase for each combination with Hydra and Nix is created.
+Merged into master as ae316a39dbc24fde342001b76fdd226b6a511da0.
