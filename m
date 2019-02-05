@@ -1,34 +1,34 @@
-From: "vcanadi" <vcanadi@users.noreply.github.com>
+From: "Vito Canadi" <vito.canadi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pythonPackages.notedown: init at 1.5.1
-Date: Tue, 05 Feb 2019 20:36:47 +0000
-Message-ID: <55284@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Add vcanadi to maintainers
+Date: Tue, 05 Feb 2019 20:36:48 +0000
+Message-ID: <55284.patch.3fa83aee7a24@nixpkgs.nixlore.dev>
+In-Reply-To: <55284@nixpkgs.nixlore.dev>
+References: <55284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55284/commits/3fa83aee7a2491a9df413524cb821e31d183f7ba
 X-GitHub-Login: vcanadi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add notedown to nixpkgs
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55284
-base-commit: 0ac83f0857c2edfb79572361fb2673725ff762b3
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 69cdb0b47ccd..30718a54e541 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -4806,6 +4806,11 @@
+     github = "vbmithr";
+     name = "Vincent Bernardoff";
+   };
++  vcanadi = {
++    email = "vito.canadi@gmail.com";
++    github = "vcanadi";
++    name = "Vitomir Čanadi";
++  };
+   vcunat = {
+     email = "vcunat@gmail.com";
+     github = "vcunat";
