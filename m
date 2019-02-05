@@ -1,17 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: undeclared identifier '__inline_isnanl' on Darwin
-Date: Tue, 05 Feb 2019 22:17:08 +0000
-Message-ID: <54586.c460825938@nixpkgs.nixlore.dev>
-In-Reply-To: <54586@nixpkgs.nixlore.dev>
-References: <54586@nixpkgs.nixlore.dev>
+Subject: Re: Julia 1.0 fails to build
+Date: Tue, 05 Feb 2019 22:37:48 +0000
+Message-ID: <54634.c460832130@nixpkgs.nixlore.dev>
+In-Reply-To: <54634@nixpkgs.nixlore.dev>
+References: <54634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54586#issuecomment-460825938
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54634#issuecomment-460832130
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We may be able to use freebsd's math.h as an alternative:
-
-https://github.com/freebsd/freebsd/blob/1d6e4247415d264485ee94b59fdbc12e0c566fd0/lib/msun/src/math.h#L211
+Hmmm. Is you non-root channel a one-month-old `master` checkout?
