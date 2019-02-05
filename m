@@ -1,17 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "doyougnu" <doyougnu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: common-updater-scripts: incorrect handling of latest nix's hash mismatch messages
-Date: Tue, 05 Feb 2019 21:38:44 +0000
-Message-ID: <54962.c460814013@nixpkgs.nixlore.dev>
-In-Reply-To: <54962@nixpkgs.nixlore.dev>
-References: <54962@nixpkgs.nixlore.dev>
+Subject: Re: Julia 1.0 fails to build
+Date: Tue, 05 Feb 2019 21:49:33 +0000
+Message-ID: <54634.c460817356@nixpkgs.nixlore.dev>
+In-Reply-To: <54634@nixpkgs.nixlore.dev>
+References: <54634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54962#issuecomment-460814013
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54634#issuecomment-460817356
+X-GitHub-Login: doyougnu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `nix-hash --flat --base32 --type sha256 $(nix-instantiate -A "$attr.src" --json --eval --strict)`
-
-Can we do that on a path that isn't valid? I was going to try `nix hash-path` or so but basically they all have the same problem :).  Maybe we should just add the extra sed :innocent:.
+I'm confused here. Running `nix-build channel:nixos-18.09 -A julia_10` works as expected and downloads the binary as stated. But installing the typical way builds the project from source. Is building from source instead of downloading the binary from the binary cache expected behavior?
