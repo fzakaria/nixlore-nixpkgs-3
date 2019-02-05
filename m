@@ -1,13 +1,13 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] NixOS: Run Docker containers as declarative systemd services
-Date: Tue, 05 Feb 2019 00:11:47 +0000
-Message-ID: <55179.rc253696793@nixpkgs.nixlore.dev>
-In-Reply-To: <55179.rc253695069@nixpkgs.nixlore.dev>
-References: <55179@nixpkgs.nixlore.dev> <55179.rc253695069@nixpkgs.nixlore.dev>
+Date: Tue, 05 Feb 2019 00:19:01 +0000
+Message-ID: <55179.rc253698169@nixpkgs.nixlore.dev>
+In-Reply-To: <55179.rc253694385@nixpkgs.nixlore.dev>
+References: <55179@nixpkgs.nixlore.dev> <55179.rc253694385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55179#discussion_r253696793
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55179#discussion_r253698169
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/virtualisation/docker-containers.nix b/nixos/modules/virtualisation/docker-containers.nix
 > @@ -0,0 +1,148 @@
 > [...]
-> +            the container's logs will be visible to the `docker logs` command.
-> +          '';
+> +          example = {
+> +            DATABASE_HOST = "db.example.com";
+> +            DATABASE_PORT = "3306";
+> +          };
 > +        };
 > +
-> +        ports = mkOption {
-> +          type = with types; attrsOf str;
-> +          default = {};
-> +          description = "Network ports to forward from the host to this container.";
+> +        log-driver = mkOption {
+> +          type = types.str;
 
-I'm kinda leaning toward making this a list of strings, similar to the `volumes` option, because the format is sufficiently complex that it's hard to fully translate to an attribute set without needing another layer of documentation.
+I see, yeah I think `types.str` is alright then.
