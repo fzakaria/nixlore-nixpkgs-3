@@ -1,31 +1,27 @@
-From: "scalavision" <scalavision@gmail.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] singularity: rewrite path to cp in bootstrap script
-Date: Tue, 05 Feb 2019 21:20:17 +0000
-Message-ID: <55286.patch.0ed072699e94@nixpkgs.nixlore.dev>
-In-Reply-To: <55286@nixpkgs.nixlore.dev>
-References: <55286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fff: 2.0 -> 2.1
+Date: Tue, 05 Feb 2019 21:23:37 +0000
+Message-ID: <55249.rc254051694@nixpkgs.nixlore.dev>
+In-Reply-To: <55249.patch.8937aa0c6090@nixpkgs.nixlore.dev>
+References: <55249@nixpkgs.nixlore.dev> <55249.patch.8937aa0c6090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55286/commits/0ed072699e9497d5a3115046047515c2bbfc4024
-X-GitHub-Login: scalavision
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55249#discussion_r254051694
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/singularity/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/applications/misc/fff/default.nix b/pkgs/applications/misc/fff/default.nix
+> @@ -1,24 +1,30 @@
+> [...]
+> +  buildInputs = [ bashInteractive ];
+> +
+> +  makeFlags = [ "PREFIX=$(out)" ];
+>  
+> -  installPhase = ''
+> -    install -D fff "$out/bin/fff"
+> -    install -D README.md "$out/share/doc/fff/README.md"
+> -    install -D fff.1 "$out/share/man/man1/fff.1"
 
-diff --git a/pkgs/applications/virtualization/singularity/default.nix b/pkgs/applications/virtualization/singularity/default.nix
-index f56c15d0b99c..985f46ed9607 100644
---- a/pkgs/applications/virtualization/singularity/default.nix
-+++ b/pkgs/applications/virtualization/singularity/default.nix
-@@ -28,6 +28,8 @@ stdenv.mkDerivation rec {
-   preConfigure = ''
-     sed -i 's/-static//g' src/Makefile.am
-     patchShebangs .
-+    substituteInPlace libexec/bootstrap-scripts/deffile-sections.sh \
-+      --replace /bin/cp ${coreutils}/bin/cp
-   '';
- 
-   configureFlags = [ "--localstatedir=/var" ];
+No manpage available anymore?
