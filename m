@@ -1,121 +1,183 @@
 From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/15] luaPackages.luabitop: generated
-Date: Tue, 05 Feb 2019 08:36:49 +0000
-Message-ID: <55263.patch.16159609aa19@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/15] luarocks-packages.csv: alphabetical order
+Date: Tue, 05 Feb 2019 08:36:50 +0000
+Message-ID: <55263.patch.8a6fc5c72c3a@nixpkgs.nixlore.dev>
 In-Reply-To: <55263@nixpkgs.nixlore.dev>
 References: <55263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55263/commits/16159609aa193e1893f6f5bb144226b72164029b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55263/commits/8a6fc5c72c3ad64ed15ce24d9bb0307c326e6fd7
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/scripts/luarocks-packages.csv     |  1 +
- .../lua-modules/generated-packages.nix        | 30 +++++++++++++++
- pkgs/top-level/lua-packages.nix               | 37 -------------------
- 3 files changed, 31 insertions(+), 37 deletions(-)
+ maintainers/scripts/luarocks-packages.csv     |  2 +-
+ .../lua-modules/generated-packages.nix        | 92 +++++++++----------
+ pkgs/development/lua-modules/overrides.nix    | 13 +--
+ 3 files changed, 54 insertions(+), 53 deletions(-)
 
 diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
-index 7887900935f0..a01fe51cce44 100644
+index a01fe51cce44..66ffb8f26fc8 100644
 --- a/maintainers/scripts/luarocks-packages.csv
 +++ b/maintainers/scripts/luarocks-packages.csv
-@@ -17,6 +17,7 @@ lua_cliargs,
- lua-iconv,
- lua-term,
- lua-zlib,
-+luabitop,
- luacheck
- luadbi
- luaevent,
+@@ -1,6 +1,7 @@
+ ansicolors,
+ argparse,
+ basexx,
++coxpcall,https://luarocks.org/manifests/hisham,1.17.0-1
+ cqueues
+ dkjson
+ fifo
+@@ -33,4 +34,3 @@ mpack,http://luarocks.org/manifests/teto
+ nvim-client,http://luarocks.org/manifests/teto
+ busted,http://luarocks.org/manifests/teto
+ luassert,http://luarocks.org/manifests/teto
+-coxpcall,https://luarocks.org/manifests/hisham,1.17.0-1
 diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index 2662ee61abb1..6f62d85b26e2 100644
+index 6f62d85b26e2..6e8bfbef5456 100644
 --- a/pkgs/development/lua-modules/generated-packages.nix
 +++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -406,6 +406,36 @@ lua-zlib = buildLuarocksPackage {
+@@ -70,6 +70,52 @@ basexx = buildLuarocksPackage {
      };
    };
  };
-+luabitop = buildLuarocksPackage {
-+  pname = "luabitop";
-+  version = "1.0.2-3";
++busted = buildLuarocksPackage {
++  pname = "busted";
++  version = "2.0.rc13-0";
 +
 +  knownRockspec = ( fetchurl {
-+      url    = https://luarocks.org/luabitop-1.0.2-3.rockspec;
-+      sha256 = "07y2h11hbxmby7kyhy3mda64w83p4a6p7y7rzrjqgc0r56yjxhcc";
++      url    = https://luarocks.org/busted-2.0.rc13-0.rockspec;
++      sha256 = "0hrvhg1324q5ra6cpjh1y3by6lrzs0ljah4jl48l8xlgw1z9z1q5";
 +   }).outPath;
 +
-+   src =  fetchgit ( removeAttrs (builtins.fromJSON ''{
-+  "url": "git://github.com/LuaDist/luabitop.git",
-+  "rev": "81bb23b0e737805442033535de8e6d204d0e5381",
-+  "date": "2013-02-18T16:36:42+01:00",
-+  "sha256": "0lsc556hlkddjbmcdbg7wc2g55bfy743p8ywdzl8x7kk847r043q",
-+  "fetchSubmodules": true
-+}
-+ '') ["date"]) ;
++   src =  fetchurl {
++      url    = https://github.com/Olivine-Labs/busted/archive/v2.0.rc13-0.tar.gz;
++      sha256 = "0m72bldn1r6j94ahcfmpaq1mmysrshf9qi9fjas7hpal0jp8ivvl";
++   };
 +
-+  disabled = ( luaOlder "5.1") || ( luaAtLeast "5.3");
-+  propagatedBuildInputs = [lua  ];
++  disabled = ( luaOlder "5.1");
++  propagatedBuildInputs = [lua lua_cliargs luafilesystem luasystem dkjson say luassert lua-term penlight mediator_lua  ];
 +  buildType="builtin";
 +
 +  meta = {
-+    homepage = "http://bitop.luajit.org/";
-+    description="Lua Bit Operations Module";
++    homepage = "http://olivinelabs.com/busted/";
++    description="Elegant Lua unit testing.";
 +    license = {
-+      fullName = "MIT/X license";
++      fullName = "MIT <http://opensource.org/licenses/MIT>";
 +    };
 +  };
 +};
- luacheck = buildLuarocksPackage {
-   pname = "luacheck";
-   version = "0.23.0-1";
-diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
-index 79cb8637291f..cf9e8a15aff6 100644
---- a/pkgs/top-level/lua-packages.nix
-+++ b/pkgs/top-level/lua-packages.nix
-@@ -167,43 +167,6 @@ with self; {
++coxpcall = buildLuarocksPackage {
++  pname = "coxpcall";
++  version = "1.17.0-1";
++
++  src =  fetchurl {
++      url    = https://luarocks.org/manifests/hisham/coxpcall-1.17.0-1.src.rock;
++      sha256 = "0n1jmda4g7x06458596bamhzhcsly6x0p31yp6q3jz4j11zv1zhi";
++   };
++
++
++  buildType="builtin";
++
++  meta = {
++    homepage = "http://keplerproject.github.io/coxpcall";
++    description="Coroutine safe xpcall and pcall";
++    license = {
++      fullName = "MIT/X11";
++    };
++  };
++};
+ cqueues = buildLuarocksPackage {
+   pname = "cqueues";
+   version = "20171014.52-0";
+@@ -724,32 +770,6 @@ nvim-client = buildLuarocksPackage {
      };
    };
- 
--  luabitop = buildLuaPackage rec {
--    version = "1.0.2";
--    name = "bitop-${version}";
+ };
+-busted = buildLuarocksPackage {
+-  pname = "busted";
+-  version = "2.0.rc13-0";
 -
--    src = fetchurl {
--      url = "http://bitop.luajit.org/download/LuaBitOp-${version}.tar.gz";
--      sha256 = "16fffbrgfcw40kskh2bn9q7m3gajffwd2f35rafynlnd7llwj1qj";
--    };
+-  knownRockspec = ( fetchurl {
+-      url    = https://luarocks.org/busted-2.0.rc13-0.rockspec;
+-      sha256 = "0hrvhg1324q5ra6cpjh1y3by6lrzs0ljah4jl48l8xlgw1z9z1q5";
+-   }).outPath;
 -
--    buildFlags = stdenv.lib.optionalString stdenv.isDarwin "macosx";
+-   src =  fetchurl {
+-      url    = https://github.com/Olivine-Labs/busted/archive/v2.0.rc13-0.tar.gz;
+-      sha256 = "0m72bldn1r6j94ahcfmpaq1mmysrshf9qi9fjas7hpal0jp8ivvl";
+-   };
 -
--    disabled = isLua53;
+-  disabled = ( luaOlder "5.1");
+-  propagatedBuildInputs = [lua lua_cliargs luafilesystem luasystem dkjson say luassert lua-term penlight mediator_lua  ];
+-  buildType="builtin";
 -
--    postPatch = stdenv.lib.optionalString stdenv.isDarwin ''
--      substituteInPlace Makefile --replace 10.4 10.5
--    '';
--
--    preBuild = ''
--      makeFlagsArray=(
--        ${stdenv.lib.optionalString stdenv.cc.isClang "CC=$CC"}
--        INCLUDES="-I${lua}/include"
--        LUA="${lua}/bin/lua");
--    '';
--
--    installPhase = ''
--      mkdir -p $out/lib/lua/${lua.luaversion}
--      install -p bit.so $out/lib/lua/${lua.luaversion}
--    '';
--
--    meta = with stdenv.lib; {
--      description = "C extension module for Lua which adds bitwise operations on numbers";
--      homepage = "http://bitop.luajit.org";
--      license = licenses.mit;
--      maintainers = with maintainers; [ ];
+-  meta = {
+-    homepage = "http://olivinelabs.com/busted/";
+-    description="Elegant Lua unit testing.";
+-    license = {
+-      fullName = "MIT <http://opensource.org/licenses/MIT>";
 -    };
 -  };
+-};
+ luassert = buildLuarocksPackage {
+   pname = "luassert";
+   version = "1.7.11-0";
+@@ -776,26 +796,6 @@ luassert = buildLuarocksPackage {
+     };
+   };
+ };
+-coxpcall = buildLuarocksPackage {
+-  pname = "coxpcall";
+-  version = "1.17.0-1";
 -
-   http = buildLuaPackage rec {
-     version = "0.2";
-     name = "http-${version}";
+-  src =  fetchurl {
+-      url    = https://luarocks.org/manifests/hisham/coxpcall-1.17.0-1.src.rock;
+-      sha256 = "0n1jmda4g7x06458596bamhzhcsly6x0p31yp6q3jz4j11zv1zhi";
+-   };
+-
+-
+-  buildType="builtin";
+-
+-  meta = {
+-    homepage = "http://keplerproject.github.io/coxpcall";
+-    description="Coroutine safe xpcall and pcall";
+-    license = {
+-      fullName = "MIT/X11";
+-    };
+-  };
+-};
+ 
+ }
+ /* GENERATED */
+diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+index 481196c55204..5c5a72ee7870 100644
+--- a/pkgs/development/lua-modules/overrides.nix
++++ b/pkgs/development/lua-modules/overrides.nix
+@@ -5,6 +5,13 @@ with super;
+   ##########################################3
+   #### manual fixes for generated packages
+   ##########################################3
++
++  busted = super.busted.overrideAttrs(oa: {
++    postInstall = ''
++      install -D completions/zsh/_busted $out/share/zsh/site-functions/_busted
++    '';
++  });
++
+   cqueues = super.cqueues.override({
+     nativeBuildInputs = [ pkgs.gnum4 ];
+     buildInputs = [ pkgs.openssl ];
+@@ -81,10 +88,4 @@ with super;
+   luv = super.luv.overrideAttrs(oa: {
+     propagatedBuildInputs = oa.propagatedBuildInputs ++ [ pkgs.libuv ];
+   });
+-
+-  busted = super.busted.overrideAttrs(oa: {
+-    postInstall = ''
+-      install -D completions/zsh/_busted $out/share/zsh/site-functions/_busted
+-    '';
+-  });
+  }
