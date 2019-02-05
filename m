@@ -1,27 +1,35 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "zachcoyle" <zachcoyle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] NixOS: Run Docker containers as declarative systemd services
-Date: Tue, 05 Feb 2019 00:19:01 +0000
-Message-ID: <55179.rc253698169@nixpkgs.nixlore.dev>
-In-Reply-To: <55179.rc253694385@nixpkgs.nixlore.dev>
-References: <55179@nixpkgs.nixlore.dev> <55179.rc253694385@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins: init vim-prettier
+Date: Tue, 05 Feb 2019 00:24:12 +0000
+Message-ID: <55242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55179#discussion_r253698169
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55242
+X-GitHub-Login: zachcoyle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/docker-containers.nix b/nixos/modules/virtualisation/docker-containers.nix
-> @@ -0,0 +1,148 @@
-> [...]
-> +          example = {
-> +            DATABASE_HOST = "db.example.com";
-> +            DATABASE_PORT = "3306";
-> +          };
-> +        };
-> +
-> +        log-driver = mkOption {
-> +          type = types.str;
+###### Motivation for this change
 
-I see, yeah I think `types.str` is alright then.
+This change adds the vim-prettier formatter plugin
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55242
+base-commit: 904e9ab04859f976dbf3b84e1274a9e41a9cfc50
