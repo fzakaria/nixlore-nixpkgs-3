@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Wrap Qt applications
-Date: Tue, 05 Feb 2019 11:23:08 +0000
-Message-ID: <54525.c460602632@nixpkgs.nixlore.dev>
-In-Reply-To: <54525@nixpkgs.nixlore.dev>
-References: <54525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Help needed] Openmodelica 1.13.0 [WIP]
+Date: Tue, 05 Feb 2019 11:57:21 +0000
+Message-ID: <54383.c460611856@nixpkgs.nixlore.dev>
+In-Reply-To: <54383@nixpkgs.nixlore.dev>
+References: <54383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54525#issuecomment-460602632
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54383#issuecomment-460611856
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterhoeg this still won't fix packages outside KDE world, and there's a lot of QT applications out there - so I really prefer the approach in #44047 not requiring any wrapper.
+@GrahamcOfBorg build openmodelica
