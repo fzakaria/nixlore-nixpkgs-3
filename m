@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fortune: 1.99.1 -> 2.6.2
-Date: Tue, 05 Feb 2019 13:07:57 +0000
-Message-ID: <55171.c460631323@nixpkgs.nixlore.dev>
-In-Reply-To: <55171@nixpkgs.nixlore.dev>
-References: <55171@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.tagsoup doesn't include `tagsoup` binary
+Date: Tue, 05 Feb 2019 13:15:52 +0000
+Message-ID: <55268.c460633625@nixpkgs.nixlore.dev>
+In-Reply-To: <55268@nixpkgs.nixlore.dev>
+References: <55268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55171#issuecomment-460631323
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55268#issuecomment-460633625
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for updating!
+http://hackage.haskell.org/package/tagsoup has no binary component. Apparently, the readme is outdated.
