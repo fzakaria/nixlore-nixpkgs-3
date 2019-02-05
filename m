@@ -1,23 +1,35 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "tg-x" <tg-x@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fff: 2.0 -> 2.1
-Date: Tue, 05 Feb 2019 17:16:19 +0000
-Message-ID: <55249.rc253961968@nixpkgs.nixlore.dev>
-In-Reply-To: <55249.rc253731668@nixpkgs.nixlore.dev>
-References: <55249@nixpkgs.nixlore.dev> <55249.rc253731668@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] idrisPackages.tparsec: 2018-11-09 -> 2018-12-21
+Date: Tue, 05 Feb 2019 17:33:31 +0000
+Message-ID: <55281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55249#discussion_r253961968
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55281
+X-GitHub-Login: tg-x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/fff/default.nix b/pkgs/applications/misc/fff/default.nix
-> @@ -1,24 +1,30 @@
-> -{ stdenv, fetchFromGitHub, makeWrapper, xdg_utils, file, coreutils }:
-> +
-> +{ stdenv, fetchFromGitHub, makeWrapper,
-> +  bashInteractive, xdg_utils, file, coreutils, w3m, xdotool,
-> +  imageDisplaySupport ? true
+###### Motivation for this change
 
-Yet it includes `xdg_utils` unconditionally. My idea was that if you don't use and test this option you probably don't need to add it for the sake of "just in case". Figuring out that some of these dependencies are optional is not so difficult for the end user, I believe. And then it can be always overridden like `fff.override { xdg_utils = null; w3m = null; xdotool = null; }`.
+update idrisPackages.tparsec to latest rev
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55281
+base-commit: aaeaa6d1c6052938c302c07407e441e5b5794e48
