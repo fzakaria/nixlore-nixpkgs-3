@@ -1,18 +1,24 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] redmine: 3.4.8 -> 4.0.1
-Date: Tue, 05 Feb 2019 11:40:26 +0000
-Message-ID: <55234.c460607148@nixpkgs.nixlore.dev>
-In-Reply-To: <55234@nixpkgs.nixlore.dev>
-References: <55234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fortune: 1.99.1 -> 2.6.2
+Date: Tue, 05 Feb 2019 11:42:05 +0000
+Message-ID: <55171.rc253829531@nixpkgs.nixlore.dev>
+In-Reply-To: <55171.rc253395471@nixpkgs.nixlore.dev>
+References: <55171@nixpkgs.nixlore.dev> <55171.rc253395471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55234#issuecomment-460607148
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55171#discussion_r253829531
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @aanderse are you an extra-known-user for ofborg?
+> diff --git a/pkgs/tools/misc/fortune/default.nix b/pkgs/tools/misc/fortune/default.nix
+> @@ -1,26 +1,39 @@
+> -{ stdenv, fetchurl, recode }:
+> +{ stdenv, fetchurl, cmake, recode, perl }:
+>  
+> +let srcs = {
+> +      fortune = fetchurl {
+> +        url = https://github.com/shlomif/fortune-mod/archive/fortune-mod-2.6.2.tar.gz;
 
-https://github.com/NixOS/ofborg/blob/c17ef84004073cea718f21c1605e2242d7b3e4c0/config.extra-known-users.json#L2
-Yes.
+The suggestion above still holds. If you exchange the version number with a variable the auto updater can make an attempt to bump the version (you may need to put quotes around the url for it to work).
