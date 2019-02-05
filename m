@@ -1,15 +1,23 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] intel-media-driver: 18.3.0 -> 18.4.0
-Date: Tue, 05 Feb 2019 04:22:53 +0000
-Message-ID: <55063.merged.1549340573@nixpkgs.nixlore.dev>
-In-Reply-To: <55063@nixpkgs.nixlore.dev>
-References: <55063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fff: 2.0 -> 2.1
+Date: Tue, 05 Feb 2019 04:24:47 +0000
+Message-ID: <55249.rc253731668@nixpkgs.nixlore.dev>
+In-Reply-To: <55249.patch.8937aa0c6090@nixpkgs.nixlore.dev>
+References: <55249@nixpkgs.nixlore.dev> <55249.patch.8937aa0c6090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55063
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55249#discussion_r253731668
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3aaab7ca3d5bc6c4c5ab6be93fa96593e957363e.
+> diff --git a/pkgs/applications/misc/fff/default.nix b/pkgs/applications/misc/fff/default.nix
+> @@ -1,24 +1,30 @@
+> -{ stdenv, fetchFromGitHub, makeWrapper, xdg_utils, file, coreutils }:
+> +
+> +{ stdenv, fetchFromGitHub, makeWrapper,
+> +  bashInteractive, xdg_utils, file, coreutils, w3m, xdotool,
+> +  imageDisplaySupport ? true
+
+Why not drop this option?
