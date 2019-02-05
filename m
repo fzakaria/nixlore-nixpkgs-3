@@ -1,12 +1,12 @@
 From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tinycdb: init at 0.7.8
-Date: Tue, 05 Feb 2019 22:26:06 +0000
-Message-ID: <55279.rc254071910@nixpkgs.nixlore.dev>
-In-Reply-To: <55279.rc254069508@nixpkgs.nixlore.dev>
-References: <55279@nixpkgs.nixlore.dev> <55279.rc254069508@nixpkgs.nixlore.dev>
+Date: Tue, 05 Feb 2019 22:26:24 +0000
+Message-ID: <55279.rc254071985@nixpkgs.nixlore.dev>
+In-Reply-To: <55279.rc254069956@nixpkgs.nixlore.dev>
+References: <55279@nixpkgs.nixlore.dev> <55279.rc254069956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55279#discussion_r254071910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55279#discussion_r254071985
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/libraries/tinycdb/default.nix b/pkgs/development/libraries/tinycdb/default.nix
 > @@ -0,0 +1,43 @@
 > [...]
-> +    url = "http://www.corpit.ru/mjt/tinycdb/${name}.tar.gz";
-> +    sha256 = "0g6n1rr3lvyqc85g6z44lw9ih58f2k1i3v18yxlqvnla5m1qyrsh";
-> +  };
+> +    longDescription = ''
+> +      tinycdb is a small, fast and reliable utility and subroutine
+> +      library for creating and reading constant databases. The database
+> +      structure is tuned for fast reading.
+> +      '';
 > +
-> +  meta = with lib; {
-> +
-> +    description = "utility to manipulate constant databases (cdb)";
-> +    outputsToInstall = outputs;
+> +    homepage = http://corpit.ru/mjt/tinycdb.html;
+> +    license = licenses.gpl3Plus;
 
-Dev is when you program, lib will end in closure.
+Yea. Bad copypaste
