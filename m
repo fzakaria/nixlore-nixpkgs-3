@@ -1,12 +1,12 @@
 From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/15] luaPackages.luacheck: 0.20 -> 0.23 generated
-Date: Tue, 05 Feb 2019 08:36:45 +0000
-Message-ID: <55263.patch.f50343ea7589@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/15] luaPackages.luadbi: generated
+Date: Tue, 05 Feb 2019 08:36:46 +0000
+Message-ID: <55263.patch.997424c63f0b@nixpkgs.nixlore.dev>
 In-Reply-To: <55263@nixpkgs.nixlore.dev>
 References: <55263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55263/commits/f50343ea7589962221e2459dd39cff9f0416f824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55263/commits/997424c63f0b8db8eeb0a52228c5f31b9333e0ef
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,91 +14,122 @@ Content-Transfer-Encoding: 8bit
 
 ---
  maintainers/scripts/luarocks-packages.csv     |  1 +
- .../lua-modules/generated-packages.nix        | 20 +++++++++++++
- pkgs/top-level/lua-packages.nix               | 30 -------------------
- 3 files changed, 21 insertions(+), 30 deletions(-)
+ .../lua-modules/generated-packages.nix        | 30 ++++++++++++++++
+ pkgs/development/lua-modules/overrides.nix    |  3 ++
+ pkgs/top-level/lua-packages.nix               | 36 -------------------
+ 4 files changed, 34 insertions(+), 36 deletions(-)
 
 diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
-index 1607ed9e2d97..6f489dea98c8 100644
+index 6f489dea98c8..c1284590a0e0 100644
 --- a/maintainers/scripts/luarocks-packages.csv
 +++ b/maintainers/scripts/luarocks-packages.csv
-@@ -17,6 +17,7 @@ lua_cliargs,
- lua-iconv,
+@@ -18,6 +18,7 @@ lua-iconv,
  lua-term,
  lua-zlib,
-+luacheck
+ luacheck
++luadbi
  luaffi,http://luarocks.org/dev,
  luuid,
  penlight,
 diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index bc03f45a9530..40a0c4d81737 100644
+index 40a0c4d81737..f1ba0515db4a 100644
 --- a/pkgs/development/lua-modules/generated-packages.nix
 +++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -406,6 +406,26 @@ lua-zlib = buildLuarocksPackage {
+@@ -426,6 +426,36 @@ luacheck = buildLuarocksPackage {
      };
    };
  };
-+luacheck = buildLuarocksPackage {
-+  pname = "luacheck";
-+  version = "0.23.0-1";
++luadbi = buildLuarocksPackage {
++  pname = "luadbi";
++  version = "0.7-1";
 +
-+  src =  fetchurl {
-+      url    = https://luarocks.org/luacheck-0.23.0-1.src.rock;
-+      sha256 = "0akj61c7k1na2mggsckvfn9a3ljfp4agnmr9gp3mac4vin99a1cl";
-+   };
++  knownRockspec = ( fetchurl {
++      url    = https://luarocks.org/luadbi-0.7-1.rockspec;
++      sha256 = "0mx4jpxs969gd4b0bwakf81lqzzwhxwlnp77ii5kn7rjlmwp0jz1";
++   }).outPath;
++
++   src =  fetchgit ( removeAttrs (builtins.fromJSON ''{
++  "url": "git://github.com/mwild1/luadbi",
++  "rev": "73a234c4689e4f87b7520276b6159cc7f6cfd6e0",
++  "date": "2019-01-14T09:39:17+00:00",
++  "sha256": "167ivwmczhp98bxzpz3wdxcfj6vi0a10gpi7rdfjs2rbfwkzqvjh",
++  "fetchSubmodules": true
++}
++ '') ["date"]) ;
++
 +  disabled = ( luaOlder "5.1") || ( luaAtLeast "5.4");
-+  propagatedBuildInputs = [lua argparse luafilesystem  ];
++  propagatedBuildInputs = [lua  ];
 +  buildType="builtin";
 +
 +  meta = {
-+    homepage = "https://github.com/mpeterv/luacheck";
-+    description="A static analyzer and a linter for Lua";
++    homepage = "https://github.com/mwild1/luadbi";
++    description="Database abstraction layer";
 +    license = {
-+      fullName = "MIT";
++      fullName = "MIT/X11";
 +    };
 +  };
 +};
  luaffi = buildLuarocksPackage {
    pname = "luaffi";
    version = "scm-1";
+diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+index e1f220217bec..264562e422e6 100644
+--- a/pkgs/development/lua-modules/overrides.nix
++++ b/pkgs/development/lua-modules/overrides.nix
+@@ -57,6 +57,9 @@ with super;
+     buildInputs = [ pkgs.zlib.dev ];
+     disabled=luaOlder "5.1" || luaAtLeast "5.4";
+   });
++  luadbi = super.luadbi.override({
++    buildInputs = with pkgs; [ mysql.connector-c postgresql sqlite ];
++  });
+   luv = super.luv.overrideAttrs(oa: {
+     propagatedBuildInputs = oa.propagatedBuildInputs ++ [ pkgs.libuv ];
+   });
 diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
-index 1bd36e45d080..daa0924cf0c8 100644
+index daa0924cf0c8..f1915b02fca4 100644
 --- a/pkgs/top-level/lua-packages.nix
 +++ b/pkgs/top-level/lua-packages.nix
-@@ -236,36 +236,6 @@ with self; {
+@@ -330,42 +330,6 @@ with self; {
      };
    };
  
--  luacheck = buildLuaPackage rec {
--    pname = "luacheck";
--    version = "0.20.0";
--    name = "${pname}-${version}";
+-  luadbi = buildLuaPackage rec {
+-    name = "luadbi-${version}";
+-    version = "0.7.1";
 -
 -    src = fetchFromGitHub {
--      owner = "mpeterv";
--      repo = "luacheck";
--      rev = "${version}";
--      sha256 = "0ahfkmqcjhlb7r99bswy1sly6d7p4pyw5f4x4fxnxzjhbq0c5qcs";
+-      owner = "mwild1";
+-      repo = "luadbi";
+-      rev = "v${version}";
+-      sha256 = "01i8018zb7w2bhaqglm7cnvbiirgd95b9d07irgz3sci91p08cwp";
 -    };
 -
--    propagatedBuildInputs = [ lua ];
+-    MYSQL_INC="-I${mysql.connector-c}/include/mysql";
 -
--    # No Makefile.
--    dontBuild = true;
+-    buildInputs = [ mysql.client mysql.connector-c postgresql sqlite ];
 -
--    installPhase = ''
--      ${lua}/bin/lua install.lua $out
+-    preConfigure = stdenv.lib.optionalString stdenv.isDarwin ''
+-      substituteInPlace Makefile \
+-        --replace '-shared' '-bundle -undefined dynamic_lookup -all_load'
 -    '';
 -
+-    installFlags = [
+-      "LUA_CDIR=$(out)/lib/lua/${lua.luaversion}"
+-      "LUA_LDIR=$(out)/share/lua/${lua.luaversion}"
+-    ];
+-
+-    installTargets = [
+-      "install_lua" "install_mysql" "install_psql" "install_sqlite3"
+-    ];
+-
 -    meta = with stdenv.lib; {
--      description = "A tool for linting and static analysis of Lua code";
--      homepage = https://github.com/mpeterv/luacheck;
+-      homepage = https://github.com/mwild1/luadbi;
 -      license = licenses.mit;
--      maintainers = with maintainers; [ vyp ];
--      platforms = platforms.unix;
+-      platforms = stdenv.lib.platforms.unix;
 -    };
 -  };
 -
-   luacyrussasl = buildLuaPackage rec {
-     version = "1.1.0";
-     name = "lua-cyrussasl-${version}";
+   luafilesystem = buildLuaPackage rec {
+     version = "1.7.0";
+     name = "filesystem-${version}";
