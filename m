@@ -1,37 +1,83 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Add checkPhase for neovim (disabled by default)
-Date: Tue, 05 Feb 2019 09:25:14 +0000
-Message-ID: <55266@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] mpv: use lua environments
+Date: Tue, 05 Feb 2019 09:25:15 +0000
+Message-ID: <55266.patch.9e1ca26bd632@nixpkgs.nixlore.dev>
+In-Reply-To: <55266@nixpkgs.nixlore.dev>
+References: <55266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55266/commits/9e1ca26bd6324d54981f34227ab85391f7075003
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-and some other minor changes
-
-The new lua infrastructure makes available the necessary lua packages to run the neovim tests. Yet some tests still fail and I don't think they are intended for distributions to run anyway so I let them disabled by default.
-They are helpful for neovim developers though !
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/video/mpv/default.nix | 19 +++++++------------
+ pkgs/top-level/all-packages.nix         |  2 +-
+ 2 files changed, 8 insertions(+), 13 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55266
-base-commit: dd5aa1a67db46daf02201b54e83c0d58b89db10f
+diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
+index 4e4c623ca607..ffbaa9fffdf7 100644
+--- a/pkgs/applications/video/mpv/default.nix
++++ b/pkgs/applications/video/mpv/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchurl, fetchFromGitHub, makeWrapper
+ , docutils, perl, pkgconfig, python3, which, ffmpeg_4
+ , freefont_ttf, freetype, libass, libpthreadstubs, mujs
+-, lua, luasocket, libuchardet, libiconv ? null, darwin
++, lua, libuchardet, libiconv ? null, darwin
+ 
+ , waylandSupport ? false
+   , wayland           ? null
+@@ -92,6 +92,8 @@ let
+              "http://www.freehackers.org/~tnagy/release/waf-${wafVersion}" ];
+     sha256 = "0j7sbn3w6bgslvwwh5v9527w3gi2sd08kskrgxamx693y0b0i3ia";
+   };
++  luaEnv = lua.withPackages(ps: with ps; [ luasocket]);
++
+ in stdenv.mkDerivation rec {
+   name = "mpv-${version}";
+   version = "0.29.1";
+@@ -139,7 +141,7 @@ in stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     ffmpeg_4 freetype libass libpthreadstubs
+-    lua luasocket libuchardet mujs
++    luaEnv libuchardet mujs
+   ] ++ optional alsaSupport        alsaLib
+     ++ optional archiveSupport     libarchive
+     ++ optional bluraySupport      libbluray
+@@ -183,16 +185,9 @@ in stdenv.mkDerivation rec {
+ 
+   # Ensure youtube-dl is available in $PATH for mpv
+   wrapperFlags =
+-  let
+-    getPath  = type : "${luasocket}/lib/lua/${lua.luaversion}/?.${type};" +
+-                      "${luasocket}/share/lua/${lua.luaversion}/?.${type}";
+-    luaPath  = getPath "lua";
+-    luaCPath = getPath "so";
+-  in
+-  ''
+-      --prefix LUA_PATH : "${luaPath}" \
+-      --prefix LUA_CPATH : "${luaCPath}" \
+-  '' + optionalString youtubeSupport ''
++
++    ''--prefix PATH : "${luaEnv}/bin" \''
++  + optionalString youtubeSupport ''
+       --prefix PATH : "${youtube-dl}/bin" \
+   '' + optionalString vapoursynthSupport ''
+       --prefix PYTHONPATH : "${vapoursynth}/lib/${python3.libPrefix}/site-packages:$PYTHONPATH"
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5578106651f8..1f7771289736 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18348,7 +18348,7 @@ in
+     };
+ 
+   mpv = callPackage ../applications/video/mpv rec {
+-    inherit (luaPackages) luasocket;
++    inherit lua;
+     waylandSupport     = stdenv.isLinux;
+     alsaSupport        = !stdenv.isDarwin;
+     pulseSupport       = !stdenv.isDarwin;
