@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] odbc: begin generalizing over different driver managers
-Date: Sun, 13 Jan 2019 12:35:02 +0000
-Message-ID: <20960.closed.1547382902@nixpkgs.nixlore.dev>
-In-Reply-To: <20960@nixpkgs.nixlore.dev>
-References: <20960@nixpkgs.nixlore.dev>
+Subject: Re: mariadb uses incorrect relative path in mysql_install_db
+Date: Tue, 05 Feb 2019 12:50:54 +0000
+Message-ID: <20585.c460626377@nixpkgs.nixlore.dev>
+In-Reply-To: <20585@nixpkgs.nixlore.dev>
+References: <20585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20960
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20585#issuecomment-460626377
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@ttuegel is this still relevant to https://github.com/NixOS/nixpkgs/pull/44343 ?
