@@ -1,96 +1,37 @@
-From: "danbst" <abcz2.uprola@gmail.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python doc: update virtualenv section
-Date: Tue, 05 Feb 2019 09:20:34 +0000
-Message-ID: <55265.patch.dff3da7e66bc@nixpkgs.nixlore.dev>
-In-Reply-To: <55265@nixpkgs.nixlore.dev>
-References: <55265@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Add checkPhase for neovim (disabled by default)
+Date: Tue, 05 Feb 2019 09:25:14 +0000
+Message-ID: <55266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55265/commits/dff3da7e66bc43e49141af82ba8b8bcf416e9cc1
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55266
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- make it easy to switch python 2/3
-- add glibcLocales dep (not sure it is still required after https://github.com/NixOS/nixpkgs/pull/54485
-  but manual is also used by users of Nixpkgs versions <19.03)
-- use `mkShell`
-- use `libffi`, as it is required for Python3 `cryptography` (in my setup it worked with Python2 without this dep)
-- set PYTHONPATH. Either this or `source venv/bin/activate` was missing.
+###### Motivation for this change
+and some other minor changes
 
-Closes https://github.com/NixOS/nixpkgs/pull/46909
+The new lua infrastructure makes available the necessary lua packages to run the neovim tests. Yet some tests still fail and I don't think they are intended for distributions to run anyway so I let them disabled by default.
+They are helpful for neovim developers though !
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- doc/languages-frameworks/python.section.md | 35 +++++++++++++---------
- 1 file changed, 21 insertions(+), 14 deletions(-)
 
-diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-index acd2bf769b0d..4f42f40aaab4 100644
---- a/doc/languages-frameworks/python.section.md
-+++ b/doc/languages-frameworks/python.section.md
-@@ -1000,16 +1000,17 @@ Create this `default.nix` file, together with a `requirements.txt` and simply ex
- 
- ```nix
- with import <nixpkgs> {};
--with pkgs.python27Packages;
-+let
-+  python = python3;
- 
--stdenv.mkDerivation {
--  name = "impurePythonEnv";
-+in mkShell {
-   buildInputs = [
-     # these packages are required for virtualenv and pip to work:
-     #
--    python27Full
--    python27Packages.virtualenv
--    python27Packages.pip
-+    python
-+    python.pkgs.virtualenv
-+    python.pkgs.pip
-+    glibcLocales # for 'nix-shell --pure'
-     # the following packages are related to the dependencies of your python
-     # project.
-     # In this particular example the python modules listed in the
-@@ -1017,27 +1018,33 @@ stdenv.mkDerivation {
-     # in order to compile any binary extensions they may require.
-     #
-     taglib
-+    libffi
-     openssl
-     git
-     libxml2
-     libxslt
-     libzip
-     stdenv
--    zlib ];
--  src = null;
-+    zlib
-+  ];
-   shellHook = ''
--  # set SOURCE_DATE_EPOCH so that we can use python wheels
--  SOURCE_DATE_EPOCH=$(date +%s)
--  virtualenv --no-setuptools venv
--  export PATH=$PWD/venv/bin:$PATH
--  pip install -r requirements.txt
-+    DIR="${builtins.toPath ./.}"
-+    VENV_DIR="$DIR/venv"
-+    SOURCE_DATE_EPOCH=$(date +%s) # required for python wheels
-+
-+    virtualenv --no-setuptools "$VENV_DIR"
-+
-+    export PYTHONPATH="$VENV_DIR/${python.sitePackages}:$PYTHONPATH"
-+    export PATH="$VENV_DIR/bin:$PATH"
-+
-+    pip install -r "$DIR/requirements.txt"
-   '';
- }
- ```
- 
- Note that the `pip install` is an imperative action. So every time `nix-shell`
- is executed it will attempt to download the python modules listed in
--requirements.txt. However these will be cached locally within the `virtualenv`
-+requirements.txt. However these will be cached locally within the `venv`
- folder and not downloaded again.
- 
- ### How to override a Python package from `configuration.nix`?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55266
+base-commit: dd5aa1a67db46daf02201b54e83c0d58b89db10f
