@@ -1,27 +1,27 @@
-From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyznap: init at 1.1.2
-Date: Tue, 05 Feb 2019 08:33:31 +0000
-Message-ID: <53563.rc253770198@nixpkgs.nixlore.dev>
-In-Reply-To: <53563.rc252606573@nixpkgs.nixlore.dev>
-References: <53563@nixpkgs.nixlore.dev> <53563.rc252606573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Grafana configuration
+Date: Tue, 05 Feb 2019 18:38:10 +0000
+Message-ID: <53874.rc253992956@nixpkgs.nixlore.dev>
+In-Reply-To: <53874.patch.092eab722857@nixpkgs.nixlore.dev>
+References: <53874@nixpkgs.nixlore.dev> <53874.patch.092eab722857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53563#discussion_r253770198
-X-GitHub-Login: FlorianFranzen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53874#discussion_r253992956
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/backup/pyznap/default.nix b/pkgs/tools/backup/pyznap/default.nix
-> @@ -0,0 +1,28 @@
+> diff --git a/nixos/modules/services/monitoring/grafana.nix b/nixos/modules/services/monitoring/grafana.nix
+> @@ -50,6 +50,166 @@ let
 > [...]
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "9ac0da5d7f6461d1d6f128362786e297144b415f9e3a2f1835642ab3dda82d55";
-> +  };
+> +  _filter = x: filterAttrs (k: v: k != "_module") x;
 > +
-> +  propagatedBuildInputs = [ configparser paramiko ];
-> +
-> +  doCheck = false;
+> +  # http://docs.grafana.org/administration/provisioning/#datasources
+> +  grafanaTypes.datasourceConfig = types.submodule {
+> +    options = {
+> +      name = mkOption {
+> +        type = types.str;
+> +        default = "Grafana";
 
-In that case just add the extra packages needed for testing to ```checkInputs```.
+Naming a grafana datasource "Grafana" is not a good idea IMHO. As this field is required in the UI as well, I wouldn't set a default here.
