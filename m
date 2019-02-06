@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "ChengCat" <ChengCat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openconnect: 7.08 -> 8.02
-Date: Tue, 05 Feb 2019 04:23:29 +0000
-Message-ID: <54060.c460508190@nixpkgs.nixlore.dev>
-In-Reply-To: <54060@nixpkgs.nixlore.dev>
-References: <54060@nixpkgs.nixlore.dev>
+Subject: Re: snd_pcm_oss module not found
+Date: Wed, 06 Feb 2019 04:50:42 +0000
+Message-ID: <54074.c460900441@nixpkgs.nixlore.dev>
+In-Reply-To: <54074@nixpkgs.nixlore.dev>
+References: <54074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54060#issuecomment-460508190
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54074#issuecomment-460900441
+X-GitHub-Login: ChengCat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This good to go? It's what I've been using...
+I run into this same issue.
