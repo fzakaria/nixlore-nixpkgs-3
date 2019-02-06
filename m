@@ -2,14 +2,14 @@ From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Pipenv doesn't propagate packages like pip
 Date: Wed, 06 Feb 2019 23:51:17 +0000
-Message-ID: <33713.c461235040@nixpkgs.nixlore.dev>
+Message-ID: <33713.closed.1549497077@nixpkgs.nixlore.dev>
 In-Reply-To: <33713@nixpkgs.nixlore.dev>
 References: <33713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33713#issuecomment-461235040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33713
 X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-then let's mark this resolved!
+Closed.
