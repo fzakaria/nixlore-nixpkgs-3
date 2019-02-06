@@ -1,56 +1,35 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: 1.30.2 -> 1.31.0
-Date: Wed, 06 Feb 2019 23:13:09 +0000
-Message-ID: <55362.c461226034@nixpkgs.nixlore.dev>
-In-Reply-To: <55362@nixpkgs.nixlore.dev>
-References: <55362@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/32] lxqt: 0.13.0 -> 0.14.0
+Date: Wed, 06 Feb 2019 23:32:36 +0000
+Message-ID: <55365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55362#issuecomment-461226034
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55365
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah I get `libstdc++.so.6 => not found` as well.
+###### Motivation for this change
 
-Guess we can fix that later.
+Update LXQt to version 0.14.0.
 
-Edit:
+[Release LXQt 0.14.0](https://forum.lxqt.org/t/release-lxqt-0-14-0/572)
 
-Wait that actually is a problem :smile: 
+###### Things done
 
-You said https://github.com/NixOS/nixpkgs/pull/52419 was a fix for this?
-Looks better than what people usually do like
-```
-diff --git a/pkgs/applications/editors/vscode/default.nix b/pkgs/applications/editors/vscode/default.nix
-index ebcf8af0627..54f77cf58a8 100644
---- a/pkgs/applications/editors/vscode/default.nix
-+++ b/pkgs/applications/editors/vscode/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, lib, fetchurl, unzip, atomEnv, makeDesktopItem,
--  gtk2, wrapGAppsHook, libXScrnSaver, libxkbfile, libsecret,
-+  gtk2, wrapGAppsHook, libXScrnSaver, libxkbfile, libsecret, at-spi2-atk,
-   isInsiders ? false }:
- 
- let
-@@ -27,6 +27,7 @@ let
-     "${lib.makeLibraryPath [libsecret]}/libsecret-1.so.0"
-     "${lib.makeLibraryPath [libXScrnSaver]}/libXss.so.1"
-     "${lib.makeLibraryPath [libxkbfile]}/libxkbfile.so.1"
-+    "${lib.makeLibraryPath [at-spi2-atk]}"
-     "$out/lib/vscode"
-   ];
- 
-@@ -126,6 +127,9 @@ in
-       keymapping.node"
- 
-       ln -s ${lib.makeLibraryPath [libsecret]}/libsecret-1.so.0 $out/lib/vscode/libsecret-1.so.0
-+
-+       wrapProgram $out/lib/vscode/${executableName} \
-+        --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ stdenv.cc.cc ]}
-     '';
- 
-     meta = with stdenv.lib; {
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55365
+base-commit: a4e4a3da480459a2e4d441462d8da735939f8970
