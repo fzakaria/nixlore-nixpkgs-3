@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lxappearance unable to save gtk2 settings
-Date: Wed, 30 Jan 2019 16:09:03 +0000
-Message-ID: <26909.c459002407@nixpkgs.nixlore.dev>
-In-Reply-To: <26909@nixpkgs.nixlore.dev>
-References: <26909@nixpkgs.nixlore.dev>
+Subject: Re: darwin, python: nix-provided pip has trouble building some compiled packages in a virtualenv from within nix-shell
+Date: Wed, 06 Feb 2019 23:53:43 +0000
+Message-ID: <26876.c461235616@nixpkgs.nixlore.dev>
+In-Reply-To: <26876@nixpkgs.nixlore.dev>
+References: <26876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26909#issuecomment-459002407
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26876#issuecomment-461235616
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we should make `lxappearance` be the gtk3 version
+@risicle any update on this?
