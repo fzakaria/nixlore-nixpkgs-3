@@ -1,31 +1,31 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/32] lxqt-globalkeys: 0.13.0 -> 0.14.0
-Date: Wed, 06 Feb 2019 23:32:44 +0000
-Message-ID: <55365.patch.9e5b3d5368ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/32] lxqt-notificationd: 0.13.0 -> 0.14.0
+Date: Wed, 06 Feb 2019 23:32:45 +0000
+Message-ID: <55365.patch.d4514a83d893@nixpkgs.nixlore.dev>
 In-Reply-To: <55365@nixpkgs.nixlore.dev>
 References: <55365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55365/commits/9e5b3d5368eeb853114bbfee4f0f2d730a225e7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55365/commits/d4514a83d8932058f3da3040393b6a442d1dd945
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lxqt/lxqt-globalkeys/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/desktops/lxqt/lxqt-notificationd/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/desktops/lxqt/lxqt-globalkeys/default.nix b/pkgs/desktops/lxqt/lxqt-globalkeys/default.nix
-index 1877236bcddc..5382be304ae3 100644
---- a/pkgs/desktops/lxqt/lxqt-globalkeys/default.nix
-+++ b/pkgs/desktops/lxqt/lxqt-globalkeys/default.nix
+diff --git a/pkgs/desktops/lxqt/lxqt-notificationd/default.nix b/pkgs/desktops/lxqt/lxqt-notificationd/default.nix
+index 32a3c408258c..53826f62bccf 100644
+--- a/pkgs/desktops/lxqt/lxqt-notificationd/default.nix
++++ b/pkgs/desktops/lxqt/lxqt-notificationd/default.nix
 @@ -1,15 +1,14 @@
- { stdenv, fetchFromGitHub, cmake, lxqt-build-tools, qtbase, qttools, qtx11extras, qtsvg, kwindowsystem, liblxqt, libqtxdg }:
+ { stdenv, fetchFromGitHub, cmake, lxqt-build-tools, qtbase, qttools, qtsvg, kwindowsystem, liblxqt, libqtxdg, qtx11extras }:
  
  stdenv.mkDerivation rec {
 -  name = "${pname}-${version}";
-   pname = "lxqt-globalkeys";
+   pname = "lxqt-notificationd";
 -  version = "0.13.0";
 +  version = "0.14.0";
  
@@ -33,25 +33,29 @@ index 1877236bcddc..5382be304ae3 100644
      owner = "lxqt";
      repo = pname;
      rev = version;
--    sha256 = "1fmi0n5chnrpbgf7zwzc3hi55r85hkxaq5jylbwaahmxhnb5hdid";
-+    sha256 = "14bfkh54mn3jyq8g9ipy3xmc3n9lmlqpvm26kpqig7567hbncv7n";
+-    sha256 = "0vjpl3ipc0hrz255snkp99h6xrlid490ml8jb588rdpfina66sp1";
++    sha256 = "1nawcxy2qnrngcxvwjwmmh4fn7mhnfgy1g77rn90243jvy29wv5f";
    };
  
    nativeBuildInputs = [
-@@ -27,13 +26,14 @@ stdenv.mkDerivation rec {
-     libqtxdg
+@@ -20,6 +19,11 @@ stdenv.mkDerivation rec {
+   postPatch = ''
+     substituteInPlace autostart/CMakeLists.txt \
+       --replace "DESTINATION \"\''${LXQT_ETC_XDG_DIR}" "DESTINATION \"etc/xdg"
++
++    for f in {config,src}/CMakeLists.txt; do
++      substituteInPlace $f \
++        --replace "\''${LXQT_TRANSLATIONS_DIR}" "''${out}/share/lxqt/translations"
++    done
+   '';
+ 
+   buildInputs = [
+@@ -32,8 +36,6 @@ stdenv.mkDerivation rec {
+     qtx11extras
    ];
  
 -  cmakeFlags = [ "-DPULL_TRANSLATIONS=NO" ];
 -
-   postPatch = ''
-     for dir in autostart xdg; do
-       substituteInPlace $dir/CMakeLists.txt \
-         --replace "DESTINATION \"\''${LXQT_ETC_XDG_DIR}" "DESTINATION \"etc/xdg"
-     done
-+
-+    substituteInPlace config/CMakeLists.txt \
-+      --replace "\''${LXQT_TRANSLATIONS_DIR}" "''${out}/share/lxqt/translations"
-   '';
- 
    meta = with stdenv.lib; {
+     description = "The LXQt notification daemon";
+     homepage = https://github.com/lxqt/lxqt-notificationd;
