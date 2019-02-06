@@ -1,16 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] matrix-synapse: 0.34.1.1 -> 0.99.0
-Date: Wed, 06 Feb 2019 10:38:36 +0000
-Message-ID: <55320.c460976687@nixpkgs.nixlore.dev>
-In-Reply-To: <55320@nixpkgs.nixlore.dev>
-References: <55320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rhash: 1.3.6 -> 1.3.8
+Date: Wed, 06 Feb 2019 10:40:03 +0000
+Message-ID: <55174.merged.1549449603@nixpkgs.nixlore.dev>
+In-Reply-To: <55174@nixpkgs.nixlore.dev>
+References: <55174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55320#issuecomment-460976687
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55174
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nyanloutre ok. so our nixos service also needs to be adapted.
-I mark this as WIP.
+Merged into staging as 2d381653e280c9b4907620b7dfa5e036edd143b7.
