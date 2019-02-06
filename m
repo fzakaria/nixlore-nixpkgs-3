@@ -1,40 +1,41 @@
-From: "baracoder" <baracoder@users.noreply.github.com>
+From: "Herman Fries" <baracoder@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] Update jetbrains editors
-Date: Wed, 06 Feb 2019 16:52:28 +0000
-Message-ID: <55352@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] jetbrains.clion: 2018.3.3 -> 2018.3.4
+Date: Wed, 06 Feb 2019 16:52:29 +0000
+Message-ID: <55352.patch.83c627b8b0e4@nixpkgs.nixlore.dev>
+In-Reply-To: <55352@nixpkgs.nixlore.dev>
+References: <55352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55352/commits/83c627b8b0e40d14aed0b02ecb3c303444152a8b
 X-GitHub-Login: baracoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Notable change: The channels got renamed.
-
-cc maintainers @edwtjo @Mic92 @loskutov @miltador @jgeerds
-
-###### Motivation for this change
-
-Mainly new rider release, but also updated the rest in the same go.
-As always, only tested rider and pycharm-professional, but I am not expecting any problems with the other ones.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/jetbrains/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55352
-base-commit: b2b8696b3f7f17f8f1ed236ca21f9b3dac8dbe67
+diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
+index b8aa411523b3..af87412f18ec 100644
+--- a/pkgs/applications/editors/jetbrains/default.nix
++++ b/pkgs/applications/editors/jetbrains/default.nix
+@@ -250,15 +250,15 @@ in
+ 
+   clion = buildClion rec {
+     name = "clion-${version}";
+-    version = "2018.3.3"; /* updated by script */
++    version = "2018.3.4"; /* updated by script */
+     description  = "C/C++ IDE. New. Intelligent. Cross-platform";
+     license = stdenv.lib.licenses.unfree;
+     src = fetchurl {
+       url = "https://download.jetbrains.com/cpp/CLion-${version}.tar.gz";
+-      sha256 = "1pffxq69ihdc55lsy2q56vlanpgyks0g82n40b29j4m66flmxbkl"; /* updated by script */
++      sha256 = "1zglpw9vc3ybdmwymi0c2m6anhcmx9jcqi69gnn06n9f4x1v6gwn"; /* updated by script */
+     };
+     wmClass = "jetbrains-clion";
+-    update-channel = "CLion Release"; # channel's id as in http://www.jetbrains.com/updates/updates.xml
++    update-channel = "CLion RELEASE"; # channel's id as in http://www.jetbrains.com/updates/updates.xml
+   };
+ 
+   datagrip = buildDataGrip rec {
