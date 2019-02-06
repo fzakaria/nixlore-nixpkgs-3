@@ -1,35 +1,64 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "nyanloutre" <paul@nyanlout.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] matrix-synapse: 0.34.1.1 -> 0.99.0
-Date: Wed, 06 Feb 2019 09:47:41 +0000
-Message-ID: <55320@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] pythonPackages.pymacaroons: init at 0.13.0
+Date: Wed, 06 Feb 2019 09:47:42 +0000
+Message-ID: <55320.patch.95f434366b26@nixpkgs.nixlore.dev>
+In-Reply-To: <55320@nixpkgs.nixlore.dev>
+References: <55320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55320/commits/95f434366b26021051fad7a177c1dc5cec3580d9
 X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-There is a new optional dependency to support automatic ACME certificate, maybe we should add this
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pymacaroons/default.nix    | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pymacaroons/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55320
-base-commit: 8317d16d5555123d7957bdc5934f1420b494916e
+diff --git a/pkgs/development/python-modules/pymacaroons/default.nix b/pkgs/development/python-modules/pymacaroons/default.nix
+new file mode 100644
+index 000000000000..96023c01e1e5
+--- /dev/null
++++ b/pkgs/development/python-modules/pymacaroons/default.nix
+@@ -0,0 +1,25 @@
++{ lib, buildPythonPackage, fetchPypi, six, pynacl }:
++
++buildPythonPackage rec {
++  pname = "pymacaroons";
++  version = "0.13.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1e6bba42a5f66c245adf38a5a4006a99dcc06a0703786ea636098667d42903b8";
++  };
++
++  propagatedBuildInputs = [
++    six
++    pynacl
++  ];
++
++  # Tests require an old version of hypothesis
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Macaroon library for Python";
++    homepage = https://github.com/ecordell/pymacaroons;
++    license = licenses.mit;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 63d3e962b236..cd1d4d6a4af1 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4738,6 +4738,8 @@ in {
+ 
+   pymacaroons-pynacl = callPackage ../development/python-modules/pymacaroons-pynacl { };
+ 
++  pymacaroons = callPackage ../development/python-modules/pymacaroons { };
++
+   pynacl = callPackage ../development/python-modules/pynacl { };
+ 
+   service-identity = callPackage ../development/python-modules/service_identity { };
