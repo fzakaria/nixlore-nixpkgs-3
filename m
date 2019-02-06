@@ -1,15 +1,15 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LibreOffice Writer Spellcheck Does Not Work
-Date: Thu, 24 Jan 2019 23:06:01 +0000
-Message-ID: <33944.c457392284@nixpkgs.nixlore.dev>
-In-Reply-To: <33944@nixpkgs.nixlore.dev>
-References: <33944@nixpkgs.nixlore.dev>
+Subject: Re: Pipenv doesn't propagate packages like pip
+Date: Wed, 06 Feb 2019 23:51:17 +0000
+Message-ID: <33713.c461235040@nixpkgs.nixlore.dev>
+In-Reply-To: <33713@nixpkgs.nixlore.dev>
+References: <33713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33944#issuecomment-457392284
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33713#issuecomment-461235040
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sib-null, thanks for posting your solution! :+1:
+then let's mark this resolved!
