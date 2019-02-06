@@ -1,15 +1,21 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/grafana:_add_provisioning_of_pre-configur?= =?utf-8?q?ed_Grafana_with_dashb=E2=80=A6?=
-Date: Wed, 06 Feb 2019 23:02:16 +0000
-Message-ID: <54561.c461223217@nixpkgs.nixlore.dev>
-In-Reply-To: <54561@nixpkgs.nixlore.dev>
-References: <54561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.yubico-client: init at 1.10.0
+Date: Wed, 06 Feb 2019 23:55:57 +0000
+Message-ID: <54973.rc254501018@nixpkgs.nixlore.dev>
+In-Reply-To: <54973.patch.1ad85dd41d12@nixpkgs.nixlore.dev>
+References: <54973@nixpkgs.nixlore.dev> <54973.patch.1ad85dd41d12@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54561#issuecomment-461223217
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54973#discussion_r254501018
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I merged #53874 now because of the the reasons I expressed earlier.
+> diff --git a/pkgs/development/python-modules/yubico-client/default.nix b/pkgs/development/python-modules/yubico-client/default.nix
+> @@ -0,0 +1,24 @@
+> +{ stdenv, lib, buildPythonPackage, isPyPy, fetchPypi
+
+```suggestion
+{ stdenv, lib, buildPythonPackage, fetchPypi
+```
