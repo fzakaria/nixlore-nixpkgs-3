@@ -1,27 +1,15 @@
-From: "edef1c" <edef1c@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_12: init at 1.12beta2
-Date: Wed, 06 Feb 2019 22:58:08 +0000
-Message-ID: <54950.rc254486927@nixpkgs.nixlore.dev>
-In-Reply-To: <54950.rc252834542@nixpkgs.nixlore.dev>
-References: <54950@nixpkgs.nixlore.dev> <54950.rc252834542@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/grafana:_add_provisioning_of_pre-configur?= =?utf-8?q?ed_Grafana_with_dashb=E2=80=A6?=
+Date: Wed, 06 Feb 2019 23:02:16 +0000
+Message-ID: <54561.c461223217@nixpkgs.nixlore.dev>
+In-Reply-To: <54561@nixpkgs.nixlore.dev>
+References: <54561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54950#discussion_r254486927
-X-GitHub-Login: edef1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54561#issuecomment-461223217
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/go/1.12.nix b/pkgs/development/compilers/go/1.12.nix
-> @@ -0,0 +1,239 @@
-> [...]
-> +
-> +    sed -i 's/unrecognized/unknown/' src/cmd/link/internal/ld/lib.go
-> +
-> +    touch $TMPDIR/group $TMPDIR/hosts $TMPDIR/passwd
-> +  '';
-> +
-> +  patches = [
-> +    ./gocache-move-1.12.patch
-
-The patch is only to the tests, it does not modify the compiler itself.
+I merged #53874 now because of the the reasons I expressed earlier.
