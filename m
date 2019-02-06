@@ -1,63 +1,52 @@
 From: "nyanloutre" <paul@nyanlout.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] pythonPackages.pymacaroons-pynacl: remove unmaintained fork
-Date: Wed, 06 Feb 2019 09:47:44 +0000
-Message-ID: <55320.patch.863e49e3ee86@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] nixos/matrix-synapse: use python to launch synapse
+Date: Wed, 06 Feb 2019 09:47:45 +0000
+Message-ID: <55320.patch.eb753318b371@nixpkgs.nixlore.dev>
 In-Reply-To: <55320@nixpkgs.nixlore.dev>
 References: <55320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55320/commits/863e49e3ee86517730c6600797f2dbbc2b746d5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55320/commits/eb753318b3716921d3ab3b1887385a5ee92b1884
 X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+launch synapse with the python executable because the startup script is
+no longer available
 ---
- .../pymacaroons-pynacl/default.nix            | 24 -------------------
- pkgs/top-level/python-packages.nix            |  2 --
- 2 files changed, 26 deletions(-)
- delete mode 100644 pkgs/development/python-modules/pymacaroons-pynacl/default.nix
+ nixos/modules/services/misc/matrix-synapse.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pymacaroons-pynacl/default.nix b/pkgs/development/python-modules/pymacaroons-pynacl/default.nix
-deleted file mode 100644
-index 8bc644252c0f..000000000000
---- a/pkgs/development/python-modules/pymacaroons-pynacl/default.nix
-+++ /dev/null
-@@ -1,24 +0,0 @@
--{ lib, buildPythonPackage, fetchFromGitHub, pynacl, six }:
--
--buildPythonPackage rec {
--  pname = "pymacaroons-pynacl";
--  version = "0.9.3";
--
--  src = fetchFromGitHub {
--    owner = "matrix-org";
--    repo = "pymacaroons";
--    rev = "v${version}";
--    sha256 = "0bykjk01zdndp6gjr30x46blsn0cvxa7j0zh5g8raxwaawchjhii";
--  };
--
--  propagatedBuildInputs = [ pynacl six ];
--
--  # Tests require an old version of hypothesis
--  doCheck = false;
--
--  meta = with lib; {
--    description = "Macaroon library for Python";
--    homepage = https://github.com/matrix-org/pymacaroons;
--    license = licenses.mit;
--  };
--}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cd1d4d6a4af1..145ac72211b4 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4736,8 +4736,6 @@ in {
+diff --git a/nixos/modules/services/misc/matrix-synapse.nix b/nixos/modules/services/misc/matrix-synapse.nix
+index 18e13f6ac030..216898d50886 100644
+--- a/nixos/modules/services/misc/matrix-synapse.nix
++++ b/nixos/modules/services/misc/matrix-synapse.nix
+@@ -651,12 +651,16 @@ in {
  
-   pygccxml = callPackage ../development/python-modules/pygccxml {};
+     services.postgresql.enable = mkIf usePostgresql (mkDefault true);
  
--  pymacaroons-pynacl = callPackage ../development/python-modules/pymacaroons-pynacl { };
--
-   pymacaroons = callPackage ../development/python-modules/pymacaroons { };
- 
-   pynacl = callPackage ../development/python-modules/pynacl { };
+-    systemd.services.matrix-synapse = {
++    systemd.services.matrix-synapse =
++    let
++      python = (pkgs.python3.withPackages (ps: with ps; [ (ps.toPythonModule cfg.package) ]));
++    in
++    {
+       description = "Synapse Matrix homeserver";
+       after = [ "network.target" "postgresql.service" ];
+       wantedBy = [ "multi-user.target" ];
+       preStart = ''
+-        ${cfg.package}/bin/homeserver \
++        ${python.interpreter} -m synapse.app.homeserver \
+           --config-path ${configFile} \
+           --keys-directory ${cfg.dataDir} \
+           --generate-keys
+@@ -687,7 +691,7 @@ in {
+         WorkingDirectory = cfg.dataDir;
+         PermissionsStartOnly = true;
+         ExecStart = ''
+-          ${cfg.package}/bin/homeserver \
++          ${python.interpreter} -m synapse.app.homeserver \
+             ${ concatMapStringsSep "\n  " (x: "--config-path ${x} \\") ([ configFile ] ++ cfg.extraConfigFiles) }
+             --keys-directory ${cfg.dataDir}
+         '';
