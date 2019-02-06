@@ -1,35 +1,46 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/32] lxqt: 0.13.0 -> 0.14.0
-Date: Wed, 06 Feb 2019 23:32:36 +0000
-Message-ID: <55365@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/32] libqtxdg: 3.2.0 -> 3.3.0
+Date: Wed, 06 Feb 2019 23:32:37 +0000
+Message-ID: <55365.patch.b1a6d391556c@nixpkgs.nixlore.dev>
+In-Reply-To: <55365@nixpkgs.nixlore.dev>
+References: <55365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55365/commits/b1a6d391556c0a01b2de4cc4d7fed76659271f00
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update LXQt to version 0.14.0.
-
-[Release LXQt 0.14.0](https://forum.lxqt.org/t/release-lxqt-0-14-0/572)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/55365
-base-commit: a4e4a3da480459a2e4d441462d8da735939f8970
+ pkgs/desktops/lxqt/libqtxdg/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/desktops/lxqt/libqtxdg/default.nix b/pkgs/desktops/lxqt/libqtxdg/default.nix
+index 0b23fb2d04f5..96a912e568e8 100644
+--- a/pkgs/desktops/lxqt/libqtxdg/default.nix
++++ b/pkgs/desktops/lxqt/libqtxdg/default.nix
+@@ -1,19 +1,19 @@
+-{ stdenv, fetchFromGitHub, cmake, qt5 }:
++{ stdenv, fetchFromGitHub, cmake, qtbase, qtsvg }:
+ 
+ stdenv.mkDerivation rec {
+   name = "libqtxdg-${version}";
+-  version = "3.2.0";
++  version = "3.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "lxqt";
+     repo = "libqtxdg";
+     rev = version;
+-    sha256 = "0lkmwnqk314mlr811rdb96p6i7zg67slxdvd4cdkiwakgbzzaa4m";
++    sha256 = "  got:    sha256:0qgqqgy15h0d1fwk4mnbv2hirz8njjjlng64bv33rc6wwrsaa50b";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+ 
+-  buildInputs = [ qt5.qtbase qt5.qtsvg ];
++  buildInputs = [ qtbase qtsvg ];
+ 
+   preConfigure = ''
+     cmakeFlagsArray+=(
