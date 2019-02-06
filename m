@@ -1,15 +1,16 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "x80486" <x80486@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amass: 2.8.5 -> 2.9.1
-Date: Wed, 06 Feb 2019 02:45:08 +0000
-Message-ID: <55252.merged.1549421108@nixpkgs.nixlore.dev>
-In-Reply-To: <55252@nixpkgs.nixlore.dev>
-References: <55252@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[Package_Update]_dep_=E2=80=93_for_Linux_et_al.?=
+Date: Wed, 06 Feb 2019 03:47:31 +0000
+Message-ID: <55297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55252
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55297
+X-GitHub-Login: x80486
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 89c2bf50694c330b3d2727e7afeca0068172d391.
+`dep` is already in `0.5.0` with [some significant](https://github.com/golang/dep/releases/) changes.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/55297
