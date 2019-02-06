@@ -1,16 +1,15 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome-keyring test failure on staging
-Date: Wed, 06 Feb 2019 17:08:21 +0000
-Message-ID: <55293.c461104199@nixpkgs.nixlore.dev>
-In-Reply-To: <55293@nixpkgs.nixlore.dev>
-References: <55293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixopsUnstable: 1.6.1pre2706_d5ad09c -> 1.6.1pre2728_8ed39f9
+Date: Wed, 06 Feb 2019 17:09:11 +0000
+Message-ID: <55338.c461104497@nixpkgs.nixlore.dev>
+In-Reply-To: <55338@nixpkgs.nixlore.dev>
+References: <55338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55293#issuecomment-461104199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55338#issuecomment-461104497
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah looks like we've seen this before in: 
-- https://github.com/NixOS/nixpkgs/pull/45950#issuecomment-438295424
+Thanks @erictapen I was meaning to do this as well :+1:
