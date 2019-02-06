@@ -1,33 +1,39 @@
 From: =?utf-8?q?Andr=C3=A9-Patrick_Bubel?= <code@andre-bubel.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] crawl: Update repo url
-Date: Wed, 06 Feb 2019 10:21:43 +0000
-Message-ID: <55324.patch.61a20d6d64d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] crawl: Add full game name to description
+Date: Wed, 06 Feb 2019 10:21:44 +0000
+Message-ID: <55324.patch.e06eb19de58b@nixpkgs.nixlore.dev>
 In-Reply-To: <55324@nixpkgs.nixlore.dev>
 References: <55324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55324/commits/61a20d6d64d49ec68ee4d62e44013afc9f5b24ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55324/commits/e06eb19de58bc75aee5f58eb7833f7536da7b145
 X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+I didn't find the game when searching for it and invested quite some
+time to package it myself. Having the game title in the description
+makes the package easier to discover.
 ---
- pkgs/games/crawl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/games/crawl/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/games/crawl/default.nix b/pkgs/games/crawl/default.nix
-index b2015a28947a..c8b940a8820e 100644
+index c8b940a8820e..392af49c38dc 100644
 --- a/pkgs/games/crawl/default.nix
 +++ b/pkgs/games/crawl/default.nix
-@@ -8,8 +8,8 @@ stdenv.mkDerivation rec {
-   version = "0.22.1";
- 
-   src = fetchFromGitHub {
--    owner = "crawl-ref";
--    repo = "crawl-ref";
-+    owner = "crawl";
-+    repo = "crawl";
-     rev = version;
-     sha256 = "19yzl241glv2zazifgz59bw3jlh4hj59xx5w002hnh9rp1w15rnr";
-   };
+@@ -45,9 +45,10 @@ stdenv.mkDerivation rec {
+     description = "Open-source, single-player, role-playing roguelike game";
+     homepage = http://crawl.develz.org/;
+     longDescription = ''
+-      Open-source, single-player, role-playing roguelike game of exploration and
+-      treasure-hunting in dungeons filled with dangerous and unfriendly monsters
+-      in a quest to rescue the mystifyingly fabulous Orb of Zot.
++      Dungeon Crawl: Stone Soup, an open-source, single-player, role-playing
++      roguelike game of exploration and treasure-hunting in dungeons filled
++      with dangerous and unfriendly monsters in a quest to rescue the
++      mystifyingly fabulous Orb of Zot.
+     '';
+     platforms = platforms.linux;
+     license = with licenses; [ gpl2Plus bsd2 bsd3 mit licenses.zlib cc0 ];
