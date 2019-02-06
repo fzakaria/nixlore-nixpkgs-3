@@ -1,46 +1,60 @@
-From: "Daniel Kuehn" <daniel@kuehn.se>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] qemu: Add argument to enable support for ceph rbd storage
-Date: Wed, 06 Feb 2019 18:56:29 +0000
-Message-ID: <55356.patch.3b7713a4d636@nixpkgs.nixlore.dev>
-In-Reply-To: <55356@nixpkgs.nixlore.dev>
-References: <55356@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rrdtool: 1.7.0 -> 1.7.1
+Date: Wed, 06 Feb 2019 19:08:10 +0000
+Message-ID: <55357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55356/commits/3b7713a4d636b4274b11a95480e7a9f6d6c5071a
-X-GitHub-Login: lejonet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55357
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/qemu/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-index 86cf5352d6b6..301a9211cf65 100644
---- a/pkgs/applications/virtualization/qemu/default.nix
-+++ b/pkgs/applications/virtualization/qemu/default.nix
-@@ -14,6 +14,7 @@
- , spiceSupport ? !stdenv.isDarwin, spice, spice-protocol
- , usbredirSupport ? spiceSupport, usbredir
- , xenSupport ? false, xen
-+, cephSupport ? false, ceph
- , openGLSupport ? sdlSupport, mesa_noglu, epoxy, libdrm
- , virglSupport ? openGLSupport, virglrenderer
- , smbdSupport ? false, samba
-@@ -63,6 +64,7 @@ stdenv.mkDerivation rec {
-     ++ optionals usbredirSupport [ usbredir ]
-     ++ optionals stdenv.isLinux [ alsaLib libaio libcap_ng libcap attr ]
-     ++ optionals xenSupport [ xen ]
-+    ++ optionals cephSupport [ ceph ]
-     ++ optionals openGLSupport [ mesa_noglu epoxy libdrm ]
-     ++ optionals virglSupport [ virglrenderer ]
-     ++ optionals smbdSupport [ samba ];
-@@ -117,6 +119,7 @@ stdenv.mkDerivation rec {
-     ++ optional stdenv.isLinux "--enable-linux-aio"
-     ++ optional gtkSupport "--enable-gtk"
-     ++ optional xenSupport "--enable-xen"
-+    ++ optional cephSupport "--enable-rbd"
-     ++ optional openGLSupport "--enable-opengl"
-     ++ optional virglSupport "--enable-virglrenderer"
-     ++ optional smbdSupport "--smbd=${samba}/bin/smbd";
+Update to latest release.
+
+Bugfixes
+
+    about 38949 assorted fixes for the windows build of rrdtool <Wolfgang Stöggl>
+    fix many compile time warnings <Wolfgang Stöggl>
+    Re-enable 0-width lines
+    Include rrd_pdpcalc.pod in Makefile.am also <Peter Valdemar Mørch>
+    Lots of spelling fixes for rrdtool source and documentation <Peter Valdemar Mørch>, <Jean-Michel Vourgère>, ,
+    fix off by one issue in rrdtool xport output
+    fix lua extension build
+    fix python bindings , , , <Christian Kröger>
+    fix multiple static variable issues in conflict with MT
+    make translations actually work
+    Fixed configure --enable / --disable options <Jaroslav Škarvada>
+    rrd_daemon stability fixes
+    fix tcl bindings
+    do not call umask ever (not MT safe)
+
+Features
+
+    Multiline Titles , ,
+    French translation <Jean-Michel Vourgère>
+    Added support for --allow-shrink with --rigid flag (#843)
+    Added SUSPEND/RESUME/SUSPENDALL/RESUMEALL commands for rrd_cached <
+    include the daemon name in the error message
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55357
+base-commit: 82efd22fbc6ab0acf69ad553832d79c9e51cd0e0
