@@ -1,13 +1,13 @@
-From: "ankhers" <ankhers@users.noreply.github.com>
+From: "k32" <k32@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rebar3: 3.6.1 -> 3.9.0
-Date: Wed, 06 Feb 2019 14:35:15 +0000
-Message-ID: <54115.rc254294250@nixpkgs.nixlore.dev>
+Date: Wed, 06 Feb 2019 15:32:33 +0000
+Message-ID: <54115.rc254319564@nixpkgs.nixlore.dev>
 In-Reply-To: <54115.rc254289781@nixpkgs.nixlore.dev>
 References: <54115@nixpkgs.nixlore.dev> <54115.rc254289781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54115#discussion_r254294250
-X-GitHub-Login: ankhers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54115#discussion_r254319564
+X-GitHub-Login: k32
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +        rebar3-open = callPackage ../tools/build-managers/rebar3 { };
 > +        rebar3 = callPackage ../tools/build-managers/rebar3 { };
 
-After going through it a little further, I see that you removed the hermetic patch, which means (I think) it now goes against how Nix is expecting things. It is free to download anything that it wants instead of you explicitly saying what the applications dependencies are. I would like someone with more knowledge than myself to say whether this is acceptable or not.
+Hi,
+
+In short, removal of the hermetic patch isn't against Nix's way of doing things: nix-build runs with network isolation (unless it's a fixed-output derivation) therefore rebar3 won't be able to download anything during the process of build.
+
+Fetching dependencies is a different story. It was moved to a separate step. Using `rebar3 get-deps` produces fixed output (rebar3 itself uses sha256 to freeze the dependencies), so this is no worse than using `fetchurl`.
+
+I described my reasoning more in depth here: https://github.com/NixOS/nixpkgs/issues/53834
