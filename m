@@ -1,15 +1,15 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "anderslundstedt" <anderslundstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tensorflow: Add contrib/tensor_forest to rpath
-Date: Tue, 05 Feb 2019 07:29:00 +0000
-Message-ID: <47114.c460538854@nixpkgs.nixlore.dev>
-In-Reply-To: <47114@nixpkgs.nixlore.dev>
-References: <47114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [WIP] spotifyd: init at 0.2.2
+Date: Wed, 06 Feb 2019 22:00:48 +0000
+Message-ID: <47172.c461205218@nixpkgs.nixlore.dev>
+In-Reply-To: <47172@nixpkgs.nixlore.dev>
+References: <47172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47114#issuecomment-460538854
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47172#issuecomment-461205218
+X-GitHub-Login: anderslundstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport PR: https://github.com/NixOS/nixpkgs/pull/55257
+Any progress on this? On the unstable channel, I was able to successfully build. But on execution it aborts as soon as I try to connect over Spotify Connect—`illegal hardware instruction`.
