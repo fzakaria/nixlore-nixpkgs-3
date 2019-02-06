@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "b333z" <b333z@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/grafana:_add_provisioning_of_pre-configur?= =?utf-8?q?ed_Grafana_with_dashb=E2=80=A6?=
-Date: Wed, 06 Feb 2019 11:49:48 +0000
-Message-ID: <54561.c460995954@nixpkgs.nixlore.dev>
-In-Reply-To: <54561@nixpkgs.nixlore.dev>
-References: <54561@nixpkgs.nixlore.dev>
+Subject: Re: VM tests broken with 4.14 kernel on host
+Date: Wed, 06 Feb 2019 13:13:03 +0000
+Message-ID: <54876.c461018103@nixpkgs.nixlore.dev>
+In-Reply-To: <54876@nixpkgs.nixlore.dev>
+References: <54876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54561#issuecomment-460995954
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54876#issuecomment-461018103
+X-GitHub-Login: b333z
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dlifanov @Infinisil @mkaito FYI, #53874 seems ready. Unless there are any reasons I'm missing why this PR should be preferred, I'd merge it this afternoon.
+Also experiencing boot failures & blue screens on some win vm's, our last known good is nixos/nixpkgs-channels@97e0d53d669, but think its just down to 4.14.93 is ok but .94 & .95 (and think we tried .96?) shows the issue for us.
+
+Looking at the [v4.14.94 changelog](https://cdn.kernel.org/pub/linux/kernel/v4.x/ChangeLog-4.14.94) I've wondered if https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/log/?h=4124a4cff344abbf8187775eb643d9827830e715 might be the one (just because its the only non-arm, kvm related commit from a quick look), but been unable to test a revert on an effected system as yet to confirm.
