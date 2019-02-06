@@ -1,17 +1,30 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: assert whether `name` or (`pname` and `version`) are given
-Date: Wed, 06 Feb 2019 08:11:55 +0000
-Message-ID: <53327.c460934978@nixpkgs.nixlore.dev>
-In-Reply-To: <53327@nixpkgs.nixlore.dev>
-References: <53327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] go: build each package single-threaded
+Date: Wed, 06 Feb 2019 10:17:27 +0000
+Message-ID: <53390.rc254209978@nixpkgs.nixlore.dev>
+In-Reply-To: <53390.patch.18a64efbd08d@nixpkgs.nixlore.dev>
+References: <53390@nixpkgs.nixlore.dev> <53390.patch.18a64efbd08d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53327#issuecomment-460934978
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53390#discussion_r254209978
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What’s the status of this? Is it related to that recent change: <https://github.com/NixOS/nixpkgs/pull/55053/commits/c6f8f8d98de092f6e6540822849dee994f41dde5>?
+> diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
+> @@ -163,11 +163,12 @@ let
+> [...]
+>          touch $TMPDIR/buildFlagsArray
+>        fi
+> -      export -f buildGoDir # xargs needs to see the function
+>        if [ -z "$enableParallelBuilding" ]; then
+>            export NIX_BUILD_CORES=1
+>        fi
+> -      getGoDirs "" | xargs -n1 -P $NIX_BUILD_CORES bash -c 'buildGoDir install "$@"' --
+> +      for pkg in getGoDirs ""; do
 
-Note that you should use `attrs ? name` to test whether the `name` argument is given.
+my bad:
+```suggestion
+      for pkg in $(getGoDirs ""); do
+```
