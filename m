@@ -1,40 +1,35 @@
-From: "Qubasa" <Qubasa@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Failed printing to stdout: Broken pipe (os error 32)'
-Date: Wed, 06 Feb 2019 18:13:21 +0000
-Message-ID: <55353@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dwm: 6.1 -> 6.2
+Date: Wed, 06 Feb 2019 18:25:17 +0000
+Message-ID: <55354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55353
-X-GitHub-Login: Qubasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55354
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-nix-locate crashes if you try to pipe the results in bash.
-Only breaks if there is more then one result returned by nix-locate.
+###### Motivation for this change
 
+Update to latest release.
 
-### Steps to reproduce
-nix-locate libQt5Xml.so.5 | head -n 1
+###### Things done
 
-
-## Technical details
-$ nix-locate libQt5Xml.so.5 | head -1
-robomongo.out                                         0 s /nix/store/arnj25h57nqjixwc4nx12ad6fsz8jls1-robo3t-1.1.1/lib/robo3t/lib/libQt5Xml.so.5
-thread 'main' panicked at 'failed printing to stdout: Broken pipe (os error 32)', libstd/io/stdio.rs:692:9
-note: Run with `RUST_BACKTRACE=1` for a backtrace.
-
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.17, NixOS, 18.09.1985.749a3a0d00b (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.3`
- - channels(root): `"nixos-18.09.1985.749a3a0d00b, nixos-unstable-19.03pre166987.bc41317e243"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/55353
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55354
+base-commit: 7b0bf31a74e4d032c3c4c63f6f58b14f91f74f44
