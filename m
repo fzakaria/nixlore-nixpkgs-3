@@ -1,17 +1,30 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: 1.30.2 -> 1.31.0
-Date: Wed, 06 Feb 2019 22:57:07 +0000
-Message-ID: <55362.c461221682@nixpkgs.nixlore.dev>
-In-Reply-To: <55362@nixpkgs.nixlore.dev>
-References: <55362@nixpkgs.nixlore.dev>
+Subject: OpenHAB: packages and module
+Date: Wed, 06 Feb 2019 23:09:43 +0000
+Message-ID: <55364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55362#issuecomment-461221682
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55364
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just reverted #52419 on my local nixpkgs so can someone verify whether or not the native modules have their dependencies? Such as for `ldd result/lib/vscode/resources/app/node_modules.asar.unpacked/node-pty/build/Release/pty.node`, since I'm getting `libstdc++.so.6 => not found`. 
+## Issue description
+Hello,
 
-Actually seems to work without it so let's leave it like this.
+`openhab` seems like an identical candidate for usage under NixOS. It would be great to see a package and module for it.
+
+I might try to look at this soon but I'm not experienced with Java.
+
+### Steps to reproduce
+
+
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/55364
