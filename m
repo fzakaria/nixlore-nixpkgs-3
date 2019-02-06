@@ -1,21 +1,24 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dovecot: 2.3.4 -> 2.3.4.1
-Date: Wed, 06 Feb 2019 15:19:38 +0000
-Message-ID: <55343.r200630942@nixpkgs.nixlore.dev>
-In-Reply-To: <55343@nixpkgs.nixlore.dev>
-References: <55343@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] luajit_*: avoid double callPackage
+Date: Wed, 06 Feb 2019 15:30:00 +0000
+Message-ID: <55345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55343#pullrequestreview-200630942
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55345
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Thank you for the update. It's :+1: for `master`.
+IIRC it causes some problems when overriding.
 
-As far as `release-18.09` is concerned, I'd prefer a back-port of only the relevant patch if that is doable with a reasonable amount of effort.
+###### Things done
 
-Reviewed-by: peti <peti@users.noreply.github.com>
+- [x] No rebuilds should be caused.
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55345
+base-commit: 8317d16d5555123d7957bdc5934f1420b494916e
