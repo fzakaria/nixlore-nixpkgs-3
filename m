@@ -1,33 +1,33 @@
-From: "manveru" <manveru@users.noreply.github.com>
+From: "Michael Fellinger" <michael.fellinger@xing.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] defaultGemConfig.ovirt-engine-sdk: init
-Date: Wed, 06 Feb 2019 22:54:31 +0000
-Message-ID: <55363@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] defaultGemConfig.ovirt-engine-sdk: init
+Date: Wed, 06 Feb 2019 22:54:32 +0000
+Message-ID: <55363.patch.fa5459a2cec0@nixpkgs.nixlore.dev>
+In-Reply-To: <55363@nixpkgs.nixlore.dev>
+References: <55363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55363/commits/fa5459a2cec0eaf36f5020f329867398820814b7
 X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/ruby-modules/gem-config/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55363
-base-commit: de79d418ba7b242bebed9965e9595efa26150673
+diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
+index 8bc22d9c9a7f..e28f5d85a6b0 100644
+--- a/pkgs/development/ruby-modules/gem-config/default.nix
++++ b/pkgs/development/ruby-modules/gem-config/default.nix
+@@ -275,6 +275,10 @@ in
+     ] ++ lib.optional stdenv.isDarwin "--with-iconv-dir=${libiconv}";
+   };
+ 
++  ovirt-engine-sdk = attrs: {
++    buildInputs = [ curl libxml2 ];
++  };
++
+   pango = attrs: {
+     nativeBuildInputs = [ pkgconfig ];
+     buildInputs = [ gtk2 xorg.libXdmcp pcre xorg.libpthreadstubs ];
