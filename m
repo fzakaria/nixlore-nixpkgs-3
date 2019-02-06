@@ -1,23 +1,28 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: alsa broken for speaker-test, aplay and mpv, but not for vlc and jack.
-Date: Wed, 06 Feb 2019 09:06:21 +0000
-Message-ID: <55025.c460948956@nixpkgs.nixlore.dev>
-In-Reply-To: <55025@nixpkgs.nixlore.dev>
-References: <55025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_12: init at 1.12beta2
+Date: Wed, 06 Feb 2019 10:14:17 +0000
+Message-ID: <54950.rc254208818@nixpkgs.nixlore.dev>
+In-Reply-To: <54950.rc252834542@nixpkgs.nixlore.dev>
+References: <54950@nixpkgs.nixlore.dev> <54950.rc252834542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55025#issuecomment-460948956
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54950#discussion_r254208818
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Latest unstable has the same issue:
+> diff --git a/pkgs/development/compilers/go/1.12.nix b/pkgs/development/compilers/go/1.12.nix
+> @@ -0,0 +1,239 @@
+> [...]
+> +
+> +    sed -i 's/unrecognized/unknown/' src/cmd/link/internal/ld/lib.go
+> +
+> +    touch $TMPDIR/group $TMPDIR/hosts $TMPDIR/passwd
+> +  '';
+> +
+> +  patches = [
+> +    ./gocache-move-1.12.patch
 
- - system: `"x86_64-linux"`
- - host os: `Linux 4.20.6, NixOS, 19.03pre168320.2d6f84c1090 (Koi)`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2`
- - channels(bart): `""`
- - channels(root): `"nixos-19.03pre168320.2d6f84c1090"`
+@edef1c is this only important for the tests to work or do we need this in practice?
+I would prefer to not add new environment variables in the go compiler, if we can avoid it.
