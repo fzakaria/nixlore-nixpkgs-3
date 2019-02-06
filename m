@@ -1,34 +1,16 @@
-From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
+From: "telotortium" <telotortium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] jmol: remove redundant name attribute
-Date: Wed, 06 Feb 2019 04:33:55 +0000
-Message-ID: <55299.patch.64e9f2ad654d@nixpkgs.nixlore.dev>
-In-Reply-To: <55299@nixpkgs.nixlore.dev>
-References: <55299@nixpkgs.nixlore.dev>
+Subject: tt-rss: make code immutable
+Date: Wed, 06 Feb 2019 04:50:01 +0000
+Message-ID: <55300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55299/commits/64e9f2ad654d5c13d24f5618baf4cbe71923f00c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55300
+X-GitHub-Login: telotortium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-version and pname are alrady present
----
- pkgs/applications/science/chemistry/jmol/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+Currently, the tt-rss service copies all its code from the Nix store into /var/lib/tt-rss upon startup. Thus, the installation's code can be overwritten by the `tt_rss` user itself, and be edited by users outside of the Nix store (although changes to the wrong directories will be overwritten upon service restart). This should be changed to make the code immutable as much as possible. See this recent thread on containerizing a TT-RSS installation: https://discourse.tt-rss.org/t/overhaul-ttrss-needs-a-data-directory/1922/19
 
-diff --git a/pkgs/applications/science/chemistry/jmol/default.nix b/pkgs/applications/science/chemistry/jmol/default.nix
-index a57b2357d27a..7f5eb7b76e8c 100644
---- a/pkgs/applications/science/chemistry/jmol/default.nix
-+++ b/pkgs/applications/science/chemistry/jmol/default.nix
-@@ -19,9 +19,8 @@ in
- stdenv.mkDerivation rec {
-   version = "14.29.31";
-   pname = "jmol";
--  name = "${pname}-${version}";
- 
--  src = let 
-+  src = let
-     baseVersion = "${lib.versions.major version}.${lib.versions.minor version}";
-   in fetchurl {
-     url = "mirror://sourceforge/jmol/Jmol/Version%20${baseVersion}/Jmol%20${version}/Jmol-${version}-binary.tar.gz";
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/55300
