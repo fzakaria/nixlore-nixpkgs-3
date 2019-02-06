@@ -1,15 +1,17 @@
 From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ledger: 3.1.1 -> 3.1.2
-Date: Wed, 06 Feb 2019 05:10:59 +0000
-Message-ID: <55295.c460903079@nixpkgs.nixlore.dev>
+Date: Wed, 06 Feb 2019 05:11:13 +0000
+Message-ID: <55295.r200414992@nixpkgs.nixlore.dev>
 In-Reply-To: <55295@nixpkgs.nixlore.dev>
 References: <55295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55295#issuecomment-460903079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55295#pullrequestreview-200414992
 X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you, @jabranham.
+Approved.
+
+Reviewed-by: jwiegley <jwiegley@users.noreply.github.com>
