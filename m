@@ -1,35 +1,47 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "Patrick Hilhorst" <git@hilhorst.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] albert: 0.15.0 -> 0.16.1
-Date: Wed, 06 Feb 2019 14:30:26 +0000
-Message-ID: <55341@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] albert: 0.15.0 -> 0.16.1
+Date: Wed, 06 Feb 2019 14:30:27 +0000
+Message-ID: <55341.patch.63f643e4e1b6@nixpkgs.nixlore.dev>
+In-Reply-To: <55341@nixpkgs.nixlore.dev>
+References: <55341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55341/commits/63f643e4e1b6ff9f97673de68f27ffdeb47f1934
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Has been out-of-date for about a month
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/albert/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55341
-base-commit: c7fda39fc2a622d7bbc9fde45c83dd7f37f35fc2
+diff --git a/pkgs/applications/misc/albert/default.nix b/pkgs/applications/misc/albert/default.nix
+index 39dae0db1250..2dda615081c0 100644
+--- a/pkgs/applications/misc/albert/default.nix
++++ b/pkgs/applications/misc/albert/default.nix
+@@ -4,13 +4,13 @@
+ 
+ mkDerivation rec {
+   pname = "albert";
+-  version = "0.15.0";
++  version = "0.16.1";
+ 
+   src = fetchFromGitHub {
+     owner  = "albertlauncher";
+     repo   = "albert";
+     rev    = "v${version}";
+-    sha256 = "063z9yq6bsxcsqsw1n93ks5dzhzv6i252mjz1d5mxhxvgmqlfk0v";
++    sha256 = "04sr35fqz66i24lv7r2p9qfqxs55i8xpj7aam0v9yakcr33lf55a";
+     fetchSubmodules = true;
+   };
+ 
+@@ -25,7 +25,7 @@ mkDerivation rec {
+ 
+   postPatch = ''
+     sed -i "/QStringList dirs = {/a    \"$out/libs\"," \
+-      lib/albertcore/src/core/albert.cpp
++      src/app/main.cpp
+   '';
+ 
+   preBuild = ''
