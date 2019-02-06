@@ -1,59 +1,40 @@
-From: "timor" <timor.dd@googlemail.com>
+From: "baracoder" <baracoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kio-extras: enable man protocol
-Date: Wed, 06 Feb 2019 16:44:52 +0000
-Message-ID: <55351.patch.366da7c17c57@nixpkgs.nixlore.dev>
-In-Reply-To: <55351@nixpkgs.nixlore.dev>
-References: <55351@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] Update jetbrains editors
+Date: Wed, 06 Feb 2019 16:52:28 +0000
+Message-ID: <55352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55351/commits/366da7c17c57db00710b632892ff1a1f61ae2c02
-X-GitHub-Login: timor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55352
+X-GitHub-Login: baracoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This installs the kio "man:" protocol handler, which fixes the UNIX manual
-section in the KDE Help Center.
+Notable change: The channels got renamed.
 
-Note that kde currently parses "/etc/man.conf" manually, if `$MANPATH` is not
-set, to build its man page index. (if https://bugs.kde.org/show_bug.cgi?id=404022
-is addressed, the "/etc/man.conf" symlink should not be necessary anymore)
+cc maintainers @edwtjo @Mic92 @loskutov @miltador @jgeerds
+
+###### Motivation for this change
+
+Mainly new rider release, but also updated the rest in the same go.
+As always, only tested rider and pycharm-professional, but I am not expecting any problems with the other ones.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- nixos/modules/misc/documentation.nix | 1 +
- pkgs/applications/kde/kio-extras.nix | 4 ++--
- 2 files changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/misc/documentation.nix b/nixos/modules/misc/documentation.nix
-index 09d53c322fb3..9b2e1235b748 100644
---- a/nixos/modules/misc/documentation.nix
-+++ b/nixos/modules/misc/documentation.nix
-@@ -156,6 +156,7 @@ in
-       environment.systemPackages = [ pkgs.man-db ];
-       environment.pathsToLink = [ "/share/man" ];
-       environment.extraOutputsToInstall = [ "man" ] ++ optional cfg.dev.enable "devman";
-+      environment.etc."man.conf".source = "${pkgs.man-db}/etc/man_db.conf";
-     })
- 
-     (mkIf cfg.info.enable {
-diff --git a/pkgs/applications/kde/kio-extras.nix b/pkgs/applications/kde/kio-extras.nix
-index 13585848317b..dd717c9462d6 100644
---- a/pkgs/applications/kde/kio-extras.nix
-+++ b/pkgs/applications/kde/kio-extras.nix
-@@ -3,7 +3,7 @@
-   exiv2, kactivities, karchive, kbookmarks, kconfig, kconfigwidgets,
-   kcoreaddons, kdbusaddons, kguiaddons, kdnssd, kiconthemes, ki18n, kio, khtml,
-   kdelibs4support, kpty, libmtp, libssh, openexr, ilmbase, openslp, phonon,
--  qtsvg, samba, solid
-+  qtsvg, samba, solid, gperf
- }:
- 
- mkDerivation {
-@@ -16,7 +16,7 @@ mkDerivation {
-   buildInputs = [
-     exiv2 kactivities karchive kbookmarks kconfig kconfigwidgets kcoreaddons
-     kdbusaddons kguiaddons kdnssd kiconthemes ki18n kio khtml kdelibs4support
--    kpty libmtp libssh openexr openslp phonon qtsvg samba solid
-+    kpty libmtp libssh openexr openslp phonon qtsvg samba solid gperf
-   ];
-   CXXFLAGS = [ "-I${ilmbase.dev}/include/OpenEXR" ];
- }
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55352
+base-commit: b2b8696b3f7f17f8f1ed236ca21f9b3dac8dbe67
