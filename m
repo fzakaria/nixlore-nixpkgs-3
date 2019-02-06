@@ -1,59 +1,53 @@
 From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] Added an example about overlay
-Date: Wed, 06 Feb 2019 05:06:12 +0000
-Message-ID: <55302.patch.404d057e89eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] builds
+Date: Wed, 06 Feb 2019 05:06:13 +0000
+Message-ID: <55302.patch.2909dc9f3988@nixpkgs.nixlore.dev>
 In-Reply-To: <55302@nixpkgs.nixlore.dev>
 References: <55302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55302/commits/404d057e89eb77099cd6ca8d50b79ccc52bb7914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55302/commits/2909dc9f3988551b5b31a89a162d825511fca5ca
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/languages-frameworks/lua.section.md | 23 ++++++++++++++++++++++-
- 1 file changed, 22 insertions(+), 1 deletion(-)
+ doc/languages-frameworks/lua.section.md | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
 diff --git a/doc/languages-frameworks/lua.section.md b/doc/languages-frameworks/lua.section.md
-index b4b593af7496..f11a1a5862ec 100644
+index f11a1a5862ec..21fe3f21e092 100644
 --- a/doc/languages-frameworks/lua.section.md
 +++ b/doc/languages-frameworks/lua.section.md
-@@ -72,6 +72,27 @@ For the sake of completeness, here's another example how to install the environm
+@@ -72,7 +72,7 @@ For the sake of completeness, here's another example how to install the environm
  }
  ```
  
-+### How to override a Python package using overlays?
-+
-+Use the following overlay template:
-+
-+```nix
-+self: prev:
-+{
-+
-+  lua = prev.lua.override {
-+    packageOverrides = luaself: luaprev: {
-+
-+      luarocks-nix = luaprev.luarocks-nix.overrideAttrs(oa: {
-+        pname = "toto";
-+        src = /home/my_luarocks/repository;
-+      });
-+  };
-+
-+  luaPackages = lua.pkgs;
-+}
-+```
-+
- ### Temporary Lua environment with `nix-shell`
+-### How to override a Python package using overlays?
++### How to override a Lua package using overlays?
  
- For development you may need to use multiple environments.
-@@ -154,7 +175,7 @@ Each interpreter has the following attributes:
- The `buildLuarocksPackage` function is implemented in `pkgs/development/interpreters/lua-5/build-lua-package.nix`
- The following is an example:
+ Use the following overlay template:
+ 
+@@ -165,7 +165,7 @@ The Nix expressions for the interpreters can be found in `pkgs/development/inter
+ Each interpreter has the following attributes:
+ 
+ - `interpreter`. Alias for `${lua}/bin/lua`.
+-- `buildEnv`. Function to build python interpreter environments with extra packages bundled together. See section *python.buildEnv function* for usage and documentation.
++- `buildEnv`. Function to build lua interpreter environments with extra packages bundled together. See section *lua.buildEnv function* for usage and documentation.
+ - `withPackages`. Simpler interface to `buildEnv`.
+ - `pkgs`. Set of Lua packages for that specific interpreter. The package set can be modified by overriding the interpreter and passing `packageOverrides`.
+ 
+@@ -223,10 +223,8 @@ Because with an application we're not interested in multiple version the prefix
+ 
+ #### lua.withPackages function
+ 
+-The `lua.withPackages` function provides a simpler interface to the `python.buildEnv` functionality.
+-It takes a function as an argument that is passed the set of python packages and returns the list
+-of the packages to be included in the environment. Using the `withPackages` function, the previous
+-example for the luafilesystem environment can be written like this:
++The `lua.withPackages` takes a function as an argument that is passed the set of lua packages and returns the list of packages to be included in the environment.
++Using the `withPackages` function, the previous example for the luafilesystem environment can be written like this:
  ```nix
--luaexpat = buildLuaPackage rec {
-+luaexpat = buildLuarocksPackage rec {
-   pname = "luaexpat";
-   version = "1.3.0-1";
+ with import <nixpkgs> {};
  
