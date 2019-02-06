@@ -1,17 +1,29 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: API_ID_PUBLISHED_FLOOD at Telegram Desktop (api_id override?)
-Date: Wed, 06 Feb 2019 21:38:23 +0000
-Message-ID: <55271.c461197846@nixpkgs.nixlore.dev>
-In-Reply-To: <55271@nixpkgs.nixlore.dev>
-References: <55271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinycdb: init at 0.7.8
+Date: Wed, 06 Feb 2019 21:51:33 +0000
+Message-ID: <55279.rc254466523@nixpkgs.nixlore.dev>
+In-Reply-To: <55279.rc254257961@nixpkgs.nixlore.dev>
+References: <55279@nixpkgs.nixlore.dev> <55279.rc254257961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55271#issuecomment-461197846
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55279#discussion_r254466523
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 2\. https://my.telegram.org/apps states: "It is forbidden to pass this value to third parties." which would obviously be a requirement for us (to put it into `nixpkgs`).
+> diff --git a/pkgs/development/libraries/tinycdb/default.nix b/pkgs/development/libraries/tinycdb/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  version = "0.78";
+> +  outputs = [ "out" "dev" "lib" "man" ];
+> +  separateDebugInfo = true;
+> +  postPatch = ''
+> +    substituteInPlace Makefile --replace 'prefix=/usr/local' 'prefix=$(out)'
+> +  '';
+> +  buildPhase = ''
+> +    make staticlib sharedlib cdb-shared
 
-I don't think they meant it that way. It would make all unofficial clients non-redistributable (it is guaranteed that the user can always fish out a key from a binary). We can't make keys to give out to third parties, but we should be able to make those for ourselves.
+I was just wondering if you could replace the buildPhase with `buildTargets = [ "staticlib" "sharedlib" "cdb-shared" ];`
+
+Like they use here: https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/networking/browsers/chromium/browser.nix#L8
