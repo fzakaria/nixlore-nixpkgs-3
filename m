@@ -1,31 +1,31 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/32] lxqt-panel: 0.13.0 -> 0.14.0
-Date: Wed, 06 Feb 2019 23:32:47 +0000
-Message-ID: <55365.patch.f0fa0322dbd5@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/32] lxqt-policykit: 0.13.0 -> 0.14.0
+Date: Wed, 06 Feb 2019 23:32:48 +0000
+Message-ID: <55365.patch.a558f99b2044@nixpkgs.nixlore.dev>
 In-Reply-To: <55365@nixpkgs.nixlore.dev>
 References: <55365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55365/commits/f0fa0322dbd5a478af2547b918c30e2e1c8ff6cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55365/commits/a558f99b2044d37303cc5db67439c0c526574a48
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lxqt/lxqt-panel/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/desktops/lxqt/lxqt-policykit/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/desktops/lxqt/lxqt-panel/default.nix b/pkgs/desktops/lxqt/lxqt-panel/default.nix
-index 8cdbf9f9365a..f691357f25f6 100644
---- a/pkgs/desktops/lxqt/lxqt-panel/default.nix
-+++ b/pkgs/desktops/lxqt/lxqt-panel/default.nix
-@@ -8,15 +8,14 @@
+diff --git a/pkgs/desktops/lxqt/lxqt-policykit/default.nix b/pkgs/desktops/lxqt/lxqt-policykit/default.nix
+index dcf46d09b732..862e0c08cedf 100644
+--- a/pkgs/desktops/lxqt/lxqt-policykit/default.nix
++++ b/pkgs/desktops/lxqt/lxqt-policykit/default.nix
+@@ -5,15 +5,14 @@
  }:
  
  stdenv.mkDerivation rec {
 -  name = "${pname}-${version}";
-   pname = "lxqt-panel";
+   pname = "lxqt-policykit";
 -  version = "0.13.0";
 +  version = "0.14.0";
  
@@ -33,29 +33,23 @@ index 8cdbf9f9365a..f691357f25f6 100644
      owner = "lxqt";
      repo = pname;
      rev = version;
--    sha256 = "056khr3smyrdi26zpclwv1qrmk0zxr9cnk65ad9c0xavzk6ya3xz";
-+    sha256 = "0jr7ylf6d35m0ckn884arjk4armknnw8iyph00gcphn5bqycbn8l";
+-    sha256 = "1m9v4hl1hyd8rmlh6z2zy6287qfnavsm9khl526jf8f7bjgpifvd";
++    sha256 = "05k39819nsdyg2pp1vk6g2hdpxqp78h6bhb0hp5rclf9ap5fpvvc";
    };
  
    nativeBuildInputs = [
-@@ -50,8 +49,6 @@ stdenv.mkDerivation rec {
-     libXdamage
+@@ -34,11 +33,12 @@ stdenv.mkDerivation rec {
+     pcre
    ];
  
 -  cmakeFlags = [ "-DPULL_TRANSLATIONS=NO" ];
 -
    postPatch = ''
-     for dir in  autostart menu; do
-       substituteInPlace $dir/CMakeLists.txt \
-@@ -59,6 +56,11 @@ stdenv.mkDerivation rec {
-     done
-     substituteInPlace panel/CMakeLists.txt \
-       --replace "DESTINATION \''${LXQT_ETC_XDG_DIR}" "DESTINATION etc/xdg"
+     substituteInPlace autostart/CMakeLists.txt \
+       --replace "DESTINATION \"\''${LXQT_ETC_XDG_DIR}" "DESTINATION \"etc/xdg"
 +
-+    for f in cmake/BuildPlugin.cmake panel/CMakeLists.txt; do
-+      substituteInPlace $f \
-+        --replace "\''${LXQT_TRANSLATIONS_DIR}" "''${out}/share/lxqt/translations"
-+    done
++    substituteInPlace CMakeLists.txt \
++      --replace "\''${LXQT_TRANSLATIONS_DIR}" "''${out}/share/lxqt/translations"
    '';
  
    meta = with stdenv.lib; {
