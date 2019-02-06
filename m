@@ -1,30 +1,37 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty: install completions
-Date: Wed, 06 Feb 2019 13:27:42 +0000
-Message-ID: <55282.rc254268939@nixpkgs.nixlore.dev>
-In-Reply-To: <55282.patch.38eb73784527@nixpkgs.nixlore.dev>
-References: <55282@nixpkgs.nixlore.dev> <55282.patch.38eb73784527@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] apvlv: fix build for poppler 0.73.0
+Date: Wed, 06 Feb 2019 13:35:15 +0000
+Message-ID: <55337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55282#discussion_r254268939
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55337
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/kitty/default.nix b/pkgs/applications/misc/kitty/default.nix
-> @@ -45,6 +45,12 @@ buildPythonApplication rec {
->      cp -r linux-package/{bin,share,lib} $out
->      wrapProgram "$out/bin/kitty" --prefix PATH : "$out/bin:${stdenv.lib.makeBinPath [ imagemagick xsel ]}"
->      runHook postInstall
-> +
-> +    # ZSH completions need to be invoked with `source`:
-> +    # https://github.com/kovidgoyal/kitty/blob/8ceb941051b89b7c50850778634f0b6137aa5e6e/docs/index.rst#zsh
-> +    mkdir -p "$out/share/"{bash-completion/completions,fish/vendor_completions.d,zsh/site-functions}
+###### Motivation for this change
 
-nitpick:
+`apvlv` doesn't build on master.
 
-```diff
-- mkdir -p "$out/share/"{bash-completion/completions,fish/vendor_completions.d,zsh/site-functions}
-+ mkdir -p "$out/share/"{bash-completion/completions,fish/vendor_completions.d}
-```
+Pinging maintainer @ardumont
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55337
+base-commit: 8317d16d5555123d7957bdc5934f1420b494916e
