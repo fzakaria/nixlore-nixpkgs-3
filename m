@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Disable nscd caching
-Date: Tue, 05 Feb 2019 16:42:51 +0000
-Message-ID: <50316.c460710247@nixpkgs.nixlore.dev>
-In-Reply-To: <50316@nixpkgs.nixlore.dev>
-References: <50316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonota: init at 2018-10-07
+Date: Thu, 07 Feb 2019 01:44:22 +0000
+Message-ID: <50257.rc254521293@nixpkgs.nixlore.dev>
+In-Reply-To: <50257.rc232894217@nixpkgs.nixlore.dev>
+References: <50257@nixpkgs.nixlore.dev> <50257.rc232894217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50316#issuecomment-460710247
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50257#discussion_r254521293
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@arianvp This could make it impossible to mix releases, but not just for OpenGL applications but every application.
+> diff --git a/pkgs/tools/misc/sonota/default.nix b/pkgs/tools/misc/sonota/default.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner  = "mirko";
+> +    repo   = "SonOTA";
+> +    rev    = "d7f4b353858aae7ac403f95475a35560fb7ffeae";
+> +    sha256 = "0jd9xrhcyk8d2plbjnrlpn87536zr6n708797n0k5blf109q3c1z";
+> +  };
+> +
+> +  patches = [ ./set_resource_path.patch ];
+
+Oh crap. You're right.
