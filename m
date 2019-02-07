@@ -1,15 +1,19 @@
-From: "c0deaddict" <c0deaddict@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.moderngl: init at 5.5.0
-Date: Thu, 07 Feb 2019 08:33:16 +0000
-Message-ID: <54737.c461329037@nixpkgs.nixlore.dev>
-In-Reply-To: <54737@nixpkgs.nixlore.dev>
-References: <54737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.shodan: init at 1.10.4
+Date: Thu, 07 Feb 2019 11:09:14 +0000
+Message-ID: <54871.r201029925@nixpkgs.nixlore.dev>
+In-Reply-To: <54871@nixpkgs.nixlore.dev>
+References: <54871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54737#issuecomment-461329037
-X-GitHub-Login: c0deaddict
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54871#pullrequestreview-201029925
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping @dotlambda I've made the changes you requested.
+Approved.
+
+Tested with nix-review, supplied my api key and ran some queries with the shodan executable
+
+Reviewed-by: lassulus <lassulus@users.noreply.github.com>
