@@ -1,15 +1,15 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] matrix-synapse: 0.34.1.1 -> 0.99.0
-Date: Thu, 07 Feb 2019 15:55:58 +0000
-Message-ID: <55320.c461482908@nixpkgs.nixlore.dev>
-In-Reply-To: <55320@nixpkgs.nixlore.dev>
-References: <55320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hydra: 2018-08-07 -> 2019-02-01
+Date: Thu, 07 Feb 2019 16:03:10 +0000
+Message-ID: <55101.c461486362@nixpkgs.nixlore.dev>
+In-Reply-To: <55101@nixpkgs.nixlore.dev>
+References: <55101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55320#issuecomment-461482908
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55101#issuecomment-461486362
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ekleog done
+@GrahamcOfBorg test hydra.nixStable hydra.nixUnstable
