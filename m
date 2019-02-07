@@ -1,32 +1,30 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "Jaka Hudoklin" <jakahudoklin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kube-prompt: build only main package
-Date: Thu, 07 Feb 2019 17:15:40 +0000
-Message-ID: <55405@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kube-prompt: build only main package
+Date: Thu, 07 Feb 2019 17:15:41 +0000
+Message-ID: <55405.patch.76704e15a020@nixpkgs.nixlore.dev>
+In-Reply-To: <55405@nixpkgs.nixlore.dev>
+References: <55405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55405/commits/76704e15a0205fb33f983a44601856636c66cee0
 X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/kube-prompt/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55405
-base-commit: 66dd4594ff2bb7c328a0566848b9a9e584f59847
+diff --git a/pkgs/development/tools/kube-prompt/default.nix b/pkgs/development/tools/kube-prompt/default.nix
+index 2ea69a0c56b5..02071e9e8a10 100644
+--- a/pkgs/development/tools/kube-prompt/default.nix
++++ b/pkgs/development/tools/kube-prompt/default.nix
+@@ -14,6 +14,7 @@ buildGoPackage rec {
+     sha256 = "09c2kjsk8cl7qgxbr1s7qd9br5shf7gccxvbf7nyi6wjiass9yg5";
+   };
+ 
++  subPackages = ["."];
+   goDeps = ./deps.nix;
+ 
+   meta = {
