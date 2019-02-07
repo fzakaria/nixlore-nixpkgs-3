@@ -1,35 +1,44 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ninja: make reproducible
-Date: Thu, 07 Feb 2019 22:41:25 +0000
-Message-ID: <55421@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ninja: make reproducible
+Date: Thu, 07 Feb 2019 22:41:26 +0000
+Message-ID: <55421.patch.21cdf28a8330@nixpkgs.nixlore.dev>
+In-Reply-To: <55421@nixpkgs.nixlore.dev>
+References: <55421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55421/commits/21cdf28a8330d4797a168ca2dda30bae864251c9
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 See https://github.com/ninja-build/ninja/pull/1529
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../development/tools/build-managers/ninja/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55421
-base-commit: 91aeda143254e3dacc075d6860fa0058578614a6
+diff --git a/pkgs/development/tools/build-managers/ninja/default.nix b/pkgs/development/tools/build-managers/ninja/default.nix
+index 4f28ab86ffd4..b03a553f130a 100644
+--- a/pkgs/development/tools/build-managers/ninja/default.nix
++++ b/pkgs/development/tools/build-managers/ninja/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, python, buildDocs ? true, asciidoc, docbook_xml_dtd_45, docbook_xsl, libxslt, re2c }:
++{ stdenv, fetchFromGitHub, fetchpatch, python, buildDocs ? true, asciidoc, docbook_xml_dtd_45, docbook_xsl, libxslt, re2c }:
+ 
+ with stdenv.lib;
+ 
+@@ -13,6 +13,14 @@ stdenv.mkDerivation rec {
+     sha256 = "1q0nld3g0d210zmdjyjzjz2xb2bw1s58gj6zsx7p8q30yh0wg610";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "consistent-doc-ids";
++      url = "https://github.com/ninja-build/ninja/commit/9aa947471fcfc607bec6d92a1a6eed5c692edbaf.patch";
++      sha256 = "0zsg46jflsh644jccrcgyfalr7fkzrv041kyi8644nyk923gcrl9";
++    })
++  ];
++
+   nativeBuildInputs = [ python re2c ] ++ optionals buildDocs [ asciidoc docbook_xml_dtd_45 docbook_xsl libxslt.bin ];
+ 
+   buildPhase = ''
