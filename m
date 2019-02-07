@@ -1,22 +1,25 @@
-From: "tilpner" <tilpner@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Merging options after #54637
-Date: Thu, 07 Feb 2019 15:02:22 +0000
-Message-ID: <55394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildEnv: break with a proper error if one path is actually a file
+Date: Thu, 07 Feb 2019 15:04:09 +0000
+Message-ID: <55372.rc254719074@nixpkgs.nixlore.dev>
+In-Reply-To: <55372.rc254598141@nixpkgs.nixlore.dev>
+References: <55372@nixpkgs.nixlore.dev> <55372.rc254598141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55394
-X-GitHub-Login: tilpner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55372#discussion_r254719074
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-27982b408e465554b8831f492362bc87ed0ec02a (by @danbst) has broken (at least) the config of @grahamc and myself, by removing the `options` argument to `mkOption`. While I noticed it was marked obsolete, I don't know any alternative ways to merge options into a submodule option.
+> diff --git a/pkgs/build-support/buildenv/builder.pl b/pkgs/build-support/buildenv/builder.pl
+> @@ -84,6 +84,10 @@ sub checkCollision {
+>  sub findFiles {
+>      my ($relName, $target, $baseName, $ignoreCollisions, $checkCollisionContents, $priority) = @_;
+>  
+> +    if (-f $target) {
+> +        die "Path $target is a file and can't be merged into an environment using pkgs.buildEnv!";
 
-I don't know if the argument was removed because it was itself deemed bad, because nothing but `optionSet` used it, or because there's a better alternative.
+I'd say it shouldn't. If I understand the code right it never worked properly and merging a file with a directory feels wrong.
 
-We used this to add options to e.g. `users.users` [like this](https://github.com/grahamc/nixos-config/blob/7b34cbea59b78a3b61e7a955b874ca414f182bd9/packages/symlinks/service.nix#L25-L33).
-
-Is there still a way to merge options into a submodule (to define the `users.users.foo.bar` option outside of nixpkgs)?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/55394
+if you want to have a store path which contains the file from `writeText`, you may want to use `writeTextDir` instead.
