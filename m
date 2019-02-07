@@ -1,25 +1,20 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix1: fix `perl-bindings` build
-Date: Thu, 07 Feb 2019 13:05:30 +0000
-Message-ID: <55146.rc254672795@nixpkgs.nixlore.dev>
-In-Reply-To: <55146.rc254609207@nixpkgs.nixlore.dev>
-References: <55146@nixpkgs.nixlore.dev> <55146.rc254609207@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 61: cairo-1.16.0: 1 advisory
+Date: Thu, 07 Feb 2019 13:13:49 +0000
+Message-ID: <55384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55146#discussion_r254672795
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55384
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-> @@ -110,9 +110,7 @@ let
->          outputsToInstall = [ "out" "man" ];
->        };
->  
-> -      passthru = {
-> -        inherit fromGit;
-> -
-> +      passthru = { inherit fromGit; } // (if (!buildPerl) then { perl-bindings = nix; } else {
+[search](https://search.nix.gsc.io/?q=cairo&i=fosho&repos=nixos-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=cairo+in%3Apath&type=Code)
 
-indeed. That naming is far better :+1:
+* [x] [CVE-2018-19876](https://nvd.nist.gov/vuln/detail/CVE-2018-19876) (nixos-unstable)
+
+Scanned versions: nixos-unstable: 2d6f84c1090. May contain false positives.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/55384
