@@ -1,8 +1,8 @@
 From: "AMDphreak" <AMDphreak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: NixOS Manual is wrong. How to install?
-Date: Thu, 07 Feb 2019 04:32:42 +0000
-Message-ID: <55332.closed.1549513962@nixpkgs.nixlore.dev>
+Date: Thu, 07 Feb 2019 04:32:59 +0000
+Message-ID: <55332.reopened.1549513979@nixpkgs.nixlore.dev>
 In-Reply-To: <55332@nixpkgs.nixlore.dev>
 References: <55332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
