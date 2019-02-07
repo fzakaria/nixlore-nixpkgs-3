@@ -1,12 +1,12 @@
 From: "Fernando J Pando" <fernando.pando@stelligent.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] ethash: init at 0.4.2
-Date: Thu, 07 Feb 2019 23:29:53 +0000
-Message-ID: <55422.patch.81e02cf02d18@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] cli11: init at 1.7.1
+Date: Thu, 07 Feb 2019 23:29:54 +0000
+Message-ID: <55422.patch.8fb48ffb55e7@nixpkgs.nixlore.dev>
 In-Reply-To: <55422@nixpkgs.nixlore.dev>
 References: <55422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55422/commits/81e02cf02d183ad17f01cdfec9d26caa6c938bc6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55422/commits/8fb48ffb55e7e98e881ff260f17e3501e61da128
 X-GitHub-Login: nand0p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,85 +14,62 @@ Content-Transfer-Encoding: 8bit
 
 - Tested on NixOS
 ---
- pkgs/development/libraries/ethash/default.nix | 58 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 60 insertions(+)
- create mode 100644 pkgs/development/libraries/ethash/default.nix
+ pkgs/development/tools/misc/cli11/default.nix | 35 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/tools/misc/cli11/default.nix
 
-diff --git a/pkgs/development/libraries/ethash/default.nix b/pkgs/development/libraries/ethash/default.nix
+diff --git a/pkgs/development/tools/misc/cli11/default.nix b/pkgs/development/tools/misc/cli11/default.nix
 new file mode 100644
-index 000000000000..da2fd13465f2
+index 000000000000..904119bd6ae3
 --- /dev/null
-+++ b/pkgs/development/libraries/ethash/default.nix
-@@ -0,0 +1,58 @@
-+{ stdenv, fetchFromGitHub, cmake, boost, cryptopp, opencl-headers, opencl-info,
-+  openmpi, ocl-icd, mesa, gbenchmark, gtest }:
++++ b/pkgs/development/tools/misc/cli11/default.nix
+@@ -0,0 +1,35 @@
++{ stdenv, fetchFromGitHub, cmake, gtest, python, boost }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "ethash";
-+  version = "0.4.2";
++  pname = "cli11";
++  version = "1.7.1";
 +
-+  src =
-+    fetchFromGitHub {
-+      owner = "chfast";
-+      repo = "ethash";
-+      rev = "v${version}";
-+      sha256 = "0qiixvxbpl2gz7jh1qs8lmyk7wzv6ffnl7kckqgrpgm547nnn8zy";
-+    };
++  src = fetchFromGitHub {
++    owner = "CLIUtils";
++    repo = "CLI11";
++    rev = "v${version}";
++    sha256 = "0wddck970pczk7c201i2g6s85mkv4f2f4zxy6mndh3pfz41wcs2d";
++  };
 +
-+  nativeBuildInputs = [
-+    cmake
-+  ];
++  nativeBuildInputs = [ cmake ];
 +
-+  buildInputs = [
-+    boost
-+    cryptopp
-+    opencl-headers
-+    opencl-info
-+    openmpi
-+    ocl-icd
-+    mesa
-+  ];
++  checkInputs = [ boost python ];
 +
-+  checkInputs = [
-+    gbenchmark
-+    gtest
-+  ];
++  doCheck = true;
 +
-+  #preConfigure = ''
-+  #  sed -i 's/GTest::main//' test/unittests/CMakeLists.txt
-+  #  cat test/unittests/CMakeLists.txt
-+  #  ln -sfv ${gtest.src}/googletest gtest
-+  #'';
++  preConfigure = ''
++    rm -rfv extern/googletest
++    ln -sfv ${gtest.src} extern/googletest
++  '';
 +
-+  # NOTE: disabling tests due to gtest issue
-+  cmakeFlags = [
-+    "-DHUNTER_ENABLED=OFF"
-+    "-DETHASH_BUILD_TESTS=OFF"
-+    #"-Dbenchmark_DIR=${gbenchmark}/lib/cmake/benchmark"
-+    #"-DGTest_DIR=${gtest.dev}/lib/cmake/GTest"
-+    #"-DGTest_DIR=${gtest.src}/googletest"
-+    #"-DCMAKE_PREFIX_PATH=${gtest.dev}/lib/cmake"
-+  ];
++  enableParallelBuilding = true;
 +
 +  meta = with stdenv.lib; {
-+    description = "PoW algorithm for Ethereum 1.0 based on Dagger-Hashimoto";
-+    homepage = https://github.com/ethereum/ethash;
++    description = "CLI11 is a command line parser for C++11";
++    homepage = https://github.com/CLIUtils/CLI11;
 +    platforms = [ "x86_64-linux" ];
 +    maintainers = with maintainers; [ nand0p ];
-+    license = licenses.asl20;
++    license = licenses.unfreeRedistributable;
 +  };
++
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f4586e299d6e..e2e94823b638 100644
+index e2e94823b638..0a32827e8401 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2011,6 +2011,8 @@ in
+@@ -8661,6 +8661,8 @@ in
+   libsigrok4dsl = callPackage ../applications/science/electronics/dsview/libsigrok4dsl.nix { };
+   libsigrokdecode4dsl = callPackage ../applications/science/electronics/dsview/libsigrokdecode4dsl.nix { };
  
-   colormake = callPackage ../development/tools/build-managers/colormake { };
- 
-+  ethash = callPackage ../development/libraries/ethash { };
++  cli11 = callPackage ../development/tools/misc/cli11 { };
 +
-   cpuminer = callPackage ../tools/misc/cpuminer { };
+   dcadec = callPackage ../development/tools/dcadec { };
  
-   cpuminer-multi = callPackage ../tools/misc/cpuminer-multi { };
+   dejagnu = callPackage ../development/tools/misc/dejagnu { };
