@@ -1,19 +1,28 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] matrix-synapse: 0.34.1.1 -> 0.99.0
-Date: Thu, 07 Feb 2019 07:36:11 +0000
-Message-ID: <55320.c461315794@nixpkgs.nixlore.dev>
-In-Reply-To: <55320@nixpkgs.nixlore.dev>
-References: <55320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hydra: 2018-08-07 -> 2019-02-01
+Date: Thu, 07 Feb 2019 08:37:46 +0000
+Message-ID: <55101.rc254585515@nixpkgs.nixlore.dev>
+In-Reply-To: <55101.patch.1649b4899fb9@nixpkgs.nixlore.dev>
+References: <55101@nixpkgs.nixlore.dev> <55101.patch.1649b4899fb9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55320#issuecomment-461315794
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55101#discussion_r254585515
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->What's the advantage over simply using the package from the unstable channel on a stable system?
+> diff --git a/nixos/tests/hydra/default.nix b/nixos/tests/hydra/default.nix
+> @@ -1,77 +1,92 @@
+> [...]
+>      '';
+> -})
+> +  };
+> +
+> +  callTest = f: f { inherit system pkgs; };
+> +
+> +  hydraPkgs = {
+> +    nixStable = hydra: (hydra.override { nix = pkgs.nixStable; });
 
-Not having the second glibc and python in the store, I guess.
-
-Re: migration pain — as far as I know, Synapse 0.99 can be told to obtain ACME certificates for itself https://github.com/matrix-org/synapse/blob/3bd9daf4b86ed811c9ced95a4adb9aa58b681399/docs/ACME.md
+In order to simplify a bit this test, I think we could override `pkgs.hydra` directly instead of providing `hydra` as function argument.
+Otherwise, LGTM.
