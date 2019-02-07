@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/iotop: add module
-Date: Thu, 07 Feb 2019 15:16:21 +0000
-Message-ID: <51749.rc254724571@nixpkgs.nixlore.dev>
+Date: Thu, 07 Feb 2019 15:53:52 +0000
+Message-ID: <51749.rc254742584@nixpkgs.nixlore.dev>
 In-Reply-To: <51749.rc254724170@nixpkgs.nixlore.dev>
 References: <51749@nixpkgs.nixlore.dev> <51749.rc254724170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51749#discussion_r254724571
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51749#discussion_r254742584
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  config = mkIf cfg.enable {
 > +    environment.systemPackages = [ pkgs.iotop ];
 
-Oh, guess I was a couple minutes late :)
+good catch! Fixed in 6a0d2ff7c1d024914a3570b85f1c88df8930b471
