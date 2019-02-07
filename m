@@ -1,26 +1,29 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildEnv: break with a proper error if one path is actually a file
-Date: Thu, 07 Feb 2019 02:24:42 +0000
-Message-ID: <55372@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildEnv: break with a proper error if one path is actually a file
+Date: Thu, 07 Feb 2019 02:24:43 +0000
+Message-ID: <55372.patch.40f8546d8c18@nixpkgs.nixlore.dev>
+In-Reply-To: <55372@nixpkgs.nixlore.dev>
+References: <55372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55372/commits/40f8546d8c183b49e24037337c057420332e8d73
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 I noticed by creating `buildEnv` where I accidentally put a derivation
 from `pkgs.writeText` into `paths` and got a broken build with the
 following misleading error message:
+
 ```
 Use of uninitialized value $stat1 in numeric ne (!=) at /nix/store/9g4wc31j7a2xp22xpgwr0qssfxahxdzl-builder.pl line 74.
 Use of uninitialized value $stat1 in bitwise and (&) at /nix/store/9g4wc31j7a2xp22xpgwr0qssfxahxdzl-builder.pl line 75.
 different permissions in `' and `/nix/store/0vy5ss91laxvwkyvrbld5hv27i88qk5w-noise': 0000 <-> 0444 at /nix/store/9g4wc31j7a2xp22xpgwr0qssfxahxdzl-builder.pl line 75.
 ```
+
 It can be reproduced with an expression like this:
+
 ``` nix
 { pkgs ? import <nixpkgs> { } }:
 let
@@ -33,22 +36,22 @@ in
     paths = [ /* ... */ file ];
   }
 ```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/buildenv/builder.pl | 4 ++++
+ 1 file changed, 4 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55372
-base-commit: 2d381653e280c9b4907620b7dfa5e036edd143b7
+diff --git a/pkgs/build-support/buildenv/builder.pl b/pkgs/build-support/buildenv/builder.pl
+index 678f5a3fe9e6..1f77edf86cb6 100755
+--- a/pkgs/build-support/buildenv/builder.pl
++++ b/pkgs/build-support/buildenv/builder.pl
+@@ -84,6 +84,10 @@ sub checkCollision {
+ sub findFiles {
+     my ($relName, $target, $baseName, $ignoreCollisions, $checkCollisionContents, $priority) = @_;
+ 
++    if (-f $target) {
++        die "Path $target is a file and can't be merged into an environment using pkgs.buildEnv!";
++    }
++
+     # Urgh, hacky...
+     return if
+         $relName eq "/propagated-build-inputs" ||
