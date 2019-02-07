@@ -1,22 +1,27 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/manual: warn on missing xml:id
-Date: Thu, 07 Feb 2019 15:41:55 +0000
-Message-ID: <55396.rc254736988@nixpkgs.nixlore.dev>
-In-Reply-To: <55396.patch.4c0230eb566d@nixpkgs.nixlore.dev>
-References: <55396@nixpkgs.nixlore.dev> <55396.patch.4c0230eb566d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hydra: 2018-08-07 -> 2019-02-01
+Date: Thu, 07 Feb 2019 15:43:03 +0000
+Message-ID: <55101.rc254737508@nixpkgs.nixlore.dev>
+In-Reply-To: <55101.rc254585515@nixpkgs.nixlore.dev>
+References: <55101@nixpkgs.nixlore.dev> <55101.rc254585515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55396#discussion_r254736988
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55101#discussion_r254737508
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/default.nix b/nixos/doc/manual/default.nix
-> @@ -265,6 +265,7 @@ in rec {
->        xsltproc \
->          ${manualXsltprocOptions} \
->          --stringparam target.database.document "${olinkDB}/olinkdb.xml" \
-> +        --stringparam id.warnings "1" \
+> diff --git a/nixos/tests/hydra/default.nix b/nixos/tests/hydra/default.nix
+> @@ -1,77 +1,92 @@
+> [...]
+>      '';
+> -})
+> +  };
+> +
+> +  callTest = f: f { inherit system pkgs; };
+> +
+> +  hydraPkgs = {
+> +    nixStable = hydra: (hydra.override { nix = pkgs.nixStable; });
 
-You're my hero for this. Maybe better to extend this list: https://github.com/NixOS/nixpkgs/blob/4c0230eb566d48d7021f567897ee6d630c35a04a/nixos/doc/manual/default.nix#L132 ?
+I updated the test, thanks.
