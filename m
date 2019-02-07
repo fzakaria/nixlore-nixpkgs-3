@@ -1,12 +1,12 @@
 From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sonota: init at 2018-10-07
-Date: Thu, 07 Feb 2019 01:44:22 +0000
-Message-ID: <50257.rc254521293@nixpkgs.nixlore.dev>
+Date: Thu, 07 Feb 2019 03:44:11 +0000
+Message-ID: <50257.rc254538622@nixpkgs.nixlore.dev>
 In-Reply-To: <50257.rc232894217@nixpkgs.nixlore.dev>
 References: <50257@nixpkgs.nixlore.dev> <50257.rc232894217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50257#discussion_r254521293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50257#discussion_r254538622
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  patches = [ ./set_resource_path.patch ];
 
-Oh crap. You're right.
+Fixed.
