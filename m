@@ -1,27 +1,15 @@
 From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mutt: 1.11.2 -> 1.11.4
-Date: Thu, 07 Feb 2019 11:40:57 +0000
-Message-ID: <55243.rc254647039@nixpkgs.nixlore.dev>
-In-Reply-To: <55243.patch.18c1e0472caa@nixpkgs.nixlore.dev>
-References: <55243@nixpkgs.nixlore.dev> <55243.patch.18c1e0472caa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pirate-get: 0.3.2 -> 0.3.3
+Date: Thu, 07 Feb 2019 11:41:34 +0000
+Message-ID: <55223.merged.1549539694@nixpkgs.nixlore.dev>
+In-Reply-To: <55223@nixpkgs.nixlore.dev>
+References: <55223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55243#discussion_r254647039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55223
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mailreaders/mutt/default.nix b/pkgs/applications/networking/mailreaders/mutt/default.nix
-> @@ -27,15 +27,15 @@ with stdenv.lib;
-> [...]
->      url = "http://ftp.mutt.org/pub/mutt/${name}.tar.gz";
-> -    sha256 = "08w7lbhj5ba2zkjcd0cxkgfiy9y82yhg731xjg9i9292kz1x8p6s";
-> +    sha256 = "0h8rmcc62n1pagm7mjjccd5fxyhhi4vbvp8m88digkdf5z0g8hm5";
->    };
->  
->    patches = optional smimeSupport (fetchpatch {
-> -    url = "https://salsa.debian.org/mutt-team/mutt/raw/debian/1.11.2-2/debian/patches/misc/smime.rc.patch";
-> +    url = "https://salsa.debian.org/mutt-team/mutt/raw/debian/1.11.3-2/debian/patches/misc/smime.rc.patch";
-
-Neither of these patch links works... So not sure what they are about, except smime then. But yeah, that option is probably broken.
+Merged into master as bab6f5a8976387eb8d58f4ae097494ed72e0e57b.
