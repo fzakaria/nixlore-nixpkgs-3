@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] WIP: pythonPackages.django-storages: init at 1.7.1
-Date: Thu, 07 Feb 2019 00:35:32 +0000
-Message-ID: <55030.rc254509068@nixpkgs.nixlore.dev>
+Date: Thu, 07 Feb 2019 00:35:48 +0000
+Message-ID: <55030.rc254509116@nixpkgs.nixlore.dev>
 In-Reply-To: <55030.patch.1f956808b1ab@nixpkgs.nixlore.dev>
 References: <55030@nixpkgs.nixlore.dev> <55030.patch.1f956808b1ab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55030#discussion_r254509068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55030#discussion_r254509116
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,5 +17,5 @@ Content-Transfer-Encoding: 8bit
 > +{ stdenv, lib, buildPythonPackage, isPyPy, fetchFromGitHub
 
 ```suggestion
-{ stdenv, lib, buildPythonPackage, fetchFromGitHub
+{ lib, buildPythonPackage, isPyPy, fetchFromGitHub
 ```
