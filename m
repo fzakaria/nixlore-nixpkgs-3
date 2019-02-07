@@ -1,27 +1,34 @@
-From: "andrewrk" <andrewrk@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: LLVM package missing targets which are supposed to be enabled by default
-Date: Thu, 07 Feb 2019 16:30:08 +0000
-Message-ID: <55397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/manual: warn on missing xml:id
+Date: Thu, 07 Feb 2019 16:41:12 +0000
+Message-ID: <55396.c461503695@nixpkgs.nixlore.dev>
+In-Reply-To: <55396@nixpkgs.nixlore.dev>
+References: <55396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55397
-X-GitHub-Login: andrewrk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55396#issuecomment-461503695
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#52031 broke the LLVM package. Previously all the LLVM default targets were built, now we have only these targets built (on my machine):
+Make sense. Let’s do it as is.
 
-```
-    amdgcn - AMD GCN GPUs
-    r600   - AMD GPUs HD2XXX-HD6XXX
-    wasm32 - WebAssembly 32-bit
-    wasm64 - WebAssembly 64-bit
-    x86    - 32-bit X86: Pentium-Pro and above
-    x86-64 - 64-bit X86: EM64T and AMD64
-```
+Sent from my iPhone
 
-LLVM is a general purpose library for compiler frontends, you can't just delete target backends from it.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/55397
+> On Feb 7, 2019, at 10:43, Guillaume Maudoux <notifications@github.com> wrote:
+>
+> @layus commented on this pull request.
+>
+> In nixos/doc/manual/default.nix:
+>
+> > @@ -265,6 +265,7 @@ in rec {
+>        xsltproc \
+>          ${manualXsltprocOptions} \
+>          --stringparam target.database.document "${olinkDB}/olinkdb.xml" \
+> +        --stringparam id.warnings "1" \
+> Well, this seems to only impact HTML documents. But adding it to the global options may be better if someone only tests it with some other version without generating the HTML. Not too sure really. What do you think ?
+>
+> —
+> You are receiving this because you commented.
+> Reply to this email directly, view it on GitHub, or mute the thread.
