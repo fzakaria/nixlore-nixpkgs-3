@@ -1,37 +1,22 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Manual: make reproducible
-Date: Thu, 07 Feb 2019 15:40:35 +0000
-Message-ID: <55375.c461475448@nixpkgs.nixlore.dev>
-In-Reply-To: <55375@nixpkgs.nixlore.dev>
-References: <55375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/manual: warn on missing xml:id
+Date: Thu, 07 Feb 2019 15:41:55 +0000
+Message-ID: <55396.rc254736988@nixpkgs.nixlore.dev>
+In-Reply-To: <55396.patch.4c0230eb566d@nixpkgs.nixlore.dev>
+References: <55396@nixpkgs.nixlore.dev> <55396.patch.4c0230eb566d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55375#issuecomment-461475448
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55396#discussion_r254736988
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found that docbook has an `id.warnings` property[[1]] that indeed detects such cases.
+> diff --git a/nixos/doc/manual/default.nix b/nixos/doc/manual/default.nix
+> @@ -265,6 +265,7 @@ in rec {
+>        xsltproc \
+>          ${manualXsltprocOptions} \
+>          --stringparam target.database.document "${olinkDB}/olinkdb.xml" \
+> +        --stringparam id.warnings "1" \
 
-The option emits warnings that could be turned into errors with grep if nothing else works.
-There is still a strange issue with `ID recommended on partintro` wich happens four times, one for each manual part. As per the above doc, partintro contains no title and this report could be a bug.
-
-```
-$ nix-build nixos -A config.system.build.manual.manualHTML --check
-checking outputs of '/nix/store/gg6801znhniwlznbfcdlm8wcrwj9qdcj-nixos-manual-html.drv'...
-ID recommended on partintro
-ID recommended on partintro
-ID recommended on section: Basic Usage
-ID recommended on section: Re-attaching to WeeChat
-ID recommended on partintro
-ID recommended on partintro
-Writing options.html for appendix(ch-options)
-Writing release-notes.html for appendix(ch-release-notes)
-Writing index.html for book(book-nixos-manual)
-```
-
-See #55396 for the proper diff.
-
-
-[1]: http://docbook.sourceforge.net/release/xsl/1.77.1/doc/html/id.warnings.html
+You're my hero for this. Maybe better to extend this list: https://github.com/NixOS/nixpkgs/blob/4c0230eb566d48d7021f567897ee6d630c35a04a/nixos/doc/manual/default.nix#L132 ?
