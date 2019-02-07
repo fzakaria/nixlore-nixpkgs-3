@@ -1,15 +1,24 @@
-From: "wedens" <wedens@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty: install completions
-Date: Thu, 07 Feb 2019 05:18:09 +0000
-Message-ID: <55282.c461291553@nixpkgs.nixlore.dev>
-In-Reply-To: <55282@nixpkgs.nixlore.dev>
-References: <55282@nixpkgs.nixlore.dev>
+Subject: issues with (neo)vim wrapper: skips parts of vim's initialization phase
+Date: Thu, 07 Feb 2019 05:40:56 +0000
+Message-ID: <55376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55282#issuecomment-461291553
-X-GitHub-Login: wedens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55376
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 zsh completions will probably work if you add `environment.pathsToLink = [ "/share/zsh" ];`
+## Issue description
+Wrapping the vimrc file breaks some expectations regarding (neo)vim initialization see vim's `:help initialization`: starting vim with `-u $myVimRC` means that the initialization process skips some (useful) parts like:
+- vim won't set the variable $MYVIMRC as explained https://github.com/NixOS/nixpkgs/issues/34215
+- vim skips loading folder-specific .vimrc / .nvimrc 
+
+I plan to send a fix that loads the declarative vimrc via ` --cmd "source  $myVimRC"` instead.
+The new behavior then loads the user config as well, which can be seen as impure or unwanted  (I think it is a plus). It could be worked around by generating a user vimrc with home-manager.
+
+( or wrap $VIMINIT which has the best of both worlds).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/55376
