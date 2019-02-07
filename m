@@ -1,37 +1,40 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] U-Boot: 2018.09 -> 2019.01
-Date: Thu, 07 Feb 2019 01:39:31 +0000
-Message-ID: <55369@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] U-Boot: 2018.09 -> 2019.01
+Date: Thu, 07 Feb 2019 01:39:32 +0000
+Message-ID: <55369.patch.fb0b0807c77b@nixpkgs.nixlore.dev>
+In-Reply-To: <55369@nixpkgs.nixlore.dev>
+References: <55369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55369/commits/fb0b0807c77b31ec98277051d26737a30fd95ead
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Updating u-boot, hopefully getting better u-boots.
-
-For the changelog:
-
- * [2019.01 Announcement](https://lists.denx.de/pipermail/u-boot/2019-January/354598.html)
- * [rc3](https://lists.denx.de/pipermail/u-boot/2019-January/353882.html)
- * [rc2](https://lists.denx.de/pipermail/u-boot/2018-December/352385.html)
- * [rc1](https://lists.denx.de/pipermail/u-boot/2018-December/350498.html)
- * [2018.11 Announcement](https://lists.denx.de/pipermail/u-boot/2018-November/347424.html)
- * [rc2](https://lists.denx.de/pipermail/u-boot/2018-October/344567.html)
- * [rc1](https://lists.denx.de/pipermail/u-boot/2018-October/342659.html)
-
-###### Things done
-
-- ✔️ Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Also, boot fine on my Pine A64-LTS.
-
 ---
+ pkgs/misc/uboot/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55369
-base-commit: 47aad6e9b547365baee67894337ae808c4906720
+diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
+index 084cb33a7a21..3557734b2b01 100644
+--- a/pkgs/misc/uboot/default.nix
++++ b/pkgs/misc/uboot/default.nix
+@@ -4,7 +4,7 @@
+ }:
+ 
+ let
+-  buildUBoot = { version ? "2018.09"
++  buildUBoot = { version ? "2019.01"
+             , filesToInstall
+             , installDir ? "$out"
+             , defconfig
+@@ -20,7 +20,7 @@ let
+ 
+     src = fetchurl {
+       url = "ftp://ftp.denx.de/pub/u-boot/u-boot-${version}.tar.bz2";
+-      sha256 = "0s122kyz1svvs2yjzj4j9qravl3ra4vn0fjqgski7rlczqyg56w3";
++      sha256 = "08hwsmh5xsb1gcxsv8gvx00bai938dm5y3889n8jif3a8rd7xgah";
+     };
+ 
+     patches = [
