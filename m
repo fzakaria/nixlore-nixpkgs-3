@@ -1,15 +1,57 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "Ptival" <Ptival@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libiio: 0.16 -> 0.17
-Date: Thu, 07 Feb 2019 17:58:48 +0000
-Message-ID: <55262.merged.1549562328@nixpkgs.nixlore.dev>
-In-Reply-To: <55262@nixpkgs.nixlore.dev>
-References: <55262@nixpkgs.nixlore.dev>
+Subject: meson does not detect boost correctly
+Date: Thu, 07 Feb 2019 18:08:37 +0000
+Message-ID: <55409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55262
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55409
+X-GitHub-Login: Ptival
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70765af1a695c06e5cbab64945faaab2bdaeeba7.
+## Issue description
+meson does not detect boost correctly.
+```
+Dependency Boost (filesystem, regex, system) found: NO
+
+meson.build:3:0: ERROR:  Dependency "boost" not found
+
+```
+### Steps to reproduce
+```
+# meson-boost.nix
+{ nixpkgs ? import <nixpkgs> {} }:
+with nixpkgs;
+stdenv.mkDerivation {
+  name = "meson-boost";
+  buildInputs = [
+    boost
+    meson
+  ];
+}
+```
+```
+# meson.build
+project('meson-boost', 'c', 'cpp')
+
+dep_boost = dependency(
+  'boost',
+  modules: ['filesystem', 'regex', 'system'],
+  static: true,
+)
+```
+Then run `nix-shell meson-boost.nix`, and in the shell, run `meson build`.
+
+## Technical details
+
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 18.2.0, macOS 10.14.2`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.2`
+ - channels(val): `"nixpkgs-19.03pre167858.f2a1a4e93be"`
+ - nixpkgs: `/Users/val/.nix-defexpr/channels/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/55409
