@@ -1,15 +1,15 @@
 From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] trilium: 0.27.4 -> 0.28.3
-Date: Thu, 07 Feb 2019 15:46:59 +0000
-Message-ID: <55069.merged.1549554419@nixpkgs.nixlore.dev>
-In-Reply-To: <55069@nixpkgs.nixlore.dev>
-References: <55069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rink: init at 0.4.4
+Date: Thu, 07 Feb 2019 15:47:47 +0000
+Message-ID: <55077.merged.1549554467@nixpkgs.nixlore.dev>
+In-Reply-To: <55077@nixpkgs.nixlore.dev>
+References: <55077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55077
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9405b52ef571fea81f9e02ba4b64592d47249231.
+Merged into master as dcfce974d991b4f5e8721cf9881bddc44dcf6bba.
