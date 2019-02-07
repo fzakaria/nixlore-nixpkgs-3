@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ninja: make reproducible
-Date: Thu, 07 Feb 2019 23:21:23 +0000
-Message-ID: <55421.rc254906475@nixpkgs.nixlore.dev>
-In-Reply-To: <55421.patch.3abe3449871e@nixpkgs.nixlore.dev>
-References: <55421@nixpkgs.nixlore.dev> <55421.patch.3abe3449871e@nixpkgs.nixlore.dev>
+Date: Thu, 07 Feb 2019 23:26:30 +0000
+Message-ID: <55421.rc254907709@nixpkgs.nixlore.dev>
+In-Reply-To: <55421.rc254906475@nixpkgs.nixlore.dev>
+References: <55421@nixpkgs.nixlore.dev> <55421.rc254906475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55421#discussion_r254906475
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55421#discussion_r254907709
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,8 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  patches = [
 > +    (fetchpatch {
 
-Comment maybe?
-```suggestion
-    # Make builds reproducible by generating the same IDs from the same inputs.
-    (fetchpatch {
-```
+Hmm, I was thinking the name of the patch was sufficient, plus the contents of the patch itself -- but happy to add a comment :)
