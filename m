@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ninja: make reproducible
-Date: Thu, 07 Feb 2019 22:44:59 +0000
-Message-ID: <55421.c461623918@nixpkgs.nixlore.dev>
-In-Reply-To: <55421@nixpkgs.nixlore.dev>
-References: <55421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python37Packages.distributed: 1.25.2 -> 1.25.3
+Date: Thu, 07 Feb 2019 22:47:00 +0000
+Message-ID: <55212.c461624472@nixpkgs.nixlore.dev>
+In-Reply-To: <55212@nixpkgs.nixlore.dev>
+References: <55212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55421#issuecomment-461623918
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55212#issuecomment-461624472
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably not a nice idea, for one it doesn't produce _good_ IDs. Secondly, this is only fixing a bug in ninja's own docs generation. For our own docs, I think it is preferable to have the unstable IDs to push us to making actually decent IDs.
+`nix-review` passes, as `dask-mpi` is still a part of `pythonPackages.distributed` the current change should be fine. As soon as they start splitting the project, we can fix the derivation here as well.
