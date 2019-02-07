@@ -1,27 +1,30 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "Guillaume Maudoux" <guillaume.maudoux@uclouvain.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/manual: warn on missing xml:id
-Date: Thu, 07 Feb 2019 15:40:12 +0000
-Message-ID: <55396@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/manual: warn on missing xml:id
+Date: Thu, 07 Feb 2019 15:40:13 +0000
+Message-ID: <55396.patch.4c0230eb566d@nixpkgs.nixlore.dev>
+In-Reply-To: <55396@nixpkgs.nixlore.dev>
+References: <55396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55396/commits/4c0230eb566d48d7021f567897ee6d630c35a04a
 X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In order to keep the manual reproducible, we need to avoid randomly
-generated ids. This patch enables warning on missing ids.
-A further step could turn them to errors, but the case of `partintro`
-blocks needs to be solved first.
-
-See #55375
-
-- [X] Tested manual generation.
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/doc/manual/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55396
-base-commit: 467df7ba4ade1047b568ef1c5e53201eedae912f
+diff --git a/nixos/doc/manual/default.nix b/nixos/doc/manual/default.nix
+index faae4f205443..02b91773f5da 100644
+--- a/nixos/doc/manual/default.nix
++++ b/nixos/doc/manual/default.nix
+@@ -265,6 +265,7 @@ in rec {
+       xsltproc \
+         ${manualXsltprocOptions} \
+         --stringparam target.database.document "${olinkDB}/olinkdb.xml" \
++        --stringparam id.warnings "1" \
+         --nonet --output $dst/ \
+         ${docbook_xsl_ns}/xml/xsl/docbook/xhtml/chunktoc.xsl \
+         ${manual-combined}/manual-combined.xml
