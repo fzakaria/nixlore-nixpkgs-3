@@ -1,15 +1,16 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] syncthing: Fix systemd service
-Date: Wed, 06 Feb 2019 19:27:36 +0000
-Message-ID: <52852.merged.1549481256@nixpkgs.nixlore.dev>
-In-Reply-To: <52852@nixpkgs.nixlore.dev>
-References: <52852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gping: init at 1.1
+Date: Thu, 07 Feb 2019 08:44:34 +0000
+Message-ID: <52864.c461332345@nixpkgs.nixlore.dev>
+In-Reply-To: <52864@nixpkgs.nixlore.dev>
+References: <52864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52852
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52864#issuecomment-461332345
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 08870eeee9d40e426ba7192893171521ddca0489.
+@andrew-d no, that's fine. Thx!
+@GrahamcOfBorg build gping
