@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: mark compileprocess as timeconsuming
-Date: Thu, 07 Feb 2019 12:10:08 +0000
-Message-ID: <54548.c461394322@nixpkgs.nixlore.dev>
-In-Reply-To: <54548@nixpkgs.nixlore.dev>
-References: <54548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dvc: init at 0.24.3
+Date: Thu, 07 Feb 2019 13:00:23 +0000
+Message-ID: <54530.rc254671183@nixpkgs.nixlore.dev>
+In-Reply-To: <54530.rc252581188@nixpkgs.nixlore.dev>
+References: <54530@nixpkgs.nixlore.dev> <54530.rc252581188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54548#issuecomment-461394322
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54530#discussion_r254671183
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I personally think we might utilize this or similar annotations a bit more and in future it could be better utilized by the runner.  It's quite some difference: start a dozen compiler builds on a machine at once or a dozen simple builds.  It commonly happens in practice that we rebuild many versions of ghc at once (for example).  It may cause issues with RAM as well, especially if many of those builds don't respect system load (though we might be able to fix that by cgroups).  Perhaps if we found a good way around almost all the problems without using explicit annotations...
+> diff --git a/pkgs/applications/version-management/dvc/dvc-daemon.patch b/pkgs/applications/version-management/dvc/dvc-daemon.patch
+> @@ -0,0 +1,21 @@
+> [...]
+> +-    if not is_binary():
+> +-        cmd += ['-m', 'dvc']
+> +-    cmd += ['daemon', '-q'] + args
+> +-
+> +-    env = fix_env()
+> +-    file_path = os.path.abspath(inspect.stack()[0][1])
+> +-    env['PYTHONPATH'] = os.path.dirname(os.path.dirname(file_path))
+> ++    cmd = ["dvc", "daemon", "-q"] + args
+
+In `postPatch`.
