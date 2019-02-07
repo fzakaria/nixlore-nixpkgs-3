@@ -1,17 +1,24 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unifi module doesn't open port 6789
-Date: Thu, 07 Feb 2019 10:19:40 +0000
-Message-ID: <55377.c461362040@nixpkgs.nixlore.dev>
-In-Reply-To: <55377@nixpkgs.nixlore.dev>
-References: <55377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apvlv: fix build for poppler 0.73.0
+Date: Thu, 07 Feb 2019 10:23:39 +0000
+Message-ID: <55337.rc254621615@nixpkgs.nixlore.dev>
+In-Reply-To: <55337.rc254368996@nixpkgs.nixlore.dev>
+References: <55337@nixpkgs.nixlore.dev> <55337.rc254368996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55377#issuecomment-461362040
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55337#discussion_r254621615
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The UniFi iOS app has 2 features that rely on this port. The first is the WiFi Throughput test and the second is the Heatmap overlay.
+> diff --git a/pkgs/applications/misc/apvlv/default.nix b/pkgs/applications/misc/apvlv/default.nix
+> @@ -43,6 +43,12 @@ stdenv.mkDerivation rec {
+>      })
+>    ];
+>  
+> +  # poppler 0.73.0 moved functionality from gtypes.h into gfile.h
+> +  postPatch = ''
+> +    grep -rlF '#include "goo/gtypes.h"' | xargs sed -i 's|#include "goo/gtypes.h"|#include "goo/gfile.h"|g'
 
-IMO all L3 ports should be opened except for 8443, and the only reason to exclude 8443 by default is because the operator may wish to configure a server on port 443 to proxy the unifi controller (which is exactly what I’m doing, using `caddy`), which would make port 8443 redundant. But the other ports (including 6789) don’t have the potential for being proxied like the web GUI does.
+Your solution looks more convenient indeed. I'll provide a new PR with your patch.
