@@ -1,15 +1,15 @@
-From: "rbrewer123" <rbrewer123@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyznap: init at 1.1.2
-Date: Wed, 06 Feb 2019 23:34:54 +0000
-Message-ID: <53563.c461231261@nixpkgs.nixlore.dev>
-In-Reply-To: <53563@nixpkgs.nixlore.dev>
-References: <53563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/64] [WIP] Build nixpkgs with gcc 8 by default
+Date: Thu, 07 Feb 2019 01:30:26 +0000
+Message-ID: <53760.merged.1549503026@nixpkgs.nixlore.dev>
+In-Reply-To: <53760@nixpkgs.nixlore.dev>
+References: <53760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53563#issuecomment-461231261
-X-GitHub-Login: rbrewer123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53760
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I squashed commits for good measure.
+Merged into staging as f959c997fd1221a3ca8bf6d5fc4a26eac2c7d3bb.
