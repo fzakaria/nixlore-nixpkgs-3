@@ -1,33 +1,69 @@
-From: "periklis" <periklis@users.noreply.github.com>
+From: "Periklis Tsirakidis" <periklis.tsirakidis@holidaycheck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lguf-brightness: Init at 2018-02-07
-Date: Thu, 07 Feb 2019 17:26:32 +0000
-Message-ID: <55406@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lguf-brightness: Init at unstable-2018-02-07
+Date: Thu, 07 Feb 2019 17:26:33 +0000
+Message-ID: <55406.patch.e7388fedc46c@nixpkgs.nixlore.dev>
+In-Reply-To: <55406@nixpkgs.nixlore.dev>
+References: <55406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55406/commits/e7388fedc46cd4765aef886e6040dd9f0df1aa8c
 X-GitHub-Login: periklis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ x NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/lguf-brightness/default.nix | 30 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/misc/lguf-brightness/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55406
-base-commit: d2904c8fbd452ad376c48e0a74c8e013971c9528
+diff --git a/pkgs/misc/lguf-brightness/default.nix b/pkgs/misc/lguf-brightness/default.nix
+new file mode 100644
+index 000000000000..180aa9cbe766
+--- /dev/null
++++ b/pkgs/misc/lguf-brightness/default.nix
+@@ -0,0 +1,30 @@
++{ stdenv, fetchFromGitHub, cmake, libusb1, ncurses5 }:
++
++stdenv.mkDerivation rec {
++  pname = "lguf-brightness";
++
++  version = "unstable-2018-02-07";
++
++  src = fetchFromGitHub  {
++    owner = "periklis";
++    repo = pname;
++    rev = "d194272b7a0374b27f036cbc1a9be7f231d40cbb";
++    sha256 = "0zj81bqchms9m7rik1jxp6zylh9dxqzr7krlj9947v0phr4qgah4";
++  };
++
++  nativeBuildInputs = [ cmake ];
++
++  buildInputs = [ libusb1 ncurses5 ];
++
++  installPhase = ''
++    install -D lguf_brightness $out/bin/lguf_brightness
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Adjust brightness for LG UltraFine 4K display (cross platform)";
++    homepage = https://github.com/periklis/lguf-brightness;
++    license = licenses.lgpl21Plus;
++    maintainers = with maintainers; [ periklis ];
++    platforms = with platforms; linux ++ darwin;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a0e3075b8d0f..e18a2f862a70 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22474,6 +22474,8 @@ in
+ 
+   kops = callPackage ../applications/networking/cluster/kops { };
+ 
++  lguf-brightness = callPackage ../misc/lguf-brightness { };
++
+   lilypond = callPackage ../misc/lilypond { guile = guile_1_8; };
+   lilypond-unstable = callPackage ../misc/lilypond/unstable.nix { };
+   lilypond-with-fonts = callPackage ../misc/lilypond/with-fonts.nix {
