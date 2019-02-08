@@ -1,15 +1,15 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "git-gui" is not inside gitAndTools.gitFull package
-Date: Fri, 08 Feb 2019 17:16:32 +0000
-Message-ID: <55071.c461877147@nixpkgs.nixlore.dev>
-In-Reply-To: <55071@nixpkgs.nixlore.dev>
-References: <55071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cron: fix error when running crontab as sudo (issue #54827)
+Date: Fri, 08 Feb 2019 17:25:55 +0000
+Message-ID: <55453.merged.1549646755@nixpkgs.nixlore.dev>
+In-Reply-To: <55453@nixpkgs.nixlore.dev>
+References: <55453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55071#issuecomment-461877147
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55453
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, that's pretty strange, I'm guessing `ls $(nix path-info nixpkgs.gitFull)/libexec/git-core/git-gui` is also successful. Not sure what's up then (I'm on NixOS so the difference could be due to that, but seems weird).
+Merged into master as 3b72c44663858f9b320fea626582ea03fe8a6040.
