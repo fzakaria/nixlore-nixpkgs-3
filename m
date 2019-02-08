@@ -1,33 +1,18 @@
-From: "AMDphreak" <AMDphreak@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Creating new user during installation via configuration.nix can't log in after installation
-Date: Fri, 08 Feb 2019 00:56:01 +0000
-Message-ID: <55424@nixpkgs.nixlore.dev>
+Subject: Request for `nix-build` to have a flag that disables the `checkPhase`.
+Date: Fri, 08 Feb 2019 01:09:13 +0000
+Message-ID: <55425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55424
-X-GitHub-Login: AMDphreak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55425
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+This is a feature request. I would find it quite useful to have a flag with `nix-build` to skip the `checkPhase`. I know this is possible by overriding the derivation, wouldn't having a flag for this be way more convenient so that it can be done on the command line instead.
 
-Can't login to my user after installing Nixos.
-user has a password already set, even though it was not specified. Only way to fix this is to login as root and use `passwd myusername`.
-
-### Steps to reproduce
-
-Edit `/mnt/etc/nixos/configuration.nix`.
-Uncomment section for adding a user. (I also uncommented section for booting KDE at start).
-Change username to what you want.
-Install NixOS.
-Boot NixOS.
-Can't login with username. It already has a password.
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
+The main reason for this is that in some cases tests cannot be run on the machine where the build is occurring. For example I have an application that has a `checkPhase` running tests that involve the GPU. But on machines without the GPU they can still build the output, but cannot run the tests.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/55424
+GitHub: https://github.com/NixOS/nixpkgs/issues/55425
