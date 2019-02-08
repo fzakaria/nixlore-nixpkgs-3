@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "averelld" <averelld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nvidia-docker module/package
-Date: Fri, 08 Feb 2019 07:31:16 +0000
-Message-ID: <51733.rc254975595@nixpkgs.nixlore.dev>
-In-Reply-To: <51733.patch.d6c2fe76ed75@nixpkgs.nixlore.dev>
-References: <51733@nixpkgs.nixlore.dev> <51733.patch.d6c2fe76ed75@nixpkgs.nixlore.dev>
+Date: Fri, 08 Feb 2019 23:53:59 +0000
+Message-ID: <51733.rc255270503@nixpkgs.nixlore.dev>
+In-Reply-To: <51733.rc254975595@nixpkgs.nixlore.dev>
+References: <51733@nixpkgs.nixlore.dev> <51733.rc254975595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51733#discussion_r254975595
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51733#discussion_r255270503
+X-GitHub-Login: averelld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +#debug = "/var/log/nvidia-container-runtime-hook.log"
 > +ldcache = "/tmp/ld.so.cache"
 
-Is this directory secure? Since it is world-writeable an attacker might put a different file/symlink here. An alternative could be `/run/docker`
+I've changed it, in case it gets other uses in the future. Currently it had no real effect though, since the ldconfig resolving (of a mostly fixed list of nvidia-libs) is patched out and done instead via string construction of libname + loaded host-kernel nvidia module version.
