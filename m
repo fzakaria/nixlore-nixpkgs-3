@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.moderngl: init at 5.5.0
-Date: Fri, 08 Feb 2019 17:01:08 +0000
-Message-ID: <54737.rc255156294@nixpkgs.nixlore.dev>
+Date: Fri, 08 Feb 2019 17:07:56 +0000
+Message-ID: <54737.rc255158639@nixpkgs.nixlore.dev>
 In-Reply-To: <54737.rc254668821@nixpkgs.nixlore.dev>
 References: <54737@nixpkgs.nixlore.dev> <54737.rc254668821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54737#discussion_r255156294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54737#discussion_r255158639
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  buildInputs = [ libGLU_combined libX11 ];
 
-Alright, I get the same. However, you should replace `libGLU_combined` by `libGL` or is there a reason not to?
+And we should mark it as broken on Darwin as long as that doesn't work.
