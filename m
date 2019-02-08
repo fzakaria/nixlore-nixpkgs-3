@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] net_snmp: 5.7.3 -> 5.8
-Date: Fri, 08 Feb 2019 20:56:50 +0000
-Message-ID: <54616.merged.1549659410@nixpkgs.nixlore.dev>
-In-Reply-To: <54616@nixpkgs.nixlore.dev>
-References: <54616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ms-vscode.cpptools: 0.20.1 -> 0.21.0
+Date: Fri, 08 Feb 2019 21:58:16 +0000
+Message-ID: <54751.c461961088@nixpkgs.nixlore.dev>
+In-Reply-To: <54751@nixpkgs.nixlore.dev>
+References: <54751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54616
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54751#issuecomment-461961088
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d18052fe3e13fb577f8a546e8e57c52bbc1e3013.
+Just checked the build log, I get it as well, however, `miDebuggerPath` seems to be patched up all nicely in `package.json` so that might just be a redundant piece of code?
