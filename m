@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.py3status: 3.15 -> 3.16
-Date: Fri, 08 Feb 2019 14:58:49 +0000
-Message-ID: <54686.merged.1549637929@nixpkgs.nixlore.dev>
-In-Reply-To: <54686@nixpkgs.nixlore.dev>
-References: <54686@nixpkgs.nixlore.dev>
+Subject: Re: sudo crontab -e doesn't work.
+Date: Fri, 08 Feb 2019 16:42:07 +0000
+Message-ID: <54827.c461865543@nixpkgs.nixlore.dev>
+In-Reply-To: <54827@nixpkgs.nixlore.dev>
+References: <54827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54686
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54827#issuecomment-461865543
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a4e0a62d921a202fb13633ff5ce9d3962f45975.
+I also have this issue. Current work around is `sudo EDITOR=vi/nano/whatever crontab -e` but this needs to be fixed.
+
+See https://github.com/NixOS/nixpkgs/issues/7730#issuecomment-384589262
