@@ -1,15 +1,38 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Request for `nix-build` to have a flag that disables the `checkPhase`.
-Date: Fri, 08 Feb 2019 01:52:50 +0000
-Message-ID: <55425.c461663346@nixpkgs.nixlore.dev>
-In-Reply-To: <55425@nixpkgs.nixlore.dev>
-References: <55425@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Keybase updates
+Date: Fri, 08 Feb 2019 02:12:06 +0000
+Message-ID: <55428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55425#issuecomment-461663346
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55428
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will probably require changing how Nix works. Right now if you set ```doCheck = false``` everywhere, Nix will try to rebuild all of your packages with ```doCheck = true``` and you can't use the binary cache. We need a way to tell Nix that some attrs are "impure" and to not put them in the .drv file.
+###### Motivation for this change
+Wanted to keep these up to date.
+
+https://github.com/keybase/client/releases
+
+cc @rvolosatovs
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55428
+base-commit: 36e9fe820c8166aa6d3913d15cd3c884a8cdd410
