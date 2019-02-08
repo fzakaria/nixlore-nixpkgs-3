@@ -1,48 +1,41 @@
-From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] keybase: switch to fetchurl for sha256 consistency on Darwin
-Date: Fri, 08 Feb 2019 03:41:31 +0000
-Message-ID: <55429.patch.e730b1b557d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] keybase: 2.13.1 -> 3.0.0
+Date: Fri, 08 Feb 2019 03:41:32 +0000
+Message-ID: <55429.patch.1e00feaa4a3c@nixpkgs.nixlore.dev>
 In-Reply-To: <55429@nixpkgs.nixlore.dev>
 References: <55429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55429/commits/e730b1b557d3adb1456f7501b4523606e45e1c10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55429/commits/1e00feaa4a3cef1f1cd48cbdcce4fdd9781c25e6
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fetchFromGitHub and thus fetchzip hashes the contents of the archive and
-not the archive itself. Unicode file names lead to different checksums
-on HFS+ vs. other file systems because of Unicode normalisation
-
-(cherry picked from commit f466c9f9610d7d3d7659b9c994d118bb7ad2e154)
+(cherry picked from commit 1f332e7b54108d686b4658dd3e8c3a9b81317b7c)
 ---
- pkgs/tools/security/keybase/default.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ pkgs/tools/security/keybase/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/security/keybase/default.nix b/pkgs/tools/security/keybase/default.nix
-index a8191d15fadd..ae726544453a 100644
+index ae726544453a..36b7709c56a8 100644
 --- a/pkgs/tools/security/keybase/default.nix
 +++ b/pkgs/tools/security/keybase/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, buildGoPackage, fetchFromGitHub, cf-private
-+{ stdenv, lib, buildGoPackage, fetchurl, cf-private
- , AVFoundation, AudioToolbox, ImageIO, CoreMedia
- , Foundation, CoreGraphics, MediaToolbox
- }:
-@@ -12,11 +12,9 @@ buildGoPackage rec {
+@@ -5,7 +5,7 @@
  
-   dontRenameImports = true;
+ buildGoPackage rec {
+   name = "keybase-${version}";
+-  version = "2.13.1";
++  version = "3.0.0";
  
--  src = fetchFromGitHub {
--    owner  = "keybase";
--    repo   = "client";
--    rev    = "v${version}";
--    sha256 = "13mkbr99k3i03vp28ab5y0h5fa1pfnbfjqq2fhh4j87d5h74ld13";
-+  src = fetchurl {
-+    url = "https://github.com/keybase/client/archive/v${version}.tar.gz";
-+    sha256 = "0avq87y7cs3jipl444ssz1zd5jygpks20hls0fkqxxaikkpdsy4v";
+   goPackagePath = "github.com/keybase/client";
+   subPackages = [ "go/keybase" ];
+@@ -14,7 +14,7 @@ buildGoPackage rec {
+ 
+   src = fetchurl {
+     url = "https://github.com/keybase/client/archive/v${version}.tar.gz";
+-    sha256 = "0avq87y7cs3jipl444ssz1zd5jygpks20hls0fkqxxaikkpdsy4v";
++    sha256 = "1mxzihgd3qfahlmnfrpbg2kbixbjmkajrl964kaxmihrkx0fylvf";
    };
  
    buildInputs = lib.optionals stdenv.isDarwin [
