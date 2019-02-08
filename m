@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "wirew0rm" <wirew0rm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] llvmPackages: 5 -> 7 on Linux, keep Darwin at 5 until fixed
-Date: Thu, 07 Feb 2019 01:30:18 +0000
-Message-ID: <49402.merged.1549503018@nixpkgs.nixlore.dev>
-In-Reply-To: <49402@nixpkgs.nixlore.dev>
-References: <49402@nixpkgs.nixlore.dev>
+Subject: Re: KiCAD 5 missing modules
+Date: Fri, 08 Feb 2019 14:32:09 +0000
+Message-ID: <49089.c461821069@nixpkgs.nixlore.dev>
+In-Reply-To: <49089@nixpkgs.nixlore.dev>
+References: <49089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49402
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49089#issuecomment-461821069
+X-GitHub-Login: wirew0rm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 9f71f86883e6bb42948171f1a7e68dcf0f973b5f.
+The library is also supposed to be at `/nix/store/v6lx1n4ilkkh33ym55avkj7wz665lkh9-kicad-5.0.2/share/kicad/library` which does not exist while `KICAD_SYMBOL_DIR` points to it.
