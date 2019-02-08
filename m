@@ -1,21 +1,35 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi3 Aarch64: Inconsistent uboot binary names
-Date: Fri, 08 Feb 2019 03:43:09 +0000
-Message-ID: <55112.c461680733@nixpkgs.nixlore.dev>
-In-Reply-To: <55112@nixpkgs.nixlore.dev>
-References: <55112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.asyncssh: 1.14.0 -> 1.15.1
+Date: Fri, 08 Feb 2019 03:49:09 +0000
+Message-ID: <55417.c461681574@nixpkgs.nixlore.dev>
+In-Reply-To: <55417@nixpkgs.nixlore.dev>
+References: <55417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55112#issuecomment-461680733
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55417#issuecomment-461681574
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, I am unsure, since I have never actually used the raspberry `boot.loader.raspberryPi` options.
+Hmm, lots of errors like
+```
+======================================================================
+ERROR: setUpClass (tests.test_x11._TestX11)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/nix-build-python3.7-asyncssh-1.15.1.drv-0/asyncssh-1.15.1/tests/test_x11.py", line 280, in setUpClass
+    super().setUpClass()
+  File "/private/tmp/nix-build-python3.7-asyncssh-1.15.1.drv-0/asyncssh-1.15.1/tests/util.py", line 345, in setUpClass
+    super().setUpClass()
+  File "/private/tmp/nix-build-python3.7-asyncssh-1.15.1.drv-0/asyncssh-1.15.1/tests/util.py", line 325, in setUpClass
+    cls._tempdir = tempfile.TemporaryDirectory()
+  File "/nix/store/3cgv8dk5hp37b15v581w42dwd7cg0cmn-python3-3.7.2/lib/python3.7/tempfile.py", line 788, in __init__
+    self.name = mkdtemp(suffix, prefix, dir)
+  File "/nix/store/3cgv8dk5hp37b15v581w42dwd7cg0cmn-python3-3.7.2/lib/python3.7/tempfile.py", line 366, in mkdtemp
+    _os.mkdir(file, 0o700)
+FileNotFoundError: [Errno 2] No such file or directory: 'xxx/tmpor2i4j6z'
+----------------------------------------------------------------------
+```
 
-It looks like this is some kind of impedence mismatch between the `sd_image` generation, which only cares for aarch64 and sets up the image as it deems right, while the `uboot-builder.sh` has been written in a more "universal" way, working with any of the raspberry pi, always using the same resulting filename whether it's the 1, 2 or 3 families. This oversight in file naming is probably not intentional, but it is also not a huge issue. In the end, this is like most bootloader issues, hard to do properly, cleaning up behind ourselves is always a bit dangerous, in case there were some non-declaratively-declared actions made by the end-user.
-
-I think the proper solution, if it is desired to fix the annoynance, would be to make the `uboot-builder.sh` script use the same file names as the sd image builders as there is one situation where two u-boot.bin files are required; [an armv7l image for both the 2 and 3 families](https://github.com/NixOS/nixpkgs/blob/ce8c243699808355e0a550c7bdebf4ca94f0480d/nixos/modules/installer/cd-dvd/sd-image-armv7l-multiplatform.nix#L50-L51).
-
-I will also add that none of the `boot.loader.raspberrypi` options are required for using NixOS on a raspberry pi (at least for the aarch64 family). The way aarch64+u-boot+NixOS is built, NixOS can be totally unaware about the actual u-boot binary, it will only handle building the "extlinux.conf" file that *any* u-boot can read for booting. Though, it's not necessarily a bad idea either to have NixOS manage u-boot, if it updates it properly whenever needed.
+Any ideas @Ma27? (deferring to you because you're helpful)
