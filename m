@@ -1,59 +1,43 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] coqPackages.interval: 3.3.0 -> 3.4.0
-Date: Fri, 08 Feb 2019 10:24:28 +0000
-Message-ID: <55439.patch.92d00c8bc11d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] coqPackages.flocq: 3.0.0 -> 3.1.0
+Date: Fri, 08 Feb 2019 10:24:29 +0000
+Message-ID: <55439.patch.d5e8e1bc5f34@nixpkgs.nixlore.dev>
 In-Reply-To: <55439@nixpkgs.nixlore.dev>
 References: <55439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55439/commits/92d00c8bc11dc68555afb1218d72ee09d8602a22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55439/commits/d5e8e1bc5f34ea0e731d708d91425e67c9ec77f4
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../coq-modules/interval/default.nix          | 20 +++++++++++++++----
- 1 file changed, 16 insertions(+), 4 deletions(-)
+ pkgs/development/coq-modules/flocq/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/coq-modules/interval/default.nix b/pkgs/development/coq-modules/interval/default.nix
-index 6797a71703b4..0b97358d8639 100644
---- a/pkgs/development/coq-modules/interval/default.nix
-+++ b/pkgs/development/coq-modules/interval/default.nix
-@@ -1,12 +1,24 @@
- { stdenv, fetchurl, which, coq, coquelicot, flocq, mathcomp
- , bignums ? null }:
+diff --git a/pkgs/development/coq-modules/flocq/default.nix b/pkgs/development/coq-modules/flocq/default.nix
+index 6c0be377bc0b..09fbd5808459 100644
+--- a/pkgs/development/coq-modules/flocq/default.nix
++++ b/pkgs/development/coq-modules/flocq/default.nix
+@@ -2,9 +2,9 @@
  
-+let params =
-+  if stdenv.lib.versionAtLeast coq.coq-version "8.7" then {
-+    version = "3.4.0";
-+    uid = "37524";
-+    sha256 = "023j9sd64brqvjdidqkn5m8d7a93zd9r86ggh573z9nkjm2m7vvg";
-+  } else {
-+    version = "3.3.0";
-+    uid = "37077";
-+    sha256 = "08fdcf3hbwqphglvwprvqzgkg0qbimpyhnqsgv3gac4y1ap0f903";
-+  }
-+; in
-+
- stdenv.mkDerivation {
--  name = "coq${coq.coq-version}-interval-3.3.0";
-+  name = "coq${coq.coq-version}-interval-${params.version}";
- 
-   src = fetchurl {
--    url = "https://gforge.inria.fr/frs/download.php/file/37077/interval-3.3.0.tar.gz";
--    sha256 = "08fdcf3hbwqphglvwprvqzgkg0qbimpyhnqsgv3gac4y1ap0f903";
-+    url = "https://gforge.inria.fr/frs/download.php/file/${params.uid}/interval-${params.version}.tar.gz";
-+    inherit (params) sha256;
-   };
- 
-   nativeBuildInputs = [ which ];
-@@ -26,7 +38,7 @@ stdenv.mkDerivation {
+ let params =
+   if stdenv.lib.versionAtLeast coq.coq-version "8.7" then {
+-    version = "3.0.0";
+-    uid = "37477";
+-    sha256 = "1h05ji5cmyqyv2i1l83xgkm7vfvcnl8r1dzvbp5yncm1jr9kf6nn";
++    version = "3.1.0";
++    uid = "37901";
++    sha256 = "02szrgz9m0ac51la1lqpiv6i2g0zbgx9gz5rp0q1g00ajldyna5c";
+   } else {
+     version = "2.6.1";
+     uid = "37454";
+@@ -46,6 +46,6 @@ stdenv.mkDerivation rec {
    };
  
    passthru = {
--    compatibleCoqVersions = v: builtins.elem v [ "8.5" "8.6" "8.7" ];
-+    compatibleCoqVersions = v: builtins.elem v [ "8.5" "8.6" "8.7" "8.8" ];
+-    compatibleCoqVersions = v: builtins.elem v [ "8.5" "8.6" "8.7" "8.8" ];
++    compatibleCoqVersions = v: builtins.elem v [ "8.5" "8.6" "8.7" "8.8" "8.9" ];
    };
- 
- 
+ }
