@@ -1,36 +1,41 @@
-From: "Robin Stumm" <serverkorken@gmail.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/mysql: fix option `ensureDatabases`
-Date: Fri, 08 Feb 2019 21:37:29 +0000
-Message-ID: <55459.patch.6792ad7f1eb9@nixpkgs.nixlore.dev>
-In-Reply-To: <55459@nixpkgs.nixlore.dev>
-References: <55459@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/php: init new php module for command line usage
+Date: Fri, 08 Feb 2019 21:39:03 +0000
+Message-ID: <55460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55459/commits/6792ad7f1eb97f17ff94d7a2783867b73859e8e5
-X-GitHub-Login: fadenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55460
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The database name needs to be quoted
-in case it contains special characters
-so the MySQL service does not fail to start.
+###### Motivation for this change
+Currently no convenient way to set php.ini system wide while invoking php from the command line.
 
-(cherry picked from commit 429c0bf60cc6aba6e80b4528215a9494bdfaf2c3)
+Example usage:
+  programs.php.enable = true;
+  programs.php.phpPackage = pkgs.php71;
+  programs.php.phpOptions = ''
+    extension=${pkgs.php71Packages.mailparse}/lib/php/extensions/mailparse.so
+  '';
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- nixos/modules/services/databases/mysql.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
-index 612849bc2c54..51d3875740eb 100644
---- a/nixos/modules/services/databases/mysql.nix
-+++ b/nixos/modules/services/databases/mysql.nix
-@@ -361,7 +361,7 @@ in
-             ${optionalString (cfg.ensureDatabases != []) ''
-               (
-               ${concatMapStrings (database: ''
--                echo "CREATE DATABASE IF NOT EXISTS ${database};"
-+                echo "CREATE DATABASE IF NOT EXISTS \`${database}\`;"
-               '') cfg.ensureDatabases}
-               ) | ${mysql}/bin/mysql -u root -N
-             ''}
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55460
+base-commit: d18052fe3e13fb577f8a546e8e57c52bbc1e3013
