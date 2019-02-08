@@ -1,15 +1,33 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Link failure in wxWidgets component when building wxPython 4.0
-Date: Fri, 08 Feb 2019 19:43:15 +0000
-Message-ID: <55426.c461922996@nixpkgs.nixlore.dev>
-In-Reply-To: <55426@nixpkgs.nixlore.dev>
-References: <55426@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plano-theme: 3.30-2 -> 3.30-3
+Date: Fri, 08 Feb 2019 20:09:30 +0000
+Message-ID: <55456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55426#issuecomment-461922996
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55456
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, I'll check. Unless I somehow failed to correctly get the hash from Pypi, it should be the right one... (You are probably correct)
+###### Motivation for this change
+
+Update to version [3.30-3](https://github.com/lassekongo83/plano-theme/releases/tag/v3.30-3)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55456
+base-commit: 0879595c607b66a990693972a55a27fa54eccd79
