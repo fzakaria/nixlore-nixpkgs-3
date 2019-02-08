@@ -1,15 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.yubico-client: init at 1.10.0
-Date: Fri, 08 Feb 2019 07:16:26 +0000
-Message-ID: <54973.merged.1549610186@nixpkgs.nixlore.dev>
-In-Reply-To: <54973@nixpkgs.nixlore.dev>
-References: <54973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Remove cloud-init from the Openstack image configuration
+Date: Fri, 08 Feb 2019 07:51:42 +0000
+Message-ID: <54800.rc254979351@nixpkgs.nixlore.dev>
+In-Reply-To: <54800.patch.d190b204f001@nixpkgs.nixlore.dev>
+References: <54800@nixpkgs.nixlore.dev> <54800.patch.d190b204f001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54800#discussion_r254979351
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 99de000898991e0fb313a3ac82ad2eca25e94b31.
+> diff --git a/nixos/maintainers/scripts/openstack/openstack-image.nix b/nixos/maintainers/scripts/openstack/openstack-image.nix
+> @@ -7,10 +7,10 @@ with lib;
+> [...]
+>    imports =
+>      [ ../../../modules/installer/cd-dvd/channel.nix
+> -      ../../../modules/virtualisation/nova-config.nix
+> +      ../../../modules/virtualisation/openstack-config.nix
+>      ];
+>  
+> -  system.build.novaImage = import ../../../lib/make-disk-image.nix {
+> +  system.build.openstackImage = import ../../../lib/make-disk-image.nix {
+
+@Lassulus this might need a fix in https://github.com/nix-community/nixos-generators too
