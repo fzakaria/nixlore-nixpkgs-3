@@ -1,27 +1,15 @@
-From: "vcanadi" <vcanadi@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.notedown: init at 1.5.1
-Date: Fri, 08 Feb 2019 14:57:11 +0000
-Message-ID: <55284.rc255104443@nixpkgs.nixlore.dev>
-In-Reply-To: <55284.rc254842147@nixpkgs.nixlore.dev>
-References: <55284@nixpkgs.nixlore.dev> <55284.rc254842147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.xarray: 0.11.2 -> 0.11.3
+Date: Fri, 08 Feb 2019 14:57:17 +0000
+Message-ID: <55172.merged.1549637837@nixpkgs.nixlore.dev>
+In-Reply-To: <55172@nixpkgs.nixlore.dev>
+References: <55172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55284#discussion_r255104443
-X-GitHub-Login: vcanadi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55172
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pandoc-attributes/default.nix b/pkgs/development/python-modules/pandoc-attributes/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "69221502dac74f5df1317011ce62c85a83eef5da3b71c63b1908e98224304a8c";
-> +  };
-> +
-> +  buildInputs = [
-> +    pandocfilters
-
-How can I check what needs to be in 'propagatedBuildInputs'?
+Merged into master as 7951d61ac25feb16213d548702befd5afdf3138a.
