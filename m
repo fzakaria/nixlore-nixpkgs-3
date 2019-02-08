@@ -1,15 +1,27 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "peterromfeldhk" <peterromfeldhk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python dask and distributed has an import error on 18.09-small
-Date: Fri, 08 Feb 2019 01:07:02 +0000
-Message-ID: <54875.closed.1549588022@nixpkgs.nixlore.dev>
-In-Reply-To: <54875@nixpkgs.nixlore.dev>
-References: <54875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.azure-keyvault: init at 1.1.0
+Date: Fri, 08 Feb 2019 03:01:56 +0000
+Message-ID: <54976.rc254943723@nixpkgs.nixlore.dev>
+In-Reply-To: <54976.rc253047580@nixpkgs.nixlore.dev>
+References: <54976@nixpkgs.nixlore.dev> <54976.rc253047580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54875
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54976#discussion_r254943723
+X-GitHub-Login: peterromfeldhk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/python-modules/msrestazure/default.nix b/pkgs/development/python-modules/msrestazure/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  propagatedBuildInputs = [ adal msrest ];
+> +
+> +  # TypeError: async_poller() missing 4 required positional arguments: 'client',
+> +  # 'initial_response', 'deserialization_callback', and 'polling_method'
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
+> +    description = "MS wrapper around wrapper around requests without description";
+
+yes they are a dependency of one lib i need :(
