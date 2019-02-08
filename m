@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Request for `nix-build` to have a flag that disables the `checkPhase`.
-Date: Fri, 08 Feb 2019 15:07:05 +0000
-Message-ID: <55425.closed.1549638425@nixpkgs.nixlore.dev>
-In-Reply-To: <55425@nixpkgs.nixlore.dev>
-References: <55425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lguf-brightness: Init at 2018-02-07
+Date: Fri, 08 Feb 2019 15:13:18 +0000
+Message-ID: <55406.c461834510@nixpkgs.nixlore.dev>
+In-Reply-To: <55406@nixpkgs.nixlore.dev>
+References: <55406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55425
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55406#issuecomment-461834510
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@GrahamcOfBorg build lguf-brightness
