@@ -1,35 +1,65 @@
-From: "ilikeavocadoes" <ilikeavocadoes@users.noreply.github.com>
+From: "Lassi Haasio" <ilikeavocadoes@hush.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] excelCompare: init at 0.6.1
-Date: Fri, 08 Feb 2019 09:44:53 +0000
-Message-ID: <55434@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] excelCompare: init at 0.6.1
+Date: Fri, 08 Feb 2019 09:44:54 +0000
+Message-ID: <55434.patch.b66a76de9ecb@nixpkgs.nixlore.dev>
+In-Reply-To: <55434@nixpkgs.nixlore.dev>
+References: <55434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55434/commits/b66a76de9ecb371a60c05fdf932cdaca8b36a77f
 X-GitHub-Login: ilikeavocadoes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add utility to produce text diff of Excel files. Couldn't build from source since it requires Java version <= 6 which is not in Nixpkgs.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/text/excelCompare/default.nix | 26 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/tools/text/excelCompare/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55434
-base-commit: d55f53d019b26ea0b99bb50b09dd812cdd4e9700
+diff --git a/pkgs/tools/text/excelCompare/default.nix b/pkgs/tools/text/excelCompare/default.nix
+new file mode 100644
+index 000000000000..7dd2a6864215
+--- /dev/null
++++ b/pkgs/tools/text/excelCompare/default.nix
+@@ -0,0 +1,26 @@
++{stdenv, lib, fetchurl, makeWrapper, unzip, jre}:
++
++stdenv.mkDerivation rec {
++  name = "ExcelCompare-${version}";
++  version = "0.6.1";
++  src = fetchurl {
++    url = "https://github.com/na-ka-na/ExcelCompare/releases/download/${version}/ExcelCompare-${version}.zip";
++    sha256 = "1304qraazqm8mgjgnijzl070l0haa8jds7spnsy3xwh3vda0ka4x";
++  };
++  buildInputs = [ jre ];
++  nativeBuildInputs = [ unzip makeWrapper ];
++  sourceRoot = ".";
++
++  installPhase = ''
++    install -Dt $out/share/excel_cmp bin/dist/*
++    mkdir -p $out/bin
++    makeWrapper ${jre}/bin/java $out/bin/excel_cmp \
++      --add-flags "-ea -cp $out/share/excel_cmp/\* com.ka.spreadsheet.diff.SpreadSheetDiffer"
++  '';
++
++  meta = {
++    description = "Command line tool (and API) for diffing Excel Workbooks";
++    homepage = https://github.com/na-ka-na/ExcelCompare;
++    maintainers = stdenv.lib.maintainers.ilikeavocadoes;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b660681a6b84..41f7e6ff409a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2504,6 +2504,8 @@ in
+ 
+   exa = callPackage ../tools/misc/exa { };
+ 
++  excelCompare = callPackage ../tools/text/excelCompare { };
++
+   exempi = callPackage ../development/libraries/exempi {
+     stdenv = if stdenv.isi686 then overrideCC stdenv gcc6 else stdenv;
+   };
