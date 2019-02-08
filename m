@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "k32" <k32@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.sphinxcontrib-bibtex: 0.4.1 -> 0.4.2
-Date: Fri, 08 Feb 2019 14:59:08 +0000
-Message-ID: <54077.merged.1549637948@nixpkgs.nixlore.dev>
-In-Reply-To: <54077@nixpkgs.nixlore.dev>
-References: <54077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rebar3: 3.6.1 -> 3.9.0
+Date: Fri, 08 Feb 2019 21:33:44 +0000
+Message-ID: <54115.c461954359@nixpkgs.nixlore.dev>
+In-Reply-To: <54115@nixpkgs.nixlore.dev>
+References: <54115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54077
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54115#issuecomment-461954359
+X-GitHub-Login: k32
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e6e43961e7d62aed1b6e1a364977953c03e31848.
+@ankhers May I have this one approved so I can move on to the next step?
