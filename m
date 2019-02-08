@@ -1,33 +1,43 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "dywedir" <dywedir@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bat: 0.9.0 -> 0.10.0
-Date: Fri, 08 Feb 2019 08:47:55 +0000
-Message-ID: <55433@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bat: 0.9.0 -> 0.10.0
+Date: Fri, 08 Feb 2019 08:47:56 +0000
+Message-ID: <55433.patch.edf7cde7d1c5@nixpkgs.nixlore.dev>
+In-Reply-To: <55433@nixpkgs.nixlore.dev>
+References: <55433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55433/commits/edf7cde7d1c534ac4b5aaeffaaed00ab5e1da6ed
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[changelog](https://github.com/sharkdp/bat/releases/tag/v0.10.0)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/bat/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55433
-base-commit: 33ca8f9150616ad9a6b02bcd44e87469961d0567
+diff --git a/pkgs/tools/misc/bat/default.nix b/pkgs/tools/misc/bat/default.nix
+index 4da8527208e6..9fc84504f539 100644
+--- a/pkgs/tools/misc/bat/default.nix
++++ b/pkgs/tools/misc/bat/default.nix
+@@ -4,17 +4,17 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   name    = "bat-${version}";
+-  version = "0.9.0";
++  version = "0.10.0";
+ 
+   src = fetchFromGitHub {
+     owner  = "sharkdp";
+     repo   = "bat";
+     rev    = "v${version}";
+-    sha256 = "13c88h1m9flmx3x2h7xrnb1wy4vgdxsqahw8cqa0x61ay0019a7s";
++    sha256 = "1q22lbyrwh58vhznpjpkiaa8v4qv6a3a8lrxzaypd8wg78p9dca6";
+     fetchSubmodules = true;
+   };
+ 
+-  cargoSha256 = "1clng4rl7mq50z8d5ipmr9fapjj4qmpf4gmdnfl6vs35pq3wp9j4";
++  cargoSha256 = "0npj2rf4vr45gq3qwqq6kqnv9dh58v5lpx0gsmy2qrq44dxb75rq";
+ 
+   nativeBuildInputs = [ cmake pkgconfig zlib ];
+ 
