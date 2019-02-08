@@ -1,15 +1,26 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cron: fix error when running crontab as sudo (issue #54827)
-Date: Fri, 08 Feb 2019 17:43:43 +0000
-Message-ID: <55453.c461885820@nixpkgs.nixlore.dev>
-In-Reply-To: <55453@nixpkgs.nixlore.dev>
-References: <55453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix1: fix `perl-bindings` build
+Date: Fri, 08 Feb 2019 18:03:00 +0000
+Message-ID: <55146.rc255177619@nixpkgs.nixlore.dev>
+In-Reply-To: <55146.rc255151714@nixpkgs.nixlore.dev>
+References: <55146@nixpkgs.nixlore.dev> <55146.rc255151714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55453#issuecomment-461885820
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55146#discussion_r255177619
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported in b0e4127a70630096d4878d7919143bc888baf8e2.
+> diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+> @@ -110,9 +110,7 @@ let
+>          outputsToInstall = [ "out" "man" ];
+>        };
+>  
+> -      passthru = {
+> -        inherit fromGit;
+> -
+> +      passthru = { inherit fromGit; } // (if includesPerl then { perl-bindings = nix; } else {
+>          perl-bindings = stdenv.mkDerivation {
+
+done.
