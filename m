@@ -1,35 +1,20 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jhillyerd" <jhillyerd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.asyncssh: 1.14.0 -> 1.15.1
-Date: Fri, 08 Feb 2019 03:49:09 +0000
-Message-ID: <55417.c461681574@nixpkgs.nixlore.dev>
-In-Reply-To: <55417@nixpkgs.nixlore.dev>
-References: <55417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chezmoi: init at 1.3.0
+Date: Fri, 08 Feb 2019 03:50:05 +0000
+Message-ID: <55368.c461681701@nixpkgs.nixlore.dev>
+In-Reply-To: <55368@nixpkgs.nixlore.dev>
+References: <55368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55417#issuecomment-461681574
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55368#issuecomment-461681701
+X-GitHub-Login: jhillyerd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, lots of errors like
+Good call.  With that change, --version output is now:
 ```
-======================================================================
-ERROR: setUpClass (tests.test_x11._TestX11)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/private/tmp/nix-build-python3.7-asyncssh-1.15.1.drv-0/asyncssh-1.15.1/tests/test_x11.py", line 280, in setUpClass
-    super().setUpClass()
-  File "/private/tmp/nix-build-python3.7-asyncssh-1.15.1.drv-0/asyncssh-1.15.1/tests/util.py", line 345, in setUpClass
-    super().setUpClass()
-  File "/private/tmp/nix-build-python3.7-asyncssh-1.15.1.drv-0/asyncssh-1.15.1/tests/util.py", line 325, in setUpClass
-    cls._tempdir = tempfile.TemporaryDirectory()
-  File "/nix/store/3cgv8dk5hp37b15v581w42dwd7cg0cmn-python3-3.7.2/lib/python3.7/tempfile.py", line 788, in __init__
-    self.name = mkdtemp(suffix, prefix, dir)
-  File "/nix/store/3cgv8dk5hp37b15v581w42dwd7cg0cmn-python3-3.7.2/lib/python3.7/tempfile.py", line 366, in mkdtemp
-    _os.mkdir(file, 0o700)
-FileNotFoundError: [Errno 2] No such file or directory: 'xxx/tmpor2i4j6z'
-----------------------------------------------------------------------
+chezmoi version 1.3.0, commit unknown, built at unknown
 ```
 
-Any ideas @Ma27? (deferring to you because you're helpful)
+Guessing we don't want to set the build date to maximize build reproducibility.  Thoughts on commit hash?
