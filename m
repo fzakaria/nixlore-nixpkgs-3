@@ -1,37 +1,36 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "Dmitry Bogatov" <KAction@debian.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tmsu: install manpage properly into man1 subdirectory
-Date: Fri, 08 Feb 2019 22:22:41 +0000
-Message-ID: <55463@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tmsu: install manpage properly into man1 subdirectory
+Date: Fri, 08 Feb 2019 22:22:42 +0000
+Message-ID: <55463.patch.b416bb939378@nixpkgs.nixlore.dev>
+In-Reply-To: <55463@nixpkgs.nixlore.dev>
+References: <55463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55463/commits/b416bb93937823b22299748369bb98926c8776a8
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Without this change and MANPATH="$HOME/.nix-profile/share/man:", man
-does not find tmsu manpage, which is installed as share/man/tmsu.1, not
-share/man/man1/tmsu.1.
-
-###### Things done
-
-- [+] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [+] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [+] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [+] Assured whether relevant documentation is up to date
-- [+] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/filesystems/tmsu/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55463
-base-commit: d18052fe3e13fb577f8a546e8e57c52bbc1e3013
+diff --git a/pkgs/tools/filesystems/tmsu/default.nix b/pkgs/tools/filesystems/tmsu/default.nix
+index fef1d0699e73..fd557a7ff565 100644
+--- a/pkgs/tools/filesystems/tmsu/default.nix
++++ b/pkgs/tools/filesystems/tmsu/default.nix
+@@ -44,11 +44,11 @@ stdenv.mkDerivation rec {
+   installPhase = ''
+     mkdir -p $out/bin
+     mkdir -p $out/sbin
+-    mkdir -p $out/share/man
++    mkdir -p $out/share/man/man1
+     mkdir -p $out/share/zsh/site-functions
+     make install INSTALL_DIR=$out/bin \
+                  MOUNT_INSTALL_DIR=$out/sbin \
+-                 MAN_INSTALL_DIR=$out/share/man \
++                 MAN_INSTALL_DIR=$out/share/man/man1 \
+                  ZSH_COMP_INSTALL_DIR=$out/share/zsh/site-functions
+   '';
+ 
