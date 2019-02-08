@@ -1,76 +1,67 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "maxhbr" <maxhbr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] teamspeak: ipv6 support
-Date: Fri, 08 Feb 2019 10:30:14 +0000
-Message-ID: <55440.patch.6c28dd858ba8@nixpkgs.nixlore.dev>
-In-Reply-To: <55440@nixpkgs.nixlore.dev>
-References: <55440@nixpkgs.nixlore.dev>
+Subject: kernel-4.19 on current nixpkgs-channels/nixos-18.09-small does not build due to no longer necessary patch
+Date: Fri, 08 Feb 2019 10:38:12 +0000
+Message-ID: <55441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55440/commits/6c28dd858ba87939f46973be16c25a1329ae6912
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55441
+X-GitHub-Login: maxhbr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unlike the options descriptions the service was not listen to any
-IPs because the address family was limited to ipv4.
----
- .../services/networking/teamspeak3.nix        | 24 ++++++++++++-------
- 1 file changed, 15 insertions(+), 9 deletions(-)
+## Issue description
+on https://github.com/NixOS/nixpkgs-channels/tree/nixos-18.09-small (@ 8c492fee0054a8613ce91ebf832ceec66288597d)does the linux kernel 4.19 not build with the following log:
+```
+[...]
 
-diff --git a/nixos/modules/services/networking/teamspeak3.nix b/nixos/modules/services/networking/teamspeak3.nix
-index 410d650b1f64..9ea9c83e37cd 100644
---- a/nixos/modules/services/networking/teamspeak3.nix
-+++ b/nixos/modules/services/networking/teamspeak3.nix
-@@ -41,8 +41,9 @@ in
-       };
- 
-       voiceIP = mkOption {
--        type = types.str;
--        default = "0.0.0.0";
-+        type = types.nullOr types.str;
-+        default = null;
-+        example = "0.0.0.0";
-         description = ''
-           IP on which the server instance will listen for incoming voice connections. Defaults to any IP.
-         '';
-@@ -57,8 +58,9 @@ in
-       };
- 
-       fileTransferIP = mkOption {
--        type = types.str;
--        default = "0.0.0.0";
-+        type = types.nullOr types.str;
-+        default = null;
-+        example = "0.0.0.0";
-         description = ''
-           IP on which the server instance will listen for incoming file transfer connections. Defaults to any IP.
-         '';
-@@ -73,8 +75,9 @@ in
-       };
- 
-       queryIP = mkOption {
--        type = types.str;
--        default = "0.0.0.0";
-+        type = types.nullOr types.str;
-+        default = null;
-+        example = "0.0.0.0";
-         description = ''
-           IP on which the server instance will listen for incoming ServerQuery connections. Defaults to any IP.
-         '';
-@@ -122,9 +125,12 @@ in
-         ExecStart = ''
-           ${ts3}/bin/ts3server \
-             dbsqlpath=${ts3}/lib/teamspeak/sql/ logpath=${cfg.logPath} \
--            voice_ip=${cfg.voiceIP} default_voice_port=${toString cfg.defaultVoicePort} \
--            filetransfer_ip=${cfg.fileTransferIP} filetransfer_port=${toString cfg.fileTransferPort} \
--            query_ip=${cfg.queryIP} query_port=${toString cfg.queryPort} license_accepted=1
-+            ${optionalString (cfg.voiceIP != null) "voice_ip=${cfg.voiceIP}"} \
-+            default_voice_port=${toString cfg.defaultVoicePort} \
-+            ${optionalString (cfg.fileTransferIP != null) "filetransfer_ip=${cfg.fileTransferIP}"} \
-+            filetransfer_port=${toString cfg.fileTransferPort} \
-+            ${optionalString (cfg.queryIP != null) "query_ip=${cfg.queryIP}"} \
-+            query_port=${toString cfg.queryPort} license_accepted=1
-         '';
-         WorkingDirectory = cfg.dataDir;
-         User = user;
+stripping FHS paths in `./init/Makefile'...
+applying patch /nix/store/mnlqwys9dxznjcvq4w3s0435s9ql8qv8-bridge-stp-helper.patch
+patching file net/bridge/br_private.h
+Hunk #1 succeeded at 48 (offset 9 lines).
+applying patch /nix/store/h4c3bag6lv3y47sbx83339xnalmlmdmg-modinst-arg-list-too-long.patch
+patching file scripts/Makefile.modinst
+Hunk #1 succeeded at 10 (offset 1 line).
+applying patch /nix/store/a50sdgjp042wsk7i2av62zynwpyn78nz-raspberry-pi-wifi-fix.patch
+patching file drivers/mmc/host/sdhci-iproc.c
+Reversed (or previously applied) patch detected!  Assume -R? [n]
+Apply anyway? [n]
+Skipping patch.
+1 out of 1 hunk ignored -- saving rejects to file drivers/mmc/host/sdhci-iproc.c.rej
+note: keeping build directory '/tmp/nix-build-linux-config-4.19.20.drv-6'
+builder for '/nix/store/f2n3x91h9m1cmqmnjkgwmj035rp4m3i1-linux-config-4.19.20.drv' failed with exit code 1
+cannot build derivation '/nix/store/v2d8c37gh7lyaab3l856y6y9rsq0s7rq-linux-4.19.20.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/39srva1vig5dxmv826l1fm2ky21snjla-nixos-system-T470p-18.09pre-git.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/39srva1vig5dxmv826l1fm2ky21snjla-nixos-system-T470p-18.09pre-git.drv' failed
+```
+
+### The Problem:
+The patch `kernelPatches.raspberry_pi_wifi_fix` is still aplied:
+https://github.com/NixOS/nixpkgs-channels/blob/8c492fee0054a8613ce91ebf832ceec66288597d/pkgs/top-level/all-packages.nix#L14121-L14130
+although the kernel is at version 4.19.20, which already contains the patch:
+https://github.com/NixOS/nixpkgs-channels/blob/8c492fee0054a8613ce91ebf832ceec66288597d/pkgs/os-specific/linux/kernel/linux-4.19.nix#L6
+
+
+### Steps to reproduce
+
+Just call `nixos-rebuild` with the state above.
+
+
+# How to fix:
+This can be fixed by applying  09af2fb9e0d948dcf71d2008bd8426fa3ee8f25f
+
+## Technical details
+```
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.19, NixOS, 18.09pre-git (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.3`
+ - channels(root): `""`
+ - channels(mhuber): `""`
+ - nixpkgs: `$HOME/myconfig/nix/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/55441
