@@ -1,15 +1,15 @@
 From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lguf-brightness: Init at 2018-02-07
-Date: Fri, 08 Feb 2019 07:21:35 +0000
-Message-ID: <55406.c461713562@nixpkgs.nixlore.dev>
+Date: Fri, 08 Feb 2019 07:21:48 +0000
+Message-ID: <55406.c461713609@nixpkgs.nixlore.dev>
 In-Reply-To: <55406@nixpkgs.nixlore.dev>
 References: <55406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55406#issuecomment-461713562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55406#issuecomment-461713609
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build lguf-brightness
+@GrahamcOfBorg eval
