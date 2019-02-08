@@ -1,27 +1,39 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradio: clean-up
-Date: Fri, 08 Feb 2019 16:50:25 +0000
-Message-ID: <55452.rc255151609@nixpkgs.nixlore.dev>
-In-Reply-To: <55452.patch.a16073e9832b@nixpkgs.nixlore.dev>
-References: <55452@nixpkgs.nixlore.dev> <55452.patch.a16073e9832b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix1: fix `perl-bindings` build
+Date: Fri, 08 Feb 2019 16:50:38 +0000
+Message-ID: <55146.rc255151714@nixpkgs.nixlore.dev>
+In-Reply-To: <55146.patch.8092ca8312c5@nixpkgs.nixlore.dev>
+References: <55146@nixpkgs.nixlore.dev> <55146.patch.8092ca8312c5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55452#discussion_r255151609
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55146#discussion_r255151714
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/gradio/default.nix b/pkgs/applications/audio/gradio/default.nix
-> @@ -51,15 +48,20 @@ in stdenv.mkDerivation rec {
-> [...]
-> +  '';
+> diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+> @@ -110,9 +110,7 @@ let
+>          outputsToInstall = [ "out" "man" ];
+>        };
 >  
-> -  enableParallelBuilding = true;
->    postInstall = ''
-> +    # Running commands from disabled in patchPhase meson_post_install.sh
-> +    gtk-update-icon-cache -qtf "$out"/share/icons/hicolor
-> +    update-desktop-database -q "$out"/share/applications
->      glib-compile-schemas "$out"/share/glib-2.0/schemas
+> -      passthru = {
+> -        inherit fromGit;
+> -
+> +      passthru = { inherit fromGit; } // (if includesPerl then { perl-bindings = nix; } else {
+>          perl-bindings = stdenv.mkDerivation {
 
-~~This will be done automatically by glib setup hook.~~
+Could push the conditional in and maybe make this a bit nicer?
+
+```nix
+{
+  # ...
+  passthru = {
+    inherit fromGit;
+    perl-bindings = if includesPerl then nix else stdenv.mkDerivation {
+      # ...
+    };
+  };
+  # ...
+}
+```
