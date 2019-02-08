@@ -1,27 +1,27 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] sourcehut: init
-Date: Fri, 08 Feb 2019 04:11:00 +0000
-Message-ID: <54425.rc254951057@nixpkgs.nixlore.dev>
-In-Reply-To: <54425.rc254949788@nixpkgs.nixlore.dev>
-References: <54425@nixpkgs.nixlore.dev> <54425.rc254949788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] z-lua: init at 1.7.0
+Date: Fri, 08 Feb 2019 07:34:22 +0000
+Message-ID: <54343.rc254976142@nixpkgs.nixlore.dev>
+In-Reply-To: <54343.patch.3a2d01cf0138@nixpkgs.nixlore.dev>
+References: <54343@nixpkgs.nixlore.dev> <54343.patch.3a2d01cf0138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54425#discussion_r254951057
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54343#discussion_r254976142
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/sourcehut/core.nix b/pkgs/applications/version-management/sourcehut/core.nix
-> @@ -0,0 +1,75 @@
+> diff --git a/pkgs/tools/misc/z-lua/default.nix b/pkgs/tools/misc/z-lua/default.nix
+> @@ -0,0 +1,32 @@
 > [...]
-> +    # Just a sample config
-> +    config = writeText "config.ini" ''
-> +      [meta.sr.ht]
-> +      origin=http://meta.sr.ht.local
-> +    '';
-> +  in ''
-> +    # Tests need config option "origin" from "meta.sr.ht"
-> +    cp ${config} config.ini
+> +  };
+> +
+> +  dontBuild = true;
+> +
+> +  buildInputs = [ lua ];
+> +
+> +  postPatch = ''
+> +    patchShebangs z.lua
 
-For example. Login/Register links seem to be broken.
+This usually happens automatically in `fixupPhase`
