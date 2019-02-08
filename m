@@ -1,50 +1,41 @@
 From: "Roman Volosatovs" <rvolosatovs@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] kbfs: 2.10.1 -> 2.11.0
-Date: Fri, 08 Feb 2019 03:41:28 +0000
-Message-ID: <55429.patch.697aed9d3bf1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] keybase: 2.10.1 -> 2.11.0
+Date: Fri, 08 Feb 2019 03:41:29 +0000
+Message-ID: <55429.patch.980ae050bf74@nixpkgs.nixlore.dev>
 In-Reply-To: <55429@nixpkgs.nixlore.dev>
 References: <55429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55429/commits/697aed9d3bf1356665fb69ea0f7a3432884d789e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55429/commits/980ae050bf745bbd4973b8f2989502c92e96a557
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a3a07429191533f578a4340e166b0fe6da2dc53a)
+(cherry picked from commit 563d4e2a770e824d57992d26957d78d1e5edc2e3)
 ---
- pkgs/tools/security/kbfs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/security/keybase/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/kbfs/default.nix b/pkgs/tools/security/kbfs/default.nix
-index e8824bd73fcd..7c96085d37f6 100644
---- a/pkgs/tools/security/kbfs/default.nix
-+++ b/pkgs/tools/security/kbfs/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/tools/security/keybase/default.nix b/pkgs/tools/security/keybase/default.nix
+index a13adad037d1..b27b4ac24c0a 100644
+--- a/pkgs/tools/security/keybase/default.nix
++++ b/pkgs/tools/security/keybase/default.nix
+@@ -5,7 +5,7 @@
  
  buildGoPackage rec {
-   name = "kbfs-${version}";
+   name = "keybase-${version}";
 -  version = "2.10.1";
 +  version = "2.11.0";
  
-   goPackagePath = "github.com/keybase/kbfs";
-   subPackages = [ "kbfsfuse" "kbfsgit/git-remote-keybase" ];
-@@ -13,7 +13,7 @@ buildGoPackage rec {
-     owner = "keybase";
-     repo = "kbfs";
-     rev = "v${version}";
--    sha256 = "0c03jm4pxqh4cfg1d7c833hdl8l57f1sbfqxwdq16y5s2cac1yss";
-+    sha256 = "1qlns7vpyj3ivm7d3vvlmx3iksl7hpcg87yh30f3n64c8jk0xc83";
+   goPackagePath = "github.com/keybase/client";
+   subPackages = [ "go/keybase" ];
+@@ -16,7 +16,7 @@ buildGoPackage rec {
+     owner  = "keybase";
+     repo   = "client";
+     rev    = "v${version}";
+-    sha256 = "1gfxnqzs8msxmykg1zrhrrl2slmb29gl7b8s4m2g44zxaj91gfi9";
++    sha256 = "1mj78cs6j0f1f86c71j4gdphas75j3rfaqygpy87dc40kc2yj0gd";
    };
  
-   buildFlags = [ "-tags production" ];
-@@ -22,7 +22,7 @@ buildGoPackage rec {
-     homepage = https://www.keybase.io;
-     description = "The Keybase FS FUSE driver";
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ bennofs np ];
-+    maintainers = with maintainers; [ rvolosatovs bennofs np ];
-     license = licenses.bsd3;
-   };
- }
+   buildInputs = lib.optionals stdenv.isDarwin [
