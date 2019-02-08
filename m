@@ -1,15 +1,15 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vte-ng: 0.50.2.a -> 0.54.2.a
-Date: Fri, 08 Feb 2019 00:29:46 +0000
-Message-ID: <55381.c461647352@nixpkgs.nixlore.dev>
-In-Reply-To: <55381@nixpkgs.nixlore.dev>
-References: <55381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-jenkins: 1.3.0 -> 1.4.0
+Date: Fri, 08 Feb 2019 00:47:20 +0000
+Message-ID: <55340.merged.1549586840@nixpkgs.nixlore.dev>
+In-Reply-To: <55340@nixpkgs.nixlore.dev>
+References: <55340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55381#issuecomment-461647352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55340
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build termite
+Merged into master as 895f9d3b732a036103caff84945b53359eba8392.
