@@ -1,34 +1,86 @@
-From: "refnil" <refnil@users.noreply.github.com>
+From: "Martin Lavoie" <broemartino@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Remove django 2.0
-Date: Sat, 09 Feb 2019 16:58:24 +0000
-Message-ID: <55484@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Django: 2.0 -> removed
+Date: Sat, 09 Feb 2019 16:58:25 +0000
+Message-ID: <55484.patch.8cf4803d5e4a@nixpkgs.nixlore.dev>
+In-Reply-To: <55484@nixpkgs.nixlore.dev>
+References: <55484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55484/commits/8cf4803d5e4aa6c6b937a23d55c7b7822150d9be
 X-GitHub-Login: refnil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Closing issue #54943. It wants to remove django 2.0 from nixos 19.03 because it will reach EOL soon. I did not find any package that depends on django 2.0 in nixpkgs.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Django 2.0 will reach EOL soon after the release of Nixos 19.03
+Close issue #54943
 ---
+ .../development/python-modules/django/2_0.nix | 43 -------------------
+ pkgs/top-level/python-packages.nix            |  4 --
+ 2 files changed, 47 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/django/2_0.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55484
-base-commit: 18d059a4ac001fbaa9c2abc750a2830a52e1dae5
+diff --git a/pkgs/development/python-modules/django/2_0.nix b/pkgs/development/python-modules/django/2_0.nix
+deleted file mode 100644
+index daabcefb6e92..000000000000
+--- a/pkgs/development/python-modules/django/2_0.nix
++++ /dev/null
+@@ -1,43 +0,0 @@
+-{ stdenv, buildPythonPackage, fetchPypi, substituteAll,
+-  isPy3k,
+-  geos, gdal, pytz,
+-  withGdal ? false
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "Django";
+-  version = "2.0.10";
+-
+-  disabled = !isPy3k;
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "0292a7ad7d8ffc9cfc6a77f043d2e81f5bbc360c0c4a1686e130ef3432437d23";
+-  };
+-
+-  patches = stdenv.lib.optionals withGdal [
+-    (substituteAll {
+-      src = ./1.10-gis-libs.template.patch;
+-      geos = geos;
+-      gdal = gdal;
+-      extension = stdenv.hostPlatform.extensions.sharedLibrary;
+-    })
+-  ];
+-
+-  # patch only $out/bin to avoid problems with starter templates (see #3134)
+-  postFixup = ''
+-    wrapPythonProgramsIn $out/bin "$out $pythonPath"
+-  '';
+-
+-  propagatedBuildInputs = [ pytz ];
+-
+-  # too complicated to setup
+-  doCheck = false;
+-
+-  meta = with stdenv.lib; {
+-    description = "A high-level Python Web framework";
+-    homepage = https://www.djangoproject.com/;
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [ georgewhewell ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7cc5e187764e..ea3e4261293e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2236,10 +2236,6 @@ in {
+     gdal = self.gdal;
+   };
+ 
+-  django_2_0 = callPackage ../development/python-modules/django/2_0.nix {
+-    gdal = self.gdal;
+-  };
+-
+   django_2_1 = callPackage ../development/python-modules/django/2_1.nix {
+     gdal = self.gdal;
+   };
