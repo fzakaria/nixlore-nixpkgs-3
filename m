@@ -1,15 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/35] Created a folder for radio-related applications
-Date: Sat, 09 Feb 2019 15:28:15 +0000
-Message-ID: <55483.c462053476@nixpkgs.nixlore.dev>
-In-Reply-To: <55483@nixpkgs.nixlore.dev>
-References: <55483@nixpkgs.nixlore.dev>
+Subject: Re: Home-assistant setup
+Date: Sat, 09 Feb 2019 15:28:47 +0000
+Message-ID: <55479.c462053531@nixpkgs.nixlore.dev>
+In-Reply-To: <55479@nixpkgs.nixlore.dev>
+References: <55479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55483#issuecomment-462053476
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55479#issuecomment-462053531
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, zero changed packages sounds good to me :smile:
+I also built your configuration on release-18.09, just using the home-assistant package from the unstable channel. I'm sorry but I couldn't reproduce the timeout.
