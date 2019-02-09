@@ -1,15 +1,15 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: adding python package in overlay via callPackage
-Date: Fri, 18 Jan 2019 16:07:58 +0000
-Message-ID: <30267.c455598537@nixpkgs.nixlore.dev>
-In-Reply-To: <30267@nixpkgs.nixlore.dev>
-References: <30267@nixpkgs.nixlore.dev>
+Subject: Re: KDE5 file transfer notifications dissapeared
+Date: Sat, 09 Feb 2019 02:01:54 +0000
+Message-ID: <30281.c462003167@nixpkgs.nixlore.dev>
+In-Reply-To: <30281@nixpkgs.nixlore.dev>
+References: <30281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30267#issuecomment-455598537
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30281#issuecomment-462003167
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@teto your example can be simplified with this PR https://github.com/NixOS/nixpkgs/pull/54266#issuecomment-455592425
+@frigatefreedom this appears to be fixed for me on 18.09. Can you please confirm and close?
