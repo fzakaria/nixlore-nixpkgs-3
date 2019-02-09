@@ -1,39 +1,40 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] webkitgtk: 2.22.5 -> 2.22.6
-Date: Sat, 09 Feb 2019 14:16:07 +0000
-Message-ID: <55481@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] webkitgtk: 2.22.5 -> 2.22.6
+Date: Sat, 09 Feb 2019 14:16:08 +0000
+Message-ID: <55481.patch.899d0634883f@nixpkgs.nixlore.dev>
+In-Reply-To: <55481@nixpkgs.nixlore.dev>
+References: <55481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55481/commits/899d0634883fe15b6b11bda3c1c6f27e59f488d2
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-changelog: https://webkitgtk.org/2019/02/09/webkitgtk2.22.6-released.html
-
-security advisory: https://webkitgtk.org/security/WSA-2019-0001.html
-
-###### Things done
-
-Built and tested that epiphany works.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/webkitgtk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55481
-base-commit: 655365d5391ec3b2408d4d5bdec2ade13bf9d176
+diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
+index 8baa6b0fc836..aa05161d19c0 100644
+--- a/pkgs/development/libraries/webkitgtk/default.nix
++++ b/pkgs/development/libraries/webkitgtk/default.nix
+@@ -15,7 +15,7 @@ assert stdenv.isDarwin -> !enableGtk2Plugins;
+ with stdenv.lib;
+ stdenv.mkDerivation rec {
+   name = "webkitgtk-${version}";
+-  version = "2.22.5";
++  version = "2.22.6";
+ 
+   meta = {
+     description = "Web content rendering engine, GTK+ port";
+@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://webkitgtk.org/releases/${name}.tar.xz";
+-    sha256 = "04ybyvaz5xhfkd2k65pc0sqizngjvd82j1p56wz3lz4a84zqdlwr";
++    sha256 = "0ny8azipr2dmdk79qrf4hvb2p4k5b3af38szjhmhg8mh1nfdp46z";
+   };
+ 
+   patches = optionals stdenv.isDarwin [
