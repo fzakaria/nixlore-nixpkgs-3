@@ -1,22 +1,34 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pyslurm: remove version check
-Date: Sat, 09 Feb 2019 01:32:14 +0000
-Message-ID: <55455.c462000379@nixpkgs.nixlore.dev>
-In-Reply-To: <55455@nixpkgs.nixlore.dev>
-References: <55455@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] waf: 2.0.13 -> 2.0.14
+Date: Sat, 09 Feb 2019 01:48:25 +0000
+Message-ID: <55469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55455#issuecomment-462000379
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55469
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree that the version check might be a bit too strict for patch-level updates but removing it maybe won't help for major version jumps of slurm.
-By removing the check we also bypass the QA of pyslurm.
-I am not convinced that just removing it is the best solution.
+###### Motivation for this change
+Bumping to the latest version
 
-Maybe @giovtorres can give some more insight, why pyslurm uses this version check the way it does?
+###### Things done
 
-> I agree this check is a pain and often useless, but why not just bump `slurm` and `pyslurm` atomically in PRs, as upstream intends? NixPkgs is ideally suited to be able to do this without too much hassle.
-You mean upgrading both packages at the same time?
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55469
+base-commit: 5c09d977c794d9243ddac17f6c429b5432431f8f
