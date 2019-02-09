@@ -1,44 +1,38 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.ocaml-migrate-parsetree: 1.1.0 -> 1.2.0
-Date: Sat, 09 Feb 2019 14:56:20 +0000
-Message-ID: <55482.patch.1c1defca9d23@nixpkgs.nixlore.dev>
-In-Reply-To: <55482@nixpkgs.nixlore.dev>
-References: <55482@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/35] Created a folder for radio-related applications
+Date: Sat, 09 Feb 2019 15:13:06 +0000
+Message-ID: <55483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55482/commits/1c1defca9d232167b55d1abb32d90092bda88046
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55483
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/ocaml-migrate-parsetree/default.nix     | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
+Most of the relevant ham radio applications tend to end up in misc, but there's a quite wide range of applications out there and I intend to package more of them up since nixpkgs is quite lacking in that field. Sure we have some of the beasts (like gnuradio) but we're still missing out on lots of them.
 
-diff --git a/pkgs/development/ocaml-modules/ocaml-migrate-parsetree/default.nix b/pkgs/development/ocaml-modules/ocaml-migrate-parsetree/default.nix
-index a9496576875c..38050bc09a12 100644
---- a/pkgs/development/ocaml-modules/ocaml-migrate-parsetree/default.nix
-+++ b/pkgs/development/ocaml-modules/ocaml-migrate-parsetree/default.nix
-@@ -1,17 +1,17 @@
--{ stdenv, fetchFromGitHub, buildDunePackage, result }:
-+{ stdenv, fetchFromGitHub, buildDunePackage, result, ppx_derivers }:
- 
- buildDunePackage rec {
-    pname = "ocaml-migrate-parsetree";
--   version = "1.1.0";
-+   version = "1.2.0";
- 
-    src = fetchFromGitHub {
-      owner = "ocaml-ppx";
-      repo = pname;
-      rev = "v${version}";
--     sha256 = "1d2n349d1cqm3dr09mwy5m9rfd4bkkqvri5i94wknpsrr35vnrr1";
-+     sha256 = "16kas19iwm4afijv3yxd250s08absabmdcb4yj57wc8r4fmzv5dm";
-    };
- 
--   propagatedBuildInputs = [ result ];
-+   propagatedBuildInputs = [ ppx_derivers result ];
- 
-    meta = {
-      description = "Convert OCaml parsetrees between different major versions";
+So this is my initial attempt to just gather existing derivations in one place.
+
+I'm pretty sure that there's no changed packages at all so I don't think there should be any rebuilds. But I will check this when the builder bot have done some work.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55483
+base-commit: b4c7f7e3c1d431dc4a42fe7da0c74430958ce6b4
