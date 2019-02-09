@@ -1,107 +1,109 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/35] soapyairspy: Move from misc to radio
-Date: Sat, 09 Feb 2019 15:13:24 +0000
-Message-ID: <55483.patch.c7b28eff51fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/35] soapybladerf: Move from misc to radio
+Date: Sat, 09 Feb 2019 15:13:25 +0000
+Message-ID: <55483.patch.b384e3d4745c@nixpkgs.nixlore.dev>
 In-Reply-To: <55483@nixpkgs.nixlore.dev>
 References: <55483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55483/commits/c7b28eff51fc3f6c81aca303e59e039a0758637e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55483/commits/b384e3d4745cbd0f5cbecde6301467f8e1ddfabb
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/misc/soapyairspy/default.nix | 30 -------------------
- .../radio/soapyairspy/default.nix             | 30 +++++++++++++++++++
+ .../misc/soapybladerf/default.nix             | 31 -------------------
+ .../radio/soapybladerf/default.nix            | 31 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 +-
- 3 files changed, 31 insertions(+), 31 deletions(-)
- delete mode 100644 pkgs/applications/misc/soapyairspy/default.nix
- create mode 100644 pkgs/applications/radio/soapyairspy/default.nix
+ 3 files changed, 32 insertions(+), 32 deletions(-)
+ delete mode 100644 pkgs/applications/misc/soapybladerf/default.nix
+ create mode 100644 pkgs/applications/radio/soapybladerf/default.nix
 
-diff --git a/pkgs/applications/misc/soapyairspy/default.nix b/pkgs/applications/misc/soapyairspy/default.nix
+diff --git a/pkgs/applications/misc/soapybladerf/default.nix b/pkgs/applications/misc/soapybladerf/default.nix
 deleted file mode 100644
-index 1d8056ca1e81..000000000000
---- a/pkgs/applications/misc/soapyairspy/default.nix
+index bab829e05e3a..000000000000
+--- a/pkgs/applications/misc/soapybladerf/default.nix
 +++ /dev/null
-@@ -1,30 +0,0 @@
--{ stdenv, fetchFromGitHub, cmake
--, airspy, soapysdr
+@@ -1,31 +0,0 @@
+-{ stdenv, fetchFromGitHub, cmake, pkgconfig
+-, libbladeRF, soapysdr
 -} :
 -
 -let
--  version = "0.1.2";
+-  version = "0.4.0";
 -
 -in stdenv.mkDerivation {
--  name = "soapyairspy-${version}";
+-  name = "soapybladerf-${version}";
 -
 -  src = fetchFromGitHub {
 -    owner = "pothosware";
--    repo = "SoapyAirspy";
--    rev = "soapy-airspy-${version}";
--    sha256 = "061r77vs6ywxbxfif12y6v5xkz6gcvbz9k060q12vmdh6sisdwk2";
+-    repo = "SoapyBladeRF";
+-    rev = "soapy-bladerf-${version}";
+-    sha256 = "1gf1azfydw033nlg2bgs9cbsbp9npjdrgjwlsffn0d9x0qbgxjqp";
 -  };
 -
--  nativeBuildInputs = [ cmake ];
--  buildInputs = [ airspy soapysdr ];
+-  nativeBuildInputs = [ cmake pkgconfig ];
+-  buildInputs = [ libbladeRF soapysdr ];
 -
 -  cmakeFlags = [ "-DSoapySDR_DIR=${soapysdr}/share/cmake/SoapySDR/" ];
 -
+-
 -  meta = with stdenv.lib; {
--    homepage = https://github.com/pothosware/SoapyAirspy;
--    description = "SoapySDR plugin for Airspy devices";
--    license = licenses.mit;
+-    homepage = https://github.com/pothosware/SoapyBladeRF;
+-    description = "SoapySDR plugin for BladeRF devices";
+-    license = licenses.lgpl21;
 -    maintainers = with maintainers; [ markuskowa ];
 -    platforms = platforms.linux;
 -  };
 -}
-diff --git a/pkgs/applications/radio/soapyairspy/default.nix b/pkgs/applications/radio/soapyairspy/default.nix
+diff --git a/pkgs/applications/radio/soapybladerf/default.nix b/pkgs/applications/radio/soapybladerf/default.nix
 new file mode 100644
-index 000000000000..1d8056ca1e81
+index 000000000000..bab829e05e3a
 --- /dev/null
-+++ b/pkgs/applications/radio/soapyairspy/default.nix
-@@ -0,0 +1,30 @@
-+{ stdenv, fetchFromGitHub, cmake
-+, airspy, soapysdr
++++ b/pkgs/applications/radio/soapybladerf/default.nix
+@@ -0,0 +1,31 @@
++{ stdenv, fetchFromGitHub, cmake, pkgconfig
++, libbladeRF, soapysdr
 +} :
 +
 +let
-+  version = "0.1.2";
++  version = "0.4.0";
 +
 +in stdenv.mkDerivation {
-+  name = "soapyairspy-${version}";
++  name = "soapybladerf-${version}";
 +
 +  src = fetchFromGitHub {
 +    owner = "pothosware";
-+    repo = "SoapyAirspy";
-+    rev = "soapy-airspy-${version}";
-+    sha256 = "061r77vs6ywxbxfif12y6v5xkz6gcvbz9k060q12vmdh6sisdwk2";
++    repo = "SoapyBladeRF";
++    rev = "soapy-bladerf-${version}";
++    sha256 = "1gf1azfydw033nlg2bgs9cbsbp9npjdrgjwlsffn0d9x0qbgxjqp";
 +  };
 +
-+  nativeBuildInputs = [ cmake ];
-+  buildInputs = [ airspy soapysdr ];
++  nativeBuildInputs = [ cmake pkgconfig ];
++  buildInputs = [ libbladeRF soapysdr ];
 +
 +  cmakeFlags = [ "-DSoapySDR_DIR=${soapysdr}/share/cmake/SoapySDR/" ];
 +
++
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/pothosware/SoapyAirspy;
-+    description = "SoapySDR plugin for Airspy devices";
-+    license = licenses.mit;
++    homepage = https://github.com/pothosware/SoapyBladeRF;
++    description = "SoapySDR plugin for BladeRF devices";
++    license = licenses.lgpl21;
 +    maintainers = with maintainers; [ markuskowa ];
 +    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 880ca9d442d4..3fe7398124b2 100644
+index 3fe7398124b2..8e0db70790dc 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -12554,7 +12554,7 @@ in
+@@ -12556,7 +12556,7 @@ in
  
-   snappy = callPackage ../development/libraries/snappy { };
+   soapyairspy = callPackage ../applications/radio/soapyairspy { };
  
--  soapyairspy = callPackage ../applications/misc/soapyairspy { };
-+  soapyairspy = callPackage ../applications/radio/soapyairspy { };
+-  soapybladerf = callPackage ../applications/misc/soapybladerf { };
++  soapybladerf = callPackage ../applications/radio/soapybladerf { };
  
-   soapybladerf = callPackage ../applications/misc/soapybladerf { };
+   soapyhackrf = callPackage ../applications/misc/soapyhackrf { };
  
