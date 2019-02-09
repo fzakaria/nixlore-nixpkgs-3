@@ -1,38 +1,131 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/35] Created a folder for radio-related applications
-Date: Sat, 09 Feb 2019 15:13:06 +0000
-Message-ID: <55483@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/35] dmrconfig: Move from misc to radio
+Date: Sat, 09 Feb 2019 15:13:07 +0000
+Message-ID: <55483.patch.65d19fb3e55a@nixpkgs.nixlore.dev>
+In-Reply-To: <55483@nixpkgs.nixlore.dev>
+References: <55483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55483/commits/65d19fb3e55ad9fa99c438b158e316788bdaf82b
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Most of the relevant ham radio applications tend to end up in misc, but there's a quite wide range of applications out there and I intend to package more of them up since nixpkgs is quite lacking in that field. Sure we have some of the beasts (like gnuradio) but we're still missing out on lots of them.
-
-So this is my initial attempt to just gather existing derivations in one place.
-
-I'm pretty sure that there's no changed packages at all so I don't think there should be any rebuilds. But I will check this when the builder bot have done some work.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/dmrconfig/default.nix  | 42 -------------------
+ pkgs/applications/radio/dmrconfig/default.nix | 42 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 3 files changed, 43 insertions(+), 43 deletions(-)
+ delete mode 100644 pkgs/applications/misc/dmrconfig/default.nix
+ create mode 100644 pkgs/applications/radio/dmrconfig/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55483
-base-commit: b4c7f7e3c1d431dc4a42fe7da0c74430958ce6b4
+diff --git a/pkgs/applications/misc/dmrconfig/default.nix b/pkgs/applications/misc/dmrconfig/default.nix
+deleted file mode 100644
+index 7125e37f7f95..000000000000
+--- a/pkgs/applications/misc/dmrconfig/default.nix
++++ /dev/null
+@@ -1,42 +0,0 @@
+-{ stdenv, fetchFromGitHub
+-, libusb1, systemd }:
+-
+-stdenv.mkDerivation rec {
+-  name = "dmrconfig-${version}";
+-  version = "1.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "sergev";
+-    repo = "dmrconfig";
+-    rev = version;
+-    sha256 = "1qwix75z749628w583fwp7m7kxbj0k3g159sxb7vgqxbadqqz1ab";
+-  };
+-
+-  buildInputs = [
+-    libusb1 systemd
+-  ];
+-
+-  preConfigure = ''
+-    substituteInPlace Makefile \
+-      --replace /usr/local/bin/dmrconfig $out/bin/dmrconfig
+-  '';
+-
+-  makeFlags = "VERSION=${version} GITCOUNT=0";
+-
+-  installPhase = ''
+-    mkdir -p $out/bin $out/lib/udev/rules.d
+-    make install
+-    install 99-dmr.rules $out/lib/udev/rules.d/99-dmr.rules
+-  '';
+-
+-  meta = with stdenv.lib; {
+-    description = "Configuration utility for DMR radios";
+-    longDescription = ''
+-      DMRconfig is a utility for programming digital radios via USB programming cable.
+-    '';
+-    homepage = https://github.com/sergev/dmrconfig;
+-    license = licenses.asl20;
+-    maintainers = [ maintainers.etu ];
+-    platforms = platforms.linux;
+-  };
+-}
+diff --git a/pkgs/applications/radio/dmrconfig/default.nix b/pkgs/applications/radio/dmrconfig/default.nix
+new file mode 100644
+index 000000000000..7125e37f7f95
+--- /dev/null
++++ b/pkgs/applications/radio/dmrconfig/default.nix
+@@ -0,0 +1,42 @@
++{ stdenv, fetchFromGitHub
++, libusb1, systemd }:
++
++stdenv.mkDerivation rec {
++  name = "dmrconfig-${version}";
++  version = "1.1";
++
++  src = fetchFromGitHub {
++    owner = "sergev";
++    repo = "dmrconfig";
++    rev = version;
++    sha256 = "1qwix75z749628w583fwp7m7kxbj0k3g159sxb7vgqxbadqqz1ab";
++  };
++
++  buildInputs = [
++    libusb1 systemd
++  ];
++
++  preConfigure = ''
++    substituteInPlace Makefile \
++      --replace /usr/local/bin/dmrconfig $out/bin/dmrconfig
++  '';
++
++  makeFlags = "VERSION=${version} GITCOUNT=0";
++
++  installPhase = ''
++    mkdir -p $out/bin $out/lib/udev/rules.d
++    make install
++    install 99-dmr.rules $out/lib/udev/rules.d/99-dmr.rules
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Configuration utility for DMR radios";
++    longDescription = ''
++      DMRconfig is a utility for programming digital radios via USB programming cable.
++    '';
++    homepage = https://github.com/sergev/dmrconfig;
++    license = licenses.asl20;
++    maintainers = [ maintainers.etu ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b0513ce3b292..f207bbb8d819 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16588,7 +16588,7 @@ in
+     inherit (python3Packages) buildPythonApplication requests;
+   };
+ 
+-  dmrconfig = callPackage ../applications/misc/dmrconfig { };
++  dmrconfig = callPackage ../applications/radio/dmrconfig { };
+ 
+   dmtx-utils = callPackage (callPackage ../tools/graphics/dmtx-utils) {
+   };
