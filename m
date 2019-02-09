@@ -1,15 +1,15 @@
-From: "winpat" <winpat@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dirvish: init at 1.2.1
-Date: Sat, 09 Feb 2019 21:50:16 +0000
-Message-ID: <55488.c462082420@nixpkgs.nixlore.dev>
-In-Reply-To: <55488@nixpkgs.nixlore.dev>
-References: <55488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xautolock: improve doc of time parameer
+Date: Sat, 09 Feb 2019 21:55:43 +0000
+Message-ID: <55491.merged.1549749343@nixpkgs.nixlore.dev>
+In-Reply-To: <55491@nixpkgs.nixlore.dev>
+References: <55491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55488#issuecomment-462082420
-X-GitHub-Login: winpat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55491
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thefloweringash Cool! I will have a look at your gist tomorrow in detail.
+Merged into master as 2aa0ba2c9b38449b09cdb64d2e320a1dfa28b85c.
