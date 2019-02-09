@@ -1,17 +1,33 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pyslurm: remove version check
-Date: Sat, 09 Feb 2019 22:36:46 +0000
-Message-ID: <55455.c462085724@nixpkgs.nixlore.dev>
-In-Reply-To: <55455@nixpkgs.nixlore.dev>
-References: <55455@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix-script: init at 2015-09-22
+Date: Sat, 09 Feb 2019 23:34:23 +0000
+Message-ID: <55495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55455#issuecomment-462085724
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55495
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@giovtorres thanks for the fix.
+###### Motivation for this change
+Figured it was time to move this into nixpkgs
 
-@veprbl we can take https://github.com/PySlurm/pyslurm/commit/d3703f2d58b5177d29092fe1aae1f7a96da61765 instead.
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using (none)
+- [x] Tested execution of all binary files
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55495
+base-commit: 2aa0ba2c9b38449b09cdb64d2e320a1dfa28b85c
