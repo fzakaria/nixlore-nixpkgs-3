@@ -1,15 +1,15 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pipenv doesn't propagate packages like pip
-Date: Wed, 06 Feb 2019 23:51:17 +0000
-Message-ID: <33713.closed.1549497077@nixpkgs.nixlore.dev>
-In-Reply-To: <33713@nixpkgs.nixlore.dev>
-References: <33713@nixpkgs.nixlore.dev>
+Subject: Re: apache solr: CVE-2017-12629 & CVE-2017-3163
+Date: Sat, 09 Feb 2019 00:55:07 +0000
+Message-ID: <33876.c461995970@nixpkgs.nixlore.dev>
+In-Reply-To: <33876@nixpkgs.nixlore.dev>
+References: <33876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33713
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33876#issuecomment-461995970
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@andir no reply so let's mark riak as insecure and close this?
