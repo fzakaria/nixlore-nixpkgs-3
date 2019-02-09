@@ -1,15 +1,15 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.assimulo: init at 3.0 [WIP] [Help needed]
-Date: Sat, 09 Feb 2019 06:20:29 +0000
-Message-ID: <55408.c462018164@nixpkgs.nixlore.dev>
-In-Reply-To: <55408@nixpkgs.nixlore.dev>
-References: <55408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] NixOS: Run Docker containers as declarative systemd services
+Date: Sat, 09 Feb 2019 06:55:42 +0000
+Message-ID: <55179.c462020015@nixpkgs.nixlore.dev>
+In-Reply-To: <55179@nixpkgs.nixlore.dev>
+References: <55179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55408#issuecomment-462018164
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55179#issuecomment-462020015
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure if I could patch it so that it'd use the shared libraries. Could try that if it sounds like something that could potentially work.
+I've added a nixos test for the basic functionality.
