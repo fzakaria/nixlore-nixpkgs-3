@@ -1,15 +1,15 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to change transmission service default download directory
-Date: Sat, 09 Feb 2019 11:30:13 +0000
-Message-ID: <41643.c462036541@nixpkgs.nixlore.dev>
-In-Reply-To: <41643@nixpkgs.nixlore.dev>
-References: <41643@nixpkgs.nixlore.dev>
+Subject: Re: rabbitmq-server 3.6.x has reached end of life
+Date: Sat, 09 Feb 2019 11:35:43 +0000
+Message-ID: <41832.c462036892@nixpkgs.nixlore.dev>
+In-Reply-To: <41832@nixpkgs.nixlore.dev>
+References: <41832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41643#issuecomment-462036541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41832#issuecomment-462036892
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@savorocks this has been fixed so please close ticket.
+@joehealy this can be closed as the package has been updated as requested in master.
