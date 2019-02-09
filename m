@@ -1,15 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "robx" <robx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xautolock: improve doc of time parameer
-Date: Sat, 09 Feb 2019 21:56:09 +0000
-Message-ID: <55491.c462082838@nixpkgs.nixlore.dev>
-In-Reply-To: <55491@nixpkgs.nixlore.dev>
-References: <55491@nixpkgs.nixlore.dev>
+Subject: Re: jq manpage not linked
+Date: Sat, 09 Feb 2019 22:23:12 +0000
+Message-ID: <55478.c462084776@nixpkgs.nixlore.dev>
+In-Reply-To: <55478@nixpkgs.nixlore.dev>
+References: <55478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55491#issuecomment-462082838
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55478#issuecomment-462084776
+X-GitHub-Login: robx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! When I did set this up (for myself in my config) I didn't know which unit it was. So this is handy :-)
+Oh good. Should have run `nix-channel --update` before reporting, can confirm it works now. Sorry for the noise.
