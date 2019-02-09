@@ -1,39 +1,40 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lego: 2.0.1 -> 2.2.0
-Date: Sat, 09 Feb 2019 19:56:40 +0000
-Message-ID: <55493.patch.e3bd1dd52c1b@nixpkgs.nixlore.dev>
-In-Reply-To: <55493@nixpkgs.nixlore.dev>
-References: <55493@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Add myself as maintainer to several packages
+Date: Sat, 09 Feb 2019 20:02:13 +0000
+Message-ID: <55494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55493/commits/e3bd1dd52c1b1ba813075b8846601dff106c64a4
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55494
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/lego/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Those are programs I use regularly and I want get notified by r-ryantm when a new update comes in (also nice to keep an overview on repology).
 
-diff --git a/pkgs/tools/admin/lego/default.nix b/pkgs/tools/admin/lego/default.nix
-index e1964b2f1611..b066ab468974 100644
---- a/pkgs/tools/admin/lego/default.nix
-+++ b/pkgs/tools/admin/lego/default.nix
-@@ -2,14 +2,14 @@
- 
- buildGoPackage rec {
-   name = "lego-${version}";
--  version = "2.0.1";
-+  version = "2.2.0";
-   rev = "v${version}";
- 
-   src = fetchFromGitHub {
-     inherit rev;
-     owner = "xenolf";
-     repo = "lego";
--    sha256 = "17q5j2zxc2c0xw8pfhnls67dmwrkicjmd2jdyim3fhi5cgxl9h93";
-+    sha256 = "1bb4kjkbphay63z83a4z2859qrlrx2h7n3rgia17fhy38xp5zzqp";
-   };
- 
-   goPackagePath = "github.com/xenolf/lego";
+###### Things done
+
+* snapper
+* qgit
+* texmaker
+* welle-io
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+CC @ck3d @peterhoeg @cfouche @tstrobel
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55494
+base-commit: 64825dfd26ace38ffa2c0de971a5fafb87fdfd30
