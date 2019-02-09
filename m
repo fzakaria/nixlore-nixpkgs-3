@@ -1,30 +1,17 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "jackTaw88" <jackTaw88@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nheko: add meta.homepage
-Date: Sat, 09 Feb 2019 07:38:36 +0000
-Message-ID: <55472.patch.e79c1f5530b6@nixpkgs.nixlore.dev>
-In-Reply-To: <55472@nixpkgs.nixlore.dev>
-References: <55472@nixpkgs.nixlore.dev>
+Subject: Re: "git-gui" is not inside gitAndTools.gitFull package
+Date: Sat, 09 Feb 2019 07:41:15 +0000
+Message-ID: <55071.c462022567@nixpkgs.nixlore.dev>
+In-Reply-To: <55071@nixpkgs.nixlore.dev>
+References: <55071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55472/commits/e79c1f5530b64f597c6b9061019a6e6599dea1b3
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55071#issuecomment-462022567
+X-GitHub-Login: jackTaw88
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/networking/instant-messengers/nheko/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+@hedning the file /libexec/git-core/git-gui exist. How I did not found this before. Thank you. I will create a symbolic link to desktop. But I think there is a bug here. Because I installed gitfull on my 2 machines. The same problem exist.
 
-diff --git a/pkgs/applications/networking/instant-messengers/nheko/default.nix b/pkgs/applications/networking/instant-messengers/nheko/default.nix
-index ec9105f96341..4a669f127e54 100644
---- a/pkgs/applications/networking/instant-messengers/nheko/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/nheko/default.nix
-@@ -67,6 +67,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     description = "Desktop client for the Matrix protocol";
-+    homepage = https://github.com/Nheko-Reborn/nheko;
-     maintainers = with maintainers; [ ekleog fpletz ];
-     platforms = platforms.unix;
-     license = licenses.gpl3Plus;
+Thank you
