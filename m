@@ -1,15 +1,17 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jq manpage not linked
-Date: Sat, 09 Feb 2019 17:04:19 +0000
-Message-ID: <55478.c462061122@nixpkgs.nixlore.dev>
-In-Reply-To: <55478@nixpkgs.nixlore.dev>
-References: <55478@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] binutils: 2.31.1 -> 2.32
+Date: Sat, 09 Feb 2019 17:07:39 +0000
+Message-ID: <55485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55478#issuecomment-462061122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55485
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe this was fixed with https://github.com/NixOS/nixpkgs/pull/35884.
+Fixes #51293.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55485
+base-commit: 5c09d977c794d9243ddac17f6c429b5432431f8f
