@@ -1,34 +1,30 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nheko: 0.6.2 -> 0.6.3
-Date: Sat, 09 Feb 2019 07:38:35 +0000
-Message-ID: <55472@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nheko: add meta.homepage
+Date: Sat, 09 Feb 2019 07:38:36 +0000
+Message-ID: <55472.patch.e79c1f5530b6@nixpkgs.nixlore.dev>
+In-Reply-To: <55472@nixpkgs.nixlore.dev>
+References: <55472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55472/commits/e79c1f5530b64f597c6b9061019a6e6599dea1b3
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/Nheko-Reborn/nheko/releases/tag/v0.6.3
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../applications/networking/instant-messengers/nheko/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55472
-base-commit: dd16dcb316646db83f0d0d263613a0fcd0a66cb8
+diff --git a/pkgs/applications/networking/instant-messengers/nheko/default.nix b/pkgs/applications/networking/instant-messengers/nheko/default.nix
+index ec9105f96341..4a669f127e54 100644
+--- a/pkgs/applications/networking/instant-messengers/nheko/default.nix
++++ b/pkgs/applications/networking/instant-messengers/nheko/default.nix
+@@ -67,6 +67,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with stdenv.lib; {
+     description = "Desktop client for the Matrix protocol";
++    homepage = https://github.com/Nheko-Reborn/nheko;
+     maintainers = with maintainers; [ ekleog fpletz ];
+     platforms = platforms.unix;
+     license = licenses.gpl3Plus;
