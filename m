@@ -1,31 +1,31 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/35] flmsg: Move from misc to radio
-Date: Sat, 09 Feb 2019 15:13:12 +0000
-Message-ID: <55483.patch.5ee412944c83@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/35] flwrap: Move from misc to radio
+Date: Sat, 09 Feb 2019 15:13:13 +0000
+Message-ID: <55483.patch.0dbf08ab6479@nixpkgs.nixlore.dev>
 In-Reply-To: <55483@nixpkgs.nixlore.dev>
 References: <55483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55483/commits/5ee412944c83ec689c1261745b1036de4ea5cd12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55483/commits/0dbf08ab64797c89f2880db7082db82b70921e65
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/flmsg/default.nix  | 33 -----------------------
- pkgs/applications/radio/flmsg/default.nix | 33 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 +-
- 3 files changed, 34 insertions(+), 34 deletions(-)
- delete mode 100644 pkgs/applications/misc/flmsg/default.nix
- create mode 100644 pkgs/applications/radio/flmsg/default.nix
+ pkgs/applications/misc/flwrap/default.nix  | 34 ----------------------
+ pkgs/applications/radio/flwrap/default.nix | 34 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 +-
+ 3 files changed, 35 insertions(+), 35 deletions(-)
+ delete mode 100644 pkgs/applications/misc/flwrap/default.nix
+ create mode 100644 pkgs/applications/radio/flwrap/default.nix
 
-diff --git a/pkgs/applications/misc/flmsg/default.nix b/pkgs/applications/misc/flmsg/default.nix
+diff --git a/pkgs/applications/misc/flwrap/default.nix b/pkgs/applications/misc/flwrap/default.nix
 deleted file mode 100644
-index 239d392c374e..000000000000
---- a/pkgs/applications/misc/flmsg/default.nix
+index b96f3c2b3278..000000000000
+--- a/pkgs/applications/misc/flwrap/default.nix
 +++ /dev/null
-@@ -1,33 +0,0 @@
+@@ -1,34 +0,0 @@
 -{ stdenv
 -, fetchurl
 -, fltk13
@@ -34,12 +34,13 @@ index 239d392c374e..000000000000
 -}:
 -
 -stdenv.mkDerivation rec {
--  version = "4.0.8";
--  pname = "flmsg";
+-  version = "1.3.5";
+-  pname = "flwrap";
+-  name = "${pname}-${version}";
 -
 -  src = fetchurl {
--    url = "mirror://sourceforge/fldigi/${pname}-${version}.tar.gz";
--    sha256 = "1yy9z6mchs7r3x108z5rp0h6a18zjqrn9zq5x72qwqh1byjnfwc8";
+-    url = "mirror://sourceforge/fldigi/${name}.tar.gz";
+-    sha256 = "0qqivqkkravcg7j45740xfky2q3k7czqpkj6y364qff424q2pppg";
 -  };
 -
 -  buildInputs = [
@@ -52,19 +53,19 @@ index 239d392c374e..000000000000
 -  ];
 -
 -  meta = {
--    description = "Digital modem message program";
+-    description = "Digital modem file transfer program";
 -    homepage = https://sourceforge.net/projects/fldigi/;
 -    license = stdenv.lib.licenses.gpl3Plus;
 -    maintainers = with stdenv.lib.maintainers; [ dysinger ];
 -    platforms = stdenv.lib.platforms.linux;
 -  };
 -}
-diff --git a/pkgs/applications/radio/flmsg/default.nix b/pkgs/applications/radio/flmsg/default.nix
+diff --git a/pkgs/applications/radio/flwrap/default.nix b/pkgs/applications/radio/flwrap/default.nix
 new file mode 100644
-index 000000000000..239d392c374e
+index 000000000000..b96f3c2b3278
 --- /dev/null
-+++ b/pkgs/applications/radio/flmsg/default.nix
-@@ -0,0 +1,33 @@
++++ b/pkgs/applications/radio/flwrap/default.nix
+@@ -0,0 +1,34 @@
 +{ stdenv
 +, fetchurl
 +, fltk13
@@ -73,12 +74,13 @@ index 000000000000..239d392c374e
 +}:
 +
 +stdenv.mkDerivation rec {
-+  version = "4.0.8";
-+  pname = "flmsg";
++  version = "1.3.5";
++  pname = "flwrap";
++  name = "${pname}-${version}";
 +
 +  src = fetchurl {
-+    url = "mirror://sourceforge/fldigi/${pname}-${version}.tar.gz";
-+    sha256 = "1yy9z6mchs7r3x108z5rp0h6a18zjqrn9zq5x72qwqh1byjnfwc8";
++    url = "mirror://sourceforge/fldigi/${name}.tar.gz";
++    sha256 = "0qqivqkkravcg7j45740xfky2q3k7czqpkj6y364qff424q2pppg";
 +  };
 +
 +  buildInputs = [
@@ -91,7 +93,7 @@ index 000000000000..239d392c374e
 +  ];
 +
 +  meta = {
-+    description = "Digital modem message program";
++    description = "Digital modem file transfer program";
 +    homepage = https://sourceforge.net/projects/fldigi/;
 +    license = stdenv.lib.licenses.gpl3Plus;
 +    maintainers = with stdenv.lib.maintainers; [ dysinger ];
@@ -99,15 +101,15 @@ index 000000000000..239d392c374e
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8f9eb7c3647d..9b041bac9725 100644
+index 9b041bac9725..4723527ddaf8 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -17022,7 +17022,7 @@ in
- 
-   fllog = callPackage ../applications/radio/fllog { };
- 
--  flmsg = callPackage ../applications/misc/flmsg { };
-+  flmsg = callPackage ../applications/radio/flmsg { };
+@@ -17026,7 +17026,7 @@ in
  
    flrig = callPackage ../applications/radio/flrig { };
  
+-  flwrap = callPackage ../applications/misc/flwrap { };
++  flwrap = callPackage ../applications/radio/flwrap { };
+ 
+   fluidsynth = callPackage ../applications/audio/fluidsynth {
+      inherit (darwin.apple_sdk.frameworks) AudioUnit CoreAudio CoreMIDI CoreServices;
