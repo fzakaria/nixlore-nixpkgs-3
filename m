@@ -1,15 +1,18 @@
-From: "sbourdeauducq" <sbourdeauducq@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildRustPackage does not apply patches
-Date: Sat, 02 Feb 2019 09:17:12 +0000
-Message-ID: <36952.c459949781@nixpkgs.nixlore.dev>
-In-Reply-To: <36952@nixpkgs.nixlore.dev>
-References: <36952@nixpkgs.nixlore.dev>
+Subject: Re: Adding KDE's KTouch typing tutor
+Date: Sat, 09 Feb 2019 11:15:51 +0000
+Message-ID: <36984.c462035616@nixpkgs.nixlore.dev>
+In-Reply-To: <36984@nixpkgs.nixlore.dev>
+References: <36984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36952#issuecomment-459949781
-X-GitHub-Login: sbourdeauducq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36984#issuecomment-462035616
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@BadDecisionsAlex @matthiasbeyer use ``cargoPatches``.
+@probitlabs the ktouch package is under kdeApplications, so:
+`nix-env -iA nixos.kdeApplications.ktouch`
+
+Please close this issue.
