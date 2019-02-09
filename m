@@ -1,30 +1,20 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/bamf: generate bamf-2.index
-Date: Sat, 09 Feb 2019 05:52:50 +0000
-Message-ID: <55470.rc255288924@nixpkgs.nixlore.dev>
-In-Reply-To: <55470.patch.41c9910b75af@nixpkgs.nixlore.dev>
-References: <55470@nixpkgs.nixlore.dev> <55470.patch.41c9910b75af@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.assimulo: init at 3.0 [WIP] [Help needed]
+Date: Sat, 09 Feb 2019 06:18:35 +0000
+Message-ID: <55408.c462018073@nixpkgs.nixlore.dev>
+In-Reply-To: <55408@nixpkgs.nixlore.dev>
+References: <55408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55470#discussion_r255288924
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55408#issuecomment-462018073
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktops/bamf.nix b/nixos/modules/services/desktops/bamf.nix
-> @@ -19,5 +19,12 @@ with lib;
->      services.dbus.packages = [ pkgs.bamf ];
->  
->      systemd.packages = [ pkgs.bamf ];
-> +
-> +    environment.extraSetup = ''
-> +      if [ -w $out/share/applications ]; then
-> +          echo "Rebuilding bamf-2.index..."
-> +          ${pkgs.bamf.passthru.update-index} $out/share/applications > $out/share/applications/bamf-2.index
+Yeah, I would. However, I had a few issues with that when I tried:
 
-`passthru` should not be used when referring to a key from there
+- Assimulo wants static versions of the libraries. I wasn't sure how to get a static version of openblas.
+- Assimulo expects to find `liblapack.a`, that's hard-coded, as far as I can see. Perhaps removing that with a patch could help.
 
-```suggestion
-          ${pkgs.bamf.update-index} $out/share/applications > $out/share/applications/bamf-2.index
-```
+Given both of these issues, I thought why not just use libblas.a and liblapack.a as they are available. Is there something wrong with them?
