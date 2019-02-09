@@ -1,15 +1,17 @@
-From: "mpickering" <mpickering@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: idris package missing gmp.h, can't compile hello world.
-Date: Sat, 09 Feb 2019 00:16:48 +0000
-Message-ID: <54579.c461990264@nixpkgs.nixlore.dev>
-In-Reply-To: <54579@nixpkgs.nixlore.dev>
-References: <54579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ms-vscode.cpptools: 0.20.1 -> 0.21.0
+Date: Sat, 09 Feb 2019 02:42:21 +0000
+Message-ID: <54751.c462006416@nixpkgs.nixlore.dev>
+In-Reply-To: <54751@nixpkgs.nixlore.dev>
+References: <54751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54579#issuecomment-461990264
-X-GitHub-Login: mpickering
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54751#issuecomment-462006416
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ar1a You are meant to use `idrisPackages.with-packages` to install additional packages with the compiler. I don't understand why the `idris` attribute it broken though from a brief look.
+> Just checked the build log, I get it as well, however, `miDebuggerPath` seems to be patched up all nicely in `package.json` so that might just be a redundant piece of code?
+
+Possibly, If the result looks right I see no reason not to merge this :+1:
