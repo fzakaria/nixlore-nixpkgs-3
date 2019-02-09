@@ -1,107 +1,154 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/35] soapyrtlsdr: Move from misc to radio
-Date: Sat, 09 Feb 2019 15:13:28 +0000
-Message-ID: <55483.patch.3bfd4c43bc79@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/35] soapysdr: Move from misc to radio
+Date: Sat, 09 Feb 2019 15:13:29 +0000
+Message-ID: <55483.patch.735a9ae56e38@nixpkgs.nixlore.dev>
 In-Reply-To: <55483@nixpkgs.nixlore.dev>
 References: <55483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55483/commits/3bfd4c43bc79b9edf90c3898188c48296265db29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55483/commits/735a9ae56e380c520c0e8ef6ec6a8cfdf909f011
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/misc/soapyrtlsdr/default.nix | 30 -------------------
- .../radio/soapyrtlsdr/default.nix             | 30 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +-
- 3 files changed, 31 insertions(+), 31 deletions(-)
- delete mode 100644 pkgs/applications/misc/soapyrtlsdr/default.nix
- create mode 100644 pkgs/applications/radio/soapyrtlsdr/default.nix
+ pkgs/applications/misc/soapysdr/default.nix  | 51 --------------------
+ pkgs/applications/radio/soapysdr/default.nix | 51 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  4 +-
+ 3 files changed, 53 insertions(+), 53 deletions(-)
+ delete mode 100644 pkgs/applications/misc/soapysdr/default.nix
+ create mode 100644 pkgs/applications/radio/soapysdr/default.nix
 
-diff --git a/pkgs/applications/misc/soapyrtlsdr/default.nix b/pkgs/applications/misc/soapyrtlsdr/default.nix
+diff --git a/pkgs/applications/misc/soapysdr/default.nix b/pkgs/applications/misc/soapysdr/default.nix
 deleted file mode 100644
-index d85fe347cd74..000000000000
---- a/pkgs/applications/misc/soapyrtlsdr/default.nix
+index 6754e8f2a55c..000000000000
+--- a/pkgs/applications/misc/soapysdr/default.nix
 +++ /dev/null
-@@ -1,30 +0,0 @@
--{ stdenv, fetchFromGitHub, cmake, pkgconfig
--, rtl-sdr, soapysdr
+@@ -1,51 +0,0 @@
+-{ stdenv, lib, lndir, makeWrapper
+-, fetchFromGitHub, cmake
+-, libusb, pkgconfig
+-, python, swig2, numpy, ncurses
+-, extraPackages ? []
 -} :
 -
 -let
--  version = "0.3.0";
+-
+-  version = "0.7.1";
+-  modulesVersion = with lib; versions.major version + "." + versions.minor version;
+-  modulesPath = "lib/SoapySDR/modules" + modulesVersion;
+-  extraPackagesSearchPath = lib.makeSearchPath modulesPath extraPackages;
 -
 -in stdenv.mkDerivation {
--  name = "soapyrtlsdr-${version}";
+-  name = "soapysdr-${version}";
 -
 -  src = fetchFromGitHub {
 -    owner = "pothosware";
--    repo = "SoapyRTLSDR";
--    rev = "soapy-rtlsdr-${version}";
--    sha256 = "15j0s7apbg9cjr6rcbr058kl0r3szwzf00ixcbykxb77fh7c6r9w";
+-    repo = "SoapySDR";
+-    rev = "soapy-sdr-${version}";
+-    sha256 = "1rbnd3w12kzsh94fiywyn4vch7h0kf75m88fi6nq992b3vnmiwvl";
 -  };
 -
--  nativeBuildInputs = [ cmake pkgconfig ];
--  buildInputs = [ rtl-sdr soapysdr ];
+-  nativeBuildInputs = [ cmake makeWrapper pkgconfig ];
+-  buildInputs = [ libusb ncurses numpy python swig2 ];
 -
--  cmakeFlags = [ "-DSoapySDR_DIR=${soapysdr}/share/cmake/SoapySDR/" ];
+-  cmakeFlags = [
+-    "-DCMAKE_BUILD_TYPE=Release"
+-    "-DUSE_PYTHON_CONFIG=ON"
+-  ];
+-
+-  postFixup = lib.optionalString (lib.length extraPackages != 0) ''
+-    # Join all plugins via symlinking
+-    for i in ${toString extraPackages}; do
+-      ${lndir}/bin/lndir -silent $i $out
+-    done
+-    # Needed for at least the remote plugin server
+-    for file in $out/bin/*; do
+-        wrapProgram "$file" --prefix SOAPY_SDR_PLUGIN_PATH : ${extraPackagesSearchPath}
+-    done
+-  '';
 -
 -  meta = with stdenv.lib; {
--    homepage = https://github.com/pothosware/SoapyRTLSDR;
--    description = "SoapySDR plugin for RTL-SDR devices";
--    license = licenses.mit;
--    maintainers = with maintainers; [ ragge ];
+-    homepage = https://github.com/pothosware/SoapySDR;
+-    description = "Vendor and platform neutral SDR support library";
+-    license = licenses.boost;
+-    maintainers = with maintainers; [ markuskowa ];
 -    platforms = platforms.linux;
 -  };
 -}
-diff --git a/pkgs/applications/radio/soapyrtlsdr/default.nix b/pkgs/applications/radio/soapyrtlsdr/default.nix
+diff --git a/pkgs/applications/radio/soapysdr/default.nix b/pkgs/applications/radio/soapysdr/default.nix
 new file mode 100644
-index 000000000000..d85fe347cd74
+index 000000000000..6754e8f2a55c
 --- /dev/null
-+++ b/pkgs/applications/radio/soapyrtlsdr/default.nix
-@@ -0,0 +1,30 @@
-+{ stdenv, fetchFromGitHub, cmake, pkgconfig
-+, rtl-sdr, soapysdr
++++ b/pkgs/applications/radio/soapysdr/default.nix
+@@ -0,0 +1,51 @@
++{ stdenv, lib, lndir, makeWrapper
++, fetchFromGitHub, cmake
++, libusb, pkgconfig
++, python, swig2, numpy, ncurses
++, extraPackages ? []
 +} :
 +
 +let
-+  version = "0.3.0";
++
++  version = "0.7.1";
++  modulesVersion = with lib; versions.major version + "." + versions.minor version;
++  modulesPath = "lib/SoapySDR/modules" + modulesVersion;
++  extraPackagesSearchPath = lib.makeSearchPath modulesPath extraPackages;
 +
 +in stdenv.mkDerivation {
-+  name = "soapyrtlsdr-${version}";
++  name = "soapysdr-${version}";
 +
 +  src = fetchFromGitHub {
 +    owner = "pothosware";
-+    repo = "SoapyRTLSDR";
-+    rev = "soapy-rtlsdr-${version}";
-+    sha256 = "15j0s7apbg9cjr6rcbr058kl0r3szwzf00ixcbykxb77fh7c6r9w";
++    repo = "SoapySDR";
++    rev = "soapy-sdr-${version}";
++    sha256 = "1rbnd3w12kzsh94fiywyn4vch7h0kf75m88fi6nq992b3vnmiwvl";
 +  };
 +
-+  nativeBuildInputs = [ cmake pkgconfig ];
-+  buildInputs = [ rtl-sdr soapysdr ];
++  nativeBuildInputs = [ cmake makeWrapper pkgconfig ];
++  buildInputs = [ libusb ncurses numpy python swig2 ];
 +
-+  cmakeFlags = [ "-DSoapySDR_DIR=${soapysdr}/share/cmake/SoapySDR/" ];
++  cmakeFlags = [
++    "-DCMAKE_BUILD_TYPE=Release"
++    "-DUSE_PYTHON_CONFIG=ON"
++  ];
++
++  postFixup = lib.optionalString (lib.length extraPackages != 0) ''
++    # Join all plugins via symlinking
++    for i in ${toString extraPackages}; do
++      ${lndir}/bin/lndir -silent $i $out
++    done
++    # Needed for at least the remote plugin server
++    for file in $out/bin/*; do
++        wrapProgram "$file" --prefix SOAPY_SDR_PLUGIN_PATH : ${extraPackagesSearchPath}
++    done
++  '';
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/pothosware/SoapyRTLSDR;
-+    description = "SoapySDR plugin for RTL-SDR devices";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ ragge ];
++    homepage = https://github.com/pothosware/SoapySDR;
++    description = "Vendor and platform neutral SDR support library";
++    license = licenses.boost;
++    maintainers = with maintainers; [ markuskowa ];
 +    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ee6ad94daee1..b5b758d2b6ca 100644
+index b5b758d2b6ca..5f5438273f52 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -12577,7 +12577,7 @@ in
-     ];
-   };
+@@ -12560,11 +12560,11 @@ in
  
--  soapyrtlsdr = callPackage ../applications/misc/soapyrtlsdr { };
-+  soapyrtlsdr = callPackage ../applications/radio/soapyrtlsdr { };
+   soapyhackrf = callPackage ../applications/radio/soapyhackrf { };
  
-   soapyuhd = callPackage ../applications/misc/soapyuhd { };
+-  soapysdr = callPackage ../applications/misc/soapysdr { inherit (python3Packages) python numpy; };
++  soapysdr = callPackage ../applications/radio/soapysdr { inherit (python3Packages) python numpy; };
  
+   soapyremote = callPackage ../applications/radio/soapyremote { };
+ 
+-  soapysdr-with-plugins = callPackage ../applications/misc/soapysdr {
++  soapysdr-with-plugins = callPackage ../applications/radio/soapysdr {
+     inherit (python3Packages) python numpy;
+     extraPackages = [
+       limesuite
