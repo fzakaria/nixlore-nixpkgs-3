@@ -1,24 +1,17 @@
-From: "NickHu" <NickHu@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zotero can't open pdf/open links
-Date: Sat, 02 Feb 2019 10:43:18 +0000
-Message-ID: <48814.c459954975@nixpkgs.nixlore.dev>
-In-Reply-To: <48814@nixpkgs.nixlore.dev>
-References: <48814@nixpkgs.nixlore.dev>
+Subject: Re: fetchpatch doesn't notice changes to other arguments
+Date: Sat, 09 Feb 2019 02:49:51 +0000
+Message-ID: <48567.c462006886@nixpkgs.nixlore.dev>
+In-Reply-To: <48567@nixpkgs.nixlore.dev>
+References: <48567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48814#issuecomment-459954975
-X-GitHub-Login: NickHu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48567#issuecomment-462006886
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @NickHu
-> 
-> > ... and setting `QT_QPA_PLATFORM_PLUGIN_PATH=/run/current-system/sw/lib/qt-5.12/plugins`
-> 
-> Could you tell me where exactly you set that?
+@nh2 The point of `fetchpatch` (as opposed to `fetchurl`) is actually that it normalizes the patch contents. It's designed for when upstream patches sometimes vary in meaningless ways, like hunks being reordered or similar. So I think the fact that the `sha256` encompasses the whole derivation is by-design.
 
-In  `$HOME/.xprofile`, add something like
-```
-export QT_QPA_PLATFORM_PLUGIN_PATH=/run/current-system/sw/lib/qt-5.12/plugins
-```
+Do you think there is a way for us to make this more explicit and less surprising? I can see only making this explicit in [the manual](https://nixos.org/nixpkgs/manual/#sec-patches), and would therefore suggest using this issue to track adding a sentence mentioning it to the manual.
