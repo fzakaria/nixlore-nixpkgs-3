@@ -1,15 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.tenacity: 5.0.2 -> 5.0.3
-Date: Sat, 09 Feb 2019 11:42:48 +0000
-Message-ID: <55180.c462037370@nixpkgs.nixlore.dev>
-In-Reply-To: <55180@nixpkgs.nixlore.dev>
-References: <55180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.libusb1: 1.6.6 -> 1.7
+Date: Sat, 09 Feb 2019 11:44:19 +0000
+Message-ID: <55194.merged.1549712659@nixpkgs.nixlore.dev>
+In-Reply-To: <55194@nixpkgs.nixlore.dev>
+References: <55194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55180#issuecomment-462037370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55194
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jbaum98 Thanks for reviewing this!
+Merged into master as 3ad71a13704dc50ba27a385c555c83410179ab3d.
