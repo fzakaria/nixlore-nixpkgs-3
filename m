@@ -1,15 +1,28 @@
-From: "tilpner" <tilpner@users.noreply.github.com>
+From: "probitlabs" <probitlabs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Adding KDE's KTouch typing tutor
-Date: Sat, 09 Feb 2019 18:22:48 +0000
-Message-ID: <36984.c462067249@nixpkgs.nixlore.dev>
+Date: Sat, 09 Feb 2019 20:01:20 +0000
+Message-ID: <36984.c462074725@nixpkgs.nixlore.dev>
 In-Reply-To: <36984@nixpkgs.nixlore.dev>
 References: <36984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36984#issuecomment-462067249
-X-GitHub-Login: tilpner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36984#issuecomment-462074725
+X-GitHub-Login: probitlabs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently (@samueldr found this), ktouch was added in #53859 and backported to 18.09 #53887. So now ktouch is in staging and release-18.09, but not yet master and thus not unstable either. Weird situation. You can wait until staging reaches unstable, or pick that package from 18.09 for now.
+@tilpner Thank you for clearing things up. Picking the package from stable works:
+
+```
+[I] # nix-channel --add https://nixos.org/channels/nixos-18.09 stable; and nix-channel --list
+nixos https://nixos.org/channels/nixos-unstable
+stable https://nixos.org/channels/nixos-18.09
+[I] # nix-channel --update stable
+unpacking channels...
+created 5 symlinks in user environment
+[I] # nix-env -qaP .\*ktouch.\*
+stable.kdeApplications.ktouch  ktouch-18.08.0
+```
+
+Took some time to fetch some dependencies again on install, but the executable starts.
