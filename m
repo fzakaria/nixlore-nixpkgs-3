@@ -1,16 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Home-assistant setup
-Date: Sat, 09 Feb 2019 22:24:21 +0000
-Message-ID: <55479.c462084842@nixpkgs.nixlore.dev>
-In-Reply-To: <55479@nixpkgs.nixlore.dev>
-References: <55479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pyslurm: remove version check
+Date: Sat, 09 Feb 2019 22:36:46 +0000
+Message-ID: <55455.c462085724@nixpkgs.nixlore.dev>
+In-Reply-To: <55455@nixpkgs.nixlore.dev>
+References: <55455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55479#issuecomment-462084842
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55455#issuecomment-462085724
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm glad you were able to solve it!
-Btw, you can use the `openFirewall` option to open the port.
+@giovtorres thanks for the fix.
+
+@veprbl we can take https://github.com/PySlurm/pyslurm/commit/d3703f2d58b5177d29092fe1aae1f7a96da61765 instead.
