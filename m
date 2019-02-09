@@ -1,15 +1,18 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pyslurm: remove version check
-Date: Sat, 09 Feb 2019 01:12:52 +0000
-Message-ID: <55455.c461998226@nixpkgs.nixlore.dev>
-In-Reply-To: <55455@nixpkgs.nixlore.dev>
-References: <55455@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "megasync: init at 3.7.1.0"
+Date: Sat, 09 Feb 2019 01:17:45 +0000
+Message-ID: <55467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55455#issuecomment-461998226
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55467
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree this check is a pain and often useless, but why not just bump `slurm` and `pyslurm` atomically in PRs, as upstream intends?  NixPkgs is ideally suited to be able to do this without too much hassle.
+Reverts NixOS/nixpkgs#53126
+Not Ready for merge yet
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55467
+base-commit: 401df493da07ac5d6b2e9236ee5391879fe576e2
