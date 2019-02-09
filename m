@@ -1,35 +1,49 @@
-From: "jglukasik" <jglukasik@users.noreply.github.com>
+From: "Joseph G Lukasik" <joseph@jgl.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ipfs-cluster: 0.7.0 -> 0.8.0
-Date: Sat, 09 Feb 2019 00:34:42 +0000
-Message-ID: <55466@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ipfs-cluster: 0.7.0 -> 0.8.0
+Date: Sat, 09 Feb 2019 00:34:43 +0000
+Message-ID: <55466.patch.4c1cb034275b@nixpkgs.nixlore.dev>
+In-Reply-To: <55466@nixpkgs.nixlore.dev>
+References: <55466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55466/commits/4c1cb034275b0158a76ccbc73023d6b2290d8a1e
 X-GitHub-Login: jglukasik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to the latest 0.8.0 release. [Announcement here](https://cluster.ipfs.io/news/0.8.0_release/), and the [changelog here](https://github.com/ipfs/ipfs-cluster/commit/afe5acfdc933a5b1243d7eb98cae1f1ea5ffc3f0)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/ipfs-cluster/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55466
-base-commit: fcbcd327e516825606e4b07ce9d894785874220e
+diff --git a/pkgs/applications/networking/ipfs-cluster/default.nix b/pkgs/applications/networking/ipfs-cluster/default.nix
+index deb76544eaa6..a0513f7dfb18 100644
+--- a/pkgs/applications/networking/ipfs-cluster/default.nix
++++ b/pkgs/applications/networking/ipfs-cluster/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   name = "ipfs-cluster-${version}";
+-  version = "0.7.0";
++  version = "0.8.0";
+   rev = "v${version}";
+ 
+   goPackagePath = "github.com/ipfs/ipfs-cluster";
+@@ -10,7 +10,7 @@ buildGoPackage rec {
+   extraSrcPaths = [
+     (fetchgx {
+       inherit name src;
+-      sha256 = "19ljx4q9msrv5wwyd85l01l320lhwgma5z3b756ldgj9fs8p9ph6";
++      sha256 = "0vqj6h885dy0d3zabris8f5sbqdwm5ljhpf8z466pwm7qx8m5afn";
+     })
+   ];
+ 
+@@ -18,7 +18,7 @@ buildGoPackage rec {
+     owner = "ipfs";
+     repo = "ipfs-cluster";
+     inherit rev;
+-    sha256 = "1zqy4zzi33z16fny1dnhqa8z7czrggvbxdxs750gxzbnd9vqzda1";
++    sha256 = "0q5j825hzsrlfv3y79376l6pd2d3hiczymw3w9nqh955rphjg7ci";
+   };
+ 
+   nativeBuildInputs = [ gx-go ];
