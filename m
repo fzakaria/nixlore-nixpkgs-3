@@ -1,99 +1,121 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/35] rtl_433: Move from misc to radio
-Date: Sat, 09 Feb 2019 15:13:38 +0000
-Message-ID: <55483.patch.412aaf5aa810@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/35] kalibrate-hackrf: Move from misc to radio
+Date: Sat, 09 Feb 2019 15:13:39 +0000
+Message-ID: <55483.patch.8a17826eed56@nixpkgs.nixlore.dev>
 In-Reply-To: <55483@nixpkgs.nixlore.dev>
 References: <55483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55483/commits/412aaf5aa810da4e788ec13c7c48305973ca45f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55483/commits/8a17826eed56aa1e19e867e382dc105ee238fe65
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/rtl_433/default.nix  | 26 ---------------------
- pkgs/applications/radio/rtl_433/default.nix | 26 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 +-
- 3 files changed, 27 insertions(+), 27 deletions(-)
- delete mode 100644 pkgs/applications/misc/rtl_433/default.nix
- create mode 100644 pkgs/applications/radio/rtl_433/default.nix
+ .../radio/kalibrate-hackrf/default.nix        | 37 +++++++++++++++++++
+ pkgs/tools/misc/kalibrate-hackrf/default.nix  | 37 -------------------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 3 files changed, 38 insertions(+), 38 deletions(-)
+ create mode 100644 pkgs/applications/radio/kalibrate-hackrf/default.nix
+ delete mode 100644 pkgs/tools/misc/kalibrate-hackrf/default.nix
 
-diff --git a/pkgs/applications/misc/rtl_433/default.nix b/pkgs/applications/misc/rtl_433/default.nix
-deleted file mode 100644
-index 5d012437e6ee..000000000000
---- a/pkgs/applications/misc/rtl_433/default.nix
-+++ /dev/null
-@@ -1,26 +0,0 @@
--{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, libusb1, rtl-sdr }:
--stdenv.mkDerivation rec {
--
--  version = "18.12";
--  name = "rtl_433-${version}";
--
--  src = fetchFromGitHub {
--    owner = "merbanan";
--    repo = "rtl_433";
--    rev = "18.12";
--    sha256 = "0y73g9ffpsgnmfk8lbihyl9d1fd9v91wsn8k8xhsdmgmn4ra1jk5";
--  };
--
--  nativeBuildInputs = [ autoreconfHook pkgconfig ];
--
--  buildInputs = [ libusb1 rtl-sdr ];
--
--  meta = with stdenv.lib; {
--    description = "Decode traffic from devices that broadcast on 433.9 MHz";
--    homepage = https://github.com/merbanan/rtl_433;
--    license = licenses.gpl2;
--    maintainers = with maintainers; [ earldouglas ];
--    platforms = platforms.all;
--  };
--
--}
-diff --git a/pkgs/applications/radio/rtl_433/default.nix b/pkgs/applications/radio/rtl_433/default.nix
+diff --git a/pkgs/applications/radio/kalibrate-hackrf/default.nix b/pkgs/applications/radio/kalibrate-hackrf/default.nix
 new file mode 100644
-index 000000000000..5d012437e6ee
+index 000000000000..0bd6f573ead0
 --- /dev/null
-+++ b/pkgs/applications/radio/rtl_433/default.nix
-@@ -0,0 +1,26 @@
-+{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, libusb1, rtl-sdr }:
++++ b/pkgs/applications/radio/kalibrate-hackrf/default.nix
+@@ -0,0 +1,37 @@
++{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, fftw, hackrf, libusb1 }:
++
 +stdenv.mkDerivation rec {
++  name = "kalibrate-hackrf-unstable-20160827";
 +
-+  version = "18.12";
-+  name = "rtl_433-${version}";
-+
++  # There are no tags/releases, so use the latest commit from git master.
++  # Currently, the latest commit is from 2016-07-03.
 +  src = fetchFromGitHub {
-+    owner = "merbanan";
-+    repo = "rtl_433";
-+    rev = "18.12";
-+    sha256 = "0y73g9ffpsgnmfk8lbihyl9d1fd9v91wsn8k8xhsdmgmn4ra1jk5";
++    owner = "scateu";
++    repo = "kalibrate-hackrf";
++    rev = "2492c20822ca6a49dce97967caf394b1d4b2c43e";
++    sha256 = "1jvn1qx7csgycxpx1k804sm9gk5a0c65z9gh8ybp9awq3pziv0nx";
 +  };
 +
 +  nativeBuildInputs = [ autoreconfHook pkgconfig ];
 +
-+  buildInputs = [ libusb1 rtl-sdr ];
++  buildInputs = [ fftw hackrf libusb1 ];
++
++  postInstall = ''
++    mv $out/bin/kal $out/bin/kal-hackrf
++  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "Decode traffic from devices that broadcast on 433.9 MHz";
-+    homepage = https://github.com/merbanan/rtl_433;
-+    license = licenses.gpl2;
-+    maintainers = with maintainers; [ earldouglas ];
-+    platforms = platforms.all;
-+  };
++    description = "Calculate local oscillator frequency offset in hackrf devices";
++    longDescription = ''
++      Kalibrate, or kal, can scan for GSM base stations in a given frequency
++      band and can use those GSM base stations to calculate the local
++      oscillator frequency offset.
 +
++      This package is for hackrf devices.
++    '';
++    homepage = https://github.com/scateu/kalibrate-hackrf;
++    license = licenses.bsd2;
++    platforms = platforms.linux;
++    maintainers = [ maintainers.mog ];
++  };
 +}
+diff --git a/pkgs/tools/misc/kalibrate-hackrf/default.nix b/pkgs/tools/misc/kalibrate-hackrf/default.nix
+deleted file mode 100644
+index 0bd6f573ead0..000000000000
+--- a/pkgs/tools/misc/kalibrate-hackrf/default.nix
++++ /dev/null
+@@ -1,37 +0,0 @@
+-{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, fftw, hackrf, libusb1 }:
+-
+-stdenv.mkDerivation rec {
+-  name = "kalibrate-hackrf-unstable-20160827";
+-
+-  # There are no tags/releases, so use the latest commit from git master.
+-  # Currently, the latest commit is from 2016-07-03.
+-  src = fetchFromGitHub {
+-    owner = "scateu";
+-    repo = "kalibrate-hackrf";
+-    rev = "2492c20822ca6a49dce97967caf394b1d4b2c43e";
+-    sha256 = "1jvn1qx7csgycxpx1k804sm9gk5a0c65z9gh8ybp9awq3pziv0nx";
+-  };
+-
+-  nativeBuildInputs = [ autoreconfHook pkgconfig ];
+-
+-  buildInputs = [ fftw hackrf libusb1 ];
+-
+-  postInstall = ''
+-    mv $out/bin/kal $out/bin/kal-hackrf
+-  '';
+-
+-  meta = with stdenv.lib; {
+-    description = "Calculate local oscillator frequency offset in hackrf devices";
+-    longDescription = ''
+-      Kalibrate, or kal, can scan for GSM base stations in a given frequency
+-      band and can use those GSM base stations to calculate the local
+-      oscillator frequency offset.
+-
+-      This package is for hackrf devices.
+-    '';
+-    homepage = https://github.com/scateu/kalibrate-hackrf;
+-    license = licenses.bsd2;
+-    platforms = platforms.linux;
+-    maintainers = [ maintainers.mog ];
+-  };
+-}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 13255f8f5542..edfa7c1047af 100644
+index edfa7c1047af..34a70191e9b9 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -19181,7 +19181,7 @@ in
-   };
-   rrsync = callPackage ../applications/networking/sync/rsync/rrsync.nix {};
+@@ -3587,7 +3587,7 @@ in
  
--  rtl_433 = callPackage ../applications/misc/rtl_433 { };
-+  rtl_433 = callPackage ../applications/radio/rtl_433 { };
+   kalibrate-rtl = callPackage ../tools/misc/kalibrate-rtl { };
  
-   rtl-sdr = callPackage ../applications/radio/rtl-sdr { };
+-  kalibrate-hackrf = callPackage ../tools/misc/kalibrate-hackrf { };
++  kalibrate-hackrf = callPackage ../applications/radio/kalibrate-hackrf { };
+ 
+   kakoune = callPackage ../applications/editors/kakoune { };
  
