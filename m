@@ -1,15 +1,15 @@
-From: "giovtorres" <giovtorres@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pyslurm: remove version check
-Date: Sat, 09 Feb 2019 20:51:34 +0000
-Message-ID: <55455.c462078352@nixpkgs.nixlore.dev>
-In-Reply-To: <55455@nixpkgs.nixlore.dev>
-References: <55455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/35] Created a folder for radio-related applications
+Date: Sat, 09 Feb 2019 20:57:39 +0000
+Message-ID: <55483.merged.1549745859@nixpkgs.nixlore.dev>
+In-Reply-To: <55483@nixpkgs.nixlore.dev>
+References: <55483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55455#issuecomment-462078352
-X-GitHub-Login: giovtorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55483
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If I remember correctly, there's usually a small to fair amount of changes between releases, so much so that I think we would want to keep checking the minor version.
+Merged into master as 77af55eb747b3ce9e625bd64b4fc19497697496b.
