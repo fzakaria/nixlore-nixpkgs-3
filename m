@@ -1,15 +1,27 @@
 From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] excelCompare: init at 0.6.1
-Date: Sat, 09 Feb 2019 20:12:46 +0000
-Message-ID: <55434.c462075571@nixpkgs.nixlore.dev>
-In-Reply-To: <55434@nixpkgs.nixlore.dev>
-References: <55434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ethminer: init at 0.18.0-rc.0
+Date: Sat, 09 Feb 2019 20:14:21 +0000
+Message-ID: <55422.rc255311871@nixpkgs.nixlore.dev>
+In-Reply-To: <55422.patch.3325773754f8@nixpkgs.nixlore.dev>
+References: <55422@nixpkgs.nixlore.dev> <55422.patch.3325773754f8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55434#issuecomment-462075571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55422#discussion_r255311871
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, please fix the ofborg failure, apparently meta.maintainers does not evaluate.
+> diff --git a/nixos/modules/services/misc/ethminer.nix b/nixos/modules/services/misc/ethminer.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +        type = types.string;
+> +        default = "ethereum-wallet-address-here";
+> +        description = "ethereum waller address";
+> +      };
+> +
+> +      pool = mkOption {
+> +        type = types.string;
+> +        default = "mining pool address";
+
+Is this a valid default value ?
