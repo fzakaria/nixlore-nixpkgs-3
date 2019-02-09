@@ -1,35 +1,36 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "Pascal Wittmann" <mail@pascal-wittmann.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] st: 0.8.1 -> 0.8.2
-Date: Sat, 09 Feb 2019 12:59:19 +0000
-Message-ID: <55477@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] st: 0.8.1 -> 0.8.2
+Date: Sat, 09 Feb 2019 12:59:20 +0000
+Message-ID: <55477.patch.d7574a7c3101@nixpkgs.nixlore.dev>
+In-Reply-To: <55477@nixpkgs.nixlore.dev>
+References: <55477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55477/commits/d7574a7c3101260291417eeefa831ba8bc07b225
 X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bugfix relase of st.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/st/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55477
-base-commit: 655365d5391ec3b2408d4d5bdec2ade13bf9d176
+diff --git a/pkgs/applications/misc/st/default.nix b/pkgs/applications/misc/st/default.nix
+index f8340b1bd227..47d7279a47fa 100644
+--- a/pkgs/applications/misc/st/default.nix
++++ b/pkgs/applications/misc/st/default.nix
+@@ -4,11 +4,11 @@
+ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+-  name = "st-0.8.1";
++  name = "st-0.8.2";
+ 
+   src = fetchurl {
+     url = "https://dl.suckless.org/st/${name}.tar.gz";
+-    sha256 = "09k94v3n20gg32xy7y68p96x9dq5msl80gknf9gbvlyjp3i0zyy4";
++    sha256 = "0ddz2mdp1c7q67rd5vrvws9r0493ln0mlqyc3d73dv8im884xdxf";
+   };
+ 
+   inherit patches;
