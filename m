@@ -1,21 +1,21 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: audit.log rotation
-Date: Sat, 09 Feb 2019 13:19:25 +0000
-Message-ID: <44059.c462043953@nixpkgs.nixlore.dev>
-In-Reply-To: <44059@nixpkgs.nixlore.dev>
-References: <44059@nixpkgs.nixlore.dev>
+Subject: Re: Please also check the log file at "/dev/null" for additional information.
+Date: Sat, 09 Feb 2019 17:59:16 +0000
+Message-ID: <44348.c462065413@nixpkgs.nixlore.dev>
+In-Reply-To: <44348@nixpkgs.nixlore.dev>
+References: <44348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44059#issuecomment-462043953
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44348#issuecomment-462065413
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@coretemp I'm assuming you setup rsyslog or something? Coming from any other distro this can be a bit of a surprise when you see logs continually grow...
+Yes, the journal works.
 
-Generally the answer is that applications should be switched to log to journald, but in the case of rsyslog obviously that isn't the answer.
+Maybe there is a more elegant solution than `"-logfile" "/dev/null"` in 2019? Or should i report it upstream to get a better error message in case journald is used?
 
-I'm putting some thought into this, hopefully for 19.03
+Like: "Please also check the logs in the journal."
 
-https://discourse.nixos.org/t/nixos-19-03-feature-freeze/1950/6?u=aanderse
+Right now it's confusing for the user.
