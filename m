@@ -1,111 +1,125 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/35] hackrf: Move from misc to radio
-Date: Sat, 09 Feb 2019 15:13:35 +0000
-Message-ID: <55483.patch.25d313211d78@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/35] inspectrum: Move from misc to radio
+Date: Sat, 09 Feb 2019 15:13:36 +0000
+Message-ID: <55483.patch.620d16f1fbda@nixpkgs.nixlore.dev>
 In-Reply-To: <55483@nixpkgs.nixlore.dev>
 References: <55483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55483/commits/25d313211d78b2b1ae5970b6ef3b7a2443776ada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55483/commits/620d16f1fbdab2f646422cbbe15959496a30fb57
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/hackrf/default.nix  | 32 ----------------------
- pkgs/applications/radio/hackrf/default.nix | 32 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 +-
- 3 files changed, 33 insertions(+), 33 deletions(-)
- delete mode 100644 pkgs/applications/misc/hackrf/default.nix
- create mode 100644 pkgs/applications/radio/hackrf/default.nix
+ pkgs/applications/misc/inspectrum/default.nix | 39 -------------------
+ .../applications/radio/inspectrum/default.nix | 39 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 3 files changed, 40 insertions(+), 40 deletions(-)
+ delete mode 100644 pkgs/applications/misc/inspectrum/default.nix
+ create mode 100644 pkgs/applications/radio/inspectrum/default.nix
 
-diff --git a/pkgs/applications/misc/hackrf/default.nix b/pkgs/applications/misc/hackrf/default.nix
+diff --git a/pkgs/applications/misc/inspectrum/default.nix b/pkgs/applications/misc/inspectrum/default.nix
 deleted file mode 100644
-index 81a66bf503c0..000000000000
---- a/pkgs/applications/misc/hackrf/default.nix
+index e2232c4b2ec8..000000000000
+--- a/pkgs/applications/misc/inspectrum/default.nix
 +++ /dev/null
-@@ -1,32 +0,0 @@
--{ stdenv, fetchFromGitHub, cmake, pkgconfig, libusb, fftwSinglePrec }:
+@@ -1,39 +0,0 @@
+-{ stdenv
+-, fetchFromGitHub
+-, pkgconfig
+-, cmake
+-, boost
+-, fftwFloat
+-, qt5
+-, gnuradio
+-, liquid-dsp
+-}:
 -
 -stdenv.mkDerivation rec {
--  name = "hackrf-${version}";
--  version = "2018.01.1";
+-  name = "inspectrum-unstable-2017-05-31";
 -
 -  src = fetchFromGitHub {
--    owner = "mossmann";
--    repo = "hackrf";
--    rev = "v${version}";
--    sha256 = "0idh983xh6gndk9kdgx5nzz76x3mxb42b02c5xvdqahadsfx3b9w";
+-    owner = "miek";
+-    repo = "inspectrum";
+-    rev = "a89d1337efb31673ccb6a6681bb89c21894c76f7";
+-    sha256 = "1fvnr8gca25i6s9mg9b2hyqs0zzr4jicw13mimc9dhrgxklrr1yv";
 -  };
 -
 -  nativeBuildInputs = [ pkgconfig ];
 -  buildInputs = [
--    cmake libusb fftwSinglePrec
+-    cmake
+-    qt5.qtbase
+-    fftwFloat
+-    boost
+-    gnuradio
+-    liquid-dsp
 -  ];
 -
--  cmakeFlags = [ "-DUDEV_RULES_GROUP=plugdev" "-DUDEV_RULES_PATH=lib/udev/rules.d" ];
--
--  preConfigure = ''
--    cd host
--  '';
--
 -  meta = with stdenv.lib; {
--    description = "An open source SDR platform";
--    homepage = http://greatscottgadgets.com/hackrf/;
--    license = licenses.gpl2;
--    platforms = platforms.all;
--    maintainers = with maintainers; [ sjmackenzie the-kenny ];
+-    description = "Tool for analysing captured signals from sdr receivers";
+-    homepage = https://github.com/miek/inspectrum;
+-    maintainers = with maintainers; [ mog ];
+-    platforms = platforms.linux;
+-    license = licenses.gpl3Plus;
 -  };
 -}
-diff --git a/pkgs/applications/radio/hackrf/default.nix b/pkgs/applications/radio/hackrf/default.nix
+diff --git a/pkgs/applications/radio/inspectrum/default.nix b/pkgs/applications/radio/inspectrum/default.nix
 new file mode 100644
-index 000000000000..81a66bf503c0
+index 000000000000..e2232c4b2ec8
 --- /dev/null
-+++ b/pkgs/applications/radio/hackrf/default.nix
-@@ -0,0 +1,32 @@
-+{ stdenv, fetchFromGitHub, cmake, pkgconfig, libusb, fftwSinglePrec }:
++++ b/pkgs/applications/radio/inspectrum/default.nix
+@@ -0,0 +1,39 @@
++{ stdenv
++, fetchFromGitHub
++, pkgconfig
++, cmake
++, boost
++, fftwFloat
++, qt5
++, gnuradio
++, liquid-dsp
++}:
 +
 +stdenv.mkDerivation rec {
-+  name = "hackrf-${version}";
-+  version = "2018.01.1";
++  name = "inspectrum-unstable-2017-05-31";
 +
 +  src = fetchFromGitHub {
-+    owner = "mossmann";
-+    repo = "hackrf";
-+    rev = "v${version}";
-+    sha256 = "0idh983xh6gndk9kdgx5nzz76x3mxb42b02c5xvdqahadsfx3b9w";
++    owner = "miek";
++    repo = "inspectrum";
++    rev = "a89d1337efb31673ccb6a6681bb89c21894c76f7";
++    sha256 = "1fvnr8gca25i6s9mg9b2hyqs0zzr4jicw13mimc9dhrgxklrr1yv";
 +  };
 +
 +  nativeBuildInputs = [ pkgconfig ];
 +  buildInputs = [
-+    cmake libusb fftwSinglePrec
++    cmake
++    qt5.qtbase
++    fftwFloat
++    boost
++    gnuradio
++    liquid-dsp
 +  ];
 +
-+  cmakeFlags = [ "-DUDEV_RULES_GROUP=plugdev" "-DUDEV_RULES_PATH=lib/udev/rules.d" ];
-+
-+  preConfigure = ''
-+    cd host
-+  '';
-+
 +  meta = with stdenv.lib; {
-+    description = "An open source SDR platform";
-+    homepage = http://greatscottgadgets.com/hackrf/;
-+    license = licenses.gpl2;
-+    platforms = platforms.all;
-+    maintainers = with maintainers; [ sjmackenzie the-kenny ];
++    description = "Tool for analysing captured signals from sdr receivers";
++    homepage = https://github.com/miek/inspectrum;
++    maintainers = with maintainers; [ mog ];
++    platforms = platforms.linux;
++    license = licenses.gpl3Plus;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 03d5b1c52918..9a76664b85cc 100644
+index 9a76664b85cc..c259c7d82dd5 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -17549,7 +17549,7 @@ in
+@@ -17790,7 +17790,7 @@ in
+     poppler = poppler_0_61;
+   };
  
-   gxplugins-lv2 = callPackage ../applications/audio/gxplugins-lv2 { };
+-  inspectrum = libsForQt5.callPackage ../applications/misc/inspectrum { };
++  inspectrum = libsForQt5.callPackage ../applications/radio/inspectrum { };
  
--  hackrf = callPackage ../applications/misc/hackrf { };
-+  hackrf = callPackage ../applications/radio/hackrf { };
- 
-   hakuneko = callPackage ../tools/misc/hakuneko { };
- 
+   ion3 = callPackage ../applications/window-managers/ion-3 {
+     lua = lua5_1;
