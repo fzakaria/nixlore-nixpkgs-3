@@ -1,107 +1,103 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/35] soapyhackrf: Move from misc to radio
-Date: Sat, 09 Feb 2019 15:13:26 +0000
-Message-ID: <55483.patch.711275b57b2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/35] soapyremote: Move from misc to radio
+Date: Sat, 09 Feb 2019 15:13:27 +0000
+Message-ID: <55483.patch.f986ff04d527@nixpkgs.nixlore.dev>
 In-Reply-To: <55483@nixpkgs.nixlore.dev>
 References: <55483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55483/commits/711275b57b2b8fec2ca3f2eefd84646817507776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55483/commits/f986ff04d527807d5160b7443d2b51bc1a95f103
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/misc/soapyhackrf/default.nix | 30 -------------------
- .../radio/soapyhackrf/default.nix             | 30 +++++++++++++++++++
+ .../applications/misc/soapyremote/default.nix | 28 -------------------
+ .../radio/soapyremote/default.nix             | 28 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 +-
- 3 files changed, 31 insertions(+), 31 deletions(-)
- delete mode 100644 pkgs/applications/misc/soapyhackrf/default.nix
- create mode 100644 pkgs/applications/radio/soapyhackrf/default.nix
+ 3 files changed, 29 insertions(+), 29 deletions(-)
+ delete mode 100644 pkgs/applications/misc/soapyremote/default.nix
+ create mode 100644 pkgs/applications/radio/soapyremote/default.nix
 
-diff --git a/pkgs/applications/misc/soapyhackrf/default.nix b/pkgs/applications/misc/soapyhackrf/default.nix
+diff --git a/pkgs/applications/misc/soapyremote/default.nix b/pkgs/applications/misc/soapyremote/default.nix
 deleted file mode 100644
-index 2c5dd058ced3..000000000000
---- a/pkgs/applications/misc/soapyhackrf/default.nix
+index f6970c156b8f..000000000000
+--- a/pkgs/applications/misc/soapyremote/default.nix
 +++ /dev/null
-@@ -1,30 +0,0 @@
--{ stdenv, fetchFromGitHub, cmake, pkgconfig
--, hackrf, soapysdr
--} :
+@@ -1,28 +0,0 @@
+-{ stdenv, fetchFromGitHub, cmake, soapysdr, avahi }:
 -
 -let
--  version = "0.3.3";
+-  version = "0.5.0";
 -
 -in stdenv.mkDerivation {
--  name = "soapyhackrf-${version}";
+-  name = "soapyremote-${version}";
 -
 -  src = fetchFromGitHub {
 -    owner = "pothosware";
--    repo = "SoapyHackRF";
--    rev = "soapy-hackrf-${version}";
--    sha256 = "1awn89z462500gb3fjb7x61b1znkjri9n1d39bqfip1qk4s11pxc";
+-    repo = "SoapyRemote";
+-    rev = "soapy-remote-${version}";
+-    sha256 = "1lyjhf934zap61ky7rbk46bp8s8sjk8sgdyszhryfyf571jv9b2i";
 -  };
 -
--  nativeBuildInputs = [ cmake pkgconfig ];
--  buildInputs = [ hackrf soapysdr ];
+-  nativeBuildInputs = [ cmake ];
+-  buildInputs = [ soapysdr avahi ];
 -
 -  cmakeFlags = [ "-DSoapySDR_DIR=${soapysdr}/share/cmake/SoapySDR/" ];
 -
 -  meta = with stdenv.lib; {
--    homepage = https://github.com/pothosware/SoapyHackRF;
--    description = "SoapySDR plugin for HackRF devices";
--    license = licenses.mit;
+-    homepage = https://github.com/pothosware/SoapyRemote;
+-    description = "SoapySDR plugin for remote access to SDRs";
+-    license = licenses.boost;
 -    maintainers = with maintainers; [ markuskowa ];
 -    platforms = platforms.linux;
 -  };
 -}
-diff --git a/pkgs/applications/radio/soapyhackrf/default.nix b/pkgs/applications/radio/soapyhackrf/default.nix
+diff --git a/pkgs/applications/radio/soapyremote/default.nix b/pkgs/applications/radio/soapyremote/default.nix
 new file mode 100644
-index 000000000000..2c5dd058ced3
+index 000000000000..f6970c156b8f
 --- /dev/null
-+++ b/pkgs/applications/radio/soapyhackrf/default.nix
-@@ -0,0 +1,30 @@
-+{ stdenv, fetchFromGitHub, cmake, pkgconfig
-+, hackrf, soapysdr
-+} :
++++ b/pkgs/applications/radio/soapyremote/default.nix
+@@ -0,0 +1,28 @@
++{ stdenv, fetchFromGitHub, cmake, soapysdr, avahi }:
 +
 +let
-+  version = "0.3.3";
++  version = "0.5.0";
 +
 +in stdenv.mkDerivation {
-+  name = "soapyhackrf-${version}";
++  name = "soapyremote-${version}";
 +
 +  src = fetchFromGitHub {
 +    owner = "pothosware";
-+    repo = "SoapyHackRF";
-+    rev = "soapy-hackrf-${version}";
-+    sha256 = "1awn89z462500gb3fjb7x61b1znkjri9n1d39bqfip1qk4s11pxc";
++    repo = "SoapyRemote";
++    rev = "soapy-remote-${version}";
++    sha256 = "1lyjhf934zap61ky7rbk46bp8s8sjk8sgdyszhryfyf571jv9b2i";
 +  };
 +
-+  nativeBuildInputs = [ cmake pkgconfig ];
-+  buildInputs = [ hackrf soapysdr ];
++  nativeBuildInputs = [ cmake ];
++  buildInputs = [ soapysdr avahi ];
 +
 +  cmakeFlags = [ "-DSoapySDR_DIR=${soapysdr}/share/cmake/SoapySDR/" ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/pothosware/SoapyHackRF;
-+    description = "SoapySDR plugin for HackRF devices";
-+    license = licenses.mit;
++    homepage = https://github.com/pothosware/SoapyRemote;
++    description = "SoapySDR plugin for remote access to SDRs";
++    license = licenses.boost;
 +    maintainers = with maintainers; [ markuskowa ];
 +    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8e0db70790dc..de6bf5556dca 100644
+index de6bf5556dca..ee6ad94daee1 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -12558,7 +12558,7 @@ in
- 
-   soapybladerf = callPackage ../applications/radio/soapybladerf { };
- 
--  soapyhackrf = callPackage ../applications/misc/soapyhackrf { };
-+  soapyhackrf = callPackage ../applications/radio/soapyhackrf { };
+@@ -12562,7 +12562,7 @@ in
  
    soapysdr = callPackage ../applications/misc/soapysdr { inherit (python3Packages) python numpy; };
  
+-  soapyremote = callPackage ../applications/misc/soapyremote { };
++  soapyremote = callPackage ../applications/radio/soapyremote { };
+ 
+   soapysdr-with-plugins = callPackage ../applications/misc/soapysdr {
+     inherit (python3Packages) python numpy;
