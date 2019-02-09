@@ -1,27 +1,15 @@
-From: "M-Gregoire" <M-Gregoire@users.noreply.github.com>
+From: "giovtorres" <giovtorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Home-assistant setup
-Date: Sat, 09 Feb 2019 16:19:08 +0000
-Message-ID: <55479.c462057490@nixpkgs.nixlore.dev>
-In-Reply-To: <55479@nixpkgs.nixlore.dev>
-References: <55479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pyslurm: remove version check
+Date: Sat, 09 Feb 2019 16:42:21 +0000
+Message-ID: <55455.c462059362@nixpkgs.nixlore.dev>
+In-Reply-To: <55455@nixpkgs.nixlore.dev>
+References: <55455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55479#issuecomment-462057490
-X-GitHub-Login: M-Gregoire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55455#issuecomment-462059362
+X-GitHub-Login: giovtorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Might it be that I'm missing something in my config?
-
-When running `curl 127.0.0.1:8123` from the host where hass is install, i get 
-> INFO (MainThread) [homeassistant.components.http.view] Serving / to 127.0.0.1 (auth: False)
-in the log, however, curl returns nothing.
-
-Running `curl ip-server:8123` from another machine lead to a timeout with nothing in the log. There is no firewall on the host.
-
-@dotlambda Side note: In order to debug my config, I tried `./hass --script check_config -c /var/lib/hass/` but `ERROR:homeassistant.util.package:Unable to install package colorlog==4.0.2: /nix/store/ydk0mfpvn9smcmn72wc9i20slv1d2b79-python3-3.7.2/bin/python3.7: No module named pip`
-
-Should we add `colorlog` to the dependencies ?
-
-EDIT: Missing https://github.com/NixOS/nixpkgs/blob/release-18.09/nixos/modules/services/misc/home-assistant.nix#L106, sorry!
+This has been on my backlog for a while.  I think it would be better to refactor the version check to instead check against MAJOR.MINOR version and ignore the check for the trailing .MICRO, which I concur has become unnecessary in the past couple Slurm releases.  Would this help with your packaging?
