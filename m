@@ -1,62 +1,55 @@
 From: "aszlig" <aszlig@nix.build>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] autoPatchelfHook: Make easier to run autoPatchelf
-Date: Sun, 10 Feb 2019 22:09:22 +0000
-Message-ID: <55538.patch.c6fbed235ac5@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] autoPatchelfHook: Allow to prevent automatic run
+Date: Sun, 10 Feb 2019 22:09:23 +0000
+Message-ID: <55538.patch.f4eb9c59935a@nixpkgs.nixlore.dev>
 In-Reply-To: <55538@nixpkgs.nixlore.dev>
 References: <55538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55538/commits/c6fbed235ac5bcb2bc3a0274e64290ff4babc129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55538/commits/f4eb9c59935a3986cec624f2d61bf8101e48a986
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The autoPatchelf main function which is run against all of the outputs
-was pretty much tailored towards this specific setup-hook and was
-relying on $prefix to be set globally.
+If you want to only run autoPatchelf on a specific path and leave
+everything else alone, we now have a $dontAutoPatchelf environment
+variable, which causes the postFixup hook to not run at all.
 
-So if you wanted to run autoPatchelf manually - let's say during
-buildPhase - you would have needed to run it like this:
+The name "dontAutoPatchelf" probably is a bit weird in conjunction with
+putting "autoPatchelfHook" in nativeBuildInputs, but unless someone
+comes up with a better name I keep it that way because it's consistent
+with all the other dontStrip, dontPatchShebangs, dontPatchELF and
+whatnot.
 
-  prefix=/some/directory autoPatchelf
-
-This is now more intuitive and all you need to do is run the following:
-
-  autoPatchelf /some/directory
+A specific example where this is needed is when building the Android SDK
+emulator, which contains a few ARM binaries in subdirectories that
+should not be patched. If we were to run autoPatchelf on all outputs
+unconditionally we'd run into errors because some ARM libraries couldn't
+be found.
 
 Signed-off-by: aszlig <aszlig@nix.build>
-(cherry picked from commit d03e4ffdbf9849f7e928c7a95be76aac69780c55)
+(cherry picked from commit e4fbb244ee313a3003144e8e148341c9e5c67295)
 ---
- pkgs/build-support/setup-hooks/auto-patchelf.sh | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/build-support/setup-hooks/auto-patchelf.sh | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.sh b/pkgs/build-support/setup-hooks/auto-patchelf.sh
-index d1ae317ff9a4..59e9a933211f 100644
+index 59e9a933211f..62348d71ed05 100644
 --- a/pkgs/build-support/setup-hooks/auto-patchelf.sh
 +++ b/pkgs/build-support/setup-hooks/auto-patchelf.sh
-@@ -153,7 +153,7 @@ autoPatchelf() {
-     # Add all shared objects of the current output path to the start of
-     # cachedDependencies so that it's choosen first in findDependency.
-     cachedDependencies+=(
--        $(find "$prefix" \! -type d \( -name '*.so' -o -name '*.so.*' \))
-+        $(find "$@" \! -type d \( -name '*.so' -o -name '*.so.*' \))
-     )
-     local elffile
- 
-@@ -169,7 +169,7 @@ autoPatchelf() {
-           LANG=C readelf -l "$file" | grep -q "^ *INTERP\\>" || continue
-       fi
-       autoPatchelfFile "$file"
--    done < <(find "$prefix" -type f -print0)
-+    done < <(find "$@" -type f -print0)
- }
- 
- # XXX: This should ultimately use fixupOutputHooks but we currently don't have
-@@ -181,5 +181,5 @@ autoPatchelf() {
+@@ -180,6 +180,11 @@ autoPatchelf() {
+ # So what we do here is basically run in postFixup and emulate the same
  # behaviour as fixupOutputHooks because the setup hook for patchelf is run in
  # fixupOutput and the postFixup hook runs later.
- postFixupHooks+=(
--    'for output in $outputs; do prefix="${!output}" autoPatchelf; done'
-+    'autoPatchelf $(for output in $outputs; do echo "${!output}"; done)'
- )
+-postFixupHooks+=(
+-    'autoPatchelf $(for output in $outputs; do echo "${!output}"; done)'
+-)
++postFixupHooks+=('
++    if [ -z "$dontAutoPatchelf" ]; then
++        autoPatchelf $(for output in $outputs; do
++            [ -e "${!output}" ] || continue
++            echo "${!output}"
++        done)
++    fi
++')
