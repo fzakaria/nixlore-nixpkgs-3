@@ -1,18 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: 1.30.2 -> 1.31.0
-Date: Sun, 10 Feb 2019 20:32:54 +0000
-Message-ID: <55362.c462169338@nixpkgs.nixlore.dev>
-In-Reply-To: <55362@nixpkgs.nixlore.dev>
-References: <55362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bat: 0.9.0 -> 0.10.0
+Date: Sun, 10 Feb 2019 20:52:02 +0000
+Message-ID: <55433.c462171034@nixpkgs.nixlore.dev>
+In-Reply-To: <55433@nixpkgs.nixlore.dev>
+References: <55433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55362#issuecomment-462169338
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55433#issuecomment-462171034
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should this still be backported, considering the next stable is coming pretty soon?
+> Might be important to notify macOS users somehow?
 
-Backporting this one should be fine, even with the next stable coming soon. 
-We'd stop once 18.09 reaches eol.
+I would like to, but how?
