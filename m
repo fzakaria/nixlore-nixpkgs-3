@@ -1,35 +1,82 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/wpa_supplicant: use `<citerefentry>`
-Date: Sun, 10 Feb 2019 12:26:15 +0000
-Message-ID: <55515@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/wpa_supplicant: use `<citerefentry>`
+Date: Sun, 10 Feb 2019 12:26:16 +0000
+Message-ID: <55515.patch.488a3f09cd4c@nixpkgs.nixlore.dev>
+In-Reply-To: <55515@nixpkgs.nixlore.dev>
+References: <55515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55515/commits/488a3f09cd4c30a3833c9209a6e489fa33771d91
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Uses DocBook citerefentry for referencing to the wpa_supplicant.conf(5) man page.
-
 Fixes #55505
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/55515
-base-commit: ff343f35b86148824d74e5805c99d09ee272cec8
+ nixos/doc/manual/configuration/wireless.xml   |  5 ++++-
+ .../services/networking/wpa_supplicant.nix    | 21 ++++++++++++++++---
+ 2 files changed, 22 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/doc/manual/configuration/wireless.xml b/nixos/doc/manual/configuration/wireless.xml
+index 999447234ad1..f7e99ff0e35c 100644
+--- a/nixos/doc/manual/configuration/wireless.xml
++++ b/nixos/doc/manual/configuration/wireless.xml
+@@ -29,7 +29,10 @@
+   networks are set, it will default to using a configuration file at
+   <literal>/etc/wpa_supplicant.conf</literal>. You should edit this file
+   yourself to define wireless networks, WPA keys and so on (see
+-  wpa_supplicant.conf(5)).
++  <citerefentry>
++    <refentrytitle>wpa_supplicant.conf</refentrytitle>
++    <manvolnum>5</manvolnum>
++  </citerefentry>).
+  </para>
+ 
+  <para>
+diff --git a/nixos/modules/services/networking/wpa_supplicant.nix b/nixos/modules/services/networking/wpa_supplicant.nix
+index 8622212f0856..cdfe98aa0341 100644
+--- a/nixos/modules/services/networking/wpa_supplicant.nix
++++ b/nixos/modules/services/networking/wpa_supplicant.nix
+@@ -86,7 +86,12 @@ in {
+               '';
+               description = ''
+                 Use this option to configure advanced authentication methods like EAP.
+-                See wpa_supplicant.conf(5) for example configurations.
++                See
++                <citerefentry>
++                  <refentrytitle>wpa_supplicant.conf</refentrytitle>
++                  <manvolnum>5</manvolnum>
++                </citerefentry>
++                for example configurations.
+ 
+                 Mutually exclusive with <varname>psk</varname> and <varname>pskRaw</varname>.
+               '';
+@@ -122,7 +127,12 @@ in {
+               '';
+               description = ''
+                 Extra configuration lines appended to the network block.
+-                See wpa_supplicant.conf(5) for available options.
++                See
++                <citerefentry>
++                  <refentrytitle>wpa_supplicant.conf</refentrytitle>
++                  <manvolnum>5</manvolnum>
++                </citerefentry>
++                for available options.
+               '';
+             };
+ 
+@@ -174,7 +184,12 @@ in {
+         '';
+         description = ''
+           Extra lines appended to the configuration file.
+-          See wpa_supplicant.conf(5) for available options.
++          See
++          <citerefentry>
++            <refentrytitle>wpa_supplicant.conf</refentrytitle>
++            <manvolnum>5</manvolnum>
++          </citerefentry>
++          for available options.
+         '';
+       };
+     };
