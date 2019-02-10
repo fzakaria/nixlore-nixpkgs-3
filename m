@@ -1,34 +1,17 @@
 From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: module kernel_config uses removed attribute option
-Date: Sun, 10 Feb 2019 07:14:49 +0000
-Message-ID: <55415.c462109755@nixpkgs.nixlore.dev>
-In-Reply-To: <55415@nixpkgs.nixlore.dev>
-References: <55415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python doc: update virtualenv section
+Date: Sun, 10 Feb 2019 07:30:13 +0000
+Message-ID: <55265.c462110440@nixpkgs.nixlore.dev>
+In-Reply-To: <55265@nixpkgs.nixlore.dev>
+References: <55265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55415#issuecomment-462109755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55265#issuecomment-462110440
 X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ck3d yes, sure. Works for me with
-```
-  boot.kernelPackages = pkgs.linuxPackages_latest.extend (lib.const (ksuper: {
-    kernel =
-      with import <nixpkgs/lib/kernel.nix> { inherit lib; version = ksuper.kernel.version; };
-      ksuper.kernel.override {
-        structuredExtraConfig.SND = no;
-      };
-  }));
-```
-or
-```
-  boot.kernelPackages = pkgs.linuxPackages_latest.extend (lib.const (ksuper: {
-    kernel =
-      ksuper.kernel.override {
-        structuredExtraConfig.SND.freeform = "n";
-      };
-  }));
-```
-Please, confirm if this solves your problem.
+@FRidh I've found  your concerns at https://github.com/NixOS/nixpkgs/pull/21837#pullrequestreview-16391708
+
+Now I understand that even if this example can work for some (me included), it is not easy to make it work in general case.
