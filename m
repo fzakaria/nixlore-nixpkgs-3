@@ -1,64 +1,23 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mailman-rss: init at 0.2.4
-Date: Sun, 10 Feb 2019 18:34:57 +0000
-Message-ID: <55534.patch.255d4af16241@nixpkgs.nixlore.dev>
-In-Reply-To: <55534@nixpkgs.nixlore.dev>
-References: <55534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/misc/cups/drivers: add brother mfcl3770cdw
+Date: Sun, 10 Feb 2019 18:50:49 +0000
+Message-ID: <55531.c462160454@nixpkgs.nixlore.dev>
+In-Reply-To: <55531@nixpkgs.nixlore.dev>
+References: <55531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55534/commits/255d4af16241b4983a592926c2237373cbd2d3cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55531#issuecomment-462160454
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/mailman-rss/default.nix    | 25 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/python-modules/mailman-rss/default.nix
+Hi!
 
-diff --git a/pkgs/development/python-modules/mailman-rss/default.nix b/pkgs/development/python-modules/mailman-rss/default.nix
-new file mode 100644
-index 000000000000..afce4521d5b4
---- /dev/null
-+++ b/pkgs/development/python-modules/mailman-rss/default.nix
-@@ -0,0 +1,25 @@
-+{ stdenv, python3Packages, withTwitter ? false}:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "mailman-rss";
-+  version = "0.2.4";
-+
-+  src = python3Packages.fetchPypi {
-+    inherit pname version;
-+    sha256 = "1brrik70jyagxa9l0cfmlxvqpilwj1q655bphxnvjxyganxf4c00";
-+  };
-+
-+  propagatedBuildInputs = with python3Packages; [ dateutil future requests beautifulsoup4 ]
-+    ++ stdenv.lib.optional withTwitter python3Packages.twitter
-+  ;
-+
-+  # No tests in Pypi Tarball
-+  doCheck = false;
-+
-+  meta = with stdenv.lib; {
-+    description = "Mailman archive -> rss converter";
-+    homepage = https://github.com/kyamagu/mailman-rss;
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ samueldr ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 87b27bcd2265..06b6244630b5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13621,6 +13621,8 @@ in
- 
-   mailman = callPackage ../servers/mail/mailman { };
- 
-+  mailman-rss = callPackage ../development/python-modules/mailman-rss { };
-+
-   mattermost = callPackage ../servers/mattermost { };
-   matterircd = callPackage ../servers/mattermost/matterircd.nix { };
-   matterbridge = callPackage ../servers/matterbridge { };
+Quick question / heads-up, depending: does your printer driver hard-code some settings, e.g. page size to A4? See #53027 and [a discourse post](https://discourse.nixos.org/t/brother-2395dw-printer-driver-setup/1790).
+
+My Brother printer's driver, and a couple other user's is seemingly disregarding the settings set in the print. As far as I was concerned, this was hard to spot until I realized what was going on.
+
+Thanks.
+
+(Additionally, looks like there's a merge conflict.)
