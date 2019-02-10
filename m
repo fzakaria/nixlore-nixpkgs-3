@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_llvmPackages=5F7.clang-unwrapped:_don=E2=80=99t?= =?utf-8?q?_link_to_libatomic_on_darwin?=
-Date: Sun, 10 Feb 2019 03:13:20 +0000
-Message-ID: <55489.merged.1549768400@nixpkgs.nixlore.dev>
-In-Reply-To: <55489@nixpkgs.nixlore.dev>
-References: <55489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waf: 2.0.13 -> 2.0.14
+Date: Sun, 10 Feb 2019 03:31:36 +0000
+Message-ID: <55469.c462100454@nixpkgs.nixlore.dev>
+In-Reply-To: <55469@nixpkgs.nixlore.dev>
+References: <55469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55489
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55469#issuecomment-462100454
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 73885bc675bce3c8f0ca825d6dc67393f0add4d8.
+Sorry for spamming everyone; I rebased from master to staging after seeing the number of rebuilds, and github seems to have added quite a few reviewers.
