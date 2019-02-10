@@ -1,20 +1,15 @@
-From: "AMDphreak" <AMDphreak@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Missing hyper links to wpa_supplicant.conf(5) in manual
-Date: Sun, 10 Feb 2019 08:26:15 +0000
-Message-ID: <55505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python doc: update virtualenv section
+Date: Sun, 10 Feb 2019 08:27:39 +0000
+Message-ID: <55265.c462113512@nixpkgs.nixlore.dev>
+In-Reply-To: <55265@nixpkgs.nixlore.dev>
+References: <55265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55505
-X-GitHub-Login: AMDphreak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55265#issuecomment-462113512
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-References to wpa_supplicant.conf(5) should have hyperlinks to the article/section.
-
-> You should edit this file yourself to define wireless networks, WPA keys and so on (see wpa_supplicant.conf(5)).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/55505
+It wouldn't be necessary after https://github.com/NixOS/nixpkgs/pull/54485 however for nixpkgs itself we also need support on macOS, which is also possible to add, but I currently have not the OS to implement it and test it. If you are only up to support linux, then you can already use it.
