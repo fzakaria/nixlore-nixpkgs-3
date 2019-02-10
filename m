@@ -1,15 +1,37 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add ilikeavocadoes (Lassi Haasio)
-Date: Sun, 10 Feb 2019 12:10:32 +0000
-Message-ID: <55512.c462127276@nixpkgs.nixlore.dev>
-In-Reply-To: <55512@nixpkgs.nixlore.dev>
-References: <55512@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vcs_query: init at 0.4.0
+Date: Sun, 10 Feb 2019 12:11:04 +0000
+Message-ID: <55514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55512#issuecomment-462127276
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55514
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You might like to add that e-mail to your GitHub account, so that it recognizes your commits.
+###### Motivation for this change
+
+This is a simple, python-based CLI utility that queries vCard files for
+a certain pattern. It's fairly easy to integrate with e.g. NeoMutt to
+look for contacts.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55514
+base-commit: a0f4e7a2c33face7799cc700b1543516f2e4e5ad
