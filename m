@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oxipng: 2.1.8 -> 2.2.0
-Date: Sun, 10 Feb 2019 13:07:22 +0000
-Message-ID: <55072.c462131381@nixpkgs.nixlore.dev>
-In-Reply-To: <55072@nixpkgs.nixlore.dev>
-References: <55072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tlf: Init at 1.3.2
+Date: Sun, 10 Feb 2019 13:08:31 +0000
+Message-ID: <55511.rc255336918@nixpkgs.nixlore.dev>
+In-Reply-To: <55511.rc255336603@nixpkgs.nixlore.dev>
+References: <55511@nixpkgs.nixlore.dev> <55511.rc255336603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55072#issuecomment-462131381
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55511#discussion_r255336918
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's [some issue](https://nix-cache.s3.amazonaws.com/log/j4mvn17qlkrfl1d534bld9c6w425cl8h-oxipng-2.2.0.drv).  My guess is that CloudFlare wasn't being careful enough about portability, as I've [seen that happen already](https://github.com/cloudflare/lua-aho-corasick/issues/12).
+> diff --git a/pkgs/applications/radio/tlf/default.nix b/pkgs/applications/radio/tlf/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +  configureFlags = [ "--enable-hamlib" "--enable-fldigi-xmlrpc" ];
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/lib
+> +
+> +    # Hack around lack of libtinfo in NixOS
+> +    ln -s ${ncurses.out}/lib/libncursesw.so.6 $out/lib/libtinfo.so.5
+> +
+
+Hmm, sure, yeah. That worked. I tried something like that before but it didn't work. I'm not sure what phase I wrote but it was probably a non-existing one.
