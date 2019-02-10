@@ -1,15 +1,17 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "pinage404" <pinage404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix from nixpkgs 18.03 fails to build on Darwin
-Date: Sat, 09 Feb 2019 13:46:25 +0000
-Message-ID: <41277.closed.1549719985@nixpkgs.nixlore.dev>
-In-Reply-To: <41277@nixpkgs.nixlore.dev>
-References: <41277@nixpkgs.nixlore.dev>
+Subject: Re: Visual Studio Code Live Share does not function (missing libstdc++)
+Date: Sun, 10 Feb 2019 01:29:06 +0000
+Message-ID: <41189.c462095299@nixpkgs.nixlore.dev>
+In-Reply-To: <41189@nixpkgs.nixlore.dev>
+References: <41189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41277
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41189#issuecomment-462095299
+X-GitHub-Login: pinage404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@aanderse nope =(
+
+i did a VM with a Debian and VSCode that i start when i need to use Live Share
