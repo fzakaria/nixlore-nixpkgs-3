@@ -1,27 +1,38 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tlf: Init at 1.3.2
+Subject: [PATCH 004/100] epoxy: 1.5.2 -> 1.5.3
 Date: Sun, 10 Feb 2019 13:01:07 +0000
-Message-ID: <55511.rc255336603@nixpkgs.nixlore.dev>
-In-Reply-To: <55511.patch.319c412b5533@nixpkgs.nixlore.dev>
-References: <55511@nixpkgs.nixlore.dev> <55511.patch.319c412b5533@nixpkgs.nixlore.dev>
+Message-ID: <55516.patch.a2756a396f69@nixpkgs.nixlore.dev>
+In-Reply-To: <55516@nixpkgs.nixlore.dev>
+References: <55516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55511#discussion_r255336603
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55516/commits/a2756a396f69d7b9496f4ab43096767bc6d23bd0
+X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/radio/tlf/default.nix b/pkgs/applications/radio/tlf/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +  configureFlags = [ "--enable-hamlib" "--enable-fldigi-xmlrpc" ];
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/lib
-> +
-> +    # Hack around lack of libtinfo in NixOS
-> +    ln -s ${ncurses.out}/lib/libncursesw.so.6 $out/lib/libtinfo.so.5
-> +
+---
+ pkgs/development/libraries/epoxy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-`make install` is the default. The link command could just go into `postInstall`?
+diff --git a/pkgs/development/libraries/epoxy/default.nix b/pkgs/development/libraries/epoxy/default.nix
+index 7c3dd19a4795..c4285eadabc0 100644
+--- a/pkgs/development/libraries/epoxy/default.nix
++++ b/pkgs/development/libraries/epoxy/default.nix
+@@ -6,13 +6,13 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "epoxy-${version}";
+-  version = "1.5.2";
++  version = "1.5.3";
+ 
+   src = fetchFromGitHub {
+     owner = "anholt";
+     repo = "libepoxy";
+     rev = "${version}";
+-    sha256 = "0frs42s7d3ff2wlw0jns6vb3myx2bhz9m5nkzbnfyn436s2qqls3";
++    sha256 = "03nrmf161xyj3q9zsigr5qj5vx5dsfxxyjva73cm1mgqqc5d60px";
+   };
+ 
+   outputs = [ "out" "dev" ];
