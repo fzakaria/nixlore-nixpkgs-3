@@ -1,18 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "florianjacob" <florianjacob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Home-assistant doesn't build on unstable
-Date: Sun, 10 Feb 2019 18:16:56 +0000
-Message-ID: <55527.c462157597@nixpkgs.nixlore.dev>
-In-Reply-To: <55527@nixpkgs.nixlore.dev>
-References: <55527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/printers: declarative configuration
+Date: Sun, 10 Feb 2019 18:22:20 +0000
+Message-ID: <55510.c462158049@nixpkgs.nixlore.dev>
+In-Reply-To: <55510@nixpkgs.nixlore.dev>
+References: <55510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55527#issuecomment-462157597
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55510#issuecomment-462158049
+X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't see any failure at https://hydra.nixos.org/job/nixpkgs/trunk/home-assistant.x86_64-linux or https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.home-assistant.x86_64-linux.
-Can you please tell me exactly what `unstable.home-assistant` refers to so I can reproduce it?
+> and on a first look doesn't appear touch any of the values in question
 
-Next time, please ping the maintainer.
+@deliciouslytyped Not sure what you're refering to here, could you explain what do you mean by that?
