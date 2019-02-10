@@ -1,15 +1,19 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: 1.30.2 -> 1.31.0
-Date: Sun, 10 Feb 2019 20:25:57 +0000
-Message-ID: <55362.c462168731@nixpkgs.nixlore.dev>
-In-Reply-To: <55362@nixpkgs.nixlore.dev>
-References: <55362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] syslinux: 2015-11-09 -> 2019-02-07
+Date: Sun, 10 Feb 2019 20:29:56 +0000
+Message-ID: <55500.r201920310@nixpkgs.nixlore.dev>
+In-Reply-To: <55500@nixpkgs.nixlore.dev>
+References: <55500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55362#issuecomment-462168731
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55500#pullrequestreview-201920310
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should this still be backported, considering the next stable is coming pretty soon?
+Approved.
+
+Nicely done!
+
+Reviewed-by: grahamc <grahamc@users.noreply.github.com>
