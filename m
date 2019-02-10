@@ -1,13 +1,13 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] [RFC] add ability to merge structured configs
-Date: Sun, 10 Feb 2019 07:17:05 +0000
-Message-ID: <42838.rc255325976@nixpkgs.nixlore.dev>
+Date: Sun, 10 Feb 2019 07:42:40 +0000
+Message-ID: <42838.rc255326389@nixpkgs.nixlore.dev>
 In-Reply-To: <42838.rc255325802@nixpkgs.nixlore.dev>
 References: <42838@nixpkgs.nixlore.dev> <42838.rc255325802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42838#discussion_r255325976
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42838#discussion_r255326389
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,18 @@ Content-Transfer-Encoding: 8bit
 > +      type = types.attrsOf kernelItem;
 > +      example = literalExample '' with lib.kernel; {
 
-The description hasn t been updated after lib.kernel got removed. The reason for removal was that i wanted to propose a more holistic version before committing to a public api. So right now structured configs are not practical to use unless you know the implementation (i.e., your solution). I 've started drafting a proposal but i got kinda busy. The idea being to solve https://github.com/NixOS/nixpkgs/issues/41103
+Ah, maybe make it back?
+```
+{ lib, version ? null }:
+
+with lib;
+rec {
+  # Common patterns/legacy
+  whenAtLeast = ver: mkIf (versionAtLeast version ver);
+  whenOlder   = ver: mkIf (versionOlder version ver);
+  # range is (inclusive, exclusive)
+  whenBetween = verLow: verHigh: mkIf (versionAtLeast version verLow && versionOlder version verHigh);
+ ...
+}
+```
+Then resolve "null" version as "current version" in merger. Even without `whenBetween`, `whenOlder` and `whenAtLeast` this `lib.kernel` is useful (see https://github.com/NixOS/nixpkgs/issues/55415)
