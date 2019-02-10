@@ -1,17 +1,26 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: No browser to view Manual
-Date: Sun, 10 Feb 2019 08:50:35 +0000
-Message-ID: <55504.c462114906@nixpkgs.nixlore.dev>
-In-Reply-To: <55504@nixpkgs.nixlore.dev>
-References: <55504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gitkraken: 4.2.1 -> 4.2.2 & fix missing gsettings schemas
+Date: Sun, 10 Feb 2019 08:53:22 +0000
+Message-ID: <55308.rc255328473@nixpkgs.nixlore.dev>
+In-Reply-To: <55308.patch.7022210b3121@nixpkgs.nixlore.dev>
+References: <55308@nixpkgs.nixlore.dev> <55308.patch.7022210b3121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55504#issuecomment-462114906
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55308#discussion_r255328473
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe users should choose their browser and the nixos configuration shouldn't install any large one just by itself.  NixOS isn't mean for the style that you just install it without configuring anything to get a fully working desktop.  I think some DEs on NixOS do include a browser.
+> diff --git a/pkgs/applications/version-management/gitkraken/default.nix b/pkgs/applications/version-management/gitkraken/default.nix
+> @@ -85,7 +85,9 @@ stdenv.mkDerivation rec {
+>      rm -rf bin/gitkraken share/lintian
+>      cp -av share bin $out/
+>      popd
+> -    ln -s $out/share/gitkraken/gitkraken $out/bin/gitkraken
+> +
+> +    makeWrapper $out/share/gitkraken/gitkraken $out/bin/gitkraken \
+> +      --prefix XDG_DATA_DIRS : $GSETTINGS_SCHEMAS_PATH
 
-BTW, we do have permission from Mozilla to redistribute even the branded version of Firefox.  (And anyone can redistribute the unbranded version or the official binary versions.)
+Please `gappsWrapperHook` instead of a manual `makeWrapper` invocation: 
+https://github.com/NixOS/nixpkgs/pull/43150/files
