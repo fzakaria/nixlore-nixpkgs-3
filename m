@@ -1,23 +1,15 @@
-From: "steveej" <steveej@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slirp4netns: init at v0.3.0-alpha.2
-Date: Sun, 10 Feb 2019 17:37:02 +0000
-Message-ID: <55446.rc255347073@nixpkgs.nixlore.dev>
-In-Reply-To: <55446@nixpkgs.nixlore.dev>
-References: <55446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rdedup: 3.0.1 -> 3.1.1
+Date: Sun, 10 Feb 2019 17:39:58 +0000
+Message-ID: <55530.c462154545@nixpkgs.nixlore.dev>
+In-Reply-To: <55530@nixpkgs.nixlore.dev>
+References: <55530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55446#discussion_r255347073
-X-GitHub-Login: steveej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55530#issuecomment-462154545
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/slirp4netns/default.nix b/pkgs/applications/virtualization/slirp4netns/default.nix
-> @@ -0,0 +1,22 @@
-> +{ stdenv, fetchFromGitHub, autoreconfHook }:
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "slirp4netns-${version}";
-> +  version = "0.3.0-alpha.2";
-
-What do you think of having two versions for this; one for v2 and v3?
+@GrahamcOfBorg build rdedup
