@@ -1,15 +1,15 @@
-From: "outergod" <outergod@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix-selinux-policy: init at 1.0
-Date: Sun, 10 Feb 2019 11:55:06 +0000
-Message-ID: <46612.closed.1549799706@nixpkgs.nixlore.dev>
-In-Reply-To: <46612@nixpkgs.nixlore.dev>
-References: <46612@nixpkgs.nixlore.dev>
+Subject: Re: Group management is broken
+Date: Sun, 10 Feb 2019 14:49:21 +0000
+Message-ID: <46966.c462138829@nixpkgs.nixlore.dev>
+In-Reply-To: <46966@nixpkgs.nixlore.dev>
+References: <46966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46612
-X-GitHub-Login: outergod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46966#issuecomment-462138829
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@aanderse see https://github.com/NixOS/nixpkgs/issues/51078
