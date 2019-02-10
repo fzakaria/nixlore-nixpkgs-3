@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update R package set
-Date: Sun, 10 Feb 2019 10:21:34 +0000
-Message-ID: <55462.closed.1549794094@nixpkgs.nixlore.dev>
-In-Reply-To: <55462@nixpkgs.nixlore.dev>
-References: <55462@nixpkgs.nixlore.dev>
+Subject: Re: No browser to view Manual
+Date: Sun, 10 Feb 2019 10:41:29 +0000
+Message-ID: <55504.c462121474@nixpkgs.nixlore.dev>
+In-Reply-To: <55504@nixpkgs.nixlore.dev>
+References: <55504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55462
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55504#issuecomment-462121474
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Hmm, yes, generating such example lines into the default config would sound fine to me.
