@@ -1,15 +1,23 @@
-From: "ankhers" <ankhers@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Suggestion] State of the Erlang ecosystem in NixOS
-Date: Sun, 10 Feb 2019 16:08:04 +0000
-Message-ID: <53834.c462146946@nixpkgs.nixlore.dev>
-In-Reply-To: <53834@nixpkgs.nixlore.dev>
-References: <53834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opl3bankeditor, opn2bankeditor: init
+Date: Sun, 10 Feb 2019 16:10:20 +0000
+Message-ID: <53662.rc255343819@nixpkgs.nixlore.dev>
+In-Reply-To: <53662.patch.1cb728d4afa7@nixpkgs.nixlore.dev>
+References: <53662@nixpkgs.nixlore.dev> <53662.patch.1cb728d4afa7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53834#issuecomment-462146946
-X-GitHub-Login: ankhers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53662#discussion_r255343819
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have started [ankhers/rebar32nix](https://github.com/ankhers/rebar32nix) which will be the escript to parse rebar3's lock file and generate a nix file for your project. I have also split out the actual building of the nix expression to [ankhers/beam2nix](https://github.com/ankhers/beam2nix) so that there is a common library that can be taken advantage of when I build the equivalent for Elixir.
+> diff --git a/pkgs/tools/audio/opl3bankeditor/default.nix b/pkgs/tools/audio/opl3bankeditor/default.nix
+> @@ -0,0 +1,27 @@
+> +{ stdenv, fetchFromGitHub, cmake, qttools, alsaLib }:
+> +
+> +stdenv.mkDerivation rec {
+> +  version = "2019-01-12";
+> +  name = "OPL3BankEditor-${version}";
+
+can be changed to `pname = "OPL3BankEditor";`
