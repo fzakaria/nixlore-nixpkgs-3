@@ -1,10 +1,12 @@
-From: "olorin" <olorin@users.noreply.github.com>
+From: "Sharif Olorin" <sio@tesser.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Update max line length in systemd units
-Date: Sun, 10 Feb 2019 00:35:26 +0000
-Message-ID: <55496@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/systemd: update max line length in systemd units
+Date: Sun, 10 Feb 2019 00:35:27 +0000
+Message-ID: <55496.patch.3755577ba63f@nixpkgs.nixlore.dev>
+In-Reply-To: <55496@nixpkgs.nixlore.dev>
+References: <55496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55496/commits/3755577ba63f92d424ddccca41660e36752e8995
 X-GitHub-Login: olorin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,25 +21,22 @@ systemd v235.
     (relevant systemd commit)
 [2] https://github.com/systemd/systemd/issues/3302
     (more context on systemd change)
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/system/boot/systemd.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55496
-base-commit: 2aa0ba2c9b38449b09cdb64d2e320a1dfa28b85c
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index f783daba902a..58812bf33d9b 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -321,7 +321,9 @@ let
+             in concatMapStrings (n:
+               let s = optionalString (env."${n}" != null)
+                 "Environment=${builtins.toJSON "${n}=${env.${n}}"}\n";
+-              in if stringLength s >= 2048 then throw "The value of the environment variable ‘${n}’ in systemd service ‘${name}.service’ is too long." else s) (attrNames env)}
++              # systemd max line length is now 1MiB
++              # https://github.com/systemd/systemd/commit/e6dde451a51dc5aaa7f4d98d39b8fe735f73d2af
++              in if stringLength s >= 1048576 then throw "The value of the environment variable ‘${n}’ in systemd service ‘${name}.service’ is too long." else s) (attrNames env)}
+           ${if def.reloadIfChanged then ''
+             X-ReloadIfChanged=true
+           '' else if !def.restartIfChanged then ''
