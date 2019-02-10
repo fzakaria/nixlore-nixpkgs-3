@@ -1,61 +1,30 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] release-notes/rl-1903: add pantheon
-Date: Sun, 10 Feb 2019 13:02:10 +0000
-Message-ID: <55516.patch.2912e6c8409e@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] nixos/tests/all-tests.nix: add pantheon
+Date: Sun, 10 Feb 2019 13:02:11 +0000
+Message-ID: <55516.patch.4abc6ff9e86e@nixpkgs.nixlore.dev>
 In-Reply-To: <55516@nixpkgs.nixlore.dev>
 References: <55516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55516/commits/2912e6c8409edeac206317657acc741b9278574f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55516/commits/4abc6ff9e86e32a59be69f2a2200c091b1aea7f1
 X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-1903.xml | 32 ++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
+ nixos/tests/all-tests.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/doc/manual/release-notes/rl-1903.xml b/nixos/doc/manual/release-notes/rl-1903.xml
-index 89d9f48aedd3..a5f7fc4d7ce4 100644
---- a/nixos/doc/manual/release-notes/rl-1903.xml
-+++ b/nixos/doc/manual/release-notes/rl-1903.xml
-@@ -23,6 +23,38 @@
-     The default Python 3 interpreter is now CPython 3.7 instead of CPython 3.6.
-     </para>
-    </listitem>
-+   <listitem>
-+    <para>
-+     Added the Pantheon desktop environment.
-+     It can be enabled through <varname>services.xserver.desktopManager.pantheon.enable</varname>.
-+    </para>
-+    <note>
-+     <para>
-+      <varname>services.xserver.desktopManager.pantheon</varname> default enables lightdm
-+      as a display manager and using Pantheon's greeter.
-+     </para>
-+     <para>
-+      This is because of limitations with the screenlocking implementation, whereas the
-+      screenlocker would be non-functional without it.
-+     </para>
-+     <para>
-+      Because of that it is recommended to retain this precaution, however if you'd like to change this set:
-+     </para>
-+     <itemizedlist>
-+      <listitem>
-+       <para>
-+        <option>services.xserver.displayManager.lightdm.enable</option>
-+       </para>
-+      </listitem>
-+      <listitem>
-+       <para>
-+        <option>services.xserver.displayManager.lightdm.greeters.pantheon.enable</option>
-+       </para>
-+      </listitem>
-+     </itemizedlist>
-+     <para>to <literal>false</literal> and enable your preferred display manager.</para>
-+    </note>
-+   </listitem>
-   </itemizedlist>
-  </section>
- 
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 9ee8ac2995be..77a76d3704e3 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -160,6 +160,7 @@ in
+   osquery = handleTest ./osquery.nix {};
+   ostree = handleTest ./ostree.nix {};
+   pam-oath-login = handleTest ./pam-oath-login.nix {};
++  pantheon = handleTest ./pantheon.nix {};
+   peerflix = handleTest ./peerflix.nix {};
+   pgjwt = handleTest ./pgjwt.nix {};
+   pgmanage = handleTest ./pgmanage.nix {};
