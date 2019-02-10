@@ -1,596 +1,575 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] musl: 1.1.20 -> 1.1.21
-Date: Sun, 10 Feb 2019 13:48:42 +0000
-Message-ID: <55519.patch.0450d28a1ef6@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] plasma-5: 5.14.4 -> 5.14.5
+Date: Sun, 10 Feb 2019 13:48:43 +0000
+Message-ID: <55519.patch.07104e5d696f@nixpkgs.nixlore.dev>
 In-Reply-To: <55519@nixpkgs.nixlore.dev>
 References: <55519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55519/commits/0450d28a1ef6610654de845c40504dd1b9951870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55519/commits/07104e5d696fbfb15d5cca0e0df3e98f07276603
 X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.openwall.com/lists/musl/2019/01/21/8
-
-\o/
+https://www.kde.org/announcements/plasma-5.14.5.php
 ---
- ..._trylock-EBUSY-out-more-directly-whe.patch | 37 ----------
- ..._timedlock-avoid-repeatedly-reading-.patch | 41 -----------
- ...ce-violation-for-c11-mutex-functions.patch | 35 ---------
- pkgs/os-specific/linux/musl/default.nix       | 31 ++------
- .../linux/musl/fexecve-execveat.patch         | 33 ---------
- .../linux/musl/fix-file-locking-race.patch    | 54 --------------
- ...drinfo-regression-with-AI_ADDRCONFIG.patch | 52 --------------
- .../max-handle-sz-for-name-to-handle-at.patch | 26 -------
- .../linux/musl/name-to-handle-at.patch        | 71 -------------------
- .../linux/musl/stacksize-bump.patch           | 36 ----------
- .../linux/musl/tty-more-precise-errors.patch  | 51 -------------
- 11 files changed, 5 insertions(+), 462 deletions(-)
- delete mode 100644 pkgs/os-specific/linux/musl/0001-in-pthread_mutex_trylock-EBUSY-out-more-directly-whe.patch
- delete mode 100644 pkgs/os-specific/linux/musl/0002-in-pthread_mutex_timedlock-avoid-repeatedly-reading-.patch
- delete mode 100644 pkgs/os-specific/linux/musl/0003-fix-namespace-violation-for-c11-mutex-functions.patch
- delete mode 100644 pkgs/os-specific/linux/musl/fexecve-execveat.patch
- delete mode 100644 pkgs/os-specific/linux/musl/fix-file-locking-race.patch
- delete mode 100644 pkgs/os-specific/linux/musl/fix-getaddrinfo-regression-with-AI_ADDRCONFIG.patch
- delete mode 100644 pkgs/os-specific/linux/musl/max-handle-sz-for-name-to-handle-at.patch
- delete mode 100644 pkgs/os-specific/linux/musl/name-to-handle-at.patch
- delete mode 100644 pkgs/os-specific/linux/musl/stacksize-bump.patch
- delete mode 100644 pkgs/os-specific/linux/musl/tty-more-precise-errors.patch
+ pkgs/desktops/plasma-5/fetch.sh |   2 +-
+ pkgs/desktops/plasma-5/srcs.nix | 360 ++++++++++++++++----------------
+ 2 files changed, 181 insertions(+), 181 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/musl/0001-in-pthread_mutex_trylock-EBUSY-out-more-directly-whe.patch b/pkgs/os-specific/linux/musl/0001-in-pthread_mutex_trylock-EBUSY-out-more-directly-whe.patch
-deleted file mode 100644
-index 5e691ae99e6e..000000000000
---- a/pkgs/os-specific/linux/musl/0001-in-pthread_mutex_trylock-EBUSY-out-more-directly-whe.patch
-+++ /dev/null
-@@ -1,37 +0,0 @@
--From 4e4a162d9af283cf71f7310c497672e0c2b8ca3b Mon Sep 17 00:00:00 2001
--From: Rich Felker <dalias@aerifal.cx>
--Date: Tue, 4 Sep 2018 21:28:38 -0400
--Subject: [PATCH 1/3] in pthread_mutex_trylock, EBUSY out more directly when
-- possible
--
--avoid gratuitously setting up and tearing down the robust list pending
--slot.
-----
-- src/thread/pthread_mutex_trylock.c | 4 ++--
-- 1 file changed, 2 insertions(+), 2 deletions(-)
--
--diff --git a/src/thread/pthread_mutex_trylock.c b/src/thread/pthread_mutex_trylock.c
--index 54876a61..783ca0c4 100644
----- a/src/thread/pthread_mutex_trylock.c
--+++ b/src/thread/pthread_mutex_trylock.c
--@@ -15,6 +15,7 @@ int __pthread_mutex_trylock_owner(pthread_mutex_t *m)
-- 		return 0;
-- 	}
-- 	if (own == 0x7fffffff) return ENOTRECOVERABLE;
--+	if (own && (!(own & 0x40000000) || !(type & 4))) return EBUSY;
-- 
-- 	if (m->_m_type & 128) {
-- 		if (!self->robust_list.off) {
--@@ -25,8 +26,7 @@ int __pthread_mutex_trylock_owner(pthread_mutex_t *m)
-- 		self->robust_list.pending = &m->_m_next;
-- 	}
-- 
---	if ((own && (!(own & 0x40000000) || !(type & 4)))
---	    || a_cas(&m->_m_lock, old, tid) != old) {
--+	if (a_cas(&m->_m_lock, old, tid) != old) {
-- 		self->robust_list.pending = 0;
-- 		return EBUSY;
-- 	}
---- 
--2.19.0
--
-diff --git a/pkgs/os-specific/linux/musl/0002-in-pthread_mutex_timedlock-avoid-repeatedly-reading-.patch b/pkgs/os-specific/linux/musl/0002-in-pthread_mutex_timedlock-avoid-repeatedly-reading-.patch
-deleted file mode 100644
-index 2f611fc467e7..000000000000
---- a/pkgs/os-specific/linux/musl/0002-in-pthread_mutex_timedlock-avoid-repeatedly-reading-.patch
-+++ /dev/null
-@@ -1,41 +0,0 @@
--From d1fa28860634af4f0efd70d533a756b51a45f83e Mon Sep 17 00:00:00 2001
--From: Rich Felker <dalias@aerifal.cx>
--Date: Tue, 4 Sep 2018 21:31:47 -0400
--Subject: [PATCH 2/3] in pthread_mutex_timedlock, avoid repeatedly reading
-- mutex type field
--
--compiler cannot cache immutable fields of the mutex object across
--external calls it can't see, much less across atomics.
-----
-- src/thread/pthread_mutex_timedlock.c | 7 ++++---
-- 1 file changed, 4 insertions(+), 3 deletions(-)
--
--diff --git a/src/thread/pthread_mutex_timedlock.c b/src/thread/pthread_mutex_timedlock.c
--index 0a240e79..f91f4a61 100644
----- a/src/thread/pthread_mutex_timedlock.c
--+++ b/src/thread/pthread_mutex_timedlock.c
--@@ -6,7 +6,8 @@ int __pthread_mutex_timedlock(pthread_mutex_t *restrict m, const struct timespec
-- 	    && !a_cas(&m->_m_lock, 0, EBUSY))
-- 		return 0;
-- 
---	int r, t, priv = (m->_m_type & 128) ^ 128;
--+	int type = m->_m_type;
--+	int r, t, priv = (type & 128) ^ 128;
-- 
-- 	r = pthread_mutex_trylock(m);
-- 	if (r != EBUSY) return r;
--@@ -15,9 +16,9 @@ int __pthread_mutex_timedlock(pthread_mutex_t *restrict m, const struct timespec
-- 	while (spins-- && m->_m_lock && !m->_m_waiters) a_spin();
-- 
-- 	while ((r=pthread_mutex_trylock(m)) == EBUSY) {
---		if (!(r=m->_m_lock) || ((r&0x40000000) && (m->_m_type&4)))
--+		if (!(r=m->_m_lock) || ((r&0x40000000) && (type&4)))
-- 			continue;
---		if ((m->_m_type&3) == PTHREAD_MUTEX_ERRORCHECK
--+		if ((type&3) == PTHREAD_MUTEX_ERRORCHECK
-- 		 && (r&0x7fffffff) == __pthread_self()->tid)
-- 			return EDEADLK;
-- 
---- 
--2.19.0
--
-diff --git a/pkgs/os-specific/linux/musl/0003-fix-namespace-violation-for-c11-mutex-functions.patch b/pkgs/os-specific/linux/musl/0003-fix-namespace-violation-for-c11-mutex-functions.patch
-deleted file mode 100644
-index 783873732afd..000000000000
---- a/pkgs/os-specific/linux/musl/0003-fix-namespace-violation-for-c11-mutex-functions.patch
-+++ /dev/null
-@@ -1,35 +0,0 @@
--From 2de29bc994029b903a366b8a4a9f8c3c3ee2be90 Mon Sep 17 00:00:00 2001
--From: Rich Felker <dalias@aerifal.cx>
--Date: Tue, 4 Sep 2018 22:56:57 -0400
--Subject: [PATCH 3/3] fix namespace violation for c11 mutex functions
--
--__pthread_mutex_timedlock is used to implement c11 mutex functions,
--and therefore cannot call pthread_mutex_trylock by name.
-----
-- src/thread/pthread_mutex_timedlock.c | 4 +++-
-- 1 file changed, 3 insertions(+), 1 deletion(-)
--
--diff --git a/src/thread/pthread_mutex_timedlock.c b/src/thread/pthread_mutex_timedlock.c
--index f91f4a61..d2bd1960 100644
----- a/src/thread/pthread_mutex_timedlock.c
--+++ b/src/thread/pthread_mutex_timedlock.c
--@@ -1,5 +1,7 @@
-- #include "pthread_impl.h"
-- 
--+int __pthread_mutex_trylock(pthread_mutex_t *);
--+
-- int __pthread_mutex_timedlock(pthread_mutex_t *restrict m, const struct timespec *restrict at)
-- {
-- 	if ((m->_m_type&15) == PTHREAD_MUTEX_NORMAL
--@@ -15,7 +17,7 @@ int __pthread_mutex_timedlock(pthread_mutex_t *restrict m, const struct timespec
-- 	int spins = 100;
-- 	while (spins-- && m->_m_lock && !m->_m_waiters) a_spin();
-- 
---	while ((r=pthread_mutex_trylock(m)) == EBUSY) {
--+	while ((r=__pthread_mutex_trylock(m)) == EBUSY) {
-- 		if (!(r=m->_m_lock) || ((r&0x40000000) && (type&4)))
-- 			continue;
-- 		if ((type&3) == PTHREAD_MUTEX_ERRORCHECK
---- 
--2.19.0
--
-diff --git a/pkgs/os-specific/linux/musl/default.nix b/pkgs/os-specific/linux/musl/default.nix
-index 6137a5942c26..9835a0c96db8 100644
---- a/pkgs/os-specific/linux/musl/default.nix
-+++ b/pkgs/os-specific/linux/musl/default.nix
-@@ -28,12 +28,12 @@ let
+diff --git a/pkgs/desktops/plasma-5/fetch.sh b/pkgs/desktops/plasma-5/fetch.sh
+index 57b11f970f2c..814795499a99 100644
+--- a/pkgs/desktops/plasma-5/fetch.sh
++++ b/pkgs/desktops/plasma-5/fetch.sh
+@@ -1 +1 @@
+-WGET_ARGS=( https://download.kde.org/stable/plasma/5.14.4/ -A '*.tar.xz' )
++WGET_ARGS=( https://download.kde.org/stable/plasma/5.14.5/ -A '*.tar.xz' )
+diff --git a/pkgs/desktops/plasma-5/srcs.nix b/pkgs/desktops/plasma-5/srcs.nix
+index 9fc1c7b6a9ab..0842034f0d89 100644
+--- a/pkgs/desktops/plasma-5/srcs.nix
++++ b/pkgs/desktops/plasma-5/srcs.nix
+@@ -3,363 +3,363 @@
  
- in
- stdenv.mkDerivation rec {
--  name    = "musl-${version}";
--  version = "1.1.20";
-+  pname = "musl";
-+  version = "1.1.21";
- 
-   src = fetchurl {
--    url    = "https://www.musl-libc.org/releases/musl-${version}.tar.gz";
--    sha256 = "0q8dsjxl41dccscv9a0r78bs7jap57mn4mni5pwbbip6s1qqggj4";
-+    url    = "https://www.musl-libc.org/releases/${pname}-${version}.tar.gz";
-+    sha256 = "0i2z52zgc86af1n1gjiz43hgd85mxjgvgn345zsybja9dxpvchn7";
+ {
+   bluedevil = {
+-    version = "5.14.4";
++    version = "5.14.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.14.4/bluedevil-5.14.4.tar.xz";
+-      sha256 = "04c7nwlmwkdmqjxxy9wz2sdb9nx40vzln150iyw6bpw8vix5wwkv";
+-      name = "bluedevil-5.14.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.14.5/bluedevil-5.14.5.tar.xz";
++      sha256 = "1khqw11apvcf5g5m9z111rvk4scxh3z3yhcpwqws1h0s5c5lr7z7";
++      name = "bluedevil-5.14.5.tar.xz";
+     };
    };
- 
-   enableParallelBuilding = true;
-@@ -56,29 +56,7 @@ stdenv.mkDerivation rec {
-       url = https://raw.githubusercontent.com/openwrt/openwrt/87606e25afac6776d1bbc67ed284434ec5a832b4/toolchain/musl/patches/300-relative.patch;
-       sha256 = "0hfadrycb60sm6hb6by4ycgaqc9sgrhh42k39v8xpmcvdzxrsq2n";
-     })
--    # Upstream bugfix, see: https://git.musl-libc.org/cgit/musl/commit/?id=0db393d3a77bb9f300a356c6a5484fc2dddb161d
--    # Explicitly flagged for inclusion by distributions using musl
--    ./fix-file-locking-race.patch
--    # More specific error reporting
--    ./tty-more-precise-errors.patch
--    # Use execveat to impl fexecve when avail (useful for containers)
--    ./fexecve-execveat.patch
--    # improve behavior in few cases
--    ./0001-in-pthread_mutex_trylock-EBUSY-out-more-directly-whe.patch
--    ./0002-in-pthread_mutex_timedlock-avoid-repeatedly-reading-.patch
--    ./0003-fix-namespace-violation-for-c11-mutex-functions.patch
--    # Fix getaddrinfo usage encountered sometimes in containers
--    ./fix-getaddrinfo-regression-with-AI_ADDRCONFIG.patch
--    # name_to_handle_at
--    ./name-to-handle-at.patch
--    ./max-handle-sz-for-name-to-handle-at.patch
--    # stacksize bump (upstream)
--    ./stacksize-bump.patch
-   ];
--  preConfigure = ''
--    configureFlagsArray+=("--syslibdir=$out/lib")
--  '';
--
-   CFLAGS = [ "-fstack-protector-strong" ]
-     ++ lib.optional stdenv.hostPlatform.isPower "-mlong-double-64";
- 
-@@ -87,6 +65,7 @@ stdenv.mkDerivation rec {
-     "--enable-static"
-     "--enable-debug"
-     "--enable-wrapper=all"
-+    "--syslibdir=${placeholder "out"}/lib"
-   ];
- 
-   outputs = [ "out" "dev" ];
-diff --git a/pkgs/os-specific/linux/musl/fexecve-execveat.patch b/pkgs/os-specific/linux/musl/fexecve-execveat.patch
-deleted file mode 100644
-index 6b3894a916c8..000000000000
---- a/pkgs/os-specific/linux/musl/fexecve-execveat.patch
-+++ /dev/null
-@@ -1,33 +0,0 @@
--From e36f80cba6d5eefcc1ee664f16c2c72054b83134 Mon Sep 17 00:00:00 2001
--From: "Joseph C. Sible" <josephcsible@gmail.com>
--Date: Sun, 2 Sep 2018 13:42:26 -0400
--Subject: implement fexecve in terms of execveat when it exists
--
--This lets fexecve work even when /proc isn't mounted.
-----
-- src/process/fexecve.c | 5 +++++
-- 1 file changed, 5 insertions(+)
--
--diff --git a/src/process/fexecve.c b/src/process/fexecve.c
--index 6507b429..8be3f760 100644
----- a/src/process/fexecve.c
--+++ b/src/process/fexecve.c
--@@ -1,10 +1,15 @@
--+#define _GNU_SOURCE
-- #include <unistd.h>
-- #include <errno.h>
--+#include <fcntl.h>
--+#include "syscall.h"
-- 
-- void __procfdname(char *, unsigned);
-- 
-- int fexecve(int fd, char *const argv[], char *const envp[])
-- {
--+	int r = __syscall(SYS_execveat, fd, "", argv, envp, AT_EMPTY_PATH);
--+	if (r != -ENOSYS) return __syscall_ret(r);
-- 	char buf[15 + 3*sizeof(int)];
-- 	__procfdname(buf, fd);
-- 	execve(buf, argv, envp);
---- 
--cgit v1.2.1
--
-diff --git a/pkgs/os-specific/linux/musl/fix-file-locking-race.patch b/pkgs/os-specific/linux/musl/fix-file-locking-race.patch
-deleted file mode 100644
-index 2ef91390a691..000000000000
---- a/pkgs/os-specific/linux/musl/fix-file-locking-race.patch
-+++ /dev/null
-@@ -1,54 +0,0 @@
--From 0db393d3a77bb9f300a356c6a5484fc2dddb161d Mon Sep 17 00:00:00 2001
--From: Kaarle Ritvanen <kaarle.ritvanen@datakunkku.fi>
--Date: Tue, 18 Sep 2018 10:03:27 +0300
--Subject: fix race condition in file locking
--
--The condition occurs when
--- thread #1 is holding the lock
--- thread #2 is waiting for it on __futexwait
--- thread #1 is about to release the lock and performs a_swap
--- thread #3 enters the __lockfile function and manages to grab the lock
--  before thread #1 calls __wake, resetting the MAYBE_WAITERS flag
--- thread #1 calls __wake
--- thread #2 wakes up but goes again to __futexwait as the lock is
--  held by thread #3
--- thread #3 releases the lock but does not call __wake as the
--  MAYBE_WAITERS flag is not set
--
--This condition results in thread #2 not being woken up. This patch fixes
--the problem by making the woken up thread ensure that the flag is
--properly set before going to sleep again.
--
--Mainainer's note: This fixes a regression introduced in commit
--c21f750727515602a9e84f2a190ee8a0a2aeb2a1.
-----
-- src/stdio/__lockfile.c | 12 ++++++------
-- 1 file changed, 6 insertions(+), 6 deletions(-)
--
--diff --git a/src/stdio/__lockfile.c b/src/stdio/__lockfile.c
--index 2ff75d8a..0dcb2a42 100644
----- a/src/stdio/__lockfile.c
--+++ b/src/stdio/__lockfile.c
--@@ -8,13 +8,13 @@ int __lockfile(FILE *f)
-- 	int owner = f->lock, tid = __pthread_self()->tid;
-- 	if ((owner & ~MAYBE_WAITERS) == tid)
-- 		return 0;
---	for (;;) {
---		owner = a_cas(&f->lock, 0, tid);
---		if (!owner) return 1;
---		if (a_cas(&f->lock, owner, owner|MAYBE_WAITERS)==owner) break;
--+	owner = a_cas(&f->lock, 0, tid);
--+	if (!owner) return 1;
--+	while ((owner = a_cas(&f->lock, 0, tid|MAYBE_WAITERS))) {
--+		if ((owner & MAYBE_WAITERS) ||
--+		    a_cas(&f->lock, owner, owner|MAYBE_WAITERS)==owner)
--+			__futexwait(&f->lock, owner|MAYBE_WAITERS, 1);
-- 	}
---	while ((owner = a_cas(&f->lock, 0, tid|MAYBE_WAITERS)))
---		__futexwait(&f->lock, owner, 1);
-- 	return 1;
-- }
-- 
---- 
--cgit v1.2.1
--
-diff --git a/pkgs/os-specific/linux/musl/fix-getaddrinfo-regression-with-AI_ADDRCONFIG.patch b/pkgs/os-specific/linux/musl/fix-getaddrinfo-regression-with-AI_ADDRCONFIG.patch
-deleted file mode 100644
-index d603c16f8062..000000000000
---- a/pkgs/os-specific/linux/musl/fix-getaddrinfo-regression-with-AI_ADDRCONFIG.patch
-+++ /dev/null
-@@ -1,52 +0,0 @@
--From f381c118b2d4f7d914481d3cdc830ce41369b002 Mon Sep 17 00:00:00 2001
--From: Rich Felker <dalias@aerifal.cx>
--Date: Wed, 19 Sep 2018 18:03:22 -0400
--Subject: [PATCH] fix getaddrinfo regression with AI_ADDRCONFIG on some
-- configurations
--
--despite not being documented to do so in the standard or Linux
--documentation, attempts to udp connect to 127.0.0.1 or ::1 generate
--EADDRNOTAVAIL when the loopback device is not configured and there is
--no default route for IPv6. this caused getaddrinfo with AI_ADDRCONFIG
--to fail with EAI_SYSTEM and EADDRNOTAVAIL on some no-IPv6
--configurations, rather than the intended behavior of detecting IPv6 as
--unsuppported and producing IPv4-only results.
--
--previously, only EAFNOSUPPORT was treated as unavailability of the
--address family being probed. instead, treat all errors related to
--inability to get an address or route as conclusive that the family
--being probed is unsupported, and only fail with EAI_SYSTEM on other
--errors.
--
--further improvements may be desirable, such as reporting EAI_AGAIN
--instead of EAI_SYSTEM for errors which are expected to be transient,
--but this patch should suffice to fix the serious regression.
-----
-- src/network/getaddrinfo.c | 11 ++++++++++-
-- 1 file changed, 10 insertions(+), 1 deletion(-)
--
--diff --git a/src/network/getaddrinfo.c b/src/network/getaddrinfo.c
--index ba26847a..e33bfa28 100644
----- a/src/network/getaddrinfo.c
--+++ b/src/network/getaddrinfo.c
--@@ -76,7 +76,16 @@ int getaddrinfo(const char *restrict host, const char *restrict serv, const stru
-- 				close(s);
-- 				if (!r) continue;
-- 			}
---			if (errno != EAFNOSUPPORT) return EAI_SYSTEM;
--+			switch (errno) {
--+			case EADDRNOTAVAIL:
--+			case EAFNOSUPPORT:
--+			case EHOSTUNREACH:
--+			case ENETDOWN:
--+			case ENETUNREACH:
--+				break;
--+			default:
--+				return EAI_SYSTEM;
--+			}
-- 			if (family == tf[i]) return EAI_NONAME;
-- 			family = tf[1-i];
-- 		}
---- 
--2.19.0
--
-diff --git a/pkgs/os-specific/linux/musl/max-handle-sz-for-name-to-handle-at.patch b/pkgs/os-specific/linux/musl/max-handle-sz-for-name-to-handle-at.patch
-deleted file mode 100644
-index aa00b4619f86..000000000000
---- a/pkgs/os-specific/linux/musl/max-handle-sz-for-name-to-handle-at.patch
-+++ /dev/null
-@@ -1,26 +0,0 @@
--From 7d7f44253f2d8cfd0a7adf9f918d88aa24d4e012 Mon Sep 17 00:00:00 2001
--From: Khem Raj <raj.khem@gmail.com>
--Date: Thu, 13 Sep 2018 07:00:05 -0700
--Subject: [PATCH] define MAX_HANDLE_SZ for use with name_to_handle_at
--
--MAX_HANDLE_SZ is described in name_to_handle_at() to contain maximum
--expected size for a file handle
-----
-- include/fcntl.h | 1 +
-- 1 file changed, 1 insertion(+)
--
--diff --git a/include/fcntl.h b/include/fcntl.h
--index 99b21759..4d91338b 100644
----- a/include/fcntl.h
--+++ b/include/fcntl.h
--@@ -166,6 +166,7 @@ struct f_owner_ex {
-- };
-- #define FALLOC_FL_KEEP_SIZE 1
-- #define FALLOC_FL_PUNCH_HOLE 2
--+#define MAX_HANDLE_SZ 128
-- #define SYNC_FILE_RANGE_WAIT_BEFORE 1
-- #define SYNC_FILE_RANGE_WRITE 2
-- #define SYNC_FILE_RANGE_WAIT_AFTER 4
---- 
--2.19.0
--
-diff --git a/pkgs/os-specific/linux/musl/name-to-handle-at.patch b/pkgs/os-specific/linux/musl/name-to-handle-at.patch
-deleted file mode 100644
-index 10cd8a9947c8..000000000000
---- a/pkgs/os-specific/linux/musl/name-to-handle-at.patch
-+++ /dev/null
-@@ -1,71 +0,0 @@
--From 3e14bbcd1979376b188bfabb816ff828608fb5d7 Mon Sep 17 00:00:00 2001
--From: Khem Raj <raj.khem@gmail.com>
--Date: Wed, 12 Sep 2018 18:02:11 -0700
--Subject: [PATCH] wireup linux/name_to_handle_at and name_to_handle_at syscalls
--
-----
-- include/fcntl.h               |  7 +++++++
-- src/linux/name_to_handle_at.c | 10 ++++++++++
-- src/linux/open_by_handle_at.c |  8 ++++++++
-- 3 files changed, 25 insertions(+)
-- create mode 100644 src/linux/name_to_handle_at.c
-- create mode 100644 src/linux/open_by_handle_at.c
--
--diff --git a/include/fcntl.h b/include/fcntl.h
--index 6d8edcd1..99b21759 100644
----- a/include/fcntl.h
--+++ b/include/fcntl.h
--@@ -155,6 +155,11 @@ int lockf(int, int, off_t);
-- #define F_OWNER_PID 1
-- #define F_OWNER_PGRP 2
-- #define F_OWNER_GID 2
--+struct file_handle {
--+	unsigned handle_bytes;
--+	int handle_type;
--+	unsigned char f_handle[];
--+};
-- struct f_owner_ex {
-- 	int type;
-- 	pid_t pid;
--@@ -170,6 +175,8 @@ struct f_owner_ex {
-- #define SPLICE_F_GIFT 8
-- int fallocate(int, int, off_t, off_t);
-- #define fallocate64 fallocate
--+int name_to_handle_at(int, const char *, struct file_handle *, int *, int);
--+int open_by_handle_at(int, struct file_handle *, int);
-- ssize_t readahead(int, off_t, size_t);
-- int sync_file_range(int, off_t, off_t, unsigned);
-- ssize_t vmsplice(int, const struct iovec *, size_t, unsigned);
--diff --git a/src/linux/name_to_handle_at.c b/src/linux/name_to_handle_at.c
--new file mode 100644
--index 00000000..cd4075bd
----- /dev/null
--+++ b/src/linux/name_to_handle_at.c
--@@ -0,0 +1,10 @@
--+#define _GNU_SOURCE
--+#include <fcntl.h>
--+#include "syscall.h"
--+
--+int name_to_handle_at(int dirfd, const char *pathname,
--+	struct file_handle *handle, int *mount_id, int flags)
--+{
--+	return syscall(SYS_name_to_handle_at, dirfd,
--+		pathname, handle, mount_id, flags);
--+}
--diff --git a/src/linux/open_by_handle_at.c b/src/linux/open_by_handle_at.c
--new file mode 100644
--index 00000000..1c9b6a2b
----- /dev/null
--+++ b/src/linux/open_by_handle_at.c
--@@ -0,0 +1,8 @@
--+#define _GNU_SOURCE
--+#include <fcntl.h>
--+#include "syscall.h"
--+
--+int open_by_handle_at(int mount_fd, struct file_handle *handle, int flags)
--+{
--+	return syscall(SYS_open_by_handle_at, mount_fd, handle, flags);
--+}
---- 
--2.19.0
--
-diff --git a/pkgs/os-specific/linux/musl/stacksize-bump.patch b/pkgs/os-specific/linux/musl/stacksize-bump.patch
-deleted file mode 100644
-index fb5373005cbf..000000000000
---- a/pkgs/os-specific/linux/musl/stacksize-bump.patch
-+++ /dev/null
-@@ -1,36 +0,0 @@
--From c0058ab465e950c2c3302d2b62e21cc0b494224b Mon Sep 17 00:00:00 2001
--From: Rich Felker <dalias@aerifal.cx>
--Date: Tue, 18 Sep 2018 23:11:49 -0400
--Subject: [PATCH 3/4] increase default thread stack/guard size
--
--stack size default is increased from 80k to 128k. this coincides with
--Linux's hard-coded default stack for the main thread (128k is
--initially committed; growth beyond that up to ulimit is contingent on
--additional allocation succeeding) and GNU ld's default PT_GNU_STACK
--size for FDPIC, at least on sh.
--
--guard size default is increased from 4k to 8k to reduce the risk of
--guard page jumping on overflow, since use of just over 4k of stack is
--common (PATH_MAX buffers, etc.).
-----
-- src/internal/pthread_impl.h | 4 ++--
-- 1 file changed, 2 insertions(+), 2 deletions(-)
--
--diff --git a/src/internal/pthread_impl.h b/src/internal/pthread_impl.h
--index e73a251f..d491f975 100644
----- a/src/internal/pthread_impl.h
--+++ b/src/internal/pthread_impl.h
--@@ -185,8 +185,8 @@ hidden void __inhibit_ptc(void);
-- extern hidden unsigned __default_stacksize;
-- extern hidden unsigned __default_guardsize;
-- 
---#define DEFAULT_STACK_SIZE 81920
---#define DEFAULT_GUARD_SIZE 4096
--+#define DEFAULT_STACK_SIZE 131072
--+#define DEFAULT_GUARD_SIZE 8192
-- 
-- #define DEFAULT_STACK_MAX (8<<20)
-- #define DEFAULT_GUARD_MAX (1<<20)
---- 
--2.19.0
--
-diff --git a/pkgs/os-specific/linux/musl/tty-more-precise-errors.patch b/pkgs/os-specific/linux/musl/tty-more-precise-errors.patch
-deleted file mode 100644
-index 06b108559e46..000000000000
---- a/pkgs/os-specific/linux/musl/tty-more-precise-errors.patch
-+++ /dev/null
-@@ -1,51 +0,0 @@
--From c84971995b3a6d5118f9357c040572f4c78bcd55 Mon Sep 17 00:00:00 2001
--From: Benjamin Peterson <benjamin@python.org>
--Date: Thu, 13 Sep 2018 14:23:42 -0700
--Subject: improve error handling of ttyname_r and isatty
--
--POSIX allows ttyname(_r) and isatty to return EBADF if passed file
--descriptor is invalid.
--
--maintainer's note: these are optional ("may fail") errors, but it's
--non-conforming for ttyname_r to return ENOTTY when it failed for a
--different reason.
-----
-- src/unistd/isatty.c    | 6 +++++-
-- src/unistd/ttyname_r.c | 2 +-
-- 2 files changed, 6 insertions(+), 2 deletions(-)
--
--diff --git a/src/unistd/isatty.c b/src/unistd/isatty.c
--index c8badaf5..75a9c186 100644
----- a/src/unistd/isatty.c
--+++ b/src/unistd/isatty.c
--@@ -1,9 +1,13 @@
-- #include <unistd.h>
--+#include <errno.h>
-- #include <sys/ioctl.h>
-- #include "syscall.h"
-- 
-- int isatty(int fd)
-- {
-- 	struct winsize wsz;
---	return !__syscall(SYS_ioctl, fd, TIOCGWINSZ, &wsz);
--+	unsigned long r = syscall(SYS_ioctl, fd, TIOCGWINSZ, &wsz);
--+	if (r == 0) return 1;
--+	if (errno != EBADF) errno = ENOTTY;
--+	return 0;
-- }
--diff --git a/src/unistd/ttyname_r.c b/src/unistd/ttyname_r.c
--index cb364c29..82acb75e 100644
----- a/src/unistd/ttyname_r.c
--+++ b/src/unistd/ttyname_r.c
--@@ -9,7 +9,7 @@ int ttyname_r(int fd, char *name, size_t size)
-- 	char procname[sizeof "/proc/self/fd/" + 3*sizeof(int) + 2];
-- 	ssize_t l;
-- 
---	if (!isatty(fd)) return ENOTTY;
--+	if (!isatty(fd)) return errno;
-- 
-- 	__procfdname(procname, fd);
-- 	l = readlink(procname, name, size);
---- 
--cgit v1.2.1
--
+   breeze = {
+-    version = "5.14.4";
++    version = "5.14.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.14.4/breeze-5.14.4.tar.xz";
+-      sha256 = "0xdnfnvkzy96wn4y670wq1xq4jla8pqr2pwy4z4flhck61a0s7nf";
+-      name = "breeze-5.14.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.14.5/breeze-5.14.5.tar.xz";
++      sha256 = "15hphz2mm2m3j0a0hwj7m65rggyaxdxy08yqs73bg3yg67n6x3p7";
++      name = "breeze-5.14.5.tar.xz";
+     };
+   };
+   breeze-grub = {
+-    version = "5.14.4";
++    version = "5.14.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.14.4/breeze-grub-5.14.4.tar.xz";
+-      sha256 = "1q21frlacgjyl5r6x32ihzsy25rihdpc18hg0qdcar1zq5hmk7b1";
+-      name = "breeze-grub-5.14.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.14.5/breeze-grub-5.14.5.tar.xz";
++      sha256 = "0bkaaxfl1ds58qcdrxswaacir7wcc65a960lwdkmpdl16g9f4gix";
++      name = "breeze-grub-5.14.5.tar.xz";
+     };
+   };
+   breeze-gtk = {
+-    version = "5.14.4";
++    version = "5.14.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.14.4/breeze-gtk-5.14.4.tar.xz";
+-      sha256 = "0aqj4ap1j9pajk211pbx7a692gm89kjdfh3lpbrrsi1bnq1rcq94";
+-      name = "breeze-gtk-5.14.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.14.5/breeze-gtk-5.14.5.tar.xz";
++      sha256 = "0bysq83xbqmhb4wld51zd6lllr66b8w7pinizc99k8z1yz5jdb0m";
++      name = "breeze-gtk-5.14.5.tar.xz";
+     };
+   };
+   breeze-plymouth = {
+-    version = "5.14.4";
++    version = "5.14.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.14.4/breeze-plymouth-5.14.4.tar.xz";
+-      sha256 = "1q9z5d96rrm8m3kjg3vi82az7a4c7h5n4mj736867nbcy4slqwk7";
+-      name = "breeze-plymouth-5.14.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.14.5/breeze-plymouth-5.14.5.tar.xz";
++      sha256 = "1rbdpz9vlami7217v3dk8ljz0fgjz9zi1l0gwkhslayz5sybld96";
++      name = "breeze-plymouth-5.14.5.tar.xz";
+     };
+   };
+   discover = {
+-    version = "5.14.4";
++    version = "5.14.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.14.4/discover-5.14.4.tar.xz";
+-      sha256 = "0pivys2ygpzyi3ykyqslnh1c429f722mk5raa4h4krl8aa5cwwni";
+-      name = "discover-5.14.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.14.5/discover-5.14.5.tar.xz";
++      sha256 = "0gxhl2cv5yz3jw8fp8g8idi1k5hlhnvwbnvvg0dgnlzz6jb1s8dd";
++      name = "discover-5.14.5.tar.xz";
+     };
+   };
+   drkonqi = {
+-    version = "5.14.4";
++    version = "5.14.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.14.4/drkonqi-5.14.4.tar.xz";
+-      sha256 = "1fyz5wxmilar01x94i46mzfg5nvkqanx2xsw8bwkzqmnd8ndmnmi";
+-      name = "drkonqi-5.14.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.14.5/drkonqi-5.14.5.tar.xz";
++      sha256 = "0xgym368f9r21wjh9fpv16m90dcj87g9p5df850fnn2k5n8x38z8";
++      name = "drkonqi-5.14.5.tar.xz";
+     };
+   };
+   kactivitymanagerd = {
+-    version = "5.14.4";
++    version = "5.14.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.14.4/kactivitymanagerd-5.14.4.tar.xz";
+-      sha256 = "1ahfsqqgwlcsfy5d86i35kz8m90iarldnmlhsqw2bqk9al0qnsgm";
+-      name = "kactivitymanagerd-5.14.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.14.5/kactivitymanagerd-5.14.5.tar.xz";
++      sha256 = "0zms9npis0rklnbz93c69h4yg7dkrmfkzvzsfvkg90w37ap3vyl7";
++      name = "kactivitymanagerd-5.14.5.tar.xz";
+     };
+   };
+   kde-cli-tools = {
+-    version = "5.14.4";
++    version = "5.14.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.14.4/kde-cli-tools-5.14.4.tar.xz";
+-      sha256 = "11gkplnn95c78rdr0qs2hr08qv6scplsrff2nrz0n3g8sdplz2yy";
+-      name = "kde-cli-tools-5.14.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.14.5/kde-cli-tools-5.14.5.tar.xz";
++      sha256 = "01mrnjqla4q07cnb1p51nq2pvj9vaamic3dsyj3b7hqky9fna9ln";
++      name = "kde-cli-tools-5.14.5.tar.xz";
+     };
+   };
+   kdecoration = {
+-    version = "5.14.4";
++    version = "5.14.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.14.4/kdecoration-5.14.4.tar.xz";
+-      sha256 = "10nqshn8jj5dvrmdzn2x62lpa99d3q9wq7pv9q7lkbianlic3zzk";
+-      name = "kdecoration-5.14.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.14.5/kdecoration-5.14.5.tar.xz";
++      sha256 = "115pli0qpa8lx0jasg1886fcg7gb2kk8v6k8r8l8c820l97sq7in";
++      name = "kdecoration-5.14.5.tar.xz";
+     };
+   };
+   kde-gtk-config = {
+-    version = "5.14.4";
++    version = "5.14.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.14.4/kde-gtk-config-5.14.4.tar.xz";
+-      sha256 = "1dmx9pd404jy03k7wgh0xjdpxn2nmz8mbg6ysjvw1z89ggm4dxy8";
+-      name = "kde-gtk-config-5.14.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.14.5/kde-gtk-config-5.14.5.tar.xz";
++      sha256 = "12467wkjh2nmcf6r7n8qin1rryd39g0dg7gn43sdg6vdwpyl2kdm";
++      name = "kde-gtk-config-5.14.5.tar.xz";
+     };
+   };
+   kdeplasma-addons = {
+-    version = "5.14.4";
++    version = "5.14.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.14.4/kdeplasma-addons-5.14.4.tar.xz";
+-      sha256 = "0sdrkjsh4a4i7iv49m9s8rjp40bzarq8i3w4c64w6446jz66g4j9";
+-      name = "kdeplasma-addons-5.14.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.14.5/kdeplasma-addons-5.14.5.tar.xz";
++      sha256 = "18sph3719d9pq2j5k7swiv9xbrpj659a3q66zvhz3dmh11y73f0m";
++      name = "kdeplasma-addons-5.14.5.tar.xz";
+     };
+   };
+   kgamma5 = {
+-    version = "5.14.4";
++    version = "5.14.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.14.4/kgamma5-5.14.4.tar.xz";
+-      sha256 = "028alj0768pc2zb7h613vcxs8zsqgd6nn4lpni4c8l25n5wzyd11";
+-      name = "kgamma5-5.14.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.14.5/kgamma5-5.14.5.tar.xz";
++      sha256 = "17smrdwyalknb3f6ckqs7kglfpqwajbiyd212wlsmqbva4by0fy0";
++      name = "kgamma5-5.14.5.tar.xz";
+     };
+   };
+   khotkeys = {
+-    version = "5.14.4";
++    version = "5.14.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.14.4/khotkeys-5.14.4.tar.xz";
+-      sha256 = "033syji5mwd0il6d71p3r2dgqvs3lb5ybxkjb4m54sffbb0glrx2";
+-      name = "khotkeys-5.14.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.14.5/khotkeys-5.14.5.tar.xz";
++      sha256 = "0572jpgbhacx4gy40m594rbnxy3zaq5w3lcrfd8i2750ljswcq24";
++      name = "khotkeys-5.14.5.tar.xz";
+     };
+   };
+   kinfocenter = {
+-    version = "5.14.4";
++    version = "5.14.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.14.4/kinfocenter-5.14.4.tar.xz";
+-      sha256 = "1nh9dg37dnl2b11l400dswaf8qf8qspck0pdr7svrncv2yn3zirc";
+-      name = "kinfocenter-5.14.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.14.5/kinfocenter-5.14.5.tar.xz";
++      sha256 = "1z1i9g923cbdni5gfa6dpv46z1p2v40rfcvhy7i9h5nf49aw2rnc";
++      name = "kinfocenter-5.14.5.tar.xz";
+     };
+   };
+   kmenuedit = {
+-    version = "5.14.4";
++    version = "5.14.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.14.4/kmenuedit-5.14.4.tar.xz";
+-      sha256 = "09lafgcxv2v745m04ljgsqgflw3j3ydx17974c1c7qfgr255994g";
+-      name = "kmenuedit-5.14.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.14.5/kmenuedit-5.14.5.tar.xz";
++      sha256 = "1aa4a35s5h44fc88hmmfdpzy26zc47h9n448cd4vbm4bm411551d";
++      name = "kmenuedit-5.14.5.tar.xz";
+     };
+   };
+   kscreen = {
+-    version = "5.14.4";
++    version = "5.14.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.14.4/kscreen-5.14.4.tar.xz";
+-      sha256 = "1cqlhi4r1qli2izrj64x07cwz1k0qxclr0ckgkfx2lzdgp00gc96";
+-      name = "kscreen-5.14.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.14.5/kscreen-5.14.5.tar.xz";
++      sha256 = "1nb1ysgcx49galbf16mxbawybfik92bpr9vbwgg5ycsdx1f9q8yi";
++      name = "kscreen-5.14.5.tar.xz";
+     };
+   };
+   kscreenlocker = {
+-    version = "5.14.4";
++    version = "5.14.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.14.4/kscreenlocker-5.14.4.tar.xz";
+-      sha256 = "1fpknd22d1lr63d203k1m7w09d2dxg80a5r83jhxs439y9winwz2";
+-      name = "kscreenlocker-5.14.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.14.5/kscreenlocker-5.14.5.tar.xz";
++      sha256 = "16amr7pz0k6w5vkk1dwn2qi3s1mln0jypwmjazqq2lbwimn8k56m";
++      name = "kscreenlocker-5.14.5.tar.xz";
+     };
+   };
+   ksshaskpass = {
+-    version = "5.14.4";
++    version = "5.14.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.14.4/ksshaskpass-5.14.4.tar.xz";
+-      sha256 = "1cj6w9kqjg7qxq7xdn227xy6wnmpv72s08wdphhpv1lhpafgf0pm";
+-      name = "ksshaskpass-5.14.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.14.5/ksshaskpass-5.14.5.tar.xz";
++      sha256 = "0skr247k4ky7lpbdwlmkrnr3mj1pa6pxl96pyxwsw7za784qg6dj";
++      name = "ksshaskpass-5.14.5.tar.xz";
+     };
+   };
+   ksysguard = {
+-    version = "5.14.4";
++    version = "5.14.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.14.4/ksysguard-5.14.4.tar.xz";
+-      sha256 = "0gqji22k1pvs89zr6f5y71v2rma3p2ypp9ld449jn6rlizyfski1";
+-      name = "ksysguard-5.14.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.14.5/ksysguard-5.14.5.tar.xz";
++      sha256 = "0ybxh6ll080rkrrr4b5ydl06x8zi97702661cajvbv00lhq4vp8b";
++      name = "ksysguard-5.14.5.tar.xz";
+     };
+   };
+   kwallet-pam = {
+-    version = "5.14.4";
++    version = "5.14.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.14.4/kwallet-pam-5.14.4.tar.xz";
+-      sha256 = "15656m50xly9x7j2min813pr5lk7ymyb82is2s1lmfggrxghqjiq";
+-      name = "kwallet-pam-5.14.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.14.5/kwallet-pam-5.14.5.tar.xz";
++      sha256 = "1mkjjc88kqf5x313nifla9pzrgzqm4v92150dbs1f89bsn673pk8";
++      name = "kwallet-pam-5.14.5.tar.xz";
+     };
+   };
+   kwayland-integration = {
+-    version = "5.14.4";
++    version = "5.14.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.14.4/kwayland-integration-5.14.4.tar.xz";
+-      sha256 = "02w048f366mikpbqmjpliyrali7gd2flfjbv9nfgzhld9ixx1wwq";
+-      name = "kwayland-integration-5.14.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.14.5/kwayland-integration-5.14.5.tar.xz";
++      sha256 = "0rd0xhb53iixv9i8x0gh3rr1082lj7zdymsqdmi7sfgb66g8c03l";
++      name = "kwayland-integration-5.14.5.tar.xz";
+     };
+   };
+   kwin = {
+-    version = "5.14.4";
++    version = "5.14.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.14.4/kwin-5.14.4.tar.xz";
+-      sha256 = "0g9j394q7a2fk6wb2np7rjr1icdz9sr6iqjsicr881j088vxsini";
+-      name = "kwin-5.14.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.14.5/kwin-5.14.5.tar.xz";
++      sha256 = "0ifdlnzw3ydrbidzk256vks66d1rxyilhqi09csygx17jqk7szj4";
++      name = "kwin-5.14.5.tar.xz";
+     };
+   };
+   kwrited = {
+-    version = "5.14.4";
++    version = "5.14.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.14.4/kwrited-5.14.4.tar.xz";
+-      sha256 = "1c8zwvc672a1z4dj8qq1wma5a8lm0kvyxki4kacx7n9xfrh54njv";
+-      name = "kwrited-5.14.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.14.5/kwrited-5.14.5.tar.xz";
++      sha256 = "0115qscr8a54h7h8w4xw4fjzp7qipyw3d3jswhii7axnzp6q6qnh";
++      name = "kwrited-5.14.5.tar.xz";
+     };
+   };
+   libkscreen = {
+-    version = "5.14.4";
++    version = "5.14.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.14.4/libkscreen-5.14.4.tar.xz";
+-      sha256 = "1n56fb6sxjyh73lb17s44yjlfhyqx2n3q320vncjx2jxxh0an80z";
+-      name = "libkscreen-5.14.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.14.5/libkscreen-5.14.5.tar.xz";
++      sha256 = "1vyaml5ap9siw9idiny92li2bykd0nwjsmwmg0c7ad912j4g1s7y";
++      name = "libkscreen-5.14.5.tar.xz";
+     };
+   };
+   libksysguard = {
+-    version = "5.14.4";
++    version = "5.14.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.14.4/libksysguard-5.14.4.tar.xz";
+-      sha256 = "1nflk9vr2s2mc8ddl0rjvvh9iks4vwvf8ahlskqc068xm8ja0cr2";
+-      name = "libksysguard-5.14.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.14.5/libksysguard-5.14.5.tar.xz";
++      sha256 = "11nz0g7dqvpvgsv0a7sai445vgfsfi25plj7jb1i46n7zf8i8mya";
++      name = "libksysguard-5.14.5.tar.xz";
+     };
+   };
+   milou = {
+-    version = "5.14.4";
++    version = "5.14.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.14.4/milou-5.14.4.tar.xz";
+-      sha256 = "1dkkr5zinia1zy439rm1sdz6r8hix1l4w8bw9rwwbk6yydvp2mkf";
+-      name = "milou-5.14.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.14.5/milou-5.14.5.tar.xz";
++      sha256 = "1776441mhmwcvrzmdqg531md79azbkbhng51kyq6i9cvkhxyf583";
++      name = "milou-5.14.5.tar.xz";
+     };
+   };
+   oxygen = {
+-    version = "5.14.4";
++    version = "5.14.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.14.4/oxygen-5.14.4.tar.xz";
+-      sha256 = "1rdxisnrmyywbanvchs57fr37d3ilakg83b78v8z6ji0jiy1wk0z";
+-      name = "oxygen-5.14.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.14.5/oxygen-5.14.5.tar.xz";
++      sha256 = "0h70k7af69zdky0g6napd1kdnvbxhnw3nrwr9jqv1fq5762xnkk8";
++      name = "oxygen-5.14.5.tar.xz";
+     };
+   };
+   plasma-browser-integration = {
+-    version = "5.14.4";
++    version = "5.14.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.14.4/plasma-browser-integration-5.14.4.tar.xz";
+-      sha256 = "0gwdi6mqfmv7hpdbhklxcxy07awvm9k22vj4wmzca3h7k334l35m";
+-      name = "plasma-browser-integration-5.14.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.14.5/plasma-browser-integration-5.14.5.tar.xz";
++      sha256 = "1260h5sh0gkbkhcj17ss0n0y48i1pxh3f4p5dcbgbz775g1dhi2s";
++      name = "plasma-browser-integration-5.14.5.tar.xz";
+     };
+   };
+   plasma-desktop = {
+-    version = "5.14.4.1";
++    version = "5.14.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.14.4/plasma-desktop-5.14.4.1.tar.xz";
+-      sha256 = "0qcmqm9dag6xjfdn5zlbcpksbc70z3bwpc0dg5s315bdv2jha8c4";
+-      name = "plasma-desktop-5.14.4.1.tar.xz";
++      url = "${mirror}/stable/plasma/5.14.5/plasma-desktop-5.14.5.tar.xz";
++      sha256 = "0pr07p36jrpvkk4fp14fb4minnwj5gnmvdg9jf7bi8sjjz6jpnnl";
++      name = "plasma-desktop-5.14.5.tar.xz";
+     };
+   };
+   plasma-integration = {
+-    version = "5.14.4";
++    version = "5.14.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.14.4/plasma-integration-5.14.4.tar.xz";
+-      sha256 = "0jjfb0gx51zglcn59xzz8306zm55b6nsd057vkwddinq5qi3x938";
+-      name = "plasma-integration-5.14.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.14.5/plasma-integration-5.14.5.tar.xz";
++      sha256 = "15nhrliri4cjx712f1rxbq2f87lj4wxsqgbhw9p02z12h3n9z3ds";
++      name = "plasma-integration-5.14.5.tar.xz";
+     };
+   };
+   plasma-nm = {
+-    version = "5.14.4";
++    version = "5.14.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.14.4/plasma-nm-5.14.4.tar.xz";
+-      sha256 = "14jjaaaqbsqgzzfpz7nqk7sw1jy4dc6sxrgz46hrdf0n04ga9kxk";
+-      name = "plasma-nm-5.14.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.14.5/plasma-nm-5.14.5.tar.xz";
++      sha256 = "1hf98c9llcff0h2w4l45nw0vysxvnanf7hczhj93z4562qrafxm2";
++      name = "plasma-nm-5.14.5.tar.xz";
+     };
+   };
+   plasma-pa = {
+-    version = "5.14.4";
++    version = "5.14.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.14.4/plasma-pa-5.14.4.tar.xz";
+-      sha256 = "18mc1aagz4b3lmv1dmabqnc4xr64j9is597lqpjc0c28gm0rnqp3";
+-      name = "plasma-pa-5.14.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.14.5/plasma-pa-5.14.5.tar.xz";
++      sha256 = "0z74qg7m4y1ifzni1877hiil3rn6ad3x4fvgv4bib4jhg7ckaiqg";
++      name = "plasma-pa-5.14.5.tar.xz";
+     };
+   };
+   plasma-sdk = {
+-    version = "5.14.4";
++    version = "5.14.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.14.4/plasma-sdk-5.14.4.tar.xz";
+-      sha256 = "1mg1229xcv0zjx85a0418ypv38q0q87xxcmmzjdqgxmhk6dx5dys";
+-      name = "plasma-sdk-5.14.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.14.5/plasma-sdk-5.14.5.tar.xz";
++      sha256 = "0v90nk6yhrapdszh8sd3m0wffkjgnrhdy1sz1vl9s0ab5sdpmxr1";
++      name = "plasma-sdk-5.14.5.tar.xz";
+     };
+   };
+   plasma-tests = {
+-    version = "5.14.4";
++    version = "5.14.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.14.4/plasma-tests-5.14.4.tar.xz";
+-      sha256 = "17imxri9n4hv27z0d7nbwvdgvc45ql224aj1gcpxmrn4p4zfc8w7";
+-      name = "plasma-tests-5.14.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.14.5/plasma-tests-5.14.5.tar.xz";
++      sha256 = "03h889xn6i067d1sdymn6fgj8xik3pa75lljl8kj3vl6bks24jyh";
++      name = "plasma-tests-5.14.5.tar.xz";
+     };
+   };
+   plasma-vault = {
+-    version = "5.14.4";
++    version = "5.14.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.14.4/plasma-vault-5.14.4.tar.xz";
+-      sha256 = "1fwa8w95n3d25mk823q1dzyhari4fzwnnx6jwny0spcqyhzr4xcr";
+-      name = "plasma-vault-5.14.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.14.5/plasma-vault-5.14.5.tar.xz";
++      sha256 = "17r44n0mkcwc2fkjf397ks8xv82m59gvnawbj9713c5l31ln5mi3";
++      name = "plasma-vault-5.14.5.tar.xz";
+     };
+   };
+   plasma-workspace = {
+-    version = "5.14.4";
++    version = "5.14.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.14.4/plasma-workspace-5.14.4.tar.xz";
+-      sha256 = "0dmgk26wcs69py9qd6q3hg8npkbkk25fl5l6nl88x0jh9mqiyff5";
+-      name = "plasma-workspace-5.14.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.14.5/plasma-workspace-5.14.5.tar.xz";
++      sha256 = "14d3wnsm4bi1izx5qlpk0mnqmxwx18bqypa3wwmhn1535kfz8glh";
++      name = "plasma-workspace-5.14.5.tar.xz";
+     };
+   };
+   plasma-workspace-wallpapers = {
+-    version = "5.14.4";
++    version = "5.14.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.14.4/plasma-workspace-wallpapers-5.14.4.tar.xz";
+-      sha256 = "1kvc0v0rjixkf4zfr9gcpmyrs62xpccv96fyw534xiw4w5pr73i6";
+-      name = "plasma-workspace-wallpapers-5.14.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.14.5/plasma-workspace-wallpapers-5.14.5.tar.xz";
++      sha256 = "17q0685i4267ihlrii3b8764ak458kzs0inqfcj9x25m338xz19q";
++      name = "plasma-workspace-wallpapers-5.14.5.tar.xz";
+     };
+   };
+   plymouth-kcm = {
+-    version = "5.14.4";
++    version = "5.14.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.14.4/plymouth-kcm-5.14.4.tar.xz";
+-      sha256 = "02c7s9js3943by7s0d3lalamliq98jm26syafmn6q1wz0msza40x";
+-      name = "plymouth-kcm-5.14.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.14.5/plymouth-kcm-5.14.5.tar.xz";
++      sha256 = "1cwmkprhc4496x4a38l2x7hnifnp4daw8g1gic0ik2sm0a6xn77k";
++      name = "plymouth-kcm-5.14.5.tar.xz";
+     };
+   };
+   polkit-kde-agent = {
+-    version = "1-5.14.4";
++    version = "1-5.14.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.14.4/polkit-kde-agent-1-5.14.4.tar.xz";
+-      sha256 = "1pvyxjg1p510v6ahrab017s2sqfq3zld0xjf2yh30x55hz6pvnmb";
+-      name = "polkit-kde-agent-1-5.14.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.14.5/polkit-kde-agent-1-5.14.5.tar.xz";
++      sha256 = "1lzw4zq2ysnva5g1v85k9k6yck30wfgcy0sn1ncxy183vm36b2ag";
++      name = "polkit-kde-agent-1-5.14.5.tar.xz";
+     };
+   };
+   powerdevil = {
+-    version = "5.14.4";
++    version = "5.14.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.14.4/powerdevil-5.14.4.tar.xz";
+-      sha256 = "04qyz7jncnyj65rpdriaylarsnimqhk1va98im50bsdyiya5hj33";
+-      name = "powerdevil-5.14.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.14.5/powerdevil-5.14.5.tar.xz";
++      sha256 = "0rdrj6k7bb1cisz1g8akxxn68c8rj0zddim1afvcq1iqr727wqj5";
++      name = "powerdevil-5.14.5.tar.xz";
+     };
+   };
+   sddm-kcm = {
+-    version = "5.14.4";
++    version = "5.14.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.14.4/sddm-kcm-5.14.4.tar.xz";
+-      sha256 = "03xisf0z88385zfixmah09ry53cayc4kqjn92zlqnfrc9pqnmgcz";
+-      name = "sddm-kcm-5.14.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.14.5/sddm-kcm-5.14.5.tar.xz";
++      sha256 = "0aix2grc2h2w8qxcbdwxhvq09ispblnisl017bvb19apkvs0w8m1";
++      name = "sddm-kcm-5.14.5.tar.xz";
+     };
+   };
+   systemsettings = {
+-    version = "5.14.4";
++    version = "5.14.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.14.4/systemsettings-5.14.4.tar.xz";
+-      sha256 = "0glyk9798kaps0fdmclchb6phpr0p315n7w9c9p8ww4b8kj4jyly";
+-      name = "systemsettings-5.14.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.14.5/systemsettings-5.14.5.tar.xz";
++      sha256 = "1q1ih74vkdhss64ayc3qmbrw4hhvfl3axlkhh63rky09qn83x9zw";
++      name = "systemsettings-5.14.5.tar.xz";
+     };
+   };
+   user-manager = {
+-    version = "5.14.4";
++    version = "5.14.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.14.4/user-manager-5.14.4.tar.xz";
+-      sha256 = "110w6n8k1zjbillcmbqy3vc43lznimns60pwh84js8mgqrjx7psb";
+-      name = "user-manager-5.14.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.14.5/user-manager-5.14.5.tar.xz";
++      sha256 = "0aw2s029547rzx3xg9nib5w30d25978fpv7xyshxmp3z8rmzgcjv";
++      name = "user-manager-5.14.5.tar.xz";
+     };
+   };
+   xdg-desktop-portal-kde = {
+-    version = "5.14.4";
++    version = "5.14.5";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.14.4/xdg-desktop-portal-kde-5.14.4.tar.xz";
+-      sha256 = "1p2h7rqgvwzlfk9jjhsifjcdl81d72d1d7zmgxy9alc4cqnlmbih";
+-      name = "xdg-desktop-portal-kde-5.14.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.14.5/xdg-desktop-portal-kde-5.14.5.tar.xz";
++      sha256 = "0h6hdk9fkf98jfjaza773k37369ayvwmwrgxn6al2pma6n07vddq";
++      name = "xdg-desktop-portal-kde-5.14.5.tar.xz";
+     };
+   };
+ }
