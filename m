@@ -1,33 +1,34 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [18.09] vscode backports - 20190210
-Date: Sun, 10 Feb 2019 20:53:39 +0000
-Message-ID: <55535@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] vscode-extensions.ms-vscode.cpptools: 0.20.1 -> 0.21.0
+Date: Sun, 10 Feb 2019 20:53:40 +0000
+Message-ID: <55535.patch.a4a2964f7daf@nixpkgs.nixlore.dev>
+In-Reply-To: <55535@nixpkgs.nixlore.dev>
+References: <55535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55535/commits/a4a2964f7dafcdacf5ba7d160e7194f3cbe912b7
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit baf6ba553f729f063359a59ceb54de11328e0aba)
 ---
+ pkgs/misc/vscode-extensions/cpptools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55535
-base-commit: 5225d4bf0193b51cfb1a200faa4ae50958f98c62
+diff --git a/pkgs/misc/vscode-extensions/cpptools/default.nix b/pkgs/misc/vscode-extensions/cpptools/default.nix
+index 06f86582d535..e5b83511e72e 100644
+--- a/pkgs/misc/vscode-extensions/cpptools/default.nix
++++ b/pkgs/misc/vscode-extensions/cpptools/default.nix
+@@ -68,8 +68,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
+   mktplcRef = {
+     name = "cpptools";
+     publisher = "ms-vscode";
+-    version = "0.20.1";
+-    sha256 = "1gmnkrn26n57vx2nm5hhalkkl2irak38m2lklgja0bi10jb6y08l";
++    version = "0.21.0";
++    sha256 = "0zq81xfj4hyz01kcw131fmql1mfs9yrjzcmw8i0yha0hymrgwngv";
+   };
+ 
+   buildInputs = [
