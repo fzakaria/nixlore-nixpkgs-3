@@ -1,33 +1,34 @@
-From: "ilikeavocadoes" <ilikeavocadoes@users.noreply.github.com>
+From: "Lassi Haasio" <ilikeavocadoes@hush.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: add ilikeavocadoes (Lassi Haasio)
-Date: Sun, 10 Feb 2019 12:00:51 +0000
-Message-ID: <55512@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: add ilikeavocadoes (Lassi Haasio)
+Date: Sun, 10 Feb 2019 12:00:52 +0000
+Message-ID: <55512.patch.a0f4e7a2c33f@nixpkgs.nixlore.dev>
+In-Reply-To: <55512@nixpkgs.nixlore.dev>
+References: <55512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55512/commits/a0f4e7a2c33face7799cc700b1543516f2e4e5ad
 X-GitHub-Login: ilikeavocadoes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55512
-base-commit: 6776647127e6a56c699850505aa18a81f2a9dd47
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 311cbd18813f..cc121c15ac88 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1962,6 +1962,11 @@
+     github = "ikervagyok";
+     name = "Balázs Lengyel";
+   };
++  ilikeavocadoes = {
++    email = "ilikeavocadoes@hush.com";
++    github = "ilikeavocadoes";
++    name = "Lassi Haasio";
++  };
+   illegalprime = {
+     email = "themichaeleden@gmail.com";
+     github = "illegalprime";
