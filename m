@@ -1,10 +1,12 @@
-From: "steveej" <steveej@users.noreply.github.com>
+From: "Stefan Junker" <mail@stefanjunker.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkgs/misc/cups/drivers: add brother mfcl3770cdw
-Date: Sun, 10 Feb 2019 17:30:58 +0000
-Message-ID: <55531@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgs/misc/cups/drivers: add brother mfcl3770cdw
+Date: Sun, 10 Feb 2019 17:30:59 +0000
+Message-ID: <55531.patch.64b2dc8039d3@nixpkgs.nixlore.dev>
+In-Reply-To: <55531@nixpkgs.nixlore.dev>
+References: <55531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55531/commits/64b2dc8039d329421778119dd2b4ff83d249353c
 X-GitHub-Login: steveej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,26 +19,118 @@ Brother drivers in repository.
 
 I volunteer for maintaining this one as long as I've got the model
 around.
-
-###### Motivation for this change
-New driver for new hardware.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../drivers/brother/mfcl3770cdw/default.nix   | 88 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 +
+ 2 files changed, 92 insertions(+)
+ create mode 100644 pkgs/misc/cups/drivers/brother/mfcl3770cdw/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55531
-base-commit: 3bb642a4a2b393453594d4bc7dd6910672a21c2d
+diff --git a/pkgs/misc/cups/drivers/brother/mfcl3770cdw/default.nix b/pkgs/misc/cups/drivers/brother/mfcl3770cdw/default.nix
+new file mode 100644
+index 000000000000..f101ffef95b5
+--- /dev/null
++++ b/pkgs/misc/cups/drivers/brother/mfcl3770cdw/default.nix
+@@ -0,0 +1,88 @@
++{ pkgsi686Linux
++, stdenv
++, fetchurl
++, dpkg
++, makeWrapper
++, coreutils
++, ghostscript
++, gnugrep
++, gnused
++, which
++, perl
++, lib
++}:
++
++let
++  model = "mfcl3770cdw";
++  version = "1.0.2-0";
++  src = fetchurl {
++    url = "https://download.brother.com/welcome/dlf103935/${model}pdrv-${version}.i386.deb";
++    sha256 = "09fhbzhpjymhkwxqyxzv24b06ybmajr6872yp7pri39595mhrvay";
++  };
++  reldir = "opt/brother/Printers/${model}/";
++
++in rec {
++  driver = pkgsi686Linux.stdenv.mkDerivation rec {
++    inherit src version;
++    name = "${model}drv-${version}";
++
++    nativeBuildInputs = [ dpkg makeWrapper ];
++
++    unpackPhase = "dpkg-deb -x $src $out";
++
++    installPhase = ''
++      dir="$out/${reldir}"
++      substituteInPlace $dir/lpd/filter_${model} \
++        --replace /usr/bin/perl ${perl}/bin/perl \
++        --replace "BR_PRT_PATH =~" "BR_PRT_PATH = \"$dir\"; #" \
++        --replace "PRINTER =~" "PRINTER = \"${model}\"; #"
++      wrapProgram $dir/lpd/filter_${model} \
++        --prefix PATH : ${stdenv.lib.makeBinPath [
++          coreutils ghostscript gnugrep gnused which
++        ]}
++    # need to use i686 glibc here, these are 32bit proprietary binaries
++    patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
++      $dir/lpd/brmfcl3770cdwfilter
++    '';
++
++    meta = {
++      description = "Brother ${lib.strings.toUpper model} driver";
++      homepage = http://www.brother.com/;
++      license = stdenv.lib.licenses.unfree;
++      platforms = [ "x86_64-linux" "i686-linux" ];
++      maintainers = [ stdenv.lib.maintainers.steveej ];
++    };
++  };
++
++  cupswrapper = stdenv.mkDerivation rec {
++    inherit version src;
++    name = "${model}cupswrapper-${version}";
++
++    nativeBuildInputs = [ dpkg makeWrapper ];
++
++    unpackPhase = "dpkg-deb -x $src $out";
++
++    installPhase = ''
++      basedir=${driver}/${reldir}
++      dir=$out/${reldir}
++      substituteInPlace $dir/cupswrapper/brother_lpdwrapper_${model} \
++        --replace /usr/bin/perl ${perl}/bin/perl \
++        --replace "basedir =~" "basedir = \"$basedir\"; #" \
++        --replace "PRINTER =~" "PRINTER = \"${model}\"; #"
++      wrapProgram $dir/cupswrapper/brother_lpdwrapper_${model} \
++        --prefix PATH : ${stdenv.lib.makeBinPath [ coreutils gnugrep gnused ]}
++      mkdir -p $out/lib/cups/filter
++      mkdir -p $out/share/cups/model
++      ln $dir/cupswrapper/brother_lpdwrapper_${model} $out/lib/cups/filter
++      ln $dir/cupswrapper/brother_${model}_printer_en.ppd $out/share/cups/model
++    '';
++
++    meta = {
++      description = "Brother ${lib.strings.toUpper model} CUPS wrapper driver";
++      homepage = http://www.brother.com/;
++      license = stdenv.lib.licenses.gpl2;
++      platforms = [ "x86_64-linux" "i686-linux" ];
++      maintainers = [ stdenv.lib.maintainers.steveej ];
++    };
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f54db64d9134..3b0bf3075558 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25155,6 +25155,10 @@ in
+   mfcl2740dwcupswrapper = callPackage ../misc/cups/drivers/mfcl2740dwcupswrapper { };
+   mfcl2740dwlpr = callPackage ../misc/cups/drivers/mfcl2740dwlpr { };
+ 
++  # This driver is only available as a 32 bit proprietary binary driver
++  mfcl3770cdwlpr = (callPackage ../misc/cups/drivers/brother/mfcl3770cdw/default.nix { }).driver;
++  mfcl3770cdwcupswrapper = (callPackage ../misc/cups/drivers/brother/mfcl3770cdw/default.nix { }).cupswrapper;
++
+   mfcl8690cdwcupswrapper = callPackage ../misc/cups/drivers/mfcl8690cdwcupswrapper { };
+   mfcl8690cdwlpr = callPackage ../misc/cups/drivers/mfcl8690cdwlpr { };
+ 
