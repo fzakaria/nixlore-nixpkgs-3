@@ -1,15 +1,15 @@
 From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] Merge pull request #54446 from dtzWill/update/kde-frameworks-5.54
-Date: Sun, 10 Feb 2019 13:49:37 +0000
-Message-ID: <55519.patch.644aedbd64f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] Merge pull request #54444 from dtzWill/update/plasma5-5.14.5
+Date: Sun, 10 Feb 2019 13:49:38 +0000
+Message-ID: <55519.patch.49dbc7bebb38@nixpkgs.nixlore.dev>
 In-Reply-To: <55519@nixpkgs.nixlore.dev>
 References: <55519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55519/commits/644aedbd64f71a38c63bf3f546ea489c1555bf78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55519/commits/49dbc7bebb388d44ddf25e0028c774b79478324a
 X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 644aedbd64f71a38c63bf3f546ea489c1555bf78 is a merge and has no patch of its own.]
+[nixlore: commit 49dbc7bebb388d44ddf25e0028c774b79478324a is a merge and has no patch of its own.]
