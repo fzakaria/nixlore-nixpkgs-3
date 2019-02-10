@@ -1,34 +1,90 @@
 From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] vscode-extensions.ms-vscode.cpptools: 0.20.1 -> 0.21.0
-Date: Sun, 10 Feb 2019 20:53:40 +0000
-Message-ID: <55535.patch.a4a2964f7daf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] vscode: fix rpath for native modules
+Date: Sun, 10 Feb 2019 20:53:41 +0000
+Message-ID: <55535.patch.4af87382a504@nixpkgs.nixlore.dev>
 In-Reply-To: <55535@nixpkgs.nixlore.dev>
 References: <55535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55535/commits/a4a2964f7dafcdacf5ba7d160e7194f3cbe912b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55535/commits/4af87382a504148963b1d066a388422fd21a8db3
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit baf6ba553f729f063359a59ceb54de11328e0aba)
+(cherry picked from commit 919a5f696357f92aa5acb5b57c09dfb20d37852e)
 ---
- pkgs/misc/vscode-extensions/cpptools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/editors/vscode/default.nix | 42 ++++++--------------
+ 1 file changed, 13 insertions(+), 29 deletions(-)
 
-diff --git a/pkgs/misc/vscode-extensions/cpptools/default.nix b/pkgs/misc/vscode-extensions/cpptools/default.nix
-index 06f86582d535..e5b83511e72e 100644
---- a/pkgs/misc/vscode-extensions/cpptools/default.nix
-+++ b/pkgs/misc/vscode-extensions/cpptools/default.nix
-@@ -68,8 +68,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "cpptools";
-     publisher = "ms-vscode";
--    version = "0.20.1";
--    sha256 = "1gmnkrn26n57vx2nm5hhalkkl2irak38m2lklgja0bi10jb6y08l";
-+    version = "0.21.0";
-+    sha256 = "0zq81xfj4hyz01kcw131fmql1mfs9yrjzcmw8i0yha0hymrgwngv";
-   };
+diff --git a/pkgs/applications/editors/vscode/default.nix b/pkgs/applications/editors/vscode/default.nix
+index b38b357126fa..b14802774ca9 100644
+--- a/pkgs/applications/editors/vscode/default.nix
++++ b/pkgs/applications/editors/vscode/default.nix
+@@ -1,6 +1,8 @@
+-{ stdenv, lib, fetchurl, unzip, atomEnv, makeDesktopItem,
+-  gtk2, wrapGAppsHook, libXScrnSaver, libxkbfile, libsecret,
+-  isInsiders ? false }:
++{ stdenv, lib, fetchurl, makeDesktopItem
++, unzip, libsecret, libXScrnSaver, wrapGAppsHook
++, gtk2, atomEnv, at-spi2-atk, autoPatchelfHook
++, systemd, fontconfig
++, isInsiders ? false }:
  
-   buildInputs = [
+ let
+   executableName = "code" + lib.optionalString isInsiders "-insiders";
+@@ -18,16 +20,6 @@ let
+   }.${stdenv.hostPlatform.system};
+ 
+   archive_fmt = if stdenv.hostPlatform.system == "x86_64-darwin" then "zip" else "tar.gz";
+-
+-  rpath = lib.concatStringsSep ":" [
+-    atomEnv.libPath
+-    "${lib.makeLibraryPath [gtk2]}"
+-    "${lib.makeLibraryPath [libsecret]}/libsecret-1.so.0"
+-    "${lib.makeLibraryPath [libXScrnSaver]}/libXss.so.1"
+-    "${lib.makeLibraryPath [libxkbfile]}/libxkbfile.so.1"
+-    "$out/lib/vscode"
+-  ];
+-
+ in
+   stdenv.mkDerivation rec {
+     name = "vscode-${version}";
+@@ -53,9 +45,12 @@ in
+       categories = "GNOME;GTK;Utility;TextEditor;Development;";
+     };
+ 
+-    buildInputs = if stdenv.hostPlatform.system == "x86_64-darwin"
+-      then [ unzip libXScrnSaver libsecret ]
+-      else [ wrapGAppsHook libXScrnSaver libxkbfile libsecret ];
++    buildInputs = (if stdenv.isDarwin
++      then [ unzip ]
++      else [ gtk2 at-spi2-atk wrapGAppsHook ] ++ atomEnv.packages)
++        ++ [ libsecret libXScrnSaver ];
++
++    nativeBuildInputs = lib.optional (!stdenv.isDarwin) autoPatchelfHook;
+ 
+     installPhase =
+       if stdenv.hostPlatform.system == "x86_64-darwin" then ''
+@@ -79,19 +74,8 @@ in
+       '';
+ 
+     postFixup = lib.optionalString (stdenv.hostPlatform.system == "i686-linux" || stdenv.hostPlatform.system == "x86_64-linux") ''
+-      patchelf \
+-        --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+-        --set-rpath "${rpath}" \
+-        $out/lib/vscode/${executableName}
+-
+-      patchelf \
+-        --set-rpath "${rpath}" \
+-        $out/lib/vscode/resources/app/node_modules.asar.unpacked/keytar/build/Release/keytar.node
+-
+-      patchelf \
+-        --set-rpath "${rpath}" \
+-        "$out/lib/vscode/resources/app/node_modules.asar.unpacked/native-keymap/build/Release/\
+-      keymapping.node"
++      wrapProgram $out/lib/vscode/${executableName} \
++        --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ systemd fontconfig ]}
+ 
+       ln -s ${lib.makeLibraryPath [libsecret]}/libsecret-1.so.0 $out/lib/vscode/libsecret-1.so.0
+     '';
