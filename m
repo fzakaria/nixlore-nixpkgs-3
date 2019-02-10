@@ -1,15 +1,40 @@
-From: "bennofs" <bennofs@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-script: init at 2015-09-22
-Date: Sun, 10 Feb 2019 22:08:59 +0000
-Message-ID: <55495.merged.1549836539@nixpkgs.nixlore.dev>
-In-Reply-To: <55495@nixpkgs.nixlore.dev>
-References: <55495@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] backport changes to autoPatchelfHook
+Date: Sun, 10 Feb 2019 22:09:17 +0000
+Message-ID: <55538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55495
-X-GitHub-Login: bennofs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55538
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2926b6e11f55dd7fcb9d45cb952be73d7750569f.
+###### Motivation for this change
+For whatever reason the version of `autoPatchelfHook` on `18.09` seems to break for https://github.com/NixOS/nixpkgs/pull/55429 and https://github.com/NixOS/nixpkgs/pull/55535.
+
+Simply backporting the changes on master seems to have resolved it.
+
+cc @Mic92 @aszlig
+
+###### Things done
+
+I've built and executed the programs fine from the aforementioned pull requests.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55538
+base-commit: 5225d4bf0193b51cfb1a200faa4ae50958f98c62
