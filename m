@@ -1,31 +1,40 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] gnutls: drop comment, no longer needed
-Date: Sun, 10 Feb 2019 13:02:41 +0000
-Message-ID: <55516.patch.4fe53f33a659@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] meson: 0.49.0 -> 0.49.1
+Date: Sun, 10 Feb 2019 13:02:42 +0000
+Message-ID: <55516.patch.5aaf597df38b@nixpkgs.nixlore.dev>
 In-Reply-To: <55516@nixpkgs.nixlore.dev>
 References: <55516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55516/commits/4fe53f33a659b549712f2a687ee3aaea0ee813d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55516/commits/5aaf597df38b323f85784203195413d0056e6a2e
 X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gnutls/3.6.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+https://groups.google.com/d/msg/mesonbuild/xRXQatmXIwo/-2lqsOIXGAAJ
 
-diff --git a/pkgs/development/libraries/gnutls/3.6.nix b/pkgs/development/libraries/gnutls/3.6.nix
-index e00854835924..513f20fd835a 100644
---- a/pkgs/development/libraries/gnutls/3.6.nix
-+++ b/pkgs/development/libraries/gnutls/3.6.nix
-@@ -5,7 +5,7 @@ callPackage ./generic.nix (args // rec {
+https://github.com/mesonbuild/meson/milestone/33
+---
+ pkgs/development/tools/build-managers/meson/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/meson/default.nix b/pkgs/development/tools/build-managers/meson/default.nix
+index 96e044073259..3651884253ad 100644
+--- a/pkgs/development/tools/build-managers/meson/default.nix
++++ b/pkgs/development/tools/build-managers/meson/default.nix
+@@ -1,12 +1,12 @@
+ { lib, python3Packages, stdenv, writeTextDir, substituteAll, targetPackages }:
  
-   src = fetchurl {
-     url = "mirror://gnupg/gnutls/v3.6/gnutls-${version}.tar.xz";
--    sha256 = "19rcfgsfxb01cyz8jxmmgkjqc7y5s97amajzyknk1i1amywcm6mv"; # 3.6.6
-+    sha256 = "19rcfgsfxb01cyz8jxmmgkjqc7y5s97amajzyknk1i1amywcm6mv";
+ python3Packages.buildPythonApplication rec {
+-  version = "0.49.0";
++  version = "0.49.1";
+   pname = "meson";
+ 
+   src = python3Packages.fetchPypi {
+     inherit pname version;
+-    sha256 = "0895igla1qav8k250z2qv03a0fg491wzzkfpbk50wwq848vmbkd0";
++    sha256 = "05wr4kn88aqq2cbzqx59zj56410c9d42wracb4cjs70mvq0lp50s";
    };
  
-   # Skip some tests:
+   postFixup = ''
