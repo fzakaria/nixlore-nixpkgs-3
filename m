@@ -1,15 +1,15 @@
 From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] Merge #53946: attr: fix issues with 2.4.48
-Date: Sun, 10 Feb 2019 13:01:22 +0000
-Message-ID: <55516.patch.4eca960cb4ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] Merge pull request #54094 from rnhmjoj/shell
+Date: Sun, 10 Feb 2019 13:01:23 +0000
+Message-ID: <55516.patch.d531da6f8ae7@nixpkgs.nixlore.dev>
 In-Reply-To: <55516@nixpkgs.nixlore.dev>
 References: <55516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55516/commits/4eca960cb4ed5e68b93d112fd90623a5a2bae433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55516/commits/d531da6f8ae7a8dab806bcd3211cd84d2d189d24
 X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 4eca960cb4ed5e68b93d112fd90623a5a2bae433 is a merge and has no patch of its own.]
+[nixlore: commit d531da6f8ae7a8dab806bcd3211cd84d2d189d24 is a merge and has no patch of its own.]
