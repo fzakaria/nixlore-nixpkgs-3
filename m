@@ -1,13 +1,13 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] opl3bankeditor, opn2bankeditor: init
-Date: Sun, 10 Feb 2019 19:53:15 +0000
-Message-ID: <53662.rc255352620@nixpkgs.nixlore.dev>
-In-Reply-To: <53662.patch.1cb728d4afa7@nixpkgs.nixlore.dev>
-References: <53662@nixpkgs.nixlore.dev> <53662.patch.1cb728d4afa7@nixpkgs.nixlore.dev>
+Date: Sun, 10 Feb 2019 19:59:20 +0000
+Message-ID: <53662.rc255352851@nixpkgs.nixlore.dev>
+In-Reply-To: <53662.rc255352620@nixpkgs.nixlore.dev>
+References: <53662@nixpkgs.nixlore.dev> <53662.rc255352620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53662#discussion_r255352620
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53662#discussion_r255352851
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  postFixup = ''
 > +    install -Dm755 opn2_bank_editor $out/bin/opn2_bank_editor
 
-Does it install anything useful during installPhase? Maybe installPhase or postInstall is more appropriate?
+@etu Yes, it installs icons, desktop item and translations. Missing binary is a bug and that will be fixed with next release, at which I remove that stage. Moved to postInstall, thanks!
