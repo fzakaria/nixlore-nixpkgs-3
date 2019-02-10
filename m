@@ -1,45 +1,38 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "florianjacob" <florianjacob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailman-rss: init at 0.2.4
-Date: Sun, 10 Feb 2019 22:30:19 +0000
-Message-ID: <55534.rc255359384@nixpkgs.nixlore.dev>
-In-Reply-To: <55534.rc255356387@nixpkgs.nixlore.dev>
-References: <55534@nixpkgs.nixlore.dev> <55534.rc255356387@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Security: Matomo 3.7.0 -> 3.8.1
+Date: Sun, 10 Feb 2019 22:43:58 +0000
+Message-ID: <55540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55534#discussion_r255359384
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55540
+X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mailman-rss/default.nix b/pkgs/development/python-modules/mailman-rss/default.nix
-> @@ -0,0 +1,25 @@
-> +{ stdenv, buildPythonPackage, fetchPypi
-> +, dateutil, future, requests, beautifulsoup4 }:
+###### Motivation for this change
+[3.8.0](https://matomo.org/changelog/matomo-3-8-0/) was security-critical,
+[3.8.1](https://matomo.org/changelog/matomo-3-8-1/) is a bugfix release for 3.8.0.
 
-> I think I understand that pypi packages are configurable, and that this package can be installed "with twitter functionality", right? How would this be done "the right way for python packages" in Nixpkgs?
+From my point of view, we should cherry-pick f0f9a118ca278a3fb66f88e10f618cd54886455a for 18.09 to fix the vulnerabilities only, while both commits should get into 19.03.
+Both should neither contain breaking changes nor require no user intervention.
 
-Pretty simply actually
+###### Things done
 
-```diff
-diff --git a/pkgs/development/python-modules/mailman-rss/default.nix b/pkgs/development/python-modules/mailman-rss/default.nix
-index 0271b50e405..30ebdd67007 100644
---- a/pkgs/development/python-modules/mailman-rss/default.nix
-+++ b/pkgs/development/python-modules/mailman-rss/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, buildPythonApplication, fetchPypi
--, dateutil, future, requests, beautifulsoup4 }:
-+, dateutil, future, requests, beautifulsoup4, withTwitter ? false, twitter  }:
- 
- buildPythonApplication rec {
-   pname = "mailman-rss";
-@@ -10,7 +10,7 @@ buildPythonApplication rec {
-     sha256 = "1brrik70jyagxa9l0cfmlxvqpilwj1q655bphxnvjxyganxf4c00";
-   };
- 
--  propagatedBuildInputs = [ dateutil future requests beautifulsoup4 ];
-+  propagatedBuildInputs = [ dateutil future requests beautifulsoup4 ] ++ stdenv.lib.optional withTwitter twitter;
- 
-   doCheck = false;
- 
-```
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55540
+base-commit: 342333c0ab96254625390bd152a146d8a6433436
