@@ -1,90 +1,79 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] vscode: fix rpath for native modules
-Date: Sun, 10 Feb 2019 20:53:41 +0000
-Message-ID: <55535.patch.4af87382a504@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] vscode: minor cleanup, produce one wrapper on linux
+Date: Sun, 10 Feb 2019 20:53:42 +0000
+Message-ID: <55535.patch.23689934dcac@nixpkgs.nixlore.dev>
 In-Reply-To: <55535@nixpkgs.nixlore.dev>
 References: <55535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55535/commits/4af87382a504148963b1d066a388422fd21a8db3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55535/commits/23689934dcac745fb63e67a1662e557d10cc17be
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 919a5f696357f92aa5acb5b57c09dfb20d37852e)
+I removed the hack for libsecret, introduced in[0] and
+I didn't encounter any problems at runtime.
+
+[0]: https://github.com/NixOS/nixpkgs/pull/29127
+
+(cherry picked from commit d9b14864a54ebdb4d36961226bd5260996ada2eb)
 ---
- pkgs/applications/editors/vscode/default.nix | 42 ++++++--------------
- 1 file changed, 13 insertions(+), 29 deletions(-)
+ pkgs/applications/editors/vscode/default.nix | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/default.nix b/pkgs/applications/editors/vscode/default.nix
-index b38b357126fa..b14802774ca9 100644
+index b14802774ca9..56e4994cc738 100644
 --- a/pkgs/applications/editors/vscode/default.nix
 +++ b/pkgs/applications/editors/vscode/default.nix
-@@ -1,6 +1,8 @@
--{ stdenv, lib, fetchurl, unzip, atomEnv, makeDesktopItem,
--  gtk2, wrapGAppsHook, libXScrnSaver, libxkbfile, libsecret,
--  isInsiders ? false }:
-+{ stdenv, lib, fetchurl, makeDesktopItem
-+, unzip, libsecret, libXScrnSaver, wrapGAppsHook
-+, gtk2, atomEnv, at-spi2-atk, autoPatchelfHook
-+, systemd, fontconfig
-+, isInsiders ? false }:
- 
+@@ -7,11 +7,13 @@
  let
    executableName = "code" + lib.optionalString isInsiders "-insiders";
-@@ -18,16 +20,6 @@ let
+ 
++  inherit (stdenv.hostPlatform) system;
++
+   plat = {
+     "i686-linux" = "linux-ia32";
+     "x86_64-linux" = "linux-x64";
+     "x86_64-darwin" = "darwin";
+-  }.${stdenv.hostPlatform.system};
++  }.${system};
+ 
+   sha256 = {
+     "i686-linux" = "1g73fay6fxlqhalkqq5m6rjbp68k9npk0rrxrkhdj8mw0cz74dpm";
+@@ -19,7 +21,7 @@ let
+     "x86_64-darwin" = "07r52scs1sgafzxqal39r8vf9p9qqvwwx8f6z09gqcf6clr6k48q";
    }.${stdenv.hostPlatform.system};
  
-   archive_fmt = if stdenv.hostPlatform.system == "x86_64-darwin" then "zip" else "tar.gz";
--
--  rpath = lib.concatStringsSep ":" [
--    atomEnv.libPath
--    "${lib.makeLibraryPath [gtk2]}"
--    "${lib.makeLibraryPath [libsecret]}/libsecret-1.so.0"
--    "${lib.makeLibraryPath [libXScrnSaver]}/libXss.so.1"
--    "${lib.makeLibraryPath [libxkbfile]}/libxkbfile.so.1"
--    "$out/lib/vscode"
--  ];
--
+-  archive_fmt = if stdenv.hostPlatform.system == "x86_64-darwin" then "zip" else "tar.gz";
++  archive_fmt = if system == "x86_64-darwin" then "zip" else "tar.gz";
  in
    stdenv.mkDerivation rec {
      name = "vscode-${version}";
-@@ -53,9 +45,12 @@ in
-       categories = "GNOME;GTK;Utility;TextEditor;Development;";
-     };
+@@ -52,8 +54,11 @@ in
  
--    buildInputs = if stdenv.hostPlatform.system == "x86_64-darwin"
--      then [ unzip libXScrnSaver libsecret ]
--      else [ wrapGAppsHook libXScrnSaver libxkbfile libsecret ];
-+    buildInputs = (if stdenv.isDarwin
-+      then [ unzip ]
-+      else [ gtk2 at-spi2-atk wrapGAppsHook ] ++ atomEnv.packages)
-+        ++ [ libsecret libXScrnSaver ];
+     nativeBuildInputs = lib.optional (!stdenv.isDarwin) autoPatchelfHook;
+ 
++    dontBuild = true;
++    dontConfigure = true;
 +
-+    nativeBuildInputs = lib.optional (!stdenv.isDarwin) autoPatchelfHook;
- 
      installPhase =
-       if stdenv.hostPlatform.system == "x86_64-darwin" then ''
-@@ -79,19 +74,8 @@ in
+-      if stdenv.hostPlatform.system == "x86_64-darwin" then ''
++      if system == "x86_64-darwin" then ''
+         mkdir -p $out/lib/vscode $out/bin
+         cp -r ./* $out/lib/vscode
+         ln -s $out/lib/vscode/Contents/Resources/app/bin/${executableName} $out/bin
+@@ -73,11 +78,8 @@ in
+         cp $out/lib/vscode/resources/app/resources/linux/code.png $out/share/pixmaps/code.png
        '';
  
-     postFixup = lib.optionalString (stdenv.hostPlatform.system == "i686-linux" || stdenv.hostPlatform.system == "x86_64-linux") ''
--      patchelf \
--        --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
--        --set-rpath "${rpath}" \
--        $out/lib/vscode/${executableName}
+-    postFixup = lib.optionalString (stdenv.hostPlatform.system == "i686-linux" || stdenv.hostPlatform.system == "x86_64-linux") ''
+-      wrapProgram $out/lib/vscode/${executableName} \
+-        --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ systemd fontconfig ]}
 -
--      patchelf \
--        --set-rpath "${rpath}" \
--        $out/lib/vscode/resources/app/node_modules.asar.unpacked/keytar/build/Release/keytar.node
--
--      patchelf \
--        --set-rpath "${rpath}" \
--        "$out/lib/vscode/resources/app/node_modules.asar.unpacked/native-keymap/build/Release/\
--      keymapping.node"
-+      wrapProgram $out/lib/vscode/${executableName} \
-+        --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ systemd fontconfig ]}
- 
-       ln -s ${lib.makeLibraryPath [libsecret]}/libsecret-1.so.0 $out/lib/vscode/libsecret-1.so.0
+-      ln -s ${lib.makeLibraryPath [libsecret]}/libsecret-1.so.0 $out/lib/vscode/libsecret-1.so.0
++    preFixup = lib.optionalString (system == "i686-linux" || system == "x86_64-linux") ''
++      gappsWrapperArgs+=(--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ systemd fontconfig ]})
      '';
+ 
+     meta = with stdenv.lib; {
