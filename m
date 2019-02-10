@@ -1,16 +1,34 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Home-assistant doesn't build on unstable
-Date: Sun, 10 Feb 2019 18:23:08 +0000
-Message-ID: <55527.c462158129@nixpkgs.nixlore.dev>
-In-Reply-To: <55527@nixpkgs.nixlore.dev>
-References: <55527@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mailman-rss: init at 0.2.4
+Date: Sun, 10 Feb 2019 18:34:56 +0000
+Message-ID: <55534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55527#issuecomment-462158129
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55534
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, using `nix build -f https://github.com/NixOS/nixpkgs/archive/ffc604e5579.tar.gz home-assistant` (commit ffc604e5579 is apparently what your unstable refers to) yields a different package (`/nix/store/iqgjd1b3mlk5fgd73m1zn9a6kx5y7y9q-homeassistant-0.86.4`).
-Your configuration of the Home Assistant service might add some additional dependencies which cause the build failure. You might want to paste that configuration or, even better, find out which packages are added to `extraComponentPackages`.
+###### Motivation for this change
+
+Might be useful to a couple maintainers here; to keep track of mailing lists in an RSS reader instead of dealing with e-mails.
+
+First python ecosystem contribution, don't hold back with the nitpicks.
+
+Verified it built and worked with both python 2 and python 3.
+
+###### Things done
+
+- ✔️ Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - ✔️ NixOS
+- ✔️ Tested execution of all binary files (usually in `./result/bin/`)
+- ✔️ Assured whether relevant documentation is up to date
+- ✔️ Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55534
+base-commit: 342333c0ab96254625390bd152a146d8a6433436
