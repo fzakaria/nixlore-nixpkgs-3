@@ -1,15 +1,15 @@
-From: "HaoZeke" <HaoZeke@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minuet: Fix build
-Date: Sun, 10 Feb 2019 15:22:05 +0000
-Message-ID: <53391.closed.1549812125@nixpkgs.nixlore.dev>
-In-Reply-To: <53391@nixpkgs.nixlore.dev>
-References: <53391@nixpkgs.nixlore.dev>
+Subject: Re: nixos-generate-config: Incorrect file system settings when using btrfs subvolumes
+Date: Sun, 10 Feb 2019 16:55:57 +0000
+Message-ID: <53177.c462150834@nixpkgs.nixlore.dev>
+In-Reply-To: <53177@nixpkgs.nixlore.dev>
+References: <53177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53391
-X-GitHub-Login: HaoZeke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53177#issuecomment-462150834
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@jeltsch are you able to provide the requested data?
