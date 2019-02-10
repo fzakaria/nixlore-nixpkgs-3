@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ttrss: database.passwordFile, ldap plugin, configureable socket
-Date: Sun, 10 Feb 2019 09:01:45 +0000
-Message-ID: <55432.merged.1549789305@nixpkgs.nixlore.dev>
-In-Reply-To: <55432@nixpkgs.nixlore.dev>
-References: <55432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/teamspeak: ipv6 support
+Date: Sun, 10 Feb 2019 09:02:20 +0000
+Message-ID: <55440.merged.1549789340@nixpkgs.nixlore.dev>
+In-Reply-To: <55440@nixpkgs.nixlore.dev>
+References: <55440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55440
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d59f9c0e5f72660b0e46280675af0c5c8c7bd4b4.
+Merged into master as 393b1510c99390d6cf134944ca51a3d5645ca840.
