@@ -1,45 +1,106 @@
 From: "aszlig" <aszlig@nix.build>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] autoPatchelfHook: Silence errors in isExecutable
-Date: Sun, 10 Feb 2019 22:09:20 +0000
-Message-ID: <55538.patch.f4136c19b519@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] autoPatchelfHook: Correctly detect PIE binaries
+Date: Sun, 10 Feb 2019 22:09:21 +0000
+Message-ID: <55538.patch.d3c7d3780692@nixpkgs.nixlore.dev>
 In-Reply-To: <55538@nixpkgs.nixlore.dev>
 References: <55538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55538/commits/f4136c19b519ed17bcc3d8aa6d9c86a0d11f2145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55538/commits/d3c7d378069240eee19c8fcd4e3964a601ff7427
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The "maxx" package recursively runs isExecutable on a bunch of files and
-since the change to use "readelf" instead of "file" a lot of errors like
-this one are printed during build:
+I originally thought it would just be enough to just check for an INTERP
+section in isExecutable, however this would mean that we don't detect
+statically linked ELF files, which would break our recent improvement to
+gracefully handle those.
 
-  readelf: Error: Not an ELF file - it has the wrong magic bytes at the
-  start
+In theory, we are only interested in ELF files that have an INTERP
+section, so checking for INTERP would be enough. Unfortunately the
+isExecutable function is already used outside of autoPatchelfHook, so we
+can't easily get rid of it now, so let's actually strive for more
+correctness and make isExecutable actually match ELF files that are
+executable.
 
-While the isExecutable was never meant to be used outside of the
-autoPatchelfHook, it's still a good idea to silence the errors because
-whenever readelf fails, it clearly indicates that the file in question
-is not a valid ELF file.
+So what we're doing instead now is to check whether either the ELF type
+is EXEC *or* we have an INTERP section and if one of them is true we
+should have an ELF executable, even if it's statically linked.
+
+Along the way I also set LANG=C for the invocations of readelf, just to
+be sure we don't get locale-dependent output.
+
+Tested this with the following command (which contains almost[1] all the
+packages using autoPatchelfHook), checking whether we run into any
+library-related errors:
+
+  nix-build -E 'with import ./. { config.allowUnfree = true; };
+    runCommand "test-executables" {
+      drvs = [
+        anydesk cups-kyodialog3 elasticsearch franz gurobi
+        masterpdfeditor oracle-instantclient powershell reaper
+        sourcetrail teamviewer unixODBCDrivers.msodbcsql17 virtlyst
+        vk-messenger wavebox zoom-us
+      ];
+    } ("for i in $drvs; do for b in $i/bin/*; do " +
+       "[ -x \"$b\" ] && timeout 10 \"$b\" || :; done; done")
+  '
+
+Apart from testing against library-related errors I also compared the
+resulting store paths against the ones prior to this commit. Only
+anydesk and virtlyst had the same as they didn't have self-references,
+everything else differed only because of self-references, except
+elasticsearch, which had the following PIE binaries:
+
+  * modules/x-pack/x-pack-ml/platform/linux-x86_64/bin/autoconfig
+  * modules/x-pack/x-pack-ml/platform/linux-x86_64/bin/autodetect
+  * modules/x-pack/x-pack-ml/platform/linux-x86_64/bin/categorize
+  * modules/x-pack/x-pack-ml/platform/linux-x86_64/bin/controller
+  * modules/x-pack/x-pack-ml/platform/linux-x86_64/bin/normalize
+
+These binaries were now patched, which is what this commit is all about.
+
+[1]: I didn't include the "maxx" package (MaXX Interactive Desktop)
+     because the upstream URLs are no longer existing and I couldn't
+     find them elsewhere on the web.
 
 Signed-off-by: aszlig <aszlig@nix.build>
-(cherry picked from commit b4526040a21303a1822fcad348e9b9e39a3876b9)
+Fixes: https://github.com/NixOS/nixpkgs/issues/48330
+Cc: @gnidorah (for MaXX Interactive Desktop)
+(cherry picked from commit c64624b8435af07d95effbb928d955963a5fa859)
 ---
- pkgs/build-support/setup-hooks/auto-patchelf.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/build-support/setup-hooks/auto-patchelf.sh | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.sh b/pkgs/build-support/setup-hooks/auto-patchelf.sh
-index f808cd9f78d7..7c165627f72e 100644
+index 7c165627f72e..d1ae317ff9a4 100644
 --- a/pkgs/build-support/setup-hooks/auto-patchelf.sh
 +++ b/pkgs/build-support/setup-hooks/auto-patchelf.sh
-@@ -7,7 +7,7 @@ gatherLibraries() {
+@@ -7,7 +7,16 @@ gatherLibraries() {
  addEnvHooks "$targetOffset" gatherLibraries
  
  isExecutable() {
--    readelf -h "$1" | grep -q '^ *Type: *EXEC\>'
-+    readelf -h "$1" 2> /dev/null | grep -q '^ *Type: *EXEC\>'
+-    readelf -h "$1" 2> /dev/null | grep -q '^ *Type: *EXEC\>'
++    # For dynamically linked ELF files it would be enough to check just for the
++    # INTERP section. However, we won't catch statically linked executables as
++    # they only have an ELF type of EXEC but no INTERP.
++    #
++    # So what we do here is just check whether *either* the ELF type is EXEC
++    # *or* there is an INTERP section. This also catches position-independent
++    # executables, as they typically have an INTERP section but their ELF type
++    # is DYN.
++    LANG=C readelf -h -l "$1" 2> /dev/null \
++        | grep -q '^ *Type: *EXEC\>\|^ *INTERP\>'
  }
  
  # We cache dependencies so that we don't need to search through all of them on
+@@ -157,7 +166,7 @@ autoPatchelf() {
+       isELF "$file" || continue
+       if isExecutable "$file"; then
+           # Skip if the executable is statically linked.
+-          readelf -l "$file" | grep -q "^ *INTERP\\>" || continue
++          LANG=C readelf -l "$file" | grep -q "^ *INTERP\\>" || continue
+       fi
+       autoPatchelfFile "$file"
+     done < <(find "$prefix" -type f -print0)
