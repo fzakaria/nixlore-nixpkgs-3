@@ -1,15 +1,19 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "qknight" <qknight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: failed to run matrix-synapse tests
-Date: Sat, 09 Feb 2019 10:18:11 +0000
-Message-ID: <41038.c462032006@nixpkgs.nixlore.dev>
-In-Reply-To: <41038@nixpkgs.nixlore.dev>
-References: <41038@nixpkgs.nixlore.dev>
+Subject: Re: security.acme
+Date: Sun, 10 Feb 2019 11:28:22 +0000
+Message-ID: <40874.c462124403@nixpkgs.nixlore.dev>
+In-Reply-To: <40874@nixpkgs.nixlore.dev>
+References: <40874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41038#issuecomment-462032006
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40874#issuecomment-462124403
+X-GitHub-Login: qknight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@florianjacob is this still the case as of 18.09?
+@aanderse the new `nixcloud.TLS` implementation does not use `security.acme` anymore so it is save to close this now. see https://github.com/nixcloud/nixcloud-webservices/blob/master/documentation/nixcloud.TLS.md
+
+we are also using `lego` instead of `simp_le`. 
+
+thanks for bringing that up
