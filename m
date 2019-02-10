@@ -1,23 +1,22 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dirvish: init at 1.2.1
-Date: Sun, 10 Feb 2019 11:45:20 +0000
-Message-ID: <55488.c462125440@nixpkgs.nixlore.dev>
-In-Reply-To: <55488@nixpkgs.nixlore.dev>
-References: <55488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sway-beta: 1.0-beta.2 -> 1.0-rc1
+Date: Sun, 10 Feb 2019 11:52:47 +0000
+Message-ID: <55117.rc255334290@nixpkgs.nixlore.dev>
+In-Reply-To: <55117.rc253297960@nixpkgs.nixlore.dev>
+References: <55117@nixpkgs.nixlore.dev> <55117.rc253297960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55488#issuecomment-462125440
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55117#discussion_r255334290
+X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@winpat 
+> diff --git a/nixos/modules/programs/sway-beta.nix b/nixos/modules/programs/sway-beta.nix
+> @@ -60,10 +60,11 @@ in {
+>      extraPackages = mkOption {
+>        type = with types; listOf package;
+>        default = with pkgs; [
+> +        swaylock swayidle
 
-1. Absolutely! Thank you for up-streaming this.
-2. I don't mind much either way. I contribute where I can but haven't taken maintainership of anything yet.
-3. Things I noticed wrong with my version:
-   - `executables` and `manpages` include strings with spaces and rely on shell word splitting. Should be `[ "a" "b" ]`, not `[ "a b" ]`.
-   - `rsync` is an unused buildInput. It's runtime only, and added via an explicit wrapper.
-   - `cat a` followed by `cat b` might as well just be `cat a b`
-   - `buildPhase` creates `$out/bin`, which it doesn't use, then `installPhase` also creates it.
+I this is the only correct way to do it, as they are independent executables that do not depend on each other (since sway v1.0).
