@@ -1,35 +1,33 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ffmpeg: 4.1 -> 4.1.1
-Date: Mon, 11 Feb 2019 23:44:45 +0000
-Message-ID: <55603@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ffmpeg: 4.1 -> 4.1.1
+Date: Mon, 11 Feb 2019 23:44:46 +0000
+Message-ID: <55603.patch.b3171efe3b9d@nixpkgs.nixlore.dev>
+In-Reply-To: <55603@nixpkgs.nixlore.dev>
+References: <55603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55603/commits/b3171efe3b9d99ca4966afaa79dc3d86b794d7ae
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://git.ffmpeg.org/gitweb/ffmpeg.git/shortlog/n4.1.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/ffmpeg/4.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55603
-base-commit: 051fcba987a8d0ed6f8c5bd783661782cb0b86d7
+diff --git a/pkgs/development/libraries/ffmpeg/4.nix b/pkgs/development/libraries/ffmpeg/4.nix
+index 9821357de3b9..738411d398df 100644
+--- a/pkgs/development/libraries/ffmpeg/4.nix
++++ b/pkgs/development/libraries/ffmpeg/4.nix
+@@ -6,7 +6,7 @@
+ 
+ callPackage ./generic.nix (args // rec {
+   version = "${branch}";
+-  branch = "4.1";
+-  sha256 = "19d16dhb4gx3akhbqd8844awx1axxli91bsjwsm4qp2a4i1zp15n";
++  branch = "4.1.1";
++  sha256 = "0n5hz98gcyznj8lnqma6c9004vhcdzv67a4angnd1k6ai8xhxd0c";
+   darwinFrameworks = [ Cocoa CoreMedia ];
+ })
