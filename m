@@ -1,38 +1,35 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] networkmanager-openvpn: 1.8.8 -> 1.8.10
-Date: Mon, 11 Feb 2019 23:32:45 +0000
-Message-ID: <55598.patch.97fdd971219a@nixpkgs.nixlore.dev>
-In-Reply-To: <55598@nixpkgs.nixlore.dev>
-References: <55598@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] networkmanagerapplet: 1.8.18 -> 1.8.20
+Date: Mon, 11 Feb 2019 23:34:25 +0000
+Message-ID: <55599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55598/commits/97fdd971219a3251dc89c7264d6c84f4a5fc762a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55599
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/network-manager/openvpn/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/network-manager/openvpn/default.nix b/pkgs/tools/networking/network-manager/openvpn/default.nix
-index 952bbf4999e3..afffedac9eeb 100644
---- a/pkgs/tools/networking/network-manager/openvpn/default.nix
-+++ b/pkgs/tools/networking/network-manager/openvpn/default.nix
-@@ -3,13 +3,13 @@
- 
- let
-   pname = "NetworkManager-openvpn";
--  version = "1.8.8";
-+  version = "1.8.10";
- in stdenv.mkDerivation rec {
-   name = "${pname}${if withGnome then "-gnome" else ""}-${version}";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "19qdl7x5x7f9mj8vm25mck6gg8ljbixi0dw2rqngwl2nzpcxwg52";
-+    sha256 = "1vri49yff4lj13dnzkpq9nx3a4z1bmbrv807r151plj8m1mwhg5g";
-   };
- 
-   patches = [
+- [ ] changelog needed (sorry, will dig up after this pass)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55599
+base-commit: a27de564b93ff7c09d99fc44297721d7b0409d63
