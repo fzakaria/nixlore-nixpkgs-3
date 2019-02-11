@@ -1,35 +1,81 @@
-From: "KnairdA" <KnairdA@users.noreply.github.com>
+From: "Adrian Kummerlaender" <knairda@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] rocs: init at 18.12.0
-Date: Mon, 11 Feb 2019 21:57:19 +0000
-Message-ID: <55584@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] rocs: init at 18.12.0
+Date: Mon, 11 Feb 2019 21:57:20 +0000
+Message-ID: <55584.patch.39e4396ea768@nixpkgs.nixlore.dev>
+In-Reply-To: <55584@nixpkgs.nixlore.dev>
+References: <55584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55584/commits/39e4396ea76897143e440a1ecd3b4fedc0320bc2
 X-GitHub-Login: KnairdA
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Derivation for Rocs was missing despite the source being referenced in `pkgs/applications/kde/srcs.nix`.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix   |  6 +++++-
+ pkgs/applications/kde/default.nix |  1 +
+ pkgs/applications/kde/rocs.nix    | 25 +++++++++++++++++++++++++
+ 3 files changed, 31 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/applications/kde/rocs.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55584
-base-commit: 5ffab350aea988607e4c65c066b51b65592baf14
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index cc121c15ac88..0e4e22e3791a 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2434,7 +2434,11 @@
+     name = "Karl Meakin";
+     github = "Kmeakin";
+   };
+-
++  knairda = {
++    email = "adrian@kummerlaender.eu";
++    name = "Adrian Kummerlaender";
++    github = "KnairdA";
++  };
+   knedlsepp = {
+     email = "josef.kemetmueller@gmail.com";
+     github = "knedlsepp";
+diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
+index 0822e65c7c0c..5ca7bbc276e1 100644
+--- a/pkgs/applications/kde/default.nix
++++ b/pkgs/applications/kde/default.nix
+@@ -166,6 +166,7 @@ let
+       pim-data-exporter = callPackage ./pim-data-exporter.nix {};
+       pim-sieve-editor = callPackage ./pim-sieve-editor.nix {};
+       print-manager = callPackage ./print-manager.nix {};
++      rocs = callPackage ./rocs.nix {};
+       spectacle = callPackage ./spectacle.nix {};
+       # Okteta was removed from kde applications and will now be released independently
+       # Lets keep an alias for compatibility reasons
+diff --git a/pkgs/applications/kde/rocs.nix b/pkgs/applications/kde/rocs.nix
+new file mode 100644
+index 000000000000..45bc39fbb1ce
+--- /dev/null
++++ b/pkgs/applications/kde/rocs.nix
+@@ -0,0 +1,25 @@
++{
++  stdenv, mkDerivation, makeWrapper, lib,
++  extra-cmake-modules, boost,
++  qtbase, qtscript, qtquickcontrols, qtwebkit, qtxmlpatterns, grantlee,
++  kdoctools, karchive, kxmlgui, kcrash, kdeclarative, ktexteditor, kguiaddons
++}:
++
++mkDerivation {
++  name = "rocs";
++  nativeBuildInputs = [ extra-cmake-modules makeWrapper kdoctools ];
++  buildInputs = [
++    boost
++    qtbase qtscript qtquickcontrols qtwebkit qtxmlpatterns grantlee
++    kxmlgui kcrash kdeclarative karchive ktexteditor kguiaddons
++  ];
++  postInstall = ''
++    wrapProgram $out/bin/rocs --prefix QT_PLUGIN_PATH ":" "${qtbase.bin}/${qtbase.qtPluginPrefix}:$out/${qtbase.qtPluginPrefix}"
++  '';
++  meta = with lib; {
++    homepage = http://www.kde.org;
++    license = with licenses; [ gpl2 lgpl21 fdl12 ];
++    platforms = lib.platforms.linux;
++    maintainers = with maintainers; [ knairda ];
++  };
++}
