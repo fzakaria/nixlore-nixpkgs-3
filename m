@@ -1,55 +1,34 @@
 From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/tests/rspamd: fix eval warnings
-Date: Mon, 11 Feb 2019 02:17:24 +0000
-Message-ID: <55547.patch.4b959cd35408@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/tests/ndppd: fix eval warnings
+Date: Mon, 11 Feb 2019 02:17:25 +0000
+Message-ID: <55547.patch.f90a60a33c77@nixpkgs.nixlore.dev>
 In-Reply-To: <55547@nixpkgs.nixlore.dev>
 References: <55547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55547/commits/4b959cd354088557a98691be8bf27e189fa12aa9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55547/commits/f90a60a33c77245e53aea93807598ad7aa7b84a5
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-trace: warning: The option `services.rspamd.bindUISocket' defined in `<unknown-file>' has been renamed to `services.rspamd.workers.controller.bindSockets'.
-trace: warning: The option `services.rspamd.bindSocket' defined in `<unknown-file>' has been renamed to `services.rspamd.workers.normal.bindSockets'.
-trace: warning: The option `services.rspamd.workers.”rspamd_proxy".type` defined in `<unknown-file>' has enum value `proxy` which has been renamed to `rspamd_proxy`
+trace: warning: The options services.ndppd.interface and services.ndppd.network will probably be removed soon,
+please use services.ndppd.proxies.<interface>.rules.<network> instead.
 ---
- nixos/tests/rspamd.nix | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
+ nixos/tests/ndppd.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/nixos/tests/rspamd.nix b/nixos/tests/rspamd.nix
-index 396cd5b67d81..0cc94728f80a 100644
---- a/nixos/tests/rspamd.nix
-+++ b/nixos/tests/rspamd.nix
-@@ -52,8 +52,18 @@ in
-     machine = {
-       services.rspamd = {
-         enable = true;
--        bindSocket = [ "/run/rspamd.sock mode=0600 user=root group=root" ];
--        bindUISocket = [ "/run/rspamd-worker.sock mode=0666 user=root group=root" ];
-+        workers.normal.bindSockets = [{
-+          socket = "/run/rspamd.sock";
-+          mode = "0600";
-+          owner = "root";
-+          group = "root";
-+        }];
-+        workers.controller.bindSockets = [{
-+          socket = "/run/rspamd-worker.sock";
-+          mode = "0666";
-+          owner = "root";
-+          group = "root";
-+        }];
+diff --git a/nixos/tests/ndppd.nix b/nixos/tests/ndppd.nix
+index 9f24eb6d9d45..c53ff93a91f9 100644
+--- a/nixos/tests/ndppd.nix
++++ b/nixos/tests/ndppd.nix
+@@ -37,8 +37,7 @@ import ./make-test.nix ({ pkgs, lib, ...} : {
        };
-     };
- 
-@@ -235,7 +245,7 @@ in
-       services.rspamd = {
+       services.ndppd = {
          enable = true;
-         postfix.enable = true;
--        workers.rspamd_proxy.type = "proxy";
-+        workers.rspamd_proxy.type = "rspamd_proxy";
+-        interface = "eth1";
+-        network = "fd42::/112";
++        proxies."eth1".rules."fd42::/112" = {};
        };
-     };
-     testScript = ''
+       containers.client = {
+         autoStart = true;
