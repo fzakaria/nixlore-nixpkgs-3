@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libu2f-host: 1.1.6 -> 1.1.7 (CVE-2018-20340)
-Date: Mon, 11 Feb 2019 20:57:53 +0000
-Message-ID: <55578.merged.1549918673@nixpkgs.nixlore.dev>
-In-Reply-To: <55578@nixpkgs.nixlore.dev>
-References: <55578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] luarocks: patch sw_vers and gcc
+Date: Mon, 11 Feb 2019 20:58:07 +0000
+Message-ID: <55580.merged.1549918687@nixpkgs.nixlore.dev>
+In-Reply-To: <55580@nixpkgs.nixlore.dev>
+References: <55580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55578
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55580
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0eb2b91235d9d024c75204cfdcbd4fc364386b0e.
+Merged into master as 5b0e7de0bd2f329b506a57c54c4e68af3e2a6935.
