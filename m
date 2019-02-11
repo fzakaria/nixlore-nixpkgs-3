@@ -1,36 +1,40 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] soapy[bladerf,remote,uhd]: 0.4.0 -> 0.4.1, 0.5.0 -> 0.5.1, 0.3.4 -> 0.3.5
-Date: Mon, 11 Feb 2019 22:58:26 +0000
-Message-ID: <55590@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] soapybladerf: 0.4.0 -> 0.4.1
+Date: Mon, 11 Feb 2019 22:58:27 +0000
+Message-ID: <55590.patch.bf9480e627a6@nixpkgs.nixlore.dev>
+In-Reply-To: <55590@nixpkgs.nixlore.dev>
+References: <55590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55590/commits/bf9480e627a64b4957b32c8fc8630e819ecc6d9b
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Regular updates of some soapy plugins. Changelogs:
-* https://github.com/pothosware/SoapyBladeRF/blob/master/Changelog.txt
-* https://github.com/pothosware/SoapyRemote/blob/master/Changelog.txt
-* https://github.com/pothosware/SoapyUHD/blob/master/Changelog.txt
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/radio/soapybladerf/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55590
-base-commit: a27de564b93ff7c09d99fc44297721d7b0409d63
+diff --git a/pkgs/applications/radio/soapybladerf/default.nix b/pkgs/applications/radio/soapybladerf/default.nix
+index bab829e05e3a..5472254b19dc 100644
+--- a/pkgs/applications/radio/soapybladerf/default.nix
++++ b/pkgs/applications/radio/soapybladerf/default.nix
+@@ -3,7 +3,7 @@
+ } :
+ 
+ let
+-  version = "0.4.0";
++  version = "0.4.1";
+ 
+ in stdenv.mkDerivation {
+   name = "soapybladerf-${version}";
+@@ -12,7 +12,7 @@ in stdenv.mkDerivation {
+     owner = "pothosware";
+     repo = "SoapyBladeRF";
+     rev = "soapy-bladerf-${version}";
+-    sha256 = "1gf1azfydw033nlg2bgs9cbsbp9npjdrgjwlsffn0d9x0qbgxjqp";
++    sha256 = "02wh09850vinqg248fw4lxmx7y857cqmnnb8jm9zhyrsggal0hki";
+   };
+ 
+   nativeBuildInputs = [ cmake pkgconfig ];
