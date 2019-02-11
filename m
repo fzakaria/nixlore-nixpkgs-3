@@ -1,39 +1,35 @@
-From: "Periklis Tsirakidis" <periklis.tsirakidis@holidaycheck.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lguf-brightness: unstable-2019-02-07 -> unstable-2019-02-11
-Date: Mon, 11 Feb 2019 12:50:21 +0000
-Message-ID: <55563.patch.59877b3d28dd@nixpkgs.nixlore.dev>
-In-Reply-To: <55563@nixpkgs.nixlore.dev>
-References: <55563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] todoist: init at 0.13.1
+Date: Mon, 11 Feb 2019 14:15:50 +0000
+Message-ID: <55564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55563/commits/59877b3d28ddf98b4d1c1041f81d0acb04e0879d
-X-GitHub-Login: periklis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55564
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/lguf-brightness/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/lguf-brightness/default.nix b/pkgs/misc/lguf-brightness/default.nix
-index 180aa9cbe766..297ca955e86d 100644
---- a/pkgs/misc/lguf-brightness/default.nix
-+++ b/pkgs/misc/lguf-brightness/default.nix
-@@ -3,13 +3,13 @@
- stdenv.mkDerivation rec {
-   pname = "lguf-brightness";
- 
--  version = "unstable-2018-02-07";
-+  version = "unstable-2018-02-11";
- 
-   src = fetchFromGitHub  {
-     owner = "periklis";
-     repo = pname;
--    rev = "d194272b7a0374b27f036cbc1a9be7f231d40cbb";
--    sha256 = "0zj81bqchms9m7rik1jxp6zylh9dxqzr7krlj9947v0phr4qgah4";
-+    rev = "fcb2bc1738d55c83b6395c24edc27267a520a725";
-+    sha256 = "0cf7cn2kpmlvz00qxqj1m5zxmh7i2x75djbj4wqk7if7a0nlrd5m";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Todoist CLI client.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55564
+base-commit: 342333c0ab96254625390bd152a146d8a6433436
