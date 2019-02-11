@@ -1,15 +1,36 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/xserver: drop intel from videoDrivers
-Date: Mon, 11 Feb 2019 22:54:24 +0000
-Message-ID: <55583.c462527950@nixpkgs.nixlore.dev>
-In-Reply-To: <55583@nixpkgs.nixlore.dev>
-References: <55583@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] soapy[bladerf,remote,uhd]: 0.4.0 -> 0.4.1, 0.5.0 -> 0.5.1, 0.3.4 -> 0.3.5
+Date: Mon, 11 Feb 2019 22:58:26 +0000
+Message-ID: <55590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55583#issuecomment-462527950
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55590
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good question. No idea, actually. Is there _any_ GPGPU framework that works on X/Linux without being tied to a bitrotten video driver not fully supporting modern XRandR, I wonder.
+###### Motivation for this change
+Regular updates of some soapy plugins. Changelogs:
+* https://github.com/pothosware/SoapyBladeRF/blob/master/Changelog.txt
+* https://github.com/pothosware/SoapyRemote/blob/master/Changelog.txt
+* https://github.com/pothosware/SoapyUHD/blob/master/Changelog.txt
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55590
+base-commit: a27de564b93ff7c09d99fc44297721d7b0409d63
