@@ -1,36 +1,35 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dhcpcd: 7.0.8 -> 7.1.1
-Date: Mon, 11 Feb 2019 23:38:05 +0000
-Message-ID: <55600.patch.683dcb8e8a4b@nixpkgs.nixlore.dev>
-In-Reply-To: <55600@nixpkgs.nixlore.dev>
-References: <55600@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cerbot: 0.30.2 -> 0.31.0
+Date: Mon, 11 Feb 2019 23:40:14 +0000
+Message-ID: <55601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55600/commits/683dcb8e8a4b6425b6e8e85734df14d5ee8b279b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55601
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/dhcpcd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+(bumps python3Packages.acme as well, same source)
 
-diff --git a/pkgs/tools/networking/dhcpcd/default.nix b/pkgs/tools/networking/dhcpcd/default.nix
-index b9aa7156e86e..04652ea868d0 100644
---- a/pkgs/tools/networking/dhcpcd/default.nix
-+++ b/pkgs/tools/networking/dhcpcd/default.nix
-@@ -3,11 +3,11 @@
- stdenv.mkDerivation rec {
-   # when updating this to >=7, check, see previous reverts:
-   # nix-build -A nixos.tests.networking.scripted.macvlan.x86_64-linux nixos/release-combined.nix
--  name = "dhcpcd-7.0.8";
-+  name = "dhcpcd-7.1.1";
- 
-   src = fetchurl {
-     url = "mirror://roy/dhcpcd/${name}.tar.xz";
--    sha256 = "1df95lv3cbs3dk718a2vyvzmv7qhpgcxzagb27ylmav96f48x5ln";
-+    sha256 = "0h94g5nl9bg3x3qaajqaz6izl6mlvyjgp93nifnlfb7r7n3j8yd2";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55601
+base-commit: 4d8e3a2e6177b9b1a4437edad165b9d911f1384b
