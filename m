@@ -1,15 +1,18 @@
-From: "steveej" <steveej@users.noreply.github.com>
+From: "seqizz" <seqizz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rdedup: 3.0.1 -> 3.1.1
-Date: Mon, 11 Feb 2019 09:50:30 +0000
-Message-ID: <55530.c462268965@nixpkgs.nixlore.dev>
-In-Reply-To: <55530@nixpkgs.nixlore.dev>
-References: <55530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitAndTools.gita: init at 0.7.3
+Date: Mon, 11 Feb 2019 10:10:05 +0000
+Message-ID: <55533.c462274530@nixpkgs.nixlore.dev>
+In-Reply-To: <55533@nixpkgs.nixlore.dev>
+References: <55533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55530#issuecomment-462268965
-X-GitHub-Login: steveej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55533#issuecomment-462274530
+X-GitHub-Login: seqizz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for jumping in @dywedir. The last build error is beyond the build system and needs fixing upstream. That is, if the author has an interest of making this work on Darwin.
+Thanks for the suggestions, all pushed. 
+Seems like released versions doesn't include tests and I didn't want to get a commit on git and define it as release myself.
+Bumped to newest pypi release meanwhile.
+And sorry for being pita :)
