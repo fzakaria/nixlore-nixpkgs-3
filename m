@@ -1,23 +1,21 @@
-From: "zarybnicky" <zarybnicky@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: buildStackProject: backport #53618 to 18.09
-Date: Mon, 11 Feb 2019 02:26:45 +0000
-Message-ID: <55548@nixpkgs.nixlore.dev>
+Subject: Re: meson does not detect boost correctly
+Date: Mon, 11 Feb 2019 02:35:54 +0000
+Message-ID: <55409.c462206297@nixpkgs.nixlore.dev>
+In-Reply-To: <55409@nixpkgs.nixlore.dev>
+References: <55409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55548
-X-GitHub-Login: zarybnicky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55409#issuecomment-462206297
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-I'm not sure what's the process for backporting changes from `master` to release branches, so I'm simply opening an issue:
+I would report this issue on the meson tracker:
 
-In 18.09, running a `nix-build` on a `buildStackProject` expression fails without an error message due to `preConfigure` silently exiting with exit code 1 - see https://stackoverflow.com/questions/54410662. The pull request #53618 fixes that issue, despite not fixing the issue it was originally intended to fix.
+https://github.com/mesonbuild/meson/issues
 
-Alternatively, the issue could be fixed by expanding the shorthand `[ -d ... ] && export ...` construction into a long-hand `if` and fixing 18.09, but that seems redundant as `staging` already works.
+Issue seems to come from here:
 
-@matthewbauer
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/55548
+https://github.com/mesonbuild/meson/blob/1eb455f8696643b625b10a85551ff9fd28dd7d2a/mesonbuild/dependencies/boost.py#L304-L313
