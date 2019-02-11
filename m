@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [18.09] dovecot: fix CVE-2019-3814
-Date: Mon, 11 Feb 2019 10:17:36 +0000
-Message-ID: <55346.merged.1549880256@nixpkgs.nixlore.dev>
-In-Reply-To: <55346@nixpkgs.nixlore.dev>
-References: <55346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitAndTools.gita: init at 0.7.3
+Date: Mon, 11 Feb 2019 10:21:03 +0000
+Message-ID: <55533.c462277636@nixpkgs.nixlore.dev>
+In-Reply-To: <55533@nixpkgs.nixlore.dev>
+References: <55533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55346
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55533#issuecomment-462277636
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-18.09 as 109a28ab954a0ad129f7621d468f829981b8b96c.
+@GrahamcOfBorg build gitAndTools.gita
