@@ -2,14 +2,14 @@ From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [18.09] libu2f-host: 1.1.6 -> 1.1.7 (CVE-2018-20340)
 Date: Mon, 11 Feb 2019 21:02:40 +0000
-Message-ID: <55579.c462492975@nixpkgs.nixlore.dev>
+Message-ID: <55579.closed.1549918960@nixpkgs.nixlore.dev>
 In-Reply-To: <55579@nixpkgs.nixlore.dev>
 References: <55579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55579#issuecomment-462492975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55579
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Taken care of by d770864
+Closed without merging.
