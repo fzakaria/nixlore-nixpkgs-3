@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Lua generate nix packages from luarocks
-Date: Mon, 11 Feb 2019 08:15:32 +0000
-Message-ID: <54978.c462246128@nixpkgs.nixlore.dev>
-In-Reply-To: <54978@nixpkgs.nixlore.dev>
-References: <54978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.moderngl: init at 5.5.0
+Date: Mon, 11 Feb 2019 08:28:10 +0000
+Message-ID: <54737.c462248775@nixpkgs.nixlore.dev>
+In-Reply-To: <54737@nixpkgs.nixlore.dev>
+References: <54737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54978#issuecomment-462246128
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54737#issuecomment-462248775
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related: https://github.com/NixOS/nixpkgs/issues/55553
+@GrahamcOfBorg build python3.pkgs.moderngl
