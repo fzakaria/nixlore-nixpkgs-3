@@ -1,49 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AMDphreak" <AMDphreak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mochi: 26.11.2 -> 26.12.1
-Date: Mon, 14 Dec 2026 10:09:11 +0000
-Message-ID: <602262.patch.05d4ce3809d3@nixpkgs.nixlore.dev>
-In-Reply-To: <602262@nixpkgs.nixlore.dev>
-References: <602262@nixpkgs.nixlore.dev>
+Subject: Manual Ch. 6 Package management ambiguous examples
+Date: Mon, 11 Feb 2019 09:37:09 +0000
+Message-ID: <55556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602262/commits/05d4ce3809d3813780298b0f55b5f8591381634f
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55556
+X-GitHub-Login: AMDphreak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 070270ecb5bdc6a3b783c72fec5b0b2d2b939280)
----
- pkgs/by-name/mo/mochi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Issue description
 
-diff --git a/pkgs/by-name/mo/mochi/package.nix b/pkgs/by-name/mo/mochi/package.nix
-index f2fd7aeffc5f..d8c23f564107 100644
---- a/pkgs/by-name/mo/mochi/package.nix
-+++ b/pkgs/by-name/mo/mochi/package.nix
-@@ -12,14 +12,14 @@
- 
- let
-   pname = "mochi";
--  version = "26.11.2";
-+  version = "26.12.1";
- 
-   linux = appimageTools.wrapType2 (finalAttrs: {
-     inherit pname version meta;
- 
-     src = fetchurl {
-       url = "https://download.mochi.cards/releases/Mochi-${version}.AppImage";
--      hash = "sha256-LVDb5sjTzr/smvLpzvyJ4C16FEEIFDbOLMmp5V4K+vE=";
-+      hash = "sha256-H4lcpLVq1uDBozTQXqLGbf/BZKpRjlKOXR+hmeHk6pM=";
-     };
- 
-     extraPkgs = pkgs: [ libxshmfence ];
-@@ -40,7 +40,7 @@ let
- 
-     src = fetchurl {
-       url = "https://download.mochi.cards/releases/Mochi-${version}-arm64.dmg";
--      hash = "sha256-+vNlaTwWw3qIoXM2IV9H8xKtUh46XAVLsDeK24HTDKA=";
-+      hash = "sha256-r7gpqGl11ZBfNWV6PQDrAz5GwyqKgX8ckcUVTM2L6mo=";
-     };
- 
-     sourceRoot = ".";
+Nixos declarative package management has zero explanation for why trying to install a package using `nixos.packagename` causes an error:
+
+This example code in the manual:
+```
+$ nix-env -qaP '*' --description
+nixos.firefox   firefox-23.0   Mozilla Firefox - the browser, reloaded
+...
+```
+has this note under it, which is misleading:
+
+> (The nixos prefix allows distinguishing between different channels that you might have.)
+
+I took this advice and applied it directly to my declarations in a separate .nix file, since I am subscribed to the nixos stable channel:
+```
+{ config, pkgs, ... }:
+
+{
+  environment.systemPackages = [
+    nixos.firefox
+  ];
+}
+```
+however, `nixos.firefox` causes an error (whereas `pkgs.firefox` does not):
+```
+# nixos-rebuild build
+building Nix...
+building the system configuration...
+error: attribute 'nixos' missing, at /nix/var/nix/profiles/per-user/root/channels/nixos/lib/modules.nix:163:28
+```
+1. What does `nixos.packagename` require in order to be valid syntax? When would I use this?
+
+To add to the confusion, https://nixos.wiki/wiki/Cheatsheet contains examples (shown below) that are inconsistent with Ch. 6.
+
+Cheatsheet:
+```
+systemPackages = with pkgs;
+                    [ <other packages...> emacs ];
+```
+It is not apparent to the reader that the writer excluded the required `environment = {` line before the `systemPackages` line. To make this even more confusing, the `systemPackages` statement uses a `with pkgs` statement, which has zero explanation.
+
+2. Make the required `environment =` block apparent and make the examples consistent for the sake of the reader.
+3. What is the purpose of the `with` statement in this context?
+
+Proposal: add answers for these questions to the manual.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/55556
