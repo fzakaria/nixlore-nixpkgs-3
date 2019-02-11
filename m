@@ -1,15 +1,34 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "edude03" <edude03@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cocoapods: 1.5.3 -> 1.6.0
-Date: Mon, 11 Feb 2019 04:03:37 +0000
-Message-ID: <55471.c462214597@nixpkgs.nixlore.dev>
-In-Reply-To: <55471@nixpkgs.nixlore.dev>
-References: <55471@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Push plex logs to syslog/journald
+Date: Mon, 11 Feb 2019 04:07:41 +0000
+Message-ID: <55550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55471#issuecomment-462214597
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55550
+X-GitHub-Login: edude03
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok I updated the `update` script to match your version.
+###### Motivation for this change
+Plex logs to files that fill up the disk and can be hard to discover. To integrate better with the tools that system admins would already use, it's better if plex's logs are centralized.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55550
+base-commit: 86c39d353383c6561479a6970bc605f10578f3e1
