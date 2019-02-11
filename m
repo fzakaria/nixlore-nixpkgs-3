@@ -1,38 +1,40 @@
-From: "johanot" <johanot@users.noreply.github.com>
+From: "Johan Thomsen" <jth@dbc.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] flannel: 0.6.2 -> 0.11.0
-Date: Mon, 11 Feb 2019 10:22:43 +0000
-Message-ID: <55559@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] flannel: 0.6.2 -> 0.11.0
+Date: Mon, 11 Feb 2019 10:22:44 +0000
+Message-ID: <55559.patch.acdae9af9507@nixpkgs.nixlore.dev>
+In-Reply-To: <55559@nixpkgs.nixlore.dev>
+References: <55559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55559/commits/acdae9af95071ebcc2d4d89989675f34630e0cb5
 X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The Flannel package current version (0.6.2) is from 2016. Since it is used as default CNI implementation in Kubernetes, it seems a bit scary to use such an old version.
-
-Added myself as maintainer on the package.
-
-Ran both the kubernetes RBAC and DNS test cases, and they both work fine with flannel 0.11.0.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/flannel/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55559
-base-commit: 07208e7a0b1a6b515552c9150cb7c400a9594521
+diff --git a/pkgs/tools/networking/flannel/default.nix b/pkgs/tools/networking/flannel/default.nix
+index e440d35e8210..003ffeed55d5 100644
+--- a/pkgs/tools/networking/flannel/default.nix
++++ b/pkgs/tools/networking/flannel/default.nix
+@@ -4,7 +4,7 @@ with lib;
+ 
+ buildGoPackage rec {
+   name = "flannel-${version}";
+-  version = "0.6.2";
++  version = "0.11.0";
+   rev = "v${version}";
+ 
+   goPackagePath = "github.com/coreos/flannel";
+@@ -15,7 +15,7 @@ buildGoPackage rec {
+     inherit rev;
+     owner = "coreos";
+     repo = "flannel";
+-    sha256 = "03l0zyv9ajda70zw7jgwlmilw26h849jbb9f4slbycphhvbmpvb9";
++    sha256 = "0akxlrrsm2w51g0qd7dnsdy0hdajx98sdhxw4iknjr2kn7j3gph9";
+   };
+ 
+   meta = {
