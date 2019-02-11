@@ -1,31 +1,28 @@
-From: "Johan Thomsen" <jth@dbc.dk>
+From: "peterromfeldhk" <peterromfeldhk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] flannel: added @johanot (myself) as flannel pkgs maintainer
-Date: Mon, 11 Feb 2019 10:22:45 +0000
-Message-ID: <55559.patch.fa50a4287459@nixpkgs.nixlore.dev>
-In-Reply-To: <55559@nixpkgs.nixlore.dev>
-References: <55559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonar-scanner-bin: init at 3.3.0.1492
+Date: Mon, 11 Feb 2019 10:24:23 +0000
+Message-ID: <55558.c462278564@nixpkgs.nixlore.dev>
+In-Reply-To: <55558@nixpkgs.nixlore.dev>
+References: <55558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55559/commits/fa50a4287459880c9d0d099aafe10247b6f6ee41
-X-GitHub-Login: johanot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55558#issuecomment-462278564
+X-GitHub-Login: peterromfeldhk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/flannel/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+~~also issue on linux :(~~
+```
+[nix-shell:~]$ sonar-scanner -h
+/nix/store/xgs83qivcnl370wdypbazj0zw9bls51j-sonar-scanner-bin-3.3.0.1492/bin/sonar-scanner: line 59: /nix/store/xgs83qivcnl370wdypbazj0zw9bls51j-sonar-scanner-bin-3.3.0.1492/jre/bin/java: No such file or directory
+```
 
-diff --git a/pkgs/tools/networking/flannel/default.nix b/pkgs/tools/networking/flannel/default.nix
-index 003ffeed55d5..259225e0b7c8 100644
---- a/pkgs/tools/networking/flannel/default.nix
-+++ b/pkgs/tools/networking/flannel/default.nix
-@@ -22,7 +22,7 @@ buildGoPackage rec {
-     description = "Network fabric for containers, designed for Kubernetes";
-     license = licenses.asl20;
-     homepage = https://github.com/coreos/flannel;
--    maintainers = with maintainers; [offline];
-+    maintainers = with maintainers; [johanot offline];
-     platforms = with platforms; linux;
-   };
- }
+~~though its there... i guess because that server is a bit stricter~~
+
+```
+[nix-shell:~]$ ls -lah /nix/store/xgs83qivcnl370wdypbazj0zw9bls51j-sonar-scanner-bin-3.3.0.1492/jre/bin/java
+-r-xr-xr-x 2 root root 7.6K Jan  1  1970 /nix/store/xgs83qivcnl370wdypbazj0zw9bls51j-sonar-scanner-bin-3.3.0.1492/jre/bin/java
+```
+
+not using the shipped jre anymore
