@@ -1,15 +1,15 @@
-From: "duairc" <duairc@users.noreply.github.com>
+From: "AMDphreak" <AMDphreak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Trouble building libreoffice-fresh (5.2.1.2)
-Date: Thu, 10 Jan 2019 23:43:04 +0000
-Message-ID: <19071.c453304282@nixpkgs.nixlore.dev>
-In-Reply-To: <19071@nixpkgs.nixlore.dev>
-References: <19071@nixpkgs.nixlore.dev>
+Subject: Re: How to add a user to the sudoers
+Date: Mon, 11 Feb 2019 10:10:27 +0000
+Message-ID: <19283.c462274637@nixpkgs.nixlore.dev>
+In-Reply-To: <19283@nixpkgs.nixlore.dev>
+References: <19283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19071#issuecomment-453304282
-X-GitHub-Login: duairc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19283#issuecomment-462274637
+X-GitHub-Login: AMDphreak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it probably makes to re-open this bug at the very least, just so that there's a record of it still being a problem.
+Adding a "wheel" group in the user declaration failed to create the "wheel" group during `nixos-rebuild build`.
