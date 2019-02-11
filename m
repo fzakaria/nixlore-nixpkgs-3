@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lua51Packages builds failing on macOS
-Date: Mon, 11 Feb 2019 09:43:28 +0000
-Message-ID: <55553.c462267067@nixpkgs.nixlore.dev>
-In-Reply-To: <55553@nixpkgs.nixlore.dev>
-References: <55553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] borgbackup: 1.1.8 -> 1.1.9
+Date: Mon, 11 Feb 2019 09:44:53 +0000
+Message-ID: <55554.c462267431@nixpkgs.nixlore.dev>
+In-Reply-To: <55554@nixpkgs.nixlore.dev>
+References: <55554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55553#issuecomment-462267067
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55554#issuecomment-462267431
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@teto well, we could also use ofborg for testing — mention me if you have any PR with a partial fix that needs macOS testing via ofBorg or merging. For example, dropping `mpack` from the generated set for now might make sense…
+Note that 18.09 is on version 1.1.7 and requires removal of a patch from the derivation.
