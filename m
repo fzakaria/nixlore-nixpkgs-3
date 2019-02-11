@@ -1,21 +1,25 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitAndTools.gita: init at 0.7.3
-Date: Mon, 11 Feb 2019 08:23:37 +0000
-Message-ID: <55533.r201980805@nixpkgs.nixlore.dev>
-In-Reply-To: <55533@nixpkgs.nixlore.dev>
-References: <55533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailman-rss: init at 0.2.4
+Date: Mon, 11 Feb 2019 08:26:59 +0000
+Message-ID: <55534.rc255407974@nixpkgs.nixlore.dev>
+In-Reply-To: <55534.patch.255d4af16241@nixpkgs.nixlore.dev>
+References: <55534@nixpkgs.nixlore.dev> <55534.patch.255d4af16241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55533#pullrequestreview-201980805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55534#discussion_r255407974
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -13621,6 +13621,8 @@ in
+>  
+>    mailman = callPackage ../servers/mail/mailman { };
+>  
+> +  mailman-rss = python3Packages.callPackage ../development/python-modules/mailman-rss { };
 
-When building gita, I get
-
-> Ran 0 tests in 0.000s
-
-Please provide an appropriate `checkPhase` or, if there are no tests, set `doCheck = false` and add a comment with the reason.
+```suggestion
+  mailman-rss = callPackage ../development/python-modules/mailman-rss { };
+```
+We prefer having `python3(Packages)` as argument so that Python packages can be overridden per application.
