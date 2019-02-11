@@ -1,43 +1,38 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-extras: 4.6.0 -> 4.7.0
-Date: Mon, 11 Feb 2019 23:23:32 +0000
-Message-ID: <55595.patch.bbbf4b9037e9@nixpkgs.nixlore.dev>
-In-Reply-To: <55595@nixpkgs.nixlore.dev>
-References: <55595@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vagrant: 2.2.0 -> 2.2.3
+Date: Mon, 11 Feb 2019 23:28:36 +0000
+Message-ID: <55596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55595/commits/bbbf4b9037e94aed270fbd824acf6ad654cfc61a
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55596
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/tj/git-extras/releases/tag/4.7.0
----
- .../version-management/git-and-tools/git-extras/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Virtualbox 6.0 (from https://github.com/NixOS/nixpkgs/pull/53120) requires at least vagrant 2.2.1, and the other parts of the [changelog](https://github.com/hashicorp/vagrant/blob/master/CHANGELOG.md) don't look too bad either.
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git-extras/default.nix b/pkgs/applications/version-management/git-and-tools/git-extras/default.nix
-index 7b6dd8aacb44..c036a0ffe4b1 100644
---- a/pkgs/applications/version-management/git-and-tools/git-extras/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git-extras/default.nix
-@@ -2,16 +2,16 @@
- 
- stdenv.mkDerivation rec {
-   name = "git-extras-${version}";
--  version = "4.6.0";
-+  version = "4.7.0";
- 
-   src = fetchurl {
-     url = "https://github.com/tj/git-extras/archive/${version}.tar.gz";
--    sha256 = "1jp5wi2h4jqbrjv0iqa45s0f9h3n5k1dxs89jkhg5n5k9jjs7fp3";
-+    sha256 = "0pab4f5kmmcn333aswkgndf1fgilc41h8h0rk3lviz0yi8j59vaq";
-   };
- 
-   dontBuild = true;
- 
--  installFlags = [ "DESTDIR=$(out) PREFIX=" ];
-+  installFlags = [ "DESTDIR=${placeholder "out"}" "PREFIX=" ];
- 
-   postInstall = ''
-     install -D etc/git-extras-completion.zsh $out/share/zsh/site-functions/_git_extras
+I had to regenerate `unofficial-installation-nowarn.patch`, as the lines afterwards changed, and the patch didn't apply cleanly anymore.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @globin @ryanfitzsimon @mat8913 @calbrecht
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55596
+base-commit: a27de564b93ff7c09d99fc44297721d7b0409d63
