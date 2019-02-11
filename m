@@ -1,30 +1,33 @@
-From: "peterromfeldhk" <peterromfeldhk@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cocoapods: 1.5.3 -> 1.6.0
-Date: Mon, 11 Feb 2019 03:16:33 +0000
-Message-ID: <55471.c462210022@nixpkgs.nixlore.dev>
-In-Reply-To: <55471@nixpkgs.nixlore.dev>
-References: <55471@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kdeApplications: 18.2.1 -> 18.2.2
+Date: Mon, 11 Feb 2019 03:30:55 +0000
+Message-ID: <55549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55471#issuecomment-462210022
-X-GitHub-Login: peterromfeldhk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55549
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-how about? worked fine without asking for password and also you should be sure that everything is fresh installed (and removed)
+###### Motivation for this change
 
-```
-#!/usr/bin/env nix-shell
-#! nix-shell -i bash -p bash ruby bundler bundix
+###### Things done
 
-BUNDIX_CACHE=$(mktemp -d)
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-rm Gemfile.lock
-bundler install --path $BUNDIX_CACHE
-bundix --bundle-pack-path=$BUNDIX_CACHE
+---
 
-rm -rf $BUNDIX_CACHE
-rm -rf .bundle
-
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55549
+base-commit: 5c09d977c794d9243ddac17f6c429b5432431f8f
