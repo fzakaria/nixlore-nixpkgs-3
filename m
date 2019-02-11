@@ -1,17 +1,15 @@
-From: "MostAwesomeDude" <MostAwesomeDude@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tahoe-lafs: 1.12.1 -> 1.13.0
-Date: Mon, 11 Feb 2019 15:32:03 +0000
-Message-ID: <53873.r202168866@nixpkgs.nixlore.dev>
-In-Reply-To: <53873@nixpkgs.nixlore.dev>
-References: <53873@nixpkgs.nixlore.dev>
+Subject: Re: systemd's PermissionsStartOnly is deprecated
+Date: Mon, 11 Feb 2019 22:48:25 +0000
+Message-ID: <53852.c462526185@nixpkgs.nixlore.dev>
+In-Reply-To: <53852@nixpkgs.nixlore.dev>
+References: <53852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53873#pullrequestreview-202168866
-X-GitHub-Login: MostAwesomeDude
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53852#issuecomment-462526185
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Thank you so much for doing this! I appreciate it.
+@nh2 in a lot of cases, the `ExecPreStart` scripts only set up a directory structure, which should probably better be done by `systemd.tmpfiles.rules`
