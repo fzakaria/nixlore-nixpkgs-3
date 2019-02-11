@@ -1,70 +1,35 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Fontconfig error: Cannot load config file from /etc/fonts/fonts.conf
-Date: Mon, 11 Feb 2019 17:06:15 +0000
-Message-ID: <55571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] txr: 208 -> 209
+Date: Mon, 11 Feb 2019 18:32:31 +0000
+Message-ID: <55572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55571
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55572
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-After updating to latest nixos-unstable, at commit 929cc78363e, I cannot start chromium, I get this error:
-```
-Fontconfig error: "/etc/fonts/fonts.conf", line 1: Extra content at the end of the document
+http://www.kylheku.com/cgit/txr/tree/RELNOTES?id=txr-209
 
-Fontconfig error: Cannot load config file from /etc/fonts/fonts.conf
-Fontconfig warning: no <cachedir> elements found. Check configuration.
-Fontconfig warning: adding <cachedir>/var/cache/fontconfig</cachedir>
-Fontconfig warning: adding <cachedir prefix="xdg">fontconfig</cachedir>
-```
-And I notice that my `/etc/fonts/fonts.conf` is empty.
-Here you can see my fonts config, from my `configuration.nix` file:
-https://github.com/jlesquembre/dotfiles/blob/6c158c92910de9d6e3ec1baa3a940e54d5d2660b/nix/configuration.nix#L397-L419
-**NOTE**: I notice that if I remove `inconsolata`, the problem disappears, but I don't why, nor if that is the real reason for the issue
+###### Things done
 
-### Steps to reproduce
-
-- Rebuild NixOS with:
-```
-  fonts = {
-    enableFontDir = true;
-    enableGhostscriptFonts = true;
-    fonts = with pkgs; [
-      corefonts
-      dejavu_fonts
-      font-awesome-ttf
-      freefont_ttf
-      hack-font
-      inconsolata
-      nerdfonts
-      noto-fonts
-      noto-fonts-cjk
-      noto-fonts-emoji
-      powerline-fonts
-      roboto
-      roboto-mono
-      roboto-slab
-      ttf_bitstream_vera
-      ubuntu_font_family
-      unifont
-    ];
-  };
-```
-- `cat /etc/fonts/fonts.conf` : file is empty
-
-## Technical details
-
-- system: `"x86_64-linux"`
-- host os: `Linux 4.14.98, NixOS, 19.03.git.929cc78 (Koi)`
-- multi-user?: `yes`
-- sandbox: `yes`
-- version: `nix-env (Nix) 2.2`
-- channels(root): `"nixos-17.09pre104810.d9b36c36c5"`
-- nixpkgs: `/etc/nixos/nixpkgs`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/55571
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55572
+base-commit: 1a88aa9e0cdcbc12acc5cbdc379c0804d208e913
