@@ -1,36 +1,35 @@
-From: "Timo Kaufmann" <timokau@zoho.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sage: add numpy 1.16 compatibility patch
-Date: Mon, 11 Feb 2019 20:05:41 +0000
-Message-ID: <55577.patch.572802891634@nixpkgs.nixlore.dev>
-In-Reply-To: <55577@nixpkgs.nixlore.dev>
-References: <55577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libu2f-host: 1.1.6 -> 1.1.7 (CVE-2018-20340)
+Date: Mon, 11 Feb 2019 20:05:55 +0000
+Message-ID: <55578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55577/commits/57280289163450db771cb2c97ece275ef9131213
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55578
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://trac.sagemath.org/ticket/27000
----
- pkgs/applications/science/math/sage/sage-src.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/science/math/sage/sage-src.nix b/pkgs/applications/science/math/sage/sage-src.nix
-index a21c21130d55..4ef88e34f032 100644
---- a/pkgs/applications/science/math/sage/sage-src.nix
-+++ b/pkgs/applications/science/math/sage/sage-src.nix
-@@ -105,6 +105,12 @@ stdenv.mkDerivation rec {
-       sha256 = "1n5c61mvhalcr2wbp66wzsynwwk59aakvx3xqa5zw9nlkx3rd0h1";
-     })
- 
-+    # https://trac.sagemath.org/ticket/27061
-+    (fetchpatch {
-+      name = "numpy-1.16-inline-fortran.patch";
-+      url = "https://git.sagemath.org/sage.git/patch?id=a05b6b038e1571ab15464e98f76d1927c0c3fd12";
-+      sha256 = "05yq97pq84xi60wb1p9skrad5h5x770gq98ll4frr7hvvmlwsf58";
-+    })
-   ];
- 
-   patches = nixPatches ++ packageUpgradePatches;
+https://www.yubico.com/support/security-advisories/ysa-2019-01/
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55578
+base-commit: 36f316007494c388df1fec434c1e658542e3c3cc
