@@ -1,33 +1,34 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xfce4-13.tumbler: 0.2.1 -> 0.2.3
-Date: Mon, 11 Feb 2019 18:35:34 +0000
-Message-ID: <55573@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xfce4-13.tumbler: 0.2.1 -> 0.2.3
+Date: Mon, 11 Feb 2019 18:35:35 +0000
+Message-ID: <55573.patch.1506183cd3da@nixpkgs.nixlore.dev>
+In-Reply-To: <55573@nixpkgs.nixlore.dev>
+References: <55573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55573/commits/1506183cd3da2b7cb886b4c4d232c3c954588abb
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/desktops/xfce4-13/tumbler/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55573
-base-commit: 1a88aa9e0cdcbc12acc5cbdc379c0804d208e913
+diff --git a/pkgs/desktops/xfce4-13/tumbler/default.nix b/pkgs/desktops/xfce4-13/tumbler/default.nix
+index 15b41f090af5..05a4f4ecde3c 100644
+--- a/pkgs/desktops/xfce4-13/tumbler/default.nix
++++ b/pkgs/desktops/xfce4-13/tumbler/default.nix
+@@ -6,9 +6,9 @@
+ mkXfceDerivation rec {
+   category = "xfce";
+   pname = "tumbler";
+-  version = "0.2.1";
++  version = "0.2.3";
+ 
+-  sha256 = "0vgk3s6jnsrs8bawrfc11s8nwsm4jvcl3aidbaznk52g97xiyxz0";
++  sha256 = "1gb4dav6q9bn64c2ayi4896cr79lb8k63ja2sm3lwsjxgg1r4hw9";
+ 
+   buildInputs = [ gdk_pixbuf ffmpegthumbnailer libgsf poppler ];
+ }
