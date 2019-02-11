@@ -1,35 +1,36 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libu2f-host: 1.1.6 -> 1.1.7 (CVE-2018-20340)
-Date: Mon, 11 Feb 2019 20:05:55 +0000
-Message-ID: <55578@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libu2f-host: 1.1.6 -> 1.1.7 (CVE-2018-20340)
+Date: Mon, 11 Feb 2019 20:05:56 +0000
+Message-ID: <55578.patch.da9fdcb1f08b@nixpkgs.nixlore.dev>
+In-Reply-To: <55578@nixpkgs.nixlore.dev>
+References: <55578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55578/commits/da9fdcb1f08b805b592727c50e7495941ec88723
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://www.yubico.com/support/security-advisories/ysa-2019-01/
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libu2f-host/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55578
-base-commit: 36f316007494c388df1fec434c1e658542e3c3cc
+diff --git a/pkgs/development/libraries/libu2f-host/default.nix b/pkgs/development/libraries/libu2f-host/default.nix
+index a622f45ca5bf..8430c462ca6e 100644
+--- a/pkgs/development/libraries/libu2f-host/default.nix
++++ b/pkgs/development/libraries/libu2f-host/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, pkgconfig, json_c, hidapi }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "libu2f-host-1.1.6";
++  name = "libu2f-host-1.1.7";
+ 
+   src = fetchurl {
+     url = "https://developers.yubico.com/libu2f-host/Releases/${name}.tar.xz";
+-    sha256 = "19xxwwqfzg3njfpxvhlyxd05wjwsdw3m4lpn7gk31cna6agbp82d";
++    sha256 = "1zyws91b1fsbfwn3f23ry9a9zr0i1a1hqmhk3v1qnlvp56gjayli";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
