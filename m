@@ -1,39 +1,55 @@
-From: "timor" <timor@users.noreply.github.com>
+From: "timor" <timor.dd@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [WIP] buildEnv: accept arbitrary arguments, pass to runCommand
-Date: Mon, 11 Feb 2019 15:23:38 +0000
-Message-ID: <55567@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildEnv: accept arbitrary arguments, pass to runCommand
+Date: Mon, 11 Feb 2019 15:23:39 +0000
+Message-ID: <55567.patch.dbdcd9ca86ee@nixpkgs.nixlore.dev>
+In-Reply-To: <55567@nixpkgs.nixlore.dev>
+References: <55567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55567/commits/dbdcd9ca86ee827ba773204c01c102cb7b8f57b2
 X-GitHub-Login: timor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-In contrast to other places in nixpkgs, buildEnv does not pass any unknown attributes to runCommand.
-
-With the changes of this PR, the attributes, which give more fine-grained control over the
-resulting derivation, don't have to be specified explicitly in buildEnv, but are passed to runCommand
-as is.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This way, the attributes, which give more fine-grained control over the
+resulting derivation don't have to be specified explicitly.
 ---
+ pkgs/build-support/buildenv/default.nix | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55567
-base-commit: 342333c0ab96254625390bd152a146d8a6433436
+diff --git a/pkgs/build-support/buildenv/default.nix b/pkgs/build-support/buildenv/default.nix
+index 41a1e67ef428..8fdf009e0af9 100644
+--- a/pkgs/build-support/buildenv/default.nix
++++ b/pkgs/build-support/buildenv/default.nix
+@@ -38,15 +38,14 @@ lib.makeOverridable
+ 
+ , # Additional inputs. Handy e.g. if using makeWrapper in `postBuild`.
+   buildInputs ? []
+-
+-, passthru ? {}
+-, meta ? {}
+-}:
++  # all remaining arguments are passed to runCommand { ... }
++, ...
++}@args:
+ 
+ runCommand name
+-  rec {
+-    inherit manifest ignoreCollisions checkCollisionContents passthru
+-            meta pathsToLink extraPrefix postBuild buildInputs;
++  (rec {
++    # inherit manifest ignoreCollisions checkCollisionContents passthru
++    #         meta pathsToLink extraPrefix postBuild buildInputs;
+     pkgs = builtins.toJSON (map (drv: {
+       paths =
+         # First add the usual output(s): respect if user has chosen explicitly,
+@@ -65,7 +64,7 @@ runCommand name
+     preferLocalBuild = true;
+     # XXX: The size is somewhat arbitrary
+     passAsFile = if builtins.stringLength pkgs >= 128*1024 then [ "pkgs" ] else null;
+-  }
++  } // removeAttrs args [ "paths" "pathsToLink" "extraOutputsToInstall" "name" ])
+   ''
+     ${buildPackages.perl}/bin/perl -w ${./builder.pl}
+     eval "$postBuild"
