@@ -1,15 +1,19 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailman-rss: init at 0.2.4
-Date: Mon, 11 Feb 2019 21:09:36 +0000
-Message-ID: <55534.merged.1549919376@nixpkgs.nixlore.dev>
-In-Reply-To: <55534@nixpkgs.nixlore.dev>
-References: <55534@nixpkgs.nixlore.dev>
+Subject: Re: rtl-sdr does not install udev rules on NixOS
+Date: Mon, 11 Feb 2019 21:24:19 +0000
+Message-ID: <55552.c462500098@nixpkgs.nixlore.dev>
+In-Reply-To: <55552@nixpkgs.nixlore.dev>
+References: <55552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55534
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55552#issuecomment-462500098
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b5f3b7db524788400de609e45fc150b941c501f7.
+I can not reproduce the error on NixOS 18.09 (neither on unstable)
+@jparris did you blacklist the DVB driver?
+```
+boot.blacklistedKernelModules = [ "dvb_usb_rtl28xxu" ];
+```
