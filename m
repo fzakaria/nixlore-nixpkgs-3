@@ -1,18 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/32] lxqt: 0.13.0 -> 0.14.0
-Date: Mon, 11 Feb 2019 10:12:44 +0000
-Message-ID: <55365.c462275265@nixpkgs.nixlore.dev>
-In-Reply-To: <55365@nixpkgs.nixlore.dev>
-References: <55365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rdedup: 3.0.1 -> 3.1.1
+Date: Mon, 11 Feb 2019 10:14:35 +0000
+Message-ID: <55530.c462275767@nixpkgs.nixlore.dev>
+In-Reply-To: <55530@nixpkgs.nixlore.dev>
+References: <55530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55365#issuecomment-462275265
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55530#issuecomment-462275767
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->I saw in a few expressions that `patchPhase` was used directly and should be using `postPatch`.
-This can be a problem as it will prevent you from adding any patches.
-
-Fixed.
+We should mark it at least as broken for macOS in this case.
