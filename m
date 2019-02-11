@@ -1,23 +1,25 @@
-From: "tilpner" <tilpner@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slirp4netns: init at v0.3.0-alpha.2
-Date: Mon, 11 Feb 2019 10:27:38 +0000
-Message-ID: <55446.rc255447508@nixpkgs.nixlore.dev>
-In-Reply-To: <55446.rc255347073@nixpkgs.nixlore.dev>
-References: <55446@nixpkgs.nixlore.dev> <55446.rc255347073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/32] lxqt: 0.13.0 -> 0.14.0
+Date: Mon, 11 Feb 2019 10:34:48 +0000
+Message-ID: <55365.c462281604@nixpkgs.nixlore.dev>
+In-Reply-To: <55365@nixpkgs.nixlore.dev>
+References: <55365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55446#discussion_r255447508
-X-GitHub-Login: tilpner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55365#issuecomment-462281604
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/slirp4netns/default.nix b/pkgs/applications/virtualization/slirp4netns/default.nix
-> @@ -0,0 +1,22 @@
-> +{ stdenv, fetchFromGitHub, autoreconfHook }:
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "slirp4netns-${version}";
-> +  version = "0.3.0-alpha.2";
+>Noticed also because of how they have their CMakeLists.txt set up, you have to add
+```
+substituteInPlace CMakeLists.txt \
+      --replace "\''${LXQT_TRANSLATIONS_DIR}" "''${out}/share/lxqt/translations"
+```
+>to pretty much everything.
 
-It would probably be easy to do, but I'd prefer to just merge this and upgrade to proper v3 whenever that's released.
+>This is not a blocker to merge but it would be a nice improvement if we didn't have to do that.
+Possibly open an issue upstream with possible solutions.
+
+This may be handled later.
