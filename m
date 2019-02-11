@@ -1,15 +1,15 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "c0deaddict" <c0deaddict@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome3.librsvg: 2.44.11 -> 2.44.12
-Date: Mon, 11 Feb 2019 16:46:36 +0000
-Message-ID: <54779.merged.1549903596@nixpkgs.nixlore.dev>
-In-Reply-To: <54779@nixpkgs.nixlore.dev>
-References: <54779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.moderngl: init at 5.5.0
+Date: Mon, 11 Feb 2019 17:34:04 +0000
+Message-ID: <54737.c462419515@nixpkgs.nixlore.dev>
+In-Reply-To: <54737@nixpkgs.nixlore.dev>
+References: <54737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54779
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54737#issuecomment-462419515
+X-GitHub-Login: c0deaddict
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 015b0294b317f72bbffc577fcbb36054f339cf30.
+Thanks for reviewing @dotlambda!
