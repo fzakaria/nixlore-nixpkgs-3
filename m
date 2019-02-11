@@ -1,30 +1,34 @@
-From: "Michael Francis" <edude03@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Push plex logs to syslog/journald
-Date: Mon, 11 Feb 2019 04:07:42 +0000
-Message-ID: <55550.patch.34cf79c6d2dc@nixpkgs.nixlore.dev>
-In-Reply-To: <55550@nixpkgs.nixlore.dev>
-References: <55550@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] altcoins.wownero: 0.4.0.0 -> 0.5.0.0
+Date: Mon, 11 Feb 2019 04:26:30 +0000
+Message-ID: <55551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55550/commits/34cf79c6d2dc3b11c2888aa70406a7bb622f1a49
-X-GitHub-Login: edude03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55551
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/plex.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
+Version bump
 
-diff --git a/nixos/modules/services/misc/plex.nix b/nixos/modules/services/misc/plex.nix
-index e4810ce9f876..b06c1c4bbc68 100644
---- a/nixos/modules/services/misc/plex.nix
-+++ b/nixos/modules/services/misc/plex.nix
-@@ -145,6 +145,7 @@ in
-         PLEX_MEDIA_SERVER_HOME="${cfg.package}/usr/lib/plexmediaserver";
-         PLEX_MEDIA_SERVER_MAX_PLUGIN_PROCS="6";
-         PLEX_MEDIA_SERVER_TMPDIR="/tmp";
-+        PLEX_MEDIA_SERVER_USE_SYSLOG="true";
-         LD_LIBRARY_PATH="/run/opengl-driver/lib:${cfg.package}/usr/lib/plexmediaserver";
-         LC_ALL="en_US.UTF-8";
-         LANG="en_US.UTF-8";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55551
+base-commit: 86c39d353383c6561479a6970bc605f10578f3e1
