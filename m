@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "NathanielHill" <NathanielHill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openblas: fix cross-compilation
-Date: Mon, 11 Feb 2019 00:18:33 +0000
-Message-ID: <53450.c462195425@nixpkgs.nixlore.dev>
-In-Reply-To: <53450@nixpkgs.nixlore.dev>
-References: <53450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] megasync: init at 3.7.1.0
+Date: Mon, 11 Feb 2019 00:28:02 +0000
+Message-ID: <53126.c462196112@nixpkgs.nixlore.dev>
+In-Reply-To: <53126@nixpkgs.nixlore.dev>
+References: <53126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53450#issuecomment-462195425
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53126#issuecomment-462196112
+X-GitHub-Login: NathanielHill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: this broke openblas on darwin. Should be fixed by https://github.com/NixOS/nixpkgs/commit/cfc43138cb2d906b9b24563a4487949efb106532.
+I'm going to switch over to NixOS in about a month or two. If this isn't merged by then, I'll take a look at contributing here as my first go at NixOS packaging :+1:
