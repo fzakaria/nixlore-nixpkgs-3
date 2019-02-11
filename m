@@ -1,15 +1,37 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python.pkgs.matplotlib: add numpy 1.6 compat patch
-Date: Mon, 11 Feb 2019 20:06:30 +0000
-Message-ID: <55577.c462474690@nixpkgs.nixlore.dev>
-In-Reply-To: <55577@nixpkgs.nixlore.dev>
-References: <55577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [18.09] libu2f-host: 1.1.6 -> 1.1.7 (CVE-2018-20340)
+Date: Mon, 11 Feb 2019 20:08:54 +0000
+Message-ID: <55579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55577#issuecomment-462474690
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55579
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python2.pkgs.matplotlib python3.pkgs.matplotlib
+###### Motivation for this change
+
+https://www.yubico.com/support/security-advisories/ysa-2019-01/
+
+master PR: #55578
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55579
+base-commit: 109a28ab954a0ad129f7621d468f829981b8b96c
