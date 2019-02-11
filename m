@@ -1,22 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gst-plugins-good: Add missing xfixes/xdamage dependencies
-Date: Mon, 11 Feb 2019 19:01:29 +0000
-Message-ID: <54463.rc255648399@nixpkgs.nixlore.dev>
-In-Reply-To: <54463.rc249772397@nixpkgs.nixlore.dev>
-References: <54463@nixpkgs.nixlore.dev> <54463.rc249772397@nixpkgs.nixlore.dev>
+Subject: Re: Fish shell displays ? instead of Powerline symbols
+Date: Mon, 11 Feb 2019 19:03:51 +0000
+Message-ID: <54418.c462452299@nixpkgs.nixlore.dev>
+In-Reply-To: <54418@nixpkgs.nixlore.dev>
+References: <54418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54463#discussion_r255648399
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54418#issuecomment-462452299
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gstreamer/good/default.nix b/pkgs/development/libraries/gstreamer/good/default.nix
-> @@ -6,6 +6,7 @@
->  , libsoup, libpulseaudio, libintl
->  , darwin, lame, mpg123, twolame
->  , gtkSupport ? false, gtk3 ? null
-> +, xorg
-
-No, basically all of non-server Nixpkgs break if top-level `callPackage` stops passing stuff from `xorg`, so the expectation is to rely on this behviour.
+Could this be a locale issue?
