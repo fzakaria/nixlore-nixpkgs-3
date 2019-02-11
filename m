@@ -1,19 +1,30 @@
-From: "tilpner" <tilpner@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slirp4netns: init at v0.3.0-alpha.2
-Date: Mon, 11 Feb 2019 10:21:33 +0000
-Message-ID: <55446.c462277768@nixpkgs.nixlore.dev>
-In-Reply-To: <55446@nixpkgs.nixlore.dev>
-References: <55446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/32] lxqt: 0.13.0 -> 0.14.0
+Date: Mon, 11 Feb 2019 10:24:25 +0000
+Message-ID: <55365.c462278577@nixpkgs.nixlore.dev>
+In-Reply-To: <55365@nixpkgs.nixlore.dev>
+References: <55365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55446#issuecomment-462277768
-X-GitHub-Login: tilpner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55365#issuecomment-462278577
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I packaged the alpha version because the changelog said *Fix CVE-2019-6778 (rootless-containers/slirp4netns#67)*, and I figured it might not be a problem to init a package to an alpha version, because nobody was already depending on it. It would be different if people were already using slirp4netns, but this can't break anything because nobody will upgrade to it.
+>Additionally, I've noticed translations we're broken in Plasma. are they working here?
+(possibly non-related issue)
 
-Yes, I was using rootless podman for an experiment, but I no longer need it.
+It seems to work well:
 
-Edit: 0.2.1 fixes that vulnerability too, so that would be okay too
+```
+$ LANG=pt_BR.UTF-8 result/bin/lxqt-about
+```
+
+![lxqt-about-pt](https://user-images.githubusercontent.com/1217934/52557741-76735800-2dd7-11e9-9572-a06d33b24028.png)
+
+
+```
+$ LANG=fr_FR.UTF-8 result/bin/lxqt-about
+```
+![lxqt-about-fr](https://user-images.githubusercontent.com/1217934/52557749-7c693900-2dd7-11e9-9fd3-309722a22325.png)
