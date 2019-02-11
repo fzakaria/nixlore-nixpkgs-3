@@ -1,49 +1,15 @@
-From: "Thomas Tuegel" <ttuegel@mailbox.org>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] rocs: Fix meta
-Date: Mon, 11 Feb 2019 21:57:22 +0000
-Message-ID: <55584.patch.4dc1971211d6@nixpkgs.nixlore.dev>
-In-Reply-To: <55584@nixpkgs.nixlore.dev>
-References: <55584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel: set BAZEL_USE_CPP_ONLY_TOOLCHAIN=1 on Darwin
+Date: Mon, 11 Feb 2019 21:57:49 +0000
+Message-ID: <55582.c462511161@nixpkgs.nixlore.dev>
+In-Reply-To: <55582@nixpkgs.nixlore.dev>
+References: <55582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55584/commits/4dc1971211d61ae5a16bea26ea56dc36f3a3e55a
-X-GitHub-Login: KnairdA
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55582#issuecomment-462511161
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/kde/rocs.nix | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/applications/kde/rocs.nix b/pkgs/applications/kde/rocs.nix
-index 0c007b3f09b1..feae7ca81dec 100644
---- a/pkgs/applications/kde/rocs.nix
-+++ b/pkgs/applications/kde/rocs.nix
-@@ -7,16 +7,19 @@
- 
- mkDerivation {
-   name = "rocs";
--  nativeBuildInputs = [ extra-cmake-modules makeWrapper kdoctools ];
--  buildInputs = [
--    boost
--    qtbase qtscript qtquickcontrols qtwebkit qtxmlpatterns grantlee
--    kxmlgui kcrash kdeclarative karchive ktexteditor kguiaddons
--  ];
-+
-   meta = with lib; {
--    homepage = http://www.kde.org;
-+    homepage = "https://edu.kde.org/rocs/";
-+    description = "A graph theory IDE.";
-     license = with licenses; [ gpl2 lgpl21 fdl12 ];
-     platforms = lib.platforms.linux;
-     maintainers = with maintainers; [ knairda ];
-   };
-+
-+  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-+  buildInputs = [
-+    boost
-+    qtbase qtscript qtquickcontrols qtwebkit qtxmlpatterns grantlee
-+    kxmlgui kcrash kdeclarative karchive ktexteditor kguiaddons
-+  ];
- }
+This did not seem to help with building bazel-watcher on [Hydra](https://hydra.nixos.org/job/nixpkgs/trunk/bazel-watcher.x86_64-darwin). I believe this is still a good idea as every Bazel user on Darwin must set this variable manually to get it to work. @Profpatsch what do you think?
