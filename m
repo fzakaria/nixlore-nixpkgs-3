@@ -1,17 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "avdv" <avdv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Set `allowUnfree = true` by default and change name
-Date: Tue, 12 Feb 2019 05:36:52 +0000
-Message-ID: <55616.c462623190@nixpkgs.nixlore.dev>
-In-Reply-To: <55616@nixpkgs.nixlore.dev>
-References: <55616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] New package for `yubikey-manager-qt`
+Date: Tue, 12 Feb 2019 06:02:31 +0000
+Message-ID: <55587.rc255813241@nixpkgs.nixlore.dev>
+In-Reply-To: <55587.rc255730228@nixpkgs.nixlore.dev>
+References: <55587@nixpkgs.nixlore.dev> <55587.rc255730228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55616#issuecomment-462623190
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55587#discussion_r255813241
+X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem is that there are different contexts that use different configurations. Making sure you enabled unfree software in the correct context is easy — installation works. Making sure you have disabled unfree software in all contexts is more complicated.
+> diff --git a/pkgs/tools/misc/yubikey-manager-qt/default.nix b/pkgs/tools/misc/yubikey-manager-qt/default.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +, python3
+> +, qmake
+> +, qt5
+> +, yubikey-manager
+> +, yubikey-personalization
+> +}:
+> +
+> +with import <nixpkgs> {};
 
-(Search not working by default is indeed a legitimate bug)
+OK, removed.
