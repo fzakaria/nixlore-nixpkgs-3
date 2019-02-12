@@ -1,19 +1,18 @@
-From: "tilpner" <tilpner@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchzip should be able to unzip password-protected files
-Date: Tue, 12 Feb 2019 10:12:53 +0000
-Message-ID: <55631.c462699425@nixpkgs.nixlore.dev>
-In-Reply-To: <55631@nixpkgs.nixlore.dev>
-References: <55631@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] imagemagickBig: mark as broken
+Date: Tue, 12 Feb 2019 10:20:41 +0000
+Message-ID: <55634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55631#issuecomment-462699425
-X-GitHub-Login: tilpner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55634
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For anyone encountering this issue before someone can PR a solution:
+See https://github.com/NixOS/nixpkgs/issues/55118: Reading PDFs is completely broken. 
+As I don't see a quick fix for this issue, I'd recommend marking the package as broken.
 
-```nix
-(fetchzip { url = http://localhost:8000/foo.zip; sha256 = "0yg8xvc1rw0aarx625hkfk72f71bm9ksnh1iikpmxdlha2l2mv81"; }).overrideAttrs(o: { UNZIP = "-P foo"; })
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55634
+base-commit: b2f3738336a4fce6aaaec9e1b822bdc9ac6e944e
