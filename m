@@ -1,24 +1,34 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "zachcoyle" <zachcoyle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-chess: 3.30.0 -> 3.30.1
-Date: Tue, 12 Feb 2019 03:13:16 +0000
-Message-ID: <55608.r202468175@nixpkgs.nixlore.dev>
-In-Reply-To: <55608@nixpkgs.nixlore.dev>
-References: <55608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnu-cobol: enable on darwin
+Date: Tue, 12 Feb 2019 03:58:23 +0000
+Message-ID: <55618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55608#pullrequestreview-202468175
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55618
+X-GitHub-Login: zachcoyle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+Enable on darwin
 
-Builds and executes fine, [news](https://gitlab.gnome.org/GNOME/gnome-chess/blob/6840646b5b9437e00f81e306f2d86b7deb34074c/NEWS#L4) looks minimal.
+###### Things done
 
-However I don't think we have a game engine configured for this.
-So the default function isn't complete.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Looks like the default engine fedora uses is [`gnuchess`](https://src.fedoraproject.org/rpms/gnome-chess/blob/master/f/gnome-chess.spec#_21) so maybe we should add an option to include it in path?
+---
 
-Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55618
+base-commit: 8568f68e612d203c54c14f39f38350d0043364b6
