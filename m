@@ -1,58 +1,36 @@
 From: "Patrick Mahoney" <pat@polycrystal.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] freeswitch: 1.6.20 -> 1.8.5
-Date: Tue, 12 Feb 2019 20:49:37 +0000
-Message-ID: <55665.patch.085725bd432c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] freeswitch: remove helper script to reduce closure size
+Date: Tue, 12 Feb 2019 20:49:38 +0000
+Message-ID: <55665.patch.6bdbe0992575@nixpkgs.nixlore.dev>
 In-Reply-To: <55665@nixpkgs.nixlore.dev>
 References: <55665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55665/commits/085725bd432cbf4aa19dd43c71f46f6f99b07ca0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55665/commits/6bdbe0992575409e39ea77a772a39d72901ecc8f
 X-GitHub-Login: pmahoney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This helper script appears to compile freeswitch modules and requires
+perl. Seems more useful at compile-time rather than the main output.
 ---
- pkgs/servers/sip/freeswitch/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/servers/sip/freeswitch/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/servers/sip/freeswitch/default.nix b/pkgs/servers/sip/freeswitch/default.nix
-index 1795c645aa4b..a1ecbaf8b0d6 100644
+index a1ecbaf8b0d6..c37eaad2f7fb 100644
 --- a/pkgs/servers/sip/freeswitch/default.nix
 +++ b/pkgs/servers/sip/freeswitch/default.nix
-@@ -63,7 +63,7 @@ in
+@@ -118,6 +118,11 @@ stdenv.mkDerivation rec {
+     cp "${modulesConf}" modules.conf
+   '';
  
- { fetchurl, stdenv, lib, ncurses, curl, pkgconfig, gnutls, readline
- , openssl, perl, sqlite, libjpeg, speex, pcre
--, ldns, libedit, yasm, which, lua, libopus, libsndfile
-+, ldns, libedit, yasm, which, lua, libopus, libsndfile, libtiff
- 
- , modules ? defaultModules
- , postgresql
-@@ -86,11 +86,11 @@ modulesConf = let
- in
- 
- stdenv.mkDerivation rec {
--  name = "freeswitch-1.6.20";
-+  name = "freeswitch-1.8.5";
- 
-   src = fetchurl {
-     url = "https://files.freeswitch.org/freeswitch-releases/${name}.tar.bz2";
--    sha256 = "0hqz68abs5x5vzf1mndcvdi35nrhmnklzdrnrk8dyvzvz67hp2ah";
-+    sha256 = "00xdrx84pw2v5pw1r5gfbb77nmvlfj275pmd48yfrc9g8c91j1sr";
-   };
-   postPatch = ''
-     patchShebangs     libs/libvpx/build/make/rtcd.pl
-@@ -100,9 +100,9 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ pkgconfig ];
-   buildInputs = [
--    openssl ncurses curl gnutls readline perl libjpeg
--    sqlite pcre speex ldns libedit yasm which lua libopus
--    libsndfile
-+    openssl ncurses gnutls readline perl libjpeg
-+    sqlite pcre speex ldns libedit yasm which
-+    libsndfile libtiff
-   ]
-   ++ lib.unique (lib.concatMap (mod: mod.inputs) enabledModules)
-   ++ lib.optionals enablePostgres [ postgresql ]
++  postInstall = ''
++    # helper for compiling modules... not generally useful; also pulls in perl dependency
++    rm "$out"/bin/fsxs
++  '';
++
+   meta = {
+     description = "Cross-Platform Scalable FREE Multi-Protocol Soft Switch";
+     homepage = https://freeswitch.org/;
