@@ -1,19 +1,26 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] luarocks: patch sw_vers and gcc
-Date: Tue, 12 Feb 2019 02:43:08 +0000
-Message-ID: <55580.c462591636@nixpkgs.nixlore.dev>
-In-Reply-To: <55580@nixpkgs.nixlore.dev>
-References: <55580@nixpkgs.nixlore.dev>
+Subject: linux-pam: 1.3.1 or reason to stay with 1.3.0?
+Date: Tue, 12 Feb 2019 03:10:57 +0000
+Message-ID: <55617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55580#issuecomment-462591636
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55617
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> As for the changes themselves, when I looked in nixpkgs, some packages patch the path to sw_vers while others replace it with 10.10. Why did you choose the latter ?
+## Issue description
 
-Nevermind I just saw your answer on the other issue.
+pam 1.3.1 released a while back (~11 months ago), see: https://github.com/linux-pam/linux-pam/releases/tag/v1.3.1
 
-EDIT: ...and unzip is already in buildInputs... yeah false alert.
+repology suggests it's generally adopted elsewhere: https://repology.org/metapackage/pam/information
+
+For something fundamental like PAM it seems we'd want to not mess around with older versions unless there was a reason-- although a quick review of the changes doesn't reveal a pressing need to upgrade either, so.... maybe we just don't want to break all the things? :)
+
+Anyway wanted to ask to make sure it wasn't lost in flurry of PR's or something-- is there a reason to not move to 1.3.1?
+
+The musl patch stack will need adjusting of course but otherwise....? :)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/55617
