@@ -1,26 +1,24 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: linux-pam: 1.3.1 or reason to stay with 1.3.0?
-Date: Tue, 12 Feb 2019 03:10:57 +0000
-Message-ID: <55617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-chess: 3.30.0 -> 3.30.1
+Date: Tue, 12 Feb 2019 03:13:16 +0000
+Message-ID: <55608.r202468175@nixpkgs.nixlore.dev>
+In-Reply-To: <55608@nixpkgs.nixlore.dev>
+References: <55608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55617
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55608#pullrequestreview-202468175
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Approved.
 
-pam 1.3.1 released a while back (~11 months ago), see: https://github.com/linux-pam/linux-pam/releases/tag/v1.3.1
+Builds and executes fine, [news](https://gitlab.gnome.org/GNOME/gnome-chess/blob/6840646b5b9437e00f81e306f2d86b7deb34074c/NEWS#L4) looks minimal.
 
-repology suggests it's generally adopted elsewhere: https://repology.org/metapackage/pam/information
+However I don't think we have a game engine configured for this.
+So the default function isn't complete.
 
-For something fundamental like PAM it seems we'd want to not mess around with older versions unless there was a reason-- although a quick review of the changes doesn't reveal a pressing need to upgrade either, so.... maybe we just don't want to break all the things? :)
+Looks like the default engine fedora uses is [`gnuchess`](https://src.fedoraproject.org/rpms/gnome-chess/blob/master/f/gnome-chess.spec#_21) so maybe we should add an option to include it in path?
 
-Anyway wanted to ask to make sure it wasn't lost in flurry of PR's or something-- is there a reason to not move to 1.3.1?
-
-The musl patch stack will need adjusting of course but otherwise....? :)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/55617
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
