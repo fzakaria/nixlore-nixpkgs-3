@@ -1,36 +1,39 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Sarah Brofeldt" <sbrofeldt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] docker: 18.09.1 -> 18.09.2
-Date: Tue, 12 Feb 2019 08:11:59 +0000
-Message-ID: <55625@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] docker: 18.09.1 -> 18.09.2
+Date: Tue, 12 Feb 2019 08:12:00 +0000
+Message-ID: <55625.patch.9f3cad2ee3cd@nixpkgs.nixlore.dev>
+In-Reply-To: <55625@nixpkgs.nixlore.dev>
+References: <55625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55625/commits/9f3cad2ee3cd17e4ba618c43ff71c2a47e44ee0d
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-CVE-2019-5736
-
-@GrahamcOfBorg test docker
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/virtualization/docker/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55625
-base-commit: 8568f68e612d203c54c14f39f38350d0043364b6
+diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
+index f616ca429830..e7c8a302c273 100644
+--- a/pkgs/applications/virtualization/docker/default.nix
++++ b/pkgs/applications/virtualization/docker/default.nix
+@@ -199,11 +199,11 @@ rec {
+   # https://github.com/docker/docker-ce/tree/v${version}/components/engine/hack/dockerfile/install/*
+ 
+   docker_18_09 = dockerGen rec {
+-    version = "18.09.1";
+-    rev = "4c52b901c6cb019f7552cd93055f9688c6538be4"; # git commit
+-    sha256 = "0q2789afx07pkisgp9iqrbac5k7xca54w1an4mf5mw34xn8yc4xc";
+-    runcRev = "96ec2177ae841256168fcf76954f7177af9446eb";
+-    runcSha256 = "1qr9msx6vs37jr0rk3r8x2q51fsk50c78a3999kd0snjy9bxmfhd";
++    version = "18.09.2";
++    rev = "62479626f213818ba5b4565105a05277308587d5"; # git commit
++    sha256 = "05kvpy1c4g661xfds6dfzb8r5q76ndblxjykfj06had18pv0xxd4";
++    runcRev = "09c8266bf2fcf9519a651b04ae54c967b9ab86ec";
++    runcSha256 = "08h45vs1f25byapqzy6x42r86m232z166v6z81gc2a3id8v0nzia";
+     containerdRev = "9754871865f7fe2f4e74d43e2fc7ccd237edcbce";
+     containerdSha256 = "065snv0s3v3z0ghadlii4w78qnhchcbx2kfdrvm8fk8gb4pkx1ya";
+     tiniRev = "fec3683b971d9c3ef73f284f176672c44b448662";
