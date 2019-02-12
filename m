@@ -1,52 +1,36 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Revert "papis: use python36"
-Date: Tue, 12 Feb 2019 22:37:41 +0000
-Message-ID: <55670.patch.943c8909b5d5@nixpkgs.nixlore.dev>
-In-Reply-To: <55670@nixpkgs.nixlore.dev>
-References: <55670@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aws-sdk-cpp: fix darwin sandbox build and cleanup
+Date: Tue, 12 Feb 2019 22:44:05 +0000
+Message-ID: <55671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55670/commits/943c8909b5d52f1239ab73c5706bd817e768227b
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55671
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 07664bcbe49b84c67cdaec079fe70ab41d3d8829.
----
- pkgs/tools/misc/papis/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+The tests use localhost networking, which is disallowed by
+default in the darwin sandbox.
 
-diff --git a/pkgs/tools/misc/papis/default.nix b/pkgs/tools/misc/papis/default.nix
-index 8bccfccfeabf..282d64befb7f 100644
---- a/pkgs/tools/misc/papis/default.nix
-+++ b/pkgs/tools/misc/papis/default.nix
-@@ -1,8 +1,8 @@
- { lib, fetchFromGitHub, fetchpatch
--, python36, xdg_utils
-+, python3, xdg_utils
- }:
- 
--python36.pkgs.buildPythonApplication rec {
-+python3.pkgs.buildPythonApplication rec {
-   pname = "papis";
-   version = "0.7.5";
- 
-@@ -20,7 +20,7 @@ python36.pkgs.buildPythonApplication rec {
-     sha256 = "0cmagfdaaml1pxhnxggifpb47z5g1p231qywnvnqpd3dm93382w1";
-   };
- 
--  propagatedBuildInputs = with python36.pkgs; [
-+  propagatedBuildInputs = with python3.pkgs; [
-     click requests filetype pyparsing configparser
-     arxiv2bib pyyaml chardet beautifulsoup4 prompt_toolkit
-     bibtexparser python-slugify pyparser pylibgen
-@@ -33,7 +33,7 @@ python36.pkgs.buildPythonApplication rec {
-     install -Dt "$out/etc/bash_completion.d" scripts/shell_completion/build/bash/papis
-   '';
- 
--  checkInputs = (with python36.pkgs; [
-+  checkInputs = (with python3.pkgs; [
-     pytest
-   ]) ++ [
-     xdg_utils
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55671
+base-commit: 8a500502298603923fef2bb697a88ee902c310dc
