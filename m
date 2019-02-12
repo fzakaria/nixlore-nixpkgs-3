@@ -1,17 +1,20 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/32] lxqt: 0.13.0 -> 0.14.0
-Date: Tue, 12 Feb 2019 11:59:02 +0000
-Message-ID: <55365.c462732630@nixpkgs.nixlore.dev>
-In-Reply-To: <55365@nixpkgs.nixlore.dev>
-References: <55365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lkl: install liblkl.so and liblkl-hijack.so
+Date: Tue, 12 Feb 2019 12:11:07 +0000
+Message-ID: <55070.c462736104@nixpkgs.nixlore.dev>
+In-Reply-To: <55070@nixpkgs.nixlore.dev>
+References: <55070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55365#issuecomment-462732630
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55070#issuecomment-462736104
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Though I also noticed that you were using `qt5` directly and I think the qt documentation says that we shouldn't do that.
+Would be nice if it could reuse the kernel building machinery (to allow overriding the config etc).
 
-Fixed.
+I had added test support here
+https://github.com/teto/nixpkgs/commit/57cafb9bdf3e399020251f0a299c3e98dedcfb25
+
+and in another commit, I was generating the .pc files (for pkg-config) but not sure where, I can look for it if there is interest
