@@ -1,46 +1,35 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gbenchmark: 1.3.0 -> 1.4.1
-Date: Tue, 12 Feb 2019 16:33:16 +0000
-Message-ID: <55646.patch.1d6f5e346845@nixpkgs.nixlore.dev>
-In-Reply-To: <55646@nixpkgs.nixlore.dev>
-References: <55646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] todoist: init at 0.13.1
+Date: Tue, 12 Feb 2019 16:33:21 +0000
+Message-ID: <55564.rc256037971@nixpkgs.nixlore.dev>
+In-Reply-To: <55564.rc255748787@nixpkgs.nixlore.dev>
+References: <55564@nixpkgs.nixlore.dev> <55564.rc255748787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55646/commits/1d6f5e34684585c76aec0ddfd2c51eada7555fcb
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55564#discussion_r256037971
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gbenchmark/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/applications/misc/todoist/default.nix b/pkgs/applications/misc/todoist/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  goDeps = ./deps.nix;
+> +
+> +  meta = {
+> +    homepage = https://github.com/sachaos/todoist;
+> +    description = "Todoist CLI Client";
+> +    license = lib.licenses.mit;
+> +    platforms = lib.platforms.unix;
+> +  };
 
-diff --git a/pkgs/development/libraries/gbenchmark/default.nix b/pkgs/development/libraries/gbenchmark/default.nix
-index 5ce08cbe636f..dc5c2024c02a 100644
---- a/pkgs/development/libraries/gbenchmark/default.nix
-+++ b/pkgs/development/libraries/gbenchmark/default.nix
-@@ -1,17 +1,19 @@
--{ stdenv, fetchFromGitHub, cmake }:
-+{ stdenv, fetchFromGitHub, cmake, gtest }:
- 
- stdenv.mkDerivation rec {
-   name = "gbenchmark-${version}";
--  version = "1.3.0";
-+  version = "1.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "benchmark";
-     rev = "v${version}";
--    sha256 = "1qx2dp7y0haj6wfbbfw8hx8sxb8ww0igdfrmmaaxfl0vhckylrxh";
-+    sha256 = "0l1f6azka85fkb8kdmh4qmmpxhsv7lr7wvll6sld31mfz0cai1kd";
-   };
- 
--  buildInputs = [ cmake ];
-+  nativeBuildInputs = [ cmake ];
-+
-+  buildInputs = [ gtest ];
- 
-   enableParallelBuilding = true;
- 
+> any reason you don't want to take maintainership for this?
+
+Yes, a few...
+
+I've been using, developing features and adding packages to NixOS/nixpkgs for quite a few years already, so I've left my footprints in various places in the codebase and GitHub issues/PRs. This means I get mentioned frequently in GitHub and receive many NixOS-related emails, sometimes for packages or features I've not used or been interested in years, which just wastes my time. Therefore, I'd rather be selective about the things I'm interested in keep track of, so that I can better focus my time and so that I can contribute as much as I can possibly sustain, given that I do this on a voluntary basis.
+
+In particular, for this package, this is a simple tool that I'm currently using (one of hundreds), so I'm not really interested in "maintaining" it, whether that includes updating the package, fixing build issues, or reviewing PRs for this package. In fact, this already made me waste more time than I wanted due to being a Go package that uses modules (something new in Go 1.11, apparently), which the nixpkgs manual, not being up-to-date regarding Go modules, actually sent me on the wrong path, until I figured out what was wrong. Note that I almost never use/develop in Go.
+
+That said, I may update this package in the future (especially if the update fixes some annoying bug or the tool adds an interesting feature), I may fix build problems (if it affects me) and I may take a look and/or review PRs if someone mentions me. That said, I almost never do the latter, I'd rather prefer most PRs just get merged automatically and leave reviews/discussions for more complicated issues rather than simple package updates or build fixes / improvements...
