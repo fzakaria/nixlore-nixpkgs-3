@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: syncthing: systemd service files are not installed
-Date: Mon, 11 Feb 2019 22:51:34 +0000
-Message-ID: <53538.closed.1549925494@nixpkgs.nixlore.dev>
-In-Reply-To: <53538@nixpkgs.nixlore.dev>
-References: <53538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Backport nodejs from #53270
+Date: Tue, 12 Feb 2019 12:07:20 +0000
+Message-ID: <53375.merged.1549973240@nixpkgs.nixlore.dev>
+In-Reply-To: <53375@nixpkgs.nixlore.dev>
+References: <53375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53538
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53375
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into staging-18.09 as 0a3561a969cfa46465b808419cf26d6fde399c71.
