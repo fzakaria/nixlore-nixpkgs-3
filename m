@@ -1,10 +1,12 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openblas: fix config breakage introduced for configs using 'false'
-Date: Tue, 12 Feb 2019 08:59:26 +0000
-Message-ID: <55628@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openblas: fix config breakage introduced for configs using 'false'
+Date: Tue, 12 Feb 2019 08:59:27 +0000
+Message-ID: <55628.patch.8a9af68fda06@nixpkgs.nixlore.dev>
+In-Reply-To: <55628@nixpkgs.nixlore.dev>
+References: <55628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55628/commits/8a9af68fda062547e5026514a65abe9d776102da
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -36,25 +38,35 @@ after:
 
 Without knowing how `placeholder` works, it seems interesting if
 entirely unrelated that the `PREFIX` is same for both! :). TIL.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../libraries/science/math/openblas/default.nix        | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55628
-base-commit: 6dc46f3f01500757d60ba86fef548ef11b3e0bb7
+diff --git a/pkgs/development/libraries/science/math/openblas/default.nix b/pkgs/development/libraries/science/math/openblas/default.nix
+index 68439f5921d8..f4a97b7cf854 100644
+--- a/pkgs/development/libraries/science/math/openblas/default.nix
++++ b/pkgs/development/libraries/science/math/openblas/default.nix
+@@ -74,6 +74,14 @@ let
+     if blas64_ != null
+       then blas64_
+       else hasPrefix "x86_64" stdenv.hostPlatform.system;
++  # Convert flag values to format OpenBLAS's build expects.
++  # `toString` is almost what we need other than bools,
++  # which we need to map {true -> 1, false -> 0}
++  # (`toString` produces empty string `""` for false instead of `0`)
++  mkMakeFlagValue = val:
++    if !builtins.isBool val then toString val
++    else if val then "1" else "0";
++  mkMakeFlagsFromConfig = mapAttrsToList (var: val: "${var}=${mkMakeFlagValue val}");
+ in
+ stdenv.mkDerivation rec {
+   name = "openblas-${version}";
+@@ -109,7 +117,7 @@ stdenv.mkDerivation rec {
+     buildPackages.stdenv.cc
+   ];
+ 
+-  makeFlags = mapAttrsToList (var: val: "${var}=${toString val}") (config // {
++  makeFlags = mkMakeFlagsFromConfig (config // {
+     FC = "${stdenv.cc.targetPrefix}gfortran";
+     CC = "${stdenv.cc.targetPrefix}${if stdenv.cc.isClang then "clang" else "cc"}";
+     PREFIX = placeholder "out";
