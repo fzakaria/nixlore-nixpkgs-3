@@ -1,27 +1,37 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "bwolf" <bwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] New package for `yubikey-manager-qt`
-Date: Tue, 12 Feb 2019 21:59:53 +0000
-Message-ID: <55587.rc256164987@nixpkgs.nixlore.dev>
-In-Reply-To: <55587.rc255731739@nixpkgs.nixlore.dev>
-References: <55587@nixpkgs.nixlore.dev> <55587.rc255731739@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qemu: Add support for the Hypervisor framework on Darwin
+Date: Tue, 12 Feb 2019 22:02:28 +0000
+Message-ID: <55668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55587#discussion_r256164987
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55668
+X-GitHub-Login: bwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/yubikey-manager-qt/default.nix b/pkgs/tools/misc/yubikey-manager-qt/default.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +  qmlPath = qmlLib: "${qmlLib}/${qt5.qtbase.qtQmlPrefix}";
-> +
-> +  qml2ImportPath = lib.concatMapStringsSep ";" qmlPath [
-> +    qt5.qtbase.bin qt5.qtdeclarative.bin pyotherside qt5.qtquickcontrols qt5.qtquickcontrols2.bin qt5.qtgraphicaleffects
-> +  ];
-> +
-> +in stdenv.mkDerivation rec {
-> +  name = "${pname}-${version}";
+This provides macOS native hardware acceleration to Qemu.
 
-I obviously didn't explain this well enough: you can either use `pname` (and `version`) which is concatenated to `${pname}-${version}` or simply use a `name` attribute. The first option has been implemented for convenience reasons, the latter is more commonly used.
+###### Motivation for this change
+
+This adds macOS native hardware acceleration to Qemu by enabling the HypervisorFramework.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55668
+base-commit: eac2aaf85fc81c28160a90383e11fa49575d77aa
