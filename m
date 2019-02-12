@@ -1,15 +1,17 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "AMDphreak" <AMDphreak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] New package for `yubikey-manager-qt`
-Date: Tue, 12 Feb 2019 06:22:16 +0000
-Message-ID: <55587.c462632039@nixpkgs.nixlore.dev>
-In-Reply-To: <55587@nixpkgs.nixlore.dev>
-References: <55587@nixpkgs.nixlore.dev>
+Subject: Re: extraGroups list does not create groups
+Date: Tue, 12 Feb 2019 06:23:15 +0000
+Message-ID: <55557.c462632242@nixpkgs.nixlore.dev>
+In-Reply-To: <55557@nixpkgs.nixlore.dev>
+References: <55557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55587#issuecomment-462632039
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55557#issuecomment-462632242
+X-GitHub-Login: AMDphreak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 and @delroth thank you so much! I (hopefully) fixed all the issues you mentioned and pushed a fixup commit. I'll squash the last two commits on your mark.
+> This is not supposed to create groups, just specify group membership. It should probably give an error message if you're referencing a non-existent group, though.
+
+I agree, a non-existent reference should throw an error. NixOS's current implementation may not be programmed to create the groups, but it *should* create the groups, as this is consistent with the declarative configuration philosophy that NixOS is built around.
