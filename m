@@ -1,27 +1,23 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "AMDphreak" <AMDphreak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] New package for `yubikey-manager-qt`
-Date: Tue, 12 Feb 2019 06:10:00 +0000
-Message-ID: <55587.rc255814274@nixpkgs.nixlore.dev>
-In-Reply-To: <55587.rc255731535@nixpkgs.nixlore.dev>
-References: <55587@nixpkgs.nixlore.dev> <55587.rc255731535@nixpkgs.nixlore.dev>
+Subject: Re: Set `allowUnfree = true` by default and change name
+Date: Tue, 12 Feb 2019 06:15:15 +0000
+Message-ID: <55616.c462630527@nixpkgs.nixlore.dev>
+In-Reply-To: <55616@nixpkgs.nixlore.dev>
+References: <55616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55587#discussion_r255814274
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55616#issuecomment-462630527
+X-GitHub-Login: AMDphreak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/yubikey-manager-qt/default.nix b/pkgs/tools/misc/yubikey-manager-qt/default.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +    substituteInPlace ykman-gui/deployment.pri --replace '/usr/bin' "$out/bin"
-> +  '';
-> +
-> +  buildInputs = [ pythonPackages.python stdenv qt5.qtbase qt5.qtgraphicaleffects qt5.qtquickcontrols qt5.qtquickcontrols2 pyotherside ];
-> +
-> +  buildPhase = ''
-> +    qmake
-> +    make
+> The problem is that there are different contexts that use different configurations. Making sure you enabled unfree software in the correct context is easy — installation works. Making sure you have disabled unfree software in all contexts is more complicated.
+> 
+> (Search not working by default is indeed a legitimate bug)
 
-Oh, of course. That's just because I started from a "normal" `callPackage` until I found out about the `libsForQt5.callPackage` helper.
+Really I have no idea what your'e trying to say. If you are trying to say that the defaults are easier to program, and you say that making sure you have disabled unfree software in all contexts is more complicated, then you have contradicted your own argument.
+
+Free software is a subset of all software. This is about getting out of the way of the user so the user can access what they need when they need it without undue process. `allowUnfree` is a twisted version of a security feature. If you don't like unfree software, then don't use it, but don't push that decision onto every other newcomer's machine.
+
+Honestly I can't even believe there are people arguing against this obvious fix. It's nuts.
