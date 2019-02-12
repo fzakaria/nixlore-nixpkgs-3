@@ -1,40 +1,15 @@
-From: "Sarah Brofeldt" <sbrofeldt@gmail.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] docker: 18.09.1 -> 18.09.2
-Date: Tue, 12 Feb 2019 08:22:40 +0000
-Message-ID: <55627.patch.7b8dc8bb1681@nixpkgs.nixlore.dev>
-In-Reply-To: <55627@nixpkgs.nixlore.dev>
-References: <55627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker: 18.09.1 -> 18.09.2
+Date: Tue, 12 Feb 2019 08:25:48 +0000
+Message-ID: <55625.c462663639@nixpkgs.nixlore.dev>
+In-Reply-To: <55625@nixpkgs.nixlore.dev>
+References: <55625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55627/commits/7b8dc8bb16815bfbd12e27d1fc65710c0537c122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55625#issuecomment-462663639
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9f3cad2ee3cd17e4ba618c43ff71c2a47e44ee0d)
----
- pkgs/applications/virtualization/docker/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
-index 2d328480917c..79a2a262b532 100644
---- a/pkgs/applications/virtualization/docker/default.nix
-+++ b/pkgs/applications/virtualization/docker/default.nix
-@@ -198,11 +198,11 @@ rec {
-   # https://github.com/docker/docker-ce/tree/v${version}/components/engine/hack/dockerfile/install/*
- 
-   docker_18_09 = dockerGen rec {
--    version = "18.09.1";
--    rev = "4c52b901c6cb019f7552cd93055f9688c6538be4"; # git commit
--    sha256 = "0q2789afx07pkisgp9iqrbac5k7xca54w1an4mf5mw34xn8yc4xc";
--    runcRev = "96ec2177ae841256168fcf76954f7177af9446eb";
--    runcSha256 = "1qr9msx6vs37jr0rk3r8x2q51fsk50c78a3999kd0snjy9bxmfhd";
-+    version = "18.09.2";
-+    rev = "62479626f213818ba5b4565105a05277308587d5"; # git commit
-+    sha256 = "05kvpy1c4g661xfds6dfzb8r5q76ndblxjykfj06had18pv0xxd4";
-+    runcRev = "09c8266bf2fcf9519a651b04ae54c967b9ab86ec";
-+    runcSha256 = "08h45vs1f25byapqzy6x42r86m232z166v6z81gc2a3id8v0nzia";
-     containerdRev = "9754871865f7fe2f4e74d43e2fc7ccd237edcbce";
-     containerdSha256 = "065snv0s3v3z0ghadlii4w78qnhchcbx2kfdrvm8fk8gb4pkx1ya";
-     tiniRev = "fec3683b971d9c3ef73f284f176672c44b448662";
+Upstream does some weird git-bundle gymnastics in order to get the correct runc revision, but I'm pretty sure I got it right. Verification would be appreciated: https://github.com/docker/docker-ce/commit/e4931e664feac6fa8846f3f04268a0cc98822549#diff-9f3e85b3e5dd57d45832939603ad323eR25
