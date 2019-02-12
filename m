@@ -1,38 +1,56 @@
-From: "siers" <siers@users.noreply.github.com>
+From: "Raitis Veinbahs" <veinbahs@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ruby: export generic builder
-Date: Tue, 12 Feb 2019 12:11:52 +0000
-Message-ID: <55636@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ruby: export generic builder
+Date: Tue, 12 Feb 2019 12:11:53 +0000
+Message-ID: <55636.patch.b7b4c44177e7@nixpkgs.nixlore.dev>
+In-Reply-To: <55636@nixpkgs.nixlore.dev>
+References: <55636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55636/commits/b7b4c44177e7f8957d2a111bf37daa3ab8cd4747
 X-GitHub-Login: siers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Allow building any ruby, like ruby-build does.
-
-###### Motivation for this change
-
-I think it would it make sense to allow building (m)any ruby, like ruby-build does.
-What do you think about this change, @manveru, @vrthra? (did I ping the wrong people? 😅)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/ruby/default.nix | 6 +++++-
+ pkgs/top-level/all-packages.nix                | 1 +
+ 2 files changed, 6 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55636
-base-commit: fdc9cbb793c8a90bda0e25acd3fa38ef0200a001
+diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
+index 2a2392011d13..cbe2abbf997e 100644
+--- a/pkgs/development/interpreters/ruby/default.nix
++++ b/pkgs/development/interpreters/ruby/default.nix
+@@ -97,7 +97,7 @@ let
+           (import ./patchsets.nix {
+             inherit patchSet useRailsExpress ops;
+             patchLevel = ver.patchLevel;
+-          })."${ver.majMinTiny}";
++          })."${ver.majMinTiny}" or [];
+ 
+         postUnpack = ''
+           cp -r ${unpackdir rubygemsSrc} ${sourceRoot}/rubygems
+@@ -198,6 +198,10 @@ let
+     ) args; in self;
+ 
+ in {
++  mkRuby = { version, ... } @ args: generic (args // {
++    version = builtins.foldl' (a: b: a b) rubyVersion version;
++  });
++
+   ruby_2_3 = generic {
+     version = rubyVersion "2" "3" "8" "";
+     sha256 = {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2c8024c49558..6bc971da861a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8083,6 +8083,7 @@ in
+     inherit (darwin) libiconv libobjc libunwind;
+     inherit (darwin.apple_sdk.frameworks) Foundation;
+   })
++    mkRuby
+     ruby_2_3
+     ruby_2_4
+     ruby_2_5
