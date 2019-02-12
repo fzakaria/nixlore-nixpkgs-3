@@ -1,41 +1,39 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] intel-media-driver: 18.4.0 -> 18.4.1
-Date: Tue, 12 Feb 2019 13:22:19 +0000
-Message-ID: <55638@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] intel-media-driver: 18.4.0 -> 18.4.1
+Date: Tue, 12 Feb 2019 13:22:20 +0000
+Message-ID: <55638.patch.347fa8611fc7@nixpkgs.nixlore.dev>
+In-Reply-To: <55638@nixpkgs.nixlore.dev>
+References: <55638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55638/commits/347fa8611fc74ac51003193fa1944627bba8a1db
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Minor bump, adds various missing id's apparently.
-
-###### Motivation for this change
-
-Single commit bump, adding ID's missing previously.
-Presumably to indicate support but either way seems like a good idea to
-bump and rather safe too :).
-
-Build-tested, will be running once big rebuild finishes :).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/intel-media-driver/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55638
-base-commit: 2fcb8c3ac7e16922be3352e854d8837716d20e18
+diff --git a/pkgs/development/libraries/intel-media-driver/default.nix b/pkgs/development/libraries/intel-media-driver/default.nix
+index c15a42e3f404..b1c9f59b019e 100644
+--- a/pkgs/development/libraries/intel-media-driver/default.nix
++++ b/pkgs/development/libraries/intel-media-driver/default.nix
+@@ -5,13 +5,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "intel-media-driver-${version}";
+-  version = "18.4.0";
++  version = "18.4.1";
+ 
+   src = fetchFromGitHub {
+     owner  = "intel";
+     repo   = "media-driver";
+     rev    = "intel-media-${version}";
+-    sha256 = "0mvb1dq2014gc60lz22dag230flqw859dcqi08hdmmci30qgw88x";
++    sha256 = "192rfv6dk9jagx0q92jq6n1slc1pllgcc7rm85fgachq9rjl7szh";
+   };
+ 
+   cmakeFlags = [
