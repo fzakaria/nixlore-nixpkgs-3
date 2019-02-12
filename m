@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nheko: 0.6.2 -> 0.6.3
-Date: Tue, 12 Feb 2019 01:24:52 +0000
-Message-ID: <55472.c462572531@nixpkgs.nixlore.dev>
-In-Reply-To: <55472@nixpkgs.nixlore.dev>
-References: <55472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rtl8821ce: init at 5.2.5_1.26055.20180108
+Date: Tue, 12 Feb 2019 02:50:08 +0000
+Message-ID: <55141.merged.1549939808@nixpkgs.nixlore.dev>
+In-Reply-To: <55141@nixpkgs.nixlore.dev>
+References: <55141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55472#issuecomment-462572531
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55141
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, didn't notice this PR.
+Merged into master as 8568f68e612d203c54c14f39f38350d0043364b6.
