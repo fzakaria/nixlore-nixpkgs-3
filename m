@@ -1,29 +1,35 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "netixx" <netixx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Flash Player needs update
-Date: Tue, 12 Feb 2019 18:36:40 +0000
-Message-ID: <55657@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] home-assistant: add lifx component dependencies
+Date: Tue, 12 Feb 2019 18:39:52 +0000
+Message-ID: <55658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55657
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55658
+X-GitHub-Login: netixx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+This commit solves https://github.com/NixOS/nixpkgs/issues/55527 by adding required
+python packages and binding them in the component-packages.
 
-Chromium with pepper flash does not build because flash player 32.0.0.114 is not available anymore.
+###### Things done
 
-32.0.0.142 is the current version
-
-### Steps to reproduce
-
-
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/55657
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55658
+base-commit: 7c860b5fd8e7e721c99ceaf4bcf61b70cfe22768
