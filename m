@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Home-assistant doesn't build on unstable
-Date: Tue, 12 Feb 2019 08:53:10 +0000
-Message-ID: <55527.closed.1549961590@nixpkgs.nixlore.dev>
-In-Reply-To: <55527@nixpkgs.nixlore.dev>
-References: <55527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] borgbackup: 1.1.8 -> 1.1.9
+Date: Tue, 12 Feb 2019 08:53:27 +0000
+Message-ID: <55554.c462672611@nixpkgs.nixlore.dev>
+In-Reply-To: <55554@nixpkgs.nixlore.dev>
+References: <55554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55527
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55554#issuecomment-462672611
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thanks!
