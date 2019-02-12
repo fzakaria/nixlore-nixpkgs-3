@@ -1,38 +1,87 @@
-From: "johanot" <johanot@users.noreply.github.com>
+From: "Johan Thomsen" <jth@dbc.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/flannel: add kubernetes as storage backend (and fix test)
-Date: Tue, 12 Feb 2019 17:43:09 +0000
-Message-ID: <55649@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/flannel: add options to configure kubernetes as config backend for flannel
+Date: Tue, 12 Feb 2019 17:43:10 +0000
+Message-ID: <55649.patch.9522ca5ce98a@nixpkgs.nixlore.dev>
+In-Reply-To: <55649@nixpkgs.nixlore.dev>
+References: <55649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55649/commits/9522ca5ce98af6a5b227adaa5164697385150366
 X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Flannel can now use the kubernetes api as storage backend, instead of etcd. This is useful especially when deploying flannel with kubernetes where you - otherwise - either need to allow multi-user access to a single etcd instance or setup a secondary etcd instance just to hold flannel config. When configuring flannel with kubernetes as storage backend, you can isolate the access to etcd by authorizing *only* kube-apiserver.
-
-*backward compatibility*: The default behavior is unchanged. Etcd will be used as storage backend, unless the new option `services.flannel.storageBackend` is set to `kubernetes`.
-
-*furthermore*: the flannel test case fails on master. etcd refuses to startup, because it requires ip-adresses configured as listening adresses in order to determine which interfaces to bind to. Fixed that as part of this PR.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/networking/flannel.nix | 31 +++++++++++++++++--
+ 1 file changed, 28 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55649
-base-commit: 91c7157919081c5bbc8cb808e27d89ed4a8cbef7
+diff --git a/nixos/modules/services/networking/flannel.nix b/nixos/modules/services/networking/flannel.nix
+index b93e28e34efd..cb39a53b5f96 100644
+--- a/nixos/modules/services/networking/flannel.nix
++++ b/nixos/modules/services/networking/flannel.nix
+@@ -73,11 +73,26 @@ in {
+       };
+     };
+ 
++    kubeconfig = mkOption {
++      description = ''
++        Path to kubeconfig to use for storing flannel config using the
++        Kubernetes API
++      '';
++      type = types.nullOr types.path;
++      default = null;
++    };
++
+     network = mkOption {
+       description = " IPv4 network in CIDR format to use for the entire flannel network.";
+       type = types.str;
+     };
+ 
++    storageBackend = mkOption {
++      description = "Determines where flannel stores its configuration at runtime";
++      type = types.enum ["etcd" "kubernetes"];
++      default = "etcd";
++    };
++
+     subnetLen = mkOption {
+       description = ''
+         The size of the subnet allocated to each host. Defaults to 24 (i.e. /24)
+@@ -122,17 +137,21 @@ in {
+       after = [ "network.target" ];
+       environment = {
+         FLANNELD_PUBLIC_IP = cfg.publicIp;
++        FLANNELD_IFACE = cfg.iface;
++      } // optionalAttrs (cfg.storageBackend == "etcd") {
+         FLANNELD_ETCD_ENDPOINTS = concatStringsSep "," cfg.etcd.endpoints;
+         FLANNELD_ETCD_KEYFILE = cfg.etcd.keyFile;
+         FLANNELD_ETCD_CERTFILE = cfg.etcd.certFile;
+         FLANNELD_ETCD_CAFILE = cfg.etcd.caFile;
+-        FLANNELD_IFACE = cfg.iface;
+         ETCDCTL_CERT_FILE = cfg.etcd.certFile;
+         ETCDCTL_KEY_FILE = cfg.etcd.keyFile;
+         ETCDCTL_CA_FILE = cfg.etcd.caFile;
+         ETCDCTL_PEERS = concatStringsSep "," cfg.etcd.endpoints;
++      } // optionalAttrs (cfg.storageBackend == "kubernetes") {
++        FLANNELD_KUBE_SUBNET_MGR = "true";
++        FLANNELD_KUBECONFIG_FILE = cfg.kubeconfig;
+       };
+-      preStart = ''
++      preStart = mkIf (cfg.storageBackend == "etcd") ''
+         echo "setting network configuration"
+         until ${pkgs.etcdctl.bin}/bin/etcdctl set /coreos.com/network/config '${builtins.toJSON networkConfig}'
+         do
+@@ -149,6 +168,12 @@ in {
+       serviceConfig.ExecStart = "${cfg.package}/bin/flannel";
+     };
+ 
+-    services.etcd.enable = mkDefault (cfg.etcd.endpoints == ["http://127.0.0.1:2379"]);
++    services.etcd.enable = mkDefault (cfg.storageBackend == "etcd" && cfg.etcd.endpoints == ["http://127.0.0.1:2379"]);
++
++    # for some reason, flannel doesn't let you configure this path
++    # see: https://github.com/coreos/flannel/blob/master/Documentation/configuration.md#configuration
++    environment.etc."kube-flannel/net-conf.json" = mkIf (cfg.storageBackend == "kubernetes") {
++      source = pkgs.writeText "net-conf.json" (builtins.toJSON networkConfig);
++    };
+   };
+ }
