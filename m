@@ -1,15 +1,35 @@
-From: "johanot" <johanot@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/flannel: add kubernetes as storage backend (and fix test)
-Date: Tue, 12 Feb 2019 17:43:36 +0000
-Message-ID: <55649.c462859724@nixpkgs.nixlore.dev>
-In-Reply-To: <55649@nixpkgs.nixlore.dev>
-References: <55649@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] plasma-5: 5.14.5 -> 5.15.2
+Date: Tue, 12 Feb 2019 17:49:06 +0000
+Message-ID: <55650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55649#issuecomment-462859724
-X-GitHub-Login: johanot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55650
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test flannel
+###### Motivation for this change
+
+https://www.kde.org/announcements/plasma-5.15.0.php
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55650
+base-commit: 173d12a4ca5e06dbbb678b9aaf00ea9cd55e9511
