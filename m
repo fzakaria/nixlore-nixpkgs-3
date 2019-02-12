@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm7: replace patch with official upstream commit
-Date: Tue, 12 Feb 2019 06:13:22 +0000
-Message-ID: <54998.c462630114@nixpkgs.nixlore.dev>
-In-Reply-To: <54998@nixpkgs.nixlore.dev>
-References: <54998@nixpkgs.nixlore.dev>
+Subject: Re: Starcraft II (sc2-headless) way out of date
+Date: Tue, 12 Feb 2019 08:42:57 +0000
+Message-ID: <54964.closed.1549960977@nixpkgs.nixlore.dev>
+In-Reply-To: <54964@nixpkgs.nixlore.dev>
+References: <54964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54998#issuecomment-462630114
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54964
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-http://lists.llvm.org/pipermail/llvm-dev/2019-February/129985.html <-- 7.1.0 will include this :).
+Closed.
