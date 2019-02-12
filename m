@@ -1,28 +1,27 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] home-assistant: add lifx component dependencies
-Date: Tue, 12 Feb 2019 18:45:42 +0000
-Message-ID: <55658.rc256093968@nixpkgs.nixlore.dev>
-In-Reply-To: <55658.r202841569@nixpkgs.nixlore.dev>
-References: <55658@nixpkgs.nixlore.dev> <55658.r202841569@nixpkgs.nixlore.dev>
+Date: Tue, 12 Feb 2019 18:46:24 +0000
+Message-ID: <55658.rc256094224@nixpkgs.nixlore.dev>
+In-Reply-To: <55658.patch.9b02f5ec4e91@nixpkgs.nixlore.dev>
+References: <55658@nixpkgs.nixlore.dev> <55658.patch.9b02f5ec4e91@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55658#discussion_r256093968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55658#discussion_r256094224
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aiolifx_effects/default.nix b/pkgs/development/python-modules/aiolifx_effects/default.nix
-> @@ -0,0 +1,28 @@
-> +{ stdenv,
-> +  fetchPypi,
-> +  buildPythonPackage,
-> +  aiolifx
-> +}:
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -168,6 +168,10 @@ in {
+>  
+>    aioimaplib = callPackage ../development/python-modules/aioimaplib { };
+>  
+> +  aiolifx = callPackage ../development/python-modules/aiolifx { };
 > +
-> +buildPythonPackage rec {
-> +  pname = "aiolifx_effects";
+> +  aiolifx_effects = callPackage ../development/python-modules/aiolifx_effects { };
 
 ```suggestion
-  pname = "aiolifx-effects";
+  aiolifx-effects = callPackage ../development/python-modules/aiolifx-effects { };
 ```
+See https://nixos.org/nixpkgs/manual/#contributing.
