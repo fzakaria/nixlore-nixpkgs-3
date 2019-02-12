@@ -1,68 +1,35 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "mt-caret" <mt-caret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] feh: 3.1.1 -> 3.1.2
-Date: Tue, 12 Feb 2019 04:47:30 +0000
-Message-ID: <55621.patch.dfa850f8065c@nixpkgs.nixlore.dev>
-In-Reply-To: <55621@nixpkgs.nixlore.dev>
-References: <55621@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yanone-kaffeesatz: init at 2004
+Date: Tue, 12 Feb 2019 05:06:46 +0000
+Message-ID: <55622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55621/commits/dfa850f8065ced1361f7ef036328a043938b37b0
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55622
+X-GitHub-Login: mt-caret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-minor touchups while visiting.
----
- pkgs/applications/graphics/feh/default.nix | 17 +++++++----------
- 1 file changed, 7 insertions(+), 10 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/graphics/feh/default.nix b/pkgs/applications/graphics/feh/default.nix
-index 02e6a10295e9..9ef70dff7663 100644
---- a/pkgs/applications/graphics/feh/default.nix
-+++ b/pkgs/applications/graphics/feh/default.nix
-@@ -6,11 +6,11 @@ with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   name = "feh-${version}";
--  version = "3.1.1";
-+  version = "3.1.2";
- 
-   src = fetchurl {
-     url = "https://feh.finalrewind.org/${name}.tar.bz2";
--    sha256 = "1sy8z6rv5sy1bhk3846hgfdy96wdi874yr2fnxfprks46qp29l31";
-+    sha256 = "0qjhlrgr606gc9h96w9piyd13mx63jqfbxxnan41nrh76m8d0dka";
-   };
- 
-   outputs = [ "out" "man" "doc" ];
-@@ -20,25 +20,22 @@ stdenv.mkDerivation rec {
-   buildInputs = [ xorg.libX11 xorg.libXinerama imlib2 libjpeg libpng curl libexif ];
- 
-   makeFlags = [
--    "PREFIX=$(out)" "exif=1"
-+    "PREFIX=${placeholder "out"}" "exif=1"
-   ] ++ optional stdenv.isDarwin "verscmp=0";
- 
--  postBuild = ''
--    pushd man
--    make
--    popd
--  '';
--
-+  installTargets = [ "install" ];
-   postInstall = ''
-     wrapProgram "$out/bin/feh" --prefix PATH : "${libjpeg.bin}/bin" \
-                                --add-flags '--theme=feh'
--    install -D -m 644 man/*.1 $out/share/man/man1
-   '';
- 
-   checkInputs = [ perlPackages.perl perlPackages.TestCommand ];
-   preCheck = ''
-     export PERL5LIB="${perlPackages.TestCommand}/${perlPackages.perl.libPrefix}"
-   '';
-+  postCheck = ''
-+    unset PERL5LIB
-+  '';
- 
-   doCheck = true;
- 
+Add a font.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55622
+base-commit: 8568f68e612d203c54c14f39f38350d0043364b6
