@@ -1,24 +1,19 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] significantly reduce size of bootstrap gcc and binutils
-Date: Mon, 04 Feb 2019 04:51:31 +0000
-Message-ID: <36383.c460130515@nixpkgs.nixlore.dev>
-In-Reply-To: <36383@nixpkgs.nixlore.dev>
-References: <36383@nixpkgs.nixlore.dev>
+Subject: Re: nixos/gitlab: Reply by email
+Date: Tue, 12 Feb 2019 11:07:18 +0000
+Message-ID: <36125.c462717632@nixpkgs.nixlore.dev>
+In-Reply-To: <36125@nixpkgs.nixlore.dev>
+References: <36125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36383#issuecomment-460130515
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36125#issuecomment-462717632
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure, sorry! It's on my TODO to get back to you about this
-but just wanted to make sure silence wasn't misunderstood :).
+@bengcooper reading up on [GitLab's documentation](https://docs.gitlab.com/ee/administration/incoming_email.html#installations-from-source), it seems this is configuration nowadays.
 
-On Thu, 31 Jan 2019 11:21:17 -0800, Matthew Bauer <notifications@github.com> wrote:
-> @dtzWill What's the status of this PR?
->
-> --
-> You are receiving this because you were mentioned.
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/pull/36383#issuecomment-459471599Non-text part: text/html
+Can you get it working by adding the options mentioned in the docs to `services.gitlab.extraConfig`?
+
+If so, we probably should add that as regular options into the gitlab module.
