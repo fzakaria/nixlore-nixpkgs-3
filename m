@@ -1,36 +1,19 @@
-From: "Patrick Mahoney" <pat@polycrystal.org>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] freeswitch: remove helper script to reduce closure size
-Date: Tue, 12 Feb 2019 20:49:38 +0000
-Message-ID: <55665.patch.6bdbe0992575@nixpkgs.nixlore.dev>
-In-Reply-To: <55665@nixpkgs.nixlore.dev>
-References: <55665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rocs: init at 18.12.0
+Date: Tue, 12 Feb 2019 21:11:59 +0000
+Message-ID: <55584.c462936684@nixpkgs.nixlore.dev>
+In-Reply-To: <55584@nixpkgs.nixlore.dev>
+References: <55584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55665/commits/6bdbe0992575409e39ea77a772a39d72901ecc8f
-X-GitHub-Login: pmahoney
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55584#issuecomment-462936684
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This helper script appears to compile freeswitch modules and requires
-perl. Seems more useful at compile-time rather than the main output.
----
- pkgs/servers/sip/freeswitch/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+> Any suggestions on how to quickly obtain a more minimal environment? Weirdly my desktop environment doesn't explicitly use any part of KDE but the relevant paths seem to have leaked in via some other way.
 
-diff --git a/pkgs/servers/sip/freeswitch/default.nix b/pkgs/servers/sip/freeswitch/default.nix
-index a1ecbaf8b0d6..c37eaad2f7fb 100644
---- a/pkgs/servers/sip/freeswitch/default.nix
-+++ b/pkgs/servers/sip/freeswitch/default.nix
-@@ -118,6 +118,11 @@ stdenv.mkDerivation rec {
-     cp "${modulesConf}" modules.conf
-   '';
- 
-+  postInstall = ''
-+    # helper for compiling modules... not generally useful; also pulls in perl dependency
-+    rm "$out"/bin/fsxs
-+  '';
-+
-   meta = {
-     description = "Cross-Platform Scalable FREE Multi-Protocol Soft Switch";
-     homepage = https://freeswitch.org/;
+Admittedly I don't know. This seems to be somewhat KDE related, I tested `avidemux` (QT5 based), `firefox` and `dolphin` (at KDE application). The only breaking application was `dolphin`. But I assume that this can be fixed in #44047.
+
+I'll test `rocs` to see if it works in my environment, but then I'd merge :)
