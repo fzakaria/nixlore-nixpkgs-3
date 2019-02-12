@@ -1,33 +1,43 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "Roman Volosatovs" <rvolosatovs@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] godef: 1.0.0 -> 1.1.1
-Date: Tue, 12 Feb 2019 17:53:38 +0000
-Message-ID: <55651@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] godef: 1.0.0 -> 1.1.1
+Date: Tue, 12 Feb 2019 17:53:39 +0000
+Message-ID: <55651.patch.9bece0f4719b@nixpkgs.nixlore.dev>
+In-Reply-To: <55651@nixpkgs.nixlore.dev>
+References: <55651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55651/commits/9bece0f4719ba4ee5d43d482b3276b1604a4cdeb
 X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/godef/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55651
-base-commit: 91c7157919081c5bbc8cb808e27d89ed4a8cbef7
+diff --git a/pkgs/development/tools/godef/default.nix b/pkgs/development/tools/godef/default.nix
+index 497c765b5b1c..4dd7f26668ec 100644
+--- a/pkgs/development/tools/godef/default.nix
++++ b/pkgs/development/tools/godef/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoPackage rec {
+   name = "godef-${version}";
+-  version = "1.0.0";
+-  rev = "7b4626be9fa8081987905fd4719d2f6628f9d8b5";
++  version = "1.1.1";
++  rev = "v${version}";
+ 
+   goPackagePath = "github.com/rogpeppe/godef";
+-  excludedPackages = "go/printer/testdata";
++  subPackages = [ "." ];
+ 
+   src = fetchgit {
+     inherit rev;
+     url = "https://github.com/rogpeppe/godef";
+-    sha256 = "0zhw4ba19hy0kv74c58ax759h8721khmwj04fak2y5800ymsgndg";
++    sha256 = "1bpzqnb9fsk1pjjap3gm94pqch1jz02rfah9hg8iqbfm0dzpy31b";
+   };
+ 
+   meta = {
