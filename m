@@ -1,22 +1,17 @@
-From: "jficz" <jficz@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud client segfaults
-Date: Tue, 12 Feb 2019 13:25:02 +0000
-Message-ID: <55639.c462757580@nixpkgs.nixlore.dev>
-In-Reply-To: <55639@nixpkgs.nixlore.dev>
-References: <55639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ninja: patch to fix w/musl, see upstream issue
+Date: Tue, 12 Feb 2019 13:26:31 +0000
+Message-ID: <55619.c462758138@nixpkgs.nixlore.dev>
+In-Reply-To: <55619@nixpkgs.nixlore.dev>
+References: <55619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55639#issuecomment-462757580
-X-GitHub-Login: jficz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55619#issuecomment-462758138
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-note that Arch Linux's nextcloud client version is slightly different:
-```
-% nextcloud --version                                                                                                                                                                                                       
-Nextcloud version 2.5.1git
-Git revision b37cbea5cc12b01d9baa0e36a996c873acdeea00
-Using Qt 5.12.1, built against Qt 5.12.0
-Using 'OpenSSL 1.1.1a  20 Nov 2018'
-```
+LGTM, build-tested with and without musl and built a number of packages with the result (not exhaustive or systematic, just whatever in normal system closure) and so far so good.
+
+Any reason to delay on this?
