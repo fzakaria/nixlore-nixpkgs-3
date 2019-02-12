@@ -1,43 +1,33 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libgxps: add lcms2 support
-Date: Mon, 11 Feb 2019 23:58:09 +0000
-Message-ID: <55606.patch.b759cf366b63@nixpkgs.nixlore.dev>
-In-Reply-To: <55606@nixpkgs.nixlore.dev>
-References: <55606@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gexiv2: 0.10.9 -> 0.10.10
+Date: Tue, 12 Feb 2019 00:00:02 +0000
+Message-ID: <55607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55606/commits/b759cf366b6373ea2642939ae83a28ede894cea4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55607
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libgxps/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/libgxps/default.nix b/pkgs/development/libraries/libgxps/default.nix
-index 13f9cffad136..30e5e247ab2b 100644
---- a/pkgs/development/libraries/libgxps/default.nix
-+++ b/pkgs/development/libraries/libgxps/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchurl, meson, ninja, pkgconfig, glib, gobject-introspection, cairo
--, libarchive, freetype, libjpeg, libtiff, gnome3
-+, libarchive, freetype, libjpeg, libtiff, gnome3, lcms2
- }:
- 
- stdenv.mkDerivation rec {
-@@ -12,12 +12,11 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [ meson ninja pkgconfig gobject-introspection ];
--  buildInputs = [ glib cairo freetype libjpeg libtiff ];
-+  buildInputs = [ glib cairo freetype libjpeg libtiff lcms2 ];
-   propagatedBuildInputs = [ libarchive ];
- 
-   mesonFlags = [
-     "-Denable-test=false"
--    "-Dwith-liblcms2=false"
-   ];
- 
-   passthru = {
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55607
+base-commit: dd16dcb316646db83f0d0d263613a0fcd0a66cb8
