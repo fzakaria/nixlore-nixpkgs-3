@@ -1,36 +1,38 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] evolution: 3.30.4 -> 3.30.5
-Date: Tue, 12 Feb 2019 00:04:35 +0000
-Message-ID: <55612@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] evolution: 3.30.4 -> 3.30.5
+Date: Tue, 12 Feb 2019 00:04:36 +0000
+Message-ID: <55612.patch.60d96bcaf016@nixpkgs.nixlore.dev>
+In-Reply-To: <55612@nixpkgs.nixlore.dev>
+References: <55612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55612/commits/60d96bcaf01649e86e23aa4c9271561cfc7e9c5b
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-May make sense to bump along with evolution-data-server,
-see #55609.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/desktops/gnome-3/apps/evolution/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55612
-base-commit: dd16dcb316646db83f0d0d263613a0fcd0a66cb8
+diff --git a/pkgs/desktops/gnome-3/apps/evolution/default.nix b/pkgs/desktops/gnome-3/apps/evolution/default.nix
+index dc598267c4b4..310f8ccb63b9 100644
+--- a/pkgs/desktops/gnome-3/apps/evolution/default.nix
++++ b/pkgs/desktops/gnome-3/apps/evolution/default.nix
+@@ -5,13 +5,13 @@
+ , libcanberra-gtk3, bogofilter, gst_all_1, procps, p11-kit, openldap }:
+ 
+ let
+-  version = "3.30.4";
++  version = "3.30.5";
+ in stdenv.mkDerivation rec {
+   name = "evolution-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/evolution/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "10dy08xpizvvj7r8xgs3lr6migm3ipr199yryqz7wgkycq6nf53b";
++    sha256 = "1hhxj3rh921pp3l3c5k33bdypcas1p66krzs65k1qn82c5fpgl2h";
+   };
+ 
+   propagatedUserEnvPkgs = [ gnome3.evolution-data-server ];
