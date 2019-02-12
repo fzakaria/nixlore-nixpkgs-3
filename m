@@ -1,19 +1,36 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] luarocks: patch sw_vers and gcc
-Date: Tue, 12 Feb 2019 07:59:39 +0000
-Message-ID: <55580.c462655387@nixpkgs.nixlore.dev>
-In-Reply-To: <55580@nixpkgs.nixlore.dev>
-References: <55580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docker: 18.09.1 -> 18.09.2
+Date: Tue, 12 Feb 2019 08:11:59 +0000
+Message-ID: <55625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55580#issuecomment-462655387
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55625
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding `unzip` to `$PATH` in any way would effectively put it into build dependencies, there is no way around that.
+###### Motivation for this change
+CVE-2019-5736
 
-It should be `nativeBuildInputs`, although maybe cross-builds are not the most pressing problem.
+@GrahamcOfBorg test docker
 
-Thanks to @alyssais for the other part of troubleshooting, too!
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55625
+base-commit: 8568f68e612d203c54c14f39f38350d0043364b6
