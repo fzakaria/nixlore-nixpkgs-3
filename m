@@ -1,35 +1,34 @@
-From: "netixx" <netixx@users.noreply.github.com>
+From: =?utf-8?b?TmV0aXggKEVzcGluZXQgRnJhbmPMp29pcyk=?= <dev.espinetfrancois@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] home-assistant: add lifx component dependencies
-Date: Tue, 12 Feb 2019 18:39:52 +0000
-Message-ID: <55658@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] maintainers: added netixx
+Date: Tue, 12 Feb 2019 18:39:53 +0000
+Message-ID: <55658.patch.097746fec2b6@nixpkgs.nixlore.dev>
+In-Reply-To: <55658@nixpkgs.nixlore.dev>
+References: <55658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55658/commits/097746fec2b60a48c4a12e25717848bf4203761e
 X-GitHub-Login: netixx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This commit solves https://github.com/NixOS/nixpkgs/issues/55527 by adding required
-python packages and binding them in the component-packages.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55658
-base-commit: 7c860b5fd8e7e721c99ceaf4bcf61b70cfe22768
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index cc121c15ac88..864b3701f26a 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3228,6 +3228,11 @@
+     github = "nequissimus";
+     name = "Tim Steinbach";
+   };
++  netixx = {
++    email = "dev.espinetfrancois@gmail.com";
++    github = "netixx";
++    name = "François Espinet";
++  };
+   nikitavoloboev = {
+     email = "nikita.voloboev@gmail.com";
+     github = "nikitavoloboev";
