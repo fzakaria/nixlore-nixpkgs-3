@@ -1,17 +1,35 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.contextvars: relax constraint on immutables version
-Date: Tue, 12 Feb 2019 18:54:36 +0000
-Message-ID: <55660.c462887131@nixpkgs.nixlore.dev>
-In-Reply-To: <55660@nixpkgs.nixlore.dev>
-References: <55660@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnupg: 2.2.12 -> 2.2.13
+Date: Tue, 12 Feb 2019 18:55:31 +0000
+Message-ID: <55661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55660#issuecomment-462887131
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55661
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is very weird considering both of those packages are maintained by the same owner. Regardless if you could link to the PR here that would be helpful just for future reference:
+###### Motivation for this change
 
-https://github.com/MagicStack/contextvars/pull/9
+https://dev.gnupg.org/T4290
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55661
+base-commit: 173d12a4ca5e06dbbb678b9aaf00ea9cd55e9511
