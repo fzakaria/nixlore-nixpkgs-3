@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpfr: 4.0.1 -> 4.0.2
-Date: Tue, 12 Feb 2019 13:31:31 +0000
-Message-ID: <55020.merged.1549978291@nixpkgs.nixlore.dev>
-In-Reply-To: <55020@nixpkgs.nixlore.dev>
-References: <55020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [WIP] libreoffice,libreoffice-fresh: fix build on Darwin
+Date: Tue, 12 Feb 2019 21:22:09 +0000
+Message-ID: <54573.c462940366@nixpkgs.nixlore.dev>
+In-Reply-To: <54573@nixpkgs.nixlore.dev>
+References: <54573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55020
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54573#issuecomment-462940366
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 6e2da120c9d039556e9cf2d3ef6890ff97fa354b.
+@alyssais Indeed one of them was merged
