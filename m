@@ -1,29 +1,16 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [RFC] NixOS Xorg service: should we remove `intel` from default `videoDrivers`
-Date: Tue, 12 Feb 2019 00:31:29 +0000
-Message-ID: <55520.c462555126@nixpkgs.nixlore.dev>
-In-Reply-To: <55520@nixpkgs.nixlore.dev>
-References: <55520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/32] lxqt: 0.13.0 -> 0.14.0
+Date: Tue, 12 Feb 2019 01:02:11 +0000
+Message-ID: <55365.c462564578@nixpkgs.nixlore.dev>
+In-Reply-To: <55365@nixpkgs.nixlore.dev>
+References: <55365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55520#issuecomment-462555126
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55365#issuecomment-462564578
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Arch's wiki mentions a few things we may wish to confirm/check-if-still-accurate:
-
-https://wiki.archlinux.org/index.php/intel_graphics
-
-For example the wiki claims:
-
-> Also, the modesetting driver will not be benefited by Intel GuC/HuC/DMC firmware.
-
-Presumably this is a limitation and not a feature ("no extra firmware bits needed, yay!").
-
----
-
-Regardless I've been just using `modesetting` by itself for a while now.  xf86-video-intel HAS been receiving updates lately (last few weeks), so I'm honestly not sure what Intel is expecting folks to be using? And there's the tearing issue w/chrom{e,ium}, although maybe there's a good solution there :).
-
-Yes users can specify the previous behavior but it'd be nice to provide best out-of-the-box experience possible! :)
+Seems there's an issue at runtime with `screengrab`.
+![screenshot from 2019-02-11 19 56 25](https://user-images.githubusercontent.com/28888242/52604208-cdbe0a80-2e61-11e9-89d3-6beef0bb5330.png)
