@@ -1,27 +1,35 @@
-From: "spacekitteh" <spacekitteh@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add maps to SC2
-Date: Tue, 12 Feb 2019 22:55:26 +0000
-Message-ID: <55629.rc256182309@nixpkgs.nixlore.dev>
-In-Reply-To: <55629.rc256044925@nixpkgs.nixlore.dev>
-References: <55629@nixpkgs.nixlore.dev> <55629.rc256044925@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.tornado: fix darwin sandbox build
+Date: Tue, 12 Feb 2019 23:13:55 +0000
+Message-ID: <55672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55629#discussion_r256182309
-X-GitHub-Login: spacekitteh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55672
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/machine-learning/sc2-headless/maps.nix b/pkgs/applications/science/machine-learning/sc2-headless/maps.nix
-> @@ -7,5 +7,40 @@
-> [...]
-> +    sha256 = "0p51xj98qg816qm9ywv9zar5llqvqs6bcyns6d5fp2j39fg08v6f";
-> +    stripRoot = false;
-> +  }).overrideAttrs(o: { UNZIP = "-P iagreetotheeula";});
-> +  ladder2018season2 = (fetchzip {
-> +    url = "http://blzdistsc2-a.akamaihd.net/MapPacks/Ladder2018Season2_Updated.zip";
-> +    sha256 = "1wjn6vpbymjvjxqf10h7az34fnmhb5dpi878nsydlax25v9lgzqx";
-> +    stripRoot = false;
-> +  }).overrideAttrs(o: { UNZIP = "-P iagreetotheeula";});
+The tests need localhost networking.
 
-Thanks, I couldn't figure out the syntax
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55672
+base-commit: 8a500502298603923fef2bb697a88ee902c310dc
