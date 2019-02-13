@@ -1,50 +1,33 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dgarzon" <dgarzon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tor-browser-bundle-bin: 8.0.5 -> 8.0.6
-Date: Wed, 13 Feb 2019 09:46:35 +0000
-Message-ID: <55688.patch.12984854c6ea@nixpkgs.nixlore.dev>
-In-Reply-To: <55688@nixpkgs.nixlore.dev>
-References: <55688@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodePackages_10_x.@angular/cli: init at 7.3.1
+Date: Wed, 13 Feb 2019 09:59:49 +0000
+Message-ID: <55689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55688/commits/12984854c6ea9419f190f55b4a2b5626d8b81c8c
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55689
+X-GitHub-Login: dgarzon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://blog.torproject.org/new-release-tor-browser-806
----
- .../networking/browsers/tor-browser-bundle-bin/default.nix  | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-index 74ee7c302e62..cdee8111b549 100644
---- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-+++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-@@ -89,7 +89,7 @@ let
-   fteLibPath = makeLibraryPath [ stdenv.cc.cc gmp ];
- 
-   # Upstream source
--  version = "8.0.5";
-+  version = "8.0.6";
- 
-   lang = "en-US";
- 
-@@ -99,7 +99,7 @@ let
-         "https://github.com/TheTorProject/gettorbrowser/releases/download/v${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
-         "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
-       ];
--      sha256 = "0afrq5vy6rxj4p2dm7kaiq3d3iv4g8ivn7nfqx0z8h1wikyaf5di";
-+      sha256 = "14i32r8pw749ghigqblnbr5622jh5wp1ivnwi71vycbgp9pds4f7";
-     };
- 
-     "i686-linux" = fetchurl {
-@@ -107,7 +107,7 @@ let
-         "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz"
-         "https://github.com/TheTorProject/gettorbrowser/releases/download/v${version}/tor-browser-linux32-${version}_${lang}.tar.xz"
-       ];
--      sha256 = "113vn2fyw9sjxz24b2m6z4kw46rqgxglrna1lg9ji6zhkfb044vv";
-+      sha256 = "0g9sd104b6xnbl2j3gbq1ga6j2h0x3jccays0gpbd235bxpjs39a";
-     };
-   };
- in
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55689
+base-commit: 1c1913b949254ccd1b7228f0f7c371975664a90d
