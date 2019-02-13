@@ -1,38 +1,27 @@
-From: "cw" <cw@polycular.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beamPackages.hex: 0.17.1 -> 0.19.0
-Date: Wed, 13 Feb 2019 15:54:39 +0000
-Message-ID: <55712.patch.d2d5c16e1cc6@nixpkgs.nixlore.dev>
-In-Reply-To: <55712@nixpkgs.nixlore.dev>
-References: <55712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pythonPackages.aplpy: init at 2.0.3
+Date: Wed, 13 Feb 2019 15:55:27 +0000
+Message-ID: <55711.rc256460283@nixpkgs.nixlore.dev>
+In-Reply-To: <55711.rc256454076@nixpkgs.nixlore.dev>
+References: <55711@nixpkgs.nixlore.dev> <55711.rc256454076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55712/commits/d2d5c16e1cc611a8d147af572b8619708dfd665d
-X-GitHub-Login: cw789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55711#discussion_r256460283
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/beam-modules/hex/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/aplpy/default.nix b/pkgs/development/python-modules/aplpy/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +, reproject
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "aplpy";
+> +  version = "2.0rc2";
+> +
+> +  doCheck = false; # the tests requires several pytest plugins that are not in nixpkgs
 
-diff --git a/pkgs/development/beam-modules/hex/default.nix b/pkgs/development/beam-modules/hex/default.nix
-index 7e91153bed51..2a4129d4d7e5 100644
---- a/pkgs/development/beam-modules/hex/default.nix
-+++ b/pkgs/development/beam-modules/hex/default.nix
-@@ -8,13 +8,13 @@ let
- 
-   pkg = self: stdenv.mkDerivation rec {
-     pname = "hex";
--    version = "0.17.1";
-+    version = "0.19.0";
- 
-     src = fetchFromGitHub {
-         owner = "hexpm";
-         repo = "hex";
-         rev = "v${version}";
--        sha256 = "1s4asar1mcavzj3w37jcz243ka0z5jm0r42yws3h4aagawxxg02z";
-+        sha256 = "0flzn0khs9vvphygghhcb2l67v1b4ya9zrjdm5sfznfp7n9g2pvb";
-     };
- 
-     setupHook = writeText "setupHook.sh" ''
+Please mention the concrete package that's missing in the comment.
