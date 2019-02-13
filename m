@@ -1,51 +1,53 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] cmus: move defaults to package file
-Date: Wed, 13 Feb 2019 20:58:15 +0000
-Message-ID: <55732.patch.1eea8a5f4a58@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] deadbeef: move defaults to package file
+Date: Wed, 13 Feb 2019 20:58:16 +0000
+Message-ID: <55732.patch.15a1e879a996@nixpkgs.nixlore.dev>
 In-Reply-To: <55732@nixpkgs.nixlore.dev>
 References: <55732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55732/commits/1eea8a5f4a5837b0cb150742fbf1fb02e6d8d4b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55732/commits/15a1e879a99603acee7c4d8c168f3fd4699703c8
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/cmus/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix          | 2 --
- 2 files changed, 2 insertions(+), 4 deletions(-)
+ pkgs/applications/audio/deadbeef/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix              | 4 +---
+ 2 files changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/audio/cmus/default.nix b/pkgs/applications/audio/cmus/default.nix
-index f8c5a4e5acff..5282af654f75 100644
---- a/pkgs/applications/audio/cmus/default.nix
-+++ b/pkgs/applications/audio/cmus/default.nix
+diff --git a/pkgs/applications/audio/deadbeef/default.nix b/pkgs/applications/audio/deadbeef/default.nix
+index e2fcc3c4626a..0212560cd03b 100644
+--- a/pkgs/applications/audio/deadbeef/default.nix
++++ b/pkgs/applications/audio/deadbeef/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, runCommand, ncurses, pkgconfig
-+{ config, stdenv, fetchFromGitHub, runCommand, ncurses, pkgconfig
- , libiconv, CoreAudio
- 
- , alsaSupport ? stdenv.isLinux, alsaLib ? null
-@@ -7,7 +7,7 @@
- , jackSupport ? false, libjack ? null
- , samplerateSupport ? jackSupport, libsamplerate ? null
- , ossSupport ? false, alsaOss ? null
--, pulseaudioSupport ? false, libpulseaudio ? null
-+, pulseaudioSupport ? config.pulseaudio or false, libpulseaudio ? null
- 
- # TODO: add these
- #, artsSupport
+-{ stdenv, fetchurl, intltool, pkgconfig, jansson
++{ config, stdenv, fetchurl, intltool, pkgconfig, jansson
+ # deadbeef can use either gtk2 or gtk3
+ , gtk2Support ? false, gtk2 ? null
+ , gtk3Support ? true, gtk3 ? null, gsettings-desktop-schemas ? null, wrapGAppsHook ? null
+@@ -20,7 +20,7 @@
+ , osdSupport ? true, dbus ? null
+ # output plugins
+ , alsaSupport ? true, alsaLib ? null
+-, pulseSupport ? true, libpulseaudio ? null
++, pulseSupport ? config.pulseaudio or stdenv.isLinux, libpulseaudio ? null
+ # effect plugins
+ , resamplerSupport ? true, libsamplerate ? null
+ , overloadSupport ? true, zlib ? null
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 59bc2d4ad18e..e4172105b126 100644
+index e4172105b126..01af6e5b601d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -16335,8 +16335,6 @@ in
-     inherit (darwin.apple_sdk.frameworks) CoreAudio;
-     libjack = libjack2;
-     ffmpeg = ffmpeg_2;
--
--    pulseaudioSupport = config.pulseaudio or false;
-   };
+@@ -16443,9 +16443,7 @@ in
  
-   cmusfm = callPackage ../applications/audio/cmusfm { };
+   ddgr = callPackage ../applications/misc/ddgr { };
+ 
+-  deadbeef = callPackage ../applications/audio/deadbeef {
+-    pulseSupport = config.pulseaudio or true;
+-  };
++  deadbeef = callPackage ../applications/audio/deadbeef { };
+ 
+   deadbeefPlugins = {
+     headerbar-gtk3 = callPackage ../applications/audio/deadbeef/plugins/headerbar-gtk3.nix { };
