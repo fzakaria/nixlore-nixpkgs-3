@@ -1,13 +1,13 @@
-From: "wkral" <wkral@users.noreply.github.com>
+From: "ptrhlm" <ptrhlm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] virtualbox: 5.2.28 -> 6.0.6
-Date: Tue, 12 Feb 2019 18:47:36 +0000
-Message-ID: <53120.rc256094785@nixpkgs.nixlore.dev>
-In-Reply-To: <53120.patch.086a805fbfca@nixpkgs.nixlore.dev>
-References: <53120@nixpkgs.nixlore.dev> <53120.patch.086a805fbfca@nixpkgs.nixlore.dev>
+Date: Wed, 13 Feb 2019 11:50:51 +0000
+Message-ID: <53120.rc256361537@nixpkgs.nixlore.dev>
+In-Reply-To: <53120.rc256094785@nixpkgs.nixlore.dev>
+References: <53120@nixpkgs.nixlore.dev> <53120.rc256094785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53120#discussion_r256094785
-X-GitHub-Login: wkral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53120#discussion_r256361537
+X-GitHub-Login: ptrhlm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,6 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +      "VirtualBoxVM"
 > +      "VBoxHeadless"
 
-This appears to be a repetition of the first line in this list.
-```suggestion
-```
+Thanks for pointing out. Fixed
