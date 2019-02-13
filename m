@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gImageReader fixed missing Icons
-Date: Wed, 13 Feb 2019 21:55:13 +0000
-Message-ID: <55451.c463390432@nixpkgs.nixlore.dev>
-In-Reply-To: <55451@nixpkgs.nixlore.dev>
-References: <55451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [18.09] vscode backports - 20190210
+Date: Wed, 13 Feb 2019 22:53:59 +0000
+Message-ID: <55535.merged.1550098439@nixpkgs.nixlore.dev>
+In-Reply-To: <55535@nixpkgs.nixlore.dev>
+References: <55535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55451#issuecomment-463390432
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55535
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently there are these two options and you need to choose based on your priorities.
+Merged into release-18.09 as 7801872271dad8fd833c7ea80d9a67b94864e75e.
