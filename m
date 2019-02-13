@@ -1,19 +1,17 @@
-From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Set `allowUnfree = true` by default and change name
-Date: Wed, 13 Feb 2019 14:23:40 +0000
-Message-ID: <55616.c463217185@nixpkgs.nixlore.dev>
-In-Reply-To: <55616@nixpkgs.nixlore.dev>
-References: <55616@nixpkgs.nixlore.dev>
+Subject: Re: Implement permittedUnfreePackages
+Date: Wed, 13 Feb 2019 14:24:29 +0000
+Message-ID: <55674.c463217484@nixpkgs.nixlore.dev>
+In-Reply-To: <55674@nixpkgs.nixlore.dev>
+References: <55674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55616#issuecomment-463217185
-X-GitHub-Login: alexeymuranov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55674#issuecomment-463217484
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is why the legendary LaTeX project is effectively dead [...]
+The insecure case sets a precedent that predicate overrides package list.
 
-???
-
-(To start with, LaTeX is rather a language than a project, though the language comes with packages... Here are some documents, the majority of which, i suppose, are typeset in TeX/LaTeX: https://arxiv.org/list/math/new )
+We might consider saying that the predicate and the package list are joined via «or» (I hope we make the same decision everywhere)
