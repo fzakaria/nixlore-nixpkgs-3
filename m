@@ -1,38 +1,51 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] osquery: fix build
-Date: Wed, 13 Feb 2019 10:24:34 +0000
-Message-ID: <55690@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lldpd: fix build
+Date: Wed, 13 Feb 2019 10:24:35 +0000
+Message-ID: <55690.patch.aa21b4b3d361@nixpkgs.nixlore.dev>
+In-Reply-To: <55690@nixpkgs.nixlore.dev>
+References: <55690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55690/commits/aa21b4b3d361ca8ebebae9ab771dade993afbd2a
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+The build missed `openssl` as input and failed with an error like this:
 
-Fixing osquery required the following changes:
+```
+/nix/store/7n1h80xkbjhcijzp0iylk0nc7w05vy8k-net-snmp-5.8/include/net-snmp/library/scapi.h:14:10: fatal error: openssl/ossl_typ.h: No such file or directory
+ #include <openssl/ossl_typ.h> /* EVP_MD */
+          ^~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+```
 
-* fix `lldpd` (missing `openssl`, see also https://hydra.nixos.org/build/88562937)
-* downgrade `dpkg` for `osquery` (1.19.2 had some api changes, the problem is reported at https://github.com/facebook/osquery/issues/5435)
+This also unbreaks `osquery` (https://hydra.nixos.org/build/88547811).
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+See also https://hydra.nixos.org/build/88562937
 ---
+ pkgs/tools/networking/lldpd/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55690
-base-commit: 0354db279ab959b89aa41f79c0185f4537572ced
+diff --git a/pkgs/tools/networking/lldpd/default.nix b/pkgs/tools/networking/lldpd/default.nix
+index 193f44a62e21..d4ded1142d83 100644
+--- a/pkgs/tools/networking/lldpd/default.nix
++++ b/pkgs/tools/networking/lldpd/default.nix
+@@ -1,5 +1,6 @@
+ { stdenv, lib, fetchurl, pkgconfig, removeReferencesTo
+-, libevent, readline, net_snmp }:
++, libevent, readline, net_snmp, openssl
++}:
+ 
+ stdenv.mkDerivation rec {
+   name = "lldpd-${version}";
+@@ -18,7 +19,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   nativeBuildInputs = [ pkgconfig removeReferencesTo ];
+-  buildInputs = [ libevent readline net_snmp ];
++  buildInputs = [ libevent readline net_snmp openssl ];
+ 
+   enableParallelBuilding = true;
+ 
