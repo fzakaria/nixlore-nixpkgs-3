@@ -1,64 +1,71 @@
 From: =?utf-8?q?S=C3=A9bastien_Maret?= <sebastien.maret@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] pythonPackages.astropy-helpers: init at 3.1
-Date: Wed, 13 Feb 2019 15:34:45 +0000
-Message-ID: <55711.patch.59a562ee35ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] pythonPackages.astropy-healpix: init at 0.4
+Date: Wed, 13 Feb 2019 15:34:46 +0000
+Message-ID: <55711.patch.a068e9ffc210@nixpkgs.nixlore.dev>
 In-Reply-To: <55711@nixpkgs.nixlore.dev>
 References: <55711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55711/commits/59a562ee35ef4d46ed4ee8358fe73cff0ae384fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55711/commits/a068e9ffc2106fb6c6f4ae2c54bc1efff51dfc2f
 X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../astropy-helpers/default.nix               | 26 +++++++++++++++++++
+ .../astropy-healpix/default.nix               | 33 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/python-modules/astropy-helpers/default.nix
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/astropy-healpix/default.nix
 
-diff --git a/pkgs/development/python-modules/astropy-helpers/default.nix b/pkgs/development/python-modules/astropy-helpers/default.nix
+diff --git a/pkgs/development/python-modules/astropy-healpix/default.nix b/pkgs/development/python-modules/astropy-healpix/default.nix
 new file mode 100644
-index 000000000000..79d6e852c681
+index 000000000000..2027f694c77d
 --- /dev/null
-+++ b/pkgs/development/python-modules/astropy-helpers/default.nix
-@@ -0,0 +1,26 @@
++++ b/pkgs/development/python-modules/astropy-healpix/default.nix
+@@ -0,0 +1,33 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, isPy3k
++, numpy
++, astropy
++, astropy-helpers
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "astropy-helpers";
-+  version = "3.1";
++  pname = "astropy-healpix";
++  version = "0.4";
 +
-+  disabled = !isPy3k;
-+
-+  doCheck = false; # tests requires sphinx-astropy
++  doCheck = false; # tests require pytest-astropy
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "37caf1f21bfdf653f7bb9f5b070dc1bb59cd70c0e09f9c5742401f57400a6e52";
++    sha256 = "8c9709ac923759c92eca6d2e623e734d0f417eed40ba835b77d99dec09e51aa2";
 +  };
 +
++  propagatedBuildInputs = [ numpy astropy astropy-helpers ];
++
++  # Disable automatic update of the astropy-helper module
++  postPatch = ''
++    substituteInPlace setup.cfg --replace "auto_use = True" "auto_use = False"
++  '';
++
 +  meta = with lib; {
-+    description = "Utilities for building and installing Astropy, Astropy affiliated packages, and their respective documentation";
-+    homepage = https://github.com/astropy/astropy-helpers;
++    description = "BSD-licensed HEALPix for Astropy";
++    homepage = https://github.com/astropy/astropy-healpix;
 +    license = licenses.bsd3;
 +    maintainers = [ maintainers.smaret ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index be51e0673e4c..b6a4da373c15 100644
+index b6a4da373c15..228b614ab78f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -194,6 +194,8 @@ in {
+@@ -196,6 +196,8 @@ in {
  
-   astropy = callPackage ../development/python-modules/astropy { };
+   astropy-helpers = callPackage ../development/python-modules/astropy-helpers { };
  
-+  astropy-helpers = callPackage ../development/python-modules/astropy-helpers { };
++  astropy-healpix = callPackage ../development/python-modules/astropy-healpix { };
 +
    astroquery = callPackage ../development/python-modules/astroquery { };
  
