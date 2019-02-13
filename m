@@ -1,27 +1,32 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gnome-documents: 3.30.0 -> 3.30.1
-Date: Wed, 13 Feb 2019 15:46:10 +0000
-Message-ID: <55611.rc256455411@nixpkgs.nixlore.dev>
-In-Reply-To: <55611.rc255827472@nixpkgs.nixlore.dev>
-References: <55611@nixpkgs.nixlore.dev> <55611.rc255827472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pythonPackages.aplpy: init at 2.0.3
+Date: Wed, 13 Feb 2019 15:49:56 +0000
+Message-ID: <55711.rc256457417@nixpkgs.nixlore.dev>
+In-Reply-To: <55711.rc256454076@nixpkgs.nixlore.dev>
+References: <55711@nixpkgs.nixlore.dev> <55711.rc256454076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55611#discussion_r256455411
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55711#discussion_r256457417
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-3/apps/gnome-documents/no-network-option.patch b/pkgs/desktops/gnome-3/apps/gnome-documents/no-network-option.patch
-> @@ -0,0 +1,21 @@
+> diff --git a/pkgs/development/python-modules/aplpy/default.nix b/pkgs/development/python-modules/aplpy/default.nix
+> @@ -0,0 +1,29 @@
 > [...]
-> +--- a/meson.build
-> ++++ b/meson.build
-> +@@ -30,7 +30,7 @@ documents_pkglibdir = join_paths(documents_libdir, meson.project_name())
+> +, reproject
+> +}:
 > +
-> + documents_schemadir = join_paths(documents_datadir, 'glib-2.0', 'schemas')
+> +buildPythonPackage rec {
+> +  pname = "aplpy";
+> +  version = "2.0rc2";
 > +
-> +-if not get_option('buildtype').contains('plain')
-> ++if not get_option('no_network')
+> +  doCheck = false; # the tests requires several pytest plugins that are not in nixpkgs
 
-Does the command really fetch HEAD? That sounds like a very bad idea.
+From the build log:
+```
+RuntimeError: Test dependencies are missing. You should install the 'pytest-astropy' package.
+builder for '/nix/store/12ni7z8piw98wqjmjjyvcldf20xwzm2g-python3.7-aplpy-2.0rc2.drv' failed with exit code 1
+error: build of '/nix/store/12ni7z8piw98wqjmjjyvcldf20xwzm2g-python3.7-aplpy-2.0rc2.drv' failed
+```
