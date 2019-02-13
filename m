@@ -1,19 +1,24 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam In-home-streaming has broken hardware decoding
-Date: Wed, 13 Feb 2019 03:38:41 +0000
-Message-ID: <52496.c463044495@nixpkgs.nixlore.dev>
-In-Reply-To: <52496@nixpkgs.nixlore.dev>
-References: <52496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildkit: init at v0.4.0
+Date: Wed, 13 Feb 2019 09:59:46 +0000
+Message-ID: <52441.rc256321468@nixpkgs.nixlore.dev>
+In-Reply-To: <52441.patch.9934f533f46e@nixpkgs.nixlore.dev>
+References: <52441@nixpkgs.nixlore.dev> <52441.patch.9934f533f46e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52496#issuecomment-463044495
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52441#discussion_r256321468
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also noticed this issue.
+> diff --git a/pkgs/development/tools/buildkit/default.nix b/pkgs/development/tools/buildkit/default.nix
+> @@ -0,0 +1,24 @@
+> +{ stdenv, lib, fetchFromGitHub, buildGoPackage }:
+> +
+> +buildGoPackage rec {
+> +  name = "buildkit${version}";
 
->There is no way to replace or install libva1 or libva-x11 into latest Linux distros
-
-NixOS should make this easy. Or is a global install needed not just for steam?
+```suggestion
+  name = "buildkit-${version}";
+```
