@@ -1,17 +1,21 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pythonPackages.aplpy: init at 2.0.3
-Date: Wed, 13 Feb 2019 23:24:47 +0000
-Message-ID: <55711.c463417494@nixpkgs.nixlore.dev>
-In-Reply-To: <55711@nixpkgs.nixlore.dev>
-References: <55711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fd: 7.2.0 -> 7.3.0
+Date: Wed, 13 Feb 2019 23:26:03 +0000
+Message-ID: <55731.r203501950@nixpkgs.nixlore.dev>
+In-Reply-To: <55731@nixpkgs.nixlore.dev>
+References: <55731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55711#issuecomment-463417494
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55731#pullrequestreview-203501950
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You will find it in the build log (see the checks):
-@GrahamcOfBorg build python2.pkgs.aplpy python3.pkgs.aplpy
-It's probably a result of building in the sandbox
+Approved.
+
+Builds and works fine on NixOS.
+
+Don't know what's up with the darwin build.
+
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
