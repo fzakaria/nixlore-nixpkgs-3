@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/flannel: add kubernetes as storage backend (and fix test)
-Date: Wed, 13 Feb 2019 06:28:09 +0000
-Message-ID: <55649.c463076340@nixpkgs.nixlore.dev>
-In-Reply-To: <55649@nixpkgs.nixlore.dev>
-References: <55649@nixpkgs.nixlore.dev>
+Subject: Re: No UI icons in GnuCash 3.4
+Date: Wed, 13 Feb 2019 06:55:27 +0000
+Message-ID: <55565.c463081886@nixpkgs.nixlore.dev>
+In-Reply-To: <55565@nixpkgs.nixlore.dev>
+References: <55565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55649#issuecomment-463076340
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55565#issuecomment-463081886
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, it's not even exposed in the release set.
+See https://github.com/NixOS/nixpkgs/pull/43150#issuecomment-450056940 and the discussion that follows
