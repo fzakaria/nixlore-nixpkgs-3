@@ -1,35 +1,24 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: switch-to-configuration not interpreted using perl
-Date: Wed, 13 Feb 2019 14:54:05 +0000
-Message-ID: <53672.c463228529@nixpkgs.nixlore.dev>
+Date: Wed, 13 Feb 2019 15:26:53 +0000
+Message-ID: <53672.c463241575@nixpkgs.nixlore.dev>
 In-Reply-To: <53672@nixpkgs.nixlore.dev>
 References: <53672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53672#issuecomment-463228529
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53672#issuecomment-463241575
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-4.20.8 maybe has this behavior now too, maybe?
+This might be affecting the current LTS (4.19.21) in addition to 4.20.8 (as reported by @dtzWill) and 5.0-rc*.
 
-Anyway I did the obvious thing and patched `BINPRM_BUF_SIZE` and things
-are good again--at least as long as I don't use non-NixOS machines or
-something :P.
+Assuming [the commit tracked down by @aszlig](https://bugzilla.kernel.org/show_bug.cgi?id=202497#c1) is the right one:
 
-https://github.com/dtzWill/nixpkgs/commit/8dc14c61b9c414fdbfea7080a6da0c9221c8b07e
-and parent (apologies).
+ * [4.19.y](https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/commit/?h=v4.19.21&id=ab5f7407125778bb05274f4a6999c67c4a72d927)
+ * [4.20.y](https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/commit/?id=c3b081f9e2e3377af8c28336e23efab606268eb3)
 
-Not suggesting nixpkgs should adopt this but thought I'd share in case
-others found things acting strange after a recent update as well ;).
+Found also in
 
-On Sat, 02 Feb 2019 15:30:26 -0800, aszlig <notifications@github.com> wrote:
-> I also think this could break more than just our use case, because while the hashbang is truncated by `BINPRM_BUF_SIZE`. There is a reason why Perl [parses the hashbang and `execve()s` itself](https://perl5.git.perl.org/perl.git/blob/04db542212fdad3a62f13afe741c99028f4bf799:/toke.c#l5524), so that multiple arguments are possible and the length limitation doesn't affect it, so I guess it's expected behavior even on other Unices.
->
-> So even if our bug report doesn't get noticed, I'd suspect that this change will get reverted eventually, hopefully before 5.0 gets its final release.
->
-> --
-> You are receiving this because you were mentioned.
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/issues/53672#issuecomment-460008609Non-text part: text/html
+ * [4.14.y](https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/commit/?id=56ade33b1bf76c243cd0da96701b06e2c42d5a45) (v4.14.99)
