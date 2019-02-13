@@ -1,16 +1,17 @@
-From: "ikervagyok" <ikervagyok@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Update wine{stable,unstable,staging,mono}
-Date: Tue, 12 Feb 2019 17:18:17 +0000
-Message-ID: <54522.c462849807@nixpkgs.nixlore.dev>
-In-Reply-To: <54522@nixpkgs.nixlore.dev>
-References: <54522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python37Packages.cryptography{,_vectors}: 2.4.2 -> 2.5
+Date: Wed, 13 Feb 2019 19:48:17 +0000
+Message-ID: <54488.c463341467@nixpkgs.nixlore.dev>
+In-Reply-To: <54488@nixpkgs.nixlore.dev>
+References: <54488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54522#issuecomment-462849807
-X-GitHub-Login: ikervagyok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54488#issuecomment-463341467
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-just found this as i wanted to create a pr myself ;)
-can you update wine staging and unstable to 4.1? (https://github.com/ikervagyok/nixpkgs/commit/34fc22004f7aac8bd97694a0fb4fa183efd1be5e)
+@FRidh will you merge this when ready or should I do it?
+
+I did rebuild all Python packages after opening this PR to make sure there are no failures due to pinned versions (2.4.x) or a missing `idna` dependency and I also ran a few manual checks. I didn't notice anything problematic and assume that this should be fine, at least mostly (though I obviously cannot guarantee it).
