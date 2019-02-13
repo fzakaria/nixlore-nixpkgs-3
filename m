@@ -1,33 +1,27 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pandas failure on nixos-unstable: bump package ?
-Date: Wed, 13 Feb 2019 08:16:27 +0000
-Message-ID: <55684.c463101661@nixpkgs.nixlore.dev>
-In-Reply-To: <55684@nixpkgs.nixlore.dev>
-References: <55684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Lua: autogenerate some more packages
+Date: Wed, 13 Feb 2019 08:16:58 +0000
+Message-ID: <55680.rc256284245@nixpkgs.nixlore.dev>
+In-Reply-To: <55680.rc256278612@nixpkgs.nixlore.dev>
+References: <55680@nixpkgs.nixlore.dev> <55680.rc256278612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55684#issuecomment-463101661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55680#discussion_r256284245
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looks like tests need "hypothesis". I disabled the checks (as a quickfix)
-and I can build pandas 0.24.1 for python3.
+> diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+> @@ -326,6 +366,76 @@ lua-term = buildLuarocksPackage {
+> [...]
+> +
+> +   src =  fetchgit ( removeAttrs (builtins.fromJSON ''{
+> +  "url": "git://github.com/LuaDist/luabitop.git",
+> +  "rev": "81bb23b0e737805442033535de8e6d204d0e5381",
+> +  "date": "2013-02-18T16:36:42+01:00",
+> +  "sha256": "0lsc556hlkddjbmcdbg7wc2g55bfy743p8ywdzl8x7kk847r043q",
+> +  "fetchSubmodules": true
+> +}
 
-Le mer. 13 févr. 2019 à 16:52, Michael Raskin <notifications@github.com> a
-écrit :
-
-> Python2 version builds.
->
-> I am not against a bump, but maybe @FRidh <https://github.com/FRidh>
-> already knows that it should be done together with some other bumps.
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/issues/55684#issuecomment-463095255>,
-> or mute the thread
-> <https://github.com/notifications/unsubscribe-auth/AA2FOu6EBYR_TmGC-Dv48dGE2rcL4bDOks5vM8RIgaJpZM4a4r_W>
-> .
->
+I can remove it from the list if it's a problem
