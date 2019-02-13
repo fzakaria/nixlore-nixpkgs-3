@@ -1,15 +1,15 @@
-From: "gagbo" <gagbo@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Qtile missing optional python modules
-Date: Sun, 03 Feb 2019 02:56:29 +0000
-Message-ID: <45039.c460018471@nixpkgs.nixlore.dev>
-In-Reply-To: <45039@nixpkgs.nixlore.dev>
-References: <45039@nixpkgs.nixlore.dev>
+Subject: Re: networking.firewall.extraCommands is not of mergeable type
+Date: Wed, 13 Feb 2019 22:28:35 +0000
+Message-ID: <45024.c463401564@nixpkgs.nixlore.dev>
+In-Reply-To: <45024@nixpkgs.nixlore.dev>
+References: <45024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45039#issuecomment-460018471
-X-GitHub-Login: gagbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45024#issuecomment-463401564
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had only an error about not being able to create the dbus object and I wasn't too suspicious, but having qtile working fine on Fedora confirms that I need to add the dependencies somehow in NixOS
+It states it is of type `strings concatenated with "\n"`. I guess the plural s is enough of an indication that the option can be specified multiple times.
