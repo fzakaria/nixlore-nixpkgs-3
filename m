@@ -1,32 +1,31 @@
-From: "petrkr" <petrkr@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Perl scripts are run as shell after kernel upgrade
-Date: Wed, 13 Feb 2019 13:47:50 +0000
-Message-ID: <55705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gnome-documents: 3.30.0 -> 3.30.1
+Date: Wed, 13 Feb 2019 13:50:17 +0000
+Message-ID: <55611.rc256402261@nixpkgs.nixlore.dev>
+In-Reply-To: <55611.rc255827472@nixpkgs.nixlore.dev>
+References: <55611@nixpkgs.nixlore.dev> <55611.rc255827472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55705
-X-GitHub-Login: petrkr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55611#discussion_r256402261
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After update kernel from 4.14.98 to 99 and also from 4.19.20 to 21 some perl scripts started write " line xxx: use: command not found"
+> diff --git a/pkgs/desktops/gnome-3/apps/gnome-documents/no-network-option.patch b/pkgs/desktops/gnome-3/apps/gnome-documents/no-network-option.patch
+> @@ -0,0 +1,21 @@
+> [...]
+> +--- a/meson.build
+> ++++ b/meson.build
+> +@@ -30,7 +30,7 @@ documents_pkglibdir = join_paths(documents_libdir, meson.project_name())
+> +
+> + documents_schemadir = join_paths(documents_datadir, 'glib-2.0', 'schemas')
+> +
+> +-if not get_option('buildtype').contains('plain')
+> ++if not get_option('no_network')
 
+> GNOME Documents probably should not rely on this though and use meson subprojects instead: https://mesonbuild.com/Subprojects.html#download-subprojects
 
-git checkout release18.09 to commit after kernel update
-nixos-rebuild -I nixpkgs=/path/to/git/version switch
-reboot into it
-open konsole and type any unknown command (easiest)
-or
-try nixos-rebuild, it will fails too
+Actually, I don't think that would do what they want, since it would just fetch it from the submodule's commit and not the latest.
 
-Problem occur on this commit a260b5dbd5cf4bc4060778e09392b01af63c7699 or a0ba6c2182677529f7002ddb9be3134dd6a0215c
-
-also it fails in hydra's build log at bottom:
-https://hydra.nixos.org/build/88723261/nixlog/1
-
-
-regads Petr
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/55705
+perhaps they could do https://github.com/mesonbuild/meson/blob/master/docs/markdown/Wrap-dependency-system-manual.md#wrap-git
