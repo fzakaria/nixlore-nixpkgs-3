@@ -1,17 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] x11docker: init at 5.4.1
-Date: Wed, 13 Feb 2019 21:11:01 +0000
-Message-ID: <55723.c463372611@nixpkgs.nixlore.dev>
-In-Reply-To: <55723@nixpkgs.nixlore.dev>
-References: <55723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.androguard: 3.3.3 -> 3.3.4
+Date: Wed, 13 Feb 2019 21:12:21 +0000
+Message-ID: <55728.merged.1550092341@nixpkgs.nixlore.dev>
+In-Reply-To: <55728@nixpkgs.nixlore.dev>
+References: <55728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55723#issuecomment-463372611
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55728
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You also need to patch shebangs
-
-this will come for free by not using `phases = ` which disables the default fixupPhase.
+Merged into master as b15869456790f0e08d976af4fa7ba6545ac5c7f8.
