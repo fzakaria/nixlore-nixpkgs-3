@@ -1,31 +1,48 @@
-From: "Nathan van Doorn" <nathan@myrtlesoftware.com>
+From: "catern" <catern@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.equivalence: dontCheck in GHC 8.6
-Date: Wed, 13 Feb 2019 17:40:55 +0000
-Message-ID: <55721.patch.86c5937bcb97@nixpkgs.nixlore.dev>
-In-Reply-To: <55721@nixpkgs.nixlore.dev>
-References: <55721@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.pkgconfig: use same setupHook as pkgconfig
+Date: Wed, 13 Feb 2019 17:57:19 +0000
+Message-ID: <55722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55721/commits/86c5937bcb97bfce55c5b3e3edabd7c6521a1637
-X-GitHub-Login: Taneb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55722
+X-GitHub-Login: catern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test suite fails due to MonadFail changes
----
- pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix | 1 +
- 1 file changed, 1 insertion(+)
+This setupHook is necessary for actually using pkgconfig. Without this
+setupHook, you need to put both pythonPackages.pkgconfig and pkgconfig
+into your buildInputs, just to get the setuphook of the latter.
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
-index b6aae3d8e733..b5d325e42b39 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
-@@ -49,6 +49,7 @@ self: super: {
-   data-clist = doJailbreak super.data-clist;  # won't cope with QuickCheck 2.12.x
-   dates = doJailbreak super.dates; # base >=4.9 && <4.12
-   Diff = dontCheck super.Diff;
-+  equivalence = dontCheck super.equivalence; # test suite doesn't compile https://github.com/pa-ba/equivalence/issues/5
-   HaTeX = doJailbreak super.HaTeX; # containers >=0.4 && <0.6 is too tight; https://github.com/Daniel-Diaz/HaTeX/issues/126
-   hpc-coveralls = doJailbreak super.hpc-coveralls; # https://github.com/guillaume-nargeot/hpc-coveralls/issues/82
-   http-api-data = doJailbreak super.http-api-data;
+Previously, pythonPackages.pkgconfig depended on pkgconfig as a
+propagatedBuildInput, so this setupHook was propagated down to
+dependents. That was changed to a regular nativeBuildInput, so now
+this setupHook change is necessary for packages to only depend on
+pythonPackages.pkgconfig.
+
+A possible alternative is extracting out a common pkgconfigHook
+package and having both pythonPackages.pkgconfig and pkgconfig depend
+on that with propagatedBuildInputs. That might be necessary to avoid
+the buildHook running twice?
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55722
+base-commit: 58d69519718d71f5794c87404bac4ee44b16a5cd
