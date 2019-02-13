@@ -1,15 +1,15 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rdedup: 3.0.1 -> 3.1.1
-Date: Wed, 13 Feb 2019 10:06:21 +0000
-Message-ID: <55530.merged.1550052381@nixpkgs.nixlore.dev>
-In-Reply-To: <55530@nixpkgs.nixlore.dev>
-References: <55530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lkl: install liblkl.so and liblkl-hijack.so
+Date: Wed, 13 Feb 2019 10:39:21 +0000
+Message-ID: <55070.c463149044@nixpkgs.nixlore.dev>
+In-Reply-To: <55070@nixpkgs.nixlore.dev>
+References: <55070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55530
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55070#issuecomment-463149044
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f1ab5f539d651e70afd9621df56bbb4e0b8d048.
+(I found the one with pkg-config additions  https://github.com/teto/home/blob/master/nixpkgs/overlays/pkgs/lkl.nix ) though I haven't tested it much so don't feel like upstreaming.
