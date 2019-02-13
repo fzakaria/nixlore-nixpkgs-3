@@ -1,15 +1,27 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "kirikaza" <kirikaza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openconnect: 7.08 -> 8.02
-Date: Tue, 12 Feb 2019 16:05:06 +0000
-Message-ID: <54060.merged.1549987506@nixpkgs.nixlore.dev>
-In-Reply-To: <54060@nixpkgs.nixlore.dev>
-References: <54060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moolticute: init at 0.30.8
+Date: Wed, 13 Feb 2019 19:30:40 +0000
+Message-ID: <54090.rc256553307@nixpkgs.nixlore.dev>
+In-Reply-To: <54090.rc249580084@nixpkgs.nixlore.dev>
+References: <54090@nixpkgs.nixlore.dev> <54090.rc249580084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54060
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54090#discussion_r256553307
+X-GitHub-Login: kirikaza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 32a7d27aad384f7d85162dfdad1487ec63c377fa.
+> diff --git a/pkgs/applications/misc/moolticute/default.nix b/pkgs/applications/misc/moolticute/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  buildInputs = [ libusb1 qtbase qtwebsockets ];
+> +
+> +  doCheck = true;
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Mooltipass crossplatform daemon/tools";
+> +    longDescription = ''
+> +      This project aims to be an easy companion to your Mooltipass device and extend the power of the device to more platform/tools. With it you can manage your Mooltipass with a cross-platform app, as well as provide a daemon service that handle all USB communication with the device.
+
+fixed
