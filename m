@@ -1,34 +1,74 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python.pkgs.pytest-mock: 1.10.0 -> 1.10.1
-Date: Wed, 13 Feb 2019 17:10:18 +0000
-Message-ID: <55716@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python.pkgs.python-services: init at 1.3.1
+Date: Wed, 13 Feb 2019 17:10:19 +0000
+Message-ID: <55716.patch.c8d11602678b@nixpkgs.nixlore.dev>
+In-Reply-To: <55716@nixpkgs.nixlore.dev>
+References: <55716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55716/commits/c8d11602678bfc4bc84fa2ad6884d6562a97f961
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The upgrade seems to have led to test failures at CherryPy's side. I'm not sure if the remaining ones are really related to network access or if that is in fact mocked.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../pytest-services/default.nix               | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-services/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55716
-base-commit: 3745b3da7b99bf8febe29af383bcee54ea84f258
+diff --git a/pkgs/development/python-modules/pytest-services/default.nix b/pkgs/development/python-modules/pytest-services/default.nix
+new file mode 100644
+index 000000000000..2a4c5591a5f5
+--- /dev/null
++++ b/pkgs/development/python-modules/pytest-services/default.nix
+@@ -0,0 +1,35 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, isPy3k
++, requests
++, psutil
++, pytest
++, subprocess32
++}:
++
++buildPythonPackage rec {
++  pname = "pytest-services";
++  version = "1.3.1";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "035bc9ce8addb33f7c2ec95a9c0c88926d213a6c2e12b2c57da31a4ec0765f2c";
++  };
++
++  propagatedBuildInputs = [
++    requests
++    psutil
++    pytest
++  ] ++ lib.optional (!isPy3k) subprocess32;
++
++  # no tests in PyPI tarball
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Services plugin for pytest testing framework";
++    homepage = https://github.com/pytest-dev/pytest-services;
++    license = licenses.mit;
++    maintainers = with maintainers; [ dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1b5fccaece84..acd7929eeab2 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1566,6 +1566,8 @@ in {
+ 
+   pytest-server-fixtures = callPackage ../development/python-modules/pytest-server-fixtures { };
+ 
++  pytest-services = callPackage ../development/python-modules/pytest-services { };
++
+   pytest-shutil = callPackage ../development/python-modules/pytest-shutil { };
+ 
+   pytestcov = callPackage ../development/python-modules/pytest-cov { };
