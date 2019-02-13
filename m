@@ -1,29 +1,34 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "leo60228" <leo60228@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gnome-documents: 3.30.0 -> 3.30.1
-Date: Wed, 13 Feb 2019 12:43:28 +0000
-Message-ID: <55611.rc256378674@nixpkgs.nixlore.dev>
-In-Reply-To: <55611.rc255827472@nixpkgs.nixlore.dev>
-References: <55611@nixpkgs.nixlore.dev> <55611.rc255827472@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] multimc: unstable-2018-06-04 -> 0.6.4
+Date: Wed, 13 Feb 2019 12:50:37 +0000
+Message-ID: <55701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55611#discussion_r256378674
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55701
+X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-3/apps/gnome-documents/no-network-option.patch b/pkgs/desktops/gnome-3/apps/gnome-documents/no-network-option.patch
-> @@ -0,0 +1,21 @@
-> [...]
-> +--- a/meson.build
-> ++++ b/meson.build
-> +@@ -30,7 +30,7 @@ documents_pkglibdir = join_paths(documents_libdir, meson.project_name())
-> +
-> + documents_schemadir = join_paths(documents_datadir, 'glib-2.0', 'schemas')
-> +
-> +-if not get_option('buildtype').contains('plain')
-> ++if not get_option('no_network')
+###### Motivation for this change
+0.6.4 is the latest beta version of MultiMC. We are currently using an unstable commit, so I consider this an improvement. This closes #55699 via the second option listed there.
 
-> As for the total control, it would be nice if the flags from stdenv were used. For example, it would be nice if we could just use `enableDebugging` without having to `overrideAttrs` the build type to debug.
+###### Things done
 
-That's definitely one benefit for this. In the end having that could make things simpler down the road.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] ~~Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))~~ N/A
+- [x] ~~Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`~~ N/A
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55701
+base-commit: c00b84adfc1f63f859a9f3042291a1409601f091
