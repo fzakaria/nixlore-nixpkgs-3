@@ -1,51 +1,53 @@
 From: =?utf-8?q?S=C3=A9bastien_Maret?= <sebastien.maret@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] pythonPackages.reproject: init at 0.4
-Date: Wed, 13 Feb 2019 15:34:47 +0000
-Message-ID: <55711.patch.d81b59b02706@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] pythonPackages.pyavm: init at 0.9.4
+Date: Wed, 13 Feb 2019 15:34:48 +0000
+Message-ID: <55711.patch.50124a62c816@nixpkgs.nixlore.dev>
 In-Reply-To: <55711@nixpkgs.nixlore.dev>
 References: <55711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55711/commits/d81b59b027069387fe3e44778e76eadb2f0de604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55711/commits/50124a62c8169535ad24bc5f7c71191b88ab7a3a
 X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/reproject/default.nix      | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/reproject/default.nix
+ .../python-modules/pyavm/default.nix          | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyavm/default.nix
 
-diff --git a/pkgs/development/python-modules/reproject/default.nix b/pkgs/development/python-modules/reproject/default.nix
+diff --git a/pkgs/development/python-modules/pyavm/default.nix b/pkgs/development/python-modules/pyavm/default.nix
 new file mode 100644
-index 000000000000..f84508fe53cd
+index 000000000000..2279f7928181
 --- /dev/null
-+++ b/pkgs/development/python-modules/reproject/default.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/development/python-modules/pyavm/default.nix
+@@ -0,0 +1,37 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, numpy
++, pytest
 +, astropy
-+, astropy-healpix
 +, astropy-helpers
-+, scipy
++, pillow
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "reproject";
-+  version = "0.4";
-+
-+  doCheck = false; # tests require pytest-astropy
++  pname = "pyavm";
++  version = "0.9.4";
 +
 +  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "dbbb18a8b211292c7ce61121b8538fc279540337be1c05cabc7570c5aca6d734";
++    pname = "PyAVM";
++    inherit version;
++    sha256 = "f298b864e5bc101ecbb0e46252e95e18a180ac28ba6ec362e63c12a7e914e386";
 +  };
 +
-+  propagatedBuildInputs = [ numpy astropy astropy-healpix astropy-helpers scipy ];
++  propagatedBuildInputs = [ astropy-helpers ];
++
++  checkInputs = [ pytest astropy pillow ];
++
++  checkPhase = "pytest";
 +
 +  # Disable automatic update of the astropy-helper module
 +  postPatch = ''
@@ -53,22 +55,22 @@ index 000000000000..f84508fe53cd
 +  '';
 +
 +  meta = with lib; {
-+    description = "Reproject astronomical images";
-+    homepage = https://reproject.readthedocs.io;
-+    license = licenses.bsd3;
++    description = "Simple pure-python AVM meta-data handling";
++    homepage = http://astrofrog.github.io/pyavm/;
++    license = licenses.mit;
 +    maintainers = [ maintainers.smaret ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 228b614ab78f..2e842bbb6c83 100644
+index 2e842bbb6c83..cf385dc3c8ec 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -798,6 +798,8 @@ in {
+@@ -1526,6 +1526,8 @@ in {
  
-   relatorio = callPackage ../development/python-modules/relatorio { };
+   cffi = callPackage ../development/python-modules/cffi { };
  
-+  reproject = callPackage ../development/python-modules/reproject { };
++  pyavm = callPackage ../development/python-modules/pyavm { };
 +
-   remotecv = callPackage ../development/python-modules/remotecv { };
+   pycollada = callPackage ../development/python-modules/pycollada { };
  
-   pyzufall = callPackage ../development/python-modules/pyzufall { };
+   pycontracts = callPackage ../development/python-modules/pycontracts { };
