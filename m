@@ -1,76 +1,73 @@
 From: =?utf-8?q?S=C3=A9bastien_Maret?= <sebastien.maret@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] pythonPackages.pyavm: init at 0.9.4
-Date: Wed, 13 Feb 2019 15:34:48 +0000
-Message-ID: <55711.patch.50124a62c816@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] pythonPackages.pyregion: init at 2.0
+Date: Wed, 13 Feb 2019 15:34:49 +0000
+Message-ID: <55711.patch.646eb81a3773@nixpkgs.nixlore.dev>
 In-Reply-To: <55711@nixpkgs.nixlore.dev>
 References: <55711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55711/commits/50124a62c8169535ad24bc5f7c71191b88ab7a3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55711/commits/646eb81a377354cc8fe9116ced60d840e67e9a98
 X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyavm/default.nix          | 37 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyavm/default.nix
+ .../python-modules/pyregion/default.nix       | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyregion/default.nix
 
-diff --git a/pkgs/development/python-modules/pyavm/default.nix b/pkgs/development/python-modules/pyavm/default.nix
+diff --git a/pkgs/development/python-modules/pyregion/default.nix b/pkgs/development/python-modules/pyregion/default.nix
 new file mode 100644
-index 000000000000..2279f7928181
+index 000000000000..dda3a3cd161a
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyavm/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/pyregion/default.nix
+@@ -0,0 +1,34 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, pytest
++, pyparsing
++, numpy
++, cython
 +, astropy
-+, astropy-helpers
-+, pillow
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pyavm";
-+  version = "0.9.4";
++  pname = "pyregion";
++  version = "2.0";
++
++  doCheck = false; # tests require pytest-astropy
 +
 +  src = fetchPypi {
-+    pname = "PyAVM";
-+    inherit version;
-+    sha256 = "f298b864e5bc101ecbb0e46252e95e18a180ac28ba6ec362e63c12a7e914e386";
++    inherit pname version;
++    sha256 = "a8ac5f764b53ec332f6bc43f6f2193ca13e8b7d5a3fb2e20ced6b2ea42a9d094";
 +  };
 +
-+  propagatedBuildInputs = [ astropy-helpers ];
-+
-+  checkInputs = [ pytest astropy pillow ];
-+
-+  checkPhase = "pytest";
-+
-+  # Disable automatic update of the astropy-helper module
-+  postPatch = ''
-+    substituteInPlace setup.cfg --replace "auto_use = True" "auto_use = False"
-+  '';
++  propagatedBuildInputs = [
++    pyparsing
++    numpy
++    cython
++    astropy
++  ];
 +
 +  meta = with lib; {
-+    description = "Simple pure-python AVM meta-data handling";
-+    homepage = http://astrofrog.github.io/pyavm/;
++    description = "Python parser for ds9 region files";
++    homepage = https://github.com/astropy/pyregion;
 +    license = licenses.mit;
 +    maintainers = [ maintainers.smaret ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2e842bbb6c83..cf385dc3c8ec 100644
+index cf385dc3c8ec..d778e43de06c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1526,6 +1526,8 @@ in {
+@@ -4965,6 +4965,8 @@ in {
  
-   cffi = callPackage ../development/python-modules/cffi { };
+   potr = callPackage ../development/python-modules/potr {};
  
-+  pyavm = callPackage ../development/python-modules/pyavm { };
++  pyregion = callPackage ../development/python-modules/pyregion {};
 +
-   pycollada = callPackage ../development/python-modules/pycollada { };
+   python-u2flib-host = callPackage ../development/python-modules/python-u2flib-host { };
  
-   pycontracts = callPackage ../development/python-modules/pycontracts { };
+   pluggy = callPackage ../development/python-modules/pluggy {};
