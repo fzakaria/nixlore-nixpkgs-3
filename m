@@ -1,76 +1,50 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] mimic: move defaults to package file
-Date: Wed, 13 Feb 2019 20:58:17 +0000
-Message-ID: <55732.patch.ce14636ae066@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] virtualbox: move defaults to package file
+Date: Wed, 13 Feb 2019 20:58:18 +0000
+Message-ID: <55732.patch.e29565110886@nixpkgs.nixlore.dev>
 In-Reply-To: <55732@nixpkgs.nixlore.dev>
 References: <55732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55732/commits/ce14636ae0661ec3050611fbed7e5f16a651fdf6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55732/commits/e29565110886f9857e48376191f9fbd8e43e2a6d
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and fix some eol spaces.
 ---
- pkgs/applications/audio/mimic/default.nix | 13 ++++++-------
- pkgs/top-level/all-packages.nix           |  4 +---
- 2 files changed, 7 insertions(+), 10 deletions(-)
+ pkgs/applications/virtualization/virtualbox/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix                         | 1 -
+ 2 files changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/audio/mimic/default.nix b/pkgs/applications/audio/mimic/default.nix
-index a4cd0c944dc2..dcaffe3eb9b4 100644
---- a/pkgs/applications/audio/mimic/default.nix
-+++ b/pkgs/applications/audio/mimic/default.nix
-@@ -1,6 +1,6 @@
--{ stdenv, autoreconfHook, fetchFromGitHub, pkgconfig
-+{ config, stdenv, autoreconfHook, fetchFromGitHub, pkgconfig
- , alsaLib, libtool, icu
--, pulseaudioSupport ? true, libpulseaudio }:
-+, pulseaudioSupport ? config.pulseaudio or false, libpulseaudio }:
- 
- stdenv.mkDerivation rec {
-   name = "mimic-${version}";
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
-     sha256 = "1wkpbwk88lsahzkc7pzbznmyy0lc02vsp0vkj8f1ags1gh0lc52j";
-   };
- 
--  nativeBuildInputs = [ 
-+  nativeBuildInputs = [
-     autoreconfHook
-     pkgconfig
-   ];
-@@ -21,15 +21,14 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     alsaLib
-     libtool
--    icu 
-+    icu
-   ] ++ stdenv.lib.optional pulseaudioSupport libpulseaudio;
- 
-   meta = {
-     description = "Mycroft's TTS engine, based on CMU's Flite (Festival Lite)";
--    homepage = https://mimic.mycroft.ai/; 
-+    homepage = https://mimic.mycroft.ai/;
-     license = stdenv.lib.licenses.free;
-     platforms = stdenv.lib.platforms.linux;
--    maintainers = [ stdenv.lib.maintainers.noneucat ]; 
-+    maintainers = [ stdenv.lib.maintainers.noneucat ];
-   };
- }
--
+diff --git a/pkgs/applications/virtualization/virtualbox/default.nix b/pkgs/applications/virtualization/virtualbox/default.nix
+index 828db24c325a..8304dd15597b 100644
+--- a/pkgs/applications/virtualization/virtualbox/default.nix
++++ b/pkgs/applications/virtualization/virtualbox/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, lib, fetchpatch, iasl, dev86, pam, libxslt, libxml2
++{ config, stdenv, fetchurl, lib, fetchpatch, iasl, dev86, pam, libxslt, libxml2
+ , libX11, xorgproto, libXext, libXcursor, libXmu, qt5, libIDL, SDL, libcap
+ , libpng, glib, lvm2, libXrandr, libXinerama, libopus
+ , pkgconfig, which, docbook_xsl, docbook_xml_dtd_43
+@@ -7,7 +7,7 @@
+ , javaBindings ? false, jdk ? null
+ , pythonBindings ? false, python2 ? null
+ , extensionPack ? null, fakeroot ? null
+-, pulseSupport ? false, libpulseaudio ? null
++, pulseSupport ? config.pulseaudio or stdenv.isLinux, libpulseaudio ? null
+ , enableHardening ? false
+ , headless ? false
+ , enable32bitGuests ? true
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 01af6e5b601d..82d214d61a63 100644
+index 82d214d61a63..9e8ca93f4f19 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -18118,9 +18118,7 @@ in
+@@ -19726,7 +19726,6 @@ in
+   virtualbox = callPackage ../applications/virtualization/virtualbox {
+     stdenv = stdenv_32bit;
+     inherit (gnome2) libIDL;
+-    pulseSupport = config.pulseaudio or true;
+   };
  
-   minitube = libsForQt5.callPackage ../applications/video/minitube { };
- 
--  mimic = callPackage ../applications/audio/mimic {
--    pulseaudioSupport = config.pulseaudio or false;
--  };
-+  mimic = callPackage ../applications/audio/mimic { };
- 
-   mimms = callPackage ../applications/audio/mimms {};
- 
+   virtualboxHardened = lowPrio (virtualbox.override {
