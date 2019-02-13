@@ -1,15 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.androguard: 3.3.3 -> 3.3.4
-Date: Wed, 13 Feb 2019 20:48:47 +0000
-Message-ID: <55728.c463363756@nixpkgs.nixlore.dev>
-In-Reply-To: <55728@nixpkgs.nixlore.dev>
-References: <55728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pyogg: 0.6.2a1 -> 0.6.6a1
+Date: Wed, 13 Feb 2019 20:49:00 +0000
+Message-ID: <55720.merged.1550090940@nixpkgs.nixlore.dev>
+In-Reply-To: <55720@nixpkgs.nixlore.dev>
+References: <55720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55728#issuecomment-463363756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55720
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python2.pkgs.androguard python3.pkgs.androguard
+Merged into master as 7be98fbd6c2a444b00cbf0a80f1475f6a7e8e33d.
