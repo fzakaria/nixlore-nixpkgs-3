@@ -1,33 +1,41 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Staging next
-Date: Wed, 13 Feb 2019 14:11:50 +0000
-Message-ID: <55708@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] systemd: 239.20190110 -> 239.20190219
+Date: Wed, 13 Feb 2019 14:11:51 +0000
+Message-ID: <55708.patch.e94914560b01@nixpkgs.nixlore.dev>
+In-Reply-To: <55708@nixpkgs.nixlore.dev>
+References: <55708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55708/commits/e94914560b014720847eddd872de5ecb2656bd4d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fix CVE-2019-6454.
 ---
+ pkgs/os-specific/linux/systemd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55708
-base-commit: de2bb1094b7213d0604dc1d978dd1edd209c653e
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index d4623ccd633d..2f873f34b885 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -18,7 +18,7 @@ let
+   pythonLxmlEnv = buildPackages.python3Packages.python.withPackages ( ps: with ps; [ python3Packages.lxml ]);
+ 
+ in stdenv.mkDerivation rec {
+-  version = "239.20190110";
++  version = "239.20190219";
+   name = "systemd-${version}";
+ 
+   # When updating, use https://github.com/systemd/systemd-stable tree, not the development one!
+@@ -27,7 +27,7 @@ in stdenv.mkDerivation rec {
+     owner = "NixOS";
+     repo = "systemd";
+     rev = "nixos-v${version}";
+-    sha256 = "1m9mhv7b4kfa43z79106gpgxx51zlhvvfjrlmimdsvsiw72nzldj";
++    sha256 = "0aczg25ih2gfjq810x8rw6rnpr6sw1lz6z0lvlyw2qphyih68b4x";
+   };
+ 
+   prePatch = let
