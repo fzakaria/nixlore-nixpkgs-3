@@ -1,15 +1,15 @@
 From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flashplayer: 32.0.0.114 -> 32.0.0.142
-Date: Wed, 13 Feb 2019 06:09:03 +0000
-Message-ID: <55669.merged.1550038143@nixpkgs.nixlore.dev>
-In-Reply-To: <55669@nixpkgs.nixlore.dev>
-References: <55669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/flannel: add kubernetes as storage backend (and fix test)
+Date: Wed, 13 Feb 2019 06:10:29 +0000
+Message-ID: <55649.c463072736@nixpkgs.nixlore.dev>
+In-Reply-To: <55649@nixpkgs.nixlore.dev>
+References: <55649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55649#issuecomment-463072736
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2d022e7fa2e1687ee6354c800363f7e2d68d4870.
+@GrahamcOfBorg test flannel
