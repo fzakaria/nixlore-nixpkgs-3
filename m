@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "tilpner" <tilpner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [18.09] vscode backports - 20190210
-Date: Wed, 13 Feb 2019 22:53:59 +0000
-Message-ID: <55535.merged.1550098439@nixpkgs.nixlore.dev>
-In-Reply-To: <55535@nixpkgs.nixlore.dev>
-References: <55535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slirp4netns: init at v0.3.0-alpha.2
+Date: Wed, 13 Feb 2019 23:05:42 +0000
+Message-ID: <55446.c463412329@nixpkgs.nixlore.dev>
+In-Reply-To: <55446@nixpkgs.nixlore.dev>
+References: <55446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55535
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55446#issuecomment-463412329
+X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-18.09 as 7801872271dad8fd833c7ea80d9a67b94864e75e.
+Moved, parallel building enabled, @orivej added as maintainer. Merge when ready :)
