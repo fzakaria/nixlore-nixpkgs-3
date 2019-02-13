@@ -1,53 +1,20 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Implement permittedUnfreePackages
-Date: Wed, 13 Feb 2019 03:18:22 +0000
-Message-ID: <55674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] neovim: add standalone module to configure it
+Date: Wed, 13 Feb 2019 03:35:24 +0000
+Message-ID: <55635.c463043893@nixpkgs.nixlore.dev>
+In-Reply-To: <55635@nixpkgs.nixlore.dev>
+References: <55635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55674
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55635#issuecomment-463043893
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+@kalbasit right now I would say it just gives better error messages (typecheck) than plain nix errors when generating the vimrc. 
+I just updated the neovim to use it. You don't need to change anything.
+The module can serve as documentation as to what parameters to pass to the neovim wrapper. The current vim `configure` attrset is confusing with nested sets, i.e., it's hard to configure vim without the wiki. I've seen seasoned nixos users fail to explain how to configure vim which shouldn't be the case. 
+Eventually I would like to get rid of configure's nested sets but right now I keep it for backwards compability and see if this can be merged first.
 
-**allowUnfreePredicate** is too complicated for the most common usecase: allow individual unfree packages.
-
-```
-  nixpkgs.config = {
-    allowUnfreePredicate = (pkg: builtins.elem (builtins.parseDrvName pkg.name).name [ "flashplayer" "vscode" ]);
-    firefox = {
-      # constantly broken https://github.com/NixOS/nixpkgs/issues/55657
-      #enableAdobeFlash = true;
-    };
-  };
-```
-
-I suggest to add **permittedUnfreePackages** (name similar to permittedInsecurePackages) as discussed in https://github.com/NixOS/nixpkgs/issues/49774:
-
-```
-  nixpkgs.config = {
-    permittedUnfreePackages = [ "flashplayer" "vscode" ];
-  };
-```
-
-Document it as the suggested way for this usecase and add a proper example for allowUnfreePredicate where it's needed.
-
-### Steps to reproduce
-
-See `configuration.nix` as a former Ansible user and think it's way too complicated.
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.98, NixOS, 18.09.2137.168cbb39691 (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.3`
- - channels(davidak): `""`
- - channels(root): `"nixos-18.09.2137.168cbb39691, nixos-hardware, nixos-unstable-19.03pre169108.36f31600749"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/55674
+It seems like these kind of isolated modules don't appear in `man configuration.nix`, is there a way ? or that wouldn't make sense ? or generate `man neovim.nix`
