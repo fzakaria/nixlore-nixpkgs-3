@@ -1,31 +1,17 @@
-From: "Vincent Weisner" <vincentweisner@icloud.com>
+From: "netixx" <netixx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update default.nix
-Date: Wed, 13 Feb 2019 19:16:57 +0000
-Message-ID: <55725.patch.553d53145382@nixpkgs.nixlore.dev>
-In-Reply-To: <55725@nixpkgs.nixlore.dev>
-References: <55725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] home-assistant: add lifx component dependencies
+Date: Wed, 13 Feb 2019 19:26:38 +0000
+Message-ID: <55658.c463333496@nixpkgs.nixlore.dev>
+In-Reply-To: <55658@nixpkgs.nixlore.dev>
+References: <55658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55725/commits/553d53145382e0f210f08ad55342fd433e89cd5d
-X-GitHub-Login: vincrusher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55658#issuecomment-463333496
+X-GitHub-Login: netixx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/bintools-wrapper/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Also, I included only `aiolifx_effects` (or `aiolifx-effects`) in the component dependencies, because `aiolifx` is a dependency, but the `lifx` components also uses the `aiolifx` directly (i.e. there are `import aiolifx` statements) so in a way it also has a direct dependency.
 
-diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
-index 29f8967a4a4e..142f5255caad 100644
---- a/pkgs/build-support/bintools-wrapper/default.nix
-+++ b/pkgs/build-support/bintools-wrapper/default.nix
-@@ -187,7 +187,7 @@ stdenv.mkDerivation {
-       else if targetPlatform.isPower then if targetPlatform.isBigEndian then "ppc" else "lppc"
-       else if targetPlatform.isSparc then "sparc"
-       else if targetPlatform.isAvr then "avr"
--      else if targetPlatform.isAlpha the "alpha"
-+      else if targetPlatform.isAlpha then "alpha"
-       else throw "unknown emulation for platform: " + targetPlatform.config;
-     in targetPlatform.platform.bfdEmulation or (fmt + sep + arch);
- 
+Should I add `aiolifx` in the component dependencies as well ?
