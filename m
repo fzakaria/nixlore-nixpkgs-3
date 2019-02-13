@@ -1,51 +1,42 @@
-From: "hlolli" <hlolli@users.noreply.github.com>
+From: "artempyanykh" <artempyanykh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: generateing node-packages resulting in strange error
-Date: Wed, 13 Feb 2019 12:57:24 +0000
-Message-ID: <55702@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] haskell.packages.ghc822/844: Fix configuration and build of GHC822/844
+Date: Wed, 13 Feb 2019 13:15:14 +0000
+Message-ID: <55703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55702
-X-GitHub-Login: hlolli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55703
+X-GitHub-Login: artempyanykh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In terms of security this error which comes after running `pkgs/development/node-packages/generate.sh` looks spooky. I bumped into this when bumping webpack-cli version for the package lumo. I'm running on latest master.
-```
-http request GET http://registry.npmjs.org/json-rpc2
-http 200 http://registry.npmjs.org/json-rpc2
-info attempt registry request try #1 at 1:46:51 PM
-http request GET http://registry.npmjs.org/lodash
-http 200 http://registry.npmjs.org/lodash
-Cloning git repository: https://github.com/okTurtles/node-dns.git
-Cloning into 'node-dns'...
-remote: Enumerating objects: 1556, done.
-remote: Total 1556 (delta 0), reused 0 (delta 0), pack-reused 1556
-Receiving objects: 100% (1556/1556), 460.48 KiB | 1.42 MiB/s, done.
-Resolving deltas: 100% (913/913), done.
-Parsing the revision of commitish: 08433ec98f517eed3c6d5e47bdf62603539cd402
-Checking out revision: 08433ec98f517eed3c6d5e47bdf62603539cd402
-Note: checking out '08433ec98f517eed3c6d5e47bdf62603539cd402'.
+###### Motivation for this change
 
-You are in 'detached HEAD' state. You can look around, make experimental
-changes and commit them, and you can discard any commits you make in this
-state without impacting any branches by performing another checkout.
+`nix-env -qaP -A haskell.packages.ghc8xx` for GHC822 and 844 fails with:
 
-If you want to create a new branch to retain commits you create, you may
-do so (now or later) by using -b with the checkout command again. Example:
+    nix called without required argument 'ghc-heap'
 
-  git checkout -b <new-branch-name>
+Adding ghc-heap = null to respective configuration files leads to further failures due to missing attributes (specific version of haskell packages).
+Furthermore, when all configuration problems are resolved the ghc build itself fails due to sphinx.
 
-HEAD is now at 08433ec Updated native-dns-packet to fix exceptions on Packet.write.
-nix-hash: symbol lookup error: nix-hash: undefined symbol: _ZN3nix21restoreMountNamespaceEv
-nix-hash exited with status: 127
-```
-ADDED:
-This is coming from https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/node-packages/node-packages-v10.json#L20
+I'm new to nix, so if there's a way to avoid copy-paste or version-pinning, please let me know!
 
-which has a git dep: https://github.com/okTurtles/dnschain/blob/master/package.json#L47
+###### Things done
 
-these are all very old commits, maybe nix-hash is just failing here for some reason, or node2nix?
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] Manjaro Linux 18.0.2
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/55702
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55703
+base-commit: 6450d8c5ca6f4a9de975897bccdebc15c68f1ec3
