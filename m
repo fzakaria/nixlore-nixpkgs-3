@@ -1,15 +1,27 @@
-From: "johanot" <johanot@users.noreply.github.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/flannel: add kubernetes as storage backend (and fix test)
-Date: Wed, 13 Feb 2019 16:26:51 +0000
-Message-ID: <55649.c463266264@nixpkgs.nixlore.dev>
-In-Reply-To: <55649@nixpkgs.nixlore.dev>
-References: <55649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pythonPackages.aplpy: init at 2.0.3
+Date: Wed, 13 Feb 2019 16:33:50 +0000
+Message-ID: <55711.rc256479659@nixpkgs.nixlore.dev>
+In-Reply-To: <55711.rc256454076@nixpkgs.nixlore.dev>
+References: <55711@nixpkgs.nixlore.dev> <55711.rc256454076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55649#issuecomment-463266264
-X-GitHub-Login: johanot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55711#discussion_r256479659
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-relates to #45670
+> diff --git a/pkgs/development/python-modules/aplpy/default.nix b/pkgs/development/python-modules/aplpy/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +, reproject
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "aplpy";
+> +  version = "2.0rc2";
+> +
+> +  doCheck = false; # the tests requires several pytest plugins that are not in nixpkgs
+
+I would rather do that in a separate PR.
