@@ -1,73 +1,38 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "amiloradovsky" <amiloradovsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libdislocator: init at 2.52b
-Date: Wed, 13 Feb 2019 22:10:49 +0000
-Message-ID: <55736.patch.d3414f4132ad@nixpkgs.nixlore.dev>
-In-Reply-To: <55736@nixpkgs.nixlore.dev>
-References: <55736@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] planner: unstable-2018-03-25 -> unstable-2019-02-13
+Date: Wed, 13 Feb 2019 22:19:12 +0000
+Message-ID: <55737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55736/commits/d3414f4132ad7979f4271695ad0d492fcf9199c4
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55737
+X-GitHub-Login: amiloradovsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/afl/libdislocator.nix | 34 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/tools/security/afl/libdislocator.nix
+A yearly update.
 
-diff --git a/pkgs/tools/security/afl/libdislocator.nix b/pkgs/tools/security/afl/libdislocator.nix
-new file mode 100644
-index 000000000000..c5844702ef38
---- /dev/null
-+++ b/pkgs/tools/security/afl/libdislocator.nix
-@@ -0,0 +1,34 @@
-+{ stdenv, afl}:
-+
-+stdenv.mkDerivation rec {
-+  version = (builtins.parseDrvName afl.name).version;
-+  name = "libdislocator-${version}";
-+
-+  src = afl.src;
-+  sourceRoot = "${afl.name}/libdislocator";
-+
-+  makeFlags = [ "PREFIX=$(out)" ];
-+
-+  preInstall = ''
-+    mkdir -p $out/lib/afl
-+  '';
-+  postInstall = ''
-+    mkdir $out/bin
-+    cat > $out/bin/get-libdislocator-so <<END
-+    #!${stdenv.shell}
-+    echo $out/lib/afl/libdislocator.so
-+    END
-+    chmod +x $out/bin/get-libdislocator-so
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    homepage = "http://lcamtuf.coredump.cx/afl/";
-+    description = ''
-+      Drop-in replacement for the libc allocator which improves
-+      the odds of bumping into heap-related security bugs in
-+      several ways.
-+    '';
-+    license = stdenv.lib.licenses.asl20;
-+    maintainers = with maintainers; [ ris ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ee950c438775..a9a73c4795da 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -441,6 +441,8 @@ in
-     stdenv = clangStdenv;
-   };
- 
-+  libdislocator = callPackage ../tools/security/afl/libdislocator.nix { };
-+
-   afpfs-ng = callPackage ../tools/filesystems/afpfs-ng { };
- 
-   agrep = callPackage ../tools/text/agrep { };
+###### Motivation for this change
+
+- the warnings no longer need to be disabled, fixed upstream
+- enable the Python 2 / PyGTK bindings and plugin, by the way
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55737
+base-commit: 38c7b7a7e2a8a71f2473ef39318105323403a24c
