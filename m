@@ -1,24 +1,46 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Meta issue about kernel features dependencies
-Date: Mon, 28 Jan 2019 09:14:51 +0000
-Message-ID: <41103.c458050050@nixpkgs.nixlore.dev>
+Date: Wed, 13 Feb 2019 09:12:55 +0000
+Message-ID: <41103.c463119193@nixpkgs.nixlore.dev>
 In-Reply-To: <41103@nixpkgs.nixlore.dev>
 References: <41103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41103#issuecomment-458050050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41103#issuecomment-463119193
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure where to post this trick, I just want to write down some experience I've had into merging 2 configs.
-I usually run tests on kernels in VMs but from times to times, it's more practical to run them in the host (when custom userspace components are involved for instance).
+Now that structured kernel config is available upstream, we can decide on an API. Some random thoughts:
 
-It turns out that I've had some problems with merging the config from my (development) test kernel and the one from my host. I've tried concating nix's `extraConfig`. Turns out kernel config is a complex beast and even with the adequate `preferBuiltin` and `autoModules` options of buildLinux, I still reached a non valid configuration. I had some success running `make menuconfig`, looking at the "selected by" entry and force values for these options. Yet myu kernel was still missing some drivers to make it run on my host. I thus decided to stop trying to merge configs via nix and discovered the scripts/kconfig/merge_config.sh script which allows to merge fragments via:
-KCONFIG_CONFIG=out.config scripts/kconfig/merge_config.sh main.config fragment.config
+Current mechanisms are just checks but I propose to add an option that proactively enforces kernel options.
+(A drawback is that custom kernel configurations invalidate the cache, well it's already the case for me).
 
-I tried to merge the 2 full configs (from my VM with the experimental settings and the other being my host config with the correct drivers enabled). At first I got surprised that the merge was removing the drivers I desperately wanted but the output explains a bit the results. Comments such as `# CONFIG_TULIP_MWI is not set` are interpreted as `CONFIG_TULIP_MWI` disabled hence it was disabled during the merge. As I wanted the union of configs rather than their intersection, 
-I edited the command with vim `:g/is not set$/d` to keep only items I wanted.
+```
+    system.requiredKernelConfig = with config.lib.kernelConfig; [
+      (isYes "SERIAL_8250_CONSOLE")
+      (isYes "SERIAL_8250")
+    ];
+```
 
-I mention this because with the lack of automated dependency resolution, it can be hard to build the desired .config file and I believe scripts/kconfig/merge_config.sh could prove to be a helpful (interactive) way to fix/help build new kernel configs.
+
+system.requiredKernelConfig is used in
+- minimal-kernel.nix:
+`    (map (builtins.getAttr "configLine") config.system.requiredKernelConfig))`
+
+- and in nixos/modules/system/boot/kernel.nix|
+```
+    # nixpkgs kernels are assumed to have all required features
+    assertions = if config.boot.kernelPackages.kernel ? features then [] else
+      let cfg = config.boot.kernelPackages.kernel.config; in map (attrs:
+        { assertion = attrs.assertion cfg; inherit (attrs) message; }
+      ) config.system.requiredKernelConfig;
+```
+
+I would like to update these configs with structured kernel configs (see a bit later on how to use it). 
+
+I would like packages to be able to communicate their configuration/needs, for instance installing openvswitch should turn on CONFIG_OPENVSWITCH. This should be done independently of the nixos modules as some packages can be installed without modules/overriden etc. Like mininet requires the kernel to support namespaces.` meta.kernel.requiredConfig = [ NET_NS ]` etc.
+Now I wonder how to pass on those dependencies to the kernel configuration. Should the kernel depend on all packages and check for their config requirements ? 
+
+~~At this point, it should be ok to add a `boot.kernel.structuredConfig` setting.~~ (already exists: system.requiredKernelConfig).
