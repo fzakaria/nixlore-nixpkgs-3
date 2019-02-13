@@ -1,15 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "sbourdeauducq" <sbourdeauducq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: TeXLive pygmentex package has a Python 2 script that does not work
-Date: Mon, 28 Jan 2019 11:30:05 +0000
-Message-ID: <10885.c458094686@nixpkgs.nixlore.dev>
-In-Reply-To: <10885@nixpkgs.nixlore.dev>
-References: <10885@nixpkgs.nixlore.dev>
+Subject: Re: python: can not use imperatively installed packages as libraries
+Date: Wed, 13 Feb 2019 11:22:11 +0000
+Message-ID: <10597.c463162400@nixpkgs.nixlore.dev>
+In-Reply-To: <10597@nixpkgs.nixlore.dev>
+References: <10597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10885#issuecomment-458094686
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10597#issuecomment-463162400
+X-GitHub-Login: sbourdeauducq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I still do not know a way of allowing Python module dependencies for Python scripts installed through `pkgs.texlive.combine`.
+> I don't like to type `nix-shell -p` every time I open a new shell.
+
+Additionally, ``-p`` doesn't work when the Python packages that you want are not in nixpkgs.
