@@ -1,16 +1,15 @@
-From: "AMDphreak" <AMDphreak@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Would rather not type `pkgs.` for each package I install
-Date: Wed, 13 Feb 2019 23:13:38 +0000
-Message-ID: <55623.c463414447@nixpkgs.nixlore.dev>
-In-Reply-To: <55623@nixpkgs.nixlore.dev>
-References: <55623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] all-packages.nix: move defaults to package files continues
+Date: Wed, 13 Feb 2019 23:16:16 +0000
+Message-ID: <55732.c463415145@nixpkgs.nixlore.dev>
+In-Reply-To: <55732@nixpkgs.nixlore.dev>
+References: <55732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55623#issuecomment-463414447
-X-GitHub-Login: AMDphreak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55732#issuecomment-463415145
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@srhb yeah my example isn't good, in retrospect. I'm following the NixOS manual.
-@OPNA2608 egads! so that's what the `with` statement does. Thank you. This explanation is glaringly missing from the NixOS Manual Sec 6.1. This needs to be there.
+Well, ofborg, I guess I can just make this a noop.
