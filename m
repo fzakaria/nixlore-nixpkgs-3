@@ -1,17 +1,19 @@
-From: "florianjacob" <florianjacob@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos: make systemd-nspawn work out of the box on a NixOS root filesystem
-Date: Sun, 27 Jan 2019 09:12:37 +0000
-Message-ID: <35364.c457901427@nixpkgs.nixlore.dev>
-In-Reply-To: <35364@nixpkgs.nixlore.dev>
-References: <35364@nixpkgs.nixlore.dev>
+Subject: Re: pitivi: proxymanager error
+Date: Wed, 13 Feb 2019 06:47:44 +0000
+Message-ID: <35318.c463080263@nixpkgs.nixlore.dev>
+In-Reply-To: <35318@nixpkgs.nixlore.dev>
+References: <35318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35364#issuecomment-457901427
-X-GitHub-Login: florianjacob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35318#issuecomment-463080263
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm happy I was able to bring my point across. :+1:
-I guess the `/nix/store` sharing is why this PR worked for me, but not for you.
-The main idea here is to allow to get a full NixOS environment on non-NixOS distributions simply by running `machinectl pull-tar https://hydra.org/…/containerTarball.x86_64-linux NixOS` & `machinectl start NixOS`, so the `/nix/store` is contained in the image.
+NixOS stable has version 0.99. I can't reproduce any of the mentioned issues.
+
+Pitivi seems usable now!
+
+NixOS unstable already has the next version 0.999.
