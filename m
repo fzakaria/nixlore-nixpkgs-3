@@ -1,17 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc: doCheck: add the special case of 'buildPython*'
-Date: Wed, 13 Feb 2019 14:24:01 +0000
-Message-ID: <55541.r203235797@nixpkgs.nixlore.dev>
-In-Reply-To: <55541@nixpkgs.nixlore.dev>
-References: <55541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] backport changes to autoPatchelfHook
+Date: Wed, 13 Feb 2019 14:57:28 +0000
+Message-ID: <55538.r203254903@nixpkgs.nixlore.dev>
+In-Reply-To: <55538@nixpkgs.nixlore.dev>
+References: <55538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55541#pullrequestreview-203235797
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55538#pullrequestreview-203254903
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-I don't think it should be mentioned in the `stdenv` part. `buildPython*` is just a function that calls `stdenv` but with potentially different attribute values. We do that in many places. I'm of the opinion that `Take a note for special cases` is sufficient. Details regarding `buildPython*` can be found in its own section.
+I don't recall there being any breaking changes with these commits. And if something does go awry, the change and thus it's revert isn't too much of a rebuild.
+
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
