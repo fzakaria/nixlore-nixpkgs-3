@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] purescript: fix build compiling with ghc 8.4.4
-Date: Wed, 13 Feb 2019 16:32:21 +0000
-Message-ID: <53748.c463268547@nixpkgs.nixlore.dev>
-In-Reply-To: <53748@nixpkgs.nixlore.dev>
-References: <53748@nixpkgs.nixlore.dev>
+Subject: Re: switch-to-configuration not interpreted using perl
+Date: Wed, 13 Feb 2019 18:02:03 +0000
+Message-ID: <53672.c463302659@nixpkgs.nixlore.dev>
+In-Reply-To: <53672@nixpkgs.nixlore.dev>
+References: <53672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53748#issuecomment-463268547
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53672#issuecomment-463302659
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **Nix community**. There might be relevant details there:
+Mailing list thread:
 
-https://discourse.nixos.org/t/nixos-19-03-feature-freeze/1950/23
+ * https://lkml.org/lkml/2019/2/13/853
