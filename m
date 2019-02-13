@@ -1,29 +1,56 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "Matt McHenry" <github@matt.mchenryfamily.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] eclipse.plugins.drools: init at 7.17.0
-Date: Wed, 13 Feb 2019 15:56:28 +0000
-Message-ID: <55713@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] eclipse.plugins.drools: init at 7.17.0
+Date: Wed, 13 Feb 2019 15:56:29 +0000
+Message-ID: <55713.patch.0b6af8be2743@nixpkgs.nixlore.dev>
+In-Reply-To: <55713@nixpkgs.nixlore.dev>
+References: <55713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55713/commits/0b6af8be27432ce748cc959265e49c296d9f4ecc
 X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/55713
-base-commit: b37667a645ce095d54dba6aad56945f8e3dcb604
+ pkgs/applications/editors/eclipse/plugins.nix | 27 +++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+
+diff --git a/pkgs/applications/editors/eclipse/plugins.nix b/pkgs/applications/editors/eclipse/plugins.nix
+index af0f7e2d8c53..8a5991cc7cd7 100644
+--- a/pkgs/applications/editors/eclipse/plugins.nix
++++ b/pkgs/applications/editors/eclipse/plugins.nix
+@@ -346,6 +346,33 @@ rec {
+     };
+   };
+ 
++  drools = buildEclipseUpdateSite rec {
++    name = "drools-${version}";
++    version = "7.17.0.Final";
++
++    src = fetchzip {
++      url = "https://download.jboss.org/drools/release/${version}/droolsjbpm-tools-distribution-${version}.zip";
++      sha512 = "2qzc1iszqfrfnw8xip78n3kp6hlwrvrr708vlmdk7nv525xhs0ssjaxriqdhcr0s6jripmmazxivv3763rnk2bfkh31hmbnckpx4r3m";
++      extraPostFetch = ''
++        # work around https://github.com/NixOS/nixpkgs/issues/38649
++        chmod go-w $out;
++
++        # update site is a couple levels deep, alongside some other irrelevant stuff
++        cd $out;
++        find . -type f -not -path ./binaries/org.drools.updatesite/\* -exec rm {} \;
++        rmdir sources;
++        mv binaries/org.drools.updatesite/* .;
++        rmdir binaries/org.drools.updatesite binaries;
++      '';
++    };
++
++    meta = with stdenv.lib; {
++      homepage = https://www.drools.org/;
++      description = "Drools is a Business Rules Management System (BRMS) solution";
++      license = licenses.asl20;
++    };
++  };
++
+   eclemma = buildEclipseUpdateSite rec {
+     name = "eclemma-${version}";
+     version = "2.3.2.201409141915";
