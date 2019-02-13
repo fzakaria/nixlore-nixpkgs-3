@@ -1,33 +1,33 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacsMacport: fix sandbox build
-Date: Wed, 13 Feb 2019 18:50:10 +0000
-Message-ID: <55724@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacsMacport: fix sandbox build
+Date: Wed, 13 Feb 2019 18:50:11 +0000
+Message-ID: <55724.patch.b8a3084eaaeb@nixpkgs.nixlore.dev>
+In-Reply-To: <55724@nixpkgs.nixlore.dev>
+References: <55724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55724/commits/b8a3084eaaeb85db3f46b253060ffc5a93838b6c
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/emacs/macport.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55724
-base-commit: 7cc1f8e032b4e532cf4f9f407bad344918e24b3f
+diff --git a/pkgs/applications/editors/emacs/macport.nix b/pkgs/applications/editors/emacs/macport.nix
+index 4eb0fecec407..486172ac51f4 100644
+--- a/pkgs/applications/editors/emacs/macport.nix
++++ b/pkgs/applications/editors/emacs/macport.nix
+@@ -53,6 +53,10 @@ stdenv.mkDerivation rec {
+ 
+     # use newer emacs icon
+     cp nextstep/Cocoa/Emacs.base/Contents/Resources/Emacs.icns mac/Emacs.app/Contents/Resources/Emacs.icns
++
++    # Fix sandbox impurities.
++    substituteInPlace Makefile.in --replace '/bin/pwd' 'pwd'
++    substituteInPlace lib-src/Makefile.in --replace '/bin/pwd' 'pwd'
+   '';
+ 
+   configureFlags = [
