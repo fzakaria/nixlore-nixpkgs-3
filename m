@@ -1,62 +1,42 @@
-From: "WhittlesJr" <WhittlesJr@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Updating deis to teamhephy's fork
-Date: Wed, 13 Feb 2019 21:48:37 +0000
-Message-ID: <55709.c463387766@nixpkgs.nixlore.dev>
-In-Reply-To: <55709@nixpkgs.nixlore.dev>
-References: <55709@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] quick patch to bump BINPRM_BUF_SIZE from 128 to 1024
+Date: Wed, 13 Feb 2019 21:57:14 +0000
+Message-ID: <55734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55709#issuecomment-463387766
-X-GitHub-Login: WhittlesJr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55734
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For reference, this is the overlay that I'm currently using to get what I want. This can / should become a package in nixpkgs, but I'd like to know if it would be alright to overwrite the existing nixpkgs/pkgs/development/tools/deis/default.nix or if I should submit it as a new package. 
+Doesn't fix the problem but fixes my/our machines for now.
 
-~/.config/nixpkgs/overlays/workflow-cli.nix
-```
-self: super:
-with super;
-{
-  workflow-cli = buildGoPackage rec {
-    name = "workflow-cli-${version}";
-    version = "2.20.1";
-    rev = "v${version}";
+I'm running 4.20.8 with this presently,
+other kernels "should" patch okay but I haven't checked.
 
-    goPackagePath = "github.com/teamhephy/workflow-cli";
+And I wasn't sure if hardening wanted this or not? Dunno.
 
-    src = fetchFromGitHub {
-      inherit rev;
-      owner = "teamhephy";
-      repo = "workflow-cli";
-      sha256 = "0mq6q45vwksajmpk7mk1swx8pfhbz6rrnhdjmf225qxjyi47d29s";
-    };
+https://github.com/NixOS/nixpkgs/issues/53672#issuecomment-463313587
 
-    # Override the build phase (to set buildFlags):
-    buildPhase = ''
-      runHook preBuild
-      runHook renameImports
-      cd go/src/${goPackagePath}
-      go install -a -installsuffix cgo -ldflags="-X ${goPackagePath}/version.Version=${version}"
-      runHook postBuild
-    '';
+###### Motivation for this change
 
-    postInstall = ''
-      mv $bin/bin/workflow-cli $bin/bin/deis
-    '';
+###### Things done
 
-    goDeps = /home/alexj/Documents/Golang/src/github.com/teamhephy/workflow-cli/deps.nix;
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-    meta = with stdenv.lib; {
-      homepage = https://teamhephy.info;
-      description = "A command line utility used to interact with the Deis open source PaaS.";
-      license = licenses.mit;
-      platforms = platforms.linux;
-      #maintainers = with maintainers; [
-      #  WhittlesJr
-      #];
-    };
-  };
-}
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55734
+base-commit: aee2dc8899ddc1636142715c5bb911d6a185073a
