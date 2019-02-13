@@ -1,75 +1,51 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] chromium: move defaults to package file
-Date: Wed, 13 Feb 2019 20:58:14 +0000
-Message-ID: <55732.patch.f91e811e44cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] cmus: move defaults to package file
+Date: Wed, 13 Feb 2019 20:58:15 +0000
+Message-ID: <55732.patch.1eea8a5f4a58@nixpkgs.nixlore.dev>
 In-Reply-To: <55732@nixpkgs.nixlore.dev>
 References: <55732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55732/commits/f91e811e44ccfdfd8190dd192145baa5670960ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55732/commits/1eea8a5f4a5837b0cb150742fbf1fb02e6d8d4b4
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This one is a bit untrivial.
 ---
- .../networking/browsers/chromium/default.nix        | 12 +++++++++---
- pkgs/top-level/all-packages.nix                     | 13 +------------
- 2 files changed, 10 insertions(+), 15 deletions(-)
+ pkgs/applications/audio/cmus/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix          | 2 --
+ 2 files changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
-index 88b0a89db4b1..c7917e923d4c 100644
---- a/pkgs/applications/networking/browsers/chromium/default.nix
-+++ b/pkgs/applications/networking/browsers/chromium/default.nix
-@@ -1,4 +1,5 @@
--{ newScope, stdenv, llvmPackages, makeWrapper, makeDesktopItem, ed
-+{ newScope, config, stdenv, llvmPackages, gcc8Stdenv, llvmPackages_7
-+, makeWrapper, makeDesktopItem, ed
- , glib, gtk3, gnome3, gsettings-desktop-schemas
+diff --git a/pkgs/applications/audio/cmus/default.nix b/pkgs/applications/audio/cmus/default.nix
+index f8c5a4e5acff..5282af654f75 100644
+--- a/pkgs/applications/audio/cmus/default.nix
++++ b/pkgs/applications/audio/cmus/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, runCommand, ncurses, pkgconfig
++{ config, stdenv, fetchFromGitHub, runCommand, ncurses, pkgconfig
+ , libiconv, CoreAudio
  
- # package customization
-@@ -10,12 +11,17 @@
- , enablePepperFlash ? false
- , enableWideVine ? false
- , cupsSupport ? true
--, pulseSupport ? false
-+, pulseSupport ? config.pulseaudio or stdenv.isLinux
- , commandLineArgs ? ""
- }:
+ , alsaSupport ? stdenv.isLinux, alsaLib ? null
+@@ -7,7 +7,7 @@
+ , jackSupport ? false, libjack ? null
+ , samplerateSupport ? jackSupport, libsamplerate ? null
+ , ossSupport ? false, alsaOss ? null
+-, pulseaudioSupport ? false, libpulseaudio ? null
++, pulseaudioSupport ? config.pulseaudio or false, libpulseaudio ? null
  
--assert stdenv.cc.isClang -> (stdenv == llvmPackages.stdenv);
- let
-+  stdenv_ = if stdenv.isAarch64 then gcc8Stdenv else llvmPackages_7.stdenv;
-+  llvmPackages_ = if stdenv.isAarch64 then llvmPackages else llvmPackages_7;
-+in let
-+  stdenv = stdenv_;
-+  llvmPackages = llvmPackages_;
-+
-   callPackage = newScope chromium;
- 
-   chromium = {
+ # TODO: add these
+ #, artsSupport
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9c38b75a17ab..59bc2d4ad18e 100644
+index 59bc2d4ad18e..e4172105b126 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -16295,18 +16295,7 @@ in
+@@ -16335,8 +16335,6 @@ in
+     inherit (darwin.apple_sdk.frameworks) CoreAudio;
+     libjack = libjack2;
+     ffmpeg = ffmpeg_2;
+-
+-    pulseaudioSupport = config.pulseaudio or false;
+   };
  
-   bookworm = callPackage ../applications/office/bookworm { };
- 
--  chromium = callPackage ../applications/networking/browsers/chromium ({
--    channel = "stable";
--    pulseSupport = config.pulseaudio or true;
--    enablePepperFlash = config.chromium.enablePepperFlash or false;
--    enableWideVine = config.chromium.enableWideVine or false;
--  } // (if stdenv.isAarch64 then {
--          stdenv = gcc8Stdenv;
--        } else {
--          llvmPackages = llvmPackages_7;
--          stdenv = llvmPackages_7.stdenv;
--        })
--   );
-+  chromium = callPackage ../applications/networking/browsers/chromium (config.chromium or {});
- 
-   chronos = callPackage ../applications/networking/cluster/chronos { };
- 
+   cmusfm = callPackage ../applications/audio/cmusfm { };
