@@ -1,17 +1,19 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: armv7l images are unable to run nixos-rebuild, nix, etc.
-Date: Wed, 13 Feb 2019 14:20:24 +0000
-Message-ID: <51798.c463215961@nixpkgs.nixlore.dev>
-In-Reply-To: <51798@nixpkgs.nixlore.dev>
-References: <51798@nixpkgs.nixlore.dev>
+Subject: Re: google-chrome-stable segfaults on image upload
+Date: Wed, 13 Feb 2019 14:24:33 +0000
+Message-ID: <51870.c463217511@nixpkgs.nixlore.dev>
+In-Reply-To: <51870@nixpkgs.nixlore.dev>
+References: <51870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51798#issuecomment-463215961
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51870#issuecomment-463217511
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> (But I am also a little confused. How did this ever work to build the armv7 images??)
+you're right - I misread your text. I was referring to the chromium version bump on nixpkgs, which doesn't change anything with google-chrome obviously.
 
-[It previously wasn't using lkl, but debugfs](https://github.com/NixOS/nixpkgs/pull/52760), hmmm, this would be an annoyance if there was a regression on an unsupported, but working, platform like armv7l; it's harder to work on, test, and fix.
+I'm currently running google-chrome-stable 72.0.3626.81 (from nixpkgs master) and didn't obsere such crashes.
+
+Can you check if bumping google-chrome-stable to its latest version (72.0.3626.97) fixes it for you?
