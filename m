@@ -1,37 +1,49 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "Austin Seipp" <aseipp@pobox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] keybase: on Linux, symlink kbfsfuse, git-remote-keybase into main package
-Date: Wed, 13 Feb 2019 05:04:39 +0000
-Message-ID: <55679@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] keybase: on Linux, symlink kbfsfuse, git-remote-keybase into main package
+Date: Wed, 13 Feb 2019 05:04:40 +0000
+Message-ID: <55679.patch.3a42a7b6ae39@nixpkgs.nixlore.dev>
+In-Reply-To: <55679@nixpkgs.nixlore.dev>
+References: <55679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55679/commits/3a42a7b6ae39164901586493587bf95e4f4a5ae6
 X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+This fixes some innocuous errors when keybase tries to detect the
+version kbfs, which it does by default now to warn of upgrade
+compatibility.  Furthermore including git-remote-keybase seems rather
+sensible, considering I (at least) expected the 'keybase' application to
+simply include these things
 
-This fixes some innocuous errors when keybase tries to detect the version kbfs, which it does by default now to warn of upgrade compatibility.  Furthermore including git-remote-keybase seems rather sensible, considering I (at least) expected the 'keybase' application to simply include these things
-
-This does have the downside of bloating the closure of `keybase` by about ~100mb on x86_64 Linux.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Austin Seipp <aseipp@pobox.com>
 ---
+ pkgs/tools/security/keybase/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55679
-base-commit: c19807e25d11d4d7cee7e588c2269c445b1bdb66
+diff --git a/pkgs/tools/security/keybase/default.nix b/pkgs/tools/security/keybase/default.nix
+index 36b7709c56a8..15fae09929b9 100644
+--- a/pkgs/tools/security/keybase/default.nix
++++ b/pkgs/tools/security/keybase/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, lib, buildGoPackage, fetchurl, cf-private
+ , AVFoundation, AudioToolbox, ImageIO, CoreMedia
+-, Foundation, CoreGraphics, MediaToolbox
++, Foundation, CoreGraphics, MediaToolbox, kbfs
+ }:
+ 
+ buildGoPackage rec {
+@@ -24,6 +24,11 @@ buildGoPackage rec {
+   ];
+   buildFlags = [ "-tags production" ];
+ 
++  postInstall = lib.optionalString stdenv.isLinux ''
++    ln -s ${kbfs}/bin/kbfsfuse           $bin/bin/kbfsfuse
++    ln -s ${kbfs}/bin/git-remote-keybase $bin/bin/git-remote-keybase
++  '';
++
+   meta = with stdenv.lib; {
+     homepage = https://www.keybase.io/;
+     description = "The Keybase official command-line utility and service.";
