@@ -1,62 +1,27 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] broot: init at 0.6.0
-Date: Wed, 13 Feb 2019 11:56:29 +0000
-Message-ID: <55695.patch.6b8f54729a59@nixpkgs.nixlore.dev>
-In-Reply-To: <55695@nixpkgs.nixlore.dev>
-References: <55695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gnome-documents: 3.30.0 -> 3.30.1
+Date: Wed, 13 Feb 2019 11:57:41 +0000
+Message-ID: <55611.rc256363644@nixpkgs.nixlore.dev>
+In-Reply-To: <55611.rc255827472@nixpkgs.nixlore.dev>
+References: <55611@nixpkgs.nixlore.dev> <55611.rc255827472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55695/commits/6b8f54729a5927a75e23aa5ddd6d07d639969b11
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55611#discussion_r256363644
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/broot/default.nix | 23 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix   |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/tools/misc/broot/default.nix
+> diff --git a/pkgs/desktops/gnome-3/apps/gnome-documents/no-network-option.patch b/pkgs/desktops/gnome-3/apps/gnome-documents/no-network-option.patch
+> @@ -0,0 +1,21 @@
+> [...]
+> +--- a/meson.build
+> ++++ b/meson.build
+> +@@ -30,7 +30,7 @@ documents_pkglibdir = join_paths(documents_libdir, meson.project_name())
+> +
+> + documents_schemadir = join_paths(documents_datadir, 'glib-2.0', 'schemas')
+> +
+> +-if not get_option('buildtype').contains('plain')
+> ++if not get_option('no_network')
 
-diff --git a/pkgs/tools/misc/broot/default.nix b/pkgs/tools/misc/broot/default.nix
-new file mode 100644
-index 000000000000..d09f313e147d
---- /dev/null
-+++ b/pkgs/tools/misc/broot/default.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, rustPlatform, fetchFromGitHub }:
-+
-+rustPlatform.buildRustPackage rec {
-+  name = "broot-${version}";
-+  version = "0.6.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "Canop";
-+    repo = "broot";
-+    rev = "v${version}";
-+    sha256 = "192qqlqym8lpskh6f7sf5fanybjwhdqs1cgl6mqm35763fa5jrdj";
-+  };
-+
-+  cargoSha256 = "059iylnkjb7lxxs9v2b6h05nidwgcj6kqyhcq58lalkhb63srb1q";
-+
-+  meta = with stdenv.lib; {
-+    description = "An interactive tree view, a fuzzy search, a balanced BFS descent and customizable commands";
-+    homepage = "https://github.com/Canop/broot";
-+    maintainers = with maintainers; [ magnetophon ];
-+    license = with licenses; [ mit ];
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 821f9c7cb139..e7d26b4cd142 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1004,6 +1004,8 @@ in
-   };
-   bro = callPackage ../applications/networking/ids/bro { };
- 
-+  broot = callPackage ../tools/misc/broot { };
-+
-   bruteforce-luks = callPackage ../tools/security/bruteforce-luks { };
- 
-   breakpointHook = assert stdenv.isLinux;
+Hmm, setup hook should probably add [`nodownload`](http://mesonbuild.com/Subprojects.html#commandline-options) to `mesonFlags`. But since the dist tarball already includes the submodule, it is probably not downloaded anyway.
