@@ -1,23 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "jD91mZM2" <jD91mZM2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/xserver: drop intel from videoDrivers
-Date: Wed, 13 Feb 2019 19:58:28 +0000
-Message-ID: <55583.c463345262@nixpkgs.nixlore.dev>
-In-Reply-To: <55583@nixpkgs.nixlore.dev>
-References: <55583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] x11docker: init at 5.4.1
+Date: Wed, 13 Feb 2019 20:12:04 +0000
+Message-ID: <55723.c463350071@nixpkgs.nixlore.dev>
+In-Reply-To: <55723@nixpkgs.nixlore.dev>
+References: <55723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55583#issuecomment-463345262
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55723#issuecomment-463350071
+X-GitHub-Login: jD91mZM2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@volth thanks. It seems to look for OpenCL configuration in a place defined relative to `libGL`. Adding `beignet` to the packages for `opengl-driver` `buildEnv` seems to help.
-```
-Using default runtime: v4.0.30319
-Id:0 Name:Intel(R) HD Graphics IvyBridge M GT2
-    PreferredGroupSizeMultiple:16 ComputeUnits:16 ClockFrequency:1000
-    MaxConstantBufferSize:134217728 MaxConstantArgs:8 MaxMemAllocSize:1610612736
-```
-
-@vcunat by now I mostly collect information for release notes.
+IIRC, there *is* a separation of dev/bin outputs possible, maybe I can use it to further difference outputs of nxagent/nxproxy/libs? I'll check it out later
