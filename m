@@ -1,27 +1,26 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mpisanko" <mpisanko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pythonPackages.aplpy: init at 2.0.3
-Date: Wed, 13 Feb 2019 16:00:48 +0000
-Message-ID: <55711.rc256463086@nixpkgs.nixlore.dev>
-In-Reply-To: <55711.rc256454076@nixpkgs.nixlore.dev>
-References: <55711@nixpkgs.nixlore.dev> <55711.rc256454076@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] upgrade leiningen to latest (2.9.0)
+Date: Wed, 13 Feb 2019 16:01:19 +0000
+Message-ID: <55714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55711#discussion_r256463086
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55714
+X-GitHub-Login: mpisanko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aplpy/default.nix b/pkgs/development/python-modules/aplpy/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +, reproject
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "aplpy";
-> +  version = "2.0rc2";
-> +
-> +  doCheck = false; # the tests requires several pytest plugins that are not in nixpkgs
+###### Motivation for this change
+Upgrade leiningen to latest (2.9.0)
 
-You can use https://github.com/costrouc/nixpkgs-dev-tools to make it easier.
+###### Things done
+
+- Built on platform(s)
+- [x] NixOS
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55714
+base-commit: 14873179106072ff183664aecea9752301aa34d0
