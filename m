@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: allowUnfreePredicate steam not working
-Date: Wed, 13 Feb 2019 08:49:34 +0000
-Message-ID: <55678.c463111495@nixpkgs.nixlore.dev>
-In-Reply-To: <55678@nixpkgs.nixlore.dev>
-References: <55678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocaml: init at 4.08.0+beta1
+Date: Wed, 13 Feb 2019 09:10:08 +0000
+Message-ID: <55570.c463118250@nixpkgs.nixlore.dev>
+In-Reply-To: <55570@nixpkgs.nixlore.dev>
+References: <55570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55678#issuecomment-463111495
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55570#issuecomment-463118250
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-… and with `hasPrefix` it would be enough to just say `steam-`
+@GrahamcOfBorg build ocaml-ng.ocamlPackages_4_08.ocaml
