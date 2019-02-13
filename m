@@ -1,15 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.yojson: 1.4.1 -> 1.6.0
-Date: Wed, 13 Feb 2019 12:11:44 +0000
-Message-ID: <55694.c463176751@nixpkgs.nixlore.dev>
-In-Reply-To: <55694@nixpkgs.nixlore.dev>
-References: <55694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gnome-documents: 3.30.0 -> 3.30.1
+Date: Wed, 13 Feb 2019 12:17:59 +0000
+Message-ID: <55611.rc256369770@nixpkgs.nixlore.dev>
+In-Reply-To: <55611.rc255827472@nixpkgs.nixlore.dev>
+References: <55611@nixpkgs.nixlore.dev> <55611.rc255827472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55694#issuecomment-463176751
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55611#discussion_r256369770
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build acgtk eff fstar google-drive-ocamlfuse jackline pyre satysfi stog
+> diff --git a/pkgs/desktops/gnome-3/apps/gnome-documents/no-network-option.patch b/pkgs/desktops/gnome-3/apps/gnome-documents/no-network-option.patch
+> @@ -0,0 +1,21 @@
+> [...]
+> +--- a/meson.build
+> ++++ b/meson.build
+> +@@ -30,7 +30,7 @@ documents_pkglibdir = join_paths(documents_libdir, meson.project_name())
+> +
+> + documents_schemadir = join_paths(documents_datadir, 'glib-2.0', 'schemas')
+> +
+> +-if not get_option('buildtype').contains('plain')
+> ++if not get_option('no_network')
+
+As for the total control, it would be nice if the flags from stdenv were used. For example, it would be nice if we could just use `enableDebugging` without having to `overrideAttrs` the build type to debug.
