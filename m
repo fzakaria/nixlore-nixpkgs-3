@@ -1,19 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] all-packages.nix: move defaults to package files continues
-Date: Wed, 13 Feb 2019 21:06:15 +0000
-Message-ID: <55732.r203446940@nixpkgs.nixlore.dev>
-In-Reply-To: <55732@nixpkgs.nixlore.dev>
-References: <55732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] x11docker: init at 5.4.1
+Date: Wed, 13 Feb 2019 21:11:01 +0000
+Message-ID: <55723.c463372611@nixpkgs.nixlore.dev>
+In-Reply-To: <55723@nixpkgs.nixlore.dev>
+References: <55723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55732#pullrequestreview-203446940
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55723#issuecomment-463372611
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> You also need to patch shebangs
 
-I want to wait for objections, not just for ofborg, but I do like this
-
-Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
+this will come for free by not using `phases = ` which disables the default fixupPhase.
