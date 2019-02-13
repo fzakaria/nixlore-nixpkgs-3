@@ -1,17 +1,32 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel: set BAZEL_USE_CPP_ONLY_TOOLCHAIN=1 on Darwin
-Date: Wed, 13 Feb 2019 14:31:38 +0000
-Message-ID: <55582.c463220095@nixpkgs.nixlore.dev>
-In-Reply-To: <55582@nixpkgs.nixlore.dev>
-References: <55582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/roundcube: more options
+Date: Wed, 13 Feb 2019 14:43:59 +0000
+Message-ID: <55706.c463224896@nixpkgs.nixlore.dev>
+In-Reply-To: <55706@nixpkgs.nixlore.dev>
+References: <55706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55582#issuecomment-463220095
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55706#issuecomment-463224896
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you point me to documentation about why that variable is necessary and in which cases it has to be set?
+> I can see that @Ma27 worked too on the module. How can I merge our work without break the master ? :)
 
-I’ve [seen it in `rules_haskell`](https://github.com/tweag/rules_haskell/blob/e08bb91ef379b2215808f0cc60b6dfee30c09ac2/shell.nix#L6) but the linked issue is not very enlightening.
+You should go back to your first commit (4c4f068c1496ba50d516402aca27486fde43dd2c) and then run something like `git rebase master`.
+
+I didn't go through the changes (yet) so I don't know if there will be any conflicts. If you need assistance with resolving those, feelf ree to ping me.
+
+> PS : I'm searching how to use a passwordFile option also and don't stock password on store.
+
+You could read it with [`file_get_contents`](https://secure.php.net/manual/en/function.file-get-contents.php):
+```nix
+{
+  environment.etc."roundcube/config.inc.php".text = ''
+    <?php
+    $config['smtp_pass'] = file_get_contents('${cfg.smtpPasswordFile}');
+  '';
+}
+```
+Please keep in mind that `file_get_contents` returns false and only yields a warning and this needs some better error handling.
