@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode: fix rpath for native modules
-Date: Sun, 10 Feb 2019 19:52:43 +0000
-Message-ID: <52419.merged.1549828363@nixpkgs.nixlore.dev>
-In-Reply-To: <52419@nixpkgs.nixlore.dev>
-References: <52419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildkit: init at v0.4.0
+Date: Wed, 13 Feb 2019 01:46:55 +0000
+Message-ID: <52441.c463020460@nixpkgs.nixlore.dev>
+In-Reply-To: <52441@nixpkgs.nixlore.dev>
+References: <52441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52419
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52441#issuecomment-463020460
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d9b14864a54ebdb4d36961226bd5260996ada2eb.
+ping @worldofpeace
