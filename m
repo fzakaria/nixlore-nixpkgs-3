@@ -1,34 +1,61 @@
-From: "hhm0" <hhm0@users.noreply.github.com>
+From: "hhm" <heehooman+vcs-ci@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bbe: init at 0.2.2
-Date: Thu, 14 Feb 2019 04:56:19 +0000
-Message-ID: <55748@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bbe: init at 0.2.2
+Date: Thu, 14 Feb 2019 04:56:20 +0000
+Message-ID: <55748.patch.300094d2aa66@nixpkgs.nixlore.dev>
+In-Reply-To: <55748@nixpkgs.nixlore.dev>
+References: <55748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55748/commits/300094d2aa669e6018be7ea78f2577be91132825
 X-GitHub-Login: hhm0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Adds [bbe](http://bbe-.sourceforge.net/), a sed-like binary block editor.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/bbe/default.nix | 22 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/tools/misc/bbe/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55748
-base-commit: 30c84f59ddbd7c29235a5ac2445b74b688b69f52
+diff --git a/pkgs/tools/misc/bbe/default.nix b/pkgs/tools/misc/bbe/default.nix
+new file mode 100644
+index 000000000000..ecff2459ef26
+--- /dev/null
++++ b/pkgs/tools/misc/bbe/default.nix
+@@ -0,0 +1,22 @@
++{ stdenv , fetchurl, autoreconfHook }:
++stdenv.mkDerivation rec {
++  name = "bbe-${version}";
++  version = "0.2.2";
++
++  src = fetchurl {
++    url = "mirror://sourceforge/bbe-/${version}/bbe-${version}.tar.gz";
++    sha256 = "1nyxdqi4425sffjrylh7gl57lrssyk4018afb7mvrnd6fmbszbms";
++  };
++
++  nativeBuildInputs = [ autoreconfHook ];
++
++  outputs = [ "out" "doc" ];
++
++  meta = with stdenv.lib; {
++    description = "A sed-like editor for binary files";
++    homepage = "http://bbe-.sourceforge.net/";
++    license = licenses.gpl2Plus;
++    platforms = platforms.linux;
++    maintainers = [ maintainers.hhm ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ee950c438775..6a7a3eec4d52 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1726,6 +1726,8 @@ in
+ 
+   bats = callPackage ../development/interpreters/bats { };
+ 
++  bbe = callPackage ../tools/misc/bbe { };
++
+   bdsync = callPackage ../tools/backup/bdsync { };
+ 
+   beanstalkd = callPackage ../servers/beanstalkd { };
