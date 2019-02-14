@@ -1,34 +1,37 @@
-From: "Daiderd Jordan" <daiderd@gmail.com>
+From: "dylex" <dylex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.conduit-extra: fix darwin sandbox build
-Date: Thu, 14 Feb 2019 19:27:22 +0000
-Message-ID: <55777.patch.34726a8139ec@nixpkgs.nixlore.dev>
-In-Reply-To: <55777@nixpkgs.nixlore.dev>
-References: <55777@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sympow: fix patch url to working revision
+Date: Thu, 14 Feb 2019 19:29:39 +0000
+Message-ID: <55778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55777/commits/34726a8139ecde1b1337d430d49ae57dea6ded8b
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55778
+X-GitHub-Login: dylex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tests depend on localhost networking and get stuck otherwise.
----
- pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+fix_pointer_initialization2.patch no longer exists on trunk in arch repo -- download from a fixed older revision where it did.
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 4391f7b6f46a..e13f87ed6d62 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -151,6 +151,10 @@ self: super: {
-   # dontCheck due to https://github.com/haskell/vector/issues/138
-   vector = dontCheck (if pkgs.stdenv.isi686 then appendConfigureFlag super.vector "--ghc-options=-msse2" else super.vector);
- 
-+  conduit-extra = if pkgs.stdenv.isDarwin
-+    then super.conduit-extra.overrideAttrs (drv: { __darwinAllowLocalNetworking = true; })
-+    else super.conduit-extra;
-+
-   # Fix Darwin build.
-   halive = if pkgs.stdenv.isDarwin
-     then addBuildDepend super.halive pkgs.darwin.apple_sdk.frameworks.AppKit
+###### Motivation for this change
+
+Building sympow fails with 404 for patch download.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55778
+base-commit: b7947a011bbd50b0f88b27c434d72d3cea1ba515
