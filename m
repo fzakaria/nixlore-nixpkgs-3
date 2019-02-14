@@ -1,15 +1,26 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "cleverca22" <cleverca22@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg.bitmap: 1.0.8 -> 1.0.9
-Date: Thu, 14 Feb 2019 22:16:05 +0000
-Message-ID: <55594.merged.1550182565@nixpkgs.nixlore.dev>
-In-Reply-To: <55594@nixpkgs.nixlore.dev>
-References: <55594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] improve perl shebang lines by switching to `use lib ...;`
+Date: Thu, 14 Feb 2019 22:18:09 +0000
+Message-ID: <55786.rc257035796@nixpkgs.nixlore.dev>
+In-Reply-To: <55786.rc257022051@nixpkgs.nixlore.dev>
+References: <55786@nixpkgs.nixlore.dev> <55786.rc257022051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55594
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55786#discussion_r257035796
+X-GitHub-Login: cleverca22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 91047d75e12f38a998a9bfc2b9eccf5174b6eeb3.
+> diff --git a/pkgs/development/perl-modules/generic/builder.sh b/pkgs/development/perl-modules/generic/builder.sh
+> @@ -17,7 +19,14 @@ preConfigure() {
+>              first=$(dd if="$fn" count=2 bs=1 2> /dev/null)
+>              if test "$first" = "#!"; then
+>                  echo "patching $fn..."
+> -                sed -i "$fn" -e "s|^#\!\(.*[ /]perl.*\)$|#\!\1$perlFlags|"
+> +                # TODO, handle this better?
+> +                # `perl5.28.1-Test-Simple-1.302141` bakes line numbers into the expected errors in tests
+> +                # inserting a "use lib ...;\n" into the file offsets everything and makes the tests fail
+> +                if [[ "$name" == *"Test-Simpl"* ]]; then
+
+better solution, just patch things after testing!
