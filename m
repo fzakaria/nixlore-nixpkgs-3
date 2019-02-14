@@ -1,50 +1,38 @@
-From: "Matthieu Coudron" <mattator@gmail.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] adding to bcc'
-Date: Thu, 14 Feb 2019 10:25:35 +0000
-Message-ID: <55755.patch.15434f0728f1@nixpkgs.nixlore.dev>
-In-Reply-To: <55755@nixpkgs.nixlore.dev>
-References: <55755@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] firefox: 65.0 -> 65.0.1, firefox-esr-60: 60.5.0esr -> 60.5.1esr
+Date: Thu, 14 Feb 2019 10:31:44 +0000
+Message-ID: <55756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55755/commits/15434f0728f1cd42b61b773139437498267dbd7b
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55756
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/bcc/default.nix | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/bcc/default.nix b/pkgs/os-specific/linux/bcc/default.nix
-index d66c5dad7716..fbabf45c8f2c 100644
---- a/pkgs/os-specific/linux/bcc/default.nix
-+++ b/pkgs/os-specific/linux/bcc/default.nix
-@@ -70,6 +70,27 @@ python.pkgs.buildPythonApplication rec {
-   '';
- 
-   meta = with stdenv.lib; {
-+
-+    # TODO adapt my own config
-+  #bpfConfigStructured = {
-+  #  #prev.pkgs.linuxPackages.bcc.kernelExtraConfig or
-+  #  BPF = yes;
-+  #  BPF_JIT_ALWAYS_ON = yes;
-+  #  NETFILTER_XTABLES = yes;
-+  #  NETFILTER_XT_MATCH_BPF = yes;
-+  #  BPF_SYSCALL = yes;
-+  #  NET_CLS_BPF = yes;
-+  #  NET_ACT_BPF = yes;
-+  #  HAVE_EBPF_JIT = yes;
-+  #  BPF_JIT = yes;
-+  #  BPF_EVENTS = yes;
-+  #  KPROBES                = yes;
-+  #  KPROBES_ON_FTRACE      = yes;
-+  #  HAVE_KPROBES           = yes;
-+  #  HAVE_KPROBES_ON_FTRACE = yes;
-+  #  KPROBE_EVENTS          = yes;
-+  #};
-+    requiredKernelConfig = [ (stdenv.lib.kernel.isEnabled "OPENVSWITCH") ];
-     description = "Dynamic Tracing Tools for Linux";
-     homepage = https://iovisor.github.io/bcc/;
-     license = licenses.asl20;
+Firefox did another point (security) update…
+
+https://mozilla.org/en-US/firefox/60.5.1/releasenotes
+https://mozilla.org/en-US/firefox/65.0.1/releasenotes
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55756
+base-commit: 53a73b0914b33407d966575528f5358b90e635b8
