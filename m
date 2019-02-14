@@ -1,31 +1,36 @@
-From: "tilpner" <tilpner@users.noreply.github.com>
+From: "tilpner" <till@hoeppner.ws>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] riot-web: 0.17.9 -> 1.0.0
-Date: Thu, 14 Feb 2019 18:47:30 +0000
-Message-ID: <55775@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] riot-web: 0.17.9 -> 1.0.0
+Date: Thu, 14 Feb 2019 18:47:31 +0000
+Message-ID: <55775.patch.d1476e21a967@nixpkgs.nixlore.dev>
+In-Reply-To: <55775@nixpkgs.nixlore.dev>
+References: <55775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55775/commits/d1476e21a9674680d870e686c3b5921418256d5f
 X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../networking/instant-messengers/riot/riot-web.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55775
-base-commit: 0ac83f0857c2edfb79572361fb2673725ff762b3
+diff --git a/pkgs/applications/networking/instant-messengers/riot/riot-web.nix b/pkgs/applications/networking/instant-messengers/riot/riot-web.nix
+index d9f26fa72b0f..53f93b01b1f4 100644
+--- a/pkgs/applications/networking/instant-messengers/riot/riot-web.nix
++++ b/pkgs/applications/networking/instant-messengers/riot/riot-web.nix
+@@ -3,11 +3,11 @@
+ let configFile = writeText "riot-config.json" conf; in
+ stdenv.mkDerivation rec {
+   name= "riot-web-${version}";
+-  version = "0.17.9";
++  version = "1.0.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/vector-im/riot-web/releases/download/v${version}/riot-v${version}.tar.gz";
+-    sha256 = "1k7664b0yxvzc7l8mnh9a0kqi8qfj6rdjblfksrd3wg8hdrb7wb1";
++    sha256 = "1rnr6c8qwf8hy1d197xb40f5ajhqdm9sd65n1d9h2x036dqiic7i";
+   };
+ 
+   installPhase = ''
