@@ -1,17 +1,17 @@
-From: "tilpner" <tilpner@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] appimageTools: init
-Date: Thu, 14 Feb 2019 20:24:39 +0000
-Message-ID: <54693.c463780664@nixpkgs.nixlore.dev>
-In-Reply-To: <54693@nixpkgs.nixlore.dev>
-References: <54693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.scikit-build: init at 0.8.1
+Date: Thu, 14 Feb 2019 20:56:23 +0000
+Message-ID: <54890.c463792648@nixpkgs.nixlore.dev>
+In-Reply-To: <54890@nixpkgs.nixlore.dev>
+References: <54890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54693#issuecomment-463780664
-X-GitHub-Login: tilpner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54890#issuecomment-463792648
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pinage404 You can use the standardnotes PR referenced above as an example. You would have to copy `appimageTools` to your machine manually, or work from my nixpkgs branch.
+@FlorianFranzen Thank you for your patience!
 
-(I will do docs Soon™)
+@GrahamcOfBorg build python2.pkgs.scikit-build
