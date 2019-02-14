@@ -1,38 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] python: qiskit: 0.6.1 -> 0.7.2
-Date: Thu, 14 Feb 2019 10:35:08 +0000
-Message-ID: <55757.patch.761bc897b8ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] python: QtPy: 1.5.2 -> 1.6.0
+Date: Thu, 14 Feb 2019 10:35:09 +0000
+Message-ID: <55757.patch.6a19c3b26103@nixpkgs.nixlore.dev>
 In-Reply-To: <55757@nixpkgs.nixlore.dev>
 References: <55757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55757/commits/761bc897b8ac7f4ac249e27bf4c16466a4b1e835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55757/commits/6a19c3b261038f0ae195df90a07acf79ead9d5b3
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/qiskit/default.nix | 4 ++--
+ pkgs/development/python-modules/qtpy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qiskit/default.nix b/pkgs/development/python-modules/qiskit/default.nix
-index 1938cb37c75a..128696bd79cc 100644
---- a/pkgs/development/python-modules/qiskit/default.nix
-+++ b/pkgs/development/python-modules/qiskit/default.nix
-@@ -21,13 +21,13 @@
+diff --git a/pkgs/development/python-modules/qtpy/default.nix b/pkgs/development/python-modules/qtpy/default.nix
+index a2e261284d83..ecc531d82cec 100644
+--- a/pkgs/development/python-modules/qtpy/default.nix
++++ b/pkgs/development/python-modules/qtpy/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "qiskit";
--  version = "0.6.1";
-+  version = "0.7.2";
- 
-   disabled = !isPy3k;
+   pname = "QtPy";
+-  version = "1.5.2";
++  version = "1.6.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "601e8db4db470593b94a32495c6e90e2db11a9382817a34584520573a7b8cc38";
-+    sha256 = "08c7f7ccd32a5cb0c0a0c4f63d6ff068d659c9c0b51e2df6f2054e586e8bfa19";
+-    sha256 = "1kdbr8kwryjskhs6mp11jj02h4jdxvlzbzdn1chw30kcb280ysac";
++    sha256 = "fd5c09655e58bf3a013d2940e71f069732ed67f056d4dcb2b0609a3ecd9b320f";
    };
  
-   buildInputs = [ cmake ]
+   # no concrete propagatedBuildInputs as multiple backends are supposed
