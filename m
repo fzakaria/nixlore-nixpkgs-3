@@ -1,10 +1,12 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/switch-test: Ensures the test fails on failure
-Date: Thu, 14 Feb 2019 03:34:33 +0000
-Message-ID: <55744@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/switch-test: Ensures the test fails on failure
+Date: Thu, 14 Feb 2019 03:34:34 +0000
+Message-ID: <55744.patch.5009f421139a@nixpkgs.nixlore.dev>
+In-Reply-To: <55744@nixpkgs.nixlore.dev>
+References: <55744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55744/commits/5009f421139affe8aa8cab8aeacef8c5c4fc0fd1
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,21 +22,31 @@ oh no
 
 The added wrapper script will still output everything to stderr, while
 passing failures to the test harness.
-
-###### Things done
-
-This was verified as failing by failing to fail (whew) with the kernel regression in #53672. With this fix applied, and the proper kernel update applied (revert the kernel upgrade revert) it will fail as expected.
-
-
-- ✔️ Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - ✔️ NixOS
-- ✔️ Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- ✔️ Assured whether relevant documentation is up to date
-- ✔️ Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/tests/switch-test.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55744
-base-commit: ac29d96d25ac361a083a27f2f4a57f52d2817c20
+diff --git a/nixos/tests/switch-test.nix b/nixos/tests/switch-test.nix
+index 32010838e67b..0dba3697980f 100644
+--- a/nixos/tests/switch-test.nix
++++ b/nixos/tests/switch-test.nix
+@@ -18,8 +18,17 @@ import ./make-test.nix ({ pkgs, ...} : {
+   testScript = {nodes, ...}: let
+     originalSystem = nodes.machine.config.system.build.toplevel;
+     otherSystem = nodes.other.config.system.build.toplevel;
++
++    # Ensures failures pass through using pipefail, otherwise failing to
++    # switch-to-configuration is hidden by the success of `tee`.
++    stderrRunner = pkgs.writeScript "stderr-runner" ''
++      #! ${pkgs.stdenv.shell}
++      set -e
++      set -o pipefail
++      exec env -i "$@" | tee /dev/stderr
++    '';
+   in ''
+-    $machine->succeed("env -i ${originalSystem}/bin/switch-to-configuration test | tee /dev/stderr");
+-    $machine->succeed("env -i ${otherSystem}/bin/switch-to-configuration test | tee /dev/stderr");
++    $machine->succeed("${stderrRunner} ${originalSystem}/bin/switch-to-configuration test");
++    $machine->succeed("${stderrRunner} ${otherSystem}/bin/switch-to-configuration test");
+   '';
+ })
