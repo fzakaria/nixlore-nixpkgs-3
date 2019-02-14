@@ -1,19 +1,17 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "haslersn" <haslersn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] default to including "man" in outputsToInstall
-Date: Thu, 31 Jan 2019 20:15:34 +0000
-Message-ID: <35884.c459489703@nixpkgs.nixlore.dev>
-In-Reply-To: <35884@nixpkgs.nixlore.dev>
-References: <35884@nixpkgs.nixlore.dev>
+Subject: Re: nix run doesn't set PYTHONPATH
+Date: Thu, 14 Feb 2019 20:57:45 +0000
+Message-ID: <35627.c463793192@nixpkgs.nixlore.dev>
+In-Reply-To: <35627@nixpkgs.nixlore.dev>
+References: <35627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35884#issuecomment-459489703
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35627#issuecomment-463793192
+X-GitHub-Login: haslersn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dezgeg I'm pretty sure `programs.man.enable` is not affected by this.
+> The purpose of `nix-shell` and `nix run` is different. The former is used for development purposes and therefore runs a setup hook which sets up `PYTHONPATH`. The latter is solely for running applications and therefore does not.
 
-If I'm not mistaken the outputs of system packages are determined by `environment.extraOutputsToInstall`, not individual package metadata. So if that's correct this only affects `nix-env -i`.
-
-EDIT: Looks like buildEnv does look at both, but `/share/man` paths are not included by default so it should still be ignored.
+`nix` is the more modern command (allowing e.g. positional parameters with `nix run [..] -c`). It would be nice to also have that modern CLI for `nix-build`/`nix-shell`.
