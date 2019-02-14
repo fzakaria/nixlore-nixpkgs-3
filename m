@@ -1,68 +1,52 @@
 From: "Lorenzo Manacorda" <lorenzo@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ledger-udev-rules: init at unstable-2019-02-13
-Date: Thu, 14 Feb 2019 00:34:55 +0000
-Message-ID: <55741.patch.04cb60bc8699@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/ledger: init
+Date: Thu, 14 Feb 2019 00:34:56 +0000
+Message-ID: <55741.patch.1bc0d79650bd@nixpkgs.nixlore.dev>
 In-Reply-To: <55741@nixpkgs.nixlore.dev>
 References: <55741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55741/commits/04cb60bc8699f0d0fbd477e28d8d58ecf0e82aaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55741/commits/1bc0d79650bd1b5a47b437852be39cffc4d5834e
 X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../linux/ledger-udev-rules/default.nix       | 29 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/os-specific/linux/ledger-udev-rules/default.nix
+ nixos/modules/hardware/ledger.nix | 14 ++++++++++++++
+ nixos/modules/module-list.nix     |  1 +
+ 2 files changed, 15 insertions(+)
+ create mode 100644 nixos/modules/hardware/ledger.nix
 
-diff --git a/pkgs/os-specific/linux/ledger-udev-rules/default.nix b/pkgs/os-specific/linux/ledger-udev-rules/default.nix
+diff --git a/nixos/modules/hardware/ledger.nix b/nixos/modules/hardware/ledger.nix
 new file mode 100644
-index 000000000000..28027fd4510a
+index 000000000000..41abe74315a0
 --- /dev/null
-+++ b/pkgs/os-specific/linux/ledger-udev-rules/default.nix
-@@ -0,0 +1,29 @@
-+{ stdenv, fetchFromGitHub }:
++++ b/nixos/modules/hardware/ledger.nix
+@@ -0,0 +1,14 @@
++{ config, lib, pkgs, ... }:
 +
-+stdenv.mkDerivation rec {
-+  pname = "ledger-udev-rules";
-+  version = "unstable-2019-02-13";
++with lib;
 +
-+  src = fetchFromGitHub {
-+    owner = "LedgerHQ";
-+    repo = "udev-rules";
-+    rev = "20cc1651eb551c4855aaa56628c77eaeb3031c22";
-+    sha256 = "0riydkc4in10pv4qlrvbg3w78qsvxly5caa3zwyqcmsm5fmprqky";
-+  };
++let
++  cfg = config.hardware.ledger;
 +
-+  dontBuild = true;
-+  dontConfigure = true;
++in {
++  options.hardware.ledger.enable = mkEnableOption "udev rules for Ledger devices";
 +
-+  installPhase = ''
-+    mkdir -p $out/lib/udev/rules.d
-+    cp 20-hw1.rules $out/lib/udev/rules.d/20-ledger.rules
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "udev rules for Ledger devices";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ asymmetric ];
-+    platforms = platforms.linux;
-+    homepage = https://github.com/LedgerHQ/udev-rules;
++  config = mkIf cfg.enable {
++    services.udev.packages = [ pkgs.ledger-udev-rules ];
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6112ff44e6ec..0501cc2f23b2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15634,6 +15634,8 @@ in
- 
-   league-of-moveable-type = callPackage ../data/fonts/league-of-moveable-type {};
- 
-+  ledger-udev-rules = callPackage ../os-specific/linux/ledger-udev-rules {};
-+
-   inherit (callPackages ../data/fonts/redhat-liberation-fonts { })
-     liberation_ttf_v1
-     liberation_ttf_v2
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 75217581a944..32b3f14e82df 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -44,6 +44,7 @@
+   ./hardware/digitalbitbox.nix
+   ./hardware/sensor/iio.nix
+   ./hardware/ksm.nix
++  ./hardware/ledger.nix
+   ./hardware/mcelog.nix
+   ./hardware/network/b43.nix
+   ./hardware/nitrokey.nix
