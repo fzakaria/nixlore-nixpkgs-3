@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] python: pyaml: 17.12.1 -> 18.11.0
-Date: Thu, 14 Feb 2019 10:34:15 +0000
-Message-ID: <55757.patch.f87f1c2c121f@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] python: pyasn1-modules: 0.2.3 -> 0.2.4
+Date: Thu, 14 Feb 2019 10:34:16 +0000
+Message-ID: <55757.patch.e51bf41f44c7@nixpkgs.nixlore.dev>
 In-Reply-To: <55757@nixpkgs.nixlore.dev>
 References: <55757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55757/commits/f87f1c2c121f75d1d85b8a2593241982fd3f7465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55757/commits/e51bf41f44c715091566d7b6b766215a5ff61af2
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyaml/default.nix | 4 ++--
+ pkgs/development/python-modules/pyasn1-modules/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyaml/default.nix b/pkgs/development/python-modules/pyaml/default.nix
-index fd1866d22f43..927963cec8d2 100644
---- a/pkgs/development/python-modules/pyaml/default.nix
-+++ b/pkgs/development/python-modules/pyaml/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/development/python-modules/pyasn1-modules/default.nix b/pkgs/development/python-modules/pyasn1-modules/default.nix
+index 96304606cdfa..0bef3f9e69f5 100644
+--- a/pkgs/development/python-modules/pyasn1-modules/default.nix
++++ b/pkgs/development/python-modules/pyasn1-modules/default.nix
+@@ -2,12 +2,12 @@
  
  buildPythonPackage rec {
-   pname = "pyaml";
--  version = "17.12.1";
-+  version = "18.11.0";
+   pname = "pyasn1-modules";
+-  version = "0.2.3";
++  version = "0.2.4";
+   disabled = isPyPy;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "66623c52f34d83a2c0fc963e08e8b9d0c13d88404e3b43b1852ef71eda19afa3";
-+    sha256 = "b96292cc409e0f222b6fecff96afd2e19cfab5d1f2606344907751d42301263a";
+-    sha256 = "d14fcb29dabecba3d7b360bf72327c26c385248a5d603cf6be5f566ce999b261";
++    sha256 = "a52090e8c5841ebbf08ae455146792d9ef3e8445b21055d3a3b7ed9c712b7c7c";
    };
  
-   propagatedBuildInputs = [ pyyaml ];
+   propagatedBuildInputs = [ pyasn1 ];
