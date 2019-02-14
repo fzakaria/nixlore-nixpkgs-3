@@ -1,45 +1,62 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] aws-sdk-cpp: 1.6.52 -> 1.7.49; add aws-checksums, aws-c-common, aws-c-event-stream
-Date: Thu, 14 Feb 2019 09:46:17 +0000
-Message-ID: <55754@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] aws-c-common: init at 0.3.2
+Date: Thu, 14 Feb 2019 09:46:18 +0000
+Message-ID: <55754.patch.5967ac107acb@nixpkgs.nixlore.dev>
+In-Reply-To: <55754@nixpkgs.nixlore.dev>
+References: <55754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55754/commits/5967ac107acb0a1d0016b0c06016f5b3289bfa26
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes #54546.
-
-Since 1.7.0 it requires new aws-c* dependencies:
-https://github.com/aws/aws-sdk-cpp/releases/tag/1.7.0
-https://github.com/aws/aws-sdk-cpp/commit/ffd81252bec92f3e0587e144b07c05f8aed28eb1
-
-New packages are single-output because they install only development files and small static libraries.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../libraries/aws-c-common/default.nix        | 23 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/libraries/aws-c-common/default.nix
 
-Please test on macOS!
-
-/cc maintainer @edolstra
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55754
-base-commit: 53a73b0914b33407d966575528f5358b90e635b8
+diff --git a/pkgs/development/libraries/aws-c-common/default.nix b/pkgs/development/libraries/aws-c-common/default.nix
+new file mode 100644
+index 000000000000..9b9909c3835e
+--- /dev/null
++++ b/pkgs/development/libraries/aws-c-common/default.nix
+@@ -0,0 +1,23 @@
++{ lib, stdenv, fetchFromGitHub, cmake }:
++
++stdenv.mkDerivation rec {
++  pname = "aws-c-common";
++  version = "0.3.2";
++
++  src = fetchFromGitHub {
++    owner = "awslabs";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "169ha105qgcvj93hf1bhlya2nlwh8g5fvypd6whfjs9k0hqddi0c";
++  };
++
++  nativeBuildInputs = [ cmake ];
++
++  meta = with lib; {
++    description = "AWS SDK for C common core";
++    homepage = https://github.com/awslabs/aws-c-common;
++    license = licenses.asl20;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ orivej eelco ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b660681a6b84..95d9201881d6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9343,6 +9343,8 @@ in
+     inherit (darwin.apple_sdk.frameworks) AudioUnit CoreServices;
+   };
+ 
++  aws-c-common = callPackage ../development/libraries/aws-c-common { };
++
+   aws-sdk-cpp = callPackage ../development/libraries/aws-sdk-cpp {
+     inherit (darwin.apple_sdk.frameworks) CoreAudio AudioToolbox;
+   };
