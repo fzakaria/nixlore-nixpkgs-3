@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] python: pvlib: 0.6.0 -> 0.6.1
-Date: Thu, 14 Feb 2019 10:34:13 +0000
-Message-ID: <55757.patch.03ee1da58948@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] python: scrypt: 0.8.6 -> 0.8.13
+Date: Thu, 14 Feb 2019 10:34:14 +0000
+Message-ID: <55757.patch.996e6843e848@nixpkgs.nixlore.dev>
 In-Reply-To: <55757@nixpkgs.nixlore.dev>
 References: <55757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55757/commits/03ee1da58948f07582aa62ac25ad4c5c711111ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55757/commits/996e6843e8482f4b34da398910feac8a08e1be79
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pvlib/default.nix | 4 ++--
+ pkgs/development/python-modules/py_scrypt/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pvlib/default.nix b/pkgs/development/python-modules/pvlib/default.nix
-index 34134546f56d..8142f0acc615 100644
---- a/pkgs/development/python-modules/pvlib/default.nix
-+++ b/pkgs/development/python-modules/pvlib/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/py_scrypt/default.nix b/pkgs/development/python-modules/py_scrypt/default.nix
+index 11fe98c664ee..0c2d5eb5c02b 100644
+--- a/pkgs/development/python-modules/py_scrypt/default.nix
++++ b/pkgs/development/python-modules/py_scrypt/default.nix
+@@ -6,11 +6,11 @@
  
  buildPythonPackage rec {
-   pname = "pvlib";
--  version = "0.6.0";
-+  version = "0.6.1";
+   pname = "scrypt";
+-  version = "0.8.6";
++  version = "0.8.13";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1j2p6w41hv7k604jbcpxvs5f04y8dsfdvd3d202l60ks0fc0agyj";
-+    sha256 = "56e70747add2e50846dd8bbef9a4735e82c1224ce630d1db7590b96bd59dd3f7";
+-    sha256 = "f8239b2d47fa1d40bc27efd231dc7083695d10c1c2ac51a99380360741e0362d";
++    sha256 = "1377b1adc98c4152694bf5d7e93b41a9d2e9060af69b747cfad8c93ac426f9ea";
    };
  
-   checkInputs = [ pytest ];
+   buildInputs = [ openssl ];
