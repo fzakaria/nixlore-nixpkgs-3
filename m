@@ -1,31 +1,17 @@
-From: "Chris Martin" <ch.martin@gmail.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dict: fix datadir path
-Date: Thu, 14 Feb 2019 18:57:13 +0000
-Message-ID: <55776.patch.199ef0912b54@nixpkgs.nixlore.dev>
-In-Reply-To: <55776@nixpkgs.nixlore.dev>
-References: <55776@nixpkgs.nixlore.dev>
+Subject: Re: Programs assume files from nix store writable
+Date: Thu, 14 Feb 2019 18:59:05 +0000
+Message-ID: <55683.c463749087@nixpkgs.nixlore.dev>
+In-Reply-To: <55683@nixpkgs.nixlore.dev>
+References: <55683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55776/commits/199ef0912b54e64f5f21b907dcb5f6f1816d01b7
-X-GitHub-Login: chris-martin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55683#issuecomment-463749087
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/dict/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> Some developers refuse to fix such errors: "Both 1970 dates and invalid permissions are caused by NixOS being crazy, not Nikola."
 
-diff --git a/pkgs/servers/dict/default.nix b/pkgs/servers/dict/default.nix
-index bf9fd77df7c9..c45098b2ae09 100644
---- a/pkgs/servers/dict/default.nix
-+++ b/pkgs/servers/dict/default.nix
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
-   patchPhase = "patch -p0 < ${./buildfix.diff}";
-   configureFlags = [
-     "--enable-dictorg"
--    "--datadir=/run/current-systems/sw/share/dictd"
-+    "--datadir=/run/current-system/sw/share/dictd"
-   ];
- 
-   meta = with stdenv.lib; {
+Only solution I see here is that e.g. you provide a patch for the package that takes care of the file permissions. If upstream doesn't want it, it would need to be maintained in Nixpkgs.
