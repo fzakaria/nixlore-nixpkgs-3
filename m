@@ -1,22 +1,28 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Allow using LLVM for cross compilation toolchain
-Date: Thu, 14 Feb 2019 16:42:52 +0000
-Message-ID: <55750.rc256915897@nixpkgs.nixlore.dev>
-In-Reply-To: <55750.rc256896726@nixpkgs.nixlore.dev>
-References: <55750@nixpkgs.nixlore.dev> <55750.rc256896726@nixpkgs.nixlore.dev>
+Subject: Lot of applications marked "linux-only" are also compatible with darwin
+Date: Thu, 14 Feb 2019 16:50:46 +0000
+Message-ID: <55770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55750#discussion_r256915897
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55770
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/5/clang/default.nix b/pkgs/development/compilers/llvm/5/clang/default.nix
-> @@ -4,7 +4,6 @@
->  }:
->  
->  let
-> -  gcc = if stdenv.cc.isGNU then stdenv.cc.cc else stdenv.cc.cc.gcc;
+A lot of programs have the `meta.platforms` value setup to `lib.platform.linux` (or even the string `x86_64-linux`). But in reality it is also available to darwin OS: most of the servers / cli tools.
 
-Part of the issue is things like WebAssembly don't support libgcc. wasm-cross doesn't seem to need it when you set rtlib=compiler-rt.
+- clog-cli
+- most go and rust packages
+
+I wrote a small (dirty and incomplete) script to give a try for go, rust, python3 packages (I assume that they are better candidates for this task).
+
+At the moment, I already found ~100 packages where the platform just need to be updated no other path/dependency to change in order to build it
+
+I now have several questions:
+
+1. Should I create 100 PR mentioning the various maintainers to let this be upstream ? Or just one ?
+2. Wouldn't it be interesting to include an hydra job doing this job (with some heuristic to determine which packages could be compatible) in order to ease the use with darwin.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/55770
