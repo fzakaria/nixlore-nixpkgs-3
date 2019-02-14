@@ -1,51 +1,47 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nasm: build from source
-Date: Thu, 14 Feb 2019 13:59:49 +0000
-Message-ID: <55764@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nasm: build from source
+Date: Thu, 14 Feb 2019 13:59:50 +0000
+Message-ID: <55764.patch.01d74a53828a@nixpkgs.nixlore.dev>
+In-Reply-To: <55764@nixpkgs.nixlore.dev>
+References: <55764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55764/commits/01d74a53828ac589852258843b3351906a58ce53
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# `git log`
-
-- nasm: build from source
-
-  https://nasm.us is currently down. This way is also preferable, IMHO.
-
-# `nix-instantiate` environment
-
-- Host OS: Linux 4.9, SLNOS 19.03
-- Nix: nix-env (Nix) 2.1.3
-- Multi-user: yes
-- Sandbox: yes
-- NIXPKGS_CONFIG:
-
-```nix
-{
-  checkMeta = true;
-  doCheckByDefault = true;
-}
-```
-
-# `nix-env -qaP` diffs
-
-- On x86_64-linux:
-  - Updated (5285)
-
-- On aarch64-linux:
-  - Updated (4526)
-
-- On x86_64-darwin:
-  - Updated (1627)
-
-/cc @pbogdan @ryantm from git-blame
-
-PR is made against staging because of the mass-rebuild, but nasm is currently broken on master too.
-
+https://nasm.us is currently down. This way is also preferable, IMHO.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/55764
-base-commit: 3cf2745c3072633cde3f2f27b793152c87bc54fc
+ pkgs/development/compilers/nasm/default.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/compilers/nasm/default.nix b/pkgs/development/compilers/nasm/default.nix
+index 8709c7186491..bfb3c154a3c7 100644
+--- a/pkgs/development/compilers/nasm/default.nix
++++ b/pkgs/development/compilers/nasm/default.nix
+@@ -1,15 +1,18 @@
+-{ stdenv, fetchurl, perl }:
++{ stdenv, fetchFromRepoOrCz, autoreconfHook, perl, asciidoc, xmlto, docbook_xml_dtd_45, docbook_xsl }:
+ 
+ stdenv.mkDerivation rec {
+   name = "nasm-${version}";
+   version = "2.14.02";
+ 
+-  src = fetchurl {
+-    url = "https://www.nasm.us/pub/nasm/releasebuilds/${version}/${name}.tar.bz2";
+-    sha256 = "1g409sr1kj7v1089s9kv0i4azvddkcwcypnbakfryyi71b3jdz9l";
++  src = fetchFromRepoOrCz {
++    repo = "nasm";
++    rev = name;
++    sha256 = "15z6ybnzlsrqs2964h6czqhpmr7vc3ln4y4h0z9vrznk4mqcwbsa";
+   };
+ 
+-  nativeBuildInputs = [ perl ];
++  nativeBuildInputs = [ autoreconfHook perl asciidoc xmlto docbook_xml_dtd_45 docbook_xsl ];
++
++  postBuild = "make manpages";
+ 
+   doCheck = true;
+ 
