@@ -1,35 +1,71 @@
-From: "Lucus16" <Lucus16@users.noreply.github.com>
+From: "Lars Jellema" <lars.jellema@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/quassel: Add support for certificate file
-Date: Thu, 14 Feb 2019 14:54:51 +0000
-Message-ID: <55766@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/quassel: Add support for certificate file
+Date: Thu, 14 Feb 2019 14:54:52 +0000
+Message-ID: <55766.patch.85675c139f40@nixpkgs.nixlore.dev>
+In-Reply-To: <55766@nixpkgs.nixlore.dev>
+References: <55766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55766/commits/85675c139f40b58f33c68d26d509e4aa5d11f598
 X-GitHub-Login: Lucus16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-All quassel cores should be using a secure connection, so it's important to have the options for that. This PR adds the `certificateFile` and `requireSSL` options, which I've been using for over a month on my quassel core.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/networking/quassel.nix | 28 ++++++++++++++++++-
+ 1 file changed, 27 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55766
-base-commit: 59379d1f4f012ed4bf26c24062282dd9005676c4
+diff --git a/nixos/modules/services/networking/quassel.nix b/nixos/modules/services/networking/quassel.nix
+index d850bb8b1305..b223a48e0550 100644
+--- a/nixos/modules/services/networking/quassel.nix
++++ b/nixos/modules/services/networking/quassel.nix
+@@ -23,6 +23,22 @@ in
+         '';
+       };
+ 
++      certificateFile = mkOption {
++        type = types.nullOr types.str;
++        default = null;
++        description = ''
++          Path to the certificate used for SSL connections with clients.
++        '';
++      };
++
++      requireSSL = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Require SSL for connections from clients.
++        '';
++      };
++
+       package = mkOption {
+         type = types.package;
+         default = pkgs.quasselDaemon;
+@@ -71,6 +87,10 @@ in
+   ###### implementation
+ 
+   config = mkIf cfg.enable {
++    assertions = [
++      { assertion = cfg.requireSSL -> cfg.certificateFile != null;
++        message = "Quassel needs a certificate file in order to require SSL";
++      }];
+ 
+     users.users = mkIf (cfg.user == null) [
+       { name = "quassel";
+@@ -98,7 +118,13 @@ in
+ 
+         serviceConfig =
+         {
+-          ExecStart = "${quassel}/bin/quasselcore --listen=${concatStringsSep '','' cfg.interfaces} --port=${toString cfg.portNumber} --configdir=${cfg.dataDir}";
++          ExecStart = concatStringsSep " " ([
++            "${quassel}/bin/quasselcore"
++            "--listen=${concatStringsSep "," cfg.interfaces}"
++            "--port=${toString cfg.portNumber}"
++            "--configdir=${cfg.dataDir}"
++          ] ++ optional cfg.requireSSL "--require-ssl"
++            ++ optional (cfg.certificateFile != null) "--ssl-cert=${cfg.certificateFile}");
+           User = user;
+           PermissionsStartOnly = true;
+         };
