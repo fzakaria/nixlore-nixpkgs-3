@@ -1,46 +1,29 @@
-From: "Scott Dier" <scott@dier.name>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/security: Add release note for duosec pam support for 19.03.
-Date: Thu, 14 Feb 2019 23:15:35 +0000
-Message-ID: <55792.patch.a11ad16bd7f1@nixpkgs.nixlore.dev>
-In-Reply-To: <55792@nixpkgs.nixlore.dev>
-References: <55792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] planner: unstable-2018-03-25 -> unstable-2019-02-13
+Date: Thu, 14 Feb 2019 23:16:50 +0000
+Message-ID: <55737.rc257052773@nixpkgs.nixlore.dev>
+In-Reply-To: <55737.patch.5cb13523a4f7@nixpkgs.nixlore.dev>
+References: <55737@nixpkgs.nixlore.dev> <55737.patch.5cb13523a4f7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55792/commits/a11ad16bd7f1bd648ddad3bd5b9507b909472451
-X-GitHub-Login: sdier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55737#discussion_r257052773
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-1903.xml | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+> diff --git a/pkgs/applications/office/planner/default.nix b/pkgs/applications/office/planner/default.nix
+> @@ -7,10 +7,10 @@
+> [...]
+>  , gnome2
+>  , libxslt
+> -, python
+> +, python2
+>  }:
+>  
+> -let version = "unstable-2018-03-25";
+> +let version = "unstable-2019-02-14";
 
-diff --git a/nixos/doc/manual/release-notes/rl-1903.xml b/nixos/doc/manual/release-notes/rl-1903.xml
-index 0937a681d151..508a0882dd2a 100644
---- a/nixos/doc/manual/release-notes/rl-1903.xml
-+++ b/nixos/doc/manual/release-notes/rl-1903.xml
-@@ -53,6 +53,23 @@
-     </para>
-    </listitem>
-   </itemizedlist>
-+
-+  <itemizedlist>
-+   <listitem>
-+    <para>
-+      <literal>./security/duosec.nix</literal>
-+    </para>
-+   </listitem>
-+   <listitem>
-+    <para>
-+     The <link xlink:href="https://duo.com/docs/duounix">PAM module for Duo
-+     Security</link> has been enabled for use.  One can configure it using
-+     the <option>security.duosec</option> options along with the
-+     corresponding PAM option in
-+     <option>security.pam.services.&lt;name?&gt;.duoSecurity.enable</option>.
-+    </para>
-+   </listitem>
-+  </itemizedlist>
-  </section>
- 
-  <section xmlns="http://docbook.org/ns/docbook"
+Why did you change the date? The commit was authored on Feb 13 (UTC)
+
+https://gitlab.gnome.org/GNOME/planner/commit/76d31defae4979aa51dd37e8888f61e9a6a51367
