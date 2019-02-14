@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] python: phonopy: 1.13.2.107 -> 2.0.0
-Date: Thu, 14 Feb 2019 10:33:54 +0000
-Message-ID: <55757.patch.af2cf6aec624@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] python: pid: 2.2.1 -> 2.2.2
+Date: Thu, 14 Feb 2019 10:33:55 +0000
+Message-ID: <55757.patch.afe899fde231@nixpkgs.nixlore.dev>
 In-Reply-To: <55757@nixpkgs.nixlore.dev>
 References: <55757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55757/commits/af2cf6aec6249112ff9aa75aa04329c20ed6ee3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55757/commits/afe899fde2317c94e00a4c43b6540ad2ffba25c5
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/phonopy/default.nix | 4 ++--
+ pkgs/development/python-modules/pid/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/phonopy/default.nix b/pkgs/development/python-modules/phonopy/default.nix
-index 903b2b90c300..026d466d2185 100644
---- a/pkgs/development/python-modules/phonopy/default.nix
-+++ b/pkgs/development/python-modules/phonopy/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/pid/default.nix b/pkgs/development/python-modules/pid/default.nix
+index bbf2c687ce56..08f7e9b9f1f8 100644
+--- a/pkgs/development/python-modules/pid/default.nix
++++ b/pkgs/development/python-modules/pid/default.nix
+@@ -6,11 +6,11 @@
  
  buildPythonPackage rec {
-   pname = "phonopy";
--  version = "1.13.2.107";
-+  version = "2.0.0";
+   pname = "pid";
+-  version = "2.2.1";
++  version = "2.2.2";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "72f06728c98b9a7ab3db2d6fa2ae5d029029fbcff4e8fcfbc29f1e2620a0f905";
-+    sha256 = "46baf7c4571fe75374071674727c2beb0388cf57073e0623d8457f04b1c54495";
+-    sha256 = "636cb4743a6e6fb1d89efcfd772e6deb5a058590f3531703595d776507098d7b";
++    sha256 = "daa52ff1aa4f3e21cee0df5d8862be5db96dde6e5abf7613964a626a78eca5f8";
    };
  
-   propagatedBuildInputs = [ numpy pyyaml matplotlib h5py ];
+   buildInputs = [ nose ];
