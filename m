@@ -1,15 +1,20 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] restic: 0.9.2 -> 0.9.4
-Date: Thu, 14 Feb 2019 23:08:54 +0000
-Message-ID: <55791.merged.1550185734@nixpkgs.nixlore.dev>
-In-Reply-To: <55791@nixpkgs.nixlore.dev>
-References: <55791@nixpkgs.nixlore.dev>
+Subject: Re: VSCode does not build (declarative installation)
+Date: Thu, 14 Feb 2019 23:13:22 +0000
+Message-ID: <55790.c463840906@nixpkgs.nixlore.dev>
+In-Reply-To: <55790@nixpkgs.nixlore.dev>
+References: <55790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55791
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55790#issuecomment-463840906
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9611f848fe3402407ba97055814fe6704c9d95c8.
+From my side, I've built a vm with this configuration without problems on the tip of the release-18.09 branch.
+
+Additionally, it appears that you've used `nixos-rebuild` without `sudo` which is probably why you got the permission error
+```
+error: creating symlink from '/etc/nixos/result.tmp-3316-1727452871' to '/nix/store/895d0vwd0zmh00sp2gn5lxha8khyzj64-nixos-system-nixos-18.09.2108.8008d0bbc69': Permission denied
+```
