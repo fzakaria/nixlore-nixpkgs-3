@@ -1,78 +1,86 @@
 From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] ibm-sw-tpm2: init at 1332
-Date: Thu, 14 Feb 2019 05:15:21 +0000
-Message-ID: <55749.patch.67d912af0a71@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] tpm2-tss: init at 2.2.0
+Date: Thu, 14 Feb 2019 05:15:22 +0000
+Message-ID: <55749.patch.0cb599293b4d@nixpkgs.nixlore.dev>
 In-Reply-To: <55749@nixpkgs.nixlore.dev>
 References: <55749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55749/commits/67d912af0a71ce2f755b783cf9fad121a9d4b633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55749/commits/0cb599293b4d005d57caf21f5c3b511235b580cd
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/ibm-sw-tpm2/default.nix | 39 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 ++
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/tools/security/ibm-sw-tpm2/default.nix
+ .../libraries/tpm2-tss/default.nix            | 47 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/libraries/tpm2-tss/default.nix
 
-diff --git a/pkgs/tools/security/ibm-sw-tpm2/default.nix b/pkgs/tools/security/ibm-sw-tpm2/default.nix
+diff --git a/pkgs/development/libraries/tpm2-tss/default.nix b/pkgs/development/libraries/tpm2-tss/default.nix
 new file mode 100644
-index 000000000000..cec31cec3771
+index 000000000000..0ea8107cad1b
 --- /dev/null
-+++ b/pkgs/tools/security/ibm-sw-tpm2/default.nix
-@@ -0,0 +1,39 @@
-+{ stdenv, fetchurl, lib, openssl }:
++++ b/pkgs/development/libraries/tpm2-tss/default.nix
+@@ -0,0 +1,47 @@
++{ stdenv, lib, fetchurl
++, cmocka, doxygen, ibm-sw-tpm2, iproute, openssl, perl, pkgconfig, procps
++, uthash, which }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "ibm-sw-tpm2";
-+  version = "1332";
++  pname = "tpm2-tss";
++  version = "2.2.0";
 +
 +  src = fetchurl {
-+    url = "mirror://sourceforge/ibmswtpm2/ibmtpm${version}.tar.gz";
-+    sha256 = "1zdhi8acd4jfp1v7ibd86hcv0g39yk8qrnhxjmmgzn8i7npr70cf";
++    url = "https://github.com/tpm2-software/${pname}/releases/download/${version}/${pname}-${version}.tar.gz";
++    sha256 = "10r5wgrq21p0y700gh5iirh26pc5gsaib2b8b2nzmbr27apiw4y9";
 +  };
 +
-+  buildInputs = [ openssl ];
++  nativeBuildInputs = [
++    doxygen perl pkgconfig
++    # For unit tests and integration tests.
++    ibm-sw-tpm2 iproute procps which
++  ];
++  buildInputs = [
++    openssl
++    # For unit tests and integration tests.
++    cmocka uthash
++  ];
 +
-+  sourceRoot = "src";
++  postPatch = "patchShebangs script";
 +
-+  prePatch = ''
-+    # Fix hardcoded path to GCC.
-+    substituteInPlace makefile --replace /usr/bin/gcc "${stdenv.cc}/bin/cc"
++  configureFlags = [
++    "--enable-unit"
++    "--enable-integration"
++  ];
 +
-+    # Remove problematic default CFLAGS.
-+    substituteInPlace makefile \
-+      --replace -Werror "" \
-+      --replace -O0 "" \
-+      --replace -ggdb ""
-+  '';
++  doCheck = true;
 +
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp tpm_server $out/bin
++  postInstall = ''
++    # Do not install the upstream udev rules, they rely on specific
++    # users/groups which aren't guaranteed to exist on the system.
++    rm -R $out/lib/udev
 +  '';
 +
 +  meta = with lib; {
-+    description = "IBM's Software TPM 2.0, an implementation of the TCG TPM 2.0 specification";
-+    homepage = https://sourceforge.net/projects/ibmswtpm2/;
++    description = "OSS implementation of the TCG TPM2 Software Stack (TSS2)";
++    homepage = https://github.com/tpm2-software/tpm2-tss;
++    license = licenses.bsd2;
 +    platforms = platforms.linux;
 +    maintainers = with maintainers; [ delroth ];
-+    license = licenses.bsd3;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8dc8d14bc979..fd5f55db264e 100644
+index fd5f55db264e..e225431542a4 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3363,6 +3363,8 @@ in
+@@ -12837,6 +12837,8 @@ in
  
-   iannix = libsForQt5.callPackage ../applications/audio/iannix { };
+   totem-pl-parser = callPackage ../development/libraries/totem-pl-parser { };
  
-+  ibm-sw-tpm2 = callPackage ../tools/security/ibm-sw-tpm2 { };
++  tpm2-tss = callPackage ../development/libraries/tpm2-tss { };
 +
-   ibniz = callPackage ../tools/graphics/ibniz { };
+   tremor = callPackage ../development/libraries/tremor { };
  
-   icecast = callPackage ../servers/icecast { };
+   twolame = callPackage ../development/libraries/twolame { };
