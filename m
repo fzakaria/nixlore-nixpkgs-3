@@ -1,36 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] python: prompt_toolkit: 2.0.7 -> 2.0.8
-Date: Thu, 14 Feb 2019 10:34:11 +0000
-Message-ID: <55757.patch.1267770fff38@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] python: psycopg2: 2.7.6.1 -> 2.7.7
+Date: Thu, 14 Feb 2019 10:34:12 +0000
+Message-ID: <55757.patch.953fce82f340@nixpkgs.nixlore.dev>
 In-Reply-To: <55757@nixpkgs.nixlore.dev>
 References: <55757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55757/commits/1267770fff380faca1290beb747fd8c05517373e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55757/commits/953fce82f340ff485110e819a172957bfcbb0cc4
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/prompt_toolkit/default.nix | 4 ++--
+ pkgs/development/python-modules/psycopg2/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/prompt_toolkit/default.nix b/pkgs/development/python-modules/prompt_toolkit/default.nix
-index cd0df6c52be7..de362b2dab4e 100644
---- a/pkgs/development/python-modules/prompt_toolkit/default.nix
-+++ b/pkgs/development/python-modules/prompt_toolkit/default.nix
-@@ -8,11 +8,11 @@
+diff --git a/pkgs/development/python-modules/psycopg2/default.nix b/pkgs/development/python-modules/psycopg2/default.nix
+index 82b3edfdc0f1..081ea4c699d5 100644
+--- a/pkgs/development/python-modules/psycopg2/default.nix
++++ b/pkgs/development/python-modules/psycopg2/default.nix
+@@ -2,13 +2,13 @@
  
  buildPythonPackage rec {
-   pname = "prompt_toolkit";
--  version = "2.0.7";
-+  version = "2.0.8";
+   pname = "psycopg2";
+-  version = "2.7.6.1";
++  version = "2.7.7";
+ 
+   disabled = isPyPy;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0fgacqk73w7s932vy46pan2yp8rvjmlkag20xvaydh9mhf6h85zx";
-+    sha256 = "c6655a12e9b08edb8cf5aeab4815fd1e1bdea4ad73d3bbf269cf2e0c4eb75d5e";
+-    sha256 = "27959abe64ca1fc6d8cd11a71a1f421d8287831a3262bd4cacd43bbf43cc3c82";
++    sha256 = "f4526d078aedd5187d0508aa5f9a01eae6a48a470ed678406da94b4cd6524b7e";
    };
-   checkPhase = ''
-     py.test -k 'not test_pathcompleter_can_expanduser'
+ 
+   buildInputs = lib.optional stdenv.isDarwin openssl;
