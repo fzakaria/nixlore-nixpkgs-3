@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] python: pylast: 2.4.0 -> 3.0.0
-Date: Thu, 14 Feb 2019 10:34:30 +0000
-Message-ID: <55757.patch.fd09856c864d@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] python: pylibgen: 1.3.1 -> 2.0.1
+Date: Thu, 14 Feb 2019 10:34:31 +0000
+Message-ID: <55757.patch.fb79468d0778@nixpkgs.nixlore.dev>
 In-Reply-To: <55757@nixpkgs.nixlore.dev>
 References: <55757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55757/commits/fd09856c864d27025856144b30e5c117011f1539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55757/commits/fb79468d0778d4766b7cdc60119d2ebdb2e16eb8
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pylast/default.nix | 4 ++--
+ pkgs/development/python-modules/pylibgen/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pylast/default.nix b/pkgs/development/python-modules/pylast/default.nix
-index 64479a7b5af2..0510948e6bae 100644
---- a/pkgs/development/python-modules/pylast/default.nix
-+++ b/pkgs/development/python-modules/pylast/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/pylibgen/default.nix b/pkgs/development/python-modules/pylibgen/default.nix
+index 8db864cc869d..edceb3f40350 100644
+--- a/pkgs/development/python-modules/pylibgen/default.nix
++++ b/pkgs/development/python-modules/pylibgen/default.nix
+@@ -5,11 +5,11 @@
  
  buildPythonPackage rec {
-   pname = "pylast";
--  version = "2.4.0";
-+  version = "3.0.0";
+   pname = "pylibgen";
+-  version = "1.3.1";
++  version = "2.0.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "8e883f13b70c3879fc821bbee1accf27ea4e68898f4462cbbe358f615adcbbfb";
-+    sha256 = "24051c52011ff18bdeaee9df084ecc90da6c627da86f3cdcfec4af2928e9bc56";
+-    sha256 = "1rviqi3rf62b43cabdy8c2cdznjv034mp0qrfrzvkih4jlkhyfrh";
++    sha256 = "3c2a82b47cb7225dcf4ecea27081b0185ae4d195499140cdbb9597d914e1ae9e";
    };
  
-   propagatedBuildInputs = [ certifi six ];
+   disabled = !isPy3k;
