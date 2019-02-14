@@ -1,15 +1,17 @@
-From: "qolii" <qolii@users.noreply.github.com>
+From: "memberbetty" <memberbetty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: armv7l images are unable to run nixos-rebuild, nix, etc.
-Date: Wed, 13 Feb 2019 19:55:33 +0000
-Message-ID: <51798.c463344208@nixpkgs.nixlore.dev>
-In-Reply-To: <51798@nixpkgs.nixlore.dev>
-References: <51798@nixpkgs.nixlore.dev>
+Subject: Re: google-chrome-stable segfaults on image upload
+Date: Thu, 14 Feb 2019 18:34:53 +0000
+Message-ID: <51870.c463739861@nixpkgs.nixlore.dev>
+In-Reply-To: <51870@nixpkgs.nixlore.dev>
+References: <51870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51798#issuecomment-463344208
-X-GitHub-Login: qolii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51870#issuecomment-463739861
+X-GitHub-Login: memberbetty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ooooh, thanks! Perhaps I can try building an image using a commit from just before that change was merged.
+@flokli The most likely underlying bug is this one: https://gitlab.gnome.org/GNOME/glib/issues/1645. 
+
+Do you know whether that is already fixed in any version of NixOS and whether Chrome dynamically links to that one?
