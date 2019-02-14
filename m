@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Migrate from qt4 to qt5 [WIP]
-Date: Wed, 13 Feb 2019 14:31:35 +0000
-Message-ID: <33239.c463220078@nixpkgs.nixlore.dev>
-In-Reply-To: <33239@nixpkgs.nixlore.dev>
-References: <33239@nixpkgs.nixlore.dev>
+Subject: Re: Werkzerg reloader crashes due to Nix wrapped scripts
+Date: Thu, 14 Feb 2019 00:05:57 +0000
+Message-ID: <33093.c463427896@nixpkgs.nixlore.dev>
+In-Reply-To: <33093@nixpkgs.nixlore.dev>
+References: <33093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33239#issuecomment-463220078
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33093#issuecomment-463427896
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **Nix community**. There might be relevant details there:
-
-https://discourse.nixos.org/t/bump-openmw-0-44-0-and-ported-to-qt5/2121/1
+@samdroid-apps If you want, you can make a PR which adds the upstream fix (https://github.com/pallets/werkzeug/pull/1242) as a patch to our Werkzeug expression. Alternatively, we can wait until a new version is released.
