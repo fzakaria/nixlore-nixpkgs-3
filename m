@@ -1,15 +1,15 @@
-From: "kaygdotorg" <kaygdotorg@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZFS dataset with specified non-legacy mount point does not automount
-Date: Sun, 10 Feb 2019 19:30:08 +0000
-Message-ID: <27183.c462163665@nixpkgs.nixlore.dev>
-In-Reply-To: <27183@nixpkgs.nixlore.dev>
-References: <27183@nixpkgs.nixlore.dev>
+Subject: Re: neovim: Should statically link against jemalloc on OSX
+Date: Thu, 14 Feb 2019 03:33:34 +0000
+Message-ID: <27223.c463474656@nixpkgs.nixlore.dev>
+In-Reply-To: <27223@nixpkgs.nixlore.dev>
+References: <27223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27183#issuecomment-462163665
-X-GitHub-Login: kaygdotorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27223#issuecomment-463474656
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, one possible workaround for using zfs native mounts is adding only the root filesystem mountpoint to /etc/nixos/hardware-configuration.nix (just so it doesn't throw an error) and rebuilding your system with zfs datasets (including the root dataset) set to native mounts.
+This can be closed since jemalloc is going to be removed in future versions c2343180d74f547d99abcc3c4979a9ebb047af17
