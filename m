@@ -1,15 +1,35 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pandas: don't propagate cython dependency
-Date: Thu, 14 Feb 2019 09:14:52 +0000
-Message-ID: <55745.c463551550@nixpkgs.nixlore.dev>
-In-Reply-To: <55745@nixpkgs.nixlore.dev>
-References: <55745@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] awesome: drop asciidoc, no longer needed when moved to asciidoctor
+Date: Thu, 14 Feb 2019 09:24:45 +0000
+Message-ID: <55753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55745#issuecomment-463551550
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55753
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, right. Noticed the PR doesn't make anything worse ad didn't think about cross-builds (which had the same problem before). Thanks.
+###### Motivation for this change
+
+https://github.com/NixOS/nixpkgs/pull/54867#issuecomment-463537958
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55753
+base-commit: d55f53d019b26ea0b99bb50b09dd812cdd4e9700
