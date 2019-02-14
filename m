@@ -1,31 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: keybase and kbfs versions are old and do not function
-Date: Fri, 08 Feb 2019 20:00:05 +0000
-Message-ID: <50999.c461928287@nixpkgs.nixlore.dev>
-In-Reply-To: <50999@nixpkgs.nixlore.dev>
-References: <50999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services.tinydns: Extend module with typed DNS records
+Date: Thu, 14 Feb 2019 09:28:03 +0000
+Message-ID: <50891.c463555932@nixpkgs.nixlore.dev>
+In-Reply-To: <50891@nixpkgs.nixlore.dev>
+References: <50891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50999#issuecomment-461928287
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50891#issuecomment-463555932
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd say you could link to the build expression within the git repo, though there is a [package search](https://nixos.org/nixos/packages.html#keybase).
+This pull request has been mentioned on **Nix community**. There might be relevant details there:
 
-What follows here are the package names linked to their build expressions.
-Note that they're pinned to the released versions.
-
-- [keybase](https://github.com/NixOS/nixpkgs/blob/release-18.09/pkgs/tools/security/keybase/default.nix)
-Is https://github.com/keybase/client
-- [keybase-gui](https://github.com/NixOS/nixpkgs/blob/release-18.09/pkgs/tools/security/keybase/gui.nix)
-Binary form of keybase-gui (patched debian source)
-- [kbfs](https://github.com/NixOS/nixpkgs/blob/release-18.09/pkgs/tools/security/kbfs/default.nix)
-Is https://github.com/keybase/kbfs but we'll fix that shortly
-
-Users of NixOS can use keybase by using the following modules in their `configuration.nix`
-
-Links are to the NixOS options search tool.
-- [`services.keybase.enable`](https://nixos.org/nixos/options.html#services.keybase.enable)
-- [`services.kbfs.enable`](https://nixos.org/nixos/options.html#services.kbfs)
+https://discourse.nixos.org/t/nixos-19-03-feature-freeze/1950/24
