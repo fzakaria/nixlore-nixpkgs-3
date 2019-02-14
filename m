@@ -1,52 +1,37 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests/switch-test: Ensures the test fails on failure
-Date: Thu, 14 Feb 2019 03:34:34 +0000
-Message-ID: <55744.patch.5009f421139a@nixpkgs.nixlore.dev>
-In-Reply-To: <55744@nixpkgs.nixlore.dev>
-References: <55744@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.pandas: don't propagate cython dependency
+Date: Thu, 14 Feb 2019 04:13:57 +0000
+Message-ID: <55745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55744/commits/5009f421139affe8aa8cab8aeacef8c5c4fc0fd1
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55745
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `| tee` invocation always masked the return value of the
-switch-to-configuration test.
+###### Motivation for this change
 
-```
-~ $ false | tee && echo "oh no"
-oh no
-```
+grep'ing pandas derivation output the only possible place where cython can be imported seems to be
+https://github.com/pandas-dev/pandas/blob/6a8e7087831193afbc3e1799460614506743077b/pandas/util/_print_versions.py#L68
+This is likely not working right now anyway because we are not including some other modules from the list (e.g. fastparquet)
 
-The added wrapper script will still output everything to stderr, while
-passing failures to the test harness.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- nixos/tests/switch-test.nix | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/tests/switch-test.nix b/nixos/tests/switch-test.nix
-index 32010838e67b..0dba3697980f 100644
---- a/nixos/tests/switch-test.nix
-+++ b/nixos/tests/switch-test.nix
-@@ -18,8 +18,17 @@ import ./make-test.nix ({ pkgs, ...} : {
-   testScript = {nodes, ...}: let
-     originalSystem = nodes.machine.config.system.build.toplevel;
-     otherSystem = nodes.other.config.system.build.toplevel;
-+
-+    # Ensures failures pass through using pipefail, otherwise failing to
-+    # switch-to-configuration is hidden by the success of `tee`.
-+    stderrRunner = pkgs.writeScript "stderr-runner" ''
-+      #! ${pkgs.stdenv.shell}
-+      set -e
-+      set -o pipefail
-+      exec env -i "$@" | tee /dev/stderr
-+    '';
-   in ''
--    $machine->succeed("env -i ${originalSystem}/bin/switch-to-configuration test | tee /dev/stderr");
--    $machine->succeed("env -i ${otherSystem}/bin/switch-to-configuration test | tee /dev/stderr");
-+    $machine->succeed("${stderrRunner} ${originalSystem}/bin/switch-to-configuration test");
-+    $machine->succeed("${stderrRunner} ${otherSystem}/bin/switch-to-configuration test");
-   '';
- })
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55745
+base-commit: ac29d96d25ac361a083a27f2f4a57f52d2817c20
