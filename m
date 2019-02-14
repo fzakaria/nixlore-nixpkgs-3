@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] python: pip: 18.1 -> 19.0.2
-Date: Thu, 14 Feb 2019 10:33:59 +0000
-Message-ID: <55757.patch.ff4d22adfc3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] python: pkginfo: 1.4.2 -> 1.5.0.1
+Date: Thu, 14 Feb 2019 10:34:00 +0000
+Message-ID: <55757.patch.688285c0bcbf@nixpkgs.nixlore.dev>
 In-Reply-To: <55757@nixpkgs.nixlore.dev>
 References: <55757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55757/commits/ff4d22adfc3e14b66ce3a509bd39992fb2093809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55757/commits/688285c0bcbfb6493ff278330480fdce4fc20c88
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pip/default.nix | 4 ++--
+ pkgs/development/python-modules/pkginfo/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pip/default.nix b/pkgs/development/python-modules/pip/default.nix
-index 7fc5adee7fbc..41faefed34ee 100644
---- a/pkgs/development/python-modules/pip/default.nix
-+++ b/pkgs/development/python-modules/pip/default.nix
-@@ -10,11 +10,11 @@
+diff --git a/pkgs/development/python-modules/pkginfo/default.nix b/pkgs/development/python-modules/pkginfo/default.nix
+index db323e671d40..879274a16c32 100644
+--- a/pkgs/development/python-modules/pkginfo/default.nix
++++ b/pkgs/development/python-modules/pkginfo/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "pip";
--  version = "18.1";
-+  version = "19.0.2";
+   pname = "pkginfo";
+-  version = "1.4.2";
++  version = "1.5.0.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "c0a292bd977ef590379a3f05d7b7f65135487b67470f6281289a94e015650ea1";
-+    sha256 = "f851133f8b58283fa50d8c78675eb88d4ff4cde29b6c41205cd938b06338e0e5";
+-    sha256 = "5878d542a4b3f237e359926384f1dde4e099c9f5525d236b1840cf704fa8d474";
++    sha256 = "7424f2c8511c186cd5424bbf31045b77435b37a8d604990b79d4e70d741148bb";
    };
  
-   # pip detects that we already have bootstrapped_pip "installed", so we need
+   doCheck = false; # I don't know why, but with doCheck = true it fails.
