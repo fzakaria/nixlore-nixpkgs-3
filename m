@@ -1,36 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] python: pyspread: 1.1.2 -> 1.1.3
-Date: Thu, 14 Feb 2019 10:34:45 +0000
-Message-ID: <55757.patch.9b45ce45b508@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] python: pytest-asyncio: 0.9.0 -> 0.10.0
+Date: Thu, 14 Feb 2019 10:34:46 +0000
+Message-ID: <55757.patch.3547637a55ce@nixpkgs.nixlore.dev>
 In-Reply-To: <55757@nixpkgs.nixlore.dev>
 References: <55757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55757/commits/9b45ce45b508209a212c277dba7d93cebc559cf6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55757/commits/3547637a55ce5d34cb8c32b20ff32f23bc518dfb
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyspread/default.nix | 4 ++--
+ pkgs/development/python-modules/pytest-asyncio/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyspread/default.nix b/pkgs/development/python-modules/pyspread/default.nix
-index a5a0104490aa..d80cbf41629d 100644
---- a/pkgs/development/python-modules/pyspread/default.nix
-+++ b/pkgs/development/python-modules/pyspread/default.nix
-@@ -18,11 +18,11 @@
- 
+diff --git a/pkgs/development/python-modules/pytest-asyncio/default.nix b/pkgs/development/python-modules/pytest-asyncio/default.nix
+index 24602c522603..346530d4a819 100644
+--- a/pkgs/development/python-modules/pytest-asyncio/default.nix
++++ b/pkgs/development/python-modules/pytest-asyncio/default.nix
+@@ -1,13 +1,13 @@
+ { stdenv, buildPythonPackage, fetchPypi, pytest, isPy3k, isPy35, async_generator }:
  buildPythonPackage rec {
-   pname = "pyspread";
--  version = "1.1.2";
-+  version = "1.1.3";
+   pname = "pytest-asyncio";
+-  version = "0.9.0";
++  version = "0.10.0";
+ 
+   disabled = !isPy3k;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "ffdfd219450f5f22ee51eb633c04941d1d608e1ceb4d3357d07683b7e5b84f83";
-+    sha256 = "6e5d0eb49750eed7734852e15727e190270880c75dcc5f6c8fb1bfdaa59c48fc";
+-    sha256 = "fbd92c067c16111174a1286bfb253660f1e564e5146b39eeed1133315cf2c2cf";
++    sha256 = "9fac5100fd716cbecf6ef89233e8590a4ad61d729d1732e0a96b84182df1daaf";
    };
  
-   propagatedBuildInputs = [ numpy wxPython matplotlib pycairo python-gnupg xlrd xlwt jedi pyenchant basemap pygtk ];
+   buildInputs = [ pytest ]
