@@ -1,33 +1,39 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] direnv: 2.19.0 -> 2.19.2
-Date: Thu, 14 Feb 2019 21:44:11 +0000
-Message-ID: <55788@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] direnv: 2.19.0 -> 2.19.2
+Date: Thu, 14 Feb 2019 21:44:12 +0000
+Message-ID: <55788.patch.738d4362d1bc@nixpkgs.nixlore.dev>
+In-Reply-To: <55788@nixpkgs.nixlore.dev>
+References: <55788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55788/commits/738d4362d1bccd1b853cc11b2b260e6d9f8e51bc
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/direnv/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55788
-base-commit: 7db1bc584ee1df1b9e06386c0b6c27cf4fc02a60
+diff --git a/pkgs/tools/misc/direnv/default.nix b/pkgs/tools/misc/direnv/default.nix
+index 2a02b0391aeb..de8130ff3f1f 100644
+--- a/pkgs/tools/misc/direnv/default.nix
++++ b/pkgs/tools/misc/direnv/default.nix
+@@ -2,14 +2,14 @@
+ 
+ buildGoPackage rec {
+   name = "direnv-${version}";
+-  version = "2.19.0";
++  version = "2.19.2";
+   goPackagePath = "github.com/direnv/direnv";
+ 
+   src = fetchFromGitHub {
+     owner = "direnv";
+     repo = "direnv";
+     rev = "v${version}";
+-    sha256 = "0v5r07b5r0wmmf8wndi0z1fp979pyqg6xpx7w847bkyn4pvgpscm";
++    sha256 = "1iq9wmc63x1c7g1ixdhd6q3w1sx8xl8kf1bprxwq26n9zpd0g13g";
+   };
+ 
+   postConfigure = ''
