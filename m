@@ -1,104 +1,80 @@
 From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] lua.pkgs.luafilesystem: move to generated
-Date: Thu, 14 Feb 2019 04:42:45 +0000
-Message-ID: <55747.patch.2b283676ba00@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] luakit: use lua environments
+Date: Thu, 14 Feb 2019 04:42:46 +0000
+Message-ID: <55747.patch.5f1e5782a137@nixpkgs.nixlore.dev>
 In-Reply-To: <55747@nixpkgs.nixlore.dev>
 References: <55747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55747/commits/2b283676ba00271d22f11ddb2a8a20bab539440b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55747/commits/5f1e5782a1377658eed2983b7697e32c98408952
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+the package was passing the package version of a specific lua interpreter
+which made nix review fails.
+(Also in the end it was just using luajit).
 ---
- maintainers/scripts/luarocks-packages.csv     |  1 +
- .../lua-modules/generated-packages.nix        | 20 +++++++++++++
- pkgs/top-level/lua-packages.nix               | 30 -------------------
- 3 files changed, 21 insertions(+), 30 deletions(-)
+ .../networking/browsers/luakit/default.nix        | 15 +++++++--------
+ pkgs/top-level/all-packages.nix                   |  5 +----
+ 2 files changed, 8 insertions(+), 12 deletions(-)
 
-diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
-index 0f8fe85a7530..c943e87028b8 100644
---- a/maintainers/scripts/luarocks-packages.csv
-+++ b/maintainers/scripts/luarocks-packages.csv
-@@ -27,6 +27,7 @@ say,
- std__debug,std._debug,
- std_normalize,std.normalize,
- luv,
-+luafilesystem,
- luasystem,
- mediator_lua,,http://luarocks.org/manifests/teto
- mpack,,http://luarocks.org/manifests/teto
-diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index 6b2eb13bed2f..ba44af8087b3 100644
---- a/pkgs/development/lua-modules/generated-packages.nix
-+++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -476,6 +476,26 @@ luaffi = buildLuarocksPackage {
-     };
-   };
- };
-+luafilesystem = buildLuarocksPackage {
-+  pname = "luafilesystem";
-+  version = "1.7.0-2";
-+
-+  src =  fetchurl {
-+      url    = https://luarocks.org/luafilesystem-1.7.0-2.src.rock;
-+      sha256 = "0xhmd08zklsgpnpjr9rjipah35fbs8jd4v4va36xd8bpwlvx9rk5";
-+   };
-+  disabled = ( luaOlder "5.1");
-+  propagatedBuildInputs = [lua  ];
-+  buildType="builtin";
-+
-+  meta = {
-+    homepage = "git://github.com/keplerproject/luafilesystem";
-+    description="File System Library for the Lua Programming Language";
-+    license = {
-+      fullName = "MIT/X11";
-+    };
-+  };
-+};
- luuid = buildLuarocksPackage {
-   pname = "luuid";
-   version = "20120509-2";
-diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
-index 7c7805458aac..8b478dadb37e 100644
---- a/pkgs/top-level/lua-packages.nix
-+++ b/pkgs/top-level/lua-packages.nix
-@@ -290,36 +290,6 @@ with self; {
-     };
+diff --git a/pkgs/applications/networking/browsers/luakit/default.nix b/pkgs/applications/networking/browsers/luakit/default.nix
+index 60e9c603e29e..c8d7f30f182e 100644
+--- a/pkgs/applications/networking/browsers/luakit/default.nix
++++ b/pkgs/applications/networking/browsers/luakit/default.nix
+@@ -1,15 +1,10 @@
+ { stdenv, fetchFromGitHub, pkgconfig, wrapGAppsHook
+-, help2man, lua5, luafilesystem, luajit, sqlite
++, help2man, luajit, sqlite
+ , webkitgtk, gtk3, gst_all_1, glib-networking
+ }:
+ 
+ let
+-  lualibs = [luafilesystem];
+-  getPath       = lib : type : "${lib}/lib/lua/${lua5.luaversion}/?.${type};${lib}/share/lua/${lua5.luaversion}/?.${type}";
+-  getLuaPath    = lib : getPath lib "lua";
+-  getLuaCPath   = lib : getPath lib "so";
+-  luaPath       = stdenv.lib.concatStringsSep ";" (map getLuaPath lualibs);
+-  luaCPath      = stdenv.lib.concatStringsSep ";" (map getLuaCPath lualibs);
++  luaEnv = luajit.withPackages(ps: [ps.luafilesystem]);
+ 
+ in stdenv.mkDerivation rec {
+   pname = "luakit";
+@@ -27,7 +22,7 @@ in stdenv.mkDerivation rec {
+   ];
+ 
+   buildInputs = [
+-    webkitgtk lua5 luafilesystem luajit sqlite gtk3
++    webkitgtk luaEnv sqlite gtk3
+     gst_all_1.gstreamer gst_all_1.gst-plugins-base
+     gst_all_1.gst-plugins-good gst_all_1.gst-plugins-bad gst_all_1.gst-plugins-ugly
+     gst_all_1.gst-libav
+@@ -58,6 +53,10 @@ in stdenv.mkDerivation rec {
+       --set LUA_CPATH '${luaCPath};'
+     )
+   '';
++    # make DEVELOPMENT_PATHS=0 INSTALLDIR=$out PREFIX=$out XDGPREFIX=$out/etc/xdg USE_GTK3=1 install
++    # wrapProgram $out/bin/luakit                                         \
++    #   --prefix XDG_CONFIG_DIRS : "$out/etc/xdg"                         \
++    #   --prefix LUA_PATH ';' '${luaKitPath}'
+ 
+   meta = with stdenv.lib; {
+     description = "Fast, small, webkit based browser framework extensible in Lua";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fb1fa5e5ebc3..01039fe6a3c1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18571,10 +18571,7 @@ in
+     flavour = "git";
    };
  
--  luafilesystem = buildLuaPackage rec {
--    version = "1.7.0";
--    name = "filesystem-${version}";
--
--    src = fetchFromGitHub {
--      owner = "keplerproject";
--      repo = "luafilesystem";
--      rev = "v${stdenv.lib.replaceChars ["."] ["_"] version}";
--      sha256 = "0fibrasshlgpa71m9wkpjxwmylnxpcf06rpqbaa0qwvqh94nhwby";
--    };
--
--    preConfigure = ''
--      substituteInPlace config --replace "CC= gcc" "";
--    ''
--    + stdenv.lib.optionalString stdenv.isDarwin ''
--      substituteInPlace config \
--      --replace 'LIB_OPTION= -shared' '###' \
--      --replace '#LIB_OPTION= -bundle' 'LIB_OPTION= -bundle'
--      substituteInPlace Makefile --replace '10.3' '10.5'
--    '';
--
--    meta = with stdenv.lib; {
--      description = "Lua library complementing filesystem-related functions";
--      homepage = "https://github.com/keplerproject/luafilesystem";
--      license = licenses.mit;
--      maintainers = with maintainers; [ flosse ];
--      platforms = platforms.unix;
--    };
+-  luakit = callPackage ../applications/networking/browsers/luakit {
+-    inherit (lua51Packages) luafilesystem;
+-    lua5 = lua5_1;
 -  };
--
-   luaossl = buildLuaPackage rec {
-     name = "luaossl-${version}";
-     version = "20170903";
++  luakit = callPackage ../applications/networking/browsers/luakit { };
+ 
+   looking-glass-client = callPackage ../applications/virtualization/looking-glass-client { };
+ 
