@@ -1,10 +1,12 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv: only set __darwinAllowLocalNetworking on darwin
-Date: Thu, 14 Feb 2019 19:34:49 +0000
-Message-ID: <55779@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv: only set __darwinAllowLocalNetworking on darwin
+Date: Thu, 14 Feb 2019 19:34:50 +0000
+Message-ID: <55779.patch.7ec53a932f31@nixpkgs.nixlore.dev>
+In-Reply-To: <55779@nixpkgs.nixlore.dev>
+References: <55779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55779/commits/7ec53a932f314bd9a04ec1e23424e51b26d475bf
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,25 +14,35 @@ Content-Transfer-Encoding: 8bit
 
 This is a darwin only nix attribute for sandbox builds, it can be
 ignored on other platforms to avoid unnecessary rebuilds.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/stdenv/generic/make-derivation.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55779
-base-commit: 3cf2745c3072633cde3f2f27b793152c87bc54fc
+diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+index cafd1031ab8b..3e3bbab40ab1 100644
+--- a/pkgs/stdenv/generic/make-derivation.nix
++++ b/pkgs/stdenv/generic/make-derivation.nix
+@@ -70,6 +70,7 @@ rec {
+           else builtins.unsafeGetAttrPos "name" attrs)
+     , separateDebugInfo ? false
+     , outputs ? [ "out" ]
++    , __darwinAllowLocalNetworking ? false
+     , __impureHostDeps ? []
+     , __propagatedImpureHostDeps ? []
+     , sandboxProfile ? ""
+@@ -175,6 +176,7 @@ rec {
+         (removeAttrs attrs
+           ["meta" "passthru" "pos"
+            "checkInputs" "installCheckInputs"
++           "__darwinAllowLocalNetworking"
+            "__impureHostDeps" "__propagatedImpureHostDeps"
+            "sandboxProfile" "propagatedSandboxProfile"])
+         // (lib.optionalAttrs (!(attrs ? name) && attrs ? pname && attrs ? version)) {
+@@ -245,6 +247,7 @@ rec {
+         } // lib.optionalAttrs (hardeningDisable != [] || hardeningEnable != []) {
+           NIX_HARDENING_ENABLE = enabledHardeningOptions;
+         } // lib.optionalAttrs (stdenv.buildPlatform.isDarwin) {
++          inherit __darwinAllowLocalNetworking;
+           # TODO: remove lib.unique once nix has a list canonicalization primitive
+           __sandboxProfile =
+           let profiles = [ stdenv.extraSandboxProfile ] ++ computedSandboxProfile ++ computedPropagatedSandboxProfile ++ [ propagatedSandboxProfile sandboxProfile ];
