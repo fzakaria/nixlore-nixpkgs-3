@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] python: ruamel.yaml: 0.15.86 -> 0.15.88
-Date: Thu, 14 Feb 2019 10:35:18 +0000
-Message-ID: <55757.patch.67f130dfe9a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] python: s3transfer: 0.1.13 -> 0.2.0
+Date: Thu, 14 Feb 2019 10:35:19 +0000
+Message-ID: <55757.patch.c280e83e79ca@nixpkgs.nixlore.dev>
 In-Reply-To: <55757@nixpkgs.nixlore.dev>
 References: <55757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55757/commits/67f130dfe9a42519ca40fa565de1a77bd0ebe603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55757/commits/c280e83e79ca1817824fed0dadf19ca903fb850d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ruamel_yaml/default.nix | 4 ++--
+ pkgs/development/python-modules/s3transfer/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ruamel_yaml/default.nix b/pkgs/development/python-modules/ruamel_yaml/default.nix
-index 3e7cd4479ebd..7b14d337f342 100644
---- a/pkgs/development/python-modules/ruamel_yaml/default.nix
-+++ b/pkgs/development/python-modules/ruamel_yaml/default.nix
-@@ -8,11 +8,11 @@
+diff --git a/pkgs/development/python-modules/s3transfer/default.nix b/pkgs/development/python-modules/s3transfer/default.nix
+index 9b74b9c8ba35..7589d0fce73c 100644
+--- a/pkgs/development/python-modules/s3transfer/default.nix
++++ b/pkgs/development/python-modules/s3transfer/default.nix
+@@ -14,11 +14,11 @@
  
  buildPythonPackage rec {
-   pname = "ruamel.yaml";
--  version = "0.15.86";
-+  version = "0.15.88";
+   pname = "s3transfer";
+-  version = "0.1.13";
++  version = "0.2.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "d98b3d421eebf7e10311ab12f41c5b0353e7cae1cc78f51312e24f569d593de0";
-+    sha256 = "ac56193c47a31c9efa151064a9e921865cdad0f7a991d229e7197e12fe8e0cd7";
+-    sha256 = "90dc18e028989c609146e241ea153250be451e05ecc0c2832565231dacdf59c1";
++    sha256 = "f23d5cb7d862b104401d9021fc82e5fa0e0cf57b7660a1331425aab0c691d021";
    };
  
-   # Tests cannot load the module to test
+   foo = 1;
