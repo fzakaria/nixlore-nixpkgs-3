@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] atom: 1.33.0 -> 1.34.0
-Date: Thu, 14 Feb 2019 23:48:25 +0000
-Message-ID: <55794.patch.6c610e01f1dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] atom-beta: 1.34.0-beta0 -> 1.35.0-beta0
+Date: Thu, 14 Feb 2019 23:48:26 +0000
+Message-ID: <55794.patch.3cff784b3a54@nixpkgs.nixlore.dev>
 In-Reply-To: <55794@nixpkgs.nixlore.dev>
 References: <55794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55794/commits/6c610e01f1dc8382b4072885668c71b1ad709201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55794/commits/3cff784b3a54050874abcd4abdca9bd4e0e45839
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,18 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/atom/default.nix b/pkgs/applications/editors/atom/default.nix
-index 13dc9e1285b1..3a396b7923ad 100644
+index 3a396b7923ad..e5a71b134f1b 100644
 --- a/pkgs/applications/editors/atom/default.nix
 +++ b/pkgs/applications/editors/atom/default.nix
-@@ -3,8 +3,8 @@
- let
-   versions = {
-     atom = {
--      version = "1.33.0";
--      sha256 = "0f6m6zwgz94m3q11ipyiliap3s5a3zlrg3ldjwkqnxjl6gwlxc2r";
-+      version = "1.34.0";
-+      sha256 = "16hrjymrc43izg7frcrk7cwjwwrclcxzcwb5iw2llzjc6iadzlkb";
+@@ -8,9 +8,9 @@ let
      };
  
      atom-beta = {
+-      version = "1.34.0";
++      version = "1.35.0";
+       beta = 0;
+-      sha256 = "1xnrr4z55sj46hqr0il26sfs6s3knv60m340cw3rzzic271b3ifw";
++      sha256 = "0gm5k573dq1hhnyw3719f5k1c6rsz872mhzg8q53n89y0g2r5xmw";
+     };
+   };
+ 
