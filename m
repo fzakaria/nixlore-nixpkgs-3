@@ -1,29 +1,22 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Installing vagrant on darwin from HEAD fails with `missing kernelArch`
-Date: Thu, 14 Feb 2019 16:38:27 +0000
-Message-ID: <55751.c463697564@nixpkgs.nixlore.dev>
-In-Reply-To: <55751@nixpkgs.nixlore.dev>
-References: <55751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Allow using LLVM for cross compilation toolchain
+Date: Thu, 14 Feb 2019 16:41:10 +0000
+Message-ID: <55750.rc256915149@nixpkgs.nixlore.dev>
+In-Reply-To: <55750.rc256896726@nixpkgs.nixlore.dev>
+References: <55750@nixpkgs.nixlore.dev> <55750.rc256896726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55751#issuecomment-463697564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55750#discussion_r256915149
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this should fix it:
+> diff --git a/pkgs/development/compilers/llvm/5/clang/default.nix b/pkgs/development/compilers/llvm/5/clang/default.nix
+> @@ -4,7 +4,6 @@
+>  }:
+>  
+>  let
+> -  gcc = if stdenv.cc.isGNU then stdenv.cc.cc else stdenv.cc.cc.gcc;
 
-```
-diff --git a/pkgs/development/tools/vagrant/default.nix b/pkgs/development/tools/vagrant/default.nix
-index b8ba30361aa..ace4904b663 100644
---- a/pkgs/development/tools/vagrant/default.nix
-+++ b/pkgs/development/tools/vagrant/default.nix
-@@ -1,4 +1,5 @@
--{ lib, fetchurl, buildRubyGem, bundlerEnv, ruby, libarchive, libguestfs, qemu, writeText, withLibvirt ? true}:
-+{ stdenv, lib, fetchurl, buildRubyGem, bundlerEnv, ruby, libarchive
-+, libguestfs, qemu, writeText, withLibvirt ? stdenv.isLinux }:
- 
- let
-   # NOTE: bumping the version and updating the hash is insufficient;
-```
+Do you think we can use libgcc instead of gcc? Part of my concern is gcc is huge to build.
