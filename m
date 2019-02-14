@@ -1,15 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Programs assume files from nix store writable
-Date: Thu, 14 Feb 2019 18:32:47 +0000
-Message-ID: <55683.c463739066@nixpkgs.nixlore.dev>
-In-Reply-To: <55683@nixpkgs.nixlore.dev>
-References: <55683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unison: 2.48.4 -> 2.51.2
+Date: Thu, 14 Feb 2019 18:35:48 +0000
+Message-ID: <55697.c463740225@nixpkgs.nixlore.dev>
+In-Reply-To: <55697@nixpkgs.nixlore.dev>
+References: <55697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55683#issuecomment-463739066
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55697#issuecomment-463740225
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FlorianFranzen No. That would not solve the problem in general.
+@GrahamcOfBorg build ocamlPackages.unison
