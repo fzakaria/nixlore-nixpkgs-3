@@ -1,15 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] riot-web: 0.17.9 -> 1.0.0
-Date: Thu, 14 Feb 2019 20:41:59 +0000
-Message-ID: <55775.merged.1550176919@nixpkgs.nixlore.dev>
-In-Reply-To: <55775@nixpkgs.nixlore.dev>
-References: <55775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: Add support for the Hypervisor framework on Darwin
+Date: Thu, 14 Feb 2019 20:42:52 +0000
+Message-ID: <55668.r203960440@nixpkgs.nixlore.dev>
+In-Reply-To: <55668@nixpkgs.nixlore.dev>
+References: <55668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55775
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55668#pullrequestreview-203960440
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8cce3cf2389a81d588f6518283985b6d2cc29ff9.
+Approved.
+
+Nice! I had no idea that was a thing.
+
+Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
