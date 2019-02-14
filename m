@@ -1,37 +1,36 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Python: package set updates before branch-off
-Date: Thu, 14 Feb 2019 10:33:53 +0000
-Message-ID: <55757@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python: phonopy: 1.13.2.107 -> 2.0.0
+Date: Thu, 14 Feb 2019 10:33:54 +0000
+Message-ID: <55757.patch.af2cf6aec624@nixpkgs.nixlore.dev>
+In-Reply-To: <55757@nixpkgs.nixlore.dev>
+References: <55757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55757/commits/af2cf6aec6249112ff9aa75aa04329c20ed6ee3f
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update all packages before branching off.
-
-https://hydra.nixos.org/jobset/nixpkgs/python-unstable
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/phonopy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55757
-base-commit: e2cd07b9978198696681776405c4e23526d483a7
+diff --git a/pkgs/development/python-modules/phonopy/default.nix b/pkgs/development/python-modules/phonopy/default.nix
+index 903b2b90c300..026d466d2185 100644
+--- a/pkgs/development/python-modules/phonopy/default.nix
++++ b/pkgs/development/python-modules/phonopy/default.nix
+@@ -2,11 +2,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "phonopy";
+-  version = "1.13.2.107";
++  version = "2.0.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "72f06728c98b9a7ab3db2d6fa2ae5d029029fbcff4e8fcfbc29f1e2620a0f905";
++    sha256 = "46baf7c4571fe75374071674727c2beb0388cf57073e0623d8457f04b1c54495";
+   };
+ 
+   propagatedBuildInputs = [ numpy pyyaml matplotlib h5py ];
