@@ -1,27 +1,15 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fd: 7.2.0 -> 7.3.0
-Date: Thu, 14 Feb 2019 20:25:52 +0000
-Message-ID: <55731.c463781109@nixpkgs.nixlore.dev>
-In-Reply-To: <55731@nixpkgs.nixlore.dev>
-References: <55731@nixpkgs.nixlore.dev>
+Subject: Re: sage: wrong hash for cypari2 patch
+Date: Thu, 14 Feb 2019 20:25:56 +0000
+Message-ID: <55780.c463781138@nixpkgs.nixlore.dev>
+In-Reply-To: <55780@nixpkgs.nixlore.dev>
+References: <55780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55731#issuecomment-463781109
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55780#issuecomment-463781138
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The error makes me think we were just being haunted by ghosts earlier. But the ghosts may be gone now, so let's see!
-
-```
-installing
-    Updating registry `https://github.com/rust-lang/crates.io-index`
-error: failed to sync
-Caused by:
-  failed to load pkg lockfile
-Caused by:
-  failed to fetch `https://github.com/rust-lang/crates.io-index`
-Caused by:
-  [16/-1] unexpected return value from ssl handshake -9808
-```
+Yes, I think the truncation is because they [use](https://groups.google.com/forum/#!topic/sage-devel/SoIBiKbeLFM) an outdated cgit and `filterdiff` is broken. The other difference is because of the changed `exclude`. Should be fixed in #55783. Thanks for the report.
