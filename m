@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] python: pyrsistent: 0.14.9 -> 0.14.10
-Date: Thu, 14 Feb 2019 10:34:44 +0000
-Message-ID: <55757.patch.68ebf4aa67c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] python: pyspread: 1.1.2 -> 1.1.3
+Date: Thu, 14 Feb 2019 10:34:45 +0000
+Message-ID: <55757.patch.9b45ce45b508@nixpkgs.nixlore.dev>
 In-Reply-To: <55757@nixpkgs.nixlore.dev>
 References: <55757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55757/commits/68ebf4aa67c951c108e78d66def3920afdf06565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55757/commits/9b45ce45b508209a212c277dba7d93cebc559cf6
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyrsistent/default.nix | 4 ++--
+ pkgs/development/python-modules/pyspread/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyrsistent/default.nix b/pkgs/development/python-modules/pyrsistent/default.nix
-index e916c907e4f1..e70d8223e9ac 100644
---- a/pkgs/development/python-modules/pyrsistent/default.nix
-+++ b/pkgs/development/python-modules/pyrsistent/default.nix
-@@ -9,11 +9,11 @@
+diff --git a/pkgs/development/python-modules/pyspread/default.nix b/pkgs/development/python-modules/pyspread/default.nix
+index a5a0104490aa..d80cbf41629d 100644
+--- a/pkgs/development/python-modules/pyspread/default.nix
++++ b/pkgs/development/python-modules/pyspread/default.nix
+@@ -18,11 +18,11 @@
  
  buildPythonPackage rec {
-   pname = "pyrsistent";
--  version = "0.14.9";
-+  version = "0.14.10";
+   pname = "pyspread";
+-  version = "1.1.2";
++  version = "1.1.3";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0xwaqjjn665wd1rllqzndmlc8yzfw2wxakpfwlh6ir6kgbajff2s";
-+    sha256 = "07f7ae71291af8b0dbad8c2ab630d8223e4a8c4e10fc37badda158c02e753acf";
+-    sha256 = "ffdfd219450f5f22ee51eb633c04941d1d608e1ceb4d3357d07683b7e5b84f83";
++    sha256 = "6e5d0eb49750eed7734852e15727e190270880c75dcc5f6c8fb1bfdaa59c48fc";
    };
  
-   propagatedBuildInputs = [ six ];
+   propagatedBuildInputs = [ numpy wxPython matplotlib pycairo python-gnupg xlrd xlwt jedi pyenchant basemap pygtk ];
