@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] python: PyContracts: 1.8.8 -> 1.8.12
-Date: Thu, 14 Feb 2019 10:34:20 +0000
-Message-ID: <55757.patch.a9f11ad93249@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] python: pycryptodome: 3.7.2 -> 3.7.3
+Date: Thu, 14 Feb 2019 10:34:21 +0000
+Message-ID: <55757.patch.87ca1e712c62@nixpkgs.nixlore.dev>
 In-Reply-To: <55757@nixpkgs.nixlore.dev>
 References: <55757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55757/commits/a9f11ad93249905977ccfd4adccfc801aa7c0d7e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55757/commits/87ca1e712c628716247bb39f004facd1b14f5246
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pycontracts/default.nix | 4 ++--
+ pkgs/development/python-modules/pycryptodome/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pycontracts/default.nix b/pkgs/development/python-modules/pycontracts/default.nix
-index 6ae90ac55243..7594c7c1e570 100644
---- a/pkgs/development/python-modules/pycontracts/default.nix
-+++ b/pkgs/development/python-modules/pycontracts/default.nix
-@@ -3,11 +3,11 @@
+diff --git a/pkgs/development/python-modules/pycryptodome/default.nix b/pkgs/development/python-modules/pycryptodome/default.nix
+index 473d81c73bd9..e4b66b907cae 100644
+--- a/pkgs/development/python-modules/pycryptodome/default.nix
++++ b/pkgs/development/python-modules/pycryptodome/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchPypi, buildPythonPackage }:
  
  buildPythonPackage rec {
-   pname = "PyContracts";
--  version = "1.8.8";
-+  version = "1.8.12";
+-  version = "3.7.2";
++  version = "3.7.3";
+   pname = "pycryptodome";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0njcssvjj2aisb52xp9jmfps43iqg3fw4grj524i911p34yln2va";
-+    sha256 = "e76adbd832deec28b2045a6094c5bb779a0b2cb1105a23b3efafe723e2c9937a";
+-    sha256 = "f5fc7e3b2d29552f0383063408ce2bd295e9d3c7ef13377599aa300a3d2baef7";
++    sha256 = "1a222250e43f3c659b4ebd5df3e11c2f112aab6aef58e38af55ef5678b9f0636";
    };
  
-   buildInputs = [ nose ];
+   meta = {
