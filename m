@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] python: process-tests: 2.0.1 -> 2.0.2
-Date: Thu, 14 Feb 2019 10:34:09 +0000
-Message-ID: <55757.patch.1aeb0dcdda4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] python: prometheus_client: 0.4.2 -> 0.5.0
+Date: Thu, 14 Feb 2019 10:34:10 +0000
+Message-ID: <55757.patch.313a74c35866@nixpkgs.nixlore.dev>
 In-Reply-To: <55757@nixpkgs.nixlore.dev>
 References: <55757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55757/commits/1aeb0dcdda4dd61c3ac02c5b91e3df1970b02f80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55757/commits/313a74c35866dcc8dc1c005be7392d2e9575c067
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/process-tests/default.nix | 4 ++--
+ pkgs/development/python-modules/prometheus_client/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/process-tests/default.nix b/pkgs/development/python-modules/process-tests/default.nix
-index c986cc6b9900..5ab27b67da40 100644
---- a/pkgs/development/python-modules/process-tests/default.nix
-+++ b/pkgs/development/python-modules/process-tests/default.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/development/python-modules/prometheus_client/default.nix b/pkgs/development/python-modules/prometheus_client/default.nix
+index d358bbec1da6..67b828387980 100644
+--- a/pkgs/development/python-modules/prometheus_client/default.nix
++++ b/pkgs/development/python-modules/prometheus_client/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "process-tests";
--  version = "2.0.1";
-+  version = "2.0.2";
+   pname = "prometheus_client";
+-  version = "0.4.2";
++  version = "0.5.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "f43f3540edd333bdc5d8741218e173b1dfdbce5b0a40066d75248911e5340a06";
-+    sha256 = "7ae24a680cc7c44e7687e3723e6e64597a28223ad664989999efe10dd38c2431";
+-    sha256 = "046cb4fffe75e55ff0e6dfd18e2ea16e54d86cc330f369bebcc683475c8b68a9";
++    sha256 = "e8c11ff5ca53de6c3d91e1510500611cafd1d247a937ec6c588a0a7cc3bef93c";
    };
  
-   # No tests
+   doCheck = false;
