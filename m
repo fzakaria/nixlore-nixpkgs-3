@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nzbget: Fix script for copying default config file template
-Date: Thu, 14 Feb 2019 10:28:56 +0000
-Message-ID: <51235.c463576015@nixpkgs.nixlore.dev>
-In-Reply-To: <51235@nixpkgs.nixlore.dev>
-References: <51235@nixpkgs.nixlore.dev>
+Subject: Re: Haskell mkDerivation env attribute sucks in the source
+Date: Thu, 14 Feb 2019 23:38:37 +0000
+Message-ID: <51079.closed.1550187517@nixpkgs.nixlore.dev>
+In-Reply-To: <51079@nixpkgs.nixlore.dev>
+References: <51079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51235#issuecomment-463576015
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51079
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No worries :-)
+Closed.
