@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] python: scikit-image: 0.14.1 -> 0.14.2
-Date: Thu, 14 Feb 2019 10:35:22 +0000
-Message-ID: <55757.patch.25d0337b8645@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] python: scipy: 1.2.0 -> 1.2.1
+Date: Thu, 14 Feb 2019 10:35:23 +0000
+Message-ID: <55757.patch.3ef550b15c70@nixpkgs.nixlore.dev>
 In-Reply-To: <55757@nixpkgs.nixlore.dev>
 References: <55757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55757/commits/25d0337b864538e0e38caeed22af15ff13b907e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55757/commits/3ef550b15c705f0a511102d0fc722d175a248029
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/scikit-image/default.nix | 4 ++--
+ pkgs/development/python-modules/scipy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/scikit-image/default.nix b/pkgs/development/python-modules/scikit-image/default.nix
-index 5d8399d6267c..e2ba35e0438c 100644
---- a/pkgs/development/python-modules/scikit-image/default.nix
-+++ b/pkgs/development/python-modules/scikit-image/default.nix
-@@ -16,11 +16,11 @@
+diff --git a/pkgs/development/python-modules/scipy/default.nix b/pkgs/development/python-modules/scipy/default.nix
+index 5fe21024e008..01c54ef5f16b 100644
+--- a/pkgs/development/python-modules/scipy/default.nix
++++ b/pkgs/development/python-modules/scipy/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "scikit-image";
--  version = "0.14.1";
-+  version = "0.14.2";
+   pname = "scipy";
+-  version = "1.2.0";
++  version = "1.2.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "86a9b3b4f74f231e0a6bcfd3235dcf3f0118df25dac21201da5e064d681e2c50";
-+    sha256 = "1afd0b84eefd77afd1071c5c1c402553d67be2d7db8950b32d6f773f25850c1f";
+-    sha256 = "51a2424c8ed80e60bdb9a896806e7adaf24a58253b326fbad10f80a6d06f2214";
++    sha256 = "e085d1babcb419bbe58e2e805ac61924dac4ca45a07c9fa081144739e500aa3c";
    };
  
-   buildInputs = [ cython ];
+   checkInputs = [ nose pytest ];
