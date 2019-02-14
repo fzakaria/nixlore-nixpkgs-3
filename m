@@ -1,38 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] python: python-rapidjson: 0.6.3 -> 0.7.0
-Date: Thu, 14 Feb 2019 10:35:00 +0000
-Message-ID: <55757.patch.2ee9bd50e5f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] python: python-slugify: 1.2.6 -> 2.0.1
+Date: Thu, 14 Feb 2019 10:35:01 +0000
+Message-ID: <55757.patch.454527eece2b@nixpkgs.nixlore.dev>
 In-Reply-To: <55757@nixpkgs.nixlore.dev>
 References: <55757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55757/commits/2ee9bd50e5f46184821c77884044392d464d9fa9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55757/commits/454527eece2b7ec3dc2ad78fbc6fc1ec19da9a1d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python-rapidjson/default.nix | 4 ++--
+ pkgs/development/python-modules/python-slugify/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-rapidjson/default.nix b/pkgs/development/python-modules/python-rapidjson/default.nix
-index d245d472a007..2b55d975ed3d 100644
---- a/pkgs/development/python-modules/python-rapidjson/default.nix
-+++ b/pkgs/development/python-modules/python-rapidjson/default.nix
-@@ -8,13 +8,13 @@
- }:
+diff --git a/pkgs/development/python-modules/python-slugify/default.nix b/pkgs/development/python-modules/python-slugify/default.nix
+index b3e3de0285a9..39950b97f6c7 100644
+--- a/pkgs/development/python-modules/python-slugify/default.nix
++++ b/pkgs/development/python-modules/python-slugify/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
--  version = "0.6.3";
-+  version = "0.7.0";
-   pname = "python-rapidjson";
-   disabled = pythonOlder "3.4";
+     pname = "python-slugify";
+-    version = "1.2.6";
++    version = "2.0.1";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0a7729c711d9be2b6c0638ce4851d398e181f2329814668aa7fda6421a5da085";
-+    sha256 = "d9c1411b25600ea65bb534ad75bf4ab6efd9627abd86872f0e5453ff42220d06";
-   };
- 
-   LC_ALL="en_US.utf-8";
+     src = fetchPypi {
+       inherit pname version;
+-      sha256 = "7723daf30996db26573176bddcdf5fcb98f66dc70df05c9cb29f2c79b8193245";
++      sha256 = "d3e034397236020498e677a35e5c05dcc6ba1624b608b9ef7e5fe3090ccbd5a8";
+     };
+     doCheck = !isPy3k;
+     # (only) on python3 unittest loader (loadTestsFromModule) fails
