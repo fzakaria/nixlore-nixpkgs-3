@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] python: pylibgen: 1.3.1 -> 2.0.1
-Date: Thu, 14 Feb 2019 10:34:31 +0000
-Message-ID: <55757.patch.fb79468d0778@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] python: pymatgen: 2018.10.18 -> 2019.2.4
+Date: Thu, 14 Feb 2019 10:34:32 +0000
+Message-ID: <55757.patch.b08748586530@nixpkgs.nixlore.dev>
 In-Reply-To: <55757@nixpkgs.nixlore.dev>
 References: <55757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55757/commits/fb79468d0778d4766b7cdc60119d2ebdb2e16eb8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55757/commits/b08748586530193574bff5fb758dea2a17e11702
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pylibgen/default.nix | 4 ++--
+ pkgs/development/python-modules/pymatgen/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pylibgen/default.nix b/pkgs/development/python-modules/pylibgen/default.nix
-index 8db864cc869d..edceb3f40350 100644
---- a/pkgs/development/python-modules/pylibgen/default.nix
-+++ b/pkgs/development/python-modules/pylibgen/default.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/development/python-modules/pymatgen/default.nix b/pkgs/development/python-modules/pymatgen/default.nix
+index 8e64d5cb11d5..c3f360768d02 100644
+--- a/pkgs/development/python-modules/pymatgen/default.nix
++++ b/pkgs/development/python-modules/pymatgen/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "pylibgen";
--  version = "1.3.1";
-+  version = "2.0.1";
+   pname = "pymatgen";
+-  version = "2018.10.18";
++  version = "2019.2.4";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1rviqi3rf62b43cabdy8c2cdznjv034mp0qrfrzvkih4jlkhyfrh";
-+    sha256 = "3c2a82b47cb7225dcf4ecea27081b0185ae4d195499140cdbb9597d914e1ae9e";
+-    sha256 = "cf9e030abafc4cd7c33847acf4bf0677bfc707f68fed48469c672d1980a8ceb9";
++    sha256 = "0932024a8703236dce861bcadd9568455baa8c70c0f7a1fc52d8ca4b52342091";
    };
  
-   disabled = !isPy3k;
+   nativeBuildInputs = [ glibcLocales ];
