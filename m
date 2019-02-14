@@ -1,38 +1,40 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Trunc
-Date: Thu, 14 Feb 2019 13:16:41 +0000
-Message-ID: <55763@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Revert "Revert "linux: 4.14.98 -> 4.14.99""
+Date: Thu, 14 Feb 2019 13:16:42 +0000
+Message-ID: <55763.patch.65da3eb43ffa@nixpkgs.nixlore.dev>
+In-Reply-To: <55763@nixpkgs.nixlore.dev>
+References: <55763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55763/commits/65da3eb43ffa7020e9585ebabcdba05475bbf53f
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#53672, temporarily use patch from https://lore.kernel.org/lkml/20190214012754.GA17326@beast/T/#u
-
-Need to bring back 4.14.99
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This reverts commit 01d8894c4d0f7fdd4f3534e6268b8e4c503d7258.
 ---
+ pkgs/os-specific/linux/kernel/linux-4.14.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-/cc @eadwu @grahamc @dtzWill @Laaas
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55763
-base-commit: b7e78c283ef4d1d66e241534c0d8f10550aa79d6
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.14.nix b/pkgs/os-specific/linux/kernel/linux-4.14.nix
+index 78448b4bc389..5f333205dd52 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.14.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.14.nix
+@@ -3,7 +3,7 @@
+ with stdenv.lib;
+ 
+ buildLinux (args // rec {
+-  version = "4.14.98";
++  version = "4.14.99";
+ 
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = if (modDirVersionArg == null) then concatStrings (intersperse "." (take 3 (splitString "." "${version}.0"))) else modDirVersionArg;
+@@ -13,6 +13,6 @@ buildLinux (args // rec {
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
+-    sha256 = "0pqc04ij6qdfhh3rpakas0qc0vqj8mm120z64q9v9vxin5qi20lg";
++    sha256 = "02pbi5jck6fp7y5lihn077i0j3hssxcrbsfbxlyp62xjsnp8rycg";
+   };
+ } // (args.argsOverride or {}))
