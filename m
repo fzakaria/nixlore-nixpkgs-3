@@ -1,18 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: atom and atom-beta: undefined symbol udata_setCommonData_59
-Date: Thu, 14 Feb 2019 23:37:36 +0000
-Message-ID: <55789.c463846910@nixpkgs.nixlore.dev>
-In-Reply-To: <55789@nixpkgs.nixlore.dev>
-References: <55789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux: allow for interpreter to be truncated
+Date: Thu, 14 Feb 2019 23:38:29 +0000
+Message-ID: <55793.r204025754@nixpkgs.nixlore.dev>
+In-Reply-To: <55793@nixpkgs.nixlore.dev>
+References: <55793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55789#issuecomment-463846910
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55793#pullrequestreview-204025754
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It appears that you're using the atom from `unstable` on `18.09`?
-I think that's partially the problem.
+Approved.
 
-I believe that this issue was a problem in an older version of electron and has now been fixed.
+Reviewed-by: NeQuissimus <NeQuissimus@users.noreply.github.com>
