@@ -1,15 +1,22 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.mail-parser: 3.4.1 -> 3.9.2
-Date: Fri, 15 Feb 2019 23:23:07 +0000
-Message-ID: <55855.merged.1550272987@nixpkgs.nixlore.dev>
-In-Reply-To: <55855@nixpkgs.nixlore.dev>
-References: <55855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Allow using LLVM for cross compilation toolchain
+Date: Fri, 15 Feb 2019 23:23:20 +0000
+Message-ID: <55750.rc257422843@nixpkgs.nixlore.dev>
+In-Reply-To: <55750.rc256896726@nixpkgs.nixlore.dev>
+References: <55750@nixpkgs.nixlore.dev> <55750.rc256896726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55855
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55750#discussion_r257422843
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01051c11a9817e606a7bf19acc19d95f1781d3f3.
+> diff --git a/pkgs/development/compilers/llvm/5/clang/default.nix b/pkgs/development/compilers/llvm/5/clang/default.nix
+> @@ -4,7 +4,6 @@
+>  }:
+>  
+>  let
+> -  gcc = if stdenv.cc.isGNU then stdenv.cc.cc else stdenv.cc.cc.gcc;
+
+I believe compiler-rt is designed to replace what Clang uses libgcc for.
