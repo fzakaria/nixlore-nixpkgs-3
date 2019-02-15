@@ -1,15 +1,15 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "JasonSwindle" <JasonSwindle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Allow skipping the use of the PYTHONNOUSERSITE variable
-Date: Fri, 15 Feb 2019 09:09:17 +0000
-Message-ID: <51641.c463962390@nixpkgs.nixlore.dev>
-In-Reply-To: <51641@nixpkgs.nixlore.dev>
-References: <51641@nixpkgs.nixlore.dev>
+Subject: Re: armv7l images are unable to run nixos-rebuild, nix, etc.
+Date: Fri, 15 Feb 2019 15:52:23 +0000
+Message-ID: <51798.c464099068@nixpkgs.nixlore.dev>
+In-Reply-To: <51798@nixpkgs.nixlore.dev>
+References: <51798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51641#issuecomment-463962390
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51798#issuecomment-464099068
+X-GitHub-Login: JasonSwindle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whoops are you sure I should have rebased onto staging? Should I change the target of this PR to staging or rebase onto master? (Sorry everyone who was just added for the spam)
+@qolii I would love access to it, if possible. :)
