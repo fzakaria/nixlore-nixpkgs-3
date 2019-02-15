@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] New package for `yubikey-manager-qt`
-Date: Fri, 15 Feb 2019 22:37:18 +0000
-Message-ID: <55587.merged.1550270238@nixpkgs.nixlore.dev>
-In-Reply-To: <55587@nixpkgs.nixlore.dev>
-References: <55587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elfutils: 0.175 -> 0.176
+Date: Fri, 15 Feb 2019 22:37:21 +0000
+Message-ID: <55852.merged.1550270241@nixpkgs.nixlore.dev>
+In-Reply-To: <55852@nixpkgs.nixlore.dev>
+References: <55852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55587
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55852
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e359d93ef5cffbafa7626c20161cb355844d514.
+Merged into master as 6ff00fe96a66446a07c020b75d814bef235ef388.
