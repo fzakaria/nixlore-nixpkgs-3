@@ -1,34 +1,17 @@
-From: "jabranham" <jabranham@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] gnupg: 2.2.12 -> 2.2.13
-Date: Fri, 15 Feb 2019 00:29:40 +0000
-Message-ID: <55796@nixpkgs.nixlore.dev>
+Subject: Re: Pulseaudio option extraModules does not exist
+Date: Fri, 15 Feb 2019 00:33:13 +0000
+Message-ID: <55761.c463859972@nixpkgs.nixlore.dev>
+In-Reply-To: <55761@nixpkgs.nixlore.dev>
+References: <55761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55796
-X-GitHub-Login: jabranham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55761#issuecomment-463859972
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upstream release
+`18.09` is based upon it's own branch, not `master`, you can find it's current status in  https://github.com/NixOS/nixpkgs-channels/tree/nixos-18.09. What you want is present in `master` whose channel "equivalent" is the `unstable` series. So to use `hardware.pulseaudio.extraConfig` you would switch to one of the `unstable` channels.
 
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55796
-base-commit: 91047d75e12f38a998a9bfc2b9eccf5174b6eeb3
+Though if you really prefer the stable channel, you can try disabling the module(s) in `<nixpkgs>` while importing the new ones from your own nixpkgs, though this might not be a plug and play since there might have been other imports needed.
