@@ -1,35 +1,57 @@
-From: "leenaars" <leenaars@users.noreply.github.com>
+From: "Michiel Leenaars" <ml.software@leenaa.rs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] pythonPackages.pantable: init at 0.12.2
-Date: Fri, 15 Feb 2019 00:37:27 +0000
-Message-ID: <55797@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] pythonPackages.shutilwhich: init at 1.1.0
+Date: Fri, 15 Feb 2019 00:37:28 +0000
+Message-ID: <55797.patch.563fe319aea2@nixpkgs.nixlore.dev>
+In-Reply-To: <55797@nixpkgs.nixlore.dev>
+References: <55797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55797/commits/563fe319aea2c11d18f1e4254115ece5e6536de3
 X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Useful helper tool for working with pandoc tables + dependencies.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/shutilwhich/default.nix     | 18 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix             |  2 ++
+ 2 files changed, 20 insertions(+)
+ create mode 100644 pkgs/development/python-modules/shutilwhich/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55797
-base-commit: 300464ec67f3b00110675a563581de33af988ccc
+diff --git a/pkgs/development/python-modules/shutilwhich/default.nix b/pkgs/development/python-modules/shutilwhich/default.nix
+new file mode 100644
+index 000000000000..61908caf9de8
+--- /dev/null
++++ b/pkgs/development/python-modules/shutilwhich/default.nix
+@@ -0,0 +1,18 @@
++{ lib, buildPythonPackage, fetchPypi }:
++
++buildPythonPackage rec {
++  pname = "shutilwhich";
++  version = "1.1.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1ijdnvn101ixwhayd4x4khf73xwhj33vhyv1z8qgchhy8v33j7yv";
++  };
++
++  meta = with lib; {
++    homepage = https://github.com/mbr/shutilwhich;
++    description = "shutil.which for legacy below Python 3.3";
++    license = licenses.psfl;
++    maintainers = with maintainers; [ leenaars ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5c81e74cb8ff..3d97d66d8e3e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -786,6 +786,8 @@ in {
+ 
+   shellingham = callPackage ../development/python-modules/shellingham {};
+ 
++  shutilwhich = callPackage ../development/python-modules/shutilwhich {};
++
+   simpleeval = callPackage ../development/python-modules/simpleeval { };
+ 
+   singledispatch = callPackage ../development/python-modules/singledispatch { };
