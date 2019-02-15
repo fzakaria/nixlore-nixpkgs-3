@@ -1,15 +1,17 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Make kubernetes dns addon more configurable
-Date: Fri, 15 Feb 2019 15:14:56 +0000
-Message-ID: <55834.c464085507@nixpkgs.nixlore.dev>
-In-Reply-To: <55834@nixpkgs.nixlore.dev>
-References: <55834@nixpkgs.nixlore.dev>
+Subject: Re: Implement permittedUnfreePackages
+Date: Fri, 15 Feb 2019 15:20:44 +0000
+Message-ID: <55674.c464087647@nixpkgs.nixlore.dev>
+In-Reply-To: <55674@nixpkgs.nixlore.dev>
+References: <55674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55834#issuecomment-464085507
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55674#issuecomment-464087647
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just worry that it's unintuitive from the perspective of NixOS. I'll let @johanot chime in though, since he's actually using Kubernetes in production, and I'm not. :)
+#44518 :)
+
+However, in my local branch I now just set the default predicate to compare via a regexp, because comparing by name is not enough sometimes, e.g. drivers/firmwares usually list both version and kernel version in the name and sometimes you want to whitelist only a specific firmware version for all kernel versions.
