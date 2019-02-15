@@ -1,37 +1,36 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] buildPythonPackage: always export `LANG=C.UTF-8`
-Date: Fri, 15 Feb 2019 12:36:41 +0000
-Message-ID: <55826@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python: pamela: 0.3.0 -> 1.0.0
+Date: Fri, 15 Feb 2019 12:36:42 +0000
+Message-ID: <55826.patch.3b547942a23b@nixpkgs.nixlore.dev>
+In-Reply-To: <55826@nixpkgs.nixlore.dev>
+References: <55826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55826/commits/3b547942a23bfbf0ea564c98a5de318743747970
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Now that C.UTF-8 is available, let's use it in Python packages.
-
-https://github.com/NixOS/nixpkgs/issues/20192
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/pamela/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55826
-base-commit: 1fccd255953b6025a4d0342c2cf5641e5b6b6ced
+diff --git a/pkgs/development/python-modules/pamela/default.nix b/pkgs/development/python-modules/pamela/default.nix
+index 05254e4fd43e..9a55719d77f3 100644
+--- a/pkgs/development/python-modules/pamela/default.nix
++++ b/pkgs/development/python-modules/pamela/default.nix
+@@ -6,11 +6,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "pamela";
+-  version = "0.3.0";
++  version = "1.0.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0ssxbqsshrm8p642g3h6wsq20z1fsqhpdvqdm827gn6dlr38868y";
++    sha256 = "65c9389bef7d1bb0b168813b6be21964df32016923aac7515bdf05366acbab6c";
+   };
+ 
+   postUnpack = ''
