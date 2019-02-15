@@ -1,38 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] python: pdf2image: 1.3.1 -> 1.4.1
-Date: Fri, 15 Feb 2019 12:36:53 +0000
-Message-ID: <55826.patch.3bbd92143760@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] python: pex: 1.5.3 -> 1.6.2
+Date: Fri, 15 Feb 2019 12:36:54 +0000
+Message-ID: <55826.patch.abf02997e356@nixpkgs.nixlore.dev>
 In-Reply-To: <55826@nixpkgs.nixlore.dev>
 References: <55826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55826/commits/3bbd92143760f198e14f2ea4bd6af2657fb3f338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55826/commits/abf02997e356ac6e235c39641a9f19ce3fe65157
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pdf2image/default.nix | 4 ++--
+ pkgs/development/python-modules/pex/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pdf2image/default.nix b/pkgs/development/python-modules/pdf2image/default.nix
-index 32a4581676bc..d8fa26abf742 100644
---- a/pkgs/development/python-modules/pdf2image/default.nix
-+++ b/pkgs/development/python-modules/pdf2image/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/python-modules/pex/default.nix b/pkgs/development/python-modules/pex/default.nix
+index 90f6d5a85e01..8bac0c1c5373 100644
+--- a/pkgs/development/python-modules/pex/default.nix
++++ b/pkgs/development/python-modules/pex/default.nix
+@@ -5,11 +5,11 @@
  
  buildPythonPackage rec {
-   pname = "pdf2image";
--  version = "1.3.1";
-+  version = "1.4.1";
- 
-   propagatedBuildInputs = [ pillow poppler_utils ];
+   pname = "pex";
+-  version = "1.5.3";
++  version = "1.6.2";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0igkzl12582iq6bh6dycw9bcz2459rs6gybq9mranj54yfgjl2ky";
-+    sha256 = "c417149cb5ca52021203943e0eeb95db53580afebe728086e69671add4daeb08";
+-    sha256 = "a0244c9e25172598fca73cb61e2a2f133503565c95d99210c3d5c0e85950c4bd";
++    sha256 = "724588ce982222a3020ad3de50e0912915815175771b35e59fe06fdf1db35415";
    };
  
-   meta = with stdenv.lib; {
+   prePatch = ''
