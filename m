@@ -1,24 +1,40 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "hlolli" <hlolli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add optional manylinux1 (PEP 513) support for Python
-Date: Fri, 15 Feb 2019 09:54:26 +0000
-Message-ID: <55812.rc257168657@nixpkgs.nixlore.dev>
-In-Reply-To: <55812.patch.728e17bfd1f2@nixpkgs.nixlore.dev>
-References: <55812@nixpkgs.nixlore.dev> <55812.patch.728e17bfd1f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bump webpack-cli dep for lumo
+Date: Fri, 15 Feb 2019 09:56:13 +0000
+Message-ID: <55814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55812#discussion_r257168657
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55814
+X-GitHub-Login: hlolli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-> @@ -46,6 +46,10 @@
->  # Skip wrapping of python programs altogether
->  , dontWrapPythonPrograms ? false
->  
-> +# Enable manylinux1 support in generated binaries, by providing the
-> +# libraries listed in PEP 513 in LD_LIBRARY_PATH
-> +, manylinux1 ? false
+###### Motivation for this change
 
-If adding this to our builder, then it would be a different `format`, like we have `wheel` and `flit`, except, it isn't either, it extends `wheel`. I'm of the opinion the builder is getting too big, and suggest instead a different approach which I'll add to the main thread.
+Webpack version 3.2.1 causes a lighercollective error like described here:
+https://github.com/webpack/webpack-cli/issues/738
+
+###### Things done
+
+Bumped webpack-cli and generated the node-10 dependencies, didn't do it for 6 or 8 via the generate.sh file due to a bug I found here https://github.com/NixOS/nixpkgs/issues/55702
+
+built it and tested lumo
+
+- [ x ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ x ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55814
+base-commit: 86db60f3f3b6d68c61c4a4c54bc4a5bb175a76d8
