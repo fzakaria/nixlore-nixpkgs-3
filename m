@@ -1,17 +1,15 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add optional manylinux1 (PEP 513) support for Python
-Date: Fri, 15 Feb 2019 10:29:48 +0000
-Message-ID: <55812.c463988888@nixpkgs.nixlore.dev>
-In-Reply-To: <55812@nixpkgs.nixlore.dev>
-References: <55812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages_10_x.@angular/cli: init at 7.3.1
+Date: Fri, 15 Feb 2019 10:30:12 +0000
+Message-ID: <55691.c463989047@nixpkgs.nixlore.dev>
+In-Reply-To: <55691@nixpkgs.nixlore.dev>
+References: <55691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55812#issuecomment-463988888
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55691#issuecomment-463989047
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW if there were a modified version like `python.withPackagesArgs` that accepts parameters, it would also be convenient to pass the `permitUserSite` arg from the previous PR that way :). Since `python.withPackages` is just a shallow wrapper around the builder it seems convenient to expose more of the builder's args through it.
-
-Anyway, thanks for the review so far! I'll look into your suggestions tomorrow.
+@dgarzon there seems to be some conflicts. Could you rebase to latest master?
