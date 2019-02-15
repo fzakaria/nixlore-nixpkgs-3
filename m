@@ -1,57 +1,33 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "zaninime" <zaninime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sysprof: 3.31.1 -> 3.30.2
-Date: Fri, 15 Feb 2019 08:48:35 +0000
-Message-ID: <55808.patch.e407f51aaff9@nixpkgs.nixlore.dev>
-In-Reply-To: <55808@nixpkgs.nixlore.dev>
-References: <55808@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] kustomize: 1.0.11 -> 2.0.1
+Date: Fri, 15 Feb 2019 08:56:02 +0000
+Message-ID: <55809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55808/commits/e407f51aaff935e607b1c42f1ae1ce3d86d5515f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55809
+X-GitHub-Login: zaninime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was accidentally updated to an unstable version
-and is now at the latest stable release.
----
- .../tools/profiling/sysprof/default.nix           | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/profiling/sysprof/default.nix b/pkgs/development/tools/profiling/sysprof/default.nix
-index 8cd6a3f09eef..254b3d2283ed 100644
---- a/pkgs/development/tools/profiling/sysprof/default.nix
-+++ b/pkgs/development/tools/profiling/sysprof/default.nix
-@@ -15,17 +15,16 @@
- , wrapGAppsHook
- , gnome3
- }:
--let
--  version = "3.31.1";
-+
-+stdenv.mkDerivation rec {
-   pname = "sysprof";
--in stdenv.mkDerivation rec {
--  name = "${pname}-${version}";
-+  version = "3.30.2";
- 
-   outputs = [ "out" "lib" "dev" ];
- 
-   src = fetchurl {
--    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "0gjcd7agxn7cb8xnm8ldss1md7njwqzklqlsxclzqm87s7klnyrg";
-+    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-+    sha256 = "02xsr3cxyws3cnbhvbxgcc9sn22mri3iv9d7f38pkg89lpjph279";
-   };
- 
-   nativeBuildInputs = [
-@@ -63,7 +62,7 @@ in stdenv.mkDerivation rec {
-       be restarted.
-     '';
-     license = licenses.gpl2Plus;
--    maintainers = with maintainers; [ ];
--    platforms = stdenv.lib.platforms.linux;
-+    maintainers = gnome3.maintainers;
-+    platforms = platforms.linux;
-   };
- }
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55809
+base-commit: 14cbd06e0615d1c2ae798973cdbdb377525b5f52
