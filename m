@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fd: 7.2.0 -> 7.3.0
-Date: Fri, 15 Feb 2019 13:54:46 +0000
-Message-ID: <55731.c464058226@nixpkgs.nixlore.dev>
-In-Reply-To: <55731@nixpkgs.nixlore.dev>
-References: <55731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openmw: 0.43.0 -> 0.44.0
+Date: Fri, 15 Feb 2019 13:57:42 +0000
+Message-ID: <55760.c464059056@nixpkgs.nixlore.dev>
+In-Reply-To: <55760@nixpkgs.nixlore.dev>
+References: <55760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55731#issuecomment-464058226
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55760#issuecomment-464059056
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW I can build it on darwin https://gist.github.com/10a2319157de357940732fe1c30972f5
+This pull request has been mentioned on **Nix community**. There might be relevant details there:
+
+https://discourse.nixos.org/t/bump-openmw-0-44-0-and-ported-to-qt5/2121/3
