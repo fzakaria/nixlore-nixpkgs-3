@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] python: pytools: 2018.5.2 -> 2019.1
-Date: Fri, 15 Feb 2019 12:38:08 +0000
-Message-ID: <55826.patch.62cef559eb83@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] python: pytz: 2018.7 -> 2018.9
+Date: Fri, 15 Feb 2019 12:38:09 +0000
+Message-ID: <55826.patch.431d59d0d893@nixpkgs.nixlore.dev>
 In-Reply-To: <55826@nixpkgs.nixlore.dev>
 References: <55826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55826/commits/62cef559eb837ad43aa341f1af259595c076f6ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55826/commits/431d59d0d893d166d2dd73de5d5daa087393cf00
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pytools/default.nix | 4 ++--
+ pkgs/development/python-modules/pytz/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytools/default.nix b/pkgs/development/python-modules/pytools/default.nix
-index 41eac5d2044b..37bfee1d246d 100644
---- a/pkgs/development/python-modules/pytools/default.nix
-+++ b/pkgs/development/python-modules/pytools/default.nix
-@@ -10,11 +10,11 @@
+diff --git a/pkgs/development/python-modules/pytz/default.nix b/pkgs/development/python-modules/pytz/default.nix
+index 408c64190bb5..cc30c802fd93 100644
+--- a/pkgs/development/python-modules/pytz/default.nix
++++ b/pkgs/development/python-modules/pytz/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "pytools";
--  version = "2018.5.2";
-+  version = "2019.1";
+   pname = "pytz";
+-  version = "2018.7";
++  version = "2018.9";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "3b3f41e1235b579dc4f4a3d6f5f8ae187841968e72a4f73ac481c6bfe4c1668b";
-+    sha256 = "f6972030e6c97089e49b832fd1f4e7959aee89bb6db929aaa3bde2553d78872b";
+-    sha256 = "31cb35c89bd7d333cd32c5f278fca91b523b0834369e757f4c5641ea252236ca";
++    sha256 = "d5f05e487007e29e03409f9398d074e158d920d36eb82eaf66fb1136b0c5374c";
    };
  
-   checkInputs = [ pytest ];
+   checkPhase = ''
