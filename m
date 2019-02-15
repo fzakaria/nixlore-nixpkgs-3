@@ -1,23 +1,22 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Allow skipping the use of the PYTHONNOUSERSITE variable
-Date: Fri, 15 Feb 2019 08:48:35 +0000
-Message-ID: <51641.rc257147078@nixpkgs.nixlore.dev>
-In-Reply-To: <51641.patch.a3f24daa7bc5@nixpkgs.nixlore.dev>
-References: <51641@nixpkgs.nixlore.dev> <51641.patch.a3f24daa7bc5@nixpkgs.nixlore.dev>
+Date: Fri, 15 Feb 2019 08:51:47 +0000
+Message-ID: <51641.rc257147947@nixpkgs.nixlore.dev>
+In-Reply-To: <51641.rc257126009@nixpkgs.nixlore.dev>
+References: <51641@nixpkgs.nixlore.dev> <51641.rc257126009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51641#discussion_r257147078
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51641#discussion_r257147947
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-> @@ -65,7 +68,7 @@ then throw "${name} not supported for interpreter ${python.executable}"
->  else
+> @@ -88,6 +91,7 @@ toPythonModule (python.stdenv.mkDerivation (builtins.removeAttrs attrs [
+>    installCheckInputs = checkInputs;
 >  
->  toPythonModule (python.stdenv.mkDerivation (builtins.removeAttrs attrs [
-> -    "disabled" "checkInputs" "doCheck" "doInstallCheck" "dontWrapPythonPrograms" "catchConflicts"
-> +    "disabled" "checkInputs" "doCheck" "doInstallCheck" "dontWrapPythonPrograms" "skipNoUserSite" "catchConflicts"
+>    postFixup = lib.optionalString (!dontWrapPythonPrograms) ''
+> +    ${if skipNoUserSite then "export SKIPNOUSERSITE=1" else ""}
 
-so don't add it here
+OH I see how this works now, thanks
