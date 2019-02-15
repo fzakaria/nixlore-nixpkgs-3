@@ -1,17 +1,19 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "juselius" <juselius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kustomize: 1.0.11 -> 2.0.1
-Date: Fri, 15 Feb 2019 15:02:31 +0000
-Message-ID: <55809.r204280610@nixpkgs.nixlore.dev>
-In-Reply-To: <55809@nixpkgs.nixlore.dev>
-References: <55809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Make kubernetes dns addon more configurable
+Date: Fri, 15 Feb 2019 15:04:23 +0000
+Message-ID: <55834.c464081630@nixpkgs.nixlore.dev>
+In-Reply-To: <55834@nixpkgs.nixlore.dev>
+References: <55834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55809#pullrequestreview-204280610
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55834#issuecomment-464081630
+X-GitHub-Login: juselius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zaninime I didn't include deps (using `dep2nix` initially) as there is a `vendor` directory in `kustomize` ; all the dependencies should already be in the source we check out. 
-
-Any reason why you needed to add it ?
+@srhb Probably yes, but that's what you want if you have local changes. It's quite easy to track upstream changes:
+1. Save the relevant maps
+2. Delete them
+3. Let addon-manager recreate them 
+4. Merge in local changes
