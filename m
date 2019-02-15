@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] python: python-binance: 0.7.0 -> 0.7.1
-Date: Fri, 15 Feb 2019 12:38:02 +0000
-Message-ID: <55826.patch.2d8fee8358fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] python: python-daemon: 2.2.0 -> 2.2.3
+Date: Fri, 15 Feb 2019 12:38:03 +0000
+Message-ID: <55826.patch.b6353610ada9@nixpkgs.nixlore.dev>
 In-Reply-To: <55826@nixpkgs.nixlore.dev>
 References: <55826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55826/commits/2d8fee8358fb90d7789ff28f8f2596a528248ac8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55826/commits/b6353610ada9e32e054b86acb76943a925253a6f
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python-binance/default.nix | 4 ++--
+ pkgs/development/python-modules/python-daemon/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-binance/default.nix b/pkgs/development/python-modules/python-binance/default.nix
-index 74d04cfd9277..9ed165f93b11 100644
---- a/pkgs/development/python-modules/python-binance/default.nix
-+++ b/pkgs/development/python-modules/python-binance/default.nix
-@@ -3,12 +3,12 @@
- , autobahn, certifi, chardet, cryptography, dateparser, pyopenssl, requests, service-identity, twisted }:
+diff --git a/pkgs/development/python-modules/python-daemon/default.nix b/pkgs/development/python-modules/python-daemon/default.nix
+index 76544adaf0b6..f4704c30b5dd 100644
+--- a/pkgs/development/python-modules/python-daemon/default.nix
++++ b/pkgs/development/python-modules/python-daemon/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
--  version = "0.7.0";
-+  version = "0.7.1";
-   pname = "python-binance";
+   pname = "python-daemon";
+-  version = "2.2.0";
++  version = "2.2.3";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0h8kd88j53w6yfc60fr8a45zi30p09l98vm8yzqym4lcgx76nvps";
-+    sha256 = "9ce406da68bfbc209ae6852d1b8a2812708d04502f82a61b0c9ca41356cc6ab7";
+-    sha256 = "aca149ebf7e73f10cd554b2df5c95295d49add8666348eff6195053ec307728c";
++    sha256 = "affeca9e5adfce2666a63890af9d6aff79f670f7511899edaddca7f96593cc25";
    };
  
-   doCheck = false;  # Tries to test multiple interpreters with tox
+   # A test fail within chroot builds.
