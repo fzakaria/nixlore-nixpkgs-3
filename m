@@ -1,57 +1,33 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.pytest-httpbin: 0.3.0 -> 1.0.0
-Date: Fri, 15 Feb 2019 19:05:00 +0000
-Message-ID: <55846.patch.616073097d45@nixpkgs.nixlore.dev>
-In-Reply-To: <55846@nixpkgs.nixlore.dev>
-References: <55846@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kde-frameworks: 5.54 -> 5.55
+Date: Fri, 15 Feb 2019 19:30:33 +0000
+Message-ID: <55847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55846/commits/616073097d4523e91da93dee1aeeb13a162b6fe4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55847
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pytest-httpbin/default.nix   | 17 ++++++-----------
- 1 file changed, 6 insertions(+), 11 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/pytest-httpbin/default.nix b/pkgs/development/python-modules/pytest-httpbin/default.nix
-index e0be487e86d3..6d84ef0de7db 100644
---- a/pkgs/development/python-modules/pytest-httpbin/default.nix
-+++ b/pkgs/development/python-modules/pytest-httpbin/default.nix
-@@ -1,28 +1,23 @@
- { buildPythonPackage
- , lib
--, fetchFromGitHub
-+, fetchPypi
- , pytest
--, flask
--, decorator
- , httpbin
- , six
--, requests
- }:
- 
- buildPythonPackage rec {
-   pname = "pytest-httpbin";
--  version = "0.3.0";
-+  version = "1.0.0";
- 
--  src = fetchFromGitHub {
--    owner = "kevin1024";
--    repo = "pytest-httpbin";
--    rev = "v${version}";
--    sha256 = "0p86ljx775gxxicscs1dydmmx92r1g9bs00vdvxrsl3qdll1ksfm";
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0wlvw5qgkax7f0i5ks1562s37h2hdmn5yxnp1rajcc2289zm9knq";
-   };
- 
-   checkInputs = [ pytest ];
- 
--  propagatedBuildInputs = [ flask decorator httpbin six requests ];
-+  propagatedBuildInputs = [ httpbin six ];
- 
-   checkPhase = ''
-     py.test
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55847
+base-commit: 5ae048071d8a3385f2c4aff75947cc508c0b2641
