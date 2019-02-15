@@ -1,10 +1,12 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] elfutils: 0.175 -> 0.176
-Date: Fri, 15 Feb 2019 20:08:33 +0000
-Message-ID: <55852@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] elfutils: 0.175 -> 0.176
+Date: Fri, 15 Feb 2019 20:08:34 +0000
+Message-ID: <55852.patch.6ff00fe96a66@nixpkgs.nixlore.dev>
+In-Reply-To: <55852@nixpkgs.nixlore.dev>
+References: <55852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55852/commits/6ff00fe96a66446a07c020b75d814bef235ef388
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,25 +26,25 @@ backends: riscv improved core file and return value location support.
 
 Fixes CVE-2019-7146, CVE-2019-7148, CVE-2019-7149, CVE-2019-7150,
       CVE-2019-7664, CVE-2019-7665
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/misc/elfutils/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55852
-base-commit: afd19a0bcb8014289d8454b505a59138a2e3c7a7
+diff --git a/pkgs/development/tools/misc/elfutils/default.nix b/pkgs/development/tools/misc/elfutils/default.nix
+index 477a5aa415d0..424032e21af4 100644
+--- a/pkgs/development/tools/misc/elfutils/default.nix
++++ b/pkgs/development/tools/misc/elfutils/default.nix
+@@ -3,11 +3,11 @@
+ # TODO: Look at the hardcoded paths to kernel, modules etc.
+ stdenv.mkDerivation rec {
+   name = "elfutils-${version}";
+-  version = "0.175";
++  version = "0.176";
+ 
+   src = fetchurl {
+     url = "https://sourceware.org/elfutils/ftp/${version}/${name}.tar.bz2";
+-    sha256 = "0nx6nzbk0rw3pxbzxsfvrjjh37hibzd2gjz5bb8wccpf85ar5vzp";
++    sha256 = "08qhrl4g6qqr4ga46jhh78y56a47p3msa5b2x1qhzbxhf71lfmzb";
+   };
+ 
+   patches = [ ./debug-info-from-env.patch ];
