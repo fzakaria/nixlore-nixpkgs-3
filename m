@@ -1,15 +1,37 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Should Lektor be packaged as Python application?
-Date: Fri, 15 Feb 2019 12:35:12 +0000
-Message-ID: <55820.c464033968@nixpkgs.nixlore.dev>
-In-Reply-To: <55820@nixpkgs.nixlore.dev>
-References: <55820@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] buildPythonPackage: always export `LANG=C.UTF-8`
+Date: Fri, 15 Feb 2019 12:36:41 +0000
+Message-ID: <55826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55820#issuecomment-464033968
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55826
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you think it should also be kept as a Python library? I guess when using the Lektor [API](https://www.getlektor.com/docs/api/) from templates, one would still rely on the application, but maybe for [developing Lektor plugins](https://www.getlektor.com/docs/plugins/dev/) that's different and a Python library would be more appropriate?
+###### Motivation for this change
+
+Now that C.UTF-8 is available, let's use it in Python packages.
+
+https://github.com/NixOS/nixpkgs/issues/20192
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55826
+base-commit: 1fccd255953b6025a4d0342c2cf5641e5b6b6ced
