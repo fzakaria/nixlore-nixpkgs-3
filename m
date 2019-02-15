@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.utop: 2.2.0 -> 2.3.0
-Date: Fri, 15 Feb 2019 15:10:53 +0000
-Message-ID: <55236.merged.1550243453@nixpkgs.nixlore.dev>
-In-Reply-To: <55236@nixpkgs.nixlore.dev>
-References: <55236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/php: init new php module for command line usage
+Date: Fri, 15 Feb 2019 15:43:38 +0000
+Message-ID: <55460.c464095944@nixpkgs.nixlore.dev>
+In-Reply-To: <55460@nixpkgs.nixlore.dev>
+References: <55460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55236
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55460#issuecomment-464095944
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64b05b873348f3a84bfd9949a4841988101956ae.
+I'd vote for solution number 2, but as I said I might be missing some implications. Before somebody actually invests time to implements that, I'd like to hear the opinions from some more PHP users or package maintainers (i.e. @grahamc and @etu).g
