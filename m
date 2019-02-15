@@ -1,31 +1,63 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "Jaka Hudoklin" <jaka@gatehub.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] k6: init at 0.23.1
-Date: Fri, 15 Feb 2019 12:25:17 +0000
-Message-ID: <55824@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] k6: init at 0.23.1
+Date: Fri, 15 Feb 2019 12:25:18 +0000
+Message-ID: <55824.patch.6a0ec20642ec@nixpkgs.nixlore.dev>
+In-Reply-To: <55824@nixpkgs.nixlore.dev>
+References: <55824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55824/commits/6a0ec20642ec17b6bf283f64f6f64015780aeb3d
 X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/k6/default.nix | 24 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/tools/k6/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55824
-base-commit: 2075b3715b529bf8fb593235321556ac8084c73d
+diff --git a/pkgs/development/tools/k6/default.nix b/pkgs/development/tools/k6/default.nix
+new file mode 100644
+index 000000000000..c2999747b8c6
+--- /dev/null
++++ b/pkgs/development/tools/k6/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, buildGoPackage, fetchFromGitHub }:
++
++buildGoPackage  rec {
++  name = "k6-${version}";
++  version = "0.23.1";
++
++  goPackagePath = "github.com/loadimpact/k6";
++
++  src = fetchFromGitHub {
++    owner = "loadimpact";
++    repo = "k6";
++    rev = "v${version}";
++    sha256 = "03krrpbb67h9hmrg5m94936kha667yh2lqzp9s7fv0b6khskr9r7";
++  };
++
++  subPackages = [ "./" ];
++
++  meta = with stdenv.lib; {
++    homepage = https://k6.io/;
++    description = "A modern load testing tool, using Go and JavaScript";
++    license = licenses.agpl3;
++    maintainers = with maintainers; [ offline ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b660681a6b84..1aff664327ba 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3660,6 +3660,8 @@ in
+ 
+   kytea = callPackage ../tools/text/kytea { };
+ 
++  k6 = callPackage ../development/tools/k6 { };
++
+   ldc = callPackage ../development/compilers/ldc { };
+ 
+   lbreakout2 = callPackage ../games/lbreakout2 { };
