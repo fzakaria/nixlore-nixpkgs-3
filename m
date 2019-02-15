@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] python: python-socketio: 2.1.2 -> 3.1.2
-Date: Fri, 15 Feb 2019 12:38:07 +0000
-Message-ID: <55826.patch.27cfa4e93a76@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] python: pytools: 2018.5.2 -> 2019.1
+Date: Fri, 15 Feb 2019 12:38:08 +0000
+Message-ID: <55826.patch.62cef559eb83@nixpkgs.nixlore.dev>
 In-Reply-To: <55826@nixpkgs.nixlore.dev>
 References: <55826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55826/commits/27cfa4e93a7653468e76f40be4dbfebf8cbd4bde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55826/commits/62cef559eb837ad43aa341f1af259595c076f6ee
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python-socketio/default.nix | 4 ++--
+ pkgs/development/python-modules/pytools/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-socketio/default.nix b/pkgs/development/python-modules/python-socketio/default.nix
-index f58b42aa04cc..368b26f2fb5e 100644
---- a/pkgs/development/python-modules/python-socketio/default.nix
-+++ b/pkgs/development/python-modules/python-socketio/default.nix
-@@ -8,11 +8,11 @@
+diff --git a/pkgs/development/python-modules/pytools/default.nix b/pkgs/development/python-modules/pytools/default.nix
+index 41eac5d2044b..37bfee1d246d 100644
+--- a/pkgs/development/python-modules/pytools/default.nix
++++ b/pkgs/development/python-modules/pytools/default.nix
+@@ -10,11 +10,11 @@
  
  buildPythonPackage rec {
-   pname = "python-socketio";
--  version = "2.1.2";
-+  version = "3.1.2";
+   pname = "pytools";
+-  version = "2018.5.2";
++  version = "2019.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "9e9d87d5f3cd6d39c42dd665e1fe3e12361637e28f5ad9a7aa8f73358b7a3dd5";
-+    sha256 = "aa702157694d55a743fb6f1cc0bd1af58fbfda8a7d71d747d4b12d6dac29cab3";
+-    sha256 = "3b3f41e1235b579dc4f4a3d6f5f8ae187841968e72a4f73ac481c6bfe4c1668b";
++    sha256 = "f6972030e6c97089e49b832fd1f4e7959aee89bb6db929aaa3bde2553d78872b";
    };
  
-   propagatedBuildInputs = [
+   checkInputs = [ pytest ];
