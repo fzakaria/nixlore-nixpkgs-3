@@ -1,15 +1,22 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "AMDphreak" <AMDphreak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] direnv: 2.19.0 -> 2.19.2
-Date: Fri, 15 Feb 2019 06:58:25 +0000
-Message-ID: <55788.c463929938@nixpkgs.nixlore.dev>
-In-Reply-To: <55788@nixpkgs.nixlore.dev>
-References: <55788@nixpkgs.nixlore.dev>
+Subject: nixos-rebuild: Ask for admin privileges
+Date: Fri, 15 Feb 2019 07:05:12 +0000
+Message-ID: <55802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55788#issuecomment-463929938
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55802
+X-GitHub-Login: AMDphreak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kalbasit Thanks! :-)
+## Issue description
+
+`nixos-rebuild` should ask for elevated privileges.
+
+citing this: **VSCode does not build (declarative installation)** #55790
+
+> Additionally, it appears that you've used `nixos-rebuild` without `sudo` which is probably why you got the permission error.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/55802
