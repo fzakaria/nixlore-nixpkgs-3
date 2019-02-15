@@ -1,30 +1,27 @@
-From: "midchildan" <git@midchildan.org>
+From: "jD91mZM2" <jD91mZM2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mikutter: drop maintainership
-Date: Fri, 15 Feb 2019 16:51:01 +0000
-Message-ID: <55841.patch.b2d92ebf2508@nixpkgs.nixlore.dev>
-In-Reply-To: <55841@nixpkgs.nixlore.dev>
-References: <55841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] x11docker: init at 5.4.1
+Date: Fri, 15 Feb 2019 16:54:35 +0000
+Message-ID: <55723.rc257312891@nixpkgs.nixlore.dev>
+In-Reply-To: <55723.patch.5a00711ef849@nixpkgs.nixlore.dev>
+References: <55723@nixpkgs.nixlore.dev> <55723.patch.5a00711ef849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55841/commits/b2d92ebf2508f1ade650be92070792ad76f58931
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55723#discussion_r257312891
+X-GitHub-Login: jD91mZM2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/mikutter/default.nix           | 1 -
- 1 file changed, 1 deletion(-)
+> diff --git a/pkgs/applications/virtualization/x11docker/default.nix b/pkgs/applications/virtualization/x11docker/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  PATH_PREFIX = "${nx-libs}/bin:${xorg.xdpyinfo}/bin:${xorg.xhost}/bin:${xorg.xinit}/bin";
+> +
+> +  installPhase = ''
+> +    install -D x11docker "$out/bin/x11docker";
+> +    #install -D x11docker-gui "$out/bin/x11docker-gui";
+> +    wrapProgram "$out/bin/x11docker" --prefix PATH : "${PATH_PREFIX}"
+> +    #wrapProgram "$out/bin/x11docker-gui" --prefix PATH : "${PATH_PREFIX}"
+> +    # GUI disabled because of missing `kaptain` dependency
 
-diff --git a/pkgs/applications/networking/instant-messengers/mikutter/default.nix b/pkgs/applications/networking/instant-messengers/mikutter/default.nix
-index 3c267e612a68..42888da842c7 100644
---- a/pkgs/applications/networking/instant-messengers/mikutter/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/mikutter/default.nix
-@@ -56,7 +56,6 @@ stdenv.mkDerivation rec {
-   meta = with stdenv.lib; {
-     description = "An extensible Twitter client";
-     homepage = https://mikutter.hachune.net;
--    maintainers = with maintainers; [ midchildan ];
-     platforms = ruby.meta.platforms;
-     license = licenses.mit;
-   };
+@Ma27 I think this is what you wanted right?
