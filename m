@@ -1,40 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] python: premailer: 3.2.0 -> 3.3.0
-Date: Fri, 15 Feb 2019 12:37:11 +0000
-Message-ID: <55826.patch.f3272ea43d18@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] python: prettytable: 0.7.2 -> 7
+Date: Fri, 15 Feb 2019 12:37:12 +0000
+Message-ID: <55826.patch.387bfdc0a26d@nixpkgs.nixlore.dev>
 In-Reply-To: <55826@nixpkgs.nixlore.dev>
 References: <55826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55826/commits/f3272ea43d1855af4b5b2f8145f471e1b839bcc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55826/commits/387bfdc0a26d27a0b93e8bc59acefb79ee8be43c
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/premailer/default.nix | 4 ++--
+ pkgs/development/python-modules/prettytable/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/premailer/default.nix b/pkgs/development/python-modules/premailer/default.nix
-index 5e169306b2f1..14fa0d2f59d4 100644
---- a/pkgs/development/python-modules/premailer/default.nix
-+++ b/pkgs/development/python-modules/premailer/default.nix
-@@ -4,7 +4,7 @@
+diff --git a/pkgs/development/python-modules/prettytable/default.nix b/pkgs/development/python-modules/prettytable/default.nix
+index be0fb7e4023a..eb91e589017e 100644
+--- a/pkgs/development/python-modules/prettytable/default.nix
++++ b/pkgs/development/python-modules/prettytable/default.nix
+@@ -6,11 +6,11 @@
  
  buildPythonPackage rec {
-   pname = "premailer";
--  version = "3.2.0";
-+  version = "3.3.0";
- 
-   meta = {
-     description = "Turns CSS blocks into style attributes ";
-@@ -14,7 +14,7 @@ buildPythonPackage rec {
+   pname = "prettytable";
+-  version = "0.7.2";
++  version = "7";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "ca97cec6115fea6590b49558c55d891996f9eb4da6490c7b60c3a8af4c8c0735";
-+    sha256 = "93be4f197e9d2a87a8fe6b5b6a79b64070dbb523108dfaf2a415b4558fc78ec1";
+-    sha256 = "1ndckiniasacfqcdafzs04plskrcigk7vxprr2y34jmpkpf60m1d";
++    sha256 = "7b5df88a819145657ae64cab4bc32dd19dce16ed1263584b08f4c5199443b80d";
    };
  
-   buildInputs = [ mock nose ];
+   buildInputs = [ glibcLocales ];
