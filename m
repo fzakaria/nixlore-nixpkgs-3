@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] python: pymediainfo: 2.3.0 -> 3.0
-Date: Fri, 15 Feb 2019 12:37:39 +0000
-Message-ID: <55826.patch.b4434817726c@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] python: pynmea2: 1.12.0 -> 1.15.0
+Date: Fri, 15 Feb 2019 12:37:40 +0000
+Message-ID: <55826.patch.8db0283224e3@nixpkgs.nixlore.dev>
 In-Reply-To: <55826@nixpkgs.nixlore.dev>
 References: <55826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55826/commits/b4434817726ca7d62329af5834578c39c92b6e9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55826/commits/8db0283224e359f411c1d52ace3c788d168dfd01
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pymediainfo/default.nix | 4 ++--
+ pkgs/development/python-modules/pynmea2/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pymediainfo/default.nix b/pkgs/development/python-modules/pymediainfo/default.nix
-index 2169f23295a7..a7908171d699 100644
---- a/pkgs/development/python-modules/pymediainfo/default.nix
-+++ b/pkgs/development/python-modules/pymediainfo/default.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/development/python-modules/pynmea2/default.nix b/pkgs/development/python-modules/pynmea2/default.nix
+index c217e8406e12..f950c7798b88 100644
+--- a/pkgs/development/python-modules/pynmea2/default.nix
++++ b/pkgs/development/python-modules/pynmea2/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "pymediainfo";
--  version = "2.3.0";
-+  version = "3.0";
+   pname = "pynmea2";
+-  version = "1.12.0";
++  version = "1.15.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1d0mxxycacimy46b08q44xyxkyji7rrs7viwc3wkpckhqs54q24x";
-+    sha256 = "e76cc5525c3fc5cba61073e12365dc06f303b261d8f923aaa6eac09bf8fab245";
+-    sha256 = "185wxn8gag9whxmysspbh8s7wn3sh1glgf508w2zzwi4lklryl7i";
++    sha256 = "8b83fa7e3e668af5e182ef1c2fd4a535433ecadf60d7b627280172d695a1646b";
    };
  
-   postPatch = ''
+   checkInputs = [ pytest ];
