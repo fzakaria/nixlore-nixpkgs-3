@@ -1,34 +1,44 @@
-From: "qolii" <qolii@users.noreply.github.com>
+From: "qoli" <qoli@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux-hardkernel: 4.14.87-153 -> 4.14.94-155
-Date: Fri, 15 Feb 2019 18:38:12 +0000
-Message-ID: <55845@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux-hardkernel: 4.14.87-153 -> 4.14.94-155
+Date: Fri, 15 Feb 2019 18:38:13 +0000
+Message-ID: <55845.patch.ed76b12e3a96@nixpkgs.nixlore.dev>
+In-Reply-To: <55845@nixpkgs.nixlore.dev>
+References: <55845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55845/commits/ed76b12e3a96c146f38e366bd5b9647c6878462a
 X-GitHub-Login: qolii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Version bump.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/kernel/linux-hardkernel-4.14.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55845
-base-commit: c400bdaa4990978078102fb75b026c10713c620c
+diff --git a/pkgs/os-specific/linux/kernel/linux-hardkernel-4.14.nix b/pkgs/os-specific/linux/kernel/linux-hardkernel-4.14.nix
+index 6655845efe5d..6bc692385912 100644
+--- a/pkgs/os-specific/linux/kernel/linux-hardkernel-4.14.nix
++++ b/pkgs/os-specific/linux/kernel/linux-hardkernel-4.14.nix
+@@ -1,10 +1,10 @@
+ { stdenv, buildPackages, fetchFromGitHub, perl, buildLinux, libelf, utillinux, ... } @ args:
+ 
+ buildLinux (args // rec {
+-  version = "4.14.87-153";
++  version = "4.14.94-155";
+ 
+   # modDirVersion needs to be x.y.z.
+-  modDirVersion = "4.14.87";
++  modDirVersion = "4.14.94";
+ 
+   # branchVersion needs to be x.y.
+   extraMeta.branch = "4.14";
+@@ -13,7 +13,7 @@ buildLinux (args // rec {
+     owner = "hardkernel";
+     repo = "linux";
+     rev = version;
+-    sha256 = "1aj3l8pf3nl0mm4m5z4z4iqd72b0nqip4cajmhpfjmq8vkygcw5c";
++    sha256 = "1jg4m17y5wkmfmw8y9y9nh14xzw6011gbzlckqabmbazcdpbmf9d";
+   };
+ 
+   defconfig = "odroidxu4_defconfig";
