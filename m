@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] python: pamqp: 2.0.0 -> 2.1.0
-Date: Fri, 15 Feb 2019 12:36:43 +0000
-Message-ID: <55826.patch.ab132f47236c@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] python: pandas: 0.23.4 -> 0.24.1
+Date: Fri, 15 Feb 2019 12:36:44 +0000
+Message-ID: <55826.patch.e7b173e31b6e@nixpkgs.nixlore.dev>
 In-Reply-To: <55826@nixpkgs.nixlore.dev>
 References: <55826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55826/commits/ab132f47236c528726478658d03ebe99e64802ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55826/commits/e7b173e31b6e4b64cf5cbea4e34648be657df91b
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pamqp/default.nix | 4 ++--
+ pkgs/development/python-modules/pandas/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pamqp/default.nix b/pkgs/development/python-modules/pamqp/default.nix
-index a6ef3b22e412..844a66392c65 100644
---- a/pkgs/development/python-modules/pamqp/default.nix
-+++ b/pkgs/development/python-modules/pamqp/default.nix
-@@ -9,12 +9,12 @@
- }:
+diff --git a/pkgs/development/python-modules/pandas/default.nix b/pkgs/development/python-modules/pandas/default.nix
+index f0c357d6ccc9..9b6fc647d9da 100644
+--- a/pkgs/development/python-modules/pandas/default.nix
++++ b/pkgs/development/python-modules/pandas/default.nix
+@@ -28,11 +28,11 @@ let
  
- buildPythonPackage rec {
--  version = "2.0.0";
-+  version = "2.1.0";
-   pname = "pamqp";
+ in buildPythonPackage rec {
+   pname = "pandas";
+-  version = "0.23.4";
++  version = "0.24.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "701b0c41b68eb86bad6f111658917992780d56a3f094a6cad87ef217afa8296d";
-+    sha256 = "e1fa1107a195993fca6e04f1eb7286b60e223c958944d7808a501258ccc0ef8c";
+-    sha256 = "5b24ca47acf69222e82530e89111dd9d14f9b970ab2cd3a1c2c78f0c4fbba4f4";
++    sha256 = "435821cb2501eabbcee7e83614bd710940dc0cf28b5afbc4bdb816c31cec71af";
    };
  
-   buildInputs = [ mock nose pep8 pylint mccabe ];
+   checkInputs = [ pytest glibcLocales moto ];
