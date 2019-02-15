@@ -1,15 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] all-packages.nix: move defaults to package files continues
-Date: Fri, 15 Feb 2019 22:49:02 +0000
-Message-ID: <55732.merged.1550270942@nixpkgs.nixlore.dev>
-In-Reply-To: <55732@nixpkgs.nixlore.dev>
-References: <55732@nixpkgs.nixlore.dev>
+Subject: Re: GHC panic on darwin when building the static library of packages that depend on packages that link with libc++
+Date: Fri, 15 Feb 2019 22:50:46 +0000
+Message-ID: <55848.c464234690@nixpkgs.nixlore.dev>
+In-Reply-To: <55848@nixpkgs.nixlore.dev>
+References: <55848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55732
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55848#issuecomment-464234690
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8eef26991c3a6660e4343ab42253056826932a8.
+Of course we could also adapt GHC to support linker scripts as I [mentioned](https://ghc.haskell.org/trac/ghc/ticket/16130#comment:9) in the GHC ticket...
