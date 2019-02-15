@@ -1,51 +1,88 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "Tom McLaughlin" <pyro777@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Add optional manylinux1 (PEP 513) support for Python
-Date: Fri, 15 Feb 2019 09:37:10 +0000
-Message-ID: <55812@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Add a file containing all the manylinux1 libraries
+Date: Fri, 15 Feb 2019 09:37:11 +0000
+Message-ID: <55812.patch.12154b1788a4@nixpkgs.nixlore.dev>
+In-Reply-To: <55812@nixpkgs.nixlore.dev>
+References: <55812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55812/commits/12154b1788a45e605cd25cc3862fddd0f48695dd
 X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-PEP 513 tries to make the task of distributing Python wheels easier by defining a list of "core" shared libraries that should be available on any Linux system. If your system contains these libraries, then you are considered `manylinux1` compliant and you can install these wheels.
-
-Until now, Nix's Python distributions have not been `manylinux1` compliant, but it would be nice if it were possible. This is primarily useful if you are using Nix to install `pip` and then using `pip` to install additional packages outside of Nix. (cf. https://github.com/NixOS/nixpkgs/pull/51641)
-
-This PR isn't entirely complete -- I'm not sure the right way to expose this option and looking for feedback. Currently the idea is that you can make a `manylinux1`-compliant `python.withPackages` like this:
-
-```
-myWithPackages = f: let packages = f pythonPackages; in
-  python.buildEnv.override {
-    extraLibs = packages;
-    manylinux1 =true;    
-};
-```
-
-There would also need to be a way to re-implement the restriction that prevents attempting to install `manylinux1` wheels when it isn't enabled; we can't just bake it into the Python build.
-
-There's some discussion about this restriction in #18484.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] tested this idea on Ubuntu
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [N/A] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../interpreters/python/manylinux1.nix        | 63 +++++++++++++++++++
+ 1 file changed, 63 insertions(+)
+ create mode 100644 pkgs/development/interpreters/python/manylinux1.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55812
-base-commit: 2581d95be83a73f598254879948c2d89f3252c53
+diff --git a/pkgs/development/interpreters/python/manylinux1.nix b/pkgs/development/interpreters/python/manylinux1.nix
+new file mode 100644
+index 000000000000..a43e59dd32e1
+--- /dev/null
++++ b/pkgs/development/interpreters/python/manylinux1.nix
+@@ -0,0 +1,63 @@
++{stdenv, pkgs}:
++
++with stdenv.lib;
++with pkgs;
++
++rec {
++  # To be manylinux1 compatible, we have to be able to link against any of the libraries below (PEP 513)
++  # https://www.python.org/dev/peps/pep-0513
++  # The map shows which libraries come from which packages.
++  libraryMap = {
++    "libpanelw.so.5" = ncurses5;
++    "libncursesw.so.5" = ncurses5;
++    "libgcc_s.so.1" = glibc;
++    "libstdc++.so.6" = gcc7.cc;
++    "libm.so.6" = glibc;
++    "libdl.so.2" = glibc;
++    "librt.so.1" = glibc;
++    "libcrypt.so.1" = glibc;
++    "libc.so.6" = glibc;
++    "libnsl.so.1" = glibc;
++    "libutil.so.1" = glibc;
++    "libpthread.so.0" = glibc;
++    "libresolv.so.2" = glibc;
++    "libX11.so.6" = xorg.libX11;
++    "libXext.so.6" = xorg.libXext;
++    "libXrender.so.1" = xorg.libXrender;
++    "libICE.so.6" = xorg.libICE;
++    "libSM.so.6" = xorg.libSM;
++    "libGL.so.1" = libGL;
++    "libgobject-2.0.so.0" = glib;
++    "libgthread-2.0.so.0" = glib;
++    "libglib-2.0.so.0" = glib;
++  };
++
++  libs = attrValues libraryMap;
++  desiredLibraries = attrNames libraryMap;
++
++  package = runCommand "manylinux1_libs" {buildInputs = libs;} ''
++    mkdir -p $out/lib
++    num_found=0
++
++    IFS=:
++    export DESIRED_LIBRARIES=${concatStringsSep ":" desiredLibraries}
++    export LIBRARY_PATH=${makeLibraryPath libs}
++    for desired in $DESIRED_LIBRARIES; do
++      for path in $LIBRARY_PATH; do
++        if [ -e $path/$desired ]; then
++          echo "FOUND $path/$desired"
++          ln -s $path/$desired $out/lib/$desired
++          num_found=$((num_found+1))
++          break
++        fi
++      done
++    done
++
++    num_desired=${toString (length desiredLibraries)}
++    echo "Found $num_found of $num_desired libraries"
++    if [ "$num_found" -ne "$num_desired" ]; then
++      echo "Error: not all desired libraries were found"
++      exit 1
++    fi
++  '';
++}
