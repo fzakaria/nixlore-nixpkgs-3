@@ -1,43 +1,34 @@
-From: "Jason Samsa" <jason.samsa@wisc.edu>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] update xhyve to tip of master
-Date: Fri, 15 Feb 2019 22:13:20 +0000
-Message-ID: <55856.patch.a7147c868ff9@nixpkgs.nixlore.dev>
-In-Reply-To: <55856@nixpkgs.nixlore.dev>
-References: <55856@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] LanguageClient-neovim: 2018-09-07 -> 0.1.140
+Date: Fri, 15 Feb 2019 22:20:58 +0000
+Message-ID: <55857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55856/commits/a7147c868ff9634949eb169897ac3792fd06df47
-X-GitHub-Login: jsamsa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55857
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/xhyve/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+###### Motivation for this change
+Use the latest release instead of a rev.
 
-diff --git a/pkgs/applications/virtualization/xhyve/default.nix b/pkgs/applications/virtualization/xhyve/default.nix
-index 2a685c590fa8..d3990a70bcac 100644
---- a/pkgs/applications/virtualization/xhyve/default.nix
-+++ b/pkgs/applications/virtualization/xhyve/default.nix
-@@ -1,15 +1,15 @@
--{ stdenv, lib, fetchurl, Hypervisor, vmnet, xpc, libobjc }:
-+{ stdenv, lib, fetchurl, Hypervisor, vmnet, xpc, libobjc, zlib }:
- 
- stdenv.mkDerivation rec {
-   name    = "xhyve-${version}";
--  version = "1f1dbe305";
-+  version = "20190124";
- 
-   src = fetchurl {
--    url    = "https://github.com/mist64/xhyve/archive/1f1dbe3059904f885e4ab2b3328f4bb350ea5c37.tar.gz";
--    sha256 = "0hfix8yr90szlv2yyqb2rlq5qsrxyam8kg52sly0adja0cpwfjvx";
-+    url    = "https://github.com/machyve/xhyve/archive/1dd9a5165848c7ed56dafc41932c553ea56a12af.tar.gz";
-+    sha256 = "18zd74pd0azf43csbqb14srbyclfgx28dpgm8ygjmbcazbnipc1k";
-   };
- 
--  buildInputs = [ Hypervisor vmnet xpc libobjc ];
-+  buildInputs = [ Hypervisor vmnet xpc libobjc zlib ];
- 
-   # Don't use git to determine version
-   prePatch = ''
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55857
+base-commit: e43bec9189a857127e10ae252b26c6a92191cf9c
