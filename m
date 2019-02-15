@@ -1,10 +1,12 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "Antoine Eiche" <lewo@abesis.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dockerTools.buildImage: preserve layers ordering at image repacking
-Date: Fri, 15 Feb 2019 23:57:10 +0000
-Message-ID: <55859@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dockerTools.buildImage: preserve layers ordering at image repacking
+Date: Fri, 15 Feb 2019 23:57:11 +0000
+Message-ID: <55859.patch.da7cd82ab1a7@nixpkgs.nixlore.dev>
+In-Reply-To: <55859@nixpkgs.nixlore.dev>
+References: <55859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55859/commits/da7cd82ab1a7c4134425dbdc91c98b9f0a69abc6
 X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,27 +18,20 @@ new image is packed.
 It is currently not the case: layers are stacked in the reverse order.
 
 Fixes #55290
-
-###### Things done
-
-It seems to fix the associated issues.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/docker/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-cc @grahamc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55859
-base-commit: 8087324accc95c411635d5647538023bbac04af7
+diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+index 83ff846db7ab..f59900ab7596 100644
+--- a/pkgs/build-support/docker/default.nix
++++ b/pkgs/build-support/docker/default.nix
+@@ -776,7 +776,7 @@ rec {
+         imageJson=$(cat ${baseJson} | jq ". + {\"rootfs\": {\"diff_ids\": [], \"type\": \"layers\"}}")
+         manifestJson=$(jq -n "[{\"RepoTags\":[\"$imageName:$imageTag\"]}]")
+ 
+-        for layerTar in $(cat ./layer-list); do
++        for layerTar in $(tac ./layer-list); do
+           layerChecksum=$(sha256sum image/$layerTar | cut -d ' ' -f1)
+           imageJson=$(echo "$imageJson" | jq ".history |= [{\"created\": \"$(jq -r .created ${baseJson})\"}] + .")
+           imageJson=$(echo "$imageJson" | jq ".rootfs.diff_ids |= [\"sha256:$layerChecksum\"] + .")
