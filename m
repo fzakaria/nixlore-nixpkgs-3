@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openmw: 0.43.0 -> 0.44.0
-Date: Fri, 15 Feb 2019 13:57:42 +0000
-Message-ID: <55760.c464059056@nixpkgs.nixlore.dev>
-In-Reply-To: <55760@nixpkgs.nixlore.dev>
-References: <55760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoneminder: fix build issue when using createLocally database
+Date: Fri, 15 Feb 2019 14:00:18 +0000
+Message-ID: <55667.c464059892@nixpkgs.nixlore.dev>
+In-Reply-To: <55667@nixpkgs.nixlore.dev>
+References: <55667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55760#issuecomment-464059056
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55667#issuecomment-464059892
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **Nix community**. There might be relevant details there:
+That's super strange - my testing of this must have been bad. I do admittedly not run with this option enabled myself. 
 
-https://discourse.nixos.org/t/bump-openmw-0-44-0-and-ported-to-qt5/2121/3
+There is definitely room for improvement in the ZM support, so please keep the PRs coming.
