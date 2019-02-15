@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] python: python-daemon: 2.2.0 -> 2.2.3
-Date: Fri, 15 Feb 2019 12:38:03 +0000
-Message-ID: <55826.patch.b6353610ada9@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] python: python-editor: 1.0.3 -> 1.0.4
+Date: Fri, 15 Feb 2019 12:38:04 +0000
+Message-ID: <55826.patch.fcc212d34358@nixpkgs.nixlore.dev>
 In-Reply-To: <55826@nixpkgs.nixlore.dev>
 References: <55826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55826/commits/b6353610ada9e32e054b86acb76943a925253a6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55826/commits/fcc212d3435859cf09658779f06d85f8c96787f9
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python-daemon/default.nix | 4 ++--
+ pkgs/development/python-modules/python-editor/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-daemon/default.nix b/pkgs/development/python-modules/python-daemon/default.nix
-index 76544adaf0b6..f4704c30b5dd 100644
---- a/pkgs/development/python-modules/python-daemon/default.nix
-+++ b/pkgs/development/python-modules/python-daemon/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/python-editor/default.nix b/pkgs/development/python-modules/python-editor/default.nix
+index 94cdd8029baa..4691785dae16 100644
+--- a/pkgs/development/python-modules/python-editor/default.nix
++++ b/pkgs/development/python-modules/python-editor/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, buildPythonPackage, fetchPypi }:
  
  buildPythonPackage rec {
-   pname = "python-daemon";
--  version = "2.2.0";
-+  version = "2.2.3";
+-  version = "1.0.3";
++  version = "1.0.4";
+   pname = "python-editor";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "aca149ebf7e73f10cd554b2df5c95295d49add8666348eff6195053ec307728c";
-+    sha256 = "affeca9e5adfce2666a63890af9d6aff79f670f7511899edaddca7f96593cc25";
+-    sha256 = "a3c066acee22a1c94f63938341d4fb374e3fdd69366ed6603d7b24bed1efc565";
++    sha256 = "51fda6bcc5ddbbb7063b2af7509e43bd84bfc32a4ff71349ec7847713882327b";
    };
  
-   # A test fail within chroot builds.
+   # No proper tests
