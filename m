@@ -1,36 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] python: pyflakes: 2.0.0 -> 2.1.0
-Date: Fri, 15 Feb 2019 12:37:30 +0000
-Message-ID: <55826.patch.b370b5e0443f@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] python: pyhomematic: 0.1.54 -> 0.1.55
+Date: Fri, 15 Feb 2019 12:37:31 +0000
+Message-ID: <55826.patch.35bc8815df2d@nixpkgs.nixlore.dev>
 In-Reply-To: <55826@nixpkgs.nixlore.dev>
 References: <55826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55826/commits/b370b5e0443f4a0a5d0076a46e3d71dd4b6d3528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55826/commits/35bc8815df2d0ce269da40ed1249f64690a586f1
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyflakes/default.nix | 4 ++--
+ pkgs/development/python-modules/pyhomematic/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyflakes/default.nix b/pkgs/development/python-modules/pyflakes/default.nix
-index 3f799c1962a8..66892d1f861f 100644
---- a/pkgs/development/python-modules/pyflakes/default.nix
-+++ b/pkgs/development/python-modules/pyflakes/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/pyhomematic/default.nix b/pkgs/development/python-modules/pyhomematic/default.nix
+index a12e5eb462c1..ed4074d14420 100644
+--- a/pkgs/development/python-modules/pyhomematic/default.nix
++++ b/pkgs/development/python-modules/pyhomematic/default.nix
+@@ -2,13 +2,13 @@
  
  buildPythonPackage rec {
-   pname = "pyflakes";
--  version = "2.0.0";
-+  version = "2.1.0";
+   pname = "pyhomematic";
+-  version = "0.1.54";
++  version = "0.1.55";
+ 
+   disabled = !isPy3k;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "9a7662ec724d0120012f6e29d6248ae3727d821bba522a0e6b356eff19126a49";
-+    sha256 = "5e8c00e30c464c99e0b501dc160b13a14af7f27d4dffb529c556e30a159e231d";
+-    sha256 = "3c27f303e6a424229d2d5133af593c21f7d660bdf19d3d00641fbac08a6992c5";
++    sha256 = "fea3238d87ad6f9a7b26c8c779e27ae7332a42e08f6cf38e9e28af97edbfc409";
    };
  
-   buildInputs = [ unittest2 ];
+   # PyPI tarball does not include tests/ directory
