@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] python: QtPy: 1.5.2 -> 1.6.0
-Date: Fri, 15 Feb 2019 12:38:14 +0000
-Message-ID: <55826.patch.30775bd46b43@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] python: redis: 3.0.1 -> 3.1.0
+Date: Fri, 15 Feb 2019 12:38:15 +0000
+Message-ID: <55826.patch.882229b2d42b@nixpkgs.nixlore.dev>
 In-Reply-To: <55826@nixpkgs.nixlore.dev>
 References: <55826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55826/commits/30775bd46b437f44893e851bed63351d9f90e255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55826/commits/882229b2d42bbb00efe6fb3657818092d3d5e8e2
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/qtpy/default.nix | 4 ++--
+ pkgs/development/python-modules/redis/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qtpy/default.nix b/pkgs/development/python-modules/qtpy/default.nix
-index a2e261284d83..ecc531d82cec 100644
---- a/pkgs/development/python-modules/qtpy/default.nix
-+++ b/pkgs/development/python-modules/qtpy/default.nix
-@@ -2,11 +2,11 @@
- 
+diff --git a/pkgs/development/python-modules/redis/default.nix b/pkgs/development/python-modules/redis/default.nix
+index 879ca3d7b4dd..1851fe7a0de9 100644
+--- a/pkgs/development/python-modules/redis/default.nix
++++ b/pkgs/development/python-modules/redis/default.nix
+@@ -1,11 +1,11 @@
+ { fetchPypi, buildPythonPackage }:
  buildPythonPackage rec {
-   pname = "QtPy";
--  version = "1.5.2";
-+  version = "1.6.0";
+   pname = "redis";
+-  version = "3.0.1";
++  version = "3.1.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1kdbr8kwryjskhs6mp11jj02h4jdxvlzbzdn1chw30kcb280ysac";
-+    sha256 = "fd5c09655e58bf3a013d2940e71f069732ed67f056d4dcb2b0609a3ecd9b320f";
+-    sha256 = "1kw3a1618pl908abiaxd41jg5z0rwyl2w2i0d8xi9zxy5437a011";
++    sha256 = "7ba8612bbfd966dea8c62322543fed0095da2834dbd5a7c124afbc617a156aa7";
    };
  
-   # no concrete propagatedBuildInputs as multiple backends are supposed
+   # tests require a running redis
