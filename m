@@ -1,15 +1,15 @@
-From: "johanot" <johanot@users.noreply.github.com>
+From: "juselius" <juselius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Make kubernetes dns addon more configurable
-Date: Fri, 15 Feb 2019 15:23:04 +0000
-Message-ID: <55834.c464088484@nixpkgs.nixlore.dev>
+Date: Fri, 15 Feb 2019 15:31:30 +0000
+Message-ID: <55834.c464091486@nixpkgs.nixlore.dev>
 In-Reply-To: <55834@nixpkgs.nixlore.dev>
 References: <55834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55834#issuecomment-464088484
-X-GitHub-Login: johanot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55834#issuecomment-464091486
+X-GitHub-Login: juselius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@juselius Isn't your usecase an argument for opting out of the kubernetes.dns module completely, i.e. `services.kubernetes.addons.dns.enable = false` and then deploy the dns service manually or add a custom addon to the addon manager with `EnsureExists`? I'd argue that `Reconcile` is the intuitive choice from a declarative point of view.
+@johanot Well, yes and no. It's much easier to track nixos when a) all you have to do is delete the deployment and configmap to get the new defaults b) ad you have a patch yaml for local  changes. But I see the problem now. Everybody _without_ local modifications end up in dire straits.  Would a an option e.g. "allowLocalChanges" make the patch more palatable?
