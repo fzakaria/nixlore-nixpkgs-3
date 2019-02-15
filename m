@@ -1,32 +1,34 @@
-From: "jD91mZM2" <jD91mZM2@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] x11docker: init at 5.4.1
-Date: Fri, 15 Feb 2019 16:15:08 +0000
-Message-ID: <55723.c464107263@nixpkgs.nixlore.dev>
-In-Reply-To: <55723@nixpkgs.nixlore.dev>
-References: <55723@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] beanstalkc: init at 0.4.0
+Date: Fri, 15 Feb 2019 16:33:28 +0000
+Message-ID: <55839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55723#issuecomment-464107263
-X-GitHub-Login: jD91mZM2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55839
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The gui fails with
+###### Motivation for this change
+Package I require not in nixpkgs.
 
-Output of `x11docker-gui`
-```
-Usage: grep [OPTION]... PATTERN [FILE]...
-Try 'grep --help' for more information.
-/nix/store/q3ka7ydgcx2ngwyhxf705a3c9nm38jq5-x11docker-5.4.1/bin/.x11docker-gui-wrapped: line 119: command: --: invalid option
-command: usage: command [-pVv] command [arg ...]
-sed: can't read /usr/share/X11/xkb/rules/base.lst: No such file or directory
-x11docker-gui: Did not find executeable 'kaptain'.
-If your distribution does not provide package kaptain (>=0.73), look at
-kaptain repository:   https://github.com/mviereck/kaptain
-Fallback: Will try to use image x11docker/kaptain.
+###### Things done
 
-/nix/store/q3ka7ydgcx2ngwyhxf705a3c9nm38jq5-x11docker-5.4.1/bin/.x11docker-gui-wrapped: line 837: export: `Options:': not a valid identifier
-/nix/store/q3ka7ydgcx2ngwyhxf705a3c9nm38jq5-x11docker-5.4.1/bin/.x11docker-gui-wrapped: line 839: /share/stdin: No such file or directory
-```
-It appears we need to package kaptain for that gui, so why not just disable that for now? The command line client is (at least to me) the most interesting part of x11docker.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55839
+base-commit: c70de6b0c4eb69c283fffef234aaf2930ba79b0e
