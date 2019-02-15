@@ -1,15 +1,22 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-hardkernel: 4.14.87-153 -> 4.14.94-155
-Date: Fri, 15 Feb 2019 23:52:59 +0000
-Message-ID: <55845.c464252174@nixpkgs.nixlore.dev>
-In-Reply-To: <55845@nixpkgs.nixlore.dev>
-References: <55845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Allow using LLVM for cross compilation toolchain
+Date: Fri, 15 Feb 2019 23:54:01 +0000
+Message-ID: <55750.rc257427938@nixpkgs.nixlore.dev>
+In-Reply-To: <55750.rc256896726@nixpkgs.nixlore.dev>
+References: <55750@nixpkgs.nixlore.dev> <55750.rc256896726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55845#issuecomment-464252174
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55750#discussion_r257427938
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Neither 4.14.87 nor 4.14.94 need the patch, but it was already mistakenly applied to `linux_hardkernel_4_14` in f0b8a113dd04f1b973beb1d6a1675978aa2b2cc7, which means the package is currently broken.
+> diff --git a/pkgs/development/compilers/llvm/5/clang/default.nix b/pkgs/development/compilers/llvm/5/clang/default.nix
+> @@ -4,7 +4,6 @@
+>  }:
+>  
+>  let
+> -  gcc = if stdenv.cc.isGNU then stdenv.cc.cc else stdenv.cc.cc.gcc;
+
+Yes @dtzWill beat me to linking https://reviews.llvm.org/D28791
