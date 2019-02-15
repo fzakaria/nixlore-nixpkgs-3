@@ -1,15 +1,15 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: notify-osd cannot send message
-Date: Fri, 15 Feb 2019 21:15:18 +0000
-Message-ID: <55817.c464202073@nixpkgs.nixlore.dev>
-In-Reply-To: <55817@nixpkgs.nixlore.dev>
-References: <55817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "shellFor: Don't suck in src to compare to deps. [Fixes #51079]"
+Date: Fri, 15 Feb 2019 21:22:03 +0000
+Message-ID: <55822.c464204584@nixpkgs.nixlore.dev>
+In-Reply-To: <55822@nixpkgs.nixlore.dev>
+References: <55822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55817#issuecomment-464202073
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55822#issuecomment-464204584
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Try `notify-send` from `libnotify`, I'm fairly certain `notify-osd` is a daemon which handles showing notifications (if I understood the question at least).
+How can I test that failure?
