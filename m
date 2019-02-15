@@ -1,13 +1,13 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tuxtyping: init at 1.8.3
-Date: Fri, 15 Feb 2019 02:32:13 +0000
-Message-ID: <55490.rc257087176@nixpkgs.nixlore.dev>
+Date: Fri, 15 Feb 2019 02:33:40 +0000
+Message-ID: <55490.rc257087396@nixpkgs.nixlore.dev>
 In-Reply-To: <55490.rc255310699@nixpkgs.nixlore.dev>
 References: <55490@nixpkgs.nixlore.dev> <55490.rc255310699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55490#discussion_r257087176
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55490#discussion_r257087396
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +  src = fetchurl {
 > +    url = "https://sourceforge.net/projects/tuxtype/files/tuxtype-source/TuxType%20${version}%20-%20Source/tuxtype_w_fonts-${version}.tar.gz/download";
 
-Looks like debian did some weird stuff in some of their branches (several 1.8.3-x releases just to change notes). I grabbed the code from a branch marked as upstream, so we'll go with that.
+1.8.3 is the upstream release, dash releases are just packaging changes.
