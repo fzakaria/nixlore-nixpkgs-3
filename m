@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tuxtyping: init at 1.8.3
-Date: Fri, 15 Feb 2019 03:36:20 +0000
-Message-ID: <55490.rc257095503@nixpkgs.nixlore.dev>
-In-Reply-To: <55490.patch.773bd62dc916@nixpkgs.nixlore.dev>
-References: <55490@nixpkgs.nixlore.dev> <55490.patch.773bd62dc916@nixpkgs.nixlore.dev>
+Date: Fri, 15 Feb 2019 03:42:59 +0000
+Message-ID: <55490.rc257096268@nixpkgs.nixlore.dev>
+In-Reply-To: <55490.rc257095503@nixpkgs.nixlore.dev>
+References: <55490@nixpkgs.nixlore.dev> <55490.rc257095503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55490#discussion_r257095503
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55490#discussion_r257096268
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  patchPhase = ''
 
-use `postPatch` so that `patches` can still work.
+Thanks
