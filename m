@@ -1,40 +1,48 @@
-From: "Roman Volosatovs" <rvolosatovs@riseup.net>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mbed-cli: 1.8.3 -> 1.9.1
-Date: Sat, 16 Feb 2019 20:10:28 +0000
-Message-ID: <55916.patch.15b1356539cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mbed-cli: Enable tests
+Date: Sat, 16 Feb 2019 20:10:29 +0000
+Message-ID: <55916.patch.dd4a1c1d6682@nixpkgs.nixlore.dev>
 In-Reply-To: <55916@nixpkgs.nixlore.dev>
 References: <55916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55916/commits/15b1356539cbbd4cdaa513e2529a94cba0b2fc15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55916/commits/dd4a1c1d66826f3117e7ecef863f58d3a6c47c75
 X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/mbed-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/mbed-cli/default.nix | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/tools/mbed-cli/default.nix b/pkgs/development/tools/mbed-cli/default.nix
-index 62489800cbbd..8b96d3a3011e 100644
+index 8b96d3a3011e..cd80a5ad9e6f 100644
 --- a/pkgs/development/tools/mbed-cli/default.nix
 +++ b/pkgs/development/tools/mbed-cli/default.nix
-@@ -4,14 +4,14 @@ with python3Packages;
+@@ -1,4 +1,4 @@
+-{ lib, python3Packages }:
++{ lib, python3Packages, git, mercurial }:
  
- buildPythonApplication rec {
-   pname = "mbed-cli";
--  version = "1.8.3";
-+  version = "1.9.1";
+ with python3Packages;
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "04vn2v0d7y3vmm8cswzvn2z85balgp3095n5flvgf3r60fdlhlmp";
-+    sha256 = "1228plh55id03qywsw0ai88ypdpbh9iz18jfcyhn21pci7mj77fv";
+@@ -11,7 +11,18 @@ buildPythonApplication rec {
+     sha256 = "1228plh55id03qywsw0ai88ypdpbh9iz18jfcyhn21pci7mj77fv";
    };
  
--  doCheck = false; # no tests available in Pypi
-+  doCheck = false; # Tests cannot import mbed.
+-  doCheck = false; # Tests cannot import mbed.
++  checkInputs = [
++    git
++    mercurial
++    pytest
++  ];
++
++  checkPhase = ''
++    export GIT_COMMITTER_NAME=nixbld
++    export EMAIL=nixbld@localhost
++    export GIT_COMMITTER_DATE=$SOURCE_DATE_EPOCH
++    pytest test
++  '';
  
    meta = with lib; {
      homepage = https://github.com/ARMmbed/mbed-cli;
