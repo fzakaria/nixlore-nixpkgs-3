@@ -1,15 +1,15 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 0.99.0 -> 0.99.1.1
-Date: Sat, 16 Feb 2019 23:39:11 +0000
-Message-ID: <55889.c464400115@nixpkgs.nixlore.dev>
-In-Reply-To: <55889@nixpkgs.nixlore.dev>
-References: <55889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polar-bookshelf: 1.9.0 -> 1.12.0
+Date: Sat, 16 Feb 2019 23:40:28 +0000
+Message-ID: <55864.merged.1550360428@nixpkgs.nixlore.dev>
+In-Reply-To: <55864@nixpkgs.nixlore.dev>
+References: <55864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55889#issuecomment-464400115
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55864
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, running fine on my setup.
+Merged into master as c94d761e6558677f1f16c96fb9cbe0ba0b076162.
