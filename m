@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimpc: 0.09.1 -> 0.09.2
-Date: Sat, 16 Feb 2019 09:26:49 +0000
-Message-ID: <55878.merged.1550309209@nixpkgs.nixlore.dev>
-In-Reply-To: <55878@nixpkgs.nixlore.dev>
-References: <55878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] x11docker: init at 5.4.1
+Date: Sat, 16 Feb 2019 09:27:43 +0000
+Message-ID: <55723.merged.1550309263@nixpkgs.nixlore.dev>
+In-Reply-To: <55723@nixpkgs.nixlore.dev>
+References: <55723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55878
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55723
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ac7b56c001b3f2a2dc55400525efee9051e3b97.
+Merged into master as 37841988562d9e3180452ec2e6ab23526da7b752.
