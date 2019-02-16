@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] networkmanagerapplet: 1.8.18 -> 1.8.20
-Date: Sat, 16 Feb 2019 18:09:26 +0000
-Message-ID: <55599.closed.1550340566@nixpkgs.nixlore.dev>
-In-Reply-To: <55599@nixpkgs.nixlore.dev>
-References: <55599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] x11docker: init at 5.4.1
+Date: Sat, 16 Feb 2019 18:51:27 +0000
+Message-ID: <55723.c464371689@nixpkgs.nixlore.dev>
+In-Reply-To: <55723@nixpkgs.nixlore.dev>
+References: <55723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55599
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55723#issuecomment-464371689
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+The most recent thread I know: https://github.com/NixOS/rfcs/pull/33
