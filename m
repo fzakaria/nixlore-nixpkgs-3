@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "andrew-d" <andrew-d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cairo: apply patch for CVE-2018-19876
-Date: Sat, 16 Feb 2019 23:15:22 +0000
-Message-ID: <55894.rc257481226@nixpkgs.nixlore.dev>
-In-Reply-To: <55894.patch.7c28cb299d78@nixpkgs.nixlore.dev>
-References: <55894@nixpkgs.nixlore.dev> <55894.patch.7c28cb299d78@nixpkgs.nixlore.dev>
+Date: Sat, 16 Feb 2019 23:19:07 +0000
+Message-ID: <55894.rc257481303@nixpkgs.nixlore.dev>
+In-Reply-To: <55894.rc257481226@nixpkgs.nixlore.dev>
+References: <55894@nixpkgs.nixlore.dev> <55894.rc257481226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55894#discussion_r257481226
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55894#discussion_r257481303
+X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  patches = [
 > +    (fetchpatch {
 
-Maybe add a comment with the reported issue or pr?
+@worldofpeace - Good idea; added a comment :+1:
