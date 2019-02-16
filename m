@@ -1,56 +1,15 @@
-From: "Andrew Dunham" <andrew@du.nham.ca>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] samba: 4.7.10 -> 4.7.12
-Date: Sat, 16 Feb 2019 10:27:14 +0000
-Message-ID: <55893.patch.3a244e8e3878@nixpkgs.nixlore.dev>
-In-Reply-To: <55893@nixpkgs.nixlore.dev>
-References: <55893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eclipse.plugins.drools: init at 7.17.0
+Date: Sat, 16 Feb 2019 10:54:49 +0000
+Message-ID: <55713.c464336096@nixpkgs.nixlore.dev>
+In-Reply-To: <55713@nixpkgs.nixlore.dev>
+References: <55713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55893/commits/3a244e8e38780bf90164bc6eb71a360085018463
-X-GitHub-Login: andrew-d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55713#issuecomment-464336096
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version 4.7.12 is a security release.
-
-This fixes a couple of security related issues:
- - https://www.samba.org/samba/security/CVE-2018-14629.html
- - https://www.samba.org/samba/security/CVE-2018-16841.html
- - https://www.samba.org/samba/security/CVE-2018-16851.html
- - https://www.samba.org/samba/security/CVE-2018-16853.html
-
-(cherry picked from commit 2acd0004c17338530766cbe584364b62fd50005a)
----
- pkgs/servers/samba/4.x.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
-index 032d2cb0855b..8a6512e82bc2 100644
---- a/pkgs/servers/samba/4.x.nix
-+++ b/pkgs/servers/samba/4.x.nix
-@@ -22,11 +22,11 @@ with lib;
- 
- stdenv.mkDerivation rec {
-   name = "samba-${version}";
--  version = "4.7.10";
-+  version = "4.7.12";
- 
-   src = fetchurl {
-     url = "mirror://samba/pub/samba/stable/${name}.tar.gz";
--    sha256 = "0w5y6a7kiw5ap7hd84yglzk7cjax6lxlszd0wz1sxnmqx4a6hn9l";
-+    sha256 = "0jmg39xigrh48j39r4f1390kmr1p3xbfxzfabln4b0r9qdmki70f";
-   };
- 
-   outputs = [ "out" "dev" "man" ];
-@@ -75,7 +75,9 @@ stdenv.mkDerivation rec {
-       "--sysconfdir=/etc"
-       "--localstatedir=/var"
-     ]
--    ++ optional (!enableDomainController) "--without-ad-dc"
-+    ++ [(if enableDomainController
-+         then "--with-experimental-mit-ad-dc"
-+         else "--without-ad-dc")]
-     ++ optionals (!enableLDAP) [ "--without-ldap" "--without-ads" ]
-     ++ optional (!enableAcl) "--without-acl-support"
-     ++ optional (!enablePam) "--without-pam";
+LGTM! Rebased to master in 5e3bdd4242383131f70c2db8207cb46b89fc3071.
