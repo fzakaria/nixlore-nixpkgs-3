@@ -1,22 +1,19 @@
-From: "Twey" <Twey@users.noreply.github.com>
+From: "ankhers" <ankhers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clang_{5,6,7}: add --sysroot argument pointing to gcc toolchain prefix
-Date: Sat, 16 Feb 2019 00:15:44 +0000
-Message-ID: <53668.rc257431185@nixpkgs.nixlore.dev>
-In-Reply-To: <53668.rc257288541@nixpkgs.nixlore.dev>
-References: <53668@nixpkgs.nixlore.dev> <53668.rc257288541@nixpkgs.nixlore.dev>
+Subject: Re: [Suggestion] State of the Erlang ecosystem in NixOS
+Date: Sat, 16 Feb 2019 04:01:56 +0000
+Message-ID: <53834.c464283779@nixpkgs.nixlore.dev>
+In-Reply-To: <53834@nixpkgs.nixlore.dev>
+References: <53834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53668#discussion_r257431185
-X-GitHub-Login: Twey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53834#issuecomment-464283779
+X-GitHub-Login: ankhers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/5/default.nix b/pkgs/development/compilers/llvm/5/default.nix
-> @@ -23,6 +23,7 @@ let
->        ln -s "${cc}/lib/clang/${release_version}/include" "$rsrc"
->        ln -s "${targetLlvmLibraries.compiler-rt.out}/lib" "$rsrc/lib"
->        echo "-resource-dir=$rsrc" >> $out/nix-support/cc-cflags
-> +      echo "--sysroot=${stdenv.cc.cc}" >> $out/nix-support/cc-cflags
+In addition to the change I showed above for the `rebar3-release.nix` file, I have renamed `checkouts` to `beamDeps` to make it more understandable what it actually is. I'm also skipping the `_checkouts` directory and directly linking into the `_build` directory.
 
-Long-term I'd rather patch out the compiled-in search paths altogether and figure out a better way to switch between C++ stdlibs. As stands, though, this patch is designed to preserve the existing behaviour of finding gcc via the sysroot and using that to pick up libstdc++. Setting the sysroot to (clang) `cc`, or indeed any valid path, will fix the purity issue, but breaks any builds that expect `clang++` to work out of the box — all C++ programs will need to explicitly include their stdlib as a dependency. Currently `libstdc++` is found by `--gcc-toolchain`, but setting `--sysroot` overrides that, so we just put it back by explicitly setting the sysroot to gcc.
+I am also trying to come up with a different name than `rebar3Relx`. My hesitation with that name is that `relx` is a specific tool to build releases. But that derivation also can build escripts. It is not immediately apparent based on the name that it does so. Unfortunately `rebar3Release` suffers from a similar issue because a release is a specific distribution type and an escript is different.
+
+Does anyone have any thoughts on what it could be named that is not ambiguous in what it does? I just want to finalize the naming before releasing an initial version of my tool.
