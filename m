@@ -1,15 +1,37 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] buildPythonPackage: always export `LANG=C.UTF-8`
-Date: Sat, 16 Feb 2019 07:10:27 +0000
-Message-ID: <55826.c464302838@nixpkgs.nixlore.dev>
-In-Reply-To: <55826@nixpkgs.nixlore.dev>
-References: <55826@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimpc: 0.09.1 -> 0.09.2
+Date: Sat, 16 Feb 2019 07:11:02 +0000
+Message-ID: <55878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55826#issuecomment-464302838
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55878
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see, so we're blocked then.
+###### Motivation for this change
+
+   * Fix lyrics fetching
+    * Allow XDG base configuration folder
+    * Various bugfixes
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55878
+base-commit: 23eff453a242f58e3d5fe3aa0d4304d4e2e61b6a
