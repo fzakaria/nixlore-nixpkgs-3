@@ -1,36 +1,52 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "TheoMcGinley" <TheoMcGinley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] arc-theme: cleanup
-Date: Sat, 16 Feb 2019 17:46:01 +0000
-Message-ID: <55913.patch.b63e40018d0d@nixpkgs.nixlore.dev>
-In-Reply-To: <55913@nixpkgs.nixlore.dev>
-References: <55913@nixpkgs.nixlore.dev>
+Subject: Sharp audio spikes after nix-channel update to 18.09
+Date: Sat, 16 Feb 2019 17:52:23 +0000
+Message-ID: <55914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55913/commits/b63e40018d0d0a0b2b2b40b3ee9b29cf976ae35f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55914
+X-GitHub-Login: TheoMcGinley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/themes/arc/default.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+## Issue description
+This happens most commonly when I am playing music via mpd and I get a notication sound of any sort (could be from steam, a tab in a browser, etc) - the volume suddenly increases substantially, making both the music much louder than it should be.
 
-diff --git a/pkgs/misc/themes/arc/default.nix b/pkgs/misc/themes/arc/default.nix
-index b5e7dff2d6aa..adbee8a09f69 100644
---- a/pkgs/misc/themes/arc/default.nix
-+++ b/pkgs/misc/themes/arc/default.nix
-@@ -1,12 +1,8 @@
- { stdenv, fetchFromGitHub, sassc, autoreconfHook, pkgconfig, gtk3, gnome3
- , gtk-engine-murrine, optipng, inkscape }:
- 
--let
--  pname = "arc-theme";
--in
--
- stdenv.mkDerivation rec {
--  name = "${pname}-${version}";
-+  pname = "arc-theme";
-   version = "20190213";
- 
-   src = fetchFromGitHub {
+
+### Steps to reproduce
+1) ensure mpd is in environment.systemPackages in /etc/nixos/configuration.nix and is active
+2) play music using mpd
+3) have sound from another program play (easiest to spot with notifcations)
+
+The volume spikes and creates a harsh sound before immediately dipping back to regular levels.
+
+
+## Technical details
+
+`nix-shell -p nix-info --run "nix-info -m"` results: 
+
+these paths will be fetched (0.05 MiB download, 0.28 MiB unpacked):
+  /nix/store/4m253khy42mqrv3l3kih6ar75fvi0wl5-bash-interactive-4.4-p23-dev
+copying path '/nix/store/4m253khy42mqrv3l3kih6ar75fvi0wl5-bash-interactive-4.4-p23-dev' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.95, NixOS, 18.09.1985.749a3a0d00b (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.3`
+ - channels(root): `"nixos-18.09.1985.749a3a0d00b, nixos-unstable-small-19.03pre167359.ba9d958adfc"`
+ - channels(theo): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+pulseaudio config: 
+hardware.pulseaudio.enable = true;
+hardware.pulseaudio.package = pkgs.pulseaudioFull;
+hardware.pulseaudio.support32Bit = true;
+hardware.pulseaudio.daemon.config = { default-sample-rate = 48000; };
+
+note that I am using headphones plugged into a focusrite scarlett 2i4 audio interface connected to the computer.
+
+Any help is appreciated!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/55914
