@@ -1,42 +1,22 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome-control-center: point to gnome-session's libexecdir properly
-Date: Sat, 16 Feb 2019 06:38:06 +0000
-Message-ID: <55877.patch.22dac1e8570d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-control-center: point to gnome-session's libexecdir properly
+Date: Sat, 16 Feb 2019 07:07:17 +0000
+Message-ID: <55877.c464302611@nixpkgs.nixlore.dev>
 In-Reply-To: <55877@nixpkgs.nixlore.dev>
 References: <55877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55877/commits/22dac1e8570dce8f69e1856ca49df6361180142c
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55877#issuecomment-464302611
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/core/gnome-control-center/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Seems this option is used for the info panel, and obviously [the default when unset](https://gitlab.gnome.org/GNOME/gnome-control-center/blob/1fed01f2cd95fbf21c4390fe5ea9326e217c0f96/meson.build#L231) won't go very well.
 
-diff --git a/pkgs/desktops/gnome-3/core/gnome-control-center/default.nix b/pkgs/desktops/gnome-3/core/gnome-control-center/default.nix
-index f1423f883d4e..58afc0ab85d0 100644
---- a/pkgs/desktops/gnome-3/core/gnome-control-center/default.nix
-+++ b/pkgs/desktops/gnome-3/core/gnome-control-center/default.nix
-@@ -4,7 +4,7 @@
- , libxml2, polkit, libxslt, libgtop, libsoup, colord, colord-gtk
- , cracklib, libkrb5, networkmanagerapplet, networkmanager, glibc
- , libwacom, samba, shared-mime-info, tzdata, libtool, libgnomekbd
--, docbook_xsl, modemmanager, clutter, clutter-gtk, cheese
-+, docbook_xsl, modemmanager, clutter, clutter-gtk, cheese, gnome-session
- , fontconfig, sound-theme-freedesktop, grilo, python3 }:
- 
- let
-@@ -46,6 +46,10 @@ in stdenv.mkDerivation rec {
-     patchShebangs build-aux/meson/meson_post_install.py
-   '';
- 
-+  mesonFlags = [
-+    "-Dgnome_session_libexecdir=${gnome-session}/libexec"
-+  ];
-+
-   preFixup = ''
-     gappsWrapperArgs+=(
-       --prefix XDG_DATA_DIRS : "${sound-theme-freedesktop}/share"
+> Noticed while investigating some ultimately unrelated problem,
+but seems like whatever it wants gnome-session libexecdir for
+looking for it **in a place that surely will not have those bits**
+is likely not the best.
+
+Think that's what you meant @dtzWill?
