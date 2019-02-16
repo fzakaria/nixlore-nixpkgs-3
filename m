@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jD91mZM2" <jD91mZM2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-control-center: point to gnome-session's libexecdir properly
-Date: Sat, 16 Feb 2019 07:16:43 +0000
-Message-ID: <55877.c464303372@nixpkgs.nixlore.dev>
-In-Reply-To: <55877@nixpkgs.nixlore.dev>
-References: <55877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] x11docker: init at 5.4.1
+Date: Sat, 16 Feb 2019 07:19:05 +0000
+Message-ID: <55723.c464303578@nixpkgs.nixlore.dev>
+In-Reply-To: <55723@nixpkgs.nixlore.dev>
+References: <55723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55877#issuecomment-464303372
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55723#issuecomment-464303578
+X-GitHub-Login: jD91mZM2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would recommend using gnome-session from package arguments in the spirit of https://github.com/NixOS/nixpkgs/commit/606ceda352de9830cc5e01c169571e742d88fb15#diff-0b2655b076a77e9d8a924c2ce49b2488
+Ignore my review (which I deleted), I didn't realize `stdenv.shell` was always bash. Looks awesome, thanks for the commit! I'm very fine with merging this right now :smile:
