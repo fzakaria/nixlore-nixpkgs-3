@@ -1,37 +1,39 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bashplotlib: 2017-10-11 -> 2019-01-02
-Date: Sat, 16 Feb 2019 05:56:55 +0000
-Message-ID: <55876@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bashplotlib: 2017-10-11 -> 2019-01-02
+Date: Sat, 16 Feb 2019 05:56:56 +0000
+Message-ID: <55876.patch.eae411e5790f@nixpkgs.nixlore.dev>
+In-Reply-To: <55876@nixpkgs.nixlore.dev>
+References: <55876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55876/commits/eae411e5790fcc76bef13120f2bceff70ecd4bb5
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump :)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/bashplotlib/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Don't use this much atm so only lightly tested but looks good to me :)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55876
-base-commit: 7dd0067969d07f7b066be958b052f737cccebff9
+diff --git a/pkgs/tools/misc/bashplotlib/default.nix b/pkgs/tools/misc/bashplotlib/default.nix
+index c334ee77634c..79f72746f905 100644
+--- a/pkgs/tools/misc/bashplotlib/default.nix
++++ b/pkgs/tools/misc/bashplotlib/default.nix
+@@ -2,13 +2,13 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "bashplotlib";
+-  version = "2017-10-11";
++  version = "2019-01-02";
+ 
+   src = fetchFromGitHub {
+     owner = "glamp";
+     repo = "bashplotlib";
+-    rev = "fdc52be2c1fed13753692eced328143ab1db6f3d";
+-    sha256 = "1ycql6j65zywyav2n3c0x1i5cm9w6glzqc3v0cgdvv1bdg4wi0gf";
++    rev = "f7533172c4dc912b5accae42edd5c0f655d7468f";
++    sha256 = "1sifqslvvz2c05spwrl81kcdg792l6jwvfd3ih9q5wjkvkm0plz8";
+   };
+ 
+   # No tests
