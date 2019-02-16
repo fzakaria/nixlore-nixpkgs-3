@@ -1,27 +1,30 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome3.dconf: fix build on Darwin
-Date: Sat, 16 Feb 2019 03:10:43 +0000
-Message-ID: <55800.c464278391@nixpkgs.nixlore.dev>
-In-Reply-To: <55800@nixpkgs.nixlore.dev>
-References: <55800@nixpkgs.nixlore.dev>
+Subject: zoneminder is missing a number of Perl dependencies to properly support ONVIF probing
+Date: Sat, 16 Feb 2019 03:36:20 +0000
+Message-ID: <55869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55800#issuecomment-464278391
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55869
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should try to support BSD systems. But not all bsd systems use lld. You could make the condition !stdenv.cc.bintools.isGNU. I’m not sure if it works though.
+## Issue description
 
-Anyway this is a temporary fix so what ever you think makes sense is okay. Eventually the fix will be available via dconf update.
+ZoneMinder upstream has decided to only check for a few perl dependencies at build-time but then a truck load of others are run-time required which makes things fail only when you try to auto-probe an ONVIF camera. For that to work, we need a number of additional packages added.
 
-Sent from my iPhone
+The list of packages: https://github.com/ZoneMinder/zoneminder/blob/master/distros/debian/control#L33-L53
 
-> On Feb 15, 2019, at 4:33 PM, Wael Nasreddine <notifications@github.com> wrote:
->
-> @matthewbauer do we officially support BSD systems? This affects them too AFAIK from the linked issue.
->
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub, or mute the thread.
+### Steps to reproduce
+
+1. Launch ZoneMinder
+2. Add a new camera
+3. Click "ONVIF" at the top-right to probe
+
+There's a lot of packages to go through, so if someone feels like jumping in, that would be awesome. I'll otherwise get to it later.
+
+Cc: @amazari
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/55869
