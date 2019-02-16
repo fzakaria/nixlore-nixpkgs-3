@@ -1,23 +1,20 @@
-From: "andrew-d" <andrew-d@users.noreply.github.com>
+From: "AMDphreak" <AMDphreak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cairo: apply patch for CVE-2018-19876
-Date: Sat, 16 Feb 2019 23:19:07 +0000
-Message-ID: <55894.rc257481303@nixpkgs.nixlore.dev>
-In-Reply-To: <55894.rc257481226@nixpkgs.nixlore.dev>
-References: <55894@nixpkgs.nixlore.dev> <55894.rc257481226@nixpkgs.nixlore.dev>
+Subject: Config generator templates - user, server, etc profiles
+Date: Sat, 16 Feb 2019 23:20:30 +0000
+Message-ID: <55919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55894#discussion_r257481303
-X-GitHub-Login: andrew-d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55919
+X-GitHub-Login: AMDphreak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/cairo/default.nix b/pkgs/development/libraries/cairo/default.nix
-> @@ -20,6 +20,14 @@ in stdenv.mkDerivation rec {
->      sha256 = "0c930mk5xr2bshbdljv005j3j8zr47gqmkry3q6qgvqky6rjjysy";
->    };
->  
-> +  patches = [
-> +    (fetchpatch {
+## Usability enhancement
 
-@worldofpeace - Good idea; added a comment :+1:
+When setting up NixOS, the config generator should have templates for different use cases, like end-user, server, etc. These would store appropriate defaults, such as `allowUnfree = true` for normal humans, while letting the superstitious/inflexible developers who can't stand that feature to initialize their systems with `allowUnfree = false`. 
+
+This problem and solution are a subset of a larger problem and solution: #55924
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/55919
