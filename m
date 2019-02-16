@@ -1,37 +1,45 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zoneminder: add some of the missing ONVIF dependencies
-Date: Sat, 16 Feb 2019 03:37:39 +0000
-Message-ID: <55870@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] perlPackages.ClassStdFast: init at 0.0.8
+Date: Sat, 16 Feb 2019 03:37:40 +0000
+Message-ID: <55870.patch.b2cb983bcca7@nixpkgs.nixlore.dev>
+In-Reply-To: <55870@nixpkgs.nixlore.dev>
+References: <55870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55870/commits/b2cb983bcca7bd26383cb5d1272b50bf1b297d79
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/NixOS/nixpkgs/issues/55869
-
-This is just a few of the missing dependencies. I don't have time to finish that right now but I thought it was better to share what has already been done.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/perl-packages.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55870
-base-commit: 69ac268a4e6dc063f8b53c8e402c0c607cf03e2b
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 46c45d1d8d8a..8cae0ee89219 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -2172,6 +2172,22 @@ let
+     };
+   };
+ 
++  ClassStdFast = buildPerlModule rec {
++    name = "${pname}-${version}";
++    pname = "Class-Std-Fast";
++    version = "0.0.8";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/A/AC/ACID/${pname}-v${version}.tar.gz";
++      sha256 = "1057rz95jsr66gam472i4zdv04v7bmzph3m3jwq1hwx3qrikgm0v";
++    };
++    propagatedBuildInputs = [ ClassStd ];
++    checkInputs = [ TestPod TestPodCoverage ];
++    meta = with stdenv.lib; {
++      description = "Faster but less secure than Class::Std";
++      license = with licenses; [ artistic1 gpl1Plus ];
++    };
++  };
++
+   ClassUnload = buildPerlPackage rec {
+     name = "Class-Unload-0.11";
+     src = fetchurl {
