@@ -1,25 +1,17 @@
-From: "nico202" <nico202@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wireless device stopped working in NixOS (but works in Ubuntu)
-Date: Tue, 12 Feb 2019 08:22:41 +0000
-Message-ID: <31548.c462662661@nixpkgs.nixlore.dev>
-In-Reply-To: <31548@nixpkgs.nixlore.dev>
-References: <31548@nixpkgs.nixlore.dev>
+Subject: Re: [RFC] i686 support
+Date: Sat, 16 Feb 2019 00:09:44 +0000
+Message-ID: <31089.c464256560@nixpkgs.nixlore.dev>
+In-Reply-To: <31089@nixpkgs.nixlore.dev>
+References: <31089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31548#issuecomment-462662661
-X-GitHub-Login: nico202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31089#issuecomment-464256560
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mine stopped working (again, from november) with the same error.
-I'm on `19.03pre168781.929cc78363e (Koi)`
+This issue would need a RFC on the [RFC repository](https://github.com/NixOS/rfcs/), as the process changed since it was open. Closing for now so that people do not think something is going to happen from this issue alone.
 
-```
-[  557.853539] ath10k_pci 0000:02:00.0: pci irq msi oper_irq_mode 2 irq_mode 0 reset_mode 0
-[  558.064795] ath10k_pci 0000:02:00.0: Direct firmware load for ath10k/pre-cal-pci-0000:02:00.0.bin failed with error -2                                                                        
-[  558.064804] ath10k_pci 0000:02:00.0: Direct firmware load for ath10k/cal-pci-0000:02:00.0.bin failed with error -2                                                                            
-[  558.064983] ath10k_pci 0000:02:00.0: qca9377 hw1.0 target 0x05020000 chip_id 0x003820ff sub 17aa:4035                                                                                         
-[  558.064985] ath10k_pci 0000:02:00.0: kconfig debug 0 debugfs 0 tracing 0 dfs 0 testmode 0
-[  558.065518] ath10k_pci 0000:02:00.0: firmware ver WLAN.TF.2.1-00021-QCARMSWP-1 api 6 features wowlan,ignore-otp crc32 42e41877    
-```
+You, reader who came in here looking for i686 builds, feel free to open a RFC! And if you do please remember to send a link to it here so that future readers know they don't have to open another RFC.
