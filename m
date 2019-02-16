@@ -1,33 +1,51 @@
 From: "illegalprime" <illegalprime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: chrootenv: breaks when root contains broken symlink
-Date: Sat, 16 Feb 2019 22:18:20 +0000
-Message-ID: <33106.c464392397@nixpkgs.nixlore.dev>
+Date: Sat, 16 Feb 2019 22:34:11 +0000
+Message-ID: <33106.c464394218@nixpkgs.nixlore.dev>
 In-Reply-To: <33106@nixpkgs.nixlore.dev>
 References: <33106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33106#issuecomment-464392397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33106#issuecomment-464394218
 X-GitHub-Login: illegalprime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-UPDATE: I just realized since things aren't being cleaned up I still have those files around in `/tmp`:
+another update, I also seem to have a lot of chroots which aren't getting cleaned up:
 ```
-$ tree -a /tmp/chrootenv2QXFXZ
-/tmp/chrootenv2QXFXZ
-└── open-data
-    └── michael
-        └── fresh-cache
+$ tree -a /tmp/chrootenvSH7LXZ 
+/tmp/chrootenvSH7LXZ
+├── bin -> /nix/store/i86sk8q465m290nz6qrnwp7r7c5flgw6-test-fhs/bin
+├── boot
+├── dev
+├── etc -> /nix/store/i86sk8q465m290nz6qrnwp7r7c5flgw6-test-fhs/etc
+├── home
+├── host
+├── keybase
+├── lib -> /nix/store/i86sk8q465m290nz6qrnwp7r7c5flgw6-test-fhs/lib
+├── lib32 -> /nix/store/i86sk8q465m290nz6qrnwp7r7c5flgw6-test-fhs/lib32
+├── lib64 -> /nix/store/i86sk8q465m290nz6qrnwp7r7c5flgw6-test-fhs/lib64
+├── lost+found
+├── mnt
+├── nix
+├── open-data
+├── opt
+├── proc
+├── root
+├── run
+├── sbin -> /nix/store/i86sk8q465m290nz6qrnwp7r7c5flgw6-test-fhs/sbin
+├── srv
+├── sys
+├── tmp
+├── usr -> /nix/store/i86sk8q465m290nz6qrnwp7r7c5flgw6-test-fhs/usr
+└── var
+```
+specifically:
+```
+$ find /tmp -maxdepth 1 -type d -name 'chrootenv*' | wc -l
+13
+```
+only 2 are in the error state described in my previous comment while the rest are 'full' as above.
 
-3 directories, 0 files
-```
-this path is significant because this is where I was running my FHSEnv-ed app _from_.
-my test setup was basically:
-```
-$ cd /open-data/michael/fresh-cache
-$ nix-build ../test-fhs/test.nix
-$ while :; do result/bin/test; done
-```
-
-EDIT: but why wasn't this path visited by `nftw`? something with `open-data` being a bind mount?
+but i've been running this chroot app hundreds of times to try to hit this bug, so 13 not cleaned up is a small number.
