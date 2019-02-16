@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 61: elfutils-0.175: 3 advisories
-Date: Sat, 16 Feb 2019 13:06:09 +0000
-Message-ID: <55385.closed.1550322369@nixpkgs.nixlore.dev>
-In-Reply-To: <55385@nixpkgs.nixlore.dev>
-References: <55385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rclone: 1.45 -> 1.46
+Date: Sat, 16 Feb 2019 15:37:58 +0000
+Message-ID: <55476.c464356468@nixpkgs.nixlore.dev>
+In-Reply-To: <55476@nixpkgs.nixlore.dev>
+References: <55476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55385
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55476#issuecomment-464356468
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@dotlambda could you please re-check?
