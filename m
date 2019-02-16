@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [18.09] qt511: 5.11.1 -> 5.11.3, qt56 & qt59 security fixes
-Date: Sat, 16 Feb 2019 12:50:35 +0000
-Message-ID: <55089.r204518399@nixpkgs.nixlore.dev>
-In-Reply-To: <55089@nixpkgs.nixlore.dev>
-References: <55089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tuxtyping: init at 1.8.3
+Date: Sat, 16 Feb 2019 12:51:26 +0000
+Message-ID: <55490.c464344469@nixpkgs.nixlore.dev>
+In-Reply-To: <55490@nixpkgs.nixlore.dev>
+References: <55490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55089#pullrequestreview-204518399
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55490#issuecomment-464344469
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+@jtojnar merge request to fix configure.ac submitted as requested: https://salsa.debian.org/tux4kids-pkg-team/tuxtype/merge_requests/1
