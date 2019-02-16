@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tuxtyping: init at 1.8.3
-Date: Sat, 16 Feb 2019 17:59:52 +0000
-Message-ID: <55490.c464367696@nixpkgs.nixlore.dev>
-In-Reply-To: <55490@nixpkgs.nixlore.dev>
-References: <55490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kio-extras: enable man protocol
+Date: Sat, 16 Feb 2019 19:47:49 +0000
+Message-ID: <55351.r204532397@nixpkgs.nixlore.dev>
+In-Reply-To: <55351@nixpkgs.nixlore.dev>
+References: <55351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55490#issuecomment-464367696
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55351#pullrequestreview-204532397
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good, thanks.
+Approved.
+
+Reviewed-by: ttuegel <ttuegel@users.noreply.github.com>
