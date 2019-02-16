@@ -1,19 +1,36 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.architecture: fix sandbox build
-Date: Sat, 16 Feb 2019 20:00:13 +0000
-Message-ID: <55784.c464378935@nixpkgs.nixlore.dev>
-In-Reply-To: <55784@nixpkgs.nixlore.dev>
-References: <55784@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mbed-cli: 1.8.3 -> 1.9.1
+Date: Sat, 16 Feb 2019 20:10:27 +0000
+Message-ID: <55916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55784#issuecomment-464378935
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55916
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sandboxing has been disabled for a while now. I've been spending some time on getting it back into shape with a slightly more relaxed approach that avoids the current problems with frameworks and hydra.
+###### Motivation for this change
 
-```
-extra-sandbox-paths = /System/Library/Frameworks /System/Library/PrivateFrameworks /usr/lib
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+I tried to enable tests, but they fail, saying that `main` cannot be imported from `mbed`.
+I believe this file is the reason: https://github.com/ARMmbed/mbed-cli/blob/1.9.1/mbed/__main__.py
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55916
+base-commit: 87f3bce34bf2262db19f0bc12db58d347b6b93b4
