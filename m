@@ -1,20 +1,15 @@
-From: "pedropombeiro" <pedropombeiro@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: qt5.full package not installable on macOS due to dependency on bluez by qtconnectivity
-Date: Sat, 16 Feb 2019 09:47:30 +0000
-Message-ID: <55892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pantheon.elementary-icon-theme: 5.0.2 -> 5.0.3
+Date: Sat, 16 Feb 2019 10:20:23 +0000
+Message-ID: <55620.c464332464@nixpkgs.nixlore.dev>
+In-Reply-To: <55620@nixpkgs.nixlore.dev>
+References: <55620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55892
-X-GitHub-Login: pedropombeiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55620#issuecomment-464332464
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just getting started with nix, and came across a problem installing `qt5.full` on macOS, caused by this line:
-
-https://github.com/NixOS/nixpkgs/blob/6dce69e47536568700951a71e417a9c93f8c9448/pkgs/development/libraries/qt-5/modules/qtconnectivity.nix#L6
-
-This problem was already mentioned in https://github.com/NixOS/nixpkgs/issues/52434, but that issue was closed without the underlying problem being fixed. I believe that if `qt5.full` is marked as installable on macOS then it should be able to complete installation and not depend on any Linux-only packages.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/55892
+Merged in https://github.com/NixOS/nixpkgs/commit/5aea8bb6d9d251991ef781313d35e191e7e5faee
