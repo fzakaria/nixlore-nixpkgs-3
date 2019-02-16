@@ -1,15 +1,26 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qownnotes: 19.2.0 -> 19.2.3
-Date: Sat, 16 Feb 2019 23:54:28 +0000
-Message-ID: <55853.merged.1550361268@nixpkgs.nixlore.dev>
-In-Reply-To: <55853@nixpkgs.nixlore.dev>
-References: <55853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/ledger: init
+Date: Sat, 16 Feb 2019 23:55:48 +0000
+Message-ID: <55741.rc257482202@nixpkgs.nixlore.dev>
+In-Reply-To: <55741.patch.1bc0d79650bd@nixpkgs.nixlore.dev>
+References: <55741@nixpkgs.nixlore.dev> <55741.patch.1bc0d79650bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55741#discussion_r257482202
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a0acc1ccf8943314269d4efe0d66cd5e16099e1.
+> diff --git a/nixos/modules/hardware/ledger.nix b/nixos/modules/hardware/ledger.nix
+> @@ -0,0 +1,46 @@
+> +{ config, lib, pkgs, ... }:
+> +
+> +with lib;
+> +
+> +let
+> +  cfg = config.hardware.ledger;
+> +
+> +  udevRules = pkgs.stdenv.mkDerivation {
+
+I think this should be packaged normally, plus hydra wouldn't be able to cache this, even if it's just copying a file.
