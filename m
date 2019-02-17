@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plasma5 task manager is too slow
-Date: Wed, 13 Feb 2019 22:23:19 +0000
-Message-ID: <49162.closed.1550096599@nixpkgs.nixlore.dev>
-In-Reply-To: <49162@nixpkgs.nixlore.dev>
-References: <49162@nixpkgs.nixlore.dev>
+Subject: Re: singularity: upgrade to v3.0.0
+Date: Sun, 17 Feb 2019 22:20:58 +0000
+Message-ID: <49269.closed.1550442058@nixpkgs.nixlore.dev>
+In-Reply-To: <49269@nixpkgs.nixlore.dev>
+References: <49269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49162
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49269
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
