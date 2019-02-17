@@ -1,27 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] spotifyd: init at 0.2.4
-Date: Sun, 17 Feb 2019 22:01:23 +0000
-Message-ID: <55923.rc257525592@nixpkgs.nixlore.dev>
-In-Reply-To: <55923.rc257502971@nixpkgs.nixlore.dev>
-References: <55923@nixpkgs.nixlore.dev> <55923.rc257502971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upgrade leiningen to latest (2.9.0)
+Date: Sun, 17 Feb 2019 22:02:48 +0000
+Message-ID: <55714.c464515790@nixpkgs.nixlore.dev>
+In-Reply-To: <55714@nixpkgs.nixlore.dev>
+References: <55714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55923#discussion_r257525592
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55714#issuecomment-464515790
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/spotifyd.nix b/nixos/modules/services/audio/spotifyd.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +
-> +      dataDir = mkOption {
-> +        default = "spotifyd";
-> +        type = types.str;
-> +        description = "The directory where spotifyd stores its state, relative to /var/lib/.";
-> +      };
-> +
-> +      config = mkOption {
-
-yeah, that's what I meant :-)
+@GrahamcOfBorg build
