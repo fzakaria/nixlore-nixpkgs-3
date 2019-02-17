@@ -1,27 +1,37 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] godef: 1.0.0 -> 1.1.1
-Date: Sun, 17 Feb 2019 13:08:14 +0000
-Message-ID: <55651.rc257503250@nixpkgs.nixlore.dev>
-In-Reply-To: <55651.rc257487052@nixpkgs.nixlore.dev>
-References: <55651@nixpkgs.nixlore.dev> <55651.rc257487052@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] teamspeak_client: Fix
+Date: Sun, 17 Feb 2019 13:08:44 +0000
+Message-ID: <55944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55651#discussion_r257503250
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55944
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/godef/default.nix b/pkgs/development/tools/godef/default.nix
-> @@ -2,16 +2,16 @@
-> [...]
-> +  version = "1.1.1";
-> +  rev = "v${version}";
->  
->    goPackagePath = "github.com/rogpeppe/godef";
-> -  excludedPackages = "go/printer/testdata";
-> +  subPackages = [ "." ];
->  
->    src = fetchgit {
+Would error with the following when run:
 
-https://github.com/NixOS/nixpkgs/pull/55429#discussion_r255055128 maybe?
+    /run/current-system/sw/bin/ts3client: relocation error: /run/current-system/sw/bin/ts3client: symbol calloc version Qt_5 not defined in file libQt5WebEngineCore.so.5 with link time reference
+
+Caused by the qt5 update from 5.11 to 5.12 in 8e811ec295424649bd7fca81ec136e2d28bf8230
+
+cc @cleverca22 because he also needs this fix, we both have been using older teamspeak versions since it broke
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55944
+base-commit: a44784e81181c971a41c588d93a6cf4bbd1a394c
