@@ -1,15 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gotools: 2018-09-11 -> 2019-02-11
-Date: Sun, 17 Feb 2019 03:59:43 +0000
-Message-ID: <55653.c464414385@nixpkgs.nixlore.dev>
-In-Reply-To: <55653@nixpkgs.nixlore.dev>
-References: <55653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thinkfan: 0.9.3 -> 1.0.1
+Date: Sun, 17 Feb 2019 04:00:00 +0000
+Message-ID: <55895.rc257487197@nixpkgs.nixlore.dev>
+In-Reply-To: <55895.patch.03e3e199b2ea@nixpkgs.nixlore.dev>
+References: <55895@nixpkgs.nixlore.dev> <55895.patch.03e3e199b2ea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55653#issuecomment-464414385
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55895#discussion_r257487197
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build mtail go2nix gometalinter
+> diff --git a/pkgs/tools/system/thinkfan/default.nix b/pkgs/tools/system/thinkfan/default.nix
+> @@ -1,15 +1,25 @@
+> [...]
+> +    repo = "thinkfan";
+> +    rev = "${version}";
+> +    sha256 = "1983p8aryfgpyhflh5r5xz27y136a4vvm7plgrg44q4aicqbcp8j";
+>    };
+>  
+> -  nativeBuildInputs = [ cmake ];
+> +  configureFlags = [
+> +    "-DCMAKE_INSTALL_DOCDIR==share/doc/${name}"
+
+two equal signs?
