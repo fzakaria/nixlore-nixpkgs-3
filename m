@@ -1,15 +1,15 @@
 From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pixman: 0.36.0 -> 0.38.0
-Date: Sun, 17 Feb 2019 06:09:52 +0000
-Message-ID: <55602.c464421134@nixpkgs.nixlore.dev>
-In-Reply-To: <55602@nixpkgs.nixlore.dev>
-References: <55602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcalcli: 4.0.0a4 -> 4.0.3
+Date: Sun, 17 Feb 2019 06:10:15 +0000
+Message-ID: <55597.c464421154@nixpkgs.nixlore.dev>
+In-Reply-To: <55597@nixpkgs.nixlore.dev>
+References: <55597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55602#issuecomment-464421134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55597#issuecomment-464421154
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build pixman
+yep, LGTM! :)
