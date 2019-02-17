@@ -1,15 +1,23 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] opencascade-occt: init at 7.3.0p2
-Date: Sun, 17 Feb 2019 20:09:08 +0000
-Message-ID: <55561.c464502656@nixpkgs.nixlore.dev>
-In-Reply-To: <55561@nixpkgs.nixlore.dev>
-References: <55561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildPythonPackage: initial support for PEP 517
+Date: Sun, 17 Feb 2019 20:09:33 +0000
+Message-ID: <55962.rc257520846@nixpkgs.nixlore.dev>
+In-Reply-To: <55962.patch.d3e0584bf43e@nixpkgs.nixlore.dev>
+References: <55962@nixpkgs.nixlore.dev> <55962.patch.d3e0584bf43e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55561#issuecomment-464502656
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55962#discussion_r257520846
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build opencascade-occt
+> diff --git a/pkgs/development/interpreters/python/build-python-package.nix b/pkgs/development/interpreters/python/build-python-package.nix
+> @@ -32,12 +33,13 @@ in
+>  # "wheel" : Install from a pre-compiled wheel.
+>  # "flit" : Install a flit package. This builds a wheel.
+>  # "other" : Provide your own buildPhase and installPhase.
+> -format ? "setuptools"
+> +format ? "pyproject"
+
+Many older projects still use `python setup.py test`.
