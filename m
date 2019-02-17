@@ -1,30 +1,15 @@
-From: "Carlos Morera de la Chica" <carlosdelachica@gmail.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bazel: fix bash completion
-Date: Sun, 17 Feb 2019 13:34:46 +0000
-Message-ID: <55948.patch.d237a8f4e6d0@nixpkgs.nixlore.dev>
-In-Reply-To: <55948@nixpkgs.nixlore.dev>
-References: <55948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tt-rss-theme-feedly: 1.4.0 -> 2.0.0
+Date: Sun, 17 Feb 2019 13:45:38 +0000
+Message-ID: <55937.merged.1550411138@nixpkgs.nixlore.dev>
+In-Reply-To: <55937@nixpkgs.nixlore.dev>
+References: <55937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55948/commits/d237a8f4e6d06233c86f8a55750a398ba7591e35
-X-GitHub-Login: CarlosMChica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55937
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/bazel/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/tools/build-managers/bazel/default.nix b/pkgs/development/tools/build-managers/bazel/default.nix
-index 75ab82a0ac62..32d35f1421c8 100644
---- a/pkgs/development/tools/build-managers/bazel/default.nix
-+++ b/pkgs/development/tools/build-managers/bazel/default.nix
-@@ -245,6 +245,7 @@ stdenv.mkDerivation rec {
-     scripts/generate_bash_completion.sh \
-         --bazel=./output/bazel \
-         --output=output/bazel-complete.bash \
-+        --prepend=scripts/bazel-complete-header.bash \
-         --prepend=scripts/bazel-complete-template.bash
-   '';
- 
+Merged into master as b1cfee198ef0b7a8f677b9a3e13614a6665e4d81.
