@@ -1,52 +1,33 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "rembo10" <rembo10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode: 1.31.0 -> 1.31.1
-Date: Sun, 17 Feb 2019 13:26:23 +0000
-Message-ID: <55946.patch.8d5bce40534e@nixpkgs.nixlore.dev>
-In-Reply-To: <55946@nixpkgs.nixlore.dev>
-References: <55946@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sabnzbd: 2.3.3 -> 2.3.7
+Date: Sun, 17 Feb 2019 13:27:56 +0000
+Message-ID: <55947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55946/commits/8d5bce40534e7029f26d9e9aa475bac0094f6d3c
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55947
+X-GitHub-Login: rembo10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/editors/vscode/default.nix b/pkgs/applications/editors/vscode/default.nix
-index 0c0441f20257..78d7d96d3961 100644
---- a/pkgs/applications/editors/vscode/default.nix
-+++ b/pkgs/applications/editors/vscode/default.nix
-@@ -18,16 +18,16 @@ let
-   }.${system};
- 
-   sha256 = {
--    "i686-linux" = "09mgvff27iljj9z7h0xxmr6152hcxh7qqxl3i7wdc55ra1rsjq1n";
--    "x86_64-linux" = "1gvlvg3cjsscx6khy5gxd4wnb069kska00qdfwcq4kn7x1z04xnz";
--    "x86_64-darwin" = "1mf9nyjnxgmzai7rfd1rkwk0wvil0ripg3mh8icg4mld2jjz8rsy";
-+    "i686-linux" = "04kbx1cx40lsy9irxy1arp1rixzk49ldhg34w3llmfbx63a4hchf";
-+    "x86_64-linux" = "1plvx0mjcbizl6iffib95p5224r9frf0mn6c5xp14p3qnrp32jhm";
-+    "x86_64-darwin" = "14h9gs6jpxydgd1h16ybq3ifw5jc7k83yg22pw3sk6vhy7hx7pxr";
-   }.${system};
- 
-   archive_fmt = if system == "x86_64-darwin" then "zip" else "tar.gz";
- in
-   stdenv.mkDerivation rec {
-     name = "vscode-${version}";
--    version = "1.31.0";
-+    version = "1.31.1";
- 
-     src = fetchurl {
-       name = "VSCode_${version}_${plat}.${archive_fmt}";
-@@ -126,7 +126,7 @@ in
-         and code refactoring. It is also customizable, so users can change the
-         editor's theme, keyboard shortcuts, and preferences
-       '';
--      homepage = http://code.visualstudio.com/;
-+      homepage = https://code.visualstudio.com/;
-       downloadPage = https://code.visualstudio.com/Updates;
-       license = licenses.unfree;
-       maintainers = with maintainers; [ eadwu ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55947
+base-commit: da26dca3204500d810c83bc4ba002a29d12f067c
