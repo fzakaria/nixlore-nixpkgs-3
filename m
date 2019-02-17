@@ -1,19 +1,22 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "livnev" <livnev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plex: use buildFHSUserEnv; update to 1.13.9.5439
-Date: Fri, 15 Feb 2019 23:23:23 +0000
-Message-ID: <48506.c464244287@nixpkgs.nixlore.dev>
-In-Reply-To: <48506@nixpkgs.nixlore.dev>
-References: <48506@nixpkgs.nixlore.dev>
+Subject: Re: conkeror doesn't work
+Date: Sun, 17 Feb 2019 19:15:27 +0000
+Message-ID: <48285.c464496932@nixpkgs.nixlore.dev>
+In-Reply-To: <48285@nixpkgs.nixlore.dev>
+References: <48285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48506#issuecomment-464244287
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48285#issuecomment-464496932
+X-GitHub-Login: livnev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@andrew-d Some context from my *very* fuzzy recollection:
-1. @yegortimoshenko had pushed some commits that I accidentally overwrote. It's been a while but I think it had to do with properly deprecating options I'd removed.
-2. When I tried to reproduce it, I finally understood why there were concerns about this breaking people who were using the dataDir option previously, though I can't re-articulate them now.
+Well, the output has at least changed a bit:
 
-Basically, I've been carrying this PR locally for months. I'd love to see it merged as well, but I need someone who uses dataDir option to weigh in, or I need someone with more weight to say that we can merge and deal with consequences later.
+```
+JavaScript error: file:///nix/store/3qk2zr4h04sydzmsngc9b2a0vhny2qxp-conkeror-1.0.4/libexec/conkeror/components/application.js, line 164: SyntaxError: missing ) after catch
+JavaScript error: file:///nix/store/3qk2zr4h04sydzmsngc9b2a0vhny2qxp-conkeror-1.0.4/libexec/conkeror/components/command-line.js, line 21: NS_ERROR_XPC_GS_RETURNED_FAILURE: Component returned failure code: 0x80570016 (NS_ERROR_XPC_GS_RETURNED_FAILURE) [nsIJSCID.getService]
+JavaScript strict warning: resource://gre/modules/ProfileAge.jsm, line 201: ReferenceError: reference to undefined property "reset"
+*** UTM:SVC TimerManager:registerTimer called after profile-before-change notification. Ignoring timer registration for id: telemetry_modules_ping
+```
