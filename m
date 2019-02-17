@@ -1,31 +1,42 @@
-From: "Torsten Schmits" <torstenschmits@gmail.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tt-rss: fix syntax error in pre-start script
-Date: Sun, 17 Feb 2019 00:21:15 +0000
-Message-ID: <55922.patch.97bb6939271c@nixpkgs.nixlore.dev>
-In-Reply-To: <55922@nixpkgs.nixlore.dev>
-References: <55922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] multimc: unstable-2018-06-04 -> 0.6.4
+Date: Sun, 17 Feb 2019 00:27:55 +0000
+Message-ID: <55701.c464402622@nixpkgs.nixlore.dev>
+In-Reply-To: <55701@nixpkgs.nixlore.dev>
+References: <55701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55922/commits/97bb6939271c4afc59ef75fb87086c618caac66f
-X-GitHub-Login: tek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55701#issuecomment-464402622
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/tt-rss.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Hmm the directory structure does not look right
+```
+❯ tree ./result
+./result
+├── bin
+│   ├── jars
+│   │   ├── JavaCheck.jar
+│   │   └── NewLaunch.jar
+│   ├── libMultiMC_gui.so
+│   ├── libMultiMC_iconfix.so
+│   ├── libMultiMC_logic.so
+│   ├── libMultiMC_nbt++.so
+│   ├── libMultiMC_quazip.so
+│   ├── libMultiMC_rainbow.so
+│   ├── libMultiMC_unpack200.so
+│   ├── multimc -> /nix/store/11x78ynj5cbi0plk8ng9pz2rhvqk3k34-multimc-0.6.4/bin/MultiMC
+│   └── MultiMC
+├── MultiMC
+├── nix-support
+│   └── propagated-user-env-packages
+└── share
+    ├── applications
+    │   └── multimc.desktop
+    └── pixmaps
+        └── multimc.svg
 
-diff --git a/nixos/modules/services/web-apps/tt-rss.nix b/nixos/modules/services/web-apps/tt-rss.nix
-index cf6f79c92f41..fa42ce812342 100644
---- a/nixos/modules/services/web-apps/tt-rss.nix
-+++ b/nixos/modules/services/web-apps/tt-rss.nix
-@@ -562,7 +562,7 @@ let
-           callSql = e:
-               if cfg.database.type == "pgsql" then ''
-                   ${optionalString (cfg.database.password != null) "PGPASSWORD=${cfg.database.password}"} \
--                  ${optionalString (cfg.database.passwordFile != null) "PGPASSWORD=$(cat ${cfg.database.passwordFile}"}) \
-+                  ${optionalString (cfg.database.passwordFile != null) "PGPASSWORD=$(cat ${cfg.database.passwordFile})"} \
-                   ${pkgs.sudo}/bin/sudo -u ${cfg.user} ${config.services.postgresql.package}/bin/psql \
-                     -U ${cfg.database.user} \
-                     ${optionalString (cfg.database.host != null) "-h ${cfg.database.host} --port ${toString dbPort}"} \
+6 directories, 15 files
+```
