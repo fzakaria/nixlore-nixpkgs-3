@@ -1,39 +1,30 @@
-From: "CarlosMChica" <CarlosMChica@users.noreply.github.com>
+From: "Carlos Morera de la Chica" <carlosdelachica@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bazel: fix bash completion
-Date: Sun, 17 Feb 2019 13:34:45 +0000
-Message-ID: <55948@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bazel: fix bash completion
+Date: Sun, 17 Feb 2019 13:34:46 +0000
+Message-ID: <55948.patch.d237a8f4e6d0@nixpkgs.nixlore.dev>
+In-Reply-To: <55948@nixpkgs.nixlore.dev>
+References: <55948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55948/commits/d237a8f4e6d06233c86f8a55750a398ba7591e35
 X-GitHub-Login: CarlosMChica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix bazel bash completion
-
-###### Things done
-
-bazel bash completion is generated running `generate_bash_completion.sh`. The line that runs that command was missing prepending `bazel-complete-header.bash`.
-
-Reference: https://github.com/bazelbuild/bazel/blob/d8dde88207b4c739c74f855b2bc693f3233383b5/scripts/BUILD#L17
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/build-managers/bazel/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55948
-base-commit: da26dca3204500d810c83bc4ba002a29d12f067c
+diff --git a/pkgs/development/tools/build-managers/bazel/default.nix b/pkgs/development/tools/build-managers/bazel/default.nix
+index 75ab82a0ac62..32d35f1421c8 100644
+--- a/pkgs/development/tools/build-managers/bazel/default.nix
++++ b/pkgs/development/tools/build-managers/bazel/default.nix
+@@ -245,6 +245,7 @@ stdenv.mkDerivation rec {
+     scripts/generate_bash_completion.sh \
+         --bazel=./output/bazel \
+         --output=output/bazel-complete.bash \
++        --prepend=scripts/bazel-complete-header.bash \
+         --prepend=scripts/bazel-complete-template.bash
+   '';
+ 
