@@ -1,27 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] spotifyd: init at 0.2.4
-Date: Sun, 17 Feb 2019 13:09:59 +0000
-Message-ID: <55923.rc257503303@nixpkgs.nixlore.dev>
-In-Reply-To: <55923.rc257502971@nixpkgs.nixlore.dev>
-References: <55923@nixpkgs.nixlore.dev> <55923.rc257502971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: Update
+Date: Sun, 17 Feb 2019 13:10:57 +0000
+Message-ID: <55654.c464455304@nixpkgs.nixlore.dev>
+In-Reply-To: <55654@nixpkgs.nixlore.dev>
+References: <55654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55923#discussion_r257503303
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55654#issuecomment-464455304
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/spotifyd.nix b/nixos/modules/services/audio/spotifyd.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +
-> +      dataDir = mkOption {
-> +        default = "spotifyd";
-> +        type = types.str;
-> +        description = "The directory where spotifyd stores its state, relative to /var/lib/.";
-> +      };
-> +
-> +      config = mkOption {
-
-Or maybe just generate the `ini` with `lib.generators.toINI`?
+@Mic92
