@@ -1,85 +1,35 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pygmentex: remove because the script from texlive works
-Date: Sun, 17 Feb 2019 10:09:16 +0000
-Message-ID: <55933.patch.f4dbd51ffe13@nixpkgs.nixlore.dev>
-In-Reply-To: <55933@nixpkgs.nixlore.dev>
-References: <55933@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tt-rss-plugin-tumblr-gdpr: 1.2 -> 2.1
+Date: Sun, 17 Feb 2019 10:13:01 +0000
+Message-ID: <55934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55933/commits/f4dbd51ffe13ddfe59b4ee2f0fe596dad7e24d43
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55934
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/typesetting/pygmentex/default.nix | 46 --------------------
- pkgs/top-level/all-packages.nix              |  2 -
- 2 files changed, 48 deletions(-)
- delete mode 100644 pkgs/tools/typesetting/pygmentex/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/tools/typesetting/pygmentex/default.nix b/pkgs/tools/typesetting/pygmentex/default.nix
-deleted file mode 100644
-index fef6c9087c53..000000000000
---- a/pkgs/tools/typesetting/pygmentex/default.nix
-+++ /dev/null
-@@ -1,46 +0,0 @@
--{ stdenv, fetchFromBitbucket, python2Packages }:
--
--python2Packages.buildPythonApplication rec {
--  name = "pygmentex-${version}";
--  version = "0.8";
--
--  src = fetchFromBitbucket {
--    owner = "romildo";
--    repo = "pygmentex";
--    rev = version;
--    sha256 = "07dnv7hgppy15bda2kcbrlvfqzl6lhza80klc7133dwg8q92hm6m";
--  };
--
--  pythonPath = [ python2Packages.pygments python2Packages.chardet ];
--
--  dontBuild = true;
--
--  doCheck = false;
--
--  installPhase = ''
--    mkdir -p $out/bin
--    cp -a pygmentex.py $out/bin
--  '';
--
--  meta = with stdenv.lib; {
--    homepage = https://www.ctan.org/pkg/pygmentex;
--    description = "Auxiliary tool for typesetting code listings in LaTeX documents using Pygments";
--    longDescription = ''
--      PygmenTeX is a Python-based LaTeX package that can be used for
--      typesetting code listings in a LaTeX document using Pygments.
--
--      Pygments is a generic syntax highlighter for general use in all kinds of
--      software such as forum systems, wikis or other applications that need to
--      prettify source code.
--
--      This package installs just the script needed to process code listings
--      snippets extracted from the a LaTeX document by the pygmentex LaTeX
--      package. In order to use it effectivelly the texlive package pygmentex
--      also has to be installed. This can be done by adding pygmentex to
--      texlive.combine.
--    '';
--    license = licenses.lppl13c;
--    platforms = platforms.unix;
--    maintainers = with maintainers; [ romildo ];
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5429068c0ba6..24f4b82513cc 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4994,8 +4994,6 @@ in
- 
-   pydb = callPackage ../development/tools/pydb { };
- 
--  pygmentex = callPackage ../tools/typesetting/pygmentex { };
--
-   pythonIRClib = pythonPackages.pythonIRClib;
- 
-   pythonSexy = pythonPackages.libsexy;
+The old version doesn't work anymore since #54896 was merged.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55934
+base-commit: b1ac25e7ed3b13fb6ea92f4236d72aa9734385b0
