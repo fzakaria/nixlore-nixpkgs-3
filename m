@@ -1,57 +1,36 @@
-From: "netixx" <netixx@users.noreply.github.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: home-assistant: missing sensor.mqtt in component-packages.nix
-Date: Sun, 17 Feb 2019 18:15:51 +0000
-Message-ID: <55958@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] Update Vulkan packages
+Date: Sun, 17 Feb 2019 18:16:05 +0000
+Message-ID: <55959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55958
-X-GitHub-Login: netixx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55959
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Nixos build error when using a MQTT sensor, following [this configuration](https://www.home-assistant.io/components/sensor.mqtt/).
+###### Motivation for this change
+This brings us up to the latest loader/tools/validation layers, and switches from git builds to stable releases for glslang and spirv-tools.
 
-```
-error: attribute 'sensor.mqtt' missing, at /nix/store/qxw43qslgcx5g61npzficqqvyciwxrml-unstable-19.03pre169108.36f31600749/unstable/pkgs/servers/home-assistant/default.nix:82:28
-```
+glslang is handled a bit oddly because it has three different sources, all of which must be overridden simultaneously by e.g. vulkan-validation-layers. I'd prefer to do this in a way that uses the `overrideAttrs` pattern and doesn't force callers to invoke `callPackage` and thereby complicate overriding dependencies, but it's not clear to me how to do that.
 
-### Steps to reproduce
+###### Things done
 
-```nix
-services.home-assistant = {
-  enable = true;
-  package = unstable.home-assistant;
-  config = {
-    sensor = [ 
-      {
-        name = "Temperature room";
-        platform = "mqtt";
-        state_topic = "sensors/temperature/room";
-        qos = 0;
-        unit_of_measurement = "°C";
-      }
-    ];
-  };
-};
-
-```
-`unstable` being the `nixos-unstable` channel.
-
-## Technical details
-
-The corresponding line seems to have been removed in : `6cb6b90f1a67f0513fa34c3db880684e6ae533a6` which is the commit for the update to `0.86.4`.
-
-Maybe the code has changed and the python script no longer recognises sensors correctly ?
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.95, NixOS, 18.09pre-git (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.3`
- - channels(root): `"nixos-18.09.2203.9bd45dddf81, unstable-19.03pre169108.36f31600749"`
- - nixpkgs: `/var/nixpkgs`
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/55958
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55959
+base-commit: 9afeb90e16b3ed99eacb251398287a99deaca198
