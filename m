@@ -1,47 +1,15 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] i3pystatus: 2018-04-11 -> 2019-02-10
-Date: Sun, 17 Feb 2019 20:32:21 +0000
-Message-ID: <55965.patch.3709050828b7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3pystatus: 2018-04-11 -> 2019-02-10
+Date: Sun, 17 Feb 2019 20:34:45 +0000
+Message-ID: <55965.c464505444@nixpkgs.nixlore.dev>
 In-Reply-To: <55965@nixpkgs.nixlore.dev>
 References: <55965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55965/commits/3709050828b718b326bdb0a57b8d04399eb9e3b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55965#issuecomment-464505444
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/window-managers/i3/pystatus.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/applications/window-managers/i3/pystatus.nix b/pkgs/applications/window-managers/i3/pystatus.nix
-index 1fed92764c10..b44aa73bc5ae 100644
---- a/pkgs/applications/window-managers/i3/pystatus.nix
-+++ b/pkgs/applications/window-managers/i3/pystatus.nix
-@@ -3,7 +3,7 @@
- python3Packages.buildPythonApplication rec {
-   # i3pystatus moved to rolling release:
-   # https://github.com/enkore/i3pystatus/issues/584
--  version = "unstable-2018-04-11";
-+  version = "unstable-2019-02-10";
-   pname = "i3pystatus";
-   disabled = !python3Packages.isPy3k;
- 
-@@ -11,8 +11,8 @@ python3Packages.buildPythonApplication rec {
-   {
-     owner = "enkore";
-     repo = "i3pystatus";
--    rev = "3efbd56bb7a851f16173ec6f0eef472b6e96c7cc";
--    sha256 = "0r4mc23chxlaym7jcjnflw7mn5nbw3q8q4ix0nim7lh98yfndd3b";
-+    rev = "bcd8f12b18d491029fdd5bd0f433b4500fcdc68e";
-+    sha256 = "0gw6sla73cid6gwxn2n4zmsg2svq5flf9zxly6x2rfljizgf0720";
-   };
- 
-   propagatedBuildInputs = with python3Packages; [ keyring colour netifaces praw psutil basiciw ] ++
-@@ -44,4 +44,3 @@ python3Packages.buildPythonApplication rec {
-     maintainers = [ maintainers.igsha ];
-   };
- }
--
+This fixed the CPU widget for me.
