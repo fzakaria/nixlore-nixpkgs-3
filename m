@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jmgrosen" <jmgrosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild: Ask for admin privileges
-Date: Sun, 17 Feb 2019 07:14:34 +0000
-Message-ID: <55802.c464424446@nixpkgs.nixlore.dev>
-In-Reply-To: <55802@nixpkgs.nixlore.dev>
-References: <55802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] spotifyd: init at 0.2.4
+Date: Sun, 17 Feb 2019 07:27:33 +0000
+Message-ID: <55923.rc257491530@nixpkgs.nixlore.dev>
+In-Reply-To: <55923.rc257485589@nixpkgs.nixlore.dev>
+References: <55923@nixpkgs.nixlore.dev> <55923.rc257485589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55802#issuecomment-464424446
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55923#discussion_r257491530
+X-GitHub-Login: jmgrosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, I commonly build my system without root privileges with `nixos-rebuild build`, and then I use `boot` or `switch` with `sudo`.  Adding `--upgrade` would also require `sudo`.
+> diff --git a/pkgs/applications/audio/spotifyd/default.nix b/pkgs/applications/audio/spotifyd/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +    ++ stdenv.lib.optional withPulseAudio libpulseaudio;
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "An open source Spotify client running as a UNIX daemon.";
+> +    homepage = https://github.com/Spotifyd/spotifyd;
+> +    license = with licenses; [ gpl3 ];
+> +    maintainers = [ maintainers.jmgrosen ];
+> +    platforms = platforms.all;
+
+I can't find anywhere that suggests `buildRustPackage` does this -- at the least, the example in the nixpkgs manual still has a meta section. I added (what I think should be) darwin support in my latest commit, so I think `platforms.all` is appropriate too.
