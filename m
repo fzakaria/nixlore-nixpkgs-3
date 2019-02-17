@@ -1,15 +1,15 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sickgear: 0.17.5 -> 0.18.14
-Date: Sun, 17 Feb 2019 16:46:21 +0000
-Message-ID: <55939.merged.1550421981@nixpkgs.nixlore.dev>
+Date: Sun, 17 Feb 2019 16:46:25 +0000
+Message-ID: <55939.c464479715@nixpkgs.nixlore.dev>
 In-Reply-To: <55939@nixpkgs.nixlore.dev>
 References: <55939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55939#issuecomment-464479715
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 57564a78472b2b25eabf46f35ba4b3d38ee446c7.
+Thanks; please consider adding yourself to the maintainers.
