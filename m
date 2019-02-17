@@ -1,44 +1,27 @@
-From: "karljs" <karljs@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `nix-shell -p agda` fails
-Date: Sun, 17 Feb 2019 20:24:15 +0000
-Message-ID: <55964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: 0.50 -> 0.54.0
+Date: Sun, 17 Feb 2019 20:27:46 +0000
+Message-ID: <55915.rc257521614@nixpkgs.nixlore.dev>
+In-Reply-To: <55915.patch.e097461880f6@nixpkgs.nixlore.dev>
+References: <55915@nixpkgs.nixlore.dev> <55915.patch.e097461880f6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55964
-X-GitHub-Login: karljs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55915#discussion_r257521614
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/applications/misc/hugo/deps.nix b/pkgs/applications/misc/hugo/deps.nix
+> @@ -1,5 +1,23 @@
+> +# file generated from go.mod using vgo2nix (https://github.com/adisbladis/vgo2nix)
+>  [
+> -
+> +  {
+> +    goPackagePath = "github.com/gobuffalo/envy";
+> +    fetch = {
+> +      type = "git";
+> +      url = "https://github.com/gobuffalo/envy";
 
-Opening a nix-shell with the agda package fails.
-
-### Steps to reproduce
-
-`nix-shell -p agda`
-
-## Technical details
-
-The error message is:
-
-```
-error: while evaluating the attribute 'buildInputs' of the derivation 'shell' at /nix/store/w8cnxvdyd3ngwn71pb1vdpiz3vj2xhv0-nixpkgs-19.03pre169106.1a88aa9e0cd/nixpkgs/pkgs/build-support/trivial-builders.nix:7:14:
-cannot coerce a set to a string, at /nix/store/w8cnxvdyd3ngwn71pb1vdpiz3vj2xhv0-nixpkgs-19.03pre169106.1a88aa9e0cd/nixpkgs/pkgs/build-support/trivial-builders.nix:7:14
-```
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.20.7-200.fc29.x86_64, Fedora, 29 (Workstation Edition)`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.1`
- - channels(karl): `"nixpkgs-19.03pre169106.1a88aa9e0cd"`
- - nixpkgs: `/home/karl/.nix-defexpr/channels/nixpkgs`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/55964
+I have not found any references to this in the go code itself.
+Do you know where this is used?
