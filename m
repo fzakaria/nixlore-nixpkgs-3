@@ -1,15 +1,27 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "nand0p" <nand0p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] NixOS: Run Docker containers as declarative systemd services
-Date: Sun, 17 Feb 2019 18:11:43 +0000
-Message-ID: <55179.c464489614@nixpkgs.nixlore.dev>
-In-Reply-To: <55179@nixpkgs.nixlore.dev>
-References: <55179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ethminer: init at 0.18.0-rc.0
+Date: Sun, 17 Feb 2019 19:49:39 +0000
+Message-ID: <55422.rc257520064@nixpkgs.nixlore.dev>
+In-Reply-To: <55422.rc257513911@nixpkgs.nixlore.dev>
+References: <55422@nixpkgs.nixlore.dev> <55422.rc257513911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55179#issuecomment-464489614
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55422#discussion_r257520064
+X-GitHub-Login: nand0p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-is there something else necessary to get ofborg to run the tests again? It looks like I'm in the known-users list in the config.
+> diff --git a/nixos/modules/services/misc/ethminer.nix b/nixos/modules/services/misc/ethminer.nix
+> @@ -0,0 +1,116 @@
+> [...]
+> +    #    uid = config.ids.uids.ethminer;
+> +    #  };
+> +
+> +    systemd.services.ethminer = {
+> +      path = [ pkgs.cudatoolkit ];
+> +      description = "ethminer ethereum mining service";
+> +      wantedBy = [ "multi-user.target" ];
+> +
+
+added user with specific sudo privs
