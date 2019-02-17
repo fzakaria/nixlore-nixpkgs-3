@@ -1,27 +1,28 @@
 From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] ethminer: init at 0.18.0-rc.0
-Date: Sun, 17 Feb 2019 17:13:30 +0000
-Message-ID: <55422.rc257514056@nixpkgs.nixlore.dev>
-In-Reply-To: <55422.r204570740@nixpkgs.nixlore.dev>
-References: <55422@nixpkgs.nixlore.dev> <55422.r204570740@nixpkgs.nixlore.dev>
+Date: Sun, 17 Feb 2019 17:15:14 +0000
+Message-ID: <55422.rc257514112@nixpkgs.nixlore.dev>
+In-Reply-To: <55422.patch.3bfff36bdc05@nixpkgs.nixlore.dev>
+References: <55422@nixpkgs.nixlore.dev> <55422.patch.3bfff36bdc05@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55422#discussion_r257514056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55422#discussion_r257514112
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/ethminer/binary.nix b/pkgs/tools/misc/ethminer/binary.nix
-> @@ -0,0 +1,33 @@
+> diff --git a/pkgs/tools/misc/ethminer/default.nix b/pkgs/tools/misc/ethminer/default.nix
+> @@ -0,0 +1,66 @@
 > [...]
-> +    mv -v ethminer $out/bin
-> +    patchelf --set-interpreter ${stdenv.cc.libc}/lib/ld-linux-x86-64.so.2 $out/bin/ethminer
-> +    patchelf --set-rpath $(pwd):${stdenv.cc.libc}/lib $out/bin/ethminer
-> +    wrapProgram $out/bin/ethminer --set LD_LIBRARY_PATH "/run/opengl-driver/lib:/run/opengl-driver-32/lib"
-> +  '';
+> +    "-Djsoncpp_DIR=${jsoncpp}/lib/cmake/jsoncpp"
+> +    "-Dethash_DIR=${ethash}/lib"
+> +    "-DCLI11_DIR=${cli11}"
+> +  ];
 > +
-> +  dontStrip = true;
-> +
+> +  nativeBuildInputs = [
+> +    cmake
+> +    cli11
 
-is this file still necessary ?
+I doubt cli11 is a nativeBuildInput. Since you pass the path to cli11 direcly in cmakeFlags, I think you don't need cli11
+in nativeBuildInputs nor buildInputs
