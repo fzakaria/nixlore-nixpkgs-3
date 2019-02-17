@@ -1,17 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xdg-desktop-portal{,-gtk}: 1.1.0 -> 1.2.0
-Date: Sun, 17 Feb 2019 18:11:34 +0000
-Message-ID: <54299.c464489602@nixpkgs.nixlore.dev>
-In-Reply-To: <54299@nixpkgs.nixlore.dev>
-References: <54299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive: fix latexindent runtime
+Date: Sun, 17 Feb 2019 18:18:50 +0000
+Message-ID: <54518.c464490459@nixpkgs.nixlore.dev>
+In-Reply-To: <54518@nixpkgs.nixlore.dev>
+References: <54518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54299#issuecomment-464489602
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54518#issuecomment-464490459
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `gdk_pixbuf` should not be needed now by `xdg-desktop-portal`, since the validator is part of flatpak. Instead, we need to hard code the path to `@flatpak@/libexec` https://github.com/flatpak/xdg-desktop-portal/blob/f8e4054997a077bb7ab6bebe3dfc65145ec6941f/src/notification.c#L404
-
-Was this addressed yet?
+This is no good. Should use `buildPerlPackage` instead.
