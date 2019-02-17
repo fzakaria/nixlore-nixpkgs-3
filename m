@@ -1,35 +1,39 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "hyperfekt" <git@hyperfekt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux_testing_bcachefs: 4.20.2019.02.09 -> 4.20.2019.02.20
-Date: Sun, 17 Feb 2019 05:29:27 +0000
-Message-ID: <55928@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux_testing_bcachefs: 4.20.2019.02.09 -> 4.20.2019.02.20
+Date: Sun, 17 Feb 2019 05:29:28 +0000
+Message-ID: <55928.patch.91c252b206b1@nixpkgs.nixlore.dev>
+In-Reply-To: <55928@nixpkgs.nixlore.dev>
+References: <55928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55928/commits/91c252b206b1ed5f5faa6b7effe301cf1cb05f74
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This fixes koverstreet/bcachefs#16.
-
-###### Things done
-
-The test is broken on unstable and master, but I'm running this kernel right now without problems, as opposed to the old one.
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 ---
+ pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55928
-base-commit: 52ea2f59f56435e970c8bba3ca3a7fa9bfd1cc22
+diff --git a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
+index 82326a2ee73f..53478d92dcc8 100644
+--- a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
++++ b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
+@@ -1,13 +1,13 @@
+ { stdenv, buildPackages, fetchgit, perl, buildLinux, ... } @ args:
+ 
+ buildLinux (args // rec {
+-  version = "4.20.2019.02.09";
++  version = "4.20.2019.02.20";
+   modDirVersion = "4.20.0";
+ 
+   src = fetchgit {
+     url = "https://evilpiepirate.org/git/bcachefs.git";
+-    rev = "09a546543006b60d44c4c51e7b40cd3ec7837a5e";
+-    sha256 = "0p187vp9df0nnhawql0f2bj2sdim0f2b424106d41yxc8ayhz0d9";
++    rev = "2d1aed5672ad55f86544cb5352560d5395012136";
++    sha256 = "0b4swx0z36y4gglkjwxn3x1q0wknv4k2lbprhbing3ms0d45z9f2";
+   };
+ 
+   extraConfig = "BCACHEFS_FS m";
