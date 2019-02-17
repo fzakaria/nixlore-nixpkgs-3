@@ -1,33 +1,18 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] spotifyd: init at 0.2.4
-Date: Sun, 17 Feb 2019 11:49:56 +0000
-Message-ID: <55923.rc257500510@nixpkgs.nixlore.dev>
-In-Reply-To: <55923.rc257485589@nixpkgs.nixlore.dev>
-References: <55923@nixpkgs.nixlore.dev> <55923.rc257485589@nixpkgs.nixlore.dev>
+Subject: Re: Games don't work on sway-beta
+Date: Sun, 17 Feb 2019 12:04:20 +0000
+Message-ID: <55932.c464448491@nixpkgs.nixlore.dev>
+In-Reply-To: <55932@nixpkgs.nixlore.dev>
+References: <55932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55923#discussion_r257500510
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55932#issuecomment-464448491
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/spotifyd/default.nix b/pkgs/applications/audio/spotifyd/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +    ++ stdenv.lib.optional withPulseAudio libpulseaudio;
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "An open source Spotify client running as a UNIX daemon.";
-> +    homepage = https://github.com/Spotifyd/spotifyd;
-> +    license = with licenses; [ gpl3 ];
-> +    maintainers = [ maintainers.jmgrosen ];
-> +    platforms = platforms.all;
+Hm, strange, it works on my system with both `nix-shell` and `nix run` and I've also tested it on 36f316007494c388df1fec434c1e658542e3c3cc.
 
-> I can't find anywhere that suggests `buildRustPackage` does this -- at the least, the example in the nixpkgs manual still has a meta section.
-
-Ahh, yes that is correct.
-
-> . I added (what I think should be) darwin support in my latest commit, so I think `platforms.all` is appropriate too.
-
-I think [`all`](https://github.com/NixOS/nixpkgs/blob/a44784e81181c971a41c588d93a6cf4bbd1a394c/lib/systems/doubles.nix#L8) is way too broad in this context. If you want darwin and linux support you can use `unix`.
+I guess it either depends on other NixOS configuration settings, environment variables or the hardware.
+Have you tried running `strace etr`? Maybe that outputs something useful.
