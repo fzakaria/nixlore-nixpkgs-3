@@ -1,42 +1,37 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jmgrosen" <jmgrosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] multimc: unstable-2018-06-04 -> 0.6.4
-Date: Sun, 17 Feb 2019 00:27:55 +0000
-Message-ID: <55701.c464402622@nixpkgs.nixlore.dev>
-In-Reply-To: <55701@nixpkgs.nixlore.dev>
-References: <55701@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] spotifyd: init at 0.2.4
+Date: Sun, 17 Feb 2019 00:30:18 +0000
+Message-ID: <55923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55701#issuecomment-464402622
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55923
+X-GitHub-Login: jmgrosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm the directory structure does not look right
-```
-❯ tree ./result
-./result
-├── bin
-│   ├── jars
-│   │   ├── JavaCheck.jar
-│   │   └── NewLaunch.jar
-│   ├── libMultiMC_gui.so
-│   ├── libMultiMC_iconfix.so
-│   ├── libMultiMC_logic.so
-│   ├── libMultiMC_nbt++.so
-│   ├── libMultiMC_quazip.so
-│   ├── libMultiMC_rainbow.so
-│   ├── libMultiMC_unpack200.so
-│   ├── multimc -> /nix/store/11x78ynj5cbi0plk8ng9pz2rhvqk3k34-multimc-0.6.4/bin/MultiMC
-│   └── MultiMC
-├── MultiMC
-├── nix-support
-│   └── propagated-user-env-packages
-└── share
-    ├── applications
-    │   └── multimc.desktop
-    └── pixmaps
-        └── multimc.svg
+###### Motivation for this change
 
-6 directories, 15 files
-```
+Spotifyd is a nice spotify connect server. I worked around the issues in #47172 by just not using the avx version of rust-crypto (achieved through a patch).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+(Apologies if I've done something wrong, this is my first submitted PR.)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55923
+base-commit: 14a719c9e2046021cc342f29b05abe074dfb5139
