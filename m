@@ -1,43 +1,33 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sway module: add configFile option
-Date: Sun, 17 Feb 2019 12:43:55 +0000
-Message-ID: <55931.c464452522@nixpkgs.nixlore.dev>
-In-Reply-To: <55931@nixpkgs.nixlore.dev>
-References: <55931@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] gitlab 11.7.4 -> 11.7.5
+Date: Sun, 17 Feb 2019 12:47:51 +0000
+Message-ID: <55942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55931#issuecomment-464452522
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55942
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To be honest I'm not sure if we really want the `configFile` option.
+###### Motivation for this change
 
-I definitely see some advantages but I'm not sure how many users would actually prefer to manage their Sway configuration via Nix (as root) instead of in their `$HOME` (and most users probably use `$HOME` ATM). And AFAIK some community members are currently trying to avoid unnecessary options.
+###### Things done
 
-But another problem I see is the implementation. All relevant parameters (e.g. `--version` and `--help`) still work, which is good, but (at least in theory) a user looses the ability to change/override his configuration. But on the other hand this is only a problem if someone actually uses `configFile` and not by default.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-`man sway` currently states the following:
-```
-CONFIGURATION
-       sway searches for a config file in the following locations, in this order:
+---
 
-       1.   ~/.sway/config
-       2.   $XDG_CONFIG_HOME/sway/config (suggested location)
-       3.   ~/.i3/config
-       4.   $XDG_CONFIG_HOME/i3/config
-       5.   /etc/sway/config
-       6.   /etc/i3/config
-
-       If unset, $XDG_CONFIG_HOME defaults to ~/.config.
-
-       An error is raised when no config file is found. The recommended default configuration is usually installed to /etc/sway/config; you are encouraged to copy this to ~/.config/sway/config and edit it
-       from there.
-```
-IMO it would be better if users that want to manage their configuration via Nix would simply use something like `environment.etc."sway/config".text`. But that's just my personal opinion.
-
-I'm not necessarily against merging this but I'd like to get some feedback from other community members (e.g. Infinisil or Mic92) first, if you still want this merged.
-
-The first commit is fine :)
-The other two commits should use the `nixos/<module>` format (see [CONTRIBUTING.md#submitting-changes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes)) and I'd prefer pointing to something like `$HOME/.config/sway/config` (I don't like having a lot of configuration file in $HOME) but technically this isn't 100 % correct either (maybe we could just refer to `$HOME` or `man sway`).
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55942
+base-commit: a44784e81181c971a41c588d93a6cf4bbd1a394c
