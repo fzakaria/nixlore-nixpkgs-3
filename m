@@ -1,41 +1,41 @@
-From: "leo60228" <leo60228@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] multimc: unstable-2018-06-04 -> 0.6.4
-Date: Sun, 17 Feb 2019 19:39:06 +0000
-Message-ID: <55701.c464499380@nixpkgs.nixlore.dev>
-In-Reply-To: <55701@nixpkgs.nixlore.dev>
-References: <55701@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildPythonPackage: initial support for PEP 517
+Date: Sun, 17 Feb 2019 19:41:03 +0000
+Message-ID: <55962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55701#issuecomment-464499380
-X-GitHub-Login: leo60228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55962
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-[leo60228@leotop2:~/Dotfiles]$ nix run nixpkgs.tree -c tree $(nix-build --no-out-link '<nixpkgs>' -A multimc)
-/nix/store/iymm3pdcf3622q2kwmsdj9r19n3l7v0r-multimc-unstable-2018-06-04
-├── bin
-│   ├── jars
-│   │   ├── JavaCheck.jar
-│   │   └── NewLaunch.jar
-│   ├── libMultiMC_gui.so
-│   ├── libMultiMC_iconfix.so
-│   ├── libMultiMC_logic.so
-│   ├── libMultiMC_nbt++.so
-│   ├── libMultiMC_quazip.so
-│   ├── libMultiMC_rainbow.so
-│   ├── libMultiMC_unpack200.so
-│   ├── multimc -> /nix/store/iymm3pdcf3622q2kwmsdj9r19n3l7v0r-multimc-unstable-2018-06-04/bin/MultiMC
-│   └── MultiMC
-├── MultiMC
-├── nix-support
-│   └── propagated-user-env-packages
-└── share
-    ├── applications
-    │   └── multimc.desktop
-    └── pixmaps
-        └── multimc.svg
+###### Motivation for this change
 
-6 directories, 15 files
-```
+Implements https://github.com/NixOS/nixpkgs/issues/55961.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+to do:
+
+- [ ] documentation (use `nativeBuildInputs` for `requires`)
+- [ ] changelog. Default is now `pyproject`, which runs `python -m unitest discover` instead of `python setup.py test`
+- [ ] deprecate `setuptools` and `flit` formats, although they could simply append their `requires` to `nativeBuildInputs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55962
+base-commit: 1fccd255953b6025a4d0342c2cf5641e5b6b6ced
