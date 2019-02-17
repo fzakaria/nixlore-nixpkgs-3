@@ -1,35 +1,35 @@
 From: "rembo10" <rembo10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sickbeard: fix build
-Date: Sun, 17 Feb 2019 12:38:18 +0000
-Message-ID: <55941@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sickbeard: fix build
+Date: Sun, 17 Feb 2019 12:38:19 +0000
+Message-ID: <55941.patch.d35e3e7c91ce@nixpkgs.nixlore.dev>
+In-Reply-To: <55941@nixpkgs.nixlore.dev>
+References: <55941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55941/commits/d35e3e7c91cee6bc31dd4e099063e34b98c203bb
 X-GitHub-Login: rembo10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-See https://github.com/NixOS/nixpkgs/commit/e0e7e86410b9937013f4e87a5c5f04eb6e67e645
-Same fix needed for sickbeard
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Use the `pythonEnv` provided by `buildInputs` rather than the one
+provided by `buildPythonApplication`.
 ---
+ pkgs/servers/sickbeard/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55941
-base-commit: a44784e81181c971a41c588d93a6cf4bbd1a394c
+diff --git a/pkgs/servers/sickbeard/default.nix b/pkgs/servers/sickbeard/default.nix
+index 4d6e181c61d2..20840a978c5c 100644
+--- a/pkgs/servers/sickbeard/default.nix
++++ b/pkgs/servers/sickbeard/default.nix
+@@ -2,8 +2,8 @@
+ 
+ let
+   pythonEnv = python2.withPackages(ps: with ps; [ cheetah ]);
+-in python2.pkgs.buildPythonApplication rec {
+-  name = "sickbeard-${version}";
++in stdenv.mkDerivation rec {
++  pname = "sickbeard";
+   version = "2016-03-21";
+ 
+   src = fetchFromGitHub {
