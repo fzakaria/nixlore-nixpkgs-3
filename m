@@ -1,27 +1,15 @@
-From: "amiloradovsky" <amiloradovsky@users.noreply.github.com>
+From: "leo60228" <leo60228@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] opencascade-occt: init at 7.3.0p2
-Date: Sun, 17 Feb 2019 19:37:01 +0000
-Message-ID: <55561.rc257519459@nixpkgs.nixlore.dev>
-In-Reply-To: <55561.rc257517589@nixpkgs.nixlore.dev>
-References: <55561@nixpkgs.nixlore.dev> <55561.rc257517589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] multimc: unstable-2018-06-04 -> 0.6.4
+Date: Sun, 17 Feb 2019 19:38:25 +0000
+Message-ID: <55701.c464499299@nixpkgs.nixlore.dev>
+In-Reply-To: <55701@nixpkgs.nixlore.dev>
+References: <55701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55561#discussion_r257519459
-X-GitHub-Login: amiloradovsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55701#issuecomment-464499299
+X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/opencascade-occt/default.nix b/pkgs/development/libraries/opencascade-occt/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +
-> +in stdenv.mkDerivation {
-> +
-> +  name = "opencascade-${version}${patch}";
-> +
-> +  src = fetchurl {
-> +    name = "occt-2a8846f.tar.gz";
-> +    url = "https://git.dev.opencascade.org/gitweb/?p=occt.git;a=snapshot;h=2a8846f92e43a12ed86b566de289c45eb3842d75;sf=tgz";
-
-Reduced it down to four… There is also option to simply use the tag for the version, it's only two lines to change each time, but the version would look less standard.
+@worldofpeace This is what it was on old versions, too. Not sure how to fix it.
