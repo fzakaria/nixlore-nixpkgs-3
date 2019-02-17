@@ -1,19 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Curated package collections, called "channels"
-Date: Sun, 17 Feb 2019 09:08:47 +0000
-Message-ID: <55924.c464431829@nixpkgs.nixlore.dev>
+Date: Sun, 17 Feb 2019 09:10:06 +0000
+Message-ID: <55924.c464431983@nixpkgs.nixlore.dev>
 In-Reply-To: <55924@nixpkgs.nixlore.dev>
 References: <55924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55924#issuecomment-464431829
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55924#issuecomment-464431983
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How come these profiles are not alluded to in the NixOS Manual?
+>Yes. Yes, there needs to be an easier way to get from zero to desktop. However, if you're thinking of imitating the Archlinux/Manjaro split (not saying you are, since it isn't clear), I'd advise against it. It is bad to pollute the global namespace of OS's and particularly Linux distributions.
 
-It's just [NixOS modules](https://nixos.org/nixos/manual/#sec-modularity).  You can use them to add whatever config or packages you like.  We have [a few](https://github.com/nixos/nixpkgs/tree/master/nixos/modules/profiles) of these kinds called "profiles", but it isn't really used much.
+I think it only pollutes the global namespace if the name is too different; Ubuntu's larger spinoffs seem to be quite easy to identify.
 
-I think it would be nice to have a structured library of ready profiles for most common use cases, replacing the need for the usual distro flavors (or how would I call them, I can't say I really understand those).
+(and yes, there will be differences under the hood between «Gnomish NixOS» and mainline NixOS with Gnome installed in the natural way, that's unlikely to be avoidable)
