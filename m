@@ -1,40 +1,16 @@
-From: "Jethro Kuan" <jethrokuan95@gmail.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fish: 3.0.0 -> 3.0.1
-Date: Mon, 18 Feb 2019 05:13:28 +0000
-Message-ID: <55987.patch.1963f5b70c17@nixpkgs.nixlore.dev>
-In-Reply-To: <55987@nixpkgs.nixlore.dev>
-References: <55987@nixpkgs.nixlore.dev>
+Subject: Re: vaapi + i915 is not working
+Date: Mon, 18 Feb 2019 05:31:17 +0000
+Message-ID: <55975.c464590827@nixpkgs.nixlore.dev>
+In-Reply-To: <55975@nixpkgs.nixlore.dev>
+References: <55975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55987/commits/1963f5b70c17e0443cd7b22e03aa10a656cbbc41
-X-GitHub-Login: jethrokuan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55975#issuecomment-464590827
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/fish/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/shells/fish/default.nix b/pkgs/shells/fish/default.nix
-index b3077578ca76..8e63eeeba159 100644
---- a/pkgs/shells/fish/default.nix
-+++ b/pkgs/shells/fish/default.nix
-@@ -89,7 +89,7 @@ let
- 
-   fish = stdenv.mkDerivation rec {
-     name = "fish-${version}";
--    version = "3.0.0";
-+    version = "3.0.1";
- 
-     etcConfigAppendix = builtins.toFile "etc-config.appendix.fish" etcConfigAppendixText;
- 
-@@ -97,7 +97,7 @@ let
-       # There are differences between the release tarball and the tarball github packages from the tag
-       # Hence we cannot use fetchFromGithub
-       url = "https://github.com/fish-shell/fish-shell/releases/download/${version}/${name}.tar.gz";
--      sha256 = "1kzjd0n0sfslkd36lzrvvvgy3qwkd9y466bkrqlnhd5h9dhx77ga";
-+      sha256 = "1r55xgnacjxglban15ln3fw8p3q60k0pk0fgsax3h5zfambplrr1";
-     };
- 
-     nativeBuildInputs = [ cmake ];
+1. ~~Are you running a nixpkgs channel with this: https://github.com/NixOS/nixpkgs/pull/55064/files ?~~ Hm, I guess libva is 2.4 in your output, so you must have that change in. Hm. Is it because I'm running Wayland?
+2. I'm not sure I understood your last line. I noticed vaapi was not working in mpv before I installed `libva-utils`. My PR fixes the issue reliably on, my system, anyway, and seems to correspond with the symptoms describe in the intel-vaapi-driver related to the recent change in libva in nixpkgs.
