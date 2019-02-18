@@ -1,12 +1,12 @@
 From: "Lengyel Balazs" <ikervagyok@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] xorg/xcursor-themes: 1.0.5 -> 1.0.6
-Date: Mon, 18 Feb 2019 22:44:13 +0000
-Message-ID: <56022.patch.0e6814e11a93@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] xorg/xf86-video-chips: 1.3.4 -> 1.4.0
+Date: Mon, 18 Feb 2019 22:44:14 +0000
+Message-ID: <56022.patch.3da970b8c9a3@nixpkgs.nixlore.dev>
 In-Reply-To: <56022@nixpkgs.nixlore.dev>
 References: <56022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56022/commits/0e6814e11a93c4776cbbf1e100b9f46b39b40068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56022/commits/3da970b8c9a318d15a32335d9ada2f045288ca8f
 X-GitHub-Login: ikervagyok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,34 +18,34 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index f23e168573fd..c7486b8d1f7d 100644
+index c7486b8d1f7d..dd789057a61c 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -1600,11 +1600,11 @@ lib.makeScope newScope (self: with self; {
+@@ -1834,11 +1834,11 @@ lib.makeScope newScope (self: with self; {
    }) {};
  
-   xcursorthemes = callPackage ({ stdenv, pkgconfig, fetchurl, libXcursor }: stdenv.mkDerivation {
--    name = "xcursor-themes-1.0.5";
-+    name = "xcursor-themes-1.0.6";
+   xf86videochips = callPackage ({ stdenv, pkgconfig, fetchurl, xorgproto, libpciaccess, xorgserver }: stdenv.mkDerivation {
+-    name = "xf86-video-chips-1.3.0";
++    name = "xf86-video-chips-1.4.0";
      builder = ./builder.sh;
      src = fetchurl {
--      url = mirror://xorg/individual/data/xcursor-themes-1.0.5.tar.bz2;
--      sha256 = "0whjiq6d5z4z75zh37pji6llfcyrg6q3mg9zx5zqyncnj39q30xf";
-+      url = mirror://xorg/individual/data/xcursor-themes-1.0.6.tar.bz2;
-+      sha256 = "16a96li0s0ggg60v7f6ywxmsrmxdfizcw55ccv7sp4qjfisca7pf";
+-      url = mirror://xorg/individual/driver/xf86-video-chips-1.3.0.tar.bz2;
+-      sha256 = "00nsyz0z8mkzinr5czkkajbw1fm6437q7f3dx027017jdhh4qb4p";
++      url = mirror://xorg/individual/driver/xf86-video-chips-1.4.0.tar.bz2;
++      sha256 = "1gqzy7q9v824m7hqkbbmncxg082zm0d4mafgc97c4skyiwgf9wq7";
      };
      hardeningDisable = [ "bindnow" "relro" ];
      nativeBuildInputs = [ pkgconfig ];
 diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index befc1370f265..dfbdcbf33e6f 100644
+index dfbdcbf33e6f..2534e986f2ef 100644
 --- a/pkgs/servers/x11/xorg/tarballs.list
 +++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -73,7 +73,7 @@ mirror://xorg/individual/app/xwd-1.0.7.tar.bz2
- mirror://xorg/individual/app/xwininfo-1.1.4.tar.bz2
- mirror://xorg/individual/app/xwud-1.0.5.tar.bz2
- mirror://xorg/individual/data/xbitmaps-1.1.2.tar.bz2
--mirror://xorg/individual/data/xcursor-themes-1.0.5.tar.bz2
-+mirror://xorg/individual/data/xcursor-themes-1.0.6.tar.bz2
- mirror://xorg/individual/data/xkeyboard-config/xkeyboard-config-2.24.tar.bz2
- mirror://xorg/individual/doc/xorg-docs-1.7.1.tar.bz2
- mirror://xorg/individual/doc/xorg-sgml-doctools-1.11.tar.bz2
+@@ -89,7 +89,7 @@ mirror://xorg/individual/driver/xf86-video-amdgpu-18.1.0.tar.bz2
+ mirror://xorg/individual/driver/xf86-video-ark-0.7.5.tar.bz2
+ mirror://xorg/individual/driver/xf86-video-ast-1.1.5.tar.bz2
+ mirror://xorg/individual/driver/xf86-video-ati-18.0.1.tar.bz2
+-mirror://xorg/individual/driver/xf86-video-chips-1.3.0.tar.bz2
++mirror://xorg/individual/driver/xf86-video-chips-1.4.0.tar.bz2
+ mirror://xorg/individual/driver/xf86-video-cirrus-1.5.3.tar.bz2
+ mirror://xorg/individual/driver/xf86-video-dummy-0.3.8.tar.bz2
+ mirror://xorg/individual/driver/xf86-video-fbdev-0.5.0.tar.bz2
