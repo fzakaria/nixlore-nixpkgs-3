@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.architecture: fix sandbox build
-Date: Mon, 18 Feb 2019 08:34:38 +0000
-Message-ID: <55784.c464635984@nixpkgs.nixlore.dev>
-In-Reply-To: <55784@nixpkgs.nixlore.dev>
-References: <55784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python.pkgs.hypothesis 3.79.3 -> 4.5.11
+Date: Mon, 18 Feb 2019 08:40:01 +0000
+Message-ID: <55897.c464637718@nixpkgs.nixlore.dev>
+In-Reply-To: <55897@nixpkgs.nixlore.dev>
+References: <55897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55784#issuecomment-464635984
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55897#issuecomment-464637718
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps Borg might post a warning comment to the PR in some cases, but I'm not sure...
+no
