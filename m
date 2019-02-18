@@ -1,31 +1,34 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "matix2267" <matix2267@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tt-rss-theme-feedly: Package additional themes
-Date: Mon, 18 Feb 2019 19:24:31 +0000
-Message-ID: <56011.patch.531171e1c9b2@nixpkgs.nixlore.dev>
-In-Reply-To: <56011@nixpkgs.nixlore.dev>
-References: <56011@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/logind: Add defaultText to config option since it's not static value.
+Date: Mon, 18 Feb 2019 19:32:20 +0000
+Message-ID: <56012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56011/commits/531171e1c9b248a6c2f487c9d4d9878fe307c87d
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56012
+X-GitHub-Login: matix2267
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/tt-rss/theme-feedly/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Sorry for forgetting that in #55920
 
-diff --git a/pkgs/servers/tt-rss/theme-feedly/default.nix b/pkgs/servers/tt-rss/theme-feedly/default.nix
-index 710775f3f16b..d0b279eb859b 100644
---- a/pkgs/servers/tt-rss/theme-feedly/default.nix
-+++ b/pkgs/servers/tt-rss/theme-feedly/default.nix
-@@ -14,7 +14,7 @@
-   installPhase = ''
-     mkdir $out
- 
--    cp -ra feedly feedly.css $out
-+    cp -ra feedly *.css $out
-   '';
- 
-   meta = with stdenv.lib; {
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56012
+base-commit: 7226ab90843f8cb366f0e6f90ba16e8214e19bdb
