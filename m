@@ -1,31 +1,27 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] qt5.qtwebkit: don't set qmake variables for cmake build
-Date: Mon, 18 Feb 2019 03:54:42 +0000
-Message-ID: <55983.patch.518f997eb5a8@nixpkgs.nixlore.dev>
-In-Reply-To: <55983@nixpkgs.nixlore.dev>
-References: <55983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qt511.qtwebkit: fix on darwin
+Date: Mon, 18 Feb 2019 03:55:49 +0000
+Message-ID: <55983.rc257551729@nixpkgs.nixlore.dev>
+In-Reply-To: <55983.patch.f212dd2e32f5@nixpkgs.nixlore.dev>
+References: <55983@nixpkgs.nixlore.dev> <55983.patch.f212dd2e32f5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55983/commits/518f997eb5a893bdc16a8f18f0b1e98b895f49a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55983#discussion_r257551729
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/qt-5/modules/qtwebkit.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/libraries/qt-5/5.9/qtwebkit.patch b/pkgs/development/libraries/qt-5/5.9/qtwebkit.patch
+> @@ -1,16 +1,3 @@
+> [...]
+> ---- a/Source/WTF/WTF.pri
+> -+++ b/Source/WTF/WTF.pri
+> -@@ -12,7 +12,7 @@ mac {
+> -     # Mac OS does ship libicu but not the associated header files.
+> -     # Therefore WebKit provides adequate header files.
+> -     INCLUDEPATH = $${ROOT_WEBKIT_DIR}/Source/WTF/icu $$INCLUDEPATH
+> --    LIBS += -licucore
+> -+    LIBS += /usr/lib/libicucore.dylib
 
-diff --git a/pkgs/development/libraries/qt-5/modules/qtwebkit.nix b/pkgs/development/libraries/qt-5/modules/qtwebkit.nix
-index 90b4168ff21c..6b43f6ed25c0 100644
---- a/pkgs/development/libraries/qt-5/modules/qtwebkit.nix
-+++ b/pkgs/development/libraries/qt-5/modules/qtwebkit.nix
-@@ -43,7 +43,7 @@ qtModule {
- 
-   # QtWebKit overrides qmake's default_pre and default_post features,
-   # so its custom qmake files must be found first at the front of QMAKEPATH.
--  preConfigure = ''
-+  preConfigure = stdenv.lib.optionalString (!usingAnnulenWebkitFork) ''
-     QMAKEPATH="$PWD/Tools/qmake''${QMAKEPATH:+:}$QMAKEPATH"
-     fixQtBuiltinPaths . '*.pr?'
-     # Fix hydra's "Log limit exceeded"
+@periklis Was there a specific reason you didn't use `darwin.ICU` instead?
