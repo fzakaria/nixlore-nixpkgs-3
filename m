@@ -1,23 +1,58 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Allow duosec to be used in nixos as a pam module.
-Date: Mon, 18 Feb 2019 02:25:47 +0000
-Message-ID: <55792.rc257541895@nixpkgs.nixlore.dev>
-In-Reply-To: <55792.patch.096e66a8ad39@nixpkgs.nixlore.dev>
-References: <55792@nixpkgs.nixlore.dev> <55792.patch.096e66a8ad39@nixpkgs.nixlore.dev>
+Subject: Re: vaapi + i915 is not working
+Date: Mon, 18 Feb 2019 02:26:16 +0000
+Message-ID: <55975.c464557158@nixpkgs.nixlore.dev>
+In-Reply-To: <55975@nixpkgs.nixlore.dev>
+References: <55975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55792#discussion_r257541895
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55975#issuecomment-464557158
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
-> @@ -354,7 +354,7 @@ let
->              || cfg.enableGnomeKeyring
->              || cfg.googleAuthenticator.enable
->              || cfg.duoSecurity.enable)) ''
-> -              auth required pam_unix.so ${optionalString cfg.allowNullPassword "nullok"} likeauth
-> +              auth requisite pam_unix.so ${optionalString cfg.allowNullPassword "nullok"} likeauth
+That did the trick:
 
-Not sure about this, you should read the comment above (line 344-349). Also pinging the original author @obadz and another person that seems to know their ways around PAM, @flokli
+```
+libva info: VA-API version 1.4.0
+libva info: va_getDriverName() returns 0
+libva info: Trying to open /run/opengl-driver/lib/dri/i965_drv_video.so
+libva info: Found init function __vaDriverInit_1_4
+libva info: va_openDriver() returns 0
+vainfo: VA-API version: 1.4 (libva 2.4.0)
+vainfo: Driver version: Intel i965 driver for Intel(R) Kaby Lake - 2.4.0.pre1 (2.4.0.pre1)
+vainfo: Supported profile and entrypoints
+      VAProfileMPEG2Simple            :	VAEntrypointVLD
+      VAProfileMPEG2Simple            :	VAEntrypointEncSlice
+      VAProfileMPEG2Main              :	VAEntrypointVLD
+      VAProfileMPEG2Main              :	VAEntrypointEncSlice
+      VAProfileH264ConstrainedBaseline:	VAEntrypointVLD
+      VAProfileH264ConstrainedBaseline:	VAEntrypointEncSlice
+      VAProfileH264ConstrainedBaseline:	VAEntrypointEncSliceLP
+      VAProfileH264Main               :	VAEntrypointVLD
+      VAProfileH264Main               :	VAEntrypointEncSlice
+      VAProfileH264Main               :	VAEntrypointEncSliceLP
+      VAProfileH264High               :	VAEntrypointVLD
+      VAProfileH264High               :	VAEntrypointEncSlice
+      VAProfileH264High               :	VAEntrypointEncSliceLP
+      VAProfileH264MultiviewHigh      :	VAEntrypointVLD
+      VAProfileH264MultiviewHigh      :	VAEntrypointEncSlice
+      VAProfileH264StereoHigh         :	VAEntrypointVLD
+      VAProfileH264StereoHigh         :	VAEntrypointEncSlice
+      VAProfileVC1Simple              :	VAEntrypointVLD
+      VAProfileVC1Main                :	VAEntrypointVLD
+      VAProfileVC1Advanced            :	VAEntrypointVLD
+      VAProfileNone                   :	VAEntrypointVideoProc
+      VAProfileJPEGBaseline           :	VAEntrypointVLD
+      VAProfileJPEGBaseline           :	VAEntrypointEncPicture
+      VAProfileVP8Version0_3          :	VAEntrypointVLD
+      VAProfileVP8Version0_3          :	VAEntrypointEncSlice
+      VAProfileHEVCMain               :	VAEntrypointVLD
+      VAProfileHEVCMain               :	VAEntrypointEncSlice
+      VAProfileHEVCMain10             :	VAEntrypointVLD
+      VAProfileHEVCMain10             :	VAEntrypointEncSlice
+      VAProfileVP9Profile0            :	VAEntrypointVLD
+      VAProfileVP9Profile0            :	VAEntrypointEncSlice
+      VAProfileVP9Profile2            :	VAEntrypointVLD
+```
