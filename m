@@ -1,27 +1,17 @@
-From: "ThomasMader" <ThomasMader@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Dlang update
-Date: Mon, 18 Feb 2019 20:02:30 +0000
-Message-ID: <55998.rc257814390@nixpkgs.nixlore.dev>
-In-Reply-To: <55998.rc257802928@nixpkgs.nixlore.dev>
-References: <55998@nixpkgs.nixlore.dev> <55998.rc257802928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slic3r-prusa3d: 1.41.2 -> 1.41.3
+Date: Mon, 18 Feb 2019 20:03:26 +0000
+Message-ID: <56006.c464859798@nixpkgs.nixlore.dev>
+In-Reply-To: <56006@nixpkgs.nixlore.dev>
+References: <56006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55998#discussion_r257814390
-X-GitHub-Login: ThomasMader
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56006#issuecomment-464859798
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dmd/default.nix b/pkgs/development/compilers/dmd/default.nix
-> @@ -1,199 +1,163 @@
-> [...]
-> +      cp -r etc $out/include/d2
-> +
-> +      wrapProgram $out/bin/dmd \
-> +          --prefix PATH ":" "${targetPackages.stdenv.cc}/bin" \
-> +          --set-default CC "${targetPackages.stdenv.cc}/bin/cc"
-> +
-> +      cd $out/bin
-> +      tee dmd.conf << EOF
+Duplicate of https://github.com/NixOS/nixpkgs/pull/55641 :p
 
-How is that better?
+It seems though that the sha256 had changed in the meantime, yours is correct. I'll close my PR.
