@@ -1,33 +1,45 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rivet: 2.6.2 -> 2.7.0
-Date: Mon, 18 Feb 2019 17:45:15 +0000
-Message-ID: <56003@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rivet: 2.6.2 -> 2.7.0
+Date: Mon, 18 Feb 2019 17:45:16 +0000
+Message-ID: <56003.patch.6f5ecb6645ab@nixpkgs.nixlore.dev>
+In-Reply-To: <56003@nixpkgs.nixlore.dev>
+References: <56003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56003/commits/6f5ecb6645abe3a3241d31cab7d3c1d4d9ed4024
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-review pr 56003`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/physics/rivet/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56003
-base-commit: 7226ab90843f8cb366f0e6f90ba16e8214e19bdb
+diff --git a/pkgs/development/libraries/physics/rivet/default.nix b/pkgs/development/libraries/physics/rivet/default.nix
+index 30f8ad8e8a32..01214878cd8b 100644
+--- a/pkgs/development/libraries/physics/rivet/default.nix
++++ b/pkgs/development/libraries/physics/rivet/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "rivet-${version}";
+-  version = "2.6.2";
++  version = "2.7.0";
+ 
+   src = fetchurl {
+     url = "https://www.hepforge.org/archive/rivet/Rivet-${version}.tar.bz2";
+-    sha256 = "0yp3mllr2b4bhsmixjmmpl2n4x78bgw74a9xy2as4f10q3alkplx";
++    sha256 = "12mlj2j1glidjhiaxlr25qz2vfb865wip1vwwg8vlyd3yzisf533";
+   };
+ 
+   patches = [
+@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
+     substituteInPlace analyses/Makefile.in \
+       --replace "!(tmp)" ""
+     substituteInPlace bin/rivet-buildplugin.in \
+-      --replace '"which"' '"${which}/bin/which"' \
++      --replace 'which' '"${which}/bin/which"' \
+       --replace 'mycxx=' 'mycxx=${stdenv.cc}/bin/${if stdenv.cc.isClang or false then "clang++" else "g++"}  #' \
+       --replace 'mycxxflags="' "mycxxflags=\"-std=c++11 $NIX_CFLAGS_COMPILE $NIX_CXXSTDLIB_COMPILE $NIX_CFLAGS_LINK "
+   '';
