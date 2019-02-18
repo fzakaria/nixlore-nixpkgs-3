@@ -1,18 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `nix-shell -p agda` fails
-Date: Mon, 18 Feb 2019 14:55:39 +0000
-Message-ID: <55964.c464761254@nixpkgs.nixlore.dev>
-In-Reply-To: <55964@nixpkgs.nixlore.dev>
-References: <55964@nixpkgs.nixlore.dev>
+Subject: Re: Collision between system-essential packages
+Date: Mon, 18 Feb 2019 15:08:59 +0000
+Message-ID: <55886.c464766877@nixpkgs.nixlore.dev>
+In-Reply-To: <55886@nixpkgs.nixlore.dev>
+References: <55886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55964#issuecomment-464761254
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55886#issuecomment-464766877
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related: https://github.com/NixOS/nixpkgs/pull/39318
-
-
-It would make more sense I think to expose agda under the `agda` attribute, and move the current `agda` attribute to something like `agdaPackages`. That would maybe also clear confusion.
+I tried giving coreutils a lower priority, but it doesn't seem to have made a difference for those warnings. https://github.com/mayflower/nixpkgs/commit/5d0f7b3e6a002e434a208e995a5e0986f53ad31a
