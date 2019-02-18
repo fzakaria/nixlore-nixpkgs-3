@@ -1,41 +1,26 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libhandy: 0.0.7 -> 0.0.8
-Date: Mon, 18 Feb 2019 02:46:38 +0000
-Message-ID: <55980.patch.750aa7f4744f@nixpkgs.nixlore.dev>
-In-Reply-To: <55980@nixpkgs.nixlore.dev>
-References: <55980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/icingaweb2: Init the module
+Date: Mon, 18 Feb 2019 02:48:17 +0000
+Message-ID: <55957.c464561483@nixpkgs.nixlore.dev>
+In-Reply-To: <55957@nixpkgs.nixlore.dev>
+References: <55957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55980/commits/750aa7f4744f516cea9b3c7fb516dfc0201a8d37
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55957#issuecomment-464561483
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://source.puri.sm/Librem5/libhandy/commit/3721b490b6aacd0a8c755bf445b0a91ee9c347bc
----
- pkgs/development/libraries/libhandy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@ryantm That was a bit fast of a merge imo, such big changes warrant a bigger window for discussion, 1 hour is not enough
 
-diff --git a/pkgs/development/libraries/libhandy/default.nix b/pkgs/development/libraries/libhandy/default.nix
-index 1c50a28f0a4d..bfc6f732463c 100644
---- a/pkgs/development/libraries/libhandy/default.nix
-+++ b/pkgs/development/libraries/libhandy/default.nix
-@@ -7,7 +7,7 @@
- 
- let
-   pname = "libhandy";
--  version = "0.0.7";
-+  version = "0.0.8";
- in stdenv.mkDerivation rec {
-   name = "${pname}-${version}";
- 
-@@ -19,7 +19,7 @@ in stdenv.mkDerivation rec {
-     owner = "Librem5";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1k9v6q2dz9x8lfcyzmsksrkq6md7m9jdkjlfan7nqlcj3mqhd7m9";
-+    sha256 = "04jyllwdrapw24f34pjc2gbmfapjfin8iw0g3qfply7ciy08k1wj";
-   };
- 
-   nativeBuildInputs = [
+I'm not a fan of having huge number of options. See what I did in https://github.com/NixOS/nixpkgs/pull/45470 instead, which has multiple advantages (and some disadvantages) to this way. Advantages:
+- Much simpler to implement, less code
+- A single option doesn't clutter the docs
+- Doesn't decrease evaluation time by much, evaluation time after all is linear in the number of available options
+- When upstream adds/removes/changes certain config values, there's no need to update the NixOS module
+
+Disadvantages:
+- Can't type check every single value, but this can be fixed by running the config file through the package while building (needs a "check config" mode for the package though)
+
+(This is similar to just a string based option, but that wouldn't support proper merging behavior and have no guaranteed syntax correctness.)
