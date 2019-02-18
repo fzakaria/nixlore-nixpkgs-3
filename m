@@ -1,15 +1,27 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "ThomasMader" <ThomasMader@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildRustCrate support editions
-Date: Mon, 18 Feb 2019 19:58:38 +0000
-Message-ID: <55972.c464858371@nixpkgs.nixlore.dev>
-In-Reply-To: <55972@nixpkgs.nixlore.dev>
-References: <55972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Dlang update
+Date: Mon, 18 Feb 2019 20:02:30 +0000
+Message-ID: <55998.rc257814390@nixpkgs.nixlore.dev>
+In-Reply-To: <55998.rc257802928@nixpkgs.nixlore.dev>
+References: <55998@nixpkgs.nixlore.dev> <55998.rc257802928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55972#issuecomment-464858371
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55998#discussion_r257814390
+X-GitHub-Login: ThomasMader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I published the patch in pijul in the meantime: https://nest.pijul.com/pmeunier/carnix/discussions/27
+> diff --git a/pkgs/development/compilers/dmd/default.nix b/pkgs/development/compilers/dmd/default.nix
+> @@ -1,199 +1,163 @@
+> [...]
+> +      cp -r etc $out/include/d2
+> +
+> +      wrapProgram $out/bin/dmd \
+> +          --prefix PATH ":" "${targetPackages.stdenv.cc}/bin" \
+> +          --set-default CC "${targetPackages.stdenv.cc}/bin/cc"
+> +
+> +      cd $out/bin
+> +      tee dmd.conf << EOF
+
+How is that better?
