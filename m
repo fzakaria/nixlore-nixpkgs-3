@@ -1,12 +1,12 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/snapserver: init
-Date: Mon, 18 Feb 2019 01:52:11 +0000
-Message-ID: <55936.rc257538588@nixpkgs.nixlore.dev>
+Date: Mon, 18 Feb 2019 01:53:46 +0000
+Message-ID: <55936.rc257538712@nixpkgs.nixlore.dev>
 In-Reply-To: <55936.patch.085751b63b4a@nixpkgs.nixlore.dev>
 References: <55936@nixpkgs.nixlore.dev> <55936.patch.085751b63b4a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55936#discussion_r257538588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55936#discussion_r257538712
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/audio/snapserver.nix b/nixos/modules/services/audio/snapserver.nix
 > @@ -0,0 +1,219 @@
 > [...]
-> +        type = types.bool;
-> +        default = false;
-> +        description = ''
-> +          Send audio to muted clients.
-> +        '';
+> +        RestrictAddressFamilies = "AF_INET AF_INET6 AF_UNIX";
+> +        RestrictNamespaces = true;
+> +        RuntimeDirectory = name;
+> +        StateDirectory = name;
 > +      };
+> +    };
 > +
-> +      dataDir = mkOption {
+> +    networking.firewall.allowedTCPPorts = if cfg.openFirewall then [ cfg.port cfg.controlPort ] else [];
 
-This option isn't used at all, so should probably be removed.
+`lib.optionals cfg.openFirewall [ cfg.port cfg.controlPort ]`
