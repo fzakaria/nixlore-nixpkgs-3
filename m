@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/kubernetes: Module refactor
-Date: Sun, 17 Feb 2019 23:03:32 +0000
-Message-ID: <45670.c464523154@nixpkgs.nixlore.dev>
-In-Reply-To: <45670@nixpkgs.nixlore.dev>
-References: <45670@nixpkgs.nixlore.dev>
+Subject: Re: Firefox takes 30+ seconds to start if networking.hostName is not in DNS resolution
+Date: Mon, 18 Feb 2019 21:32:22 +0000
+Message-ID: <45671.c464887290@nixpkgs.nixlore.dev>
+In-Reply-To: <45671@nixpkgs.nixlore.dev>
+References: <45671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45670#issuecomment-464523154
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45671#issuecomment-464887290
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **Nix community**. There might be relevant details there:
-
-https://discourse.nixos.org/t/trying-to-run-kubernetes-in-a-single-node-mode/2159/3
+I believe this was solved by #47241.
