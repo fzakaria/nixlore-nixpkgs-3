@@ -1,34 +1,40 @@
-From: "jethrokuan" <jethrokuan@users.noreply.github.com>
+From: "Jethro Kuan" <jethrokuan95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fish: 3.0.0 -> 3.0.1
-Date: Mon, 18 Feb 2019 05:13:27 +0000
-Message-ID: <55987@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fish: 3.0.0 -> 3.0.1
+Date: Mon, 18 Feb 2019 05:13:28 +0000
+Message-ID: <55987.patch.1963f5b70c17@nixpkgs.nixlore.dev>
+In-Reply-To: <55987@nixpkgs.nixlore.dev>
+References: <55987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55987/commits/1963f5b70c17e0443cd7b22e03aa10a656cbbc41
 X-GitHub-Login: jethrokuan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update fish to 3.0.1.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/shells/fish/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55987
-base-commit: fdcf9bbd897a7564648c41c18902cdf6ea61306a
+diff --git a/pkgs/shells/fish/default.nix b/pkgs/shells/fish/default.nix
+index b3077578ca76..8e63eeeba159 100644
+--- a/pkgs/shells/fish/default.nix
++++ b/pkgs/shells/fish/default.nix
+@@ -89,7 +89,7 @@ let
+ 
+   fish = stdenv.mkDerivation rec {
+     name = "fish-${version}";
+-    version = "3.0.0";
++    version = "3.0.1";
+ 
+     etcConfigAppendix = builtins.toFile "etc-config.appendix.fish" etcConfigAppendixText;
+ 
+@@ -97,7 +97,7 @@ let
+       # There are differences between the release tarball and the tarball github packages from the tag
+       # Hence we cannot use fetchFromGithub
+       url = "https://github.com/fish-shell/fish-shell/releases/download/${version}/${name}.tar.gz";
+-      sha256 = "1kzjd0n0sfslkd36lzrvvvgy3qwkd9y466bkrqlnhd5h9dhx77ga";
++      sha256 = "1r55xgnacjxglban15ln3fw8p3q60k0pk0fgsax3h5zfambplrr1";
+     };
+ 
+     nativeBuildInputs = [ cmake ];
