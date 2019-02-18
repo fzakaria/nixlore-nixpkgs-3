@@ -1,55 +1,40 @@
 From: "Lengyel Balazs" <ikervagyok@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] xorg/xf86-video-apm: init at 1.3.0
-Date: Mon, 18 Feb 2019 22:44:17 +0000
-Message-ID: <56022.patch.b6167a6e637e@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] mesa: 18.3.3 -> 18.3.4
+Date: Mon, 18 Feb 2019 22:44:18 +0000
+Message-ID: <56022.patch.6f9a7f05cf68@nixpkgs.nixlore.dev>
 In-Reply-To: <56022@nixpkgs.nixlore.dev>
 References: <56022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56022/commits/b6167a6e637e9af71f6b352451413734992e0119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56022/commits/6f9a7f05cf6819ae1fe3a2b58cb693ff80b67b82
 X-GitHub-Login: ikervagyok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/x11/xorg/default.nix   | 13 +++++++++++++
- pkgs/servers/x11/xorg/tarballs.list |  1 +
- 2 files changed, 14 insertions(+)
+ pkgs/development/libraries/mesa/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 0d33dbd32197..1cbea83b8ae2 100644
---- a/pkgs/servers/x11/xorg/default.nix
-+++ b/pkgs/servers/x11/xorg/default.nix
-@@ -1794,6 +1794,19 @@ lib.makeScope newScope (self: with self; {
-     meta.platforms = stdenv.lib.platforms.unix;
-   }) {};
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index 9747d8cf5770..5bc1dfaf8783 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -67,7 +67,7 @@ let
+ in
  
-+  xf86videoapm = callPackage ({ stdenv, pkgconfig, fetchurl, xorgproto, libpciaccess, xorgserver }: stdenv.mkDerivation {
-+    name = "xf86-video-apm-1.3.0";
-+    builder = ./builder.sh;
-+    src = fetchurl {
-+      url = mirror://xorg/individual/driver/xf86-video-apm-1.3.0.tar.bz2;
-+      sha256 = "0znwqfc8abkiha98an8hxsngnz96z6cd976bc4bsvz1km6wqk0c0";
-+    };
-+    hardeningDisable = [ "bindnow" "relro" ];
-+    nativeBuildInputs = [ pkgconfig ];
-+    buildInputs = [ xorgproto libpciaccess xorgserver ];
-+    meta.platforms = stdenv.lib.platforms.unix;
-+  }) {};
-+
-   xf86videoark = callPackage ({ stdenv, pkgconfig, fetchurl, xorgproto, libpciaccess, xorgserver }: stdenv.mkDerivation {
-     name = "xf86-video-ark-0.7.5";
-     builder = ./builder.sh;
-diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index ae6b5a37fb43..0392ba7895a1 100644
---- a/pkgs/servers/x11/xorg/tarballs.list
-+++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -86,6 +86,7 @@ mirror://xorg/individual/driver/xf86-input-synaptics-1.9.1.tar.bz2
- mirror://xorg/individual/driver/xf86-input-vmmouse-13.1.0.tar.bz2
- mirror://xorg/individual/driver/xf86-input-void-1.4.1.tar.bz2
- mirror://xorg/individual/driver/xf86-video-amdgpu-18.1.0.tar.bz2
-+mirror://xorg/individual/driver/xf86-video-apm-1.3.0.tar.bz2
- mirror://xorg/individual/driver/xf86-video-ark-0.7.5.tar.bz2
- mirror://xorg/individual/driver/xf86-video-ast-1.1.5.tar.bz2
- mirror://xorg/individual/driver/xf86-video-ati-18.0.1.tar.bz2
+ let
+-  version = "18.3.3";
++  version = "18.3.4";
+   branch  = head (splitString "." version);
+ in
+ 
+@@ -81,7 +81,7 @@ let self = stdenv.mkDerivation {
+       "ftp://ftp.freedesktop.org/pub/mesa/older-versions/${branch}.x/${version}/mesa-${version}.tar.xz"
+       "https://mesa.freedesktop.org/archive/mesa-${version}.tar.xz"
+     ];
+-    sha256 = "16b2jgrmlqajsyz0qkr4b2v68538bs941cn3pk635ib6d5m8idia";
++    sha256 = "01xv03ah4l5lcfx015n3fg1620dh4nbbv6gmhh6zhdsx6sj4sc9j";
+   };
+ 
+   prePatch = "patchShebangs .";
