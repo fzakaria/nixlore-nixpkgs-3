@@ -1,39 +1,17 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cabal-install can't find ar
-Date: Mon, 18 Feb 2019 12:38:32 +0000
-Message-ID: <55995@nixpkgs.nixlore.dev>
+Subject: Re: pycurl tests fail on one machine but work on another
+Date: Mon, 18 Feb 2019 12:41:35 +0000
+Message-ID: <55945.c464718061@nixpkgs.nixlore.dev>
+In-Reply-To: <55945@nixpkgs.nixlore.dev>
+References: <55945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55995
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55945#issuecomment-464718061
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Can you reproduce it every time?
 
-The cabal-install binary calls out to the ar archive tool, which it can't find.
-
-### Steps to reproduce
-
-For example when building unordered-containers-0.2.10.0
-`cabal get unordered-containers-0.2.10.0; cd unordered-containers-0.2.10.0; cabal new-build`
-cabal emits the error
-`cabal: The program 'ar' is required but it could not be found.`
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.20.7, NixOS, 19.03pre169108.36f31600749 (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2`
- - channels(root): `"nixos-19.03pre169108.36f31600749"`
- - channels(pantarhei): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/55995
+The only obvious difference is the hardware but the error don't look like a hardware issue.
