@@ -1,17 +1,19 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] aspell: add all missing official dictionaries
-Date: Mon, 18 Feb 2019 15:40:53 +0000
-Message-ID: <53143.c464780136@nixpkgs.nixlore.dev>
-In-Reply-To: <53143@nixpkgs.nixlore.dev>
-References: <53143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] virtscreen: init at 0.3.1
+Date: Mon, 18 Feb 2019 18:04:41 +0000
+Message-ID: <53472.c464830463@nixpkgs.nixlore.dev>
+In-Reply-To: <53472@nixpkgs.nixlore.dev>
+References: <53472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53143#issuecomment-464780136
-X-GitHub-Login: liff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53472#issuecomment-464830463
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review.
+> Looks okay to merge to me.
+> 
+> @worldofpeace Are you happy with this now?
 
-Changed from FTP to HTTPS since apparently they are [going to disable FTP at some unspecified time anyway](https://ftp.gnu.org/README), adjusted the regexp, changed from `nix` to `nix-instantiate` and fixed the `meta` thing.
+I'll push the last nitpicks and then it should be fine to merge.
