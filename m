@@ -1,58 +1,36 @@
 From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vaapi + i915 is not working
-Date: Mon, 18 Feb 2019 02:26:16 +0000
-Message-ID: <55975.c464557158@nixpkgs.nixlore.dev>
-In-Reply-To: <55975@nixpkgs.nixlore.dev>
-References: <55975@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vaapi-intel: v2.3.0 -> v20190211
+Date: Mon, 18 Feb 2019 02:33:48 +0000
+Message-ID: <55976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55975#issuecomment-464557158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55976
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That did the trick:
+Signed-off-by: Cole Mickens <cole.mickens@gmail.com>
 
-```
-libva info: VA-API version 1.4.0
-libva info: va_getDriverName() returns 0
-libva info: Trying to open /run/opengl-driver/lib/dri/i965_drv_video.so
-libva info: Found init function __vaDriverInit_1_4
-libva info: va_openDriver() returns 0
-vainfo: VA-API version: 1.4 (libva 2.4.0)
-vainfo: Driver version: Intel i965 driver for Intel(R) Kaby Lake - 2.4.0.pre1 (2.4.0.pre1)
-vainfo: Supported profile and entrypoints
-      VAProfileMPEG2Simple            :	VAEntrypointVLD
-      VAProfileMPEG2Simple            :	VAEntrypointEncSlice
-      VAProfileMPEG2Main              :	VAEntrypointVLD
-      VAProfileMPEG2Main              :	VAEntrypointEncSlice
-      VAProfileH264ConstrainedBaseline:	VAEntrypointVLD
-      VAProfileH264ConstrainedBaseline:	VAEntrypointEncSlice
-      VAProfileH264ConstrainedBaseline:	VAEntrypointEncSliceLP
-      VAProfileH264Main               :	VAEntrypointVLD
-      VAProfileH264Main               :	VAEntrypointEncSlice
-      VAProfileH264Main               :	VAEntrypointEncSliceLP
-      VAProfileH264High               :	VAEntrypointVLD
-      VAProfileH264High               :	VAEntrypointEncSlice
-      VAProfileH264High               :	VAEntrypointEncSliceLP
-      VAProfileH264MultiviewHigh      :	VAEntrypointVLD
-      VAProfileH264MultiviewHigh      :	VAEntrypointEncSlice
-      VAProfileH264StereoHigh         :	VAEntrypointVLD
-      VAProfileH264StereoHigh         :	VAEntrypointEncSlice
-      VAProfileVC1Simple              :	VAEntrypointVLD
-      VAProfileVC1Main                :	VAEntrypointVLD
-      VAProfileVC1Advanced            :	VAEntrypointVLD
-      VAProfileNone                   :	VAEntrypointVideoProc
-      VAProfileJPEGBaseline           :	VAEntrypointVLD
-      VAProfileJPEGBaseline           :	VAEntrypointEncPicture
-      VAProfileVP8Version0_3          :	VAEntrypointVLD
-      VAProfileVP8Version0_3          :	VAEntrypointEncSlice
-      VAProfileHEVCMain               :	VAEntrypointVLD
-      VAProfileHEVCMain               :	VAEntrypointEncSlice
-      VAProfileHEVCMain10             :	VAEntrypointVLD
-      VAProfileHEVCMain10             :	VAEntrypointEncSlice
-      VAProfileVP9Profile0            :	VAEntrypointVLD
-      VAProfileVP9Profile0            :	VAEntrypointEncSlice
-      VAProfileVP9Profile2            :	VAEntrypointVLD
-```
+###### Motivation for this change
+Fixes: #55975
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55976
+base-commit: a3f85f0dc099a53e4e059a73605f09e10605c2c0
