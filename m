@@ -1,39 +1,33 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] udiskie: 1.7.6 -> 1.7.7
-Date: Mon, 18 Feb 2019 02:41:23 +0000
-Message-ID: <55978.patch.ce4a0129546e@nixpkgs.nixlore.dev>
-In-Reply-To: <55978@nixpkgs.nixlore.dev>
-References: <55978@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] granite: 5.2.2 -> 5.2.3
+Date: Mon, 18 Feb 2019 02:43:00 +0000
+Message-ID: <55979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55978/commits/ce4a0129546e13e8eea49f3c753de32a2f5b1a67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55979
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/coldfix/udiskie/releases/tag/1.7.7
----
- pkgs/applications/misc/udiskie/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/udiskie/default.nix b/pkgs/applications/misc/udiskie/default.nix
-index 17667232735a..1eb65098fd50 100644
---- a/pkgs/applications/misc/udiskie/default.nix
-+++ b/pkgs/applications/misc/udiskie/default.nix
-@@ -9,13 +9,13 @@
- 
- buildPythonApplication rec {
-   name = "udiskie-${version}";
--  version = "1.7.6";
-+  version = "1.7.7";
- 
-   src = fetchFromGitHub {
-     owner = "coldfix";
-     repo = "udiskie";
-     rev = version;
--    sha256 = "0yrzn2vi8mh4vg5d9m2v79pijlal1lws7h4h1s7x9h9ccl275f7l";
-+    sha256 = "1j17z26vy44il2s9zgchvhq280vq8ag64ddi35f35b444wz2azlb";
-   };
- 
-   buildInputs = [
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/55979
+base-commit: a3f85f0dc099a53e4e059a73605f09e10605c2c0
