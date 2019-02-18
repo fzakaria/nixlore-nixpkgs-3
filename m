@@ -1,36 +1,43 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "Cole Mickens" <cole.mickens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vaapi-intel: v2.3.0 -> v20190211
-Date: Mon, 18 Feb 2019 02:33:48 +0000
-Message-ID: <55976@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vaapi-intel: v2.3.0 -> v20190211
+Date: Mon, 18 Feb 2019 02:33:49 +0000
+Message-ID: <55976.patch.b5fd5fe9ef06@nixpkgs.nixlore.dev>
+In-Reply-To: <55976@nixpkgs.nixlore.dev>
+References: <55976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55976/commits/b5fd5fe9ef06c21bac397204639ad35e6ecb44d4
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Cole Mickens <cole.mickens@gmail.com>
-
-###### Motivation for this change
-Fixes: #55975
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/vaapi-intel/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/55976
-base-commit: a3f85f0dc099a53e4e059a73605f09e10605c2c0
+diff --git a/pkgs/development/libraries/vaapi-intel/default.nix b/pkgs/development/libraries/vaapi-intel/default.nix
+index 4780ffb7519c..14d49c3d0f0b 100644
+--- a/pkgs/development/libraries/vaapi-intel/default.nix
++++ b/pkgs/development/libraries/vaapi-intel/default.nix
+@@ -5,13 +5,16 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "intel-vaapi-driver-${version}";
+-  version = "2.3.0"; # generally try to match libva version, but not required
++  # TODO: go back to stable releases with the next stable release after 2.3.0.
++  #       see: https://github.com/NixOS/nixpkgs/issues/55975 (and the libva comment v)
++  rev = "329975c63123610fc750241654a3bd18add75beb"; # generally try to match libva version, but not required
++  version = "git-20190211";
+ 
+   src = fetchFromGitHub {
+     owner  = "intel";
+     repo   = "intel-vaapi-driver";
+-    rev    = version;
+-    sha256 = "0s6cz9grymll96s7n2rpzvb3b566a2n21nfp6b23r926db089kjd";
++    rev    = rev;
++    sha256 = "10333wh2d0hvz5lxl3gjvqs71s7v9ajb0269b3bj5kbflj03v3n5";
+   };
+ 
+   patchPhase = ''
