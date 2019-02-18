@@ -1,15 +1,15 @@
 From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: dockerTools buildImage was broken by c88337
-Date: Mon, 18 Feb 2019 16:15:21 +0000
-Message-ID: <55290.closed.1550506521@nixpkgs.nixlore.dev>
+Date: Mon, 18 Feb 2019 16:16:00 +0000
+Message-ID: <55290.c464794714@nixpkgs.nixlore.dev>
 In-Reply-To: <55290@nixpkgs.nixlore.dev>
 References: <55290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55290#issuecomment-464794714
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged #55859 so this should be fixed. Thanks @nlewo !
