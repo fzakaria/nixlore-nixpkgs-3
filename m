@@ -1,74 +1,90 @@
 From: =?utf-8?q?Josef_Kemetm=C3=BCller?= <josef.kemetmueller@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] cudatoolkit: Fix building of older versions
-Date: Mon, 18 Feb 2019 22:28:00 +0000
-Message-ID: <56018.patch.f4839744897c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] cudatoolkit: Fix GUI applications
+Date: Mon, 18 Feb 2019 22:28:01 +0000
+Message-ID: <56018.patch.ec2c972acc14@nixpkgs.nixlore.dev>
 In-Reply-To: <56018@nixpkgs.nixlore.dev>
 References: <56018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56018/commits/f4839744897c87a28dc9d34842023aad5f5e60be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56018/commits/ec2c972acc143a4df5328a1ae8b390d876dfc058
 X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Versions prior to 9.0 did not build. Additionally we add some
-smoke tests for the binaries in $out/bin.
+This fixes the following error when starting nvvp or nsight:
+
+```
+(java:23876): Gtk-WARNING **: 19:12:17.777: Unable to locate theme engine in module_path: "adwaita",
+
+A fatal error has been detected by the Java Runtime Environment:
+
+ SIGSEGV (0xb) at pc=0x00007f957f7b67fe, pid=23876, tid=140281059333888
+
+JRE version: Java(TM) SE Runtime Environment (8.0_77-b03) (build 1.8.0_77-b03)
+Java VM: Java HotSpot(TM) 64-Bit Server VM (25.77-b03 mixed mode linux-amd64 compressed oops)
+Problematic frame:
+C  [libpixbufloader-bmp.so+0x27fe]  gdk_pixbuf__bmp_image_load_increment+0xeee
+```
+
+Since GDK_PIXBUF_MODULE_FILE should match the version we actually link
+to, we override the environment variable using the one provided by the
+gdk_pixbuf setup-hook.
 ---
- .../compilers/cudatoolkit/default.nix         | 22 ++++++++++++++++---
- 1 file changed, 19 insertions(+), 3 deletions(-)
+ .../compilers/cudatoolkit/default.nix            | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/compilers/cudatoolkit/default.nix b/pkgs/development/compilers/cudatoolkit/default.nix
-index 847c545233ef..f0570568f519 100644
+index f0570568f519..80c0576a9054 100644
 --- a/pkgs/development/compilers/cudatoolkit/default.nix
 +++ b/pkgs/development/compilers/cudatoolkit/default.nix
-@@ -49,8 +49,6 @@ let
+@@ -1,6 +1,6 @@
+ { lib, stdenv, makeWrapper, fetchurl, requireFile, perl, ncurses5, expat, python27, zlib
+ , gcc48, gcc49, gcc5, gcc6, gcc7
+-, xorg, gtk2, glib, fontconfig, freetype, unixODBC, alsaLib, glibc
++, xorg, gtk2, gdk_pixbuf, glib, fontconfig, freetype, unixODBC, alsaLib, glibc
+ }:
  
-       rpath = "${stdenv.lib.makeLibraryPath runtimeDependencies}:${stdenv.cc.cc.lib}/lib64";
+ let
+@@ -40,7 +40,7 @@ let
+       outputs = [ "out" "lib" "doc" ];
  
--      phases = [ "unpackPhase" "installPhase" "fixupPhase" ];
+       nativeBuildInputs = [ perl makeWrapper ];
 -
-       unpackPhase = ''
-         sh $src --keep --noexec
- 
-@@ -70,6 +68,7 @@ let
-       installPhase = ''
-         mkdir $out
-         cd $(basename $src)
-+        export PERL5LIB=.
-         perl ./install-linux.pl --prefix="$out"
-         cd ..
-         for patch in $runPatches; do
-@@ -84,7 +83,7 @@ let
-         rm -rf $out/lib
- 
-         # Remove some cruft.
--        rm $out/bin/uninstall*
-+        ${lib.optionalString (lib.versionAtLeast version "7.0") "rm $out/bin/uninstall*"}
- 
-         # Fixup path to samples (needed for cuda 6.5 or else nsight will not find them)
-         if [ -d "$out"/cuda-samples ]; then
-@@ -138,6 +137,23 @@ let
-         done < <(find $out $lib $doc -type f -print0)
++      buildInputs = [ gdk_pixbuf ]; # To get $GDK_PIXBUF_MODULE_FILE via setup-hook
+       runtimeDependencies = [
+         ncurses5 expat python zlib glibc
+         xorg.libX11 xorg.libXext xorg.libXrender xorg.libXt xorg.libXtst xorg.libXi xorg.libXext
+@@ -66,6 +66,7 @@ let
        '';
  
-+      doInstallCheck = true;
-+      postInstallCheck = let
-+      in ''
-+        # Smoke test binaries
-+        pushd $out/bin
-+        for f in *; do
-+          case $f in
-+            crt)                           continue;;
-+            nvcc.profile)                  continue;;
-+            nsight_ee_plugins_manage.sh)   continue;;
-+            uninstall_cuda_toolkit_6.5.pl) continue;;
-+            computeprof|nvvp|nsight)       continue;; # TODO: Broken
-+            *)                             echo "Executing '$f --version':"; ./$f --version;;
-+          esac
-+        done
-+        popd
+       installPhase = ''
++        runHook preInstall
+         mkdir $out
+         cd $(basename $src)
+         export PERL5LIB=.
+@@ -118,6 +119,15 @@ let
+       '' + lib.optionalString (lib.versionOlder version "8.0") ''
+         # Hack to fix building against recent Glibc/GCC.
+         echo "NIX_CFLAGS_COMPILE+=' -D_FORCE_INLINES'" >> $out/nix-support/setup-hook
++      '' + ''
++        runHook postInstall
 +      '';
-       passthru = {
-         cc = gcc;
-         majorVersion =
++
++      postInstall = ''
++        for b in nvvp nsight; do
++          wrapProgram "$out/bin/$b" \
++            --set GDK_PIXBUF_MODULE_FILE "$GDK_PIXBUF_MODULE_FILE"
++        done
+       '';
+ 
+       preFixup = ''
+@@ -148,7 +158,7 @@ let
+             nvcc.profile)                  continue;;
+             nsight_ee_plugins_manage.sh)   continue;;
+             uninstall_cuda_toolkit_6.5.pl) continue;;
+-            computeprof|nvvp|nsight)       continue;; # TODO: Broken
++            computeprof|nvvp|nsight)       continue;; # GUIs don't feature "--version"
+             *)                             echo "Executing '$f --version':"; ./$f --version;;
+           esac
+         done
