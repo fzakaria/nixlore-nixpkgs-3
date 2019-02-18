@@ -1,21 +1,39 @@
-From: "petrkr" <petrkr@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cannot mix incompatbile Qt library after commit af6b20c (release 18.09)
-Date: Mon, 18 Feb 2019 12:35:38 +0000
-Message-ID: <55994@nixpkgs.nixlore.dev>
+Subject: cabal-install can't find ar
+Date: Mon, 18 Feb 2019 12:38:32 +0000
+Message-ID: <55995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55994
-X-GitHub-Login: petrkr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55995
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After commit af6b20c0fa14c3907ecf9836cef4d53e07baf515 KDE desktop won't run and journalctl says:
+## Issue description
 
-`org.kde.ActivityManager: Cannot mix incompatible Qt library (version 0x50b01) with this library (0x50b03)`
+The cabal-install binary calls out to the ar archive tool, which it can't find.
 
 ### Steps to reproduce
-nix rebuild with nixpkgs pointed to commit af6b20c0fa14c3907ecf9836cef4d53e07baf515
+
+For example when building unordered-containers-0.2.10.0
+`cabal get unordered-containers-0.2.10.0; cd unordered-containers-0.2.10.0; cabal new-build`
+cabal emits the error
+`cabal: The program 'ar' is required but it could not be found.`
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.20.7, NixOS, 19.03pre169108.36f31600749 (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2`
+ - channels(root): `"nixos-19.03pre169108.36f31600749"`
+ - channels(pantarhei): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/55994
+GitHub: https://github.com/NixOS/nixpkgs/issues/55995
