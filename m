@@ -1,38 +1,37 @@
-From: "Robert Klotzner" <robert.klotzner@gmx.at>
+From: "ikervagyok" <ikervagyok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Add some hint on howto get valid signing keys.
-Date: Mon, 18 Feb 2019 18:36:01 +0000
-Message-ID: <56004.patch.9f3fe63b5f49@nixpkgs.nixlore.dev>
-In-Reply-To: <56004@nixpkgs.nixlore.dev>
-References: <56004@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/13] [WIP] Mesa and xorg updates
+Date: Mon, 18 Feb 2019 18:52:19 +0000
+Message-ID: <56005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56004/commits/9f3fe63b5f491db8a2b9daf20d4cdd4f13623542
-X-GitHub-Login: eskimor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56005
+X-GitHub-Login: ikervagyok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/nix-serve.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+###### Motivation for this change
+update graphics stack before 19.03 gets split off.
 
-diff --git a/nixos/modules/services/networking/nix-serve.nix b/nixos/modules/services/networking/nix-serve.nix
-index 880a1d361dfe..914ea98eef57 100644
---- a/nixos/modules/services/networking/nix-serve.nix
-+++ b/nixos/modules/services/networking/nix-serve.nix
-@@ -31,6 +31,15 @@ in
-         default = null;
-         description = ''
-           The path to the file used for signing derivation data.
-+          Generate with:
-+
-+          ```
-+          nix-store --generate-binary-cache-key key-name secret-key-file public-key-file
-+          ```
-+
-+          Make sure user `nix-serve` has read access to the private key file.
-+
-+          For more details see <citerefentry><refentrytitle>nix-store</refentrytitle><manvolnum>1</manvolnum></citerefentry>.
-         '';
-       };
- 
+###### Things done
+most of this is already tested, but only on a single amd apu.
+
+working on getting mesa-19.0-rc4 into shape, would be a nice thing to have mesa 19 imho, if it gets released in time.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56005
+base-commit: 7226ab90843f8cb366f0e6f90ba16e8214e19bdb
