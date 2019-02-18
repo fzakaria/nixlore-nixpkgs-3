@@ -1,44 +1,33 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gtk doesn't export symbol that is listed in GIR file
-Date: Mon, 18 Feb 2019 05:34:29 +0000
-Message-ID: <55692.c464591454@nixpkgs.nixlore.dev>
-In-Reply-To: <55692@nixpkgs.nixlore.dev>
-References: <55692@nixpkgs.nixlore.dev>
+Subject: Re: GNOME 3 needs boltd for Thunderbolt 3 support
+Date: Mon, 18 Feb 2019 05:46:25 +0000
+Message-ID: <55938.c464593687@nixpkgs.nixlore.dev>
+In-Reply-To: <55938@nixpkgs.nixlore.dev>
+References: <55938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55692#issuecomment-464591454
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55938#issuecomment-464593687
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-@mdormon For taffybar specifically, this overlay should work:
-
+Yeah, meson sometimes gives incredibly useless error messages. The problem is the build trying to install files in `${udev}` and `${systemd}`, which it looks up through pkgconfig. Adding these fixes these:
 ```
-self: super:
-let
-  gtk3 = super.gtk3.overrideAttrs (oa: {
-    patches = [
-      (self.fetchpatch {
-        # missing symbols but exported from gir
-        url = https://gitlab.gnome.org/GNOME/gtk/commit/95c0f07295fd300ab7f3416a39290ae33585ea6c.patch;
-        sha256 = "0z9w7f39xcn1cbcd8jhx731vq64nvi5q6kyc86bq8r00daysjwnl";
-      })
-    ];
-  });
-in
-{
-  haskellPackages = with self.haskell.lib; super.haskellPackages.extend (hself: hsuper: {
-    gi-gdk = hsuper.gi-gdk.override { inherit gtk3; };
-    taffybar = hsuper.taffybar.overrideAttrs (oa : {
-      src = self.fetchFromGitHub {
-        owner = "taffybar";
-        repo = "taffybar";
-        rev = "e382599358bb06383ba4b08d469fc093c11f5915";
-        sha256 = "0qncwpfz0v2b6nbdf7qgzl93kb30yxznkfk49awrz8ms3pq6vq6g";
-      };
-    });
-  });
-}
+  PKG_CONFIG_SYSTEMD_SYSTEMDSYSTEMUNITDIR = "${placeholder "out"}/lib/systemd/user";
+  PKG_CONFIG_UDEV_UDEVDIR = "${placeholder "out"}/lib/udev";
+```
+
+We'll also need to knock out `scripts/meson-install.sh` as it tries to create a directory in `/var`.
+
+This fixed the build for me:
+```nix
+  postPatch = ''
+    echo '#!/bin/sh' > scripts/meson-install.sh
+    patchShebangs tests/test-integration scripts/meson-install.sh
+  '';
+
+  PKG_CONFIG_SYSTEMD_SYSTEMDSYSTEMUNITDIR = "${placeholder "out"}/lib/systemd/user";
+  PKG_CONFIG_UDEV_UDEVDIR = "${placeholder "out"}/lib/udev";
+
 ```
