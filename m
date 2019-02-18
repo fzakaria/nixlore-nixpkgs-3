@@ -1,44 +1,43 @@
-From: "johanot" <johanot@users.noreply.github.com>
+From: "Johan Thomsen" <jth@dbc.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/kubernetes: Bump CoreDNS and Dashboard
-Date: Mon, 18 Feb 2019 15:33:37 +0000
-Message-ID: <56001@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/kubernetes: coredns 1.2.5 -> 1.3.1
+Date: Mon, 18 Feb 2019 15:33:38 +0000
+Message-ID: <56001.patch.5af74e19e63e@nixpkgs.nixlore.dev>
+In-Reply-To: <56001@nixpkgs.nixlore.dev>
+References: <56001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56001/commits/5af74e19e63ed4b28f070bf8c4fae0207c2fbe37
 X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Versions of both of the bundled Kubernetes addons are getting old. We should bump those to the latest versions before 19.03 branch-off.
-i.e.
-
-* coredns 1.2.5 -> 1.3.1
-* dashboard 1.8.3 -> 1.10.1
-
-Although kubernetes-dashboard maintainers officially state that the latest version of the dashboard doesn't support k8s v1.13 (https://github.com/kubernetes/dashboard/releases/tag/v1.10.1); both components have been tested on Kubernets v1.11.6 *and* v1.13.3 and they work fine. In any case, the newest version of the dashboard must be best at supporting the newest version of k8s.
-
-The dashboard release note also states that a new flag has been added. In order for users to be able to take advantage of this flag (and others), I've added a new option to the dashboard module, `extraArgs` with which additional cmdline args to the dashboard can be appended.
-
-@GrahamcOfBorg test kubernetes.dns.singlenode kubernetes.dns.multinode
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/cluster/kubernetes/dns.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56001
-base-commit: 7226ab90843f8cb366f0e6f90ba16e8214e19bdb
+diff --git a/nixos/modules/services/cluster/kubernetes/dns.nix b/nixos/modules/services/cluster/kubernetes/dns.nix
+index 5a3e281ea694..ea3e0706163a 100644
+--- a/nixos/modules/services/cluster/kubernetes/dns.nix
++++ b/nixos/modules/services/cluster/kubernetes/dns.nix
+@@ -3,7 +3,7 @@
+ with lib;
+ 
+ let
+-  version = "1.2.5";
++  version = "1.3.1";
+   cfg = config.services.kubernetes.addons.dns;
+   ports = {
+     dns = 10053;
+@@ -43,9 +43,9 @@ in {
+       type = types.attrs;
+       default = {
+         imageName = "coredns/coredns";
+-        imageDigest = "sha256:33c8da20b887ae12433ec5c40bfddefbbfa233d5ce11fb067122e68af30291d6";
++        imageDigest = "sha256:02382353821b12c21b062c59184e227e001079bb13ebd01f9d3270ba0fcbf1e4";
+         finalImageTag = version;
+-        sha256 = "13q19rgwapv27xcs664dw502254yw4zw63insf6g2danidv2mg6i";
++        sha256 = "0vbylgyxv2jm2mnzk6f28jbsj305zsxmx3jr6ngjq461czcl5fi5";
+       };
+     };
+   };
