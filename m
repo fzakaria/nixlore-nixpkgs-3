@@ -1,15 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.pkgs.hypothesis 3.79.3 -> 4.5.11
-Date: Mon, 18 Feb 2019 08:40:01 +0000
-Message-ID: <55897.c464637718@nixpkgs.nixlore.dev>
-In-Reply-To: <55897@nixpkgs.nixlore.dev>
-References: <55897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add optional Jupyter kernelspec options from the spec
+Date: Mon, 18 Feb 2019 09:01:37 +0000
+Message-ID: <55989.c464644969@nixpkgs.nixlore.dev>
+In-Reply-To: <55989@nixpkgs.nixlore.dev>
+References: <55989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55897#issuecomment-464637718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55989#issuecomment-464644969
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-no
+This can be done in a cleaner way, by removing from `kernel` the non-standard arguments, and then adding the computed ones. The result of this can be passed on to `toJSON`.
