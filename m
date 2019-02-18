@@ -1,15 +1,22 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "eskimor" <eskimor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildRustCrate support editions
-Date: Mon, 18 Feb 2019 18:22:23 +0000
-Message-ID: <55972.c464834933@nixpkgs.nixlore.dev>
-In-Reply-To: <55972@nixpkgs.nixlore.dev>
-References: <55972@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-nix-serve: Add some hint on howto get valid signing keys.
+Date: Mon, 18 Feb 2019 18:36:00 +0000
+Message-ID: <56004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55972#issuecomment-464834933
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56004
+X-GitHub-Login: eskimor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build carnix buildRustCrateTests toml2nix cargo-download cargo-vendor cargo-update
+###### Motivation for this change
+
+Usually enabling features on nixos is pretty easy, for nix-serve it was unnecessary hard as I had to find some stack overflow answer to figure out howto create signing keys.
+
+###### Things done
+Nothing - only doc fix.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56004
+base-commit: 61ef8f0b425625795cf724d6e5a7eb9ddc451e28
