@@ -1,36 +1,32 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos: doc: increase maxdepth for xsltproc
-Date: Mon, 18 Feb 2019 22:36:41 +0000
-Message-ID: <56020.patch.ca496b194f7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] lib: optionAttrSetToDocList: warn instead of throwing on options without descriptions
+Date: Mon, 18 Feb 2019 22:36:42 +0000
+Message-ID: <56020.patch.a53b3ba09115@nixpkgs.nixlore.dev>
 In-Reply-To: <56020@nixpkgs.nixlore.dev>
 References: <56020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56020/commits/ca496b194f7c16e252a8cd0f7e3942823defc5a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56020/commits/a53b3ba091153de98b76e42d4a90607179bf64bf
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/issues/37903#issuecomment-376618117
-for details. With the previous patch and some custom modules included in
-`configuration.nix` the above bug is very easy to trigger.
-
-This is a simplest workaround I have. A proper solution would look like
-https://github.com/NixOS/nixpkgs/issues/37903#issuecomment-376980838.
+For convenience, it's not like not having a description is deadly or something.
 ---
- nixos/doc/manual/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ lib/options.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/doc/manual/default.nix b/nixos/doc/manual/default.nix
-index 02b91773f5da..4e0d486e94c8 100644
---- a/nixos/doc/manual/default.nix
-+++ b/nixos/doc/manual/default.nix
-@@ -327,6 +327,7 @@ in rec {
-       # Generate manpages.
-       mkdir -p $out/share/man
-       xsltproc --nonet \
-+        --maxdepth 6000 \
-         --param man.output.in.separate.dir 1 \
-         --param man.output.base.dir "'$out/share/man/'" \
-         --param man.endnotes.are.numbered 0 \
+diff --git a/lib/options.nix b/lib/options.nix
+index 5cea99067aab..d46dec6e41ca 100644
+--- a/lib/options.nix
++++ b/lib/options.nix
+@@ -141,7 +141,7 @@ rec {
+         docOption = rec {
+           loc = opt.loc;
+           name = showOption opt.loc;
+-          description = opt.description or (throw "Option `${name}' has no description.");
++          description = opt.description or (lib.warn "Option `${name}' has no description." "This option has no description.");
+           declarations = filter (x: x != unknownModule) opt.declarations;
+           internal = opt.internal or false;
+           visible = opt.visible or true;
