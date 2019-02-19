@@ -1,19 +1,25 @@
 From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fujitsu Touchpad works only while ZFS supported
-Date: Tue, 19 Feb 2019 05:25:48 +0000
-Message-ID: <55806.c464988385@nixpkgs.nixlore.dev>
-In-Reply-To: <55806@nixpkgs.nixlore.dev>
-References: <55806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] all-packages.nix: move defaults to package files continues^2
+Date: Tue, 19 Feb 2019 05:28:18 +0000
+Message-ID: <56026.rc257894406@nixpkgs.nixlore.dev>
+In-Reply-To: <56026.patch.31aa884b7f91@nixpkgs.nixlore.dev>
+References: <56026@nixpkgs.nixlore.dev> <56026.patch.31aa884b7f91@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55806#issuecomment-464988385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56026#discussion_r257894406
 X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm. I wonder whether adding the ZFS module packages to extra kernel module packages, then loading just icp and spl would help.
+> diff --git a/pkgs/applications/science/math/caffe/default.nix b/pkgs/applications/science/math/caffe/default.nix
+> @@ -13,8 +13,8 @@
+>  , Accelerate, CoreGraphics, CoreVideo
+>  , lmdbSupport ? true, lmdb
+>  , leveldbSupport ? true, leveldb, snappy
+> -, cudaSupport ? stdenv.isLinux, cudatoolkit
+> -, cudnnSupport ? false, cudnn ? null
+> +, cudaSupport ? config.cudaSupport or false, cudatoolkit
+> +, cudnnSupport ? cudaSupport, cudnn ? null
 
-Or whether just loading random mainline modules would help — apparently no extra relevant modules are loaded, but maybe there is some timing mechanism…
-
-What `lspci -k` says about the touchpad with/without ZFS?
+Do you want to change the default on Linux here? Given it is Deep Learning, running it CPU-only might be too painful to be useful…
