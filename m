@@ -1,15 +1,17 @@
-From: "illegalprime" <illegalprime@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: perl's TermReadKey fails to cross compile to armv7
-Date: Mon, 18 Feb 2019 16:53:35 +0000
-Message-ID: <54510.c464808267@nixpkgs.nixlore.dev>
-In-Reply-To: <54510@nixpkgs.nixlore.dev>
-References: <54510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/overlayfs: add test
+Date: Tue, 19 Feb 2019 21:41:38 +0000
+Message-ID: <54508.c465322161@nixpkgs.nixlore.dev>
+In-Reply-To: <54508@nixpkgs.nixlore.dev>
+References: <54508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54510#issuecomment-464808267
-X-GitHub-Login: illegalprime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54508#issuecomment-465322161
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i think i have some kind of fix, will post later today
+I removed the WIP as I don't see anything preventing this from being merged.
+
+Do I need to add this to some all tests nix file?
