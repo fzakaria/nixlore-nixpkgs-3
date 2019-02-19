@@ -1,15 +1,15 @@
-From: "jparris" <jparris@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rtl-sdr does not install udev rules on NixOS
-Date: Tue, 19 Feb 2019 03:29:56 +0000
-Message-ID: <55552.closed.1550546996@nixpkgs.nixlore.dev>
-In-Reply-To: <55552@nixpkgs.nixlore.dev>
-References: <55552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cocoapods: 1.5.3 -> 1.6.0
+Date: Tue, 19 Feb 2019 05:33:38 +0000
+Message-ID: <55471.c464990136@nixpkgs.nixlore.dev>
+In-Reply-To: <55471@nixpkgs.nixlore.dev>
+References: <55471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55552
-X-GitHub-Login: jparris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55471#issuecomment-464990136
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@peterromfeldhk Anything holding up this PR?
