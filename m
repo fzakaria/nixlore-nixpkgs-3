@@ -1,27 +1,20 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ethminer: init at 0.18.0-rc.0
-Date: Tue, 19 Feb 2019 21:26:23 +0000
-Message-ID: <55422.rc258236449@nixpkgs.nixlore.dev>
-In-Reply-To: <55422.patch.3bfff36bdc05@nixpkgs.nixlore.dev>
-References: <55422@nixpkgs.nixlore.dev> <55422.patch.3bfff36bdc05@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hetzner-kube: 0.3.1 -> 0.3.2rc1
+Date: Tue, 19 Feb 2019 21:27:21 +0000
+Message-ID: <55403.c465317176@nixpkgs.nixlore.dev>
+In-Reply-To: <55403@nixpkgs.nixlore.dev>
+References: <55403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55422#discussion_r258236449
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55403#issuecomment-465317176
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/ethminer/default.nix b/pkgs/tools/misc/ethminer/default.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +      fetchSubmodules = true;
-> +    };
-> +
-> +  # NOTE: dbus is broken
-> +  cmakeFlags = [
-> +    "-DHUNTER_ENABLED=OFF"
-> +    "-DETHASHCUDA=ON"
-> +    "-DCMAKE_INSTALL_PREFIX=./install"
+> Well their versioning is a bit weird: https://github.com/xetys/hetzner-kube/releases
 
-I think that if you remove this line, the installPhase will become unnecessary.
+Indeed that is kinda weird. Especially their use of `RC`, and certain releases being `pre-releases`.
+I can see you went with the one labeled `Latest Release` but I don't get why `4.x.x.*` wouldn't be a stable release.
+
+Perhaps open an issue?
