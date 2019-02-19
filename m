@@ -1,27 +1,26 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "cpages" <cpages@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Kodi v18 with InputStream Adaptive
-Date: Tue, 19 Feb 2019 12:56:26 +0000
-Message-ID: <49445.rc258026041@nixpkgs.nixlore.dev>
-In-Reply-To: <49445.patch.bcb57f6c571e@nixpkgs.nixlore.dev>
-References: <49445@nixpkgs.nixlore.dev> <49445.patch.bcb57f6c571e@nixpkgs.nixlore.dev>
+Date: Tue, 19 Feb 2019 22:26:25 +0000
+Message-ID: <49445.rc258257090@nixpkgs.nixlore.dev>
+In-Reply-To: <49445.rc258025901@nixpkgs.nixlore.dev>
+References: <49445@nixpkgs.nixlore.dev> <49445.rc258025901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49445#discussion_r258026041
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49445#discussion_r258257090
+X-GitHub-Login: cpages
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/video/kodi/default.nix b/pkgs/applications/video/kodi/default.nix
-> @@ -86,29 +83,29 @@ let
-> [...]
-> -  libdvdcss = kodiDependency {
-> +  libdvdcss = kodiDependency rec {
->      name              = "libdvdcss";
-> -    version           = "20160215";
-> -    rev               = "2f12236bc1c92f73c21e973363f79eb300de603f";
-> -    sha256            = "198r0q73i55ga1dvyqq9nfcri0zq08b94hy8671lg14i3izx44dd";
-> +    version           = "1.4.2";
-> +    rev               = "${version}-${rel}-Beta-5";
+> @@ -72,9 +69,9 @@ let
+>  
+>    ffmpeg = kodiDependency rec {
+>      name    = "FFmpeg";
+> -    version = "3.1.11";
+> -    rev     = "${version}-${rel}-17.5"; # TODO: change 17.5 back to ${kodiVersion}
+> -    sha256  = "0nc4sb6v1g3l11v9h5l9n44a8r40186rcbp2xg5c7vg6wcpjid13";
+> +    version = "4.0.3";
+> +    rev     = "${version}-${rel}-RC5";
 
-And this?
+Latest from upstream, so yes
