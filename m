@@ -1,15 +1,17 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cudatoolkit: Several fixes
-Date: Tue, 19 Feb 2019 18:04:10 +0000
-Message-ID: <56018.c465243703@nixpkgs.nixlore.dev>
-In-Reply-To: <56018@nixpkgs.nixlore.dev>
-References: <56018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gotop: 1.7.1 -> 2.0.1
+Date: Tue, 19 Feb 2019 18:05:28 +0000
+Message-ID: <56049.r205367729@nixpkgs.nixlore.dev>
+In-Reply-To: <56049@nixpkgs.nixlore.dev>
+References: <56049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56018#issuecomment-465243703
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56049#pullrequestreview-205367729
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm. It seems the issues with the GUI applications `nvvp` and `nsight` are related to https://github.com/NixOS/nixpkgs/issues/54278#issuecomment-459804660
+Approved.
+
+Reviewed-by: srhb <srhb@users.noreply.github.com>
