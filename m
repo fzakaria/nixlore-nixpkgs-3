@@ -1,67 +1,58 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pythonPackages.fastparquet: init at 0.2.1
-Date: Tue, 19 Feb 2019 01:05:11 +0000
-Message-ID: <56027.patch.a4598d943310@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python.pkgs.fastparquet: try running tests
+Date: Tue, 19 Feb 2019 01:05:12 +0000
+Message-ID: <56027.patch.1fc90af2acd7@nixpkgs.nixlore.dev>
 In-Reply-To: <56027@nixpkgs.nixlore.dev>
 References: <56027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56027/commits/a4598d94331039bc6a4d28b8ee0e4d81f079dd87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56027/commits/1fc90af2acd7757d6ad655e4c1278d7fb78df042
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/fastparquet/default.nix    | 28 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/python-modules/fastparquet/default.nix
+ .../python-modules/fastparquet/default.nix    | 23 +++++++++++++++----
+ 1 file changed, 18 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/fastparquet/default.nix b/pkgs/development/python-modules/fastparquet/default.nix
-new file mode 100644
-index 000000000000..0245cbe9cfb8
---- /dev/null
+index 0245cbe9cfb8..7f7d28c882c7 100644
+--- a/pkgs/development/python-modules/fastparquet/default.nix
 +++ b/pkgs/development/python-modules/fastparquet/default.nix
-@@ -0,0 +1,28 @@
-+{ lib, buildPythonPackage, isPy3k, fetchPypi, numba, numpy, pandas,
-+pytestrunner, thrift }:
-+
-+buildPythonPackage rec {
-+  pname = "fastparquet";
-+  version = "0.2.1";
-+
-+  disabled = !isPy3k;
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "183wdmhnhnlsd7908n3d2g4qnb49fcipqfshghwpbdwdzjpa0day";
+@@ -1,5 +1,5 @@
+-{ lib, buildPythonPackage, isPy3k, fetchPypi, numba, numpy, pandas,
+-pytestrunner, thrift }:
++{ lib, buildPythonPackage, isPy3k, fetchPypi, fetchpatch, numba, numpy, pandas,
++pytestrunner, thrift, pytest, python-snappy, lz4 }:
+ 
+ buildPythonPackage rec {
+   pname = "fastparquet";
+@@ -12,11 +12,24 @@ buildPythonPackage rec {
+     sha256 = "183wdmhnhnlsd7908n3d2g4qnb49fcipqfshghwpbdwdzjpa0day";
+   };
+ 
+-  buildInputs = [ pytestrunner ];
++  # Fixes for recent pandas version
++  # See https://github.com/dask/fastparquet/pull/396
++  patches = fetchpatch {
++    url = https://github.com/dask/fastparquet/commit/31fb3115598d1ab62a5c8bf7923a27c16f861529.patch;
++    sha256 = "0r1ig4rydmy4j85dgb52qbsx6knxdwn4dn9h032fg3p6xqq0zlpm";
 +  };
 +
-+  buildInputs = [ pytestrunner ];
-+  propagatedBuildInputs = [ numba numpy pandas thrift ];
++  postPatch = ''
++    # FIXME: package zstandard
++    # removing the test dependency for now
++    substituteInPlace setup.py --replace "'zstandard'," ""
++  '';
 +
-+  # Needs python-snappy and some patching to prevent tests from trying to
-+  # download python packages
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "A python implementation of the parquet format";
-+    homepage = https://github.com/dask/fastparquet;
-+    license = with licenses; [ asl20 ];
-+    maintainers = with maintainers; [ veprbl ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5c81e74cb8ff..ddbab05ba2fa 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -374,6 +374,8 @@ in {
++  nativeBuildInputs = [ pytestrunner ];
+   propagatedBuildInputs = [ numba numpy pandas thrift ];
++  checkInputs = [ pytest python-snappy lz4 ];
  
-   face = callPackage ../development/python-modules/face { };
+-  # Needs python-snappy and some patching to prevent tests from trying to
+-  # download python packages
++  # test_data/ missing in PyPI tarball
+   doCheck = false;
  
-+  fastparquet = callPackage ../development/python-modules/fastparquet { };
-+
-   fastpbkdf2 = callPackage ../development/python-modules/fastpbkdf2 {  };
- 
-   favicon = callPackage ../development/python-modules/favicon {  };
+   meta = with lib; {
