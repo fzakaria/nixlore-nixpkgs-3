@@ -1,15 +1,22 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] openmpi: 3.1.3 -> 4.0.0
-Date: Tue, 19 Feb 2019 20:14:26 +0000
-Message-ID: <54877.r205428346@nixpkgs.nixlore.dev>
-In-Reply-To: <54877@nixpkgs.nixlore.dev>
-References: <54877@nixpkgs.nixlore.dev>
+Date: Tue, 19 Feb 2019 23:10:43 +0000
+Message-ID: <54877.rc258270830@nixpkgs.nixlore.dev>
+In-Reply-To: <54877.rc258210748@nixpkgs.nixlore.dev>
+References: <54877@nixpkgs.nixlore.dev> <54877.rc258210748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54877#pullrequestreview-205428346
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54877#discussion_r258270830
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/libraries/globalarrays/default.nix b/pkgs/development/libraries/globalarrays/default.nix
+> @@ -15,6 +15,8 @@ in stdenv.mkDerivation {
+>      sha256 = "07i2idaas7pq3in5mdqq5ndvxln5q87nyfgk3vzw85r72c4fq5jh";
+>    };
+>  
+> +  patches = [ ./openmpi4.patch  ];
+
+I did replace this patch with upstream patches.
