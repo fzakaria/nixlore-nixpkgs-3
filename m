@@ -1,16 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "callahad" <callahad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Collision between system-essential packages
-Date: Tue, 19 Feb 2019 11:30:15 +0000
-Message-ID: <55886.c465094341@nixpkgs.nixlore.dev>
-In-Reply-To: <55886@nixpkgs.nixlore.dev>
-References: <55886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Add and enable Bolt to support Thunderbolt 3 settings in GNOME
+Date: Tue, 19 Feb 2019 11:32:07 +0000
+Message-ID: <56046.c465094857@nixpkgs.nixlore.dev>
+In-Reply-To: <56046@nixpkgs.nixlore.dev>
+References: <56046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55886#issuecomment-465094341
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56046#issuecomment-465094857
+X-GitHub-Login: callahad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-systemd-resolved is not enable by default so resolvconf shouln't be really pointing to resolvectl.
-I think the dummy command provided for compatibility doesn't work correctly if resolved is not running and dhcpcd needs it to configure interfaces.
+Two small notes:
+- This probably needs the package (new) and module (new) labels, in addition to module (update).
+- Looks like [KDE is also working on using bolt](https://phabricator.kde.org/D19011) in Plasma, if anyone wants to follow that and make sure the NixOS module gets updated when appropriate.
