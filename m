@@ -1,38 +1,22 @@
-From: "Anton-Latukha" <anton.latukha@gmail.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] handbrake: 1.2.0 -> 1.2.1
-Date: Tue, 19 Feb 2019 11:44:20 +0000
-Message-ID: <56047.patch.de0366f4db78@nixpkgs.nixlore.dev>
-In-Reply-To: <56047@nixpkgs.nixlore.dev>
-References: <56047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Add and enable Bolt to support Thunderbolt 3 settings in GNOME
+Date: Tue, 19 Feb 2019 11:49:27 +0000
+Message-ID: <56046.rc258005133@nixpkgs.nixlore.dev>
+In-Reply-To: <56046.rc257991728@nixpkgs.nixlore.dev>
+References: <56046@nixpkgs.nixlore.dev> <56046.rc257991728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56047/commits/de0366f4db7883abdd217d50e2900c8e35d068d0
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56046#discussion_r258005133
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/handbrake/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
+> @@ -151,6 +151,7 @@ in {
+>      services.colord.enable = mkDefault true;
+>      services.packagekit.enable = mkDefault true;
+>      hardware.bluetooth.enable = mkDefault true;
+> +    services.hardware.bolt.enable = mkDefault true;
 
-diff --git a/pkgs/applications/video/handbrake/default.nix b/pkgs/applications/video/handbrake/default.nix
-index 07474c5e52c5..b17ba7e19f46 100644
---- a/pkgs/applications/video/handbrake/default.nix
-+++ b/pkgs/applications/video/handbrake/default.nix
-@@ -29,12 +29,12 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "1.2.0";
--  name = "handbrake-${version}";
-+  pname = "handbrake";
-+  version = "1.2.1";
- 
-   src = fetchurl {
-     url = ''https://download2.handbrake.fr/${version}/HandBrake-${version}-source.tar.bz2'';
--    sha256 = "03clkknaq3mz84p85cvr21gsy9b8vv2g4vvyfz44hz8la253jfqi";
-+    sha256 = "0gbqzar49c8ygz6chnsz65xgsdcwr60lbc8ivnw8i6xjggn6wc80";
-   };
- 
-   nativeBuildInputs = [
+Yeah, tested in a VM and the daemon dosen't start on startup. It does start up when going to the thunderbolt panel, but it's a very light process. So :+1: on erring on the side of out of the box experience.
