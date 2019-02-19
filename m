@@ -1,19 +1,15 @@
-From: "msteen" <msteen@users.noreply.github.com>
+From: "ankhers" <ankhers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-prefetch: init at 0.1.0
-Date: Tue, 19 Feb 2019 22:26:07 +0000
-Message-ID: <53878.c465336417@nixpkgs.nixlore.dev>
-In-Reply-To: <53878@nixpkgs.nixlore.dev>
-References: <53878@nixpkgs.nixlore.dev>
+Subject: Re: [Suggestion] State of the Erlang ecosystem in NixOS
+Date: Tue, 19 Feb 2019 22:31:05 +0000
+Message-ID: <53834.c465337944@nixpkgs.nixlore.dev>
+In-Reply-To: <53834@nixpkgs.nixlore.dev>
+References: <53834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53878#issuecomment-465336417
-X-GitHub-Login: msteen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53834#issuecomment-465337944
+X-GitHub-Login: ankhers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> a version bump requires additionally breaking the hash for prefetching to work? (for example, for fetchFromGitHub)?
-
-You mean whether you still need to modify the hash (e.g. `sha256`) attribute passed to `fetchFromGitHub`? If so, no that's not needed. It will default to a probably wrong hash (zeroed hash):
-https://github.com/msteen/nix-prefetch/blob/master/lib/prefetcher.nix#L83-L85
-https://github.com/msteen/nix-prefetch/blob/master/src/main.sh#L547
+After a conversation in IRC, I'm thinking we should still use the `_build` directory. When you use the `_checkouts` directory, rebar will check on every compile whether or not it needs to recompile that application. This may not seem like a big deal when building for a deployment, but if you `nix-shell` for development, it will take additional time unnecessarily. `rebar3` will also remove the entry for those applications from the dependency list in the `rebar.lock` file.
