@@ -1,31 +1,81 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] fltrdr: init at 0.1.0
-Date: Tue, 19 Feb 2019 12:20:45 +0000
-Message-ID: <56048@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] fltrdr: init at 0.1.0
+Date: Tue, 19 Feb 2019 12:20:46 +0000
+Message-ID: <56048.patch.1d7d1e34855e@nixpkgs.nixlore.dev>
+In-Reply-To: <56048@nixpkgs.nixlore.dev>
+References: <56048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56048/commits/1d7d1e34855e98e53fa031be5d8110c2ba891991
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
+ pkgs/tools/misc/fltrdr/default.nix | 41 ++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix    |  2 ++
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/tools/misc/fltrdr/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56048
-base-commit: 6c5097ba02bd0d39bc2d24dbd18ac74ad8c93645
+diff --git a/pkgs/tools/misc/fltrdr/default.nix b/pkgs/tools/misc/fltrdr/default.nix
+new file mode 100644
+index 000000000000..3176cd73c738
+--- /dev/null
++++ b/pkgs/tools/misc/fltrdr/default.nix
+@@ -0,0 +1,41 @@
++{ stdenv
++, fetchFromGitHub
++, gcc8
++, cmake
++}:
++
++stdenv.mkDerivation rec {
++  name = "fltrdr-${version}";
++  version = "0.1.0";
++
++  src = fetchFromGitHub {
++    repo   = "fltrdr";
++    owner  = "octobanana";
++    rev    = "${version}";
++    sha256 = "1qnlbw3r82hdppxprah933ycw6lddv54mb1jl6df0ikvxgqrjw3q";
++  };
++
++  buildInputs = [ gcc8 cmake ];
++
++  enableParallelBuilding = true;
++
++  meta = with stdenv.lib; {
++    homepage = https://octobanana.com/software/fltrdr;
++    description = "A TUI text reader for the terminal";
++
++    longDescription = ''
++      Fltrdr, or flat-reader, is an interactive text reader for the terminal. It
++      is flat in the sense that the reader is word-based. It creates a
++      horizontal stream of words, ignoring all newline characters and reducing
++      extra whitespace. Its purpose is to facilitate reading, scanning, and
++      searching text. The program has a play mode that moves the reader forward
++      one word at a time, along with a configurable words per minute (WPM),
++      setting.
++    '';
++
++    platforms   = platforms.linux; # can only test linux
++    license     = licenses.mit;
++    maintainers = [ stdenv.maintainers.matthiasbeyer ];
++  };
++}
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4a0ba1c984ea..c57b020e5216 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2633,6 +2633,8 @@ in
+ 
+   flatpak-builder = callPackage ../development/tools/flatpak-builder { };
+ 
++  fltrdr = callPackage ../tools/misc/fltrdr { stdenv = gcc8Stdenv; };
++
+   figlet = callPackage ../tools/misc/figlet { };
+ 
+   file = callPackage ../tools/misc/file {
