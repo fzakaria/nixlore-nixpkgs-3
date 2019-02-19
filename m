@@ -1,17 +1,40 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "nand0p" <nand0p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hetzner-kube: 0.3.1 -> 0.3.2rc1
-Date: Tue, 19 Feb 2019 21:35:42 +0000
-Message-ID: <55403.c465320119@nixpkgs.nixlore.dev>
-In-Reply-To: <55403@nixpkgs.nixlore.dev>
-References: <55403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ethminer: init at 0.18.0-rc.0
+Date: Tue, 19 Feb 2019 22:07:34 +0000
+Message-ID: <55422.rc258250744@nixpkgs.nixlore.dev>
+In-Reply-To: <55422.rc257514112@nixpkgs.nixlore.dev>
+References: <55422@nixpkgs.nixlore.dev> <55422.rc257514112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55403#issuecomment-465320119
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55422#discussion_r258250744
+X-GitHub-Login: nand0p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace yeah agreed, i opened issue: https://github.com/xetys/hetzner-kube/issues/252
+> diff --git a/pkgs/tools/misc/ethminer/default.nix b/pkgs/tools/misc/ethminer/default.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +    "-Djsoncpp_DIR=${jsoncpp}/lib/cmake/jsoncpp"
+> +    "-Dethash_DIR=${ethash}/lib"
+> +    "-DCLI11_DIR=${cli11}"
+> +  ];
+> +
+> +  nativeBuildInputs = [
+> +    cmake
+> +    cli11
 
-Currently i'm not using `hetzner-kube`, so i can't really say what is working in what version.
+```
+CMake Error at ethminer/CMakeLists.txt:17 (find_package):
+  Could not find a package configuration file provided by "CLI11" with any of
+  the following names:
+
+    CLI11Config.cmake
+    cli11-config.cmake
+
+  Add the installation prefix of "CLI11" to CMAKE_PREFIX_PATH or set
+  "CLI11_DIR" to a directory containing one of the above files.  If "CLI11"
+  provides a separate development package or SDK, be sure it has been
+  installed.
+```
+without it, i get this error
