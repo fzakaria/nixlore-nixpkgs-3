@@ -1,53 +1,48 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] cairo: move defaults to package file
-Date: Tue, 19 Feb 2019 01:02:39 +0000
-Message-ID: <56026.patch.11e3bceff07d@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] gnu-smalltalk: move defaults to package file
+Date: Tue, 19 Feb 2019 01:02:40 +0000
+Message-ID: <56026.patch.d9db71d5818b@nixpkgs.nixlore.dev>
 In-Reply-To: <56026@nixpkgs.nixlore.dev>
 References: <56026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56026/commits/11e3bceff07d4e952afa62d5155449ca8c447e7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56026/commits/d9db71d5818bac04de69f12cea714d1c96776cf4
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/cairo/default.nix | 6 ++++--
- pkgs/top-level/all-packages.nix              | 6 +-----
- 2 files changed, 5 insertions(+), 7 deletions(-)
+ pkgs/development/compilers/gnu-smalltalk/default.nix | 6 ++++--
+ pkgs/top-level/all-packages.nix                      | 4 +---
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/cairo/default.nix b/pkgs/development/libraries/cairo/default.nix
-index 8f7a04cbb68f..5e099cc121a9 100644
---- a/pkgs/development/libraries/cairo/default.nix
-+++ b/pkgs/development/libraries/cairo/default.nix
-@@ -1,8 +1,10 @@
--{ stdenv, fetchurl, pkgconfig, libiconv
-+{ config, stdenv, fetchurl, pkgconfig, libiconv
- , libintl, expat, zlib, libpng, pixman, fontconfig, freetype, xorg
- , gobjectSupport ? true, glib
- , xcbSupport ? true # no longer experimental since 1.12
--, glSupport ? true, libGL ? null # libGLU_combined is no longer a big dependency
-+, libGLSupported
-+, glSupport ? config.cairo.gl or (libGLSupported && stdenv.isLinux && !stdenv.isAarch32 && !stdenv.isMips)
-+, libGL ? null # libGLU_combined is no longer a big dependency
- , pdfSupport ? true
- , darwin
- }:
+diff --git a/pkgs/development/compilers/gnu-smalltalk/default.nix b/pkgs/development/compilers/gnu-smalltalk/default.nix
+index 39d1652fc700..41c325c2b1ad 100644
+--- a/pkgs/development/compilers/gnu-smalltalk/default.nix
++++ b/pkgs/development/compilers/gnu-smalltalk/default.nix
+@@ -1,5 +1,7 @@
+-{ stdenv, fetchurl, pkgconfig, libtool, zip, libffi, libsigsegv, readline, gmp,
+-gnutls, gnome2, cairo, SDL, sqlite, emacsSupport ? false, emacs ? null }:
++{ config, stdenv, fetchurl, pkgconfig, libtool
++, zip, libffi, libsigsegv, readline, gmp
++, gnutls, gnome2, cairo, SDL, sqlite
++, emacsSupport ? config.emacsSupport or false, emacs ? null }:
+ 
+ assert emacsSupport -> (emacs != null);
+ 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5e668e98149a..f2456057b6bb 100644
+index f2456057b6bb..57b3dcc7f6ea 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10118,11 +10118,7 @@ in
+@@ -6905,9 +6905,7 @@ in
+     inherit (gnome2) libart_lgpl;
+   });
  
-   pixman = callPackage ../development/libraries/pixman { };
- 
--  cairo = callPackage ../development/libraries/cairo {
--    glSupport = config.cairo.gl or (stdenv.isLinux &&
--      !stdenv.isAarch32 && !stdenv.isMips);
+-  gnu-smalltalk = callPackage ../development/compilers/gnu-smalltalk {
+-    emacsSupport = config.emacsSupport or false;
 -  };
--
-+  cairo = callPackage ../development/libraries/cairo { };
++  gnu-smalltalk = callPackage ../development/compilers/gnu-smalltalk { };
  
-   cairomm = callPackage ../development/libraries/cairomm { };
- 
+   gccgo = gccgo6;
+   gccgo6 = wrapCC (gcc6.cc.override {
