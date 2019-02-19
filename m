@@ -1,32 +1,21 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add and enable Bolt to support Thunderbolt 3 settings in GNOME
-Date: Tue, 19 Feb 2019 13:31:10 +0000
-Message-ID: <56046.rc258038078@nixpkgs.nixlore.dev>
-In-Reply-To: <56046.rc258018818@nixpkgs.nixlore.dev>
-References: <56046@nixpkgs.nixlore.dev> <56046.rc258018818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] all-packages.nix: move defaults to package files continues^2
+Date: Tue, 19 Feb 2019 13:31:41 +0000
+Message-ID: <56026.c465128713@nixpkgs.nixlore.dev>
+In-Reply-To: <56026@nixpkgs.nixlore.dev>
+References: <56026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56046#discussion_r258038078
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56026#issuecomment-465128713
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/bolt/default.nix b/pkgs/os-specific/linux/bolt/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +    rev = "${version}";
-> +    sha256 = "0xn2c31kcjh1j76gq1qrcxwjyjyqnsxygkfrvh3xk07qc92f99xd";
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    meson ninja pkgconfig umockdev
-> +    git asciidoc libxml2 libxslt docbook_xml_dtd_45 docbook_xsl
-> +    (python3.withPackages
+> Do you want to change the default on Linux here? Given it is Deep Learning, running it CPU-only might be too painful to be useful…
 
-Hmm, might be another problem:
-> ERROR: ld.so: object 'libumockdev-preload.so.0' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
-ERROR: ld.so: object 'libumockdev-preload.so.0' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
-ERROR: ld.so: object 'libumockdev-preload.so.0' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
-test_device_auto_import_sl2 (__main__.BoltTest) ...
-** (process:3779): WARNING **: 13:29:58.068: Failed to load shared library 'libumockdev.so.0' referenced by the typelib: libumockdev.so.0: cannot open shared object file: No such file or directory
+The default doesn't actually change, see the related piece in `all-packages.nix`.
+
+> I wonder how to find out how many users will be hit by such an incompatible rename.
+
+`config.pcmciaUtils` option name does not change, package derivation option name change does not really matter because if somebody has it set via override they'll just get a evaluation error.
