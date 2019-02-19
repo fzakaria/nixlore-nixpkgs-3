@@ -1,36 +1,35 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "robertodr" <robertodr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] nixos/system-path.nix: add 3 to every priority
-Date: Tue, 19 Feb 2019 02:18:51 +0000
-Message-ID: <56031.patch.6fc5ce2c4f76@nixpkgs.nixlore.dev>
-In-Reply-To: <56031@nixpkgs.nixlore.dev>
-References: <56031@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pyo3-pack: 0.3.8 -> 0.5.0
+Date: Tue, 19 Feb 2019 02:20:08 +0000
+Message-ID: <56032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56031/commits/6fc5ce2c4f765ce8edb4368557884ba1d7e2c53e
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56032
+X-GitHub-Login: robertodr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can’t use lowPrio here because it erases the differences in
-priority of the packages by setting it to a constant value. see this
-comment for info:
+###### Motivation for this change
 
-https://github.com/NixOS/nixpkgs/issues/55886#issuecomment-464766877
+Update `pyo3-pack` to its latest version.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- nixos/modules/config/system-path.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/config/system-path.nix b/nixos/modules/config/system-path.nix
-index 7a65e44e828d..fae2fc740082 100644
---- a/nixos/modules/config/system-path.nix
-+++ b/nixos/modules/config/system-path.nix
-@@ -7,7 +7,7 @@ with lib;
- 
- let
- 
--  requiredPackages = map lib.lowPrio
-+  requiredPackages = map (pkg: setPrio ((pkg.meta.priority or 5) + 3) pkg)
-     [ config.nix.package
-       pkgs.acl
-       pkgs.attr
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56032
+base-commit: 26d8a8c0eb2a88d55694249b099cdd2c89b2b06d
