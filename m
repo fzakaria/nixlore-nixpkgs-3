@@ -1,15 +1,15 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox takes 30+ seconds to start if networking.hostName is not in DNS resolution
-Date: Mon, 18 Feb 2019 21:32:22 +0000
-Message-ID: <45671.c464887290@nixpkgs.nixlore.dev>
-In-Reply-To: <45671@nixpkgs.nixlore.dev>
-References: <45671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/kubernetes: Module refactor
+Date: Tue, 19 Feb 2019 01:10:16 +0000
+Message-ID: <45670.c464938791@nixpkgs.nixlore.dev>
+In-Reply-To: <45670@nixpkgs.nixlore.dev>
+References: <45670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45671#issuecomment-464887290
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45670#issuecomment-464938791
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe this was solved by #47241.
+(removed my review request here, I obviously got notified accidentally as I didn't do anything k8s related in nixpkgs these days)
