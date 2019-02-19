@@ -1,43 +1,35 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] csound-qt: fix indentation
-Date: Tue, 19 Feb 2019 13:00:15 +0000
-Message-ID: <56050.patch.8bf0a8264205@nixpkgs.nixlore.dev>
-In-Reply-To: <56050@nixpkgs.nixlore.dev>
-References: <56050@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodePackages.reveal: init at 3.7.0
+Date: Tue, 19 Feb 2019 13:00:57 +0000
+Message-ID: <56051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56050/commits/8bf0a8264205b96288b2796003164090726f25b9
-X-GitHub-Login: hlolli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56051
+X-GitHub-Login: P-E-Meunier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../audio/csound/csound-qt/default.nix             | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/audio/csound/csound-qt/default.nix b/pkgs/applications/audio/csound/csound-qt/default.nix
-index 6a943ce1e2c3..e97341acbb44 100644
---- a/pkgs/applications/audio/csound/csound-qt/default.nix
-+++ b/pkgs/applications/audio/csound/csound-qt/default.nix
-@@ -13,12 +13,14 @@ stdenv.mkDerivation rec {
-     sha256 = "007jhkh0k6qk52r77i067999dwdiimazix6ggp2hvyc4pj6n5dip";
-   };
- 
--  patches = [(fetchpatch {
--               name = "examplepath.patch";
--               url = "https://github.com/CsoundQt/CsoundQt/commit/09f2d515bff638cbcacb450979d66e273a59fdec.diff";
--               sha256 = "0y23kf8m1mh9mklsvf908b2b8m2w2rji8qvws44paf1kpwnwdmgm";
--              })
--              ./rtmidipath.patch];
-+  patches = [
-+    (fetchpatch {
-+      name = "examplepath.patch";
-+      url = "https://github.com/CsoundQt/CsoundQt/commit/09f2d515bff638cbcacb450979d66e273a59fdec.diff";
-+      sha256 = "0y23kf8m1mh9mklsvf908b2b8m2w2rji8qvws44paf1kpwnwdmgm";
-+    })
-+    ./rtmidipath.patch
-+  ];
- 
-   nativeBuildInputs = [ qmake qtwebengine qtxmlpatterns ];
- 
+Reveal.js is a JS library to write slide presentations.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56051
+base-commit: 580f5b07162602bd97a0a7a5b96ff899f5a6a04e
