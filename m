@@ -1,15 +1,22 @@
-From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: john the ripper segfaults
-Date: Tue, 19 Feb 2019 11:21:24 +0000
-Message-ID: <55971.c465091899@nixpkgs.nixlore.dev>
-In-Reply-To: <55971@nixpkgs.nixlore.dev>
-References: <55971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Add and enable Bolt to support Thunderbolt 3 settings in GNOME
+Date: Tue, 19 Feb 2019 11:21:35 +0000
+Message-ID: <56046.rc257996727@nixpkgs.nixlore.dev>
+In-Reply-To: <56046.rc257991728@nixpkgs.nixlore.dev>
+References: <56046@nixpkgs.nixlore.dev> <56046.rc257991728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55971#issuecomment-465091899
-X-GitHub-Login: FlorianFranzen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56046#discussion_r257996727
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please also post the output of ```lscpu``` or ```cat /proc/cpuinfo```.
+> diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
+> @@ -151,6 +151,7 @@ in {
+>      services.colord.enable = mkDefault true;
+>      services.packagekit.enable = mkDefault true;
+>      hardware.bluetooth.enable = mkDefault true;
+> +    services.hardware.bolt.enable = mkDefault true;
+
+Sounds sane, :+1:  on not confusing users with unexpected things.
