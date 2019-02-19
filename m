@@ -1,20 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: can't use `encoding-io` in `ghcWithPackages`
-Date: Tue, 19 Feb 2019 15:59:18 +0000
-Message-ID: <55854.c465191658@nixpkgs.nixlore.dev>
-In-Reply-To: <55854@nixpkgs.nixlore.dev>
-References: <55854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: enable SND_OSSEMUL
+Date: Tue, 19 Feb 2019 16:04:16 +0000
+Message-ID: <56043.c465193941@nixpkgs.nixlore.dev>
+In-Reply-To: <56043@nixpkgs.nixlore.dev>
+References: <56043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55854#issuecomment-465191658
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56043#issuecomment-465193941
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Jailbreaking, i.e.
-`nix-shell -p "haskell.packages.ghc863.ghcWithPackages (ps: with ps; [ (haskell.lib.doJailbreak encoding-io) ])"`
-works for me.
-
-The code probably works, but doesn't look like its actively maintained.
-Still you can try file an [upstream](https://github.com/TerrorJack/encoding-io) issue.
+No, we merge kernel-only changes directly to master.  It's not that much to rebuild in practice.
