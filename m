@@ -1,15 +1,15 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cocoapods: 1.5.3 -> 1.6.0
-Date: Tue, 19 Feb 2019 05:33:38 +0000
-Message-ID: <55471.c464990136@nixpkgs.nixlore.dev>
-In-Reply-To: <55471@nixpkgs.nixlore.dev>
-References: <55471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildEnv: break with a proper error if one path is actually a file
+Date: Tue, 19 Feb 2019 06:56:45 +0000
+Message-ID: <55372.merged.1550559405@nixpkgs.nixlore.dev>
+In-Reply-To: <55372@nixpkgs.nixlore.dev>
+References: <55372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55471#issuecomment-464990136
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55372
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterromfeldhk Anything holding up this PR?
+Merged into staging as 1cab56e01a284d8fb29ae6b07616732f5bd3079b.
