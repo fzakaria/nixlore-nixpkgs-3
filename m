@@ -1,21 +1,41 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] systemd: 239.20190110 -> 239.20190219
-Date: Tue, 19 Feb 2019 22:09:20 +0000
-Message-ID: <56071@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] systemd: 239.20190110 -> 239.20190219
+Date: Tue, 19 Feb 2019 22:09:21 +0000
+Message-ID: <56071.patch.e94914560b01@nixpkgs.nixlore.dev>
+In-Reply-To: <56071@nixpkgs.nixlore.dev>
+References: <56071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56071/commits/e94914560b014720847eddd872de5ecb2656bd4d
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix CVE-2019-6454. See https://www.openwall.com/lists/oss-security/2019/02/18/3.
-
-Changes from https://github.com/NixOS/systemd/pull/26.
-
-Checked that these patches fix the issue and ran a few NixOS tests.
-
+Fix CVE-2019-6454.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/56071
-base-commit: e20188f181ca51882984daaee237a95f2fc5e7c9
+ pkgs/os-specific/linux/systemd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index d4623ccd633d..2f873f34b885 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -18,7 +18,7 @@ let
+   pythonLxmlEnv = buildPackages.python3Packages.python.withPackages ( ps: with ps; [ python3Packages.lxml ]);
+ 
+ in stdenv.mkDerivation rec {
+-  version = "239.20190110";
++  version = "239.20190219";
+   name = "systemd-${version}";
+ 
+   # When updating, use https://github.com/systemd/systemd-stable tree, not the development one!
+@@ -27,7 +27,7 @@ in stdenv.mkDerivation rec {
+     owner = "NixOS";
+     repo = "systemd";
+     rev = "nixos-v${version}";
+-    sha256 = "1m9mhv7b4kfa43z79106gpgxx51zlhvvfjrlmimdsvsiw72nzldj";
++    sha256 = "0aczg25ih2gfjq810x8rw6rnpr6sw1lz6z0lvlyw2qphyih68b4x";
+   };
+ 
+   prePatch = let
