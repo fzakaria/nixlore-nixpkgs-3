@@ -1,15 +1,17 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electrum: 3.3.2 -> 3.3.4
-Date: Tue, 19 Feb 2019 21:50:40 +0000
-Message-ID: <56056.c465325219@nixpkgs.nixlore.dev>
-In-Reply-To: <56056@nixpkgs.nixlore.dev>
-References: <56056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: assemble all `fetchurlBoot` uses in overrides to `fetchurl`
+Date: Tue, 19 Feb 2019 21:52:32 +0000
+Message-ID: <56067.r205471880@nixpkgs.nixlore.dev>
+In-Reply-To: <56067@nixpkgs.nixlore.dev>
+References: <56067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56056#issuecomment-465325219
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56067#pullrequestreview-205471880
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
