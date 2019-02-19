@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdevelop: added ability to include kdevelop plugins, kdev-php: init at 5.3.1, kdev-python: init at 5.3.1
-Date: Tue, 19 Feb 2019 01:50:47 +0000
-Message-ID: <55872.c464946643@nixpkgs.nixlore.dev>
-In-Reply-To: <55872@nixpkgs.nixlore.dev>
-References: <55872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.fastparquet: init at 0.2.1
+Date: Tue, 19 Feb 2019 01:51:38 +0000
+Message-ID: <56027.c464946804@nixpkgs.nixlore.dev>
+In-Reply-To: <56027@nixpkgs.nixlore.dev>
+References: <56027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55872#issuecomment-464946643
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56027#issuecomment-464946804
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build kdevelop kdev-php kdev-python
+@GrahamcOfBorg build pythonPackages.fastparquet
