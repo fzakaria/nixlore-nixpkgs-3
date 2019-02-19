@@ -1,42 +1,39 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] litestream: 0.5.19 -> 0.5.20
-Date: Mon, 14 Dec 2026 10:06:47 +0000
-Message-ID: <601822.c7694881656@nixpkgs.nixlore.dev>
-In-Reply-To: <601822@nixpkgs.nixlore.dev>
-References: <601822@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] electrum: 3.3.2 -> 3.3.4
+Date: Tue, 19 Feb 2019 16:04:31 +0000
+Message-ID: <56056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601822#issuecomment-7694881656
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56056
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+###### Motivation for this change
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+electrum < 3.3.3 is vulnerable to a phishing attack. See warning on https://electrum.org/ .
 
-Command: `nixpkgs-review pr 601822`
-Commit: [`177eeb03e851a57dcc6fc64f60cae71cb9b99339`](https://github.com/NixOS/nixpkgs/commit/177eeb03e851a57dcc6fc64f60cae71cb9b99339) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/177eeb03e851a57dcc6fc64f60cae71cb9b99339..pull/601822/head))
-Merge: [`5118d49925c80c9c3747ee91e979b2c5ae24010b`](https://github.com/NixOS/nixpkgs/commit/5118d49925c80c9c3747ee91e979b2c5ae24010b)
+The Qt rcc step can also be removed as of spesmilo/electrum@16bac5fd73a72df0d056a100f8778675cbe4885c released in 3.3.4.
 
-Triggered by @konradmalik (13033392)
-Logs: https://github.com/konradmalik/nixpkgs-review-gha/actions/runs/49244478084/attempts/2
+@joachifm
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- litestream
 
 ---
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- litestream
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
-
-- litestream
+GitHub: https://github.com/NixOS/nixpkgs/pull/56056
+base-commit: 9584d16fc167387e504654900af259fb59d52548
