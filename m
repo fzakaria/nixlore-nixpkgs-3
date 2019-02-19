@@ -1,39 +1,60 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pygmentex: add tlType attribute; install latex style and demo
-Date: Tue, 19 Feb 2019 20:06:32 +0000
-Message-ID: <56063@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pygmentex: add tlType attribute; install latex style and demo
+Date: Tue, 19 Feb 2019 20:06:33 +0000
+Message-ID: <56063.patch.f22049cb929f@nixpkgs.nixlore.dev>
+In-Reply-To: <56063@nixpkgs.nixlore.dev>
+References: <56063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56063/commits/f22049cb929f34df2bcbd8adf9e79f71c6b129af
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- Install LaTeX style file and example document.
-- Set `pname` and `tlType` attributes, so that it can be used with `texlive.combine`. For instance one can put the following in `environment.systemPackages`:
-``` nix
-( texlive.combine {
-     pygmentex = { pkgs = [pygmentex]; };
-     inherit (texlive) scheme-basic;
-} )
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/56063
-base-commit: a9358c4356ea01fe5cf31936815fa589670f3170
+ pkgs/tools/typesetting/pygmentex/default.nix | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/typesetting/pygmentex/default.nix b/pkgs/tools/typesetting/pygmentex/default.nix
+index fef6c9087c53..662f7717b33b 100644
+--- a/pkgs/tools/typesetting/pygmentex/default.nix
++++ b/pkgs/tools/typesetting/pygmentex/default.nix
+@@ -1,17 +1,18 @@
+ { stdenv, fetchFromBitbucket, python2Packages }:
+ 
+ python2Packages.buildPythonApplication rec {
+-  name = "pygmentex-${version}";
++  pname = "pygmentex";
+   version = "0.8";
++  tlType = "run";
+ 
+   src = fetchFromBitbucket {
+     owner = "romildo";
+-    repo = "pygmentex";
++    repo = pname;
+     rev = version;
+     sha256 = "07dnv7hgppy15bda2kcbrlvfqzl6lhza80klc7133dwg8q92hm6m";
+   };
+ 
+-  pythonPath = [ python2Packages.pygments python2Packages.chardet ];
++  pythonPath = with python2Packages; [ pygments chardet ];
+ 
+   dontBuild = true;
+ 
+@@ -20,6 +21,15 @@ python2Packages.buildPythonApplication rec {
+   installPhase = ''
+     mkdir -p $out/bin
+     cp -a pygmentex.py $out/bin
++
++    mkdir -p $out/scripts/pygmentex
++    ln -s $out/bin/pygmentex.py $out/scripts/pygmentex
++
++    mkdir -p $out/tex/latex/pygmentex
++    cp -a pygmentex.sty $out/tex/latex/pygmentex
++
++    mkdir -p $out/doc/latex/pygmentex
++    cp -a README demo.* blueshade.png Factorial.java $out/doc/latex/pygmentex
+   '';
+ 
+   meta = with stdenv.lib; {
