@@ -1,22 +1,15 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Add and enable Bolt to support Thunderbolt 3 settings in GNOME
-Date: Tue, 19 Feb 2019 11:49:27 +0000
-Message-ID: <56046.rc258005133@nixpkgs.nixlore.dev>
-In-Reply-To: <56046.rc257991728@nixpkgs.nixlore.dev>
-References: <56046@nixpkgs.nixlore.dev> <56046.rc257991728@nixpkgs.nixlore.dev>
+Date: Tue, 19 Feb 2019 11:49:30 +0000
+Message-ID: <56046.c465099410@nixpkgs.nixlore.dev>
+In-Reply-To: <56046@nixpkgs.nixlore.dev>
+References: <56046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56046#discussion_r258005133
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56046#issuecomment-465099410
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-> @@ -151,6 +151,7 @@ in {
->      services.colord.enable = mkDefault true;
->      services.packagekit.enable = mkDefault true;
->      hardware.bluetooth.enable = mkDefault true;
-> +    services.hardware.bolt.enable = mkDefault true;
-
-Yeah, tested in a VM and the daemon dosen't start on startup. It does start up when going to the thunderbolt panel, but it's a very light process. So :+1: on erring on the side of out of the box experience.
+`libudev` is an alias for `systemd`.  I don't expect that will change anytime soon, so you can use that directly like other packages.  Using `udev` would work as well, as that's not implemented as an alias ATM.
