@@ -1,42 +1,37 @@
-From: "Roberto Di Remigio" <roberto.diremigio@gmail.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyo3-pack: 0.3.8 -> 0.5.0
-Date: Tue, 19 Feb 2019 02:20:09 +0000
-Message-ID: <56032.patch.ae2512d30e44@nixpkgs.nixlore.dev>
-In-Reply-To: <56032@nixpkgs.nixlore.dev>
-References: <56032@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildBazelPackage: autodetect nix toolchain instead of Xcode one on macOS
+Date: Tue, 19 Feb 2019 02:53:15 +0000
+Message-ID: <56033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56032/commits/ae2512d30e441c62fefe67993d519cb1a55d54a1
-X-GitHub-Login: robertodr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56033
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/pyo3-pack/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/rust/pyo3-pack/default.nix b/pkgs/development/tools/rust/pyo3-pack/default.nix
-index 05c57e46b893..a0e29a2f3a5f 100644
---- a/pkgs/development/tools/rust/pyo3-pack/default.nix
-+++ b/pkgs/development/tools/rust/pyo3-pack/default.nix
-@@ -5,16 +5,16 @@ let
-   inherit (darwin.apple_sdk.frameworks) Security;
- in rustPlatform.buildRustPackage rec {
-   name = "pyo3-pack-${version}";
--  version = "0.3.8";
-+  version = "0.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "PyO3";
-     repo = "pyo3-pack";
-     rev = "v${version}";
--    sha256 = "14343209w7wphkqh7pnw08pah09spjbwhk6l548g9ivra057gwaz";
-+    sha256 = "0577v8nqjbb7l7fqvac706bg9zrcp8fbh9ca1mkj44db12v02kgb";
-   };
- 
--  cargoSha256 = "0n7z9p3v92ijqc2ix60wi74as5rql61k5qbqi8b1b02b71xmsp7j";
-+  cargoSha256 = "1xrzz8c2pfb70i7ynv5lw0d89r284kvhkgjh8z8pgyk1j79ixv2v";
- 
-   nativeBuildInputs = [ pkgconfig ];
- 
+Certain derivations fail to build with sandboxing enabled, depending on how Xcode / CLT are configured and installed. See #55991.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+fixes #55991
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56033
+base-commit: c414e5bd080836376d3a0305535644423dc2cbbb
