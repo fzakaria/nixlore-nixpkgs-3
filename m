@@ -1,98 +1,120 @@
 From: "Dan Callahan" <dan.callahan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] pythonPackages.python-dbusmock: init at 0.18.1
-Date: Tue, 19 Feb 2019 11:03:19 +0000
-Message-ID: <56046.patch.b121c016725d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] bolt: init at 0.7
+Date: Tue, 19 Feb 2019 11:03:20 +0000
+Message-ID: <56046.patch.c2a1d01a4b4b@nixpkgs.nixlore.dev>
 In-Reply-To: <56046@nixpkgs.nixlore.dev>
 References: <56046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56046/commits/b121c016725d004983bb5b446ed4e8b80d8ae0f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56046/commits/c2a1d01a4b4b1a2aa6d6b6b35185ceecfd050d15
 X-GitHub-Login: callahad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-dbusmock/default.nix               | 59 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 61 insertions(+)
- create mode 100644 pkgs/development/python-modules/python-dbusmock/default.nix
+ .../linux/bolt/0001-skip-mkdir.patch          | 12 ++++
+ pkgs/os-specific/linux/bolt/default.nix       | 61 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 3 files changed, 75 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/bolt/0001-skip-mkdir.patch
+ create mode 100644 pkgs/os-specific/linux/bolt/default.nix
 
-diff --git a/pkgs/development/python-modules/python-dbusmock/default.nix b/pkgs/development/python-modules/python-dbusmock/default.nix
+diff --git a/pkgs/os-specific/linux/bolt/0001-skip-mkdir.patch b/pkgs/os-specific/linux/bolt/0001-skip-mkdir.patch
 new file mode 100644
-index 000000000000..bee0cab0a3f5
+index 000000000000..0853bcea9167
 --- /dev/null
-+++ b/pkgs/development/python-modules/python-dbusmock/default.nix
-@@ -0,0 +1,59 @@
-+{ lib, buildPythonPackage, fetchPypi,
-+  nose, dbus, dbus-python, pygobject3,
-+  which, pyflakes, pycodestyle, bluez, networkmanager
++++ b/pkgs/os-specific/linux/bolt/0001-skip-mkdir.patch
+@@ -0,0 +1,12 @@
++diff --git a/scripts/meson-install.sh b/scripts/meson-install.sh
++index 859ae81..05a1c58 100644
++--- a/scripts/meson-install.sh
+++++ b/scripts/meson-install.sh
++@@ -7,5 +7,5 @@ fi
++ 
++ BOLT_DBDIR=$1
++ 
++-echo "Creating database dir: ${BOLT_DBDIR}"
++-mkdir -p "${DESTDIR}/${BOLT_DBDIR}"
+++# echo "Creating database dir: ${BOLT_DBDIR}"
+++# mkdir -p "${DESTDIR}/${BOLT_DBDIR}"
+diff --git a/pkgs/os-specific/linux/bolt/default.nix b/pkgs/os-specific/linux/bolt/default.nix
+new file mode 100644
+index 000000000000..f57fb1310c67
+--- /dev/null
++++ b/pkgs/os-specific/linux/bolt/default.nix
+@@ -0,0 +1,61 @@
++{ stdenv, meson, ninja, pkgconfig, fetchFromGitLab,
++  python3, umockdev, gobject-introspection, dbus,
++  asciidoc, libxml2, libxslt, docbook_xml_dtd_45, docbook_xsl,
++  glib, systemd, polkit
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "python-dbusmock";
-+  version = "0.18.1";
++stdenv.mkDerivation rec {
++  pname = "bolt";
++  version = "0.7";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1hj02p65cic4jdc6a5xf1hx8j5icwy7dcrm5kg91lkjks4gwpg5h";
++  src = fetchFromGitLab {
++    domain = "gitlab.freedesktop.org";
++    owner = "bolt";
++    repo = "bolt";
++    rev = "${version}";
++    sha256 = "0xn2c31kcjh1j76gq1qrcxwjyjyqnsxygkfrvh3xk07qc92f99xd";
 +  };
 +
-+  prePatch = ''
-+    sed -i -e 's|pyflakes3|pyflakes|g' tests/test_code.py;
-+  '';
++  nativeBuildInputs = [
++    meson ninja pkgconfig
++    asciidoc libxml2 libxslt docbook_xml_dtd_45 docbook_xsl
++  ] ++ stdenv.lib.optional (!doCheck) python3;
 +
-+  # TODO: Get the rest of these tests running?
-+  # This is a mocking library used as a check dependency for a single derivation.
-+  # That derivation's tests pass. Maybe not worth the effort to fix these...
-+  NOSE_EXCLUDE = lib.concatStringsSep "," [
-+    "test_bluez4" # NixOS ships BlueZ5
-+    # These appear to fail because they're expecting to run in an Ubuntu chroot?
-+    "test_everything" # BlueZ5 OBEX
-+    "test_polkitd"
-+    "test_consolekit"
-+    "test_api"
-+    "test_logind"
-+    "test_notification_daemon"
-+    "test_ofono"
-+    "test_gnome_screensaver"
-+    "test_cli"
-+    "test_timedated"
-+    "test_upower"
-+    # Very slow, consider disabling?
-+    # "test_networkmanager"
++  buildInputs = [
++    glib systemd polkit
 +  ];
++
++  doCheck = true;
++
++  preCheck = ''
++    export LD_LIBRARY_PATH=${umockdev.out}/lib/
++  '';
 +
 +  checkInputs = [
-+    nose dbus dbus-python which pycodestyle pyflakes
-+    pygobject3 bluez bluez.test networkmanager
++    dbus umockdev gobject-introspection
++    (python3.withPackages
++      (p: [ p.pygobject3 p.dbus-python p.python-dbusmock ]))
 +  ];
 +
-+  checkPhase = ''
-+    runHook preCheck
-+    export PATH="$PATH:${bluez.test}/test";
-+    nosetests -v
-+    runHook postCheck
++  # meson install tries to create /var/lib/boltd
++  patches = [ ./0001-skip-mkdir.patch ];
++
++  postPatch = ''
++    patchShebangs tests/test-integration
 +  '';
 +
-+  meta = with lib; {
-+    description = "Mock D-Bus objects for tests";
-+    homepage = https://github.com/martinpitt/python-dbusmock;
-+    license = licenses.lgpl3Plus;
-+    maintainers = with maintainers; [ callahad ];
++  mesonFlags = [
++    "-Dlocalstatedir=/var"
++  ];
++
++  PKG_CONFIG_SYSTEMD_SYSTEMDSYSTEMUNITDIR = "${placeholder "out"}/lib/systemd/system";
++  PKG_CONFIG_UDEV_UDEVDIR = "${placeholder "out"}/lib/udev";
++
++  meta = with stdenv.lib; {
++    description = "Thunderbolt 3 device management daemon";
++    homepage = https://gitlab.freedesktop.org/bolt/bolt;
++    license = licenses.lgpl21Plus;
++    maintainers = [ maintainers.callahad ];
 +    platforms = platforms.linux;
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3d5dc89605da..62b9fb87e78b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -720,6 +720,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2dd4e5465bda..312b3f5de470 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14314,6 +14314,8 @@ in
  
-   python-binance = callPackage ../development/python-modules/python-binance { };
+   inherit (python3Packages) bedup;
  
-+  python-dbusmock = callPackage ../development/python-modules/python-dbusmock { };
++  bolt = callPackage ../os-specific/linux/bolt { };
 +
-   python-engineio = callPackage ../development/python-modules/python-engineio { };
+   bridge-utils = callPackage ../os-specific/linux/bridge-utils { };
  
-   python-hosts = callPackage ../development/python-modules/python-hosts { };
+   busybox = callPackage ../os-specific/linux/busybox { };
