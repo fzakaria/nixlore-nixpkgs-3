@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apacheHttpd: 2.4.37 -> 2.4.38
-Date: Tue, 19 Feb 2019 01:08:32 +0000
-Message-ID: <55925.closed.1550538512@nixpkgs.nixlore.dev>
-In-Reply-To: <55925@nixpkgs.nixlore.dev>
-References: <55925@nixpkgs.nixlore.dev>
+Subject: Re: Pulseaudio option extraModules does not exist
+Date: Tue, 19 Feb 2019 01:18:48 +0000
+Message-ID: <55761.c464940324@nixpkgs.nixlore.dev>
+In-Reply-To: <55761@nixpkgs.nixlore.dev>
+References: <55761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55925
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55761#issuecomment-464940324
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> What you are referring is not the manual but the unofficial wiki, which is often out of date. Please file an issue with them instead.
+
+This feels like passing the buck. People looking to enable these modules are going to end up on that wiki page and they're going to get confused and end up right here just like I did. Why is the wiki unofficial? Maybe stewardship should be offered so two minds can become one.
