@@ -1,27 +1,22 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Add and enable Bolt to support Thunderbolt 3 settings in GNOME
-Date: Tue, 19 Feb 2019 12:45:08 +0000
-Message-ID: <56046.rc258022439@nixpkgs.nixlore.dev>
-In-Reply-To: <56046.patch.c2a1d01a4b4b@nixpkgs.nixlore.dev>
-References: <56046@nixpkgs.nixlore.dev> <56046.patch.c2a1d01a4b4b@nixpkgs.nixlore.dev>
+Date: Tue, 19 Feb 2019 12:45:55 +0000
+Message-ID: <56046.rc258022669@nixpkgs.nixlore.dev>
+In-Reply-To: <56046.rc257991728@nixpkgs.nixlore.dev>
+References: <56046@nixpkgs.nixlore.dev> <56046.rc257991728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56046#discussion_r258022439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56046#discussion_r258022669
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/bolt/default.nix b/pkgs/os-specific/linux/bolt/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +
-> +  PKG_CONFIG_SYSTEMD_SYSTEMDSYSTEMUNITDIR = "${placeholder "out"}/lib/systemd/system";
-> +  PKG_CONFIG_UDEV_UDEVDIR = "${placeholder "out"}/lib/udev";
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Thunderbolt 3 device management daemon";
-> +    homepage = https://gitlab.freedesktop.org/bolt/bolt;
-> +    repositories.git = https://gitlab.freedesktop.org/bolt/bolt.git;
+> diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
+> @@ -151,6 +151,7 @@ in {
+>      services.colord.enable = mkDefault true;
+>      services.packagekit.enable = mkDefault true;
+>      hardware.bluetooth.enable = mkDefault true;
+> +    services.hardware.bolt.enable = mkDefault true;
 
-Do we even use `meta.repositories` any more? In a very brief search I could only find that it was used by `nixpkgs-monitor` which is defunct now.
+What is the closure size impact?
