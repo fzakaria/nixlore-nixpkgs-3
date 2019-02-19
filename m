@@ -1,35 +1,27 @@
-From: "callahad" <callahad@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add and enable Bolt to support Thunderbolt 3 settings in GNOME
-Date: Tue, 19 Feb 2019 15:50:25 +0000
-Message-ID: <56046.rc258101689@nixpkgs.nixlore.dev>
-In-Reply-To: <56046.rc258018818@nixpkgs.nixlore.dev>
-References: <56046@nixpkgs.nixlore.dev> <56046.rc258018818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gotop: 1.7.1 -> 2.0.1
+Date: Tue, 19 Feb 2019 15:52:31 +0000
+Message-ID: <56049.rc258102715@nixpkgs.nixlore.dev>
+In-Reply-To: <56049.patch.9e8c2671d713@nixpkgs.nixlore.dev>
+References: <56049@nixpkgs.nixlore.dev> <56049.patch.9e8c2671d713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56046#discussion_r258101689
-X-GitHub-Login: callahad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56049#discussion_r258102715
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/bolt/default.nix b/pkgs/os-specific/linux/bolt/default.nix
-> @@ -0,0 +1,51 @@
+> diff --git a/pkgs/tools/system/gotop/default.nix b/pkgs/tools/system/gotop/default.nix
+> @@ -2,15 +2,15 @@
 > [...]
-> +    rev = "${version}";
-> +    sha256 = "0xn2c31kcjh1j76gq1qrcxwjyjyqnsxygkfrvh3xk07qc92f99xd";
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    meson ninja pkgconfig umockdev
-> +    git asciidoc libxml2 libxslt docbook_xml_dtd_45 docbook_xsl
-> +    (python3.withPackages
+>      repo = "gotop";
+>      owner = "cjbassi";
+>      rev = version;
+> -    sha256 = "0dxnhal10kv6ypsg6mildzpz6vi1iw996q47f4rv8hvfyrffhzc9";
+> +    sha256 = "0xpm8nrn53kz65f93czflgdgr2a33qfi1w0gsgngrmaliq1vlpji";
+>    };
+>  
+>    goDeps = ./deps.nix;
 
-That works, but still fails if `doCheck = false` because meson runs `tests/test-integration`, which runs `python3`. What should we do about that?
-
-Options I can imagine:
-
-1. Change Python to a `nativeBuildInput`? (and maybe set `withPackages` conditionally on `doCheck`?)
-
-2. Conditionally disable test/test-integration based on `doCheck`
-
-Or something else entirely? Either way, should we leave `doCheck = true;` in the expression?
+It looks like the deps are vendored in the github release tarball, can we drop deps.nix while we're at it and git rid of this line? :)
