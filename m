@@ -1,39 +1,48 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] electrum: 3.3.2 -> 3.3.4
-Date: Tue, 19 Feb 2019 16:04:31 +0000
-Message-ID: <56056@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] electrum: 3.3.2 -> 3.3.4
+Date: Tue, 19 Feb 2019 16:04:32 +0000
+Message-ID: <56056.patch.a13a0d7868e1@nixpkgs.nixlore.dev>
+In-Reply-To: <56056@nixpkgs.nixlore.dev>
+References: <56056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56056/commits/a13a0d7868e14bb9a14efdb62f90b4f3f8c9b535
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-electrum < 3.3.3 is vulnerable to a phishing attack. See warning on https://electrum.org/ .
-
-The Qt rcc step can also be removed as of spesmilo/electrum@16bac5fd73a72df0d056a100f8778675cbe4885c released in 3.3.4.
-
-@joachifm
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/electrum/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56056
-base-commit: 9584d16fc167387e504654900af259fb59d52548
+diff --git a/pkgs/applications/misc/electrum/default.nix b/pkgs/applications/misc/electrum/default.nix
+index c6f83104fb13..5f252d97d867 100644
+--- a/pkgs/applications/misc/electrum/default.nix
++++ b/pkgs/applications/misc/electrum/default.nix
+@@ -14,13 +14,13 @@ in
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "electrum";
+-  version = "3.3.2";
++  version = "3.3.4";
+ 
+   src = fetchFromGitHub {
+     owner = "spesmilo";
+     repo = "electrum";
+     rev = version;
+-    sha256 = "1jsn02azdydpq4plr2552s7ijyqgw6zqm2zx8skwsalgbwmhx12i";
++    sha256 = "0yxdpc602jnd14xz3px85ka0b6db98zwbgfi9a3vj8p1k3mmiwaj";
+   };
+ 
+   propagatedBuildInputs = with python3Packages; [
+@@ -53,9 +53,6 @@ python3Packages.buildPythonApplication rec {
+ 
+   preBuild = ''
+     sed -i 's,usr_share = .*,usr_share = "'$out'/share",g' setup.py
+-    pyrcc5 icons.qrc -o electrum/gui/qt/icons_rc.py
+-    # Recording the creation timestamps introduces indeterminism to the build
+-    sed -i '/Created: .*/d' electrum/gui/qt/icons_rc.py
+     sed -i "s|name = 'libzbar.*'|name='${zbar}/lib/libzbar.so'|" electrum/qrscanner.py
+     substituteInPlace ./electrum/ecc_fast.py --replace libsecp256k1.so.0 ${secp256k1}/lib/libsecp256k1.so.0
+   '';
