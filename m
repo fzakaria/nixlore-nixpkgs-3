@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "stites" <stites@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vmware: move from services to virtualisation and add support for paravirtual controller
-Date: Tue, 19 Feb 2019 16:51:39 +0000
-Message-ID: <54917.c465215864@nixpkgs.nixlore.dev>
-In-Reply-To: <54917@nixpkgs.nixlore.dev>
-References: <54917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake: 3.12.1 -> 3.12.2
+Date: Tue, 19 Feb 2019 18:15:42 +0000
+Message-ID: <54836.c465247991@nixpkgs.nixlore.dev>
+In-Reply-To: <54836@nixpkgs.nixlore.dev>
+References: <54836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54917#issuecomment-465215864
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54836#issuecomment-465247991
+X-GitHub-Login: stites
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, thanks.
+Will do, I'll also bump to 3.13.4 which is the latest stable cmake release (see #55060). Sorry about the delay!
