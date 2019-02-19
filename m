@@ -1,15 +1,15 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "konstin" <konstin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mbed-cli: 1.8.3 -> 1.9.1
-Date: Tue, 19 Feb 2019 21:33:24 +0000
-Message-ID: <55916.c465319339@nixpkgs.nixlore.dev>
-In-Reply-To: <55916@nixpkgs.nixlore.dev>
-References: <55916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyo3-pack: 0.3.8 -> 0.5.0
+Date: Tue, 19 Feb 2019 21:35:49 +0000
+Message-ID: <56032.c465320155@nixpkgs.nixlore.dev>
+In-Reply-To: <56032@nixpkgs.nixlore.dev>
+References: <56032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55916#issuecomment-465319339
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56032#issuecomment-465320155
+X-GitHub-Login: konstin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace I commited the change you proposed https://github.com/NixOS/nixpkgs/pull/55916/commits/dd4a1c1d66826f3117e7ecef863f58d3a6c47c75
+That's a bug in older versions of rustc. The latest stable release fixes that. (Full details: https://github.com/eqrion/cbindgen/issues/203)
