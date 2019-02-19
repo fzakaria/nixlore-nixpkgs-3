@@ -1,15 +1,27 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Update Vulkan packages
-Date: Tue, 19 Feb 2019 17:54:10 +0000
-Message-ID: <55959.c465239941@nixpkgs.nixlore.dev>
-In-Reply-To: <55959@nixpkgs.nixlore.dev>
-References: <55959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gotop: 1.7.1 -> 2.0.1
+Date: Tue, 19 Feb 2019 18:01:26 +0000
+Message-ID: <56049.rc258160651@nixpkgs.nixlore.dev>
+In-Reply-To: <56049.rc258102715@nixpkgs.nixlore.dev>
+References: <56049@nixpkgs.nixlore.dev> <56049.rc258102715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55959#issuecomment-465239941
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56049#discussion_r258160651
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This attempts to address the stability issues we previously discussed in https://github.com/NixOS/nixpkgs/pull/51672.
+> diff --git a/pkgs/tools/system/gotop/default.nix b/pkgs/tools/system/gotop/default.nix
+> @@ -2,15 +2,15 @@
+> [...]
+>      repo = "gotop";
+>      owner = "cjbassi";
+>      rev = version;
+> -    sha256 = "0dxnhal10kv6ypsg6mildzpz6vi1iw996q47f4rv8hvfyrffhzc9";
+> +    sha256 = "0xpm8nrn53kz65f93czflgdgr2a33qfi1w0gsgngrmaliq1vlpji";
+>    };
+>  
+>    goDeps = ./deps.nix;
+
+@srhb nice one!
