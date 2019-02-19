@@ -1,35 +1,31 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] Add some more priorities
-Date: Tue, 19 Feb 2019 02:18:44 +0000
-Message-ID: <56031@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] darwin.binutils: add myself as maintainer
+Date: Tue, 19 Feb 2019 02:18:45 +0000
+Message-ID: <56031.patch.c5639650b83c@nixpkgs.nixlore.dev>
+In-Reply-To: <56031@nixpkgs.nixlore.dev>
+References: <56031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56031/commits/c5639650b83c556b3f017523475184aa6c42a2cf
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Aims to fix #55886. Still a work in progress
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/darwin/binutils/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56031
-base-commit: 3a078594a138a6b418252fc0a0031bd89187f417
+diff --git a/pkgs/os-specific/darwin/binutils/default.nix b/pkgs/os-specific/darwin/binutils/default.nix
+index db33b78a4aba..5ba4371c3bba 100644
+--- a/pkgs/os-specific/darwin/binutils/default.nix
++++ b/pkgs/os-specific/darwin/binutils/default.nix
+@@ -52,4 +52,8 @@ stdenv.mkDerivation {
+   passthru = {
+     inherit targetPrefix;
+   };
++
++  meta = {
++    maintainers = with stdenv.lib.maintainers; [ matthewbauer ];
++  };
+ }
