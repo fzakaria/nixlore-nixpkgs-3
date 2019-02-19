@@ -1,15 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] godef: 1.0.0 -> 1.1.1
-Date: Tue, 19 Feb 2019 20:00:04 +0000
-Message-ID: <55651.c465287388@nixpkgs.nixlore.dev>
-In-Reply-To: <55651@nixpkgs.nixlore.dev>
-References: <55651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] texlive.combine: allow dependencies for python scripts
+Date: Tue, 19 Feb 2019 20:09:18 +0000
+Message-ID: <55933.c465290617@nixpkgs.nixlore.dev>
+In-Reply-To: <55933@nixpkgs.nixlore.dev>
+References: <55933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55651#issuecomment-465287388
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55933#issuecomment-465290617
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @rvolosatovs :+1:
+> @romildo I think this is a step in the right direction. If you could submit this as PR, I would gladly review it.
+
+The new PR: https://github.com/NixOS/nixpkgs/pull/56063
