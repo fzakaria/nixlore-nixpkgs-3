@@ -1,35 +1,25 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exim: Fix build with LDAP
-Date: Tue, 19 Feb 2019 18:24:37 +0000
-Message-ID: <56058.patch.430b6ce52160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exim: Fix build with LDAP
+Date: Tue, 19 Feb 2019 18:27:31 +0000
+Message-ID: <56058.c465252411@nixpkgs.nixlore.dev>
 In-Reply-To: <56058@nixpkgs.nixlore.dev>
 References: <56058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56058/commits/430b6ce52160491637675d5c35c167f94b2b1b17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56058#issuecomment-465252411
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The lber library is now required, see also:
-https://bugs.archlinux.org/task/27509
----
- pkgs/servers/mail/exim/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/mail/exim/default.nix b/pkgs/servers/mail/exim/default.nix
-index f4581023c064..60ff9cab2d3d 100644
---- a/pkgs/servers/mail/exim/default.nix
-+++ b/pkgs/servers/mail/exim/default.nix
-@@ -47,8 +47,8 @@ stdenv.mkDerivation rec {
-       ${stdenv.lib.optionalString enableLDAP ''
-         s:^# \(LDAP_LIB_TYPE=OPENLDAP2\)$:\1:
-         s:^# \(LOOKUP_LDAP=yes\)$:\1:
--        s:^\(LOOKUP_LIBS\)=\(.*\):\1=\2 -lldap:
--        s:^# \(LOOKUP_LIBS\)=.*:\1=-lldap:
-+        s:^\(LOOKUP_LIBS\)=\(.*\):\1=\2 -lldap -llber:
-+        s:^# \(LOOKUP_LIBS\)=.*:\1=-lldap -llber:
-       ''}
-       ${stdenv.lib.optionalString enableMySQL ''
-         s:^# \(LOOKUP_MYSQL=yes\)$:\1:
+Ah, log from my Hydra:
+```
+<3>gcc -o exim
+<3>/nix/store/x1ppmzlkafk8p47bknfa116b34ljwhz5-binutils-2.30/bin/ld: lookups/lookups.a(ldap.o): undefined reference to symbol 'ber_pvt_opt_on'
+<3>/nix/store/hdizpwklxl3145bkyyzi7ypv5ig4nqdn-openldap-2.4.46/lib/liblber-2.4.so.2: error adding symbols: DSO missing from command line
+<3>collect2: error: ld returned 1 exit status
+<3>make[1]: *** [Makefile:629: exim] Error 1
+<3>make[1]: Leaving directory '/build/exim-4.91/build-Linux-x86_64'
+<3>make: *** [Makefile:35: all] Error 2
+<3>builder for '/nix/store/mjmq0n19w66yyzmal1vyqs8vyyckdg88-exim-4.91.drv' failed with exit code 2
+```
