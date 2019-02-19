@@ -1,95 +1,66 @@
-From: "Jorge Acereda" <jacereda@gmail.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacs: avoid xorg build dependency
-Date: Tue, 19 Feb 2019 20:58:55 +0000
-Message-ID: <56066.patch.26660a47decd@nixpkgs.nixlore.dev>
-In-Reply-To: <56066@nixpkgs.nixlore.dev>
-References: <56066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: assemble all `fetchurlBoot` uses in overrides to `fetchurl`
+Date: Tue, 19 Feb 2019 21:16:50 +0000
+Message-ID: <56067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56066/commits/26660a47decd4dcc7c4bda147175a472abf988be
-X-GitHub-Login: jacereda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56067
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/emacs/wrapper.nix | 11 +++++++----
- pkgs/top-level/all-packages.nix      |  1 -
- pkgs/top-level/emacs-packages.nix    |  4 ++--
- 3 files changed, 9 insertions(+), 7 deletions(-)
+# What?
 
-diff --git a/pkgs/build-support/emacs/wrapper.nix b/pkgs/build-support/emacs/wrapper.nix
-index e161daffbd37..8bd94a03d742 100644
---- a/pkgs/build-support/emacs/wrapper.nix
-+++ b/pkgs/build-support/emacs/wrapper.nix
-@@ -32,7 +32,7 @@ in customEmacsPackages.emacsWithPackages (epkgs: [ epkgs.evil epkgs.magit ])
- 
- */
- 
--{ lib, lndir, makeWrapper, runCommand, stdenv }: self:
-+{ lib, makeWrapper, runCommand, stdenv }: self:
- 
- with lib; let inherit (self) emacs; in
- 
-@@ -47,13 +47,13 @@ in
- 
- stdenv.mkDerivation {
-   name = (appendToName "with-packages" emacs).name;
--  nativeBuildInputs = [ emacs lndir makeWrapper ];
-+  nativeBuildInputs = [ emacs makeWrapper ];
-   inherit emacs explicitRequires;
- 
-   # Store all paths we want to add to emacs here, so that we only need to add
-   # one path to the load lists
-   deps = runCommand "emacs-packages-deps"
--   { inherit explicitRequires lndir emacs; }
-+   { inherit explicitRequires emacs; }
-    ''
-      findInputsOld() {
-          local pkg="$1"; shift
-@@ -105,7 +105,10 @@ stdenv.mkDerivation {
- 
-        # Add the path to the search path list, but only if it exists
-        if [[ -d "$pkg/$origin_path" ]]; then
--         $lndir/bin/lndir -silent "$pkg/$origin_path" "$out/$dest_path"
-+         for i in `cd "$pkg/$origin_path" && find . -not -type d | cut -c 3-` ; do
-+           install -d `dirname "$out/$dest_path/$i"`
-+           ln -sf "$pkg/$origin_path/$i" "$out/$dest_path/$i"
-+         done
-        fi
-      }
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2dd4e5465bda..46471555b3df 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16917,7 +16917,6 @@ in
-     inherit lib newScope stdenv;
-     inherit fetchFromGitHub fetchgit fetchhg fetchurl fetchpatch;
-     inherit emacs texinfo makeWrapper runCommand writeText;
--    inherit (xorg) lndir;
- 
-     trivialBuild = callPackage ../build-support/emacs/trivial.nix {
-       inherit emacs;
-diff --git a/pkgs/top-level/emacs-packages.nix b/pkgs/top-level/emacs-packages.nix
-index 9151975bec75..9c70e1de0860 100644
---- a/pkgs/top-level/emacs-packages.nix
-+++ b/pkgs/top-level/emacs-packages.nix
-@@ -34,7 +34,7 @@
- 
- { lib, newScope, stdenv, fetchurl, fetchgit, fetchFromGitHub, fetchhg, fetchpatch, runCommand, writeText
- 
--, emacs, texinfo, lndir, makeWrapper
-+, emacs, texinfo, makeWrapper
- , trivialBuild
- , melpaBuild
- 
-@@ -60,7 +60,7 @@ let
-   orgPackages = import ../applications/editors/emacs-modes/org-packages.nix { };
- 
-   emacsWithPackages = import ../build-support/emacs/wrapper.nix {
--    inherit lib lndir makeWrapper stdenv runCommand;
-+    inherit lib makeWrapper stdenv runCommand;
-   };
- 
-   packagesFun = self: with self; {
+This kills top-level `fetchurlBoot` attribute and isolates rest of the uses to `stdenv`, normal `fetchurl` and one Darwin reference I don't touch because I can't test it.
+
+Note that this change _is_ a noop for `nix-env -qaP --out-path` diff. `nix-env -qaP --drv-path` diff is huge because everything that depends on curl itself and anything curl itself depends on will evaluate to new derivations. I.e. this changes a lot of .drvs but does zero rebuilds.
+
+Stuff referencing `pkgsCross` works as before, so I declare this not breaking anything. Before rebase I was running on top of this for 3 months or so.
+
+# Why?
+
+`fetchurlBoot` got in the way of clean breaking of dependency cycles for my `doCheckByDefault` thingy (#39464), I got pissed and (mostly) killed it.
+
+# `git log`
+
+- treewide: assemble all `fetchurlBoot` uses in overrides to `fetchurl` itself
+
+  The only outside-curl uses of `fetchurlBoot` left are `stdenv`
+  and `apple-source-releases`. The latter one can probably be removed
+  too, but I can't test it.
+
+  Pros:
+
+  - Aggregates all behind-the-scenes insanity in a single place.
+
+  Cons:
+
+  - At the cost of 10 more derivations (but 0 new outpaths).
+
+# `nix-instantiate` environment
+
+- Host OS: Linux 4.9, SLNOS 19.03
+- Nix: nix-env (Nix) 2.1.3
+- Multi-user: yes
+- Sandbox: yes
+- NIXPKGS_CONFIG:
+
+```nix
+{
+  checkMeta = true;
+  doCheckByDefault = true;
+}
+```
+
+# `nix-env -qaP --out-path` diffs
+
+- On x86_64-linux: noop
+- On aarch64-linux: noop
+- On x86_64-darwin: noop
+
+/cc @Ericson2314 @matthewbauer @7c6f434c
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56067
+base-commit: e0a927556b9655c7feaa73af8b10f01751a24060
