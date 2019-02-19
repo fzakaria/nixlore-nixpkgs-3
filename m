@@ -1,27 +1,27 @@
 From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] ethminer: init at 0.18.0-rc.0
-Date: Tue, 19 Feb 2019 21:25:15 +0000
-Message-ID: <55422.rc258236048@nixpkgs.nixlore.dev>
-In-Reply-To: <55422.patch.3325773754f8@nixpkgs.nixlore.dev>
-References: <55422@nixpkgs.nixlore.dev> <55422.patch.3325773754f8@nixpkgs.nixlore.dev>
+Date: Tue, 19 Feb 2019 21:26:23 +0000
+Message-ID: <55422.rc258236449@nixpkgs.nixlore.dev>
+In-Reply-To: <55422.patch.3bfff36bdc05@nixpkgs.nixlore.dev>
+References: <55422@nixpkgs.nixlore.dev> <55422.patch.3bfff36bdc05@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55422#discussion_r258236048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55422#discussion_r258236449
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/ethminer.nix b/nixos/modules/services/misc/ethminer.nix
-> @@ -0,0 +1,109 @@
+> diff --git a/pkgs/tools/misc/ethminer/default.nix b/pkgs/tools/misc/ethminer/default.nix
+> @@ -0,0 +1,64 @@
 > [...]
-> +    systemd.services.ethminer = {
-> +      path = [ pkgs.cudatoolkit ];
-> +      description = "ethminer ethereum mining service";
-> +      wantedBy = [ "multi-user.target" ];
+> +      fetchSubmodules = true;
+> +    };
 > +
-> +      serviceConfig = {
-> +        DynamicUser = true;
-> +        ExecStartPost = "+${pkgs.linuxPackages.nvidia_x11.bin}/bin/nvidia-smi -pl ${toString cfg.power}";
+> +  # NOTE: dbus is broken
+> +  cmakeFlags = [
+> +    "-DHUNTER_ENABLED=OFF"
+> +    "-DETHASHCUDA=ON"
+> +    "-DCMAKE_INSTALL_PREFIX=./install"
 
-please use `config.boot.kernelPackages` instead of `pkgs.linuxPackages`. This will automatically use a version built with the right kernel.
+I think that if you remove this line, the installPhase will become unnecessary.
