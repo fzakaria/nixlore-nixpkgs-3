@@ -1,27 +1,33 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add and enable Bolt to support Thunderbolt 3 settings in GNOME
-Date: Tue, 19 Feb 2019 12:33:20 +0000
-Message-ID: <56046.rc258018818@nixpkgs.nixlore.dev>
-In-Reply-To: <56046.patch.c2a1d01a4b4b@nixpkgs.nixlore.dev>
-References: <56046@nixpkgs.nixlore.dev> <56046.patch.c2a1d01a4b4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gotop: 1.7.1 -> 2.0.1
+Date: Tue, 19 Feb 2019 12:34:05 +0000
+Message-ID: <56049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56046#discussion_r258018818
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56049
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/bolt/default.nix b/pkgs/os-specific/linux/bolt/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +    rev = "${version}";
-> +    sha256 = "0xn2c31kcjh1j76gq1qrcxwjyjyqnsxygkfrvh3xk07qc92f99xd";
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    meson ninja pkgconfig umockdev
-> +    git asciidoc libxml2 libxslt docbook_xml_dtd_45 docbook_xsl
-> +    (python3.withPackages
+###### Motivation for this change
 
-Maybe these should go to `checkInputs`?
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56049
+base-commit: 580f5b07162602bd97a0a7a5b96ff899f5a6a04e
