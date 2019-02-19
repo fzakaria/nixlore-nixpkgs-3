@@ -1,44 +1,46 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] opensubdiv: move defaults to package file
-Date: Tue, 19 Feb 2019 01:02:33 +0000
-Message-ID: <56026.patch.73b257743866@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] xgboost: move defaults to package file
+Date: Tue, 19 Feb 2019 01:02:34 +0000
+Message-ID: <56026.patch.fa4b98ed6e20@nixpkgs.nixlore.dev>
 In-Reply-To: <56026@nixpkgs.nixlore.dev>
 References: <56026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56026/commits/73b257743866b22b4f0f5b4e8875ef6c0feea96e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56026/commits/fa4b98ed6e20ed87006daab312834e113e09d9e3
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/opensubdiv/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix                   | 1 -
- 2 files changed, 2 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/xgboost/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix                | 4 +---
+ 2 files changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/opensubdiv/default.nix b/pkgs/development/libraries/opensubdiv/default.nix
-index 614df6fb063e..57f1c9830a68 100644
---- a/pkgs/development/libraries/opensubdiv/default.nix
-+++ b/pkgs/development/libraries/opensubdiv/default.nix
-@@ -1,6 +1,6 @@
--{ lib, stdenv, fetchFromGitHub, cmake, pkgconfig, xorg, libGLU
-+{ config, lib, stdenv, fetchFromGitHub, cmake, pkgconfig, xorg, libGLU
- , libGL, glew, ocl-icd, python3
+diff --git a/pkgs/development/libraries/xgboost/default.nix b/pkgs/development/libraries/xgboost/default.nix
+index ad1cc2efc879..b4c79d7f8164 100644
+--- a/pkgs/development/libraries/xgboost/default.nix
++++ b/pkgs/development/libraries/xgboost/default.nix
+@@ -1,5 +1,5 @@
+-{ stdenv, lib, fetchgit, cmake
 -, cudaSupport ? false, cudatoolkit
++{ config, stdenv, lib, fetchgit, cmake
 +, cudaSupport ? config.cudaSupport or false, cudatoolkit
- , darwin
+ , ncclSupport ? false, nccl
+ , llvmPackages
  }:
- 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 394b134a7a8c..890e26862835 100644
+index 890e26862835..92bf93e95ff5 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -11866,7 +11866,6 @@ in
-   openssl-chacha = callPackage ../development/libraries/openssl/chacha.nix { };
+@@ -12993,9 +12993,7 @@ in
  
-   opensubdiv = callPackage ../development/libraries/opensubdiv {
+   xalanc = callPackage ../development/libraries/xalanc {};
+ 
+-  xgboost = callPackage ../development/libraries/xgboost {
 -    cudaSupport = config.cudaSupport or false;
-     cmake = cmake_2_8;
-   };
+-  };
++  xgboost = callPackage ../development/libraries/xgboost { };
+ 
+   xgeometry-select = callPackage ../tools/X11/xgeometry-select { };
  
