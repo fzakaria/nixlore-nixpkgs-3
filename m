@@ -1,52 +1,15 @@
-From: "Ben Gamari" <ben@smart-cactus.org>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/gitlab: Introduce database pool size option
-Date: Tue, 19 Feb 2019 22:23:20 +0000
-Message-ID: <56072.patch.bd5ba09b79eb@nixpkgs.nixlore.dev>
-In-Reply-To: <56072@nixpkgs.nixlore.dev>
-References: <56072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: 239.20190110 -> 239.20190219
+Date: Tue, 19 Feb 2019 22:23:35 +0000
+Message-ID: <56071.c465335693@nixpkgs.nixlore.dev>
+In-Reply-To: <56071@nixpkgs.nixlore.dev>
+References: <56071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56072/commits/bd5ba09b79eb6012aef0a05dd51acf63ad7b71da
-X-GitHub-Login: bgamari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56071#issuecomment-465335693
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As well as a extraDatabaseConfig option.
----
- nixos/modules/services/misc/gitlab.nix | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-index 769a9526cf64..6d8741ae5f43 100644
---- a/nixos/modules/services/misc/gitlab.nix
-+++ b/nixos/modules/services/misc/gitlab.nix
-@@ -22,7 +22,8 @@ let
-       password = cfg.databasePassword;
-       username = cfg.databaseUsername;
-       encoding = "utf8";
--    };
-+      pool = cfg.databasePool;
-+    } // cfg.extraDatabaseConfig;
-   };
- 
-   gitalyToml = pkgs.writeText "gitaly.toml" ''
-@@ -253,6 +254,18 @@ in {
-         description = "Gitlab database user.";
-       };
- 
-+      databasePool = mkOption {
-+        type = types.int;
-+        default = 5;
-+        description = "Database connection pool size.";
-+      };
-+
-+      extraDatabaseConfig = mkOption {
-+        type = types.attrs;
-+        default = {};
-+        description = "Extra configuration in config/database.yml.";
-+      };
-+
-       host = mkOption {
-         type = types.str;
-         default = config.networking.hostName;
+Rebased and retargeted to `staging-next` because `staging` seems to be broken.
