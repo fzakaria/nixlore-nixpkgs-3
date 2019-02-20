@@ -1,37 +1,45 @@
-From: "Simon Lackerbauer" <simon@lackerbauer.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] atlassian-jira: 7.13.0 -> 8.0.1
-Date: Wed, 20 Feb 2019 10:10:40 +0000
-Message-ID: <56084.patch.e2b47525962e@nixpkgs.nixlore.dev>
-In-Reply-To: <56084@nixpkgs.nixlore.dev>
-References: <56084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildEnv: improve file check to avoid false-positives
+Date: Wed, 20 Feb 2019 10:11:24 +0000
+Message-ID: <56085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56084/commits/e2b47525962e05ad1fe596c73140d96b7e1bea5a
-X-GitHub-Login: ciil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56085
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/atlassian/jira.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/atlassian/jira.nix b/pkgs/servers/atlassian/jira.nix
-index 8e11ef6163cc..3c7c0dc6156a 100644
---- a/pkgs/servers/atlassian/jira.nix
-+++ b/pkgs/servers/atlassian/jira.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "atlassian-jira-${version}";
--  version = "7.13.0";
-+  version = "8.0.1";
- 
-   src = fetchurl {
--    url = "https://downloads.atlassian.com/software/jira/downloads/atlassian-jira-software-${version}.tar.gz";
--    sha256 = "1dra5h8lgqwzhs95br8x34c5pcrkgrkmpyhiq9vbayf1aarjxfnq";
-+    url = "https://product-downloads.atlassian.com/software/jira/downloads/atlassian-jira-software-${version}.tar.gz";
-+    sha256 = "0cf0j781k23fs3jzrd4ranzvqnhdnza8dbaqxx31dk3p7c7168bw";
-   };
- 
-   phases = [ "unpackPhase" "buildPhase" "installPhase" "fixupPhase" ];
+The original change in #55372 was supposed to fix the case where a store
+path which is a file should be placed into `buildEnv` which broke with a
+fairly misleading Perl error.
+
+Unfortunately this introduced a regression, `findFiles` can have targets
+that are files if the file isn't a store path. Rather than adding more
+obscure checks with probably further regressions, I figured that it's
+better to replicate the behavior of `lib.isStorePath` and explicitly
+check if the store path is a file and break in this case only.
+
+This should also fix recent staging issues.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56085
+base-commit: c9b14043f0e66fff8facd866c0786b414e0765c1
