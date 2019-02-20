@@ -1,25 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] haskell.packages.ghc822/844: Fix configuration and build of GHC822/844
-Date: Wed, 20 Feb 2019 13:07:42 +0000
-Message-ID: <55703.rc258472378@nixpkgs.nixlore.dev>
-In-Reply-To: <55703.patch.8ac68b621d2c@nixpkgs.nixlore.dev>
-References: <55703@nixpkgs.nixlore.dev> <55703.patch.8ac68b621d2c@nixpkgs.nixlore.dev>
+Subject: Re: pycurl tests fail on one machine but work on another
+Date: Wed, 20 Feb 2019 13:08:07 +0000
+Message-ID: <55945.c465566521@nixpkgs.nixlore.dev>
+In-Reply-To: <55945@nixpkgs.nixlore.dev>
+References: <55945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55703#discussion_r258472378
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55945#issuecomment-465566521
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.2.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.2.x.nix
-> @@ -43,9 +44,35 @@ self: super: {
->    text = self.text_1_2_3_1;
-> 
->    # Make sure we can still build Cabal 1.x.
-> -  Cabal_1_24_2_0 = overrideCabal super.Cabal_1_24_2_0 (drv: {
-> -    prePatch = "sed -i -e 's/process.*< 1.5,/process,/g' Cabal.cabal";
-> -  });
-> +  Cabal_1_24_2_0 = self.callPackage
-
-What is the point of that change? I don't see what this is supposed to accomplish?
+Duplicate of https://github.com/NixOS/nixpkgs/issues/55637?
