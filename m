@@ -1,19 +1,15 @@
-From: "karolchmist" <karolchmist@users.noreply.github.com>
+From: "timor" <timor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ProtonMail Desktop-Bridge 1.1.0 segmentation fault
-Date: Wed, 20 Feb 2019 14:48:29 +0000
-Message-ID: <54457.c465607514@nixpkgs.nixlore.dev>
-In-Reply-To: <54457@nixpkgs.nixlore.dev>
-References: <54457@nixpkgs.nixlore.dev>
+Subject: Re: Can't remove channel with nix-channel
+Date: Wed, 20 Feb 2019 17:59:16 +0000
+Message-ID: <54313.c465688172@nixpkgs.nixlore.dev>
+In-Reply-To: <54313@nixpkgs.nixlore.dev>
+References: <54313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54457#issuecomment-465607514
-X-GitHub-Login: karolchmist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54313#issuecomment-465688172
+X-GitHub-Login: timor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @lightdiscord, yes it works for me (both package.nix and package-update.nix). 
-
-For fun I tried as well with libsForQt512, and it crashed for each version, so it is qt5.12 that's causing it.
-
-Thank you for your help!
+I think you executed the original `nix-channel --add` as root.  Did you also check `nix-channel --list` as root?  (I remember being confused by this at first)
