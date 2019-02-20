@@ -1,15 +1,15 @@
-From: "endgame" <endgame@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchFromGitHub output changed -- cannot build lua-mode
-Date: Wed, 20 Feb 2019 03:44:45 +0000
-Message-ID: <54641.c465409894@nixpkgs.nixlore.dev>
-In-Reply-To: <54641@nixpkgs.nixlore.dev>
-References: <54641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: link libXcursor when using lucid toolkit
+Date: Wed, 20 Feb 2019 03:50:30 +0000
+Message-ID: <54916.merged.1550634630@nixpkgs.nixlore.dev>
+In-Reply-To: <54916@nixpkgs.nixlore.dev>
+References: <54916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54641#issuecomment-465409894
-X-GitHub-Login: endgame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54916
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any progress on this? While I can at least hack around the expected hash for lua-mode, it's a bit sad to have a bug like this as we head into 19.03.
+Merged into master as d6d5795ed9dd0cf246a9fa25fb034164527a2ed8.
