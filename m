@@ -1,27 +1,29 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python: qiskit: 0.6.1 -> 0.7.3
-Date: Wed, 20 Feb 2019 12:16:22 +0000
-Message-ID: <56078.rc258454857@nixpkgs.nixlore.dev>
-In-Reply-To: <56078.patch.a01e91f0438c@nixpkgs.nixlore.dev>
-References: <56078@nixpkgs.nixlore.dev> <56078.patch.a01e91f0438c@nixpkgs.nixlore.dev>
+Date: Wed, 20 Feb 2019 12:16:55 +0000
+Message-ID: <56078.rc258455029@nixpkgs.nixlore.dev>
+In-Reply-To: <56078.patch.d3012ffe0728@nixpkgs.nixlore.dev>
+References: <56078@nixpkgs.nixlore.dev> <56078.patch.d3012ffe0728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56078#discussion_r258454857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56078#discussion_r258455029
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/qiskit-aer/default.nix b/pkgs/development/python-modules/qiskit-aer/default.nix
-> @@ -0,0 +1,53 @@
+> diff --git a/pkgs/development/python-modules/qiskit-terra/default.nix b/pkgs/development/python-modules/qiskit-terra/default.nix
+> @@ -0,0 +1,69 @@
 > [...]
+> +  ];
 > +
-> +buildPythonPackage rec {
-> +  pname = "qiskit-aer";
-> +  version = "0.1.1";
+> +  checkInputs = [
+> +    vcrpy
+> +    jupyter
+> +  ];
 > +
-> +  disabled = !isPy3k;
-> +
-> +  src = fetchFromGitHub {
+> +  checkPhase = "QISKIT_TESTS=skip_online python -m unittest discover -s test";
 
-Why not `fetchPyPI`? Please add an inline comment.
+```suggestion
+  checkPhase = "QISKIT_TESTS=skip_online ${python.interpreter} -m unittest discover -s test";
+```
