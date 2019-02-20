@@ -1,13 +1,13 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] dasht: init at v2.3.0
-Date: Wed, 20 Feb 2019 19:45:10 +0000
-Message-ID: <56099.rc258647296@nixpkgs.nixlore.dev>
+Date: Wed, 20 Feb 2019 19:48:35 +0000
+Message-ID: <56099.rc258648570@nixpkgs.nixlore.dev>
 In-Reply-To: <56099.rc258623232@nixpkgs.nixlore.dev>
 References: <56099@nixpkgs.nixlore.dev> <56099.rc258623232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56099#discussion_r258647296
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56099#discussion_r258648570
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,15 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  propagatedBuildInputs = [
 
-The problem is that the bash scripts need the tools in $PATH... don't know what the right approach here is...
+something like:
+```nix
+{
+  deps = lib.makeBinPath (with pkgs; [ sqlite foo1 foo2 (placeholder "out") ]);
+  postInstall = ''
+    for i in $out/bin/*; do
+      wrapProgram $i --prefix PATH : ${deps};
+    done;
+  '';
+}
+```
+(untested)
