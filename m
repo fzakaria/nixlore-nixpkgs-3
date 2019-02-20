@@ -1,15 +1,28 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] all-packages.nix: introduce and use `dontRecurseIntoAttrs`
-Date: Wed, 20 Feb 2019 20:59:41 +0000
-Message-ID: <56105.c465751774@nixpkgs.nixlore.dev>
-In-Reply-To: <56105@nixpkgs.nixlore.dev>
-References: <56105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dasht: init at v2.3.0
+Date: Wed, 20 Feb 2019 21:00:11 +0000
+Message-ID: <56099.rc258673469@nixpkgs.nixlore.dev>
+In-Reply-To: <56099.rc258623232@nixpkgs.nixlore.dev>
+References: <56099@nixpkgs.nixlore.dev> <56099.rc258623232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56105#issuecomment-465751774
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56099#discussion_r258673469
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also /cc @7c6f434c, as usual
+> diff --git a/pkgs/tools/misc/dasht/default.nix b/pkgs/tools/misc/dasht/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner  = "sunaku";
+> +    repo   = "dasht";
+> +    rev    = "v${version}";
+> +    sha256 = "0d0pcjalba58nvxdgn39m4b6n9ifajf3ygyjaqgvzwxzgpzw0a60";
+> +  };
+> +
+> +  propagatedBuildInputs = [
+
+can you check the value of PATH in the wrapper ? By reading the script it really takes it from
+the PATH, so it should work.
