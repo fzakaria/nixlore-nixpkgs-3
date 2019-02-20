@@ -1,27 +1,17 @@
-From: "nand0p" <nand0p@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ethminer: init at 0.18.0-rc.0
-Date: Tue, 19 Feb 2019 23:42:33 +0000
-Message-ID: <55422.rc258278740@nixpkgs.nixlore.dev>
-In-Reply-To: <55422.rc257520543@nixpkgs.nixlore.dev>
-References: <55422@nixpkgs.nixlore.dev> <55422.rc257520543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Nixos manual: error out on missing IDs
+Date: Wed, 20 Feb 2019 04:25:53 +0000
+Message-ID: <55436.r205571920@nixpkgs.nixlore.dev>
+In-Reply-To: <55436@nixpkgs.nixlore.dev>
+References: <55436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55422#discussion_r258278740
-X-GitHub-Login: nand0p
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55436#pullrequestreview-205571920
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/ethminer.nix b/nixos/modules/services/misc/ethminer.nix
-> @@ -0,0 +1,136 @@
-> [...]
-> +        type = types.int;
-> +        default = 1000;
-> +        description = "time to recheck.";
-> +      };
-> +
-> +      toolkit = mkOption {
-> +        type = types.string;
-> +        default = "cuda";
+Approved.
 
-i think it has to be either cuda or opencl, not both. if i am misunderstanding, perhaps an example?
+Reviewed-by: matthewbauer <matthewbauer@users.noreply.github.com>
