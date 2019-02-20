@@ -1,27 +1,35 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dasht: init at v2.3.0
-Date: Wed, 20 Feb 2019 20:41:17 +0000
-Message-ID: <56099.rc258666896@nixpkgs.nixlore.dev>
-In-Reply-To: <56099.rc258623232@nixpkgs.nixlore.dev>
-References: <56099@nixpkgs.nixlore.dev> <56099.rc258623232@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zola: 0.5.0 -> 0.5.1
+Date: Wed, 20 Feb 2019 20:43:56 +0000
+Message-ID: <56104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56099#discussion_r258666896
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56104
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/dasht/default.nix b/pkgs/tools/misc/dasht/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner  = "sunaku";
-> +    repo   = "dasht";
-> +    rev    = "v${version}";
-> +    sha256 = "0d0pcjalba58nvxdgn39m4b6n9ifajf3ygyjaqgvzwxzgpzw0a60";
-> +  };
-> +
-> +  propagatedBuildInputs = [
+###### Motivation for this change
 
-The problem is then, that `dasht` does not found the other `dasht-*` programs... hmmmh....
+[Release 0.5.1](https://github.com/getzola/zola/blob/master/CHANGELOG.md#051-2018-12-14)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56104
+base-commit: bba6de611a6b22062546c1d98b990028c957add9
