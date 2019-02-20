@@ -1,50 +1,46 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/25] ahoviewer: move defaults to package file
-Date: Wed, 20 Feb 2019 11:23:53 +0000
-Message-ID: <56088.patch.36a0ec673b61@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/25] zathura: move defaults to package file
+Date: Wed, 20 Feb 2019 11:23:54 +0000
+Message-ID: <56088.patch.46107a6a8037@nixpkgs.nixlore.dev>
 In-Reply-To: <56088@nixpkgs.nixlore.dev>
 References: <56088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56088/commits/36a0ec673b6125582333fb37325cd6be38ad437f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56088/commits/46107a6a80379dbe42b3d2416ba53b48e4d29162
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/ahoviewer/default.nix | 8 ++++----
- pkgs/top-level/all-packages.nix                  | 4 +---
- 2 files changed, 5 insertions(+), 7 deletions(-)
+ pkgs/applications/misc/zathura/default.nix | 4 +++-
+ pkgs/top-level/all-packages.nix            | 4 +---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/graphics/ahoviewer/default.nix b/pkgs/applications/graphics/ahoviewer/default.nix
-index 596570092a94..5210af4df7ad 100644
---- a/pkgs/applications/graphics/ahoviewer/default.nix
-+++ b/pkgs/applications/graphics/ahoviewer/default.nix
-@@ -1,7 +1,7 @@
--{ stdenv, fetchFromGitHub, pkgconfig, libconfig,
--  gtkmm2, glibmm, libxml2, libsecret, curl, libzip,
--  librsvg, gst_all_1, autoreconfHook, makeWrapper,
--  useUnrar ? false, unrar
-+{ config, stdenv, fetchFromGitHub, pkgconfig, libconfig
-+, gtkmm2, glibmm, libxml2, libsecret, curl, libzip
-+, librsvg, gst_all_1, autoreconfHook, makeWrapper
-+, useUnrar ? config.ahoviewer.useUnrar or false, unrar
- }:
+diff --git a/pkgs/applications/misc/zathura/default.nix b/pkgs/applications/misc/zathura/default.nix
+index e67bebb37100..315df5639466 100644
+--- a/pkgs/applications/misc/zathura/default.nix
++++ b/pkgs/applications/misc/zathura/default.nix
+@@ -1,4 +1,6 @@
+-{ pkgs, useMupdf ? true, synctexSupport ? true }:
++{ config, pkgs
++, useMupdf ? config.zathura.useMupdf or true
++, synctexSupport ? true }:
  
- assert useUnrar -> unrar != null;
+ let
+   callPackage = pkgs.newScope self;
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cc3e5416d853..c2209574c419 100644
+index c2209574c419..72ecb119fc00 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -16030,9 +16030,7 @@ in
+@@ -20362,9 +20362,7 @@ in
+     boost = boost160;
+   };
  
-   agedu = callPackage ../tools/misc/agedu { };
- 
--  ahoviewer = callPackage ../applications/graphics/ahoviewer {
--    useUnrar = config.ahoviewer.useUnrar or false;
+-  zathura = callPackage ../applications/misc/zathura {
+-    useMupdf = config.zathura.useMupdf or true;
 -  };
-+  ahoviewer = callPackage ../applications/graphics/ahoviewer { };
++  zathura = callPackage ../applications/misc/zathura { };
  
-   airwave = callPackage ../applications/audio/airwave { };
- 
+   zeroc_ice = callPackage ../development/libraries/zeroc-ice {
+     inherit (darwin.apple_sdk.frameworks) Security;
