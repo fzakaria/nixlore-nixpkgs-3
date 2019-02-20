@@ -1,27 +1,25 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "dguibert" <dguibert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fltrdr: init at 0.1.0
-Date: Wed, 20 Feb 2019 08:12:52 +0000
-Message-ID: <56048.rc258371099@nixpkgs.nixlore.dev>
-In-Reply-To: <56048.rc258105278@nixpkgs.nixlore.dev>
-References: <56048@nixpkgs.nixlore.dev> <56048.rc258105278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paraview: 5.5.2 -> 5.6.0
+Date: Wed, 20 Feb 2019 08:15:02 +0000
+Message-ID: <56041.c465470424@nixpkgs.nixlore.dev>
+In-Reply-To: <56041@nixpkgs.nixlore.dev>
+References: <56041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56048#discussion_r258371099
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56041#issuecomment-465470424
+X-GitHub-Login: dguibert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/fltrdr/default.nix b/pkgs/tools/misc/fltrdr/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +      searching text. The program has a play mode that moves the reader forward
-> +      one word at a time, along with a configurable words per minute (WPM),
-> +      setting.
-> +    '';
-> +
-> +    platforms  = platforms.linux; # can only test linux
-> +    license    = licenses.mit;
-> +    maintainer = [ stdenv.maintainers.matthiasbeyer ];
+Sorry I was not clear. Yes it builds fine and the error is in runtime. On my machine the GPU driver does not provide OpenGL 3.2:
+`$ glxinfo | grep "\(renderer\|version\)"`
 
-should also be `maintainers = [ maintainers.matthiasbeyer ];` and not maintainer in singular. Otherwise it breaks eval.
+OpenGL renderer string: NV43
+GLX version: 1.4
+    Max core profile version: 0.0
+    Max compat profile version: 2.1
+    Max GLES1 profile version: 1.1
+    Max GLES[23] profile version: 2.0
+OpenGL version string: 2.1 Mesa 18.3.1
+OpenGL ES profile shading language version string: OpenGL ES GLSL ES 1.0.16
