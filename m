@@ -1,35 +1,37 @@
-From: "pmiddend" <pmiddend@users.noreply.github.com>
+From: "Philipp Middendorf" <middendorf@plapadoo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xorg.libXau: 1.0.8 -> 1.0.9
-Date: Wed, 20 Feb 2019 21:09:24 +0000
-Message-ID: <56107@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xorg.libXau: 1.0.8 -> 1.0.9
+Date: Wed, 20 Feb 2019 21:09:25 +0000
+Message-ID: <56107.patch.18fbbaf09e08@nixpkgs.nixlore.dev>
+In-Reply-To: <56107@nixpkgs.nixlore.dev>
+References: <56107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56107/commits/18fbbaf09e08d6c10dfee60412306acf4fc524a5
 X-GitHub-Login: pmiddend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This came out 10 days ago. The changelog indicates security fixes.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/x11/xorg/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56107
-base-commit: 2a81eceeba6d9b0499c0a9dc569921765321cdd0
+diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
+index 90ebe4fad44b..6a653a9cc9d4 100644
+--- a/pkgs/servers/x11/xorg/default.nix
++++ b/pkgs/servers/x11/xorg/default.nix
+@@ -729,11 +729,11 @@ lib.makeScope newScope (self: with self; {
+   }) {};
+ 
+   libXau = callPackage ({ stdenv, pkgconfig, fetchurl, xorgproto }: stdenv.mkDerivation {
+-    name = "libXau-1.0.8";
++    name = "libXau-1.0.9";
+     builder = ./builder.sh;
+     src = fetchurl {
+-      url = mirror://xorg/individual/lib/libXau-1.0.8.tar.bz2;
+-      sha256 = "1wm4pv12f36cwzhldpp7vy3lhm3xdcnp4f184xkxsp7b18r7gm7x";
++      url = mirror://xorg/individual/lib/libXau-1.0.9.tar.bz2;
++      sha256 = "1v3krc6x0zliaa66qq1bf9j60x5nqfy68v8axaiglxpnvgqcpy6c";
+     };
+     hardeningDisable = [ "bindnow" "relro" ];
+     nativeBuildInputs = [ pkgconfig ];
