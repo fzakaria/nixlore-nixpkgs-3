@@ -1,38 +1,26 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dasht: init at v2.3.0
-Date: Wed, 20 Feb 2019 19:48:35 +0000
-Message-ID: <56099.rc258648570@nixpkgs.nixlore.dev>
-In-Reply-To: <56099.rc258623232@nixpkgs.nixlore.dev>
-References: <56099@nixpkgs.nixlore.dev> <56099.rc258623232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xavs: build on darwin
+Date: Wed, 20 Feb 2019 19:59:24 +0000
+Message-ID: <56070.rc258652726@nixpkgs.nixlore.dev>
+In-Reply-To: <56070.patch.23b1ab4b102d@nixpkgs.nixlore.dev>
+References: <56070@nixpkgs.nixlore.dev> <56070.patch.23b1ab4b102d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56099#discussion_r258648570
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56070#discussion_r258652726
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/dasht/default.nix b/pkgs/tools/misc/dasht/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner  = "sunaku";
-> +    repo   = "dasht";
-> +    rev    = "v${version}";
-> +    sha256 = "0d0pcjalba58nvxdgn39m4b6n9ifajf3ygyjaqgvzwxzgpzw0a60";
-> +  };
-> +
-> +  propagatedBuildInputs = [
+> diff --git a/pkgs/development/libraries/xavs/default.nix b/pkgs/development/libraries/xavs/default.nix
+> @@ -18,7 +20,15 @@ stdenv.mkDerivation rec {
+>      patchShebangs tools/patcheck
+>      patchShebangs tools/regression-test.pl
+>      patchShebangs tools/xavs-format
+> -  '';
+> +    '' + stdenv.lib.optionalString stdenv.isDarwin ''
+> +    substituteInPlace config.guess --replace 'uname -p' 'uname -m'
+> +    substituteInPlace configure --replace '-O4' '-O3'
+> +    substituteInPlace configure --replace ' -s ' ' '
 
-something like:
-```nix
-{
-  deps = lib.makeBinPath (with pkgs; [ sqlite foo1 foo2 (placeholder "out") ]);
-  postInstall = ''
-    for i in $out/bin/*; do
-      wrapProgram $i --prefix PATH : ${deps};
-    done;
-  '';
-}
-```
-(untested)
+`substituteInPlace` can take multiple replace flags.
