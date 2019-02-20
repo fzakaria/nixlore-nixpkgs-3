@@ -1,45 +1,52 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/25] plex: move defaults to package file
-Date: Wed, 20 Feb 2019 11:23:43 +0000
-Message-ID: <56088.patch.15c52af2fe8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/25] oraclejdk8distro, oraclejdk8psu_distro: move defaults to package file
+Date: Wed, 20 Feb 2019 11:23:44 +0000
+Message-ID: <56088.patch.3a7f3a1119e7@nixpkgs.nixlore.dev>
 In-Reply-To: <56088@nixpkgs.nixlore.dev>
 References: <56088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56088/commits/15c52af2fe8c948b5cbba1717dc38c7ccbd1898e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56088/commits/3a7f3a1119e795d8b9a9886e11bd15c6f2ea386b
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/plex/default.nix   | 4 ++--
- pkgs/top-level/all-packages.nix | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/oraclejdk/jdk-linux-base.nix | 3 ++-
+ pkgs/top-level/all-packages.nix                         | 2 --
+ 2 files changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/plex/default.nix b/pkgs/servers/plex/default.nix
-index cce1f5c6ab09..f94d185910f9 100644
---- a/pkgs/servers/plex/default.nix
-+++ b/pkgs/servers/plex/default.nix
-@@ -1,6 +1,6 @@
--{ stdenv, fetchurl, rpmextract, glibc
-+{ config, stdenv, fetchurl, rpmextract, glibc
- , dataDir ? "/var/lib/plex" # Plex's data directory must be baked into the package due to symlinks.
--, enablePlexPass ? false
-+, enablePlexPass ? config.plex.enablePlexPass or false
- }:
- 
- let
+diff --git a/pkgs/development/compilers/oraclejdk/jdk-linux-base.nix b/pkgs/development/compilers/oraclejdk/jdk-linux-base.nix
+index 4d88f3b97729..8342c9fd3359 100644
+--- a/pkgs/development/compilers/oraclejdk/jdk-linux-base.nix
++++ b/pkgs/development/compilers/oraclejdk/jdk-linux-base.nix
+@@ -17,7 +17,8 @@
+ , installjdk ? true
+ , pluginSupport ? true
+ , installjce ? false
+-, licenseAccepted ? false
++, config
++, licenseAccepted ? config.oraclejdk.accept_license or false
+ , glib
+ , libxml2
+ , libav_0_8
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f5471c2374d0..a847383e0c42 100644
+index a847383e0c42..ec7012ac6916 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4875,7 +4875,7 @@ in
+@@ -7197,14 +7197,12 @@ in
+     (if pluginSupport then appendToName "with-plugin" else x: x)
+       (callPackage ../development/compilers/oraclejdk/jdk8cpu-linux.nix {
+         inherit installjdk pluginSupport;
+-        licenseAccepted = config.oraclejdk.accept_license or false;
+       });
  
-   playbar2 = libsForQt5.callPackage ../applications/audio/playbar2 { };
+   oraclejdk8psu_distro = installjdk: pluginSupport:
+     (if pluginSupport then appendToName "with-plugin" else x: x)
+       (callPackage ../development/compilers/oraclejdk/jdk8psu-linux.nix {
+         inherit installjdk pluginSupport;
+-        licenseAccepted = config.oraclejdk.accept_license or false;
+       });
  
--  plex = callPackage ../servers/plex { enablePlexPass = config.plex.enablePlexPass or false; };
-+  plex = callPackage ../servers/plex { };
- 
-   plexpy = callPackage ../servers/plexpy { python = python2; };
- 
+   javacard-devkit = pkgsi686Linux.callPackage ../development/compilers/javacard-devkit { };
