@@ -1,91 +1,95 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Demo, RFC] Gentoo-like use-flags
-Date: Wed, 20 Feb 2019 22:00:56 +0000
-Message-ID: <56110@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] lib: generalize callPackageWith and callPackagesWith, add makeOverridableWithUseFlags
+Date: Wed, 20 Feb 2019 22:00:57 +0000
+Message-ID: <56110.patch.f5c886ef20f0@nixpkgs.nixlore.dev>
+In-Reply-To: <56110@nixpkgs.nixlore.dev>
+References: <56110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56110/commits/f5c886ef20f0ec99cdb02dd901e27cad08e3364d
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# What? Why?
-
-With #55129 and following PRs merged nixpkgs can now finally have a working demo implementation of Gentoo-like use-flags of #12877. This is it (well, one of the two, see below).
-
-(Note that I still have some leftovers to #55129, but the current state on master is 90% there already, so this can be demoed now while I have some time to write this.)
-
-Before discussing the technical details, note that the whole point of use-flags is that they cover use cases not covered by overlays and overrides. For instance, it is very hard to maintain a working overlay of headless packages (as `minimal.nix` profile of NixOS dutifully demonstrates, see #29135 for more discussion), but it is almost trivial to make such a thing using use-flags.
-
-#56109 implements "poor man's version" of use-flags by, pretty much, adding `config.common` option (named `config.poorMansUseFlags` there just for fun). It will work, but I feel that merging such an implementation would be unfortunate for several reasons:
-
-- it clashes with use cases of normal `config.*` and overlays,
-- there's no consistent naming of `*Support`, `with*`, etc options in nixpkgs,
-- using such names produces use-flags with mangled package names.
-
-The only proper way to implement use-flags I'm aware of is to write package expressions using the following idiom:
-
-```nix
-{ stdenv, ... }:
-{ pulseaudio ? false }:
-stdenv.mkDerivation { ... }
-```
-
-(See https://github.com/NixOS/nixpkgs/pull/39580#issuecomment-395760219 for an explanation in more words.)
-
-(This idiom also has an advantage of providing a way to turn those use-flags-arguments into NixOS option modules using `lib.setFunctionArgs` if desired, though I don't think such thing is desirable, I think option module should be defined on the top-level similarly to what #39580 wanted to do.)
-
-Anyway, this PR adds all the infra that is needed to implement the latter, better, kind of use-flags and changes everything what needs to be changed for it to work so that the result is a noop.
-
-The main problem there is that calling `callPackage` over an expression of the form
-
-```nix
-{ stdenv, ... }: argument: ...
-```
-
-can't be distinguished from the above idiom for use-flags automatically, so all such uses have to be patched manually.
-
-A cleaner but currently not very likely solution is to split `all-packages.nix` into trivial and non-trivial parts like #50643 tried to do.
-
-Thoughts?
-
-(Btw, SLNOS adds a second `callPackage` similar to the one in this PR and uses that in `all-packages.nix` where needed, but such an implementation is undesirable in the long run, IMHO.)
-
-# `git log`
-
-- lib: generalize callPackageWith and callPackagesWith, add makeOverridableWithUseFlags
-
-- splice.nix: demo working man's use flags
-
-- treewide: change what needs to be changed to make this work
-
-  In short, `callPackage` now can not be replaced with an `import` with
-  some `inherit`s, it's a bit weird w.r.t. functions.
-
-- mpv: make an example use-flag
-
-# `nix-instantiate` environment
-
-- Host OS: Linux 4.9, SLNOS 19.03
-- Nix: nix-env (Nix) 2.1.3
-- Multi-user: yes
-- Sandbox: yes
-- NIXPKGS_CONFIG:
-
-```nix
-{
-  checkMeta = true;
-  doCheckByDefault = true;
-}
-```
-
-# `nix-env -qaP` diffs
-
-- On x86_64-linux: noop
-- On aarch64-linux: noop
-- On x86_64-darwin: noop
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/56110
-base-commit: de2bb1094b7213d0604dc1d978dd1edd209c653e
+ lib/customisation.nix | 25 +++++++++++++++++++++----
+ lib/default.nix       |  7 +++++--
+ 2 files changed, 26 insertions(+), 6 deletions(-)
+
+diff --git a/lib/customisation.nix b/lib/customisation.nix
+index 1f5eb0d11e8b..e7455f8c2ca3 100644
+--- a/lib/customisation.nix
++++ b/lib/customisation.nix
+@@ -83,6 +83,21 @@ rec {
+       }
+       else ff;
+ 
++  /* This function applies use-flags to packages of the following form
++
++       { stdenv, ... }:
++       { useFlag ? true, ... }:
++       stdenv.mkDerivation { };
++
++     while keeping the rest of makeOverridable mechanics intact.
++  */
++  makeOverridableWithUseFlags = useFlags: f: origArgs:
++    let
++      ff = f origArgs;
++      use = builtins.intersectAttrs (lib.functionArgs ff) useFlags;
++    in if lib.isFunction ff
++       then makeOverridable (origArgs: f origArgs use) origArgs
++       else makeOverridable f origArgs;
+ 
+   /* Call the package function in the file `fn' with the required
+     arguments automatically.  The function is called with the
+@@ -105,25 +120,27 @@ rec {
+         enableX11 = true;
+       };
+   */
+-  callPackageWith = autoArgs: fn: args:
++  callPackageWith' = makeOverridableFun: autoArgs: fn: args:
+     let
+       f = if lib.isFunction fn then fn else import fn;
+       auto = builtins.intersectAttrs (lib.functionArgs f) autoArgs;
+-    in makeOverridable f (auto // args);
++    in makeOverridableFun f (auto // args);
+ 
++  callPackageWith = callPackageWith' makeOverridable;
+ 
+   /* Like callPackage, but for a function that returns an attribute
+      set of derivations. The override function is added to the
+      individual attributes. */
+-  callPackagesWith = autoArgs: fn: args:
++  callPackagesWith' = makeOverridableFun: autoArgs: fn: args:
+     let
+       f = if lib.isFunction fn then fn else import fn;
+       auto = builtins.intersectAttrs (lib.functionArgs f) autoArgs;
+       origArgs = auto // args;
+       pkgs = f origArgs;
+-      mkAttrOverridable = name: _: makeOverridable (newArgs: (f newArgs).${name}) origArgs;
++      mkAttrOverridable = name: _: makeOverridableFun (newArgs: (f newArgs).${name}) origArgs;
+     in lib.mapAttrs mkAttrOverridable pkgs;
+ 
++  callPackagesWith = callPackagesWith' makeOverridable;
+ 
+   /* Add attributes to each output of a derivation without changing
+      the derivation itself and check a given condition when evaluating. */
+diff --git a/lib/default.nix b/lib/default.nix
+index d400907ebb0c..8c1d7284dda4 100644
+--- a/lib/default.nix
++++ b/lib/default.nix
+@@ -90,8 +90,11 @@ let
+       toInt readPathsFromFile fileContents;
+     inherit (stringsWithDeps) textClosureList textClosureMap
+       noDepEntry fullDepEntry packEntry stringAfter;
+-    inherit (customisation) overrideDerivation makeOverridable
+-      callPackageWith callPackagesWith extendDerivation hydraJob
++    inherit (customisation) overrideDerivation
++      makeOverridable makeOverridableWithUseFlags
++      callPackageWith' callPackageWith
++      callPackagesWith' callPackagesWith
++      extendDerivation hydraJob
+       makeScope;
+     inherit (meta) addMetaAttrs dontDistribute setName updateName
+       appendToName mapDerivationAttrset setPrio lowPrio lowPrioSet hiPrio
