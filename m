@@ -1,27 +1,19 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "ThomasMader" <ThomasMader@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/beanstalkd: new service for existing package
-Date: Wed, 20 Feb 2019 20:50:10 +0000
-Message-ID: <55953.rc258669867@nixpkgs.nixlore.dev>
-In-Reply-To: <55953.patch.9008853e587c@nixpkgs.nixlore.dev>
-References: <55953@nixpkgs.nixlore.dev> <55953.patch.9008853e587c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Dlang update
+Date: Wed, 20 Feb 2019 21:13:09 +0000
+Message-ID: <55998.c465756282@nixpkgs.nixlore.dev>
+In-Reply-To: <55998@nixpkgs.nixlore.dev>
+References: <55998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55953#discussion_r258669867
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55998#issuecomment-465756282
+X-GitHub-Login: ThomasMader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/beanstalkd.nix b/nixos/modules/services/misc/beanstalkd.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +      description = "Beanstalk Work Queue";
-> +      after = [ "network.target" ];
-> +      wantedBy = [ "multi-user.target" ];
-> +      serviceConfig = {
-> +        DynamicUser = true;
-> +        Restart = "always";
-> +        ExecStart = "${pkg}/bin/beanstalkd -l ${cfg.listen.address} -p ${toString cfg.listen.port}";
-> +      };
+Wow, just wow.
 
-@flokli are there any more options that could be used to sandbox the service even more?
+I found the commit which introduced the build failure for dmd: ca1062ea24d7d78ddec59400518fd4bbf7caa685
+
+It's a changed documentation/comment in the make-wrapper. :dizzy_face:
