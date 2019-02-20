@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ceedubs" <ceedubs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Demo, RFC] Gentoo-like use-flags
-Date: Wed, 20 Feb 2019 22:20:46 +0000
-Message-ID: <56110.c465778576@nixpkgs.nixlore.dev>
-In-Reply-To: <56110@nixpkgs.nixlore.dev>
-References: <56110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ddgr: 1.1 -> 1.6
+Date: Wed, 20 Feb 2019 22:50:40 +0000
+Message-ID: <56100.c465787534@nixpkgs.nixlore.dev>
+In-Reply-To: <56100@nixpkgs.nixlore.dev>
+References: <56100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56110#issuecomment-465778576
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56100#issuecomment-465787534
+X-GitHub-Login: ceedubs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **Nix community**. There might be relevant details there:
-
-https://discourse.nixos.org/t/gentoo-like-use-flags/2210/1
+Review suggestions addressed.
