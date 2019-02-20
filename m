@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] handbrake: 1.2.0 -> 1.2.1
-Date: Wed, 20 Feb 2019 17:09:50 +0000
-Message-ID: <56047.c465669439@nixpkgs.nixlore.dev>
-In-Reply-To: <56047@nixpkgs.nixlore.dev>
-References: <56047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Python: package set updates before branch-off
+Date: Wed, 20 Feb 2019 17:25:54 +0000
+Message-ID: <55757.c465675694@nixpkgs.nixlore.dev>
+In-Reply-To: <55757@nixpkgs.nixlore.dev>
+References: <55757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56047#issuecomment-465669439
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55757#issuecomment-465675694
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamcofborg test handbrake
+Do you have an idea how to solve that `jaraco_collections` and `jaraco_text` now depend on each other? If not, we can remove them if @fpletz and @globin agree to remove IRC support from `errbot`. Otherwise, I suggest they open an upstream issue about this problem.
