@@ -1,13 +1,13 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] dasht: init at v2.3.0
-Date: Wed, 20 Feb 2019 20:54:36 +0000
-Message-ID: <56099.rc258671428@nixpkgs.nixlore.dev>
+Date: Wed, 20 Feb 2019 20:56:59 +0000
+Message-ID: <56099.rc258672286@nixpkgs.nixlore.dev>
 In-Reply-To: <56099.rc258623232@nixpkgs.nixlore.dev>
 References: <56099@nixpkgs.nixlore.dev> <56099.rc258623232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56099#discussion_r258671428
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56099#discussion_r258672286
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  propagatedBuildInputs = [
 
-even with `placeholder "out"` in the PATH ?
+I guess:
+
+```
+$ ./result/bin/dasht
+./result/bin/dasht: line 75: dasht-docsets: command not found
+dasht: '' docsets not installed so '' not searched
+```
