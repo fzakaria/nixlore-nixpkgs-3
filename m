@@ -1,15 +1,15 @@
-From: "f--t" <f--t@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paraview: 5.5.2 -> 5.6.0
-Date: Tue, 19 Feb 2019 23:48:48 +0000
-Message-ID: <56041.c465359568@nixpkgs.nixlore.dev>
-In-Reply-To: <56041@nixpkgs.nixlore.dev>
-References: <56041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gitlab 11.7.4 -> 11.7.5
+Date: Wed, 20 Feb 2019 00:34:17 +0000
+Message-ID: <55942.c465369585@nixpkgs.nixlore.dev>
+In-Reply-To: <55942@nixpkgs.nixlore.dev>
+References: <55942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56041#issuecomment-465359568
-X-GitHub-Login: f--t
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55942#issuecomment-465369585
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried again and it builds fine with the nvidia driver, using the nixpkgs-unstable. Unfortunately, I don't know enough about linux graphics stack to be able to debug this :disappointed:
+Backported to 18.09: https://github.com/NixOS/nixpkgs/compare/28f9452a77a2...185ab27b8a2f
