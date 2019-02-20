@@ -1,23 +1,15 @@
-From: "tbenst" <tbenst@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: workrave: cannot change settings
-Date: Wed, 20 Feb 2019 00:58:35 +0000
-Message-ID: <56077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firmwareLinuxNonfree: 2018-12-13 -> 2019-02-13
+Date: Wed, 20 Feb 2019 00:59:38 +0000
+Message-ID: <56068.merged.1550624378@nixpkgs.nixlore.dev>
+In-Reply-To: <56068@nixpkgs.nixlore.dev>
+References: <56068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56077
-X-GitHub-Login: tbenst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56068
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Workrave settings revert back after changing. Problem does not occur on Ubuntu.
-
-### Steps to reproduce
-1. install workrave on NixOS
-2. right click indicator -> Preferences
-3. adjust timer
-4. watch it revert in 2 secs
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/56077
+Merged into master as aaa0228240f8ac81982358e3056c175e886e31c4.
