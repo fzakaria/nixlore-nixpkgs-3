@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] alpha-embedded: isAlpha code Added
-Date: Wed, 20 Feb 2019 19:28:01 +0000
-Message-ID: <56090.c465720304@nixpkgs.nixlore.dev>
-In-Reply-To: <56090@nixpkgs.nixlore.dev>
-References: <56090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "Remove maintainership"
+Date: Wed, 20 Feb 2019 19:29:46 +0000
+Message-ID: <56101.merged.1550690986@nixpkgs.nixlore.dev>
+In-Reply-To: <56101@nixpkgs.nixlore.dev>
+References: <56101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56090#issuecomment-465720304
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56101
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can squash it before merging.
+Merged into master as f1f4f38909e73af2029315c650c1eb163c0aa56b.
