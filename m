@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/prometheus: support v2
-Date: Wed, 20 Feb 2019 18:12:40 +0000
-Message-ID: <56037.c465692961@nixpkgs.nixlore.dev>
-In-Reply-To: <56037@nixpkgs.nixlore.dev>
-References: <56037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Eclipse: 2018-09 -> 2018-12
+Date: Wed, 20 Feb 2019 18:15:03 +0000
+Message-ID: <55575.merged.1550686503@nixpkgs.nixlore.dev>
+In-Reply-To: <55575@nixpkgs.nixlore.dev>
+References: <55575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56037#issuecomment-465692961
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55575
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@griff I can understand your point. So maybe the best approach ist to take a copy-past approach where we copy the `prometheus` module as `prometheus2`. This way it can be improved independently of the `prometheus` module, which can be left as is.
+Merged into master as 48b5ad27396c806208b177a5ee1defa7f1fa4058.
