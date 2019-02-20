@@ -1,37 +1,35 @@
-From: "glasserc" <glasserc@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Firefox is still trying to download updates
-Date: Wed, 20 Feb 2019 18:26:52 +0000
-Message-ID: <56098@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dasht: init at v2.3.0
+Date: Wed, 20 Feb 2019 18:28:20 +0000
+Message-ID: <56099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56098
-X-GitHub-Login: glasserc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56099
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Closes #55546
 
-Firefox Nightly (installed by https://github.com/mozilla/nixpkgs-mozilla/) pops up periodic messages saying that it can't download updates and prompting the user to install a new version.
+###### Things done
 
-In https://github.com/NixOS/nixpkgs/pull/47330, @garbas tried to patch the default preferences to disable Firefox from updating itself automatically. However, as of https://bugzilla.mozilla.org/show_bug.cgi?id=1420514, these preferences are not the intended way to do this any more; instead, we should be making this kind of change using the "policy engine". I don't know exactly how to do that.
-
-### Steps to reproduce
-
-- Install Firefox Nightly
-- Use it for a few hours
-- Observe the pop-up
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.98, NixOS, 18.09.2203.9bd45dddf81 (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.3`
- - channels(ethan): `""`
- - channels(root): `"nixos-18.09.2203.9bd45dddf81, nixos-stable-18.03.132768.94d80eb7247"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/56098
+
+Works for me, I downloaded the bash docset and ran a query on it...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56099
+base-commit: 6c5097ba02bd0d39bc2d24dbd18ac74ad8c93645
