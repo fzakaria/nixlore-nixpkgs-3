@@ -1,61 +1,35 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "pmiddend" <pmiddend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pkgsMusl.nix is not building
-Date: Wed, 20 Feb 2019 21:01:05 +0000
-Message-ID: <56106@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xorg.libXau: 1.0.8 -> 1.0.9
+Date: Wed, 20 Feb 2019 21:09:24 +0000
+Message-ID: <56107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56106
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56107
+X-GitHub-Login: pmiddend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-Error log:
-```
-In file included from /build/source/tests/assert_test.c:9:0:
-/build/source/include/aws/testing/aws_test_harness.h:448:14: fatal error: execinfo.h: No such file or directory
- #    include <execinfo.h>
-              ^~~~~~~~~~~~
-compilation terminated.
-make[2]: *** [tests/CMakeFiles/aws-c-common-assert-tests.dir/build.make:63: tests/CMakeFiles/aws-c-common-assert-tests.dir/assert_test.c.o] Error 1
-make[1]: *** [CMakeFiles/Makefile2:1063: tests/CMakeFiles/aws-c-common-assert-tests.dir/all] Error 2
-make[1]: *** Waiting for unfinished jobs....
-In file included from /build/source/tests/atomics_test.c:22:0:
-/build/source/include/aws/testing/aws_test_harness.h:448:14: fatal error: execinfo.h: No such file or directory
- #    include <execinfo.h>
-              ^~~~~~~~~~~~
-compilation terminated.
-make[2]: *** [tests/CMakeFiles/aws-c-common-tests.dir/build.make:89: tests/CMakeFiles/aws-c-common-tests.dir/atomics_test.c.o] Error 1
-make[2]: *** Waiting for unfinished jobs....
-In file included from /build/source/tests/byte_buf_test.c:18:0:
-/build/source/include/aws/testing/aws_test_harness.h:448:14: fatal error: execinfo.h: No such file or directory
- #    include <execinfo.h>
-              ^~~~~~~~~~~~
-compilation terminated.
-make[2]: *** [tests/CMakeFiles/aws-c-common-tests.dir/build.make:102: tests/CMakeFiles/aws-c-common-tests.dir/byte_buf_test.c.o] Error 1
-In file included from /build/source/tests/array_list_test.c:19:0:
-/build/source/include/aws/testing/aws_test_harness.h:448:14: fatal error: execinfo.h: No such file or directory
- #    include <execinfo.h>
-              ^~~~~~~~~~~~
-compilation terminated.
-make[2]: *** [tests/CMakeFiles/aws-c-common-tests.dir/build.make:76: tests/CMakeFiles/aws-c-common-tests.dir/array_list_test.c.o] Error 1
-make[1]: *** [CMakeFiles/Makefile2:1026: tests/CMakeFiles/aws-c-common-tests.dir/all] Error 2
-make: *** [Makefile:141: all] Error 2
-builder for '/nix/store/sfi6ng4pqchvshga2pczrd6s45ji8v7p-aws-c-common-0.3.2.drv' failed with exit code 2
-cannot build derivation '/nix/store/k5bz7vmzh1zz9m4hmia2srcgckpqb06j-aws-sdk-cpp-1.7.53.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/hnbdfcdny4n5xkd4sdxh7xvhzj3p3k9v-nix-2.2.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/hnbdfcdny4n5xkd4sdxh7xvhzj3p3k9v-nix-2.2.drv' failed
-```
-/cc @dtzWill @orivej
+This came out 10 days ago. The changelog indicates security fixes.
 
-### Steps to reproduce
+###### Things done
 
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/56106
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56107
+base-commit: 2a81eceeba6d9b0499c0a9dc569921765321cdd0
