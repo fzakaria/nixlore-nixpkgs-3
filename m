@@ -1,15 +1,15 @@
-From: "eonpatapon" <eonpatapon@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/prometheus: support v2
-Date: Wed, 20 Feb 2019 08:00:13 +0000
-Message-ID: <56037.c465466094@nixpkgs.nixlore.dev>
-In-Reply-To: <56037@nixpkgs.nixlore.dev>
-References: <56037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fltrdr: init at 0.1.0
+Date: Wed, 20 Feb 2019 08:04:53 +0000
+Message-ID: <56048.c465467446@nixpkgs.nixlore.dev>
+In-Reply-To: <56048@nixpkgs.nixlore.dev>
+References: <56048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56037#issuecomment-465466094
-X-GitHub-Login: eonpatapon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56048#issuecomment-465467446
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since there is no easy migration path my idea was to not break existing setups for this first step but still allow users to setup prometheus v2 with the nixos module. We could add some deprecation messages also to indicate that support of v1 will be drop. In a second step we can remove it.
+@GrahamcOfBorg eval
