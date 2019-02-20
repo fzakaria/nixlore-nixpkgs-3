@@ -1,35 +1,47 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "Lorenzo Manacorda" <lorenzo@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go-ethereum: 1.18.21 -> 1.18.22
-Date: Wed, 20 Feb 2019 00:03:53 +0000
-Message-ID: <56074@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go-ethereum: 1.18.21 -> 1.18.22
+Date: Wed, 20 Feb 2019 00:03:54 +0000
+Message-ID: <56074.patch.f683caa68ad4@nixpkgs.nixlore.dev>
+In-Reply-To: <56074@nixpkgs.nixlore.dev>
+References: <56074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56074/commits/f683caa68ad429a6286d9dca47b9b06b42405bf6
 X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-[CHANGELOG](https://github.com/ethereum/go-ethereum/releases/tag/v1.8.22).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/altcoins/go-ethereum.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56074
-base-commit: 341f42b64773285da19d024340e0104401ea8864
+diff --git a/pkgs/applications/altcoins/go-ethereum.nix b/pkgs/applications/altcoins/go-ethereum.nix
+index ad1ccbf496cf..85dfacb20952 100644
+--- a/pkgs/applications/altcoins/go-ethereum.nix
++++ b/pkgs/applications/altcoins/go-ethereum.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   name = "go-ethereum-${version}";
+-  version = "1.8.21";
++  version = "1.8.22";
+   goPackagePath = "github.com/ethereum/go-ethereum";
+ 
+   # Fix for usb-related segmentation faults on darwin
+@@ -16,13 +16,13 @@ buildGoPackage rec {
+     owner = "ethereum";
+     repo = "go-ethereum";
+     rev = "v${version}";
+-    sha256 = "1p4qfxa90l26s9q4hddyb93gdf7vb0sb46z9n26ijiqlxdq3z7v2";
++    sha256 = "0ag9qxrf7n0qkccaf6v4jaysivpxvsy5zfzar3mcm65223pqy375";
+   };
+ 
+   meta = with stdenv.lib; {
+     homepage = https://ethereum.github.io/go-ethereum/;
+     description = "Official golang implementation of the Ethereum protocol";
+     license = with licenses; [ lgpl3 gpl3 ];
+-    maintainers = [ maintainers.adisbladis maintainers.lionello ];
++    maintainers = with maintainers; [ adisbladis asymmetric lionello ];
+   };
+ }
