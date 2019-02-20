@@ -1,26 +1,21 @@
-From: "jacereda" <jacereda@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xavs: build on darwin
-Date: Wed, 20 Feb 2019 20:29:20 +0000
-Message-ID: <56070.rc258662971@nixpkgs.nixlore.dev>
-In-Reply-To: <56070.rc258652726@nixpkgs.nixlore.dev>
-References: <56070@nixpkgs.nixlore.dev> <56070.rc258652726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ddgr: 1.1 -> 1.6
+Date: Wed, 20 Feb 2019 20:32:53 +0000
+Message-ID: <56100.rc258664115@nixpkgs.nixlore.dev>
+In-Reply-To: <56100.patch.0094157f86b6@nixpkgs.nixlore.dev>
+References: <56100@nixpkgs.nixlore.dev> <56100.patch.0094157f86b6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56070#discussion_r258662971
-X-GitHub-Login: jacereda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56100#discussion_r258664115
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/xavs/default.nix b/pkgs/development/libraries/xavs/default.nix
-> @@ -18,7 +20,15 @@ stdenv.mkDerivation rec {
->      patchShebangs tools/patcheck
->      patchShebangs tools/regression-test.pl
->      patchShebangs tools/xavs-format
-> -  '';
-> +    '' + stdenv.lib.optionalString stdenv.isDarwin ''
-> +    substituteInPlace config.guess --replace 'uname -p' 'uname -m'
-> +    substituteInPlace configure --replace '-O4' '-O3'
-> +    substituteInPlace configure --replace ' -s ' ' '
+> diff --git a/pkgs/applications/misc/ddgr/default.nix b/pkgs/applications/misc/ddgr/default.nix
+> @@ -1,29 +1,17 @@
+>  {stdenv, fetchpatch, fetchFromGitHub, python3Packages}:
 
-Fixed, thanks.
+```suggestion
+{stdenv, fetchpatch, fetchFromGitHub, python3}:
+```
