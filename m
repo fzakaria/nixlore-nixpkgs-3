@@ -1,15 +1,15 @@
-From: "glaebhoerl" <glaebhoerl@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDevelop can't find qdbus
-Date: Sat, 09 Feb 2019 10:22:13 +0000
-Message-ID: <30585.c462032260@nixpkgs.nixlore.dev>
-In-Reply-To: <30585@nixpkgs.nixlore.dev>
-References: <30585@nixpkgs.nixlore.dev>
+Subject: Re: Clang can't find C++ header files
+Date: Wed, 20 Feb 2019 08:48:58 +0000
+Message-ID: <30670.closed.1550652538@nixpkgs.nixlore.dev>
+In-Reply-To: <30670@nixpkgs.nixlore.dev>
+References: <30670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30585#issuecomment-462032260
-X-GitHub-Login: glaebhoerl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30670
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will do after it is released and I upgrade to it.
+Closed.
