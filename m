@@ -1,95 +1,57 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] lib: generalize callPackageWith and callPackagesWith, add makeOverridableWithUseFlags
-Date: Wed, 20 Feb 2019 22:00:57 +0000
-Message-ID: <56110.patch.f5c886ef20f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] splice.nix: demo working man's use flags
+Date: Wed, 20 Feb 2019 22:00:58 +0000
+Message-ID: <56110.patch.deede67b1bb0@nixpkgs.nixlore.dev>
 In-Reply-To: <56110@nixpkgs.nixlore.dev>
 References: <56110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56110/commits/f5c886ef20f0ec99cdb02dd901e27cad08e3364d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56110/commits/deede67b1bb035eff3f48b188fc65350ecf67f09
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/customisation.nix | 25 +++++++++++++++++++++----
- lib/default.nix       |  7 +++++--
- 2 files changed, 26 insertions(+), 6 deletions(-)
+ pkgs/top-level/splice.nix | 6 +++---
+ pkgs/top-level/stage.nix  | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/lib/customisation.nix b/lib/customisation.nix
-index 1f5eb0d11e8b..e7455f8c2ca3 100644
---- a/lib/customisation.nix
-+++ b/lib/customisation.nix
-@@ -83,6 +83,21 @@ rec {
-       }
-       else ff;
+diff --git a/pkgs/top-level/splice.nix b/pkgs/top-level/splice.nix
+index ec6ed357c688..f6345a15408a 100644
+--- a/pkgs/top-level/splice.nix
++++ b/pkgs/top-level/splice.nix
+@@ -21,7 +21,7 @@
+ # For performance reasons, rather than uniformally splice in all cases, we only
+ # do so when `pkgs` and `buildPackages` are distinct. The `actuallySplice`
+ # parameter there the boolean value of that equality check.
+-lib: pkgs: actuallySplice:
++lib: config: pkgs: actuallySplice:
  
-+  /* This function applies use-flags to packages of the following form
-+
-+       { stdenv, ... }:
-+       { useFlag ? true, ... }:
-+       stdenv.mkDerivation { };
-+
-+     while keeping the rest of makeOverridable mechanics intact.
-+  */
-+  makeOverridableWithUseFlags = useFlags: f: origArgs:
-+    let
-+      ff = f origArgs;
-+      use = builtins.intersectAttrs (lib.functionArgs ff) useFlags;
-+    in if lib.isFunction ff
-+       then makeOverridable (origArgs: f origArgs use) origArgs
-+       else makeOverridable f origArgs;
+ let
  
-   /* Call the package function in the file `fn' with the required
-     arguments automatically.  The function is called with the
-@@ -105,25 +120,27 @@ rec {
-         enableX11 = true;
-       };
-   */
--  callPackageWith = autoArgs: fn: args:
-+  callPackageWith' = makeOverridableFun: autoArgs: fn: args:
-     let
-       f = if lib.isFunction fn then fn else import fn;
-       auto = builtins.intersectAttrs (lib.functionArgs f) autoArgs;
--    in makeOverridable f (auto // args);
-+    in makeOverridableFun f (auto // args);
+@@ -126,9 +126,9 @@ in
+   # `newScope' for sets of packages in `pkgs' (see e.g. `gnome' below).
+   callPackage = pkgs.newScope {};
  
-+  callPackageWith = callPackageWith' makeOverridable;
+-  callPackages = lib.callPackagesWith splicedPackagesWithXorg;
++  callPackages = lib.callPackagesWith' (lib.makeOverridableWithUseFlags (config.use or {})) splicedPackagesWithXorg;
  
-   /* Like callPackage, but for a function that returns an attribute
-      set of derivations. The override function is added to the
-      individual attributes. */
--  callPackagesWith = autoArgs: fn: args:
-+  callPackagesWith' = makeOverridableFun: autoArgs: fn: args:
-     let
-       f = if lib.isFunction fn then fn else import fn;
-       auto = builtins.intersectAttrs (lib.functionArgs f) autoArgs;
-       origArgs = auto // args;
-       pkgs = f origArgs;
--      mkAttrOverridable = name: _: makeOverridable (newArgs: (f newArgs).${name}) origArgs;
-+      mkAttrOverridable = name: _: makeOverridableFun (newArgs: (f newArgs).${name}) origArgs;
-     in lib.mapAttrs mkAttrOverridable pkgs;
+-  newScope = extra: lib.callPackageWith (splicedPackagesWithXorg // extra);
++  newScope = extra: lib.callPackageWith' (lib.makeOverridableWithUseFlags (config.use or {})) (splicedPackagesWithXorg // extra);
  
-+  callPackagesWith = callPackagesWith' makeOverridable;
+   # Haskell package sets need this because they reimplement their own
+   # `newScope`.
+diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
+index 6ca370e0b9b7..b94aa57664c0 100644
+--- a/pkgs/top-level/stage.nix
++++ b/pkgs/top-level/stage.nix
+@@ -86,7 +86,7 @@ let
+     inherit (hostPlatform) system;
+   };
  
-   /* Add attributes to each output of a derivation without changing
-      the derivation itself and check a given condition when evaluating. */
-diff --git a/lib/default.nix b/lib/default.nix
-index d400907ebb0c..8c1d7284dda4 100644
---- a/lib/default.nix
-+++ b/lib/default.nix
-@@ -90,8 +90,11 @@ let
-       toInt readPathsFromFile fileContents;
-     inherit (stringsWithDeps) textClosureList textClosureMap
-       noDepEntry fullDepEntry packEntry stringAfter;
--    inherit (customisation) overrideDerivation makeOverridable
--      callPackageWith callPackagesWith extendDerivation hydraJob
-+    inherit (customisation) overrideDerivation
-+      makeOverridable makeOverridableWithUseFlags
-+      callPackageWith' callPackageWith
-+      callPackagesWith' callPackagesWith
-+      extendDerivation hydraJob
-       makeScope;
-     inherit (meta) addMetaAttrs dontDistribute setName updateName
-       appendToName mapDerivationAttrset setPrio lowPrio lowPrioSet hiPrio
+-  splice = self: super: import ./splice.nix lib self (buildPackages != null);
++  splice = self: super: import ./splice.nix lib config self (buildPackages != null);
+ 
+   allPackages = self: super:
+     let res = import ./all-packages.nix
