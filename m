@@ -1,22 +1,35 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pygmentex: add tlType attribute; install latex style and demo
-Date: Tue, 19 Feb 2019 23:07:45 +0000
-Message-ID: <56063.c465349179@nixpkgs.nixlore.dev>
-In-Reply-To: <56063@nixpkgs.nixlore.dev>
-References: <56063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go-ethereum: 1.18.21 -> 1.18.22
+Date: Wed, 20 Feb 2019 00:03:53 +0000
+Message-ID: <56074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56063#issuecomment-465349179
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56074
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This doesn't seem to work for me. I'm trying to do
-```bash
-nix-shell -I nixpkgs=`pwd`/nixpkgs --pure \
-  -p 'texlive.combine { pygmentex = { pkgs = [pygmentex]; }; inherit (texlive) scheme-basic; }' \
-  -p which \
-  --run "which pygmentex; which pygmentex.py"
-```
-Perhaps you need to set `tlType = "bin"` for this or put pygmentex.py into "$out/scripts/pygmentex/" like it is in `builtins.elemAt texlive.pygmentex.pkgs 0`.
+###### Motivation for this change
+
+[CHANGELOG](https://github.com/ethereum/go-ethereum/releases/tag/v1.8.22).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56074
+base-commit: 341f42b64773285da19d024340e0104401ea8864
