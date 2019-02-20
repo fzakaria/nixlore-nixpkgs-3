@@ -1,67 +1,40 @@
-From: "Cody Allen" <ceedubs@gmail.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ddgr: 1.1 -> 1.6
-Date: Wed, 20 Feb 2019 18:35:44 +0000
-Message-ID: <56100.patch.0094157f86b6@nixpkgs.nixlore.dev>
-In-Reply-To: <56100@nixpkgs.nixlore.dev>
-References: <56100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dasht: init at v2.3.0
+Date: Wed, 20 Feb 2019 18:43:37 +0000
+Message-ID: <56099.rc258623232@nixpkgs.nixlore.dev>
+In-Reply-To: <56099.patch.6490466c7dcc@nixpkgs.nixlore.dev>
+References: <56099@nixpkgs.nixlore.dev> <56099.patch.6490466c7dcc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56100/commits/0094157f86b6a8e82bb97e5ef8c46847daaca841
-X-GitHub-Login: ceedubs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56099#discussion_r258623232
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ddgr (DuckDuckGo CLI) 1.6 no longer requires the `requests` Python
-package and includes the commit that patched zsh-completion.
----
- pkgs/applications/misc/ddgr/default.nix | 22 +++++-----------------
- 1 file changed, 5 insertions(+), 17 deletions(-)
+> diff --git a/pkgs/tools/misc/dasht/default.nix b/pkgs/tools/misc/dasht/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner  = "sunaku";
+> +    repo   = "dasht";
+> +    rev    = "v${version}";
+> +    sha256 = "0d0pcjalba58nvxdgn39m4b6n9ifajf3ygyjaqgvzwxzgpzw0a60";
+> +  };
+> +
+> +  propagatedBuildInputs = [
 
-diff --git a/pkgs/applications/misc/ddgr/default.nix b/pkgs/applications/misc/ddgr/default.nix
-index ca7e332cc286..0716125859b1 100644
---- a/pkgs/applications/misc/ddgr/default.nix
-+++ b/pkgs/applications/misc/ddgr/default.nix
-@@ -1,29 +1,17 @@
--{stdenv, fetchpatch, fetchFromGitHub, python3Packages}:
-+{stdenv, fetchpatch, fetchFromGitHub, python3}:
- 
- stdenv.mkDerivation rec {
--  version = "1.1";
-+  version = "1.6";
-   name = "ddgr-${version}";
- 
-   src = fetchFromGitHub {
-     owner = "jarun";
-     repo = "ddgr";
-     rev = "v${version}";
--    sha256 = "1q66kwip5y0kfkfldm1x54plz85mjyvv1xpxjqrs30r2lr0najgf";
-+    sha256 = "04ybbjsf9hpn2p5cjjm15cwvv0mwrmdi19iifrym6ps3rmll0p3c";
-   };
- 
--  buildInputs = [
--    (python3Packages.python.withPackages (ps: with ps; [
--      requests
--    ]))
--  ];
--
--  patches = [
--    (fetchpatch {
--     sha256 = "1rxr3biq0mk4m0m7dsxr70dhz4fg5siil5x5fy9nymcmhvcm1cdc";
--     name = "Fix-zsh-completion.patch";
--     url = "https://github.com/jarun/ddgr/commit/10c1a911a3d5cbf3e96357c932b0211d3165c4b8.patch";
--    })
--  ];
-+  buildInputs = [ python3 ];
- 
-   makeFlags = "PREFIX=$(out)";
- 
-@@ -40,7 +28,7 @@ stdenv.mkDerivation rec {
-     homepage = https://github.com/jarun/ddgr;
-     description = "Search DuckDuckGo from the terminal";
-     license = licenses.gpl3;
--    maintainers = with maintainers; [ markus1189 ];
-+    maintainers = with maintainers; [ ceedubs markus1189 ];
-     platforms = platforms.unix;
-   };
- }
+I think propagatedBuildInputs only make sense for libaries and build tools, not for executables meant to be installed with nix-env for example. If these packages are needed at runtime, consider wrapping instead.
+
+```
+$  nix-env -i /nix/store/prahx852k14la32dy0rcw7mm5jqzprkw-dasht-2.3.0
+installing 'dasht-2.3.0'
+building '/nix/store/rg3xjdyjww53dy66gmhrix91blqdxvgr-user-environment.drv'...
+created 347 symlinks in user environment
+$  dasht ps1                                                            
+/home/symphorien/.nix-profile/bin/dasht: line 94: w3m: command not found
+/home/symphorien/.nix-profile/bin/dasht-query-exec: line 108: sqlite3: command not found
+/home/symphorien/.nix-profile/bin/dasht-query-exec: line 135: exec: sqlite3: not found
+dasht: 'ps1' not found in 1 docsets matching '.*'
+kill: usage: kill [-s sigspec | -n signum | -sigspec] pid | jobspec ... or kill -l [sigspec]
+```
