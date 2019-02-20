@@ -1,58 +1,31 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "jtobin" <jtobin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pyopencl: fix build
-Date: Wed, 20 Feb 2019 09:08:30 +0000
-Message-ID: <56082.patch.d2379192b505@nixpkgs.nixlore.dev>
-In-Reply-To: <56082@nixpkgs.nixlore.dev>
-References: <56082@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] urbit: 0.6.0 -> 0.7.3
+Date: Wed, 20 Feb 2019 09:45:59 +0000
+Message-ID: <56083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56082/commits/d2379192b5056b335dcfd541cf004e6ed87086ab
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56083
+X-GitHub-Login: jtobin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix the recently broken build by adding `pybind11`
-to the build. Also set $HOME to a temporary directory during the build
-to avoid "Permission denied" errors in the build script.
+###### Things done
 
-This also unbreaks `sasview` and `pybitmessage`.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-See also #56826
-See also https://hydra.nixos.org/build/89037506
 ---
- pkgs/development/python-modules/pyopencl/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pyopencl/default.nix b/pkgs/development/python-modules/pyopencl/default.nix
-index 274c72974fe6..edfc8b42daf9 100644
---- a/pkgs/development/python-modules/pyopencl/default.nix
-+++ b/pkgs/development/python-modules/pyopencl/default.nix
-@@ -11,6 +11,7 @@
- , six
- , opencl-headers
- , ocl-icd
-+, pybind11
- }:
- 
- buildPythonPackage rec {
-@@ -18,7 +19,7 @@ buildPythonPackage rec {
-   version = "2018.2.2";
- 
-   checkInputs = [ pytest ];
--  buildInputs = [ opencl-headers ocl-icd ];
-+  buildInputs = [ opencl-headers ocl-icd pybind11 ];
- 
-   propagatedBuildInputs = [ numpy cffi pytools decorator appdirs six Mako ];
- 
-@@ -32,6 +33,10 @@ buildPythonPackage rec {
-     substituteInPlace setup.py --replace "pytest>=2" ""
-   '';
- 
-+  preBuild = ''
-+    export HOME=$(mktemp -d)
-+  '';
-+
-   # gcc: error: pygpu_language_opencl.cpp: No such file or directory
-   doCheck = false;
- 
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56083
+base-commit: b60b304cefa1f29dfb791372c1699fceb47c27a6
