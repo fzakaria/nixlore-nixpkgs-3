@@ -1,15 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fltrdr: init at 0.1.0
-Date: Wed, 20 Feb 2019 08:04:53 +0000
-Message-ID: <56048.c465467446@nixpkgs.nixlore.dev>
-In-Reply-To: <56048@nixpkgs.nixlore.dev>
-References: <56048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/prometheus: support v2
+Date: Wed, 20 Feb 2019 08:08:24 +0000
+Message-ID: <56037.c465468470@nixpkgs.nixlore.dev>
+In-Reply-To: <56037@nixpkgs.nixlore.dev>
+References: <56037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56048#issuecomment-465467446
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56037#issuecomment-465468470
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+@fpletz I would be fine with completely removing v1.
