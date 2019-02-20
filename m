@@ -1,16 +1,15 @@
-From: "pftbest" <pftbest@users.noreply.github.com>
+From: "florianjacob" <florianjacob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ATK gobject introspection broken on macOS
-Date: Mon, 24 Dec 2018 21:45:23 +0000
-Message-ID: <40599.c449773018@nixpkgs.nixlore.dev>
-In-Reply-To: <40599@nixpkgs.nixlore.dev>
-References: <40599@nixpkgs.nixlore.dev>
+Subject: Re: Version bump request: altair-2.0
+Date: Wed, 20 Feb 2019 09:45:19 +0000
+Message-ID: <40569.c465501400@nixpkgs.nixlore.dev>
+In-Reply-To: <40569@nixpkgs.nixlore.dev>
+References: <40569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40599#issuecomment-449773018
-X-GitHub-Login: pftbest
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40569#issuecomment-465501400
+X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I am using unstable. At least `nix-channel --list` tells me that.
-Here is my log https://gist.github.com/pftbest/5b9041fe9c8ea7dde5ba4fac85944263
+NixOS 18.09 has altair 2.1 and also comes with vega_datasets, so this can be closed.
