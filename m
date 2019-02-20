@@ -1,48 +1,50 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/25] sox: move defaults to package file
-Date: Wed, 20 Feb 2019 11:23:52 +0000
-Message-ID: <56088.patch.5bcd73c73b62@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/25] ahoviewer: move defaults to package file
+Date: Wed, 20 Feb 2019 11:23:53 +0000
+Message-ID: <56088.patch.36a0ec673b61@nixpkgs.nixlore.dev>
 In-Reply-To: <56088@nixpkgs.nixlore.dev>
 References: <56088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56088/commits/5bcd73c73b62457eb2c5a8d8d53cb5b9394a5075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56088/commits/36a0ec673b6125582333fb37325cd6be38ad437f
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/audio/sox/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix              | 4 +---
- 2 files changed, 3 insertions(+), 5 deletions(-)
+ pkgs/applications/graphics/ahoviewer/default.nix | 8 ++++----
+ pkgs/top-level/all-packages.nix                  | 4 +---
+ 2 files changed, 5 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/misc/audio/sox/default.nix b/pkgs/applications/misc/audio/sox/default.nix
-index 2585b5545482..878e62c68cbf 100644
---- a/pkgs/applications/misc/audio/sox/default.nix
-+++ b/pkgs/applications/misc/audio/sox/default.nix
+diff --git a/pkgs/applications/graphics/ahoviewer/default.nix b/pkgs/applications/graphics/ahoviewer/default.nix
+index 596570092a94..5210af4df7ad 100644
+--- a/pkgs/applications/graphics/ahoviewer/default.nix
++++ b/pkgs/applications/graphics/ahoviewer/default.nix
 @@ -1,7 +1,7 @@
--{ lib, stdenv, fetchurl
-+{ config, lib, stdenv, fetchurl
- , enableAlsa ? true, alsaLib ? null
- , enableLibao ? true, libao ? null
--, enableLame ? false, lame ? null
-+, enableLame ? config.sox.enableLame or false, lame ? null
- , enableLibmad ? true, libmad ? null
- , enableLibogg ? true, libogg ? null, libvorbis ? null
- , enableFLAC ? true, flac ? null
+-{ stdenv, fetchFromGitHub, pkgconfig, libconfig,
+-  gtkmm2, glibmm, libxml2, libsecret, curl, libzip,
+-  librsvg, gst_all_1, autoreconfHook, makeWrapper,
+-  useUnrar ? false, unrar
++{ config, stdenv, fetchFromGitHub, pkgconfig, libconfig
++, gtkmm2, glibmm, libxml2, libsecret, curl, libzip
++, librsvg, gst_all_1, autoreconfHook, makeWrapper
++, useUnrar ? config.ahoviewer.useUnrar or false, unrar
+ }:
+ 
+ assert useUnrar -> unrar != null;
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ec447d85f3e1..cc3e5416d853 100644
+index cc3e5416d853..c2209574c419 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -19384,9 +19384,7 @@ in
+@@ -16030,9 +16030,7 @@ in
  
-   soulseekqt = libsForQt5.callPackage ../applications/networking/p2p/soulseekqt { };
+   agedu = callPackage ../tools/misc/agedu { };
  
--  sox = callPackage ../applications/misc/audio/sox {
--    enableLame = config.sox.enableLame or false;
+-  ahoviewer = callPackage ../applications/graphics/ahoviewer {
+-    useUnrar = config.ahoviewer.useUnrar or false;
 -  };
-+  sox = callPackage ../applications/misc/audio/sox { };
++  ahoviewer = callPackage ../applications/graphics/ahoviewer { };
  
-   soxr = callPackage ../applications/misc/audio/soxr { };
+   airwave = callPackage ../applications/audio/airwave { };
  
