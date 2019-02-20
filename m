@@ -1,49 +1,36 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "ceedubs" <ceedubs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dasht: use pname, quote homepage
-Date: Wed, 20 Feb 2019 18:28:22 +0000
-Message-ID: <56099.patch.6490466c7dcc@nixpkgs.nixlore.dev>
-In-Reply-To: <56099@nixpkgs.nixlore.dev>
-References: <56099@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ddgr: 1.1 -> 1.6
+Date: Wed, 20 Feb 2019 18:35:42 +0000
+Message-ID: <56100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56099/commits/6490466c7dcc8be335e52203e28854c33c950e0f
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56100
+X-GitHub-Login: ceedubs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/dasht/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/dasht/default.nix b/pkgs/tools/misc/dasht/default.nix
-index cfd33edbd053..e12868207970 100644
---- a/pkgs/tools/misc/dasht/default.nix
-+++ b/pkgs/tools/misc/dasht/default.nix
-@@ -13,12 +13,12 @@
- }:
- 
- stdenv.mkDerivation rec {
-+  pname   = "dasht";
-   version = "2.3.0";
--  name    = "dasht-${version}";
- 
-   src = fetchFromGitHub {
-     owner  = "sunaku";
--    repo   = "dasht";
-+    repo   = pname;
-     rev    = "v${version}";
-     sha256 = "0d0pcjalba58nvxdgn39m4b6n9ifajf3ygyjaqgvzwxzgpzw0a60";
-   };
-@@ -56,10 +56,9 @@ stdenv.mkDerivation rec {
- 
-   meta = {
-     description = "Search API docs offline, in terminal or browser";
--    homepage    = https://sunaku.github.io/dasht/man;
-+    homepage    = "https://sunaku.github.io/dasht/man";
-     license     = stdenv.lib.licenses.isc;
-     platforms   = stdenv.lib.platforms.unix; #cannot test other
-     maintainers = with stdenv.lib.maintainers; [ matthiasbeyer ];
-   };
- }
--
+ddgr (DuckDuckGo CLI) 1.6 no longer requires the `requests` Python
+package and includes the commit that patched zsh-completion.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56100
+base-commit: 2a81eceeba6d9b0499c0a9dc569921765321cdd0
