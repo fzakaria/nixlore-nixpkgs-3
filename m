@@ -1,53 +1,50 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/25] coreclr: move defaults to package file
-Date: Wed, 20 Feb 2019 11:23:55 +0000
-Message-ID: <56088.patch.9c1c9cb937b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/25] claws-mail: move defaults to package file
+Date: Wed, 20 Feb 2019 11:23:56 +0000
+Message-ID: <56088.patch.e8562288c0bf@nixpkgs.nixlore.dev>
 In-Reply-To: <56088@nixpkgs.nixlore.dev>
 References: <56088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56088/commits/9c1c9cb937b9aa1b42cab4b6854548088c8d2b45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56088/commits/e8562288c0bf8c3bd0c72dcb4c9341e41c796571
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/coreclr/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix                | 4 +---
- 2 files changed, 3 insertions(+), 5 deletions(-)
+ .../networking/mailreaders/claws-mail/default.nix             | 4 ++--
+ pkgs/top-level/all-packages.nix                               | 1 -
+ 2 files changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/coreclr/default.nix b/pkgs/development/compilers/coreclr/default.nix
-index 05958d523363..8be482e2150f 100644
---- a/pkgs/development/compilers/coreclr/default.nix
-+++ b/pkgs/development/compilers/coreclr/default.nix
+diff --git a/pkgs/applications/networking/mailreaders/claws-mail/default.nix b/pkgs/applications/networking/mailreaders/claws-mail/default.nix
+index 47a104b252c3..34361e1dab9a 100644
+--- a/pkgs/applications/networking/mailreaders/claws-mail/default.nix
++++ b/pkgs/applications/networking/mailreaders/claws-mail/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv
-+{ config, stdenv
- , fetchFromGitHub
- , fetchpatch
- , which
-@@ -14,7 +14,7 @@
- , liburcu
- , libuuid
- , libkrb5
--, debug ? false
-+, debug ? config.coreclr.debug or false
- }:
- 
- stdenv.mkDerivation rec {
+-{ fetchurl, stdenv, wrapGAppsHook, autoreconfHook
++{ config, fetchurl, stdenv, wrapGAppsHook, autoreconfHook
+ , curl, dbus, dbus-glib, enchant, gtk2, gnutls, gnupg, gpgme, hicolor-icon-theme
+ , libarchive, libcanberra-gtk2, libetpan, libnotify, libsoup, libxml2, networkmanager
+ , openldap, perl, pkgconfig, poppler, python, shared-mime-info, webkitgtk24x-gtk2
+@@ -10,7 +10,7 @@
+ #         gdata requires libgdata
+ #         geolocation requires libchamplain
+ , enableLdap ? false
+-, enableNetworkManager ? false
++, enableNetworkManager ? config.networking.networkmanager.enable or false
+ , enablePgp ? true
+ , enablePluginArchive ? false
+ , enablePluginFancy ? false
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 72ecb119fc00..66e5434ebe1a 100644
+index 66e5434ebe1a..1bbbbdcea03e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15445,9 +15445,7 @@ in
+@@ -16386,7 +16386,6 @@ in
+   claws-mail = callPackage ../applications/networking/mailreaders/claws-mail {
+     inherit (gnome3) gsettings-desktop-schemas;
+     inherit (xorg) libSM;
+-    enableNetworkManager = config.networking.networkmanager.enable or false;
+   };
  
-   comic-relief = callPackage ../data/fonts/comic-relief {};
- 
--  coreclr = callPackage ../development/compilers/coreclr {
--    debug = config.coreclr.debug or false;
--  };
-+  coreclr = callPackage ../development/compilers/coreclr { };
- 
-   corefonts = callPackage ../data/fonts/corefonts { };
- 
+   clfswm = callPackage ../applications/window-managers/clfswm { };
