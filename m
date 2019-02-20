@@ -1,15 +1,27 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add and enable Bolt to support Thunderbolt 3 settings in GNOME
-Date: Wed, 20 Feb 2019 20:43:03 +0000
-Message-ID: <56046.merged.1550695383@nixpkgs.nixlore.dev>
-In-Reply-To: <56046@nixpkgs.nixlore.dev>
-References: <56046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/beanstalkd: new service for existing package
+Date: Wed, 20 Feb 2019 20:50:10 +0000
+Message-ID: <55953.rc258669867@nixpkgs.nixlore.dev>
+In-Reply-To: <55953.patch.9008853e587c@nixpkgs.nixlore.dev>
+References: <55953@nixpkgs.nixlore.dev> <55953.patch.9008853e587c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56046
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55953#discussion_r258669867
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bba6de611a6b22062546c1d98b990028c957add9.
+> diff --git a/nixos/modules/services/misc/beanstalkd.nix b/nixos/modules/services/misc/beanstalkd.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +      description = "Beanstalk Work Queue";
+> +      after = [ "network.target" ];
+> +      wantedBy = [ "multi-user.target" ];
+> +      serviceConfig = {
+> +        DynamicUser = true;
+> +        Restart = "always";
+> +        ExecStart = "${pkg}/bin/beanstalkd -l ${cfg.listen.address} -p ${toString cfg.listen.port}";
+> +      };
+
+@flokli are there any more options that could be used to sandbox the service even more?
