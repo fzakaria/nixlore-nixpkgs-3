@@ -1,17 +1,26 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linuxPackages_latest.virtualbox is failing to build
-Date: Wed, 20 Feb 2019 22:00:06 +0000
-Message-ID: <55774.c465772077@nixpkgs.nixlore.dev>
-In-Reply-To: <55774@nixpkgs.nixlore.dev>
-References: <55774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/beanstalkd: new service for existing package
+Date: Wed, 20 Feb 2019 22:12:50 +0000
+Message-ID: <55953.rc258699494@nixpkgs.nixlore.dev>
+In-Reply-To: <55953.rc258683700@nixpkgs.nixlore.dev>
+References: <55953@nixpkgs.nixlore.dev> <55953.rc258683700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55774#issuecomment-465772077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55953#discussion_r258699494
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kalbasit virtualbox 6 seems to be problematic, see #53120.
+> diff --git a/nixos/tests/beanstalkd.nix b/nixos/tests/beanstalkd.nix
+> @@ -0,0 +1,45 @@
+> +import ./make-test.nix ({ pkgs, lib, ... }:
+> +
+> +let
+> +  produce = pkgs.writeScript "produce.py" ''
+> +    #! ${pkgs.python2}/bin/python
 
-can you try if Virtualbox 5.2.26 works with `linuxPackages_latest`?
+You can also get rid of nix-shell entirely, by using this shebang:
+```
+#!${pkgs.python3.withPackages (p: [p.beanstalkc])}/bin/python
+```
