@@ -1,36 +1,34 @@
-From: "ceedubs" <ceedubs@users.noreply.github.com>
+From: "Cody Allen" <ceedubs@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ddgr: 1.1 -> 1.6
-Date: Wed, 20 Feb 2019 18:35:42 +0000
-Message-ID: <56100@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Add Cody Allen (ceedubs) to maintainer list
+Date: Wed, 20 Feb 2019 18:35:43 +0000
+Message-ID: <56100.patch.96dde1436067@nixpkgs.nixlore.dev>
+In-Reply-To: <56100@nixpkgs.nixlore.dev>
+References: <56100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56100/commits/96dde14360671acebfca807985f7b30ebc079809
 X-GitHub-Login: ceedubs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-ddgr (DuckDuckGo CLI) 1.6 no longer requires the `requests` Python
-package and includes the commit that patched zsh-completion.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56100
-base-commit: 2a81eceeba6d9b0499c0a9dc569921765321cdd0
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 63d8385eeb36..164b1ddb6214 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -817,6 +817,11 @@
+     github = "cdepillabout";
+     name = "Dennis Gosnell";
+   };
++  ceedubs = {
++    email = "ceedubs@gmail.com";
++    github = "ceedubs";
++    name = "Cody Allen";
++  };
+   cfouche = {
+     email = "chaddai.fouche@gmail.com";
+     github = "Chaddai";
