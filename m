@@ -1,20 +1,17 @@
-From: "maggesi" <maggesi@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openafs_1_8: Include support for Linux 4.20
-Date: Wed, 20 Feb 2019 10:16:24 +0000
-Message-ID: <56080.r205675059@nixpkgs.nixlore.dev>
-In-Reply-To: <56080@nixpkgs.nixlore.dev>
-References: <56080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atlassian-jira: 7.13.0 -> 8.0.1
+Date: Wed, 20 Feb 2019 10:35:59 +0000
+Message-ID: <56084.r205684334@nixpkgs.nixlore.dev>
+In-Reply-To: <56084@nixpkgs.nixlore.dev>
+References: <56084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56080#pullrequestreview-205675059
-X-GitHub-Login: maggesi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56084#pullrequestreview-205684334
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-LGTM
-(Compiles on my computer, can not test on production though.)
-
-Reviewed-by: maggesi <maggesi@users.noreply.github.com>
+Sorry, but 8.0.1 is already out
