@@ -1,23 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.sparse: init at 0.6.0
-Date: Wed, 20 Feb 2019 20:36:25 +0000
-Message-ID: <56057.rc258665227@nixpkgs.nixlore.dev>
-In-Reply-To: <56057.patch.9a55db3e4c11@nixpkgs.nixlore.dev>
-References: <56057@nixpkgs.nixlore.dev> <56057.patch.9a55db3e4c11@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dasht: init at v2.3.0
+Date: Wed, 20 Feb 2019 20:41:17 +0000
+Message-ID: <56099.rc258666896@nixpkgs.nixlore.dev>
+In-Reply-To: <56099.rc258623232@nixpkgs.nixlore.dev>
+References: <56099@nixpkgs.nixlore.dev> <56099.rc258623232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56057#discussion_r258665227
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56099#discussion_r258666896
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -305,7 +305,7 @@ in {
->    cdecimal = callPackage ../development/python-modules/cdecimal { };
->  
->    cfn-flip = callPackage ../development/python-modules/cfn-flip { };
-> - 
+> diff --git a/pkgs/tools/misc/dasht/default.nix b/pkgs/tools/misc/dasht/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner  = "sunaku";
+> +    repo   = "dasht";
+> +    rev    = "v${version}";
+> +    sha256 = "0d0pcjalba58nvxdgn39m4b6n9ifajf3ygyjaqgvzwxzgpzw0a60";
+> +  };
 > +
+> +  propagatedBuildInputs = [
 
-Please don't change random lines.
+The problem is then, that `dasht` does not found the other `dasht-*` programs... hmmmh....
