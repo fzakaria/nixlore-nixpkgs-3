@@ -1,76 +1,94 @@
 From: "pandaman64" <kointosudesuyo@infoseek.jp>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python: marshmallow-polyfield: init at 3.2
-Date: Wed, 20 Feb 2019 01:00:12 +0000
-Message-ID: <56078.patch.99221c901cee@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python: qiskit-aer: init at 0.1.1
+Date: Wed, 20 Feb 2019 01:00:13 +0000
+Message-ID: <56078.patch.a01e91f0438c@nixpkgs.nixlore.dev>
 In-Reply-To: <56078@nixpkgs.nixlore.dev>
 References: <56078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56078/commits/99221c901ceec6ac6822b03762bf9784e90ce7c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56078/commits/a01e91f0438c8835bb5222e4d0a60ecfae30f666
 X-GitHub-Login: pandaman64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../marshmallow-polyfield/default.nix         | 37 +++++++++++++++++++
+ .../python-modules/qiskit-aer/default.nix     | 55 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/marshmallow-polyfield/default.nix
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/qiskit-aer/default.nix
 
-diff --git a/pkgs/development/python-modules/marshmallow-polyfield/default.nix b/pkgs/development/python-modules/marshmallow-polyfield/default.nix
+diff --git a/pkgs/development/python-modules/qiskit-aer/default.nix b/pkgs/development/python-modules/qiskit-aer/default.nix
 new file mode 100644
-index 000000000000..5acd4d15a693
+index 000000000000..fd309cc35cad
 --- /dev/null
-+++ b/pkgs/development/python-modules/marshmallow-polyfield/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/qiskit-aer/default.nix
+@@ -0,0 +1,55 @@
 +{ lib
++, isPy3k
 +, buildPythonPackage
-+, fetchPypi
-+, six
-+, marshmallow
-+, pytest
++, fetchFromGitHub
++, cmake
++, blas
++, liblapack
++, scikit-build
++, cython
++, numpy
++, qiskit-terra
++, python
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "marshmallow-polyfield";
-+  version = "3.2";
++  pname = "qiskit-aer";
++  version = "0.1.1";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "72980cb9a43a7c750580b4b08e9d01a8cbd583e1f59360f1924a1ed60f065a4c";
++  disabled = !isPy3k;
++
++  # PyPI has only binary wheels
++  src = fetchFromGitHub {
++    owner = "Qiskit";
++    repo = "qiskit-aer";
++    rev = "21fdd7e7503dc8ac7dfaee24b927f26d1eff42f8";
++    sha256 = "1p4w1jg6sl9xvmp98nrn5s6drp1rcl67vzi5xdh639kf498y49nz";
 +  };
 +
++  buildInputs = [
++    scikit-build
++    cython
++    cmake
++    blas
++    liblapack
++  ];
++
 +  propagatedBuildInputs = [
-+    six
-+    marshmallow
++    numpy
 +  ];
 +
 +  checkInputs = [
-+    pytest
++    qiskit-terra
 +  ];
 +
-+  checkPhase = "py.test tests";
++  checkPhase = "${python.interpreter} -m unittest discover -s test";
 +
 +  meta = {
-+    homepage = "https://github.com/Bachmann1234/marshmallow-polyfield";
-+    description = "An extension to marshmallow to allow for polymorphic fields";
-+    license = lib.licenses.asl20;
++    description = "A high performance simulator for quantum circuits that includes noise models";
++    homepage    = https://github.com/Qiskit/qiskit-aer;
++    license     = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [
 +      pandaman
 +    ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e6cb127f96db..bf624787722e 100644
+index bf624787722e..c3d5e5c58982 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3055,6 +3055,8 @@ in {
+@@ -5273,6 +5273,8 @@ in {
  
-   marshmallow = callPackage ../development/python-modules/marshmallow { };
+   qiskit = callPackage ../development/python-modules/qiskit { };
  
-+  marshmallow-polyfield = callPackage ../development/python-modules/marshmallow-polyfield {};
++  qiskit-aer = callPackage ../development/python-modules/qiskit-aer { };
 +
-   marshmallow-sqlalchemy = callPackage ../development/python-modules/marshmallow-sqlalchemy { };
+   qasm2image = callPackage ../development/python-modules/qasm2image { };
  
-   manuel = callPackage ../development/python-modules/manuel { };
+   simpy = callPackage ../development/python-modules/simpy { };
