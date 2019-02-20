@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weechat: 2.3 -> 2.4
-Date: Wed, 20 Feb 2019 16:20:34 +0000
-Message-ID: <56028.merged.1550679634@nixpkgs.nixlore.dev>
-In-Reply-To: <56028@nixpkgs.nixlore.dev>
-References: <56028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mbed-cli: 1.8.3 -> 1.9.1
+Date: Wed, 20 Feb 2019 16:25:27 +0000
+Message-ID: <55916.merged.1550679927@nixpkgs.nixlore.dev>
+In-Reply-To: <55916@nixpkgs.nixlore.dev>
+References: <55916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56028
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55916
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dbca3b74cff10dbf64d14ba6b79e510a11ff4ae0.
+Merged into master as 83568dc5feeabca0137f867f76d305dbff837cb5.
