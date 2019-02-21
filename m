@@ -1,75 +1,35 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "clefru" <clefru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Demo, RFC] Gentoo-like use-flags
-Date: Thu, 21 Feb 2019 08:26:11 +0000
-Message-ID: <56110.c465906622@nixpkgs.nixlore.dev>
-In-Reply-To: <56110@nixpkgs.nixlore.dev>
-References: <56110@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emacs-w3m: Update 2013-03-21 -> 2019-02-20
+Date: Thu, 21 Feb 2019 08:29:08 +0000
+Message-ID: <56133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56110#issuecomment-465906622
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56133
+X-GitHub-Login: clefru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@oxij I think Hydra relationship is the most interesting question here. Because without Hydra, such useflags can be created with help of another method: https://github.com/NixOS/nixpkgs/pull/44196
+###### Motivation for this change
+Package wildly out of date. I updated this and then realized that I could have just used the (m)elpa version. Should we update or remove this?
 
-With that PR applied I can define an overlay `use.nix`:
-```
-self: super: let
+###### Things done
+(require 'w3m-load), M-x w3m, go to google.com and submit a test search query.
 
-  inherit (super) lib;
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  useDefinitions = {
-    pulseAudio = value: if value then {} else {
-      pulseaudio = null;
-      libpulseaudio = null;
-      pulseSupport = false;
-      pulseaudioFull = null;
-      pulseaudioSupport = false;
-      libpulseaudio-vanilla = null;
-    };
-  };
+---
 
-  # actually, nixpkgs.config.use, but not sure how to get it correctly in overlay
-  useFlags = {
-    pulseAudio = false;
-  };
-
-  packages = let
-    setOfUseSets = lib.mapAttrs (n: v: useDefinitions.${n} v) useFlags;
-    useSet = lib.foldl' (acc: x: acc // x) {} (builtins.attrValues setOfUseSets);
-  in lib.mapAttrs (n: v:
-        if builtins.isAttrs v
-            then v.overrideWithScope or (x: v) useSet
-            else v
-    ) super;
-
-in packages
-```
-
-I still need a small patch in `nixpkgs` to make mpv example work:
-```
-diff --git a/pkgs/development/libraries/ffmpeg/4.nix b/pkgs/development/libraries/ffmpeg/4.nix
-index 9821357de3b..03481cafb11 100644
---- a/pkgs/development/libraries/ffmpeg/4.nix
-+++ b/pkgs/development/libraries/ffmpeg/4.nix
-@@ -1,6 +1,7 @@
- { stdenv, callPackage, fetchpatch
- # Darwin frameworks
- , Cocoa, CoreMedia
-+, libpulseaudio
- , ...
- }@args:
-```
-
-And, finally a demo:
-```
-$ NIX_PATH=nixpkgs=$PWD nix-instantiate -A mpv
-warning: you did not specify '--add-root'; the result might be removed by the garbage collector
-/nix/store/xsly175q6rg9my9s5rj1zi3gdywjshs2-mpv-0.29.1.drv
-
-$ nix-store -qR /nix/store/xsly175q6rg9my9s5rj1zi3gdywjshs2-mpv-0.29.1.drv | grep pulse
-
-$
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56133
+base-commit: 2ca0cfb0d12e58e062c9bdb6226c86aec23f9ced
