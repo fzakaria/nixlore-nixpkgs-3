@@ -1,19 +1,23 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mariadb.galera: 25.3.24 -> 25.3.26
-Date: Tue, 19 Feb 2019 17:37:05 +0000
-Message-ID: <51902.r205354069@nixpkgs.nixlore.dev>
-In-Reply-To: <51902@nixpkgs.nixlore.dev>
-References: <51902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nvidia-docker module/package
+Date: Thu, 21 Feb 2019 10:59:47 +0000
+Message-ID: <51733.rc258878289@nixpkgs.nixlore.dev>
+In-Reply-To: <51733.patch.7f7209ef9ad1@nixpkgs.nixlore.dev>
+References: <51733@nixpkgs.nixlore.dev> <51733.patch.7f7209ef9ad1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51902#pullrequestreview-205354069
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51733#discussion_r258878289
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
+> @@ -172,6 +172,11 @@ in
+>      environment.systemPackages = [ nvidia_x11.bin nvidia_x11.settings ]
+>        ++ lib.filter (p: p != null) [ nvidia_x11.persistenced ];
+>  
+> +    systemd.tmpfiles.rules = [
+> +      "L+ /run/nvidia-docker/bin - - - - ${nvidia_x11.bin}/origBin"
 
-Code looks good and fixes the build-issue I have
-
-Reviewed-by: dasJ <dasJ@users.noreply.github.com>
+Is this useful for all users?
