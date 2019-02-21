@@ -1,48 +1,42 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "mbrock" <mbrock@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: systemctl - degraded (failed to start user* services)
-Date: Thu, 21 Feb 2019 07:34:07 +0000
-Message-ID: <56130@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ipad_charge: enable installation udev rules
+Date: Thu, 21 Feb 2019 07:41:32 +0000
+Message-ID: <56131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56130
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56131
+X-GitHub-Login: mbrock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-At boot `user-runtime-dir@*.service` and `user@*.service` will fail to start randomly.
-But after a couple of steps it will work, and not be degraded anymore.
+Note that you need to add this package to your
+`services.udev.packages` list rather than your
+`environment.systemPackages` for the udev rules to take effect.
 
-Logs can be found here: https://gist.github.com/eyJhb/55a345d5f5afd29150c03d9c8889298e
-My configuration here: https://github.com/eyJhb/dot/blob/master/dotfiles/nixos/configuration.nix
-My nixpkgs (tracking stable channel): https://github.com/eyJhb/nixpkgs/tree/release-18.09
+It might be worthwhile giving this its own configuration option, which
+could be documented in `man configuration.nix`.
 
-Any ideas what the problem might be?
+###### Motivation for this change
 
+The current package ignores the udev rules, but they are very useful for getting your iPads to charge automatically when connected via USB.
 
-### Steps to reproduce
-Reboot and see if systemctl fails
+###### Things done
 
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
-```
-$ nix-shell -p nix-info --run "nix-info -m"
-warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels/nixos' does not exist, ignoring
-warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels/nixos' does not exist, ignoring
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.101, NixOS, 18.09.git.649d462 (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.3`
- - channels(root): `"nixpkgs-18.09, nixos-hardware"`
-warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels/nixos' does not exist, ignoring
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/56130
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56131
+base-commit: 2ca0cfb0d12e58e062c9bdb6226c86aec23f9ced
