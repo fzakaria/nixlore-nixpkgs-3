@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: assemble all `fetchurlBoot` uses in overrides to `fetchurl`
-Date: Thu, 21 Feb 2019 09:43:12 +0000
-Message-ID: <56067.merged.1550742192@nixpkgs.nixlore.dev>
-In-Reply-To: <56067@nixpkgs.nixlore.dev>
-References: <56067@nixpkgs.nixlore.dev>
+Subject: Re: postgresql 11.1 -> 11.2 changes storage dir, breaks applications
+Date: Thu, 21 Feb 2019 09:47:25 +0000
+Message-ID: <56134.c465932990@nixpkgs.nixlore.dev>
+In-Reply-To: <56134@nixpkgs.nixlore.dev>
+References: <56134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56067
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56134#issuecomment-465932990
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a059fc7420225772b848d09157e7de2458722192.
+Thanks for report. PG changed it's version schema since v10. Previously v9.6.1 and 9.6.2 were considered compatible, but 9.5 and 9.6 - not compatible. Now 11.1 and 11.2 are considered compatible, but 10 and 11 - are not.
+
+In case they really have introduced a breaking change, it should be reported upstream. We can add old PG as workaround. Can you describe what exactly was broken (test case)?
