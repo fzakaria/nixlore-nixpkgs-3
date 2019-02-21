@@ -1,15 +1,15 @@
-From: "pinage404" <pinage404@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't remove channel with nix-channel
-Date: Wed, 20 Feb 2019 20:43:33 +0000
-Message-ID: <54313.closed.1550695413@nixpkgs.nixlore.dev>
-In-Reply-To: <54313@nixpkgs.nixlore.dev>
-References: <54313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xdg-desktop-portal{,-gtk}: 1.1.0 -> 1.2.0
+Date: Thu, 21 Feb 2019 21:45:04 +0000
+Message-ID: <54299.c466179320@nixpkgs.nixlore.dev>
+In-Reply-To: <54299@nixpkgs.nixlore.dev>
+References: <54299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54313
-X-GitHub-Login: pinage404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54299#issuecomment-466179320
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thanks, that looks good.
