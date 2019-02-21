@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.pyopencl: fix build
-Date: Thu, 21 Feb 2019 07:28:20 +0000
-Message-ID: <56082.rc258805739@nixpkgs.nixlore.dev>
+Date: Thu, 21 Feb 2019 07:30:07 +0000
+Message-ID: <56082.rc258806124@nixpkgs.nixlore.dev>
 In-Reply-To: <56082.rc258804106@nixpkgs.nixlore.dev>
 References: <56082@nixpkgs.nixlore.dev> <56082.rc258804106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56082#discussion_r258805739
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56082#discussion_r258806124
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  propagatedBuildInputs = [ numpy cffi pytools decorator appdirs six Mako ];
 > +  propagatedBuildInputs = [ numpy cffi pytools decorator appdirs six Mako pybind11 ];
 
-But shouldn't that linking be covered by `pkgs.pybind11`? Maybe it's our pybind11 packaging that needs fixing.
+The Python version of the package essentially has the same data, the headers. We have to use the Python version because it's added in `setup_requires`, but other then that, we should be able to use any of the two in `buildInputs`.
