@@ -1,15 +1,27 @@
 From: "azazel75" <azazel75@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Add Prometheus 2 service in parallel with 1.x version
-Date: Thu, 21 Feb 2019 14:55:09 +0000
-Message-ID: <49802.c466029523@nixpkgs.nixlore.dev>
-In-Reply-To: <49802@nixpkgs.nixlore.dev>
-References: <49802@nixpkgs.nixlore.dev>
+Date: Thu, 21 Feb 2019 14:55:40 +0000
+Message-ID: <49802.rc258962175@nixpkgs.nixlore.dev>
+In-Reply-To: <49802.rc232002729@nixpkgs.nixlore.dev>
+References: <49802@nixpkgs.nixlore.dev> <49802.rc232002729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49802#issuecomment-466029523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49802#discussion_r258962175
 X-GitHub-Login: azazel75
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ivan I've rebased the patch and integrated all the changes that happened on master, can/will you test it out?
+> diff --git a/nixos/modules/services/monitoring/prometheus/default.nix b/nixos/modules/services/monitoring/prometheus/default.nix
+> @@ -50,6 +53,38 @@ let
+> [...]
+> +  prometheus2Yml =
+> +    if cfg2.configText != null then
+> +      pkgs.writeText "prometheus.yml" cfg2.configText
+> +    else generatedPrometheusYml;
+> +
+> +  cmdlineArgs2 = cfg2.extraFlags ++ [
+> +    "--storage.tsdb.path=${cfg2.dataDir}/data/"
+> +    "--config.file=${prometheusYml}"
+
+This is was integrated
