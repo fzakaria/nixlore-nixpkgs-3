@@ -1,15 +1,19 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fltrdr: init at 0.1.0
-Date: Thu, 21 Feb 2019 23:24:53 +0000
-Message-ID: <56048.c466210437@nixpkgs.nixlore.dev>
-In-Reply-To: <56048@nixpkgs.nixlore.dev>
-References: <56048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] samba: 4.7.10 -> 4.7.12
+Date: Thu, 21 Feb 2019 23:32:21 +0000
+Message-ID: <55890.r206595501@nixpkgs.nixlore.dev>
+In-Reply-To: <55890@nixpkgs.nixlore.dev>
+References: <55890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56048#issuecomment-466210437
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55890#pullrequestreview-206595501
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And probably want to bump to 0.1.1: https://github.com/octobanana/fltrdr/releases/tag/0.1.1
+Approved.
+
+Sucessfully tested with Windows 10 for several days
+
+Reviewed-by: bachp <bachp@users.noreply.github.com>
