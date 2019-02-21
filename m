@@ -1,33 +1,39 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xterm: 342 -> 344
-Date: Thu, 21 Feb 2019 00:02:44 +0000
-Message-ID: <56111@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xterm: 342 -> 344
+Date: Thu, 21 Feb 2019 00:02:45 +0000
+Message-ID: <56111.patch.f4e98fde9beb@nixpkgs.nixlore.dev>
+In-Reply-To: <56111@nixpkgs.nixlore.dev>
+References: <56111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56111/commits/f4e98fde9bebef9591a06d9d588b480a0ff927e2
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/xterm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56111
-base-commit: 2935a67eb946a208b1da7a453d125bc188fd9c33
+diff --git a/pkgs/applications/misc/xterm/default.nix b/pkgs/applications/misc/xterm/default.nix
+index ee267c1ec7cc..25d2e0905806 100644
+--- a/pkgs/applications/misc/xterm/default.nix
++++ b/pkgs/applications/misc/xterm/default.nix
+@@ -3,14 +3,14 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "xterm-342";
++  name = "xterm-344";
+ 
+   src = fetchurl {
+     urls = [
+      "ftp://ftp.invisible-island.net/xterm/${name}.tgz"
+      "https://invisible-mirror.net/archives/xterm/${name}.tgz"
+    ];
+-    sha256 = "1y8ldzl4h1872fxvpvi2zwa9y3d34872vfdvfasap79lpn8208l0";
++    sha256 = "1xfdmib8n6gw5s90vbvdhm630k8i2dbprknp4as4mqls27vbiknc";
+   };
+ 
+   buildInputs =
