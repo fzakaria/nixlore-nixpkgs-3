@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "jacereda" <jacereda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] purescript: fix build compiling with ghc 8.4.4
-Date: Thu, 21 Feb 2019 18:56:29 +0000
-Message-ID: <53748.c466122006@nixpkgs.nixlore.dev>
+Date: Thu, 21 Feb 2019 19:53:43 +0000
+Message-ID: <53748.c466142405@nixpkgs.nixlore.dev>
 In-Reply-To: <53748@nixpkgs.nixlore.dev>
 References: <53748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53748#issuecomment-466122006
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53748#issuecomment-466142405
+X-GitHub-Login: jacereda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR broke all ghc-8.2.2 and 8.4.4 builds: https://hydra.nixos.org/eval/1506062. I have reverted it from `haskell-updates`.
+Doh! Sorry, try again please.
