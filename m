@@ -1,19 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "MP2E" <MP2E@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] openmpi: 3.1.3 -> 4.0.0
-Date: Thu, 21 Feb 2019 07:08:36 +0000
-Message-ID: <54877.r206149501@nixpkgs.nixlore.dev>
-In-Reply-To: <54877@nixpkgs.nixlore.dev>
-References: <54877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mgba: 0.6.3 -> 0.7.0
+Date: Thu, 21 Feb 2019 08:57:47 +0000
+Message-ID: <54983.c465916314@nixpkgs.nixlore.dev>
+In-Reply-To: <54983@nixpkgs.nixlore.dev>
+References: <54983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54877#pullrequestreview-206149501
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54983#issuecomment-465916314
+X-GitHub-Login: MP2E
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good to me. In case we find packages that we can't trivially fix we can still include 3.1.3, but that's for then.
-
-Reviewed-by: FRidh <FRidh@users.noreply.github.com>
+merged as of c210206b7a3e58132dedaaeaa8889ee0ca37a7af
