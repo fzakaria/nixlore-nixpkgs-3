@@ -1,90 +1,62 @@
 From: "Yorick van Pelt" <yorick@yorickvanpelt.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/29] services/buildkite-agent: update service for buildkite 3
-Date: Thu, 21 Feb 2019 16:07:01 +0000
-Message-ID: <56157.patch.91778a3a496f@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/29] buildkite-agent3: 3.0.1 -> 3.4.0, fix shell path
+Date: Thu, 21 Feb 2019 16:07:02 +0000
+Message-ID: <56157.patch.917d35488e07@nixpkgs.nixlore.dev>
 In-Reply-To: <56157@nixpkgs.nixlore.dev>
 References: <56157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56157/commits/91778a3a496f2629cf3164527fc9ff5bc5906104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56157/commits/917d35488e07332f631b96b10cd50e7889b7760d
 X-GitHub-Login: mkaito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../buildkite-agent.nix                       | 29 ++++++++++++++++++-
- 1 file changed, 28 insertions(+), 1 deletion(-)
+ .../tools/continuous-integration/buildkite-agent/3.x.nix | 9 ++++++---
+ .../continuous-integration/buildkite-agent/generic.nix   | 4 ++--
+ 2 files changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/modules/services/continuous-integration/buildkite-agent.nix b/nixos/modules/services/continuous-integration/buildkite-agent.nix
-index 1ecfb1e91243..b0d46b79c720 100644
---- a/nixos/modules/services/continuous-integration/buildkite-agent.nix
-+++ b/nixos/modules/services/continuous-integration/buildkite-agent.nix
-@@ -93,6 +93,16 @@ in
-         '';
-       };
+diff --git a/pkgs/development/tools/continuous-integration/buildkite-agent/3.x.nix b/pkgs/development/tools/continuous-integration/buildkite-agent/3.x.nix
+index 2ceaee5650b2..c2fa9ccf96d2 100644
+--- a/pkgs/development/tools/continuous-integration/buildkite-agent/3.x.nix
++++ b/pkgs/development/tools/continuous-integration/buildkite-agent/3.x.nix
+@@ -1,12 +1,15 @@
+-{ callPackage, fetchFromGitHub, ... } @ args:
++{ bash, callPackage, fetchFromGitHub, ... } @ args:
  
-+      extraSetup = mkOption {
-+        type = types.lines;
-+        default = "";
-+        example = "touch /var/lib/buildkite-agent/test";
-+        description = ''
-+          Extra commands to execute (as root) while setting up the buildkite dir and config.
-+          The directory ownership will be fixed up afterwards.
-+        '';
-+      };
-+
-       openssh =
-         { privateKeyPath = mkOption {
-             type = types.path;
-@@ -181,6 +191,14 @@ in
-           instead.
-         '';
-       };
-+
-+      shell = mkOption {
-+        type = types.string;
-+        default = "${pkgs.bash}/bin/bash -e -c";
-+        description = ''
-+          Command that buildkite-agent 3 will execute when it spawns a shell.
-+        '';
-+      };
-     };
+ callPackage ./generic.nix (args // rec {
+   src = fetchFromGitHub {
+     owner = "buildkite";
+     repo = "agent";
+     rev = "v${version}";
+-    sha256 = "09smyrzp1xkczlmh8vqb7bmjb2b5d6yf9birjgaw36c6m44bpfvs";
++    sha256 = "0g7d8p8dh7a1ip8qxax12q25xrkig59lmq737zdlds2wxadpmk70";
    };
+-  version = "3.0.1";
++  version = "3.4.0";
+   hasBootstrapScript = false;
++  postPatch = ''
++    substituteInPlace bootstrap/shell/shell.go --replace /bin/bash ${bash}/bin/bash
++  '';
+ })
+diff --git a/pkgs/development/tools/continuous-integration/buildkite-agent/generic.nix b/pkgs/development/tools/continuous-integration/buildkite-agent/generic.nix
+index 8aa02ac307dd..13c87dfbae10 100644
+--- a/pkgs/development/tools/continuous-integration/buildkite-agent/generic.nix
++++ b/pkgs/development/tools/continuous-integration/buildkite-agent/generic.nix
+@@ -1,5 +1,5 @@
+ { stdenv, buildGoPackage, makeWrapper, coreutils, git, openssh, bash, gnused, gnugrep
+-, src, version, hasBootstrapScript
++, src, version, hasBootstrapScript, postPatch ? ""
+ , ... }:
+ let
+   goPackagePath = "github.com/buildkite/agent";
+@@ -7,7 +7,7 @@ in
+ buildGoPackage {
+   name = "buildkite-agent-${version}";
  
-@@ -203,10 +221,12 @@ in
-         environment = config.networking.proxy.envVars // {
-           HOME = cfg.dataDir;
-           NIX_REMOTE = "daemon";
-+          BUILDKITE_SHELL = cfg.shell;
-         };
+-  inherit goPackagePath src;
++  inherit goPackagePath src postPatch;
  
-         ## NB: maximum care is taken so that secrets (ssh keys and the CI token)
-         ##     don't end up in the Nix store.
-+        ## This preStart script runs as root
-         preStart = let
-           sshDir = "${cfg.dataDir}/.ssh";
-         in
-@@ -224,14 +244,21 @@ in
-             hooks-path="${cfg.hooksPath}"
-             ${cfg.extraConfig}
-             EOF
-+            ${cfg.extraSetup}
-+            chown -R buildkite-agent ${cfg.dataDir}
-           '';
- 
-         serviceConfig =
--          { ExecStart = "${pkgs.buildkite-agent}/bin/buildkite-agent start --config /var/lib/buildkite-agent/buildkite-agent.cfg";
-+          { ExecStart = "${cfg.package}/bin/buildkite-agent start --config /var/lib/buildkite-agent/buildkite-agent.cfg";
-             User = "buildkite-agent";
-             RestartSec = 5;
-             Restart = "on-failure";
-             TimeoutSec = 10;
-+            # set a long timeout to give buildkite-agent a chance to finish current builds
-+            TimeoutStopSec = "2 min";
-+            KillMode = "mixed";
-+            # run the preStart script as root
-+            PermissionsStartOnly = true;
-           };
-       };
+   nativeBuildInputs = [ makeWrapper ];
  
