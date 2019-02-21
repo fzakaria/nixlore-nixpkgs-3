@@ -1,23 +1,35 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "GRBurst" <GRBurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Demo, RFC] Gentoo-like use-flags
-Date: Thu, 21 Feb 2019 13:28:35 +0000
-Message-ID: <56110.c465999255@nixpkgs.nixlore.dev>
-In-Reply-To: <56110@nixpkgs.nixlore.dev>
-References: <56110@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] protonmail-bridge: 1.1.0-1 -> 1.1.1-1
+Date: Thu, 21 Feb 2019 13:28:47 +0000
+Message-ID: <56149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56110#issuecomment-465999255
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56149
+X-GitHub-Login: GRBurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So overlays are not insecure, rather autoloading from `~/.config/nixpkgs/overlays` is questionable.
+###### Motivation for this change
+- Update to newest version
+- previous version segfaulted since it was not pinned to qt 5.11. no it runs again
 
-I didn't really mean security, I meant efficiency/predictability combination.
+###### Things done
 
->There are other problem with this overlay though: it doesn't work for `gnome2` (I had to filter out all gnome2 packages), it doesn't work in some cases for nested attributes, https://github.com/NixOS/nixpkgs/pull/44196 has to be patched to not blow up on memory even more...
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I wonder if there is any restructuring of Nixpkgs that could reduce the amount of pitfalls around overlays; waiting for Nix3 and full language support for extensible attribute sets doesn't sound like an attractive short-term plan…
+---
 
-If not, maybe something like use flags is indeed the best option.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56149
+base-commit: bd3fdc99e365482db5ba81a6b5a26246cbf4bacc
