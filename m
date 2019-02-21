@@ -1,17 +1,20 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radare2: 3.2.1 -> 3.3.0
-Date: Thu, 21 Feb 2019 06:26:40 +0000
-Message-ID: <56113.r206139928@nixpkgs.nixlore.dev>
-In-Reply-To: <56113@nixpkgs.nixlore.dev>
-References: <56113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ktouch: fix build failure due to dependecy missing
+Date: Thu, 21 Feb 2019 07:06:21 +0000
+Message-ID: <56103.c465886468@nixpkgs.nixlore.dev>
+In-Reply-To: <56103@nixpkgs.nixlore.dev>
+References: <56103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56113#pullrequestreview-206139928
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56103#issuecomment-465886468
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I can confirm it now builds on both our linux platforms.  I suppose there was some significant change on master between the PR being filed and merged.
 
-Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
+Does it run for you?  For me it exits with
+> can't find resource: "schemata/data.xsd"
+
+but I do know _some_ KDE won't run for me due to not having Plasma installed system-wide.  In any case, this PR seems a strict improvement.
