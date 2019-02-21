@@ -1,24 +1,30 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyopencl: fix build
-Date: Thu, 21 Feb 2019 11:46:42 +0000
-Message-ID: <56082.c465970449@nixpkgs.nixlore.dev>
-In-Reply-To: <56082@nixpkgs.nixlore.dev>
-References: <56082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dasht: init at v2.3.0
+Date: Thu, 21 Feb 2019 11:47:23 +0000
+Message-ID: <56099.rc258893337@nixpkgs.nixlore.dev>
+In-Reply-To: <56099.patch.6490466c7dcc@nixpkgs.nixlore.dev>
+References: <56099@nixpkgs.nixlore.dev> <56099.patch.6490466c7dcc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56082#issuecomment-465970449
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56099#discussion_r258893337
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm I'm afraid that this isn't that easy: we need `pkgs.pybind11` as build input (otherwise the compilation will fail as posted above), however we *need* `pythonPackages.pybind11` as well, otherwise the build will break with the following error:
+> diff --git a/pkgs/tools/misc/dasht/default.nix b/pkgs/tools/misc/dasht/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = {
+> +    description = "Search API docs offline, in terminal or browser";
+> +    homepage    = https://sunaku.github.io/dasht/man;
+> +    license     = stdenv.lib.licenses.isc;
+> +    platforms   = stdenv.lib.platforms.linux; #cannot test other
 
+I think we can assume unix here
+```suggestion
+    platforms   = stdenv.lib.platforms.unix; #cannot test other
 ```
-...
-File "setup.py", line 51, in __str__
-    import pybind11
-ModuleNotFoundError: No module named 'pybind11'
-```
-
-Admittedly I'm not that experienced with the `pybind11` integration, so I'm not 100% sure what else to do (instead of using the current approach from this PR).
