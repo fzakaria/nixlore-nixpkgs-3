@@ -1,35 +1,49 @@
-From: "jacereda" <jacereda@users.noreply.github.com>
+From: "Jorge Acereda" <jacereda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] purescript: fix build compiling with ghc 8.4.4
-Date: Thu, 21 Feb 2019 19:57:09 +0000
-Message-ID: <56162@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] purescript: fix build compiling with ghc 8.4.4
+Date: Thu, 21 Feb 2019 19:57:10 +0000
+Message-ID: <56162.patch.dd2dff39fa8a@nixpkgs.nixlore.dev>
+In-Reply-To: <56162@nixpkgs.nixlore.dev>
+References: <56162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56162/commits/dd2dff39fa8aadd05681d315a3975fe9f50dd029
 X-GitHub-Login: jacereda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Closes #53597.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix | 4 ++++
+ pkgs/top-level/all-packages.nix                              | 3 ++-
+ 2 files changed, 6 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56162
-base-commit: 68be6bbc31351a4cf5b6431d746dc390ed29c16c
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
+index 4e953b7b6af4..e8c138e594cd 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
+@@ -40,6 +40,10 @@ self: super: {
+   unix = null;
+   xhtml = null;
+ 
++  # Restricts aeson to <1.4
++  # https://github.com/purescript/purescript/pull/3537
++  purescript = doJailbreak super.purescript;
++
+   # https://github.com/jcristovao/enclosed-exceptions/issues/12
+   enclosed-exceptions = dontCheck super.enclosed-exceptions;
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 91f9aaf23b30..6928775e9bea 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7082,7 +7082,8 @@ in
+ 
+   all-cabal-hashes = callPackage ../data/misc/hackage { };
+ 
+-  purescript = haskell.lib.justStaticExecutables haskellPackages.purescript;
++  # Build with ghc 8.4 due to https://github.com/NixOS/nixpkgs/issues/53597
++  purescript = haskell.lib.justStaticExecutables haskell.packages.ghc844.purescript;
+   psc-package = haskell.lib.justStaticExecutables
+     (haskellPackages.callPackage ../development/compilers/purescript/psc-package { });
+ 
