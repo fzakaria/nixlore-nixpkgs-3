@@ -1,17 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Non-idempotent behaviour when overriding a package
-Date: Wed, 13 Feb 2019 22:33:20 +0000
-Message-ID: <44309.c463402991@nixpkgs.nixlore.dev>
-In-Reply-To: <44309@nixpkgs.nixlore.dev>
-References: <44309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add pkgs.overrideWithScope
+Date: Thu, 21 Feb 2019 10:01:38 +0000
+Message-ID: <44196.c465938006@nixpkgs.nixlore.dev>
+In-Reply-To: <44196@nixpkgs.nixlore.dev>
+References: <44196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44309#issuecomment-463402991
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44196#issuecomment-465938006
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This sounds like an upstream problem to me. Two possible solutions:
-* file an upstream bug/PR so that they restart the daemon if versions don't match (preferred because non-NixOS users will also benefit) or
-* file a nixpkgs PR that adds a teamviewer module which can restart the daemon as soon as the package is updated
+@tomberek as I understand it, there are 2 problems here:
+1. Increased memory usage during evaluation (hm, how much?)
+2. People will start using it, so in case Nixpkgs later decides that @Ericson2314 approach is better, it will be harder to deprecate this
+
+But I'd like to merge this as is. It helps a bit with overrides in overlays.
