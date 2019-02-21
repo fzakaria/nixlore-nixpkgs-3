@@ -1,15 +1,15 @@
-From: "castilma" <castilma@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: john the ripper segfaults
-Date: Thu, 21 Feb 2019 22:23:37 +0000
-Message-ID: <55971.closed.1550787817@nixpkgs.nixlore.dev>
-In-Reply-To: <55971@nixpkgs.nixlore.dev>
-References: <55971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] busybox: 1.29.3 -> 1.30.1
+Date: Thu, 21 Feb 2019 22:58:23 +0000
+Message-ID: <56010.c466202732@nixpkgs.nixlore.dev>
+In-Reply-To: <56010@nixpkgs.nixlore.dev>
+References: <56010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55971
-X-GitHub-Login: castilma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56010#issuecomment-466202732
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@GrahamcOfBorg eval
