@@ -1,21 +1,37 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] all-packages.nix: introduce and use `dontRecurseIntoAttrs`
-Date: Thu, 21 Feb 2019 00:41:20 +0000
-Message-ID: <56105.c465814628@nixpkgs.nixlore.dev>
-In-Reply-To: <56105@nixpkgs.nixlore.dev>
-References: <56105@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] owncloud-client: 2.4.3 -> 2.5.3.11470
+Date: Thu, 21 Feb 2019 00:46:50 +0000
+Message-ID: <56114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56105#issuecomment-465814628
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56114
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is it possible to have documentation on when one would expect to use `dontRecurseIntoAttrs`? What are the main use case?
+###### Motivation for this change
 
-Not necessarily asking the documentation in the contribution, but at least comments to the PR explaining, so it can be referenced for future documentation.
+latest stable according to https://owncloud.com/download/
 
-I think it's easier to grok by looking at #45841, where `nodePackages` has `recurseIntoAttrsMaybe "nodePackages" nodePackages_8_x;`, while all the version-specific attrsets have `dontRecurseIntoAttrs`, so they're not counted as many times as there are versioned sets, for the metrics, right? Any other uses? Does @Ma27's request makes sense here?
+###### Things done
 
-Thanks!
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+<del>Unfortunately, source download URLs without build numbers or whatever these are don't seem to be available for versions after 2.4.3, so I guess we won't have automatic updates by @r-ryantm for this package anymore?</del> (see comments below)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56114
+base-commit: bf1b39d127705f556c48acf786638efa91a1740c
