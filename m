@@ -1,21 +1,39 @@
-From: "eonpatapon" <eonpatapon@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/prometheus: support v2
-Date: Thu, 21 Feb 2019 11:41:30 +0000
-Message-ID: <56037.c465968977@nixpkgs.nixlore.dev>
-In-Reply-To: <56037@nixpkgs.nixlore.dev>
-References: <56037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Allow duosec to be used in nixos as a pam module.
+Date: Thu, 21 Feb 2019 11:44:44 +0000
+Message-ID: <55792.rc258892515@nixpkgs.nixlore.dev>
+In-Reply-To: <55792.rc257541895@nixpkgs.nixlore.dev>
+References: <55792@nixpkgs.nixlore.dev> <55792.rc257541895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56037#issuecomment-465968977
-X-GitHub-Login: eonpatapon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55792#discussion_r258892515
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also agree that we shouldn't drop prometheus 1.x out of the blue. Existing configuration should continue to work.
+> diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
+> @@ -354,7 +354,7 @@ let
+>              || cfg.enableGnomeKeyring
+>              || cfg.googleAuthenticator.enable
+>              || cfg.duoSecurity.enable)) ''
+> -              auth required pam_unix.so ${optionalString cfg.allowNullPassword "nullok"} likeauth
+> +              auth requisite pam_unix.so ${optionalString cfg.allowNullPassword "nullok"} likeauth
 
-My proposal was to have a working module for v1 or v2 but not both at the same time. Then v1 support could be droped after some deprecation period. This is enough for me but it looks like some people want to be able to run v1 and v2 in // to keep the old history, or to be able to scrape it in the new instance.
+I mostly did dig into the `account` module interface, less into the `auth` module interface.
+So I'm not so sure about this either, and whether this might break other authentication modules (like pam_ldap).
 
-In this case I don't think there is any other choice than to provide 2 different modules, with different state path etc... like it was done on the other PR.
+Why is this so complicated in first place? Why do we call all pam modules two times? I wonder whether we might align with other distros do it here instead, they don't seem to load everything twice.
 
-In either case we agree on I can work on it.
+About avoiding to run duologin even when the password is wrong, pam writes the following for "required":
+
+> If a 'required' module returns a status that is not 'success',
+the operation will ultimately fail, but only after the modules below
+it are invoked. This seems senseless at first glance I suppose, but
+it serves the purpose of always acting the same way from the point
+of view of the user trying to utilize the service. The net effect is
+that it becomes impossible for a potential cracker to determine
+which module caused the failure - and the less information a
+malicious user has about your system, the better.
+
+Which kinda makes sense too - so my suggestion would be to stick with keeping "auth required" for the scope of this PR, then as followup, cleanup the configuration duplication and add a early bailout switch for exiting before any 2FA, but after all primary authentication happened.
