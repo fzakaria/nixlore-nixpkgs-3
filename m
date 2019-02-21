@@ -1,17 +1,23 @@
-From: "ikervagyok" <ikervagyok@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdrm: 2.4.96 -> 2.4.97
-Date: Thu, 21 Feb 2019 12:27:54 +0000
-Message-ID: <56141.c465981834@nixpkgs.nixlore.dev>
-In-Reply-To: <56141@nixpkgs.nixlore.dev>
-References: <56141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyopencl: fix build
+Date: Thu, 21 Feb 2019 12:52:46 +0000
+Message-ID: <56082.c465988696@nixpkgs.nixlore.dev>
+In-Reply-To: <56082@nixpkgs.nixlore.dev>
+References: <56082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56141#issuecomment-465981834
-X-GitHub-Login: ikervagyok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56082#issuecomment-465988696
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-shouldn't this go through staging, as in https://github.com/NixOS/nixpkgs/pull/56022? 
+> ```
+> ...
+> File "setup.py", line 51, in __str__
+>     import pybind11
+> ModuleNotFoundError: No module named 'pybind11'
+> ```
 
-edit: this is already in staging.
+That probably comes from https://github.com/inducer/pyopencl/blob/0faf48a10edd086c783f794a6decdf85e8dc625b/aksetup_helper.py#L894. We'd need to patch that function to return `"${pkgs.pybind11}/include"`.
+Not sure it's worth the hassle.
