@@ -1,42 +1,32 @@
-From: "Cray Elliott" <MP2E@archlinux.us>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] vulkan-loader: 1.1.85 -> 1.1.101
-Date: Thu, 21 Feb 2019 09:23:20 +0000
-Message-ID: <56140.patch.795a66450f43@nixpkgs.nixlore.dev>
-In-Reply-To: <56140@nixpkgs.nixlore.dev>
-References: <56140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs-w3m: Update 2013-03-21 -> 2019-02-20
+Date: Thu, 21 Feb 2019 09:24:48 +0000
+Message-ID: <56133.rc258841611@nixpkgs.nixlore.dev>
+In-Reply-To: <56133.patch.deb4d57ff133@nixpkgs.nixlore.dev>
+References: <56133@nixpkgs.nixlore.dev> <56133.patch.deb4d57ff133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56140/commits/795a66450f4336a09d6ff5c40f3501c504855247
-X-GitHub-Login: MP2E
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56133#discussion_r258841611
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/vulkan-loader/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/editors/emacs-modes/emacs-w3m/default.nix b/pkgs/applications/editors/emacs-modes/emacs-w3m/default.nix
+> @@ -1,19 +1,21 @@
+> [...]
+> +  # looks into .git with the git executable and only does so if
+> +  # .git/config is present. Otherwise the build fails.
+> +
+> +  src = fetchgit {
+> +    url = "http://github.com/emacs-w3m/emacs-w3m";
+> +    rev = "7fa00f90b3bff8562768d0a15b32012cededcb47";
+> +    sha256 = "15q40aqfda40slkgs0fg0svm0x47a98nz81ysxb5nh0kr45ha67i";
+> +    leaveDotGit = true;
 
-diff --git a/pkgs/development/libraries/vulkan-loader/default.nix b/pkgs/development/libraries/vulkan-loader/default.nix
-index 6f720857f7cf..01b0770d897f 100644
---- a/pkgs/development/libraries/vulkan-loader/default.nix
-+++ b/pkgs/development/libraries/vulkan-loader/default.nix
-@@ -2,7 +2,7 @@
- , xlibsWrapper, libxcb, libXrandr, libXext, wayland, libGL_driver }:
- 
- let
--  version = "1.1.85";
-+  version = "1.1.101";
- in
- 
- assert version == vulkan-headers.version;
-@@ -13,8 +13,8 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "KhronosGroup";
-     repo = "Vulkan-Loader";
--    rev = "b02f64293680c484e1d7ff6ecb88f89277c0dc8c";
--    sha256 = "1n4vjyxlmi2ygx34srwbvalc5gz95gcsrmdw0k10353xja755gmj";
-+    rev = "15fa85d92454f7823febeb68b56038d427e2a7a4";
-+    sha256 = "02xkjaack3zmbsnh95jbkkdarf7ccfpfjby12kikajwr0kr4d4df";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+This can easily break the checksum if git is updated.
+Depending on how it uses git. The git binary can be also stubbed out:
+
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/misc/flameshot/default.nix#L26
+
+The melpa version would be also fine. Does it have w3m available automatically?
