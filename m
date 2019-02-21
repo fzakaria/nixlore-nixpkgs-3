@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.mlgmpidl: 1.2.7 -> 1.2.8
-Date: Thu, 21 Feb 2019 16:12:58 +0000
-Message-ID: <56154.c466060289@nixpkgs.nixlore.dev>
-In-Reply-To: <56154@nixpkgs.nixlore.dev>
-References: <56154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kubernetes: add missing systemd restart options
+Date: Thu, 21 Feb 2019 16:16:04 +0000
+Message-ID: <56152.c466061492@nixpkgs.nixlore.dev>
+In-Reply-To: <56152@nixpkgs.nixlore.dev>
+References: <56152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56154#issuecomment-466060289
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56152#issuecomment-466061492
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build framac glsurf
+Thanks for the explanation! :smiley:
