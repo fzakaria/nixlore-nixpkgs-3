@@ -1,31 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] all-packages.nix: cleanup, remove `res.` (next stage super)
-Date: Thu, 21 Feb 2019 05:32:40 +0000
-Message-ID: <56119.rc258785028@nixpkgs.nixlore.dev>
-In-Reply-To: <56119.rc258768284@nixpkgs.nixlore.dev>
-References: <56119@nixpkgs.nixlore.dev> <56119.rc258768284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Demo, RFC] Gentoo-like use-flags
+Date: Thu, 21 Feb 2019 05:36:51 +0000
+Message-ID: <56110.c465868514@nixpkgs.nixlore.dev>
+In-Reply-To: <56110@nixpkgs.nixlore.dev>
+References: <56110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56119#discussion_r258785028
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56110#issuecomment-465868514
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -4823,27 +4823,29 @@ in
->  
->    phodav = callPackage ../tools/networking/phodav { };
->  
-> -  pinentry = callPackage ../tools/security/pinentry {
-> +  pinentry-real = callPackage ../tools/security/pinentry {
-
-I guess I'd rather have res. than have to deal with the -real derivations. You could also fix the no-x-libs.nix thing by just overriding like:
-
-```
-pinentry = super.pinentry.override {
-  gtk2 = null;
-}
-```
-
-in no-x-libs.nix
+I bit the bullet and just changed everything that needs fixing for this to become a noop for `nix-env -qaP` diff. I.e. now this can be used as-is with current nixpkgs. I also added an example of one use flag for `mpv` here for illustrative purposes. The OP was updated to reflect all of this.
