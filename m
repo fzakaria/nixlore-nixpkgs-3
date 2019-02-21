@@ -1,15 +1,15 @@
-From: "nomeata" <nomeata@users.noreply.github.com>
+From: "pmiddend" <pmiddend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot cross-build Haskell-OpenGL for Android
-Date: Thu, 21 Feb 2019 15:49:10 +0000
-Message-ID: <56121.c466050655@nixpkgs.nixlore.dev>
-In-Reply-To: <56121@nixpkgs.nixlore.dev>
-References: <56121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg.libXau: 1.0.8 -> 1.0.9
+Date: Thu, 21 Feb 2019 15:53:42 +0000
+Message-ID: <56107.c466052467@nixpkgs.nixlore.dev>
+In-Reply-To: <56107@nixpkgs.nixlore.dev>
+References: <56107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56121#issuecomment-466050655
-X-GitHub-Login: nomeata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56107#issuecomment-466052467
+X-GitHub-Login: pmiddend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LLVM bug reported separately as #56156.
+@ikervagyok Ah, very nice. I'll close this, then.
