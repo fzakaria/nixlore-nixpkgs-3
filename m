@@ -1,29 +1,23 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "callahad" <callahad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moolticute: init at 0.30.8
-Date: Wed, 20 Feb 2019 22:35:40 +0000
-Message-ID: <54090.c465783185@nixpkgs.nixlore.dev>
-In-Reply-To: <54090@nixpkgs.nixlore.dev>
-References: <54090@nixpkgs.nixlore.dev>
+Subject: Re: snd_pcm_oss module not found
+Date: Thu, 21 Feb 2019 12:37:40 +0000
+Message-ID: <54074.c465984684@nixpkgs.nixlore.dev>
+In-Reply-To: <54074@nixpkgs.nixlore.dev>
+References: <54074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54090#issuecomment-465783185
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54074#issuecomment-465984684
+X-GitHub-Login: callahad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kirikaza I'll merge this when duplication is finally removed. The `src`, `meta` are duplicated for moolticute-udev packages, this smells bad.
+Are we sure this is a complete fix?
 
-If you don't want to go with multiple outputs (even if this perfectly fine in this case, as I'll explain later), you can also define the package as:
-```
-{ moolticute, runCommand }:
-runCommand "moolticute-udev-${moolticute.version}" {
-  inherit (moolticute) version;
-} ''
-    mkdir -p $out/lib/udev/rules.d
-    sed -n '/^ \+cat > "$tmpfile" <<- EOF$/,/^EOF$/p' ${moolticute.src}/data/moolticute.sh | sed '1d;$d' > $out/lib/udev/rules.d/50-mooltipass.rules
-''
-```
-`runCommand` is a very simplistic builder, that doesn't even have GCC.
+I don't know much about sound daemons on Linux, but I did run across [this statement in the Arch wiki](https://wiki.archlinux.org/index.php/PulseAudio) (emphasis added):
 
-As for dependencies and multiple outputs. Nix distinguishes (very rough) two sets of dependencies: build-time and run-time. Build-time are fetched and used when building derivation. Run-time are determined by Nix automagically (it greps every file in derivation for `/nix/store/xxxx...` strings). So even if building `moolticute.udev` requires qmake, etc, those won't be present in run-time dependencies. It will be cheap to install. Also, for Hydra (and by specifying `platforms = platforms.linux;` you've asked Hydra to build your package) it is better to build multi-output package, than multiple packages.
+> To prevent applications from using ALSA's OSS emulation and bypassing PulseAudio (thereby preventing other applications from playing sound), __make sure the module `snd_pcm_oss` is not being loaded__
+
+Perhaps we also need to check `hardware.pulseaudio.enable` before inserting `snd_pcm_oss` into `boot.kernelModules` at https://github.com/NixOS/nixpkgs/blob/release-18.09/nixos/modules/services/audio/alsa.nix#L100?
+
+I don't know if this is necessary, or really how to test it, but if the Arch wiki is correct, it seems like inserting this module risks breaking pulseaudio.
