@@ -1,53 +1,35 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "pmiddend" <pmiddend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] all-packages.nix: cleanup, remove `res.` (next stage super)
-Date: Thu, 21 Feb 2019 08:42:14 +0000
-Message-ID: <56119.c465911399@nixpkgs.nixlore.dev>
-In-Reply-To: <56119@nixpkgs.nixlore.dev>
-References: <56119@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.imageio: 2.4.1 -> 2.5.0
+Date: Thu, 21 Feb 2019 08:44:43 +0000
+Message-ID: <56135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56119#issuecomment-465911399
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56135
+X-GitHub-Login: pmiddend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem is not with just removing `res`, but with overrides in general. I've described an example at https://github.com/NixOS/nixpkgs/pull/55061#issuecomment-460052013, which this PR doesn't touch at all (but problem exists!)
+###### Motivation for this change
 
-I imagine another solution (at least for pinentry case):
-```
-inherit (rec {
-  pinentry = callPackage ../tools/security/pinentry {
-    libcap = if stdenv.isDarwin then null else libcap;
-  };
-  pinentry_ncurses = pinentry.override {
-    gtk2 = null;
-  };
+imageio now optionally needs imageio-ffmpeg, which I also put into this PR.
 
-  pinentry_emacs = pinentry.override {
-    enableEmacs = true;
-  };
+###### Things done
 
-  pinentry_gnome = pinentry.override {
-    inherit gcr;
-  };
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  pinentry_qt4 = pinentry.override {
-    qt = qt4;
-  };
+---
 
-  pinentry_qt5 = pinentry.override {
-    qt = qt5.qtbase;
-  };  
-})
-  pinentry
-  pinentry_ncurses
-  pinentry_emacs
-  pinentry_gnome
-  pinentry_qt4
-  pinentry_qt5
-;
-```
-In that case there will be no common ancestor, so overrides will behave better (for a while). It is also slightly more verbose, to discourage such pattern use in `all-packages.nix`.
-
-The changes, which don't use `override` are fine IMO.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56135
+base-commit: b4d914c7bc17d4a378e51f4ea2cbde08dfe5e024
