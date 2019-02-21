@@ -1,27 +1,31 @@
-From: "pandaman64" <pandaman64@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python: qiskit: 0.6.1 -> 0.7.3
-Date: Thu, 21 Feb 2019 05:11:54 +0000
-Message-ID: <56078.rc258781842@nixpkgs.nixlore.dev>
-In-Reply-To: <56078.rc258456037@nixpkgs.nixlore.dev>
-References: <56078@nixpkgs.nixlore.dev> <56078.rc258456037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] all-packages.nix: cleanup, remove `res.` (next stage super)
+Date: Thu, 21 Feb 2019 05:32:40 +0000
+Message-ID: <56119.rc258785028@nixpkgs.nixlore.dev>
+In-Reply-To: <56119.rc258768284@nixpkgs.nixlore.dev>
+References: <56119@nixpkgs.nixlore.dev> <56119.rc258768284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56078#discussion_r258781842
-X-GitHub-Login: pandaman64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56119#discussion_r258785028
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/qiskit-terra/default.nix b/pkgs/development/python-modules/qiskit-terra/default.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "9cc57da08896627d0f34cf6ae76bd3358a5e6e155f612137ff343dd787134720";
-> +  };
-> +
-> +  patches = [
-> +    ./marshmallow-polyfield.patch
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -4823,27 +4823,29 @@ in
+>  
+>    phodav = callPackage ../tools/networking/phodav { };
+>  
+> -  pinentry = callPackage ../tools/security/pinentry {
+> +  pinentry-real = callPackage ../tools/security/pinentry {
 
-I adopted an appropriate version of `marshmallow_polyfield` so this patch is not needed anymore.
+I guess I'd rather have res. than have to deal with the -real derivations. You could also fix the no-x-libs.nix thing by just overriding like:
+
+```
+pinentry = super.pinentry.override {
+  gtk2 = null;
+}
+```
+
+in no-x-libs.nix
