@@ -1,47 +1,33 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: generics-sop doesn't build on ghc86
-Date: Thu, 21 Feb 2019 10:18:39 +0000
-Message-ID: <56142@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] luajit, lmdb: cross-compilation fixes
+Date: Thu, 21 Feb 2019 10:23:30 +0000
+Message-ID: <56143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56142
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56143
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-### Steps to reproduce
-```
-nix-repl> :b haskell.packages.ghc862.g
-Display all 681 possibilities? (y or n)
-nix-repl> :b haskell.packages.ghc862.generics-sop
-builder for '/nix/store/fx9lmafr3p6kwfzzp0y7fvqqzfpqx80r-generics-sop-0.3.2.0.drv' failed with exit code 1; last 10 log lines:
-    die', called at libraries/Cabal/Cabal/Distribution/Simple/Configure.hs:950:20 in Cabal-2.4.0.1:Distribution.Simple.Configure
-    configureFinalizedPackage, called at libraries/Cabal/Cabal/Distribution/Simple/Configure.hs:460:12 in Cabal-2.4.0.1:Distribution.Simple.Configure
-    configure, called at libraries/Cabal/Cabal/Distribution/Simple.hs:596:20 in Cabal-2.4.0.1:Distribution.Simple
-    confHook, called at libraries/Cabal/Cabal/Distribution/Simple/UserHooks.hs:67:5 in Cabal-2.4.0.1:Distribution.Simple.UserHooks
-    configureAction, called at libraries/Cabal/Cabal/Distribution/Simple.hs:178:19 in Cabal-2.4.0.1:Distribution.Simple
-    defaultMainHelper, called at libraries/Cabal/Cabal/Distribution/Simple.hs:115:27 in Cabal-2.4.0.1:Distribution.Simple
-    defaultMain, called at Setup.hs:2:8 in main:Main
-  Setup: Encountered missing dependencies:
-  template-haskell >=2.8 && <2.14
-[0 built (1 failed)]
-error: build of '/nix/store/fx9lmafr3p6kwfzzp0y7fvqqzfpqx80r-generics-sop-0.3.2.0.drv' failed
-```
-## Technical details
-```
-[arian@t430s:~]$ nix-info  -m
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.94, NixOS, 18.09.1974.50f41ea2fcf (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.3`
- - channels(root): `"nixos-18.09.1974.50f41ea2fcf"`
- - channels(arian): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of **some** pkgs that depend on this change
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- N/A Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- N/A Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/56142
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56143
+base-commit: 6450d8c5ca6f4a9de975897bccdebc15c68f1ec3
