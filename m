@@ -1,19 +1,19 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Why does `gcc` from `gcc-wrapper-7.4.0` not accept `-no-pie`? (darwin)
-Date: Thu, 21 Feb 2019 01:28:22 +0000
-Message-ID: <55006.c465824278@nixpkgs.nixlore.dev>
-In-Reply-To: <55006@nixpkgs.nixlore.dev>
-References: <55006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] openmpi: 3.1.3 -> 4.0.0
+Date: Thu, 21 Feb 2019 07:08:36 +0000
+Message-ID: <54877.r206149501@nixpkgs.nixlore.dev>
+In-Reply-To: <54877@nixpkgs.nixlore.dev>
+References: <54877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55006#issuecomment-465824278
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54877#pullrequestreview-206149501
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does this work on regular gcc? The macOS linker calls it ```-no_pie```. I think you need to pass it as a linker flag like this:
+Approved.
 
-```
-gcc -fno-PIE -Wl,-no_pie
-```
+Looks good to me. In case we find packages that we can't trivially fix we can still include 3.1.3, but that's for then.
+
+Reviewed-by: FRidh <FRidh@users.noreply.github.com>
