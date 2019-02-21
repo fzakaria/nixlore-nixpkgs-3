@@ -1,19 +1,40 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] charles: split into versions (major releases)
-Date: Thu, 21 Feb 2019 23:26:29 +0000
-Message-ID: <56159.r206592836@nixpkgs.nixlore.dev>
-In-Reply-To: <56159@nixpkgs.nixlore.dev>
-References: <56159@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tautulli/plexpy: 1.4.25 -> 2.1.26 (renamed)
+Date: Thu, 21 Feb 2019 23:29:41 +0000
+Message-ID: <56171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56159#pullrequestreview-206592836
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56171
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+PlexPy was renamed to Tautulli.
 
-Although the way you split is technically correct, there's a lot of duplicated code. Please take a look at how it's done for Terraform:
-- https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/networking/cluster/terraform/default.nix
-- https://github.com/NixOS/nixpkgs/blob/a1c295e971c8e417ae2db626c4ceffdfd3265dcd/pkgs/top-level/all-packages.nix#L22836-L22841
+This renames the module as well as the application accordingly.
+Aliases are kept for backwards compatibility.
+
+###### Motivation for this change
+
+Update to latest version of Tautulli
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56171
+base-commit: c484f07d04ae69bf2ff36304e08c8ee14742bcfa
