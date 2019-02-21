@@ -1,27 +1,17 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Vulkan utilities version bump
-Date: Thu, 21 Feb 2019 18:37:01 +0000
-Message-ID: <56140.rc259060603@nixpkgs.nixlore.dev>
-In-Reply-To: <56140.patch.e8935a69e162@nixpkgs.nixlore.dev>
-References: <56140@nixpkgs.nixlore.dev> <56140.patch.e8935a69e162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Demo] splice.nix: hybrid implementation of Gentoo-like use-flags
+Date: Thu, 21 Feb 2019 18:37:11 +0000
+Message-ID: <56158.c466114913@nixpkgs.nixlore.dev>
+In-Reply-To: <56158@nixpkgs.nixlore.dev>
+References: <56158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56140#discussion_r259060603
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56158#issuecomment-466114913
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/vulkan-headers/default.nix b/pkgs/development/libraries/vulkan-headers/default.nix
-> @@ -1,15 +1,15 @@
-> [...]
->    buildInputs = [ cmake ];
->  
->    src = fetchFromGitHub {
->      owner = "KhronosGroup";
->      repo = "Vulkan-Headers";
-> -    rev = "2fd5a24ec4a6df303b2155b3f85b6b8c1d56f6c0";
-> -    sha256 = "0cj4bd396qddh3nxvr7grnpfz89g3sbvm21cx4k3ga52sp1rslpb";
-> +    rev = "8e2c4cd554b644592a6d904f2c8000ebbd4aa77f";
+@oxij Writing literature would hopefully clarify the requirement trade-offs, and without a few decisions on trade-offs the enumeration space for code is even larger. Requirements > Generic Literature.
 
-There is a git tag for that release.
+… But this version is indeed nice.
