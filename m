@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/xserver: drop intel from videoDrivers
-Date: Thu, 21 Feb 2019 09:42:11 +0000
-Message-ID: <55583.merged.1550742131@nixpkgs.nixlore.dev>
-In-Reply-To: <55583@nixpkgs.nixlore.dev>
-References: <55583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-nix-serve: Add some hint on howto get valid signing keys.
+Date: Thu, 21 Feb 2019 09:43:52 +0000
+Message-ID: <56004.merged.1550742232@nixpkgs.nixlore.dev>
+In-Reply-To: <56004@nixpkgs.nixlore.dev>
+References: <56004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55583
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56004
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95039d066841691e56bbd8db2c4e61b7f86c37a6.
+Merged into master as 183919a0c072061b98ebe9fca2e899ade871ff1c.
