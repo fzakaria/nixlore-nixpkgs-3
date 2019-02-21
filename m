@@ -1,31 +1,46 @@
-From: =?utf-8?q?Christian_H=C3=B6ppner?= <christian.hoppner@serokell.io>
+From: "Yorick van Pelt" <yorick@yorickvanpelt.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/29] Bump all-cabal-hashes
-Date: Thu, 21 Feb 2019 16:07:21 +0000
-Message-ID: <56157.patch.65472e347415@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/29] buildkite-agents: remove broken warnings, renamed modules
+Date: Thu, 21 Feb 2019 16:07:22 +0000
+Message-ID: <56157.patch.e68ada3bfc81@nixpkgs.nixlore.dev>
 In-Reply-To: <56157@nixpkgs.nixlore.dev>
 References: <56157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56157/commits/65472e3474159f7d788b356e86a1991d485a4997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56157/commits/e68ada3bfc8142ca94526cd5f39fcc58e57b85a4
 X-GitHub-Login: mkaito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/misc/hackage/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../continuous-integration/buildkite-agents.nix        | 10 +---------
+ 1 file changed, 1 insertion(+), 9 deletions(-)
 
-diff --git a/pkgs/data/misc/hackage/default.nix b/pkgs/data/misc/hackage/default.nix
-index b380eb457e9c..62c72619f37b 100644
---- a/pkgs/data/misc/hackage/default.nix
-+++ b/pkgs/data/misc/hackage/default.nix
-@@ -1,6 +1,6 @@
- { fetchurl }:
+diff --git a/nixos/modules/services/continuous-integration/buildkite-agents.nix b/nixos/modules/services/continuous-integration/buildkite-agents.nix
+index 9422a7d0c064..61748908cd78 100644
+--- a/nixos/modules/services/continuous-integration/buildkite-agents.nix
++++ b/nixos/modules/services/continuous-integration/buildkite-agents.nix
+@@ -203,14 +203,7 @@ let
+           Command that buildkite-agent 3 will execute when it spawns a shell.
+         '';
+       };
+-      warnings = mkOption { default = []; };
+-};
+-  imports = [
+-    (mkRenamedOptionModule [ "token" ] [ "tokenPath" ])
+-    (mkRenamedOptionModule [ "openssh" "privateKey" ] [ "sshKeyPath" ])
+-    (mkRenamedOptionModule [ "openssh" "privateKeyPath" ] [ "sshKeyPath" ])
+-    (mkRenamedOptionModule [ "meta-data"] [ "tags" ])
+-  ];
++  };
+ };
  
- fetchurl {
--  url = "https://github.com/commercialhaskell/all-cabal-hashes/archive/eacf720a948ab74e63318306d08c34d6fb60c4e8.tar.gz";
--  sha256 = "1cr295g610is8jm6l8z7anj7slfiks0w4x9gh5yzgkfydlgb7r4b";
-+  url = "https://github.com/commercialhaskell/all-cabal-hashes/archive/a7b2b2b9017132e05ce2d06c93c4656b0809aacd.tar.gz";
-+  sha256 = "0y1kf7cq3h9vs8nryaaykx4hndv523srwbzjplvmmmj5i9f26468";
- }
+   enabledAgents = lib.filterAttrs (n: v: v.enable) cfg;
+@@ -223,7 +216,6 @@ in {
+       Attribute set of extra agents.
+     '';
+   };
+-  config.warnings = mapAgents (name: cfg: cfg.warnings);
+ 
+   config.users.users = mapAgents (name: cfg: {
+     "${cfg.fullName}" =
