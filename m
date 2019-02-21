@@ -1,15 +1,17 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] udiskie: 1.7.5 -> 1.7.7
-Date: Thu, 21 Feb 2019 18:40:24 +0000
-Message-ID: <55978.merged.1550774424@nixpkgs.nixlore.dev>
-In-Reply-To: <55978@nixpkgs.nixlore.dev>
-References: <55978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] plasma-5: 5.14.5 -> 5.15.2
+Date: Thu, 21 Feb 2019 18:54:12 +0000
+Message-ID: <55650.c466121166@nixpkgs.nixlore.dev>
+In-Reply-To: <55650@nixpkgs.nixlore.dev>
+References: <55650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55978
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55650#issuecomment-466121166
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c5097ba02bd0d39bc2d24dbd18ac74ad8c93645.
+> Hello, could you bump this to version 5.15.1 ?
+
+Thanks, updated!
