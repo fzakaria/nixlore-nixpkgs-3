@@ -1,40 +1,31 @@
-From: "spacefrogg" <spacefrogg@users.noreply.github.com>
+From: "spacekookie" <spacekookie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Demo, RFC] Gentoo-like use-flags
-Date: Thu, 21 Feb 2019 13:39:40 +0000
-Message-ID: <56110.c466002742@nixpkgs.nixlore.dev>
-In-Reply-To: <56110@nixpkgs.nixlore.dev>
-References: <56110@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dive: 0.5.0 -> 0.6.0
+Date: Thu, 21 Feb 2019 13:46:23 +0000
+Message-ID: <56150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56110#issuecomment-466002742
-X-GitHub-Login: spacefrogg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56150
+X-GitHub-Login: spacekookie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Coming from a long-term Gentoo experience myself. I understand the wish for Gentoo-like use-flags. Especially in the context of nixpkgs, though, I don't see a particular use for the proposed idiom.
+###### Things done
 
-I totally agree, and I would like to stress this point, that we should strive for an agreed-upon set of use-flags that can be de-/activated on the client-side, so to speak. This alone, though, would require a rethinking of a lot of packages' build scripts to support headless/database-type-select/language-binding/whatever operation.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I don't see any use for the double function idiom. With a defined use-flags naming scheme, this could just run along callPackage supported by overlays. callPackage can do everything use-flags can, today, but it can do much more. And for the proposed approach to work you would need to have a naming scheme anyway, making the double function idiom obsolete.
+---
 
-What I do see as a major improvement would be to build some nixos module infrastructure that creates an ad hoc overlay that sets all relevant use-flags *and* the necessary library dependencies. I believe, this curated infrastructure would be necessary anyhow, because Gentoo use-flags can do something that we cannot express easily right now. Use-flags can create use-flag dependencies on other packages. I know there are assert statements, but they broke quite often in the past.
-
-From a package implementors point of view, the main concern is, that one has to write the build scripts with the possible use flag combinations in mind. I implemented something like the following locally but never came around to polish it:
-```lang=nix
-{ stdenv
-, libA, libA-variantB
-, pkgB, pkgB-variantB }:
-stdenv.mkDerivation {
-...
-  buildInputs = [ libA pkgB ];
-  meta = {
-  ...
-    validArguments = { libA = [ libA          libA-variantB libA ];
-                       pkgB = [ pkgB-variantB pkgB          null ]; };
-  };
-}
-```
-When I implemented this scheme, I used it to automatically build a particular package in all interesting combinations (three in this case). This scheme could, of course, also be used to enforce particular dependencies.
-
-I played with several other approaches but came to the conclusion that the information about reasonable package variants have to be kept in the package itself.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56150
+base-commit: 49d963855abe393a57f7778e08f08bfe299f0299
