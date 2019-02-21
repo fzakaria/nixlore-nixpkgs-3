@@ -1,35 +1,65 @@
-From: "pmiddend" <pmiddend@users.noreply.github.com>
+From: "Philipp Middendorf" <middendorf@plapadoo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.imageio: 2.4.1 -> 2.5.0
-Date: Thu, 21 Feb 2019 08:44:43 +0000
-Message-ID: <56135@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.imageio-ffmpeg: init at 0.2.0
+Date: Thu, 21 Feb 2019 08:44:44 +0000
+Message-ID: <56135.patch.89401b0e3e7d@nixpkgs.nixlore.dev>
+In-Reply-To: <56135@nixpkgs.nixlore.dev>
+References: <56135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56135/commits/89401b0e3e7d608913ba7a2b3a1ddcc0bd08eeaa
 X-GitHub-Login: pmiddend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-imageio now optionally needs imageio-ffmpeg, which I also put into this PR.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/imageio-ffmpeg/default.nix | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/python-modules/imageio-ffmpeg/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56135
-base-commit: b4d914c7bc17d4a378e51f4ea2cbde08dfe5e024
+diff --git a/pkgs/development/python-modules/imageio-ffmpeg/default.nix b/pkgs/development/python-modules/imageio-ffmpeg/default.nix
+new file mode 100644
+index 000000000000..8977a7868542
+--- /dev/null
++++ b/pkgs/development/python-modules/imageio-ffmpeg/default.nix
+@@ -0,0 +1,26 @@
++{ stdenv
++, buildPythonPackage
++, fetchPypi
++, isPy3k
++}:
++
++buildPythonPackage rec {
++  pname = "imageio-ffmpeg";
++  version = "0.2.0";
++
++  src = fetchPypi {
++    sha256 = "191k77hd69lfmd8p4w02c2ajjdsall6zijn01gyhqi11n48wpsib";
++    inherit pname version;
++  };
++
++  # No test infrastructure in repository.
++  doCheck = false;
++
++  meta = with stdenv.lib; {
++    description = "FFMPEG wrapper for Python";
++    homepage = https://github.com/imageio/imageio-ffmpeg;
++    license = licenses.bsd2;
++    maintainers = [ maintainers.pmiddend ];
++  };
++
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 0077482ab17e..76bac51ec19f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2794,6 +2794,8 @@ in {
+ 
+   imageio = callPackage ../development/python-modules/imageio { };
+ 
++  imageio-ffmpeg = disabledIf isPy27 (callPackage ../development/python-modules/imageio-ffmpeg { });
++
+   imgaug = callPackage ../development/python-modules/imgaug { };
+ 
+   inflection = callPackage ../development/python-modules/inflection { };
