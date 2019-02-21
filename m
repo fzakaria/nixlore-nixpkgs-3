@@ -1,26 +1,23 @@
-From: "azazel75" <azazel75@users.noreply.github.com>
+From: "artempyanykh" <artempyanykh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/prometheus: support v2
-Date: Thu, 21 Feb 2019 11:53:47 +0000
-Message-ID: <56037.c465972297@nixpkgs.nixlore.dev>
-In-Reply-To: <56037@nixpkgs.nixlore.dev>
-References: <56037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] haskell.packages.ghc822/844: Fix configuration and build of GHC822/844
+Date: Thu, 21 Feb 2019 12:00:47 +0000
+Message-ID: <55703.rc258897500@nixpkgs.nixlore.dev>
+In-Reply-To: <55703.rc258809366@nixpkgs.nixlore.dev>
+References: <55703@nixpkgs.nixlore.dev> <55703.rc258809366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56037#issuecomment-465972297
-X-GitHub-Login: azazel75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55703#discussion_r258897500
+X-GitHub-Login: artempyanykh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->>>>> "Pascal" == Pascal Bach <notifications@github.com> writes:
+> diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
+> @@ -55,7 +55,13 @@ in {
+>      };
+>      ghc844 = callPackage ../development/compilers/ghc/8.4.4.nix {
+>        bootPkgs = packages.ghc822Binary;
+> -      inherit (buildPackages.python3Packages) sphinx;
+> +      sphinx = buildPackages.python3Packages.sphinx.overridePythonAttrs (oldAttrs: rec {
 
-    Pascal> @azazel75 Sorry, I don't understand what you want to say with
-    Pascal> that. Would having two modules `prometheus` and `prometheus2` be an
-    Pascal> acceptable way?
-
-Hi Pascal, I'm sorry for my choice of words. Yes I think that having the
-two configuration modules running in parallel and independently in at
-least 19.03 (or another distribution release) would be the best.
-
-I'm currently spending some time on the patch and I'm rebasing it to
-current master, just in the case someone it's still interested on it.
+Done.
