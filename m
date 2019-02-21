@@ -1,23 +1,15 @@
-From: "jacereda" <jacereda@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] purescript: fix build compiling with ghc 8.4.4
-Date: Thu, 21 Feb 2019 11:12:41 +0000
-Message-ID: <53748.rc258882582@nixpkgs.nixlore.dev>
-In-Reply-To: <53748.rc258807794@nixpkgs.nixlore.dev>
-References: <53748@nixpkgs.nixlore.dev> <53748.rc258807794@nixpkgs.nixlore.dev>
+Subject: Re: Error installing hledger and hledger-ui to the same env
+Date: Thu, 21 Feb 2019 11:13:51 +0000
+Message-ID: <53936.c465961105@nixpkgs.nixlore.dev>
+In-Reply-To: <53936@nixpkgs.nixlore.dev>
+References: <53936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53748#discussion_r258882582
-X-GitHub-Login: jacereda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53936#issuecomment-465961105
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-> @@ -3,6 +3,18 @@
->  }:
-> 
->  let
-> +  # sphinx update to 1.8.x broke ghc versions < 8.6
-> +  sphinx_1_7_9 = buildPackages.python3Packages.sphinx.overridePythonAttrs (o:
-
-Done.
+Fixed in 7a6bbb41ac81e5c0664b0a9ee9da027270c248fb.
