@@ -1,25 +1,21 @@
-From: "sdier" <sdier@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Allow duosec to be used in nixos as a pam module.
-Date: Thu, 21 Feb 2019 12:45:47 +0000
-Message-ID: <55792.rc258911299@nixpkgs.nixlore.dev>
-In-Reply-To: <55792.rc257541895@nixpkgs.nixlore.dev>
-References: <55792@nixpkgs.nixlore.dev> <55792.rc257541895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] why3: 1.1.1 -> 1.2.0
+Date: Thu, 21 Feb 2019 12:46:16 +0000
+Message-ID: <55951.r206284351@nixpkgs.nixlore.dev>
+In-Reply-To: <55951@nixpkgs.nixlore.dev>
+References: <55951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55792#discussion_r258911299
-X-GitHub-Login: sdier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55951#pullrequestreview-206284351
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
-> @@ -354,7 +354,7 @@ let
->              || cfg.enableGnomeKeyring
->              || cfg.googleAuthenticator.enable
->              || cfg.duoSecurity.enable)) ''
-> -              auth required pam_unix.so ${optionalString cfg.allowNullPassword "nullok"} likeauth
-> +              auth requisite pam_unix.so ${optionalString cfg.allowNullPassword "nullok"} likeauth
+Approved.
 
-This sounds good to me.  I will revert the part of the change with ‘auth required’ and think through a follow up change to pam.
+LGTM, but https://github.com/NixOS/nixpkgs/pull/55951/checks?check_run_id=66198611 indicates that `mlgmpidl` fails to build on `aarch64-linux`. Ideally we should restrict evaluation of that in a new PR.
 
-For changes that span across packages in the nixos module is there a good place for me to post a proposal for comment before writing them — or is it preferred to have code first?
+Otherwise, feel free to merge, or I'll do it soon.
+
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
