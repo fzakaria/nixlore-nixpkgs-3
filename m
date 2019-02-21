@@ -1,48 +1,23 @@
-From: "Dan Callahan" <dan.callahan@gmail.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux: Enable support for Self-Encrypting Drives
-Date: Thu, 21 Feb 2019 12:17:11 +0000
-Message-ID: <56147.patch.0ea8c6e3de08@nixpkgs.nixlore.dev>
-In-Reply-To: <56147@nixpkgs.nixlore.dev>
-References: <56147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Demo, RFC] Gentoo-like use-flags
+Date: Thu, 21 Feb 2019 12:21:06 +0000
+Message-ID: <56110.c465979875@nixpkgs.nixlore.dev>
+In-Reply-To: <56110@nixpkgs.nixlore.dev>
+References: <56110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56147/commits/0ea8c6e3de08b902887eef8aa107891f49d1f610
-X-GitHub-Login: callahad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56110#issuecomment-465979875
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To quote block/Kconfig:
+@7c6f434c all stages in `stages.nix` are overlays. Even `packageOverrides` argument is massaged to become an overlay. So overlays are not insecure, rather autoloading from `~/.config/nixpkgs/overlays` is questionable.
 
-> Builds Logic for interfacing with Opal enabled controllers.
-> Enabling this option enables users to setup/unlock/lock
-> Locking ranges for SED devices using the Opal protocol.
+Yes, there is evaluation overhead. I'm comparing instantiating mpv without my overlay and with:
+- totalBytes 58898944 -> 74932640 (16Mb increase)
 
-Without `BLK_SED_OPAL`, it is impossible to resume from sleep when using
-a locked self-encrypting drive.
+For my system (without and with overlay and patch):
+- totalBytes: 425760976 -> 473587824 (48Mb increase)
 
-This configuration option appeared in earlier kernels, but only reached
-maturity in 4.14 according to discussion at:
-
-- https://github.com/Drive-Trust-Alliance/sedutil/issues/90 and
-- https://github.com/Drive-Trust-Alliance/sedutil/pull/190
-
-This kernel option is enabled in the default kernels shipped with
-Fedora, Debian, and other mainstream Linux distributions.
----
- pkgs/os-specific/linux/kernel/common-config.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index e8126c23d3d1..61dbf2393bb1 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -592,6 +592,8 @@ let
- 
-       BLK_DEV_INTEGRITY       = yes;
- 
-+      BLK_SED_OPAL = whenAtLeast "4.14" yes;
-+
-       BSD_PROCESS_ACCT_V3 = yes;
- 
-       BT_HCIUART_BCSP = option yes;
+There are other problem with this overlay though: it doesn't work for `gnome2` (I had to filter out all gnome2 packages), it doesn't work in some cases for nested attributes, https://github.com/NixOS/nixpkgs/pull/44196 has to be patched to not blow up on memory even more...
