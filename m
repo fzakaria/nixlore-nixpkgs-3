@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "averelld" <averelld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nvidia-docker module/package
-Date: Thu, 21 Feb 2019 10:59:47 +0000
-Message-ID: <51733.rc258878289@nixpkgs.nixlore.dev>
-In-Reply-To: <51733.patch.7f7209ef9ad1@nixpkgs.nixlore.dev>
-References: <51733@nixpkgs.nixlore.dev> <51733.patch.7f7209ef9ad1@nixpkgs.nixlore.dev>
+Date: Thu, 21 Feb 2019 14:02:10 +0000
+Message-ID: <51733.rc258938930@nixpkgs.nixlore.dev>
+In-Reply-To: <51733.rc258878289@nixpkgs.nixlore.dev>
+References: <51733@nixpkgs.nixlore.dev> <51733.rc258878289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51733#discussion_r258878289
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51733#discussion_r258938930
+X-GitHub-Login: averelld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +    systemd.tmpfiles.rules = [
 > +      "L+ /run/nvidia-docker/bin - - - - ${nvidia_x11.bin}/origBin"
 
-Is this useful for all users?
+No, you are right. I have gated it with the same flag.
