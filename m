@@ -1,22 +1,18 @@
-From: "hhm0" <hhm0@users.noreply.github.com>
+From: "ThomasMader" <ThomasMader@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cdimgtools,perlPackages.DataHexdumper: init at 0.3, init at 3.001
-Date: Thu, 21 Feb 2019 03:38:22 +0000
-Message-ID: <55615.rc258769633@nixpkgs.nixlore.dev>
-In-Reply-To: <55615.rc257095031@nixpkgs.nixlore.dev>
-References: <55615@nixpkgs.nixlore.dev> <55615.rc257095031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Dlang update
+Date: Thu, 21 Feb 2019 05:55:29 +0000
+Message-ID: <55998.c465871846@nixpkgs.nixlore.dev>
+In-Reply-To: <55998@nixpkgs.nixlore.dev>
+References: <55998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55615#discussion_r258769633
-X-GitHub-Login: hhm0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55998#issuecomment-465871846
+X-GitHub-Login: ThomasMader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -10777,6 +10781,10 @@ in
->      inherit (darwin) IOKit;
->    };
->  
-> +  libdvdcss12 = callPackage ../development/libraries/libdvdcss/1.2.nix {
-
-Thank G-d, managed to patch `cdimgtools` to work with latest `libdvdcss`.
+Not yet but that commit seems not to be the correct one.
+When I rebase my PR branch to ca1062e~1 I get the same error.
+If I do the same on master branch I get a download for dmd package.
+So it's probably something machine specific and I need to redo my bisect because I marked as good when a download was available.
