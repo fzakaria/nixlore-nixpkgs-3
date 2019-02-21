@@ -1,33 +1,30 @@
-From: "jacereda" <jacereda@users.noreply.github.com>
+From: "Jorge Acereda" <jacereda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cereal: run test suite on ghc-head
-Date: Thu, 21 Feb 2019 09:04:32 +0000
-Message-ID: <56137@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cereal: run test suite on ghc-head
+Date: Thu, 21 Feb 2019 09:04:33 +0000
+Message-ID: <56137.patch.d5f45a656698@nixpkgs.nixlore.dev>
+In-Reply-To: <56137@nixpkgs.nixlore.dev>
+References: <56137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56137/commits/d5f45a65669816ec2312fed3ec08e66f82637b6c
 X-GitHub-Login: jacereda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-ghc-head.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56137
-base-commit: 6959c375a5ba0092a0d76af5f1d6b263d85f240a
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-head.nix b/pkgs/development/haskell-modules/configuration-ghc-head.nix
+index 2118be375348..e94d9c8fda01 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-head.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-head.nix
+@@ -52,7 +52,6 @@ self: super: {
+   unordered-containers = dontCheck super.unordered-containers;
+ 
+   # Test suite does not compile.
+-  cereal = dontCheck super.cereal;
+   data-clist = doJailbreak super.data-clist;  # won't cope with QuickCheck 2.12.x
+   dates = doJailbreak super.dates; # base >=4.9 && <4.12
+   Diff = dontCheck super.Diff;
