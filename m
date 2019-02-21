@@ -1,32 +1,375 @@
 From: "Yorick van Pelt" <yorick@yorickvanpelt.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/29] buildkite-agent: change tags to attrset
-Date: Thu, 21 Feb 2019 16:07:11 +0000
-Message-ID: <56157.patch.b087966bff7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/29] buildkite-agents: add module
+Date: Thu, 21 Feb 2019 16:07:12 +0000
+Message-ID: <56157.patch.0330181951db@nixpkgs.nixlore.dev>
 In-Reply-To: <56157@nixpkgs.nixlore.dev>
 References: <56157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56157/commits/b087966bff7a04b8f53d11dbe81391956bcbe67f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56157/commits/0330181951db7844dda2f2f16a0eb7c8e5ce2714
 X-GitHub-Login: mkaito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../continuous-integration/buildkite-agent.nix  | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+ nixos/modules/module-list.nix                 |   1 +
+ .../buildkite-agent.nix                       | 238 +--------------
+ .../buildkite-agents.nix                      | 283 ++++++++++++++++++
+ 3 files changed, 291 insertions(+), 231 deletions(-)
+ create mode 100644 nixos/modules/services/continuous-integration/buildkite-agents.nix
 
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 7327d4ac4dfd..f5b15321c97d 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -198,6 +198,7 @@
+   ./services/continuous-integration/buildbot/master.nix
+   ./services/continuous-integration/buildbot/worker.nix
+   ./services/continuous-integration/buildkite-agent.nix
++  ./services/continuous-integration/buildkite-agents.nix
+   ./services/continuous-integration/hail.nix
+   ./services/continuous-integration/hydra/default.nix
+   ./services/continuous-integration/gitlab-runner.nix
 diff --git a/nixos/modules/services/continuous-integration/buildkite-agent.nix b/nixos/modules/services/continuous-integration/buildkite-agent.nix
-index f56d2af66c4d..523e8577824e 100644
+index 523e8577824e..1f351220d4ff 100644
 --- a/nixos/modules/services/continuous-integration/buildkite-agent.nix
 +++ b/nixos/modules/services/continuous-integration/buildkite-agent.nix
-@@ -75,12 +75,16 @@ in
-       };
+@@ -33,240 +33,16 @@ in
  
-       tags = mkOption {
+ {
+   options = {
+-    services.buildkite-agent = {
+-      enable = mkEnableOption "buildkite-agent";
+-
+-      package = mkOption {
+-        default = pkgs.buildkite-agent;
+-        defaultText = "pkgs.buildkite-agent";
+-        description = "Which buildkite-agent derivation to use";
+-        type = types.package;
+-      };
+-
+-      dataDir = mkOption {
+-        default = "/var/lib/buildkite-agent";
+-        description = "The workdir for the agent";
 -        type = types.str;
+-      };
+-
+-      runtimePackages = mkOption {
+-        default = [ pkgs.bash pkgs.nix ];
+-        defaultText = "[ pkgs.bash pkgs.nix ]";
+-        description = "Add programs to the buildkite-agent environment";
+-        type = types.listOf types.package;
+-      };
+-
+-      tokenPath = mkOption {
+-        type = types.path;
+-        description = ''
+-          The token from your Buildkite "Agents" page.
+-
+-          A run-time path to the token file, which is supposed to be provisioned
+-          outside of Nix store.
+-        '';
+-      };
+-
+-      name = mkOption {
+-        type = types.str;
+-        default = "%hostname-%n";
+-        description = ''
+-          The name of the agent.
+-        '';
+-      };
+-
+-      tags = mkOption {
+-        type = let
+-          commasToAttrs = commas: builtins.foldl'
+-            (prev: cur: let pair = builtins.split "=" cur; in
+-                 prev // {"${lib.head pair}" = lib.last pair; })
+-            {} (lib.remove [] (builtins.split "," commas)); in
+-          types.coercedTo types.string commasToAttrs (types.attrsOf types.str);
+-        default = {};
+-        example = { queue = "default"; docker = "true"; ruby2 ="true"; };
+-        description = ''
+-          Meta data for the agent.
+-        '';
+-      };
+-
+-      extraConfig = mkOption {
+-        type = types.lines;
 -        default = "";
--        example = "queue=default,docker=true,ruby2=true";
+-        example = "debug=true";
+-        description = ''
+-          Extra lines to be added verbatim to the configuration file.
+-        '';
+-      };
+-
+-      extraSetup = mkOption {
+-        type = types.lines;
+-        default = "";
+-        example = "touch /var/lib/buildkite-agent/test";
+-        description = ''
+-          Extra commands to execute (as root) while setting up the buildkite dir and config.
+-          The directory ownership will be fixed up afterwards.
+-        '';
+-      };
+-
+-      sshKeyPath = mkOption {
+-        type = types.nullOr types.path;
+-        default = null;
+-        description = ''
+-          Private agent SSH key.
+-
+-          A runtime path to the key file, which is supposed to be provisioned
+-          outside of Nix store.
+-        '';
+-      };
+-
+-      hooks = mkHookOptions [
+-        { name = "checkout";
+-          description = ''
+-            The `checkout` hook script will replace the default checkout routine of the
+-            bootstrap.sh script. You can use this hook to do your own SCM checkout
+-            behaviour
+-          ''; }
+-        { name = "command";
+-          description = ''
+-            The `command` hook script will replace the default implementation of running
+-            the build command.
+-          ''; }
+-        { name = "environment";
+-          description = ''
+-            The `environment` hook will run before all other commands, and can be used
+-            to set up secrets, data, etc. Anything exported in hooks will be available
+-            to the build script.
+-
+-            Note: the contents of this file will be copied to the world-readable
+-            Nix store.
+-          '';
+-          example = ''
+-            export SECRET_VAR=`head -1 /run/keys/secret`
+-          ''; }
+-        { name = "post-artifact";
+-          description = ''
+-            The `post-artifact` hook will run just after artifacts are uploaded
+-          ''; }
+-        { name = "post-checkout";
+-          description = ''
+-            The `post-checkout` hook will run after the bootstrap script has checked out
+-            your projects source code.
+-          ''; }
+-        { name = "post-command";
+-          description = ''
+-            The `post-command` hook will run after the bootstrap script has run your
+-            build commands
+-          ''; }
+-        { name = "pre-artifact";
+-          description = ''
+-            The `pre-artifact` hook will run just before artifacts are uploaded
+-          ''; }
+-        { name = "pre-checkout";
+-          description = ''
+-            The `pre-checkout` hook will run just before your projects source code is
+-            checked out from your SCM provider
+-          ''; }
+-        { name = "pre-command";
+-          description = ''
+-            The `pre-command` hook will run just before your build command runs
+-          ''; }
+-        { name = "pre-exit";
+-          description = ''
+-            The `pre-exit` hook will run just before your build job finishes
+-          ''; }
+-      ];
+-
+-      hooksPath = mkOption {
+-        type = types.path;
+-        default = hooksDir;
+-        defaultText = "generated from services.buildkite-agent.hooks";
+-        description = ''
+-          Path to the directory storing the hooks.
+-          Consider using <option>services.buildkite-agent.hooks.&lt;name&gt;</option>
+-          instead.
+-        '';
+-      };
+-
+-      shell = mkOption {
+-        type = types.string;
+-        default = "${pkgs.bash}/bin/bash -e -c";
+-        description = ''
+-          Command that buildkite-agent 3 will execute when it spawns a shell.
+-        '';
+-      };
++    services.buildkite-agent = mkOption {
++      description = ''
++        Options passed to buildkite-agents.
++      '';
++      default = {};
+     };
+   };
+ 
+-  config = mkIf config.services.buildkite-agent.enable {
+-    users.users.buildkite-agent =
+-      { name = "buildkite-agent";
+-        home = cfg.dataDir;
+-        createHome = true;
+-        description = "Buildkite agent user";
+-        extraGroups = [ "keys" ];
+-      };
+-
+-    environment.systemPackages = [ cfg.package ];
+-
+-    systemd.services.buildkite-agent =
+-      { description = "Buildkite Agent";
+-        wantedBy = [ "multi-user.target" ];
+-        after = [ "network.target" ];
+-        path = cfg.runtimePackages ++ [ pkgs.coreutils ];
+-        environment = config.networking.proxy.envVars // {
+-          HOME = cfg.dataDir;
+-          NIX_REMOTE = "daemon";
+-          BUILDKITE_SHELL = cfg.shell;
+-        };
+-
+-        ## NB: maximum care is taken so that secrets (ssh keys and the CI token)
+-        ##     don't end up in the Nix store.
+-        ## This preStart script runs as root
+-        preStart = let
+-          sshDir = "${cfg.dataDir}/.ssh";
+-          sshKeyPath = toString cfg.sshKeyPath;
+-          tagStr = lib.concatStringsSep "," (lib.mapAttrsToList (name: value: "${name}=${value}") cfg.tags);
+-        in
+-          ''
+-            ${optionalString (cfg.sshKeyPath != null) ''
+-              mkdir -m 0700 -p "${sshDir}"
+-              cp -f "${sshKeyPath}" "${sshDir}/id_rsa"
+-              chmod 600 "${sshDir}"/id_rsa
+-            ''}
+-
+-            cat > "${cfg.dataDir}/buildkite-agent.cfg" <<EOF
+-            token="$(cat ${toString cfg.tokenPath})"
+-            name="${cfg.name}"
+-            tags="${tagStr}"
+-            build-path="${cfg.dataDir}/builds"
+-            hooks-path="${cfg.hooksPath}"
+-            ${cfg.extraConfig}
+-            EOF
+-            ${cfg.extraSetup}
+-            chown -R buildkite-agent ${cfg.dataDir}
+-          '';
+-
+-        serviceConfig =
+-          { ExecStart = "${cfg.package}/bin/buildkite-agent start --config /var/lib/buildkite-agent/buildkite-agent.cfg";
+-            User = "buildkite-agent";
+-            RestartSec = 5;
+-            Restart = "on-failure";
+-            TimeoutSec = 10;
+-            # set a long timeout to give buildkite-agent a chance to finish current builds
+-            TimeoutStopSec = "2 min";
+-            KillMode = "mixed";
+-            # run the preStart script as root
+-            PermissionsStartOnly = true;
+-          };
+-      };
+-
+-    assertions = [
+-      { assertion = cfg.hooksPath == hooksDir || all isNull (attrValues cfg.hooks);
+-        message = ''
+-          Options `services.buildkite-agent.hooksPath' and
+-          `services.buildkite-agent.hooks.<name>' are mutually exclusive.
+-        '';
+-      }
+-    ];
++  config = mkIf (config.services.buildkite-agent.enable or false) {
++    services.buildkite-agents."" = cfg;
+   };
+   imports = [
+     (mkRenamedOptionModule [ "services" "buildkite-agent" "token" ]                [ "services" "buildkite-agent" "tokenPath" ])
+diff --git a/nixos/modules/services/continuous-integration/buildkite-agents.nix b/nixos/modules/services/continuous-integration/buildkite-agents.nix
+new file mode 100644
+index 000000000000..0823cf1615a8
+--- /dev/null
++++ b/nixos/modules/services/continuous-integration/buildkite-agents.nix
+@@ -0,0 +1,283 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
++
++let
++  cfg = config.services.buildkite-agents;
++
++  mkHookOption = { name, description, example ? null }: {
++    inherit name;
++    value = mkOption {
++      default = null;
++      inherit description;
++      type = types.nullOr types.lines;
++    } // (if example == null then {} else { inherit example; });
++  };
++  mkHookOptions = hooks: listToAttrs (map mkHookOption hooks);
++
++  hooksDir = cfg: let
++    mkHookEntry = name: value: ''
++      cat > $out/${name} <<'EOF'
++      #! ${pkgs.runtimeShell}
++      set -e
++      ${value}
++      EOF
++      chmod 755 $out/${name}
++    '';
++  in pkgs.runCommand "buildkite-agent-hooks" {} ''
++    mkdir $out
++    ${concatStringsSep "\n" (mapAttrsToList mkHookEntry (filterAttrs (n: v: v != null) cfg.hooks))}
++  '';
++
++  buildkiteOptions =  { name ? "", config, ... }:
++  let
++    fullName = if name == "" then "buildkite-agent" else "buildkite-agent-${name}";
++  in
++  {
++      package = mkOption {
++        default = pkgs.buildkite-agent;
++        defaultText = "pkgs.buildkite-agent";
++        description = "Which buildkite-agent derivation to use";
++        type = types.package;
++      };
++
++      dataDir = mkOption {
++        default = "/var/lib/${fullName}";
++        description = "The workdir for the agent";
++        type = types.str;
++      };
++
++      fullName = mkOption {
++        readOnly = true;
++        value = fullName;
++        description = "Unit name of buildkite agent";
++      };
++
++      runtimePackages = mkOption {
++        default = [ pkgs.bash pkgs.nix ];
++        defaultText = "[ pkgs.bash pkgs.nix ]";
++        description = "Add programs to the buildkite-agent environment";
++        type = types.listOf types.package;
++      };
++
++      tokenPath = mkOption {
++        type = types.path;
++        description = ''
++          The token from your Buildkite "Agents" page.
++
++          A run-time path to the token file, which is supposed to be provisioned
++          outside of Nix store.
++        '';
++      };
++
++      name = mkOption {
++        type = types.str;
++        default = "%hostname-${name}-%n";
++        description = ''
++          The name of the agent.
++        '';
++      };
++
++      tags = mkOption {
 +        type = let
 +          commasToAttrs = commas: builtins.foldl'
 +            (prev: cur: let pair = builtins.split "=" cur; in
@@ -34,28 +377,198 @@ index f56d2af66c4d..523e8577824e 100644
 +            {} (lib.remove [] (builtins.split "," commas)); in
 +          types.coercedTo types.string commasToAttrs (types.attrsOf types.str);
 +        default = {};
-+        example = { queue = "default"; docker = "true"; ruby2 ="true"; };
-         description = ''
--          Meta data for the agent. This is a comma-separated list of
--          <code>key=value</code> pairs.
++        example = { queue = "default"; docker = "true"; ruby2 = "true"; };
++        description = ''
 +          Meta data for the agent.
-         '';
-       };
- 
-@@ -220,6 +224,7 @@ in
-         preStart = let
-           sshDir = "${cfg.dataDir}/.ssh";
-           sshKeyPath = toString cfg.sshKeyPath;
++        '';
++      };
++
++      extraConfig = mkOption {
++        type = types.lines;
++        default = "";
++        example = "debug=true";
++        description = ''
++          Extra lines to be added verbatim to the configuration file.
++        '';
++      };
++
++      extraSetup = mkOption {
++        type = types.lines;
++        default = "";
++        example = "touch /var/lib/buildkite-agent/test";
++        description = ''
++          Extra commands to execute (as root) while setting up the buildkite dir and config.
++          The directory ownership will be fixed up afterwards.
++        '';
++      };
++
++      sshKeyPath = mkOption {
++        type = types.nullOr types.path;
++        default = null;
++        description = ''
++          Private agent SSH key.
++
++          A runtime path to the key file, which is supposed to be provisioned
++          outside of Nix store.
++        '';
++      };
++
++      hooks = mkHookOptions [
++        { name = "checkout";
++          description = ''
++            The `checkout` hook script will replace the default checkout routine of the
++            bootstrap.sh script. You can use this hook to do your own SCM checkout
++            behaviour
++          ''; }
++        { name = "command";
++          description = ''
++            The `command` hook script will replace the default implementation of running
++            the build command.
++          ''; }
++        { name = "environment";
++          description = ''
++            The `environment` hook will run before all other commands, and can be used
++            to set up secrets, data, etc. Anything exported in hooks will be available
++            to the build script.
++
++            Note: the contents of this file will be copied to the world-readable
++            Nix store.
++          '';
++          example = ''
++            export SECRET_VAR=`head -1 /run/keys/secret`
++          ''; }
++        { name = "post-artifact";
++          description = ''
++            The `post-artifact` hook will run just after artifacts are uploaded
++          ''; }
++        { name = "post-checkout";
++          description = ''
++            The `post-checkout` hook will run after the bootstrap script has checked out
++            your projects source code.
++          ''; }
++        { name = "post-command";
++          description = ''
++            The `post-command` hook will run after the bootstrap script has run your
++            build commands
++          ''; }
++        { name = "pre-artifact";
++          description = ''
++            The `pre-artifact` hook will run just before artifacts are uploaded
++          ''; }
++        { name = "pre-checkout";
++          description = ''
++            The `pre-checkout` hook will run just before your projects source code is
++            checked out from your SCM provider
++          ''; }
++        { name = "pre-command";
++          description = ''
++            The `pre-command` hook will run just before your build command runs
++          ''; }
++        { name = "pre-exit";
++          description = ''
++            The `pre-exit` hook will run just before your build job finishes
++          ''; }
++      ];
++
++      hooksPath = mkOption {
++        type = types.path;
++        default = hooksDir config;
++        defaultText = "generated from services.buildkite-agent.hooks";
++        description = ''
++          Path to the directory storing the hooks.
++          Consider using <option>services.buildkite-agent.hooks.&lt;name&gt;</option>
++          instead.
++        '';
++      };
++
++      shell = mkOption {
++        type = types.string;
++        default = "${pkgs.bash}/bin/bash -e -c";
++        description = ''
++          Command that buildkite-agent 3 will execute when it spawns a shell.
++        '';
++      };
++    };
++
++  mapAgents = function: lib.mkMerge (lib.mapAttrsToList function cfg);
++in {
++  options.services.buildkite-agents = mkOption {
++    type = types.attrsOf (types.submodule buildkiteOptions);
++    default = {};
++    discription = ''
++      Attribute set of extra agents.
++    '';
++  };
++
++  config.users.users = mapAgents (name: cfg: {
++    "${cfg.fullName}" =
++      { name = "buildkite-agent";
++        home = cfg.dataDir;
++        createHome = true;
++        description = "Buildkite agent user";
++        extraGroups = [ "keys" ];
++      };
++    });
++
++  systemd.services = mapAgents (name: cfg: {
++    "${cfg.fullName}" =
++      { description = "Buildkite Agent";
++        wantedBy = [ "multi-user.target" ];
++        after = [ "network.target" ];
++        path = cfg.runtimePackages ++ [ cfg.package pkgs.coreutils ];
++        environment = config.networking.proxy.envVars // {
++          HOME = cfg.dataDir;
++          NIX_REMOTE = "daemon";
++          BUILDKITE_SHELL = cfg.shell;
++        };
++
++        ## NB: maximum care is taken so that secrets (ssh keys and the CI token)
++        ##     don't end up in the Nix store.
++        ## This preStart script runs as root
++        preStart = let
++          sshDir = "${cfg.dataDir}/.ssh";
++          sshKeyPath = toString cfg.sshKeyPath;
 +          tagStr = lib.concatStringsSep "," (lib.mapAttrsToList (name: value: "${name}=${value}") cfg.tags);
-         in
-           ''
-             ${optionalString (cfg.sshKeyPath != null) ''
-@@ -231,7 +236,7 @@ in
-             cat > "${cfg.dataDir}/buildkite-agent.cfg" <<EOF
-             token="$(cat ${toString cfg.tokenPath})"
-             name="${cfg.name}"
--            tags="${cfg.tags}"
++        in
++          ''
++            ${optionalString (cfg.sshKeyPath != null) ''
++              mkdir -m 0700 -p "${sshDir}"
++              cp -f "${sshKeyPath}" "${sshDir}/id_rsa"
++              chmod 600 "${sshDir}"/id_rsa
++            ''}
++
++            cat > "${cfg.dataDir}/buildkite-agent.cfg" <<EOF
++            token="$(cat ${toString cfg.tokenPath})"
++            name="${cfg.name}"
 +            tags="${tagStr}"
-             build-path="${cfg.dataDir}/builds"
-             hooks-path="${cfg.hooksPath}"
-             ${cfg.extraConfig}
++            build-path="${cfg.dataDir}/builds"
++            hooks-path="${cfg.hooksPath}"
++            ${cfg.extraConfig}
++            EOF
++            ${cfg.extraSetup}
++            chown -R buildkite-agent ${cfg.dataDir}
++          '';
++
++        serviceConfig =
++          { ExecStart = "${cfg.package}/bin/buildkite-agent start --config /var/lib/buildkite-agent/buildkite-agent.cfg";
++            User = "buildkite-agent";
++            RestartSec = 5;
++            Restart = "on-failure";
++            TimeoutSec = 10;
++            # set a long timeout to give buildkite-agent a chance to finish current builds
++            TimeoutStopSec = "2 min";
++            KillMode = "mixed";
++            # run the preStart script as root
++            PermissionsStartOnly = true;
++          };
++      };
++  });
++  assertions = mapAgents (name: cfg: [
++      { assertion = cfg.hooksPath == hooksDir cfg || all isNull (attrValues cfg.hooks);
++        message = ''
++          Options `services.buildkite-agent.hooksPath' and
++          `services.buildkite-agent.hooks.<name>' are mutually exclusive.
++        '';
++      }
++  ]);
++}
