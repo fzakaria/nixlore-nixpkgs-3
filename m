@@ -1,33 +1,35 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] luajit, lmdb: cross-compilation fixes
-Date: Thu, 21 Feb 2019 10:23:30 +0000
-Message-ID: <56143@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] lmdb: fix cross-compilation
+Date: Thu, 21 Feb 2019 10:23:31 +0000
+Message-ID: <56143.patch.147a68594833@nixpkgs.nixlore.dev>
+In-Reply-To: <56143@nixpkgs.nixlore.dev>
+References: <56143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56143/commits/147a685948339fdf3263c30961434928253fa482
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of **some** pkgs that depend on this change
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- N/A Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- N/A Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/lmdb/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56143
-base-commit: 6450d8c5ca6f4a9de975897bccdebc15c68f1ec3
+diff --git a/pkgs/development/libraries/lmdb/default.nix b/pkgs/development/libraries/lmdb/default.nix
+index 047a74f08409..9d57d4721820 100644
+--- a/pkgs/development/libraries/lmdb/default.nix
++++ b/pkgs/development/libraries/lmdb/default.nix
+@@ -18,7 +18,11 @@ stdenv.mkDerivation rec {
+ 
+   outputs = [ "bin" "out" "dev" ];
+ 
+-  makeFlags = [ "prefix=$(out)" "CC=cc" ]
++  makeFlags = [
++    "prefix=$(out)"
++    "CC=${stdenv.cc.targetPrefix}cc"
++    "AR=${stdenv.cc.targetPrefix}ar"
++  ]
+     ++ stdenv.lib.optional stdenv.isDarwin "LDFLAGS=-Wl,-install_name,$(out)/lib/liblmdb.so";
+ 
+   doCheck = true;
