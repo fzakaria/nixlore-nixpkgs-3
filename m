@@ -1,27 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.imageio: 2.4.1 -> 2.5.0
-Date: Thu, 21 Feb 2019 09:02:36 +0000
-Message-ID: <56135.rc258833462@nixpkgs.nixlore.dev>
-In-Reply-To: <56135.patch.47519a1e4ef4@nixpkgs.nixlore.dev>
-References: <56135@nixpkgs.nixlore.dev> <56135.patch.47519a1e4ef4@nixpkgs.nixlore.dev>
+Date: Thu, 21 Feb 2019 09:02:51 +0000
+Message-ID: <56135.r206186338@nixpkgs.nixlore.dev>
+In-Reply-To: <56135@nixpkgs.nixlore.dev>
+References: <56135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56135#discussion_r258833462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56135#pullrequestreview-206186338
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/imageio/default.nix b/pkgs/development/python-modules/imageio/default.nix
-> @@ -3,25 +3,28 @@
-> [...]
->      inherit pname version;
->    };
->  
-> -  checkInputs = [ pytest psutil ];
-> +  checkInputs = [ pytest psutil imageio-ffmpeg ffmpeg ];
->    propagatedBuildInputs = [ numpy pillow ] ++ stdenv.lib.optionals (!isPy3k) [
->      futures
-> +    imageio-ffmpeg
-
-Why is this only added for Python 2? And you should decide on whether to propagate it even though it's an optional dependency or only use it in `checkInputs`.
+Changes requested.
