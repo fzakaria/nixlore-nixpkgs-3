@@ -1,41 +1,31 @@
 From: "Yegor Timoshenko" <yegortimoshenko@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/29] nixos/nginx: make sslCertificate and sslCertificateKey nullable
-Date: Thu, 21 Feb 2019 16:06:58 +0000
-Message-ID: <56157.patch.fa55e4f50136@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/29] prometheus: doCheck = false
+Date: Thu, 21 Feb 2019 16:06:59 +0000
+Message-ID: <56157.patch.4d9a78ecca7f@nixpkgs.nixlore.dev>
 In-Reply-To: <56157@nixpkgs.nixlore.dev>
 References: <56157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56157/commits/fa55e4f5013667942f8e10a37d7d5e19e6f74ded
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56157/commits/4d9a78ecca7f2cc474993010c2b1add3359b75ff
 X-GitHub-Login: mkaito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/40932
 ---
- nixos/modules/services/web-servers/nginx/vhost-options.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/servers/monitoring/prometheus/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/web-servers/nginx/vhost-options.nix b/nixos/modules/services/web-servers/nginx/vhost-options.nix
-index 8e2b8819e71b..280b3487a94e 100644
---- a/nixos/modules/services/web-servers/nginx/vhost-options.nix
-+++ b/nixos/modules/services/web-servers/nginx/vhost-options.nix
-@@ -118,13 +118,15 @@ with lib;
-     };
+diff --git a/pkgs/servers/monitoring/prometheus/default.nix b/pkgs/servers/monitoring/prometheus/default.nix
+index 2430a8cf1711..767417818e10 100644
+--- a/pkgs/servers/monitoring/prometheus/default.nix
++++ b/pkgs/servers/monitoring/prometheus/default.nix
+@@ -17,7 +17,7 @@ let
+           inherit sha256;
+         };
  
-     sslCertificate = mkOption {
--      type = types.path;
-+      type = types.nullOr types.path;
-+      default = null;
-       example = "/var/host.cert";
-       description = "Path to server SSL certificate.";
-     };
+-        doCheck = true;
++        doCheck = false;
  
-     sslCertificateKey = mkOption {
--      type = types.path;
-+      type = types.nullOr types.path;
-+      default = null;
-       example = "/var/host.key";
-       description = "Path to server SSL certificate key.";
-     };
+         buildFlagsArray = let t = "${goPackagePath}/vendor/github.com/prometheus/common/version"; in ''
+           -ldflags=
