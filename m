@@ -1,35 +1,31 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] ocamlPackages: disable a few libraries that do not build with old OCaml versions
-Date: Fri, 22 Feb 2019 17:13:40 +0000
-Message-ID: <56206@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/6]_ocamlPackages.atd:_disable_for_OCaml_=E2=89=A4_4.01?=
+Date: Fri, 22 Feb 2019 17:13:41 +0000
+Message-ID: <56206.patch.598554d4768a@nixpkgs.nixlore.dev>
+In-Reply-To: <56206@nixpkgs.nixlore.dev>
+References: <56206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56206/commits/598554d4768a9ca42143109f80ab53ccc9c0526c
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-These libraries do not build with old versions of OCaml. This PR documents this fact. This makes future reviewing tasks easier.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/ocaml-modules/atd/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56206
-base-commit: bde995ca50145b1144d13aa69a002b6032a46afa
+diff --git a/pkgs/development/ocaml-modules/atd/default.nix b/pkgs/development/ocaml-modules/atd/default.nix
+index e3e056f54426..c6047f4ea1b7 100644
+--- a/pkgs/development/ocaml-modules/atd/default.nix
++++ b/pkgs/development/ocaml-modules/atd/default.nix
+@@ -4,6 +4,8 @@ buildDunePackage rec {
+   pname = "atd";
+   version = "2.0.0";
+ 
++  minimumOCamlVersion = "4.02";
++
+   src = fetchFromGitHub {
+     owner = "mjambon";
+     repo = pname;
