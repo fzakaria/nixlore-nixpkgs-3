@@ -1,15 +1,22 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "hlandau" <hlandau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openblas: adjust makeFlags handling
-Date: Fri, 22 Feb 2019 19:32:50 +0000
-Message-ID: <56216.c466518907@nixpkgs.nixlore.dev>
-In-Reply-To: <56216@nixpkgs.nixlore.dev>
-References: <56216@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Reclassify printer drivers erroneously marked as GPL
+Date: Fri, 22 Feb 2019 19:34:20 +0000
+Message-ID: <56218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56216#issuecomment-466518907
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56218
+X-GitHub-Login: hlandau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, great! Thanks for tracking this down! LGTM (haven't build-tested but reasoning and everyone else's reports)!
+Some CUPS printer drivers were marked as being GPL.
+This changes them to reflect their actual, unfree licence.
+
+###### Motivation for this change
+
+The licence listed for some printer drivers was incorrect.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56218
+base-commit: e48e6ca40a7d4c5ea842ecbca1b62a7e2bc0888d
