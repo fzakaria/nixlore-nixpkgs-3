@@ -1,15 +1,23 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] krb5: 1.15.2 -> 1.17
-Date: Fri, 22 Feb 2019 17:49:42 +0000
-Message-ID: <56182.c466484771@nixpkgs.nixlore.dev>
-In-Reply-To: <56182@nixpkgs.nixlore.dev>
-References: <56182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Android and related cross fixes
+Date: Fri, 22 Feb 2019 17:52:46 +0000
+Message-ID: <56197.rc259448076@nixpkgs.nixlore.dev>
+In-Reply-To: <56197@nixpkgs.nixlore.dev>
+References: <56197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56182#issuecomment-466484771
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56197#discussion_r259448076
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:+1: let's wait, at least until we confirm there's something important in the changes.
+> diff --git a/pkgs/top-level/static.nix b/pkgs/top-level/static.nix
+> @@ -151,4 +148,7 @@ in {
+>      };
+>    };
+>  
+> +  unbound = super.unbound.override {
+> +    static = true;
+
+Maybe `enableStatic` for consistency?
