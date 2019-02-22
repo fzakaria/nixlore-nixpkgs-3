@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: incorrect hostname --fqdn
-Date: Sun, 20 Jan 2019 22:07:00 +0000
-Message-ID: <10183.c455906992@nixpkgs.nixlore.dev>
-In-Reply-To: <10183@nixpkgs.nixlore.dev>
-References: <10183@nixpkgs.nixlore.dev>
+Subject: Re: Amarok icons are missing.
+Date: Fri, 22 Feb 2019 02:13:49 +0000
+Message-ID: <10419.c466245978@nixpkgs.nixlore.dev>
+In-Reply-To: <10419@nixpkgs.nixlore.dev>
+References: <10419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10183#issuecomment-455906992
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10419#issuecomment-466245978
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-An easier change than modifying nsswitch.conf appears to be to use systemd-resolved. The networking.hosts stuff from before is still required, though.
+Still an issue at e0baf5182527221e18e303805bc6fd7213bab053
+
+@peterhoeg any chance for you to look into this?
