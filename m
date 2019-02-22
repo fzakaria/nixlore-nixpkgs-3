@@ -1,64 +1,233 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] wire-desktop: 3.5.2881 -> 3.6.2885
-Date: Fri, 22 Feb 2019 00:56:18 +0000
-Message-ID: <56173.patch.8ba66c2ee106@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] antibody: 4.0.2 -> 4.1.0
+Date: Fri, 22 Feb 2019 00:56:19 +0000
+Message-ID: <56173.patch.8f1ba58e4277@nixpkgs.nixlore.dev>
 In-Reply-To: <56173@nixpkgs.nixlore.dev>
 References: <56173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56173/commits/8ba66c2ee1061e25755660d4627379ea9854a085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56173/commits/8f1ba58e427743de3572ecb96ff1d0f49138f409
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../instant-messengers/wire-desktop/default.nix    | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/shells/zsh/antibody/default.nix |  10 +-
+ pkgs/shells/zsh/antibody/deps.nix    | 183 ++++++++++++++++-----------
+ 2 files changed, 115 insertions(+), 78 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
-index d5dc3282a1c9..93bde0b05c9e 100644
---- a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
-@@ -43,7 +43,7 @@ let
-     xorg.libxcb
-   ];
+diff --git a/pkgs/shells/zsh/antibody/default.nix b/pkgs/shells/zsh/antibody/default.nix
+index 29e79c0e5030..b68a25630a13 100644
+--- a/pkgs/shells/zsh/antibody/default.nix
++++ b/pkgs/shells/zsh/antibody/default.nix
+@@ -1,16 +1,16 @@
+ { lib, buildGoPackage, fetchFromGitHub }:
  
--  version = "3.5.2881";
-+  version = "3.6.2885";
+ buildGoPackage rec {
+-  name = "antibody-${version}";
+-  version = "4.0.2";
++  pname = "antibody";
++  version = "4.1.0";
  
-   plat = {
-     "i686-linux" = "i386";
-@@ -51,8 +51,8 @@ let
-   }.${stdenv.hostPlatform.system};
+   goPackagePath = "github.com/getantibody/antibody";
  
-   sha256 = {
--    "i686-linux" = "0s5j6acsiymsikvah9f1ywandzvcdx5m8csrc7ymhv0gx2a9xm1d";
--    "x86_64-linux" = "17siis4xws27jmhf1gyb6cvip6clak27zxckyk0b312kkc4q363i";
-+    "i686-linux" = "1lj2gjv69z94dj7b4zjhls420fs5zzxkdlwv25p2gp4lkv0v6l98";
-+    "x86_64-linux" = "1dl88fpy8v3aprzdp1nnwg08sy7yiljqjnpnl3rw0h5nix6xmv9v";
-   }.${stdenv.hostPlatform.system};
+   src = fetchFromGitHub {
+-    owner  = "getantibody";
+-    repo   = "antibody";
++    owner = "getantibody";
++    repo = "antibody";
+     rev = "v${version}";
+-    sha256 = "1lq0bd2l928bgwqiq3fa5ippjhnsfgwdqn6nd3hfis8bijrwc5jv";
++    sha256 = "027qh535cpk5mbxav199vvzhwfkcs0lm7skgfhshpzps1yw4w4mb";
+   };
  
- in
-@@ -60,7 +60,7 @@ in
-     name = "wire-desktop-${version}";
- 
-     src = fetchurl {
--      url = "https://wire-app.wire.com/linux/debian/pool/main/wire_${version}_${plat}.deb";
-+      url = "https://wire-app.wire.com/linux/debian/pool/main/Wire-${version}_${plat}.deb";
-       inherit sha256;
-     };
- 
-@@ -103,9 +103,9 @@ in
- 
-     meta = with stdenv.lib; {
-       description = "A modern, secure messenger";
--      homepage    = https://wire.com/;
--      license     = licenses.gpl3;
-+      homepage = https://wire.com/;
-+      license = licenses.gpl3;
-       maintainers = with maintainers; [ worldofpeace ];
--      platforms   = [ "i686-linux" "x86_64-linux" ];
-+      platforms = [ "i686-linux" "x86_64-linux" ];
-     };
-   }
+   goDeps = ./deps.nix;
+diff --git a/pkgs/shells/zsh/antibody/deps.nix b/pkgs/shells/zsh/antibody/deps.nix
+index bdd53a9d142f..86263b43944e 100644
+--- a/pkgs/shells/zsh/antibody/deps.nix
++++ b/pkgs/shells/zsh/antibody/deps.nix
+@@ -1,73 +1,110 @@
+-[{
+-  goPackagePath = "github.com/getantibody/folder";
+-  fetch = {
+-    type = "git";
+-    url = "https://github.com/getantibody/folder";
+-    rev = "479aa91767d47bc27599e6ebc7fd07945dd38132";
+-    sha256 = "0mzc2x7897f17kj2v807d8cqzgclq9bsz2xqz81j1k85g53l513j";
+-  };
+-}{
+-  goPackagePath = "github.com/alecthomas/units";
+-  fetch = {
+-    type = "git";
+-    url = "https://github.com/alecthomas/units";
+-    rev = "2efee857e7cfd4f3d0138cc3cbb1b4966962b93a";
+-    sha256 = "1j65b91qb9sbrml9cpabfrcf07wmgzzghrl7809hjjhrmbzri5bl";
+-  };
+-}{
+-  goPackagePath = "github.com/alecthomas/template";
+-  fetch = {
+-    type = "git";
+-    url = "https://github.com/alecthomas/template";
+-    rev = "a0175ee3bccc567396460bf5acd36800cb10c49c";
+-    sha256 = "0qjgvvh26vk1cyfq9fadyhfgdj36f1iapbmr5xp6zqipldz8ffxj";
+-  };
+-}{
+-  goPackagePath = "github.com/caarlos0/gohome";
+-  fetch = {
+-    type = "git";
+-    url = "https://github.com/caarlos0/gohome";
+-    rev = "75f08ebc60b144c5c3178115baedce176fdcfe99";
+-    sha256 = "04950r9lzhgkksgqbnlfx0m3n7zqfif3l8fixwb7f271a880i4gz";
+-  };
+-}{
+-  goPackagePath = "github.com/alecthomas/kingpin";
+-  fetch = {
+-    type = "git";
+-    url = "https://github.com/alecthomas/kingpin";
+-    rev = "a39589180ebd6bbf43076e514b55f20a95d43086";
+-    sha256 = "0b00bfiwl76qflnmnk3cnlaii6wxgzzdnby99cxdych4f8qmzlv3";
+-  };
+-}{
+-  goPackagePath = "golang.org/x/sync";
+-  fetch = {
+-    type = "git";
+-    url = "https://go.googlesource.com/sync";
+-    rev = "1d60e4601c6fd243af51cc01ddf169918a5407ca";
+-    sha256 = "046jlanz2lkxq1r57x9bl6s4cvfqaic6p2xybsj8mq1120jv4rs6";
+-  };
+-}{
+-  goPackagePath = "golang.org/x/crypto";
+-  fetch = {
+-    type = "git";
+-    url = "https://go.googlesource.com/crypto";
+-    rev = "1a580b3eff7814fc9b40602fd35256c63b50f491";
+-    sha256 = "11adgxc6fzcb3dxr5v2g4nk6ggrz04qnx633hzgmzfh2wv3blgv7";
+-  };
+-}{
+-  goPackagePath = "golang.org/x/sys";
+-  fetch = {
+-    type = "git";
+-    url = "https://go.googlesource.com/sys";
+-    rev = "7c87d13f8e835d2fb3a70a2912c811ed0c1d241b";
+-    sha256 = "03fhkng37rczqwfgah5hd7d373jps3hcfx79dmky2fh62yvpcyn3";
+-  };
+-}{
+-  goPackagePath = "golang.org/x/net";
+-  fetch = {
+-    type = "git";
+-    url = "https://go.googlesource.com/net";
+-    rev = "2491c5de3490fced2f6cff376127c667efeed857";
+-    sha256 = "1wmijnrxi9p2rv8g6clqkzdihn5ncv29j0s4s1bz9ksncdr36ll3";
+-  };
+-}]
++[
++  {
++    goPackagePath = "github.com/alecthomas/kingpin";
++    fetch = {
++      type = "git";
++      url = "https://github.com/alecthomas/kingpin";
++      rev = "a39589180ebd";
++      sha256 = "0b00bfiwl76qflnmnk3cnlaii6wxgzzdnby99cxdych4f8qmzlv3";
++    };
++  }
++  {
++    goPackagePath = "github.com/alecthomas/template";
++    fetch = {
++      type = "git";
++      url = "https://github.com/alecthomas/template";
++      rev = "a0175ee3bccc";
++      sha256 = "0qjgvvh26vk1cyfq9fadyhfgdj36f1iapbmr5xp6zqipldz8ffxj";
++    };
++  }
++  {
++    goPackagePath = "github.com/alecthomas/units";
++    fetch = {
++      type = "git";
++      url = "https://github.com/alecthomas/units";
++      rev = "2efee857e7cf";
++      sha256 = "1j65b91qb9sbrml9cpabfrcf07wmgzzghrl7809hjjhrmbzri5bl";
++    };
++  }
++  {
++    goPackagePath = "github.com/caarlos0/gohome";
++    fetch = {
++      type = "git";
++      url = "https://github.com/caarlos0/gohome";
++      rev = "75f08ebc60b1";
++      sha256 = "04950r9lzhgkksgqbnlfx0m3n7zqfif3l8fixwb7f271a880i4gz";
++    };
++  }
++  {
++    goPackagePath = "github.com/davecgh/go-spew";
++    fetch = {
++      type = "git";
++      url = "https://github.com/davecgh/go-spew";
++      rev = "v1.1.1";
++      sha256 = "0hka6hmyvp701adzag2g26cxdj47g21x6jz4sc6jjz1mn59d474y";
++    };
++  }
++  {
++    goPackagePath = "github.com/getantibody/folder";
++    fetch = {
++      type = "git";
++      url = "https://github.com/getantibody/folder";
++      rev = "v1.0.0";
++      sha256 = "0mzc2x7897f17kj2v807d8cqzgclq9bsz2xqz81j1k85g53l513j";
++    };
++  }
++  {
++    goPackagePath = "github.com/pmezard/go-difflib";
++    fetch = {
++      type = "git";
++      url = "https://github.com/pmezard/go-difflib";
++      rev = "v1.0.0";
++      sha256 = "0c1cn55m4rypmscgf0rrb88pn58j3ysvc2d0432dp3c6fqg6cnzw";
++    };
++  }
++  {
++    goPackagePath = "github.com/stretchr/testify";
++    fetch = {
++      type = "git";
++      url = "https://github.com/stretchr/testify";
++      rev = "v1.2.2";
++      sha256 = "0dlszlshlxbmmfxj5hlwgv3r22x0y1af45gn1vd198nvvs3pnvfs";
++    };
++  }
++  {
++    goPackagePath = "golang.org/x/crypto";
++    fetch = {
++      type = "git";
++      url = "https://go.googlesource.com/crypto";
++      rev = "1a580b3eff78";
++      sha256 = "11adgxc6fzcb3dxr5v2g4nk6ggrz04qnx633hzgmzfh2wv3blgv7";
++    };
++  }
++  {
++    goPackagePath = "golang.org/x/net";
++    fetch = {
++      type = "git";
++      url = "https://go.googlesource.com/net";
++      rev = "2491c5de3490";
++      sha256 = "1wmijnrxi9p2rv8g6clqkzdihn5ncv29j0s4s1bz9ksncdr36ll3";
++    };
++  }
++  {
++    goPackagePath = "golang.org/x/sync";
++    fetch = {
++      type = "git";
++      url = "https://go.googlesource.com/sync";
++      rev = "1d60e4601c6f";
++      sha256 = "046jlanz2lkxq1r57x9bl6s4cvfqaic6p2xybsj8mq1120jv4rs6";
++    };
++  }
++  {
++    goPackagePath = "golang.org/x/sys";
++    fetch = {
++      type = "git";
++      url = "https://go.googlesource.com/sys";
++      rev = "7c87d13f8e83";
++      sha256 = "03fhkng37rczqwfgah5hd7d373jps3hcfx79dmky2fh62yvpcyn3";
++    };
++  }
++]
