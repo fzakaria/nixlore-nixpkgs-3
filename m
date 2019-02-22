@@ -1,17 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot cross-build Haskell-OpenGL for Android
-Date: Fri, 22 Feb 2019 23:13:20 +0000
-Message-ID: <56121.c466581244@nixpkgs.nixlore.dev>
-In-Reply-To: <56121@nixpkgs.nixlore.dev>
-References: <56121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metrics.nix: add nix-env.qaCountDrv metric
+Date: Fri, 22 Feb 2019 23:16:14 +0000
+Message-ID: <56201.c466581807@nixpkgs.nixlore.dev>
+In-Reply-To: <56201@nixpkgs.nixlore.dev>
+References: <56201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56121#issuecomment-466581244
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56201#issuecomment-466581807
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’m not 100% sure but i suspect that haskell opengl does not work with the embedded versions of OpenGL provided by android. You might be able to use this one though:
-
-http://hackage.haskell.org/package/opengles
+For now the difference is fairly small, so I don't think it matters in practice.
