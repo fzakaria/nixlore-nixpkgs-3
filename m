@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] luajit, lmdb: cross-compilation fixes
-Date: Fri, 22 Feb 2019 22:12:51 +0000
-Message-ID: <56143.rc259528039@nixpkgs.nixlore.dev>
+Date: Fri, 22 Feb 2019 22:15:24 +0000
+Message-ID: <56143.rc259528610@nixpkgs.nixlore.dev>
 In-Reply-To: <56143.rc258875709@nixpkgs.nixlore.dev>
 References: <56143@nixpkgs.nixlore.dev> <56143.rc258875709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56143#discussion_r259528039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56143#discussion_r259528610
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # TODO: when pointer size differs, we would need e.g. -m32
 > +    "HOST_CC=${buildPackages.stdenv.cc}/bin/cc"
 
-@vcunat I see. The glibc build process uses its own binaries to build the locales. I think in our build process we add the build-native library version instead. I can see if I can imitate this behavior.
+Or maybe I can just use the C.UTF-8 locale from the build stdenv in the cross-compiling case? Are these files platform dependent?
