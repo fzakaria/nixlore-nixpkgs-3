@@ -1,33 +1,34 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] python.pkgs.characteristic: fix pytest 4 incompatibility
-Date: Fri, 22 Feb 2019 16:56:12 +0000
-Message-ID: <56200.patch.a9c41f8f5dfc@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] python.pkgs.pyflakes: run tests
+Date: Fri, 22 Feb 2019 16:56:13 +0000
+Message-ID: <56200.patch.097781309597@nixpkgs.nixlore.dev>
 In-Reply-To: <56200@nixpkgs.nixlore.dev>
 References: <56200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56200/commits/a9c41f8f5dfcb04fb78816e9214ce3e3b082ae14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56200/commits/097781309597878ade5eac37021bebc0a53e6fc0
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/characteristic/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/python-modules/pyflakes/default.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/characteristic/default.nix b/pkgs/development/python-modules/characteristic/default.nix
-index 1c42b1283eee..f082510713ad 100644
---- a/pkgs/development/python-modules/characteristic/default.nix
-+++ b/pkgs/development/python-modules/characteristic/default.nix
-@@ -13,6 +13,10 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/pyflakes/default.nix b/pkgs/development/python-modules/pyflakes/default.nix
+index 66892d1f861f..354535d47ac5 100644
+--- a/pkgs/development/python-modules/pyflakes/default.nix
++++ b/pkgs/development/python-modules/pyflakes/default.nix
+@@ -9,10 +9,7 @@ buildPythonPackage rec {
+     sha256 = "5e8c00e30c464c99e0b501dc160b13a14af7f27d4dffb529c556e30a159e231d";
+   };
  
-   checkInputs = [ pytest ];
+-  buildInputs = [ unittest2 ];
+-
+-  # https://github.com/PyCQA/pyflakes/issues/386
+-  doCheck = false;
++  checkInputs = [ unittest2 ];
  
-+  postPatch = ''
-+    substituteInPlace setup.cfg --replace "[pytest]" "[tool:pytest]"
-+  '';
-+
-   meta = {
-     description = "Python attributes without boilerplate";
-     homepage = https://characteristic.readthedocs.org;
+   meta = with stdenv.lib; {
+     homepage = https://launchpad.net/pyflakes;
