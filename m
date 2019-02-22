@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vimPlugins.fzf-vim: automatically add fzfWrapper
-Date: Fri, 22 Feb 2019 10:53:38 +0000
-Message-ID: <52685.rc259295841@nixpkgs.nixlore.dev>
-In-Reply-To: <52685.patch.d55e92dd2e8f@nixpkgs.nixlore.dev>
-References: <52685@nixpkgs.nixlore.dev> <52685.patch.d55e92dd2e8f@nixpkgs.nixlore.dev>
+Date: Fri, 22 Feb 2019 10:54:00 +0000
+Message-ID: <52685.rc259295965@nixpkgs.nixlore.dev>
+In-Reply-To: <52685.rc259295841@nixpkgs.nixlore.dev>
+References: <52685@nixpkgs.nixlore.dev> <52685.rc259295841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52685#discussion_r259295841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52685#discussion_r259295965
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +  # program.
 >    fzfWrapper = buildVimPluginFrom2Nix {
 
-Do we need to expose it then to the user?
+Just having `fzf-vim` there would create less confusion what the right package is.
