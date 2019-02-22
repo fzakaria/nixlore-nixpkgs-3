@@ -1,15 +1,17 @@
-From: "tomecki" <tomecki@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.pkgs.hypothesis 3.79.3 -> 4.5.11
-Date: Fri, 22 Feb 2019 10:58:12 +0000
-Message-ID: <55897.c466358639@nixpkgs.nixlore.dev>
-In-Reply-To: <55897@nixpkgs.nixlore.dev>
-References: <55897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/ledger: init
+Date: Fri, 22 Feb 2019 12:26:43 +0000
+Message-ID: <55741.c466379972@nixpkgs.nixlore.dev>
+In-Reply-To: <55741@nixpkgs.nixlore.dev>
+References: <55741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55897#issuecomment-466358639
-X-GitHub-Login: tomecki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55741#issuecomment-466379972
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh good to go?
+This pull request has been mentioned on **Nix community**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nixos-19-03-feature-freeze/1950/33
