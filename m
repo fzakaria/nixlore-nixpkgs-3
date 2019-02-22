@@ -1,27 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mesa: build with meson
-Date: Fri, 22 Feb 2019 16:55:12 +0000
-Message-ID: <56199.rc259426031@nixpkgs.nixlore.dev>
-In-Reply-To: <56199.patch.1141c6f5f854@nixpkgs.nixlore.dev>
-References: <56199@nixpkgs.nixlore.dev> <56199.patch.1141c6f5f854@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next: another iteration
+Date: Fri, 22 Feb 2019 16:55:19 +0000
+Message-ID: <56200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56199#discussion_r259426031
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56200
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-> @@ -90,124 +89,126 @@ let self = stdenv.mkDerivation {
-> [...]
-> +      "-Dgallium-omx=bellagio"
-> +      # (enableFeature stdenv.isLinux "omx-bellagio")
-> +      "-Dgallium-va=true"
-> +      # (enableFeature stdenv.isLinux "va")
-> +    ];
->  
->    buildInputs = with xorg; [
-> +    flex bison
+This might be **the last** iteration before forking 19.03, so let me /cc @lheckemann.
 
-These should probably go to `nativeBuildInputs` too if they are executed during build.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56200
+base-commit: d7ba3764356317a8642b420a6c5995ed6a0e55a3
