@@ -1,39 +1,39 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] gnome3.gnome-online-accounts: 3.30.1 -> 3.30.2
-Date: Fri, 22 Feb 2019 01:15:31 +0000
-Message-ID: <56174.patch.f0f651dde8d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] gnome3.gnome-control-center: 3.30.2 -> 3.30.3
+Date: Fri, 22 Feb 2019 01:15:32 +0000
+Message-ID: <56174.patch.d14768da4238@nixpkgs.nixlore.dev>
 In-Reply-To: <56174@nixpkgs.nixlore.dev>
 References: <56174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56174/commits/f0f651dde8d896e7a4cda263f69bedf26f5c1f2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56174/commits/d14768da42382d859b832896033c4f09227f0c32
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-online-accounts/blob/1894ec59e1239846f8b25112cea92adbb9023557/NEWS#L1
+https://gitlab.gnome.org/GNOME/gnome-control-center/blob/a1d936d9dd63a5e82d0a65733de7a6cc40eff717/NEWS#L2
 ---
- pkgs/desktops/gnome-3/core/gnome-online-accounts/default.nix | 4 ++--
+ pkgs/desktops/gnome-3/core/gnome-control-center/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/gnome-online-accounts/default.nix b/pkgs/desktops/gnome-3/core/gnome-online-accounts/default.nix
-index 4ceb0335c183..2555495ef918 100644
---- a/pkgs/desktops/gnome-3/core/gnome-online-accounts/default.nix
-+++ b/pkgs/desktops/gnome-3/core/gnome-online-accounts/default.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/desktops/gnome-3/core/gnome-control-center/default.nix b/pkgs/desktops/gnome-3/core/gnome-control-center/default.nix
+index 58afc0ab85d0..371d307541dd 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-control-center/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-control-center/default.nix
+@@ -9,13 +9,13 @@
  
  let
-   pname = "gnome-online-accounts";
--  version = "3.30.1";
-+  version = "3.30.2";
+   pname = "gnome-control-center";
+-  version = "3.30.2";
++  version = "3.30.3";
  in stdenv.mkDerivation rec {
    name = "${pname}-${version}";
  
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "0havx26cfy0ln17jzmzbrrx35afknv2s9mdy34j0p7wmbqr8m5ky";
-+    sha256 = "1p1gdgryziklrgngn6m13xnvfx4gb01h723nndfi9944r24fbiq5";
+-    sha256 = "0rn4r0ng4pd9smpay4rf4dkcl09b2ipr9srryybhd1srmd02ps51";
++    sha256 = "0gih1cmqbv803kp30704sllghb0impa0mmv3j8pndfg4zr2mnq9r";
    };
  
-   outputs = [ "out" "man" "dev" "devdoc" ];
+   nativeBuildInputs = [
