@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] python: twitter.common.lang: 0.3.9 -> 0.3.10
-Date: Fri, 22 Feb 2019 16:55:32 +0000
-Message-ID: <56200.patch.bef8cb80e4fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] python: twitter.common.log: 0.3.9 -> 0.3.10
+Date: Fri, 22 Feb 2019 16:55:33 +0000
+Message-ID: <56200.patch.7d0aacb36ef2@nixpkgs.nixlore.dev>
 In-Reply-To: <56200@nixpkgs.nixlore.dev>
 References: <56200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56200/commits/bef8cb80e4fe19f1b036b501f616891d75254406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56200/commits/7d0aacb36ef23576951b3918b8f307a312285413
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/twitter-common-lang/default.nix            | 4 ++--
+ .../development/python-modules/twitter-common-log/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/twitter-common-lang/default.nix b/pkgs/development/python-modules/twitter-common-lang/default.nix
-index 3541dacce4e5..53135a94d628 100644
---- a/pkgs/development/python-modules/twitter-common-lang/default.nix
-+++ b/pkgs/development/python-modules/twitter-common-lang/default.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/development/python-modules/twitter-common-log/default.nix b/pkgs/development/python-modules/twitter-common-log/default.nix
+index e3e1f2859dae..0fa7b63f5256 100644
+--- a/pkgs/development/python-modules/twitter-common-log/default.nix
++++ b/pkgs/development/python-modules/twitter-common-log/default.nix
+@@ -7,11 +7,11 @@
  
  buildPythonPackage rec {
-   pname   = "twitter.common.lang";
+   pname   = "twitter.common.log";
 -  version = "0.3.9";
 +  version = "0.3.10";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1l8fmnsrx7hgg3ivslg588rnl9n1gfjn2w6224fr8rs7zmkd5lan";
-+    sha256 = "9cd2d05a7f45c50c76c99024b3cad180bec42b0c65dfdc1f8ddc731bdd3b3af8";
+-    sha256 = "1bdzbxx2bxwpf57xaxfz1nblzgfvhlidz8xqd7s84c62r3prh02v";
++    sha256 = "81af4b0f51f3fb589f39b410d7031da6792e0ae650a45e9207a25a52a343a555";
    };
  
-   meta = with stdenv.lib; {
+   propagatedBuildInputs = [ twitter-common-options twitter-common-dirutil ];
