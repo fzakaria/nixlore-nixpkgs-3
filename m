@@ -1,74 +1,15 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] virtualbox: 5.2.22 -> 5.2.26
-Date: Fri, 22 Feb 2019 17:44:17 +0000
-Message-ID: <56210.patch.6f2310c4ea03@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualbox: 5.2.22 -> 5.2.26
+Date: Fri, 22 Feb 2019 17:44:36 +0000
+Message-ID: <56210.c466483115@nixpkgs.nixlore.dev>
 In-Reply-To: <56210@nixpkgs.nixlore.dev>
 References: <56210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56210/commits/6f2310c4ea032fab8f35eadb78b99553c38122e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56210#issuecomment-466483115
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes https://github.com/NixOS/nixpkgs/issues/55774
----
- pkgs/applications/virtualization/virtualbox/default.nix    | 7 ++++---
- pkgs/applications/virtualization/virtualbox/extpack.nix    | 4 ++--
- .../virtualization/virtualbox/guest-additions/default.nix  | 2 +-
- 3 files changed, 7 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/applications/virtualization/virtualbox/default.nix b/pkgs/applications/virtualization/virtualbox/default.nix
-index 8304dd15597b..bd148733bc58 100644
---- a/pkgs/applications/virtualization/virtualbox/default.nix
-+++ b/pkgs/applications/virtualization/virtualbox/default.nix
-@@ -19,9 +19,10 @@ with stdenv.lib;
- let
-   python = python2;
-   buildType = "release";
--  # Remember to change the extpackRev and version in extpack.nix as well.
--  main = "1m48ywa913g6zgqslvrihxs2fbr4gmljypbdpjma2hck6isyi02m";
--  version = "5.2.22";
-+  # Remember to change the extpackRev and version in extpack.nix and
-+  # guest-additions/default.nix as well.
-+  main = "0rylf1g0vmv0q19iyvyq4dj5h9yvyqqnmmqaqrx93qrv8s1ybssd";
-+  version = "5.2.26";
- in stdenv.mkDerivation {
-   name = "virtualbox-${version}";
- 
-diff --git a/pkgs/applications/virtualization/virtualbox/extpack.nix b/pkgs/applications/virtualization/virtualbox/extpack.nix
-index d2c513e899af..96b4c7a8fbbd 100644
---- a/pkgs/applications/virtualization/virtualbox/extpack.nix
-+++ b/pkgs/applications/virtualization/virtualbox/extpack.nix
-@@ -2,7 +2,7 @@
- 
- with lib;
- 
--let version = "5.2.22";
-+let version = "5.2.26";
- in
- fetchurl rec {
-   name = "Oracle_VM_VirtualBox_Extension_Pack-${version}.vbox-extpack";
-@@ -10,7 +10,7 @@ fetchurl rec {
-   sha256 =
-     # Manually sha256sum the extensionPack file, must be hex!
-     # Thus do not use `nix-prefetch-url` but instead plain old `sha256sum`.
--    let value = "779250666551b2f5426e86c2d21ceb0209b46174536971611025f753535131ef";
-+    let value = "4b7caa9b722840d49f154c3e5efb6463b1b7129f09973a25813dfdbccd9debb7";
-     in assert (builtins.stringLength value) == 64; value;
- 
-   meta = {
-diff --git a/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix b/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix
-index 259f2b268fe3..ccfedd1b2e1d 100644
---- a/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix
-+++ b/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix
-@@ -19,7 +19,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "http://download.virtualbox.org/virtualbox/${version}/VBoxGuestAdditions_${version}.iso";
--    sha256 = "e51e33500a265b5c2d7bb2d03d32208df880523dfcb1e2dde2c78a0e0daa0603";
-+    sha256 = "0f3w9wjd5aj2khzqh37vdg86wqbbx4gx9aidaai9syn9sk8ca9xr";
-   };
- 
-   KERN_DIR = "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build";
+@GrahamcOfBorg build virtualbox linuxPackages_latest.virtualbox
