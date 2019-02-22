@@ -1,13 +1,13 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/ledger: init
-Date: Fri, 22 Feb 2019 18:20:20 +0000
-Message-ID: <55741.rc259456905@nixpkgs.nixlore.dev>
+Date: Fri, 22 Feb 2019 18:22:31 +0000
+Message-ID: <55741.rc259457586@nixpkgs.nixlore.dev>
 In-Reply-To: <55741.rc259450417@nixpkgs.nixlore.dev>
 References: <55741@nixpkgs.nixlore.dev> <55741.rc259450417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55741#discussion_r259456905
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55741#discussion_r259457586
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +  configurePhase = false;
 > +  buildPhase = false;
 
-So which one is recommended? I prefer `dontBuild`/`dontConfigure` cause it's more explicit, FWIW.
+I'd use `dontBuild`, and I guess use `dontConfigure` until it actually does something.
+I'm pretty sure that the configurePhase won't cause a problem here anyway.
