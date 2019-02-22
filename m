@@ -1,45 +1,53 @@
-From: "Spencer Baugh" <sbaugh@catern.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] pythonPackages.pkgconfig: use same setupHook as pkgconfig
-Date: Fri, 22 Feb 2019 16:56:34 +0000
-Message-ID: <56200.patch.46f2b49b443a@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] Revert "python.pkgs.matplotlib: use pkgs.pkgconfig"
+Date: Fri, 22 Feb 2019 16:56:35 +0000
+Message-ID: <56200.patch.0c3197ec08ca@nixpkgs.nixlore.dev>
 In-Reply-To: <56200@nixpkgs.nixlore.dev>
 References: <56200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56200/commits/46f2b49b443a78b4d686827192aaf79df87a6f1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56200/commits/0c3197ec08ca4dd35f555edfd0174b397169cffe
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This setupHook is necessary for actually using pkgconfig. Without this
-setupHook, you need to put both pythonPackages.pkgconfig and pkgconfig
-into your buildInputs, just to get the setuphook of the latter.
-
-Previously, pythonPackages.pkgconfig depended on pkgconfig as a
-propagatedBuildInput, so this setupHook was propagated down to
-dependents. That was changed to a regular nativeBuildInput, so now
-this setupHook change is necessary for packages to only depend on
-pythonPackages.pkgconfig.
-
-A possible alternative is extracting out a common pkgconfigHook
-package and having both pythonPackages.pkgconfig and pkgconfig depend
-on that with propagatedBuildInputs. That might be necessary to avoid
-the buildHook running twice?
+This reverts commit c78f98db56b580bada5c56ef38793f4fa5c140b6.
 ---
- pkgs/development/python-modules/pkgconfig/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/matplotlib/default.nix | 4 +---
+ pkgs/top-level/python-packages.nix                     | 1 -
+ 2 files changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pkgconfig/default.nix b/pkgs/development/python-modules/pkgconfig/default.nix
-index 38098b432e45..ab8c2f638b41 100644
---- a/pkgs/development/python-modules/pkgconfig/default.nix
-+++ b/pkgs/development/python-modules/pkgconfig/default.nix
-@@ -4,6 +4,8 @@ buildPythonPackage rec {
-   pname = "pkgconfig";
-   version = "1.4.0";
+diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
+index d4c8e970c501..718eb2de4252 100644
+--- a/pkgs/development/python-modules/matplotlib/default.nix
++++ b/pkgs/development/python-modules/matplotlib/default.nix
+@@ -35,15 +35,13 @@ buildPythonPackage rec {
  
-+  setupHook = pkgconfig.setupHook;
-+
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "048c3b457da7b6f686b647ab10bf09e2250e4c50acfe6f215398a8b5e6fcdb52";
+   XDG_RUNTIME_DIR = "/tmp";
+ 
+-  nativeBuildInputs = [ pkgconfig ];
+-
+   buildInputs = [ python which sphinx stdenv ]
+     ++ stdenv.lib.optional enableGhostscript ghostscript
+     ++ stdenv.lib.optional stdenv.isDarwin [ Cocoa ];
+ 
+   propagatedBuildInputs =
+     [ cycler dateutil nose numpy pyparsing tornado freetype kiwisolver
+-      libpng mock pytz ]
++      libpng pkgconfig mock pytz ]
+     ++ stdenv.lib.optional (pythonOlder "3.3") backports_functools_lru_cache
+     ++ stdenv.lib.optional enableGtk2 pygtk
+     ++ stdenv.lib.optionals enableGtk3 [ cairo pycairo gtk3 gobject-introspection pygobject3 ]
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1b5fccaece84..c070b9c22975 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3058,7 +3058,6 @@ in {
+   in callPackage path {
+     stdenv = if stdenv.isDarwin then pkgs.clangStdenv else pkgs.stdenv;
+     inherit (pkgs.darwin.apple_sdk.frameworks) Cocoa;
+-    inherit (pkgs) pkgconfig;
+   };
+ 
+   matrix-client = callPackage ../development/python-modules/matrix-client { };
