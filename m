@@ -1,18 +1,17 @@
-From: "AMDphreak" <AMDphreak@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: KDE App Launcher showing uninstalled apps
-Date: Fri, 22 Feb 2019 02:56:15 +0000
-Message-ID: <56177@nixpkgs.nixlore.dev>
+Subject: Re: KDE App Launcher not showing installed apps
+Date: Fri, 22 Feb 2019 03:07:31 +0000
+Message-ID: <56176.c466257262@nixpkgs.nixlore.dev>
+In-Reply-To: <56176@nixpkgs.nixlore.dev>
+References: <56176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56177
-X-GitHub-Login: AMDphreak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56176#issuecomment-466257262
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Please see https://github.com/NixOS/nixpkgs/issues/20776#issuecomment-465930850
 
-Uninstalled the Brackets app, then `switch`ed and rebooted. The app still shows up in the App Launcher.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/56177
+Try invalidating the cache by removing `$HOME/.cache/ksycoca5_*`. I don't think this is an issue on master.
