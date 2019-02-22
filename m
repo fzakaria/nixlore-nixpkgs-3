@@ -1,37 +1,39 @@
-From: "MostAwesomeDude" <MostAwesomeDude@users.noreply.github.com>
+From: "Corbin" <cds@corbinsimpson.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Tahoe service
-Date: Fri, 22 Feb 2019 01:55:00 +0000
-Message-ID: <56175@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] services.tahoe: Use `networking.hostName`.
+Date: Fri, 22 Feb 2019 01:55:01 +0000
+Message-ID: <56175.patch.fa6ad02951a4@nixpkgs.nixlore.dev>
+In-Reply-To: <56175@nixpkgs.nixlore.dev>
+References: <56175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56175/commits/fa6ad02951a47bc4f34b4559f33dfff15a71ca40
 X-GitHub-Login: MostAwesomeDude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Previously we used nothing, leading to #25273.
 
-Fix #25273 and update the NixOS service for the Tahoe 1.13 CLI changes.
+Big thanks to @t184256 for developing and testing this fix.
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fixes #25273.
 ---
+ nixos/modules/services/network-filesystems/tahoe.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-I have *not* dogfooded these changes, in contrast to my usual Tahoe adventures. I would greatly appreciate independent confirmation that this works for folks.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56175
-base-commit: e0baf5182527221e18e303805bc6fd7213bab053
+diff --git a/nixos/modules/services/network-filesystems/tahoe.nix b/nixos/modules/services/network-filesystems/tahoe.nix
+index 534862a3c9e4..e7b048a6741c 100644
+--- a/nixos/modules/services/network-filesystems/tahoe.nix
++++ b/nixos/modules/services/network-filesystems/tahoe.nix
+@@ -243,7 +243,10 @@ in
+             preStart = ''
+               if [ ! -d ${lib.escapeShellArg nodedir} ]; then
+                 mkdir -p /var/db/tahoe-lafs
+-                tahoe create-introducer ${lib.escapeShellArg nodedir}
++                # See https://github.com/NixOS/nixpkgs/issues/25273
++                tahoe create-introducer \
++                  --hostname="${config.networking.hostName}" \
++                  ${lib.escapeShellArg nodedir}
+               fi
+ 
+               # Tahoe has created a predefined tahoe.cfg which we must now
