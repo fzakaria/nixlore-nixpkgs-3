@@ -1,19 +1,22 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metrics.nix: add nix-env.qaCountDrv metric
-Date: Fri, 22 Feb 2019 20:31:58 +0000
-Message-ID: <56201.c466537211@nixpkgs.nixlore.dev>
-In-Reply-To: <56201@nixpkgs.nixlore.dev>
-References: <56201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] acpilight: init at 1.1
+Date: Fri, 22 Feb 2019 20:35:33 +0000
+Message-ID: <56220.rc259501295@nixpkgs.nixlore.dev>
+In-Reply-To: <56220.patch.4cae259fceeb@nixpkgs.nixlore.dev>
+References: <56220@nixpkgs.nixlore.dev> <56220.patch.4cae259fceeb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56201#issuecomment-466537211
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56220#discussion_r259501295
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Wouldn't it be more meaningful to add the difference instead?
+> diff --git a/pkgs/misc/acpilight/default.nix b/pkgs/misc/acpilight/default.nix
+> @@ -0,0 +1,32 @@
+> +{ stdenv, fetchgit, python36, udev, coreutils }:
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "acpilight-${version}";
 
-Difference requires context (previous commit? evaluation? on what jobset?) that perhaps is better part of visualization/analysis; metric reports the value at this point.  Which IMO is the way to go.
-
-Or do you mean difference between the two metrics reported here? May have missed your meaning, sorry.
+Can be `pname = "acpilight";`
