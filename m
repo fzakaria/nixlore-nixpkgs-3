@@ -1,15 +1,22 @@
-From: "uvNikita" <uvNikita@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddclient: 3.8.3 -> 3.9.0
-Date: Thu, 21 Feb 2019 09:14:17 +0000
-Message-ID: <51487.c465921605@nixpkgs.nixlore.dev>
-In-Reply-To: <51487@nixpkgs.nixlore.dev>
-References: <51487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx: do not run anything as root
+Date: Fri, 22 Feb 2019 13:27:31 +0000
+Message-ID: <51551.rc259340628@nixpkgs.nixlore.dev>
+In-Reply-To: <51551.rc258107610@nixpkgs.nixlore.dev>
+References: <51551@nixpkgs.nixlore.dev> <51551.rc258107610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51487#issuecomment-465921605
-X-GitHub-Login: uvNikita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51551#discussion_r259340628
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@benpye I'm not sure really, but maybe @c0bw3b knows more about procedures for backporting.
+> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+> @@ -630,17 +629,30 @@ in
+>        }
+>      ];
+>  
+> +    security.wrappers.nginx = {
+
+Huh what's the reason behind this? This has nothing to do with testing
