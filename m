@@ -1,99 +1,168 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] buildPython*: enable strictDeps
-Date: Fri, 22 Feb 2019 16:56:07 +0000
-Message-ID: <56200.patch.b4acd9772975@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] python.pkgs.pytest_3: keep older version
+Date: Fri, 22 Feb 2019 16:56:08 +0000
+Message-ID: <56200.patch.b3febfb8505e@nixpkgs.nixlore.dev>
 In-Reply-To: <56200@nixpkgs.nixlore.dev>
 References: <56200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56200/commits/b4acd9772975d549f491d48debb679cf4ec78133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56200/commits/b3febfb8505e4d1c990c85b41b288b4cc0feba55
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+because not all test suites are compatible with 4 yet.
 ---
- doc/languages-frameworks/python.section.md    | 19 +++++++++++++++++--
- nixos/doc/manual/release-notes/rl-1903.xml    |  8 ++++++++
- .../python/mk-python-derivation.nix           |  3 +++
- 3 files changed, 28 insertions(+), 2 deletions(-)
+ .../python-modules/apipkg/default.nix         |  6 +--
+ .../python-modules/chardet/default.nix        |  4 +-
+ .../python-modules/execnet/default.nix        |  7 ++-
+ .../python-modules/pytest/3.10.nix            | 47 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  6 +++
+ 5 files changed, 63 insertions(+), 7 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pytest/3.10.nix
 
-diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-index acd2bf769b0d..4cb275f5f3ee 100644
---- a/doc/languages-frameworks/python.section.md
-+++ b/doc/languages-frameworks/python.section.md
-@@ -602,10 +602,9 @@ as the interpreter unless overridden otherwise.
- All parameters from `stdenv.mkDerivation` function are still supported. The following are specific to `buildPythonPackage`:
+diff --git a/pkgs/development/python-modules/apipkg/default.nix b/pkgs/development/python-modules/apipkg/default.nix
+index 8e6fc6682043..bd535a972d15 100644
+--- a/pkgs/development/python-modules/apipkg/default.nix
++++ b/pkgs/development/python-modules/apipkg/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, buildPythonPackage, fetchPypi
+-, pytest, setuptools_scm }:
++, pytest_3, setuptools_scm }:
  
- * `catchConflicts ? true`: If `true`, abort package build if a package name appears more than once in dependency tree. Default is `true`.
--* `checkInputs ? []`: Dependencies needed for running the `checkPhase`. These are added to `buildInputs` when `doCheck = true`.
- * `disabled` ? false: If `true`, package is not build for the particular Python interpreter version.
- * `dontWrapPythonPrograms ? false`: Skip wrapping of python programs.
--* `installFlags ? []`: A list of strings. Arguments to be passed to `pip install`. To pass options to `python setup.py install`, use `--install-option`. E.g., `installFlags=["--install-option='--cpp_implementation'"].
-+* `installFlags ? []`: A list of strings. Arguments to be passed to `pip install`. To pass options to `python setup.py install`, use `--install-option`. E.g., `installFlags=["--install-option='--cpp_implementation'"]`.
- * `format ? "setuptools"`: Format of the source. Valid options are `"setuptools"`, `"flit"`, `"wheel"`, and `"other"`. `"setuptools"` is for when the source has a `setup.py` and `setuptools` is used to build a wheel, `flit`, in case `flit` should be used to build a wheel, and `wheel` in case a wheel is provided. Use `other` when a custom `buildPhase` and/or `installPhase` is needed.
- * `makeWrapperArgs ? []`: A list of strings. Arguments to be passed to `makeWrapper`, which wraps generated binaries. By default, the arguments to `makeWrapper` set `PATH` and `PYTHONPATH` environment variables before calling the binary. Additional arguments here can allow a developer to set environment variables which will be available when the binary is run. For example, `makeWrapperArgs = ["--set FOO BAR" "--set BAZ QUX"]`.
- * `namePrefix`: Prepends text to `${name}` parameter. In case of libraries, this defaults to `"python3.5-"` for Python 3.5, etc., and in case of applications to `""`.
-@@ -615,6 +614,14 @@ All parameters from `stdenv.mkDerivation` function are still supported. The foll
- * `removeBinByteCode ? true`: Remove bytecode from `/bin`. Bytecode is only created when the filenames end with `.py`.
- * `setupPyBuildFlags ? []`: List of flags passed to `setup.py build_ext` command.
+ buildPythonPackage rec {
+   pname = "apipkg";
+@@ -10,8 +10,8 @@ buildPythonPackage rec {
+     sha256 = "37228cda29411948b422fae072f57e31d3396d2ee1c9783775980ee9c9990af6";
+   };
  
-+The `stdenv.mkDerivation` function accepts various parameters for describing build inputs (see "Specifying dependencies"). The following are of special
-+interest for Python packages, either because these are primarily used, or because their behaviour is different:
-+
-+* `nativeBuildInputs ? []`: Build-time only dependencies. Typically executables as well as the items listed in `setup_requires`.
-+* `buildInputs ? []`: Build and/or run-time dependencies that need to be be compiled for the host machine. Typically non-Python libraries which are being linked.
-+* `checkInputs ? []`: Dependencies needed for running the `checkPhase`. These are added to `nativeBuildInputs` when `doCheck = true`. Items listed in `tests_require` go here.
-+* `propagatedBuildInputs ? []`: Aside from propagating dependencies, `buildPythonPackage` also injects code into and wraps executables with the paths included in this list. Items listed in `install_requires` go here.
-+
- ##### Overriding Python packages
+-  buildInputs = [ setuptools_scm ];
+-  checkInputs = [ pytest ];
++  nativeBuildInputs = [ setuptools_scm ];
++  checkInputs = [ pytest_3 ];
  
- The `buildPythonPackage` function has a `overridePythonAttrs` method that
-@@ -1123,6 +1130,14 @@ LLVM implementation. To use that one instead, Intel recommends users set it with
- Note that `mkl` is only available on `x86_64-{linux,darwin}` platforms;
- moreover, Hydra is not building and distributing pre-compiled binaries using it.
+   checkPhase = ''
+     py.test
+diff --git a/pkgs/development/python-modules/chardet/default.nix b/pkgs/development/python-modules/chardet/default.nix
+index 1f452fb461a4..3509a6469936 100644
+--- a/pkgs/development/python-modules/chardet/default.nix
++++ b/pkgs/development/python-modules/chardet/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, buildPythonPackage, fetchPypi
+-, pytest, pytestrunner, hypothesis }:
++, pytest_3, pytestrunner, hypothesis }:
  
-+### What inputs do `setup_requires`, `install_requires` and `tests_require` map to?
-+
-+In a `setup.py` or `setup.cfg` it is common to declare dependencies:
-+
-+* `setup_requires` corresponds to `nativeBuildInputs`
-+* `install_requires` corresponds to `propagatedBuildInputs`
-+* `tests_require` corresponds to `checkInputs`
-+
- ## Contributing
+ buildPythonPackage rec {
+   pname = "chardet";
+@@ -10,7 +10,7 @@ buildPythonPackage rec {
+     sha256 = "1bpalpia6r5x1kknbk11p1fzph56fmmnp405ds8icksd3knr5aw4";
+   };
  
- ### Contributing guidelines
-diff --git a/nixos/doc/manual/release-notes/rl-1903.xml b/nixos/doc/manual/release-notes/rl-1903.xml
-index 270acda9b042..2277edede8e7 100644
---- a/nixos/doc/manual/release-notes/rl-1903.xml
-+++ b/nixos/doc/manual/release-notes/rl-1903.xml
-@@ -144,6 +144,14 @@
-      </listitem>
-     </itemizedlist>
-    </listitem>
-+   <listitem>
-+    <para>
-+      The <varname>buildPythonPackage</varname> now sets <varname>strictDeps = true</varname>
-+      to help distinguish between native and non-native dependencies in order to
-+      improve cross-compilation compatibility. Note however that this may break
-+      user expressions.
-+    </para>
-+   </listitem>
-    <listitem>
-     <para>
-       The Syncthing state and configuration data has been moved from
-diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-index 4951ae4499f8..4142cb922f7f 100644
---- a/pkgs/development/interpreters/python/mk-python-derivation.nix
-+++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
-@@ -87,6 +87,9 @@ let self = toPythonModule (python.stdenv.mkDerivation (builtins.removeAttrs attr
-   # Propagate python and setuptools. We should stop propagating setuptools.
-   propagatedBuildInputs = propagatedBuildInputs ++ [ python setuptools ];
+-  checkInputs = [ pytest pytestrunner hypothesis ];
++  checkInputs = [ pytest_3 pytestrunner hypothesis ];
  
-+  # Enabled to detect some (native)BuildInputs mistakes
-+  strictDeps = true;
+   meta = with stdenv.lib; {
+     homepage = https://github.com/chardet/chardet;
+diff --git a/pkgs/development/python-modules/execnet/default.nix b/pkgs/development/python-modules/execnet/default.nix
+index 6f97a2cb6bf3..df78bff6f1d3 100644
+--- a/pkgs/development/python-modules/execnet/default.nix
++++ b/pkgs/development/python-modules/execnet/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv
+ , buildPythonPackage
+ , fetchPypi
+-, pytest
++, pytest_3
+ , setuptools_scm
+ , apipkg
+ }:
+@@ -15,7 +15,7 @@ buildPythonPackage rec {
+     sha256 = "a7a84d5fa07a089186a329528f127c9d73b9de57f1a1131b82bb5320ee651f6a";
+   };
+ 
+-  checkInputs = [ pytest  ];
++  checkInputs = [ pytest_3  ];
+   nativeBuildInputs = [ setuptools_scm ];
+   propagatedBuildInputs = [ apipkg ];
+ 
+@@ -31,6 +31,9 @@ buildPythonPackage rec {
+     py.test testing
+   '';
+ 
++  # not yet compatible with pytest 4
++  doCheck = false;
 +
-   # Python packages don't have a checkPhase, only an installCheckPhase
-   doCheck = false;
-   doInstallCheck = doCheck;
+   __darwinAllowLocalNetworking = true;
+ 
+   meta = with stdenv.lib; {
+diff --git a/pkgs/development/python-modules/pytest/3.10.nix b/pkgs/development/python-modules/pytest/3.10.nix
+new file mode 100644
+index 000000000000..f24cab8af1c6
+--- /dev/null
++++ b/pkgs/development/python-modules/pytest/3.10.nix
+@@ -0,0 +1,47 @@
++{ stdenv, buildPythonPackage, pythonOlder, fetchPypi, attrs, hypothesis, py
++, setuptools_scm, setuptools, six, pluggy, funcsigs, isPy3k, more-itertools
++, atomicwrites, mock, writeText, pathlib2
++}:
++buildPythonPackage rec {
++  version = "3.10.1";
++  pname = "pytest";
++
++  preCheck = ''
++    # don't test bash builtins
++    rm testing/test_argcomplete.py
++  '';
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "e246cf173c01169b9617fc07264b7b1316e78d7a650055235d6d897bc80d9660";
++  };
++
++  checkInputs = [ hypothesis mock ];
++  buildInputs = [ setuptools_scm ];
++  propagatedBuildInputs = [ attrs py setuptools six pluggy more-itertools atomicwrites]
++    ++ stdenv.lib.optionals (!isPy3k) [ funcsigs ]
++    ++ stdenv.lib.optionals (pythonOlder "3.6") [ pathlib2 ];
++
++  checkPhase = ''
++    runHook preCheck
++    $out/bin/py.test -x testing/ -k "not test_raises_exception_looks_iterable"
++    runHook postCheck
++  '';
++
++  # Remove .pytest_cache when using py.test in a Nix build
++  setupHook = writeText "pytest-hook" ''
++    pytestcachePhase() {
++        find $out -name .pytest_cache -type d -exec rm -rf {} +
++    }
++
++    preDistPhases+=" pytestcachePhase"
++  '';
++
++  meta = with stdenv.lib; {
++    homepage = https://docs.pytest.org;
++    description = "Framework for writing tests";
++    maintainers = with maintainers; [ domenkozar lovek323 madjar lsix ];
++    license = licenses.mit;
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e00567e8020f..30eba87155e4 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1500,6 +1500,12 @@ in {
+     hypothesis = self.hypothesis.override { doCheck = false; };
+   };
+ 
++  # Keep 3 because many test suites are not yet compatible with Pytest 4.
++  pytest_3 = callPackage ../development/python-modules/pytest/3.10.nix {
++    # hypothesis tests require pytest that causes dependency cycle
++    hypothesis = self.hypothesis.override { doCheck = false; };
++  };
++
+   pytest-httpbin = callPackage ../development/python-modules/pytest-httpbin { };
+ 
+   pytest-asyncio = callPackage ../development/python-modules/pytest-asyncio { };
