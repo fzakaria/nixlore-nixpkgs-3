@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "w4" <w4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binutils: 2.31.1 -> 2.32
-Date: Fri, 22 Feb 2019 10:24:47 +0000
-Message-ID: <55485.c466349470@nixpkgs.nixlore.dev>
-In-Reply-To: <55485@nixpkgs.nixlore.dev>
-References: <55485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: support h2c
+Date: Fri, 22 Feb 2019 14:05:05 +0000
+Message-ID: <55192.closed.1550844305@nixpkgs.nixlore.dev>
+In-Reply-To: <55192@nixpkgs.nixlore.dev>
+References: <55192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55485#issuecomment-466349470
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55192
+X-GitHub-Login: w4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have you considered using [later 2.31 branch](https://sourceware.org/git/gitweb.cgi?p=binutils-gdb.git;a=shortlog;h=refs/heads/binutils-2_31-branch)?  (no tarballs unfortunately)  It happened multiple times for us that fresh binutils caused lots of failures.
+Closed without merging.
