@@ -1,27 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "lightdiscord" <lightdiscord@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] luajit, lmdb: cross-compilation fixes
-Date: Fri, 22 Feb 2019 22:27:41 +0000
-Message-ID: <56143.rc259531482@nixpkgs.nixlore.dev>
-In-Reply-To: <56143.rc258875709@nixpkgs.nixlore.dev>
-References: <56143@nixpkgs.nixlore.dev> <56143.rc258875709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protonmail-bridge: 1.1.0-1 -> 1.1.1-1
+Date: Fri, 22 Feb 2019 22:29:48 +0000
+Message-ID: <56149.r207055307@nixpkgs.nixlore.dev>
+In-Reply-To: <56149@nixpkgs.nixlore.dev>
+References: <56149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56143#discussion_r259531482
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56149#pullrequestreview-207055307
+X-GitHub-Login: lightdiscord
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/luajit/default.nix b/pkgs/development/interpreters/luajit/default.nix
-> @@ -20,24 +20,23 @@ stdenv.mkDerivation rec {
-> [...]
->    configurePhase = false;
->  
-> +  makeFlags = [
-> +    "PREFIX=$(out)"
-> +    "DEFAULT_CC=cc"
-> +    "CROSS=${stdenv.cc.targetPrefix}"
-> +    # TODO: when pointer size differs, we would need e.g. -m32
-> +    "HOST_CC=${buildPackages.stdenv.cc}/bin/cc"
+Approved.
 
-I have no idea.  I can imagine them embedding `size_t` numbers or something...
+Reviewed-by: lightdiscord <lightdiscord@users.noreply.github.com>
