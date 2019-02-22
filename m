@@ -1,35 +1,38 @@
-From: "Jan Malakhovski" <oxij@oxij.org>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] metrics.nix: add nix-env.qaCountDrv metric
-Date: Fri, 22 Feb 2019 17:00:11 +0000
-Message-ID: <56201.patch.36aa5b691d50@nixpkgs.nixlore.dev>
-In-Reply-To: <56201@nixpkgs.nixlore.dev>
-References: <56201@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/home-assistant: use availableComponents of configured package
+Date: Fri, 22 Feb 2019 17:01:32 +0000
+Message-ID: <56202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56201/commits/36aa5b691d50f156244647415596327f7646e2dc
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56202
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before ae16dd1a15dfbe29c6a1de61c4cc23e2cd6487f0 `nix-env.qaCount` and
-`nix-env.qaCountDrv` were equivalent, after that change that is no longer
-the case so this needs a separate metric now.
----
- pkgs/top-level/metrics.nix | 3 +++
- 1 file changed, 3 insertions(+)
+###### Motivation for this change
+fixes #55958
 
-diff --git a/pkgs/top-level/metrics.nix b/pkgs/top-level/metrics.nix
-index c4253973cbbc..d9cf985e41f9 100644
---- a/pkgs/top-level/metrics.nix
-+++ b/pkgs/top-level/metrics.nix
-@@ -55,6 +55,9 @@ runCommand "nixpkgs-metrics"
-     num=$(nix-env -f ${nixpkgs} -qa | wc -l)
-     echo "nix-env.qaCount $num" >> $out/nix-support/hydra-metrics
- 
-+    num=$(nix-env -f ${nixpkgs} -qa --drv-path | wc -l)
-+    echo "nix-env.qaCountDrv $num" >> $out/nix-support/hydra-metrics
-+
-     # TODO: this has been ignored for some time
-     # GC Warning: Bad initial heap size 128k - ignoring it.
-     #export GC_INITIAL_HEAP_SIZE=128k
+Somehow, the stack overflow issue I reported over there no longer happens.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @netixx @peterhoeg
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56202
+base-commit: bde995ca50145b1144d13aa69a002b6032a46afa
