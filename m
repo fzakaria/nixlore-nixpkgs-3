@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnome3.geary: 0.12.4 -> 0.13.1
-Date: Fri, 22 Feb 2019 19:32:35 +0000
-Message-ID: <56165.c466518825@nixpkgs.nixlore.dev>
-In-Reply-To: <56165@nixpkgs.nixlore.dev>
-References: <56165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openblas: adjust makeFlags handling
+Date: Fri, 22 Feb 2019 19:32:50 +0000
+Message-ID: <56216.c466518907@nixpkgs.nixlore.dev>
+In-Reply-To: <56216@nixpkgs.nixlore.dev>
+References: <56216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56165#issuecomment-466518825
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56216#issuecomment-466518907
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If it builds on our platforms, I think we are golden.
+Oh, great! Thanks for tracking this down! LGTM (haven't build-tested but reasoning and everyone else's reports)!
