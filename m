@@ -1,40 +1,17 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mesa: 18.3.4 -> 19.1.1
-Date: Fri, 22 Feb 2019 16:30:02 +0000
-Message-ID: <56199.patch.1141c6f5f854@nixpkgs.nixlore.dev>
-In-Reply-To: <56199@nixpkgs.nixlore.dev>
-References: <56199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Remove myself as maintainer from packages
+Date: Fri, 22 Feb 2019 16:31:30 +0000
+Message-ID: <56194.c466458252@nixpkgs.nixlore.dev>
+In-Reply-To: <56194@nixpkgs.nixlore.dev>
+References: <56194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56199/commits/1141c6f5f854c9cc65d3f96b8b2d1c3bf713d5e3
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56194#issuecomment-466458252
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/mesa/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> This leaves several packages without maintainer.
 
-diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-index de73bf3b0456..345bbaf251dc 100644
---- a/pkgs/development/libraries/mesa/default.nix
-+++ b/pkgs/development/libraries/mesa/default.nix
-@@ -64,7 +64,7 @@ let
- in
- 
- let
--  version = "18.3.4";
-+  version = "19.1.1";
-   branch  = head (splitString "." version);
- in
- 
-@@ -79,7 +79,7 @@ stdenv.mkDerivation rec {
-       "ftp://ftp.freedesktop.org/pub/mesa/older-versions/${branch}.x/${version}/mesa-${version}.tar.xz"
-       "https://mesa.freedesktop.org/archive/mesa-${version}.tar.xz"
-     ];
--    sha256 = "01xv03ah4l5lcfx015n3fg1620dh4nbbv6gmhh6zhdsx6sj4sc9j";
-+    sha256 = "10amy5sdmpjbskr3xazgk0jyli8xpgi0y1nsmjr76hx8nhb4n4bj";
-   };
- 
-   prePatch = "patchShebangs .";
+Notably: `cryptsetup`.
