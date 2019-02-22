@@ -1,23 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Allow using LLVM for cross compilation toolchain
-Date: Fri, 22 Feb 2019 19:54:42 +0000
-Message-ID: <55750.rc259489390@nixpkgs.nixlore.dev>
-In-Reply-To: <55750@nixpkgs.nixlore.dev>
-References: <55750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/logind: Add defaultText to config option since it's not static value.
+Date: Fri, 22 Feb 2019 19:55:47 +0000
+Message-ID: <56012.merged.1550865347@nixpkgs.nixlore.dev>
+In-Reply-To: <56012@nixpkgs.nixlore.dev>
+References: <56012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55750#discussion_r259489390
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56012
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/musl/default.nix b/pkgs/os-specific/linux/musl/default.nix
-> @@ -92,7 +92,7 @@ stdenv.mkDerivation rec {
->    outputs = [ "out" "dev" ];
->  
->    dontDisableStatic = true;
-> -  separateDebugInfo = true;
-> +  separateDebugInfo = !(stdenv.hostPlatform.useLLVM or false);
-
-This should be set for everything - separate-debug-info relies on gcc binutils
+Merged into master as bcda0e37f63fddbd9c7b7dd6cb91390e49c4def3.
