@@ -1,73 +1,45 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] gnome3.gnome-desktop: 3.30.2 -> 3.30.2.1
-Date: Fri, 22 Feb 2019 01:15:28 +0000
-Message-ID: <56174.patch.255185cc655c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] clutter-gst: 3.0.26 -> 3.0.27
+Date: Fri, 22 Feb 2019 01:15:29 +0000
+Message-ID: <56174.patch.d78337b6f4ef@nixpkgs.nixlore.dev>
 In-Reply-To: <56174@nixpkgs.nixlore.dev>
 References: <56174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56174/commits/255185cc655c9279aab6d1bfce22781346efa829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56174/commits/d78337b6f4efbe6b0f6fc69fb12f11dea93cb3af
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-desktop/blob/2da71b79c8e2574ec5ba3075ad9c1a8d5fd1b7ec/NEWS
+https://gitlab.gnome.org/GNOME/clutter-gst/blob/01a461da1bdb3b29edd2d198b877ec0765af1f39/NEWS#L1
 ---
- .../core/gnome-desktop/bubblewrap-paths.patch | 21 ++++++++-----------
- .../gnome-3/core/gnome-desktop/default.nix    |  4 ++--
- 2 files changed, 11 insertions(+), 14 deletions(-)
+ pkgs/development/libraries/clutter-gst/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/gnome-desktop/bubblewrap-paths.patch b/pkgs/desktops/gnome-3/core/gnome-desktop/bubblewrap-paths.patch
-index 59191bddd9af..175118ac5ffd 100644
---- a/pkgs/desktops/gnome-3/core/gnome-desktop/bubblewrap-paths.patch
-+++ b/pkgs/desktops/gnome-3/core/gnome-desktop/bubblewrap-paths.patch
-@@ -1,19 +1,16 @@
- --- a/libgnome-desktop/gnome-desktop-thumbnail-script.c
- +++ b/libgnome-desktop/gnome-desktop-thumbnail-script.c
--@@ -504,14 +504,10 @@
-+@@ -536,10 +536,9 @@ add_bwrap (GPtrArray   *array,
-    g_return_val_if_fail (script->s_infile != NULL, FALSE);
-  
-    add_args (array,
- -	    "bwrap",
- -	    "--ro-bind", "/usr", "/usr",
---	    "--ro-bind", "/lib", "/lib",
---	    "--ro-bind", "/lib64", "/lib64",
--+	    "@bubblewrap_bin@",
--+      "--ro-bind", "/nix/store", "/nix/store",
-- 	    "--proc", "/proc",
-- 	    "--dev", "/dev",
---	    "--symlink", "usr/bin", "/bin",
---	    "--symlink", "usr/sbin", "/sbin",
-- 	    "--chdir", "/",
-- 	    "--setenv", "GIO_USE_VFS", "local",
-- 	    "--unshare-all",
-+-	    "--ro-bind", "/etc/ld.so.cache", "/etc/ld.so.cache",
-+-	    NULL);
-++            "@bubblewrap_bin@",
-++            "--ro-bind", "/nix/store", "/nix/store",
-++      NULL);
-+ 
-+   /* These directories might be symlinks into /usr/... */
-+   for (i = 0; i < G_N_ELEMENTS (usrmerged_dirs); i++)
-diff --git a/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix b/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix
-index b98a6a2d676f..6161ccde675a 100644
---- a/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix
-+++ b/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix
-@@ -4,13 +4,13 @@
+diff --git a/pkgs/development/libraries/clutter-gst/default.nix b/pkgs/development/libraries/clutter-gst/default.nix
+index 428114986d1b..9577bfe9e8a2 100644
+--- a/pkgs/development/libraries/clutter-gst/default.nix
++++ b/pkgs/development/libraries/clutter-gst/default.nix
+@@ -1,17 +1,17 @@
+-{ fetchurl, stdenv, pkgconfig, clutter, gtk3, glib, cogl, gnome3 }:
++{ fetchurl, stdenv, pkgconfig, clutter, gtk3, glib, cogl, gnome3, gdk_pixbuf }:
  
- stdenv.mkDerivation rec {
-   name = "gnome-desktop-${version}";
--  version = "3.30.2";
-+  version = "3.30.2.1";
- 
-   outputs = [ "out" "dev" "devdoc" ];
+ let
+   pname = "clutter-gst";
+-  version = "3.0.26";
++  version = "3.0.27";
+ in stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-desktop/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "0k6iccfj9naw42dl2mgljfvk12dmvg06plg86qd81nksrf9ycxal";
-+    sha256 = "07s95fpfl3kjq51yxbrx6q87w812pq6bl0xdn0zzyi6qvg33m00v";
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "0fnblqm4igdx4rn3681bp1gm1y2i00if3iblhlm0zv6ck9nqlqfq";
++    sha256 = "17czmpl92dzi4h3rn5rishk015yi3jwiw29zv8qan94xcmnbssgy";
    };
  
-   enableParallelBuilding = true;
+-  propagatedBuildInputs = [ clutter gtk3 glib cogl ];
++  propagatedBuildInputs = [ clutter gtk3 glib cogl gdk_pixbuf ];
+   nativeBuildInputs = [ pkgconfig ];
+ 
+   postBuild = "rm -rf $out/share/gtk-doc";
