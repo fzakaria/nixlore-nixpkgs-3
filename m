@@ -1,22 +1,30 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnome3.geary: 0.12.4 -> 0.13.1
-Date: Fri, 22 Feb 2019 19:05:29 +0000
-Message-ID: <56165.c466510011@nixpkgs.nixlore.dev>
-In-Reply-To: <56165@nixpkgs.nixlore.dev>
-References: <56165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tcptrace: init at 6.6.7
+Date: Fri, 22 Feb 2019 19:06:14 +0000
+Message-ID: <56160.rc259472810@nixpkgs.nixlore.dev>
+In-Reply-To: <56160.patch.204377b03119@nixpkgs.nixlore.dev>
+References: <56160@nixpkgs.nixlore.dev> <56160.patch.204377b03119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56165#issuecomment-466510011
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56160#discussion_r259472810
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thought `enchant` defaulted to 2.
+> diff --git a/pkgs/tools/networking/tcptrace/default.nix b/pkgs/tools/networking/tcptrace/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +    sha256 = "1g8hd6sqwf1f41am5m30kyy0i4wmdzy9ssj7g64s0g4ka500lf33";
+> +  };
+> +in stdenv.mkDerivation {
+> +  inherit name version;
+> +
+> +  srcs         = [ origSrc debianPatches ];
+> +  buildInputs  = [ libpcap ];
+> +  installPhase = "make BINDIR=$out/bin MANDIR=$out/share/man install";
 
-It does not; not yet. We probably want to go the Arch way and patch the old apps (the API breakage is minor) but I did not have time to do it yet.
- 
-> Didn't look to see if they actually used `gobject-introspection` anymore.
-> Thanks for the patch.
-
-Yeah, I was wondering what would pure Vala app need `g-i` for. Turns out they used to generate GIR and then Vapi from WebkitGtk headers.
+```suggestion
+  makeFlags = [ "BINDIR=${placeholder "out"}/bin" "MANDIR=${placeholder "out"}/share/man" ];
+```
+This enables overrides to use postInstall and preInstall
