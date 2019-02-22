@@ -1,66 +1,39 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] python.pkgs.oauthlib: 2.0.0 -> 3.0.1
-Date: Fri, 22 Feb 2019 16:56:30 +0000
-Message-ID: <56200.patch.fc2a5acd037f@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] python.pkgs.praw: use pytest_3
+Date: Fri, 22 Feb 2019 16:56:31 +0000
+Message-ID: <56200.patch.a876267deebb@nixpkgs.nixlore.dev>
 In-Reply-To: <56200@nixpkgs.nixlore.dev>
 References: <56200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56200/commits/fc2a5acd037f70c1864b9548e3df48a29745980a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56200/commits/a876267deebb993ecf68dd9e2affafb51a96d93e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/oauthlib/default.nix       | 22 ++++++++++---------
- 1 file changed, 12 insertions(+), 10 deletions(-)
+ pkgs/development/python-modules/praw/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/oauthlib/default.nix b/pkgs/development/python-modules/oauthlib/default.nix
-index 61259764becf..cdf88db632ca 100644
---- a/pkgs/development/python-modules/oauthlib/default.nix
-+++ b/pkgs/development/python-modules/oauthlib/default.nix
-@@ -1,31 +1,33 @@
- { stdenv
- , buildPythonPackage
--, fetchurl
-+, fetchPypi
- , mock
--, nose
--, unittest2
-+, pytest
- , cryptography
- , blinker
- , pyjwt
+diff --git a/pkgs/development/python-modules/praw/default.nix b/pkgs/development/python-modules/praw/default.nix
+index f8f3d5458a08..ede3e07390cf 100644
+--- a/pkgs/development/python-modules/praw/default.nix
++++ b/pkgs/development/python-modules/praw/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, buildPythonPackage, fetchFromGitHub
+ , requests, decorator, flake8, mock, six, update_checker, pytestrunner, prawcore
+-, pytest, betamax, betamax-serializers, betamax-matchers, requests_toolbelt
++, pytest_3, betamax, betamax-serializers, betamax-matchers, requests_toolbelt
  }:
  
  buildPythonPackage rec {
--  version = "2.0.0";
-+  version = "3.0.1";
-   pname = "oauthlib";
+@@ -31,7 +31,7 @@ buildPythonPackage rec {
+   ];
  
--  src = fetchurl {
--    url = "https://github.com/idan/oauthlib/archive/v${version}.tar.gz";
--    sha256 = "02b645a8rqh4xfs1cmj8sss8wqppiadd1ndq3av1cdjz2frfqcjf";
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0ce32c5d989a1827e3f1148f98b9085ed2370fc939bf524c9c851d8714797298";
-   };
- 
--  buildInputs = [ mock nose unittest2 ];
-+  checkInputs = [ mock pytest ];
-   propagatedBuildInputs = [ cryptography blinker pyjwt ];
- 
-+  checkPhase = ''
-+    py.test tests/
-+  '';
-+
-   meta = with stdenv.lib; {
-     homepage = https://github.com/idan/oauthlib;
--    downloadPage = https://github.com/idan/oauthlib/releases;
-     description = "A generic, spec-compliant, thorough implementation of the OAuth request-signing logic";
-     maintainers = with maintainers; [ prikhi ];
-+    license = licenses.bsd3;
-   };
--
- }
+   checkInputs = [
+-    pytest
++    pytest_3
+     betamax
+     betamax-serializers
+     betamax-matchers
