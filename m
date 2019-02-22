@@ -1,15 +1,20 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "AMDphreak" <AMDphreak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pygmentex: add tlType attribute; install latex style and demo
-Date: Fri, 22 Feb 2019 02:16:38 +0000
-Message-ID: <56063.c466246605@nixpkgs.nixlore.dev>
-In-Reply-To: <56063@nixpkgs.nixlore.dev>
-References: <56063@nixpkgs.nixlore.dev>
+Subject: KDE App Launcher not showing installed apps
+Date: Fri, 22 Feb 2019 02:53:57 +0000
+Message-ID: <56176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56063#issuecomment-466246605
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56176
+X-GitHub-Login: AMDphreak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@romildo I've been thinking about not just removing but replacing it. I have not come around to investigate that yet.
+## Issue description
+
+The nvidia proprietary driver's settings app does not show up in the KDE App Launcher. The app is `nvidia-settings`.
+
+I have `switch`ed and rebooted many times and still do not see it listed in KDE's App Launcher.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/56176
