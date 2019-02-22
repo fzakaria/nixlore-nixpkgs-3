@@ -1,46 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] python: wsproto: 0.12.0 -> 0.13.0
-Date: Fri, 22 Feb 2019 16:55:49 +0000
-Message-ID: <56200.patch.7382057ec4fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] python: xkcdpass: 1.16.5 -> 1.17.2
+Date: Fri, 22 Feb 2019 16:55:50 +0000
+Message-ID: <56200.patch.2b5cda69eb74@nixpkgs.nixlore.dev>
 In-Reply-To: <56200@nixpkgs.nixlore.dev>
 References: <56200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56200/commits/7382057ec4fbd3e3abe3f422104000b376e7cfae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56200/commits/2b5cda69eb74d5fb72929a414a41d5c64861c3a5
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/wsproto/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/xkcdpass/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/wsproto/default.nix b/pkgs/development/python-modules/wsproto/default.nix
-index 8773ef30b3d3..f9062c185841 100644
---- a/pkgs/development/python-modules/wsproto/default.nix
-+++ b/pkgs/development/python-modules/wsproto/default.nix
-@@ -1,14 +1,20 @@
--{ buildPythonPackage, fetchPypi, h11, enum34 }:
-+{ buildPythonPackage, fetchPypi, h11, enum34, pytest }:
+diff --git a/pkgs/development/python-modules/xkcdpass/default.nix b/pkgs/development/python-modules/xkcdpass/default.nix
+index 21390d9c3f8d..674a56d3cb4e 100644
+--- a/pkgs/development/python-modules/xkcdpass/default.nix
++++ b/pkgs/development/python-modules/xkcdpass/default.nix
+@@ -5,11 +5,11 @@
  
  buildPythonPackage rec {
-   pname = "wsproto";
--  version = "0.12.0";
-+  version = "0.13.0";
+   pname = "xkcdpass";
+-  version = "1.16.5";
++  version = "1.17.2";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1fcb726d448f1b9bcbea884e26621af5ddd01d2d502941a024f4c727828b6009";
-+    sha256 = "fd6020d825022247053400306448e161d8740bdd52e328e5553cd9eee089f705";
+-    sha256 = "62961d24466964f4770bdbdbcca9ebdb148d0bdb48a8329c7bf41e9317dbb9d4";
++    sha256 = "ae7ad57c0287cc41c8c9f164b59296463f2e009d4b7aed382160cb40dfb4d91b";
    };
  
-   propagatedBuildInputs = [ h11 enum34 ];
- 
-+  checkInputs = [ pytest ];
-+
-+  checkPhase = ''
-+    py.test
-+  '';
-+
- }
+   # No tests included
