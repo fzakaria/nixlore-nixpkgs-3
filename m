@@ -1,43 +1,34 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] python.pkgs.kombu: add Pyro4 to checkInputs
-Date: Fri, 22 Feb 2019 16:56:43 +0000
-Message-ID: <56200.patch.d3675b5f77ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] python.pkgs.protobuf: fix build
+Date: Fri, 22 Feb 2019 16:56:44 +0000
+Message-ID: <56200.patch.5c7531872fb5@nixpkgs.nixlore.dev>
 In-Reply-To: <56200@nixpkgs.nixlore.dev>
 References: <56200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56200/commits/d3675b5f77ee341053200e42f4243b1ccffbad3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56200/commits/5c7531872fb55f42b03df9929f60cfb410cf7cc5
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/kombu/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/protobuf/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/kombu/default.nix b/pkgs/development/python-modules/kombu/default.nix
-index 21c1035547a7..b70228b6835a 100644
---- a/pkgs/development/python-modules/kombu/default.nix
-+++ b/pkgs/development/python-modules/kombu/default.nix
-@@ -1,8 +1,8 @@
--{ lib, buildPythonPackage, fetchPypi, pytest, case, pytz, amqp }:
-+{ lib, buildPythonPackage, fetchPypi, pytest, case, pytz, Pyro4, amqp }:
+diff --git a/pkgs/development/python-modules/protobuf/default.nix b/pkgs/development/python-modules/protobuf/default.nix
+index 7a67ce292406..bfccdabd7596 100644
+--- a/pkgs/development/python-modules/protobuf/default.nix
++++ b/pkgs/development/python-modules/protobuf/default.nix
+@@ -13,8 +13,9 @@ buildPythonPackage rec {
+     optional stdenv.isDarwin "-I${libcxx}/include/c++/v1"
+     ++ optional (versionOlder protobuf.version "2.7.0") "-std=c++98";
  
- buildPythonPackage rec {
--    pname = "kombu";
--    version = "4.3.0";
-+  pname = "kombu";
-+  version = "4.3.0";
+-  propagatedBuildInputs = [ protobuf google_apputils ];
+-  buildInputs = [ google_apputils pyext ];
++  propagatedBuildInputs = [ google_apputils ];
++  nativeBuildInputs = [ google_apputils pyext protobuf ];
++  buildInputs = [ protobuf ];
  
-   src = fetchPypi {
-     inherit pname version;
-@@ -13,7 +13,7 @@ buildPythonPackage rec {
-     substituteInPlace requirements/test.txt --replace "pytest-sugar" ""
-   '';
- 
--  checkInputs = [ pytest case pytz ];
-+  checkInputs = [ pytest case pytz Pyro4 ];
- 
-   propagatedBuildInputs = [ amqp ];
- 
+   patches = optional isPy37
+     # Python 3.7 compatibility (remove when protobuf 3.7 is released)
