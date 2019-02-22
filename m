@@ -1,17 +1,15 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add optional Jupyter kernelspec options from the spec
-Date: Fri, 22 Feb 2019 13:12:19 +0000
-Message-ID: <55989.c466391755@nixpkgs.nixlore.dev>
-In-Reply-To: <55989@nixpkgs.nixlore.dev>
-References: <55989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/beanstalkd: new service for existing package
+Date: Fri, 22 Feb 2019 13:20:37 +0000
+Message-ID: <55953.c466393949@nixpkgs.nixlore.dev>
+In-Reply-To: <55953@nixpkgs.nixlore.dev>
+References: <55953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55989#issuecomment-466391755
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55953#issuecomment-466393949
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How does this look? There's still a little messiness from converting Nix's camel-case to Jupyter's snake-case.
-
-(I'm guessing there's a "list contains" function somewhere to use with the filtering but I couldn't find it. Is there a more idiomatic Nix way to do this?)
+Thanks @zimbatm! I'll try to make some time to study up on the systemd features @flokli mentioned and come back around to this at some point.
