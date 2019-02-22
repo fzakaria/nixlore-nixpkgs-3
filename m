@@ -1,36 +1,35 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] calcurse: 4.3.0 -> 4.4.0
-Date: Fri, 22 Feb 2019 17:10:16 +0000
-Message-ID: <56204.patch.b84ffe67515a@nixpkgs.nixlore.dev>
-In-Reply-To: <56204@nixpkgs.nixlore.dev>
-References: <56204@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yubikey-personalization: 1.19.0 -> 1.19.3
+Date: Fri, 22 Feb 2019 17:11:30 +0000
+Message-ID: <56205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56204/commits/b84ffe67515a73da7e870d65653d3d26f10bbb6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56205
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/calcurse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://developers.yubico.com/yubikey-personalization/Release_Notes.html
 
-diff --git a/pkgs/applications/misc/calcurse/default.nix b/pkgs/applications/misc/calcurse/default.nix
-index fd65fcd22606..e6dafe4d08af 100644
---- a/pkgs/applications/misc/calcurse/default.nix
-+++ b/pkgs/applications/misc/calcurse/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "calcurse-${version}";
--  version = "4.3.0";
-+  version = "4.4.0";
- 
-   src = fetchurl {
-     url = "https://calcurse.org/files/${name}.tar.gz";
--    sha256 = "16jzg0nasnxdlz23i121x41pq5kbxmjzk52c5d863rg117fc7v1i";
-+    sha256 = "0vw2xi6a2lrhrb8n55zq9lv4mzxhby4xdf3hmi1vlfpyrpdwkjzd";
-   };
- 
-   buildInputs = [ ncurses gettext python3 ];
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56205
+base-commit: bde995ca50145b1144d13aa69a002b6032a46afa
