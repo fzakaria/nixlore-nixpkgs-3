@@ -1,68 +1,77 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] python.pkgs.wurlitzer: init at 1.0.2
-Date: Fri, 22 Feb 2019 16:56:52 +0000
-Message-ID: <56200.patch.1c9977c673b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] spyder: 3.2.8 -> 3.3.3
+Date: Fri, 22 Feb 2019 16:56:53 +0000
+Message-ID: <56200.patch.04f051d79fb4@nixpkgs.nixlore.dev>
 In-Reply-To: <56200@nixpkgs.nixlore.dev>
 References: <56200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56200/commits/1c9977c673b7f275e337f21b0482bc93d1b569d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56200/commits/04f051d79fb4fcce842eff0c0eb90dc5ca8d8c70
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/wurlitzer/default.nix      | 28 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/python-modules/wurlitzer/default.nix
+ pkgs/applications/science/spyder/default.nix | 42 +++++++++++++++-----
+ 1 file changed, 32 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/wurlitzer/default.nix b/pkgs/development/python-modules/wurlitzer/default.nix
-new file mode 100644
-index 000000000000..322c85b5810b
---- /dev/null
-+++ b/pkgs/development/python-modules/wurlitzer/default.nix
-@@ -0,0 +1,28 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, mock
-+, pytest
-+}:
+diff --git a/pkgs/applications/science/spyder/default.nix b/pkgs/applications/science/spyder/default.nix
+index 71def712db6c..417d5544d6c8 100644
+--- a/pkgs/applications/science/spyder/default.nix
++++ b/pkgs/applications/science/spyder/default.nix
+@@ -1,22 +1,44 @@
+ { stdenv, python3, makeDesktopItem }:
+ 
+-python3.pkgs.buildPythonApplication rec {
++let
 +
-+buildPythonPackage rec {
-+  pname = "wurlitzer";
-+  version = "1.0.2";
++  spyder-kernels = with python3.pkgs; buildPythonPackage rec {
++    pname = "spyder-kernels";
++    version = "0.4.2";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "23e85af0850b98add77bef0a1eb47b243baab29160131d349234c9dfc9e57add";
++    src = fetchPypi {
++      inherit pname version;
++      sha256 = "a13cefb569ef9f63814cb5fcf3d0db66e09d2d7e6cc68c703d5118b2d7ba062b";
++    };
++
++    propagatedBuildInputs = [
++      cloudpickle
++      ipykernel
++      wurlitzer
++    ];
++
++    # No tests
++    doCheck = false;
++
++    meta = {
++      description = "Jupyter kernels for Spyder's console";
++      homepage = https://github.com/spyder-ide/spyder-kernels;
++      license = stdenv.lib.licenses.mit;
++    };
 +  };
 +
-+  checkInputs = [ mock pytest ];
-+
-+  checkPhase = ''
-+    py.test test.py
-+  '';
-+
-+  meta = {
-+    description = "Capture C-level output in context managers";
-+    homepage = https://github.com/minrk/wurlitzer;
-+    license = lib.licenses.mit;
-+  };
-+}
-\ No newline at end of file
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1b5fccaece84..ed6b26375ebf 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4585,6 +4585,8 @@ in {
++in python3.pkgs.buildPythonApplication rec {
+   pname = "spyder";
+-  version = "3.2.8";
++  version = "3.3.3";
  
-   wsgiproxy2 = callPackage ../development/python-modules/wsgiproxy2 { };
+   src = python3.pkgs.fetchPypi {
+     inherit pname version;
+-    sha256 = "0iwcby2bxvayz0kp282yh864br55w6gpd8rqcdj1cp3jbn3q6vg5";
++    sha256 = "ef31de03cf6f149077e64ed5736b8797dbd278e3c925e43f0bfc31bb55f6e5ba";
+   };
  
-+  wurlitzer = callPackage ../development/python-modules/wurlitzer { };
-+
-   xcaplib = callPackage ../development/python-modules/xcaplib { };
+-  # Somehow setuptools can't find pyqt5. Maybe because the dist-info folder is missing?
+-  postPatch = ''
+-    sed -i -e '/pyqt5/d' setup.py
+-  '';
+-
+   propagatedBuildInputs = with python3.pkgs; [
+-    jedi pycodestyle psutil pyflakes rope numpy scipy matplotlib pylint
+-    numpydoc qtconsole qtawesome nbconvert mccabe pyopengl cloudpickle
++    jedi pycodestyle psutil pyflakes rope numpy scipy matplotlib pylint keyring
++    numpydoc qtconsole qtawesome nbconvert mccabe pyopengl cloudpickle spyder-kernels
+   ];
  
-   xlib = callPackage ../development/python-modules/xlib { };
+   # There is no test for spyder
