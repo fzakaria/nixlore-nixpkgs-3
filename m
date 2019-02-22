@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "memberbetty" <memberbetty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xdg-desktop-portal{,-gtk}: 1.1.0 -> 1.2.0
-Date: Thu, 21 Feb 2019 22:16:28 +0000
-Message-ID: <54299.c466189330@nixpkgs.nixlore.dev>
-In-Reply-To: <54299@nixpkgs.nixlore.dev>
-References: <54299@nixpkgs.nixlore.dev>
+Subject: Re: aws-sdk-cpp is out of date in master
+Date: Fri, 22 Feb 2019 19:25:55 +0000
+Message-ID: <54546.c466516656@nixpkgs.nixlore.dev>
+In-Reply-To: <54546@nixpkgs.nixlore.dev>
+References: <54546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54299#issuecomment-466189330
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54546#issuecomment-466516656
+X-GitHub-Login: memberbetty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running tests locally since they seem to time out here.
+@orivej-nixos Can this also be cherry picked to 18.09, because the version in 18.09 fails to build from source?
