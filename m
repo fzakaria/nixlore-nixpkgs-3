@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] python: ZConfig: 3.3.0 -> 3.4.0
-Date: Fri, 22 Feb 2019 16:55:57 +0000
-Message-ID: <56200.patch.0c63fd12d046@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] python: zm-py: 0.3.0 -> 0.3.3
+Date: Fri, 22 Feb 2019 16:55:58 +0000
+Message-ID: <56200.patch.3c6abcd1d64b@nixpkgs.nixlore.dev>
 In-Reply-To: <56200@nixpkgs.nixlore.dev>
 References: <56200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56200/commits/0c63fd12d046643b977b914ca4dbc0cd2bd001cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56200/commits/3c6abcd1d64bf42d51261ddbae17aa55d03c4ece
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/zconfig/default.nix | 4 ++--
+ pkgs/development/python-modules/zm-py/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zconfig/default.nix b/pkgs/development/python-modules/zconfig/default.nix
-index 3b6237638dc3..24cb00c2b18c 100644
---- a/pkgs/development/python-modules/zconfig/default.nix
-+++ b/pkgs/development/python-modules/zconfig/default.nix
-@@ -8,11 +8,11 @@
+diff --git a/pkgs/development/python-modules/zm-py/default.nix b/pkgs/development/python-modules/zm-py/default.nix
+index d7f212f22844..72c32ef8277f 100644
+--- a/pkgs/development/python-modules/zm-py/default.nix
++++ b/pkgs/development/python-modules/zm-py/default.nix
+@@ -3,11 +3,11 @@
  
  buildPythonPackage rec {
-   pname = "ZConfig";
--  version = "3.3.0";
-+  version = "3.4.0";
+   pname = "zm-py";
+-  version = "0.3.0";
++  version = "0.3.3";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "22d7fd3b8b12405f4856898995fd69e40bbe239c4c689502ee6d766a7368f585";
-+    sha256 = "560f779c7dcca0593083cbdb3fac9bfc7974cd5061363e2254844192e5644998";
+-    sha256 = "1hq83svprd21r74palhs3xq15g34135349y4lrgr7c76i3f37j2q";
++    sha256 = "7cac73bd4f5e729fd8b3cff6f456652c3fd76b1a11f5d539bc7e14ffc7a87e9a";
    };
  
-   patches = stdenv.lib.optional stdenv.hostPlatform.isMusl ./remove-setlocale-test.patch;
+   disabled = !isPy3k;
