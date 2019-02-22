@@ -2,14 +2,14 @@ From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python: phonenumbers: 8.10.3 -> 8.10.5
 Date: Fri, 22 Feb 2019 11:15:12 +0000
-Message-ID: <56186.c466362915@nixpkgs.nixlore.dev>
+Message-ID: <56186.closed.1550834112@nixpkgs.nixlore.dev>
 In-Reply-To: <56186@nixpkgs.nixlore.dev>
 References: <56186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56186#issuecomment-466362915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56186
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-included in https://github.com/NixOS/nixpkgs/pull/55757
+Closed without merging.
