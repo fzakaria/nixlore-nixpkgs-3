@@ -1,15 +1,15 @@
-From: "nomeata" <nomeata@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot cross-build Haskell-OpenGL for Android
-Date: Fri, 22 Feb 2019 20:45:47 +0000
-Message-ID: <56121.c466541321@nixpkgs.nixlore.dev>
-In-Reply-To: <56121@nixpkgs.nixlore.dev>
-References: <56121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] profanity: Fix build
+Date: Fri, 22 Feb 2019 20:54:42 +0000
+Message-ID: <56118.c466544145@nixpkgs.nixlore.dev>
+In-Reply-To: <56118@nixpkgs.nixlore.dev>
+References: <56118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56121#issuecomment-466541321
-X-GitHub-Login: nomeata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56118#issuecomment-466544145
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, but this is lower than my usual comfort zone, as I usually deal with Haskell libraries. Do you mean that the Haskell libraries should depend on something else?
+Thanks!
