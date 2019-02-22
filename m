@@ -1,27 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/snapserver: init
-Date: Fri, 22 Feb 2019 17:04:01 +0000
-Message-ID: <55936.rc259429366@nixpkgs.nixlore.dev>
-In-Reply-To: <55936.rc257539233@nixpkgs.nixlore.dev>
-References: <55936@nixpkgs.nixlore.dev> <55936.rc257539233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add optional manylinux1 (PEP 513) support for Python
+Date: Fri, 22 Feb 2019 17:05:18 +0000
+Message-ID: <55812.r206922370@nixpkgs.nixlore.dev>
+In-Reply-To: <55812@nixpkgs.nixlore.dev>
+References: <55812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55936#discussion_r259429366
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55812#pullrequestreview-206922370
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/snapserver.nix b/nixos/modules/services/audio/snapserver.nix
-> @@ -0,0 +1,219 @@
-> [...]
-> +      description = "Snapserver";
-> +      wantedBy = [ "multi-user.target" ];
-> +
-> +      serviceConfig = {
-> +        PermissionsStartOnly = true;
-> +        DynamicUser = true;
-> +        ExecStart = "${pkgs.snapcast}/bin/snapserver --daemon ${optionString}";
-> +        Type = "forking";
+Changes requested.
 
-Ohh I see, so systemd considers a forking service to be in the starting phase when it hasn't forked yet, and delays dependencies until it forks. Whereas with `exec`, it considers it started right away. That correct?
+I had a look at it, and it's going in the right direction, but there's still changes to be made (more than what I commented on). As branch-off is happening soon there are more important things that require my attention, so I'll probably won't be able to give further feedback in the coming week (or two).
