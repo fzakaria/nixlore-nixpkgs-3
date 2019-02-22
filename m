@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "GRBurst" <GRBurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] krb5: 1.15.2 -> 1.17
-Date: Fri, 22 Feb 2019 08:27:19 +0000
-Message-ID: <56182.c466315192@nixpkgs.nixlore.dev>
-In-Reply-To: <56182@nixpkgs.nixlore.dev>
-References: <56182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] init automirror at v49
+Date: Fri, 22 Feb 2019 08:43:11 +0000
+Message-ID: <56153.rc259253244@nixpkgs.nixlore.dev>
+In-Reply-To: <56153.rc259059425@nixpkgs.nixlore.dev>
+References: <56153@nixpkgs.nixlore.dev> <56153.rc259059425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56182#issuecomment-466315192
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56153#discussion_r259253244
+X-GitHub-Login: GRBurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW, for other cases see the Borg's README: https://github.com/NixOS/ofborg#test-added-2017-11-24
+> diff --git a/pkgs/tools/misc/automirror/default.nix b/pkgs/tools/misc/automirror/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  };
+> +
+> +  patchPhase = "sed -i s#/usr##g Makefile";
+> +
+> +  buildInputs = [ git ronn ];
+> +
+> +  installPhase = ''
+> +    make install DESTDIR=$out
+
+updated - thanks for the hint :+1:
