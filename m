@@ -1,55 +1,75 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] python.pkgs.bootstrapped-pip: wheel 0.32.2 -> 0.33.0, setuptools 40.6.3 -> 40.8.0, pip 18.1 -> 19.0.2
-Date: Fri, 22 Feb 2019 16:56:01 +0000
-Message-ID: <56200.patch.e4524dc51c0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] python: pytest: 3.9.3 -> 4.2.1
+Date: Fri, 22 Feb 2019 16:56:02 +0000
+Message-ID: <56200.patch.ee38a0d183c0@nixpkgs.nixlore.dev>
 In-Reply-To: <56200@nixpkgs.nixlore.dev>
 References: <56200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56200/commits/e4524dc51c0ddd4e962b92d621749a1e3e9eefeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56200/commits/ee38a0d183c09f5278e5b80085719b5fe08c760f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/bootstrapped-pip/default.nix      | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/pytest/default.nix | 6 +++---
+ pkgs/top-level/python-packages.nix                 | 6 +++---
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bootstrapped-pip/default.nix b/pkgs/development/python-modules/bootstrapped-pip/default.nix
-index 85b752409eac..dadd28c7bbdb 100644
---- a/pkgs/development/python-modules/bootstrapped-pip/default.nix
-+++ b/pkgs/development/python-modules/bootstrapped-pip/default.nix
-@@ -3,26 +3,26 @@
- let
-   wheel_source = fetchPypi {
-     pname = "wheel";
--    version = "0.32.2";
-+    version = "0.33.0";
-     format = "wheel";
--    sha256 = "1216licil12jjixfqvkb84xkync5zz0fdc2kgzhl362z3xqjsgn9";
-+    sha256 = "b79ffea026bc0dbd940868347ae9eee36789b6496b6623bd2dec7c7c540a8f99";
-   };
-   setuptools_source = fetchPypi {
-     pname = "setuptools";
--    version = "40.6.3";
-+    version = "40.8.0";
-     format = "wheel";
--    sha256 = "e2c1ce9a832f34cf7a31ed010aabcab5008eb65ce8f2aadc04622232c14bdd0b";
-+    sha256 = "e8496c0079f3ac30052ffe69b679bd876c5265686127a3159cfa415669b7f9ab";
-   };
+diff --git a/pkgs/development/python-modules/pytest/default.nix b/pkgs/development/python-modules/pytest/default.nix
+index 9412a750a9ab..45572938496c 100644
+--- a/pkgs/development/python-modules/pytest/default.nix
++++ b/pkgs/development/python-modules/pytest/default.nix
+@@ -3,7 +3,7 @@
+ , atomicwrites, mock, writeText, pathlib2
+ }:
+ buildPythonPackage rec {
+-  version = "3.9.3";
++  version = "4.2.1";
+   pname = "pytest";
  
- in stdenv.mkDerivation rec {
-   pname = "pip";
--  version = "18.1";
-+  version = "19.0.2";
-   name = "${python.libPrefix}-bootstrapped-${pname}-${version}";
+   preCheck = ''
+@@ -13,7 +13,7 @@ buildPythonPackage rec {
  
    src = fetchPypi {
      inherit pname version;
-     format = "wheel";
--    sha256 = "7909d0a0932e88ea53a7014dfd14522ffef91a464daaaf5c573343852ef98550";
-+    sha256 = "6a59f1083a63851aeef60c7d68b119b46af11d9d803ddc1cf927b58edcd0b312";
+-    sha256 = "a9e5e8d7ab9d5b0747f37740276eb362e6a76275d76cebbb52c6049d93b475db";
++    sha256 = "c2396a15726218a2dfef480861c4ba37bd3952ebaaa5b0fede3fc23fddcd7f8c";
    };
  
-   unpackPhase = ''
+   checkInputs = [ hypothesis mock ];
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+ 
+   checkPhase = ''
+     runHook preCheck
+-    $out/bin/py.test -x testing/
++    $out/bin/py.test -x testing/ -k "not test_collect_pyargs_with_testpaths"
+     runHook postCheck
+   '';
+ 
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 93355ba46e49..e00567e8020f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -299,7 +299,7 @@ in {
+   cdecimal = callPackage ../development/python-modules/cdecimal { };
+ 
+   cfn-flip = callPackage ../development/python-modules/cfn-flip { };
+- 
++
+   chalice = callPackage ../development/python-modules/chalice { };
+ 
+   cleo = callPackage ../development/python-modules/cleo { };
+@@ -1493,9 +1493,9 @@ in {
+ 
+   pyhepmc = callPackage ../development/python-modules/pyhepmc { };
+ 
+-  pytest = self.pytest_39;
++  pytest = self.pytest_42;
+ 
+-  pytest_39 = callPackage ../development/python-modules/pytest {
++  pytest_42 = callPackage ../development/python-modules/pytest {
+     # hypothesis tests require pytest that causes dependency cycle
+     hypothesis = self.hypothesis.override { doCheck = false; };
+   };
