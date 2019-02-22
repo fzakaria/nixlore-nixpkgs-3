@@ -1,24 +1,34 @@
-From: "memberbetty" <memberbetty@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Broken screen locker
-Date: Fri, 22 Feb 2019 15:30:16 +0000
-Message-ID: <56195@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mutt: 1.11.2 -> 1.11.3
+Date: Fri, 22 Feb 2019 15:47:28 +0000
+Message-ID: <56196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56195
-X-GitHub-Login: memberbetty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56196
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-I see this issue
-https://forums.opensuse.org/showthread.php/518831-The-screen-locker-is-broken-and-unlocking-is-not-possible-anymore
+###### Motivation for this change
+Bug fixes
 
-### Steps to reproduce
-Control-Alt-l (to lock the screen)
+###### Things done
 
-## Technical details
-SDDM/Plasma5/18.09-release
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/56195
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56196
+base-commit: e5405f9ae8b87c202a22438dd162defda1996a97
