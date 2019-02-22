@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] python: waitress: 1.1.0 -> 1.2.1
-Date: Fri, 22 Feb 2019 16:55:46 +0000
-Message-ID: <56200.patch.00a9e6caa01e@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] python: wheel: 0.32.3 -> 0.33.0
+Date: Fri, 22 Feb 2019 16:55:47 +0000
+Message-ID: <56200.patch.10baae23ce64@nixpkgs.nixlore.dev>
 In-Reply-To: <56200@nixpkgs.nixlore.dev>
 References: <56200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56200/commits/00a9e6caa01e5742b4a8ba6e878a59067b8e53f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56200/commits/10baae23ce64d38bbff664e6a3c68a5e674a041c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/waitress/default.nix | 4 ++--
+ pkgs/development/python-modules/wheel/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/waitress/default.nix b/pkgs/development/python-modules/waitress/default.nix
-index a377abc160e7..a988fa259a57 100644
---- a/pkgs/development/python-modules/waitress/default.nix
-+++ b/pkgs/development/python-modules/waitress/default.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/development/python-modules/wheel/default.nix b/pkgs/development/python-modules/wheel/default.nix
+index 6135409328b7..30856fc82a0b 100644
+--- a/pkgs/development/python-modules/wheel/default.nix
++++ b/pkgs/development/python-modules/wheel/default.nix
+@@ -9,11 +9,11 @@
  
  buildPythonPackage rec {
-   pname = "waitress";
--  version = "1.1.0";
-+  version = "1.2.1";
+   pname = "wheel";
+-  version = "0.32.3";
++  version = "0.33.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "d33cd3d62426c0f1b3cd84ee3d65779c7003aae3fc060dee60524d10a57f05a9";
-+    sha256 = "c369e238bd81ef7d61f04825f06f107c42094de60d13d8de8e71952c7c683dfe";
+-    sha256 = "029703bf514e16c8271c3821806a1c171220cc5bdd325cbf4e7da1e056a01db6";
++    sha256 = "12363e6df5678ecf9daf8429f06f97e7106e701405898f24318ce7f0b79c611a";
    };
  
-   doCheck = false;
+   checkInputs = [ pytest pytestcov coverage ];
