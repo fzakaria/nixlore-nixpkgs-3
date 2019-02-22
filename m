@@ -1,22 +1,15 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/ledger: init
-Date: Fri, 22 Feb 2019 14:26:34 +0000
-Message-ID: <55741.rc259362341@nixpkgs.nixlore.dev>
-In-Reply-To: <55741.rc259360778@nixpkgs.nixlore.dev>
-References: <55741@nixpkgs.nixlore.dev> <55741.rc259360778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] LanguageClient-neovim: 2018-09-07 -> 0.1.140
+Date: Fri, 22 Feb 2019 14:56:38 +0000
+Message-ID: <55857.c466424474@nixpkgs.nixlore.dev>
+In-Reply-To: <55857@nixpkgs.nixlore.dev>
+References: <55857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55741#discussion_r259362341
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55857#issuecomment-466424474
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/ledger-udev-rules/default.nix b/pkgs/os-specific/linux/ledger-udev-rules/default.nix
-> @@ -0,0 +1,29 @@
-> +{ stdenv, fetchFromGitHub }:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "ledger-udev-rules-unstable-${version}";
-
-Should I leave the `unstable-` part then?
+I opened https://github.com/NixOS/nixpkgs/pull/56191 that fixes it.
