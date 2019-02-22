@@ -1,15 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] buildPythonPackage: always export `LANG=C.UTF-8`
-Date: Fri, 22 Feb 2019 18:12:47 +0000
-Message-ID: <55826.c466492285@nixpkgs.nixlore.dev>
-In-Reply-To: <55826@nixpkgs.nixlore.dev>
-References: <55826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/ledger: init
+Date: Fri, 22 Feb 2019 18:20:20 +0000
+Message-ID: <55741.rc259456905@nixpkgs.nixlore.dev>
+In-Reply-To: <55741.rc259450417@nixpkgs.nixlore.dev>
+References: <55741@nixpkgs.nixlore.dev> <55741.rc259450417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55826#issuecomment-466492285
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55741#discussion_r259456905
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For Darwin we can use the approach as in https://github.com/NixOS/nixpkgs/commit/8220b5bac8e934e8d6c6cc3510f3ed33b1bd2a50 for now.
+> diff --git a/pkgs/os-specific/linux/ledger-udev-rules/default.nix b/pkgs/os-specific/linux/ledger-udev-rules/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    owner = "LedgerHQ";
+> +    repo = "udev-rules";
+> +    rev = "20cc1651eb551c4855aaa56628c77eaeb3031c22";
+> +    sha256 = "0riydkc4in10pv4qlrvbg3w78qsvxly5caa3zwyqcmsm5fmprqky";
+> +  };
+> +
+> +  configurePhase = false;
+> +  buildPhase = false;
+
+So which one is recommended? I prefer `dontBuild`/`dontConfigure` cause it's more explicit, FWIW.
