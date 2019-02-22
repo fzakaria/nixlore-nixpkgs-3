@@ -1,22 +1,27 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Android and related cross fixes
-Date: Fri, 22 Feb 2019 16:43:47 +0000
-Message-ID: <56197.rc259421231@nixpkgs.nixlore.dev>
-In-Reply-To: <56197@nixpkgs.nixlore.dev>
-References: <56197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mesa: build with meson
+Date: Fri, 22 Feb 2019 16:48:16 +0000
+Message-ID: <56199.rc259423509@nixpkgs.nixlore.dev>
+In-Reply-To: <56199.patch.1141c6f5f854@nixpkgs.nixlore.dev>
+References: <56199@nixpkgs.nixlore.dev> <56199.patch.1141c6f5f854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56197#discussion_r259421231
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56199#discussion_r259423509
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-> @@ -13,6 +13,7 @@
->  , extraPackages ? [], extraBuildCommands ? ""
->  , isGNU ? false, isClang ? cc.isClang or false, gnugrep ? null
->  , buildPackages ? {}
-> +, passthru ? {}
+> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+> @@ -90,124 +89,126 @@ let self = stdenv.mkDerivation {
+> [...]
+>    outputs = [ "out" "dev" "drivers" ]
+>              ++ lib.optional (elem "swrast" galliumDrivers) "osmesa";
+>  
+>    # TODO: Figure out how to enable opencl without having a runtime dependency on clang
+> -  configureFlags = [
+> +  mesonFlags = [
+> +    # https://gitlab.freedesktop.org/search?utf8=✓&snippets=&scope=&search=get_option('datadir')&project_id=176
+> +    "--datadir=${placeholder "out"}/share" # "vendorjsondir=\${out}/share/glvnd/egl_vendor.d" https://gitlab.freedesktop.org/mesa/mesa/blob/master/src/egl/meson.build#L156
 
-This actually isn't needed anymore, although it might still be nice to get androidndk out of stdenv.
+This should not be needed. It defaults to `share` which `install_dir` appends to `prefix` and in C constants, they are already joining it with `prefix`.
