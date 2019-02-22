@@ -1,27 +1,17 @@
-From: "ThomasMader" <ThomasMader@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Dlang update
-Date: Fri, 22 Feb 2019 06:35:25 +0000
-Message-ID: <55998.rc259226145@nixpkgs.nixlore.dev>
-In-Reply-To: <55998.rc259137881@nixpkgs.nixlore.dev>
-References: <55998@nixpkgs.nixlore.dev> <55998.rc259137881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libuv: 1.24.1 -> 1.26.0
+Date: Fri, 22 Feb 2019 06:49:57 +0000
+Message-ID: <55632.r206677205@nixpkgs.nixlore.dev>
+In-Reply-To: <55632@nixpkgs.nixlore.dev>
+References: <55632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55998#discussion_r259226145
-X-GitHub-Login: ThomasMader
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55632#pullrequestreview-206677205
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dmd/default.nix b/pkgs/development/compilers/dmd/default.nix
-> @@ -1,199 +1,165 @@
-> [...]
-> +      cp -r std $out/include/d2
-> +      cp -r etc $out/include/d2
-> +
-> +      wrapProgram $out/bin/dmd \
-> +          --prefix PATH ":" "${targetPackages.stdenv.cc}/bin" \
-> +          --set-default CC "${targetPackages.stdenv.cc}/bin/cc"
-> +
-> +      sed -e "s|outputDirectory|$out|g" ${dmdConfFile} > $out/bin/dmd.conf
+Approved.
 
-Fixed
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
