@@ -1,74 +1,38 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] borgbackup: use msgpack-python-0.5.6
-Date: Fri, 22 Feb 2019 16:56:17 +0000
-Message-ID: <56200.patch.9f275067b39c@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] python.pkgs.parameterized: update dependencies
+Date: Fri, 22 Feb 2019 16:56:18 +0000
+Message-ID: <56200.patch.d00bfba2d570@nixpkgs.nixlore.dev>
 In-Reply-To: <56200@nixpkgs.nixlore.dev>
 References: <56200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56200/commits/9f275067b39c8f0db36a4a508c2a0659331793bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56200/commits/d00bfba2d570ea9afb787dc44ffbcd33ee5925d7
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/backup/borg/default.nix | 28 +++++++++++++++++++++-------
- 1 file changed, 21 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/parameterized/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/backup/borg/default.nix b/pkgs/tools/backup/borg/default.nix
-index d30eaf12f911..42e88f8d07a4 100644
---- a/pkgs/tools/backup/borg/default.nix
-+++ b/pkgs/tools/backup/borg/default.nix
-@@ -1,22 +1,36 @@
--{ stdenv, fetchpatch, python3Packages, acl, libb2, lz4, zstd, openssl, openssh }:
-+{ stdenv, fetchpatch, python3, acl, libb2, lz4, zstd, openssl, openssh }:
+diff --git a/pkgs/development/python-modules/parameterized/default.nix b/pkgs/development/python-modules/parameterized/default.nix
+index 62b1bcbc42ed..8d13fcfb4d54 100644
+--- a/pkgs/development/python-modules/parameterized/default.nix
++++ b/pkgs/development/python-modules/parameterized/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchPypi, buildPythonPackage, nose, six, glibcLocales, isPy3k }:
++{ stdenv, fetchPypi, buildPythonPackage, nose, mock, glibcLocales, isPy3k }:
  
--python3Packages.buildPythonApplication rec {
-+let
-+  python = python3.override {
-+    packageOverrides = self: super: {
-+      # https://github.com/borgbackup/borg/issues/3753#issuecomment-454011810
-+      msgpack-python = super.msgpack-python.overridePythonAttrs (oldAttrs: rec {
-+        version = "0.5.6";
-+        src = oldAttrs.src.override {
-+          inherit version;
-+          sha256 = "0ee8c8c85aa651be3aa0cd005b5931769eaa658c948ce79428766f1bd46ae2c3";
-+        };
-+      });
-+    };
-+  };
-+
-+in python.pkgs.buildPythonApplication rec {
-   pname = "borgbackup";
-   version = "1.1.9";
+ buildPythonPackage rec {
+   pname = "parameterized";
+@@ -12,8 +12,7 @@ buildPythonPackage rec {
+   # Tests require some python3-isms but code works without.
+   doCheck = isPy3k;
  
--  src = python3Packages.fetchPypi {
-+  src = python.pkgs.fetchPypi {
-     inherit pname version;
-     sha256 = "7d0ff84e64c4be35c43ae2c047bb521a94f15b278c2fe63b43950c4836b42575";
-   };
+-  checkInputs = [ nose glibcLocales ];
+-  propagatedBuildInputs = [ six ];
++  checkInputs = [ nose mock glibcLocales ];
  
--  nativeBuildInputs = with python3Packages; [
-+  nativeBuildInputs = with python.pkgs; [
-     # For building documentation:
-     sphinx guzzle_sphinx_theme
-   ];
-   buildInputs = [
--    libb2 lz4 zstd openssl python3Packages.setuptools_scm
-+    libb2 lz4 zstd openssl python.pkgs.setuptools_scm
-   ] ++ stdenv.lib.optionals stdenv.isLinux [ acl ];
--  propagatedBuildInputs = with python3Packages; [
-+  propagatedBuildInputs = with python.pkgs; [
-     cython msgpack-python
-   ] ++ stdenv.lib.optionals (!stdenv.isDarwin) [ llfuse ];
- 
-@@ -50,7 +64,7 @@ python3Packages.buildPythonApplication rec {
-     cp scripts/shell_completions/zsh/_borg $out/share/zsh/site-functions/
-   '';
- 
--  checkInputs = with python3Packages; [
-+  checkInputs = with python.pkgs; [
-     pytest
-   ];
- 
+   checkPhase = ''
+     LC_ALL="en_US.UTF-8" nosetests -v
