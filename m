@@ -1,16 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] systemd: 239.20190219 -> 241.20190221
-Date: Fri, 22 Feb 2019 09:09:13 +0000
-Message-ID: <56184.c466327052@nixpkgs.nixlore.dev>
+Date: Fri, 22 Feb 2019 09:13:12 +0000
+Message-ID: <56184.c466328137@nixpkgs.nixlore.dev>
 In-Reply-To: <56184@nixpkgs.nixlore.dev>
 References: <56184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56184#issuecomment-466327052
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56184#issuecomment-466328137
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I actually used your branch as a base for my rebase.
-239 might be fine as well.
+Do you know about any notable down-sides of leaving 19.03 on 239?
