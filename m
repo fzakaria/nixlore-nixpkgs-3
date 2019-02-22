@@ -1,39 +1,46 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] python: wrapt: 1.10.11 -> 1.11.1
-Date: Fri, 22 Feb 2019 16:55:48 +0000
-Message-ID: <56200.patch.79dc67987362@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] python: wsproto: 0.12.0 -> 0.13.0
+Date: Fri, 22 Feb 2019 16:55:49 +0000
+Message-ID: <56200.patch.7382057ec4fb@nixpkgs.nixlore.dev>
 In-Reply-To: <56200@nixpkgs.nixlore.dev>
 References: <56200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56200/commits/79dc679873628b5b63c90cc1eee15e4fa44e9004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56200/commits/7382057ec4fbd3e3abe3f422104000b376e7cfae
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/wrapt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/wsproto/default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/wrapt/default.nix b/pkgs/development/python-modules/wrapt/default.nix
-index badecc776d75..9247a7c77576 100644
---- a/pkgs/development/python-modules/wrapt/default.nix
-+++ b/pkgs/development/python-modules/wrapt/default.nix
-@@ -5,14 +5,14 @@
+diff --git a/pkgs/development/python-modules/wsproto/default.nix b/pkgs/development/python-modules/wsproto/default.nix
+index 8773ef30b3d3..f9062c185841 100644
+--- a/pkgs/development/python-modules/wsproto/default.nix
++++ b/pkgs/development/python-modules/wsproto/default.nix
+@@ -1,14 +1,20 @@
+-{ buildPythonPackage, fetchPypi, h11, enum34 }:
++{ buildPythonPackage, fetchPypi, h11, enum34, pytest }:
  
  buildPythonPackage rec {
-   pname = "wrapt";
--  version = "1.10.11";
-+  version = "1.11.1";
- 
-   # No tests in archive
-   doCheck = false;
+   pname = "wsproto";
+-  version = "0.12.0";
++  version = "0.13.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "d4d560d479f2c21e1b5443bbd15fe7ec4b37fe7e53d335d3b9b0a7b1226fe3c6";
-+    sha256 = "4aea003270831cceb8a90ff27c4031da6ead7ec1886023b80ce0dfe0adf61533";
+-    sha256 = "1fcb726d448f1b9bcbea884e26621af5ddd01d2d502941a024f4c727828b6009";
++    sha256 = "fd6020d825022247053400306448e161d8740bdd52e328e5553cd9eee089f705";
    };
  
-   meta = {
+   propagatedBuildInputs = [ h11 enum34 ];
+ 
++  checkInputs = [ pytest ];
++
++  checkPhase = ''
++    py.test
++  '';
++
+ }
