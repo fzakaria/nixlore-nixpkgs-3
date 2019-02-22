@@ -1,27 +1,35 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/beanstalkd: update test to use python3 instead of python2
-Date: Fri, 22 Feb 2019 19:40:32 +0000
-Message-ID: <56217.rc259484650@nixpkgs.nixlore.dev>
-In-Reply-To: <56217.patch.c5ddcfe69f31@nixpkgs.nixlore.dev>
-References: <56217@nixpkgs.nixlore.dev> <56217.patch.c5ddcfe69f31@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gccStdenvNoLibs, clangStdenvNoLibs: Init; libgcc: Use gccStdenvNoLibs
+Date: Fri, 22 Feb 2019 19:46:20 +0000
+Message-ID: <56219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56217#discussion_r259484650
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56219
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/beanstalkd.nix b/nixos/tests/beanstalkd.nix
-> @@ -2,22 +2,22 @@ import ./make-test.nix ({ pkgs, lib, ... }:
-> [...]
-> -    queue.put('this is another job')
-> +    queue.put(b'this is a job')
-> +    queue.put(b'this is another job')
->    '';
->  
->    consume = pkgs.writeScript "consume.py" ''
-> -    #!${pkgs.python2.withPackages (p: [p.beanstalkc])}/bin/python
-> +    #!${pkgs.python3.withPackages (p: [p.beanstalkc])}/bin/python
+###### Motivation for this change
 
-same here. I suggest you move the `pkgs.python2.withPackages (p: [p.beanstalkc])` as `pythonEnv` to a `let .. in`
+`libgcc` can only be built with gcc, evidently, so we need a way for Darwin to force gcc without bringing in the other default library dependencies libgcc doesn't---and shouldn't---need.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56219
+base-commit: d011a91b70e5863d1355c999fa65ccba830ab093
