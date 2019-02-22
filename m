@@ -1,27 +1,36 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Android and related cross fixes
-Date: Fri, 22 Feb 2019 18:03:17 +0000
-Message-ID: <56197.rc259451627@nixpkgs.nixlore.dev>
-In-Reply-To: <56197.rc259416867@nixpkgs.nixlore.dev>
-References: <56197@nixpkgs.nixlore.dev> <56197.rc259416867@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nvidia_x11: 2019-02-22
+Date: Fri, 22 Feb 2019 18:03:30 +0000
+Message-ID: <56211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56197#discussion_r259451627
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56211
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix b/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
-> @@ -79,8 +79,11 @@ rec {
-> [...]
->      bintools = binutils;
->      libc = targetAndroidndkPkgs.libraries;
-> +    passthru = { inherit androidndk; };
->      extraBuildCommands = ''
-> -      echo "-D__ANDROID_API__=${stdenv.targetPlatform.sdkVer}" >> $out/nix-support/cc-cflags
-> +      echo "-D__ANDROID_API__=${stdenv.targetPlatform.sdkVer} " >> $out/nix-support/cc-cflags
-> +      echo "-target ${stdenv.targetPlatform.config} " >> $out/nix-support/cc-cflags
-> +      echo "--gcc-toolchain=${androidndk}/libexec/android-sdk/ndk-bundle/toolchains/${targetInfo.triple}-${targetInfo.gccVer}/prebuilt/${hostInfo.double} " >> $out/nix-support/cc-cflags
+###### Motivation for this change
+Legacy release as well, `410.104`, though don't really know what to do with it.
 
-It uses bionic which would still make since. Right now we also use the NDKs c compiler which isn’t really necessary although it does save us building gcc for android. Since we have androidndk in hydra now i think it becomes easier to do thay.
+Built and tested `418.43` on `4.20.11`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56211
+base-commit: 8f0cba10a6faab23005281c2bb9403183ffcf057
