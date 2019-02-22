@@ -1,13 +1,13 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nginx: do not run anything as root
-Date: Fri, 22 Feb 2019 13:40:20 +0000
-Message-ID: <51551.rc259345476@nixpkgs.nixlore.dev>
+Date: Fri, 22 Feb 2019 13:45:50 +0000
+Message-ID: <51551.rc259347340@nixpkgs.nixlore.dev>
 In-Reply-To: <51551.rc258107610@nixpkgs.nixlore.dev>
 References: <51551@nixpkgs.nixlore.dev> <51551.rc258107610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51551#discussion_r259345476
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51551#discussion_r259347340
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +    security.wrappers.nginx = {
 
-@Infinisil it does have to do with testing, because this wrapper for the nginx binary is only used for the config testing done at pre-startup. The reason why it needs a wrapper is that for some reason the nginx config test checks if ports can be listened on, and this fails for privileged ports without the proper cap. In serving situations, that cap is given by the systemd service. In pre-exec the cap is not provided, hence the need for this wrapper (which is only runnable by user nginx, so doesn't provide a universal cap privesc).
-
-It's not very elegant and probably a better way would be to convince upstream to have an option to not do this listen port check. But frankly this is more effort than I'm willing to put into this -- way more effort than is required to rebase this PR in my local fork to get the benefits of it myself.
+@delroth there is still such a method https://github.com/nixcloud/nixcloud-webservices/blob/master/modules/web/webserver/lib/nginx_check_config.nix
