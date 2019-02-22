@@ -1,40 +1,64 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] lollypop: 0.9.915 -> 0.9.921
-Date: Fri, 22 Feb 2019 00:56:17 +0000
-Message-ID: <56173.patch.13aa5c6cf916@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] wire-desktop: 3.5.2881 -> 3.6.2885
+Date: Fri, 22 Feb 2019 00:56:18 +0000
+Message-ID: <56173.patch.8ba66c2ee106@nixpkgs.nixlore.dev>
 In-Reply-To: <56173@nixpkgs.nixlore.dev>
 References: <56173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56173/commits/13aa5c6cf916f60154c6515f9413791b7bf66858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56173/commits/8ba66c2ee1061e25755660d4627379ea9854a085
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/lollypop/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../instant-messengers/wire-desktop/default.nix    | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/audio/lollypop/default.nix b/pkgs/applications/audio/lollypop/default.nix
-index 03d27177656a..247db7216643 100644
---- a/pkgs/applications/audio/lollypop/default.nix
-+++ b/pkgs/applications/audio/lollypop/default.nix
-@@ -5,7 +5,7 @@
+diff --git a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
+index d5dc3282a1c9..93bde0b05c9e 100644
+--- a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
+@@ -43,7 +43,7 @@ let
+     xorg.libxcb
+   ];
  
- python3.pkgs.buildPythonApplication rec  {
-   pname = "lollypop";
--  version = "0.9.915";
-+  version = "0.9.921";
+-  version = "3.5.2881";
++  version = "3.6.2885";
  
-   format = "other";
-   doCheck = false;
-@@ -14,7 +14,7 @@ python3.pkgs.buildPythonApplication rec  {
-     url = "https://gitlab.gnome.org/World/lollypop";
-     rev = "refs/tags/${version}";
-     fetchSubmodules = true;
--    sha256 = "133qmqb015ghif4d4zh6sf8585fpfgbq00rv6qdj5xn13wziipwh";
-+    sha256 = "0a79qnci93yicd58r6kr6yinpqz67s39h0xk5qkzlsplpbawvf3y";
-   };
+   plat = {
+     "i686-linux" = "i386";
+@@ -51,8 +51,8 @@ let
+   }.${stdenv.hostPlatform.system};
  
-   nativeBuildInputs = [
+   sha256 = {
+-    "i686-linux" = "0s5j6acsiymsikvah9f1ywandzvcdx5m8csrc7ymhv0gx2a9xm1d";
+-    "x86_64-linux" = "17siis4xws27jmhf1gyb6cvip6clak27zxckyk0b312kkc4q363i";
++    "i686-linux" = "1lj2gjv69z94dj7b4zjhls420fs5zzxkdlwv25p2gp4lkv0v6l98";
++    "x86_64-linux" = "1dl88fpy8v3aprzdp1nnwg08sy7yiljqjnpnl3rw0h5nix6xmv9v";
+   }.${stdenv.hostPlatform.system};
+ 
+ in
+@@ -60,7 +60,7 @@ in
+     name = "wire-desktop-${version}";
+ 
+     src = fetchurl {
+-      url = "https://wire-app.wire.com/linux/debian/pool/main/wire_${version}_${plat}.deb";
++      url = "https://wire-app.wire.com/linux/debian/pool/main/Wire-${version}_${plat}.deb";
+       inherit sha256;
+     };
+ 
+@@ -103,9 +103,9 @@ in
+ 
+     meta = with stdenv.lib; {
+       description = "A modern, secure messenger";
+-      homepage    = https://wire.com/;
+-      license     = licenses.gpl3;
++      homepage = https://wire.com/;
++      license = licenses.gpl3;
+       maintainers = with maintainers; [ worldofpeace ];
+-      platforms   = [ "i686-linux" "x86_64-linux" ];
++      platforms = [ "i686-linux" "x86_64-linux" ];
+     };
+   }
