@@ -1,38 +1,135 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] systemd: 239.20190219 -> 241.20190221
-Date: Fri, 22 Feb 2019 08:52:47 +0000
-Message-ID: <56184@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] systemd: 239.20190219 -> 241.20190221
+Date: Fri, 22 Feb 2019 08:52:48 +0000
+Message-ID: <56184.patch.3ddc61f17291@nixpkgs.nixlore.dev>
+In-Reply-To: <56184@nixpkgs.nixlore.dev>
+References: <56184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56184/commits/3ddc61f172914fda2a0c6383681572b0334db45c
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- changelog: https://github.com/systemd/systemd/blob/master/NEWS
-- Boots on my machine. I have the feeling we should have a look at our predictable
-interface tests, because they changed some stuff there
-- It would be cool to have support for [Automatic Boot Assessment](https://github.com/systemd/systemd/blob/f2ccf8320ac5d121cc8f50622ae3c9af1d0bfea2/NEWS#L418) in NixOS at some point
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/systemd/default.nix | 57 ++++++----------------
+ 1 file changed, 16 insertions(+), 41 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56184
-base-commit: c7a1b77a670e6ca7a5ecbef55f1814e5916f3c83
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index 2f873f34b885..f05b3b75df20 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -14,11 +14,8 @@
+ , withKexectools ? lib.any (lib.meta.platformMatch stdenv.hostPlatform) kexectools.meta.platforms, kexectools
+ }:
+ 
+-let
+-  pythonLxmlEnv = buildPackages.python3Packages.python.withPackages ( ps: with ps; [ python3Packages.lxml ]);
+-
+-in stdenv.mkDerivation rec {
+-  version = "239.20190219";
++stdenv.mkDerivation rec {
++  version = "241.20190221";
+   name = "systemd-${version}";
+ 
+   # When updating, use https://github.com/systemd/systemd-stable tree, not the development one!
+@@ -27,25 +24,9 @@ in stdenv.mkDerivation rec {
+     owner = "NixOS";
+     repo = "systemd";
+     rev = "nixos-v${version}";
+-    sha256 = "0aczg25ih2gfjq810x8rw6rnpr6sw1lz6z0lvlyw2qphyih68b4x";
++    sha256 = "0grcf0x793k1jx4bx7p63h3f3cd8w262824mzf8iwdsy6y9wzylr";
+   };
+ 
+-  prePatch = let
+-      # Upstream's maintenance branches are still too intrusive:
+-      # https://github.com/systemd/systemd-stable/tree/v239-stable
+-      patches-deb = fetchurl {
+-        # When the URL disappears, it typically means that Debian has new patches
+-        # (probably security) and updating to new tarball will apply them as well.
+-        name = "systemd-debian-patches.tar.xz";
+-        url = mirror://debian/pool/main/s/systemd/systemd_239-12~bpo9+1.debian.tar.xz;
+-        sha256 = "0v9f62gyfiw5icdrdlcvjcipsqrsm49w6n8bqp9nb8s2ih6rsfhg";
+-      };
+-      # Note that we skip debian-specific patches, i.e. ./debian/patches/debian/*
+-    in ''
+-      tar xf ${patches-deb}
+-      patches="$patches $(cat debian/patches/series | grep -v '^debian/' | sed 's|^|debian/patches/|')"
+-    '';
+-
+   outputs = [ "out" "lib" "man" "dev" ];
+ 
+   nativeBuildInputs =
+@@ -54,6 +35,8 @@ in stdenv.mkDerivation rec {
+       coreutils # meson calls date, stat etc.
+       glibcLocales
+       patchelf getent m4
++
++      (buildPackages.python3Packages.python.withPackages ( ps: with ps; [ python3Packages.lxml ]))
+     ];
+   buildInputs =
+     [ linuxHeaders libcap kmod xz pam acl
+@@ -63,13 +46,19 @@ in stdenv.mkDerivation rec {
+       stdenv.lib.optional withLibseccomp libseccomp ++
+     [ libffi audit lz4 bzip2 libapparmor
+       iptables gnu-efi
+-      # This is actually native, but we already pull it from buildPackages
+-      pythonLxmlEnv
+     ] ++ stdenv.lib.optional withSelinux libselinux;
+ 
+   #dontAddPrefix = true;
+ 
+   mesonFlags = [
++    "-Ddbuspolicydir=${placeholder "out"}/etc/dbus-1/system.d"
++    "-Ddbussessionservicedir=${placeholder "out"}/share/dbus-1/services"
++    "-Ddbussystemservicedir=${placeholder "out"}/share/dbus-1/system-services"
++    "-Dpamconfdir=${placeholder "out"}/etc/pam.d"
++    "-Drootprefix=${placeholder "out"}"
++    "-Drootlibdir=${placeholder "lib"}/lib"
++    "-Dpkgconfiglibdir=${placeholder "dev"}/lib/pkgconfig"
++    "-Dpkgconfigdatadir=${placeholder "dev"}/share/pkgconfig"
+     "-Dloadkeys-path=${kbd}/bin/loadkeys"
+     "-Dsetfont-path=${kbd}/bin/setfont"
+     "-Dtty-gid=3" # tty in NixOS has gid 3
+@@ -90,6 +79,7 @@ in stdenv.mkDerivation rec {
+     "-Dquotacheck=false"
+     "-Dldconfig=false"
+     "-Dsmack=true"
++    "-Db_pie=true"
+     "-Dsystem-uid-max=499" #TODO: debug why awking around in /etc/login.defs doesn't work
+     "-Dsystem-gid-max=499"
+     # "-Dtime-epoch=1"
+@@ -111,15 +101,6 @@ in stdenv.mkDerivation rec {
+ 
+   preConfigure = ''
+     mesonFlagsArray+=(-Dntp-servers="0.nixos.pool.ntp.org 1.nixos.pool.ntp.org 2.nixos.pool.ntp.org 3.nixos.pool.ntp.org")
+-    mesonFlagsArray+=(-Ddbuspolicydir=$out/etc/dbus-1/system.d)
+-    mesonFlagsArray+=(-Ddbussessionservicedir=$out/share/dbus-1/services)
+-    mesonFlagsArray+=(-Ddbussystemservicedir=$out/share/dbus-1/system-services)
+-    mesonFlagsArray+=(-Dpamconfdir=$out/etc/pam.d)
+-    mesonFlagsArray+=(-Drootprefix=$out)
+-    mesonFlagsArray+=(-Drootlibdir=$lib/lib)
+-    mesonFlagsArray+=(-Dpkgconfiglibdir=$dev/lib/pkgconfig)
+-    mesonFlagsArray+=(-Dpkgconfigdatadir=$dev/share/pkgconfig)
+-
+     export LC_ALL="en_US.UTF-8";
+     # FIXME: patch this in systemd properly (and send upstream).
+     # already fixed in f00929ad622c978f8ad83590a15a765b4beecac9: (u)mount
+@@ -137,14 +118,8 @@ in stdenv.mkDerivation rec {
+         --replace /bin/plymouth /run/current-system/sw/bin/plymouth # To avoid dependency
+     done
+ 
+-    for i in tools/xml_helper.py tools/make-directive-index.py tools/make-man-index.py test/sys-script.py; do
+-      substituteInPlace $i \
+-        --replace "#!/usr/bin/env python" "#!${pythonLxmlEnv}/bin/python"
+-    done
+-
+-    for i in src/basic/generate-gperfs.py src/resolve/generate-dns_type-gperf.py src/test/generate-sym-test.py ; do
+-      substituteInPlace $i \
+-        --replace "#!/usr/bin/env python" "#!${buildPackages.python3Packages.python}/bin/python"
++    for dir in tools src/resolve test src/test; do
++      patchShebangs $dir
+     done
+ 
+     substituteInPlace src/journal/catalog.c \
