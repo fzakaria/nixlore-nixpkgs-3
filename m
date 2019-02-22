@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemctl - degraded (failed to start user* services)
-Date: Fri, 22 Feb 2019 08:26:46 +0000
-Message-ID: <56130.c466315030@nixpkgs.nixlore.dev>
-In-Reply-To: <56130@nixpkgs.nixlore.dev>
-References: <56130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] krb5: 1.15.2 -> 1.17
+Date: Fri, 22 Feb 2019 08:27:19 +0000
+Message-ID: <56182.c466315192@nixpkgs.nixlore.dev>
+In-Reply-To: <56182@nixpkgs.nixlore.dev>
+References: <56182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56130#issuecomment-466315030
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56182#issuecomment-466315192
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed that for some boots, network-manager won't work and firefox will launch but with a disabled UI ( https://github.com/NixOS/nixpkgs/issues/49039). I usually reboot.
+BTW, for other cases see the Borg's README: https://github.com/NixOS/ofborg#test-added-2017-11-24
