@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc: 8.2.0 -> 8.3.0
-Date: Fri, 22 Feb 2019 23:23:30 +0000
-Message-ID: <56223.merged.1550877810@nixpkgs.nixlore.dev>
-In-Reply-To: <56223@nixpkgs.nixlore.dev>
-References: <56223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mesa: build with meson
+Date: Fri, 22 Feb 2019 23:32:09 +0000
+Message-ID: <56199.c466584795@nixpkgs.nixlore.dev>
+In-Reply-To: <56199@nixpkgs.nixlore.dev>
+References: <56199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56223
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56199#issuecomment-466584795
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 663bfb120dfda562642196080ef089d56c306087.
+`disk_cache-include-dri-driver-path-in-cache-key.patch` seems pretty important, so I tried adding it back in? Not very familiar with meson as well but it seems to compile at least.
