@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] nixos/prosody: add authentication option (fixes #53134)
-Date: Fri, 22 Feb 2019 11:07:53 +0000
-Message-ID: <53308.c466361157@nixpkgs.nixlore.dev>
-In-Reply-To: <53308@nixpkgs.nixlore.dev>
-References: <53308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] aspell: add all missing official dictionaries
+Date: Fri, 22 Feb 2019 16:21:06 +0000
+Message-ID: <53143.c466454613@nixpkgs.nixlore.dev>
+In-Reply-To: <53143@nixpkgs.nixlore.dev>
+References: <53143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53308#issuecomment-466361157
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53143#issuecomment-466454613
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any news?
+lynx instead of curl? This is weird.
