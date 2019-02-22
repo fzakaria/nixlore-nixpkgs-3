@@ -1,29 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/ledger: init
-Date: Fri, 22 Feb 2019 18:07:46 +0000
-Message-ID: <55741.rc259452941@nixpkgs.nixlore.dev>
-In-Reply-To: <55741.rc259450417@nixpkgs.nixlore.dev>
-References: <55741@nixpkgs.nixlore.dev> <55741.rc259450417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fltrdr: init at 0.1.0
+Date: Fri, 22 Feb 2019 18:09:00 +0000
+Message-ID: <56048.c466491091@nixpkgs.nixlore.dev>
+In-Reply-To: <56048@nixpkgs.nixlore.dev>
+References: <56048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55741#discussion_r259452941
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56048#issuecomment-466491091
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/ledger-udev-rules/default.nix b/pkgs/os-specific/linux/ledger-udev-rules/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +    owner = "LedgerHQ";
-> +    repo = "udev-rules";
-> +    rev = "20cc1651eb551c4855aaa56628c77eaeb3031c22";
-> +    sha256 = "0riydkc4in10pv4qlrvbg3w78qsvxly5caa3zwyqcmsm5fmprqky";
-> +  };
-> +
-> +  configurePhase = false;
-> +  buildPhase = false;
+https://github.com/dtzWill/nixpkgs/blob/1a32862ba887ebf31f6a95d812d923b9e36f1942/pkgs/tools/misc/fltrdr/default.nix <--- what I ended up with, seems to work for me! :)
 
-Yeah it actually doesn't have an effect https://github.com/NixOS/nixpkgs/issues/39766#issuecomment-387451287 :laughing: 
+In `pkgs/top-level/all-packages.nix`, the `callPackages` for `fltrdr` (since it needs to have something supporting C++17) should specify `stdenv = gcc8Stdenv;`.
 
-nulling the configure phase is fine too. But we should probably fix that.
+This includes the version bump, FWIW, hope it helps!
