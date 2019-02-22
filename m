@@ -1,17 +1,26 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xapian: fix darwin build
-Date: Fri, 22 Feb 2019 15:10:43 +0000
-Message-ID: <55952.c466429469@nixpkgs.nixlore.dev>
-In-Reply-To: <55952@nixpkgs.nixlore.dev>
-References: <55952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/ledger: init
+Date: Fri, 22 Feb 2019 15:11:10 +0000
+Message-ID: <55741.rc259380192@nixpkgs.nixlore.dev>
+In-Reply-To: <55741.rc259360778@nixpkgs.nixlore.dev>
+References: <55741@nixpkgs.nixlore.dev> <55741.rc259360778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55952#issuecomment-466429469
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55741#discussion_r259380192
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Updated, but I'm not sure why that test fail on borg
+> diff --git a/pkgs/os-specific/linux/ledger-udev-rules/default.nix b/pkgs/os-specific/linux/ledger-udev-rules/default.nix
+> @@ -0,0 +1,29 @@
+> +{ stdenv, fetchFromGitHub }:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "ledger-udev-rules-unstable-${version}";
 
-Probably because the test is to strict on timings, and borg was doing a few things at once.
+I think you should have
+```
+pname = "ledger-udev-rules";
+version = "unstable-2019-02-13";
+```
