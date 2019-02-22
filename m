@@ -1,34 +1,66 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] worldofpeace updates
-Date: Fri, 22 Feb 2019 00:56:13 +0000
-Message-ID: <56173@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] notejot: 1.5.4 -> 1.5.5
+Date: Fri, 22 Feb 2019 00:56:14 +0000
+Message-ID: <56173.patch.f9d4abaddf5d@nixpkgs.nixlore.dev>
+In-Reply-To: <56173@nixpkgs.nixlore.dev>
+References: <56173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56173/commits/f9d4abaddf5daf54db390ae5c4225094eb06c7da
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Just bump some packages that I maintain.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+https://github.com/lainsce/notejot/releases/tag/1.5.5
 ---
+ pkgs/applications/misc/notejot/default.nix | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56173
-base-commit: e0baf5182527221e18e303805bc6fd7213bab053
+diff --git a/pkgs/applications/misc/notejot/default.nix b/pkgs/applications/misc/notejot/default.nix
+index a79c63db1633..a732a5ed536e 100644
+--- a/pkgs/applications/misc/notejot/default.nix
++++ b/pkgs/applications/misc/notejot/default.nix
+@@ -1,36 +1,33 @@
+ { stdenv, fetchFromGitHub, pkgconfig, meson, ninja, python3, pantheon
+-, gtk3, gtksourceview, json-glib, gnome3, gobject-introspection, wrapGAppsHook }:
++, gtk3, gtksourceview, json-glib, gnome3, wrapGAppsHook }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "notejot";
+-  version = "1.5.4";
+-
+-  name = "${pname}-${version}";
++  version = "1.5.5";
+ 
+   src = fetchFromGitHub {
+     owner = "lainsce";
+     repo = pname;
+     rev = version;
+-    sha256 = "1lv4s2mqddi6lz414kqpp4vcwnkjibc0k2xhnczaa1wf3azlxjgf";
++    sha256 = "0khf6mwidybfgnq4zmhf3af4w6aicipmi12fvs722fqlf1lrkdmd";
+   };
+ 
+   nativeBuildInputs = [
+-    gobject-introspection
+     meson
+     ninja
++    pantheon.vala
+     pkgconfig
+     python3
+-    pantheon.vala
+     wrapGAppsHook
+   ];
+ 
+   buildInputs = [
+-    pantheon.elementary-icon-theme
+-    pantheon.granite
+     gnome3.libgee
+     gtk3
+     gtksourceview
+     json-glib
++    pantheon.elementary-icon-theme
++    pantheon.granite
+   ];
+ 
+   postPatch = ''
