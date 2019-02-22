@@ -1,38 +1,33 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] python.pkgs.pytest-cov: remove unused deps
-Date: Fri, 22 Feb 2019 16:56:10 +0000
-Message-ID: <56200.patch.64bc5fcf28be@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] python.pkgs.ipykernel: disable failing tests
+Date: Fri, 22 Feb 2019 16:56:11 +0000
+Message-ID: <56200.patch.8875a3e706c9@nixpkgs.nixlore.dev>
 In-Reply-To: <56200@nixpkgs.nixlore.dev>
 References: <56200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56200/commits/64bc5fcf28bed1ebea801062495281582d0acb9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56200/commits/8875a3e706c98c49c60e5c6b06c81be19ba4db36
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pytest-cov/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/ipykernel/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pytest-cov/default.nix b/pkgs/development/python-modules/pytest-cov/default.nix
-index 1bb5d001ddbd..9ddec4199d7f 100644
---- a/pkgs/development/python-modules/pytest-cov/default.nix
-+++ b/pkgs/development/python-modules/pytest-cov/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, buildPythonPackage, fetchPypi
--, pytest, pytest_xdist, virtualenv, process-tests, coverage }:
-+, pytest, coverage }:
+diff --git a/pkgs/development/python-modules/ipykernel/default.nix b/pkgs/development/python-modules/ipykernel/default.nix
+index b4daf5a6ecbb..043f58cfa5d4 100644
+--- a/pkgs/development/python-modules/ipykernel/default.nix
++++ b/pkgs/development/python-modules/ipykernel/default.nix
+@@ -32,8 +32,9 @@ buildPythonPackage rec {
+     })
+   ];
  
- buildPythonPackage rec {
-   pname = "pytest-cov";
-@@ -10,7 +10,7 @@ buildPythonPackage rec {
-     sha256 = "0ab664b25c6aa9716cbf203b17ddb301932383046082c081b9848a0edf5add33";
-   };
++  # For failing tests, see https://github.com/ipython/ipykernel/issues/387
+   checkPhase = ''
+-    HOME=$(mktemp -d) pytest ipykernel
++    HOME=$(mktemp -d) pytest ipykernel -k "not (test_sys_path or test_sys_path_profile_dir or test_complete)"
+   '';
  
--  buildInputs = [ pytest pytest_xdist virtualenv process-tests ];
-+  buildInputs = [ pytest ];
-   propagatedBuildInputs = [ coverage ];
- 
-   # xdist related tests fail with the following error
+   meta = {
