@@ -1,26 +1,22 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mesa: build with meson
-Date: Fri, 22 Feb 2019 16:43:46 +0000
-Message-ID: <56199.rc259421224@nixpkgs.nixlore.dev>
-In-Reply-To: <56199.patch.1141c6f5f854@nixpkgs.nixlore.dev>
-References: <56199@nixpkgs.nixlore.dev> <56199.patch.1141c6f5f854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Android and related cross fixes
+Date: Fri, 22 Feb 2019 16:43:47 +0000
+Message-ID: <56197.rc259421231@nixpkgs.nixlore.dev>
+In-Reply-To: <56197@nixpkgs.nixlore.dev>
+References: <56197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56199#discussion_r259421224
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56197#discussion_r259421231
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-> @@ -1,10 +1,9 @@
->  { stdenv, fetchurl, lib
-> -, pkgconfig, intltool, autoreconfHook
-> -, file, expat, libdrm, xorg, wayland, wayland-protocols, openssl
-> +, pkgconfig, intltool, ninja, meson
-> +, file, flex, bison, expat, libdrm, xorg, wayland, wayland-protocols, openssl
->  , llvmPackages, libffi, libomxil-bellagio, libva-minimal
-> -, libelf, libvdpau, valgrind-light, python2, python2Packages
-> +, libelf, libvdpau, valgrind-light, python3, python3Packages
+> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+> @@ -13,6 +13,7 @@
+>  , extraPackages ? [], extraBuildCommands ? ""
+>  , isGNU ? false, isClang ? cc.isClang or false, gnugrep ? null
+>  , buildPackages ? {}
+> +, passthru ? {}
 
-Use either `python3` with `python3.pkgs` or `python3Packages` with `python3Packages.python`. Mixing the two approaches can lead to incompatibilities.
+This actually isn't needed anymore, although it might still be nice to get androidndk out of stdenv.
