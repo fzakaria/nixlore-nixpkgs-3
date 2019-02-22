@@ -1,17 +1,15 @@
-From: "lightdiscord" <lightdiscord@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protonmail-bridge: 1.1.0-1 -> 1.1.1-1
-Date: Fri, 22 Feb 2019 22:29:48 +0000
-Message-ID: <56149.r207055307@nixpkgs.nixlore.dev>
-In-Reply-To: <56149@nixpkgs.nixlore.dev>
-References: <56149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gccStdenvNoLibs, clangStdenvNoLibs: Init; libgcc: Use gccStdenvNoLibs
+Date: Fri, 22 Feb 2019 22:32:10 +0000
+Message-ID: <56219.merged.1550874730@nixpkgs.nixlore.dev>
+In-Reply-To: <56219@nixpkgs.nixlore.dev>
+References: <56219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56149#pullrequestreview-207055307
-X-GitHub-Login: lightdiscord
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56219
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: lightdiscord <lightdiscord@users.noreply.github.com>
+Merged into master as f6d6daa82beb5058644ca74db7d075d2e9d48b04.
