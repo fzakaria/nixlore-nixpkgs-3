@@ -1,34 +1,33 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Sarah Brofeldt" <sbrofeldt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pandoc: Remove unneeded postInstall
-Date: Fri, 22 Feb 2019 06:11:29 +0000
-Message-ID: <56180@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pandoc: Remove unneeded postInstall
+Date: Fri, 22 Feb 2019 06:11:30 +0000
+Message-ID: <56180.patch.698e4ce2d744@nixpkgs.nixlore.dev>
+In-Reply-To: <56180@nixpkgs.nixlore.dev>
+References: <56180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56180/commits/698e4ce2d7446612787d971ee6705c819f3a7bc9
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-cabal2nix already generates this bit for us, as evidenced in hackage-packages.nix
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/all-packages.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56180
-base-commit: 19eedaf867da3155eec62721e0c8a02895aed74b
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1e833f3d4003..8c162d20cbb7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4707,10 +4707,6 @@ in
+   pandoc = haskell.lib.overrideCabal (haskell.lib.justStaticExecutables haskellPackages.pandoc) (drv: {
+     configureFlags = drv.configureFlags or [] ++ ["-fembed_data_files"];
+     buildDepends = drv.buildDepends or [] ++ [haskellPackages.file-embed];
+-    postInstall = ''
+-      mkdir -p $out/share/man/man1
+-      cp man/pandoc.1 $out/share/man/man1/
+-    '';
+     # Newer tasty version works
+     # https://github.com/jgm/pandoc/commit/3bf398b15ff28a39133a8ce27ba3d2728d255b17#diff-d37211f38c72504621b9d03eef12ffd7
+     # Note the patch doesn't apply because we fetch the cabal file from elsewhere
