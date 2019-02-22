@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/ledger: init
-Date: Fri, 22 Feb 2019 12:26:43 +0000
-Message-ID: <55741.c466379972@nixpkgs.nixlore.dev>
-In-Reply-To: <55741@nixpkgs.nixlore.dev>
-References: <55741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add optional manylinux1 (PEP 513) support for Python
+Date: Fri, 22 Feb 2019 12:41:22 +0000
+Message-ID: <55812.rc259326627@nixpkgs.nixlore.dev>
+In-Reply-To: <55812.rc257166178@nixpkgs.nixlore.dev>
+References: <55812@nixpkgs.nixlore.dev> <55812.rc257166178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55741#issuecomment-466379972
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55812#discussion_r259326627
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **Nix community**. There might be relevant details there:
+> diff --git a/pkgs/development/interpreters/python/manylinux1.nix b/pkgs/development/interpreters/python/manylinux1.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +
+> +  package = stdenv.mkDerivation {
+> +    name = "manylinux1_libs";
+> +
+> +    unpackPhase = "true";
+> +
+> +    buildInputs = libs;
+> +    propagatedBuildInputs = libs;
 
-https://discourse.nixos.org/t/nixos-19-03-feature-freeze/1950/33
+Okay, removed
