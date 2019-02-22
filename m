@@ -1,35 +1,47 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "Tobias Mayer" <tobim@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Restrict vim update.py to generated.nix
-Date: Fri, 22 Feb 2019 14:55:57 +0000
-Message-ID: <56191@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Restrict vim update.py to generated.nix
+Date: Fri, 22 Feb 2019 14:55:58 +0000
+Message-ID: <56191.patch.134a061d935d@nixpkgs.nixlore.dev>
+In-Reply-To: <56191@nixpkgs.nixlore.dev>
+References: <56191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56191/commits/134a061d935dff774293aa0ae1764a560200778a
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/pull/55857 broke `pkgs/misc/vim-plugins/update.py`. (https://github.com/NixOS/nixpkgs/pull/55857#issuecomment-466348295).
-
-###### Things done
-This change modifies the script to only look for updates for plugins that are defined in `generated.nix`.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/vim-plugins/update.py | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56191
-base-commit: e5405f9ae8b87c202a22438dd162defda1996a97
+diff --git a/pkgs/misc/vim-plugins/update.py b/pkgs/misc/vim-plugins/update.py
+index d3412822fdf3..8a8e20da8d7e 100755
+--- a/pkgs/misc/vim-plugins/update.py
++++ b/pkgs/misc/vim-plugins/update.py
+@@ -111,16 +111,20 @@ class Plugin:
+         return copy
+ 
+ 
+-GET_PLUGINS = """(with import <localpkgs> {};
++GET_PLUGINS = f"""(with import <localpkgs> {{}};
+ let
++  inherit (vimUtils.override {{inherit vim;}}) buildVimPluginFrom2Nix;
++  generated = callPackage {ROOT}/generated.nix {{
++    inherit buildVimPluginFrom2Nix;
++  }};
+   hasChecksum = value: lib.isAttrs value && lib.hasAttrByPath ["src" "outputHash"] value;
+   getChecksum = name: value:
+-    if hasChecksum value then {
++    if hasChecksum value then {{
+       submodules = value.src.fetchSubmodules or false;
+       sha256 = value.src.outputHash;
+       rev = value.src.rev;
+-    } else null;
+-  checksums = lib.mapAttrs getChecksum vimPlugins;
++    }} else null;
++  checksums = lib.mapAttrs getChecksum generated;
+ in lib.filterAttrs (n: v: v != null) checksums)"""
+ 
+ 
