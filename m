@@ -1,27 +1,35 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mesa: build with meson
-Date: Fri, 22 Feb 2019 17:13:24 +0000
-Message-ID: <56199.rc259433103@nixpkgs.nixlore.dev>
-In-Reply-To: <56199.rc259424577@nixpkgs.nixlore.dev>
-References: <56199@nixpkgs.nixlore.dev> <56199.rc259424577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] ocamlPackages: disable a few libraries that do not build with old OCaml versions
+Date: Fri, 22 Feb 2019 17:13:40 +0000
+Message-ID: <56206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56199#discussion_r259433103
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56206
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-> @@ -90,124 +89,126 @@ let self = stdenv.mkDerivation {
-> [...]
->  
->    # TODO: Figure out how to enable opencl without having a runtime dependency on clang
-> -  configureFlags = [
-> +  mesonFlags = [
-> +    # https://gitlab.freedesktop.org/search?utf8=✓&snippets=&scope=&search=get_option('datadir')&project_id=176
-> +    "--datadir=${placeholder "out"}/share" # "vendorjsondir=\${out}/share/glvnd/egl_vendor.d" https://gitlab.freedesktop.org/mesa/mesa/blob/master/src/egl/meson.build#L156
-> +    # NOTE: Useless since -Dgallium-opencl=disabled?
-> +    # https://gitlab.freedesktop.org/search?utf8=✓&snippets=&scope=&search=get_option('sysconfdir')&project_id=176
+###### Motivation for this change
 
-`-Dgallium-opencl`?
+These libraries do not build with old versions of OCaml. This PR documents this fact. This makes future reviewing tasks easier.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56206
+base-commit: bde995ca50145b1144d13aa69a002b6032a46afa
