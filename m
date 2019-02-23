@@ -1,32 +1,17 @@
-From: "suhr" <suhr@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Visual Studio Code is broken after an update
-Date: Sat, 23 Feb 2019 10:25:44 +0000
-Message-ID: <56236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] getmail: 5.10 -> 5.13
+Date: Sat, 23 Feb 2019 10:28:10 +0000
+Message-ID: <56231.c466636520@nixpkgs.nixlore.dev>
+In-Reply-To: <56231@nixpkgs.nixlore.dev>
+References: <56231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56236
-X-GitHub-Login: suhr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56231#issuecomment-466636520
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> http://pyropus.ca/software/getmail/CHANGELOG lists trying to fix SNI that didn't work well in 5.10 anyway.
 
-![2019-02-23-131900_1920x1080_scrot](https://user-images.githubusercontent.com/65870/53285149-458b0f80-3755-11e9-94f8-9305116bf10d.png)
-
-### Steps to reproduce
-
-`nixos-rebuild switch --upgrade`
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.102, NixOS, 19.03pre169108.36f31600749 (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2`
- - channels(root): `"nixos-19.03pre170194.2a81eceeba6, home-manager"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/56236
+These are only fixes irrelevant to us because we're using a more recent Python version. Still worth updating for cosmetic reasons.
