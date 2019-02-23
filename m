@@ -1,27 +1,36 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wmfs: init at 201902
-Date: Sat, 23 Feb 2019 21:46:20 +0000
-Message-ID: <56132.rc259594319@nixpkgs.nixlore.dev>
-In-Reply-To: <56132.rc259497292@nixpkgs.nixlore.dev>
-References: <56132@nixpkgs.nixlore.dev> <56132.rc259497292@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mesa: extract stubs
+Date: Sat, 23 Feb 2019 21:49:41 +0000
+Message-ID: <56261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56132#discussion_r259594319
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56261
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/wmfs/default.nix b/pkgs/applications/window-managers/wmfs/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +  # XFT doesn't quite work for some reason
-> +  configurePhase = ''
-> +    ./configure \
-> +    --without-xft \
-> +    --prefix $out \
-> +    --xdg-config-dir $out/etc \
-> +    --man-prefix $out/share
-> +  '';
+###### Motivation for this change
+So that I can properly (if I'm doing it properly) override `mesa_noglu`.
 
-Oh, that makes perfect sense actually. I'm going to do that, thanks.
+Indirectly tested as part of #56199.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56261
+base-commit: f9b7348283d2687e904698601a09cfead5d35967
