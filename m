@@ -1,57 +1,51 @@
 From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/34] nixos/unifi: replace deprecated usage of PermissionsStartOnly see https://github.com/NixOS/nixpkgs/issues/53852
-Date: Sat, 23 Feb 2019 22:17:40 +0000
-Message-ID: <56265.patch.0b7305e78306@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/34] nixos/teamspeak3: replace deprecated usage of PermissionsStartOnly see https://github.com/NixOS/nixpkgs/issues/53852
+Date: Sat, 23 Feb 2019 22:17:41 +0000
+Message-ID: <56265.patch.dd9598cf5489@nixpkgs.nixlore.dev>
 In-Reply-To: <56265@nixpkgs.nixlore.dev>
 References: <56265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56265/commits/0b7305e7830683300fdc9bd3e83000bc9fa2a27b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56265/commits/dd9598cf5489303f5d02adb00669bc75c179cef3
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/unifi.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ nixos/modules/services/networking/teamspeak3.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/modules/services/networking/unifi.nix b/nixos/modules/services/networking/unifi.nix
-index c82e0af2803d..9057a1e12b33 100644
---- a/nixos/modules/services/networking/unifi.nix
-+++ b/nixos/modules/services/networking/unifi.nix
-@@ -146,6 +146,11 @@ in
-         where = where;
-       }) mountPoints;
+diff --git a/nixos/modules/services/networking/teamspeak3.nix b/nixos/modules/services/networking/teamspeak3.nix
+index 9ea9c83e37cd..fadb32dcd777 100644
+--- a/nixos/modules/services/networking/teamspeak3.nix
++++ b/nixos/modules/services/networking/teamspeak3.nix
+@@ -111,16 +111,15 @@ in
+       gid = config.ids.gids.teamspeak;
+     };
  
 +    systemd.tmpfiles.rules = [
-+      "e '${stateDir}' 0700 unifi - - -"
-+      "e '${stateDir}/data' 0700 unifi - - -"
++      "d '${cfg.logPath}' - ${user} ${group} - -"
 +    ];
 +
-     systemd.services.unifi = {
-       description = "UniFi controller daemon";
+     systemd.services.teamspeak3-server = {
+       description = "Teamspeak3 voice communication server daemon";
+       after = [ "network.target" ];
        wantedBy = [ "multi-user.target" ];
-@@ -157,14 +162,9 @@ in
-       environment.LD_LIBRARY_PATH = with pkgs.stdenv; "${cc.cc.lib}/lib";
  
-       preStart = ''
--        # Ensure privacy of state and data.
--        chown unifi "${stateDir}" "${stateDir}/data"
--        chmod 0700 "${stateDir}" "${stateDir}/data"
+-      preStart = ''
+-        mkdir -p ${cfg.logPath}
+-        chown ${user}:${group} ${cfg.logPath}
+-      '';
 -
-         # Create the volatile webapps
-         rm -rf "${stateDir}/webapps"
-         mkdir -p "${stateDir}/webapps"
--        chown unifi "${stateDir}/webapps"
-         ln -s "${cfg.unifiPackage}/webapps/ROOT" "${stateDir}/webapps/ROOT"
-       '';
- 
-@@ -177,7 +177,6 @@ in
-         ExecStart = "${(removeSuffix "\n" cmd)} start";
-         ExecStop = "${(removeSuffix "\n" cmd)} stop";
-         User = "unifi";
+       serviceConfig = {
+         ExecStart = ''
+           ${ts3}/bin/ts3server \
+@@ -135,7 +134,6 @@ in
+         WorkingDirectory = cfg.dataDir;
+         User = user;
+         Group = group;
 -        PermissionsStartOnly = true;
-         UMask = "0077";
-         WorkingDirectory = "${stateDir}";
        };
+     };
+   };
