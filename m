@@ -1,67 +1,23 @@
-From: "Daiderd Jordan" <daiderd@gmail.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgs/top-level: expose current overlays in pkgs
-Date: Sat, 23 Feb 2019 10:31:17 +0000
-Message-ID: <56237.patch.135f263b3961@nixpkgs.nixlore.dev>
-In-Reply-To: <56237@nixpkgs.nixlore.dev>
-References: <56237@nixpkgs.nixlore.dev>
+Subject: Re: Cannot cross-build Haskell-OpenGL for Android
+Date: Sat, 23 Feb 2019 10:34:37 +0000
+Message-ID: <56121.c466637015@nixpkgs.nixlore.dev>
+In-Reply-To: <56121@nixpkgs.nixlore.dev>
+References: <56121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56237/commits/135f263b396146d739f383c53e45d623be1099e6
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56121#issuecomment-466637015
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This enables inspection of the currently used overlays. Useful for
-usecases where nixpkgs is imported multiple times.
-eg. different channels
+> Is there a way to set these flags correctly when building for Android?
 
-	self: super:
-	let
-	  latest = import <nixpkgs-trunk> {
-	    inherit (super) config overlays;
-	  };
-	in
-	{
-	  hello-custom-latest = latest.hello-custom;
-	}
----
- pkgs/top-level/all-packages.nix | 4 ++--
- pkgs/top-level/stage.nix        | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+There are two functions, `pkgs.haskell.lib.enableCabalFlag` and `pkgs.haskell.lib.disableCabalFlag`, that you can use to create a variant of the default `OpenGLRaw` package with the appropriate flags enabled or disabled. You may also have to override the `Mesa` library that's being passed to the build function to some appropriate version. Check out the file `pkgs/development/haskell-modules/lib.nix`, which has lots of useful helpers to do this. https://nixos.org/nixpkgs/manual/#how-to-build-projects-that-depend-on-each-other shows how to configure those overrides in your `~/.config/nixpkgs/config.nix`.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a7127545b7c0..5df83c60e984 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5,7 +5,7 @@
-  * to merges. Please use the full-text search of your editor. ;)
-  * Hint: ### starts category names.
-  */
--{ lib, noSysDirs, config}:
-+{ lib, noSysDirs, config, overlays }:
- res: pkgs: super:
- 
- with pkgs;
-@@ -61,7 +61,7 @@ in
- 
- 
-   ### Helper functions.
--  inherit lib config;
-+  inherit lib config overlays;
- 
-   inherit (lib) lowPrio hiPrio appendToName makeOverridable;
- 
-diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
-index 6ca370e0b9b7..e8c8175d737f 100644
---- a/pkgs/top-level/stage.nix
-+++ b/pkgs/top-level/stage.nix
-@@ -90,7 +90,7 @@ let
- 
-   allPackages = self: super:
-     let res = import ./all-packages.nix
--      { inherit lib noSysDirs config; }
-+      { inherit lib noSysDirs config overlays; }
-       res self super;
-     in res;
- 
+Generally speaking, I have not been able to re-produce the error you've mentioned in your initial post.
+
+    $ nix-build "<nixpkgs>" -A pkgsCross.aarch64-android-prebuilt.haskellPackages.OpenGL
+
+gives no evaluation errors when I run it on a current version of Nixpkgs `master`.
