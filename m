@@ -1,36 +1,35 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xorg.xf86inputlibinput: remove (?!) override of source
-Date: Sat, 23 Feb 2019 18:08:36 +0000
-Message-ID: <56252.patch.e063f54568d2@nixpkgs.nixlore.dev>
-In-Reply-To: <56252@nixpkgs.nixlore.dev>
-References: <56252@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] networkmanager: 1.14.4 -> 1.14.6
+Date: Sat, 23 Feb 2019 18:25:19 +0000
+Message-ID: <56253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56252/commits/e063f54568d2f9cf6ea420c3b739315f29dd9e1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56253
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the wrong place for this and is outdated anyway,
-so was forcing us to use this older version.
----
- pkgs/servers/x11/xorg/overrides.nix | 5 -----
- 1 file changed, 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index bd529c178f4f..c368fa8ea6ef 100644
---- a/pkgs/servers/x11/xorg/overrides.nix
-+++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -342,11 +342,6 @@ self: super:
-   });
- 
-   xf86inputlibinput = super.xf86inputlibinput.overrideAttrs (attrs: rec {
--    name = "xf86-input-libinput-0.28.0";
--    src = fetchurl {
--      url = "mirror://xorg/individual/driver/${name}.tar.bz2";
--      sha256 = "189h8vl0005yizwrs4d0sng6j8lwkd3xi1zwqg8qavn2bw34v691";
--    };
-     outputs = [ "out" "dev" ];
-     buildInputs = attrs.buildInputs ++ [ libinput ];
-     installFlags = "sdkdir=\${dev}/include/xorg";
+https://gitlab.freedesktop.org/NetworkManager/NetworkManager/blob/1.14.6/NEWS
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56253
+base-commit: 2adf954e846cc4f6e654c6814a7605cfe53bc003
