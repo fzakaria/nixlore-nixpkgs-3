@@ -1,39 +1,74 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] lib/modules.nix: simplify pushDownProperties
-Date: Sat, 23 Feb 2019 03:46:40 +0000
-Message-ID: <56227.patch.1c4384de488b@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] lib/types.nix: add opaque type
+Date: Sat, 23 Feb 2019 03:46:41 +0000
+Message-ID: <56227.patch.25649f411741@nixpkgs.nixlore.dev>
 In-Reply-To: <56227@nixpkgs.nixlore.dev>
 References: <56227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56227/commits/1c4384de488ba098402977dff7d87cc4f10e0b4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56227/commits/25649f4117417fa78ad6e95b8b50c8b7846f1da7
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/modules.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ lib/types.nix                                 | 12 +++++++++++-
+ nixos/doc/manual/development/option-types.xml | 14 ++++++++++++++
+ 2 files changed, 25 insertions(+), 1 deletion(-)
 
-diff --git a/lib/modules.nix b/lib/modules.nix
-index 099539f781d7..61374f74938c 100644
---- a/lib/modules.nix
-+++ b/lib/modules.nix
-@@ -394,12 +394,12 @@ rec {
-      to refer to the full configuration without creating an infinite
-      recursion.
-   */
--  pushDownProperties = cfg:
--    if cfg._type or "" == "merge" then
-+  pushDownProperties = cfg: let type = cfg._type or ""; in
-+    if type == "merge" then
-       concatMap pushDownProperties cfg.contents
--    else if cfg._type or "" == "if" then
-+    else if type == "if" then
-       map (mapAttrs (n: v: mkIf cfg.condition v)) (pushDownProperties cfg.content)
--    else if cfg._type or "" == "override" then
-+    else if type == "override" then
-       map (mapAttrs (n: v: mkOverride cfg.priority v)) (pushDownProperties cfg.content)
-     else # FIXME: handle mkOrder?
-       [ cfg ];
+diff --git a/lib/types.nix b/lib/types.nix
+index 00404ef33e6a..8d07b44a8c31 100644
+--- a/lib/types.nix
++++ b/lib/types.nix
+@@ -94,7 +94,7 @@ rec {
+ 
+ 
+   # When adding new types don't forget to document them in
+-  # nixos/doc/manual/development/option-types.xml!
++  # ../nixos/doc/manual/development/option-types.xml!
+   types = rec {
+     unspecified = mkOptionType {
+       name = "unspecified";
+@@ -370,6 +370,16 @@ rec {
+       substSubModules = m: functionTo (elemType.substSubModules m);
+     };
+ 
++    # An opaque value. The result of evaluation of an option of this
++    # type is a list of { file, value } pairs describing all the
++    # values assigned to this option (with corresponding files where
++    # these values were applied).
++    opaque = mkOptionType {
++      name = "opaque";
++      description = "opaque value";
++      merge = loc: args: args;
++    };
++
+     # A submodule (like typed attribute set). See NixOS manual.
+     submodule = opts:
+       let
+diff --git a/nixos/doc/manual/development/option-types.xml b/nixos/doc/manual/development/option-types.xml
+index d993e47bc914..5c3b45945532 100644
+--- a/nixos/doc/manual/development/option-types.xml
++++ b/nixos/doc/manual/development/option-types.xml
+@@ -364,6 +364,20 @@
+   </variablelist>
+  </section>
+ 
++ <section xml:id='section-option-types-opaque>
++  <title>Opaque</title>
++
++  <para>
++   <literal>opaque</literal> is a type that simply collects assignments to itself into
++   a list of <literal>{ file, value }</literal> pairs.
++  </para>
++
++  <para>
++   This is useful when you want to merge these values outside of
++   <literal>evalModules</literal> done by NixOS.
++  </para>
++ </section>
++
+  <section xml:id='section-option-types-submodule'>
+   <title>Submodule</title>
+ 
