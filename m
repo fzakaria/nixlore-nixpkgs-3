@@ -1,19 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "hlandau" <hlandau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild: add edit command
-Date: Sat, 23 Feb 2019 15:40:28 +0000
-Message-ID: <56241.r207113803@nixpkgs.nixlore.dev>
-In-Reply-To: <56241@nixpkgs.nixlore.dev>
-References: <56241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Reclassify printer drivers erroneously marked as GPL
+Date: Sat, 23 Feb 2019 16:13:45 +0000
+Message-ID: <56218.c466665419@nixpkgs.nixlore.dev>
+In-Reply-To: <56218@nixpkgs.nixlore.dev>
+References: <56218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56241#pullrequestreview-207113803
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56218#issuecomment-466665419
+X-GitHub-Login: hlandau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-thanks for doing this
-
-Reviewed-by: zimbatm <zimbatm@users.noreply.github.com>
+@Enzime @7c6f434c The packages contain x86 binaries without corresponding source code, and are therefore not free software.
