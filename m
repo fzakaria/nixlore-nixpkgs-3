@@ -1,46 +1,47 @@
 From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/34] nixos/alerta: replace deprecated usage of PermissionsStartOnly see https://github.com/NixOS/nixpkgs/issues/53852
-Date: Sat, 23 Feb 2019 22:17:48 +0000
-Message-ID: <56265.patch.2c350782ba39@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/34] nixos/apache-kafka: replace deprecated usage of PermissionsStartOnly see https://github.com/NixOS/nixpkgs/issues/53852
+Date: Sat, 23 Feb 2019 22:17:49 +0000
+Message-ID: <56265.patch.b6bfb874ecb5@nixpkgs.nixlore.dev>
 In-Reply-To: <56265@nixpkgs.nixlore.dev>
 References: <56265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56265/commits/2c350782ba394eb8b50586781d3fa28abc930db3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56265/commits/b6bfb874ecb52d7d3cadcd8c22edc3303ebd5a13
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/monitoring/alerta.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ nixos/modules/services/misc/apache-kafka.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
 
-diff --git a/nixos/modules/services/monitoring/alerta.nix b/nixos/modules/services/monitoring/alerta.nix
-index 8f4258e26ded..2a6afac119e1 100644
---- a/nixos/modules/services/monitoring/alerta.nix
-+++ b/nixos/modules/services/monitoring/alerta.nix
-@@ -83,6 +83,10 @@ in
-   };
+diff --git a/nixos/modules/services/misc/apache-kafka.nix b/nixos/modules/services/misc/apache-kafka.nix
+index 363ac4411e11..9eeae9556992 100644
+--- a/nixos/modules/services/misc/apache-kafka.nix
++++ b/nixos/modules/services/misc/apache-kafka.nix
+@@ -131,6 +131,8 @@ in {
+       home = head cfg.logDirs;
+     };
  
-   config = mkIf cfg.enable {
-+    systemd.tmpfiles.rules = [
-+      "d '${cfg.logDir}' - alerta alerta - -"
-+    ];
++    systemd.tmpfiles.rules = map (logDir: "d '${logDir} 0700 apache-kafka - - -") cfg.logDirs;
 +
-     systemd.services.alerta = {
-       description = "Alerta Monitoring System";
+     systemd.services.apache-kafka = {
+       description = "Apache Kafka Daemon";
        wantedBy = [ "multi-user.target" ];
-@@ -94,12 +98,7 @@ in
-         ExecStart = "${pkgs.python36Packages.alerta-server}/bin/alertad run --port ${toString cfg.port} --host ${cfg.bind}";
-         User = "alerta";
-         Group = "alerta";
+@@ -145,15 +147,8 @@ in {
+             ${serverConfig}
+         '';
+         User = "apache-kafka";
 -        PermissionsStartOnly = true;
+         SuccessExitStatus = "0 143";
        };
 -      preStart = ''
--        mkdir -p ${cfg.logDir}
--        chown alerta:alerta ${cfg.logDir}
+-        mkdir -m 0700 -p ${concatStringsSep " " cfg.logDirs}
+-        if [ "$(id -u)" = 0 ]; then
+-           chown apache-kafka ${concatStringsSep " " cfg.logDirs};
+-        fi
 -      '';
      };
  
-     environment.systemPackages = [ pkgs.python36Packages.alerta ];
+   };
