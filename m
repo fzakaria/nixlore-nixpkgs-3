@@ -1,24 +1,35 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kde-applications: 18.12.1 -> 18.12.3
-Date: Sat, 23 Feb 2019 18:00:00 +0000
-Message-ID: <56155.rc259587241@nixpkgs.nixlore.dev>
-In-Reply-To: <56155.patch.8be962f65970@nixpkgs.nixlore.dev>
-References: <56155@nixpkgs.nixlore.dev> <56155.patch.8be962f65970@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] xorg: update misc packages, fix xf86inputlibinput to use proper version
+Date: Sat, 23 Feb 2019 18:08:34 +0000
+Message-ID: <56252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56155#discussion_r259587241
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56252
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/fetch-kde-qt.sh b/maintainers/scripts/fetch-kde-qt.sh
-> @@ -38,8 +39,8 @@ gawk -F , "{ print \$1 }" $csv | sort | uniq | while read name; do
->      latestVersion=$(echo "$versions" | sort -rV | head -n 1)
->      src=$(gawk -F , "/^$name,$latestVersion,/ { print \$3 }" $csv)
->      filename=$(gawk -F , "/^$name,$latestVersion,/ { print \$4 }" $csv)
-> -    url="${src:2}"
-> -    sha256=$(nix-hash --type sha256 --base32 --flat "$src")
-> +    url="$(dirname "${src:2}")/$filename"
+###### Motivation for this change
 
-Maybe `$filename` is not safe here as the original name is modified
+Wasn't sure of fallout so sending to staging O:).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56252
+base-commit: 2adf954e846cc4f6e654c6814a7605cfe53bc003
