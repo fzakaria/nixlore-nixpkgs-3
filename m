@@ -1,42 +1,30 @@
 From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/34] nixos/slimserver: replace deprecated usage of PermissionsStartOnly see https://github.com/NixOS/nixpkgs/issues/53852
-Date: Sat, 23 Feb 2019 22:17:43 +0000
-Message-ID: <56265.patch.d33c64eec862@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/34] nixos/scollector: replace deprecated usage of PermissionsStartOnly see https://github.com/NixOS/nixpkgs/issues/53852
+Date: Sat, 23 Feb 2019 22:17:44 +0000
+Message-ID: <56265.patch.cdcc50484812@nixpkgs.nixlore.dev>
 In-Reply-To: <56265@nixpkgs.nixlore.dev>
 References: <56265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56265/commits/d33c64eec862abe88fd4fdce6177c48d6f195bf8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56265/commits/cdcc50484812443b38f8dd23b7aa429b6da41b6a
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/audio/slimserver.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ nixos/modules/services/monitoring/scollector.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/nixos/modules/services/audio/slimserver.nix b/nixos/modules/services/audio/slimserver.nix
-index 640403d2c97d..8f94a2b49404 100644
---- a/nixos/modules/services/audio/slimserver.nix
-+++ b/nixos/modules/services/audio/slimserver.nix
-@@ -42,15 +42,17 @@ in {
+diff --git a/nixos/modules/services/monitoring/scollector.nix b/nixos/modules/services/monitoring/scollector.nix
+index fbded746a5f7..dc0899c7e684 100644
+--- a/nixos/modules/services/monitoring/scollector.nix
++++ b/nixos/modules/services/monitoring/scollector.nix
+@@ -116,7 +116,6 @@ in {
+       path = [ pkgs.coreutils pkgs.iproute ];
  
-   config = mkIf cfg.enable {
- 
-+    systemd.tmpfiles.rules = [
-+      "d '${cfg.dataDir}' - slimserver slimserver - -"
-+    ];
-+
-     systemd.services.slimserver = {
-       after = [ "network.target" ];
-       description = "Slim Server for Logitech Squeezebox Players";
-       wantedBy = [ "multi-user.target" ];
- 
--      preStart = "mkdir -p ${cfg.dataDir} && chown -R slimserver:slimserver ${cfg.dataDir}";
        serviceConfig = {
-         User = "slimserver";
 -        PermissionsStartOnly = true;
-         # Issue 40589: Disable broken image/video support (audio still works!)
-         ExecStart = "${cfg.package}/slimserver.pl --logdir ${cfg.dataDir}/logs --prefsdir ${cfg.dataDir}/prefs --cachedir ${cfg.dataDir}/cache --noimage --novideo";
-       };
+         User = cfg.user;
+         Group = cfg.group;
+         ExecStart = "${cfg.package.bin}/bin/scollector -conf=${conf} ${lib.concatStringsSep " " cfg.extraOpts}";
