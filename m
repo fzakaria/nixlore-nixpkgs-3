@@ -1,19 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: gnome3 improvements
-Date: Fri, 22 Feb 2019 22:00:29 +0000
-Message-ID: <247.c466562975@nixpkgs.nixlore.dev>
+Date: Sat, 23 Feb 2019 13:07:40 +0000
+Message-ID: <247.c466647092@nixpkgs.nixlore.dev>
 In-Reply-To: <247@nixpkgs.nixlore.dev>
 References: <247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247#issuecomment-466562975
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247#issuecomment-466647092
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Personally, I have not encountered these problems but feel free to open issues and we will triage it.
-
-As for `config.firefox.enableGnomeExtensions` only enables the native host connector – you will still need to install the [browser extension](https://addons.mozilla.org/en-US/firefox/addon/gnome-shell-integration/) and enable the daemon:
-
-https://github.com/NixOS/nixpkgs/blob/23453d2d8c7189d479e26de0cf87906cb5189870/pkgs/desktops/gnome-3/extensions/chrome-gnome-shell/default.nix#L37
+I have an issue with `gnome-boxes`. After my (unstable) NixOS system is updated I cannot start my virtual machines anymore because the configuration files reference old paths for qemu in `/nix/store`. I have to manually edit the configuration files to update the qemu path so the new location is seen.
