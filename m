@@ -1,15 +1,16 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anki: 2.1.8 -> 2.1.9
-Date: Sat, 23 Feb 2019 15:06:33 +0000
-Message-ID: <56240.c466660415@nixpkgs.nixlore.dev>
-In-Reply-To: <56240@nixpkgs.nixlore.dev>
-References: <56240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Hostapd bump
+Date: Sat, 23 Feb 2019 15:10:27 +0000
+Message-ID: <56087.c466660692@nixpkgs.nixlore.dev>
+In-Reply-To: <56087@nixpkgs.nixlore.dev>
+References: <56087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56240#issuecomment-466660415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56087#issuecomment-466660692
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamcofborg build anki
+I'm kind of surprised so little depends on wpa_supplicant.
+@vcunat Are you okay with merging this? It looks okay to me, but I didn't test it.
