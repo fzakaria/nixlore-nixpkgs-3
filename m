@@ -1,148 +1,209 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/12] pkgs/top-level: add `config.extraScope` to influence the scope of `callPackage`
-Date: Sat, 23 Feb 2019 03:46:44 +0000
-Message-ID: <56227.patch.875600e7aa93@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/12] [DO NOT MERGE] pkgs/top-level: turn `localSystem` and `crossSystem` into `config` options
+Date: Sat, 23 Feb 2019 03:46:45 +0000
+Message-ID: <56227.patch.5a455a58aae1@nixpkgs.nixlore.dev>
 In-Reply-To: <56227@nixpkgs.nixlore.dev>
 References: <56227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56227/commits/875600e7aa934a675ea0ee68ad05c26bb4cdca47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56227/commits/5a455a58aae1a394ab139265ff046f621bd21a37
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This mechanism is a cheap and simple alternative to overlays for when you
-don't want to touch the global scope of `pkgs` but you want to override
-scopes of all packages produced by `callPackage`.
+... and use module magic to rename `config.platform` option into
+`config.localSystem.platform`.
 
-For instance:
-
-- you want to make all packages to depend on `libressl` instead of `openssl`,
-  but you want to keep the vanilla `openssl` available as `pkgs.openssl`;
-
-- you want to set the default value for some option like `x11Support` for all
-  packages all at once.
+This removes `crossSystem ? localSystem` line because it was unused, it also was
+semantically confusing as witnessed by the new comment about congruence in
+this patch.
 ---
- pkgs/top-level/config.nix  | 41 ++++++++++++++++++++++++++++++++++++++
- pkgs/top-level/default.nix |  1 +
- pkgs/top-level/splice.nix  |  6 +++---
- pkgs/top-level/stage.nix   |  9 ++++++++-
- 4 files changed, 53 insertions(+), 4 deletions(-)
+ pkgs/top-level/config.nix  | 35 ++++++++++++++++++++++++++++++++---
+ pkgs/top-level/default.nix | 28 ++++++++++------------------
+ pkgs/top-level/impure.nix  | 33 ++++++++++++++++-----------------
+ 3 files changed, 58 insertions(+), 38 deletions(-)
 
 diff --git a/pkgs/top-level/config.nix b/pkgs/top-level/config.nix
-index 3e0ee42809f5..5287109728e6 100644
+index 5287109728e6..703b2d22354d 100644
 --- a/pkgs/top-level/config.nix
 +++ b/pkgs/top-level/config.nix
-@@ -149,6 +149,47 @@ let
-       feature = "run <literal>checkPhase</literal> by default";
+@@ -1,6 +1,6 @@
+ # This file defines the structure of the `config` nixpkgs option.
+ 
+-{ lib, config, ... }:
++{ lib, options, config, ... }:
+ 
+ with lib;
+ 
+@@ -31,7 +31,7 @@ let
+     default = super: {};
+   } // args);
+ 
+-  options = {
++  optionsDef = {
+ 
+     /* Internal stuff */
+ 
+@@ -47,6 +47,35 @@ let
+       internal = true;
      };
  
-+    /* callPackage scope */
++    /* System options */
 +
-+    extraScope = mkOption {
-+      type = types.attrs;
-+      default = {};
-+      example = literalExample ''
-+        {
-+          openssl = libressl;
-+          libpulseaudio = libcardiacarrest;
-+        }
-+      '';
-+      description = ''
-+        Extra scope to supply to all <literal>callPackages</literal> calls.
-+
-+        This mechanism is a cheap and simple alternative to overlays for when
-+        you don't want to touch the global scope of <literal>pkgs</literal> but
-+        you want to override scopes of all packages produced by
-+        <literal>callPackage</literal>.
-+
-+        For instance:
-+        <itemizedlist>
-+          <listitem><para>
-+            you want to make all packages to depend on <literal>libressl</literal>
-+            instead of <literal>openssl</literal>, but you want to keep the
-+            vanilla <literal>openssl</literal> available as
-+            <literal>pkgs.openssl</literal>;
-+          </para></listitem>
-+          <listitem><para>
-+            you want to set the default value for some option like
-+            <literal>x11Support</literal> for all packages all at
-+            once.
-+          </para></listitem>
-+        </itemizedlist>
-+
-+        Changing this to a non-default value will void your warranty! That is,
-+        at the very least, you will not be able to benefit from Hydra binary
-+        cache. It is also entirely possible (likely, even) that your system will
-+        not even build.
-+      '';
++    platform = mkOption {
++      type = types.uniq types.unspecified;
++      description = "Local platform override";
 +    };
 +
-   };
++    localSystem = mkOption {
++      type = types.attrs;
++      # Allow setting the platform in the config file. This take precedence over
++      # the inferred platform, but not over an explicitly passed-in one.
++      apply = x: lib.systems.elaborate
++        (x // lib.optionalAttrs options.platform.isDefined config.platform);
++      description = "Local system";
++    };
++
++    # FIXME! NOTE: Not all functions are congruent in Nix, @oxij really hopes this is just a bug
++    # > $ nix-instantiate --eval -E 'with import ./lib; let f = systems.elaborate; x = { system = "x86_64-linux"; }; in f x == f x'
++    # > false
++    # This means that we have to hack around this bug to assign (!) `crossSystem` to `config.localSystem` by default
++    # else `crossSystem != localSystem` check in ../stdenv/default.nix will always be `true`,
++    # which would in turn cause stdenv to try to cross compile to our own platform, stdenv was not made for that.
++    # Hence we have to use the `apply` implementation below.
++    crossSystem = mkOption {
++      type = types.nullOr types.attrs;
++      apply = x: if x == null then config.localSystem else lib.systems.elaborate x;
++      description = "Cross system";
++    };
++
+     /* Config options */
+ 
+     inHydra = mkMeta {
+@@ -194,6 +223,6 @@ let
  
  in {
+ 
+-  inherit options;
++  options = optionsDef;
+ 
+ }
 diff --git a/pkgs/top-level/default.nix b/pkgs/top-level/default.nix
-index 075bc431321d..070ec25e606a 100644
+index 070ec25e606a..dea5d43bc5b6 100644
 --- a/pkgs/top-level/default.nix
 +++ b/pkgs/top-level/default.nix
-@@ -126,6 +126,7 @@ in let
-   # sets. Only apply arguments which no stdenv would want to override.
-   allPackages = newArgs: import ./stage.nix ({
-     inherit lib nixpkgsFun;
-+    inherit (config) extraScope;
-   } // newArgs);
+@@ -23,7 +23,7 @@
+   localSystem
  
+ , # The system packages will ultimately be run on.
+-  crossSystem ? localSystem
++  crossSystem
+ 
+ , # List of configuration modules to apply.
+   configs ? []
+@@ -40,23 +40,9 @@
+   stdenvStages ? import ../stdenv
+ } @ args:
+ 
+-let # Rename the function arguments
+-  crossSystem0 = crossSystem;
+-
+-in let
++let
+   lib = import ../../lib;
+ 
+-  # From a minimum of `system` or `config` (actually a target triple, *not*
+-  # nixpkgs configuration), infer the other one and platform as needed.
+-  localSystem = lib.systems.elaborate (
+-    # Allow setting the platform in the config file. This take precedence over
+-    # the inferred platform, but not over an explicitly passed-in one.
+-    builtins.intersectAttrs { platform = null; } config
+-    // args.localSystem);
+-
+-  crossSystem = if crossSystem0 == null then localSystem
+-                else lib.systems.elaborate crossSystem0;
+-
+   # Massage e into a NixOS module.
+   mkModule = e: { options, ... }@args:
+     let
+@@ -85,7 +71,12 @@ in let
+   # Eval configs.
+   configEval = lib.evalModules {
+     modules = [
+-      { _module.args = { inherit pkgs; }; }
++      {
++        _module.args = { inherit pkgs; };
++      }
++      {
++        inherit localSystem crossSystem;
++      }
+       ./config.nix
+     ] ++ map mkModule configs;
+   };
+@@ -132,7 +123,8 @@ in let
    boot = import ../stdenv/booter.nix { inherit lib allPackages; };
-diff --git a/pkgs/top-level/splice.nix b/pkgs/top-level/splice.nix
-index ec6ed357c688..34a28ae1e7f4 100644
---- a/pkgs/top-level/splice.nix
-+++ b/pkgs/top-level/splice.nix
-@@ -21,7 +21,7 @@
- # For performance reasons, rather than uniformally splice in all cases, we only
- # do so when `pkgs` and `buildPackages` are distinct. The `actuallySplice`
- # parameter there the boolean value of that equality check.
--lib: pkgs: actuallySplice:
-+{ lib, pkgs, actuallySplice, extraScope }:
  
- let
- 
-@@ -126,9 +126,9 @@ in
-   # `newScope' for sets of packages in `pkgs' (see e.g. `gnome' below).
-   callPackage = pkgs.newScope {};
- 
--  callPackages = lib.callPackagesWith splicedPackagesWithXorg;
-+  callPackages = lib.callPackagesWith (splicedPackagesWithXorg // extraScope);
- 
--  newScope = extra: lib.callPackageWith (splicedPackagesWithXorg // extra);
-+  newScope = extra: lib.callPackageWith (splicedPackagesWithXorg // extraScope // extra);
- 
-   # Haskell package sets need this because they reimplement their own
-   # `newScope`.
-diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
-index 629a135be407..cef930608bfa 100644
---- a/pkgs/top-level/stage.nix
-+++ b/pkgs/top-level/stage.nix
-@@ -56,6 +56,9 @@
- , # A list of overlays (Additional `self: super: { .. }` customization
-   # functions) to be fixed together in the produced package set
-   overlays
-+
-+, # Extra scope for newScope, callPackage, and similar
-+  extraScope
- } @args:
- 
- let
-@@ -87,7 +90,11 @@ let
-     inherit (hostPlatform) system;
+   stages = stdenvStages {
+-    inherit lib localSystem crossSystem config overlays crossOverlays;
++    inherit lib config overlays crossOverlays;
++    inherit (config) localSystem crossSystem;
    };
  
--  splice = self: super: import ./splice.nix lib self (buildPackages != null);
-+  splice = self: super: import ./splice.nix {
-+    inherit lib extraScope;
-+    pkgs = self;
-+    actuallySplice = buildPackages != null;
-+  };
+   pkgs = boot stages;
+diff --git a/pkgs/top-level/impure.nix b/pkgs/top-level/impure.nix
+index 087bbcb7d234..185e3e401af3 100644
+--- a/pkgs/top-level/impure.nix
++++ b/pkgs/top-level/impure.nix
+@@ -56,19 +56,7 @@ let
  
-   allPackages = self: super:
-     let res = import ./all-packages.nix
+ in
+ 
+-{ # We combine legacy `system` and `platform` into `localSystem`, if
+-  # `localSystem` was not passed. Strictly speaking, this is pure desugar, but
+-  # it is most convient to do so before the impure `localSystem.system` default,
+-  # so we do it now.
+-  localSystem ? intersectAttrs { system = null; platform = null; } args
+-
+-, # These are needed only because nix's `--arg` command-line logic doesn't work
+-  # with unnamed parameters allowed by ...
+-  system ? localSystem.system
+-, platform ? localSystem.platform
+-, crossSystem ? null
+-
+-, # Fallback: The contents of the configuration file found at $NIXPKGS_CONFIG or
++{ # Fallback: The contents of the configuration file found at $NIXPKGS_CONFIG or
+   # $HOME/.config/nixpkgs/config.nix.
+   config ? null
+ 
+@@ -80,6 +68,13 @@ in
+   # fix-point made by Nixpkgs.
+   overlays ? overlays_
+ 
++# These are needed only because nix's `--arg` command-line logic doesn't work
++# with unnamed parameters allowed by `...`
++, system ? null
++, platform ? null
++, localSystem ? null
++, crossSystem ? null
++
+ , ...
+ } @ args:
+ 
+@@ -89,8 +84,12 @@ assert args ? localSystem -> !(args ? system || args ? platform);
+ 
+ import ./. (removeAttrs args [ "system" "platform" "config" ] // {
+   inherit configs overlays crossSystem;
+-  # Fallback: Assume we are building packages on the current (build, in GNU
+-  # Autotools parlance) system.
+-  localSystem = (if args ? localSystem then {}
+-                 else { system = builtins.currentSystem; }) // localSystem;
++
++  # Else we combine legacy `system` and `platform` into `localSystem`. Strictly
++  # speaking, this is pure desugar.
++  localSystem = args.localSystem or ({
++    # Fallback: Assume we are building packages on the current (build, in GNU
++    # Autotools parlance) system.
++    system = args.system or builtins.currentSystem;
++  } // (if args ? platform then { inherit (args) platform; } else {}));
+ })
