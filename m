@@ -1,30 +1,63 @@
 From: "pacien" <pacien.trangirard@pacien.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] matrix-synapse: register additional maintainer
-Date: Sat, 23 Feb 2019 20:07:44 +0000
-Message-ID: <56257.patch.ce62a9dd112e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] matrix-synapse: restore entry point for service
+Date: Sat, 23 Feb 2019 20:07:45 +0000
+Message-ID: <56257.patch.0c663e90326f@nixpkgs.nixlore.dev>
 In-Reply-To: <56257@nixpkgs.nixlore.dev>
 References: <56257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56257/commits/ce62a9dd112e3d9c8d9e317e87445c7df9ab79cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56257/commits/0c663e90326fa7d81a36643f9e43b8574939fea3
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/matrix-synapse/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/servers/matrix-synapse/default.nix       |  5 +++++
+ .../matrix-synapse/homeserver-script.patch    | 21 +++++++++++++++++++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/servers/matrix-synapse/homeserver-script.patch
 
 diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index 46d74c06013d..626af744e92d 100644
+index 626af744e92d..1b97e0049ed5 100644
 --- a/pkgs/servers/matrix-synapse/default.nix
 +++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -77,6 +77,6 @@ in buildPythonApplication rec {
-     homepage = https://matrix.org;
-     description = "Matrix reference homeserver";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ ralith roblabla ekleog ];
-+    maintainers = with maintainers; [ ralith roblabla ekleog pacien ];
+@@ -30,6 +30,11 @@ in buildPythonApplication rec {
+     sha256 = "1ych13x3c2cam7af4q2ariwvzwvr65g3j2x8ajjn33ydwxxbqbg6";
    };
- }
+ 
++  patches = [
++    # adds an entry point for the service
++    ./homeserver-script.patch
++  ];
++
+   propagatedBuildInputs = [
+     bcrypt
+     bleach
+diff --git a/pkgs/servers/matrix-synapse/homeserver-script.patch b/pkgs/servers/matrix-synapse/homeserver-script.patch
+new file mode 100644
+index 000000000000..95e28196a229
+--- /dev/null
++++ b/pkgs/servers/matrix-synapse/homeserver-script.patch
+@@ -0,0 +1,21 @@
++diff --git a/homeserver b/homeserver
++new file mode 120000
++index 0000000..2f1d413
++--- /dev/null
+++++ b/homeserver
++@@ -0,0 +1,1 @@
+++synapse/app/homeserver.py
++\ No newline at end of file
++diff --git a/setup.py b/setup.py
++index b00c2af..c7f6e0a 100755
++--- a/setup.py
+++++ b/setup.py
++@@ -92,6 +92,6 @@ setup(
++     include_package_data=True,
++     zip_safe=False,
++     long_description=long_description,
++-    scripts=["synctl"] + glob.glob("scripts/*"),
+++    scripts=["synctl", "homeserver"] + glob.glob("scripts/*"),
++     cmdclass={'test': TestCommand},
++ )
++
