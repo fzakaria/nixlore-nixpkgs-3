@@ -1,15 +1,37 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] csound-manual: init at 6.12.0
-Date: Sat, 23 Feb 2019 04:43:47 +0000
-Message-ID: <56163.c466616335@nixpkgs.nixlore.dev>
-In-Reply-To: <56163@nixpkgs.nixlore.dev>
-References: <56163@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnome3.mutter: add patch for upstream issue #270
+Date: Sat, 23 Feb 2019 05:06:51 +0000
+Message-ID: <56229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56163#issuecomment-466616335
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56229
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build csound-manual
+https://gitlab.gnome.org/GNOME/mutter/issues/270
+
+###### Motivation for this change
+
+Fixes direction of the desktop switching animation when using workspace grid extension with desktops arranged horizontally.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56229
+base-commit: d7806fe4ed8b82605367d77a02908705e9aac1a2
