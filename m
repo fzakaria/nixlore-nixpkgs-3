@@ -1,20 +1,15 @@
-From: "cacfd3a" <cacfd3a@users.noreply.github.com>
+From: "pjones" <pjones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OpenRA 20180307 fails to run mods on Gentoo Linux
-Date: Tue, 19 Feb 2019 17:27:09 +0000
-Message-ID: <38925.c465229942@nixpkgs.nixlore.dev>
-In-Reply-To: <38925@nixpkgs.nixlore.dev>
-References: <38925@nixpkgs.nixlore.dev>
+Subject: Re: KDE / KOrganizer Dependencies Missing
+Date: Sat, 23 Feb 2019 19:49:14 +0000
+Message-ID: <38887.c466685431@nixpkgs.nixlore.dev>
+In-Reply-To: <38887@nixpkgs.nixlore.dev>
+References: <38887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38925#issuecomment-465229942
-X-GitHub-Login: cacfd3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38887#issuecomment-466685431
+X-GitHub-Login: pjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/mono/mono/issues/6752#issuecomment-365212655
-
-Something with terminfo. Don't know what it means. But the reported fix worked for me. Run
-```export TERM=xterm```
-
-And try to run OpenRA again.
+@ttuegel @vandenoever There doesn't seem to be any documentation on how to properly install KDE applications.  Would it make sense to have meta-packages like `kontact` that installed all necessary dependencies?
