@@ -1,15 +1,23 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] charles: split into versions (major releases)
-Date: Sat, 23 Feb 2019 19:24:15 +0000
-Message-ID: <56159.c466682332@nixpkgs.nixlore.dev>
-In-Reply-To: <56159@nixpkgs.nixlore.dev>
-References: <56159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nginx: Enable TLS 1.3 support
+Date: Sat, 23 Feb 2019 19:28:46 +0000
+Message-ID: <56233.rc259590174@nixpkgs.nixlore.dev>
+In-Reply-To: <56233.rc259582692@nixpkgs.nixlore.dev>
+References: <56233@nixpkgs.nixlore.dev> <56233.rc259582692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56159#issuecomment-466682332
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56233#discussion_r259590174
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, should be rewritten now according to terraform ! :) (I hope at least?)
+> diff --git a/nixos/doc/manual/release-notes/rl-1903.xml b/nixos/doc/manual/release-notes/rl-1903.xml
+> @@ -645,6 +645,9 @@
+>         This may break some older applications that still rely on those symbols.
+>         An upgrade guide can be found <link xlink:href="https://www.open-mpi.org/faq/?category=mpi-removed">here</link>.
+>       </para>
+> +    <para>
+> +     The nginx now relies on OpenSSL 1.1 and supports TLS 1.3 by default. You can change the supported protocols using <xref linkend="opt-services.nginx.sslProtocols"/>
+
+It always required OpenSSL, we just switched from 1.0 to 1.1 branch.
