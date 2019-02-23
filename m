@@ -1,35 +1,39 @@
-From: "Dlahacz" <Dlahacz@users.noreply.github.com>
+From: "David Gazdos" <david@gazdos.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] trezor: adding glibcLocales to build inputs
-Date: Sat, 23 Feb 2019 21:57:34 +0000
-Message-ID: <56262@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] trezor: adding glibcLocales to build inputs
+Date: Sat, 23 Feb 2019 21:57:35 +0000
+Message-ID: <56262.patch.f96605483de8@nixpkgs.nixlore.dev>
+In-Reply-To: <56262@nixpkgs.nixlore.dev>
+References: <56262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56262/commits/f96605483de8ef22c3c9e76adede08a38771bbb9
 X-GitHub-Login: Dlahacz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I could not build new version without glibcLocales.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/trezor/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56262
-base-commit: fae3c6fb9efb4a742d706a18a82087870720f3e0
+diff --git a/pkgs/development/python-modules/trezor/default.nix b/pkgs/development/python-modules/trezor/default.nix
+index 7808eb359326..31dfd13e72a4 100644
+--- a/pkgs/development/python-modules/trezor/default.nix
++++ b/pkgs/development/python-modules/trezor/default.nix
+@@ -10,6 +10,7 @@
+ , construct
+ , libusb1
+ , rlp
++, glibcLocales
+ }:
+ 
+ buildPythonPackage rec {
+@@ -23,7 +24,7 @@ buildPythonPackage rec {
+     sha256 = "6043f321d856e1b45b9df0c37810264f08d065bb56cd999f61a05fe2906e9e18";
+   };
+ 
+-  propagatedBuildInputs = [ typing-extensions protobuf hidapi ecdsa mnemonic requests pyblake2 click construct libusb1 rlp ];
++  propagatedBuildInputs = [ typing-extensions protobuf hidapi ecdsa mnemonic requests pyblake2 click construct libusb1 rlp glibcLocales ];
+ 
+   # build requires UTF-8 locale
+   LANG = "en_US.UTF-8";
