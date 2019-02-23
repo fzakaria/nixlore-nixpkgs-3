@@ -1,38 +1,37 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnutar: 1.31 -> 1.32
-Date: Sat, 23 Feb 2019 17:20:04 +0000
-Message-ID: <56251@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnutar: 1.31 -> 1.32
+Date: Sat, 23 Feb 2019 17:20:05 +0000
+Message-ID: <56251.patch.7f91e5fb0372@nixpkgs.nixlore.dev>
+In-Reply-To: <56251@nixpkgs.nixlore.dev>
+References: <56251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56251/commits/7f91e5fb037298c0cfd3f2899461e891cfae77b8
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://lists.gnu.org/archive/html/info-gnu/2019-02/msg00010.html
-
-* Not sure if Darwin fixup is needed, likely harmless if not
-  but might be good to check.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/archivers/gnutar/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56251
-base-commit: 2adf954e846cc4f6e654c6814a7605cfe53bc003
+diff --git a/pkgs/tools/archivers/gnutar/default.nix b/pkgs/tools/archivers/gnutar/default.nix
+index a6f5052ad08a..8730eaf12cc0 100644
+--- a/pkgs/tools/archivers/gnutar/default.nix
++++ b/pkgs/tools/archivers/gnutar/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "gnutar-${version}";
+-  version = "1.31";
++  version = "1.32";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/tar/tar-${version}.tar.xz";
+-    sha256 = "1h9dxhjhz1jnyhmh6jfhqw1g1sxqbg3cd32vpwg7x2xxxqffzwrp";
++    sha256 = "1n7xy657ii0sa42zx6944v2m4v9qrh6sqgmw17l3nch3y43sxlyh";
+   };
+ 
+   # avoid retaining reference to CF during stdenv bootstrap
