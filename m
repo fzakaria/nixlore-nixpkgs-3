@@ -1,18 +1,33 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wire-desktop: Only blank window shown
-Date: Sat, 23 Feb 2019 00:58:26 +0000
-Message-ID: <56224.c466598394@nixpkgs.nixlore.dev>
-In-Reply-To: <56224@nixpkgs.nixlore.dev>
-References: <56224@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] esphome: 1.10.1 -> 1.11.1
+Date: Sat, 23 Feb 2019 01:11:11 +0000
+Message-ID: <56225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56224#issuecomment-466598394
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56225
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-btw if you want to check if that fixed it you can do
-```
-nix run -f "https://github.com/NixOS/nixpkgs/archive/release-18.09.tar.gz" wire-desktop
-```
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56225
+base-commit: 7498aff7d81debf98c77c95d094de178740a43da
