@@ -1,35 +1,57 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.stdlib-shims: init at 0.1.0
-Date: Sat, 23 Feb 2019 15:16:25 +0000
-Message-ID: <56246@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.stdlib-shims: init at 0.1.0
+Date: Sat, 23 Feb 2019 15:16:26 +0000
+Message-ID: <56246.patch.76966c8af1f9@nixpkgs.nixlore.dev>
+In-Reply-To: <56246@nixpkgs.nixlore.dev>
+References: <56246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56246/commits/76966c8af1f91d6a5436f288f71486f8eb2e5fc4
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Use the new stdlib with old OCaml versions.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../ocaml-modules/stdlib-shims/default.nix     | 18 ++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix              |  2 ++
+ 2 files changed, 20 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/stdlib-shims/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56246
-base-commit: 0379e97193d6311e0bfb248937257c0025c9a0fc
+diff --git a/pkgs/development/ocaml-modules/stdlib-shims/default.nix b/pkgs/development/ocaml-modules/stdlib-shims/default.nix
+new file mode 100644
+index 000000000000..d76ec29e63aa
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/stdlib-shims/default.nix
+@@ -0,0 +1,18 @@
++{ buildDunePackage, lib, fetchurl, ocaml }:
++
++buildDunePackage rec {
++  pname = "stdlib-shims";
++  version = "0.1.0";
++  src = fetchurl {
++    url = "https://github.com/ocaml/${pname}/releases/download/${version}/${pname}-${version}.tbz";
++    sha256 = "1jv6yb47f66239m7hsz7zzw3i48mjpbvfgpszws48apqx63wjwsk";
++  };
++  minimumOCamlVersion = "4.02";
++  doCheck = true;
++  meta = {
++    description = "Shims for forward-compatibility between versions of the OCaml standard library";
++    homepage = "https://github.com/ocaml/stdlib-shims";
++    inherit (ocaml.meta) license;
++    maintainers = [ lib.maintainers.vbgl ];
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 1541bb12ee1b..76de3197b1dc 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -709,6 +709,8 @@ let
+ 
+     ssl = callPackage ../development/ocaml-modules/ssl { };
+ 
++    stdlib-shims = callPackage ../development/ocaml-modules/stdlib-shims { };
++
+     stog = callPackage ../applications/misc/stog { };
+ 
+     stringext = callPackage ../development/ocaml-modules/stringext { };
