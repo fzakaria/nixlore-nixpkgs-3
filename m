@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc: fix cross-build
-Date: Sat, 23 Feb 2019 15:29:46 +0000
-Message-ID: <56235.c466662105@nixpkgs.nixlore.dev>
-In-Reply-To: <56235@nixpkgs.nixlore.dev>
-References: <56235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anki: 2.1.8 -> 2.1.9
+Date: Sat, 23 Feb 2019 15:35:45 +0000
+Message-ID: <56240.c466662573@nixpkgs.nixlore.dev>
+In-Reply-To: <56240@nixpkgs.nixlore.dev>
+References: <56240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56235#issuecomment-466662105
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56240#issuecomment-466662573
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did some very basic tests of running cross-compiled binaries with this, but not even any locale so far.
+anki was already failing on darwin before this patch
