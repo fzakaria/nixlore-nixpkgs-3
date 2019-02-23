@@ -1,209 +1,211 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] [DO NOT MERGE] pkgs/top-level: turn `localSystem` and `crossSystem` into `config` options
-Date: Sat, 23 Feb 2019 03:46:45 +0000
-Message-ID: <56227.patch.5a455a58aae1@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] [DO NOT MERGE] pkgs/top-level: introduce Gentoo-like global USE flags
+Date: Sat, 23 Feb 2019 03:46:46 +0000
+Message-ID: <56227.patch.a043d6af4406@nixpkgs.nixlore.dev>
 In-Reply-To: <56227@nixpkgs.nixlore.dev>
 References: <56227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56227/commits/5a455a58aae1a394ab139265ff046f621bd21a37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56227/commits/a043d6af44061455f8247db81151b9c699bc653a
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-... and use module magic to rename `config.platform` option into
-`config.localSystem.platform`.
+This uses the above `nixpkgs.config` infra to make `nixpkgs.config.use` option
+set that influences the default scope of `callPackage` and etc, thus
+implementing Gentoo-like use flags.
 
-This removes `crossSystem ? localSystem` line because it was unused, it also was
-semantically confusing as witnessed by the new comment about congruence in
-this patch.
+Note that the whole point of use-flags is that they cover use cases not covered
+by overlays and overrides. For instance, it is very hard to maintain a working
+overlay of headless packages (as `minimal.nix` profile of NixOS dutifully
+demonstrates, see #29135 for more discussion), but it is almost trivial to make
+such a thing using use-flags.
+
+Moreover, influencing the default scope of `callPackage` and etc allows one to
+override all packages in `pkgs` all at once while keeping `pkgs` scope as-is.
+For instance, by setting `x11Support = false` in `callPackage` scope one
+will (in the ideal world, Nixpkgs' reality is much more cruel, see the actual
+patch) disable X11 support in all the packages while keeping, e.g. `libX11`
+available. The combination of these two properties
+(influencing all the packages while keeping the `pkgs` scope) is impossible to
+achieve with overlays without manually overriding almost every single package in
+scope.
 ---
- pkgs/top-level/config.nix  | 35 ++++++++++++++++++++++++++++++++---
- pkgs/top-level/default.nix | 28 ++++++++++------------------
- pkgs/top-level/impure.nix  | 33 ++++++++++++++++-----------------
- 3 files changed, 58 insertions(+), 38 deletions(-)
+ pkgs/top-level/config.nix | 152 ++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 152 insertions(+)
 
 diff --git a/pkgs/top-level/config.nix b/pkgs/top-level/config.nix
-index 5287109728e6..703b2d22354d 100644
+index 703b2d22354d..839035850b4f 100644
 --- a/pkgs/top-level/config.nix
 +++ b/pkgs/top-level/config.nix
-@@ -1,6 +1,6 @@
- # This file defines the structure of the `config` nixpkgs option.
- 
--{ lib, config, ... }:
-+{ lib, options, config, ... }:
- 
- with lib;
- 
-@@ -31,7 +31,7 @@ let
+@@ -31,6 +31,20 @@ let
      default = super: {};
    } // args);
  
--  options = {
-+  optionsDef = {
++  mkUse = args: mkMassRebuild (builtins.removeAttrs args [ "extra" ] // {
++    description = (args.description or ''
++      Whether to enable ${args.feature} support for nixpkgs packages.
++    '');
++  }) // {
++    extra = args.extra or (x: {});
++  };
++
++  # Flipped optionalAttrs variants for convenience
++  whenEnabled = args: value: lib.optionalAttrs value args;
++  whenDisabled = args: value: lib.optionalAttrs (!value) args;
++
++  use = config.use;
++
+   optionsDef = {
  
      /* Internal stuff */
- 
-@@ -47,6 +47,35 @@ let
-       internal = true;
+@@ -219,10 +233,148 @@ let
+       '';
      };
  
-+    /* System options */
++    /* Nixpkgs's equivalent of Gentoo's global USE flags (https://gentoo.org/support/use-flags/).
++     *
++     * To users. Changing any these to a non-default value will void your
++     * warranty! (Especially if you change more than one flag at the same time.
++     * Most packages are not tested in non-default configurations.) See the
++     * description of `extraScope` option above, these flags influence its
++     * value.
++     *
++     * To developers. When adding a new flag here consult the link above,
++     * everything that has a Gentoo eqivalent should probably use the same name.
++     */
++    use = {
 +
-+    platform = mkOption {
-+      type = types.uniq types.unspecified;
-+      description = "Local platform override";
++      headless = mkUse {
++        default = false;
++        description = "Whether to build nixpkgs packages for a headless system.";
++      };
++
++      /* Graphical toolkits */
++
++      noGraphics = mkUse {
++        default = use.headless;
++        description = "Whether to build nixpkgs without support for any graphical toolkits.";
++      };
++
++      X = mkUse {
++        feature = "X11";
++        default = !use.noGraphics;
++        extra = whenDisabled {
++          x11Support = false;
++          withX = false;
++        };
++      };
++
++      wayland = mkUse {
++        feature = "Wayland";
++        default = !use.noGraphics;
++        extra = whenDisabled {
++          waylandSupport = false;
++          withWayland = false;
++        };
++      };
++
++      gtk = mkUse {
++        feature = "GTK";
++        default = use.X || use.wayland;
++        extra = whenDisabled {
++          withGtk = false;
++          gtkSupport = false;
++          withGtk2 = false;
++          gtk2Support = false;
++          withGtk3 = false;
++          gtk3Support = false;
++          gtk2 = null;
++          gtk3 = null;
++        };
++      };
++
++      qt = mkUse {
++        feature = "Qt";
++        default = use.X || use.wayland;
++        extra = whenDisabled {
++          withQt = false;
++          qtSupport = false;
++          withQt3 = false;
++          qt3Support = false;
++          withQt4 = false;
++          qt4Support = false;
++          withQt5 = false;
++          qt5Support = false;
++          qt3 = null;
++          qt4 = null;
++          qt5 = null;
++        };
++      };
++
++      /* Audio stuff */
++
++      noAudio = mkUse {
++        default = use.headless;
++        description = "Whether to build nixpkgs without support for any audio toolkits.";
++      };
++
++      alsa = mkUse {
++        feature = "ALSA";
++        default = !use.noAudio && config.localSystem.isLinux;
++        defaultText = "!noAudio && isLinux";
++        extra = whenDisabled {
++          alsaSupport = false;
++          withAlsa = false;
++          alsaLib = null;
++        };
++      };
++
++      pulseaudio = mkUse {
++        feature = "PulseAudio";
++        default = !use.noAudio;
++        defaultText = "!noAudio";
++        extra = whenDisabled {
++          pulseSupport = false;
++          withPulse = false;
++          pulseaudioSupport = false;
++          withPulseAudio = false;
++          libpulseaudio = null;
++          pulseaudio = null;
++          pulseaudioFull = null;
++        };
++      };
++
++      /* Desktop environment integration */
++
++      gnome = mkUse {
++        feature = "GNOME integration";
++        default = use.gtk;
++        extra = whenDisabled {
++          gnomeSupport = false;
++          withGnome = false;
++        };
++      };
++
++      kde = mkUse {
++        feature = "KDE integration";
++        default = use.qt;
++        extra = whenDisabled {
++          withKDE = false;
++        };
++      };
++
 +    };
 +
-+    localSystem = mkOption {
-+      type = types.attrs;
-+      # Allow setting the platform in the config file. This take precedence over
-+      # the inferred platform, but not over an explicitly passed-in one.
-+      apply = x: lib.systems.elaborate
-+        (x // lib.optionalAttrs options.platform.isDefined config.platform);
-+      description = "Local system";
-+    };
-+
-+    # FIXME! NOTE: Not all functions are congruent in Nix, @oxij really hopes this is just a bug
-+    # > $ nix-instantiate --eval -E 'with import ./lib; let f = systems.elaborate; x = { system = "x86_64-linux"; }; in f x == f x'
-+    # > false
-+    # This means that we have to hack around this bug to assign (!) `crossSystem` to `config.localSystem` by default
-+    # else `crossSystem != localSystem` check in ../stdenv/default.nix will always be `true`,
-+    # which would in turn cause stdenv to try to cross compile to our own platform, stdenv was not made for that.
-+    # Hence we have to use the `apply` implementation below.
-+    crossSystem = mkOption {
-+      type = types.nullOr types.attrs;
-+      apply = x: if x == null then config.localSystem else lib.systems.elaborate x;
-+      description = "Cross system";
-+    };
-+
-     /* Config options */
- 
-     inHydra = mkMeta {
-@@ -194,6 +223,6 @@ let
+   };
  
  in {
  
--  inherit options;
-+  options = optionsDef;
+   options = optionsDef;
  
++  config = {
++    extraScope = lib.foldl' (acc: x: acc // x) {} (lib.mapAttrsToList (n: v: v.extra use.${n}) options.use);
++  };
++
++  imports = [
++    (mkAliasOptionModule [ "use" "x11" ] [ "use" "X" ])
++  ];
++
  }
-diff --git a/pkgs/top-level/default.nix b/pkgs/top-level/default.nix
-index 070ec25e606a..dea5d43bc5b6 100644
---- a/pkgs/top-level/default.nix
-+++ b/pkgs/top-level/default.nix
-@@ -23,7 +23,7 @@
-   localSystem
- 
- , # The system packages will ultimately be run on.
--  crossSystem ? localSystem
-+  crossSystem
- 
- , # List of configuration modules to apply.
-   configs ? []
-@@ -40,23 +40,9 @@
-   stdenvStages ? import ../stdenv
- } @ args:
- 
--let # Rename the function arguments
--  crossSystem0 = crossSystem;
--
--in let
-+let
-   lib = import ../../lib;
- 
--  # From a minimum of `system` or `config` (actually a target triple, *not*
--  # nixpkgs configuration), infer the other one and platform as needed.
--  localSystem = lib.systems.elaborate (
--    # Allow setting the platform in the config file. This take precedence over
--    # the inferred platform, but not over an explicitly passed-in one.
--    builtins.intersectAttrs { platform = null; } config
--    // args.localSystem);
--
--  crossSystem = if crossSystem0 == null then localSystem
--                else lib.systems.elaborate crossSystem0;
--
-   # Massage e into a NixOS module.
-   mkModule = e: { options, ... }@args:
-     let
-@@ -85,7 +71,12 @@ in let
-   # Eval configs.
-   configEval = lib.evalModules {
-     modules = [
--      { _module.args = { inherit pkgs; }; }
-+      {
-+        _module.args = { inherit pkgs; };
-+      }
-+      {
-+        inherit localSystem crossSystem;
-+      }
-       ./config.nix
-     ] ++ map mkModule configs;
-   };
-@@ -132,7 +123,8 @@ in let
-   boot = import ../stdenv/booter.nix { inherit lib allPackages; };
- 
-   stages = stdenvStages {
--    inherit lib localSystem crossSystem config overlays crossOverlays;
-+    inherit lib config overlays crossOverlays;
-+    inherit (config) localSystem crossSystem;
-   };
- 
-   pkgs = boot stages;
-diff --git a/pkgs/top-level/impure.nix b/pkgs/top-level/impure.nix
-index 087bbcb7d234..185e3e401af3 100644
---- a/pkgs/top-level/impure.nix
-+++ b/pkgs/top-level/impure.nix
-@@ -56,19 +56,7 @@ let
- 
- in
- 
--{ # We combine legacy `system` and `platform` into `localSystem`, if
--  # `localSystem` was not passed. Strictly speaking, this is pure desugar, but
--  # it is most convient to do so before the impure `localSystem.system` default,
--  # so we do it now.
--  localSystem ? intersectAttrs { system = null; platform = null; } args
--
--, # These are needed only because nix's `--arg` command-line logic doesn't work
--  # with unnamed parameters allowed by ...
--  system ? localSystem.system
--, platform ? localSystem.platform
--, crossSystem ? null
--
--, # Fallback: The contents of the configuration file found at $NIXPKGS_CONFIG or
-+{ # Fallback: The contents of the configuration file found at $NIXPKGS_CONFIG or
-   # $HOME/.config/nixpkgs/config.nix.
-   config ? null
- 
-@@ -80,6 +68,13 @@ in
-   # fix-point made by Nixpkgs.
-   overlays ? overlays_
- 
-+# These are needed only because nix's `--arg` command-line logic doesn't work
-+# with unnamed parameters allowed by `...`
-+, system ? null
-+, platform ? null
-+, localSystem ? null
-+, crossSystem ? null
-+
- , ...
- } @ args:
- 
-@@ -89,8 +84,12 @@ assert args ? localSystem -> !(args ? system || args ? platform);
- 
- import ./. (removeAttrs args [ "system" "platform" "config" ] // {
-   inherit configs overlays crossSystem;
--  # Fallback: Assume we are building packages on the current (build, in GNU
--  # Autotools parlance) system.
--  localSystem = (if args ? localSystem then {}
--                 else { system = builtins.currentSystem; }) // localSystem;
-+
-+  # Else we combine legacy `system` and `platform` into `localSystem`. Strictly
-+  # speaking, this is pure desugar.
-+  localSystem = args.localSystem or ({
-+    # Fallback: Assume we are building packages on the current (build, in GNU
-+    # Autotools parlance) system.
-+    system = args.system or builtins.currentSystem;
-+  } // (if args ? platform then { inherit (args) platform; } else {}));
- })
