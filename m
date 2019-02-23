@@ -1,36 +1,31 @@
 From: "Anton-Latukha" <anton.latukha@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] handbrake: 1.2.1 -> 1.2.2
-Date: Sat, 23 Feb 2019 19:22:41 +0000
-Message-ID: <56256.patch.a541cf884b7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] handbrake: rm callPackage dep
+Date: Sat, 23 Feb 2019 19:22:42 +0000
+Message-ID: <56256.patch.997be7558687@nixpkgs.nixlore.dev>
 In-Reply-To: <56256@nixpkgs.nixlore.dev>
 References: <56256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56256/commits/a541cf884b7c247247ee3607729979c0abf65211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56256/commits/997be7558687e71a639bde262d7b9204eb0f8c59
 X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/handbrake/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/video/handbrake/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/video/handbrake/default.nix b/pkgs/applications/video/handbrake/default.nix
-index b17ba7e19f46..1bede76cfb81 100644
+index 1bede76cfb81..77ee2bc10f89 100644
 --- a/pkgs/applications/video/handbrake/default.nix
 +++ b/pkgs/applications/video/handbrake/default.nix
-@@ -30,11 +30,11 @@
+@@ -3,7 +3,7 @@
+ # Derivation patches HandBrake to use Nix closure dependencies.
+ #
  
- stdenv.mkDerivation rec {
-   pname = "handbrake";
--  version = "1.2.1";
-+  version = "1.2.2";
- 
-   src = fetchurl {
-     url = ''https://download2.handbrake.fr/${version}/HandBrake-${version}-source.tar.bz2'';
--    sha256 = "0gbqzar49c8ygz6chnsz65xgsdcwr60lbc8ivnw8i6xjggn6wc80";
-+    sha256 = "0k2yaqy7zi06k8mkp9az2mn9dlgj3a1339vacakfh2nn2zsics6z";
-   };
- 
-   nativeBuildInputs = [
+-{ stdenv, lib, fetchurl, callPackage,
++{ stdenv, lib, fetchurl,
+   # Main build tools
+   python2, pkgconfig, autoconf, automake, cmake, nasm, libtool, m4,
+   # Processing, video codecs, containers
