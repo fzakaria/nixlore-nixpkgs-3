@@ -1,40 +1,54 @@
 From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/34] nixos/minidlna: replace deprecated usage of PermissionsStartOnly see https://github.com/NixOS/nixpkgs/issues/53852
-Date: Sat, 23 Feb 2019 22:17:37 +0000
-Message-ID: <56265.patch.93235b8a858c@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/34] nixos/hbase: replace deprecated usage of PermissionsStartOnly see https://github.com/NixOS/nixpkgs/issues/53852
+Date: Sat, 23 Feb 2019 22:17:38 +0000
+Message-ID: <56265.patch.c7481e6340a4@nixpkgs.nixlore.dev>
 In-Reply-To: <56265@nixpkgs.nixlore.dev>
 References: <56265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56265/commits/93235b8a858cd673822fcf310962857059caf6b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56265/commits/c7481e6340a4eb771d2cc0a057ef4676a377486e
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/minidlna.nix | 8 +-------
- 1 file changed, 1 insertion(+), 7 deletions(-)
+ nixos/modules/services/databases/hbase.nix | 17 +++++------------
+ 1 file changed, 5 insertions(+), 12 deletions(-)
 
-diff --git a/nixos/modules/services/networking/minidlna.nix b/nixos/modules/services/networking/minidlna.nix
-index 1858f03cac1f..ed0c1044a570 100644
---- a/nixos/modules/services/networking/minidlna.nix
-+++ b/nixos/modules/services/networking/minidlna.nix
-@@ -98,16 +98,10 @@ in
-         wantedBy = [ "multi-user.target" ];
-         after = [ "network.target" "local-fs.target" ];
+diff --git a/nixos/modules/services/databases/hbase.nix b/nixos/modules/services/databases/hbase.nix
+index 52f2d95b4e00..589c8cf5ec80 100644
+--- a/nixos/modules/services/databases/hbase.nix
++++ b/nixos/modules/services/databases/hbase.nix
+@@ -94,6 +94,11 @@ in {
  
--        preStart =
--          ''
--            mkdir -p /var/cache/minidlna
--            chown -R minidlna:minidlna /var/cache/minidlna
--          '';
+   config = mkIf config.services.hbase.enable {
+ 
++    systemd.tmpfiles.rules = [
++      "d '${cfg.dataDir}' - ${cfg.user} ${cfg.group} - -"
++      "d '${cfg.logDir}' - ${cfg.user} ${cfg.group} - -"
++    ];
++
+     systemd.services.hbase = {
+       description = "HBase Server";
+       wantedBy = [ "multi-user.target" ];
+@@ -103,19 +108,7 @@ in {
+         HBASE_LOG_DIR = cfg.logDir;
+       };
+ 
+-      preStart =
+-        ''
+-        mkdir -p ${cfg.dataDir};
+-        mkdir -p ${cfg.logDir};
 -
-         serviceConfig =
-           { User = "minidlna";
-             Group = "minidlna";
--            PermissionsStartOnly = true;
-+            CacheDirectory = "minidlna";
-             RuntimeDirectory = "minidlna";
-             PIDFile = "/run/minidlna/pid";
-             ExecStart =
+-        if [ "$(id -u)" = 0 ]; then
+-          chown ${cfg.user}:${cfg.group} ${cfg.dataDir}
+-          chown ${cfg.user}:${cfg.group} ${cfg.logDir}
+-        fi
+-        '';
+-
+       serviceConfig = {
+-        PermissionsStartOnly = true;
+         User = cfg.user;
+         Group = cfg.group;
+         ExecStart = "${cfg.package}/bin/hbase --config ${configDir} master start";
