@@ -1,35 +1,31 @@
-From: "catern" <catern@users.noreply.github.com>
+From: "Spencer Baugh" <sbaugh@catern.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.pykerberos: take krb5 as a nativeBuildInput
-Date: Sat, 23 Feb 2019 22:49:09 +0000
-Message-ID: <56268@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.pykerberos: take krb5 as a nativeBuildInput
+Date: Sat, 23 Feb 2019 22:49:10 +0000
+Message-ID: <56268.patch.9b6dc51802c8@nixpkgs.nixlore.dev>
+In-Reply-To: <56268@nixpkgs.nixlore.dev>
+References: <56268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56268/commits/9b6dc51802c899704d98de0c2874949d9020eca8
 X-GitHub-Login: catern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes build
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/pykerberos/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56268
-base-commit: 1fccd255953b6025a4d0342c2cf5641e5b6b6ced
+diff --git a/pkgs/development/python-modules/pykerberos/default.nix b/pkgs/development/python-modules/pykerberos/default.nix
+index 7ee739752725..994ba059f9e2 100644
+--- a/pkgs/development/python-modules/pykerberos/default.nix
++++ b/pkgs/development/python-modules/pykerberos/default.nix
+@@ -9,7 +9,7 @@ buildPythonPackage rec {
+     sha256 = "0v47p840myqgc7hr4lir72xshcfpa0w8j9n077h3njpqyn6wlbag";
+   };
+ 
+-  buildInputs = [ krb5 ];
++  nativeBuildInputs = [ krb5 ];
+ 
+   # there are no tests
+   doCheck = false;
