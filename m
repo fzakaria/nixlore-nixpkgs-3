@@ -1,15 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: GHCJS: Bump GHCJS 8.0 branch
-Date: Thu, 14 Feb 2019 23:19:10 +0000
-Message-ID: <37843.closed.1550186350@nixpkgs.nixlore.dev>
-In-Reply-To: <37843@nixpkgs.nixlore.dev>
-References: <37843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] squeezelite: 2016-05-27 -> 2018-08-14
+Date: Sat, 23 Feb 2019 22:58:02 +0000
+Message-ID: <38033.c466708101@nixpkgs.nixlore.dev>
+In-Reply-To: <38033@nixpkgs.nixlore.dev>
+References: <38033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37843
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38033#issuecomment-466708101
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@GrahamcOfBorg build squeezelite
