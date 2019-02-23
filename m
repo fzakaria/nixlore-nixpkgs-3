@@ -1,23 +1,27 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot cross-build Haskell-OpenGL for Android
-Date: Sat, 23 Feb 2019 10:34:37 +0000
-Message-ID: <56121.c466637015@nixpkgs.nixlore.dev>
-In-Reply-To: <56121@nixpkgs.nixlore.dev>
-References: <56121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Typed `nixpkgs.config` with Gentoo-like use-flags
+Date: Sat, 23 Feb 2019 10:53:35 +0000
+Message-ID: <56227.rc259575150@nixpkgs.nixlore.dev>
+In-Reply-To: <56227.patch.a043d6af4406@nixpkgs.nixlore.dev>
+References: <56227@nixpkgs.nixlore.dev> <56227.patch.a043d6af4406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56121#issuecomment-466637015
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56227#discussion_r259575150
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there a way to set these flags correctly when building for Android?
+> diff --git a/pkgs/top-level/config.nix b/pkgs/top-level/config.nix
+> @@ -0,0 +1,199 @@
+> [...]
+> +
+> +    # Note: this can't be replaced with `apply` because we want to
+> +    # keep the value as-is for references via `config.use`.
+> +    extra = args.extra or (x: {});
+> +  });
+> +
+> +  whenEnabled = args: value: lib.optionalAttrs value args;
+> +  whenDisabled = args: value: lib.optionalAttrs (!value) args;
 
-There are two functions, `pkgs.haskell.lib.enableCabalFlag` and `pkgs.haskell.lib.disableCabalFlag`, that you can use to create a variant of the default `OpenGLRaw` package with the appropriate flags enabled or disabled. You may also have to override the `Mesa` library that's being passed to the build function to some appropriate version. Check out the file `pkgs/development/haskell-modules/lib.nix`, which has lots of useful helpers to do this. https://nixos.org/nixpkgs/manual/#how-to-build-projects-that-depend-on-each-other shows how to configure those overrides in your `~/.config/nixpkgs/config.nix`.
-
-Generally speaking, I have not been able to re-produce the error you've mentioned in your initial post.
-
-    $ nix-build "<nixpkgs>" -A pkgsCross.aarch64-android-prebuilt.haskellPackages.OpenGL
-
-gives no evaluation errors when I run it on a current version of Nixpkgs `master`.
+These are not used anywhere, right? Maybe add a comment explaining the argument order swap?
