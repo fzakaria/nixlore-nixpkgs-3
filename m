@@ -1,36 +1,32 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] demoit: init at unstable-2019-03-29
-Date: Sat, 23 Feb 2019 09:22:01 +0000
-Message-ID: <56234@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] adding maintainer: freezeboy
+Date: Sat, 23 Feb 2019 09:22:02 +0000
+Message-ID: <56234.patch.8a5729de67da@nixpkgs.nixlore.dev>
+In-Reply-To: <56234@nixpkgs.nixlore.dev>
+References: <56234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56234/commits/8a5729de67da9b7756ae4e929d82742bd5bb15c0
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add `demoit` application from dgageot
-It lets include a shell in web pages (used in html5 slides (bespoke, reveal.js, ...))
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56234
-base-commit: f15bd3cca3c4dbc2d24f0bb74dda4a35eac11758
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index beb766e85b0d..405b7d8d0a14 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5441,4 +5441,9 @@
+     github = "shazow";
+     name = "Andrey Petrov";
+   };
++  freezeboy = {
++    email = "freezeboy@users.noreply.github.com";
++    github = "freezeboy";
++    name = "freezeboy";
++  };
+ }
