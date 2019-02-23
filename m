@@ -1,89 +1,36 @@
-From: "hyperfekt" <git@hyperfekt.net>
+From: "sondr3" <sondr3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gitAndTools.transcrypt: query dependencies in helper scripts adds a tool to get the paths of the dependencies needed by the helper scripts (which are written only once and are never updated) to the output and patches them to use it expand their path
-Date: Sat, 23 Feb 2019 16:17:19 +0000
-Message-ID: <56247.patch.a52d9c3aa0df@nixpkgs.nixlore.dev>
-In-Reply-To: <56247@nixpkgs.nixlore.dev>
-References: <56247@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git-ignore: init at v0.2.0
+Date: Sat, 23 Feb 2019 16:38:50 +0000
+Message-ID: <56248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56247/commits/a52d9c3aa0df7d8b3f2ad63bcbdbb904e8432947
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56248
+X-GitHub-Login: sondr3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../git-and-tools/transcrypt/default.nix      |  8 ++++
- .../helper-scripts_depspathprefix.patch       | 37 +++++++++++++++++++
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/applications/version-management/git-and-tools/transcrypt/helper-scripts_depspathprefix.patch
+A small program to quickly and easily fetch .gitignore templates from
+www.gitignore.io
 
-diff --git a/pkgs/applications/version-management/git-and-tools/transcrypt/default.nix b/pkgs/applications/version-management/git-and-tools/transcrypt/default.nix
-index 8218ad6ffa82..cea588f76ca2 100644
---- a/pkgs/applications/version-management/git-and-tools/transcrypt/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/transcrypt/default.nix
-@@ -13,6 +13,8 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ makeWrapper git openssl coreutils utillinux gnugrep gnused gawk ];
- 
-+  patches = [ ./helper-scripts_depspathprefix.patch ];
-+
-   installPhase = ''
-     install -m 755 -D transcrypt $out/bin/transcrypt
-     install -m 644 -D man/transcrypt.1 $out/share/man/man1/transcrypt.1
-@@ -21,6 +23,12 @@ stdenv.mkDerivation rec {
- 
-     wrapProgram $out/bin/transcrypt \
-       --prefix PATH : "${stdenv.lib.makeBinPath [ git openssl coreutils utillinux gnugrep gnused gawk ]}"
-+
-+    cat > $out/bin/transcrypt-depspathprefix << EOF
-+    #!${stdenv.shell}
-+    echo "${stdenv.lib.makeBinPath [ git openssl coreutils gawk ]}:"
-+    EOF
-+    chmod +x $out/bin/transcrypt-depspathprefix
-   '';
- 
-   meta = with stdenv.lib; {
-diff --git a/pkgs/applications/version-management/git-and-tools/transcrypt/helper-scripts_depspathprefix.patch b/pkgs/applications/version-management/git-and-tools/transcrypt/helper-scripts_depspathprefix.patch
-new file mode 100644
-index 000000000000..925aadab3dd5
---- /dev/null
-+++ b/pkgs/applications/version-management/git-and-tools/transcrypt/helper-scripts_depspathprefix.patch
-@@ -0,0 +1,37 @@
-+diff --git a/transcrypt b/transcrypt
-+index a0b562d..7888f5d 100755
-+--- a/transcrypt
-++++ b/transcrypt
-+@@ -278,6 +278,7 @@ save_helper_scripts() {
-+ 
-+ 	cat <<-'EOF' > "${GIT_DIR}/crypt/clean"
-+ 		#!/usr/bin/env bash
-++		PATH="$(transcrypt-depspathprefix 2>/dev/null)$PATH"
-+ 		filename=$1
-+ 		# ignore empty files
-+ 		if [[ -s $filename ]]; then
-+@@ -300,6 +301,7 @@ save_helper_scripts() {
-+ 
-+ 	cat <<-'EOF' > "${GIT_DIR}/crypt/smudge"
-+ 		#!/usr/bin/env bash
-++		PATH="$(transcrypt-depspathprefix 2>/dev/null)$PATH"
-+ 		tempfile=$(mktemp 2> /dev/null || mktemp -t tmp)
-+ 		trap 'rm -f "$tempfile"' EXIT
-+ 		cipher=$(git config --get --local transcrypt.cipher)
-+@@ -309,6 +311,7 @@ save_helper_scripts() {
-+ 
-+ 	cat <<-'EOF' > "${GIT_DIR}/crypt/textconv"
-+ 		#!/usr/bin/env bash
-++		PATH="$(transcrypt-depspathprefix 2>/dev/null)$PATH"
-+ 		filename=$1
-+ 		# ignore empty files
-+ 		if [[ -s $filename ]]; then
-+@@ -351,7 +354,7 @@ save_configuration() {
-+ 	git config merge.renormalize 'true'
-+ 
-+ 	# add a git alias for listing encrypted files
-+-	git config alias.ls-crypt "!git ls-files | git check-attr --stdin filter | awk 'BEGIN { FS = \":\" }; /crypt$/{ print \$1 }'"
-++	git config alias.ls-crypt "!PATH=\"\$(transcrypt-depspathprefix 2>/dev/null)\$PATH\"; git ls-files | git check-attr --stdin filter | awk 'BEGIN { FS = \":\" }; /crypt$/{ print \$1 }'"
-+ }
-+ 
-+ # display the current configuration settings
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56248
+base-commit: 0a63b6528b067661f66436a598a5f27aab78b216
