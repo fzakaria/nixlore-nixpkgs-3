@@ -1,46 +1,46 @@
 From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/34] nixos/kapacitor: replace deprecated usage of PermissionsStartOnly see https://github.com/NixOS/nixpkgs/issues/53852
-Date: Sat, 23 Feb 2019 22:17:47 +0000
-Message-ID: <56265.patch.ff2fdc294edd@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/34] nixos/alerta: replace deprecated usage of PermissionsStartOnly see https://github.com/NixOS/nixpkgs/issues/53852
+Date: Sat, 23 Feb 2019 22:17:48 +0000
+Message-ID: <56265.patch.2c350782ba39@nixpkgs.nixlore.dev>
 In-Reply-To: <56265@nixpkgs.nixlore.dev>
 References: <56265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56265/commits/ff2fdc294eddaf4b75066b32e5a07978345b4e88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56265/commits/2c350782ba394eb8b50586781d3fa28abc930db3
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/monitoring/kapacitor.nix | 9 ++++-----
+ nixos/modules/services/monitoring/alerta.nix | 9 ++++-----
  1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/modules/services/monitoring/kapacitor.nix b/nixos/modules/services/monitoring/kapacitor.nix
-index a4bdfa8f8053..9966ffd500e8 100644
---- a/nixos/modules/services/monitoring/kapacitor.nix
-+++ b/nixos/modules/services/monitoring/kapacitor.nix
-@@ -163,6 +163,10 @@ in
-   config = mkIf cfg.enable {
-     environment.systemPackages = [ pkgs.kapacitor ];
+diff --git a/nixos/modules/services/monitoring/alerta.nix b/nixos/modules/services/monitoring/alerta.nix
+index 8f4258e26ded..2a6afac119e1 100644
+--- a/nixos/modules/services/monitoring/alerta.nix
++++ b/nixos/modules/services/monitoring/alerta.nix
+@@ -83,6 +83,10 @@ in
+   };
  
+   config = mkIf cfg.enable {
 +    systemd.tmpfiles.rules = [
-+      "d '${cfg.dataDir}' - ${cfg.user} ${cfg.group} - -"
++      "d '${cfg.logDir}' - alerta alerta - -"
 +    ];
 +
-     systemd.services.kapacitor = {
-       description = "Kapacitor Real-Time Stream Processing Engine";
+     systemd.services.alerta = {
+       description = "Alerta Monitoring System";
        wantedBy = [ "multi-user.target" ];
-@@ -171,12 +175,7 @@ in
-         ExecStart = "${pkgs.kapacitor}/bin/kapacitord -config ${kapacitorConf}";
-         User = "kapacitor";
-         Group = "kapacitor";
+@@ -94,12 +98,7 @@ in
+         ExecStart = "${pkgs.python36Packages.alerta-server}/bin/alertad run --port ${toString cfg.port} --host ${cfg.bind}";
+         User = "alerta";
+         Group = "alerta";
 -        PermissionsStartOnly = true;
        };
 -      preStart = ''
--        mkdir -p ${cfg.dataDir}
--        chown ${cfg.user}:${cfg.group} ${cfg.dataDir}
+-        mkdir -p ${cfg.logDir}
+-        chown alerta:alerta ${cfg.logDir}
 -      '';
      };
  
-     users.users.kapacitor = {
+     environment.systemPackages = [ pkgs.python36Packages.alerta ];
