@@ -1,122 +1,327 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] Typed `nixpkgs.config` with Gentoo-like use-flags
-Date: Sat, 23 Feb 2019 03:46:34 +0000
-Message-ID: <56227@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] check-meta.nix: move options to `config.nix`
+Date: Sat, 23 Feb 2019 03:46:35 +0000
+Message-ID: <56227.patch.4e990245dab8@nixpkgs.nixlore.dev>
+In-Reply-To: <56227@nixpkgs.nixlore.dev>
+References: <56227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56227/commits/4e990245dab83693eaf1e38cb5da6d40f92bb311
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# What?
-
-This patchset does two things:
-
-- firstly, it checks types and produces defaults for `config` attribute (aka `nixpkgs.config`),
-
-- secondly, it introduces Gentoo-like use-flags of #12877 for the cheap on top of that.
-
-The first part is inspired by and is similar to #43672 by @matthewbauer (but it is simpler than #43672 module-mechanics-wise and less comprehensive option-wise, that latter part and removal of `or false` from `config\..* or false` and similar is left for future work if this gets merged).
-
-The second part is inspired by #56109 by me and https://github.com/NixOS/nixpkgs/pull/56110#issuecomment-465906622 by @danbst, and is similar in function to #39580 by @matthewbauer (but it doesn't use overlays, which makes this very cheap (this patchset is unnoticeable in metrics, the impact of ~0.02% on allocations and something unmeasurable on eval time), and without `pkgs` scope pollution with any new attributes).
-
-# Why?
-
-See commit messages below, #43672, #12877, #39580.
-
-# `git log`
-
-- pkgs/top-level/stage.nix: don't override `overlays` and `config` in `nixpkgsFun`
-
-  `nixpkgsFun` already sets them. The next patch will also make
-  `nixpkgsFun` use the original `config` while `stage.nix` will get the
-  processed one. Mixing them up can cause unexpected errors.
-
-- pkgs/top-level: check types of nixpkgs.config
-
-  This patch simply introduces a plain simple NixOS module and passes
-  `nixpkgs.config` through it via `evalModules` (with some temporary hackery to
-  passthru undefined options).
-
-- lib: add `extra` property to `mkOption`
-
-- top-level: introduce Gentoo-like global USE flags
-
-  This uses the above `nixpkgs.config` infra to make `nixpkgs.config.use` option
-  set that influences the default scope of `callPackage` and etc, thus
-  implementing Gentoo-like use flags.
-
-  Note that the whole point of use-flags is that they cover use cases not covered
-  by overlays and overrides. For instance, it is very hard to maintain a working
-  overlay of headless packages (as `minimal.nix` profile of NixOS dutifully
-  demonstrates, see #29135 for more discussion), but it is almost trivial to make
-  such a thing using use-flags.
-
-  Moreover, influencing the default scope of `callPackage` and etc allows one to
-  override all packages in `pkgs` all at once while keeping `pkgs` scope as-is.
-  For instance, by setting `x11Support = false` in `callPackage` scope one
-  will (in the ideal world, Nixpkgs' reality is much more cruel, see the actual
-  patch) disable X11 support in all the packages while keeping, e.g. `xlib`
-  available. The combination of these two properties
-  (influencing all the packages while keeping the `pkgs` scope) is impossible to
-  achieve with overlays without manually overriding almost every single package in
-  scope.
-
-# `nix-instantiate` environment
-
-- Host OS: Linux 4.9, SLNOS 19.03
-- Nix: nix-env (Nix) 2.1.3
-- Multi-user: yes
-- Sandbox: yes
-- NIXPKGS_CONFIG:
-
-```nix
-{
-  checkMeta = true;
-  doCheckByDefault = true;
-}
-```
-
-# `nix-env -qaP` diffs
-
-- On x86_64-linux: noop
-- On aarch64-linux: noop
-- On x86_64-darwin:
-  - New (9):
-    - darkice
-    - libretro.mame
-    - mathematica
-    - openmsx
-    - pmidi
-    - rtaudio
-    - rtmidi
-    - shairport-sync
-    - traverso
-
-# Notes
-
-Note that the above diff shows that this _adds_ some packages on Darwin. "WTF?" you may rightfully ask after reading the changes.
-
-What happens there is the above infra has `config.use.alsa` disabled on Darwin by default, which "overrides" all packages with corresponding scope changes on Darwin, thus removing `alsaLib` dependencies from the above packages, thus allowing above packages to be evaluated on Darwin. If stuff like this isn't cool, then I don't know what is.
-
-I also wanted to disable PulseAudio on Darwin, because AFAIK nobody runs it on Darwin anyway, but that changes a lot of packages, so I decided against it for now.
-
-# What's next?
-
-- If this gets merged:
-
-  - Most of #43672 should be ported on top of this to simplify `config` handling in the rest of nixpkgs.
-
-  - Old `config` options, including those defined by packages, need to be added, a lot of them can then be depricated using normal NixOS module mechanisms like `mkRenamedOptionModule` and etc.
-
-  - Ideally, package options need to be cleaned up.
-
-- If not:
-
-  - Unlike #56110 this is not a "demo". Clearly, this patchset can be managed outside of Nixpkgs tree without any cooperation from Nixpkgs. I.e. unless/until there's a clearly superior implementation of this I will maintain this as the first public branch of SLNOS.
-
+This also makes "Unfree" and "Insecure" options homogenous.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/56227
-base-commit: 32e9296244a697d12cfd7f56bae784f0d71e3624
+ pkgs/stdenv/generic/check-meta.nix | 127 ++++++++++++-----------------
+ pkgs/top-level/config.nix          |  76 +++++++++++++++++
+ 2 files changed, 128 insertions(+), 75 deletions(-)
+
+diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+index fe0c8cfad919..f23ea2af16e0 100644
+--- a/pkgs/stdenv/generic/check-meta.nix
++++ b/pkgs/stdenv/generic/check-meta.nix
+@@ -4,20 +4,6 @@
+ { lib, config, hostPlatform, meta }:
+ 
+ let
+-  # If we're in hydra, we can dispense with the more verbose error
+-  # messages and make problems easier to spot.
+-  inHydra = config.inHydra or false;
+-
+-  # See discussion at https://github.com/NixOS/nixpkgs/pull/25304#issuecomment-298385426
+-  # for why this defaults to false, but I (@copumpkin) want to default it to true soon.
+-  shouldCheckMeta = config.checkMeta or false;
+-
+-  allowUnfree = config.allowUnfree or false
+-    || builtins.getEnv "NIXPKGS_ALLOW_UNFREE" == "1";
+-
+-  whitelist = config.whitelistedLicenses or [];
+-  blacklist = config.blacklistedLicenses or [];
+-
+   onlyLicenses = list:
+     lib.lists.all (license:
+       let l = lib.licenses.${license.shortName or "BROKEN"} or false; in
+@@ -26,8 +12,8 @@ let
+     ) list;
+ 
+   areLicenseListsValid =
+-    if lib.mutuallyExclusive whitelist blacklist then
+-      assert onlyLicenses whitelist; assert onlyLicenses blacklist; true
++    if lib.mutuallyExclusive config.whitelistedLicenses config.blacklistedLicenses then
++      assert onlyLicenses config.whitelistedLicenses; assert onlyLicenses config.blacklistedLicenses; true
+     else
+       throw "whitelistedLicenses and blacklistedLicenses are not mutually exclusive.";
+ 
+@@ -35,99 +21,89 @@ let
+     attrs ? meta.license;
+ 
+   hasWhitelistedLicense = assert areLicenseListsValid; attrs:
+-    hasLicense attrs && builtins.elem attrs.meta.license whitelist;
++    hasLicense attrs && builtins.elem attrs.meta.license config.whitelistedLicenses;
+ 
+   hasBlacklistedLicense = assert areLicenseListsValid; attrs:
+-    hasLicense attrs && builtins.elem attrs.meta.license blacklist;
+-
+-  allowBroken = config.allowBroken or false
+-    || builtins.getEnv "NIXPKGS_ALLOW_BROKEN" == "1";
+-
+-  allowUnsupportedSystem = config.allowUnsupportedSystem or false
+-    || builtins.getEnv "NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM" == "1";
++    hasLicense attrs && builtins.elem attrs.meta.license config.blacklistedLicenses;
+ 
+   isUnfree = licenses: lib.lists.any (l: !l.free or true) licenses;
+ 
+-  # Alow granular checks to allow only some unfree packages
+-  # Example:
+-  # {pkgs, ...}:
+-  # {
+-  #   allowUnfree = false;
+-  #   allowUnfreePredicate = (x: pkgs.lib.hasPrefix "flashplayer-" x.name);
+-  # }
+-  allowUnfreePredicate = config.allowUnfreePredicate or (x: false);
+-
+   # Check whether unfree packages are allowed and if not, whether the
+   # package has an unfree license and is not explicitely allowed by the
+   # `allowUnfreePredicate` function.
+   hasDeniedUnfreeLicense = attrs:
+-    !allowUnfree &&
++    !config.allowUnfree &&
+     hasLicense attrs &&
+     isUnfree (lib.lists.toList attrs.meta.license) &&
+-    !allowUnfreePredicate attrs;
+-
+-  allowInsecureDefaultPredicate = x: builtins.elem x.name (config.permittedInsecurePackages or []);
+-  allowInsecurePredicate = x: (config.allowInsecurePredicate or allowInsecureDefaultPredicate) x;
++    !(config.allowUnfreePredicate attrs);
+ 
+   hasAllowedInsecure = attrs:
+     (attrs.meta.knownVulnerabilities or []) == [] ||
+-    allowInsecurePredicate attrs ||
+-    builtins.getEnv "NIXPKGS_ALLOW_INSECURE" == "1";
++    config.allowInsecure ||
++    config.allowInsecurePredicate attrs;
+ 
+   showLicense = license: license.shortName or "unknown";
+ 
+   pos_str = meta.position or "«unknown-file»";
+ 
+   remediation = {
+-    unfree = remediate_whitelist "Unfree";
+-    broken = remediate_whitelist "Broken";
+-    unsupported = remediate_whitelist "UnsupportedSystem";
++    broken = remediate_whitelist "Broken" false;
++    unsupported = remediate_whitelist "UnsupportedSystem" false;
+     blacklisted = x: "";
++    unfree = remediate_unfree;
+     insecure = remediate_insecure;
+     broken-outputs = remediateOutputsToInstall;
+     unknown-meta = x: "";
+   };
+-  remediate_whitelist = allow_attr: attrs:
+-    ''
++
++  remediate_whitelist = allow_attr: permitted: attrs: let
++    name = attrs.name or "«name-missing»";
++  in ''
+       a) For `nixos-rebuild` you can set
+-        { nixpkgs.config.allow${allow_attr} = true; }
++    '' + (lib.optionalString permitted ''
++
++         {
++           nixpkgs.config.permitted${allow_attr}Packages = [
++             "${name}"
++           ];
++         }
++      or
++    '') + ''
++         { nixpkgs.config.allow${allow_attr} = true; }
++
+       in configuration.nix to override this.
+ 
++    '' + ''
+       b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
++    '' + (lib.optionalString permitted ''
++
++         {
++           permitted${allow_attr}Packages = [
++             "${name}"
++           ];
++         }
++      or
++    '') + ''
+         { allow${allow_attr} = true; }
++
+       to ~/.config/nixpkgs/config.nix.
+     '';
+ 
+-  remediate_insecure = attrs:
++  remediate_unfree = attrs:
+     ''
++      This package is unfree, but you can install it anyway by using one of the following methods:
+ 
+-      Known issues:
+-    '' + (lib.concatStrings (map (issue: " - ${issue}\n") attrs.meta.knownVulnerabilities)) + ''
+-
+-        You can install it anyway by whitelisting this package, using the
+-        following methods:
+-
+-        a) for `nixos-rebuild` you can add ‘${attrs.name or "«name-missing»"}’ to
+-           `nixpkgs.config.permittedInsecurePackages` in the configuration.nix,
+-           like so:
++    '' + (remediate_whitelist "Unfree" true attrs);
+ 
+-             {
+-               nixpkgs.config.permittedInsecurePackages = [
+-                 "${attrs.name or "«name-missing»"}"
+-               ];
+-             }
++  remediate_insecure = attrs:
++    ''
++      Known issues:
+ 
+-        b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+-        ‘${attrs.name or "«name-missing»"}’ to `permittedInsecurePackages` in
+-        ~/.config/nixpkgs/config.nix, like so:
++    '' + (lib.concatStrings (map (issue: " - ${issue}\n") attrs.meta.knownVulnerabilities)) + ''
+ 
+-             {
+-               permittedInsecurePackages = [
+-                 "${attrs.name or "«name-missing»"}"
+-               ];
+-             }
++      You can install it anyway by using one of the following methods:
+ 
+-      '';
++    '' + (remediate_whitelist "Insecure" true attrs);
+ 
+   remediateOutputsToInstall = attrs: let
+       expectedOutputs = attrs.meta.outputsToInstall or [];
+@@ -145,7 +121,7 @@ let
+ 
+   handleEvalIssue = attrs: { reason , errormsg ? "" }:
+     let
+-      msg = if inHydra
++      msg = if config.inHydra
+         then "Failed to evaluate ${attrs.name or "«name-missing»"}: «${reason}»: ${errormsg}"
+         else ''
+           Package ‘${attrs.name or "«name-missing»"}’ in ${pos_str} ${errormsg}, refusing to evaluate.
+@@ -207,7 +183,8 @@ let
+     if metaTypes?${k} then
+       if metaTypes.${k}.check v then null else "key '${k}' has a value ${toString v} of an invalid type ${builtins.typeOf v}; expected ${metaTypes.${k}.description}"
+     else "key '${k}' is unrecognized; expected one of: \n\t      [${lib.concatMapStringsSep ", " (x: "'${x}'") (lib.attrNames metaTypes)}]";
+-  checkMeta = meta: if shouldCheckMeta then lib.remove null (lib.mapAttrsToList checkMetaAttr meta) else [];
++
++  checkMeta = meta: if config.checkMeta then lib.remove null (lib.mapAttrsToList checkMetaAttr meta) else [];
+ 
+   checkPlatform = attrs: let
+       anyMatch = lib.any (lib.meta.platformMatch hostPlatform);
+@@ -218,7 +195,7 @@ let
+       expectedOutputs = attrs.meta.outputsToInstall or [];
+       actualOutputs = attrs.outputs or [ "out" ];
+       missingOutputs = builtins.filter (output: ! builtins.elem output actualOutputs) expectedOutputs;
+-    in if shouldCheckMeta
++    in if config.checkMeta
+        then builtins.length missingOutputs > 0
+        else false;
+ 
+@@ -233,9 +210,9 @@ let
+       { valid = false; reason = "unfree"; errormsg = "has an unfree license (‘${showLicense attrs.meta.license}’)"; }
+     else if hasBlacklistedLicense attrs then
+       { valid = false; reason = "blacklisted"; errormsg = "has a blacklisted license (‘${showLicense attrs.meta.license}’)"; }
+-    else if !allowBroken && attrs.meta.broken or false then
++    else if !config.allowBroken && attrs.meta.broken or false then
+       { valid = false; reason = "broken"; errormsg = "is marked as broken"; }
+-    else if !allowUnsupportedSystem && !(checkPlatform attrs) then
++    else if !config.allowUnsupportedSystem && !(checkPlatform attrs) then
+       { valid = false; reason = "unsupported"; errormsg = "is not supported on ‘${hostPlatform.config}’"; }
+     else if !(hasAllowedInsecure attrs) then
+       { valid = false; reason = "insecure"; errormsg = "is marked as insecure"; }
+diff --git a/pkgs/top-level/config.nix b/pkgs/top-level/config.nix
+index 17ded76a0649..6d625130cf0e 100644
+--- a/pkgs/top-level/config.nix
++++ b/pkgs/top-level/config.nix
+@@ -38,6 +38,82 @@ let
+ 
+     /* Config options */
+ 
++    inHydra = mkMeta {
++      internal = true;
++      description = ''
++        If we're in hydra, we can dispense with the more verbose error
++        messages and make problems easier to spot.
++      '';
++    };
++
++    allowBroken = mkMeta {
++      default = builtins.getEnv "NIXPKGS_ALLOW_BROKEN" == "1";
++      defaultText = ''builtins.getEnv "NIXPKGS_ALLOW_BROKEN" == "1"'';
++      feature = "permit evaluation of broken packages";
++    };
++
++    allowUnsupportedSystem = mkMeta {
++      default = builtins.getEnv "NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM" == "1";
++      defaultText = ''builtins.getEnv "NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM" == "1"'';
++      feature = "permit evaluation of packages not available for the current system";
++    };
++
++    allowUnfree = mkMeta {
++      default = builtins.getEnv "NIXPKGS_ALLOW_UNFREE" == "1";
++      defaultText = ''builtins.getEnv "NIXPKGS_ALLOW_UNFREE" == "1"'';
++      feature = "permit evaluation of unfree packages";
++    };
++
++    permittedUnfreePackages = mkMeta {
++      type = types.listOf types.str;
++      default = [];
++      description = "A list of permitted unfree packages.";
++    };
++
++    allowUnfreePredicate = mkMeta {
++      type = types.unspecified;
++      default = x: builtins.elem x.name config.permittedUnfreePackages;
++      description = "A predicate permitting evaluation for some unfree packages.";
++    };
++
++    allowInsecure = mkMeta {
++      default = builtins.getEnv "NIXPKGS_ALLOW_INSECURE" == "1";
++      defaultText = ''builtins.getEnv "NIXPKGS_ALLOW_INSECURE" == "1"'';
++      feature = "permit evaluation of packages marked as insecure";
++    };
++
++    permittedInsecurePackages = mkMeta {
++      type = types.listOf types.str;
++      default = [];
++      description = "A list of permitted insecure packages.";
++    };
++
++    allowInsecurePredicate = mkMeta {
++      type = types.unspecified;
++      default = x: builtins.elem x.name config.permittedInsecurePackages;
++      description = "A predicate for permitting evaluation for some insecure packages.";
++    };
++
++    whitelistedLicenses = mkMeta {
++      type = types.listOf types.unspecified;
++      default = [];
++      description = "A list of whitelisted licenses.";
++    };
++
++    blacklistedLicenses = mkMeta {
++      type = types.listOf types.unspecified;
++      default = [];
++      description = "A list of blacklisted licenses.";
++    };
++
++    # TODO: packageOverrides, needs functionTo removed in 4ff1ab5a56f1280d2de319ad4eb4b2796e07ed35
++
++    # See discussion at https://github.com/NixOS/nixpkgs/pull/25304#issuecomment-298385426
++    # for why this defaults to false, but I (@copumpkin) want to default it to true soon.
++    checkMeta = mkMeta {
++      feature = "check <literal>meta</literal> attributes of all the packages";
++    };
++
+     doCheckByDefault = mkMassRebuild {
+       feature = "run <literal>checkPhase</literal> by default";
+     };
