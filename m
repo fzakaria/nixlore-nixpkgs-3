@@ -1,19 +1,27 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "Twey" <Twey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] installer: Enable pulseaudio in all graphical iso's
-Date: Sat, 23 Feb 2019 02:38:43 +0000
-Message-ID: <56167.c466608556@nixpkgs.nixlore.dev>
-In-Reply-To: <56167@nixpkgs.nixlore.dev>
-References: <56167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tcptrace: init at 6.6.7
+Date: Sat, 23 Feb 2019 02:40:12 +0000
+Message-ID: <56160.rc259561725@nixpkgs.nixlore.dev>
+In-Reply-To: <56160.rc259472810@nixpkgs.nixlore.dev>
+References: <56160@nixpkgs.nixlore.dev> <56160.rc259472810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56167#issuecomment-466608556
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56160#discussion_r259561725
+X-GitHub-Login: Twey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Disabling `sound.enable` seems to have been a very conscious decision made in #35355 which I'm not about to question.
+> diff --git a/pkgs/tools/networking/tcptrace/default.nix b/pkgs/tools/networking/tcptrace/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +    sha256 = "1g8hd6sqwf1f41am5m30kyy0i4wmdzy9ssj7g64s0g4ka500lf33";
+> +  };
+> +in stdenv.mkDerivation {
+> +  inherit name version;
+> +
+> +  srcs         = [ origSrc debianPatches ];
+> +  buildInputs  = [ libpcap ];
+> +  installPhase = "make BINDIR=$out/bin MANDIR=$out/share/man install";
 
-There I'm not questioning the decision (I'm fine with making the default system smaller), I'm questioning the implementation that broke ALSA for _all_ users who didn't have an explicit `sound.enable = true;` line in their configs.
-
-Here I'm questioning the leap from "let's have sound in graphical installer ISOs" (I agree, let's) to "let's run PulseAudio daemon in installer ISOs".
+Ooh, I tried to do that but didn't know about `placeholder`.  Thanks!
