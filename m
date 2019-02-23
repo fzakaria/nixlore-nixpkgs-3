@@ -1,63 +1,54 @@
 From: "pacien" <pacien.trangirard@pacien.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] matrix-synapse: restore entry point for service
-Date: Sat, 23 Feb 2019 20:07:45 +0000
-Message-ID: <56257.patch.0c663e90326f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Revert "nixos/matrix-synapse: use python to launch synapse"
+Date: Sat, 23 Feb 2019 20:07:46 +0000
+Message-ID: <56257.patch.cb15d762f498@nixpkgs.nixlore.dev>
 In-Reply-To: <56257@nixpkgs.nixlore.dev>
 References: <56257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56257/commits/0c663e90326fa7d81a36643f9e43b8574939fea3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56257/commits/cb15d762f4984d09ff7b5c1716d3660a51e1509a
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/matrix-synapse/default.nix       |  5 +++++
- .../matrix-synapse/homeserver-script.patch    | 21 +++++++++++++++++++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/servers/matrix-synapse/homeserver-script.patch
+This reverts commit eb753318b3716921d3ab3b1887385a5ee92b1884.
 
-diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index 626af744e92d..1b97e0049ed5 100644
---- a/pkgs/servers/matrix-synapse/default.nix
-+++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -30,6 +30,11 @@ in buildPythonApplication rec {
-     sha256 = "1ych13x3c2cam7af4q2ariwvzwvr65g3j2x8ajjn33ydwxxbqbg6";
-   };
+The homeserver script has been restored with commit
+0c663e90326fa7d81a36643f9e43b8574939fea3.
+---
+ nixos/modules/services/misc/matrix-synapse.nix | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/modules/services/misc/matrix-synapse.nix b/nixos/modules/services/misc/matrix-synapse.nix
+index a01e34d73629..87999c3614fc 100644
+--- a/nixos/modules/services/misc/matrix-synapse.nix
++++ b/nixos/modules/services/misc/matrix-synapse.nix
+@@ -651,16 +651,12 @@ in {
  
-+  patches = [
-+    # adds an entry point for the service
-+    ./homeserver-script.patch
-+  ];
-+
-   propagatedBuildInputs = [
-     bcrypt
-     bleach
-diff --git a/pkgs/servers/matrix-synapse/homeserver-script.patch b/pkgs/servers/matrix-synapse/homeserver-script.patch
-new file mode 100644
-index 000000000000..95e28196a229
---- /dev/null
-+++ b/pkgs/servers/matrix-synapse/homeserver-script.patch
-@@ -0,0 +1,21 @@
-+diff --git a/homeserver b/homeserver
-+new file mode 120000
-+index 0000000..2f1d413
-+--- /dev/null
-++++ b/homeserver
-+@@ -0,0 +1,1 @@
-++synapse/app/homeserver.py
-+\ No newline at end of file
-+diff --git a/setup.py b/setup.py
-+index b00c2af..c7f6e0a 100755
-+--- a/setup.py
-++++ b/setup.py
-+@@ -92,6 +92,6 @@ setup(
-+     include_package_data=True,
-+     zip_safe=False,
-+     long_description=long_description,
-+-    scripts=["synctl"] + glob.glob("scripts/*"),
-++    scripts=["synctl", "homeserver"] + glob.glob("scripts/*"),
-+     cmdclass={'test': TestCommand},
-+ )
-+
+     services.postgresql.enable = mkIf usePostgresql (mkDefault true);
+ 
+-    systemd.services.matrix-synapse =
+-    let
+-      python = (pkgs.python3.withPackages (ps: with ps; [ (ps.toPythonModule cfg.package) ]));
+-    in
+-    {
++    systemd.services.matrix-synapse = {
+       description = "Synapse Matrix homeserver";
+       after = [ "network.target" "postgresql.service" ];
+       wantedBy = [ "multi-user.target" ];
+       preStart = ''
+-        ${python.interpreter} -m synapse.app.homeserver \
++        ${cfg.package}/bin/homeserver \
+           --config-path ${configFile} \
+           --keys-directory ${cfg.dataDir} \
+           --generate-keys
+@@ -691,7 +687,7 @@ in {
+         WorkingDirectory = cfg.dataDir;
+         PermissionsStartOnly = true;
+         ExecStart = ''
+-          ${python.interpreter} -m synapse.app.homeserver \
++          ${cfg.package}/bin/homeserver \
+             ${ concatMapStringsSep "\n  " (x: "--config-path ${x} \\") ([ configFile ] ++ cfg.extraConfigFiles) }
+             --keys-directory ${cfg.dataDir}
+         '';
