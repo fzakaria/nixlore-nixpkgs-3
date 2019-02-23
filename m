@@ -1,12 +1,12 @@
 From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Demo] splice.nix: hybrid implementation of Gentoo-like use-flags
-Date: Sat, 23 Feb 2019 04:00:49 +0000
-Message-ID: <56158.closed.1550894449@nixpkgs.nixlore.dev>
-In-Reply-To: <56158@nixpkgs.nixlore.dev>
-References: <56158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Demo, RFC] Gentoo-like use-flags
+Date: Sat, 23 Feb 2019 04:01:04 +0000
+Message-ID: <56110.closed.1550894464@nixpkgs.nixlore.dev>
+In-Reply-To: <56110@nixpkgs.nixlore.dev>
+References: <56110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56110
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
