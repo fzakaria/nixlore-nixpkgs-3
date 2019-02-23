@@ -1,53 +1,46 @@
 From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/34] nixos/quassel: replace deprecated usage of PermissionsStartOnly see https://github.com/NixOS/nixpkgs/issues/53852
-Date: Sat, 23 Feb 2019 22:17:46 +0000
-Message-ID: <56265.patch.46a5db08105f@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/34] nixos/kapacitor: replace deprecated usage of PermissionsStartOnly see https://github.com/NixOS/nixpkgs/issues/53852
+Date: Sat, 23 Feb 2019 22:17:47 +0000
+Message-ID: <56265.patch.ff2fdc294edd@nixpkgs.nixlore.dev>
 In-Reply-To: <56265@nixpkgs.nixlore.dev>
 References: <56265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56265/commits/46a5db08105f98cef5464dfb4f3318555958689e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56265/commits/ff2fdc294eddaf4b75066b32e5a07978345b4e88
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/quassel.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ nixos/modules/services/monitoring/kapacitor.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/modules/services/networking/quassel.nix b/nixos/modules/services/networking/quassel.nix
-index b223a48e0550..b495b3948fb5 100644
---- a/nixos/modules/services/networking/quassel.nix
-+++ b/nixos/modules/services/networking/quassel.nix
-@@ -104,6 +104,10 @@ in
-         gid = config.ids.gids.quassel;
-       }];
+diff --git a/nixos/modules/services/monitoring/kapacitor.nix b/nixos/modules/services/monitoring/kapacitor.nix
+index a4bdfa8f8053..9966ffd500e8 100644
+--- a/nixos/modules/services/monitoring/kapacitor.nix
++++ b/nixos/modules/services/monitoring/kapacitor.nix
+@@ -163,6 +163,10 @@ in
+   config = mkIf cfg.enable {
+     environment.systemPackages = [ pkgs.kapacitor ];
  
 +    systemd.tmpfiles.rules = [
-+      "d '${cfg.dataDir}' - ${user} - - -"
++      "d '${cfg.dataDir}' - ${cfg.user} ${cfg.group} - -"
 +    ];
 +
-     systemd.services.quassel =
-       { description = "Quassel IRC client daemon";
- 
-@@ -111,11 +115,6 @@ in
-         after = [ "network.target" ] ++ optional config.services.postgresql.enable "postgresql.service"
-                                      ++ optional config.services.mysql.enable "mysql.service";
- 
--        preStart = ''
--          mkdir -p ${cfg.dataDir}
--          chown ${user} ${cfg.dataDir}
--        '';
--
-         serviceConfig =
-         {
-           ExecStart = concatStringsSep " " ([
-@@ -126,7 +125,6 @@ in
-           ] ++ optional cfg.requireSSL "--require-ssl"
-             ++ optional (cfg.certificateFile != null) "--ssl-cert=${cfg.certificateFile}");
-           User = user;
--          PermissionsStartOnly = true;
-         };
+     systemd.services.kapacitor = {
+       description = "Kapacitor Real-Time Stream Processing Engine";
+       wantedBy = [ "multi-user.target" ];
+@@ -171,12 +175,7 @@ in
+         ExecStart = "${pkgs.kapacitor}/bin/kapacitord -config ${kapacitorConf}";
+         User = "kapacitor";
+         Group = "kapacitor";
+-        PermissionsStartOnly = true;
        };
+-      preStart = ''
+-        mkdir -p ${cfg.dataDir}
+-        chown ${cfg.user}:${cfg.group} ${cfg.dataDir}
+-      '';
+     };
  
+     users.users.kapacitor = {
