@@ -1,63 +1,43 @@
-From: "freezeboy" <freezeboy@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] init: demoit-unstable-2019-03-29
-Date: Sat, 23 Feb 2019 09:22:03 +0000
-Message-ID: <56234.patch.5e4ca6a0da6e@nixpkgs.nixlore.dev>
-In-Reply-To: <56234@nixpkgs.nixlore.dev>
-References: <56234@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glibc: fix cross-build
+Date: Sat, 23 Feb 2019 09:23:38 +0000
+Message-ID: <56235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56234/commits/5e4ca6a0da6e9bd65efced79502c061bbedff965
-X-GitHub-Login: freezeboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56235
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/demoit/default.nix | 24 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/servers/demoit/default.nix
+glibc's buildsystem uses its own executables to generate locales.
+This does not work for cross-compilation so instead we use localedef
+from buildPackages.
 
-diff --git a/pkgs/servers/demoit/default.nix b/pkgs/servers/demoit/default.nix
-new file mode 100644
-index 000000000000..24eafb987478
---- /dev/null
-+++ b/pkgs/servers/demoit/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenv
-+, buildGoPackage
-+, fetchFromGitHub
-+}:
-+
-+buildGoPackage rec {
-+  pname = "demoit";
-+  version = "unstable-2019-03-29";
-+  goPackagePath = "github.com/dgageot/demoit";
-+
-+  src = fetchFromGitHub {
-+    owner = "dgageot";
-+    repo = "demoit";
-+    rev = "ec70fbdf5a5e92fa1c06d8f039f7d388e0237ba2";
-+    sha256 = "01584cxlnrc928sw7ldmi0sm7gixmwnawy3c5hd79rqkw8r0gbk0";
-+  };
-+
-+  meta = with stdenv.lib; {
-+    description = "Live coding demos without Context Switching";
-+    homepage = https://github.com/dgageot/demoit;
-+    license = licenses.asl20;
-+    maintainers = [ maintainers.freezeboy ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e0675242485b..113930d69cc8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -157,6 +157,8 @@ in
- 
-   deadcode = callPackage ../development/tools/deadcode { };
- 
-+  demoit = callPackage ../servers/demoit { };
-+
-   diffPlugins = (callPackage ../build-support/plugins.nix {}).diffPlugins;
- 
-   dieHook = makeSetupHook {} ../build-support/setup-hooks/die.sh;
+cc @vcunat
+
+I only tested the build so far. Please verify that the cross-compiled archive also works. i.e. python
+```
+LOCALE_ARCHIVE= python -c 'import locale; locale.setlocale(locale.LC_ALL, "C.UTF-8")'
+```
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56235
+base-commit: 2adf954e846cc4f6e654c6814a7605cfe53bc003
