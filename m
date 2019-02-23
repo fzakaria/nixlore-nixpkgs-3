@@ -1,32 +1,35 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot build LLVM-6 for Android
-Date: Sat, 23 Feb 2019 17:08:39 +0000
-Message-ID: <56156.c466669708@nixpkgs.nixlore.dev>
-In-Reply-To: <56156@nixpkgs.nixlore.dev>
-References: <56156@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] EDA tool updates
+Date: Sat, 23 Feb 2019 17:10:00 +0000
+Message-ID: <56249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56156#issuecomment-466669708
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56249
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Sat, 23 Feb 2019 03:49:55 -0800, Joachim Breitner <notifications@github.com> wrote:
-> Sorry, I am just getting started with this, so I dunno if this is a regression or if it never worked.
+###### Motivation for this change
 
-No worries, just trying to make sure we're on the same page :).
+Regularly scheduled updates.
 
-And thanks for reporting, this should be fixed one way or another.
+###### Things done
 
-I don't have much experience with building things with Android
-toolchain, but I wouldn't be surprised if some tests failed for benign
-reasons...
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Anyone know more about this?
+---
 
->
-> --
-> You are receiving this because you commented.
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/issues/56156#issuecomment-466641838Non-text part: text/html
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56249
+base-commit: ce019e775fd412d1522d3f0b232766ab1bd8dd7d
