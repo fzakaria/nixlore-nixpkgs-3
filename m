@@ -1,26 +1,23 @@
-From: "AMDphreak" <AMDphreak@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `sudo kate configuration.nix &` not asking for sudo permissions
-Date: Sat, 23 Feb 2019 07:52:55 +0000
-Message-ID: <56230.c466626777@nixpkgs.nixlore.dev>
-In-Reply-To: <56230@nixpkgs.nixlore.dev>
-References: <56230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Reclassify printer drivers erroneously marked as GPL
+Date: Sat, 23 Feb 2019 08:03:49 +0000
+Message-ID: <56218.c466627435@nixpkgs.nixlore.dev>
+In-Reply-To: <56218@nixpkgs.nixlore.dev>
+References: <56218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56230#issuecomment-466626777
-X-GitHub-Login: AMDphreak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56218#issuecomment-466627435
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Consider:
+> Brother retains any and all copyrights to the Software. In no case this Agreement shall be construed to assign or otherwise transfer from Brother to User any copyrights or other intellectual property rights to whole or any part of the Software.
 > 
->     * Running `sudo -v` first, so your credentials are cached
-> 
->     * `sudo -b kate configuration.nix` -- runs the cmand in the background, but the job won't be controllable with normal shell job control.  I'd guess that's okay for this usage.
-> 
->     * `sudo -A kate configuration.nix` -- untested but idea is it'll prompt you via graphical method so being unable to prompt you on your terminal isn't fatal.
-> 
-> 
-> Anyway this is expected behavior-- sudo can't ask for your password in the usual way because it's backgrounded. I am a bit surprised it doesnt complain or something? Anyway hope this helps, let us know if there's still a problem.
+> Brother grants User a non-exclusive license: to reproduce and/or distribute (via Internet or in any other manner) the Software. Further, Brother grants User a non-exclusive license to modify, alter, translate or otherwise prepare derivative works of the Software and to reproduce and distribute (via Internet or in any other manner) such modification, alteration, translation or other derivative works for any purpose.
 
-that's interesting. sudo or the terminal design should be more intelligent than to detach before running the `sudo` portion of the command.
+Source: EULA on downloading the LPR printer drivers on Brother website
+
+This doesn't sound like an unfree license to me, but IANAL.
+
+The CUPS filter includes a GPLv2 header as well as a `Copying` file is included which contains the GPLv2 license.
