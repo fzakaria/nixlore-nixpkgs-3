@@ -1,35 +1,44 @@
-From: "catern" <catern@users.noreply.github.com>
+From: "Spencer Baugh" <sbaugh@catern.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] perlPackages.NetServerSSPrefork: init at 0.06pre
-Date: Sat, 23 Feb 2019 22:35:04 +0000
-Message-ID: <56267@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] perlPackages.TestUNIXSock: init at 0.4
+Date: Sat, 23 Feb 2019 22:35:05 +0000
+Message-ID: <56267.patch.e5a84155af01@nixpkgs.nixlore.dev>
+In-Reply-To: <56267@nixpkgs.nixlore.dev>
+References: <56267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56267/commits/e5a84155af014359da8c519e156e1f5fb2b3c0e6
 X-GitHub-Login: catern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This is an optional dependency of Starman which was previously not included. If you try to use the Server::Starter compatibility of Starman, it crashes on trying to import this package.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/perl-packages.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56267
-base-commit: 7ce8117238d72bc59feca8f2c6c1769081ef8a54
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index f719600c9e5a..f14288a64d5c 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -20536,6 +20536,21 @@ let
+     buildInputs = [ TestSharedFork ];
+   };
+ 
++  TestUNIXSock = buildPerlModule rec {
++    pname = "Test-UNIXSock";
++    version = "0.4";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/F/FU/FUJIWARA/${pname}-${version}.tar.gz";
++      sha256 = "0gwgd2w16dsppmf1r6yc17ipvs8b62ybsiz2dyzwy4il236b8c1p";
++    };
++    meta = {
++      description = "Testing UNIX domain socket program";
++      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
++    };
++    buildInputs = [ ModuleBuildTiny ];
++    propagatedBuildInputs = [ TestSharedFork TestTCP ];
++  };
++
+   TestTime = buildPerlPackage {
+     pname = "Test-Time";
+     version = "0.08";
