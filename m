@@ -1,15 +1,21 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Standard gentoo-like "use" flags across nixpkgs
-Date: Wed, 20 Feb 2019 22:02:58 +0000
-Message-ID: <12877.c465773024@nixpkgs.nixlore.dev>
-In-Reply-To: <12877@nixpkgs.nixlore.dev>
-References: <12877@nixpkgs.nixlore.dev>
+Subject: Re: evolution doesn't work
+Date: Sat, 23 Feb 2019 17:16:32 +0000
+Message-ID: <12756.c466670284@nixpkgs.nixlore.dev>
+In-Reply-To: <12756@nixpkgs.nixlore.dev>
+References: <12756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12877#issuecomment-465773024
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12756#issuecomment-466670284
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A demo implementation #56110 with some discussion of what a proper implementation will take.
+I can reproduce (at least part of) this on `19.03pre169108.36f31600749 (Koi)`.
+
+The settings are not modifiable and I get a lot of
+
+```
+(evolution:16370): dconf-WARNING **: failed to commit changes to dconf: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name ca.desrt.dconf was not provided by any .service files
+```
