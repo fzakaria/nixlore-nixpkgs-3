@@ -1,58 +1,58 @@
 From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/34] nixos/firebird: replace deprecated usage of PermissionsStartOnly see https://github.com/NixOS/nixpkgs/issues/53852
-Date: Sat, 23 Feb 2019 22:17:56 +0000
-Message-ID: <56265.patch.8034dac42fe9@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/34] nixos/graylog: replace deprecated usage of PermissionsStartOnly see https://github.com/NixOS/nixpkgs/issues/53852
+Date: Sat, 23 Feb 2019 22:17:57 +0000
+Message-ID: <56265.patch.65f449fe333a@nixpkgs.nixlore.dev>
 In-Reply-To: <56265@nixpkgs.nixlore.dev>
 References: <56265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56265/commits/8034dac42fe97afe17f64d77d2b606b09384ddb3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56265/commits/65f449fe333ae24d9ea39928be8d28694a52c106
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/databases/firebird.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ nixos/modules/services/logging/graylog.nix | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
-diff --git a/nixos/modules/services/databases/firebird.nix b/nixos/modules/services/databases/firebird.nix
-index cc81b440450b..042c9841df54 100644
---- a/nixos/modules/services/databases/firebird.nix
-+++ b/nixos/modules/services/databases/firebird.nix
-@@ -95,6 +95,11 @@ in
- 
-     environment.systemPackages = [cfg.package];
+diff --git a/nixos/modules/services/logging/graylog.nix b/nixos/modules/services/logging/graylog.nix
+index 74a7b3c9b470..ee5668254981 100644
+--- a/nixos/modules/services/logging/graylog.nix
++++ b/nixos/modules/services/logging/graylog.nix
+@@ -134,6 +134,10 @@ in
+       };
+     };
  
 +    systemd.tmpfiles.rules = [
-+      "d '${dataDir}' 0700 ${cfg.user} - - -"
-+      "d '${systemDir}' 0700 ${cfg.user} - - -"
++      "d '${cfg.messageJournalDir}' - ${cfg.user} - - -"
 +    ];
 +
-     systemd.services.firebird =
-       { description = "Firebird Super-Server";
- 
-@@ -104,21 +109,16 @@ in
-         # is a better way
-         preStart =
-           ''
--            mkdir -m 0700 -p \
--              "${dataDir}" \
--              "${systemDir}" \
--              /var/log/firebird
+     systemd.services.graylog = with pkgs; {
+       description = "Graylog Server";
+       wantedBy = [ "multi-user.target" ];
+@@ -143,8 +147,6 @@ in
+       };
+       path = [ pkgs.jre_headless pkgs.which pkgs.procps ];
+       preStart = ''
+-        mkdir -p /var/lib/graylog -m 755
 -
-             if ! test -e "${systemDir}/security2.fdb"; then
-                 cp ${firebird}/security2.fdb "${systemDir}"
-             fi
+         rm -rf /var/lib/graylog/plugins || true
+         mkdir -p /var/lib/graylog/plugins -m 755
  
--            chown -R ${cfg.user} "${dataDir}" "${systemDir}" /var/log/firebird
-             chmod -R 700         "${dataDir}" "${systemDir}" /var/log/firebird
-           '';
- 
--        serviceConfig.PermissionsStartOnly = true; # preStart must be run as root
-         serviceConfig.User = cfg.user;
-+        serviceConfig.LogsDirectory = "firebird";
-+        serviceConfig.LogsDirectoryMode = "0700";
-         serviceConfig.ExecStart = ''${firebird}/bin/fbserver -d'';
- 
-         # TODO think about shutdown
+@@ -154,14 +156,10 @@ in
+         for includedplugin in `ls ${cfg.package}/plugin/`; do
+           ln -s ${cfg.package}/plugin/$includedplugin /var/lib/graylog/plugins/$includedplugin || true
+         done
+-        chown -R ${cfg.user} /var/lib/graylog
+-
+-        mkdir -p ${cfg.messageJournalDir} -m 755
+-        chown -R ${cfg.user} ${cfg.messageJournalDir}
+       '';
+       serviceConfig = {
+         User="${cfg.user}";
+-        PermissionsStartOnly=true;
++        StateDirectory = "graylog";
+         ExecStart = "${cfg.package}/bin/graylogctl run";
+       };
+     };
