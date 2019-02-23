@@ -1,23 +1,15 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nginx: Enable TLS 1.3 support
-Date: Sat, 23 Feb 2019 15:37:46 +0000
-Message-ID: <56233.rc259582692@nixpkgs.nixlore.dev>
-In-Reply-To: <56233.patch.f93ff28c627c@nixpkgs.nixlore.dev>
-References: <56233@nixpkgs.nixlore.dev> <56233.patch.f93ff28c627c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anki: 2.1.8 -> 2.1.9
+Date: Sat, 23 Feb 2019 15:40:23 +0000
+Message-ID: <56240.merged.1550936423@nixpkgs.nixlore.dev>
+In-Reply-To: <56240@nixpkgs.nixlore.dev>
+References: <56240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56233#discussion_r259582692
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56240
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-1903.xml b/nixos/doc/manual/release-notes/rl-1903.xml
-> @@ -645,6 +645,9 @@
->         This may break some older applications that still rely on those symbols.
->         An upgrade guide can be found <link xlink:href="https://www.open-mpi.org/faq/?category=mpi-removed">here</link>.
->       </para>
-> +    <para>
-> +     The nginx now relies on OpenSSL 1.1 and supports TLS 1.3 by default. You can change the supported protocols using <xref linkend="opt-services.nginx.sslProtocols"/>
-
-Wordsmithing: "The nginx package now requires OpenSSL, and supports TLS 1.3 by default."
+Merged into master as 55adb547b4f1b831baf60c12be03551050d5cca0.
