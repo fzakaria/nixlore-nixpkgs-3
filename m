@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Moving Linux Kernels out of all-packages.nix
-Date: Tue, 29 Jan 2019 02:57:53 +0000
-Message-ID: <40190.c458388572@nixpkgs.nixlore.dev>
-In-Reply-To: <40190@nixpkgs.nixlore.dev>
-References: <40190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] mongodb: 3.4.10 -> 4.0.12
+Date: Sat, 23 Feb 2019 23:18:00 +0000
+Message-ID: <40082.c466710381@nixpkgs.nixlore.dev>
+In-Reply-To: <40082@nixpkgs.nixlore.dev>
+References: <40082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40190#issuecomment-458388572
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40082#issuecomment-466710381
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not for moving kernels into their own attribute sets (breaks user config etc) but just moving them to a pkgs/top-level/kernels.nix or  pkgs/top-level/linux-kernels.nix would be nice since it is a bit hard to navigate all-packages.nix at the moment. I often need to look at kernel definitions and jumping at kernels.nix would be neat.
+@GrahamcOfBorg build mongodb
