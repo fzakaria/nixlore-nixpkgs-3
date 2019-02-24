@@ -1,27 +1,15 @@
-From: "msteen" <msteen@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-upfetch: init at 0.1.0
-Date: Sun, 24 Feb 2019 21:15:20 +0000
-Message-ID: <56311.rc259640624@nixpkgs.nixlore.dev>
-In-Reply-To: <56311.rc259637123@nixpkgs.nixlore.dev>
-References: <56311@nixpkgs.nixlore.dev> <56311.rc259637123@nixpkgs.nixlore.dev>
+Subject: Re: Try to package gaminganywhere
+Date: Sun, 24 Feb 2019 21:17:18 +0000
+Message-ID: <56273.c466817967@nixpkgs.nixlore.dev>
+In-Reply-To: <56273@nixpkgs.nixlore.dev>
+References: <56273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56311#discussion_r259640624
-X-GitHub-Login: msteen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56273#issuecomment-466817967
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix-upfetch/default.nix b/pkgs/tools/package-management/nix-upfetch/default.nix
-> @@ -0,0 +1,102 @@
-> [...]
-> +      license = licenses.mit;
-> +      maintainers = with maintainers; [ msteen ];
-> +      platforms = platforms.all;
-> +    };
-> +  };
-> +
-> +in stdenv.mkDerivation rec {
-> +  name = "${pname}-${version}";
-
-I also tried removing it at `rustPlatform.buildRustPackage`, but it still expects a name attribute, so I will keep it there.
+If the project has makefile, using the default builder provided by `stdenv.mkDerivation` might be easier. Try to check some other packages in nixpkgs. You might also get more timely help on IRC.
