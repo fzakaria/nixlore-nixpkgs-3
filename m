@@ -1,63 +1,37 @@
-From: "Averell Dalton" <averell+nixpkgs@rxd4.com>
+From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flashplayer: 32.0.0.114 -> 32.0.0.142
-Date: Sun, 24 Feb 2019 19:20:17 +0000
-Message-ID: <56313.patch.8164dc3461f9@nixpkgs.nixlore.dev>
-In-Reply-To: <56313@nixpkgs.nixlore.dev>
-References: <56313@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Carnix: 0.9.7 -> 0.9.8
+Date: Sun, 24 Feb 2019 19:31:46 +0000
+Message-ID: <56314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56313/commits/8164dc3461f9be0879e2f620f1d2cfbfba47cb0f
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56314
+X-GitHub-Login: P-E-Meunier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 856a238e2004de77b8c325396572d48e3513ff48)
----
- pkgs/applications/networking/browsers/chromium/plugins.nix  | 4 ++--
- .../browsers/mozilla-plugins/flashplayer/standalone.nix     | 6 +++---
- 2 files changed, 5 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/browsers/chromium/plugins.nix b/pkgs/applications/networking/browsers/chromium/plugins.nix
-index 814a5117ae0e..a097b9fac4ec 100644
---- a/pkgs/applications/networking/browsers/chromium/plugins.nix
-+++ b/pkgs/applications/networking/browsers/chromium/plugins.nix
-@@ -100,11 +100,11 @@ let
- 
-   flash = stdenv.mkDerivation rec {
-     name = "flashplayer-ppapi-${version}";
--    version = "32.0.0.114";
-+    version = "32.0.0.142";
- 
-     src = fetchzip {
-       url = "https://fpdownload.adobe.com/pub/flashplayer/pdc/${version}/flash_player_ppapi_linux.x86_64.tar.gz";
--      sha256 = "11b47w14hgvp7lpis39a9vkncla7lvqrgc717v4mwj6p741z7v78";
-+      sha256 = "1mifgrfcvz1mc5w9s0df498z2dma50yq3vqw3pz82wxynmk28gq9";
-       stripRoot = false;
-     };
- 
-diff --git a/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/standalone.nix b/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/standalone.nix
-index 81553a74e9f4..7c9193a06782 100644
---- a/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/standalone.nix
-+++ b/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/standalone.nix
-@@ -50,7 +50,7 @@
- 
- stdenv.mkDerivation rec {
-   name = "flashplayer-standalone-${version}";
--  version = "32.0.0.114";
-+  version = "32.0.0.142";
- 
-   src = fetchurl {
-     url =
-@@ -60,9 +60,9 @@ stdenv.mkDerivation rec {
-         "https://fpdownload.macromedia.com/pub/flashplayer/updaters/32/flash_player_sa_linux.x86_64.tar.gz";
-     sha256 =
-       if debug then
--        "0wlzqdnl8lhbc428gcahld842bhia4aygy1k5vyyg27fwmskxhy7"
-+        "1vp1nfys9pjmh3fmyp95yymmyvwrbmwjsmjhl5rnpwv5a0xn9nc6"
-       else
--        "01a1dwrgw7lc098vp4ifkf5bj2qvv0pmdyibjhzzrx3387d1pd2l";
-+        "05r1z87zpllyb2hvj0fbps39hvkx5jzsqafyg62am8qm9khzs2qh";
-   };
- 
-   nativeBuildInputs = [ unzip ];
+Carnix evolved a little bit since the last version, it now supports editions. The output is also slightly different, to allow for easier feature editing.
+
+Moreover, this commit contains lots of updates to the documentation.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56314
+base-commit: e2474d714c010f31b874e146a3781b6cd1c08207
