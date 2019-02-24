@@ -1,29 +1,29 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] Initialize python pyviz stack and intake
-Date: Sun, 24 Feb 2019 22:24:24 +0000
-Message-ID: <56303.rc259644207@nixpkgs.nixlore.dev>
-In-Reply-To: <56303.patch.751fdd8ae607@nixpkgs.nixlore.dev>
-References: <56303@nixpkgs.nixlore.dev> <56303.patch.751fdd8ae607@nixpkgs.nixlore.dev>
+Date: Sun, 24 Feb 2019 22:25:30 +0000
+Message-ID: <56303.rc259644243@nixpkgs.nixlore.dev>
+In-Reply-To: <56303.patch.5785c2c5ba91@nixpkgs.nixlore.dev>
+References: <56303@nixpkgs.nixlore.dev> <56303.patch.5785c2c5ba91@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56303#discussion_r259644207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56303#discussion_r259644243
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/intake/default.nix b/pkgs/development/python-modules/intake/default.nix
-> @@ -0,0 +1,57 @@
+> diff --git a/pkgs/development/python-modules/panel/default.nix b/pkgs/development/python-modules/panel/default.nix
+> @@ -0,0 +1,50 @@
 > [...]
-> +    # single test assumes python for executable name
-> +    PATH=$out/bin:$PATH HOME=$(mktemp -d) pytest --ignore=intake/catalog/tests/test_default.py
-> +  '';
+> +  version = "0.4.0";
 > +
-> +  meta = with lib; {
-> +    description = "Data load and catalog system";
-> +    homepage = https://github.com/ContinuumIO/intake;
-> +    license = licenses.bsdOriginal;
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "21fc6729909dba4ba8c9a84b7fadd293322cc2594d15ac73b0f66a5ceffd1f98";
+> +  };
+> +
+> +  postConfigure = ''
 
 ```suggestion
-    license = licenses.bsd2;
+  postPatch = ''
 ```
