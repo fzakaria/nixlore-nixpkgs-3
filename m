@@ -1,67 +1,85 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] pythonPackages.param: init at 1.8.2
-Date: Sun, 24 Feb 2019 15:34:46 +0000
-Message-ID: <56303.patch.3c3bf6450c56@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] pythonPackages.hvplot: init at 0.4.0
+Date: Sun, 24 Feb 2019 15:34:47 +0000
+Message-ID: <56303.patch.f6719efd836c@nixpkgs.nixlore.dev>
 In-Reply-To: <56303@nixpkgs.nixlore.dev>
 References: <56303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56303/commits/3c3bf6450c5617f005c602d799983df11ea080ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56303/commits/f6719efd836c70946ef6b8e161368396daede453
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/param/default.nix          | 28 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/python-modules/param/default.nix
+ .../python-modules/hvplot/default.nix         | 46 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/hvplot/default.nix
 
-diff --git a/pkgs/development/python-modules/param/default.nix b/pkgs/development/python-modules/param/default.nix
+diff --git a/pkgs/development/python-modules/hvplot/default.nix b/pkgs/development/python-modules/hvplot/default.nix
 new file mode 100644
-index 000000000000..69a2e61e2690
+index 000000000000..dfec9ffc2001
 --- /dev/null
-+++ b/pkgs/development/python-modules/param/default.nix
-@@ -0,0 +1,28 @@
++++ b/pkgs/development/python-modules/hvplot/default.nix
+@@ -0,0 +1,46 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
++, bokeh
++, holoviews
++, pandas
++, pytest
++, parameterized
++, nbsmoke
 +, flake8
-+, nose
++, coveralls
++, xarray
++, networkx
++, streamz
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "param";
-+  version = "1.8.2";
++  pname = "hvplot";
++  version = "0.4.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "49927979d4f6c994bcd8f6f7f2b34e3a0a7f0d62404dca6bcae5acde0192bb01";
++    sha256 = "bce169cf2d1b3ff9ce607d1787f608758e72a498434eaa2bece31eea1f51963a";
 +  };
 +
-+  checkInputs = [ flake8 nose ];
++  checkInputs = [ pytest parameterized nbsmoke flake8 coveralls xarray networkx streamz ];
++  propagatedBuildInputs = [
++    bokeh
++    holoviews
++    pandas
++  ];
 +
-+  # tests not included with pypi release
++  preCheck = ''
++    export HOME=$(mktemp -d)
++  '';
++
++  # many tests require a network connection
 +  doCheck = false;
 +
 +  meta = with lib; {
-+    description = "Declarative Python programming using Parameters";
-+    homepage = https://github.com/pyviz/param;
++    description = "A high-level plotting API for the PyData ecosystem built on HoloViews";
++    homepage = https://hvplot.pyviz.org;
 +    license = licenses.bsd3;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5a7a8dc797e0..0cf538383eb4 100644
+index 0cf538383eb4..6ed1819370da 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3474,6 +3474,8 @@ in {
+@@ -4164,6 +4164,8 @@ in {
  
-   parsedatetime = callPackage ../development/python-modules/parsedatetime { };
+   hieroglyph = callPackage ../development/python-modules/hieroglyph { };
  
-+  param = callPackage ../development/python-modules/param { };
++  hvplot = callPackage ../development/python-modules/hvplot { };
 +
-   paramiko = callPackage ../development/python-modules/paramiko { };
+   guzzle_sphinx_theme = callPackage ../development/python-modules/guzzle_sphinx_theme { };
  
-   parameterized = callPackage ../development/python-modules/parameterized { };
+   sphinx-testing = callPackage ../development/python-modules/sphinx-testing { };
