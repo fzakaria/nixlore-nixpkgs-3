@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] samba: 4.7.10 -> 4.7.12 [18.09]
-Date: Sun, 24 Feb 2019 14:32:05 +0000
-Message-ID: <55893.merged.1551018725@nixpkgs.nixlore.dev>
-In-Reply-To: <55893@nixpkgs.nixlore.dev>
-References: <55893@nixpkgs.nixlore.dev>
+Subject: Re: pycurl tests fail on one machine but work on another
+Date: Sun, 24 Feb 2019 14:35:35 +0000
+Message-ID: <55945.c466782516@nixpkgs.nixlore.dev>
+In-Reply-To: <55945@nixpkgs.nixlore.dev>
+References: <55945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55893
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55945#issuecomment-466782516
+X-GitHub-Login: alexeymuranov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-18.09 as 3a244e8e38780bf90164bc6eb71a360085018463.
+Just an idea: how about creating a meta-issue or a Wiki page to track all unexplained issues (even closed ones) that contradict (or seem to) the functional and reproducible nature of Nix/NixOS?
