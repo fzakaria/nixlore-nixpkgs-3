@@ -1,36 +1,63 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "makefu" <github@syntax-fehler.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] init pythonPackages.firetv for home-assistant
-Date: Sun, 24 Feb 2019 22:57:28 +0000
-Message-ID: <56324@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] pythonPackages.pure-python-adb-homeassistant: init at 0.1.6.dev0
+Date: Sun, 24 Feb 2019 22:57:29 +0000
+Message-ID: <56324.patch.0382f5ef4426@nixpkgs.nixlore.dev>
+In-Reply-To: <56324@nixpkgs.nixlore.dev>
+References: <56324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56324/commits/0382f5ef4426ac3b8284408229cad1f8703e60a6
 X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-add firetv support to home-assistant
-
-###### Things done
-
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../pure-python-adb-homeassistant/default.nix | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pure-python-adb-homeassistant/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56324
-base-commit: 661126933c1b44ef4f0268623705b9f8930b76a3
+diff --git a/pkgs/development/python-modules/pure-python-adb-homeassistant/default.nix b/pkgs/development/python-modules/pure-python-adb-homeassistant/default.nix
+new file mode 100644
+index 000000000000..51db97835553
+--- /dev/null
++++ b/pkgs/development/python-modules/pure-python-adb-homeassistant/default.nix
+@@ -0,0 +1,24 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++}:
++buildPythonPackage rec {
++  pname = "pure-python-adb-homeassistant";
++  version = "0.1.6.dev0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "fe6d90220a6880649f6d6df4e707ce5034676710ee6146145ef995f7b769a482";
++  };
++
++  # Disable tests as they require docker, docker-compose and a dedicated
++  # android emulator
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Pure python implementation of the adb client";
++    homepage = https://github.com/JeffLIrion/pure-python-adb;
++    license = licenses.mit;
++    maintainers = [ maintainers.makefu ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 33b9645a8a12..0fe80fdfd32d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -550,6 +550,8 @@ in {
+ 
+   progress = callPackage ../development/python-modules/progress { };
+ 
++  pure-python-adb-homeassistant = callPackage ../development/python-modules/pure-python-adb-homeassistant { };
++
+   pymysql = callPackage ../development/python-modules/pymysql { };
+ 
+   Pmw = callPackage ../development/python-modules/Pmw { };
