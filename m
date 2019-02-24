@@ -1,26 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild: add edit command
-Date: Sun, 24 Feb 2019 11:27:08 +0000
-Message-ID: <56241.rc259615639@nixpkgs.nixlore.dev>
-In-Reply-To: <56241.rc259586100@nixpkgs.nixlore.dev>
-References: <56241@nixpkgs.nixlore.dev> <56241.rc259586100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] [staging] x11 updates
+Date: Sun, 24 Feb 2019 11:32:54 +0000
+Message-ID: <56260.c466765703@nixpkgs.nixlore.dev>
+In-Reply-To: <56260@nixpkgs.nixlore.dev>
+References: <56260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56241#discussion_r259615639
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56260#issuecomment-466765703
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/tools/nixos-rebuild.sh b/nixos/modules/installer/tools/nixos-rebuild.sh
-> @@ -227,6 +227,13 @@ if [ -z "$_NIXOS_REBUILD_REEXEC" -a -n "$canRun" -a -z "$fast" ]; then
->      fi
->  fi
-> 
-> +# Find configuration.nix and open editor instead of building.
-> +if [ "$action" = edit ]; then
-> +    NIXOS_CONFIG=${NIXOS_CONFIG:-$(nix-instantiate --eval --strict -E '<nixos-config>')}
-> +    exec "${EDITOR:-nano}" "$NIXOS_CONFIG"
-> +    exit 1
-
-I've seen this pattern in multiple languages. I'm not sure if there is some weird case that this actually handles or if it's just for clarity.
+I just merged #56252 . That leaves the two new packages `xfsinfo` and `xstdcmap` from this. Let's just cherry-pick these.
