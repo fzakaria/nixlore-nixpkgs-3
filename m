@@ -1,38 +1,27 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/2]_luakit:_2017.08.10_=E2=86=92_2.1?=
-Date: Sun, 24 Feb 2019 10:57:44 +0000
-Message-ID: <56292.patch.2578ecab258c@nixpkgs.nixlore.dev>
-In-Reply-To: <56292@nixpkgs.nixlore.dev>
-References: <56292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx: do not run anything as root
+Date: Sun, 24 Feb 2019 11:04:27 +0000
+Message-ID: <56255.rc259614875@nixpkgs.nixlore.dev>
+In-Reply-To: <56255.rc259612540@nixpkgs.nixlore.dev>
+References: <56255@nixpkgs.nixlore.dev> <56255.rc259612540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56292/commits/2578ecab258ce8acf9d82058a45a71ac8736e269
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56255#discussion_r259614875
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/luakit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+> @@ -656,9 +655,15 @@ in
+> [...]
+> +        ${cfg.package}/bin/nginx -c ${configFile}/nginx.conf -p /tmp/.spool/nginx -t
+>          '';
+>        serviceConfig = {
+> +        User = cfg.user;
+> +        Group = cfg.group;
+> +        AmbientCapabilities = "CAP_NET_BIND_SERVICE";
+> +        CapabilityBoundingSet = "CAP_NET_BIND_SERVICE";
+> +        PermissionsStartOnly = true;
 
-diff --git a/pkgs/applications/networking/browsers/luakit/default.nix b/pkgs/applications/networking/browsers/luakit/default.nix
-index e041d8376691..60e9c603e29e 100644
---- a/pkgs/applications/networking/browsers/luakit/default.nix
-+++ b/pkgs/applications/networking/browsers/luakit/default.nix
-@@ -13,13 +13,13 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "luakit";
--  version = "2017.08.10";
-+  version = "2.1";
- 
-   src = fetchFromGitHub {
-     owner = "luakit";
-     repo = "luakit";
-     rev = version;
--    sha256 = "09z88b50vf2y64vj79cymknyzk3py6azv4r50jng4cw9jx2ray7r";
-+    sha256 = "05mm76g72fs48410pbij4mw0s3nqji3r7f3mnr2fvhv02xqj05aa";
-   };
- 
-   nativeBuildInputs = [
+Thanks. Updated config.
