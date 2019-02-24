@@ -1,36 +1,34 @@
-From: "Tomas Hlavaty" <tom@logand.com>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sbcl: 1.4.16 -> 1.5.0
-Date: Sun, 24 Feb 2019 22:02:19 +0000
-Message-ID: <56319.patch.dd713e142f88@nixpkgs.nixlore.dev>
-In-Reply-To: <56319@nixpkgs.nixlore.dev>
-References: <56319@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix sc2-headless map hash
+Date: Sun, 24 Feb 2019 22:06:25 +0000
+Message-ID: <56320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56319/commits/dd713e142f8842f61b6a500cf9602e08197459b1
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56320
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/sbcl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+So it seems, if you change the UNZIP parameter for fetchzip, it doesn't check for a new hash if it's already downloaded. So it worked on my testing image, because it already had it prefetched :(
 
-diff --git a/pkgs/development/compilers/sbcl/default.nix b/pkgs/development/compilers/sbcl/default.nix
-index 80ca6ade8453..bca506169889 100644
---- a/pkgs/development/compilers/sbcl/default.nix
-+++ b/pkgs/development/compilers/sbcl/default.nix
-@@ -10,11 +10,11 @@
- 
- stdenv.mkDerivation rec {
-   name    = "sbcl-${version}";
--  version = "1.4.16";
-+  version = "1.5.0";
- 
-   src = fetchurl {
-     url    = "mirror://sourceforge/project/sbcl/sbcl/${version}/${name}-source.tar.bz2";
--    sha256 = "1myg4wkxnbfn5nz38xy62r1jhjy07x3h0b04vg858n41chdsv4wd";
-+    sha256 = "1a4c84b6qqi4w4l1zzhnhnywk73j3wb0gjgghzcw0h5syqbqzy8z";
-   };
- 
-   buildInputs = [texinfo];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56320
+base-commit: d97724e9ffe00ffdca99c3cc1437ea72765c62c3
