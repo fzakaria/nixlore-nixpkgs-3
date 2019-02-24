@@ -1,89 +1,67 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] pythonPackages.panel: init at 0.4.0
-Date: Sun, 24 Feb 2019 15:34:45 +0000
-Message-ID: <56303.patch.5785c2c5ba91@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] pythonPackages.param: init at 1.8.2
+Date: Sun, 24 Feb 2019 15:34:46 +0000
+Message-ID: <56303.patch.3c3bf6450c56@nixpkgs.nixlore.dev>
 In-Reply-To: <56303@nixpkgs.nixlore.dev>
 References: <56303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56303/commits/5785c2c5ba91823a379db68519bf910ac5fee6d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56303/commits/3c3bf6450c5617f005c602d799983df11ea080ef
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/panel/default.nix          | 50 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/panel/default.nix
+ .../python-modules/param/default.nix          | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/param/default.nix
 
-diff --git a/pkgs/development/python-modules/panel/default.nix b/pkgs/development/python-modules/panel/default.nix
+diff --git a/pkgs/development/python-modules/param/default.nix b/pkgs/development/python-modules/param/default.nix
 new file mode 100644
-index 000000000000..821a543eeb17
+index 000000000000..69a2e61e2690
 --- /dev/null
-+++ b/pkgs/development/python-modules/panel/default.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/development/python-modules/param/default.nix
+@@ -0,0 +1,28 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, bokeh
-+, param
-+, pyviz-comms
-+, markdown
-+, pyct
-+, testpath
-+, pytest
-+, scipy
-+, plotly
-+, altair
-+, vega_datasets
-+, hvplot
++, flake8
++, nose
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "panel";
-+  version = "0.4.0";
++  pname = "param";
++  version = "1.8.2";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "21fc6729909dba4ba8c9a84b7fadd293322cc2594d15ac73b0f66a5ceffd1f98";
++    sha256 = "49927979d4f6c994bcd8f6f7f2b34e3a0a7f0d62404dca6bcae5acde0192bb01";
 +  };
 +
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace "testpath<0.4" "testpath"
-+  '';
++  checkInputs = [ flake8 nose ];
 +
-+  propagatedBuildInputs = [
-+    bokeh
-+    param
-+    pyviz-comms
-+    markdown
-+    pyct
-+    testpath
-+  ];
-+
-+  # infinite recursion in test dependencies (hvplot)
++  # tests not included with pypi release
 +  doCheck = false;
 +
 +  meta = with lib; {
-+    description = "A high level dashboarding library for python visualization libraries";
-+    homepage = http://pyviz.org;
++    description = "Declarative Python programming using Parameters";
++    homepage = https://github.com/pyviz/param;
 +    license = licenses.bsd3;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b6125f00653b..5a7a8dc797e0 100644
+index 5a7a8dc797e0..0cf538383eb4 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3462,6 +3462,8 @@ in {
+@@ -3474,6 +3474,8 @@ in {
  
-   pandas = callPackage ../development/python-modules/pandas { };
+   parsedatetime = callPackage ../development/python-modules/parsedatetime { };
  
-+  panel = callPackage ../development/python-modules/panel { };
++  param = callPackage ../development/python-modules/param { };
 +
-   xlrd = callPackage ../development/python-modules/xlrd { };
+   paramiko = callPackage ../development/python-modules/paramiko { };
  
-   bottleneck = callPackage ../development/python-modules/bottleneck { };
+   parameterized = callPackage ../development/python-modules/parameterized { };
