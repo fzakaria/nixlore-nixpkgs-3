@@ -1,31 +1,17 @@
-From: "makefu" <github@syntax-fehler.de>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] home-assistant: update compontent-packages
-Date: Sun, 24 Feb 2019 22:57:32 +0000
-Message-ID: <56324.patch.a74e4d25eb88@nixpkgs.nixlore.dev>
-In-Reply-To: <56324@nixpkgs.nixlore.dev>
-References: <56324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Typed `nixpkgs.config` with Gentoo-like use-flags
+Date: Sun, 24 Feb 2019 22:58:28 +0000
+Message-ID: <56227.c466826948@nixpkgs.nixlore.dev>
+In-Reply-To: <56227@nixpkgs.nixlore.dev>
+References: <56227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56324/commits/a74e4d25eb88edce24a3b33f726b73c7f0897da1
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56227#issuecomment-466826948
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Thinking back to my Gentoo days, a large portion of the appeal of USE flags to me were as an approximation of a module/interface/typeclass system. For example, different BLAS libraries, which offer the exact same API, but are optimised in different ways; alternatively, different compilers such as gcc vs clang.
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 7e5eb47953ec..fafe77a1df8d 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -699,7 +699,7 @@
-     "media_player.dunehd" = ps: with ps; [  ];
-     "media_player.emby" = ps: with ps; [  ];
-     "media_player.epson" = ps: with ps; [  ];
--    "media_player.firetv" = ps: with ps; [  ];
-+    "media_player.firetv" = ps: with ps; [ firetv ];
-     "media_player.frontier_silicon" = ps: with ps; [  ];
-     "media_player.gpmdp" = ps: with ps; [ websocket_client ];
-     "media_player.gstreamer" = ps: with ps; [  ];
+How much support is there in Nix (the language) for *typed* interfaces? If it were a language feature, it seems like it could be gradually rolled out as packages are updated, using interfaces if they want to, but being unaffected if they don't?
