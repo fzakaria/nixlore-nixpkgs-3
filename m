@@ -1,37 +1,42 @@
-From: "livnev" <livnev@users.noreply.github.com>
+From: "Lev Livnev" <lev@liv.nev.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gem-config: add native taglib dependency to taglib-ruby gem
-Date: Sun, 24 Feb 2019 18:05:54 +0000
-Message-ID: <56308@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gem-config: add native taglib dependency to taglib-ruby gem
+Date: Sun, 24 Feb 2019 18:05:55 +0000
+Message-ID: <56308.patch.c08b7460dae3@nixpkgs.nixlore.dev>
+In-Reply-To: <56308@nixpkgs.nixlore.dev>
+References: <56308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56308/commits/c08b7460dae32a51ca8d9bf88347e6893807827d
 X-GitHub-Login: livnev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-There is a ruby gem called [taglib-ruby](https://robinst.github.io/taglib-ruby/) which requires `taglib` as a native build-time dependency. Declaring it here allows one to package other ruby stuff that depends on `taglib-ruby` .
-
-###### Things done
-
-I've tested sandbox-building a ruby package that depends on `taglib-ruby` and it succeeded.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/ruby-modules/gem-config/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56308
-base-commit: 3a83ec23dc9be63982c687cead27842ae4d77c94
+diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
+index e28f5d85a6b0..7b7dab1481e7 100644
+--- a/pkgs/development/ruby-modules/gem-config/default.nix
++++ b/pkgs/development/ruby-modules/gem-config/default.nix
+@@ -23,7 +23,7 @@
+ , cmake, libssh2, openssl, mysql, darwin, git, perl, pcre, gecode_3, curl
+ , msgpack, qt59, libsodium, snappy, libossp_uuid, lxc, libpcap, xorg, gtk2, buildRubyGem
+ , cairo, re2, rake, gobject-introspection, gdk_pixbuf, zeromq, czmq, graphicsmagick, libcxx
+-, file, libvirt, glib, vips
++, file, libvirt, glib, vips, taglib
+ , libselinux ? null, libsepol ? null
+ }@args:
+ 
+@@ -423,6 +423,10 @@ in
+     '';
+   };
+ 
++  taglib-ruby = attrs: {
++    buildInputs = [ taglib ];
++  };
++
+   timfel-krb5-auth = attrs: {
+     buildInputs = [ kerberos ];
+   };
