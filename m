@@ -1,80 +1,75 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] pythonPackages.python-snappy: init at 0.5.3
-Date: Sun, 24 Feb 2019 15:34:40 +0000
-Message-ID: <56303.patch.19df1a4f294b@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] pythonPackages.pyct: init at 0.4.6
+Date: Sun, 24 Feb 2019 15:34:41 +0000
+Message-ID: <56303.patch.1a2eae56107c@nixpkgs.nixlore.dev>
 In-Reply-To: <56303@nixpkgs.nixlore.dev>
 References: <56303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56303/commits/19df1a4f294bc9756446951e1b849bbf5aae0763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56303/commits/1a2eae56107cbce37cdad9b7cd6178957e9bab7e
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/python-snappy/default.nix  | 39 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/python-snappy/default.nix
+ .../python-modules/pyct/default.nix           | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyct/default.nix
 
-diff --git a/pkgs/development/python-modules/python-snappy/default.nix b/pkgs/development/python-modules/python-snappy/default.nix
+diff --git a/pkgs/development/python-modules/pyct/default.nix b/pkgs/development/python-modules/pyct/default.nix
 new file mode 100644
-index 000000000000..4615bfcccce1
+index 000000000000..fc61d689329e
 --- /dev/null
-+++ b/pkgs/development/python-modules/python-snappy/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/development/python-modules/pyct/default.nix
+@@ -0,0 +1,36 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, isPyPy
-+, python
-+, snappy
-+, cffi
-+, nose
++, param
++, pyyaml
++, requests
++, pytest
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "python-snappy";
-+  version = "0.5.3";
++  pname = "pyct";
++  version = "0.4.6";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "8a7f803f06083d4106d55387d2daa32c12b5e376c3616b0e2da8b8a87a27d74a";
++    sha256 = "df7b2d29f874cabdbc22e4f8cba2ceb895c48aa33da4e0fe679e89873e0a4c6e";
 +  };
 +
-+  buildInputs = [ snappy ];
-+
-+  propagatedBuildInputs = lib.optional isPyPy cffi;
-+
-+  checkInputs = [ nose ];
++  checkInputs = [ pytest ];
++  propagatedBuildInputs = [
++    param
++    pyyaml
++    requests
++  ];
 +
 +  checkPhase = ''
-+    rm -r snappy # prevent local snappy from being picked up
-+    nosetests test_snappy.py
-+  '' + lib.optionalString isPyPy ''
-+    nosetests test_snappy_cffi.py
++    pytest
 +  '';
 +
 +  meta = with lib; {
-+    description = "Python library for the snappy compression library from Google";
-+    homepage = http://github.com/andrix/python-snappy;
++    description = "Cli for python common tasks for users";
++    homepage = https://github.com/pyviz/pyct;
 +    license = licenses.bsd3;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 77d4a507036c..105cde088f79 100644
+index 105cde088f79..b3ce84b6349f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -754,6 +754,10 @@ in {
+@@ -3679,6 +3679,8 @@ in {
  
-   python-sql = callPackage ../development/python-modules/python-sql { };
+   pycryptopp = callPackage ../development/python-modules/pycryptopp { };
  
-+  python-snappy = callPackage ../development/python-modules/python-snappy {
-+    inherit (pkgs) snappy;
-+  };
++  pyct = callPackage ../development/python-modules/pyct { };
 +
-   python-stdnum = callPackage ../development/python-modules/python-stdnum { };
+   pycups = callPackage ../development/python-modules/pycups { };
  
-   python-socketio = callPackage ../development/python-modules/python-socketio { };
+   pycurl = callPackage ../development/python-modules/pycurl { };
