@@ -1,20 +1,35 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Try to package gaminganywhere
-Date: Sun, 24 Feb 2019 12:01:40 +0000
-Message-ID: <56273.c466767615@nixpkgs.nixlore.dev>
-In-Reply-To: <56273@nixpkgs.nixlore.dev>
-References: <56273@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.ocamlbuild: 0.12.0 -> 0.14.0
+Date: Sun, 24 Feb 2019 12:10:10 +0000
+Message-ID: <56293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56273#issuecomment-466767615
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56293
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One of the things `callPackage` does is that it calls the function in the file with attributes from `nixpkgs` as the arguments. If you want to use `gnutar` in the expression, you need to accept is as argument (the first line). Then you can go forward with the actual usage like one of these:
+###### Motivation for this change
 
-- `inherit` it in `mkDerivation` so that the builder sees it as an environment variable
-- add it to `buildInputs` so that `mkDerivation` passes it in `PATH` variable to builder
+Compatibility with OCaml 4.08
 
-I recommend reading [`nix-pills`](https://nixos.org/nixos/nix-pills/) if you want to learn how `mkDerivation` works.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56293
+base-commit: 7498aff7d81debf98c77c95d094de178740a43da
