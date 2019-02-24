@@ -1,35 +1,38 @@
-From: "tokudan" <tokudan@users.noreply.github.com>
+From: "Daniel Frank" <git@danielfrank.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] burp: 2.2.16 -> 2.2.18
-Date: Sun, 24 Feb 2019 10:04:08 +0000
-Message-ID: <56288@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] burp: 2.2.16 -> 2.2.18
+Date: Sun, 24 Feb 2019 10:04:09 +0000
+Message-ID: <56288.patch.256466449da5@nixpkgs.nixlore.dev>
+In-Reply-To: <56288@nixpkgs.nixlore.dev>
+References: <56288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56288/commits/256466449da5b1e33f519e151330c205b5cfde0e
 X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to most recent stable
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/backup/burp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56288
-base-commit: ff1b945851f778cb0c8f42faf5d5f4d931912e13
+diff --git a/pkgs/tools/backup/burp/default.nix b/pkgs/tools/backup/burp/default.nix
+index fbb3065b1e0c..8aa2d015205e 100644
+--- a/pkgs/tools/backup/burp/default.nix
++++ b/pkgs/tools/backup/burp/default.nix
+@@ -3,13 +3,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "burp-${version}";
+-  version = "2.2.16";
++  version = "2.2.18";
+ 
+   src = fetchFromGitHub {
+     owner = "grke";
+     repo = "burp";
+     rev = version;
+-    sha256 = "0xzbmbxfqw8iz7ngmx6jlxs874wkl06jjb0xmm7258np7z4r4jn4";
++    sha256 = "1zhq240kz881vs2s620qp0kifmgr582caalm85ls789w9rmdkhjl";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkgconfig ];
