@@ -1,16 +1,31 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: conda error: install method not compatible
-Date: Sun, 24 Feb 2019 13:36:55 +0000
-Message-ID: <56283.c466777206@nixpkgs.nixlore.dev>
-In-Reply-To: <56283@nixpkgs.nixlore.dev>
-References: <56283@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nettee: init at 0.3.4
+Date: Sun, 24 Feb 2019 13:43:09 +0000
+Message-ID: <56295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56283#issuecomment-466777206
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56295
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your reply @hedning. I tried `conda-shell`, but was quite confused about it, as it seemed to function like bash rather than like the conda cli.
-Is there any outstanding PR to get your improved shell integrated here? :)
+@GrahamcOfBorg build skawarePackages nettee
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56295
+base-commit: 48d38a465d4eb6130ba41e571197833e2f9ac70d
