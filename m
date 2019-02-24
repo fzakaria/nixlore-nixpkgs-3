@@ -1,38 +1,69 @@
-From: "matix2267" <matix2267@users.noreply.github.com>
+From: "Patrick Callahan" <pxcallahan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vim_customizable: Include manpages in the output
-Date: Sun, 24 Feb 2019 04:22:57 +0000
-Message-ID: <56277@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vim-utils: include vim man pages in the output of vim_customizable.customize
+Date: Sun, 24 Feb 2019 04:22:58 +0000
+Message-ID: <56277.patch.b623da79e4e0@nixpkgs.nixlore.dev>
+In-Reply-To: <56277@nixpkgs.nixlore.dev>
+References: <56277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56277/commits/b623da79e4e0a1a5ade552ce43cb5b3e4e469bf6
 X-GitHub-Login: matix2267
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes #24691.
-Rebased fix from #26111, resolved conflicts, addressed review comments from that pull request.
-
-###### Things done
-Tested the following configurations:
-1. `vim_configurable.customize { name = "vimx"; }`
-2. `vim_configurable.customize { wrapGui = true; wrapManual = false; name = "vim"; vimExecutableName = "vimb"; gvimExecutableName = "gvimc"; }`
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/vim-plugins/vim-utils.nix | 34 +++++++++++++++++++++++------
+ 1 file changed, 27 insertions(+), 7 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56277
-base-commit: 9001a4eb6241a6a2e50faaf3708fdc594050dd68
+diff --git a/pkgs/misc/vim-plugins/vim-utils.nix b/pkgs/misc/vim-plugins/vim-utils.nix
+index 360a98fd5670..62e0d9e8bcc7 100644
+--- a/pkgs/misc/vim-plugins/vim-utils.nix
++++ b/pkgs/misc/vim-plugins/vim-utils.nix
+@@ -359,19 +359,39 @@ rec {
+   inherit vimrcFile;
+ 
+   # shell script with custom name passing [-u vimrc] [-U gvimrc] to vim
+-  vimWithRC = {vimExecutable, name ? null, vimrcFile ? null, gvimrcFile ? null}:
+-    let rcOption = o: file: stdenv.lib.optionalString (file != null) "-${o} ${file}";
+-    in writeScriptBin (if name == null then "vim" else name) ''
+-      #!${stdenv.shell}
+-      exec ${vimExecutable} ${rcOption "u" vimrcFile} ${rcOption "U" gvimrcFile} "$@"
++  vimWithRC = {vimExecutable, gvimExecutable, vimManPages, wrapManual, wrapGui, name ? null, vimrcFile ? null, gvimrcFile ? null}:
++    let
++      rcOption = o: file: stdenv.lib.optionalString (file != null) "-${o} ${file}";
++      vimWrapperScript = writeScriptBin (if name == null then "vim" else name) ''
++        #!${stdenv.shell}
++        exec ${vimExecutable} ${rcOption "u" vimrcFile} ${rcOption "U" gvimrcFile} "$@"
++      '';
++      gvimWrapperScript = writeScriptBin (if name == null then "gvim" else (lib.concatStrings [ "g" name ])) ''
++        #!${stdenv.shell}
++        exec ${gvimExecutable} ${rcOption "u" vimrcFile} ${rcOption "U" gvimrcFile} "$@"
+       '';
++    in
++      buildEnv {
++        name = vimWrapperScript.name;
++        paths = [
++          vimWrapperScript
++        ] ++ lib.optional wrapGui gvimWrapperScript
++          ++ lib.optional wrapManual vimManPages
++        ;
++      };
+ 
+   # add a customize option to a vim derivation
+   makeCustomizable = vim: vim // {
+-    customize = { name, vimrcConfig }: vimWithRC {
++    customize = { name, vimrcConfig, wrapManual ? true, wrapGui ? false }: vimWithRC {
+       vimExecutable = "${vim}/bin/vim";
+-      inherit name;
++      gvimExecutable = "${vim}/bin/gvim";
++      inherit name wrapManual wrapGui;
+       vimrcFile = vimrcFile vimrcConfig;
++      vimManPages = buildEnv {
++        name = "${name}-doc";
++        paths = [ vim ];
++        pathsToLink = [ "/share/man" ];
++      };
+     };
+ 
+     override = f: makeCustomizable (vim.override f);
