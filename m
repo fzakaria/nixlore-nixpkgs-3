@@ -1,37 +1,39 @@
-From: "tollb" <tollb@users.noreply.github.com>
+From: "msteen" <msteen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Flashplayer needs update to 32.0.0.142 for chromium on stable
-Date: Sun, 24 Feb 2019 19:15:19 +0000
-Message-ID: <56310@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix-upfetch: init at 0.1.0
+Date: Sun, 24 Feb 2019 19:16:37 +0000
+Message-ID: <56311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56310
-X-GitHub-Login: tollb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56311
+X-GitHub-Login: msteen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-In release-18.09, pkgs/applications/networking/browsers/chromium/plugins.nix, the flash plugin is still at version 32.0.0.114, but I believe it should be updated to 32.0.0.142, as on master.
+###### Motivation for this change
+Update a call made to a fetcher function call and its surrounding bindings.
 
-See: #55669 and #55707
-cc: @srhb @7c6f434c @averelld  @taku0 @NeQuissimus 
+Based on `nix-prefetch` (to locate the fetcher call and update the fetcher arguments passed to it) and `rnix` (to parse the file containing the fetcher call and update fetcher arguments and surrounding bindings).
 
-I'm happy to open a PR for this, but thought it made sense to coordinate with the individuals involved in the earlier flashplugin 32.0.0.142 updates. Please advise.
-### Steps to reproduce
+Makes it really convenient to update Nix packages as described in the README:
+https://github.com/msteen/nix-upfetch
 
+###### Things done
 
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.24, NixOS, 18.09.git.2354875 (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.3`
- - channels(root): `""`
- - nixpkgs: `/etc/nixos/nixpkgs`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/56310
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56311
+base-commit: 22091c912a38f2f9f8cb8efd612915a9346e57cb
