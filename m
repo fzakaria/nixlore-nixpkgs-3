@@ -1,19 +1,15 @@
-From: "spiderbit" <spiderbit@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Try to package gaminganywhere
-Date: Sun, 24 Feb 2019 11:15:20 +0000
-Message-ID: <56273.c466764519@nixpkgs.nixlore.dev>
-In-Reply-To: <56273@nixpkgs.nixlore.dev>
-References: <56273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xorg: update misc packages, fix xf86inputlibinput to use proper version
+Date: Sun, 24 Feb 2019 11:23:04 +0000
+Message-ID: <56252.merged.1551007384@nixpkgs.nixlore.dev>
+In-Reply-To: <56252@nixpkgs.nixlore.dev>
+References: <56252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56273#issuecomment-466764519
-X-GitHub-Login: spiderbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56252
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yes that helped a bit but now I get:
-```
-error: undefined variable 'tar' at /home/black/tmp/GA/default.nix:2:22
-```
-adding gnutar to inherit and or the first line inside the {} doesn't make this build-dependency available?
+Merged into staging as abb9a152fda6156e38bcfc31107a65b636b01f30.
