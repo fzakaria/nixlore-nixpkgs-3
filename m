@@ -1,27 +1,27 @@
 From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] Initialize python pyviz stack and intake
-Date: Sun, 24 Feb 2019 22:52:28 +0000
-Message-ID: <56303.rc259645899@nixpkgs.nixlore.dev>
-In-Reply-To: <56303.rc259644196@nixpkgs.nixlore.dev>
-References: <56303@nixpkgs.nixlore.dev> <56303.rc259644196@nixpkgs.nixlore.dev>
+Date: Sun, 24 Feb 2019 22:52:37 +0000
+Message-ID: <56303.rc259645905@nixpkgs.nixlore.dev>
+In-Reply-To: <56303.rc259644243@nixpkgs.nixlore.dev>
+References: <56303@nixpkgs.nixlore.dev> <56303.rc259644243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56303#discussion_r259645899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56303#discussion_r259645905
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/hvplot/default.nix b/pkgs/development/python-modules/hvplot/default.nix
-> @@ -0,0 +1,47 @@
+> diff --git a/pkgs/development/python-modules/panel/default.nix b/pkgs/development/python-modules/panel/default.nix
+> @@ -0,0 +1,50 @@
 > [...]
-> +, parameterized
-> +, nbsmoke
-> +, flake8
-> +, coveralls
-> +, xarray
-> +, networkx
-> +, streamz
-> +, python
+> +  version = "0.4.0";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "21fc6729909dba4ba8c9a84b7fadd293322cc2594d15ac73b0f66a5ceffd1f98";
+> +  };
+> +
+> +  postConfigure = ''
 
 fixed.
