@@ -1,162 +1,108 @@
 From: "Profpatsch" <mail@profpatsch.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] build-support/skaware: factor out clean packaging utils
-Date: Sun, 24 Feb 2019 13:43:10 +0000
-Message-ID: <56295.patch.4b968d25b676@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nettee: init at 0.3.4
+Date: Sun, 24 Feb 2019 13:43:11 +0000
+Message-ID: <56295.patch.621b6d3c079f@nixpkgs.nixlore.dev>
 In-Reply-To: <56295@nixpkgs.nixlore.dev>
 References: <56295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56295/commits/4b968d25b6763d7fedd3b92fb112b979c3e2f216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56295/commits/621b6d3c079fb865c0af41e6aba6e0b3748ed3c6
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They are useful for other packages as well.
 ---
- .../skaware/build-skaware-package.nix         | 36 +++----------
- .../build-support/skaware/clean-packaging.nix | 53 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  7 ++-
- 3 files changed, 64 insertions(+), 32 deletions(-)
- create mode 100644 pkgs/build-support/skaware/clean-packaging.nix
+ pkgs/tools/networking/nettee/default.nix | 67 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  4 ++
+ 2 files changed, 71 insertions(+)
+ create mode 100644 pkgs/tools/networking/nettee/default.nix
 
-diff --git a/pkgs/build-support/skaware/build-skaware-package.nix b/pkgs/build-support/skaware/build-skaware-package.nix
-index 51921fdfbdc7..a475033d86f6 100644
---- a/pkgs/build-support/skaware/build-skaware-package.nix
-+++ b/pkgs/build-support/skaware/build-skaware-package.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, writeScript, file }:
-+{ stdenv, callPackage, cleanPackaging, fetchurl, writeScript, file }:
- let lib = stdenv.lib;
- in {
-   # : string
-@@ -50,25 +50,6 @@ let
-     "README.*"
-   ];
- 
--  globWith = stdenv.lib.concatMapStringsSep "\n";
--  rmNoise = globWith (f:
--    ''rm -rf ${f}'') commonNoiseFiles;
--  mvMeta = globWith
--    (f: ''mv ${f} "$DOCDIR" 2>/dev/null || true'')
--    commonMetaFiles;
--
--  # Move & remove actions, taking the package doc directory
--  commonFileActions = writeScript "common-file-actions.sh" ''
--    #!${stdenv.shell}
--    set -e
--    DOCDIR="$1"
--    shopt -s globstar extglob nullglob
--    ${rmNoise}
--    mkdir -p "$DOCDIR"
--    ${mvMeta}
--  '';
--
--
- in stdenv.mkDerivation {
-   name = "${pname}-${version}";
- 
-@@ -99,21 +80,16 @@ in stdenv.mkDerivation {
-   # TODO(Profpatsch): ensure that there is always a $doc output!
-   postInstall = ''
-     echo "Cleaning & moving common files"
--    mkdir -p $doc/share/doc/${pname}
--    ${commonFileActions} $doc/share/doc/${pname}
-+    ${cleanPackaging.commonFileActions {
-+       noiseFiles = commonNoiseFiles;
-+       docFiles = commonMetaFiles;
-+     }} $doc/share/doc/${pname}
- 
-     ${postInstall}
-   '';
- 
-   postFixup = ''
--    echo "Checking for remaining source files"
--    rem=$(find -mindepth 1 -xtype f -print0 \
--           | tee $TMP/remaining-files)
--    if [[ "$rem" != "" ]]; then
--      echo "ERROR: These files should be either moved or deleted:"
--      cat $TMP/remaining-files | xargs -0 ${file}/bin/file
--      exit 1
--    fi
-+    ${cleanPackaging.checkForRemainingFiles}
-   '';
- 
-   meta = {
-diff --git a/pkgs/build-support/skaware/clean-packaging.nix b/pkgs/build-support/skaware/clean-packaging.nix
+diff --git a/pkgs/tools/networking/nettee/default.nix b/pkgs/tools/networking/nettee/default.nix
 new file mode 100644
-index 000000000000..16bae04b21e2
+index 000000000000..058a36f3ed18
 --- /dev/null
-+++ b/pkgs/build-support/skaware/clean-packaging.nix
-@@ -0,0 +1,53 @@
-+# set of utilities that assure the cwd of a build
-+# is completely clean after the build, meaning all
-+# files were either discarded or moved to outputs.
-+# This ensures nothing is forgotten and new files
-+# are correctly handled on update.
-+{ stdenv, file, writeScript }:
++++ b/pkgs/tools/networking/nettee/default.nix
+@@ -0,0 +1,67 @@
++{ stdenv, lib, fetchurl, writeScript, file, cleanPackaging }:
 +
 +let
-+  globWith = stdenv.lib.concatMapStringsSep "\n";
-+  rmNoise = noiseGlobs: globWith (f:
-+    ''rm -rf ${f}'') noiseGlobs;
-+  mvDoc = docGlobs: globWith
-+    (f: ''mv ${f} "$DOCDIR" 2>/dev/null || true'')
-+    docGlobs;
++  version = "0.3.4";
++  sha256 = "00xbkp99x9v07r34w7m2p8gak5hdsdbka36n7a733rdrrkgf5z7r";
 +
-+  # Shell script that implements common move & remove actions
-+  # $1 is the doc directory (will be created).
-+  # Best used in conjunction with checkForRemainingFiles
-+  commonFileActions =
-+    { # list of fileglobs that are removed from the source dir
-+      noiseFiles
-+      # files that are moved to the doc directory ($1)
-+      # TODO(Profpatsch): allow to set target dir with
-+      # { glob = …; to = "html" } (relative to docdir)
-+    , docFiles }:
-+    writeScript "common-file-actions.sh" ''
-+      #!${stdenv.shell}
-+      set -e
-+      DOCDIR="$1"
-+      shopt -s globstar extglob nullglob
-+      ${rmNoise noiseFiles}
-+      mkdir -p "$DOCDIR"
-+      ${mvDoc docFiles}
-+    '';
++in stdenv.mkDerivation {
++  name = "nettee-${version}";
 +
-+  # Shell script to check whether the build directory is empty.
-+  # If there are still files remaining, exit 1 with a helpful
-+  # listing of all remaining files and their types.
-+  checkForRemainingFiles = writeScript "check-for-remaining-files.sh" ''
-+    #!${stdenv.shell}
-+    echo "Checking for remaining source files"
-+    rem=$(find -mindepth 1 -xtype f -print0 \
-+           | tee $TMP/remaining-files)
-+    if [[ "$rem" != "" ]]; then
-+      echo "ERROR: These files should be either moved or deleted:"
-+      cat $TMP/remaining-files | xargs -0 ${file}/bin/file
-+      exit 1
-+    fi
++  src = fetchurl {
++    url = "http://saf.bio.caltech.edu/pub/software/linux_or_unix_tools/beta-nettee-${version}.tar.gz";
++    inherit sha256;
++  };
++
++  meta = {
++    homepage = "http://saf.bio.caltech.edu/nettee.html";
++    description = ''Network "tee" program'';
++    license = stdenv.lib.licenses.gpl2;
++    maintainers = with lib.maintainers; [ Profpatsch ];
++    platforms = lib.platforms.linux;
++  };
++
++  outputs = [ "bin" "man" "doc" "out" ];
++
++  patchPhase = ''
++    # h_addr field was removed
++    sed -e '1 i #define h_addr h_addr_list[0]' \
++        -i nettee.c
 +  '';
 +
-+in {
-+  inherit commonFileActions checkForRemainingFiles;
++  buildPhase = ''
++    cat README.TXT
++    mkdir -p $bin/bin
++    $CC -o $bin/bin/nettee \
++      -Wall -pedantic -std=c99\
++      -D_LARGEFILE64_SOURCE -D_POSIX_SOURCE -D_XOPEN_SOURCE\
++      nettee.c rb.c nio.c
++  '';
++
++  installPhase = ''
++    ${cleanPackaging.commonFileActions {
++        docFiles = [
++          "*.html"
++          "*.TXT"
++          "LICENSE"
++          "*.sh"
++          "topology.txt"
++          "beowulf.master"
++          "topology_info"
++        ];
++        noiseFiles = [
++          "*.c"
++          "*.h"
++          "nettee"
++        ];
++      }} $doc/share/doc/nettee
++
++    mkdir -p $man/share/man/{man1,man3}
++    mv nettee.1 $man/share/man/man1
++    mv nettee_cmd.3 $man/share/man/man3
++  '';
++
++  postFixup = ''
++    ${cleanPackaging.checkForRemainingFiles}
++  '';
++
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6112ff44e6ec..d58fd0bd862d 100644
+index d58fd0bd862d..10a28cbfd4b4 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -12514,8 +12514,11 @@ in
+@@ -4394,6 +4394,10 @@ in
  
-   skalibs = skawarePackages.skalibs;
+   netselect = callPackage ../tools/networking/netselect { };
  
--  skawarePackages = recurseIntoAttrs {
--    buildPackage = callPackage ../build-support/skaware/build-skaware-package.nix { };
-+  skawarePackages = recurseIntoAttrs rec {
-+    cleanPackaging = callPackage ../build-support/skaware/clean-packaging.nix { };
-+    buildPackage = callPackage ../build-support/skaware/build-skaware-package.nix {
-+      inherit cleanPackaging;
-+    };
++  nettee = callPackage ../tools/networking/nettee {
++    inherit (skawarePackages) cleanPackaging;
++  };
++
+   # stripped down, needed by steam
+   networkmanager098 = callPackage ../tools/networking/network-manager/0.9.8 { };
  
-     skalibs = callPackage ../development/libraries/skalibs { };
-     execline = callPackage ../tools/misc/execline { };
