@@ -1,27 +1,27 @@
 From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] Initialize python pyviz stack and intake
-Date: Sun, 24 Feb 2019 16:38:41 +0000
-Message-ID: <56303.rc259629219@nixpkgs.nixlore.dev>
-In-Reply-To: <56303.rc259628637@nixpkgs.nixlore.dev>
-References: <56303@nixpkgs.nixlore.dev> <56303.rc259628637@nixpkgs.nixlore.dev>
+Date: Sun, 24 Feb 2019 16:38:50 +0000
+Message-ID: <56303.rc259629228@nixpkgs.nixlore.dev>
+In-Reply-To: <56303.rc259628397@nixpkgs.nixlore.dev>
+References: <56303@nixpkgs.nixlore.dev> <56303.rc259628397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56303#discussion_r259629219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56303#discussion_r259629228
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-snappy/default.nix b/pkgs/development/python-modules/python-snappy/default.nix
-> @@ -0,0 +1,29 @@
+> diff --git a/pkgs/development/python-modules/panel/default.nix b/pkgs/development/python-modules/panel/default.nix
+> @@ -0,0 +1,50 @@
 > [...]
-> +  version = "0.5.3";
 > +
 > +  src = fetchPypi {
 > +    inherit pname version;
-> +    sha256 = "8a7f803f06083d4106d55387d2daa32c12b5e376c3616b0e2da8b8a87a27d74a";
+> +    sha256 = "21fc6729909dba4ba8c9a84b7fadd293322cc2594d15ac73b0f66a5ceffd1f98";
 > +  };
 > +
-> +  buildInputs = [ cffi snappy ];
+> +  postConfigure = ''
+> +   substituteInPlace setup.py \
 
-Fixed. I just copied the file in #56027 for python-snappy
+Fixed.
