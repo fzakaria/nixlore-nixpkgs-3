@@ -1,25 +1,35 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.XlsxWriter: enable tests and pythonPackages.can: 3.0.0 -> 3.1.0
-Date: Sun, 24 Feb 2019 14:58:19 +0000
-Message-ID: <56298.rc259624641@nixpkgs.nixlore.dev>
-In-Reply-To: <56298.patch.0a41afaecd34@nixpkgs.nixlore.dev>
-References: <56298@nixpkgs.nixlore.dev> <56298.patch.0a41afaecd34@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackage.eth-utils: 1.2.1 -> 1.4.1 & pythonPackage.eth-typing: 1.3.0 -> 2.0.0
+Date: Sun, 24 Feb 2019 15:00:47 +0000
+Message-ID: <56302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56298#discussion_r259624641
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56302
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/can/default.nix b/pkgs/development/python-modules/can/default.nix
-> @@ -1,29 +1,39 @@
->  { lib
->  , buildPythonPackage
-> -, fetchPypi
-> +, fetchFromGitHub
-> +, pythonOlder
-> +, isPy33
-> +, isPy34
+###### Motivation for this change
 
-unused
+Upgrade Python package `eth-utils`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56302
+base-commit: b9a1a2aadcb90a42f670717b0d01414a09c42068
