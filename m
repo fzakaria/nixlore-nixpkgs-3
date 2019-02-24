@@ -1,27 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/install-grub: include child configs in grub menu
-Date: Fri, 22 Feb 2019 12:20:39 +0000
-Message-ID: <45345.rc259319454@nixpkgs.nixlore.dev>
-In-Reply-To: <45345.patch.bc68f85326cc@nixpkgs.nixlore.dev>
-References: <45345@nixpkgs.nixlore.dev> <45345.patch.bc68f85326cc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdlib: init at 2018-03-20
+Date: Sun, 24 Feb 2019 16:31:02 +0000
+Message-ID: <45359.r207160298@nixpkgs.nixlore.dev>
+In-Reply-To: <45359@nixpkgs.nixlore.dev>
+References: <45359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45345#discussion_r259319454
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45359#pullrequestreview-207160298
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
-> @@ -317,10 +354,43 @@ in {
-> [...]
-> +  # one big filesystem partition.
-> +  simple = makeInstallerTest "simple" simple-test-config;
-> +
-> +  # Test cloned configurations with the simple grub configuration
-> +  simpleclone = makeInstallerTest "simpleclone" (simple-test-config // clone-test-extraconfig);
-> +
-> +  # Simple GPT/UEFI configuration using systemd-boot with 3 partitions: ESP, swap & root filesystem
-> +  simpleUefiSystemdBoot = makeInstallerTest "simpleUefiSystemdBoot"
+Changes requested.
 
-Can you also add a test `simpleUefiSystemdBootClone`? Otherwise I don't think systemd-boot + clone is tested
+Please use a version instead of a commit hash.
