@@ -1,15 +1,15 @@
-From: "nightkr" <nightkr@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dockerTools.buildLayeredImage: layers should have a consistent order
-Date: Sun, 24 Feb 2019 15:59:35 +0000
-Message-ID: <53515.c466789326@nixpkgs.nixlore.dev>
-In-Reply-To: <53515@nixpkgs.nixlore.dev>
-References: <53515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] aspell: add all missing official dictionaries
+Date: Sun, 24 Feb 2019 16:14:44 +0000
+Message-ID: <53143.c466790573@nixpkgs.nixlore.dev>
+In-Reply-To: <53143@nixpkgs.nixlore.dev>
+References: <53143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53515#issuecomment-466789326
-X-GitHub-Login: nightkr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53143#issuecomment-466790573
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@memberbetty: What tool (and version) do you use to upload the images? IIRC, `docker push` will check for dupe layers before loading, but `docker load` won't. Skopeo will check both Daemon and Registry targets, but only in very recent versions (0.1.33 and later, I think).
+@liff Do you think you could replace your usage of `lynx` with `curl` and some ad-hoc matching on html elements? If you don't, as it's for an update script it's likely not that bad, but it'd for sure be cleaner to.
