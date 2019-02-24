@@ -1,27 +1,22 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-upfetch: init at 0.1.0
-Date: Sun, 24 Feb 2019 19:54:30 +0000
-Message-ID: <56311.rc259637348@nixpkgs.nixlore.dev>
-In-Reply-To: <56311.patch.b70731200590@nixpkgs.nixlore.dev>
-References: <56311@nixpkgs.nixlore.dev> <56311.patch.b70731200590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Typed `nixpkgs.config` with Gentoo-like use-flags
+Date: Sun, 24 Feb 2019 20:06:54 +0000
+Message-ID: <56227.c466811781@nixpkgs.nixlore.dev>
+In-Reply-To: <56227@nixpkgs.nixlore.dev>
+References: <56227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56311#discussion_r259637348
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56227#issuecomment-466811781
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix-upfetch/default.nix b/pkgs/tools/package-management/nix-upfetch/default.nix
-> @@ -0,0 +1,102 @@
-> [...]
-> +  '';
-> +
-> +  buildPhase = ''
-> +    a2x -f manpage doc/nix-upfetch.1.asciidoc
-> +  '';
-> +
-> +  installPhase = ''
-> +    lib=$out/lib/${pname}
+> Oh and another reason we don't want `extra` in `mkOption`: It really doesn't belong there, all the other arguments to `mkOption`
+> keep the option in of itself, without any dependency on anything else, they are self-contained. However an `extra` field would make
+> an option definition dependent on the module it is evaluated in. This not only feels wrong, but might actually give trouble later
+> on (I'm thinking submodules, substSubModules and all that jazz).
 
-Why not create a makefile in the project?
+Nope, `mkUse`'s `extra` is exactly "late `apply`". It does exactly the same thing as `apply` but after the resulting `.config` was evaluated instead of after merging of values was completed.
+
+I actually wanted to use `apply` for this, but realized it was too early is the pipeline (which can be seen in the comment removed by force-pushing when I simplified `mkUse`).
