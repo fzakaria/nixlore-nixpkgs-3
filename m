@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] home-assistant: 0.86.4 -> 0.87.1
-Date: Sun, 24 Feb 2019 12:16:57 +0000
-Message-ID: <55383.c466768802@nixpkgs.nixlore.dev>
-In-Reply-To: <55383@nixpkgs.nixlore.dev>
-References: <55383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] matrix-synapse: 0.34.1.1 -> 0.99.0
+Date: Sun, 24 Feb 2019 12:23:55 +0000
+Message-ID: <55320.rc259617901@nixpkgs.nixlore.dev>
+In-Reply-To: <55320.rc259585609@nixpkgs.nixlore.dev>
+References: <55320@nixpkgs.nixlore.dev> <55320.rc259585609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55383#issuecomment-466768802
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55320#discussion_r259617901
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterhoeg 753f58d has made it into the `nixos-18.09` channel. Could you upgrade your system and try this PR again?
+> diff --git a/pkgs/servers/matrix-synapse/matrix-synapse.patch b/pkgs/servers/matrix-synapse/matrix-synapse.patch
+> @@ -1,20 +0,0 @@
+> [...]
+> ---- a/setup.py
+> -+++ b/setup.py
+> -@@ -92,6 +92,6 @@ setup(
+> -     include_package_data=True,
+> -     zip_safe=False,
+> -     long_description=long_description,
+> --    scripts=["synctl"] + glob.glob("scripts/*"),
+> -+    scripts=["synctl", "homeserver"] + glob.glob("scripts/*"),
+
+https://github.com/matrix-org/synapse/issues/1075
