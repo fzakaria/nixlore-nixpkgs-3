@@ -1,26 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Move ansible to python-modules and use toPythonApplication + ansible related packages
-Date: Sun, 24 Feb 2019 23:10:27 +0000
-Message-ID: <56323.rc259646734@nixpkgs.nixlore.dev>
-In-Reply-To: <56323.rc259644842@nixpkgs.nixlore.dev>
-References: <56323@nixpkgs.nixlore.dev> <56323.rc259644842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Carnix: 0.9.7 -> 0.9.8
+Date: Sun, 24 Feb 2019 23:10:32 +0000
+Message-ID: <56314.merged.1551049832@nixpkgs.nixlore.dev>
+In-Reply-To: <56314@nixpkgs.nixlore.dev>
+References: <56314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56323#discussion_r259646734
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56314
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -912,6 +912,18 @@ in {
->  
->    allpairspy = callPackage ../development/python-modules/allpairspy { };
->  
-> +  inherit (callPackage ../development/python-modules/ansible { })
-> +    ansible
-> +    ansible_2_5
-> +    ansible_2_6
-> +    ansible_2_7;
-
-How about using `overridePythonAttrs` in `all-packages.nix`?
+Merged into master as d461adff17c919af1a8d74dd8f98f72f46286d10.
