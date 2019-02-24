@@ -1,82 +1,89 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] pythonPackages.nbsmoke: init at 0.2.7
-Date: Sun, 24 Feb 2019 15:34:44 +0000
-Message-ID: <56303.patch.0bf877b23a5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] pythonPackages.panel: init at 0.4.0
+Date: Sun, 24 Feb 2019 15:34:45 +0000
+Message-ID: <56303.patch.5785c2c5ba91@nixpkgs.nixlore.dev>
 In-Reply-To: <56303@nixpkgs.nixlore.dev>
 References: <56303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56303/commits/0bf877b23a5fb14868cd2aaab174d79fa59ea02e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56303/commits/5785c2c5ba91823a379db68519bf910ac5fee6d4
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/nbsmoke/default.nix        | 43 +++++++++++++++++++
+ .../python-modules/panel/default.nix          | 50 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/nbsmoke/default.nix
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/python-modules/panel/default.nix
 
-diff --git a/pkgs/development/python-modules/nbsmoke/default.nix b/pkgs/development/python-modules/nbsmoke/default.nix
+diff --git a/pkgs/development/python-modules/panel/default.nix b/pkgs/development/python-modules/panel/default.nix
 new file mode 100644
-index 000000000000..2816315f1052
+index 000000000000..821a543eeb17
 --- /dev/null
-+++ b/pkgs/development/python-modules/nbsmoke/default.nix
-@@ -0,0 +1,43 @@
++++ b/pkgs/development/python-modules/panel/default.nix
+@@ -0,0 +1,50 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
++, bokeh
++, param
++, pyviz-comms
++, markdown
++, pyct
++, testpath
 +, pytest
-+, jupyter_client
-+, ipykernel
-+, nbformat
-+, nbconvert
-+, pyflakes
-+, requests
-+, beautifulsoup4
++, scipy
++, plotly
++, altair
++, vega_datasets
++, hvplot
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "nbsmoke";
-+  version = "0.2.7";
++  pname = "panel";
++  version = "0.4.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "40891e556dc9e252da2a649028cacb949fc8efb81062ada7d9a87a01b08bb454";
++    sha256 = "21fc6729909dba4ba8c9a84b7fadd293322cc2594d15ac73b0f66a5ceffd1f98";
 +  };
 +
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "testpath<0.4" "testpath"
++  '';
++
 +  propagatedBuildInputs = [
-+    pytest
-+    jupyter_client
-+    ipykernel
-+    nbformat
-+    nbconvert
-+    pyflakes
-+    requests
-+    beautifulsoup4
++    bokeh
++    param
++    pyviz-comms
++    markdown
++    pyct
++    testpath
 +  ];
 +
-+  # tests not included with pypi release
++  # infinite recursion in test dependencies (hvplot)
 +  doCheck = false;
 +
 +  meta = with lib; {
-+    description = "Basic notebook checks and linting";
-+    homepage = https://github.com/pyviz/nbsmoke;
++    description = "A high level dashboarding library for python visualization libraries";
++    homepage = http://pyviz.org;
 +    license = licenses.bsd3;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8e4e639a7321..b6125f00653b 100644
+index b6125f00653b..5a7a8dc797e0 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -498,6 +498,8 @@ in {
+@@ -3462,6 +3462,8 @@ in {
  
-   nanomsg-python = callPackage ../development/python-modules/nanomsg-python { inherit (pkgs) nanomsg; };
+   pandas = callPackage ../development/python-modules/pandas { };
  
-+  nbsmoke = callPackage ../development/python-modules/nbsmoke { };
++  panel = callPackage ../development/python-modules/panel { };
 +
-   nbsphinx = callPackage ../development/python-modules/nbsphinx { };
+   xlrd = callPackage ../development/python-modules/xlrd { };
  
-   nbval = callPackage ../development/python-modules/nbval { };
+   bottleneck = callPackage ../development/python-modules/bottleneck { };
