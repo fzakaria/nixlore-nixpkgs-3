@@ -1,32 +1,28 @@
-From: "spiderbit" <spiderbit@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Try to package gaminganywhere
-Date: Sun, 24 Feb 2019 17:32:47 +0000
-Message-ID: <56273.c466797547@nixpkgs.nixlore.dev>
-In-Reply-To: <56273@nixpkgs.nixlore.dev>
-References: <56273@nixpkgs.nixlore.dev>
+Subject: Re: Missing IPv6 privacy extensions for undeclared interfaces
+Date: Sun, 24 Feb 2019 17:33:05 +0000
+Message-ID: <56306.c466797590@nixpkgs.nixlore.dev>
+In-Reply-To: <56306@nixpkgs.nixlore.dev>
+References: <56306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56273#issuecomment-466797547
-X-GitHub-Login: spiderbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56306#issuecomment-466797590
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-he still don't finds it is the code to set the path wrong?
+@rnhmjoj I don't think there is any test failing, I wrote about the test case I provided in the issue.
+
+I see the problem with `net.ipv6.conf.all.use_tempaddr`. If there is no easy way, maybe the way to go is to generate
 
 ```
-set -e
-unset PATH
-for p in $buildInputs; do
-  export PATH=$p/bin${PATH:+:}$PATH
-done
+...
+  networking.interfaces = {
+    wlp3s0 = {};
+    enp0s25 = {};
+  };
+...
 ```
 
-`buildInputs = [ffmpeg gnutar gzip gnumake gcc binutils-unwrapped coreutils gawk gnused gnugrep pkgconfig];`
-
-```
-Package libswscale was not found in the pkg-config search path.
-Perhaps you should add the directory containing `libswscale.pc'
-to the PKG_CONFIG_PATH environment variable
-No package 'libswscale' found
-```
+into `hardware-configuration.nix`?
