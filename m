@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/34] replace deprecated usage of PermissionsStartOnly (part 2)
-Date: Sun, 24 Feb 2019 17:28:47 +0000
-Message-ID: <56265.c466797108@nixpkgs.nixlore.dev>
-In-Reply-To: <56265@nixpkgs.nixlore.dev>
-References: <56265@nixpkgs.nixlore.dev>
+Subject: Re: Missing IPv6 privacy extensions for undeclared interfaces
+Date: Sun, 24 Feb 2019 17:29:37 +0000
+Message-ID: <56306.c466797182@nixpkgs.nixlore.dev>
+In-Reply-To: <56306@nixpkgs.nixlore.dev>
+References: <56306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56265#issuecomment-466797108
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56306#issuecomment-466797182
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse something's looking weird here - did you push some on the branch than this PR?
+Surely there's some good way to use the privacy-friendly default without any explicit config.  At least on some of my NixOS machines this seems to work fine by itself (unless I overlooked something).
