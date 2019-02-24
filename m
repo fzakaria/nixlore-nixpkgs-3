@@ -1,48 +1,24 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: conda error: install method not compatible
-Date: Sun, 24 Feb 2019 08:59:02 +0000
-Message-ID: <56283@nixpkgs.nixlore.dev>
+Subject: Re: Try to package gaminganywhere
+Date: Sun, 24 Feb 2019 09:03:59 +0000
+Message-ID: <56273.c466752572@nixpkgs.nixlore.dev>
+In-Reply-To: <56273@nixpkgs.nixlore.dev>
+References: <56273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56283
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56273#issuecomment-466752572
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+That just means you are not passing the `stdenv` argument to the function on line 1.
+
+You can set the arguments like this:
 ```
-# try any conda command
-$ conda
-ERROR: The install method you used for conda--probably either `pip install conda`
-or `easy_install conda`--is not compatible with using conda as an application.
-If your intention is to install conda as a standalone application, currently
-supported install methods include the Anaconda installer and the miniconda
-installer.  You can download the miniconda installer from
-https://conda.io/miniconda.html.
+nix-build gaming.nix --arg stdenv '(import <nixpkgs> {}).stdenv' --arg fetchurl '(import <nixpkgs> {}).fetchurl' --arg libX11 '(import <nixpkgs> {}).libX11'
 ```
-
-### Steps to reproduce
-
-- install conda
-- try using it, e.g. just `conda` or the more explicit `/nix/store/x1mhg06627mxrgm0avc2h6lnmia4z3xy-python3.7-conda-4.3.16/bin/conda`, with or without extra commands
-- find above error
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
+or better
 ```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.18.0, NixOS, 18.09.1799.b9fa31cea0e (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.3`
- - channels(root): `"nixos-18.09.1799.b9fa31cea0e, nixos-unstable-small-19.03pre164396.24cdaa7b488"`
- - channels(tycho): `"nixos-unstable-small-19.03pre164396.24cdaa7b488"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+nix-build -E 'with import <nixpkgs> {}; callPackage ./gaming.nix {}'
 ```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/56283
