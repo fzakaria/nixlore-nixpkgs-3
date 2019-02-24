@@ -1,15 +1,27 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] networkmanager: 1.14.4 -> 1.14.6
-Date: Sun, 24 Feb 2019 05:21:37 +0000
-Message-ID: <56253.merged.1550985697@nixpkgs.nixlore.dev>
-In-Reply-To: <56253@nixpkgs.nixlore.dev>
-References: <56253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Typed `nixpkgs.config` with Gentoo-like use-flags
+Date: Sun, 24 Feb 2019 05:22:52 +0000
+Message-ID: <56227.rc259604085@nixpkgs.nixlore.dev>
+In-Reply-To: <56227.patch.5a455a58aae1@nixpkgs.nixlore.dev>
+References: <56227@nixpkgs.nixlore.dev> <56227.patch.5a455a58aae1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56253
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56227#discussion_r259604085
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c39fb495dd04fea11a2d462c8ccccbf78206e05e.
+> diff --git a/pkgs/top-level/default.nix b/pkgs/top-level/default.nix
+> @@ -50,22 +50,42 @@ in let
+> [...]
+>      // args.localSystem);
+>  
+>    crossSystem = if crossSystem0 == null then localSystem
+>                  else lib.systems.elaborate crossSystem0;
+>  
+> +  configEval = lib.evalModules {
+> +    modules = [
+> +      (import ./config.nix)
+
+Same as `modules = [ ./config.nix ... `
