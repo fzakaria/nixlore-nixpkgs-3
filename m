@@ -1,70 +1,50 @@
 From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.can: 3.0.0 -> 3.1.0
-Date: Sun, 24 Feb 2019 14:08:03 +0000
-Message-ID: <56298.patch.0a41afaecd34@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.XlsxWriter: enable tests
+Date: Sun, 24 Feb 2019 14:08:04 +0000
+Message-ID: <56298.patch.36d5375b4a98@nixpkgs.nixlore.dev>
 In-Reply-To: <56298@nixpkgs.nixlore.dev>
 References: <56298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56298/commits/0a41afaecd341f1ed6692466e3f51571acb686b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56298/commits/36d5375b4a989cca2ca86db915d71cc0cb63cbd5
 X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/can/default.nix            | 28 ++++++++++++-------
- 1 file changed, 18 insertions(+), 10 deletions(-)
+ .../python-modules/XlsxWriter/default.nix          | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/can/default.nix b/pkgs/development/python-modules/can/default.nix
-index dadd55ab0406..8e6c90441211 100644
---- a/pkgs/development/python-modules/can/default.nix
-+++ b/pkgs/development/python-modules/can/default.nix
-@@ -1,29 +1,37 @@
- { lib
- , buildPythonPackage
--, fetchPypi
-+, fetchFromGitHub
-+, pythonOlder
- , wrapt
-+, typing
- , pyserial
- , nose
- , mock
-+, hypothesis
-+, future
- , pytest
- , pytest-timeout }:
+diff --git a/pkgs/development/python-modules/XlsxWriter/default.nix b/pkgs/development/python-modules/XlsxWriter/default.nix
+index 077be5321c70..99da64268ee2 100644
+--- a/pkgs/development/python-modules/XlsxWriter/default.nix
++++ b/pkgs/development/python-modules/XlsxWriter/default.nix
+@@ -1,12 +1,17 @@
+-{lib, buildPythonPackage, fetchPypi}:
++{lib, buildPythonPackage, fetchFromGitHub}:
  
  buildPythonPackage rec {
-   pname = "python-can";
--  version = "3.0.0";
-+  version = "3.1.0";
++
+   pname = "XlsxWriter";
+   version = "1.1.5";
  
 -  src = fetchPypi {
 -    inherit pname version;
--    sha256 = "0d2ddb3b663af51b11a4c7fb7a577c63302a831986239f82bb6af65efc065b07";
-+  # PyPI tarball is missing some tests and is missing __init__.py in test
-+  # directory causing the tests to fail. See:
-+  # https://github.com/hardbyte/python-can/issues/518
-+  src = fetchFromGitHub {
+-    sha256 = "de9ef46088489915eaaee00c7088cff93cf613e9990b46b933c98eb46f21b47f";
++  # PyPI release tarball doesn't contain tests so let's use GitHub. See:
++  # https://github.com/jmcnamara/XlsxWriter/issues/327
++  src = fetchFromGitHub{
++    owner = "jmcnamara";
 +    repo = pname;
-+    owner = "hardbyte";
-+    rev = "v${version}";
-+    sha256 = "01lfsh7drm4qvv909x9i0vnhskdh27mcb5xa86sv9m3zfpq8cjis";
++    rev = "RELEASE_${version}";
++    sha256 = "13250y53mr0pki93sqscy2bx01fxh6b6wvvj6m95ky0wqrrbmg39";
    };
  
--  propagatedBuildInputs = [ wrapt pyserial ];
--  checkInputs = [ nose mock pytest pytest-timeout ];
-+  propagatedBuildInputs = [ wrapt pyserial ] ++ lib.optional (pythonOlder "3.5") typing;
-+  checkInputs = [ nose mock pytest pytest-timeout hypothesis future ];
- 
-+  # Add the scripts to PATH
-   checkPhase = ''
--    pytest -k "not test_writer_and_reader \
--           and not test_reader \
--           and not test_socketcan_on_ci_server"
-+    PATH=$out/bin:$PATH pytest -c /dev/null
-   '';
- 
-   meta = with lib; {
+   meta = {
+@@ -15,4 +20,5 @@ buildPythonPackage rec {
+     maintainers = with lib.maintainers; [ jluttine ];
+     license = lib.licenses.bsd2;
+   };
++
+ }
