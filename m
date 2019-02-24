@@ -1,27 +1,23 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "softinio" <softinio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Initialize python pyviz stack and intake
-Date: Sun, 24 Feb 2019 16:29:26 +0000
-Message-ID: <56303.rc259628835@nixpkgs.nixlore.dev>
-In-Reply-To: <56303.rc259628637@nixpkgs.nixlore.dev>
-References: <56303@nixpkgs.nixlore.dev> <56303.rc259628637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vim-plugins: Added more vim plugins
+Date: Sun, 24 Feb 2019 16:29:49 +0000
+Message-ID: <56250.c466791823@nixpkgs.nixlore.dev>
+In-Reply-To: <56250@nixpkgs.nixlore.dev>
+References: <56250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56303#discussion_r259628835
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56250#issuecomment-466791823
+X-GitHub-Login: softinio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-snappy/default.nix b/pkgs/development/python-modules/python-snappy/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +  version = "0.5.3";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "8a7f803f06083d4106d55387d2daa32c12b5e376c3616b0e2da8b8a87a27d74a";
-> +  };
-> +
-> +  buildInputs = [ cffi snappy ];
+@Infinisil sorry for the knowledge gaps as completely new to nix. I will find out more about sandbox. 
 
-Yes #56027 is a better version. How should I handle this? I certainly appreciate fastparquet being added!
+In the meanwhile how did packages like this get around the download issue: 
+
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/misc/vim-plugins/overrides.nix#L42
+
+Can you teach me or provide me with some resources on how to do a workaround for this download? Really would appreciate help as it will enable me to contribute more to Nix and as newbie to it. 
+
+Thanks.
