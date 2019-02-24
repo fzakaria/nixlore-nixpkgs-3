@@ -1,27 +1,15 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.XlsxWriter: enable tests and pythonPackages.can: 3.0.0 -> 3.1.0
-Date: Sun, 24 Feb 2019 14:46:43 +0000
-Message-ID: <56298.rc259624031@nixpkgs.nixlore.dev>
-In-Reply-To: <56298.rc259622854@nixpkgs.nixlore.dev>
-References: <56298@nixpkgs.nixlore.dev> <56298.rc259622854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pvlib: enable tests
+Date: Sun, 24 Feb 2019 14:47:08 +0000
+Message-ID: <56301.c466783346@nixpkgs.nixlore.dev>
+In-Reply-To: <56301@nixpkgs.nixlore.dev>
+References: <56301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56298#discussion_r259624031
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56301#issuecomment-466783346
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/can/default.nix b/pkgs/development/python-modules/can/default.nix
-> @@ -1,29 +1,41 @@
-> [...]
-> +    owner = "hardbyte";
-> +    rev = "v${version}";
-> +    sha256 = "01lfsh7drm4qvv909x9i0vnhskdh27mcb5xa86sv9m3zfpq8cjis";
->    };
->  
-> -  propagatedBuildInputs = [ wrapt pyserial ];
-> -  checkInputs = [ nose mock pytest pytest-timeout ];
-> +  disable = isPy33 || isPy34;
-
-Thanks, made the correction!
+This will conflict with staging-next, let's wait until that is merged.
