@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bfs: 1.3.2 -> 1.3.3
-Date: Sun, 24 Feb 2019 10:53:20 +0000
-Message-ID: <55911.merged.1551005600@nixpkgs.nixlore.dev>
-In-Reply-To: <55911@nixpkgs.nixlore.dev>
-References: <55911@nixpkgs.nixlore.dev>
+Subject: Re: Wireguard module issue / upgrade 18.09 -> 19.03
+Date: Sun, 24 Feb 2019 11:40:11 +0000
+Message-ID: <56040.c466766132@nixpkgs.nixlore.dev>
+In-Reply-To: <56040@nixpkgs.nixlore.dev>
+References: <56040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55911
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56040#issuecomment-466766132
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed239c3947314d89596295a360850054bf783cfd.
+Is this related to https://github.com/NixOS/nixpkgs/issues/51773 ?
