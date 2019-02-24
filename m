@@ -1,15 +1,15 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "cleverca22" <cleverca22@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox: add warning for ineffective nixpkgs config
-Date: Sun, 24 Feb 2019 22:31:15 +0000
-Message-ID: <56322.c466824424@nixpkgs.nixlore.dev>
-In-Reply-To: <56322@nixpkgs.nixlore.dev>
-References: <56322@nixpkgs.nixlore.dev>
+Subject: Re: python ctypes extension fails to build due to purity issues
+Date: Sun, 24 Feb 2019 22:35:39 +0000
+Message-ID: <56285.c466824783@nixpkgs.nixlore.dev>
+In-Reply-To: <56285@nixpkgs.nixlore.dev>
+References: <56285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56322#issuecomment-466824424
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56285#issuecomment-466824783
+X-GitHub-Login: cleverca22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome cc https://github.com/NixOS/nixpkgs/pull/56227
+the external `pkgs.libffi` has the identical problem
