@@ -1,15 +1,24 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xorg: update misc packages, fix xf86inputlibinput to use proper version
-Date: Sun, 24 Feb 2019 11:23:04 +0000
-Message-ID: <56252.merged.1551007384@nixpkgs.nixlore.dev>
-In-Reply-To: <56252@nixpkgs.nixlore.dev>
-References: <56252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild: add edit command
+Date: Sun, 24 Feb 2019 11:23:35 +0000
+Message-ID: <56241.rc259615493@nixpkgs.nixlore.dev>
+In-Reply-To: <56241.rc259586066@nixpkgs.nixlore.dev>
+References: <56241@nixpkgs.nixlore.dev> <56241.rc259586066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56252
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56241#discussion_r259615493
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as abb9a152fda6156e38bcfc31107a65b636b01f30.
+> diff --git a/nixos/modules/installer/tools/nixos-rebuild.sh b/nixos/modules/installer/tools/nixos-rebuild.sh
+> @@ -227,6 +227,13 @@ if [ -z "$_NIXOS_REBUILD_REEXEC" -a -n "$canRun" -a -z "$fast" ]; then
+>      fi
+>  fi
+> 
+> +# Find configuration.nix and open editor instead of building.
+> +if [ "$action" = edit ]; then
+> +    NIXOS_CONFIG=${NIXOS_CONFIG:-$(nix-instantiate --eval --strict -E '<nixos-config>')}
+
+Didn't know that was exposed on the cli.
