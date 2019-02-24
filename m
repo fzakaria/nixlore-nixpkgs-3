@@ -1,84 +1,60 @@
 From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] Typed `nixpkgs.config` with Gentoo-like use-flags
-Date: Sun, 24 Feb 2019 08:11:05 +0000
-Message-ID: <56227.c466744720@nixpkgs.nixlore.dev>
+Date: Sun, 24 Feb 2019 08:41:26 +0000
+Message-ID: <56227.c466749350@nixpkgs.nixlore.dev>
 In-Reply-To: <56227@nixpkgs.nixlore.dev>
 References: <56227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56227#issuecomment-466744720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56227#issuecomment-466749350
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthewbauer
+@Infinisil
 
-> 1. Any non-trivial USE flags are going to cause mass rebuilds.
+> It's a bit weird to have one `feature` attribute getting put into `Whether to enable ${args.feature} support for nixpkgs packages.`, accepts values like "X11", and another `feature` attribute getting put into `Whether to ${args.feature} while evaluating nixpkgs.`, accepting values like "run foobar". It might make sense to give them a different name, the latter one could be renamed to `action`.
 
-Any non-trivial use of overlays is also causing a mass rebuild.
+All of them are defined and used in a single file, so their definitions are pretty hard to miss, IMHO. In any case, `action` doesn't sound quite right either in this context, IMHO.
 
-> It also leads to fragmentation, where we now need to know what USE flags you have set when you report that something is broken.
+> +          gtk3Support = false;
+> +          gtk2 = null;
+> +          gtk3 = null;
+>
+> I think we should change nixpkgs to use a single variant throughout, but this could be done in a future PR.
 
-Sure, so do overlays. The `~/.config/nixpkgs/config.nix` and similar influence nixpkgs evaluation in meaningful ways without USE flags anyway, which is why I insert the contents of $NIXPKGS_CONFIG into every single PR I make.
+Yep.
 
-> Unlike Gentoo, very few users expect to have to rebuild everything from source.
+> +    # Anything extra.
+> +    extra ? null
+>
+> This is an unnecessarily hacky way to get the functionality you're implementing with it. If you need additional module settings when options have a certain value, use a proper module for that instead of abusing mkOption's arguments.
 
-> We have a hard enough time getting things to work correctly in vanilla Nixpkgs without having to worry about every permutation of Nixpkgs a user might have (this of course applies to overlays too, but i think there is less of an expectation that an overlay will work).
+> Or just write it as a normal module, with additional config being applied in the config section.
 
-1. I don't see a problem if this is clearly documented. And it is documented in the source. Moreover, I can even suggest _not_ documenting USE flags in the nixpkgs manual so that the average user wouldn't even know any of this exist.
+If I were to generate those things in `config` part of the module then the whole thing will get really ugly real soon because use-flags will become non-local to their effects.
 
-2. In practice, options _are_ usually orthogonal, which means most permutations, when applied via `extraScope` (see below), _will_ actually work. I have been using the previous iteration of this to apply a bunch of overrides to `extraScope` in my config for years (like 5 or so):
+> Do to this you'll need to do a data transformation for `config.nix`, changing all the `foo = mkUse { ... }` into a list of modules that each define the option and do the extra things.
 
-```nix
-config.common = {
-  gpgSupport = true;
-  x11Support = graphical;
-  sdlSupport = graphical;
-  graphicsSupport = graphical;
-  xineramaSupport = graphical;
-  xvSupport = graphical;
-  screenSaverSupport = graphical;
-  jackaudioSupport = true;
-  ... and many more ...
-};
-...
-```
+If you were to apply the same logic to the rest of NixOS then you can argue that `mkOption` needs to shed half of its arguments. Say `apply`, for instance. Why have `apply` when you can define another option and `apply` from one to the other in `config` part of some NixOS module somewhere? Why have `default` when you can have `mkDefault` in `config`? Why have `internal` when you can filter them out in manual's generator?
 
-(`graphical` is a custom NixOS option that influences a bunch of stuff). I have never had any problems with this.
+I think one `extra` argument buys a lot of clarity and locality there. If you think `mkOption` MUST not have such an `extra` thing, then, sure, I can just add `_type = "option"` by hand in `config.nix`. Though I see no benefit to that.
 
-If this orthogonality was not present then sequential overrides already common in nixpkgs and hence overlays also wouldn't make any sense and would be constantly broken. But they are not.
+> changing all the `foo = mkUse { ... }` into a list of modules that each define the option and do the extra things
 
-More importantly, note that the big advantage of this `extraScope` technique over overrides and hence overlays is that `extraScope` comes before attribute defaults in package expression (as applied by `callPackage`), which means that if you have
+Just imagining such code makes me shiver.
 
-```nix
-{ stdenv
-, someOption ? value
-, otherOption ? someOption }: ...
-```
+> +  imports = [
+> +    (mkAliasOptionModule [ "use" "x11" ] [ "use" "X" ])
+>
+> I don't think we need to introduce preliminary aliases. We can always add them later if they're really wanted.
 
-then overriding `someOption` via `extraScope` will also override `otherOption`, while overriding via `.override` will not because `makeOverridable` will already have fixed the old value inside.
+This was added for testing purposes, you'd be surprised how many bugs this single line uncovered. :) I can remove it from the final version if desired, but I'd rather keep it, `x11` is a cute alias, IMHO.
 
-This makes a huge difference as you don't even need to look at the package expression to get the correct result, package expression will manage it for you automagically (and if it doesn't you just fix one broken expression, not all your overrides).
+> +    modules = [
+> +      (import ./config.nix)
+>
+> Same as `modules = [ ./config.nix ... `
 
-(Yep, I should have documented this in the commit messages. Sorry, after 5 years all this is common sense to me, I forgot, will do later.)
-
-> For this same reason, I think we should start discouraging config flags like ```config.pulseaudio``` or ```config.cudaSupport``` as they are almost guaranteed to be broken without having a whole new jobset on Hydra.
-
-> 2. You can accomplish the exact same thing as USE flags with your own overlay.
-
-> As long as you know which packages you are using, you just have to do an override for each package with the flag.
-
-Except with overlays for `cudaSupport` or `pulseaudio` I will have to carefully read the source of all the derivations I use to see if any options depend on each other, then carefully override all of them, then follow changes to nixpkgs to monitor changes to dependencies between said opinions and fix my overrides on updates, and tolerate the 2x memory consumption introduced by `.override`for those derivations for the rest of my life.
-
-Similarly, to make a consistent fully headless system with overlays I will have to carefully read and override, follow nikpkgs changes and tolerate 2x memory consumption for about half of all the packages I use. This is pretty much equivalent to maintaining a separate fork of nixpkgs all by myself. Thanks, but no thanks.
-
-Meanwhile, with `extraScope` overriding either takes a single line of config, everything else is automagical.
-
-> I just think the same thing could be accomplished with overlays, with much more specificity,
-
-Sure, with inhuman amounts of work and 2x more memory.
-
-> and less mass rebuilds.
-
-[Citation needed] Overriding most core packages will cause a mass rebuild anyway, AFAICS.
+Yep, that would be better. Will do.
