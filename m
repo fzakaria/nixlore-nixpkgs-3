@@ -1,27 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx: do not run anything as root
-Date: Sun, 24 Feb 2019 11:04:27 +0000
-Message-ID: <56255.rc259614875@nixpkgs.nixlore.dev>
-In-Reply-To: <56255.rc259612540@nixpkgs.nixlore.dev>
-References: <56255@nixpkgs.nixlore.dev> <56255.rc259612540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nomachine-client: 6.4.6_1 -> 6.5.6
+Date: Sun, 24 Feb 2019 11:11:11 +0000
+Message-ID: <56269.c466764230@nixpkgs.nixlore.dev>
+In-Reply-To: <56269@nixpkgs.nixlore.dev>
+References: <56269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56255#discussion_r259614875
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56269#issuecomment-466764230
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-> @@ -656,9 +655,15 @@ in
-> [...]
-> +        ${cfg.package}/bin/nginx -c ${configFile}/nginx.conf -p /tmp/.spool/nginx -t
->          '';
->        serviceConfig = {
-> +        User = cfg.user;
-> +        Group = cfg.group;
-> +        AmbientCapabilities = "CAP_NET_BIND_SERVICE";
-> +        CapabilityBoundingSet = "CAP_NET_BIND_SERVICE";
-> +        PermissionsStartOnly = true;
-
-Thanks. Updated config.
+Unfree package, build checked locally on x86_64-linux.
