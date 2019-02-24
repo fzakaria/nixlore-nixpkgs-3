@@ -1,40 +1,40 @@
 From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.eth-utils: 1.2.1 -> 1.4.1
-Date: Sun, 24 Feb 2019 15:00:48 +0000
-Message-ID: <56302.patch.03f0e463c105@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.eth-typing: 1.3.0 -> 2.0.0
+Date: Sun, 24 Feb 2019 15:00:49 +0000
+Message-ID: <56302.patch.b44c0b208183@nixpkgs.nixlore.dev>
 In-Reply-To: <56302@nixpkgs.nixlore.dev>
 References: <56302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56302/commits/03f0e463c105c2c729ba80b349028bc80e68bca9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56302/commits/b44c0b2081834b04106e39053303b6608de44034
 X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/eth-utils/default.nix | 4 ++--
+ pkgs/development/python-modules/eth-typing/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/eth-utils/default.nix b/pkgs/development/python-modules/eth-utils/default.nix
-index cae3f34f0c9f..5fb83126d1c7 100644
---- a/pkgs/development/python-modules/eth-utils/default.nix
-+++ b/pkgs/development/python-modules/eth-utils/default.nix
-@@ -3,7 +3,7 @@
+diff --git a/pkgs/development/python-modules/eth-typing/default.nix b/pkgs/development/python-modules/eth-typing/default.nix
+index 070923c83855..fee2156e67db 100644
+--- a/pkgs/development/python-modules/eth-typing/default.nix
++++ b/pkgs/development/python-modules/eth-typing/default.nix
+@@ -2,7 +2,7 @@
  
  buildPythonPackage rec {
-   pname = "eth-utils";
--  version = "1.2.1";
-+  version = "1.4.1";
+   pname = "eth-typing";
+-  version = "1.3.0";
++  version = "2.0.0";
  
    # Tests are missing from the PyPI source tarball so let's use GitHub
-   # https://github.com/ethereum/eth-utils/issues/130
-@@ -11,7 +11,7 @@ buildPythonPackage rec {
+   # https://github.com/ethereum/eth-typing/issues/8
+@@ -10,7 +10,7 @@ buildPythonPackage rec {
      owner = "ethereum";
      repo = pname;
      rev = "v${version}";
--    sha256 = "0g8f5vdjh7qd8kgsqqd9qkm6m79rx3w9yp0rf9vpdsv3xfzrkh1w";
-+    sha256 = "1bwn7b5f0nzvwiw9zs63wy3qhaxvz2fhjp4wj9djp2337d7195h4";
+-    sha256 = "0703z7vlsfa3dvgcq22f9rzmj0svyp2a8wc7h73d0aac28ydhpv9";
++    sha256 = "017rshrz9kzax851hdbd3924jmr06h2sx3xdq7m4dwhgz3pgqfcy";
    };
  
-   checkInputs = [ pytest hypothesis ];
+   # setuptools-markdown uses pypandoc which is broken at the moment
