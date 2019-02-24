@@ -1,15 +1,23 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cmake: fix darwin bootstrapping
-Date: Sun, 24 Feb 2019 15:41:45 +0000
-Message-ID: <56291.c466787816@nixpkgs.nixlore.dev>
-In-Reply-To: <56291@nixpkgs.nixlore.dev>
-References: <56291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx: formating the config file
+Date: Sun, 24 Feb 2019 15:49:49 +0000
+Message-ID: <56280.rc259626780@nixpkgs.nixlore.dev>
+In-Reply-To: <56280.patch.0394b177c709@nixpkgs.nixlore.dev>
+References: <56280@nixpkgs.nixlore.dev> <56280.patch.0394b177c709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56291#issuecomment-466787816
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56280#discussion_r259626780
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, it's perhaps no big deal, as it's darwin that's the significant bottleneck on our Hydra.  If we had linux-specific patches that occasionally change and cause mass darwin rebuilds, that would be different.
+> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+> @@ -44,7 +44,25 @@ let
+>      }
+>    ''));
+>  
+> -  configFile = pkgs.writeText "nginx.conf" ''
+> +  awkFormat = pkgs.writeText "awkFormat-nginx.awk" ''
+
+I usually prefer `builtins.toFile` when the file is constant, because then there's one less derivation to build.
