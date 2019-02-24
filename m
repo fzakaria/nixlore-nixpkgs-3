@@ -1,42 +1,47 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] boehm-gc: support static + musl
-Date: Sun, 24 Feb 2019 07:48:47 +0000
-Message-ID: <56281.patch.d932883093bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] static: support some more libraries
+Date: Sun, 24 Feb 2019 07:48:48 +0000
+Message-ID: <56281.patch.3cb7e9fffaea@nixpkgs.nixlore.dev>
 In-Reply-To: <56281@nixpkgs.nixlore.dev>
 References: <56281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56281/commits/d932883093bbe24eb1bcf78e0d35bc577623fda7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56281/commits/3cb7e9fffaea3246dd970d729c8f56ffaa61f6e1
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+adds support for boost, brotli, and libcurl.
 ---
- pkgs/development/libraries/boehm-gc/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/top-level/static.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/pkgs/development/libraries/boehm-gc/default.nix b/pkgs/development/libraries/boehm-gc/default.nix
-index 2618d35ff794..9f5aa957891f 100644
---- a/pkgs/development/libraries/boehm-gc/default.nix
-+++ b/pkgs/development/libraries/boehm-gc/default.nix
-@@ -24,14 +24,17 @@ stdenv.mkDerivation rec {
-     export NIX_CFLAGS_COMPILE+=" -D_GNU_SOURCE -DUSE_MMAP -DHAVE_DL_ITERATE_PHDR"
-   '';
+diff --git a/pkgs/top-level/static.nix b/pkgs/top-level/static.nix
+index fe9c04de04cd..fd58c425d23e 100644
+--- a/pkgs/top-level/static.nix
++++ b/pkgs/top-level/static.nix
+@@ -114,6 +114,10 @@ in {
+   boost = super.boost.override {
+     enableStatic = true;
+     enableShared = false;
++
++    # Don’t use new stdenv for boost because it doesn’t like the
++    # --disable-shared flag
++    stdenv = super.stdenv;
+   };
+   gmp = super.gmp.override {
+     withStatic = true;
+@@ -148,4 +152,12 @@ in {
+     };
+   };
  
--  patches =
-+  patches = [ (fetchpatch {
-+    name = "boehm-gc-7.6.0-sys_select.patch";
-+    url = "https://gitweb.gentoo.org/proj/musl.git/plain/dev-libs/boehm-gc/files/boehm-gc-7.6.0-sys_select.patch?id=85b6a600996bdd71162b357e9ba93d8559342432";
-+    sha256 = "1gydwlklvci30f5dpp5ccw2p2qpph5y41r55wx9idamjlq66fbb3";
-+  }) ] ++
-     # https://github.com/ivmai/bdwgc/pull/208
-     lib.optional stdenv.hostPlatform.isRiscV ./riscv.patch;
- 
-   configureFlags =
-     [ "--enable-cplusplus" ]
-     ++ lib.optional enableLargeConfig "--enable-large-config"
--    ++ lib.optional (stdenv.hostPlatform.libc == "musl") "--disable-static"
-     # Configure script can't detect whether C11 atomic intrinsics are available
-     # when cross-compiling, so it links to libatomic_ops, which has to be
-     # propagated to all dependencies. To avoid this, assume that the intrinsics
++  brotli = super.brotli.override {
++    stdenv = super.stdenv;
++  };
++
++  curl = super.curl.override {
++    gssSupport = false;
++  };
++
+ }
