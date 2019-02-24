@@ -1,63 +1,79 @@
 From: "makefu" <github@syntax-fehler.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pythonPackages.pure-python-adb-homeassistant: init at 0.1.6.dev0
-Date: Sun, 24 Feb 2019 22:57:29 +0000
-Message-ID: <56324.patch.0382f5ef4426@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] pythonPackages.adb-homeassistant: init at 1.3.1
+Date: Sun, 24 Feb 2019 22:57:30 +0000
+Message-ID: <56324.patch.273dd192c0af@nixpkgs.nixlore.dev>
 In-Reply-To: <56324@nixpkgs.nixlore.dev>
 References: <56324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56324/commits/0382f5ef4426ac3b8284408229cad1f8703e60a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56324/commits/273dd192c0af39b5de30623d301f529b7118f9e6
 X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pure-python-adb-homeassistant/default.nix | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/python-modules/pure-python-adb-homeassistant/default.nix
+ .../adb-homeassistant/default.nix             | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/adb-homeassistant/default.nix
 
-diff --git a/pkgs/development/python-modules/pure-python-adb-homeassistant/default.nix b/pkgs/development/python-modules/pure-python-adb-homeassistant/default.nix
+diff --git a/pkgs/development/python-modules/adb-homeassistant/default.nix b/pkgs/development/python-modules/adb-homeassistant/default.nix
 new file mode 100644
-index 000000000000..51db97835553
+index 000000000000..83dab71e2216
 --- /dev/null
-+++ b/pkgs/development/python-modules/pure-python-adb-homeassistant/default.nix
-@@ -0,0 +1,24 @@
++++ b/pkgs/development/python-modules/adb-homeassistant/default.nix
+@@ -0,0 +1,40 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
++, fetchFromGitHub
++, libusb1
++, rsa
++, pycryptodome
++, pytest
++, mock
 +}:
 +buildPythonPackage rec {
-+  pname = "pure-python-adb-homeassistant";
-+  version = "0.1.6.dev0";
++  pname = "adb-homeassistant";
++  version = "1.3.1";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "fe6d90220a6880649f6d6df4e707ce5034676710ee6146145ef995f7b769a482";
++  # pypi does not contain tests, using github sources instead
++  src = fetchFromGitHub {
++    owner = "JeffLIrion";
++    repo = "python-adb";
++    rev = "5949bf432307cbba7128e84d7bc6add7f054a078";
++    sha256 = "0s3fazvbzchn1fsvjrd1jl8w9y4dvvgq6q8m8p5lr2gri0npr581";
++
 +  };
 +
-+  # Disable tests as they require docker, docker-compose and a dedicated
-+  # android emulator
-+  doCheck = false;
++  propagatedBuildInputs = [
++    libusb1
++    rsa
++    pycryptodome
++  ];
++
++  checkInputs = [ pytest mock ];
++  checkPhase = ''
++    py.test test
++  '';
 +
 +  meta = with lib; {
-+    description = "Pure python implementation of the adb client";
-+    homepage = https://github.com/JeffLIrion/pure-python-adb;
-+    license = licenses.mit;
++    description = "A pure python implementation of the Android ADB and Fastboot protocols";
++    homepage = https://github.com/JeffLIrion/python-adb/tree/adb-homeassistant;
++    license = licenses.asl20;
 +    maintainers = [ maintainers.makefu ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 33b9645a8a12..0fe80fdfd32d 100644
+index 0fe80fdfd32d..cf2933751cfe 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -550,6 +550,8 @@ in {
+@@ -146,6 +146,8 @@ in {
  
-   progress = callPackage ../development/python-modules/progress { };
+   absl-py = callPackage ../development/python-modules/absl-py { };
  
-+  pure-python-adb-homeassistant = callPackage ../development/python-modules/pure-python-adb-homeassistant { };
++  adb-homeassistant = callPackage ../development/python-modules/adb-homeassistant { };
 +
-   pymysql = callPackage ../development/python-modules/pymysql { };
+   aenum = callPackage ../development/python-modules/aenum { };
  
-   Pmw = callPackage ../development/python-modules/Pmw { };
+   affinity = callPackage ../development/python-modules/affinity { };
