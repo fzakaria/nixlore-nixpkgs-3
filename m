@@ -1,38 +1,20 @@
-From: "Lorenzo Manacorda" <lorenzo@mailbox.org>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] solc: 0.5.3 -> 0.5.4
-Date: Mon, 25 Feb 2019 16:52:27 +0000
-Message-ID: <56365.patch.572f828e7e87@nixpkgs.nixlore.dev>
-In-Reply-To: <56365@nixpkgs.nixlore.dev>
-References: <56365@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 62: openssl-1.1.1a: 1 advisory
+Date: Mon, 25 Feb 2019 16:52:56 +0000
+Message-ID: <56366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56365/commits/572f828e7e87b113e416a48db603985b2d1b7036
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56366
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/solc/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+[search](https://search.nix.gsc.io/?q=openssl&i=fosho&repos=nixos-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=openssl+in%3Apath&type=Code)
 
-diff --git a/pkgs/development/compilers/solc/default.nix b/pkgs/development/compilers/solc/default.nix
-index bd4b10ddec05..2f3674fdbea4 100644
---- a/pkgs/development/compilers/solc/default.nix
-+++ b/pkgs/development/compilers/solc/default.nix
-@@ -3,11 +3,12 @@
- }:
- 
- assert z3Support -> z3 != null;
-+assert z3Support -> stdenv.lib.versionAtLeast z3.version "4.6.0";
- 
- let
--  version = "0.5.3";
--  rev = "10d17f245839f208ec5085309022a32cd2502f55";
--  sha256 = "1jq41pd3nj534cricy1nq6wgk4wlwg239387n785aswpwd705jbb";
-+  version = "0.5.4";
-+  rev = "9549d8fff7343908228c3e8bedc309d1b83fc204";
-+  sha256 = "1r6wklp3ab2s1lrm70zv6p7blv9917ph1arjsb250j7b7bpjg5pq";
-   jsoncppURL = https://github.com/open-source-parsers/jsoncpp/archive/1.8.4.tar.gz;
-   jsoncpp = fetchzip {
-     url = jsoncppURL;
+* [x] [CVE-2019-0190](https://nvd.nist.gov/vuln/detail/CVE-2019-0190) (nixos-unstable)
+
+Scanned versions: nixos-unstable: 19eedaf867d. May contain false positives.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/56366
