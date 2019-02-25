@@ -1,47 +1,44 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] avahi: add -compat option
-Date: Mon, 25 Feb 2019 07:45:36 +0000
-Message-ID: <56334.patch.6e802e33471e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] mumble: use the new avahi-compat derivation
+Date: Mon, 25 Feb 2019 07:45:37 +0000
+Message-ID: <56334.patch.812da4ba5621@nixpkgs.nixlore.dev>
 In-Reply-To: <56334@nixpkgs.nixlore.dev>
 References: <56334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56334/commits/6e802e33471ef3d8a656457c664de1b197245386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56334/commits/812da4ba5621c80447e9957f4261f409e34a3f5f
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/avahi/default.nix | 2 +-
- pkgs/top-level/all-packages.nix              | 4 ++++
- 2 files changed, 5 insertions(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/avahi/default.nix b/pkgs/development/libraries/avahi/default.nix
-index fc67035ce204..297883ecd0a4 100644
---- a/pkgs/development/libraries/avahi/default.nix
-+++ b/pkgs/development/libraries/avahi/default.nix
-@@ -8,7 +8,7 @@
- assert qt4Support -> qt4 != null;
- 
- stdenv.mkDerivation rec {
--  name = "avahi-${version}";
-+  name = "avahi${stdenv.lib.optionalString withLibdnssdCompat "-compat"}-${version}";
-   version = "0.7";
- 
-   src = fetchurl {
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1e833f3d4003..e80174c2e84e 100644
+index e80174c2e84e..1f1e4d0c7f9f 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -847,6 +847,10 @@ in
+@@ -18382,9 +18382,7 @@ in
+   multimon-ng = callPackage ../applications/radio/multimon-ng { };
  
-   avahi = callPackage ../development/libraries/avahi (config.avahi or {});
+   inherit (callPackages ../applications/networking/mumble {
+-      avahi = avahi.override {
+-        withLibdnssdCompat = true;
+-      };
++      avahi = avahi-compat;
+       jackSupport = config.mumble.jackSupport or false;
+       speechdSupport = config.mumble.speechdSupport or false;
+       pulseSupport = config.pulseaudio or false;
+@@ -18392,9 +18390,7 @@ in
+     }) mumble mumble_git murmur;
  
-+  avahi-compat = callPackage ../development/libraries/avahi ((config.avahi or {}) // {
-+    withLibdnssdCompat = true;
-+  });
-+
-   avro-c = callPackage ../development/libraries/avro-c { };
- 
-   avro-cpp = callPackage ../development/libraries/avro-c++ { boost = boost160; };
+   inherit (callPackages ../applications/networking/mumble {
+-      avahi = avahi.override {
+-        withLibdnssdCompat = true;
+-      };
++      avahi = avahi-compat;
+       jackSupport = config.mumble.jackSupport or false;
+       speechdSupport = config.mumble.speechdSupport or false;
+       pulseSupport = config.pulseaudio or false;
