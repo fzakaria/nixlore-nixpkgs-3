@@ -1,15 +1,20 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next: another iteration
-Date: Mon, 25 Feb 2019 21:37:49 +0000
-Message-ID: <56200.c467193484@nixpkgs.nixlore.dev>
-In-Reply-To: <56200@nixpkgs.nixlore.dev>
-References: <56200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mesa: build with meson
+Date: Mon, 25 Feb 2019 21:39:04 +0000
+Message-ID: <56199.c467193881@nixpkgs.nixlore.dev>
+In-Reply-To: <56199@nixpkgs.nixlore.dev>
+References: <56199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56200#issuecomment-467193484
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56199#issuecomment-467193881
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this can go in. Aarch64 is currently broken, but that can be fixed up.
+Problem with configuration options should be fixed with this [1] and this [2]. Just putting this here in case 19.0 comes before 19.1 and we want to use the path options of meson.
+
+Revert `substituteInPlace "$dev/lib/pkgconfig/dri.pc" --replace "\''${prefix}/lib/dri" "${libglvnd.driverLink}/lib/dri"` back to `substituteInPlace "$dev/lib/pkgconfig/dri.pc" --replace '$(drivers)' "${libglvnd.driverLink}"` as well.
+
+[1] https://gitlab.freedesktop.org/mesa/mesa/commit/dcc48664197c7e44684ccfb970a4ae083974d145
+[2] https://gitlab.freedesktop.org/mesa/mesa/commit/f6556ec7d126b31da37c08d7cb657250505e01a0
