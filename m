@@ -1,15 +1,15 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux-4.20.11: use-after-free vulnerability
-Date: Mon, 25 Feb 2019 17:26:36 +0000
-Message-ID: <56373.c467100636@nixpkgs.nixlore.dev>
-In-Reply-To: <56373@nixpkgs.nixlore.dev>
-References: <56373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qutebrowser: 1.5.2 -> 1.6.0
+Date: Mon, 25 Feb 2019 17:34:38 +0000
+Message-ID: <56349.c467103668@nixpkgs.nixlore.dev>
+In-Reply-To: <56349@nixpkgs.nixlore.dev>
+References: <56349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56373#issuecomment-467100636
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56349#issuecomment-467103668
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-patch available: https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=9060cb719e61b685ec0102574e10337fa5f445ea
+@dotlambda does it make sense to merge this now without the `pyqt5` update to get it into 19.03 ?
