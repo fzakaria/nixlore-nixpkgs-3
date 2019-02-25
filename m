@@ -1,15 +1,15 @@
-From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
+From: "andrew-d" <andrew-d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pycurl tests fail on one machine but work on another
-Date: Mon, 25 Feb 2019 06:59:02 +0000
-Message-ID: <55945.c466893843@nixpkgs.nixlore.dev>
-In-Reply-To: <55945@nixpkgs.nixlore.dev>
-References: <55945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] samba: 4.7.10 -> 4.7.12
+Date: Mon, 25 Feb 2019 07:25:38 +0000
+Message-ID: <55890.c466899633@nixpkgs.nixlore.dev>
+In-Reply-To: <55890@nixpkgs.nixlore.dev>
+References: <55890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55945#issuecomment-466893843
-X-GitHub-Login: alexeymuranov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55890#issuecomment-466899633
+X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anyway, feel free to close if you consider that there is nothing to investigate here.
+@vcunat - Thank you for the help here!
