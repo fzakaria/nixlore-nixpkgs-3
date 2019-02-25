@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvm-polly,clang-polly: Add llvm/clang variants w/polly support
-Date: Mon, 25 Feb 2019 21:20:53 +0000
-Message-ID: <55065.merged.1551129653@nixpkgs.nixlore.dev>
-In-Reply-To: <55065@nixpkgs.nixlore.dev>
-References: <55065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binutils: 2.31.1 -> 2.32
+Date: Mon, 25 Feb 2019 22:35:12 +0000
+Message-ID: <55485.closed.1551134112@nixpkgs.nixlore.dev>
+In-Reply-To: <55485@nixpkgs.nixlore.dev>
+References: <55485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55065
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55485
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed60483257b62c32b5b58c6e91c9c8cd586f77d0.
+Closed without merging.
