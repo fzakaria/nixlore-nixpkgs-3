@@ -1,16 +1,18 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackage.eth-utils: 1.2.1 -> 1.4.1 & pythonPackage.eth-typing: 1.3.0 -> 2.0.0
-Date: Mon, 25 Feb 2019 13:01:57 +0000
-Message-ID: <56302.r207378515@nixpkgs.nixlore.dev>
-In-Reply-To: <56302@nixpkgs.nixlore.dev>
-References: <56302@nixpkgs.nixlore.dev>
+Subject: Re: lightdm can't start a GNOME wayland session
+Date: Mon, 25 Feb 2019 13:08:09 +0000
+Message-ID: <56342.c467004569@nixpkgs.nixlore.dev>
+In-Reply-To: <56342@nixpkgs.nixlore.dev>
+References: <56342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56302#pullrequestreview-207378515
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56342#issuecomment-467004569
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Your commit msg's should be
-pythonPackage**s** not pythonPackage
+Yeah, I didn't turn it on in the gnome wayland pr as lightdm didn't handle the duplicate `gnome.desktop` sesssion names:
+https://github.com/NixOS/nixpkgs/blob/f3a676a88cdde63862a8cf7c232fc4f6e7eddaef/nixos/modules/services/x11/display-managers/lightdm.nix#L48
+
+https://github.com/NixOS/nixpkgs/pull/53843 turns it on (note this pr needs to be updated for pantheon).
