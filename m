@@ -1,26 +1,18 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.fastparquet: init at 0.2.1
-Date: Mon, 25 Feb 2019 21:31:26 +0000
-Message-ID: <56027.rc260026962@nixpkgs.nixlore.dev>
-In-Reply-To: <56027.rc259621771@nixpkgs.nixlore.dev>
-References: <56027@nixpkgs.nixlore.dev> <56027.rc259621771@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.djinn fails to build
+Date: Mon, 25 Feb 2019 22:52:02 +0000
+Message-ID: <56024.c467216966@nixpkgs.nixlore.dev>
+In-Reply-To: <56024@nixpkgs.nixlore.dev>
+References: <56024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56027#discussion_r260026962
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56024#issuecomment-467216966
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/fastparquet/default.nix b/pkgs/development/python-modules/fastparquet/default.nix
-> @@ -0,0 +1,28 @@
-> +{ lib, buildPythonPackage, isPy3k, fetchPypi, numba, numpy, pandas,
-> +pytestrunner, thrift }:
-> +
-> +buildPythonPackage rec {
-> +  pname = "fastparquet";
-> +  version = "0.2.1";
-> +
-> +  disabled = !isPy3k;
-
-Good catch. Opened https://github.com/dask/fastparquet/pull/407
+Ah sorry it should be `pkgs.haskell.packages.ghc822` for the package set
+and `pkgs.haskell.packages.ghc822.ghc` for the compiler.
+So you can include `pkgs.haskell.packages.ghc822.ghc` in your systemPackages for example.
+Also to get a shell with djinn you would use `pkgs.haskell.packages.ghc822.ghcWithPackages (ps: [ps.djinn])`
