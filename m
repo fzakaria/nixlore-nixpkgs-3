@@ -1,22 +1,28 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "midischwarz12" <midischwarz12@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] candle: init at 1.1
-Date: Mon, 25 Feb 2019 05:54:37 +0000
-Message-ID: <56328.rc259684073@nixpkgs.nixlore.dev>
-In-Reply-To: <56328.patch.6ebd6ad7aa13@nixpkgs.nixlore.dev>
-References: <56328@nixpkgs.nixlore.dev> <56328.patch.6ebd6ad7aa13@nixpkgs.nixlore.dev>
+Subject: Redshift temperature.day and night are swapped
+Date: Mon, 25 Feb 2019 05:55:34 +0000
+Message-ID: <56333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56328#discussion_r259684073
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56333
+X-GitHub-Login: midischwarz12
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -2851,6 +2851,11 @@
->      github = "matthiasbeyer";
->      name = "Matthias Beyer";
->    };
-> +  matti-kariluoma = {
+## Issue description
 
-Please split this into a separate commit.
+The options for redshift temperature day and night are switched. 
+
+### Steps to reproduce
+
+Include `services.redshift.temperature.day` and `services.redshift.temperature.night` in your configuration. This persists with using `services.redshift.latitude` and `services.redshift.longitude` so this should not be in any way relating to #45994 as this happens when the location is specified manually.
+
+## Technical details
+
+* System: NixOS 18.09.1853.c2950341d03 (Jellyfish)
+* Nix version: nix-env 2.1.3
+* Nixpkgs version: 18.09.1853.c2950341d03
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/56333
