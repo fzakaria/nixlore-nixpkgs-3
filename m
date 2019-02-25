@@ -1,38 +1,79 @@
-From: "uvNikita" <uvNikita@users.noreply.github.com>
+From: "Nikita Uvarov" <uv.nikita@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sshd: fix startWhenNeeded and listenAddresses combination for ipv6
-Date: Mon, 25 Feb 2019 11:28:12 +0000
-Message-ID: <56340@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sshd: fix startWhenNeeded and listenAddresses combination for ipv6
+Date: Mon, 25 Feb 2019 11:28:13 +0000
+Message-ID: <56340.patch.f4fcb1ec37df@nixpkgs.nixlore.dev>
+In-Reply-To: <56340@nixpkgs.nixlore.dev>
+References: <56340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56340/commits/f4fcb1ec37dfd0817fd6b4ac30d6447f784ef8c1
 X-GitHub-Login: uvNikita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This is a continuation of #56326, @vcunat made a good comment regarding ipv6 support: https://github.com/NixOS/nixpkgs/pull/56326#discussion_r259708650
-
 systemd.socket ListenSteam option requires ipv6 address to be enclosed
 in brackets, see https://www.freedesktop.org/software/systemd/man/systemd.socket.html#ListenStream=.
-
-In this implementation, I just check for colon in IP address string, which is not perfect but I'm not sure we need a full [ipv6 regex](https://stackoverflow.com/questions/53497/regular-expression-that-matches-valid-ipv6-addresses#17871737) for this purpose either.
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/networking/ssh/sshd.nix |  6 +++++-
+ nixos/tests/openssh.nix                        | 15 +++++++++++++--
+ 2 files changed, 18 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56340
-base-commit: dd251403053dc9f7c188c3f30b76538d7a13202e
+diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
+index b9b5d40c4574..526008967cca 100644
+--- a/nixos/modules/services/networking/ssh/sshd.nix
++++ b/nixos/modules/services/networking/ssh/sshd.nix
+@@ -401,7 +401,11 @@ in
+           { description = "SSH Socket";
+             wantedBy = [ "sockets.target" ];
+             socketConfig.ListenStream = if cfg.listenAddresses != [] then
+-              map (l: "${l.addr}:${toString (if l.port != null then l.port else 22)}") cfg.listenAddresses
++            map (l:
++              (if (builtins.match ".*:.*" l.addr) != null then
++                "[${l.addr}]" else
++                l.addr) + ":" + toString (if l.port != null then l.port else 22)
++            ) cfg.listenAddresses
+             else
+               cfg.ports;
+             socketConfig.Accept = true;
+diff --git a/nixos/tests/openssh.nix b/nixos/tests/openssh.nix
+index 8b9e2170f150..a56f1ac6ae72 100644
+--- a/nixos/tests/openssh.nix
++++ b/nixos/tests/openssh.nix
+@@ -39,7 +39,11 @@ in {
+ 
+       {
+         services.openssh = {
+-          enable = true; listenAddresses = [ { addr = "127.0.0.1"; port = 22; } ];
++          enable = true;
++          listenAddresses = [
++            { addr = "127.0.0.1"; port = 22; }
++            { addr = "::1"; port = 22; }
++          ];
+         };
+       };
+ 
+@@ -48,7 +52,12 @@ in {
+ 
+       {
+         services.openssh = {
+-          enable = true; startWhenNeeded = true; listenAddresses = [ { addr = "127.0.0.1"; port = 22; } ];
++          enable = true;
++          startWhenNeeded = true;
++          listenAddresses = [
++            { addr = "127.0.0.1"; port = 22; }
++            { addr = "::1"; port = 22; }
++          ];
+         };
+       };
+ 
+@@ -98,7 +107,9 @@ in {
+ 
+     subtest "localhost-only", sub {
+       $server_localhost_only->succeed("ss -nlt | grep '127.0.0.1:22'");
++      $server_localhost_only->succeed("ss -nlt | grep '[::1]:22'");
+       $server_localhost_only_lazy->succeed("ss -nlt | grep '127.0.0.1:22'");
++      $server_localhost_only_lazy->succeed("ss -nlt | grep '[::1]:22'");
+     }
+   '';
+ })
