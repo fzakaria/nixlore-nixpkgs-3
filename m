@@ -1,12 +1,12 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] apache-httpd: do not run anything as root
-Date: Mon, 25 Feb 2019 22:45:30 +0000
-Message-ID: <56304.rc260052563@nixpkgs.nixlore.dev>
+Date: Mon, 25 Feb 2019 22:45:48 +0000
+Message-ID: <56304.rc260052668@nixpkgs.nixlore.dev>
 In-Reply-To: <56304.patch.6e4960c563ee@nixpkgs.nixlore.dev>
 References: <56304@nixpkgs.nixlore.dev> <56304.patch.6e4960c563ee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56304#discussion_r260052563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56304#discussion_r260052668
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,5 +19,6 @@ Content-Transfer-Encoding: 8bit
 >  
 > +    systemd.tmpfiles.rules = [
 > +      "d ${mainCfg.stateDir} 0750 ${mainCfg.user} ${mainCfg.group} - -"
+> +      "d ${mainCfg.logDir} 0750 ${mainCfg.user} ${mainCfg.group} - -"
 
-Please escape as '${mainCfg.stateDir}'
+and here...
