@@ -1,19 +1,26 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GHC panic on darwin when building the static library of packages that depend on packages that link with libc++
-Date: Mon, 25 Feb 2019 00:25:53 +0000
-Message-ID: <55848.c466834533@nixpkgs.nixlore.dev>
-In-Reply-To: <55848@nixpkgs.nixlore.dev>
-References: <55848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.fastparquet: init at 0.2.1
+Date: Mon, 25 Feb 2019 00:37:02 +0000
+Message-ID: <56027.rc259651214@nixpkgs.nixlore.dev>
+In-Reply-To: <56027.rc259621771@nixpkgs.nixlore.dev>
+References: <56027@nixpkgs.nixlore.dev> <56027.rc259621771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55848#issuecomment-466834533
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56027#discussion_r259651214
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The patch https://github.com/basvandijk/ghc/commit/b2b92dde16275339293cedaa94d6745e69e904dc adds limited support for linker scripts to GHC and fixes this issue.  Both ​[macos-ghc863-panic](https://github.com/basvandijk/macos-ghc863-panic), [bytestring-conversion](https://gitlab.com/twittner/bytestring-conversion/issues/2) and [opencv-extra](https://github.com/LumiGuide/haskell-opencv/issues/138) build successfully with this patch and fail to build without it.
+> diff --git a/pkgs/development/python-modules/fastparquet/default.nix b/pkgs/development/python-modules/fastparquet/default.nix
+> @@ -0,0 +1,28 @@
+> +{ lib, buildPythonPackage, isPy3k, fetchPypi, numba, numpy, pandas,
+> +pytestrunner, thrift }:
+> +
+> +buildPythonPackage rec {
+> +  pname = "fastparquet";
+> +  version = "0.2.1";
+> +
+> +  disabled = !isPy3k;
 
-So one way forward if to revert the revert of https://github.com/NixOS/nixpkgs/commit/72e1764199805ab6e602fa3762a4d95bfdf80cb8 and apply the patch to GHC.
-
-We could also wait and see what the GHC devs think of this patch and see if we can merge it upstream.
+Documentation says that python 3 is a requirement: https://fastparquet.readthedocs.io/en/latest/install.html
