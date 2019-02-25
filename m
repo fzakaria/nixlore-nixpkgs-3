@@ -1,15 +1,17 @@
 From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.gensim: 3.6.0 -> 3.7.0
-Date: Mon, 25 Feb 2019 16:01:16 +0000
-Message-ID: <54729.merged.1551110476@nixpkgs.nixlore.dev>
-In-Reply-To: <54729@nixpkgs.nixlore.dev>
-References: <54729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emby: 3.5.3.0 -> 4.0.1.0
+Date: Mon, 25 Feb 2019 16:03:10 +0000
+Message-ID: <54833.r207479610@nixpkgs.nixlore.dev>
+In-Reply-To: <54833@nixpkgs.nixlore.dev>
+References: <54833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54833#pullrequestreview-207479610
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 33636d612dd867035715128fb88ee2d4301b8190.
+Changes requested.
+
+clarify license situation
