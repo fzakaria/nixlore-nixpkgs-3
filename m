@@ -1,31 +1,21 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] qutebrowser: add pyqtwebengine to propagatedBuildInputs
-Date: Mon, 25 Feb 2019 15:39:44 +0000
-Message-ID: <56354.patch.d3b6e82925a4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python.pkgs.pyqt5: 5.11.3 -> 5.12
+Date: Mon, 25 Feb 2019 15:42:50 +0000
+Message-ID: <56354.c467060188@nixpkgs.nixlore.dev>
 In-Reply-To: <56354@nixpkgs.nixlore.dev>
 References: <56354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56354/commits/d3b6e82925a4bd4aa9d368b338fdc2d093abdd29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56354#issuecomment-467060188
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/qutebrowser/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/networking/browsers/qutebrowser/default.nix b/pkgs/applications/networking/browsers/qutebrowser/default.nix
-index 4eeef72a4e12..4fb38e614f65 100644
---- a/pkgs/applications/networking/browsers/qutebrowser/default.nix
-+++ b/pkgs/applications/networking/browsers/qutebrowser/default.nix
-@@ -46,7 +46,7 @@ in python3Packages.buildPythonApplication rec {
-   ];
- 
-   propagatedBuildInputs = with python3Packages; [
--    pyyaml pyqt5 jinja2 pygments
-+    pyyaml pyqt5 pyqtwebengine jinja2 pygments
-     pypeg2 cssutils pyopengl attrs
-     # scripts and userscripts libs
-     tldextract beautifulsoup4
+Not yet ready for merge. I still have to investigate why running qutebrowser yields
+```
+qutebrowser needs QtWebKit or QtWebEngine, but neither could be imported!
+The errors encountered were:
+QtWebKit: cannot import name 'QtWebKit' from 'PyQt5' (/nix/store/5prasyaxrbcy43rdyq0zydgc1ap2l8dl-python3.7-pyqt-5.12/lib/python3.7/site-packages/PyQt5/__init__.py)
+QtWebEngine: cannot import name 'QtWebEngineWidgets' from 'PyQt5' (/nix/store/5prasyaxrbcy43rdyq0zydgc1ap2l8dl-python3.7-pyqt-5.12/lib/python3.7/site-packages/PyQt5/__init__.py)
+```
