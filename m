@@ -1,15 +1,22 @@
-From: "tokudan" <tokudan@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 62: openssl-1.1.1a: 1 advisory
-Date: Mon, 25 Feb 2019 17:45:10 +0000
-Message-ID: <56366.c467107605@nixpkgs.nixlore.dev>
-In-Reply-To: <56366@nixpkgs.nixlore.dev>
-References: <56366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] [wip] Statically built Nix
+Date: Mon, 25 Feb 2019 17:45:12 +0000
+Message-ID: <56281.rc259940867@nixpkgs.nixlore.dev>
+In-Reply-To: <56281.patch.b5c60800052f@nixpkgs.nixlore.dev>
+References: <56281@nixpkgs.nixlore.dev> <56281.patch.b5c60800052f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56366#issuecomment-467107605
-X-GitHub-Login: tokudan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56281#discussion_r259940867
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Master is already on apache httpd 2.4.38, release-18.09 is on 2.4.35
+> diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
+> @@ -44,6 +44,7 @@ rec {
+>        then throw "Cannot build fully static binaries on Darwin/macOS"
+>        else stdenv'.mkDerivation (args // {
+>          NIX_CFLAGS_LINK = toString (args.NIX_CFLAGS_LINK or "") + " -static";
+> +        separateDebugInfo = false;
+
+This doesn't seem right, why must this be disabled for static adapter?
