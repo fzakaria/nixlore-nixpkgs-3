@@ -1,20 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.requests: update base16 hash to more conventional base32 hash
-Date: Mon, 25 Feb 2019 09:59:50 +0000
-Message-ID: <55468.rc259750337@nixpkgs.nixlore.dev>
-In-Reply-To: <55468.patch.f59971847a54@nixpkgs.nixlore.dev>
-References: <55468@nixpkgs.nixlore.dev> <55468.patch.f59971847a54@nixpkgs.nixlore.dev>
+Date: Mon, 25 Feb 2019 10:00:09 +0000
+Message-ID: <55468.r207302758@nixpkgs.nixlore.dev>
+In-Reply-To: <55468@nixpkgs.nixlore.dev>
+References: <55468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55468#discussion_r259750337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55468#pullrequestreview-207302758
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/requests/default.nix b/pkgs/development/python-modules/requests/default.nix
-> @@ -8,7 +8,7 @@ buildPythonPackage rec {
->  
->    src = fetchPypi {
-
-requests is updated in staging-next, so there's no point doing this.
+Changes requested.
