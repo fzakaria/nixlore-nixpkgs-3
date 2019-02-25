@@ -1,19 +1,15 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mesa: build with meson
-Date: Mon, 25 Feb 2019 02:17:42 +0000
-Message-ID: <56199.c466848707@nixpkgs.nixlore.dev>
-In-Reply-To: <56199@nixpkgs.nixlore.dev>
-References: <56199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Typed `nixpkgs.config` with Gentoo-like use-flags
+Date: Mon, 25 Feb 2019 02:22:05 +0000
+Message-ID: <56227.c466849428@nixpkgs.nixlore.dev>
+In-Reply-To: <56227@nixpkgs.nixlore.dev>
+References: <56227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56199#issuecomment-466848707
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56227#issuecomment-466849428
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like nixpkgs should move to meson by 19.1 [1], which is a solid few months away?
-
-Drivers work fine right now, though `i965` seems to be missing some features(?) which may be because I need to compile `mesa_noglu` dependencies and friends (got impatient here) to the same version.
-
-[1] https://gitlab.freedesktop.org/mesa/mesa/blob/master/configure.ac#L55
+IMHO we should not be adding more undiscoverable, ad hoc and slow configuration mechanisms to Nixpkgs. Rather we should improve the Nix language to have support for discoverable configuration options (e.g. along the lines of https://gist.github.com/edolstra/29ce9d8ea399b703a7023073b0dbc00d).
