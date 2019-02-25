@@ -1,35 +1,66 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-rebuild: add changelog/docs for edit subcommand
-Date: Mon, 25 Feb 2019 18:37:57 +0000
-Message-ID: <56377@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-rebuild: add changelog/docs for edit subcommand
+Date: Mon, 25 Feb 2019 18:37:58 +0000
+Message-ID: <56377.patch.ad0b82d067ae@nixpkgs.nixlore.dev>
+In-Reply-To: <56377@nixpkgs.nixlore.dev>
+References: <56377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56377/commits/ad0b82d067ae29d41662e225552470c2507a7c39
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adds docs for #56241.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/doc/manual/man-nixos-rebuild.xml     | 13 +++++++++++++
+ nixos/doc/manual/release-notes/rl-1903.xml |  5 +++++
+ 2 files changed, 18 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56377
-base-commit: fcc2834b805a5f32f4f4943db2c388491db718cc
+diff --git a/nixos/doc/manual/man-nixos-rebuild.xml b/nixos/doc/manual/man-nixos-rebuild.xml
+index b6a247286d4b..cc223ff1a32f 100644
+--- a/nixos/doc/manual/man-nixos-rebuild.xml
++++ b/nixos/doc/manual/man-nixos-rebuild.xml
+@@ -38,6 +38,10 @@
+     <option>dry-activate</option>
+    </arg>
+ 
++   <arg choice='plain'>
++    <option>edit</option>
++   </arg>
++
+    <arg choice='plain'>
+     <option>build-vm</option>
+    </arg>
+@@ -188,6 +192,15 @@ $ nix-build /path/to/nixpkgs/nixos -A system
+       </para>
+      </listitem>
+     </varlistentry>
++    <varlistentry>
++     <term>
++      <option>edit</option>
++     </term>
++     <listitem>
++      <para>
++        Opens <filename>configuration.nix</filename> in the default editor.
++      </para>
++     </listitem>
+     <varlistentry>
+      <term>
+       <option>build-vm</option>
+diff --git a/nixos/doc/manual/release-notes/rl-1903.xml b/nixos/doc/manual/release-notes/rl-1903.xml
+index 0a5fe858f077..a78791971e8b 100644
+--- a/nixos/doc/manual/release-notes/rl-1903.xml
++++ b/nixos/doc/manual/release-notes/rl-1903.xml
+@@ -673,6 +673,11 @@
+        An upgrade guide can be found <link xlink:href="https://www.open-mpi.org/faq/?category=mpi-removed">here</link>.
+      </para>
+    </listitem>
++   <listitem>
++     <para>
++       A new subcommand <command>nixos-rebuild edit</command> was added.
++     </para>
++   </listitem>
+   </itemizedlist>
+  </section>
+ </section>
