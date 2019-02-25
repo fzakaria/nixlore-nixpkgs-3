@@ -1,56 +1,25 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Typed `nixpkgs.config` with Gentoo-like use-flags
-Date: Mon, 25 Feb 2019 00:04:53 +0000
-Message-ID: <56227.c466832569@nixpkgs.nixlore.dev>
-In-Reply-To: <56227@nixpkgs.nixlore.dev>
-References: <56227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nginx: Enable TLS 1.3 support
+Date: Mon, 25 Feb 2019 00:07:40 +0000
+Message-ID: <56233.rc259649723@nixpkgs.nixlore.dev>
+In-Reply-To: <56233.rc259582692@nixpkgs.nixlore.dev>
+References: <56233@nixpkgs.nixlore.dev> <56233.rc259582692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56227#issuecomment-466832569
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56233#discussion_r259649723
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @matthewbauer
->
-> More importantly, note that the big advantage of this `extraScope` technique over overrides and hence overlays is that `extraScope` comes before attribute defaults in package expression (as applied by `callPackage`), which means that if you have
->
-> ```nix
-> { stdenv
-> , someOption ? value
-> , otherOption ? someOption }: ...
-> ```
->
-> then overriding `someOption` via `extraScope` will also override `otherOption`, while overriding via `.override` will not because `makeOverridable` will already have fixed the old value inside.
+> diff --git a/nixos/doc/manual/release-notes/rl-1903.xml b/nixos/doc/manual/release-notes/rl-1903.xml
+> @@ -645,6 +645,9 @@
+>         This may break some older applications that still rely on those symbols.
+>         An upgrade guide can be found <link xlink:href="https://www.open-mpi.org/faq/?category=mpi-removed">here</link>.
+>       </para>
+> +    <para>
+> +     The nginx now relies on OpenSSL 1.1 and supports TLS 1.3 by default. You can change the supported protocols using <xref linkend="opt-services.nginx.sslProtocols"/>
 
-Actually, it looks I remembered that wrong
+I was more referring to the lack of the word "package" to qualify "nginx" to help it read easier, and placing emphasis on the "requirement" part. Yes, the full text should be:
 
-```nix
-test1 = callPackage ({ firstOption ? true, secondOption ? firstOption }: { inherit firstOption secondOption; }) {};
-test2 = test1.override { firstOption = "one"; };
-test3 = test2.override { firstOption = "two"; };
-```
-
-$ nix-instantiate --eval -A test3.secondOption # "two"
-
-does the right thing (since the beginning of `makeOverridable` in git log history, AFAIKS). Now I wonder why this got into my "common sense", maybe I remembered it wrong because I actually wanted the reverse:
-
-```nix
-test4 = test1.override rec { firstOption = "one"; secondOption = firstOption + "X"; };
-test5 = test4.override { firstOption = "two"; };
-```
-
-$ nix-instantiate --eval -A test5.secondOption # "oneX", but, semantically, "twoX"
-
-which is indeed easy to do via `nixpkgs.config.common` referencing itself. I have no idea now.
-
-So, I retract the above statement, and its use as a basis for the
-
-> then follow changes to nixpkgs to monitor changes to dependencies between said opinions and fix my overrides on updates
-
-argument.
-
-That argument itself is still valid, however, as for instance in the headless overlay example I would still need to monitor nixpkgs for changes to the packages I use in case something new starts depending on xlibs, with `extraScope` that's completely automatic.
-
-In any case, "the amount of work needed to maintain a consistent set of overrides" is the main argument for `extraScope` and use-flags anyway, IMHO.
+> The nginx package now requires OpenSSL 1.1, and supports TLS 1.3 by default.
