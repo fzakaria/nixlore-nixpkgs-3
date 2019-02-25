@@ -1,17 +1,36 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Fixes several broken python packages for python-unstable
-Date: Mon, 25 Feb 2019 09:03:56 +0000
-Message-ID: <56312.c466927052@nixpkgs.nixlore.dev>
-In-Reply-To: <56312@nixpkgs.nixlore.dev>
-References: <56312@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nginx: fix formating the config file
+Date: Mon, 25 Feb 2019 09:26:39 +0000
+Message-ID: <56335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56312#issuecomment-466927052
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56335
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Two further things that should be changed in your commit messages:
-* "depreciated" -> "deprecated"
-* pythonPackages.monty: 1.0.2 -> 1.0.4
+###### Motivation for this change
+Fix this PR #56280
+
+cc @etu
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56335
+base-commit: 4266523c141518ecf560a1ff616c6e865607f090
