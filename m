@@ -1,15 +1,23 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [18.09] Apache httpd: 2.4.34 -> 2.4.38
-Date: Mon, 25 Feb 2019 22:39:53 +0000
-Message-ID: <56374.c467213408@nixpkgs.nixlore.dev>
-In-Reply-To: <56374@nixpkgs.nixlore.dev>
-References: <56374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apache-httpd: do not run anything as root
+Date: Mon, 25 Feb 2019 22:45:30 +0000
+Message-ID: <56304.rc260052563@nixpkgs.nixlore.dev>
+In-Reply-To: <56304.patch.6e4960c563ee@nixpkgs.nixlore.dev>
+References: <56304@nixpkgs.nixlore.dev> <56304.patch.6e4960c563ee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56374#issuecomment-467213408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56304#discussion_r260052563
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tokudan Just to be clear this CVE does *not* impact 18.09!
+> diff --git a/nixos/modules/services/web-servers/apache-httpd/default.nix b/nixos/modules/services/web-servers/apache-httpd/default.nix
+> @@ -696,6 +692,12 @@ in
+>          date.timezone = "${config.time.timeZone}"
+>        '';
+>  
+> +    systemd.tmpfiles.rules = [
+> +      "d ${mainCfg.stateDir} 0750 ${mainCfg.user} ${mainCfg.group} - -"
+
+Please escape as '${mainCfg.stateDir}'
