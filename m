@@ -1,13 +1,13 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] init pythonPackages.firetv for home-assistant
-Date: Mon, 25 Feb 2019 08:28:51 +0000
-Message-ID: <56324.rc259717086@nixpkgs.nixlore.dev>
+Date: Mon, 25 Feb 2019 08:35:09 +0000
+Message-ID: <56324.rc259718959@nixpkgs.nixlore.dev>
 In-Reply-To: <56324.rc259646515@nixpkgs.nixlore.dev>
 References: <56324@nixpkgs.nixlore.dev> <56324.rc259646515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56324#discussion_r259717086
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56324#discussion_r259718959
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    description = "Pure python implementation of the adb client";
 > +    homepage = https://github.com/Swind/pure-python-adb;
 
-my guess would be that it is the same person (JeffLlrion), however i cannot pin-point like before.
+Even though there seems no appropriate branch at https://github.com/JeffLIrion/pure-python-adb, I'd say let's set this as upstream.
