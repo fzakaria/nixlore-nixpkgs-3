@@ -1,15 +1,22 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] creep: init at 0.31
-Date: Mon, 25 Feb 2019 17:12:55 +0000
-Message-ID: <56264.merged.1551114775@nixpkgs.nixlore.dev>
-In-Reply-To: <56264@nixpkgs.nixlore.dev>
-References: <56264@nixpkgs.nixlore.dev>
+Subject: linux-4.20.11: use-after-free vulnerability
+Date: Mon, 25 Feb 2019 17:23:14 +0000
+Message-ID: <56373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56264
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56373
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5082ab8335be9a0895ca78fe1ae81a5a186ae4a4.
+## Issue description
+
+See https://www.linuxkernelcves.com/cves/CVE-2019-8912 and https://nvd.nist.gov/vuln/detail/CVE-2019-8912.
+
+Fixed versions:
+* 4.19:  4.19.25
+* 4.20:  4.20.12
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/56373
