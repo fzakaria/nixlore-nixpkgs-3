@@ -1,22 +1,27 @@
-From: "sondr3" <sondr3@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-ignore: init at v0.2.0
-Date: Mon, 25 Feb 2019 11:09:34 +0000
-Message-ID: <56248.rc259776610@nixpkgs.nixlore.dev>
-In-Reply-To: <56248.rc259584881@nixpkgs.nixlore.dev>
-References: <56248@nixpkgs.nixlore.dev> <56248.rc259584881@nixpkgs.nixlore.dev>
+Subject: Please package CudaText
+Date: Mon, 25 Feb 2019 11:10:43 +0000
+Message-ID: <56339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56248#discussion_r259776610
-X-GitHub-Login: sondr3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56339
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -723,6 +723,8 @@ in
->  
->    git-fire = callPackage ../tools/misc/git-fire { };
->  
-> +  git-ignore = callPackage ../tools/misc/git-ignore { };
+Cross-platform text editor, written in Lazarus
 
-This means that to install it you have to do `nix-env -iA nixos.gitAndTools.git-ignore`, should I add it to `pkgs/top-level/aliases.nix` file too in that case?
+> CudaText is like an open source Sublime Text. Its core is written in Object Pascal, which makes it fast and agile and its plug-in system ist based on Python, which makes it qickly extensible. The developers are very responsive and kind.
+
+From: https://www.slant.co/topics/12/viewpoints/74/~best-programming-text-editors~cudatext
+
+Repository: https://github.com/Alexey-T/CudaText
+Mirror: http://uvviewsoft.com/cudatext/download.html
+
+Development seems very active (last commit 15 minutes ago).
+
+Might be a nice open source alternative to SublimeText.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/56339
