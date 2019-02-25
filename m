@@ -1,15 +1,21 @@
-From: "Twey" <Twey@users.noreply.github.com>
+From: "timor" <timor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GHC panic on darwin when building the static library of packages that depend on packages that link with libc++
-Date: Mon, 25 Feb 2019 14:39:09 +0000
-Message-ID: <55848.c467035066@nixpkgs.nixlore.dev>
-In-Reply-To: <55848@nixpkgs.nixlore.dev>
-References: <55848@nixpkgs.nixlore.dev>
+Subject: Re: Cannot mix incompatbile Qt library after commit af6b20c (release 18.09)
+Date: Mon, 25 Feb 2019 14:47:13 +0000
+Message-ID: <55994.c467038055@nixpkgs.nixlore.dev>
+In-Reply-To: <55994@nixpkgs.nixlore.dev>
+References: <55994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55848#issuecomment-467035066
-X-GitHub-Login: Twey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55994#issuecomment-467038055
+X-GitHub-Login: timor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`isLinux` doesn't seem broad enough in scope — unless you're using ld64 I imagine you always need to have the linker script for static `-lc++` to work.  Maybe `not isDarwin`?  But even so I imagine you could have linkers on Darwin that don't have the `libc++` special-casing.
+Maybe there is some old software in your system?  In any case, checking for that is always the same, e.g. `nix-store -qR /run/current-system | grep qt` and search for version 5.11.1.
+
+Other than that, if you installed anything via `nix-env` as root, it should show up under `/nix/var/nix/profiles/default`, and you can check for old qt stuff there as well with `nix-store -qR /nix/var/nix/profiles/default |grep qt`.  If you find one, you can use `nix-store -q --references ...` on the store path in question to see what depends on it.
+
+These are the three "roots", that I know of, which have an influence on your runtime environment as a user.
+
+As a test, you could also try and see whether you get the same behavior using a fresh user.
