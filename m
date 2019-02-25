@@ -1,15 +1,17 @@
-From: "midischwarz12" <midischwarz12@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: haskellPackages.djinn fails to build
-Date: Mon, 25 Feb 2019 15:30:03 +0000
-Message-ID: <56024.c467054982@nixpkgs.nixlore.dev>
+Date: Mon, 25 Feb 2019 15:57:40 +0000
+Message-ID: <56024.c467066283@nixpkgs.nixlore.dev>
 In-Reply-To: <56024@nixpkgs.nixlore.dev>
 References: <56024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56024#issuecomment-467054982
-X-GitHub-Login: midischwarz12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56024#issuecomment-467066283
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xaverdh How could I build djinn in the meantime with ghc863 and ghc822 not being part of the nixos 18.09 channel afaik?
+You are sure, they are not available?
+I didn't know that (I am on unstable).
+So pkgs.haskell.ghc822 does not exist at all?
