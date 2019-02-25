@@ -1,27 +1,35 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apache-httpd: do not run anything as root
-Date: Mon, 25 Feb 2019 22:47:45 +0000
-Message-ID: <56304.rc260053239@nixpkgs.nixlore.dev>
-In-Reply-To: <56304.patch.6e4960c563ee@nixpkgs.nixlore.dev>
-References: <56304@nixpkgs.nixlore.dev> <56304.patch.6e4960c563ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitlab-runner: 11.7.0 -> 11.8.0
+Date: Mon, 25 Feb 2019 22:58:01 +0000
+Message-ID: <56388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56304#discussion_r260053239
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56388
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/apache-httpd/default.nix b/nixos/modules/services/web-servers/apache-httpd/default.nix
-> @@ -718,14 +720,10 @@ in
-> [...]
->            ''
-> -            mkdir -m 0750 -p ${mainCfg.stateDir}
-> -            [ $(id -u) != 0 ] || chown root.${mainCfg.group} ${mainCfg.stateDir}
->              ${optionalString version24 ''
-> -              mkdir -m 0750 -p "${mainCfg.stateDir}/runtime"
-> -              [ $(id -u) != 0 ] || chown root.${mainCfg.group} "${mainCfg.stateDir}/runtime"
-> +              test -d ${mainCfg.stateDir}/runtime || mkdir -m 0750 -p ${mainCfg.stateDir}/runtime
-> +              test `stat -c %a ${mainCfg.stateDir}/runtime` = "750" || chmod 750 ${mainCfg.stateDir}/runtime
+###### Motivation for this change
 
-and here...
+https://gitlab.com/gitlab-org/gitlab-runner/blob/4745a6f306741f29931ff5d549d1f6c46becfc71/CHANGELOG.md
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56388
+base-commit: bd018946eb88fbddd2221a48abdb4d30c8cbb954
