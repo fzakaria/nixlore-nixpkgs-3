@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [18.09] qt511: 5.11.1 -> 5.11.3, qt56 & qt59 security fixes
-Date: Mon, 25 Feb 2019 19:59:39 +0000
-Message-ID: <55089.c467160594@nixpkgs.nixlore.dev>
-In-Reply-To: <55089@nixpkgs.nixlore.dev>
-References: <55089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvm-polly,clang-polly: Add llvm/clang variants w/polly support
+Date: Mon, 25 Feb 2019 21:20:53 +0000
+Message-ID: <55065.merged.1551129653@nixpkgs.nixlore.dev>
+In-Reply-To: <55065@nixpkgs.nixlore.dev>
+References: <55065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55089#issuecomment-467160594
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55065
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cross-link: https://github.com/NixOS/nixpkgs/issues/55994
+Merged into master as ed60483257b62c32b5b58c6e91c9c8cd586f77d0.
