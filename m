@@ -1,17 +1,20 @@
-From: "midischwarz12" <midischwarz12@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.djinn fails to build
-Date: Mon, 25 Feb 2019 17:35:33 +0000
-Message-ID: <56024.c467103992@nixpkgs.nixlore.dev>
-In-Reply-To: <56024@nixpkgs.nixlore.dev>
-References: <56024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/prometheus: support v2
+Date: Mon, 25 Feb 2019 17:39:25 +0000
+Message-ID: <56037.rc259938528@nixpkgs.nixlore.dev>
+In-Reply-To: <56037.patch.020e024506ab@nixpkgs.nixlore.dev>
+References: <56037@nixpkgs.nixlore.dev> <56037.patch.020e024506ab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56024#issuecomment-467103992
-X-GitHub-Login: midischwarz12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56037#discussion_r259938528
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xaverdh I just tried to include `haskell.ghc822` in my environment.systemPackages and the build error says `attibute 'ghc822' is missing`. I also checked the `nix search` for a similar name and did not find it there either.
+> diff --git a/nixos/tests/prometheus-2.nix b/nixos/tests/prometheus-2.nix
+> @@ -0,0 +1,35 @@
+> +import ./make-test.nix {
+> +  name = "prometheus-2";
 
-I guess the only way to include another ghc version would be to include the unstable channel.
+Any reason you didn't set `meta.maintainers` here?
