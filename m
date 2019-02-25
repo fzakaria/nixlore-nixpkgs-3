@@ -1,38 +1,57 @@
-From: "mschonfinkel" <marcos.schonfinkel@gmail.com>
+From: "schonfinkel" <schonfinkel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Added jq to playonlinux deps
-Date: Mon, 25 Feb 2019 19:46:50 +0000
-Message-ID: <56382.patch.65b5bd4f1389@nixpkgs.nixlore.dev>
-In-Reply-To: <56382@nixpkgs.nixlore.dev>
-References: <56382@nixpkgs.nixlore.dev>
+Subject: Playonlinux complains about OpenGL and jq
+Date: Mon, 25 Feb 2019 19:47:23 +0000
+Message-ID: <56381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56382/commits/65b5bd4f1389c1031e30a0adf49bcae32177904d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56381
 X-GitHub-Login: schonfinkel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/playonlinux/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## Issue description
 
-diff --git a/pkgs/applications/misc/playonlinux/default.nix b/pkgs/applications/misc/playonlinux/default.nix
-index c31d442d2d67..3cb9bc8c9793 100644
---- a/pkgs/applications/misc/playonlinux/default.nix
-+++ b/pkgs/applications/misc/playonlinux/default.nix
-@@ -19,6 +19,7 @@
- , pkgsi686Linux
- , which
- , curl
-+, jq
- }:
- 
- let
-@@ -41,6 +42,7 @@ let
-       xterm
-       which
-       curl
-+      jq
-     ];
- 
-   ld32 =
+I've tried running `playonlinux` recently and got the following messages:
+
+```
+Playonlinux is unable to find 32 bits OpenGL libraries
+
+You might encounter problems with your games
+```
+
+```
+Playonlinux is unable to find 64 bits OpenGL libraries
+
+You might encounter problems with your games
+```
+
+```
+Playonlinux cannot find jq (from jq)
+
+You should install it to use Playonlinux
+```
+
+POL couldn't download wine versions nor create the virtual drivers.
+
+### Steps to reproduce
+
+I've just added `playonlinux` to `configuration.nix`.
+
+## Technical details
+
+The last issue seemed easy enough to solve, I've added `jq` to the playonlinux derivation, now it's able to fetch wine versions e create the drives (the last annoying message does not show up anymore), however, some errors occur while installing applications.
+
+Outputs of `nix-shell -p nix-info --run "nix-info -m"`:
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.20.11, NixOS, 19.03pre170287.19eedaf867d (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2pre6600_85488a93`
+ - channels(root): `"nixos-19.03pre170287.19eedaf867d"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/56381
