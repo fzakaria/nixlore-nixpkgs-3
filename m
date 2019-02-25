@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sshd: implement support for `Match` groups
-Date: Mon, 25 Feb 2019 14:11:47 +0000
-Message-ID: <56345.c467025093@nixpkgs.nixlore.dev>
-In-Reply-To: <56345@nixpkgs.nixlore.dev>
-References: <56345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apache-httpd: formating the config file
+Date: Mon, 25 Feb 2019 14:11:48 +0000
+Message-ID: <56286.c467025101@nixpkgs.nixlore.dev>
+In-Reply-To: <56286@nixpkgs.nixlore.dev>
+References: <56286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56345#issuecomment-467025093
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56286#issuecomment-467025101
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test openssh
+сс @Infinisil
