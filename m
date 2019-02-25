@@ -1,57 +1,96 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python.pkgs.pyqt5: 5.11.3 -> 5.12
-Date: Mon, 25 Feb 2019 15:39:42 +0000
-Message-ID: <56354.patch.ad3525a28a89@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python.pkgs.pyqtwebenginge: init at 5.12
+Date: Mon, 25 Feb 2019 15:39:43 +0000
+Message-ID: <56354.patch.ec783fbf55e4@nixpkgs.nixlore.dev>
 In-Reply-To: <56354@nixpkgs.nixlore.dev>
 References: <56354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56354/commits/ad3525a28a897a0fe8567859bc9b0492e579c5e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56354/commits/ec783fbf55e4e30f57613cc26d0c8216d9796b01
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyqt/5.x.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ .../python-modules/pyqtwebengine/default.nix  | 55 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyqtwebengine/default.nix
 
-diff --git a/pkgs/development/python-modules/pyqt/5.x.nix b/pkgs/development/python-modules/pyqt/5.x.nix
-index 46de94cd0c68..28545b40af0d 100644
---- a/pkgs/development/python-modules/pyqt/5.x.nix
-+++ b/pkgs/development/python-modules/pyqt/5.x.nix
-@@ -1,5 +1,5 @@
--{ lib, fetchurl, fetchpatch, pythonPackages, pkgconfig
--, qmake, lndir, qtbase, qtsvg, qtwebengine, dbus
+diff --git a/pkgs/development/python-modules/pyqtwebengine/default.nix b/pkgs/development/python-modules/pyqtwebengine/default.nix
+new file mode 100644
+index 000000000000..081a3ec2c302
+--- /dev/null
++++ b/pkgs/development/python-modules/pyqtwebengine/default.nix
+@@ -0,0 +1,55 @@
 +{ lib, fetchurl, pythonPackages, pkgconfig
-+, qmake, lndir, qtbase, qtsvg, dbus
- , withConnectivity ? false, qtconnectivity
- , withWebKit ? false, qtwebkit
- , withWebSockets ? false, qtwebsockets
-@@ -12,13 +12,13 @@ let
-   sip = pythonPackages.sip.override { sip-module = "PyQt5.sip"; };
- 
- in buildPythonPackage rec {
--  pname = "PyQt";
--  version = "5.11.3";
-+  pname = "pyqt";
++, qmake, qtbase, qtsvg, qtwebengine
++}:
++
++let
++
++  inherit (pythonPackages) buildPythonPackage python isPy3k pyqt5 enum34;
++
++  sip = pythonPackages.sip.override { sip-module = "PyQt5.sip"; };
++
++in buildPythonPackage rec {
++  pname = "pyqtwebengine";
 +  version = "5.12";
-   format = "other";
++  format = "other";
++
++  src = fetchurl {
++    url = "https://www.riverbankcomputing.com/static/Downloads/PyQtWebEngine/PyQtWebEngine_gpl-${version}.tar.gz";
++    sha256 = "0j9zzgwrvh61mrzjfcdlhr08vg931ycb53ri51vynsj0grp07smn";
++  };
++
++  outputs = [ "out" "dev" ];
++
++  nativeBuildInputs = [ pkgconfig qmake ];
++
++  buildInputs = [ sip qtbase qtsvg qtwebengine ];
++
++  propagatedBuildInputs = [ pyqt5 ]
++    ++ lib.optional (!isPy3k) enum34;
++
++  configurePhase = ''
++    runHook preConfigure
++
++    mkdir -p "$out/share/sip/PyQt5"
++
++    # FIXME: Without --no-dist-info, I get
++    #     unable to create /nix/store/yv4pzx3lxk3lscq0pw3hqzs7k4x76xsm-python3-3.7.2/lib/python3.7/site-packages/PyQtWebEngine-5.12.dist-info
++    ${python.executable} configure.py -w \
++      --destdir="$out/${python.sitePackages}" \
++      --no-dist-info \
++      --apidir="$out/api/${python.libPrefix}" \
++      --sipdir="$out/share/sip/PyQt5" \
++      --pyqt-sipdir="${pyqt5}/share/sip/PyQt5"
++
++    runHook postConfigure
++  '';
++
++  enableParallelBuilding = true;
++
++  meta = with lib; {
++    description = "Python bindings for Qt5";
++    homepage    = http://www.riverbankcomputing.co.uk;
++    license     = licenses.gpl3;
++    platforms   = platforms.mesaPlatforms;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8f26c52df84e..6e97e04c44f8 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -752,6 +752,10 @@ in {
+   */
+   pyqt5_with_qtwebkit = self.pyqt5.override { withWebKit = true; };
  
-   src = fetchurl {
--    url = "mirror://sourceforge/pyqt/PyQt5/PyQt-${version}/PyQt5_gpl-${version}.tar.gz";
--    sha256 = "0wqh4srqkcc03rvkwrcshaa028psrq58xkys6npnyhqxc0apvdf9";
-+    url = "https://www.riverbankcomputing.com/static/Downloads/PyQt5/${version}/PyQt5_gpl-${version}.tar.gz";
-+    sha256 = "0z4hhd88rm0vizap9l4rxm0cqcln7hamakylwxnkb4ya2b3l9rkk";
-   };
++  pyqtwebengine = pkgs.libsForQt5.callPackage ../development/python-modules/pyqtwebengine {
++    pythonPackages = self;
++  };
++
+   pysc2 = callPackage ../development/python-modules/pysc2 { };
  
-   outputs = [ "out" "dev" ];
-@@ -27,7 +27,7 @@ in buildPythonPackage rec {
- 
-   buildInputs = [ dbus sip ];
- 
--  propagatedBuildInputs = [ qtbase qtsvg qtwebengine dbus-python ]
-+  propagatedBuildInputs = [ qtbase qtsvg dbus-python ]
-     ++ lib.optional (!isPy3k) enum34
-     ++ lib.optional withConnectivity qtconnectivity
-     ++ lib.optional withWebKit qtwebkit
+   pyscard = callPackage ../development/python-modules/pyscard { inherit (pkgs.darwin.apple_sdk.frameworks) PCSC; };
