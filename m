@@ -1,15 +1,35 @@
-From: "sondr3" <sondr3@users.noreply.github.com>
+From: "johanot" <johanot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-ignore: init at v0.2.0
-Date: Mon, 25 Feb 2019 16:28:25 +0000
-Message-ID: <56248.c467078362@nixpkgs.nixlore.dev>
-In-Reply-To: <56248@nixpkgs.nixlore.dev>
-References: <56248@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] certmgr: 1.6.1 -> 1.6.4
+Date: Mon, 25 Feb 2019 16:29:46 +0000
+Message-ID: <56356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56248#issuecomment-467078362
-X-GitHub-Login: sondr3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56356
+X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, it built fine on my Mac so it should be fine. Thanks!
+###### Motivation for this change
+@GrahamcOfBorg build certmgr certmgr-selfsigned
+@GrahamcOfBorg test certmgr
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56356
+base-commit: 94b64c27b19acbc4e1f07b0840f916f3a9a67e95
