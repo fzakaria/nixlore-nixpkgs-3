@@ -1,23 +1,18 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "alesya-h" <alesya-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.fzf-vim: automatically add fzfWrapper
-Date: Mon, 25 Feb 2019 00:40:44 +0000
-Message-ID: <52685.c466835911@nixpkgs.nixlore.dev>
-In-Reply-To: <52685@nixpkgs.nixlore.dev>
-References: <52685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terra: 2016-06-09 -> 1.0.0-beta1
+Date: Mon, 25 Feb 2019 06:05:00 +0000
+Message-ID: <52624.c466883297@nixpkgs.nixlore.dev>
+In-Reply-To: <52624@nixpkgs.nixlore.dev>
+References: <52624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52685#issuecomment-466835911
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52624#issuecomment-466883297
+X-GitHub-Login: alesya-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> While I wouldn't be opposed to remove stuff, there should be a proper deprecation period and I don't think we have deprecation quite figured out yet.
+@ryantm this is the closest thing there is to the "release" version. 2016-06-09 that nixpkgs currently has is not a release version: tagged versions are 
+![image](https://user-images.githubusercontent.com/209175/53317284-2c35bf00-391f-11e9-89b1-fb5fe4e7e5f1.png)
 
-Did you encounter any behavioral differences? Or is it possible that your changes in the plugin attr set breaks functionality?
-
-> VAM and "vim packages" are probably the only serious contenders. I'd argue that vim packages are the way to go nowadays (native upstream support, provides everything we need), but I'm sure some disagree. Also most "legacy" configurations will be VAM.
-
-If this simplifies things and the migration is not too hard, I'd say :+1: Unless I'm missing something, there shouldn't a big advantage from VAM.
-
-Do you want to open an issue to discuss about this?
+Those tags correspond to the changelog entries.
