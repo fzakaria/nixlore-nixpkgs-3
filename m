@@ -1,34 +1,75 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "marius851000" <mariusdavid@laposte.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hackertyper: init at 1.1
-Date: Tue, 26 Feb 2019 08:10:34 +0000
-Message-ID: <56401@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hackertyper: init at 1.1
+Date: Tue, 26 Feb 2019 08:10:35 +0000
+Message-ID: <56401.patch.13835a5a4ca2@nixpkgs.nixlore.dev>
+In-Reply-To: <56401@nixpkgs.nixlore.dev>
+References: <56401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56401/commits/13835a5a4ca2716b8874f18f0a59139361ef9ee6
 X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Wanted to test this and train at package creation
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/hackertyper/default.nix | 36 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/tools/misc/hackertyper/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56401
-base-commit: df47f8b147a2a66a739c8d544d13908b3a0c97f4
+diff --git a/pkgs/tools/misc/hackertyper/default.nix b/pkgs/tools/misc/hackertyper/default.nix
+new file mode 100644
+index 000000000000..dc3cd68fac69
+--- /dev/null
++++ b/pkgs/tools/misc/hackertyper/default.nix
+@@ -0,0 +1,36 @@
++{ stdenv, fetchFromGitHub, ncurses }:
++
++stdenv.mkDerivation rec {
++  pname = "hackertyper";
++  version = "20190226";
++
++  src = fetchFromGitHub {
++    owner  = "Hurricane996";
++    repo   = "Hackertyper";
++    rev    = "dc017270777f12086271bb5a1162d0f3613903c4";
++    sha256 = "0szkkkxspmfq1z2n4nldj2c9jn6jgiqik085rx1wkks0zgcdcgy1";
++  };
++
++
++  makeFlags = [ "PREFIX=$(out)" ];
++  buildInputs = [ ncurses ];
++
++  preInstall = ''
++    mkdir -p $out/bin
++    mkdir -p $out/share/man/man1
++  '';
++
++
++
++  doInstallCheck = true;
++  installCheckPhase = ''
++    $out/bin/hackertyper -v
++  '';
++
++  meta = with stdenv.lib; {
++    description = "A C rewrite of hackertyper.net";
++    homepage = "https://github.com/Hurricane996/Hackertyper";
++    license = licenses.gpl3;
++    maintainers = [ maintainers.marius851000 ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4feeebeb0fdb..9122ecc8d533 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3428,6 +3428,8 @@ in
+     stdenv = if stdenv.cc.isClang then llvmPackages_6.stdenv else stdenv;
+   };
+ 
++  hackertyper = callPackage ../tools/misc/hackertyper { };
++
+   haveged = callPackage ../tools/security/haveged { };
+ 
+   habitat = callPackage ../applications/networking/cluster/habitat { };
