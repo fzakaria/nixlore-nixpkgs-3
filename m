@@ -1,35 +1,43 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] services.nextcloud: add logLevel
-Date: Tue, 26 Feb 2019 07:39:09 +0000
-Message-ID: <56400@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] services.nextcloud: add logLevel
+Date: Tue, 26 Feb 2019 07:39:10 +0000
+Message-ID: <56400.patch.5cc4b3703019@nixpkgs.nixlore.dev>
+In-Reply-To: <56400@nixpkgs.nixlore.dev>
+References: <56400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56400/commits/5cc4b3703019478b0bb33e6c7c59b7225e4b2d64
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-a value between 0 and 4 to help debug problems
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+a vlaue between 0 and 4 to help debug problems
 ---
+ nixos/modules/services/web-apps/nextcloud.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56400
-base-commit: 0fd85a1f992b3f369ba21dd7cb6e1eacf92d226e
+diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+index ee1354d6a997..49d8836b8ad2 100644
+--- a/nixos/modules/services/web-apps/nextcloud.nix
++++ b/nixos/modules/services/web-apps/nextcloud.nix
+@@ -45,6 +45,11 @@ in {
+       default = "/var/lib/nextcloud";
+       description = "Storage path of nextcloud.";
+     };
++    logLevel = mkOption {
++      type = types.ints.between 0 4;
++      default = 2;
++      description = "Log level value between 0 (DEBUG) and 4 (FATAL).";
++    };
+     https = mkOption {
+       type = types.bool;
+       default = false;
+@@ -281,6 +286,7 @@ in {
+               'skeletondirectory' => '${cfg.skeletonDirectory}',
+               ${optionalString cfg.caching.apcu "'memcache.local' => '\\OC\\Memcache\\APCu',"}
+               'log_type' => 'syslog',
++              'log_level' => '${builtins.toString cfg.logLevel}',
+             ];
+           '';
+           occInstallCmd = let
