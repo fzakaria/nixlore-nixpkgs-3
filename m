@@ -1,86 +1,59 @@
-From: =?utf-8?q?Mateusz_Go=C5=82=C4=99biewski?= <mateusz@golebiewski.me>
+From: "Ioannis Koutras" <ioannis.koutras@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/27] vim: Allow independent setting of executable names
-Date: Tue, 26 Feb 2019 23:05:48 +0000
-Message-ID: <56441.patch.75211154ede7@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/27] mattermost-desktop: 4.1.2 -> 4.2.0
+Date: Tue, 26 Feb 2019 23:05:49 +0000
+Message-ID: <56441.patch.83e8aca5d931@nixpkgs.nixlore.dev>
 In-Reply-To: <56441@nixpkgs.nixlore.dev>
 References: <56441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56441/commits/75211154ede76acdf5d8f7ba10ad9b67045df8ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56441/commits/83e8aca5d931315ecd1bd55a5224c1ddc9abbab5
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Allow settign gvim wrapper name independently of vim wrapper name.
-* Allow setting vim wrapper name independently of derivation name.
-* Refactor multiple places where name was checked for null with default
-  value.
 ---
- pkgs/misc/vim-plugins/vim-utils.nix | 32 ++++++++++++++++++++++-------
- 1 file changed, 25 insertions(+), 7 deletions(-)
+ .../instant-messengers/mattermost-desktop/default.nix  | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/misc/vim-plugins/vim-utils.nix b/pkgs/misc/vim-plugins/vim-utils.nix
-index 62e0d9e8bcc7..3e9fb7facf71 100644
---- a/pkgs/misc/vim-plugins/vim-utils.nix
-+++ b/pkgs/misc/vim-plugins/vim-utils.nix
-@@ -359,20 +359,31 @@ rec {
-   inherit vimrcFile;
+diff --git a/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix b/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
+index 109893850de1..2ef310291496 100644
+--- a/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchurl, gnome2, gtk2, pango, atk, cairo, gdk_pixbuf, glib,
++{ stdenv, lib, fetchurl, gnome2, gtk3, pango, atk, cairo, gdk_pixbuf, glib,
+ freetype, fontconfig, dbus, libX11, xorg, libXi, libXcursor, libXdamage,
+ libXrandr, libXcomposite, libXext, libXfixes, libXrender, libXtst,
+ libXScrnSaver, nss, nspr, alsaLib, cups, expat, udev }:
+@@ -15,7 +15,7 @@ let
+     gdk_pixbuf
+     glib
+     gnome2.GConf
+-    gtk2
++    gtk3
+     pango
+     libX11
+     libXScrnSaver
+@@ -38,18 +38,18 @@ let
+ in
+   stdenv.mkDerivation rec {
+     name = "mattermost-desktop-${version}";
+-    version = "4.1.2";
++    version = "4.2.0";
  
-   # shell script with custom name passing [-u vimrc] [-U gvimrc] to vim
--  vimWithRC = {vimExecutable, gvimExecutable, vimManPages, wrapManual, wrapGui, name ? null, vimrcFile ? null, gvimrcFile ? null}:
-+  vimWithRC = {
-+    vimExecutable,
-+    gvimExecutable,
-+    vimManPages,
-+    wrapManual,
-+    wrapGui,
-+    name ? "vim",
-+    vimrcFile ? null,
-+    gvimrcFile ? null,
-+    vimExecutableName,
-+    gvimExecutableName,
-+  }:
-     let
-       rcOption = o: file: stdenv.lib.optionalString (file != null) "-${o} ${file}";
--      vimWrapperScript = writeScriptBin (if name == null then "vim" else name) ''
-+      vimWrapperScript = writeScriptBin vimExecutableName ''
-         #!${stdenv.shell}
-         exec ${vimExecutable} ${rcOption "u" vimrcFile} ${rcOption "U" gvimrcFile} "$@"
-       '';
--      gvimWrapperScript = writeScriptBin (if name == null then "gvim" else (lib.concatStrings [ "g" name ])) ''
-+      gvimWrapperScript = writeScriptBin gvimExecutableName ''
-         #!${stdenv.shell}
-         exec ${gvimExecutable} ${rcOption "u" vimrcFile} ${rcOption "U" gvimrcFile} "$@"
-       '';
-     in
-       buildEnv {
--        name = vimWrapperScript.name;
-+        inherit name;
-         paths = [
-           vimWrapperScript
-         ] ++ lib.optional wrapGui gvimWrapperScript
-@@ -382,13 +393,20 @@ rec {
- 
-   # add a customize option to a vim derivation
-   makeCustomizable = vim: vim // {
--    customize = { name, vimrcConfig, wrapManual ? true, wrapGui ? false }: vimWithRC {
-+    customize = {
-+      name,
-+      vimrcConfig,
-+      wrapManual ? true,
-+      wrapGui ? false,
-+      vimExecutableName ? name,
-+      gvimExecutableName ? (lib.concatStrings [ "g" name ]),
-+    }: vimWithRC {
-       vimExecutable = "${vim}/bin/vim";
-       gvimExecutable = "${vim}/bin/gvim";
--      inherit name wrapManual wrapGui;
-+      inherit name wrapManual wrapGui vimExecutableName gvimExecutableName;
-       vimrcFile = vimrcFile vimrcConfig;
-       vimManPages = buildEnv {
--        name = "${name}-doc";
-+        name = "vim-doc";
-         paths = [ vim ];
-         pathsToLink = [ "/share/man" ];
-       };
+     src =
+       if stdenv.hostPlatform.system == "x86_64-linux" then
+         fetchurl {
+           url = "https://releases.mattermost.com/desktop/${version}/${name}-linux-x64.tar.gz";
+-          sha256 = "16dn6870bs1nfl2082ym9gwvmqb3i5sli48qprap80p7riph6k9s";
++          sha256 = "0hka94gwpscjn61032c0grpjv5gjb0j8rkx6pgwci617n29xkyf6";
+         }
+       else if stdenv.hostPlatform.system == "i686-linux" then
+         fetchurl {
+           url = "https://releases.mattermost.com/desktop/${version}/${name}-linux-ia32.tar.gz";
+-          sha256 = "145zb1l37fa2slfrrlprlwzcc5km3plxs374yhgix25mlg2afkqr";
++          sha256 = "1nx2sgbnr60h6kn56wv54m7cvyx27d64bfprpb94hqd5c2z21x80";
+         }
+       else
+         throw "Mattermost-Desktop is not currently supported on ${stdenv.hostPlatform.system}";
