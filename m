@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "leenaars" <leenaars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.dockerfile-parse: init at 0.0.13
-Date: Tue, 26 Feb 2019 00:23:33 +0000
-Message-ID: <53422.rc260078112@nixpkgs.nixlore.dev>
-In-Reply-To: <53422.patch.c12d764a950d@nixpkgs.nixlore.dev>
-References: <53422@nixpkgs.nixlore.dev> <53422.patch.c12d764a950d@nixpkgs.nixlore.dev>
+Date: Tue, 26 Feb 2019 06:13:53 +0000
+Message-ID: <53422.rc260138521@nixpkgs.nixlore.dev>
+In-Reply-To: <53422.rc260078112@nixpkgs.nixlore.dev>
+References: <53422@nixpkgs.nixlore.dev> <53422.rc260078112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53422#discussion_r260078112
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53422#discussion_r260138521
+X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  patchPhase = ''
 
-This still should be `postPatch`
+Done.
