@@ -1,30 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "jules2689" <jules2689@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Adding railcar container module
-Date: Tue, 26 Feb 2019 12:52:31 +0000
-Message-ID: <56411.rc260270156@nixpkgs.nixlore.dev>
-In-Reply-To: <56411.patch.5308956121a5@nixpkgs.nixlore.dev>
-References: <56411@nixpkgs.nixlore.dev> <56411.patch.5308956121a5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Use C++ 11 for MySQL 5.7 to fix build in mac
+Date: Tue, 26 Feb 2019 12:52:59 +0000
+Message-ID: <56384.c467426394@nixpkgs.nixlore.dev>
+In-Reply-To: <56384@nixpkgs.nixlore.dev>
+References: <56384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56411#discussion_r260270156
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56384#issuecomment-467426394
+X-GitHub-Login: jules2689
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/railcar.nix b/nixos/modules/virtualisation/railcar.nix
-> @@ -0,0 +1,84 @@
-> [...]
-> +            default = "x86_64";
-> +            description = "Computer architecture type of the container";
-> +          };
-> +        };   
-> +      }));
-> +    };
-> +
-> +    stateDir = mkOption {
+> Maybe mysql does not declare that it needs C++ 11 because by itself it does not…
 
-```suggestion
-    stateDir = mkOption {
-      type = types.path;
-```
+Can I add that to this pr? Should I?
+
+Apologise for the many questions, quite new to nix and trying to wrap my head around it to migrate our company's developers to nix from homebrew et al.
