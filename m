@@ -1,22 +1,23 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fwupd: 1.2.3 -> 1.2.8
-Date: Tue, 26 Feb 2019 02:30:07 +0000
-Message-ID: <56390.rc260103331@nixpkgs.nixlore.dev>
-In-Reply-To: <56390.patch.f633bf64e9b1@nixpkgs.nixlore.dev>
-References: <56390@nixpkgs.nixlore.dev> <56390.patch.f633bf64e9b1@nixpkgs.nixlore.dev>
+Date: Tue, 26 Feb 2019 02:32:08 +0000
+Message-ID: <56390.rc260103647@nixpkgs.nixlore.dev>
+In-Reply-To: <56390.patch.5dc9fec732d3@nixpkgs.nixlore.dev>
+References: <56390@nixpkgs.nixlore.dev> <56390.patch.5dc9fec732d3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56390#discussion_r260103331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56390#discussion_r260103647
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/firmware/fwupd/add-option-for-installation-sysconfdir.patch b/pkgs/os-specific/linux/firmware/fwupd/add-option-for-installation-sysconfdir.patch
-> @@ -1,36 +1,8 @@
-> -From 44887227f7f617cbf84713ec45685cb4999039ff Mon Sep 17 00:00:00 2001
-> -From: Jan Tojnar <jtojnar@gmail.com>
-> -Date: Tue, 30 Oct 2018 22:26:30 +0100
-> -Subject: [PATCH] build: Add option for installation sysconfdir
+> diff --git a/pkgs/os-specific/linux/firmware/fwupd/default.nix b/pkgs/os-specific/linux/firmware/fwupd/default.nix
+> @@ -37,7 +37,7 @@ in stdenv.mkDerivation rec {
+>      bash-completion cairo freetype fontconfig pango
+>    ];
+>  
+> -  LC_ALL = "en_US.UTF-8"; # For po/make-images
+> +  LC_ALL = "C.UTF-8"; # For po/make-images
 
-Don't remove Jan's great commit msg :rofl:
+Do we actually have to set this?
