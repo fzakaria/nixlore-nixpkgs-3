@@ -1,20 +1,15 @@
-From: "midischwarz12" <midischwarz12@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.djinn fails to build
-Date: Tue, 26 Feb 2019 14:09:30 +0000
-Message-ID: <56024.c467451900@nixpkgs.nixlore.dev>
-In-Reply-To: <56024@nixpkgs.nixlore.dev>
-References: <56024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3pystatus: 2018-04-11 -> 2019-02-10
+Date: Tue, 26 Feb 2019 14:12:35 +0000
+Message-ID: <55965.merged.1551190355@nixpkgs.nixlore.dev>
+In-Reply-To: <55965@nixpkgs.nixlore.dev>
+References: <55965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56024#issuecomment-467451900
-X-GitHub-Login: midischwarz12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55965
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xaverdh 
-I get this when including djinn and `pkgs.haskell.packages.ghc822` and `pkgs.haskell.packages.ghc822.ghc` in my systemPackages: [https://0x0.st/z-LG.txt](https://0x0.st/z-LG.txt). 
-
-Here is the `--show-trace` as well: [https://0x0.st/z-Lk.txt](https://0x0.st/z-Lk.txt).
-
-I am also curious as to why theses packages did not appear in `nix search ghc`.
+Merged into master as 6d09921b9184783a5b8a59d24d931015d3dcfade.
