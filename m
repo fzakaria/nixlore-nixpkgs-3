@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mpv + youtube-dl: Failed to initialize a decoder for codec 'av1'
-Date: Tue, 26 Feb 2019 19:18:00 +0000
-Message-ID: <54990.c467574262@nixpkgs.nixlore.dev>
-In-Reply-To: <54990@nixpkgs.nixlore.dev>
-References: <54990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] NetBSD cross compiling
+Date: Tue, 26 Feb 2019 21:39:21 +0000
+Message-ID: <55023.merged.1551217161@nixpkgs.nixlore.dev>
+In-Reply-To: <55023@nixpkgs.nixlore.dev>
+References: <55023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54990#issuecomment-467574262
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55023
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just in case. Currently, only `ffmpeg-full` (not the default one) is compiled with libaom (av1) support enabled.
+Merged into staging as 51d6b8460a544fead9c3593bb539554b640027b0.
