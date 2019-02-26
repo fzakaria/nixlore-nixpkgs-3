@@ -1,17 +1,15 @@
-From: "jules2689" <jules2689@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Use C++ 11 for MySQL 5.7 to fix build in mac
-Date: Tue, 26 Feb 2019 12:46:17 +0000
-Message-ID: <56384.c467424618@nixpkgs.nixlore.dev>
-In-Reply-To: <56384@nixpkgs.nixlore.dev>
-References: <56384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: use runtimeShell instead of stdenv.shell whenever possible
+Date: Tue, 26 Feb 2019 12:46:36 +0000
+Message-ID: <56408.c467424697@nixpkgs.nixlore.dev>
+In-Reply-To: <56408@nixpkgs.nixlore.dev>
+References: <56408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56384#issuecomment-467424618
-X-GitHub-Login: jules2689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56408#issuecomment-467424697
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The tests can be run with nix-build nixos/tests/mysql.nix, but only on Linux.
- 
-I'll look into that today, but I don't have easy access to linux. Any reason why this won't work on mac?
+This is in line with a1a5ea59433257ab3a46bb67aaf05e9b7d8aa071 where `checkInputs` were made native.
