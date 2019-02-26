@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby: 2.5.3 -> 2.6.1
-Date: Tue, 26 Feb 2019 16:47:17 +0000
-Message-ID: <54582.c467517020@nixpkgs.nixlore.dev>
-In-Reply-To: <54582@nixpkgs.nixlore.dev>
-References: <54582@nixpkgs.nixlore.dev>
+Subject: Re: mpv + youtube-dl: Failed to initialize a decoder for codec 'av1'
+Date: Tue, 26 Feb 2019 19:18:00 +0000
+Message-ID: <54990.c467574262@nixpkgs.nixlore.dev>
+In-Reply-To: <54990@nixpkgs.nixlore.dev>
+References: <54990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54582#issuecomment-467517020
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54990#issuecomment-467574262
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, in this instance it's a real failure in dependencies.
+Just in case. Currently, only `ffmpeg-full` (not the default one) is compiled with libaom (av1) support enabled.
