@@ -1,29 +1,29 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/25] lxqt.pavucontrol-qt: 0.14.0 -> 0.14.1
-Date: Tue, 26 Feb 2019 23:12:30 +0000
-Message-ID: <56442.patch.a1f2cb007c6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/25] lxqt.qterminal: 0.14.0 -> 0.14.1
+Date: Tue, 26 Feb 2019 23:12:31 +0000
+Message-ID: <56442.patch.3d7c6d734a50@nixpkgs.nixlore.dev>
 In-Reply-To: <56442@nixpkgs.nixlore.dev>
 References: <56442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56442/commits/a1f2cb007c6fb0271bc1ed37b29219175d3bd9c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56442/commits/3d7c6d734a5052eea83d914b455b68bca711de13
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lxqt/pavucontrol-qt/default.nix | 4 ++--
+ pkgs/desktops/lxqt/qterminal/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/lxqt/pavucontrol-qt/default.nix b/pkgs/desktops/lxqt/pavucontrol-qt/default.nix
-index dcc3ead31bfd..00359e2ffede 100644
---- a/pkgs/desktops/lxqt/pavucontrol-qt/default.nix
-+++ b/pkgs/desktops/lxqt/pavucontrol-qt/default.nix
+diff --git a/pkgs/desktops/lxqt/qterminal/default.nix b/pkgs/desktops/lxqt/qterminal/default.nix
+index f9a2e5ff0a14..748d33aa2ce0 100644
+--- a/pkgs/desktops/lxqt/qterminal/default.nix
++++ b/pkgs/desktops/lxqt/qterminal/default.nix
 @@ -3,13 +3,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "pavucontrol-qt";
+   pname = "qterminal";
 -  version = "0.14.0";
 +  version = "0.14.1";
  
@@ -31,8 +31,8 @@ index dcc3ead31bfd..00359e2ffede 100644
      owner = "lxqt";
      repo = pname;
      rev = version;
--    sha256 = "1vyjm6phgbxglk65c889bd73b0p2ffb5bsc89dmb07qzllyrjb4h";
-+    sha256 = "124dk41v8l5pv7afi1h7fgbhm8zj605yfd8b769sn7id2bqj7bis";
+-    sha256 = "071qz248j9gcqzchnrz8xamm07g4r2xyrmnb0a2vjkjd63pk2r8f";
++    sha256 = "0bq6lvns56caijdmjm05nsj9vg69v9x5vid24bfxasck6q8nw24w";
    };
  
    nativeBuildInputs = [
