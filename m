@@ -1,48 +1,19 @@
-From: "Lengyel Balazs" <ikervagyok@gmail.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xorg/xorg-server: 1.20.3 -> 1.20.4
-Date: Tue, 26 Feb 2019 21:51:45 +0000
-Message-ID: <56435.patch.6531a5186615@nixpkgs.nixlore.dev>
-In-Reply-To: <56435@nixpkgs.nixlore.dev>
-References: <56435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Thonny: 3.0.5 -> 3.1.2
+Date: Tue, 26 Feb 2019 21:56:02 +0000
+Message-ID: <56434.rc260505538@nixpkgs.nixlore.dev>
+In-Reply-To: <56434@nixpkgs.nixlore.dev>
+References: <56434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56435/commits/6531a51866154e7e80be1ed8d9f4ab86d91e4997
-X-GitHub-Login: ikervagyok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56434#discussion_r260505538
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/x11/xorg/default.nix   | 6 +++---
- pkgs/servers/x11/xorg/tarballs.list | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/development/python-modules/asttokens/1.6.nix b/pkgs/development/python-modules/asttokens/1.6.nix
+> @@ -0,0 +1,39 @@
+> +{ lib, fetchPypi, buildPythonPackage, pythonOlder, isPyPy
 
-diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 90ebe4fad44b..b4ce5f1a7759 100644
---- a/pkgs/servers/x11/xorg/default.nix
-+++ b/pkgs/servers/x11/xorg/default.nix
-@@ -2627,11 +2627,11 @@ lib.makeScope newScope (self: with self; {
-   }) {};
- 
-   xorgserver = callPackage ({ stdenv, pkgconfig, fetchurl, xorgproto, openssl, libX11, libXau, libXaw, libxcb, xcbutil, xcbutilwm, xcbutilimage, xcbutilkeysyms, xcbutilrenderutil, libXdmcp, libXfixes, libxkbfile, libXmu, libXpm, libXrender, libXres, libXt }: stdenv.mkDerivation {
--    name = "xorg-server-1.20.3";
-+    name = "xorg-server-1.20.4";
-     builder = ./builder.sh;
-     src = fetchurl {
--      url = mirror://xorg/individual/xserver/xorg-server-1.20.3.tar.bz2;
--      sha256 = "1ph1j8gy5cazsq05krq9kppjx5v1sl75pbdka8ibxb1cq5kf8g0v";
-+      url = mirror://xorg/individual/xserver/xorg-server-1.20.4.tar.bz2;
-+      sha256 = "1vk6j7hmigfill9x8m7a6vvgb3s50ji2yf6yprbgqfz9xf9x83zy";
-     };
-     hardeningDisable = [ "bindnow" "relro" ];
-     nativeBuildInputs = [ pkgconfig ];
-diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index ec1e6a413b4f..2697c79c67db 100644
---- a/pkgs/servers/x11/xorg/tarballs.list
-+++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -212,4 +212,4 @@ mirror://xorg/individual/util/lndir-1.0.3.tar.bz2
- mirror://xorg/individual/util/makedepend-1.0.5.tar.bz2
- mirror://xorg/individual/util/util-macros-1.19.2.tar.bz2
- mirror://xorg/individual/util/xorg-cf-files-1.0.6.tar.bz2
--mirror://xorg/individual/xserver/xorg-server-1.20.3.tar.bz2
-+mirror://xorg/individual/xserver/xorg-server-1.20.4.tar.bz2
+Wrong file
