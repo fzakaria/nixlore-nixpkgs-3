@@ -1,35 +1,56 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sqlite: 3.27.1 -> 3.27.2
-Date: Tue, 26 Feb 2019 03:49:57 +0000
-Message-ID: <56395@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sqlite: 3.27.1 -> 3.27.2
+Date: Tue, 26 Feb 2019 03:49:58 +0000
+Message-ID: <56395.patch.f2f90f4cefbb@nixpkgs.nixlore.dev>
+In-Reply-To: <56395@nixpkgs.nixlore.dev>
+References: <56395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56395/commits/f2f90f4cefbb3f8e9bda1acfc5df529d33a3ca9d
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://sqlite.org/releaselog/3_27_2.html
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/sqlite/analyzer.nix | 4 ++--
+ pkgs/development/libraries/sqlite/default.nix  | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56395
-base-commit: c4e435ef3fc7b6559821908f2592dd7cadd92625
+diff --git a/pkgs/development/libraries/sqlite/analyzer.nix b/pkgs/development/libraries/sqlite/analyzer.nix
+index b8fa04c5192d..5c42f729469b 100644
+--- a/pkgs/development/libraries/sqlite/analyzer.nix
++++ b/pkgs/development/libraries/sqlite/analyzer.nix
+@@ -6,11 +6,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   name = "sqlite-analyzer-${version}";
+-  version = "3.27.1";
++  version = "3.27.2";
+ 
+   src = assert version == sqlite.version; fetchurl {
+     url = "https://sqlite.org/2019/sqlite-src-${archiveVersion version}.zip";
+-    sha256 = "11jrr14ld9cs9l5pz3z83xds1mhsqwgg47vwdx8rq6p667dc9z7h";
++    sha256 = "02nz1y22wyb8101d9y6wfdrvp855wvch67js12p5y3riya345g8m";
+   };
+ 
+   nativeBuildInputs = [ unzip ];
+diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
+index d45484f9de93..bacba396c25b 100644
+--- a/pkgs/development/libraries/sqlite/default.nix
++++ b/pkgs/development/libraries/sqlite/default.nix
+@@ -10,12 +10,12 @@ in
+ 
+ stdenv.mkDerivation rec {
+   name = "sqlite-${version}";
+-  version = "3.27.1";
++  version = "3.27.2";
+ 
+   # NB! Make sure to update analyzer.nix src (in the same directory).
+   src = fetchurl {
+     url = "https://sqlite.org/2019/sqlite-autoconf-${archiveVersion version}.tar.gz";
+-    sha256 = "1y7l225jm18fz6z3vyffrkl9k6qi964w1c5ri4giixizyy7jpaal";
++    sha256 = "0vpgwszs19pwks2b4dhqwa0n6q5sx6pn1s7rngyyrd98xa2rxhsh";
+   };
+ 
+   outputs = [ "bin" "dev" "out" ];
