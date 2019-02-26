@@ -1,31 +1,38 @@
-From: "Michiel Leenaars" <ml.software@leenaa.rs>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.pyunbound: 1.7.3 -> 1.9.0
-Date: Tue, 26 Feb 2019 17:29:26 +0000
-Message-ID: <56418.patch.43bf31eb99e2@nixpkgs.nixlore.dev>
-In-Reply-To: <56418@nixpkgs.nixlore.dev>
-References: <56418@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] radvd: 2.17 -> 2.18
+Date: Tue, 26 Feb 2019 17:30:24 +0000
+Message-ID: <56419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56418/commits/43bf31eb99e2ad69b924d805176a10f818f4cd12
-X-GitHub-Login: leenaars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56419
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/unbound/python.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+First release in over a year, not sure of changelog.
 
-diff --git a/pkgs/tools/networking/unbound/python.nix b/pkgs/tools/networking/unbound/python.nix
-index c20169d39135..f41aa35df90e 100644
---- a/pkgs/tools/networking/unbound/python.nix
-+++ b/pkgs/tools/networking/unbound/python.nix
-@@ -5,7 +5,7 @@ let
- in stdenv.mkDerivation rec {
-   pname = "pyunbound";
-   name = "${pname}-${version}";
--  version = "1.7.3";
-+  version = "1.9.0";
- 
-   src = fetchurl {
-     url = "http://unbound.net/downloads/unbound-${version}.tar.gz";
+Release announcement:
+http://lists.litech.org/pipermail/radvd-announce-l/2019-February/000045.html
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56419
+base-commit: e52396ce2c046014314749dc77f695f5c9d8eb47
