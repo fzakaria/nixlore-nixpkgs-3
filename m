@@ -1,35 +1,55 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/25] lxqt: 0.14.0 -> 0.14.1
-Date: Tue, 26 Feb 2019 23:12:10 +0000
-Message-ID: <56442@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/25] lxqt.libqtxdg: 3.3.0 -> 3.3.1
+Date: Tue, 26 Feb 2019 23:12:11 +0000
+Message-ID: <56442.patch.6c74d290aef8@nixpkgs.nixlore.dev>
+In-Reply-To: <56442@nixpkgs.nixlore.dev>
+References: <56442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56442/commits/6c74d290aef84e9ade5b9dd2080cb45b44537f39
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update LXQt to version 0.14.1.
-
-[Release LXQt 0.14.1](https://lxqt.org/release/2019/02/26/lxqt-0141/)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/56442
-base-commit: 029adf961995c69fe929fa7dcf5e67582ff2c0f7
+ pkgs/desktops/lxqt/libqtxdg/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/desktops/lxqt/libqtxdg/default.nix b/pkgs/desktops/lxqt/libqtxdg/default.nix
+index 852c4bddec83..d351f3e0d6e1 100644
+--- a/pkgs/desktops/lxqt/libqtxdg/default.nix
++++ b/pkgs/desktops/lxqt/libqtxdg/default.nix
+@@ -1,25 +1,25 @@
+-{ stdenv, fetchFromGitHub, cmake, qtbase, qtsvg }:
++{ stdenv, fetchFromGitHub, cmake, qtbase, qtsvg, lxqt-build-tools }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "libqtxdg";
+-  version = "3.3.0";
++  version = "3.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "lxqt";
+     repo = pname;
+     rev = version;
+-    sha256 = "0qgqqgy15h0d1fwk4mnbv2hirz8njjjlng64bv33rc6wwrsaa50b";
++    sha256 = "0y3s0hva64m64j9lqgnja1li8zhlywqzv8xwjg8pyd2nr9h918db";
+   };
+ 
+-  nativeBuildInputs = [ cmake ];
++  nativeBuildInputs = [ cmake lxqt-build-tools ];
+ 
+   buildInputs = [ qtbase qtsvg ];
+ 
+   preConfigure = ''
+     cmakeFlagsArray+=(
+-    "-DQTXDGX_ICONENGINEPLUGIN_INSTALL_PATH=$out/$qtPluginPrefix"
+-    "-DCMAKE_INSTALL_INCLUDEDIR=include"
+-    "-DCMAKE_INSTALL_LIBDIR=lib"
++      "-DQTXDGX_ICONENGINEPLUGIN_INSTALL_PATH=$out/$qtPluginPrefix"
++      "-DCMAKE_INSTALL_INCLUDEDIR=include"
++      "-DCMAKE_INSTALL_LIBDIR=lib"
+     )
+   '';
+ 
