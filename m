@@ -1,15 +1,35 @@
-From: "BenSchZA" <BenSchZA@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] nixos/jupyter: Fix documentation example for `jupyter.kernels`
-Date: Tue, 26 Feb 2019 16:37:17 +0000
-Message-ID: <56413.closed.1551199037@nixpkgs.nixlore.dev>
-In-Reply-To: <56413@nixpkgs.nixlore.dev>
-References: <56413@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] openssl: 1.0.2q -> 1.0.2r, 1.1.1a -> 1.1.1b
+Date: Tue, 26 Feb 2019 16:37:57 +0000
+Message-ID: <56414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56413
-X-GitHub-Login: BenSchZA
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56414
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+###### Motivation for this change
+
+- [CVE-2019-1559](https://www.openssl.org/news/secadv/20190226.txt)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56414
+base-commit: 295443bce5bd8bcd2e497852c9e41de87630b4a8
