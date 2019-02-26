@@ -1,28 +1,41 @@
-From: "BenSchZA" <BenSchZA@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] nixos/jupyter: Fix documentation example for `jupyter.kernels`
-Date: Tue, 26 Feb 2019 16:18:42 +0000
-Message-ID: <56413@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] mate.mate-panel: add gobjectIntrospection
+Date: Tue, 26 Feb 2019 16:18:43 +0000
+Message-ID: <56413.patch.a6be46458492@nixpkgs.nixlore.dev>
+In-Reply-To: <56413@nixpkgs.nixlore.dev>
+References: <56413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56413/commits/a6be46458492b014b2c4df9097d6db26fa5ed28a
 X-GitHub-Login: BenSchZA
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The environment variable loading fails when using the example for `kernels` config, due to incorrect syntax. The error being something along the lines of `path not found`. The same is true for the loading of the relevant icons from path.
-
-This change is a simple update of the service documentation.
-
-###### Things done
-
-- Built on platform(s)
-   - [x] NixOS
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 1101ebb4fe42e365fc1401c57c30e8ee8ba0ca4c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/56413
-base-commit: e52396ce2c046014314749dc77f695f5c9d8eb47
+ pkgs/desktops/mate/mate-panel/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/mate/mate-panel/default.nix b/pkgs/desktops/mate/mate-panel/default.nix
+index 7f084362add9..d869426335f4 100644
+--- a/pkgs/desktops/mate/mate-panel/default.nix
++++ b/pkgs/desktops/mate/mate-panel/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, pkgconfig, intltool, itstool, glib, dbus-glib, libwnck3, librsvg, libxml2, gnome3, mate, hicolor-icon-theme, wrapGAppsHook }:
++{ stdenv, fetchurl, pkgconfig, intltool, itstool, glib, dbus-glib, libwnck3, librsvg, libxml2, gnome3, mate, hicolor-icon-theme, gobjectIntrospection, wrapGAppsHook }:
+ 
+ stdenv.mkDerivation rec {
+   name = "mate-panel-${version}";
+@@ -10,9 +10,10 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [
+-    pkgconfig
++    gobjectIntrospection
+     intltool
+     itstool
++    pkgconfig
+     wrapGAppsHook
+   ];
+ 
