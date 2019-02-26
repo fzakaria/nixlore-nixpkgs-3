@@ -1,35 +1,38 @@
-From: "leenaars" <leenaars@users.noreply.github.com>
+From: "Michiel Leenaars" <ml.software@leenaa.rs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qstopmotion: 2.4.0 -> 2.4.1
-Date: Tue, 26 Feb 2019 21:59:03 +0000
-Message-ID: <56438@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qstopmotion: 2.4.0 -> 2.4.1
+Date: Tue, 26 Feb 2019 21:59:04 +0000
+Message-ID: <56438.patch.4d64916b9672@nixpkgs.nixlore.dev>
+In-Reply-To: <56438@nixpkgs.nixlore.dev>
+References: <56438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56438/commits/4d64916b9672437675b97e447a7b4b0ca80b70b0
 X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Simple minor version bump.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/video/qstopmotion/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56438
-base-commit: 456ff62ff820bbb2debd4568a775d88e61fd8bd1
+diff --git a/pkgs/applications/video/qstopmotion/default.nix b/pkgs/applications/video/qstopmotion/default.nix
+index 2dd76b36d057..812004bd119f 100644
+--- a/pkgs/applications/video/qstopmotion/default.nix
++++ b/pkgs/applications/video/qstopmotion/default.nix
+@@ -4,12 +4,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "qstopmotion";
+-  version = "2.4.0";
++  version = "2.4.1";
+   name = "${pname}-${version}";
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/project/${pname}/Version_2_4_0/${name}-Source.tar.gz";
+-    sha256 = "0pbyq6nrr9g3crlsng660768167s0fybvcpzbfc0w9kkhs2jwrr2";
++    url = "mirror://sourceforge/project/${pname}/Version_${builtins.replaceStrings ["."] ["_"] version}/${name}-Source.tar.gz";
++    sha256 = "03r6jxyq0bak2vsy2b78nk27m7fm96hnl8cx11l3l17704j4iglh";
+   };
+ 
+   buildInputs = with qt5; [ v4l_utils libv4l pcre qtbase qtmultimedia ffmpeg guvcview
