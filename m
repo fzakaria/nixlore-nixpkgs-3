@@ -1,15 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome3 improvements
-Date: Sat, 23 Feb 2019 13:07:40 +0000
-Message-ID: <247.c466647092@nixpkgs.nixlore.dev>
-In-Reply-To: <247@nixpkgs.nixlore.dev>
-References: <247@nixpkgs.nixlore.dev>
+Subject: Re: Set zip_safe to false for python to avoid: "ZIP does not support timestamps before 1980"
+Date: Tue, 26 Feb 2019 19:42:42 +0000
+Message-ID: <270.c467583872@nixpkgs.nixlore.dev>
+In-Reply-To: <270@nixpkgs.nixlore.dev>
+References: <270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247#issuecomment-466647092
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270#issuecomment-467583872
+X-GitHub-Login: matthew-piziak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have an issue with `gnome-boxes`. After my (unstable) NixOS system is updated I cannot start my virtual machines anymore because the configuration files reference old paths for qemu in `/nix/store`. I have to manually edit the configuration files to update the qemu path so the new location is seen.
+I fixed this by invoking `export SOURCE_DATE_EPOCH=315532800 # 1980`. My `nix-shell` has a `mkDerivation`, so I put it in its `shellHook`.
+
+I found this workaround in the [Python docs](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md). Certainly this is a ridiculous thing to have to do as an end user.
