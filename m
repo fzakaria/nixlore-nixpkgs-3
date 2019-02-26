@@ -1,35 +1,33 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] openssl: 1.0.2q -> 1.0.2r, 1.1.1a -> 1.1.1b
-Date: Tue, 26 Feb 2019 16:37:57 +0000
-Message-ID: <56414@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] openssl: 1.0.2q -> 1.0.2r
+Date: Tue, 26 Feb 2019 16:37:58 +0000
+Message-ID: <56414.patch.9c94d7483681@nixpkgs.nixlore.dev>
+In-Reply-To: <56414@nixpkgs.nixlore.dev>
+References: <56414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56414/commits/9c94d7483681cf00bcffa15a6f47845d2be09b68
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- [CVE-2019-1559](https://www.openssl.org/news/secadv/20190226.txt)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/openssl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56414
-base-commit: 295443bce5bd8bcd2e497852c9e41de87630b4a8
+diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+index 0954e1b70bb7..3e0202355ea3 100644
+--- a/pkgs/development/libraries/openssl/default.nix
++++ b/pkgs/development/libraries/openssl/default.nix
+@@ -120,8 +120,8 @@ let
+ in {
+ 
+   openssl_1_0_2 = common {
+-    version = "1.0.2q";
+-    sha256 = "115nisqy7kazbg6br2wrcra9nphyph1l4dgp563b9cf2rv5wyi2p";
++    version = "1.0.2r";
++    sha256 = "1mnh27zf6r1bhm5d9fxqq9slv2gz0d9z2ij9i679b0wapa5x0ldf";
+     patches = [
+       ./1.0.2/nix-ssl-cert-file.patch
+ 
