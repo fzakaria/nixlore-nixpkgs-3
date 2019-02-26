@@ -1,34 +1,48 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "WilliButz" <wbutz@cyberfnord.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grafana: 5.4.3 -> 6.0.0
-Date: Tue, 26 Feb 2019 14:40:39 +0000
-Message-ID: <56412@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grafana: 5.4.3 -> 6.0.0
+Date: Tue, 26 Feb 2019 14:40:40 +0000
+Message-ID: <56412.patch.f1f54fcb0c00@nixpkgs.nixlore.dev>
+In-Reply-To: <56412@nixpkgs.nixlore.dev>
+References: <56412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56412/commits/f1f54fcb0c00bcff64fcb86ff1a983957d63d7af
 X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-[New release](https://github.com/grafana/grafana/releases/tag/v6.0.0) with quite some new features (especially Loki support), some breaking changes and lots of bug fixes.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/monitoring/grafana/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56412
-base-commit: e52396ce2c046014314749dc77f695f5c9d8eb47
+diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
+index 1d8f9ca3c799..721f4a043028 100644
+--- a/pkgs/servers/monitoring/grafana/default.nix
++++ b/pkgs/servers/monitoring/grafana/default.nix
+@@ -1,20 +1,22 @@
+ { lib, buildGoPackage, fetchurl, fetchFromGitHub, phantomjs2 }:
+ 
+ buildGoPackage rec {
+-  version = "5.4.3";
++  version = "6.0.0";
+   name = "grafana-${version}";
+   goPackagePath = "github.com/grafana/grafana";
+ 
++  excludedPackages = [ "release_publisher" ];
++
+   src = fetchFromGitHub {
+     rev = "v${version}";
+     owner = "grafana";
+     repo = "grafana";
+-    sha256 = "11fwb80a9qqlzmg11vw4llfa0mz80jkljg0gmp0sbv6c9jspqncv";
++    sha256 = "1dacji3b8iqfx92cb6psrhvg2hym8xl1lzfn7yvyss4vjj7pmbbc";
+   };
+ 
+   srcStatic = fetchurl {
+     url = "https://s3-us-west-2.amazonaws.com/grafana-releases/release/grafana-${version}.linux-amd64.tar.gz";
+-    sha256 = "141msgrxdn4nmwp6jhh3zg5zcbj82pxdr7ysc5v28rh9paj79yyd";
++    sha256 = "02c7klma5zl1mcis7gnbfi56i59ps7i757yyy8v9gnp5ynnb55v4";
+   };
+ 
+   postPatch = ''
