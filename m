@@ -1,39 +1,36 @@
-From: "spiderbit" <spiderbit@users.noreply.github.com>
+From: "hhm0" <hhm0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Try to package gaminganywhere
-Date: Tue, 26 Feb 2019 05:07:27 +0000
-Message-ID: <56273.c467297110@nixpkgs.nixlore.dev>
-In-Reply-To: <56273@nixpkgs.nixlore.dev>
-References: <56273@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cuetools: symlink cuetag to cuetag.sh
+Date: Tue, 26 Feb 2019 05:07:51 +0000
+Message-ID: <56397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56273#issuecomment-467297110
-X-GitHub-Login: spiderbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56397
+X-GitHub-Login: hhm0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ok use no builder that seems to work better solves the xlib.h issue.
+Debian-based distros call `cuetag.sh` "cuetag" (see https://packages.debian.org/buster/amd64/cuetools/filelist).
+This adds a symlink for compatibility with those distros.
 
-And changed lots of code like that:
-```
-vsource.cpp:479:27: note: suggested alternative: 'AV_PIX_FMT_YUV420P'
-  if(frame->pixelformat == PIX_FMT_YUV420P) {
-                           ^~~~~~~~~~~~~~~  
-```
+###### Motivation for this change
 
-But now I am stuck here:
-```
-ga-liveserver.h:24:10: fatal error: liveMedia.hh: No such file or directory
- #include "liveMedia.hh"
-          ^~~~~~~~~~~~~~
-```
+###### Things done
 
-installed it with that:
-```
-{ stdenv, lib, fetchurl, libX11, gnutar, gzip, gnumake, gcc, coreutils, gawk, gnused, gnugrep, ffmpeg, pkgconfig, SDL2_ttf, SDL2, alsaLib, libXext, libXtst, x264, libXi, live555}:
-with lib;
-stdenv.mkDerivation rec {
-...
-  buildInputs = [libX11.dev SDL2_ttf SDL2.dev ffmpeg.dev gnutar gzip gnumake gcc coreutils gawk gnused gnugrep pkgconfig alsaLib.dev libXext.dev libXtst x264 libXi.dev live555];
-```
-the livemedia.hh is in the live555 package included but nix don't fixe the environment that this include works.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56397
+base-commit: e636578d384676568c41c30ade94ae01fc62b788
