@@ -1,35 +1,32 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "Lorenzo" <lorenzo@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc/cross-compilation: fix typo
-Date: Tue, 26 Feb 2019 21:57:15 +0000
-Message-ID: <56436@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc/cross-compilation: fix typo
+Date: Tue, 26 Feb 2019 21:57:16 +0000
+Message-ID: <56436.patch.cdf80ff19ad2@nixpkgs.nixlore.dev>
+In-Reply-To: <56436@nixpkgs.nixlore.dev>
+References: <56436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56436/commits/cdf80ff19ad2a5f73480edccec509ab5ccec6dcd
 X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Add missing verb.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ doc/cross-compilation.xml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56436
-base-commit: 3725da4aa9ac26a706a6cdb98709c161d3ee455b
+diff --git a/doc/cross-compilation.xml b/doc/cross-compilation.xml
+index 40cf11304eae..324fe5bdd02a 100644
+--- a/doc/cross-compilation.xml
++++ b/doc/cross-compilation.xml
+@@ -96,7 +96,7 @@
+        compiler resulting from a single build can itself only produce binaries
+        for a single platform. The task of specifying this single "target
+        platform" is thus pushed to build time of the compiler. The root cause of
+-       this that the compiler (which will be run on the host) and the standard
++       this is that the compiler (which will be run on the host) and the standard
+        library/runtime (which will be run on the target) are built by a single
+        build process.
+       </para>
