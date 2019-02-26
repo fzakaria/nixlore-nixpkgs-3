@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/grafana:_add_provisioning_of_pre-configur?= =?utf-8?q?ed_Grafana_with_dashb=E2=80=A6?=
-Date: Tue, 26 Feb 2019 07:42:54 +0000
-Message-ID: <54561.closed.1551166974@nixpkgs.nixlore.dev>
-In-Reply-To: <54561@nixpkgs.nixlore.dev>
-References: <54561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby: 2.5.3 -> 2.6.1
+Date: Tue, 26 Feb 2019 14:23:48 +0000
+Message-ID: <54582.c467457184@nixpkgs.nixlore.dev>
+In-Reply-To: <54582@nixpkgs.nixlore.dev>
+References: <54582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54561
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54582#issuecomment-467457184
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Gitlab is best to be tested not on ofborg. The test timeouts because it loads a lot of of files via qemu's p9 files systems.
