@@ -1,21 +1,35 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Decide on a single vim plugin infrastructure
-Date: Tue, 26 Feb 2019 07:35:43 +0000
-Message-ID: <56338.c467329173@nixpkgs.nixlore.dev>
-In-Reply-To: <56338@nixpkgs.nixlore.dev>
-References: <56338@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] services.nextcloud: add logLevel
+Date: Tue, 26 Feb 2019 07:39:09 +0000
+Message-ID: <56400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56338#issuecomment-467329173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56400
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is of interest to me since I am trying to make it easier to generate vim configurations (typically right now I generate a neovim wrapper for each nix-shell merging my global basic neovim configuration with project specific configurations https://github.com/NixOS/nixpkgs/pull/55635).
-I am mostly familiar with vim-plug, but seems like many features of plugin managers are useless in our declarative context:
-- deal with fetching sources (branch/source pinning): nix does it
-- run some hook for compilation/ updating manifest: nix does it
-- lazy loading : can lead to problems if handled by the plugin manager, it should be handled by plugins
+a value between 0 and 4 to help debug problems
 
-so the native backend should be enough unless we want the vim config generator to be used outside of (running  `:PlugUpdate` and all).
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56400
+base-commit: 0fd85a1f992b3f369ba21dd7cb6e1eacf92d226e
