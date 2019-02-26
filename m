@@ -1,17 +1,30 @@
-From: "Twey" <Twey@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GHC panic on darwin when building the static library of packages that depend on packages that link with libc++
-Date: Tue, 26 Feb 2019 00:45:14 +0000
-Message-ID: <55848.c467245109@nixpkgs.nixlore.dev>
-In-Reply-To: <55848@nixpkgs.nixlore.dev>
-References: <55848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Allow using LLVM for cross compilation toolchain
+Date: Tue, 26 Feb 2019 03:36:48 +0000
+Message-ID: <55750.rc260114050@nixpkgs.nixlore.dev>
+In-Reply-To: <55750.rc259489390@nixpkgs.nixlore.dev>
+References: <55750@nixpkgs.nixlore.dev> <55750.rc259489390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55848#issuecomment-467245109
-X-GitHub-Login: Twey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55750#discussion_r260114050
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mm, but making the linker script's presence dependent on the stdenv used to build it doesn't seem like the way to go.  What you really want is to switch it based on the linker that will be used with the library at link-time.
+> diff --git a/pkgs/os-specific/linux/musl/default.nix b/pkgs/os-specific/linux/musl/default.nix
+> @@ -92,7 +92,7 @@ stdenv.mkDerivation rec {
+>    outputs = [ "out" "dev" ];
+>  
+>    dontDisableStatic = true;
+> -  separateDebugInfo = true;
+> +  separateDebugInfo = !(stdenv.hostPlatform.useLLVM or false);
 
-Do we know what's responsible for passing in that `-L/nix/store/hgqs9r48niq50xzvgnz7prbykizpy4mk-libc++abi-5.0.2/lib` to GHC?
+I looked into it and it looks like there are no build ids produced:
+
+```
+$CC test.c -o test
+$READELF -n test
+```
+
+Probably configurable?
