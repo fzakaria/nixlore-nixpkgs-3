@@ -1,23 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fwupd: 1.2.3 -> 1.2.8
-Date: Tue, 26 Feb 2019 18:26:06 +0000
-Message-ID: <56390.rc260423653@nixpkgs.nixlore.dev>
-In-Reply-To: <56390.rc260103647@nixpkgs.nixlore.dev>
-References: <56390@nixpkgs.nixlore.dev> <56390.rc260103647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: use runtimeShell instead of stdenv.shell whenever possible
+Date: Tue, 26 Feb 2019 18:26:25 +0000
+Message-ID: <56408.c467555158@nixpkgs.nixlore.dev>
+In-Reply-To: <56408@nixpkgs.nixlore.dev>
+References: <56408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56390#discussion_r260423653
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56408#issuecomment-467555158
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/firmware/fwupd/default.nix b/pkgs/os-specific/linux/firmware/fwupd/default.nix
-> @@ -37,7 +37,7 @@ in stdenv.mkDerivation rec {
->      bash-completion cairo freetype fontconfig pango
->    ];
->  
-> -  LC_ALL = "en_US.UTF-8"; # For po/make-images
-> +  LC_ALL = "C.UTF-8"; # For po/make-images
-
-Seemed to be fine https://github.com/NixOS/nixpkgs/pull/56390/commits/7e2fa85b62a3296205253d03a925aa3780e36f0a
+Woo! Marked that this should definitely go to 19.03 too.
