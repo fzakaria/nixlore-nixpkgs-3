@@ -1,38 +1,61 @@
-From: =?utf-8?q?S=C3=A9bastien_Maret?= <sebastien.maret@icloud.com>
+From: "dywedir" <dywedir@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/27] pythonPackages.spectral-cube: 0.4.3 -> 0.4.4 (#56383)
-Date: Tue, 26 Feb 2019 23:06:05 +0000
-Message-ID: <56441.patch.039087ac8869@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/27] slurp: 1.0.1 -> 1.1.0
+Date: Tue, 26 Feb 2019 23:06:06 +0000
+Message-ID: <56441.patch.b3521db30444@nixpkgs.nixlore.dev>
 In-Reply-To: <56441@nixpkgs.nixlore.dev>
 References: <56441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56441/commits/039087ac88697ffee1018dd4d9174b09a07a2930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56441/commits/b3521db3044454de899850431f26c21c8f67c33c
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/spectral-cube/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/slurp/default.nix | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/spectral-cube/default.nix b/pkgs/development/python-modules/spectral-cube/default.nix
-index 3f54fefadf24..661bc6363f4f 100644
---- a/pkgs/development/python-modules/spectral-cube/default.nix
-+++ b/pkgs/development/python-modules/spectral-cube/default.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/tools/misc/slurp/default.nix b/pkgs/tools/misc/slurp/default.nix
+index 8b7f1d38744d..35233d97d564 100644
+--- a/pkgs/tools/misc/slurp/default.nix
++++ b/pkgs/tools/misc/slurp/default.nix
+@@ -1,21 +1,24 @@
+-{ stdenv, fetchFromGitHub, cairo, meson, ninja, wayland, pkgconfig, wayland-protocols }:
++{ stdenv, fetchFromGitHub, meson, ninja, pkgconfig
++, cairo, wayland, wayland-protocols
++, buildDocs ? true, scdoc
++}:
  
- buildPythonPackage rec {
-   pname = "spectral-cube";
--  version = "0.4.3";
-+  version = "0.4.4";
+ stdenv.mkDerivation rec {
+-  name = "slurp-${version}";
+-  version = "1.0.1";
++  pname = "slurp";
++  version = "1.1.0";
  
-   doCheck = false; # the tests requires several pytest plugins that are not in nixpkgs
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "057g3mzlg5cy4wg2hh3p6gssn93rs6i7pswzhldvcq4k8m8hsl3b";
-+    sha256 = "9051ede204b1e25b6358b5e0e573b624ec0e208c24eb03a7ed4925b745c93b5e";
+   src = fetchFromGitHub {
+     owner = "emersion";
+     repo = "slurp";
+     rev = "v${version}";
+-    sha256 = "072lkwhpvr753wfqzmd994bnhbrgfavxcgqcyml7abab28sdhs1y";
++    sha256 = "15fqspg3cjl830l95ibibprxf9p13mc2rpyf9bdwsdx2f4qrkq62";
    };
  
-   propagatedBuildInputs = [ astropy radio_beam pytest ];
+   nativeBuildInputs = [
+     meson
+     ninja
+     pkgconfig
+-  ];
++  ] ++ stdenv.lib.optional buildDocs scdoc;
+ 
+   buildInputs = [
+     cairo
+@@ -23,6 +26,8 @@ stdenv.mkDerivation rec {
+     wayland-protocols
+   ];
+ 
++  mesonFlags = stdenv.lib.optional buildDocs "-Dman-pages=enabled";
++
+   meta = with stdenv.lib; {
+     description = "Select a region in a Wayland compositor";
+     homepage = https://github.com/emersion/slurp;
