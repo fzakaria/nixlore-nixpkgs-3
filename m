@@ -1,36 +1,23 @@
-From: "GlennS" <GlennS@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Change journalbeat and heartbeat to use attrs for their extraConfig?
-Date: Tue, 26 Feb 2019 02:36:19 +0000
-Message-ID: <56394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fwupd: 1.2.3 -> 1.2.8
+Date: Tue, 26 Feb 2019 02:44:20 +0000
+Message-ID: <56390.rc260105759@nixpkgs.nixlore.dev>
+In-Reply-To: <56390.rc260103647@nixpkgs.nixlore.dev>
+References: <56390@nixpkgs.nixlore.dev> <56390.rc260103647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56394
-X-GitHub-Login: GlennS
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56390#discussion_r260105759
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/os-specific/linux/firmware/fwupd/default.nix b/pkgs/os-specific/linux/firmware/fwupd/default.nix
+> @@ -37,7 +37,7 @@ in stdenv.mkDerivation rec {
+>      bash-completion cairo freetype fontconfig pango
+>    ];
+>  
+> -  LC_ALL = "en_US.UTF-8"; # For po/make-images
+> +  LC_ALL = "C.UTF-8"; # For po/make-images
 
-`services.heartbeat.extraConfig` and `services.journalbeat.extraConfig` are currently strings. The default config files are YAML files built with string interpolation.
-
-I'd like to suggest using builtins.toJSON to generate the config instead, and change the type of extraConfig to `attrs`.
-
-Edit: this works because JSON is a subset of YAML (which may seem surprising).
-
-The benefit here is that it would be easier to manipulate the configuration using the Nix language. My particular use case is that I would look to use `map` to define a large number of similar heartbeat monitors.
-
-The downside would be that it would break people's existing service configuration.
-
-I can create a pull request for this if it would be likely to be accepted?
-
-### Steps to reproduce
-
-N/A
-
-## Technical details
-
-N/A
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/56394
+Not sure! :innocent:
