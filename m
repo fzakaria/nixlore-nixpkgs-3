@@ -1,10 +1,12 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "Tom F" <tom@tom-fitzhenry.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Document the addresses Alertmanager will listen on
-Date: Tue, 26 Feb 2019 12:13:58 +0000
-Message-ID: <56409@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Document the addresses Alertmanager will listen on
+Date: Tue, 26 Feb 2019 12:13:59 +0000
+Message-ID: <56409.patch.0d29baf79380@nixpkgs.nixlore.dev>
+In-Reply-To: <56409@nixpkgs.nixlore.dev>
+References: <56409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56409/commits/0d29baf793802c8e6bbc36243e22c53d28f58fee
 X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,26 +15,21 @@ Content-Transfer-Encoding: 8bit
 https://github.com/golang/go/issues/9334 describes how net.Listen (as used by Alertmanager):
 * listens on 127.0.0.1 if the listenAddress is "localhost"
 * listens on all interfaces if the listenAddress is ""
-
-###### Motivation for this change
-I set listenAddress to "localhost", expecting this to support 127.0.0.1 and ::1, but Alertmanager only listened on 127.0.0.1, which broke my setup.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/monitoring/prometheus/alertmanager.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56409
-base-commit: 1233c8d9e9bc463899ed6a8cf0232e6bf36475ee
+diff --git a/nixos/modules/services/monitoring/prometheus/alertmanager.nix b/nixos/modules/services/monitoring/prometheus/alertmanager.nix
+index 43b4a41eaf33..7d790b6b590b 100644
+--- a/nixos/modules/services/monitoring/prometheus/alertmanager.nix
++++ b/nixos/modules/services/monitoring/prometheus/alertmanager.nix
+@@ -106,7 +106,8 @@ in {
+         type = types.str;
+         default = "";
+         description = ''
+-          Address to listen on for the web interface and API.
++          Address to listen on for the web interface and API. Empty string will listen on all interfaces.
++          "localhost" will listen on 127.0.0.1 (but not ::1).
+         '';
+       };
+ 
