@@ -1,19 +1,27 @@
-From: "jules2689" <jules2689@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Use C++ 11 for MySQL 5.7 to fix build in mac
-Date: Tue, 26 Feb 2019 12:52:59 +0000
-Message-ID: <56384.c467426394@nixpkgs.nixlore.dev>
-In-Reply-To: <56384@nixpkgs.nixlore.dev>
-References: <56384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] candle: init at 1.1
+Date: Tue, 26 Feb 2019 12:53:55 +0000
+Message-ID: <56328.rc260270768@nixpkgs.nixlore.dev>
+In-Reply-To: <56328.rc259686162@nixpkgs.nixlore.dev>
+References: <56328@nixpkgs.nixlore.dev> <56328.rc259686162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56384#issuecomment-467426394
-X-GitHub-Login: jules2689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56328#discussion_r260270768
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe mysql does not declare that it needs C++ 11 because by itself it does not…
+> diff --git a/pkgs/applications/misc/candle/default.nix b/pkgs/applications/misc/candle/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +    qmake
+> +    buildPhase
+> +  '';
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    cp Candle $out/bin/
+> +  '';
 
-Can I add that to this pr? Should I?
-
-Apologise for the many questions, quite new to nix and trying to wrap my head around it to migrate our company's developers to nix from homebrew et al.
+Will the generated makefile not have install section?
