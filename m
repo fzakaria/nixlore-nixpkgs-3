@@ -1,15 +1,25 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Collision between btrfs-progs and dosfstools, prevents nixos-rebuild
-Date: Tue, 26 Feb 2019 22:53:19 +0000
-Message-ID: <56432.c467648566@nixpkgs.nixlore.dev>
-In-Reply-To: <56432@nixpkgs.nixlore.dev>
-References: <56432@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] qt5.qtwebengine: fix on darwin (again)
+Date: Tue, 26 Feb 2019 22:53:59 +0000
+Message-ID: <56440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56432#issuecomment-467648566
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56440
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Working on this. Looks like the output of the completion generation script includes the path of the input file, meaning completions that are actually equivalent collide in buildEnv.
+This is a continuation of #53848 that fixes some of the breakage coming after #54986 and also fixes qt59.qtwebengine.
+
+I'm trying to switch away from `substituteInPlace` to using patches to improve maintainability.
+
+#### Things done
+
+* [x] qt59.qtwebengine builds
+* [x] qt511.qtwebengine builds
+* [x] Test with qutebrowser
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56440
+base-commit: 0a88820fc950a1415ae8b3afbf9d30c05d1160e0
