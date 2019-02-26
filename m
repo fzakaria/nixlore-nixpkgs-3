@@ -1,19 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Try to package gaminganywhere
-Date: Tue, 26 Feb 2019 13:08:12 +0000
-Message-ID: <56273.c467430850@nixpkgs.nixlore.dev>
-In-Reply-To: <56273@nixpkgs.nixlore.dev>
-References: <56273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Adding railcar container module
+Date: Tue, 26 Feb 2019 13:12:06 +0000
+Message-ID: <56411.rc260276992@nixpkgs.nixlore.dev>
+In-Reply-To: <56411.patch.5308956121a5@nixpkgs.nixlore.dev>
+References: <56411@nixpkgs.nixlore.dev> <56411.patch.5308956121a5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56273#issuecomment-467430850
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56411#discussion_r260276992
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You could try using all-in-one package provided on their website. That should hopefully contain all the required headers:
+> diff --git a/nixos/modules/virtualisation/railcar.nix b/nixos/modules/virtualisation/railcar.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +            description = "Command to run inside the container";
+> +          };
+> +
+> +          packages = mkOption {
+> +            type = with types; loaOf (package);
+> +            default = [];
+> +            description = "A set of additional packages to provide";
+> +          };
 
-http://www.gaminganywhere.org/dl/gaminganywhere-0.8.0-all-in-one.tar.bz2
-
-Though they are probably vendored, which is not welcome in linux distros.
+What's the use case for this, over referencing these packages inside your main derivation?
