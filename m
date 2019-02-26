@@ -1,37 +1,40 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cdk: 5.0-20171209 -> 5.0-20190224
-Date: Tue, 26 Feb 2019 03:51:19 +0000
-Message-ID: <56396@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cdk: 5.0-20171209 -> 5.0-20190224
+Date: Tue, 26 Feb 2019 03:51:20 +0000
+Message-ID: <56396.patch.87bd8adae1c2@nixpkgs.nixlore.dev>
+In-Reply-To: <56396@nixpkgs.nixlore.dev>
+References: <56396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56396/commits/87bd8adae1c22095f4fe5f66adf6c8707b02c972
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-bump to 2019 :)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/cdk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Only in-tree user is gtdialog which looks good AFAICT :)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56396
-base-commit: 10f0d40838cd4160ae7c7ceaaba48b0532c89887
+diff --git a/pkgs/development/libraries/cdk/default.nix b/pkgs/development/libraries/cdk/default.nix
+index 19f39217fd02..4c311f07e017 100644
+--- a/pkgs/development/libraries/cdk/default.nix
++++ b/pkgs/development/libraries/cdk/default.nix
+@@ -2,7 +2,7 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "cdk-${version}";
+-  version ="5.0-20171209";
++  version ="5.0-20190224";
+ 
+   buildInputs = [
+     ncurses
+@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
+       "ftp://ftp.invisible-island.net/cdk/cdk-${version}.tgz"
+       "https://invisible-mirror.net/archives/cdk/cdk-${version}.tgz"
+     ];
+-    sha256 = "0jq0dx7gm7gl6lv5mhlfkxhw5362g9dxqdlpjlrag069nns8xdc8";
++    sha256 = "0767xqwm377ak909c589vqm0v83slsnkm2ycq7bg545xx5nycncs";
+   };
+ 
+   meta = with stdenv.lib; {
