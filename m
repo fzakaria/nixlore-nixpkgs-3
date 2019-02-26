@@ -1,17 +1,17 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "memberbetty" <memberbetty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hackertyper: init at 1.1
-Date: Tue, 26 Feb 2019 09:01:49 +0000
-Message-ID: <56401.r207829236@nixpkgs.nixlore.dev>
-In-Reply-To: <56401@nixpkgs.nixlore.dev>
-References: <56401@nixpkgs.nixlore.dev>
+Subject: Package request: graphiql
+Date: Tue, 26 Feb 2019 09:30:59 +0000
+Message-ID: <56404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56401#pullrequestreview-207829236
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56404
+X-GitHub-Login: memberbetty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## Issue description
+URL: https://github.com/graphql/graphiql
 
-Some small changes suggested, good start for the first package :+1:
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/56404
