@@ -1,20 +1,25 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NixOS image missing from GNOME Boxes
-Date: Tue, 26 Feb 2019 19:04:58 +0000
-Message-ID: <56427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] demoit: init at unstable-2019-03-29
+Date: Tue, 26 Feb 2019 19:10:45 +0000
+Message-ID: <56234.rc260442055@nixpkgs.nixlore.dev>
+In-Reply-To: <56234.rc259580332@nixpkgs.nixlore.dev>
+References: <56234@nixpkgs.nixlore.dev> <56234.rc259580332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56427
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56234#discussion_r260442055
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GNOME Boxes offers a feature to quickly instantiate a virtual machine from ISO of many Linux distributions but NixOS is not among them.
+> diff --git a/pkgs/servers/demoit/default.nix b/pkgs/servers/demoit/default.nix
+> @@ -0,0 +1,22 @@
+> +{ stdenv
+> +, buildGoPackage
+> +, fetchFromGitHub
+> +}:
+> +
+> +buildGoPackage rec {
+> +  name = "demoit";
 
-We probably need to add it to [osinfo-db](https://gitlab.com/libosinfo/osinfo-db).
-
-This might help upstream developers to better debug issues with their software on NixOS. Especially with https://github.com/NixOS/nixpkgs/pull/10288
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/56427
+Now it should be ok
