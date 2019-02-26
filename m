@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glib: 2.58.2 -> 2.58.3
-Date: Tue, 26 Feb 2019 05:59:02 +0000
-Message-ID: <56385.c467306609@nixpkgs.nixlore.dev>
-In-Reply-To: <56385@nixpkgs.nixlore.dev>
-References: <56385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.sqlsrv & phpPackages.pdo_sqlsrv: init at 5.6.0
+Date: Tue, 26 Feb 2019 06:39:35 +0000
+Message-ID: <56379.c467315425@nixpkgs.nixlore.dev>
+In-Reply-To: <56379@nixpkgs.nixlore.dev>
+References: <56379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56385#issuecomment-467306609
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56379#issuecomment-467315425
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting Darwin failure on staging (unrelated to PR, of course)
+@aanderse But we seem to have missed the window :(
