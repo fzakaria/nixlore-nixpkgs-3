@@ -1,36 +1,36 @@
-From: "hhm0" <hhm0@users.noreply.github.com>
+From: "hhm" <heehooman+vcs-ci@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cuetools: symlink cuetag to cuetag.sh
-Date: Tue, 26 Feb 2019 05:07:51 +0000
-Message-ID: <56397@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cuetools: symlink cuetag to cuetag.sh
+Date: Tue, 26 Feb 2019 05:07:52 +0000
+Message-ID: <56397.patch.99d338b130da@nixpkgs.nixlore.dev>
+In-Reply-To: <56397@nixpkgs.nixlore.dev>
+References: <56397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56397/commits/99d338b130dac78984b9bf2061f6ad346cf9b44e
 X-GitHub-Login: hhm0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Debian-based distros call `cuetag.sh` "cuetag" (see https://packages.debian.org/buster/amd64/cuetools/filelist).
+Debian-based distros call cuetag.sh "cuetag" (see https://packages.debian.org/buster/amd64/cuetools/filelist).
 This adds a symlink for compatibility with those distros.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/cd-dvd/cuetools/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56397
-base-commit: e636578d384676568c41c30ade94ae01fc62b788
+diff --git a/pkgs/tools/cd-dvd/cuetools/default.nix b/pkgs/tools/cd-dvd/cuetools/default.nix
+index d600f2804004..2911f61e249d 100644
+--- a/pkgs/tools/cd-dvd/cuetools/default.nix
++++ b/pkgs/tools/cd-dvd/cuetools/default.nix
+@@ -15,6 +15,11 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ bison flac flex id3v2 vorbis-tools ];
+ 
++  postInstall = ''
++    # add link for compatibility with Debian-based distros, which package `cuetag.sh` as `cuetag`
++    ln -s $out/bin/cuetag.sh $out/bin/cuetag
++  '';
++
+   meta = with stdenv.lib; {
+     description = "A set of utilities for working with cue files and toc files";
+     homepage = https://github.com/svend/cuetools;
