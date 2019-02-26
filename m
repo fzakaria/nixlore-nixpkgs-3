@@ -1,15 +1,19 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: 2.19.2 -> 2.21.0
-Date: Tue, 26 Feb 2019 00:43:10 +0000
-Message-ID: <56376.c467244595@nixpkgs.nixlore.dev>
-In-Reply-To: <56376@nixpkgs.nixlore.dev>
-References: <56376@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add more CMake flags
+Date: Tue, 26 Feb 2019 00:52:12 +0000
+Message-ID: <56391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56376#issuecomment-467244595
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56391
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for tackling this!
+###### Motivation for this change
+
+Adds BUILD_TESTING, BUILD_SHARED_LIBS, and BUILD_STATIC_LIBS flags to Nixpkgs. BUILD_TESTING=OFF is set if doCheck = false. BUILD_SHARED_LIBS=ON, and BUILD_STATIC_LIBS=OFF to tell CMake to build the rights libs. These are reversed in static overlay.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56391
+base-commit: 92b4cb1ba88ebec9d0a68f1720e0f1e7d1d6ec30
