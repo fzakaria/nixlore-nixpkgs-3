@@ -1,48 +1,15 @@
-From: "WilliButz" <wbutz@cyberfnord.de>
+From: "artemist" <artemist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafana: 5.4.3 -> 6.0.0
-Date: Tue, 26 Feb 2019 14:40:40 +0000
-Message-ID: <56412.patch.f1f54fcb0c00@nixpkgs.nixlore.dev>
-In-Reply-To: <56412@nixpkgs.nixlore.dev>
-References: <56412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openafs_1_8: Include support for Linux 4.20
+Date: Tue, 26 Feb 2019 15:11:54 +0000
+Message-ID: <56080.c467476071@nixpkgs.nixlore.dev>
+In-Reply-To: <56080@nixpkgs.nixlore.dev>
+References: <56080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56412/commits/f1f54fcb0c00bcff64fcb86ff1a983957d63d7af
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56080#issuecomment-467476071
+X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/grafana/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
-index 1d8f9ca3c799..721f4a043028 100644
---- a/pkgs/servers/monitoring/grafana/default.nix
-+++ b/pkgs/servers/monitoring/grafana/default.nix
-@@ -1,20 +1,22 @@
- { lib, buildGoPackage, fetchurl, fetchFromGitHub, phantomjs2 }:
- 
- buildGoPackage rec {
--  version = "5.4.3";
-+  version = "6.0.0";
-   name = "grafana-${version}";
-   goPackagePath = "github.com/grafana/grafana";
- 
-+  excludedPackages = [ "release_publisher" ];
-+
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "grafana";
-     repo = "grafana";
--    sha256 = "11fwb80a9qqlzmg11vw4llfa0mz80jkljg0gmp0sbv6c9jspqncv";
-+    sha256 = "1dacji3b8iqfx92cb6psrhvg2hym8xl1lzfn7yvyss4vjj7pmbbc";
-   };
- 
-   srcStatic = fetchurl {
-     url = "https://s3-us-west-2.amazonaws.com/grafana-releases/release/grafana-${version}.linux-amd64.tar.gz";
--    sha256 = "141msgrxdn4nmwp6jhh3zg5zcbj82pxdr7ysc5v28rh9paj79yyd";
-+    sha256 = "02c7klma5zl1mcis7gnbfi56i59ps7i757yyy8v9gnp5ynnb55v4";
-   };
- 
-   postPatch = ''
+Should I change base to staging or is master fine for <100 rebuilds?
