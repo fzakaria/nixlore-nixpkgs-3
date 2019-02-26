@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nixos/fish: generate autocompletions from man pages"
-Date: Tue, 26 Feb 2019 22:56:31 +0000
-Message-ID: <56439.c467649441@nixpkgs.nixlore.dev>
-In-Reply-To: <56439@nixpkgs.nixlore.dev>
-References: <56439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: use runtimeShell instead of stdenv.shell whenever possible
+Date: Tue, 26 Feb 2019 23:04:27 +0000
+Message-ID: <56408.merged.1551222267@nixpkgs.nixlore.dev>
+In-Reply-To: <56408@nixpkgs.nixlore.dev>
+References: <56408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56439#issuecomment-467649441
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56408
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see #56432. Working on it right now but feel free to revert if you don't want to wait for the fix. I feel like the quick workaround of adding `checkCollisionContents = false` probably isn't the right thing to do.
+Merged into master as 8293ab8461444692051bae9027328328a76e0611.
