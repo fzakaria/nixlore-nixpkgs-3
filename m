@@ -1,44 +1,35 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "artemist" <artemist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitAndTools.hub: 2.9.0 -> 2.10.0
-Date: Wed, 27 Feb 2019 21:38:45 +0000
-Message-ID: <56478.c468041190@nixpkgs.nixlore.dev>
-In-Reply-To: <56478@nixpkgs.nixlore.dev>
-References: <56478@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_factorio:_experimental_0.17.1_=E2=86=92_0.17.2?=
+Date: Wed, 27 Feb 2019 21:40:12 +0000
+Message-ID: <56488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56478#issuecomment-468041190
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56488
+X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good call, sorry I missed those changes when submitting this.
+###### Motivation for this change
+Factorio 0.16.51 → 0.17.1 was just merged, although 0.17.2 was just released
 
-Pushed, mostly contain the changes you mention actually! :)
+###### Things done
+Update the hashes and versions for factorio-experimental headless and alpha
 
-On Wed, 27 Feb 2019 13:29:15 -0800, worldofpeace <notifications@github.com> wrote:
-> worldofpeace commented on this pull request.
->
->
->
-> > @@ -13,7 +13,7 @@ buildGoPackage rec {
->      owner = "github";
->      repo = pname;
->      rev = "v${version}";
-> -    sha256 = "0yxpr606xx23l8823hjqj16cvjjrwb28c7z08ml1pkfvaf7w4n81";
-> +    sha256 = "1vvrc3k81jm9c664g0j9666i7ypn7n7jfyj4gxcybq3sg2d4di27";
->    };
->
->    nativeBuildInputs = [ groff ronn utillinux glibcLocales ];
->
-> ```suggestion
->   nativeBuildInputs = [ groff ronn utillinux ];
-> ```
->
-> Don't think we need it anymore.
-> Also need to remove the `LC_ALL=en_US.utf-8` bit below and use C.UTF-8
->
-> --
-> You are receiving this because you authored the thread.
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/pull/56478#pullrequestreview-208775824Non-text part: text/html
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56488
+base-commit: f4bd833bef9ecc153e902bbd0102761ce4ae5f5a
