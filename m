@@ -1,16 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nextcloud: add overwriteProtocol option
-Date: Wed, 27 Feb 2019 21:41:31 +0000
-Message-ID: <56489@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nextcloud: add overwriteProtocol option
+Date: Wed, 27 Feb 2019 21:41:32 +0000
+Message-ID: <56489.patch.b42c24f7f27a@nixpkgs.nixlore.dev>
+In-Reply-To: <56489@nixpkgs.nixlore.dev>
+References: <56489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56489/commits/b42c24f7f27a6a232f61a7c24afd7a7d00f21479
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 The overwriteprotocol option can be used to force Nextcloud to generate
 URLs with the given protocol. This is useful for instances behind
@@ -18,23 +18,39 @@ reverse proxies that serve Nextcloud with HTTPS.
 
 In this case Nextcloud can't determine the proper protocol and it needs
 to be configured manually.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/web-apps/nextcloud.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56489
-base-commit: f4bd833bef9ecc153e902bbd0102761ce4ae5f5a
+diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+index 49d8836b8ad2..68b875333d6b 100644
+--- a/nixos/modules/services/web-apps/nextcloud.nix
++++ b/nixos/modules/services/web-apps/nextcloud.nix
+@@ -223,6 +223,19 @@ in {
+           <literal>services.nextcloud.hostname</literal> here.
+         '';
+       };
++
++      overwriteProtocol = mkOption {
++        type = types.nullOr (types.enum [ "http" "https" ]);
++        default = null;
++        example = "https";
++
++        description = ''
++          Force Nextcloud to always use HTTPS i.e. for link generation. Nextcloud
++          uses the currently used protocol by default, but when behind a reverse-proxy,
++          it may use <literal>http</literal> for everything although Nextcloud
++          may be served via HTTPS.
++        '';
++      };
+     };
+ 
+     caching = {
+@@ -287,6 +300,7 @@ in {
+               ${optionalString cfg.caching.apcu "'memcache.local' => '\\OC\\Memcache\\APCu',"}
+               'log_type' => 'syslog',
+               'log_level' => '${builtins.toString cfg.logLevel}',
++              ${optionalString (cfg.config.overwriteProtocol != null) "'overwriteprotocol' => '${cfg.config.overwriteProtocol}',"}
+             ];
+           '';
+           occInstallCmd = let
