@@ -1,15 +1,29 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libguestfs: build without the appliance
-Date: Wed, 27 Feb 2019 06:38:19 +0000
-Message-ID: <56448.c467742698@nixpkgs.nixlore.dev>
-In-Reply-To: <56448@nixpkgs.nixlore.dev>
-References: <56448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/fish: generate autocompletions from man pages
+Date: Wed, 27 Feb 2019 07:24:02 +0000
+Message-ID: <56446.rc260619471@nixpkgs.nixlore.dev>
+In-Reply-To: <56446.patch.3731835efce7@nixpkgs.nixlore.dev>
+References: <56446@nixpkgs.nixlore.dev> <56446.patch.3731835efce7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56448#issuecomment-467742698
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56446#discussion_r260619471
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@samueldr Vagrant depends on it and fails to build on current unstable and presumably 19.03 as well. See #55656.
+> diff --git a/nixos/modules/programs/fish.nix b/nixos/modules/programs/fish.nix
+> @@ -169,6 +169,71 @@ in
+> [...]
+> +              allowSubstitutes = false;
+> +            }
+> +            // optionalAttrs (package ? meta.priority) { meta.priority = package.meta.priority; }
+> +          )
+> +          ''
+> +            mkdir -p $out
+> +            if [ -d $package/share/man ]; then
+> +              find $package/share/man -type f | xargs python ${patchedGenerator}/create_manpage_completions.py --directory $out >/dev/null
+
+```suggestion
+              find $package/share/man -type f | xargs ${pkgs.python3.interpreter} ${patchedGenerator}/create_manpage_completions.py --directory $out >/dev/null
+```
