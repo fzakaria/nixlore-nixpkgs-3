@@ -1,12 +1,12 @@
 From: "Averell Dalton" <averell+nixpkgs@rxd4.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] jetbrains.goland: 2018.3.3 -> 2019.1
-Date: Wed, 27 Feb 2019 10:34:36 +0000
-Message-ID: <56453.patch.862b21178893@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] jetbrains.idea-community: 2018.3.4 -> 2019.1
+Date: Wed, 27 Feb 2019 10:34:37 +0000
+Message-ID: <56453.patch.7cb759636fe5@nixpkgs.nixlore.dev>
 In-Reply-To: <56453@nixpkgs.nixlore.dev>
 References: <56453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56453/commits/862b211788933441d7683c164ee8db5637746744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56453/commits/7cb759636fe5589c0f890340690e83dc00fb7b6b
 X-GitHub-Login: averelld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,21 +17,21 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-index fa012f9eacf3..9b08ecd84768 100644
+index 9b08ecd84768..c84123ac19de 100644
 --- a/pkgs/applications/editors/jetbrains/default.nix
 +++ b/pkgs/applications/editors/jetbrains/default.nix
-@@ -276,12 +276,12 @@ in
+@@ -289,12 +289,12 @@ in
  
-   goland = buildGoland rec {
-     name = "goland-${version}";
--    version = "2018.3.3"; /* updated by script */
+   idea-community = buildIdea rec {
+     name = "idea-community-${version}";
+-    version = "2018.3.4"; /* updated by script */
 +    version = "2019.1"; /* updated by script */
-     description = "Up and Coming Go IDE";
-     license = stdenv.lib.licenses.unfree;
+     description = "Integrated Development Environment (IDE) by Jetbrains, community edition";
+     license = stdenv.lib.licenses.asl20;
      src = fetchurl {
-       url = "https://download.jetbrains.com/go/${name}.tar.gz";
--      sha256 = "065z8084xkv6w8m7pq98rgls1avzrqm23mrxdq5172rs5p1c5r9f"; /* updated by script */
-+      sha256 = "0aq3x5aixh86h1zvvwrbr2f1nnqdpfvlsadd2ckmf5s5kghvg5r9"; /* updated by script */
+       url = "https://download.jetbrains.com/idea/ideaIC-${version}.tar.gz";
+-      sha256 = "0j5yc7n04jlyyghmwllpfvcd2g6k1syjp07xb1ljyx7rm4jcf8q6"; /* updated by script */
++      sha256 = "0zyw88dd2v4igp080l99cyq6h0bmyri8a50fjp69ripiz9qaawx1"; /* updated by script */
      };
-     wmClass = "jetbrains-goland";
-     update-channel = "GoLand RELEASE";
+     wmClass = "jetbrains-idea-ce";
+     update-channel = "IntelliJ IDEA RELEASE";
