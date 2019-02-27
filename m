@@ -1,22 +1,17 @@
-From: "hhm0" <hhm0@users.noreply.github.com>
+From: "netixx" <netixx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] toybox: init at 0.8.0
-Date: Wed, 27 Feb 2019 19:11:24 +0000
-Message-ID: <55367.rc260900241@nixpkgs.nixlore.dev>
-In-Reply-To: <55367.rc257533416@nixpkgs.nixlore.dev>
-References: <55367@nixpkgs.nixlore.dev> <55367.rc257533416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] home-assistant: 0.86.4 -> 0.87.1
+Date: Wed, 27 Feb 2019 20:20:17 +0000
+Message-ID: <55383.c468015081@nixpkgs.nixlore.dev>
+In-Reply-To: <55383@nixpkgs.nixlore.dev>
+References: <55383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55367#discussion_r260900241
-X-GitHub-Login: hhm0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55383#issuecomment-468015081
+X-GitHub-Login: netixx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/toybox/default.nix b/pkgs/tools/misc/toybox/default.nix
-> @@ -0,0 +1,67 @@
-> +{
-> +  stdenv, lib, fetchFromGitHub, buildPackages,
-> +  enableStatic ? false,
-> +  enableMininal ? false,
+It will be difficult for me to test this because my setup is a little bit complicated, but you'd just have to define `platform=mqtt` for a sensor to test it. 
 
-now I see lol :-) fixed, thank you for pointing it out :-)
+By the way I had an import error for `aiounifi` using unify device_tracker platform, along with `pyunifi`- so I can sort of confirm both are needed!
