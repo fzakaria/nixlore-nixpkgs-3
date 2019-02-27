@@ -1,15 +1,17 @@
-From: "hhm0" <hhm0@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cdimgtools,perlPackages.DataHexdumper: init at 0.3, init at 3.001
-Date: Wed, 27 Feb 2019 03:37:59 +0000
-Message-ID: <55615.c467711317@nixpkgs.nixlore.dev>
-In-Reply-To: <55615@nixpkgs.nixlore.dev>
-References: <55615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] haskell.packages.ghc822/844: Fix configuration and build of GHC822/844
+Date: Wed, 27 Feb 2019 08:09:52 +0000
+Message-ID: <55703.r208379617@nixpkgs.nixlore.dev>
+In-Reply-To: <55703@nixpkgs.nixlore.dev>
+References: <55703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55615#issuecomment-467711317
-X-GitHub-Login: hhm0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55703#pullrequestreview-208379617
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace Thanks for your help reviewing and suggesting! :-)
+Approved.
+
+Reviewed-by: peti <peti@users.noreply.github.com>
