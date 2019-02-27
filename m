@@ -1,27 +1,40 @@
-From: "spacekookie" <spacekookie@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Adding railcar container module
-Date: Wed, 27 Feb 2019 11:10:29 +0000
-Message-ID: <56411.rc260700224@nixpkgs.nixlore.dev>
-In-Reply-To: <56411.rc260276992@nixpkgs.nixlore.dev>
-References: <56411@nixpkgs.nixlore.dev> <56411.rc260276992@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.tp_smapi: fix evaluation
+Date: Wed, 27 Feb 2019 11:11:26 +0000
+Message-ID: <56456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56411#discussion_r260700224
-X-GitHub-Login: spacekookie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56456
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/railcar.nix b/nixos/modules/virtualisation/railcar.nix
-> @@ -0,0 +1,84 @@
-> [...]
-> +            description = "Command to run inside the container";
-> +          };
-> +
-> +          packages = mkOption {
-> +            type = with types; loaOf (package);
-> +            default = [];
-> +            description = "A set of additional packages to provide";
-> +          };
+###### Motivation for this change
+has been broken by dadc7eb3297e6c2fb0c0e01149c8fcebd80770c1
 
-Yea, realistically the idea was to have that option be a prettier way of adding packages to a buildEnv. Also to separate "additional packages in the container" and "the command that's run".
+This breaks the tarball build (https://hydra.nixos.org/build/89564380) and hence the unstable channel.
+
+@grahamc Doesn't ofborg test building the tarball?
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @Mic92 @Ericson2314
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56456
+base-commit: 8913ba2a8dd8521d1bbce2d7ae29ba3420a3782b
