@@ -1,27 +1,26 @@
-From: "siers" <siers@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ruby: export generic builder
-Date: Wed, 27 Feb 2019 13:57:07 +0000
-Message-ID: <55636.rc260758978@nixpkgs.nixlore.dev>
-In-Reply-To: <55636.rc260753345@nixpkgs.nixlore.dev>
-References: <55636@nixpkgs.nixlore.dev> <55636.rc260753345@nixpkgs.nixlore.dev>
+Date: Wed, 27 Feb 2019 14:37:40 +0000
+Message-ID: <55636.rc260777244@nixpkgs.nixlore.dev>
+In-Reply-To: <55636.patch.7297606ff7b2@nixpkgs.nixlore.dev>
+References: <55636@nixpkgs.nixlore.dev> <55636.patch.7297606ff7b2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55636#discussion_r260758978
-X-GitHub-Login: siers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55636#discussion_r260777244
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
 > @@ -197,36 +193,65 @@ let
-> [...]
-> -  ruby_2_6 = generic {
-> +  ruby_2_6 = mkRuby {
->      version = rubyVersion "2" "6" "1" "";
->      sha256 = {
->        src = "1f0w37jz2ryvlx260rw3s3wl0wg7dkzphb54lpvrqg90pfvly0hp";
->        git = "07gp7df1izw9rdbp9ciw4q5kq8icx3zd5w1xrhwsw0dfbsmmnsrj";
->      };
-> +    # no Rails Express patchset yet (2019-01-30)
+>        }
+>      ) args; in self;
+>  
+> -in {
+> -  ruby_2_3 = generic {
+> -    version = rubyVersion "2" "3" "8" "";
+> +in rec {
+> +  mkRuby = { version ? null, versionNrs ? null, versionStr ? null, ... } @ args:
 
-I just copypasted, but I can include it — sure. :)
+Could also add some documentation to `doc/languages-frameworks/ruby.xml` about this function?
