@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 62: openssl-1.1.0i: 2 advisories
-Date: Wed, 27 Feb 2019 08:52:59 +0000
-Message-ID: <56364.c467777440@nixpkgs.nixlore.dev>
-In-Reply-To: <56364@nixpkgs.nixlore.dev>
-References: <56364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [18.09] fix buildbot
+Date: Wed, 27 Feb 2019 09:06:24 +0000
+Message-ID: <56447.c467781979@nixpkgs.nixlore.dev>
+In-Reply-To: <56447@nixpkgs.nixlore.dev>
+References: <56447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56364#issuecomment-467777440
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56447#issuecomment-467781979
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Simple update to `.0j` would make the patch not apply, and we don't have `1.1.0` on master for quite a long time.  Fortunately, very few our packages use this version and the issues aren't very severe.
+Assuming that we also merge #56200 into release-19.03, this will be fixed anyway.
