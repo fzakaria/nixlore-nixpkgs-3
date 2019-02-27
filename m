@@ -1,27 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "marius851000" <marius851000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fish: generate autocompletions from man pages
-Date: Wed, 27 Feb 2019 10:32:35 +0000
-Message-ID: <56446.rc260685983@nixpkgs.nixlore.dev>
-In-Reply-To: <56446.rc260620521@nixpkgs.nixlore.dev>
-References: <56446@nixpkgs.nixlore.dev> <56446.rc260620521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hackertyper: init at 1.1
+Date: Wed, 27 Feb 2019 10:34:31 +0000
+Message-ID: <56401.c467811230@nixpkgs.nixlore.dev>
+In-Reply-To: <56401@nixpkgs.nixlore.dev>
+References: <56401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56446#discussion_r260685983
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56401#issuecomment-467811230
+X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/fish.nix b/nixos/modules/programs/fish.nix
-> @@ -169,6 +169,71 @@ in
-> [...]
-> +              find $package/share/man -type f | xargs python ${patchedGenerator}/create_manpage_completions.py --directory $out >/dev/null
-> +            fi
-> +          '';
-> +      in
-> +        pkgs.buildEnv {
-> +          name = "system_fish-completions";
-> +          ignoreCollisions = true;
-> +          paths = map generateCompletions config.environment.systemPackages;
-
-All modules I've seen so far uses systemPackages to install their packages, are there any that use a different mechanism?
+Ok, I finished to correct the error. Thank etu
