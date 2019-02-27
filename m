@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [18.09] fix buildbot
-Date: Wed, 27 Feb 2019 20:03:19 +0000
-Message-ID: <56447.c468009502@nixpkgs.nixlore.dev>
-In-Reply-To: <56447@nixpkgs.nixlore.dev>
-References: <56447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] numpy: 1.16.1 -> 1.16.2
+Date: Wed, 27 Feb 2019 20:04:44 +0000
+Message-ID: <56473.c468009983@nixpkgs.nixlore.dev>
+In-Reply-To: <56473@nixpkgs.nixlore.dev>
+References: <56473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56447#issuecomment-468009502
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56473#issuecomment-468009983
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I mixed up 18.09 and 19.03.
+Yes we first need to get the big `staging-next` merge into master and then in `staging-19.03`...
