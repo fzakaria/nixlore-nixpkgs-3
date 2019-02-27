@@ -1,19 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ping: init 0.6.0
-Date: Wed, 27 Feb 2019 03:48:10 +0000
-Message-ID: <56428.c467713057@nixpkgs.nixlore.dev>
-In-Reply-To: <56428@nixpkgs.nixlore.dev>
-References: <56428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hueadm: init at 1.2.0
+Date: Wed, 27 Feb 2019 03:50:03 +0000
+Message-ID: <56444.r208323806@nixpkgs.nixlore.dev>
+In-Reply-To: <56444@nixpkgs.nixlore.dev>
+References: <56444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56428#issuecomment-467713057
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56444#pullrequestreview-208323806
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you also pull adding yourself to the maintainers-list into a separate commit?
+Approved.
 
-```
-maintainers: add kjuwi
-```
+I have a hue bridge, and this works.
+
+Reviewed-by: samueldr <samueldr@users.noreply.github.com>
