@@ -1,15 +1,17 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Brave browser does not start
-Date: Wed, 27 Feb 2019 13:38:12 +0000
-Message-ID: <56431.c467864624@nixpkgs.nixlore.dev>
-In-Reply-To: <56431@nixpkgs.nixlore.dev>
-References: <56431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atlassian-confluence: 6.13.0 -> 6.14.1
+Date: Wed, 27 Feb 2019 13:46:52 +0000
+Message-ID: <56450.r208529496@nixpkgs.nixlore.dev>
+In-Reply-To: <56450@nixpkgs.nixlore.dev>
+References: <56450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56431#issuecomment-467864624
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56450#pullrequestreview-208529496
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been using Brave successfully on Koi and now on Loris. However, I install it via `configuration.nix`. Try using the `nix-shell` verbosity options to troubleshoot further.
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
