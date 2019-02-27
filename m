@@ -1,15 +1,36 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factorio: experimental 0.16.51 -> 0.17.1
+Subject: [PATCH 1/1] ddrescue: 1.23 -> 1.24
 Date: Wed, 27 Feb 2019 21:23:25 +0000
-Message-ID: <56437.c468036264@nixpkgs.nixlore.dev>
-In-Reply-To: <56437@nixpkgs.nixlore.dev>
-References: <56437@nixpkgs.nixlore.dev>
+Message-ID: <56487.patch.f80624d7effc@nixpkgs.nixlore.dev>
+In-Reply-To: <56487@nixpkgs.nixlore.dev>
+References: <56487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56437#issuecomment-468036264
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56487/commits/f80624d7effce4c897f905cc145a92b09c880c90
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-we might as well merge this and do 0.17.1 -> 0.17.2 in another PR
+---
+ pkgs/tools/system/ddrescue/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/system/ddrescue/default.nix b/pkgs/tools/system/ddrescue/default.nix
+index 22348ea6ebc7..c2d3b33c7490 100644
+--- a/pkgs/tools/system/ddrescue/default.nix
++++ b/pkgs/tools/system/ddrescue/default.nix
+@@ -3,11 +3,11 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "ddrescue-1.23";
++  name = "ddrescue-1.24";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/ddrescue/${name}.tar.lz";
+-    sha256 = "13cd6c0x91zq10vdlyl6r5rib47bmsn5sshmkin3igwj8pa2vbm9";
++    sha256 = "11qh0bbzf00mfb4yq35gnv5m260k4d7q9ixklry6bqvhvvp3ypab";
+   };
+ 
+   nativeBuildInputs = [ lzip ];
