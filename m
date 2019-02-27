@@ -1,35 +1,39 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libpqxx: 6.3.1 -> 6.3.2
-Date: Wed, 27 Feb 2019 19:54:19 +0000
-Message-ID: <56472@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libpqxx: 6.3.1 -> 6.3.2
+Date: Wed, 27 Feb 2019 19:54:20 +0000
+Message-ID: <56472.patch.bc2ec8c35021@nixpkgs.nixlore.dev>
+In-Reply-To: <56472@nixpkgs.nixlore.dev>
+References: <56472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56472/commits/bc2ec8c3502188b058102ebc87aa41510e0f4a74
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://github.com/jtv/libpqxx/releases/tag/6.3.2
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libpqxx/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56472
-base-commit: cab4a718deeba06d9b1dd10292fab5de5a847f0b
+diff --git a/pkgs/development/libraries/libpqxx/default.nix b/pkgs/development/libraries/libpqxx/default.nix
+index f88543744da0..c92703813380 100644
+--- a/pkgs/development/libraries/libpqxx/default.nix
++++ b/pkgs/development/libraries/libpqxx/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libpqxx";
+-  version = "6.3.1";
++  version = "6.3.2";
+ 
+   src = fetchFromGitHub {
+     owner = "jtv";
+     repo = pname;
+     rev = version;
+-    sha256 = "15na6iq4mspfa5vgayqzs0wqkqq9nk23d05qwn6xc3gpna2kyqsv";
++    sha256 = "0g0c45dl4llx1j083b0i141fvm5v426xdvh3pqnrpbcnj0bgb6g7";
+   };
+ 
+   nativeBuildInputs = [ gnused python2 ];
