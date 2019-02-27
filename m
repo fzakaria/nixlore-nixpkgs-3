@@ -1,19 +1,26 @@
-From: "illegalprime" <illegalprime@users.noreply.github.com>
+From: "langston-barrett" <langston-barrett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chrootenv: breaks when root contains broken symlink
-Date: Sun, 17 Feb 2019 15:58:17 +0000
-Message-ID: <33106.c464473962@nixpkgs.nixlore.dev>
-In-Reply-To: <33106@nixpkgs.nixlore.dev>
-References: <33106@nixpkgs.nixlore.dev>
+Subject: Re: How to install and use run-clang-tidy.py?
+Date: Wed, 27 Feb 2019 22:12:39 +0000
+Message-ID: <33386.c468051779@nixpkgs.nixlore.dev>
+In-Reply-To: <33386@nixpkgs.nixlore.dev>
+References: <33386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33106#issuecomment-464473962
-X-GitHub-Login: illegalprime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33386#issuecomment-468051779
+X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yegortimoshenko this is what i have so far, seems to work OK:
-https://github.com/NixOS/nixpkgs/compare/master...illegalprime:chrootenv-2-bwrap
-
-~~I'd like to add a feature here that let's users add custom bind mounts during runtime (like docker's `-v /host:/target`), should this just be an environment variable to pass extra opts to bwrap? That feels a bit hacky to me.~~
-UPDATE: implemented this with build-time options, not the same but enough for my use case
+It does not appear that putting `llvmPackages_6.clang-unwrapped.python` in the `buildInputs` of a nix-shell description is sufficient to get `run-clang-tidy.py` on the `PATH`. 
+```
+nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.102, NixOS, 18.09.2266.aabc61049c0 (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.3`
+ - channels(siddharthist): `"unstable-19.03pre164964.b0f40b78513"`
+ - channels(root): `"nixos-18.09.2266.aabc61049c0"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
