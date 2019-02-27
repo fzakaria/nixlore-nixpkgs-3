@@ -1,16 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: avoid xorg build dependency
-Date: Wed, 27 Feb 2019 09:20:24 +0000
-Message-ID: <56066.c467786525@nixpkgs.nixlore.dev>
-In-Reply-To: <56066@nixpkgs.nixlore.dev>
-References: <56066@nixpkgs.nixlore.dev>
+Subject: Re: gitlab not working
+Date: Wed, 27 Feb 2019 09:26:27 +0000
+Message-ID: <56350.c467788528@nixpkgs.nixlore.dev>
+In-Reply-To: <56350@nixpkgs.nixlore.dev>
+References: <56350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56066#issuecomment-467786525
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56350#issuecomment-467788528
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They seems to pull something like three macros from x11, which could be inlined
-instead of depending on the headers: https://github.com/freedesktop/lndir/blob/master/lndir.c#L75
+From my own experience, how much time have you given Gitlab to "get ready" after you've seen the 502? The reason is that I've seen it take up to a minute or two to get ready. Refreshing the page after that time usually gets a 200.
