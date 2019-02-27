@@ -1,15 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Move ansible to python-modules and use toPythonApplication + ansible related packages
-Date: Wed, 27 Feb 2019 20:27:02 +0000
-Message-ID: <56323.c468017268@nixpkgs.nixlore.dev>
-In-Reply-To: <56323@nixpkgs.nixlore.dev>
-References: <56323@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [19.03] Mark Riak and Riak-cs as insecure
+Date: Wed, 27 Feb 2019 20:31:44 +0000
+Message-ID: <56483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56323#issuecomment-468017268
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56483
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python2.pkgs.ansible python3.pkgs.ansible python2.pkgs.ansible-lint python3.pkgs.ansible-lint python2.pkgs.ansible-kernel python3.pkgs.ansible-kernel
+Port of #56480 to 19.03.
+
+
+/cc release managers @samueldr @lheckemann
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56483
+base-commit: 5c1a47c9b14d0bbb799799aa48981472f7b6c8ec
