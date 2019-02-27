@@ -1,29 +1,22 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "hhm0" <hhm0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] candle: init at 1.1
-Date: Wed, 27 Feb 2019 01:19:07 +0000
-Message-ID: <56328.rc260558938@nixpkgs.nixlore.dev>
-In-Reply-To: <56328.rc259686162@nixpkgs.nixlore.dev>
-References: <56328@nixpkgs.nixlore.dev> <56328.rc259686162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cuetools: symlink cuetag to cuetag.sh
+Date: Wed, 27 Feb 2019 01:20:43 +0000
+Message-ID: <56397.rc260559206@nixpkgs.nixlore.dev>
+In-Reply-To: <56397.rc260556888@nixpkgs.nixlore.dev>
+References: <56397@nixpkgs.nixlore.dev> <56397.rc260556888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56328#discussion_r260558938
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56397#discussion_r260559206
+X-GitHub-Login: hhm0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/candle/default.nix b/pkgs/applications/misc/candle/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    qmake
-> +    buildPhase
-> +  '';
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    cp Candle $out/bin/
-> +  '';
+> diff --git a/pkgs/tools/cd-dvd/cuetools/default.nix b/pkgs/tools/cd-dvd/cuetools/default.nix
+> @@ -15,6 +15,10 @@ stdenv.mkDerivation rec {
+>  
+>    buildInputs = [ bison flac flex id3v2 vorbis-tools ];
+>  
+> +  postInstall = ''
 
-> Will the generated makefile not have install section?
-
-It doesn't.
+added, thanks for the suggestion!
