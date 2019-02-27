@@ -1,35 +1,39 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kodiPlugins.osmc-skin: 17.0.4 -> 18.0.0
-Date: Wed, 27 Feb 2019 16:36:29 +0000
-Message-ID: <56468@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kodiPlugins.osmc-skin: 17.0.4 -> 18.0.0
+Date: Wed, 27 Feb 2019 16:36:30 +0000
+Message-ID: <56468.patch.a7f217723e81@nixpkgs.nixlore.dev>
+In-Reply-To: <56468@nixpkgs.nixlore.dev>
+References: <56468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56468/commits/a7f217723e81c4de63580e42565c4f043c4d88ed
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-With the recent v18 update merged, the nixpkgs' version of the OSMC skin plugin is no longer compatible. Since the "skin.osmc" repo doesn't do versioning, I just updated it to master's latest commit.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/video/kodi/plugins.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56468
-base-commit: 71d92f6408abd976c43fee7b00eb8cac9b5d7f7f
+diff --git a/pkgs/applications/video/kodi/plugins.nix b/pkgs/applications/video/kodi/plugins.nix
+index 29fbf79c662c..45875e716f0b 100644
+--- a/pkgs/applications/video/kodi/plugins.nix
++++ b/pkgs/applications/video/kodi/plugins.nix
+@@ -432,13 +432,13 @@ let self = rec {
+ 
+     plugin = "osmc-skin";
+     namespace = "skin.osmc";
+-    version = "17.0.4";
++    version = "18.0.0";
+ 
+     src = fetchFromGitHub {
+       owner = "osmc";
+       repo = namespace;
+-      rev = "a9268937f49286bab9fb49de430b8aafd7a60a9e";
+-      sha256 = "1b3fm02annsq58pcfc985glrmh21rmqksdj3q8wn6gyza06jdf3v";
++      rev = "40a6c318641e2cbeac58fb0e7dde9c2beac737a0";
++      sha256 = "1l7hyfj5zvjxjdm94y325bmy1naak455b9l8952sb0gllzrcwj6s";
+     };
+ 
+     meta = {
