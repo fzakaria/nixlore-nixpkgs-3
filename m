@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.pkgs.poetry: install shell completions
-Date: Wed, 27 Feb 2019 20:18:01 +0000
-Message-ID: <56459.merged.1551298681@nixpkgs.nixlore.dev>
-In-Reply-To: <56459@nixpkgs.nixlore.dev>
-References: <56459@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Mark Riak and Riak-cs as insecure
+Date: Wed, 27 Feb 2019 20:20:07 +0000
+Message-ID: <56480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56459
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56480
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d4195072add07dd2edc1a7115626fbb14fd3c9be.
+See https://github.com/NixOS/nixpkgs/issues/33876
+
+cc @aanderse
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56480
+base-commit: d4195072add07dd2edc1a7115626fbb14fd3c9be
