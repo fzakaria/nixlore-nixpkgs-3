@@ -1,34 +1,37 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dar: 2.6.1 -> 2.6.2
-Date: Wed, 27 Feb 2019 12:42:42 +0000
-Message-ID: <56460@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dar: 2.6.1 -> 2.6.2
+Date: Wed, 27 Feb 2019 12:42:43 +0000
+Message-ID: <56460.patch.d8cd8556aba3@nixpkgs.nixlore.dev>
+In-Reply-To: <56460@nixpkgs.nixlore.dev>
+References: <56460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56460/commits/d8cd8556aba3c2136166a5271436bc215c70802c
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Updata package dar to version 2.6.2
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/backup/dar/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56460
-base-commit: 8913ba2a8dd8521d1bbce2d7ae29ba3420a3782b
+diff --git a/pkgs/tools/backup/dar/default.nix b/pkgs/tools/backup/dar/default.nix
+index 80d5937973f7..6bdcad9a21a5 100644
+--- a/pkgs/tools/backup/dar/default.nix
++++ b/pkgs/tools/backup/dar/default.nix
+@@ -3,12 +3,12 @@
+ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+-  version = "2.6.1";
++  version = "2.6.2";
+   name = "dar-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/dar/${name}.tar.gz";
+-    sha256 = "107l9nirlqp7vx542ybza5vdsyykam4bjziq47xyb9hr7js86020";
++    sha256 = "0bjrv6pxrzmb4d09yikl5wg6hz3llc30xl0ldzik4jzjrr8bcfpn";
+   };
+ 
+   buildInputs = [ zlib bzip2 openssl lzo libgcrypt gpgme xz ]
