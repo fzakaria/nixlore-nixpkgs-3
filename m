@@ -1,15 +1,17 @@
-From: "tbenst" <tbenst@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OverlayFS broken on NixOS Kernel 4.19 and 4.20
-Date: Tue, 26 Feb 2019 16:01:03 +0000
-Message-ID: <54509.c467497054@nixpkgs.nixlore.dev>
-In-Reply-To: <54509@nixpkgs.nixlore.dev>
-References: <54509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] metasploit: 4.16.1 -> 5.0.1
+Date: Wed, 27 Feb 2019 02:16:17 +0000
+Message-ID: <54405.c467695997@nixpkgs.nixlore.dev>
+In-Reply-To: <54405@nixpkgs.nixlore.dev>
+References: <54405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54509#issuecomment-467497054
-X-GitHub-Login: tbenst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54405#issuecomment-467695997
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, @samueldr for the very kind comment! I figured out the issue thankfully--as soon as I enabled systemd-boot everything worked.
+cc @alyssais @manveru 
+
+@buckley310 They may be able to help you with this.
