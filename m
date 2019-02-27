@@ -1,21 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "hhm0" <hhm0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cdimgtools,perlPackages.DataHexdumper: init at 0.3, init at 3.001
-Date: Wed, 27 Feb 2019 03:15:36 +0000
-Message-ID: <55615.rc260579013@nixpkgs.nixlore.dev>
-In-Reply-To: <55615.patch.fdca55e6fe9c@nixpkgs.nixlore.dev>
-References: <55615@nixpkgs.nixlore.dev> <55615.patch.fdca55e6fe9c@nixpkgs.nixlore.dev>
+Date: Wed, 27 Feb 2019 03:18:56 +0000
+Message-ID: <55615.rc260579541@nixpkgs.nixlore.dev>
+In-Reply-To: <55615.rc260577799@nixpkgs.nixlore.dev>
+References: <55615@nixpkgs.nixlore.dev> <55615.rc260577799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55615#discussion_r260579013
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55615#discussion_r260579541
+X-GitHub-Login: hhm0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/cd-dvd/cdimgtools/nrgtool_fix_my.patch b/pkgs/tools/cd-dvd/cdimgtools/nrgtool_fix_my.patch
-> @@ -0,0 +1,12 @@
-> +Fixes an error in nrgtool.
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -3256,6 +3256,17 @@ let
+> [...]
+> +  DataHexdumper = buildPerlPackage rec {
+> +    name = "Data-Hexdumper-3.0001";
+> +    src = fetchurl {
+> +      url = "mirror://cpan/authors/id/D/DC/DCANTRELL/${name}.tar.gz";
+> +      sha256 = "f9243cbe8affed5045fe4df505726a7a7289471e30c51ac065b3ed6ce0d1a604";
+> +    };
+> +    meta = {
+> +      license = with stdenv.lib.licenses; [ artistic1 gpl2 ];
 
-It's usually nicer if you want a comment to just commit this into to the repo and then use `git format-patch`
-
-##### This is just a comment, you don't need to do this
+done :-)
