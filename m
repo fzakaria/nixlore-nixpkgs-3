@@ -1,37 +1,37 @@
-From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.sqlalchemy_migrate: 0.11.0 -> 0.12.0
-Date: Wed, 27 Feb 2019 03:13:27 +0000
-Message-ID: <56447.patch.6e2ba9174e9b@nixpkgs.nixlore.dev>
-In-Reply-To: <56447@nixpkgs.nixlore.dev>
-References: <56447@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libguestfs: build without the appliance
+Date: Wed, 27 Feb 2019 03:13:56 +0000
+Message-ID: <56448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56447/commits/6e2ba9174e9bd5748cde91214a9489ef937bc3ca
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56448
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 52307dff2572788e79391d766158a5cda52e87cb)
----
- .../development/python-modules/sqlalchemy-migrate/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/sqlalchemy-migrate/default.nix b/pkgs/development/python-modules/sqlalchemy-migrate/default.nix
-index 8a5609c1cd9f..15966ae15bb8 100644
---- a/pkgs/development/python-modules/sqlalchemy-migrate/default.nix
-+++ b/pkgs/development/python-modules/sqlalchemy-migrate/default.nix
-@@ -5,11 +5,11 @@
- }:
- buildPythonPackage rec {
-   pname = "sqlalchemy-migrate";
--  version = "0.11.0";
-+  version = "0.12.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0ld2bihp9kmf57ykgzrfgxs4j9kxlw79sgdj9sfn47snw3izb2p6";
-+    sha256 = "1bngmbcry97kwhrxwm0d74zg9qg7gmiws6rd78xshyfgpcqdmylc";
-   };
- 
-   checkInputs = [ unittest2 scripttest pytz mock testtools testrepository ];
+libguestfs-appliance is huge (4g) and can't be built on Hydra. I'd like to be able to fetch a prebuilt libguestfs, and don't need the appliance. Not sure about knock-on effects here, though. Also I'd like a backport to 19.03 :D
+
+cc @offlinehacker for review please :)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56448
+base-commit: 3a4d497a6fb18c0c86586a2022bf7afc3df3a704
