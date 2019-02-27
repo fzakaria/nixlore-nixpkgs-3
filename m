@@ -1,15 +1,20 @@
-From: "freezeboy" <freezeboy@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Update jetbrains editors
-Date: Wed, 27 Feb 2019 19:07:46 +0000
-Message-ID: <56453.c467990161@nixpkgs.nixlore.dev>
-In-Reply-To: <56453@nixpkgs.nixlore.dev>
-References: <56453@nixpkgs.nixlore.dev>
+Subject: [New Package] xournal++
+Date: Wed, 27 Feb 2019 19:49:00 +0000
+Message-ID: <56470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56453#issuecomment-467990161
-X-GitHub-Login: freezeboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56470
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and I hadn't looked at the nix expression + the update script, but it would also need quite a refactor to handle both platforms :disappointed:
+Xournal++ is a handwriting Notetaking software with PDF annotation support. Supports Pen input like Wacom Tablets.
+
+![image](https://user-images.githubusercontent.com/4140247/53518315-ca03c800-3a9e-11e9-83a9-95b6f308df90.png)
+
+https://github.com/xournalpp/xournalpp
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/56470
