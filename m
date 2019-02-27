@@ -1,17 +1,30 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiPlugins.osmc-skin: 17.0.4 -> 18.0.0
-Date: Wed, 27 Feb 2019 17:06:21 +0000
-Message-ID: <56468.r208648444@nixpkgs.nixlore.dev>
-In-Reply-To: <56468@nixpkgs.nixlore.dev>
-References: <56468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] init pythonPackages.firetv for home-assistant
+Date: Wed, 27 Feb 2019 17:06:30 +0000
+Message-ID: <56324.rc260849835@nixpkgs.nixlore.dev>
+In-Reply-To: <56324.patch.273dd192c0af@nixpkgs.nixlore.dev>
+References: <56324@nixpkgs.nixlore.dev> <56324.patch.273dd192c0af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56468#pullrequestreview-208648444
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56324#discussion_r260849835
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd say this commit https://github.com/osmc/skin.osmc/commit/40a6c318641e2cbeac58fb0e7dde9c2beac737a0 would be `18.0.0`.
+> diff --git a/pkgs/development/python-modules/adb-homeassistant/default.nix b/pkgs/development/python-modules/adb-homeassistant/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +    libusb1
+> +    rsa
+> +    pycryptodome
+> +  ];
+> +
+> +  checkInputs = [ pytest mock ];
+> +  checkPhase = ''
+> +    py.test adb test
 
-Also be sure to change `version` to that as well.
+```suggestion
+    py.test test
+```
+adb is just the dir whose coverage they want to compute
