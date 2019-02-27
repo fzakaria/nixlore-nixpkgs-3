@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "hhm0" <hhm0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cuetools: symlink cuetag to cuetag.sh
-Date: Wed, 27 Feb 2019 01:30:54 +0000
-Message-ID: <56397.merged.1551231054@nixpkgs.nixlore.dev>
+Date: Wed, 27 Feb 2019 01:31:21 +0000
+Message-ID: <56397.c467686496@nixpkgs.nixlore.dev>
 In-Reply-To: <56397@nixpkgs.nixlore.dev>
 References: <56397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56397
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56397#issuecomment-467686496
+X-GitHub-Login: hhm0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c4630b17ab4b3602d46453c2803670cb9dea131.
+@worldofpeace Thanks! :-)
