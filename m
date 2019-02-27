@@ -1,10 +1,12 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scfbuild: bump to latest git (Jun 2017)
-Date: Wed, 27 Feb 2019 19:53:05 +0000
-Message-ID: <56471@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scfbuild: bump to latest git (Jun 2017)
+Date: Wed, 27 Feb 2019 19:53:06 +0000
+Message-ID: <56471.patch.d1fdcf67b5ff@nixpkgs.nixlore.dev>
+In-Reply-To: <56471@nixpkgs.nixlore.dev>
+References: <56471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56471/commits/d1fdcf67b5ff6115144bc5e0b39376394514ee02
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,26 +16,23 @@ No release tags on the repo, unclear how versioning works,
 keeping version number reported in repo for now.
 
 Users of this (such as twemoji-color-font) have build instructions
-that always grab latest git revision so we should probably do so.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+that always grab latest git revision so this seems appropriate.
 ---
+ pkgs/tools/misc/scfbuild/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56471
-base-commit: cab4a718deeba06d9b1dd10292fab5de5a847f0b
+diff --git a/pkgs/tools/misc/scfbuild/default.nix b/pkgs/tools/misc/scfbuild/default.nix
+index a310135727db..1b7afdfbe9df 100644
+--- a/pkgs/tools/misc/scfbuild/default.nix
++++ b/pkgs/tools/misc/scfbuild/default.nix
+@@ -7,8 +7,8 @@ buildPythonApplication rec {
+   src = fetchFromGitHub {
+     owner = "eosrei";
+     repo = "scfbuild";
+-    rev = "c179c8d279b7cc0a9a3536a713ac880ac6010318";
+-    sha256 = "1bsi7k4kkj914pycp1g92050hjxscyvc9qflqb3cv5yz3c93cs46";
++    rev = "9acc7fc5fedbf48683d8932dd5bd7583bf922bae";
++    sha256 = "1zlqsxkpg7zvmhdjgbqwwc9qgac2b8amzq8c5kwyh5cv95zcp6qn";
+   };
+ 
+   phases = [ "unpackPhase" "installPhase" "fixupPhase" ];
