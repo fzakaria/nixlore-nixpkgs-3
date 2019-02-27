@@ -2,14 +2,14 @@ From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tesseract: 3.05.00 -> 3.05.01
 Date: Wed, 27 Feb 2019 15:42:37 +0000
-Message-ID: <33705.c467912315@nixpkgs.nixlore.dev>
+Message-ID: <33705.closed.1551282157@nixpkgs.nixlore.dev>
 In-Reply-To: <33705@nixpkgs.nixlore.dev>
 References: <33705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33705#issuecomment-467912315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33705
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Outdated.
+Closed without merging.
