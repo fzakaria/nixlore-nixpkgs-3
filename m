@@ -1,27 +1,27 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.block-io: fix incorrect dependency version
-Date: Wed, 27 Feb 2019 13:13:45 +0000
-Message-ID: <56462.rc260741395@nixpkgs.nixlore.dev>
-In-Reply-To: <56462.rc260739001@nixpkgs.nixlore.dev>
-References: <56462@nixpkgs.nixlore.dev> <56462.rc260739001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] init pythonPackages.firetv for home-assistant
+Date: Wed, 27 Feb 2019 13:17:46 +0000
+Message-ID: <56324.rc260742899@nixpkgs.nixlore.dev>
+In-Reply-To: <56324.patch.273dd192c0af@nixpkgs.nixlore.dev>
+References: <56324@nixpkgs.nixlore.dev> <56324.patch.273dd192c0af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56462#discussion_r260741395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56324#discussion_r260742899
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/block-io/default.nix b/pkgs/development/python-modules/block-io/default.nix
-> @@ -12,7 +12,13 @@ buildPythonPackage rec {
+> diff --git a/pkgs/development/python-modules/adb-homeassistant/default.nix b/pkgs/development/python-modules/adb-homeassistant/default.nix
+> @@ -0,0 +1,36 @@
 > [...]
-> -    pycryptodome
-> +    (pycryptodome.overrideAttrs (x: {
-> +      src = fetchPypi {
-> +        pname = "pycryptodome";
-> +        version = "3.6.6";
-> +        sha256 = "b3cb4af317d9b84f6df50f0cfa6840ba69556af637a83fd971537823e13d601a";
-> +      };
-> +    }))
+> +    rsa
+> +    pycryptodome
+> +  ];
+> +
+> +
+> +  checkInputs = [ m2crypto ];
+> +  # disabled as the only test implemented requires m2crypto, resulting in
+> +  #   undefined symbol: PyFile_Check
 
-Exactly. I guess the only thing that's necessary for that is patching setup.py.
+Where did you get this info from? Anyway, tests aren't shipped on PyPI so I'd state that as a reason.
