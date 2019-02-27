@@ -1,27 +1,30 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] init pythonPackages.firetv for home-assistant
-Date: Wed, 27 Feb 2019 17:03:44 +0000
-Message-ID: <56324.rc260848676@nixpkgs.nixlore.dev>
-In-Reply-To: <56324.patch.273dd192c0af@nixpkgs.nixlore.dev>
-References: <56324@nixpkgs.nixlore.dev> <56324.patch.273dd192c0af@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ping: init 0.6.0
+Date: Wed, 27 Feb 2019 17:04:08 +0000
+Message-ID: <56428.rc260848858@nixpkgs.nixlore.dev>
+In-Reply-To: <56428.rc260582277@nixpkgs.nixlore.dev>
+References: <56428@nixpkgs.nixlore.dev> <56428.rc260582277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56324#discussion_r260848676
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56428#discussion_r260848858
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/adb-homeassistant/default.nix b/pkgs/development/python-modules/adb-homeassistant/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +, pytest
-> +, mock
-> +}:
-> +buildPythonPackage rec {
-> +  pname = "adb-homeassistant";
-> +  version = "1.3.1";
-> +
-> +  src = fetchFromGitHub {
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -9016,6 +9016,8 @@ in
+>  
+>    phantomjs2 = libsForQt5.callPackage ../development/tools/phantomjs2 { };
+>  
+> +  ping = callPackages ../development/web/ping { };
 
-Please add a comment on why you're not using `fetchPypi`.
+Manual says that for things under `development` should be
+> it’s used to support software development
+
+And then goes on to mention libraries, compilers, and build-managers.
+None on which will ever become a gui application.
+
+You could say that an application like this would support software development, but so could an IDE, and they never should go under `development`.
+
+I'd say that things like `postman` should be moved to a new place under `applications/` and the closest thing we have currently is something like `applications/networking`.
