@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] haskell.packages.ghc822/844: Fix configuration and build of GHC822/844
-Date: Wed, 27 Feb 2019 08:26:29 +0000
-Message-ID: <55703.c467769080@nixpkgs.nixlore.dev>
-In-Reply-To: <55703@nixpkgs.nixlore.dev>
-References: <55703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Lua: convert some more packages
+Date: Wed, 27 Feb 2019 08:33:06 +0000
+Message-ID: <55747.c467771035@nixpkgs.nixlore.dev>
+In-Reply-To: <55747@nixpkgs.nixlore.dev>
+References: <55747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55703#issuecomment-467769080
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55747#issuecomment-467771035
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged to `haskell-updates` as a251d91d2a0d1d5007bdbd13a40803ecc8abd3b0. I'll merge to master once the test builds at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates have come back successfully.
+when looking into more details, it seems like several lua environments are generated via nix build luakit, one with lfs.so as expected and the other without inputs. I am not sure why, must be a bug somewhere in the lua infrastructure.
