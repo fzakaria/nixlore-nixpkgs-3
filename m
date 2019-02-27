@@ -1,15 +1,16 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.pkgs.beaker: 1.8.0 -> 1.10.0
-Date: Tue, 26 Feb 2019 14:14:27 +0000
-Message-ID: <50537.c467453794@nixpkgs.nixlore.dev>
-In-Reply-To: <50537@nixpkgs.nixlore.dev>
-References: <50537@nixpkgs.nixlore.dev>
+Subject: Re: pkgs.writeTextDir doesn't allow slashes
+Date: Wed, 27 Feb 2019 21:55:09 +0000
+Message-ID: <50347.c468046345@nixpkgs.nixlore.dev>
+In-Reply-To: <50347@nixpkgs.nixlore.dev>
+References: <50347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50537#issuecomment-467453794
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50347#issuecomment-468046345
+X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alternative is to ignore `tests.test_cache.test_upgrade` for macOS since also upstream does not seems to be keen in fixing it. `dbm` support seems to be only a small part of the library after all.
+I just ran into this.
+As a workaround I was told to use ```writeTextFile { name = "something"; text = ''....''; destination = "/foo/bar.txt"; }```
