@@ -1,12 +1,12 @@
 From: "Averell Dalton" <averell+nixpkgs@rxd4.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] jetbrains.phpstorm: 2018.3.3 -> 2019.1
-Date: Wed, 27 Feb 2019 10:34:39 +0000
-Message-ID: <56453.patch.2a328c840f96@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] jetbrains.rider: 2018.3.2 -> 2018.3.4
+Date: Wed, 27 Feb 2019 10:34:40 +0000
+Message-ID: <56453.patch.68a33fce4c07@nixpkgs.nixlore.dev>
 In-Reply-To: <56453@nixpkgs.nixlore.dev>
 References: <56453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56453/commits/2a328c840f9613f5defa58f463598b8a4a4fbeca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56453/commits/68a33fce4c07ad1bd947c65a1d3119a6972a3559
 X-GitHub-Login: averelld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,21 +17,21 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-index db6fe8da056a..b0b3fd398327 100644
+index b0b3fd398327..a32b5a508879 100644
 --- a/pkgs/applications/editors/jetbrains/default.nix
 +++ b/pkgs/applications/editors/jetbrains/default.nix
-@@ -315,12 +315,12 @@ in
+@@ -354,12 +354,12 @@ in
  
-   phpstorm = buildPhpStorm rec {
-     name = "phpstorm-${version}";
--    version = "2018.3.3"; /* updated by script */
-+    version = "2019.1"; /* updated by script */
-     description = "Professional IDE for Web and PHP developers";
+   rider = buildRider rec {
+     name = "rider-${version}";
+-    version = "2018.3.2"; /* updated by script */
++    version = "2018.3.4"; /* updated by script */
+     description = "A cross-platform .NET IDE based on the IntelliJ platform and ReSharper";
      license = stdenv.lib.licenses.unfree;
      src = fetchurl {
-       url = "https://download.jetbrains.com/webide/PhpStorm-${version}.tar.gz";
--      sha256 = "0znhw83h46a3haspwcin5xjf3ask8ijxla778p9vdbi9xs0zqx39"; /* updated by script */
-+      sha256 = "1bv2a16wsc9j82w14qfrfjgszwkihk0jwp8bp8z9618q04c8vmgf"; /* updated by script */
+       url = "https://download.jetbrains.com/rider/JetBrains.Rider-${version}.tar.gz";
+-      sha256 = "1ffzbp2xca2z8g0wlkvmqr0j2f2dnqafpnvzk9zd5asfhhbyrhg5"; /* updated by script */
++      sha256 = "1klmg8wgj3shp4s0n2nn7n39zsk1mch6g9ifhwn5cgywpbzgam4p"; /* updated by script */
      };
-     wmClass = "jetbrains-phpstorm";
-     update-channel = "PhpStorm RELEASE";
+     wmClass = "jetbrains-rider";
+     update-channel = "Rider RELEASE";
