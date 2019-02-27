@@ -1,56 +1,15 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "artemist" <artemist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nextcloud: add overwriteProtocol option
-Date: Wed, 27 Feb 2019 21:41:32 +0000
-Message-ID: <56489.patch.b42c24f7f27a@nixpkgs.nixlore.dev>
-In-Reply-To: <56489@nixpkgs.nixlore.dev>
-References: <56489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factorio: experimental 0.16.51 -> 0.17.1
+Date: Wed, 27 Feb 2019 21:41:33 +0000
+Message-ID: <56437.c468042047@nixpkgs.nixlore.dev>
+In-Reply-To: <56437@nixpkgs.nixlore.dev>
+References: <56437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56489/commits/b42c24f7f27a6a232f61a7c24afd7a7d00f21479
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56437#issuecomment-468042047
+X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The overwriteprotocol option can be used to force Nextcloud to generate
-URLs with the given protocol. This is useful for instances behind
-reverse proxies that serve Nextcloud with HTTPS.
-
-In this case Nextcloud can't determine the proper protocol and it needs
-to be configured manually.
----
- nixos/modules/services/web-apps/nextcloud.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
-
-diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-index 49d8836b8ad2..68b875333d6b 100644
---- a/nixos/modules/services/web-apps/nextcloud.nix
-+++ b/nixos/modules/services/web-apps/nextcloud.nix
-@@ -223,6 +223,19 @@ in {
-           <literal>services.nextcloud.hostname</literal> here.
-         '';
-       };
-+
-+      overwriteProtocol = mkOption {
-+        type = types.nullOr (types.enum [ "http" "https" ]);
-+        default = null;
-+        example = "https";
-+
-+        description = ''
-+          Force Nextcloud to always use HTTPS i.e. for link generation. Nextcloud
-+          uses the currently used protocol by default, but when behind a reverse-proxy,
-+          it may use <literal>http</literal> for everything although Nextcloud
-+          may be served via HTTPS.
-+        '';
-+      };
-     };
- 
-     caching = {
-@@ -287,6 +300,7 @@ in {
-               ${optionalString cfg.caching.apcu "'memcache.local' => '\\OC\\Memcache\\APCu',"}
-               'log_type' => 'syslog',
-               'log_level' => '${builtins.toString cfg.logLevel}',
-+              ${optionalString (cfg.config.overwriteProtocol != null) "'overwriteprotocol' => '${cfg.config.overwriteProtocol}',"}
-             ];
-           '';
-           occInstallCmd = let
+0.17.2 is in #56488
