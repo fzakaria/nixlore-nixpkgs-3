@@ -1,15 +1,15 @@
-From: "hhm0" <hhm0@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] toybox: init at 0.8.0
-Date: Wed, 27 Feb 2019 04:09:19 +0000
-Message-ID: <55367.c467716409@nixpkgs.nixlore.dev>
-In-Reply-To: <55367@nixpkgs.nixlore.dev>
-References: <55367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] home-assistant: 0.86.4 -> 0.87.1
+Date: Wed, 27 Feb 2019 13:13:37 +0000
+Message-ID: <55383.c467856792@nixpkgs.nixlore.dev>
+In-Reply-To: <55383@nixpkgs.nixlore.dev>
+References: <55383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55367#issuecomment-467716409
-X-GitHub-Login: hhm0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55383#issuecomment-467856792
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Infinisil Thanks for the reviews! Is this package good to go?
+Now the re-organized components are fine, but ffmpeg and unifi are broken (might be their python packages that need updating). And of course 0.88 is out...
