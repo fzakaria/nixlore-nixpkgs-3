@@ -1,22 +1,33 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cuetools: symlink cuetag to cuetag.sh
-Date: Wed, 27 Feb 2019 01:08:29 +0000
-Message-ID: <56397.rc260556888@nixpkgs.nixlore.dev>
-In-Reply-To: <56397.patch.3fb66709ff87@nixpkgs.nixlore.dev>
-References: <56397@nixpkgs.nixlore.dev> <56397.patch.3fb66709ff87@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] networkmanager: enable iwd support
+Date: Wed, 27 Feb 2019 01:09:42 +0000
+Message-ID: <56445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56397#discussion_r260556888
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56445
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/cd-dvd/cuetools/default.nix b/pkgs/tools/cd-dvd/cuetools/default.nix
-> @@ -15,6 +15,10 @@ stdenv.mkDerivation rec {
->  
->    buildInputs = [ bison flac flex id3v2 vorbis-tools ];
->  
-> +  postInstall = ''
+###### Motivation for this change
 
-Maybe a comment here that it's for compat with other distros?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56445
+base-commit: e636578d384676568c41c30ade94ae01fc62b788
