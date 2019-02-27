@@ -1,15 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 61: samba-4.7.10: 4 advisories
-Date: Wed, 27 Feb 2019 14:42:47 +0000
-Message-ID: <55392.closed.1551278567@nixpkgs.nixlore.dev>
-In-Reply-To: <55392@nixpkgs.nixlore.dev>
-References: <55392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] toybox: init at 0.8.0
+Date: Wed, 27 Feb 2019 15:01:47 +0000
+Message-ID: <55367.rc260788730@nixpkgs.nixlore.dev>
+In-Reply-To: <55367.rc257533416@nixpkgs.nixlore.dev>
+References: <55367@nixpkgs.nixlore.dev> <55367.rc257533416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55392
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55367#discussion_r260788730
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/tools/misc/toybox/default.nix b/pkgs/tools/misc/toybox/default.nix
+> @@ -0,0 +1,67 @@
+> +{
+> +  stdenv, lib, fetchFromGitHub, buildPackages,
+> +  enableStatic ? false,
+> +  enableMininal ? false,
+
+Take a look at this again, it's `MiniMal`, not `MiniNal`. This flag should be called `enableMinimal`.
