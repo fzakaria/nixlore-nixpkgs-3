@@ -1,34 +1,37 @@
-From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: DFHack cannot initialize Ruby plugin
-Date: Wed, 27 Feb 2019 21:13:17 +0000
-Message-ID: <56485@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] qgis: 2.18.28 -> 3.4.5
+Date: Wed, 27 Feb 2019 21:17:08 +0000
+Message-ID: <56486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56485
-X-GitHub-Login: matthew-piziak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56486
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+QGis-3.4.5 is the new LTR version.
 
-DFHack as of `0.44.12-r11` reports `Cannot initialize ruby plugin: failed to load ruby library`. This means that no plugins that require ruby, (e.g. `digfort`), can be run. 
+We should use this instead of the now obselete 2.18 one for the upcoming 19.03 release. I am really sorry this comes this close to the branch off deadline.
 
-Note that this is not a case of Ruby being missing on the host machine. There is an included library which is not being installed. For some reason it has been turned off [here](https://github.com/NixOS/nixpkgs/blob/24156c64b4286c981dd387844d0b3b8da976a25e/pkgs/games/dwarf-fortress/dfhack/skip-ruby.patch).
+See #35669
+###### Things done
 
-### Steps to reproduce
-
-Install `dfhack` or `dwarf-fortress-full` from the unstable branch. Run `dfhack`. Note the ruby warning. Note that no ruby plugins may be used.
-
-## Technical details
- - system: `"x86_64-linux"`
- - host os: `Linux 4.17.19, NixOS, 18.03.133402.cb0e20d6db9 (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0.4`
- - channels(root): `"nixpkgs-18.03.133402.cb0e20d6db9, unstable-19.09pre170705.1233c8d9e9b"`
- - channels(matt): `"unstable"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/56485
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56486
+base-commit: 9b3e5a3aab728e7cea2da12b6db300136604be3a
