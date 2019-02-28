@@ -1,15 +1,26 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go_1_12: init at go 1.12
-Date: Thu, 28 Feb 2019 06:48:05 +0000
-Message-ID: <56500.c468158211@nixpkgs.nixlore.dev>
-In-Reply-To: <56500@nixpkgs.nixlore.dev>
-References: <56500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.aiounifi: init at 4 + a few other minor updates to satisfy HA
+Date: Thu, 28 Feb 2019 06:53:31 +0000
+Message-ID: <56508.rc261065130@nixpkgs.nixlore.dev>
+In-Reply-To: <56508.patch.07708fa61ef7@nixpkgs.nixlore.dev>
+References: <56508@nixpkgs.nixlore.dev> <56508.patch.07708fa61ef7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56500#issuecomment-468158211
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56508#discussion_r261065130
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build bazel-watcher boringssl cadvisor cide cni-plugins deepin.dbus-factory deepin.dde-api deepin.dde-daemon deepin.deepin-desktop-base deepin.deepin-desktop-schemas deepin.deepin-metacity deepin.deepin-wallpapers deepin.deepin-wm deepin.go-dbus-generator deepin.go-gir-generator docker docker-gc gitlab-shell gitlab-workhorse go go_1_11 gometalinter kubectl kubectx kubernetes pipework prometheus prometheus-alertmanager prometheus-pushgateway prometheus_2 python37Packages.jupyter-repo2docker rkt singularity vault vgo2nix vimPlugins.vim-go
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -850,8 +850,12 @@ in {
+>  
+>    tomlkit = callPackage ../development/python-modules/tomlkit { };
+>  
+> +  aiounifi = callPackage ../development/python-modules/aiounifi { };
+> +
+>    unifi = callPackage ../development/python-modules/unifi { };
+>  
+> +  pyunifi = callPackage ../development/python-modules/pyunifi { };
+
+This should still be ordered somewhat alphabetically.
