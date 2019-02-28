@@ -1,35 +1,38 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libvdpau: 1.1.1 -> 1.2
-Date: Thu, 28 Feb 2019 19:23:21 +0000
-Message-ID: <56539@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libvdpau: 1.1.1 -> 1.2
+Date: Thu, 28 Feb 2019 19:23:22 +0000
+Message-ID: <56539.patch.392473f385da@nixpkgs.nixlore.dev>
+In-Reply-To: <56539@nixpkgs.nixlore.dev>
+References: <56539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56539/commits/392473f385da2c4998a91b589364e3bddc8cb651
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://lists.x.org/archives/xorg-announce/2019-February/002958.html
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libvdpau/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56539
-base-commit: e94519aae2de874bb687e2b323fda58c14c5cd62
+diff --git a/pkgs/development/libraries/libvdpau/default.nix b/pkgs/development/libraries/libvdpau/default.nix
+index 52359a3a4cd6..a61b3c3f2ac9 100644
+--- a/pkgs/development/libraries/libvdpau/default.nix
++++ b/pkgs/development/libraries/libvdpau/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "libvdpau-${version}";
+-  version = "1.1.1";
++  version = "1.2";
+ 
+   src = fetchurl {
+-    url = "https://people.freedesktop.org/~aplattner/vdpau/${name}.tar.bz2";
+-    sha256 = "857a01932609225b9a3a5bf222b85e39b55c08787d0ad427dbd9ec033d58d736";
++    url = "https://gitlab.freedesktop.org/vdpau/libvdpau/uploads/14b620084c027d546fa0b3f083b800c6/${name}.tar.bz2";
++    sha256 = "6a499b186f524e1c16b4f5b57a6a2de70dfceb25c4ee546515f26073cd33fa06";
+   };
+ 
+   outputs = [ "out" "dev" ];
