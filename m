@@ -1,33 +1,34 @@
-From: =?utf-8?q?David_P=C3=A4tzel?= <david.paetzel@informatik.uni-augsburg.de>
+From: "bzizou" <bzizou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vdirsyncer: fix Google Calendar synchronization
-Date: Thu, 28 Feb 2019 13:45:11 +0000
-Message-ID: <56520.patch.5ad7553a527a@nixpkgs.nixlore.dev>
-In-Reply-To: <56520@nixpkgs.nixlore.dev>
-References: <56520@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] messer-slim: init at 3.2.1
+Date: Thu, 28 Feb 2019 14:04:05 +0000
+Message-ID: <56521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56520/commits/5ad7553a527ad69c7f2d5642463f5d336a18beb4
-X-GitHub-Login: dpaetzel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56521
+X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/vdirsyncer/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+###### Motivation for this change
+Tool needed into our supercomputing center
 
-diff --git a/pkgs/tools/misc/vdirsyncer/default.nix b/pkgs/tools/misc/vdirsyncer/default.nix
-index f538fcbe4ecf..11ba37f93dab 100644
---- a/pkgs/tools/misc/vdirsyncer/default.nix
-+++ b/pkgs/tools/misc/vdirsyncer/default.nix
-@@ -46,6 +46,10 @@ python3Packages.buildPythonApplication rec {
-       url = https://github.com/pimutils/vdirsyncer/commit/29417235321c249c65904bc7948b066ef5683aee.patch;
-       sha256 = "0zvr0y88gm3vprjcdzs4m151laa9qhkyi61rvrfdjmf42fwhbm80";
-     })
-+    (fetchpatch {
-+      url = https://github.com/pimutils/vdirsyncer/pull/788.patch;
-+      sha256 = "0vl942ii5iad47y63v0ngmhfp37n30nxyk4j7h64b95fk38vfwx9";
-+    })
-   ];
- 
-   postPatch = ''
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56521
+base-commit: 5a8bfc98a23669f71596d079df20730ccdfdf04b
