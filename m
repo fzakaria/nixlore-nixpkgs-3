@@ -1,17 +1,59 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apache-httpd: do not run anything as root
-Date: Thu, 28 Feb 2019 00:19:22 +0000
-Message-ID: <56304.r207675475@nixpkgs.nixlore.dev>
-In-Reply-To: <56304@nixpkgs.nixlore.dev>
-References: <56304@nixpkgs.nixlore.dev>
+Subject: Re: Redshift temperature.day and night are swapped
+Date: Thu, 28 Feb 2019 00:37:16 +0000
+Message-ID: <56333.c468088468@nixpkgs.nixlore.dev>
+In-Reply-To: <56333@nixpkgs.nixlore.dev>
+References: <56333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56304#pullrequestreview-207675475
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56333#issuecomment-468088468
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I don't see any issue with `{latitude,longitude}` or `temperature.{day,night}`.
 
-You need add something to release notes talking about this change. Both certbot & security.acme.certs generate root only readable certs by default, which will cause breakage. In the release notes you should explain what steps people need to take to ensure their apache servers won't break because of this.
+`redshift -h`
+```
+...
+  -b DAY:NIGHT  Screen brightness to apply (between 0.1 and 1.0)
+...
+  -l LAT:LON  Your current location
+...
+  -t DAY:NIGHT  Color temperature to set at daytime/night
+...
+```
+
+`redshift.nix`
+```
+{ ... }:
+
+{
+  services.redshift = {
+    enable = true;
+    latitude = "4";
+    longitude = "-2";
+
+    brightness = {
+      day = "1";
+      night = "0.8";
+    };
+
+    temperature = {
+      day = 6504;
+      night = 2700;
+    };
+  };
+}
+```
+
+`systemctl --user cat redshift`
+```
+...
+ExecStart=/nix/store/r0xj05im4gs8sp9wm895mzn54wfmynqh-redshift-1.12/bin/redshift \
+  -l 4:-2 \
+  -t 6504:2700 \
+  -b 1:0.8 \
+...
+```
