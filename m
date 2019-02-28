@@ -1,36 +1,38 @@
-From: "johanot" <johanot@users.noreply.github.com>
+From: "Johan Thomsen" <jth@dbc.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kubernetes: 1.13.3 -> 1.13.4
-Date: Thu, 28 Feb 2019 21:22:36 +0000
-Message-ID: <56543@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kubernetes: 1.13.3 -> 1.13.4
+Date: Thu, 28 Feb 2019 21:22:37 +0000
+Message-ID: <56543.patch.0ee26630ac50@nixpkgs.nixlore.dev>
+In-Reply-To: <56543@nixpkgs.nixlore.dev>
+References: <56543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56543/commits/0ee26630ac502270ab8cd29f7f5c00de6666b447
 X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Backport of #56524
-
-RBAC and DNS tests run without issues locally.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/cluster/kubernetes/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56543
-base-commit: b25a8324ca085f0a81891f1bbde639c5c1f3789f
+diff --git a/pkgs/applications/networking/cluster/kubernetes/default.nix b/pkgs/applications/networking/cluster/kubernetes/default.nix
+index 597c2c183092..ffae170a1990 100644
+--- a/pkgs/applications/networking/cluster/kubernetes/default.nix
++++ b/pkgs/applications/networking/cluster/kubernetes/default.nix
+@@ -15,13 +15,13 @@ with lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "kubernetes-${version}";
+-  version = "1.13.3";
++  version = "1.13.4";
+ 
+   src = fetchFromGitHub {
+     owner = "kubernetes";
+     repo = "kubernetes";
+     rev = "v${version}";
+-    sha256 = "1fcp27c501ql4v7fl7rl5qyjlw1awk139rwwm0jqdpgh3sd22l2z";
++    sha256 = "1q3dc416fr9nzy64pl7rydahygnird0vpk9yflssw7v9gx84m6x9";
+   };
+ 
+   buildInputs = [ removeReferencesTo makeWrapper which go rsync go-bindata ];
