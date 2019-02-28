@@ -1,48 +1,35 @@
-From: "deej-io" <deej-io@users.noreply.github.com>
+From: "jyp" <jyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NixOS Live media on Dell XPS 15 9570. 18.09 and 19.09pre won't boot. 17.09 boots but cannot start display manager.
-Date: Thu, 28 Feb 2019 11:03:13 +0000
-Message-ID: <56514@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] update to tensorflow 1.13.1
+Date: Thu, 28 Feb 2019 11:04:49 +0000
+Message-ID: <56515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56514
-X-GitHub-Login: deej-io
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56515
+X-GitHub-Login: jyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-I've been excited to try out NixOS but I seem to have gotten stuck almost immediately.
+###### Motivation for this change
 
-NixOS 18.09 and 19.09pre won't boot at all. When I select the USB UEFI partition in my BIOS I am greeted a black screen with a static cursor in the top left corner. I cannot even seem to get to a boot loader.
+Upstream update
 
-I am getting the above issues with the following versions:
+###### Things done
 
-- 18.09 Graphical
-- 18.09 Minimal x64
-- 19.09pre Graphical
-
-I have tried with two different USB sticks and have tried booting Arch again with the same sticks which boot successfully.
-
-I then tried to use the 17.09 Graphical version which would boot into the successfully into the tty. When trying to start the display-manager with `systemctl start display-manager`, I would get the same black screen with static cursor in the top left. It would flick between this and the tty 3 times before returning the tty. `systemctl status display-manager` would suggest the the xserver failed to start, but there's so much info there that I cannot pinpoint what exactly is causing it.
-
-I also tried the `nomodeset` boot option, which also failed to start display-manager in the same manner.
-
-I am going to try some of the other kernel parameters on this version, but I am unsure how to do the same for versions 18+ as I cannot even get into the bootloader.
-
-### Steps to reproduce
-
-Attempt to boot the NixOS live media on a Dell XPS 15 9570 laptop.
-
-(Sorry for the lack of specifics here...)
-
-## Technical details
-
-I used `dd` to create the live media. I have also tried `cp`ing to the device directly. I have also tried using Rufus on a Windows installation. All exhibit the same issues.
-
-I am trying to do this on a Dell XPS 15 9570 which has the following hardware:
-
-CPU: Intel Core i7-8750H @ 12x 4.1GHz [49.0°C]
-GPU: GeForce GTX 1050 Ti with Max-Q Design (Optimus)
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/56514
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56515
+base-commit: 80812af9e46167e3104038f2af6de251f90823a8
