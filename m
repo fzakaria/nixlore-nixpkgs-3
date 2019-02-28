@@ -1,17 +1,33 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Luz" <Luz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cross-compiling haskell executables for Android
-Date: Thu, 28 Feb 2019 00:01:00 +0000
-Message-ID: <56493.c468080177@nixpkgs.nixlore.dev>
-In-Reply-To: <56493@nixpkgs.nixlore.dev>
-References: <56493@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] horizon: 20190716 -> 1.0.0
+Date: Thu, 28 Feb 2019 00:14:54 +0000
+Message-ID: <56497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56493#issuecomment-468080177
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56497
+X-GitHub-Login: Luz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The background on this is that it worked before December, but then the NDK got updated and it broke some stuff. My suspicion is the NDK is doing some voodoo on the flags that is breaking things. The NDK used to use (gcc, bfd) but has now moved to (clang, bfd) and is planning to move to (clang, lld) after that. Ideally we could start using our own compilers and just use the ndk for libraries to avoid this brittleness. I would advise using either reflex-platform or Nixpkgs 18.09 for best results.
+###### Motivation for this change
 
-/cc @luigy
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56497
+base-commit: 51ac6731e0c370d47750f59072d67dc6537157df
