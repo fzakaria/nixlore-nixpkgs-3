@@ -1,15 +1,23 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm/7/compiler-rt: define CMAKE_*_COMPILER_TARGET unconditionally
-Date: Thu, 28 Feb 2019 04:41:17 +0000
-Message-ID: <56502.c468135115@nixpkgs.nixlore.dev>
-In-Reply-To: <56502@nixpkgs.nixlore.dev>
-References: <56502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] all-packages.nix: cleanup, remove `res.` (next stage super)
+Date: Thu, 28 Feb 2019 04:41:38 +0000
+Message-ID: <56119.rc261044608@nixpkgs.nixlore.dev>
+In-Reply-To: <56119.rc258768284@nixpkgs.nixlore.dev>
+References: <56119@nixpkgs.nixlore.dev> <56119.rc258768284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56502#issuecomment-468135115
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56119#discussion_r261044608
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure but should this be `stdenv.targetPlatform.config`? For non-cross it'll be the same, so getting this right may be important for cross-compilation.  It's quite possible this is the correct value, but may be good to check...
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -4823,27 +4823,29 @@ in
+>  
+>    phodav = callPackage ../tools/networking/phodav { };
+>  
+> -  pinentry = callPackage ../tools/security/pinentry {
+> +  pinentry-real = callPackage ../tools/security/pinentry {
+
+What worries me though is having to have a "real" version for every package with an override. That looks like it is needed for the ```a = a_<flavor>;``` type overrides to work.
