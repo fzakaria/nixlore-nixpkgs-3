@@ -1,66 +1,30 @@
-From: "Bruno Bzeznik" <Bruno.Bzeznik@imag.fr>
+From: "schonfinkel" <schonfinkel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] messer-slim: init at 3.2.1
-Date: Thu, 28 Feb 2019 14:14:21 +0000
-Message-ID: <56522.patch.598f11862cc6@nixpkgs.nixlore.dev>
-In-Reply-To: <56522@nixpkgs.nixlore.dev>
-References: <56522@nixpkgs.nixlore.dev>
+Subject: Re: Playonlinux complains about OpenGL and jq
+Date: Thu, 28 Feb 2019 14:18:59 +0000
+Message-ID: <56381.c468288935@nixpkgs.nixlore.dev>
+In-Reply-To: <56381@nixpkgs.nixlore.dev>
+References: <56381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56522/commits/598f11862cc6671911244c1f4d8e07cecb81fe1e
-X-GitHub-Login: bzizou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56381#issuecomment-468288935
+X-GitHub-Login: schonfinkel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/biology/messer-slim/default.nix   | 27 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/applications/science/biology/messer-slim/default.nix
+Hello @davidak, I already had `driSupport32Bit` enabled for steam, after enabling `opengl` I got the following boot warnings on stage-2:
 
-diff --git a/pkgs/applications/science/biology/messer-slim/default.nix b/pkgs/applications/science/biology/messer-slim/default.nix
-new file mode 100644
-index 000000000000..dbbf8d39a93c
---- /dev/null
-+++ b/pkgs/applications/science/biology/messer-slim/default.nix
-@@ -0,0 +1,27 @@
-+{ stdenv, fetchurl, cmake, gcc, gcc-unwrapped }:
-+
-+stdenv.mkDerivation rec {
-+  version = "3.2.1"; 
-+  name = "messer-slim-${version}";
-+
-+  src = fetchurl {
-+    url = "https://github.com/MesserLab/SLiM/archive/v${version}.tar.gz";
-+    sha256 = "1j3ssjvxpsc21mmzj59kwimglz8pdazi5w6wplmx11x744k77wa1";
-+  };
-+
-+  enableParallelBuilding = true;
-+
-+  nativeBuildInputs = [ cmake gcc gcc-unwrapped ];
-+
-+  cmakeFlags = [ "-DCMAKE_AR=${gcc-unwrapped}/bin/gcc-ar" 
-+                 "-DCMAKE_RANLIB=${gcc-unwrapped}/bin/gcc-ranlib" ];
-+
-+  meta = {
-+     description = "An evolutionary simulation framework";
-+     homepage = https://messerlab.org/slim/;
-+     license = with stdenv.lib.licenses; [ gpl3 ];
-+     maintainers = with stdenv.lib.maintainers; [ bzizou ];
-+     platforms = stdenv.lib.platforms.all;
-+  };
-+}
-+
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1aae4e7598ea..281816272af6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21545,6 +21545,8 @@ in
- 
-   mrbayes = callPackage ../applications/science/biology/mrbayes { };
- 
-+  messer-slim = callPackage ../applications/science/biology/messer-slim { };
-+
-   minc_tools = callPackage ../applications/science/biology/minc-tools { };
- 
-   minc_widgets = callPackage ../applications/science/biology/minc-widgets { };
+```
+/etc/kbd directory contains user files. Symlinking may fail. at /nix/store/amhpx347b7n6m2bq24siw0qq27w3np8n-setup-etc.pl line 114.
+/etc/zoneinfo directory contains user files. Symlinking may fail. at /nix/store/amhpx347b7n6m2bq24siw0qq27w3np8n-setup-etc.pl line 114.
+/etc/fonts directory contains user files. Symlinking may fail. at /nix/store/amhpx347b7n6m2bq24siw0qq27w3np8n-setup-etc.pl line 114.
+/etc/terminfo directory contains user files. Symlinking may fail. at /nix/store/amhpx347b7n6m2bq24siw0qq27w3np8n-setup-etc.pl line 114.
+/etc/dbus-1 directory contains user files. Symlinking may fail. at /nix/store/amhpx347b7n6m2bq24siw0qq27w3np8n-setup-etc.pl line 114.
+/etc/profiles/per-user/usul directory contains user files. Symlinking may fail. at /nix/store/amhpx347b7n6m2bq24siw0qq27w3np8n-setup-etc.pl line 114.
+/etc/udev/rules.d directory contains user files. Symlinking may fail. at /nix/store/amhpx347b7n6m2bq24siw0qq27w3np8n-setup-etc.pl line 114.
+/etc/systemd/system-generators directory contains user files. Symlinking may fail. at /nix/store/amhpx347b7n6m2bq24siw0qq27w3np8n-setup-etc.pl line 114.
+/etc/systemd/system directory contains user files. Symlinking may fail. at /nix/store/amhpx347b7n6m2bq24siw0qq27w3np8n-setup-etc.pl line 114.
+/etc/systemd/user directory contains user files. Symlinking may fail. at /nix/store/amhpx347b7n6m2bq24siw0qq27w3np8n-setup-etc.pl line 114.
+```
+
+Which may be related to [this](https://github.com/NixOS/nixpkgs/pull/54980). Is playonlinux working fine for you? Are you on stable, perhaps?
