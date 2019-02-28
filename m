@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "xiorcale" <xiorcale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS Live media on Dell XPS 15 9570. 18.09 and 19.09pre won't boot. 17.09 boots but cannot start display manager.
-Date: Thu, 28 Feb 2019 11:50:53 +0000
-Message-ID: <56514.c468244738@nixpkgs.nixlore.dev>
-In-Reply-To: <56514@nixpkgs.nixlore.dev>
-References: <56514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] update to tensorflow 1.13.1
+Date: Thu, 28 Feb 2019 11:58:28 +0000
+Message-ID: <56515.c468246728@nixpkgs.nixlore.dev>
+In-Reply-To: <56515@nixpkgs.nixlore.dev>
+References: <56515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56514#issuecomment-468244738
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56515#issuecomment-468246728
+X-GitHub-Login: xiorcale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates are easier, as long as you always keep at least one generation that works (fairly easy).
+Duplicate: #56424
