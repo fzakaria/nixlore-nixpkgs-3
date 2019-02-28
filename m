@@ -1,21 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildkit: init at v0.4.0
-Date: Thu, 28 Feb 2019 18:35:36 +0000
-Message-ID: <52441.r209239330@nixpkgs.nixlore.dev>
-In-Reply-To: <52441@nixpkgs.nixlore.dev>
-References: <52441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ghc: Add `enableDwarf` flag, off by default.
+Date: Thu, 28 Feb 2019 23:47:17 +0000
+Message-ID: <52255.c468485577@nixpkgs.nixlore.dev>
+In-Reply-To: <52255@nixpkgs.nixlore.dev>
+References: <52255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52441#pullrequestreview-209239330
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52255#issuecomment-468485577
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> I just pushed https://github.com/nh2/nixpkgs/tree/ghc-dwarf-19.03 but it's still building, so not sure yet if it works.
 
-Not sure the proper way to test this here.
-Seeing that it depends on either a [`runc` or `containerd` backend](https://github.com/moby/buildkit#quick-start).
-
-Additionally it's using a version placeholder [`0.0.0+unknown`](https://github.com/moby/buildkit/blob/2bd8e6cb2b4204fb77c467e323be12c0b35a2a43/version/version.go#L25) in the help menus.
-Perhaps there's a simple way to inject this.
+I've built `stack` with it now, so the rebase worked. I also pushed it to the `static-haskell-nix` cachix (commit d9bda1fed6ed5041242ea9e7917583a255c4e9b4, build command was `nix-build $(NIX_PATH=nixpkgs=. nix-instantiate -E 'with (import <nixpkgs> {}); haskell.packages.dwarf.ghc863.stack')`).
