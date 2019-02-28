@@ -1,15 +1,37 @@
 From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Possible error following multiple relative symlinks from /etc
-Date: Thu, 28 Feb 2019 06:13:00 +0000
-Message-ID: <56278.c468151119@nixpkgs.nixlore.dev>
-In-Reply-To: <56278@nixpkgs.nixlore.dev>
-References: <56278@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] python3Packages.aiounifi: init at 4 + a few other minor updates to satisfy HA
+Date: Thu, 28 Feb 2019 06:17:56 +0000
+Message-ID: <56508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56278#issuecomment-468151119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56508
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As it turns out, my case was caused by the combination of this and ```services.xserver.exportConfiguration = true;``` - changing this to false made things work again.
+###### Motivation for this change
+
+ffmpeg and unifi components broke with HA 0.87.1
+
+Cc: @dotlambda
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56508
+base-commit: 842f2c9cb5710c236fa560f8cfea26c65a003b67
