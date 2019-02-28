@@ -1,12 +1,12 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/xserver: add option to install custom xkb layouts
-Date: Thu, 28 Feb 2019 23:16:11 +0000
-Message-ID: <47764.rc261425347@nixpkgs.nixlore.dev>
+Date: Thu, 28 Feb 2019 23:27:00 +0000
+Message-ID: <47764.rc261428212@nixpkgs.nixlore.dev>
 In-Reply-To: <47764.rc261425031@nixpkgs.nixlore.dev>
 References: <47764@nixpkgs.nixlore.dev> <47764.rc261425031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47764#discussion_r261425347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47764#discussion_r261428212
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        description = "The path to the layout file.";
 > +      };
 
-And @laMudri pointed out that if it's such a symbols file, this option should be called `symbolsFile` instead. I didn't realize this earlier.
+Also, the build should probably fail somehow if the file given has the wrong format
