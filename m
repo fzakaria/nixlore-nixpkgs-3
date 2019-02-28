@@ -1,33 +1,31 @@
-From: "jacereda" <jacereda@users.noreply.github.com>
+From: "Jorge Acereda" <jacereda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mercury: build on Darwin
-Date: Thu, 28 Feb 2019 10:07:11 +0000
-Message-ID: <56511@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mercury: build on Darwin
+Date: Thu, 28 Feb 2019 10:07:12 +0000
+Message-ID: <56511.patch.e2cf7f5f6536@nixpkgs.nixlore.dev>
+In-Reply-To: <56511@nixpkgs.nixlore.dev>
+References: <56511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56511/commits/e2cf7f5f6536956cb6583bbe031c532be68acc3a
 X-GitHub-Login: jacereda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/mercury/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56511
-base-commit: 80812af9e46167e3104038f2af6de251f90823a8
+diff --git a/pkgs/development/compilers/mercury/default.nix b/pkgs/development/compilers/mercury/default.nix
+index 048dd598a480..b7fc3e4dd772 100644
+--- a/pkgs/development/compilers/mercury/default.nix
++++ b/pkgs/development/compilers/mercury/default.nix
+@@ -56,7 +56,7 @@ stdenv.mkDerivation rec {
+     '';
+     homepage    = "http://mercurylang.org";
+     license     = stdenv.lib.licenses.gpl2;
+-    platforms = stdenv.lib.platforms.linux;
++    platforms = stdenv.lib.platforms.linux ++ stdenv.lib.platforms.darwin;
+     maintainers = [ ];
+   };
+ }
