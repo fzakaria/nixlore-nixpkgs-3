@@ -1,15 +1,15 @@
-From: "nomeata" <nomeata@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cross-compiling haskell executables for Android
-Date: Thu, 28 Feb 2019 08:18:49 +0000
-Message-ID: <56493.c468179925@nixpkgs.nixlore.dev>
-In-Reply-To: <56493@nixpkgs.nixlore.dev>
-References: <56493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/34] replace deprecated usage of PermissionsStartOnly (part 2)
+Date: Thu, 28 Feb 2019 08:27:43 +0000
+Message-ID: <56265.c468182452@nixpkgs.nixlore.dev>
+In-Reply-To: <56265@nixpkgs.nixlore.dev>
+References: <56265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56493#issuecomment-468179925
-X-GitHub-Login: nomeata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56265#issuecomment-468182452
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the background, and being patient with a nix beginner like me :-)
+For `minio` LGTM
