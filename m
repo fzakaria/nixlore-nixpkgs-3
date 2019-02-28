@@ -1,12 +1,12 @@
 From: "Vincent Demeester" <vincent@sbr.pm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] conmon: unstable-2018-11-28 -> unstable-2019-02-15
-Date: Thu, 28 Feb 2019 11:00:46 +0000
-Message-ID: <56513.patch.e8a4d2a2bed5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] podman: 1.0.0 -> 1.1.0
+Date: Thu, 28 Feb 2019 11:00:47 +0000
+Message-ID: <56513.patch.42a79f7bc2f4@nixpkgs.nixlore.dev>
 In-Reply-To: <56513@nixpkgs.nixlore.dev>
 References: <56513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56513/commits/e8a4d2a2bed5851f9311670374daca5272c54c23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56513/commits/42a79f7bc2f4f9c884985ec17865652657a07f6e
 X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,27 +14,26 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Vincent Demeester <vincent@sbr.pm>
 ---
- pkgs/applications/virtualization/podman/conmon.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/virtualization/podman/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/podman/conmon.nix b/pkgs/applications/virtualization/podman/conmon.nix
-index 42907bc84ba8..6089aa7f69cd 100644
---- a/pkgs/applications/virtualization/podman/conmon.nix
-+++ b/pkgs/applications/virtualization/podman/conmon.nix
-@@ -4,13 +4,13 @@ with lib;
+diff --git a/pkgs/applications/virtualization/podman/default.nix b/pkgs/applications/virtualization/podman/default.nix
+index 7fc74de1d2ee..2e98194bb9d3 100644
+--- a/pkgs/applications/virtualization/podman/default.nix
++++ b/pkgs/applications/virtualization/podman/default.nix
+@@ -5,13 +5,13 @@
  
- stdenv.mkDerivation rec {
-   name = "conmon-${version}";
--  version = "unstable-2018-11-28";
--  rev = "8fba206232c249a8fc4e2fac1469fb2fddbf5cf7";
-+  version = "unstable-2019-02-15";
-+  rev = "cc2b49590a485da9bd358440f92f219dfd6b230f";
+ buildGoPackage rec {
+   name = "podman-${version}";
+-  version = "1.0.0";
++  version = "1.1.0";
  
    src = fetchFromGitHub {
      owner = "containers";
-     repo = "conmon";
--    sha256 = "07ar0dk9i072b14f6il51yqahxp5c4fkf5jzar8rxcpvymkdy8zq";
-+    sha256 = "13f5as4a9y6nkmr7cg0n27c2hfx9pkr75fxq2m0hlpcwhaardbm7";
-     inherit rev;
+     repo = "libpod";
+     rev = "v${version}";
+-    sha256 = "1py6vbmpm25j1gb51dn973pckvgjl9q63y9qyzszvc3q3wsxsqhw";
++    sha256 = "1fk9gqhr9yijf0fbxvidmza455x59d94id6d142isv8s36rkw858";
    };
  
+   goPackagePath = "github.com/containers/libpod";
