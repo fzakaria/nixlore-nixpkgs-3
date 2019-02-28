@@ -1,40 +1,36 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] typora: 0.9.64 -> 0.9.65
-Date: Thu, 28 Feb 2019 16:22:40 +0000
-Message-ID: <56533@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] typora: 0.9.64 -> 0.9.65
+Date: Thu, 28 Feb 2019 16:22:41 +0000
+Message-ID: <56533.patch.4f9a06f1e5ee@nixpkgs.nixlore.dev>
+In-Reply-To: <56533@nixpkgs.nixlore.dev>
+References: <56533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56533/commits/4f9a06f1e5ee63b0c24b882420af827f1cefc18f
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-new version, changelog
-(may need to scroll to find this version in the future):
-
-https://typora.io/windows/dev_release.html
-
-(yes, "windows" in URL is what the Linux page links to)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/typora/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56533
-base-commit: 569c594e8e8005c7cb865ba4947dd26550ea5d12
+diff --git a/pkgs/applications/editors/typora/default.nix b/pkgs/applications/editors/typora/default.nix
+index ebd7c77f678c..158c191cdf0a 100644
+--- a/pkgs/applications/editors/typora/default.nix
++++ b/pkgs/applications/editors/typora/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "typora";
+-  version = "0.9.64";
++  version = "0.9.65";
+ 
+   src = fetchurl {
+     url = "https://www.typora.io/linux/typora_${version}_amd64.deb";
+-    sha256 = "0dffydc11ys2i38gdy8080ph1xlbbzhcdcc06hyfv0dr0nf58a09";
++    sha256 = "1y2ydz1vcphcp8rzw9q1iray446xig3m48c8r50qs3bx6bfyf0g9";
+   };
+ 
+   nativeBuildInputs = [ dpkg makeWrapper wrapGAppsHook ];
