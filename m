@@ -1,34 +1,35 @@
-From: "dmrauh" <dmrauh@users.noreply.github.com>
+From: "Dominik Michael Rauh" <dmrauh@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.mnist: init at 0.2.2
-Date: Thu, 28 Feb 2019 12:53:32 +0000
-Message-ID: <56518@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add dmrauh
+Date: Thu, 28 Feb 2019 12:53:33 +0000
+Message-ID: <56518.patch.4d3a6f3d06cd@nixpkgs.nixlore.dev>
+In-Reply-To: <56518@nixpkgs.nixlore.dev>
+References: <56518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56518/commits/4d3a6f3d06cdb7c326715c8d36b7fe8313da93f7
 X-GitHub-Login: dmrauh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add python mnist utilities.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56518
-base-commit: 1b13a8f2e74780f788201b502eba57a32cefcd19
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 5a760c11cba9..afa610bf43a3 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1780,6 +1780,12 @@
+     githubId = 875324;
+     name = "David Johnson";
+   };
++  dmrauh = {
++    email = "dmrauh@posteo.de";
++    github = "dmrauh";
++    githubId = 37698547;
++    name = "Dominik Michael Rauh";
++  };
+   dmvianna = {
+     email = "dmlvianna@gmail.com";
+     github = "dmvianna";
