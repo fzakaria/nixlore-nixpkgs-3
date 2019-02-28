@@ -1,66 +1,57 @@
 From: "Jean-Philippe Bernardy" <jeanphilippe.bernardy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pythonPackages.tensorflow-estimator: init 1.13.0
-Date: Thu, 28 Feb 2019 11:04:50 +0000
-Message-ID: <56515.patch.be5c0a170a64@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pythonPackages.tensorflow-tensorboard: 1.11.0 -> 1.13.0
+Date: Thu, 28 Feb 2019 11:04:51 +0000
+Message-ID: <56515.patch.e5ea929fac03@nixpkgs.nixlore.dev>
 In-Reply-To: <56515@nixpkgs.nixlore.dev>
 References: <56515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56515/commits/be5c0a170a640c1547787b68893c59ac3ed90318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56515/commits/e5ea929fac03f3777f1869c71e5ea19bcbbeaea7
 X-GitHub-Login: jyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tensorflow-estimator/default.nix          | 27 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/python-modules/tensorflow-estimator/default.nix
+ .../python-modules/tensorflow-tensorboard/default.nix    | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tensorflow-estimator/default.nix b/pkgs/development/python-modules/tensorflow-estimator/default.nix
-new file mode 100644
-index 000000000000..5b9e032c49a9
---- /dev/null
-+++ b/pkgs/development/python-modules/tensorflow-estimator/default.nix
-@@ -0,0 +1,27 @@
-+{ stdenv, lib, fetchPypi, buildPythonPackage, isPy3k
-+, numpy
-+, absl-py 
-+, mock
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "tensorflow-estimator";
+diff --git a/pkgs/development/python-modules/tensorflow-tensorboard/default.nix b/pkgs/development/python-modules/tensorflow-tensorboard/default.nix
+index 7f2c2539a738..b196fc8edce6 100644
+--- a/pkgs/development/python-modules/tensorflow-tensorboard/default.nix
++++ b/pkgs/development/python-modules/tensorflow-tensorboard/default.nix
+@@ -5,6 +5,7 @@
+ , grpcio
+ , markdown
+ , futures
++, absl-py
+ }:
+ 
+ # tensorflow/tensorboard is built from a downloaded wheel, because
+@@ -13,7 +14,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "tensorflow-tensorboard";
+-  version = "1.11.0";
 +  version = "1.13.0";
-+  format = "wheel";
-+
-+  src = fetchPypi {
-+    pname = "tensorflow_estimator";
-+    inherit version format;
-+    sha256 = "068l4w0w7dj9gqkf8avjclq9zsp7ifwzw4rpf4qjylz3hczamzbw";
-+  };
-+
-+  propagatedBuildInputs = [ mock numpy absl-py ];
-+
-+  meta = with stdenv.lib; {
-+    description = "TensorFlow Estimator is a high-level API that encapsulates model training, evaluation, prediction, and exporting.";
-+    homepage = http://tensorflow.org;
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ jyp ];
-+  };
-+}
-+
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0e7ffac4019d..c7c292fdff97 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5008,6 +5008,8 @@ in {
+   format = "wheel";
  
-   zerobin = callPackage ../development/python-modules/zerobin { };
+   src = fetchPypi ({
+@@ -22,13 +23,15 @@ buildPythonPackage rec {
+     format = "wheel";
+   } // (if isPy3k then {
+     python = "py3";
+-    sha256 = "1nkd37zq9mk0gc9x6d4x8whahbx2cn0wl94lir3g1pibdzx9hc4v";
++    sha256 = "19ixs811ndx8qh72dif0ywjss3rv7pf1khsgg6rvfjb9nw8wgjc2";
+   } else {
+     python = "py2";
+     sha256 = "1mkyb5gn952i4s7fmc9ay4yh74ysrqbiqna6dl1qmahjpbaavbf5";
+   }));
  
-+  tensorflow-estimator = callPackage ../development/python-modules/tensorflow-estimator { };
-+
-   tensorflow-tensorboard = callPackage ../development/python-modules/tensorflow-tensorboard { };
+-  propagatedBuildInputs = [ numpy werkzeug protobuf markdown grpcio ] ++ lib.optional (!isPy3k) futures;
++  propagatedBuildInputs = [ numpy werkzeug protobuf
++                            markdown
++                            grpcio absl-py ]; # ++ lib.optional (!isPy3k) futures;
  
-   tensorflow = disabledIf isPy37 (
+   meta = with stdenv.lib; {
+     description = "TensorFlow's Visualization Toolkit";
