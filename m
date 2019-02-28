@@ -1,27 +1,17 @@
-From: "leenaars" <leenaars@users.noreply.github.com>
+From: "memberbetty" <memberbetty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.dockerfile-parse: init at 0.0.13
-Date: Tue, 26 Feb 2019 06:13:53 +0000
-Message-ID: <53422.rc260138521@nixpkgs.nixlore.dev>
-In-Reply-To: <53422.rc260078112@nixpkgs.nixlore.dev>
-References: <53422@nixpkgs.nixlore.dev> <53422.rc260078112@nixpkgs.nixlore.dev>
+Subject: Re: dockerTools.buildLayeredImage: layers should have a consistent order
+Date: Thu, 28 Feb 2019 14:14:26 +0000
+Message-ID: <53515.c468287277@nixpkgs.nixlore.dev>
+In-Reply-To: <53515@nixpkgs.nixlore.dev>
+References: <53515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53422#discussion_r260138521
-X-GitHub-Login: leenaars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53515#issuecomment-468287277
+X-GitHub-Login: memberbetty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dockerfile-parse/default.nix b/pkgs/development/python-modules/dockerfile-parse/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +  pname = "dockerfile-parse";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "1p0x81q3m3nlj4rqal9a959xcbjhncb548wd4wr3l7dpiajqqc9c";
-> +  };
-> +
-> +  patchPhase = ''
+@teozkr `docker push`
 
-Done.
+Docker version 18.09.2, build 62479626f213818ba5b4565105a05277308587d5
