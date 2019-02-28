@@ -1,139 +1,267 @@
 From: "Petr Kracik" <petrkr@petrkr.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] Luksroot: initial TREZOR support
-Date: Thu, 28 Feb 2019 23:56:47 +0000
-Message-ID: <56551.patch.04d562810ae5@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] trezor-cipher-key-value: Renamed according to NixOS specs
+Date: Thu, 28 Feb 2019 23:56:48 +0000
+Message-ID: <56551.patch.1b53ef09a4af@nixpkgs.nixlore.dev>
 In-Reply-To: <56551@nixpkgs.nixlore.dev>
 References: <56551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56551/commits/04d562810ae59b9cf50d408193efa9ff3963059f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56551/commits/1b53ef09a4af0d30edbc8c132e9073f1c20a045e
 X-GitHub-Login: petrkr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/system/boot/luksroot.nix | 79 +++++++++++++++++++++++++-
- 1 file changed, 78 insertions(+), 1 deletion(-)
+ nixos/modules/system/boot/luksroot.nix        |  8 ++--
+ .../misc/trezor-cipher-key-value/default.nix  | 37 ++++++++++++++
+ .../misc/trezor-cipher-key-value/deps.nix     | 48 +++++++++++++++++++
+ .../misc/trezorCipherKeyValue/default.nix     | 37 --------------
+ pkgs/tools/misc/trezorCipherKeyValue/deps.nix | 48 -------------------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 6 files changed, 90 insertions(+), 90 deletions(-)
+ create mode 100644 pkgs/tools/misc/trezor-cipher-key-value/default.nix
+ create mode 100644 pkgs/tools/misc/trezor-cipher-key-value/deps.nix
+ delete mode 100644 pkgs/tools/misc/trezorCipherKeyValue/default.nix
+ delete mode 100644 pkgs/tools/misc/trezorCipherKeyValue/deps.nix
 
 diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
-index 9e0ea59e5a02..9ced6454e1ba 100644
+index 9ced6454e1ba..ad06a6ec6504 100644
 --- a/nixos/modules/system/boot/luksroot.nix
 +++ b/nixos/modules/system/boot/luksroot.nix
-@@ -104,7 +104,7 @@ let
-     umount /crypt-ramfs 2>/dev/null
-   '';
+@@ -289,7 +289,7 @@ let
  
--  openCommand = name': { name, device, header, keyFile, keyFileSize, keyFileOffset, allowDiscards, yubikey, fallbackToPassword, ... }: assert name' == name;
-+  openCommand = name': { name, device, header, keyFile, keyFileSize, keyFileOffset, allowDiscards, trezor, yubikey, fallbackToPassword, ... }: assert name' == name;
-   let
-     csopen   = "cryptsetup luksOpen ${device} ${name} ${optionalString allowDiscards "--allow-discards"} ${optionalString (header != null) "--header=${header}"}";
-     cschange = "cryptsetup luksChangeKey ${device} ${optionalString (header != null) "--header=${header}"}";
-@@ -287,9 +287,54 @@ let
+     ${optionalString luks.trezorSupport ''
+     trezor_pass() {
+-      ${pkgs.trezorCipherKeyValue}/bin/trezorCipherKeyValue -p "$out/bin/trezor-askpass" -e -H -k "Unlock root"
++      ${pkgs.trezor-cipher-key-value}/bin/trezorCipherKeyValue -p "$out/bin/trezor-askpass" -e -H -k "Unlock root"
+ 
+       return $?
      }
-     ''}
- 
-+    ${optionalString luks.trezorSupport ''
-+    trezor_pass() {
-+      ${pkgs.trezorCipherKeyValue}/bin/trezorCipherKeyValue -p "$out/bin/trezor-askpass" -e -H -k "Unlock root"
-+
-+      return $?
-+    }
-+
-+    do_open_trezor() {
-+      local passphrase
-+
-+      while true; do
-+          echo "Trying open ${device} by TREZOR"
-+
-+          # Get passphrase from trezor
-+          passphrase=$(trezor_pass)
-+
-+          if [ $? -ne 0 ]
-+          then
-+            return 1
-+          fi
-+
-+          echo -n "Trying open ${device} by TREZOR..."
-+          echo -n "$passphrase" | ${csopen} --key-file=-
-+
-+          if [ $? == 0 ]; then
-+              echo " - success"
-+              break
-+          else
-+              echo " - failure"
-+          fi
-+      done
-+
-+    }
-+
-+    open_trezor() {
-+      export TREZOR_CIPHER_VALUE='${trezor.cipher}'
-+
-+      if ! do_open_trezor; then
-+        echo "Failed open by TREZOR, falling back to password"
-+        do_open_passphrase
-+      fi
-+    }
-+    ''}
- 
-     ${if luks.yubikeySupport && (yubikey != null) then ''
-     open_yubikey
-+    '' else if luks.trezorSupport then ''
-+    open_trezor
-     '' else ''
-     open_normally
-     ''}
-@@ -475,6 +520,24 @@ in
-             '';
-           };
- 
-+          trezor = mkOption {
-+            default = null;
-+            description = ''
-+              The options to use for this LUKS device in TrezorCipherKeyValue.
-+              If null (the default), trezor will be disabled for this device.
-+            '';
-+
-+            type = with types; nullOr (submodule {
-+              options = {
-+                cipher = mkOption {
-+                  default = "Super unlock my hard drive pass static text by Trezor, Yay! Rulez!";
-+                  type = types.str;
-+                  description = "Key which will be encrypted by trezor. Must be same as key when LUKS was created.";
-+                };
-+              };
-+            });
-+          };
-+
-           yubikey = mkOption {
+@@ -523,7 +523,7 @@ in
+           trezor = mkOption {
              default = null;
              description = ''
-@@ -565,6 +628,14 @@ in
-             and a Yubikey to work with this feature.
-           '';
-     };
-+
-+    boot.initrd.luks.trezorSupport = mkOption {
-+      default = false;
-+      type = types.bool;
-+      description = ''
-+            Enables support for authenticating with a TREZOR on LUKS devices.
-+          '';
-+    };
-   };
+-              The options to use for this LUKS device in TrezorCipherKeyValue.
++              The options to use for this LUKS device in trezor-cipher-key-value.
+               If null (the default), trezor will be disabled for this device.
+             '';
  
-   config = mkIf (luks.devices != {} || luks.forceLuksSupportInInitrd) {
-@@ -605,6 +676,12 @@ in
-         EOF
-         chmod +x $out/bin/openssl-wrap
+@@ -679,8 +679,8 @@ in
+ 
+       ${optionalString luks.trezorSupport ''
+         echo "Copying helper for TREZOR"
+-        copy_bin_and_libs ${pkgs.trezorCipherKeyValue}/bin/trezorCipherKeyValue
+-        copy_bin_and_libs ${pkgs.trezorCipherKeyValue}/bin/trezor-askpass
++        copy_bin_and_libs ${pkgs.trezor-cipher-key-value}/bin/trezorCipherKeyValue
++        copy_bin_and_libs ${pkgs.trezor-cipher-key-value}/bin/trezor-askpass
        ''}
-+
-+      ${optionalString luks.trezorSupport ''
-+        echo "Copying helper for TREZOR"
-+        copy_bin_and_libs ${pkgs.trezorCipherKeyValue}/bin/trezorCipherKeyValue
-+        copy_bin_and_libs ${pkgs.trezorCipherKeyValue}/bin/trezor-askpass
-+      ''}
      '';
  
-     boot.initrd.extraUtilsCommandsTest = ''
+diff --git a/pkgs/tools/misc/trezor-cipher-key-value/default.nix b/pkgs/tools/misc/trezor-cipher-key-value/default.nix
+new file mode 100644
+index 000000000000..18f79b75ae16
+--- /dev/null
++++ b/pkgs/tools/misc/trezor-cipher-key-value/default.nix
+@@ -0,0 +1,37 @@
++{ stdenv, buildGoPackage, fetchFromGitHub }:
++
++buildGoPackage rec {
++  name = "trezor-cipher-key-value-${version}";
++  version = "v0.1";
++
++  # Fixes Cgo related build failures (see https://github.com/NixOS/nixpkgs/issues/25959 )
++  hardeningDisable = [ "fortify" ];
++
++  goPackagePath = "github.com/petrkr/trezorCipherKeyValue";
++
++  src = fetchFromGitHub {
++    owner  = "petrkr";
++    repo   = "trezorCipherKeyValue";
++    rev    = "${version}";
++    sha256 = "1mpfifyidjp7l851694364r59q1f82yvqchw5qj08n4fay72bf72";
++  };
++
++  patchPhase = ''
++  sed -i 's|/lib/cryptsetup/askpass|trezor-askpass|g' "main.go"
++  '';
++
++  # Compile helper Askpass from debian cryptsetup package
++  postInstall = ''
++  gcc -pedantic -std=c99 $src/tools/askpass.c -o $bin/bin/trezor-askpass
++  '';
++
++  goDeps = ./deps.nix;
++
++  meta = with stdenv.lib; {
++    description = "Pipeline utlility to encrypt/decrypt values using TREZOR device";
++    homepage = https://www.github.com/xaionaro-go/trezorCipherKeyValue;
++    #license = licenses.lgpl3;
++    maintainers = with maintainers; [ petrkr ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/tools/misc/trezor-cipher-key-value/deps.nix b/pkgs/tools/misc/trezor-cipher-key-value/deps.nix
+new file mode 100644
+index 000000000000..3515feb857e0
+--- /dev/null
++++ b/pkgs/tools/misc/trezor-cipher-key-value/deps.nix
+@@ -0,0 +1,48 @@
++# This file was generated by https://github.com/kamilchm/go2nix v1.2.1
++[
++  {
++    goPackagePath = "github.com/petrkr/tesoro";
++    fetch = {
++      type = "git";
++      url = "https://github.com/petrkr/tesoro";
++      rev = "65e8b886752ed9b5c5c40fb3a49ee305a5d4b94c";
++      sha256 = "0g322b1rlb58c5n8iyxvf911qac8bxixc2n7zs129i7d8v8n5m95";
++    };
++  }
++  {
++    goPackagePath = "github.com/pborman/getopt";
++    fetch = {
++      type = "git";
++      url = "https://github.com/pborman/getopt";
++      rev = "7402d34a12a86832e3faea504d412c319b3bf1a1";
++      sha256 = "1ycnmf5s9ljj8gzd0xzpbzasw1smqnbwd3kmfn823wmnfrwc2ym1";
++    };
++  }
++  {
++    goPackagePath = "github.com/petrkr/cryptoWallet";
++    fetch = {
++      type = "git";
++      url = "https://github.com/petrkr/cryptoWallet";
++      rev = "93dd9ec66fb783f067ebc508d0baf422b1a1a87f";
++      sha256 = "0hw5fczmq28kwp8fra0s6nvgljwmbnvbpl31gfmdcrvf3hi3xc3y";
++    };
++  }
++  {
++    goPackagePath = "github.com/xaionaro-go/pinentry";
++    fetch = {
++      type = "git";
++      url = "https://github.com/xaionaro-go/pinentry";
++      rev = "f1041615676389979a6c7a0a3c88133cf143a146";
++      sha256 = "1c5ssrchl0z91b08k7ppnz5lgfvxfmnf4mh105dd9mdfrysxkynp";
++    };
++  }
++  {
++    goPackagePath = "golang.org/x/text";
++    fetch = {
++      type = "git";
++      url = "https://go.googlesource.com/text";
++      rev = "e6919f6577db79269a6443b9dc46d18f2238fb5d";
++      sha256 = "1p830sa7zqv4vzan3sn34qgfzc8466glv5ln2w6la96yw70wwky3";
++    };
++  }
++]
+diff --git a/pkgs/tools/misc/trezorCipherKeyValue/default.nix b/pkgs/tools/misc/trezorCipherKeyValue/default.nix
+deleted file mode 100644
+index 78d9cf848aae..000000000000
+--- a/pkgs/tools/misc/trezorCipherKeyValue/default.nix
++++ /dev/null
+@@ -1,37 +0,0 @@
+-{ stdenv, buildGoPackage, fetchFromGitHub }:
+-
+-buildGoPackage rec {
+-  name = "trezorCipherKeyValue-${version}";
+-  version = "009cfa43c8105bc56e20ce123f8def68b480edd8";
+-
+-  # Fixes Cgo related build failures (see https://github.com/NixOS/nixpkgs/issues/25959 )
+-  hardeningDisable = [ "fortify" ];
+-
+-  goPackagePath = "github.com/petrkr/trezorCipherKeyValue";
+-
+-  src = fetchFromGitHub {
+-    owner  = "petrkr";
+-    repo   = "trezorCipherKeyValue";
+-    rev    = "${version}";
+-    sha256 = "1mpfifyidjp7l851694364r59q1f82yvqchw5qj08n4fay72bf72";
+-  };
+-
+-  patchPhase = ''
+-  sed -i 's|/lib/cryptsetup/askpass|trezor-askpass|g' "main.go"
+-  '';
+-
+-  # Compile helper Askpass from debian cryptsetup package
+-  postInstall = ''
+-  gcc -pedantic -std=c99 $src/tools/askpass.c -o $bin/bin/trezor-askpass
+-  '';
+-
+-  goDeps = ./deps.nix;
+-
+-  meta = with stdenv.lib; {
+-    description = "Pipeline utlility to encrypt/decrypt values using TREZOR device";
+-    homepage = https://www.github.com/xaionaro-go/trezorCipherKeyValue;
+-    #license = licenses.lgpl3;
+-    maintainers = with maintainers; [ petrkr ];
+-    platforms = platforms.linux;
+-  };
+-}
+diff --git a/pkgs/tools/misc/trezorCipherKeyValue/deps.nix b/pkgs/tools/misc/trezorCipherKeyValue/deps.nix
+deleted file mode 100644
+index 3515feb857e0..000000000000
+--- a/pkgs/tools/misc/trezorCipherKeyValue/deps.nix
++++ /dev/null
+@@ -1,48 +0,0 @@
+-# This file was generated by https://github.com/kamilchm/go2nix v1.2.1
+-[
+-  {
+-    goPackagePath = "github.com/petrkr/tesoro";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/petrkr/tesoro";
+-      rev = "65e8b886752ed9b5c5c40fb3a49ee305a5d4b94c";
+-      sha256 = "0g322b1rlb58c5n8iyxvf911qac8bxixc2n7zs129i7d8v8n5m95";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/pborman/getopt";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/pborman/getopt";
+-      rev = "7402d34a12a86832e3faea504d412c319b3bf1a1";
+-      sha256 = "1ycnmf5s9ljj8gzd0xzpbzasw1smqnbwd3kmfn823wmnfrwc2ym1";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/petrkr/cryptoWallet";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/petrkr/cryptoWallet";
+-      rev = "93dd9ec66fb783f067ebc508d0baf422b1a1a87f";
+-      sha256 = "0hw5fczmq28kwp8fra0s6nvgljwmbnvbpl31gfmdcrvf3hi3xc3y";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/xaionaro-go/pinentry";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/xaionaro-go/pinentry";
+-      rev = "f1041615676389979a6c7a0a3c88133cf143a146";
+-      sha256 = "1c5ssrchl0z91b08k7ppnz5lgfvxfmnf4mh105dd9mdfrysxkynp";
+-    };
+-  }
+-  {
+-    goPackagePath = "golang.org/x/text";
+-    fetch = {
+-      type = "git";
+-      url = "https://go.googlesource.com/text";
+-      rev = "e6919f6577db79269a6443b9dc46d18f2238fb5d";
+-      sha256 = "1p830sa7zqv4vzan3sn34qgfzc8466glv5ln2w6la96yw70wwky3";
+-    };
+-  }
+-]
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 08197c1b0659..c5b8bb8f1644 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5898,7 +5898,7 @@ in
+ 
+   tpm2-tools = callPackage ../tools/security/tpm2-tools { };
+ 
+-  trezorCipherKeyValue = callPackage ../tools/misc/trezorCipherKeyValue { };
++  trezor-cipher-key-value = callPackage ../tools/misc/trezor-cipher-key-value { };
+ 
+   trezord = callPackage ../servers/trezord { };
+ 
