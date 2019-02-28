@@ -1,33 +1,42 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <infinisil@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/xserver: Point to man page for options available in monitorConfig
-Date: Thu, 28 Feb 2019 23:47:06 +0000
-Message-ID: <56550@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/xserver: Point to man page for options available in monitorConfig
+Date: Thu, 28 Feb 2019 23:47:07 +0000
+Message-ID: <56550.patch.94411a4c0876@nixpkgs.nixlore.dev>
+In-Reply-To: <56550@nixpkgs.nixlore.dev>
+References: <56550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56550/commits/94411a4c08764d16e6a59eb31fc4de625cd41a56
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/x11/xserver.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56550
-base-commit: a84fa920085a75529a41e567c8cbb85368019e94
+diff --git a/nixos/modules/services/x11/xserver.nix b/nixos/modules/services/x11/xserver.nix
+index d84ab3ced6f2..c4d5b6a9cdec 100644
+--- a/nixos/modules/services/x11/xserver.nix
++++ b/nixos/modules/services/x11/xserver.nix
+@@ -61,7 +61,9 @@ let
+       '';
+       description = ''
+         Extra lines to append to the <literal>Monitor</literal> section
+-        verbatim.
++        verbatim. Available options are documented in the MONITOR section in
++        <citerefentry><refentrytitle>xorg.conf</refentrytitle>
++        <manvolnum>5</manvolnum></citerefentry>.
+       '';
+     };
+   };
+@@ -633,7 +635,7 @@ in
+ 
+     environment.pathsToLink = [ "/share/X11" ];
+ 
+-    xdg = { 
++    xdg = {
+       autostart.enable = true;
+       menus.enable = true;
+       mime.enable = true;
