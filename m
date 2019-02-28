@@ -1,15 +1,17 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] NetBSD cross compiling
-Date: Tue, 26 Feb 2019 21:39:21 +0000
-Message-ID: <55023.merged.1551217161@nixpkgs.nixlore.dev>
-In-Reply-To: <55023@nixpkgs.nixlore.dev>
-References: <55023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos: make symlinks in `/etc` relative (except `/etc/static`)
+Date: Thu, 28 Feb 2019 05:52:19 +0000
+Message-ID: <54980.c468147153@nixpkgs.nixlore.dev>
+In-Reply-To: <54980@nixpkgs.nixlore.dev>
+References: <54980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55023
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54980#issuecomment-468147153
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 51d6b8460a544fead9c3593bb539554b640027b0.
+This pull request has been mentioned on **Nix community**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nixos-rebuild-switch-upgrade-error-directory-contains-user-files-symlinking-may-fail/2266/2
