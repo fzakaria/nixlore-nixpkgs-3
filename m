@@ -1,35 +1,66 @@
-From: "jyp" <jyp@users.noreply.github.com>
+From: "Jean-Philippe Bernardy" <jeanphilippe.bernardy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] update to tensorflow 1.13.1
-Date: Thu, 28 Feb 2019 11:04:49 +0000
-Message-ID: <56515@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pythonPackages.tensorflow-estimator: init 1.13.0
+Date: Thu, 28 Feb 2019 11:04:50 +0000
+Message-ID: <56515.patch.be5c0a170a64@nixpkgs.nixlore.dev>
+In-Reply-To: <56515@nixpkgs.nixlore.dev>
+References: <56515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56515/commits/be5c0a170a640c1547787b68893c59ac3ed90318
 X-GitHub-Login: jyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upstream update
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../tensorflow-estimator/default.nix          | 27 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tensorflow-estimator/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56515
-base-commit: 80812af9e46167e3104038f2af6de251f90823a8
+diff --git a/pkgs/development/python-modules/tensorflow-estimator/default.nix b/pkgs/development/python-modules/tensorflow-estimator/default.nix
+new file mode 100644
+index 000000000000..5b9e032c49a9
+--- /dev/null
++++ b/pkgs/development/python-modules/tensorflow-estimator/default.nix
+@@ -0,0 +1,27 @@
++{ stdenv, lib, fetchPypi, buildPythonPackage, isPy3k
++, numpy
++, absl-py 
++, mock
++}:
++
++buildPythonPackage rec {
++  pname = "tensorflow-estimator";
++  version = "1.13.0";
++  format = "wheel";
++
++  src = fetchPypi {
++    pname = "tensorflow_estimator";
++    inherit version format;
++    sha256 = "068l4w0w7dj9gqkf8avjclq9zsp7ifwzw4rpf4qjylz3hczamzbw";
++  };
++
++  propagatedBuildInputs = [ mock numpy absl-py ];
++
++  meta = with stdenv.lib; {
++    description = "TensorFlow Estimator is a high-level API that encapsulates model training, evaluation, prediction, and exporting.";
++    homepage = http://tensorflow.org;
++    license = licenses.asl20;
++    maintainers = with maintainers; [ jyp ];
++  };
++}
++
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 0e7ffac4019d..c7c292fdff97 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5008,6 +5008,8 @@ in {
+ 
+   zerobin = callPackage ../development/python-modules/zerobin { };
+ 
++  tensorflow-estimator = callPackage ../development/python-modules/tensorflow-estimator { };
++
+   tensorflow-tensorboard = callPackage ../development/python-modules/tensorflow-tensorboard { };
+ 
+   tensorflow = disabledIf isPy37 (
