@@ -1,27 +1,15 @@
 From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/nextcloud: Update recommended nginx settings
-Date: Thu, 28 Feb 2019 15:19:49 +0000
-Message-ID: <56496.rc261243082@nixpkgs.nixlore.dev>
-In-Reply-To: <56496.patch.390b6108a2cd@nixpkgs.nixlore.dev>
-References: <56496@nixpkgs.nixlore.dev> <56496.patch.390b6108a2cd@nixpkgs.nixlore.dev>
+Date: Thu, 28 Feb 2019 15:19:52 +0000
+Message-ID: <56496.r209130984@nixpkgs.nixlore.dev>
+In-Reply-To: <56496@nixpkgs.nixlore.dev>
+References: <56496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56496#discussion_r261243082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56496#pullrequestreview-209130984
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-> @@ -469,10 +471,12 @@ in {
-> [...]
->                add_header X-Download-Options noopen;
->                add_header X-Permitted-Cross-Domain-Policies none;
-> +              add_header Referrer-Policy no-referrer;
->                error_page 403 /core/templates/403.php;
->                error_page 404 /core/templates/404.php;
->                client_max_body_size ${cfg.maxUploadSize};
->                fastcgi_buffers 64 4K;
-> +              fastcgi_hide_header X-Powered-By;
-
-Good change, should probably be added to the general nginx configuration at some point IMO
+Changes requested.
