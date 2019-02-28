@@ -1,15 +1,35 @@
-From: "deej-io" <deej-io@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS Live media on Dell XPS 15 9570. 18.09 and 19.09pre won't boot. 17.09 boots but cannot start display manager.
-Date: Thu, 28 Feb 2019 11:25:18 +0000
-Message-ID: <56514.c468238004@nixpkgs.nixlore.dev>
-In-Reply-To: <56514@nixpkgs.nixlore.dev>
-References: <56514@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages: trezor: 0.11.1 -> 0.11.2
+Date: Thu, 28 Feb 2019 11:50:08 +0000
+Message-ID: <56517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56514#issuecomment-468238004
-X-GitHub-Login: deej-io
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56517
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can understand that being the case - there are always so many issues with Optimus on Linux. I'm leaning towards the idea of installing NixOS from some other live media that will actually boot, but the fact that live-media doesn't work out of the box is a little worrisome. Especially if I need to boot a live medium to fix an update that breaks my system in the future.
+###### Motivation for this change
+
+version update
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56517
+base-commit: 80812af9e46167e3104038f2af6de251f90823a8
