@@ -1,21 +1,36 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "johanot" <johanot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Use C++ 11 for MySQL 5.7 to fix build in mac
-Date: Thu, 28 Feb 2019 21:14:21 +0000
-Message-ID: <56384.c468440811@nixpkgs.nixlore.dev>
-In-Reply-To: <56384@nixpkgs.nixlore.dev>
-References: <56384@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kubernetes: 1.13.3 -> 1.13.4
+Date: Thu, 28 Feb 2019 21:22:36 +0000
+Message-ID: <56543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56384#issuecomment-468440811
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56543
+X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  Any reason why this won't work on mac?
+###### Motivation for this change
+Backport of #56524
 
-NixOS tests build thin NixOS (Linux) images and run them in qemu, sharing host /nix/store with the guest. AFAIK there is no fundamental reason why this or equivalent can't be supported on macOS, but it is not easy. For one thing, if I'm not mistaken, `nix-build nixos/tests/….nix` does not establish cross compilation from the host OS to Linux if the host OS is not Linux.
+RBAC and DNS tests run without issues locally.
 
-> Can I add that to this pr? Should I?
+###### Things done
 
-I think this PR was ready as it was. I left it for a while for someone more active to merge it.
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56543
+base-commit: b25a8324ca085f0a81891f1bbde639c5c1f3789f
