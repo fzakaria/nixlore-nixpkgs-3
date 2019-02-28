@@ -1,40 +1,38 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] home-assistant: use aiounifi
-Date: Thu, 28 Feb 2019 06:17:58 +0000
-Message-ID: <56508.patch.5839d57af144@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python3Packages.ha-ffmpeg: 1.9 -> 1.11
+Date: Thu, 28 Feb 2019 06:17:59 +0000
+Message-ID: <56508.patch.dc7f3bfa7329@nixpkgs.nixlore.dev>
 In-Reply-To: <56508@nixpkgs.nixlore.dev>
 References: <56508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56508/commits/5839d57af14492d728f14029dd57d2e8d938b884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56508/commits/dc7f3bfa7329f2540b681fecda8178a8e8c31698
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/home-assistant/component-packages.nix | 4 ++--
+ pkgs/development/python-modules/ha-ffmpeg/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 3b3d997e6aa6..fe9a31b775ca 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -1351,7 +1351,7 @@
-     "switch.tradfri" = ps: with ps; [  ];
-     "switch.transmission" = ps: with ps; [ transmissionrpc ];
-     "switch.tuya" = ps: with ps; [  ];
--    "switch.unifi" = ps: with ps; [  ];
-+    "switch.unifi" = ps: with ps; [ aiounifi ];
-     "switch.upcloud" = ps: with ps; [  ];
-     "switch.velbus" = ps: with ps; [  ];
-     "switch.vera" = ps: with ps; [  ];
-@@ -1402,7 +1402,7 @@
-     "tts.yandextts" = ps: with ps; [  ];
-     "tuya" = ps: with ps; [  ];
-     "twilio" = ps: with ps; [ aiohttp-cors twilio ];
--    "unifi" = ps: with ps; [  ];
-+    "unifi" = ps: with ps; [ aiounifi ];
-     "unifi.const" = ps: with ps; [  ];
-     "unifi.controller" = ps: with ps; [  ];
-     "unifi.errors" = ps: with ps; [  ];
+diff --git a/pkgs/development/python-modules/ha-ffmpeg/default.nix b/pkgs/development/python-modules/ha-ffmpeg/default.nix
+index 4259b7ad0537..a67b8c954aa0 100644
+--- a/pkgs/development/python-modules/ha-ffmpeg/default.nix
++++ b/pkgs/development/python-modules/ha-ffmpeg/default.nix
+@@ -3,13 +3,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "ha-ffmpeg";
+-  version = "1.9";
++  version = "1.11";
+ 
+   disabled = !isPy3k;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0644j5fqw8p6li6nrnm1rw7nhvsixq1c7gik3f1yx50776yg05i8";
++    sha256 = "1hqwpxhndxw0xj6q15c1pvwl2kz6v15m477cmy5isd1sxjxwav1q";
+   };
+ 
+   buildInputs = [ ffmpeg ];
