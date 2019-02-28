@@ -1,34 +1,37 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [18.09] postfix: 3.3.2 -> 3.3.3
-Date: Thu, 28 Feb 2019 17:57:16 +0000
-Message-ID: <56538@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postfix: 3.3.2 -> 3.3.3
+Date: Thu, 28 Feb 2019 17:57:17 +0000
+Message-ID: <56538.patch.55227c429c2e@nixpkgs.nixlore.dev>
+In-Reply-To: <56538@nixpkgs.nixlore.dev>
+References: <56538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56538/commits/55227c429c2efd4b28bc427d36bb06d7a584f1f7
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 http://www.postfix.org/announcements/postfix-3.3.3.html
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/mail/postfix/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56538
-base-commit: dc4823f603213bfa452bc58c3d19b9bd51311332
+diff --git a/pkgs/servers/mail/postfix/default.nix b/pkgs/servers/mail/postfix/default.nix
+index 22d13d0456f9..30ddcc30c890 100644
+--- a/pkgs/servers/mail/postfix/default.nix
++++ b/pkgs/servers/mail/postfix/default.nix
+@@ -25,11 +25,11 @@ in stdenv.mkDerivation rec {
+ 
+   name = "postfix-${version}";
+ 
+-  version = "3.3.2";
++  version = "3.3.3";
+ 
+   src = fetchurl {
+     url = "ftp://ftp.cs.uu.nl/mirror/postfix/postfix-release/official/${name}.tar.gz";
+-    sha256 = "0nxkszdgs6fs86j6w1lf3vhxvjh1hw2jmrii5icqx9a9xqgg74rw";
++    sha256 = "0ni82fl2vi84llvq60fd714cqbnmk2vzcb0r8iwfw03m0djsnh47";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper m4 ];
