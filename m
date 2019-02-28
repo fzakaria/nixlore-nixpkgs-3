@@ -1,18 +1,16 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pdfgrep: add macos (and perhaps other?) platforms
-Date: Thu, 28 Feb 2019 20:02:43 +0000
-Message-ID: <56541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postfix: 3.3.2 -> 3.4.0
+Date: Thu, 28 Feb 2019 20:09:28 +0000
+Message-ID: <56537.c468419436@nixpkgs.nixlore.dev>
+In-Reply-To: <56537@nixpkgs.nixlore.dev>
+References: <56537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56541
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56537#issuecomment-468419436
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Got a due-yesterday sort of task dumped on my lap that pdfgrep (pkgs/tools/typesetting/pdfgrep/default.nix) should be useful for, so I tried setting `allowUnsupportedSystem = true` and it built fine. The first few commands work as expected. 
-
-I'm not sure if it was set to linux only for a reason, but it seems like it'll work fine on macos and perhaps other platforms.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/56541
+there's no postfix test, but...
+@grahamcofborg test dovecot
