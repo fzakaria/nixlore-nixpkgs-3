@@ -1,41 +1,33 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gdrivefs: 0.14.9 -> 0.14.12
-Date: Thu, 28 Feb 2019 16:05:17 +0000
-Message-ID: <56528.patch.6e7e3aebe0a3@nixpkgs.nixlore.dev>
-In-Reply-To: <56528@nixpkgs.nixlore.dev>
-References: <56528@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libplist: 2018-07-25 -> 2019-01-20
+Date: Thu, 28 Feb 2019 16:09:59 +0000
+Message-ID: <56529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56528/commits/6e7e3aebe0a36e52105862bd5d7c1b4f6c38a4f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56529
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/dsoprea/GDriveFS/releases/tag/0.14.12
-https://github.com/dsoprea/GDriveFS/releases/tag/0.14.11
-https://github.com/dsoprea/GDriveFS/releases/tag/0.14.10
----
- pkgs/development/python-modules/gdrivefs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/gdrivefs/default.nix b/pkgs/development/python-modules/gdrivefs/default.nix
-index 7cbf09fa49fa..0b2d0fbc91d1 100644
---- a/pkgs/development/python-modules/gdrivefs/default.nix
-+++ b/pkgs/development/python-modules/gdrivefs/default.nix
-@@ -12,13 +12,13 @@
- }:
- 
- buildPythonPackage rec {
--  version = "0.14.9";
-+  version = "0.14.12";
-   pname = "gdrivefs";
-   disabled = isPy3k;
- 
-   src = fetchurl {
-     url = "https://github.com/dsoprea/GDriveFS/archive/${version}.tar.gz";
--    sha256 = "1mc2r35nf5k8vzwdcdhi0l9rb97amqd5xb53lhydj8v8f4rndk7a";
-+    sha256 = "0m45z77idy0bs5fqlz0y534fy28ikamrd321hmqsc3q7d39kqzv0";
-   };
- 
-   buildInputs = [ gipc greenlet httplib2 six ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56529
+base-commit: 569c594e8e8005c7cb865ba4947dd26550ea5d12
