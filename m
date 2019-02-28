@@ -1,38 +1,36 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.ha-ffmpeg: 1.9 -> 1.11
-Date: Thu, 28 Feb 2019 06:17:59 +0000
-Message-ID: <56508.patch.dc7f3bfa7329@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.pyunifi: 2.15 -> 2.16
+Date: Thu, 28 Feb 2019 06:18:00 +0000
+Message-ID: <56508.patch.c43ed9612893@nixpkgs.nixlore.dev>
 In-Reply-To: <56508@nixpkgs.nixlore.dev>
 References: <56508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56508/commits/dc7f3bfa7329f2540b681fecda8178a8e8c31698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56508/commits/c43ed9612893dd72aa857bba700f6efd08409f8a
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ha-ffmpeg/default.nix | 4 ++--
+ pkgs/development/python-modules/pyunifi/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ha-ffmpeg/default.nix b/pkgs/development/python-modules/ha-ffmpeg/default.nix
-index 4259b7ad0537..a67b8c954aa0 100644
---- a/pkgs/development/python-modules/ha-ffmpeg/default.nix
-+++ b/pkgs/development/python-modules/ha-ffmpeg/default.nix
-@@ -3,13 +3,13 @@
+diff --git a/pkgs/development/python-modules/pyunifi/default.nix b/pkgs/development/python-modules/pyunifi/default.nix
+index 4169c2a22f9b..5d6bd8e04735 100644
+--- a/pkgs/development/python-modules/pyunifi/default.nix
++++ b/pkgs/development/python-modules/pyunifi/default.nix
+@@ -3,11 +3,11 @@
  
  buildPythonPackage rec {
-   pname = "ha-ffmpeg";
--  version = "1.9";
-+  version = "1.11";
- 
-   disabled = !isPy3k;
+   pname = "pyunifi";
+-  version = "2.15";
++  version = "2.16";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0644j5fqw8p6li6nrnm1rw7nhvsixq1c7gik3f1yx50776yg05i8";
-+    sha256 = "1hqwpxhndxw0xj6q15c1pvwl2kz6v15m477cmy5isd1sxjxwav1q";
+-    sha256 = "cf2f9f538722447bded6b319a35c26ea088c51ccdbd3dec887210946c7992ebf";
++    sha256 = "10vwa3gz1y6gc3bij14sv1gqxhx28svajnrz0jqhwfzy0j1fqa0x";
    };
  
-   buildInputs = [ ffmpeg ];
+   propagatedBuildInputs = [ requests ];
