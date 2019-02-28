@@ -1,15 +1,17 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "timor" <timor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dar: 2.6.1 -> 2.6.2
-Date: Thu, 28 Feb 2019 15:24:46 +0000
-Message-ID: <56460.merged.1551367486@nixpkgs.nixlore.dev>
-In-Reply-To: <56460@nixpkgs.nixlore.dev>
-References: <56460@nixpkgs.nixlore.dev>
+Subject: Re: Broken screen locker
+Date: Thu, 28 Feb 2019 15:25:43 +0000
+Message-ID: <56195.c468314312@nixpkgs.nixlore.dev>
+In-Reply-To: <56195@nixpkgs.nixlore.dev>
+References: <56195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56460
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56195#issuecomment-468314312
+X-GitHub-Login: timor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90d1f9b095a714b095d82f578114f1c519baa90c.
+> I don't have that state anymore.
+
+Was it reproducible when you had it?  What did you do that you don't have it anymore?
