@@ -1,15 +1,35 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] broot: 0.6.0 -> 0.6.3
-Date: Thu, 28 Feb 2019 19:18:02 +0000
-Message-ID: <56527.merged.1551381482@nixpkgs.nixlore.dev>
-In-Reply-To: <56527@nixpkgs.nixlore.dev>
-References: <56527@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libvdpau: 1.1.1 -> 1.2
+Date: Thu, 28 Feb 2019 19:23:21 +0000
+Message-ID: <56539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56527
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56539
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab9c2c11483fe795a58a3e4206acc0048ebfe493.
+###### Motivation for this change
+
+https://lists.x.org/archives/xorg-announce/2019-February/002958.html
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56539
+base-commit: e94519aae2de874bb687e2b323fda58c14c5cd62
