@@ -1,78 +1,40 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python3Packages.aiounifi: init at 4
-Date: Thu, 28 Feb 2019 06:17:57 +0000
-Message-ID: <56508.patch.07708fa61ef7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] home-assistant: use aiounifi
+Date: Thu, 28 Feb 2019 06:17:58 +0000
+Message-ID: <56508.patch.5839d57af144@nixpkgs.nixlore.dev>
 In-Reply-To: <56508@nixpkgs.nixlore.dev>
 References: <56508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56508/commits/07708fa61ef7b588e5b18388632b0bf11a2be84b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56508/commits/5839d57af14492d728f14029dd57d2e8d938b884
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aiounifi/default.nix       | 26 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  6 +++--
- 2 files changed, 30 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/development/python-modules/aiounifi/default.nix
+ pkgs/servers/home-assistant/component-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiounifi/default.nix b/pkgs/development/python-modules/aiounifi/default.nix
-new file mode 100644
-index 000000000000..1f6c4f7f1c06
---- /dev/null
-+++ b/pkgs/development/python-modules/aiounifi/default.nix
-@@ -0,0 +1,26 @@
-+{ stdenv, buildPythonPackage, fetchPypi, isPy3k
-+, aiohttp }:
-+
-+buildPythonPackage rec {
-+  pname = "aiounifi";
-+  version = "4";
-+
-+  disabled = ! isPy3k;
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0594nb8mpfhnnk9jadbdnbn9v7p4sh3430kcgfyhsh7ayw2mpb9m";
-+  };
-+
-+  propagatedBuildInputs = [ aiohttp ];
-+
-+  # upstream has no tests
-+  doCheck = false;
-+
-+  meta = with stdenv.lib; {
-+    description = "An asynchronous Python library for communicating with Unifi Controller API";
-+    homepage    = https://pypi.python.org/pypi/aiounifi/;
-+    license     = licenses.mit;
-+    maintainers = with maintainers; [ peterhoeg ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0e7ffac4019d..eada6ce45672 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -850,8 +850,12 @@ in {
- 
-   tomlkit = callPackage ../development/python-modules/tomlkit { };
- 
-+  aiounifi = callPackage ../development/python-modules/aiounifi { };
-+
-   unifi = callPackage ../development/python-modules/unifi { };
- 
-+  pyunifi = callPackage ../development/python-modules/pyunifi { };
-+
-   vidstab = callPackage ../development/python-modules/vidstab { };
- 
-   webapp2 = callPackage ../development/python-modules/webapp2 { };
-@@ -1431,8 +1435,6 @@ in {
- 
-   onkyo-eiscp = callPackage ../development/python-modules/onkyo-eiscp { };
- 
--  pyunifi = callPackage ../development/python-modules/pyunifi { };
--
-   tablib = callPackage ../development/python-modules/tablib { };
- 
-   wakeonlan = callPackage ../development/python-modules/wakeonlan { };
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index 3b3d997e6aa6..fe9a31b775ca 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -1351,7 +1351,7 @@
+     "switch.tradfri" = ps: with ps; [  ];
+     "switch.transmission" = ps: with ps; [ transmissionrpc ];
+     "switch.tuya" = ps: with ps; [  ];
+-    "switch.unifi" = ps: with ps; [  ];
++    "switch.unifi" = ps: with ps; [ aiounifi ];
+     "switch.upcloud" = ps: with ps; [  ];
+     "switch.velbus" = ps: with ps; [  ];
+     "switch.vera" = ps: with ps; [  ];
+@@ -1402,7 +1402,7 @@
+     "tts.yandextts" = ps: with ps; [  ];
+     "tuya" = ps: with ps; [  ];
+     "twilio" = ps: with ps; [ aiohttp-cors twilio ];
+-    "unifi" = ps: with ps; [  ];
++    "unifi" = ps: with ps; [ aiounifi ];
+     "unifi.const" = ps: with ps; [  ];
+     "unifi.controller" = ps: with ps; [  ];
+     "unifi.errors" = ps: with ps; [  ];
