@@ -1,15 +1,37 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mate: enable gvfs service
-Date: Thu, 28 Feb 2019 14:33:36 +0000
-Message-ID: <56469.c468294201@nixpkgs.nixlore.dev>
-In-Reply-To: <56469@nixpkgs.nixlore.dev>
-References: <56469@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] datadog-agent: 6.9.0 -> 6.10.0
+Date: Thu, 28 Feb 2019 14:48:58 +0000
+Message-ID: <56523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56469#issuecomment-468294201
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56523
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there a reason we don't set `GIO_MODULES` appropriately based on `gfvs.enable` (why should this be pushed out to anywhere that enables it)? Is the problem that we don't ("yet") have written a mechanism for doing this that combines nicely as needed?
+###### Motivation for this change
+Update package datadog-agent to v6.10.0
+Datadog-agent v6.10.0 need go Package https://github.com/DataDog/viper
+Fix working instance collect_connection_state
+Fix check fqdn hostname
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56523
+base-commit: 738785471458c4102ef4cba27cbfbd717513decd
