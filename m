@@ -1,36 +1,40 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] fix #56408 mess (runtimeShell)
-Date: Thu, 28 Feb 2019 06:46:39 +0000
-Message-ID: <56509@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nodejs: fix updateScript evaluation
+Date: Thu, 28 Feb 2019 06:46:40 +0000
+Message-ID: <56509.patch.23b2a6062041@nixpkgs.nixlore.dev>
+In-Reply-To: <56509@nixpkgs.nixlore.dev>
+References: <56509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56509
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56509/commits/23b2a6062041d06a094faec5dea9f3dd7b303f1c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://hydra.nixos.org/build/89668091
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/web/nodejs/nodejs.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-cc @Mic92 @Ericson2314 You owe me one! It's sad I have to clean up after you.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56509
-base-commit: ecaa6580f7eff694249f8433ec5f25b1e2b11d03
+diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
+index 8ff02dfe7180..0cd80b6cae33 100644
+--- a/pkgs/development/web/nodejs/nodejs.nix
++++ b/pkgs/development/web/nodejs/nodejs.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchurl, openssl, python2, zlib, libuv, utillinux, http-parser
+ , pkgconfig, which
+ # Updater dependencies
+-, writeScript, coreutils, gnugrep, jq, curl, common-updater-scripts, nix
++, writeScript, coreutils, gnugrep, jq, curl, common-updater-scripts, nix, runtimeShell
+ , gnupg
+ , darwin, xcbuild
+ , procps
+@@ -104,7 +104,7 @@ in
+     '';
+ 
+     passthru.updateScript = import ./update.nix {
+-      inherit stdenv writeScript coreutils gnugrep jq curl common-updater-scripts gnupg nix;
++      inherit stdenv writeScript coreutils gnugrep jq curl common-updater-scripts gnupg nix runtimeShell;
+       inherit (stdenv) lib;
+       inherit majorVersion;
+     };
