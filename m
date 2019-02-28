@@ -1,22 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] datadog-agent: 6.9.0 -> 6.10.0
-Date: Thu, 28 Feb 2019 18:54:37 +0000
-Message-ID: <56523.rc261335667@nixpkgs.nixlore.dev>
-In-Reply-To: <56523.rc261327202@nixpkgs.nixlore.dev>
-References: <56523@nixpkgs.nixlore.dev> <56523.rc261327202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] broot: 0.6.0 -> 0.6.3
+Date: Thu, 28 Feb 2019 19:18:02 +0000
+Message-ID: <56527.merged.1551381482@nixpkgs.nixlore.dev>
+In-Reply-To: <56527@nixpkgs.nixlore.dev>
+References: <56527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56523#discussion_r261335667
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56527
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/dd-agent/6.nix b/pkgs/tools/networking/dd-agent/6.nix
-> @@ -51,6 +51,8 @@ in buildGoPackage rec {
->      sed -e "s|PyChecksPath =.*|PyChecksPath = \"$bin/${python.sitePackages}\"|" \
->          -e "s|distPath =.*|distPath = \"$bin/share/datadog-agent\"|" \
->          -i cmd/agent/common/common_nix.go
-> +    sed -e "s|/bin/hostname|/run/current-system/sw/bin/hostname|" \
-
-Thanks, fixed.
+Merged into master as ab9c2c11483fe795a58a3e4206acc0048ebfe493.
