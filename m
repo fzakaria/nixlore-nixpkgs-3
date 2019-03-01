@@ -1,29 +1,35 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "terlar" <terlar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Setting buildMachines without distributedBuilds = true should throw an error
-Date: Fri, 01 Mar 2019 20:29:00 +0000
-Message-ID: <56593@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodePackages.indium: init at 3.4.1
+Date: Fri, 01 Mar 2019 20:33:45 +0000
+Message-ID: <56594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56593
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56594
+X-GitHub-Login: terlar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+Add package for Indium a JavaScript development environment for Emacs.
+https://indium.readthedocs.io/en/latest/index.html
 
-This surprised me when I set ```buildMachines``` to some local machines but no builders were being detected. This was very weird because /etc/nix/machines was generated correctly. Apparently, you also need to set ```distributedBuilds = true``` otherwise Nix won't pick up on /etc/nix/machines. Even if this is expected behavior, it should at least throw an error when you set ```buildMachines``` but not ```distributedBuilds = true```.
+###### Things done
 
-/cc @edolstra
-
-### Steps to reproduce
-
-
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/56593
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56594
+base-commit: fd26b05c07d8f44cf484fcf898d7af73c3b13b57
