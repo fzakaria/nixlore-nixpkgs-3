@@ -1,15 +1,15 @@
-From: "lightdiscord" <lightdiscord@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ProtonMail Desktop-Bridge 1.1.0 segmentation fault
-Date: Thu, 28 Feb 2019 21:59:48 +0000
-Message-ID: <54457.c468455587@nixpkgs.nixlore.dev>
-In-Reply-To: <54457@nixpkgs.nixlore.dev>
-References: <54457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] metasploit: 4.16.1 -> 5.0.1
+Date: Fri, 01 Mar 2019 05:34:25 +0000
+Message-ID: <54405.c468548558@nixpkgs.nixlore.dev>
+In-Reply-To: <54405@nixpkgs.nixlore.dev>
+References: <54405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54457#issuecomment-468455587
-X-GitHub-Login: lightdiscord
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54405#issuecomment-468548558
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Because #56149 was merged we should close this issue.
+@GrahamcOfBorg build metasploit
