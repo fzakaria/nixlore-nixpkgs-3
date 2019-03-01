@@ -1,15 +1,20 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: avoid xorg build dependency
-Date: Fri, 01 Mar 2019 14:31:16 +0000
-Message-ID: <56066.closed.1551450676@nixpkgs.nixlore.dev>
-In-Reply-To: <56066@nixpkgs.nixlore.dev>
-References: <56066@nixpkgs.nixlore.dev>
+Subject: Re: Network manager on KDE: can't configure network
+Date: Fri, 01 Mar 2019 14:44:00 +0000
+Message-ID: <56410.c468687544@nixpkgs.nixlore.dev>
+In-Reply-To: <56410@nixpkgs.nixlore.dev>
+References: <56410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56066
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56410#issuecomment-468687544
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+It also appears that typing
+
+    kcmshell5 kcm_networkmanagement
+
+opens the menu! So no idea what is doing the applet... Maybe they call "
+kcm_networkmanagement.desktop" instead of "kcm_networkmanagement"?
