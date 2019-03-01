@@ -1,19 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "timor" <timor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metrics.nix: add nix-env.qaCountDrv metric
-Date: Fri, 01 Mar 2019 13:09:46 +0000
-Message-ID: <56201.c468659548@nixpkgs.nixlore.dev>
-In-Reply-To: <56201@nixpkgs.nixlore.dev>
-References: <56201@nixpkgs.nixlore.dev>
+Subject: Re: Broken screen locker
+Date: Fri, 01 Mar 2019 13:50:24 +0000
+Message-ID: <56195.c468670616@nixpkgs.nixlore.dev>
+In-Reply-To: <56195@nixpkgs.nixlore.dev>
+References: <56195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56201#issuecomment-468659548
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56195#issuecomment-468670616
+X-GitHub-Login: timor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Modified and merged:
-```
-nix-env.qaCount 20991
-nix-env.qaCountBroken 1230
-```
+Ah ok.  I am asking because I also have seen this behavior recently, but only once.  In my case, after restarting display-manager, it was gone, so I was assuming a transient problem due to automatic upgrade of my system.
