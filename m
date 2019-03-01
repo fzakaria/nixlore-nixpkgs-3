@@ -1,33 +1,40 @@
-From: "dgarzon" <dgarzon@users.noreply.github.com>
+From: "Daniel Garzon" <d3@digitalasset.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bazel: 0.22.0 -> 0.23.0
-Date: Fri, 01 Mar 2019 18:28:45 +0000
-Message-ID: <56587@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bazel: 0.22.0 -> 0.23.0
+Date: Fri, 01 Mar 2019 18:28:46 +0000
+Message-ID: <56587.patch.4082bafd48c1@nixpkgs.nixlore.dev>
+In-Reply-To: <56587@nixpkgs.nixlore.dev>
+References: <56587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56587/commits/4082bafd48c121e6cf25bb236d31badbeb70bb3e
 X-GitHub-Login: dgarzon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/build-managers/bazel/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56587
-base-commit: b5df81f1a14fd79b9a0a77b425053ea31987bf54
+diff --git a/pkgs/development/tools/build-managers/bazel/default.nix b/pkgs/development/tools/build-managers/bazel/default.nix
+index eb9f0d106d10..5e597f0364ff 100644
+--- a/pkgs/development/tools/build-managers/bazel/default.nix
++++ b/pkgs/development/tools/build-managers/bazel/default.nix
+@@ -61,7 +61,7 @@ let
+ in
+ stdenv.mkDerivation rec {
+ 
+-  version = "0.22.0";
++  version = "0.23.0";
+ 
+   meta = with lib; {
+     homepage = "https://github.com/bazelbuild/bazel/";
+@@ -85,7 +85,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://github.com/bazelbuild/bazel/releases/download/${version}/${name}-dist.zip";
+-    sha256 = "0hannnvia8rvmi2v5d97j1f6wv0m1kxkd5hq4aqp0dqjr0ka4q38";
++    sha256 = "1hdcq0dg6lllz2wkbkfaa09qnx09p2mhcxxfxga6x0wqchn9rbrd";
+   };
+ 
+   sourceRoot = ".";
