@@ -1,15 +1,15 @@
-From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
+From: "illegalprime" <illegalprime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The state of Emacs
-Date: Fri, 22 Feb 2019 21:37:34 +0000
-Message-ID: <11503.c466556702@nixpkgs.nixlore.dev>
-In-Reply-To: <11503@nixpkgs.nixlore.dev>
-References: <11503@nixpkgs.nixlore.dev>
+Subject: Re: buildRustPackage is not very nix-ish
+Date: Fri, 01 Mar 2019 14:53:22 +0000
+Message-ID: <11144.c468690697@nixpkgs.nixlore.dev>
+In-Reply-To: <11144@nixpkgs.nixlore.dev>
+References: <11144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11503#issuecomment-466556702
-X-GitHub-Login: matthew-piziak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11144#issuecomment-468690697
+X-GitHub-Login: illegalprime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is what I ended up with: https://gist.github.com/matthew-piziak/d7508c7d78fc77cebd170e9400fb4a9c
+this looks promising: https://www.hadean.com/blog/managing-rust-dependencies-with-nix-part-ii
