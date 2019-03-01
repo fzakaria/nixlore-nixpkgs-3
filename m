@@ -1,49 +1,33 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "alex-giusi-tiri" <alex-giusi-tiri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] metasploit: 4.16.1 -> 5.0.1
-Date: Fri, 01 Mar 2019 05:43:21 +0000
-Message-ID: <54405.c468550020@nixpkgs.nixlore.dev>
-In-Reply-To: <54405@nixpkgs.nixlore.dev>
-References: <54405@nixpkgs.nixlore.dev>
+Subject: Re: Programs using gdk_pixbuf 2.38 crash with 2.36 loaders from system
+Date: Fri, 01 Mar 2019 16:08:24 +0000
+Message-ID: <54278.c468716801@nixpkgs.nixlore.dev>
+In-Reply-To: <54278@nixpkgs.nixlore.dev>
+References: <54278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54405#issuecomment-468550020
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54278#issuecomment-468716801
+X-GitHub-Login: alex-giusi-tiri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well darn, it still doesn't build.
+I think what I am experiencing could be related to this bug (because of the reference to libgtk-3.so.0.2404.0 in journalctl):
 
-```
-$ nix-review pr 54405
-$ git fetch --force https://github.com/NixOS/nixpkgs master:refs/nix-review/0 pull/54405/head:refs/nix-review/1
-remote: Enumerating objects: 19, done.
-remote: Counting objects: 100% (19/19), done.
-remote: Total 28 (delta 19), reused 19 (delta 19), pack-reused 9
-Unpacking objects: 100% (28/28), done.
-From https://github.com/NixOS/nixpkgs
-   934b2a8a590..48ed8d4f81e  master               -> refs/nix-review/0
- + 51b54e39481...cd0d315495e refs/pull/54405/head -> refs/nix-review/1  (forced update)
-$ git worktree add /home/ryantm/.cache/nix-review/pr-54405/nixpkgs 48ed8d4f81e1f5166299fa0829b83e5a43d78f62
-Preparing worktree (detached HEAD 48ed8d4f81e)
-Checking out files: 100% (18478/18478), done.
-HEAD is now at 48ed8d4f81e lollypop: 0.9.921 -> 0.9.923
-$ git merge --no-commit cd0d315495e84980905ebfd4c3347663469fa70d
-Automatic merge went well; stopped before committing as requested
-$ nix build --no-link --keep-going --max-jobs 4 --option build-use-sandbox true -f /home/ryantm/.cache/nix-review/pr-54405/build.nix
-fixed-output derivation produced path '/nix/store/6x1wwf6kdgh3za2s91lr03i6lmy6713n-metasploit-framework-bf949b7' with sha256 hash '0shlc8yq8kfpwa6mk9ns87irl72hgfkgs1qhm34vyak3x99jxc5a' instead of the expected hash '0p5mfrlbl62vi0yf4a4kc0q4nq5ag9kz94jwa1lqqcb1rw7474gk'
-cannot build derivation '/nix/store/il7ddkqa9w9wfip88n4v320hzxjzw2zk-ruby2.5.3-metasploit-framework-5.0.1.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/cf89774139gk06jmwz6mh6vqjssmbiyi-metasploit-bundler-env.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/8a5647d6k4drv6q0bibmbyl1fx8x7wrr-metasploit-framework-5.0.1.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/23by1bbmj656pdqhl6qc4n19sl5qzb6y-env.drv': 1 dependencies couldn't be built
-[22 built (1 failed), 0.0 MiB DL]
-error: build of '/nix/store/23by1bbmj656pdqhl6qc4n19sl5qzb6y-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/54405
-1 package failed to build:
-metasploit
+Since I updated to the 19.03 channel, this happens. However, I have now rolled back to 18.09.
 
-[0.0 MiB DL]
-error: build log of '/nix/store/8a5647d6k4drv6q0bibmbyl1fx8x7wrr-metasploit-framework-5.0.1.drv' is not available
-No packages were successfully build, skip nix-shell
-$ git worktree prune
-```
+All open MATE terminals crash when one tab or a window is closed (via the GUI X button) and if the option Menu > Edit > Profiles > Default > Edit > Title and Command > When command exists == "Hold the terminal open".
+If that option's value is kept to "Hold the terminal open", and if `exit` is executed before the tab is closed on a window having multiple tabs open, or if `exit` is executed on all tabs of a window, and the window is closed, then not any crash happens.
+If that option has any other value, then not any crash happens, regardless of how the terminal is closed.
+
+I have attached straces of multiple cases of workflow for comparison, and some journalctl entries.
+[mate-terminal-when_exit_termin-on_close_tab_button+close_win_button-strace.log](https://github.com/NixOS/nixpkgs/files/2920106/mate-terminal-when_exit_termin-on_close_tab_button%2Bclose_win_button-strace.log)
+[mate-terminal-when_exit_termin-on_exit_cmds-strace.log](https://github.com/NixOS/nixpkgs/files/2920107/mate-terminal-when_exit_termin-on_exit_cmds-strace.log)
+[mate-terminal-when_hold_termin_open-on_close_tab_button-strace.log](https://github.com/NixOS/nixpkgs/files/2920108/mate-terminal-when_hold_termin_open-on_close_tab_button-strace.log)
+[mate-terminal-when_hold_termin_open-on_close_window_button-strace.log](https://github.com/NixOS/nixpkgs/files/2920109/mate-terminal-when_hold_termin_open-on_close_window_button-strace.log)
+[mate-terminal-when_hold_termin_open-on_exit_cmd+close_tab_button+close_window_button-strace.log](https://github.com/NixOS/nixpkgs/files/2920110/mate-terminal-when_hold_termin_open-on_exit_cmd%2Bclose_tab_button%2Bclose_window_button-strace.log)
+[mate-terminal-when_hold_termin_open-on_exit_cmds+close_tab_button+close_window_button-strace.log](https://github.com/NixOS/nixpkgs/files/2920111/mate-terminal-when_hold_termin_open-on_exit_cmds%2Bclose_tab_button%2Bclose_window_button-strace.log)
+[mate-terminal-when_restart_cmd-on_close_tab_button+close_win_button-strace.log](https://github.com/NixOS/nixpkgs/files/2920112/mate-terminal-when_restart_cmd-on_close_tab_button%2Bclose_win_button-strace.log)
+[mate-terminal-when_restart_cmd-on_exit_cmd+close_win_button-strace.log](https://github.com/NixOS/nixpkgs/files/2920113/mate-terminal-when_restart_cmd-on_exit_cmd%2Bclose_win_button-strace.log)
+[mate-terminal-crash-journalctl.log](https://github.com/NixOS/nixpkgs/files/2920105/mate-terminal-crash-journalctl.log)
+[os-release.txt](https://github.com/NixOS/nixpkgs/files/2920124/os-release.txt)
