@@ -1,15 +1,15 @@
-From: "leenaars" <leenaars@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qstopmotion: 2.4.0 -> 2.4.1
-Date: Fri, 01 Mar 2019 08:04:35 +0000
-Message-ID: <56438.c468578916@nixpkgs.nixlore.dev>
-In-Reply-To: <56438@nixpkgs.nixlore.dev>
-References: <56438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next: another iteration
+Date: Fri, 01 Mar 2019 08:11:11 +0000
+Message-ID: <56200.merged.1551427871@nixpkgs.nixlore.dev>
+In-Reply-To: <56200@nixpkgs.nixlore.dev>
+References: <56200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56438#issuecomment-468578916
-X-GitHub-Login: leenaars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56200
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this is https://github.com/NixOS/nixpkgs/issues/37864 - conflicting Qt versions in profile...
+Merged into master as fc4a8f63c4e46652d484b127162641be36481363.
