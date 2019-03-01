@@ -1,29 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/nextcloud: Update recommended nginx settings
-Date: Fri, 01 Mar 2019 11:13:04 +0000
-Message-ID: <56496.rc261565236@nixpkgs.nixlore.dev>
-In-Reply-To: <56496.rc261243082@nixpkgs.nixlore.dev>
-References: <56496@nixpkgs.nixlore.dev> <56496.rc261243082@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 62: file-5.35: 4 advisories
+Date: Fri, 01 Mar 2019 11:20:45 +0000
+Message-ID: <56360.c468633404@nixpkgs.nixlore.dev>
+In-Reply-To: <56360@nixpkgs.nixlore.dev>
+References: <56360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56496#discussion_r261565236
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56360#issuecomment-468633404
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-> @@ -469,10 +471,12 @@ in {
-> [...]
->                add_header X-Download-Options noopen;
->                add_header X-Permitted-Cross-Domain-Policies none;
-> +              add_header Referrer-Policy no-referrer;
->                error_page 403 /core/templates/403.php;
->                error_page 404 /core/templates/404.php;
->                client_max_body_size ${cfg.maxUploadSize};
->                fastcgi_buffers 64 4K;
-> +              fastcgi_hide_header X-Powered-By;
-
-I did something similar for Apache in https://github.com/NixOS/nixpkgs/commit/1bec75301bd9d15c2ee0be4c587bc652f65df582
-
-I think it's a great idea for another PR 👍
+Fixed in staging (again) via PR https://github.com/NixOS/nixpkgs/pull/56494
