@@ -1,242 +1,201 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] datadog-trace-agent: trace-agent moved to datadog-agent
-Date: Fri, 01 Mar 2019 08:04:28 +0000
-Message-ID: <56567.patch.35b694350744@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] datadog-process-agent: 6.5.0 -> 6.10.0
+Date: Fri, 01 Mar 2019 08:04:29 +0000
+Message-ID: <56567.patch.ce2ef06c353a@nixpkgs.nixlore.dev>
 In-Reply-To: <56567@nixpkgs.nixlore.dev>
 References: <56567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56567/commits/35b6943507443155021529c1cb6220852dc39903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56567/commits/ce2ef06c353ae6aeca843c0da9f9fe363c1b2bd7
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/monitoring/datadog-agent.nix     |   2 +-
- .../dd-agent/datadog-trace-agent-deps.nix     | 156 ------------------
- .../dd-agent/datadog-trace-agent.nix          |  25 ---
- pkgs/top-level/all-packages.nix               |   1 -
- 4 files changed, 1 insertion(+), 183 deletions(-)
- delete mode 100644 pkgs/tools/networking/dd-agent/datadog-trace-agent-deps.nix
- delete mode 100644 pkgs/tools/networking/dd-agent/datadog-trace-agent.nix
+ .../dd-agent/datadog-process-agent-deps.nix   | 68 +++++++++----------
+ .../dd-agent/datadog-process-agent.nix        |  7 +-
+ 2 files changed, 37 insertions(+), 38 deletions(-)
 
-diff --git a/nixos/modules/services/monitoring/datadog-agent.nix b/nixos/modules/services/monitoring/datadog-agent.nix
-index 11673bf8bc78..b4ac0ca184db 100644
---- a/nixos/modules/services/monitoring/datadog-agent.nix
-+++ b/nixos/modules/services/monitoring/datadog-agent.nix
-@@ -260,7 +260,7 @@ in {
-         path = [ ];
-         script = ''
-           export DD_API_KEY=$(head -n 1 ${cfg.apiKeyFile})
--          ${pkgs.datadog-trace-agent}/bin/trace-agent -config /etc/datadog-agent/datadog.yaml
-+          ${datadogPkg}/bin/trace-agent -config /etc/datadog-agent/datadog.yaml
-         '';
-       });
+diff --git a/pkgs/tools/networking/dd-agent/datadog-process-agent-deps.nix b/pkgs/tools/networking/dd-agent/datadog-process-agent-deps.nix
+index 863402854aeb..ca6b3dcee420 100644
+--- a/pkgs/tools/networking/dd-agent/datadog-process-agent-deps.nix
++++ b/pkgs/tools/networking/dd-agent/datadog-process-agent-deps.nix
+@@ -3,9 +3,9 @@
+   {
+     goPackagePath  = "bitbucket.org/ww/goautoneg";
+     fetch = {
+-      type = "hg";
+-      url = "https://bitbucket.org/ww/goautoneg";
+-      rev =  "75cd24fc2f2c2a2088577d12123ddee5f54e0675";
++      type = "git";
++      url = "https://github.com/adjust/goautoneg";
++      rev =  "d788f35a0315672bc90f50a6145d1252a230ee0d";
+       sha256 = "19khhn5xhqv1yp7d6k987gh5w5rhrjnp4p0c6fyrd8z6lzz5h9qi";
+     };
+   }
+@@ -23,8 +23,8 @@
+     fetch = {
+       type = "git";
+       url = "https://github.com/DataDog/datadog-agent";
+-      rev =  "f2d7ce69202c8212cae1ebf476d038b28f3a895e";
+-      sha256 = "0by3qvj6468r3532x1q6ingf6hlgv4dk8g1aa0hmh9gm25dbfsg5";
++      rev =  "4aa90bd394b62b0d3e3f15703c6e459c1c477fbc";
++      sha256 = "13zvg8ykakq97bw0kd2gj4s9gfjpx23d3c51w1jpa1raqwhgqi8z";
+     };
+   }
+   {
+@@ -41,17 +41,17 @@
+     fetch = {
+       type = "git";
+       url = "https://github.com/DataDog/gopsutil";
+-      rev =  "771928d86fa878b9d62f073a7a6f91ee0a358105";
+-      sha256 = "0dr5a67jy2zh42dcndx981ca1wv0phc16zlimahjlr00qxam90xi";
++      rev =  "c8f74f1344dd41bc49ec4d3c2377c526aaedfd20";
++      sha256 = "0r8al83apxrq1v6s2mq0p8h3c4z4n5g7ax8vcvs70pq0czy2fvgp";
+     };
+   }
+   {
+-    goPackagePath  = "github.com/DataDog/tcptracer-bpf";
++    goPackagePath  = "github.com/DataDog/viper";
+     fetch = {
+       type = "git";
+-      url = "https://github.com/DataDog/tcptracer-bpf";
+-      rev =  "636ee01a99a4bd352329de98f40fb9fdf611d1c9";
+-      sha256 = "13373wg1x90jydzgbblxpq2gg9b7ppk6nkjzhw8d27mxd047i74m";
++      url = "https://github.com/DataDog/viper";
++      rev =  "23ced3bc6b3751855704445e48da2c53075ade86";
++      sha256 = "1zzf4mqpmk47p3395k2v8q6wi7lnqxr0l55vv4zk9gpqqyifbm9m";
+     };
+   }
+   {
+@@ -59,8 +59,8 @@
+     fetch = {
+       type = "git";
+       url = "https://github.com/DataDog/zstd";
+-      rev =  "2bf71ec4836011b92dc78df3b9ace6b40e65f7df";
+-      sha256 = "0j0qmnzjxx86kavrb3qcashp2irzjbvip15df97k87pcfvl1gsig";
++      rev =  "2b373cbe6ac0c8e6960bbd18026ceb269eef89f5";
++      sha256 = "157kh7w173igxbypknmr8hc8934ykmnb02pkb76k1jwq4sphn8qj";
+     };
+   }
+   {
+@@ -77,8 +77,8 @@
+     fetch = {
+       type = "git";
+       url = "https://github.com/StackExchange/wmi";
+-      rev =  "b12b22c5341f0c26d88c4d66176330500e84db68";
+-      sha256 = "0kzkb4zllhrdiq0m9m5ka9i393r1hnx75lnd3hz5rg2fs0n3ym16";
++      rev =  "5d049714c4a64225c3c79a7cf7d02f7fb5b96338";
++      sha256 = "1slw6v1fl8i0hz4db9lph55pbhnrxhqyndq6vm27dgvpj22k29fk";
+     };
+   }
+   {
+@@ -302,8 +302,8 @@
+     fetch = {
+       type = "git";
+       url = "https://github.com/iovisor/gobpf";
+-      rev =  "3b07770c6d5e2bd37e582ecd49460e6ef094f257";
+-      sha256 = "0inv9vwjd8r365rdpf6z4kzs8b36890vrfkifw228mjlxxx8rg7f";
++      rev =  "98ebf56442afb10e1b43145127de3c1777ed7e95";
++      sha256 = "0m2aah77b1k2yf31za975mcix5n0jijqkqmhgakip00klihx383k";
+     };
+   }
+   {
+@@ -324,13 +324,22 @@
+       sha256 = "0siqfghsm2lkdwinvg8x5gls3p76rq3cdm59c1r4x0b2mdfhnvcd";
+     };
+   }
++  {
++    goPackagePath  = "github.com/kardianos/osext";
++    fetch = {
++      type = "git";
++      url = "https://github.com/kardianos/osext";
++      rev =  "ae77be60afb1dcacde03767a8c37337fad28ac14";
++      sha256 = "056dkgxrqjj5r18bnc3knlpgdz5p3yvp12y4y978hnsfhwaqvbjz";
++    };
++  }
+   {
+     goPackagePath  = "github.com/kubernetes-incubator/custom-metrics-apiserver";
+     fetch = {
+       type = "git";
+       url = "https://github.com/kubernetes-incubator/custom-metrics-apiserver";
+-      rev =  "e61f72fec56ab519d74ebd396cd3fcf31b084558";
+-      sha256 = "1cgbn0yzvrqrxq4kwwz2d6vddi9py2z18dx33yjd8w85j9ghhg6g";
++      rev =  "bb8bae16c5550f2aeef3151259a1b36078a0e544";
++      sha256 = "1f1n4dh9w2qfs704yw8nhbv50n6f9fxy8ndir96l37lnwd2dvj8p";
+     };
+   }
+   {
+@@ -473,8 +482,8 @@
+     fetch = {
+       type = "git";
+       url = "https://github.com/shirou/gopsutil";
+-      rev =  "8048a2e9c5773235122027dd585cf821b2af1249";
+-      sha256 = "17ri1ijhvg6gxscaw4sy0r5pkcyiqdsf6nn2d4q36hd0nrswvk29";
++      rev =  "071446942108a03a13cf0717275ad3bdbcb691b4";
++      sha256 = "0ai246kqsfm3xlnp4pp4d197djh6jrbjja832f355zhg3l9fqwfp";
+     };
+   }
+   {
+@@ -522,15 +531,6 @@
+       sha256 = "0nr4mdpfhhk94hq4ymn5b2sxc47b29p1akxd8b0hx4dvdybmipb5";
+     };
+   }
+-  {
+-    goPackagePath  = "github.com/spf13/viper";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/spf13/viper";
+-      rev =  "b5e8006cbee93ec955a89ab31e0e3ce3204f3736";
+-      sha256 = "0y3r6ysi5vn0yq5c7pbl62yg2i64fkv54xgj2jf1hn3v6zzyimis";
+-    };
+-  }
+   {
+     goPackagePath  = "github.com/stretchr/testify";
+     fetch = {
+@@ -572,8 +572,8 @@
+     fetch = {
+       type = "git";
+       url = "https://go.googlesource.com/sys";
+-      rev =  "95c6576299259db960f6c5b9b69ea52422860fce";
+-      sha256 = "1fhq8bianb9a1iccpr92mi2hix9zvm10n0f7syx6vfbxdw32i316";
++      rev =  "a9d3bda3a223baa6bba6ef412cb273f0fd163c05";
++      sha256 = "1w45zc13xrjzl19s1sx74r5mg3lf2z2nm13wygcdq5r5pyjlhdz9";
+     };
+   }
+   {
+@@ -617,8 +617,8 @@
+     fetch = {
+       type = "git";
+       url = "https://github.com/zorkian/go-datadog-api";
+-      rev =  "6c08e2322af96e867e5715aedd6ea194c42cf44f";
+-      sha256 = "16ha3azq9981hwpn18sd50ai6d1h85fsawbdxp352c4gi8bhj8zw";
++      rev =  "d7b8b10db6a7eb1c1c2424b10a795a1662e80c9a";
++      sha256 = "069psfvgal6pkwc1s09gdy4mjn4ki4d1zvqnnzn7y15i5llb97kk";
+     };
+   }
+   {
+diff --git a/pkgs/tools/networking/dd-agent/datadog-process-agent.nix b/pkgs/tools/networking/dd-agent/datadog-process-agent.nix
+index 7541eee0a20e..b5010c28cb51 100644
+--- a/pkgs/tools/networking/dd-agent/datadog-process-agent.nix
++++ b/pkgs/tools/networking/dd-agent/datadog-process-agent.nix
+@@ -2,15 +2,14 @@
  
-diff --git a/pkgs/tools/networking/dd-agent/datadog-trace-agent-deps.nix b/pkgs/tools/networking/dd-agent/datadog-trace-agent-deps.nix
-deleted file mode 100644
-index a51cf1839930..000000000000
---- a/pkgs/tools/networking/dd-agent/datadog-trace-agent-deps.nix
-+++ /dev/null
-@@ -1,156 +0,0 @@
--# file generated from Gopkg.lock using dep2nix (https://github.com/nixcloud/dep2nix)
--[
--  {
--    goPackagePath  = "github.com/DataDog/datadog-agent";
--    fetch = {
--      type = "git";
--      url = "https://github.com/DataDog/datadog-agent";
--      rev =  "92733ff01547103d5286afc9e272d501cb18f761";
--      sha256 = "1mmb7gyin6c4l6pj0nw3kpmj8wvjm7c8n4h5frv26bhg84m15xhd";
--    };
--  }
--  {
--    goPackagePath  = "github.com/DataDog/datadog-go";
--    fetch = {
--      type = "git";
--      url = "https://github.com/DataDog/datadog-go";
--      rev =  "a9c7a9896c1847c9cc2b068a2ae68e9d74540a5d";
--      sha256 = "1m1vpi2s22dqcq0fqhfp3skzkmsbmhzyiw2kh2dw6ii7qimy8zki";
--    };
--  }
--  {
--    goPackagePath  = "github.com/StackExchange/wmi";
--    fetch = {
--      type = "git";
--      url = "https://github.com/StackExchange/wmi";
--      rev =  "ea383cf3ba6ec950874b8486cd72356d007c768f";
--      sha256 = "1x3a3rdxccrzrnkld67p9ilm086v4w195rdhyw0bq39x1v1vzbln";
--    };
--  }
--  {
--    goPackagePath  = "github.com/cihub/seelog";
--    fetch = {
--      type = "git";
--      url = "https://github.com/cihub/seelog";
--      rev =  "d2c6e5aa9fbfdd1c624e140287063c7730654115";
--      sha256 = "0ab9kyrh51x1x71z37pwjsla0qv11a1qv697xafyc4r5nq5hds6p";
--    };
--  }
--  {
--    goPackagePath  = "github.com/davecgh/go-spew";
--    fetch = {
--      type = "git";
--      url = "https://github.com/davecgh/go-spew";
--      rev =  "346938d642f2ec3594ed81d874461961cd0faa76";
--      sha256 = "0d4jfmak5p6lb7n2r6yvf5p1zcw0l8j74kn55ghvr7zr7b7axm6c";
--    };
--  }
--  {
--    goPackagePath  = "github.com/go-ini/ini";
--    fetch = {
--      type = "git";
--      url = "https://github.com/go-ini/ini";
--      rev =  "74bdc99692c3408cb103221e38675ce8fda0a718";
--      sha256 = "0ad93rznilmd1hw20nlkr7ywi3sbd299mynf4db20k5yl34r3498";
--    };
--  }
--  {
--    goPackagePath  = "github.com/go-ole/go-ole";
--    fetch = {
--      type = "git";
--      url = "https://github.com/go-ole/go-ole";
--      rev =  "de8695c8edbf8236f30d6e1376e20b198a028d42";
--      sha256 = "084caxl71v8lgg475whj2pz9mij3wk3gpbh3pfyf2dm66b6xrq2k";
--    };
--  }
--  {
--    goPackagePath  = "github.com/gogo/protobuf";
--    fetch = {
--      type = "git";
--      url = "https://github.com/gogo/protobuf";
--      rev =  "d76fbc1373015ced59b43ac267f28d546b955683";
--      sha256 = "051a3imx2m7gpns8cjm1gckif9z6i4ik0svc1i8j7h86800c5rg0";
--    };
--  }
--  {
--    goPackagePath  = "github.com/golang/protobuf";
--    fetch = {
--      type = "git";
--      url = "https://github.com/golang/protobuf";
--      rev =  "1e59b77b52bf8e4b449a57e6f79f21226d571845";
--      sha256 = "19bkh81wnp6njg3931wky6hsnnl2d1ig20vfjxpv450sd3k6yys8";
--    };
--  }
--  {
--    goPackagePath  = "github.com/philhofer/fwd";
--    fetch = {
--      type = "git";
--      url = "https://github.com/philhofer/fwd";
--      rev =  "bb6d471dc95d4fe11e432687f8b70ff496cf3136";
--      sha256 = "1pg84khadh79v42y8sjsdgfb54vw2kzv7hpapxkifgj0yvcp30g2";
--    };
--  }
--  {
--    goPackagePath  = "github.com/pmezard/go-difflib";
--    fetch = {
--      type = "git";
--      url = "https://github.com/pmezard/go-difflib";
--      rev =  "792786c7400a136282c1664665ae0a8db921c6c2";
--      sha256 = "0c1cn55m4rypmscgf0rrb88pn58j3ysvc2d0432dp3c6fqg6cnzw";
--    };
--  }
--  {
--    goPackagePath  = "github.com/shirou/gopsutil";
--    fetch = {
--      type = "git";
--      url = "https://github.com/shirou/gopsutil";
--      rev =  "70a1b78fe69202d93d6718fc9e3a4d6f81edfd58";
--      sha256 = "04qbzj7r7ahq6s407lh9rb3xagbnaj5wp79siq49qkiz3101kfdb";
--    };
--  }
--  {
--    goPackagePath  = "github.com/shirou/w32";
--    fetch = {
--      type = "git";
--      url = "https://github.com/shirou/w32";
--      rev =  "bb4de0191aa41b5507caa14b0650cdbddcd9280b";
--      sha256 = "0xh5vqblhr2c3mlaswawx6nipi4rc2x73rbdvlkakmgi0nnl50m4";
--    };
--  }
--  {
--    goPackagePath  = "github.com/stretchr/testify";
--    fetch = {
--      type = "git";
--      url = "https://github.com/stretchr/testify";
--      rev =  "12b6f73e6084dad08a7c6e575284b177ecafbc71";
--      sha256 = "01f80s0q64pw5drfgqwwk1wfwwkvd2lhbs56lhhkff4ni83k73fd";
--    };
--  }
--  {
--    goPackagePath  = "github.com/tinylib/msgp";
--    fetch = {
--      type = "git";
--      url = "https://github.com/tinylib/msgp";
--      rev =  "362bfb3384d53ae4d5dd745983a4d70b6d23628c";
--      sha256 = "0b39cp417ndznkfwdqcbh89f9x3ml4rn7kf4l4als7vqrrwk7vrz";
--    };
--  }
--  {
--    goPackagePath  = "golang.org/x/sys";
--    fetch = {
--      type = "git";
--      url = "https://go.googlesource.com/sys";
--      rev =  "8f0908ab3b2457e2e15403d3697c9ef5cb4b57a9";
--      sha256 = "04va4pqygfzr89fx873k44bmivk7nybqalybi6q96lnn45h2scbr";
--    };
--  }
--  {
--    goPackagePath  = "gopkg.in/yaml.v2";
--    fetch = {
--      type = "git";
--      url = "https://github.com/go-yaml/yaml";
--      rev =  "cd8b52f8269e0feb286dfeef29f8fe4d5b397e0b";
--      sha256 = "1hj2ag9knxflpjibck0n90jrhsrqz7qvad4qnif7jddyapi9bqzl";
--    };
--  }
--]
-\ No newline at end of file
-diff --git a/pkgs/tools/networking/dd-agent/datadog-trace-agent.nix b/pkgs/tools/networking/dd-agent/datadog-trace-agent.nix
-deleted file mode 100644
-index bdd3491ed18f..000000000000
---- a/pkgs/tools/networking/dd-agent/datadog-trace-agent.nix
-+++ /dev/null
-@@ -1,25 +0,0 @@
--{ stdenv, fetchFromGitHub, buildGoPackage  }:
--
--buildGoPackage rec {
--  name = "datadog-trace-agent-${version}";
+ buildGoPackage rec {
+   name = "datadog-process-agent-${version}";
+-  # NOTE: this is 6.5.0 + https://github.com/DataDog/datadog-process-agent/pull/185
 -  version = "6.5.0";
--  owner   = "DataDog";
--  repo    = "datadog-trace-agent";
--
--  src = fetchFromGitHub {
--    inherit owner repo;
--    rev    = "6.5.0";
--    sha256 = "0xhhcdridilhdwpmr9h3cqg5w4fh87l1jhvzg34k30gdh0g81afw";
--  };
--
--  goDeps = ./datadog-trace-agent-deps.nix;
--  goPackagePath = "github.com/${owner}/${repo}";
--
--  meta = with stdenv.lib; {
--    description = "Live trace collector for the DataDog Agent v6";
--    homepage    = https://www.datadoghq.com;
--    license     = licenses.bsd3;
--    platforms   = platforms.all;
--    maintainers = with maintainers; [ rob ];
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4d6a06d651e9..f0e0e5729323 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16577,7 +16577,6 @@ in
-     pythonPackages = datadog-integrations-core {};
++  version = "6.10.0";
+   owner   = "DataDog";
+   repo    = "datadog-process-agent";
+ 
+   src = fetchFromGitHub {
+     inherit owner repo;
+-    rev    = "bd96c99c97e8639fd3ea72e61a492c0a74686abe";
+-    sha256 = "0afdf344256jivzhdv3k9n9i4aik1yr805dnrc2i3d4di9w8vg8c";
++    rev    = "${version}";
++    sha256 = "16lr1gp6n0aph8zikk5kmaib9i5b1jbndxlxfi84bd9f8lhvmkhk";
    };
-   datadog-process-agent = callPackage ../tools/networking/dd-agent/datadog-process-agent.nix { };
--  datadog-trace-agent = callPackage ../tools/networking/dd-agent/datadog-trace-agent.nix { };
-   datadog-integrations-core = extras: callPackage ../tools/networking/dd-agent/integrations-core.nix {
-     python = python27;
-     extraIntegrations = extras;
+ 
+   goDeps = ./datadog-process-agent-deps.nix;
