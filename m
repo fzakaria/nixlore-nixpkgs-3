@@ -1,40 +1,17 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qtbase: let build use gold linker if it wants, maybe works now
-Date: Fri, 01 Mar 2019 04:35:16 +0000
-Message-ID: <56561.patch.5937a19a0618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtbase: let build use gold linker if it wants, maybe works now
+Date: Fri, 01 Mar 2019 04:36:45 +0000
+Message-ID: <56561.c468539630@nixpkgs.nixlore.dev>
 In-Reply-To: <56561@nixpkgs.nixlore.dev>
 References: <56561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56561/commits/5937a19a061800a39af1b404e9654714f4380fc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56561#issuecomment-468539630
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/qt-5/modules/qtbase.nix | 4 ----
- 1 file changed, 4 deletions(-)
+cc @bkchr @adisbladis (author and sign-off on commit adding flags to disable using gold linker here)
 
-diff --git a/pkgs/development/libraries/qt-5/modules/qtbase.nix b/pkgs/development/libraries/qt-5/modules/qtbase.nix
-index f5f5c69455f5..92ac8a242013 100644
---- a/pkgs/development/libraries/qt-5/modules/qtbase.nix
-+++ b/pkgs/development/libraries/qt-5/modules/qtbase.nix
-@@ -301,7 +301,6 @@ stdenv.mkDerivation {
-       then
-         [
-           "-platform macx-clang"
--          "-no-use-gold-linker"
-           "-no-fontconfig"
-           "-qt-freetype"
-           "-qt-libpng"
-@@ -329,9 +328,6 @@ stdenv.mkDerivation {
-           "-glib"
-           "-system-libjpeg"
-           "-system-libpng"
--          # gold linker of binutils 2.28 generates duplicate symbols
--          # TODO: remove for newer version of binutils
--          "-no-use-gold-linker"
-         ]
-         ++ lib.optional withGtk3 "-gtk"
-         ++ lib.optional (compareVersion "5.9.0" >= 0) "-inotify"
+Err, this commit: 7132cbd598f01f34aae27d97583fa1b8b40a88b4 :)
