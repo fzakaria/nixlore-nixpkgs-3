@@ -1,15 +1,19 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "leenaars" <leenaars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hackertyper: init at 1.1
-Date: Fri, 01 Mar 2019 05:50:52 +0000
-Message-ID: <56401.c468551287@nixpkgs.nixlore.dev>
-In-Reply-To: <56401@nixpkgs.nixlore.dev>
-References: <56401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Thonny: 3.0.5 -> 3.1.2
+Date: Fri, 01 Mar 2019 07:19:33 +0000
+Message-ID: <56434.rc261499979@nixpkgs.nixlore.dev>
+In-Reply-To: <56434.rc260505538@nixpkgs.nixlore.dev>
+References: <56434@nixpkgs.nixlore.dev> <56434.rc260505538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56401#issuecomment-468551287
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56434#discussion_r261499979
+X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hash is wrong, probably wasn't updated when moving from 1.1 to the latest git.  Or however it happened, it seems wrong now--`nix-prefetch-url -A hackertyper.src` from your nixpkgs source tree will produce the correct hash.
+> diff --git a/pkgs/development/python-modules/asttokens/1.6.nix b/pkgs/development/python-modules/asttokens/1.6.nix
+> @@ -0,0 +1,39 @@
+> +{ lib, fetchPypi, buildPythonPackage, pythonOlder, isPyPy
+
+No, this was a commit error.
