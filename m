@@ -1,15 +1,29 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix include path of libffi used in GHC build
-Date: Fri, 01 Mar 2019 12:23:49 +0000
-Message-ID: <56573.c468648265@nixpkgs.nixlore.dev>
-In-Reply-To: <56573@nixpkgs.nixlore.dev>
-References: <56573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] toybox: install all binary links in one directory
+Date: Fri, 01 Mar 2019 12:29:06 +0000
+Message-ID: <56556.c468649487@nixpkgs.nixlore.dev>
+In-Reply-To: <56556@nixpkgs.nixlore.dev>
+References: <56556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56573#issuecomment-468648265
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56556#issuecomment-468649487
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No. I could merge it manually, but I don't think it's necessary since the original patch that you were fixing here has never been merged into the release branch either.
+You need this to make it work correctly:
+```diff
+diff --git a/pkgs/tools/misc/toybox/default.nix b/pkgs/tools/misc/toybox/default.nix
+index ef493de609c..fe6732fa10f 100644
+--- a/pkgs/tools/misc/toybox/default.nix
++++ b/pkgs/tools/misc/toybox/default.nix
+@@ -43,7 +43,7 @@ stdenv.mkDerivation rec {
+     make oldconfig
+   '';
+ 
+-  makeFlags = [ "PREFIX=$(out)" ] ++ lib.optional enableStatic "LDFLAGS=--static";
++  makeFlags = [ "PREFIX=$(out)/bin" ] ++ lib.optional enableStatic "LDFLAGS=--static";
+ 
+   installTargets = "install_flat";
+ ```
