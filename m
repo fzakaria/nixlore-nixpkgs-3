@@ -1,39 +1,40 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linux_testing_bcachefs: 4.20.2019.02.20 -> 4.20.2019.03.13
-Date: Fri, 01 Mar 2019 03:51:41 +0000
-Message-ID: <56560.patch.143cf54f8118@nixpkgs.nixlore.dev>
-In-Reply-To: <56560@nixpkgs.nixlore.dev>
-References: <56560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qtbase: let build use gold linker if it wants, maybe works now
+Date: Fri, 01 Mar 2019 04:35:15 +0000
+Message-ID: <56561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56560/commits/143cf54f81185b0527a81fca4323657f6203a334
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56561
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-index 53478d92dcc8..4b9afba0ea92 100644
---- a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-@@ -1,13 +1,13 @@
- { stdenv, buildPackages, fetchgit, perl, buildLinux, ... } @ args:
- 
- buildLinux (args // rec {
--  version = "4.20.2019.02.20";
-+  version = "4.20.2019.03.13";
-   modDirVersion = "4.20.0";
- 
-   src = fetchgit {
-     url = "https://evilpiepirate.org/git/bcachefs.git";
--    rev = "2d1aed5672ad55f86544cb5352560d5395012136";
--    sha256 = "0b4swx0z36y4gglkjwxn3x1q0wknv4k2lbprhbing3ms0d45z9f2";
-+    rev = "986543d24e08a0c0308472403b230d546e7ecbbb";
-+    sha256 = "07h9l47wijhlx3xnyxnj8kv1zb9yf2x0gag8n606yq6wn9r523hv";
-   };
- 
-   extraConfig = "BCACHEFS_FS m";
+Remove configure flags forcing qtbase to not use gold linker,
+inspired by comment above the flag indicating this is likely specific
+to binutils 2.28 (we're currently on 2.31).
+
+Builds for me as does the package set for my day-to-day NixOS system,
+so if there's a problem it's not causing complete breakage.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56561
+base-commit: e416d2f8b9ac47ee5c35f5029f7eeca91dbadf35
