@@ -1,16 +1,16 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wireless-tools: 30.pre2 -> 30.pre9
-Date: Fri, 01 Mar 2019 02:51:22 +0000
-Message-ID: <56559@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wireless-tools: 30.pre2 -> 30.pre9
+Date: Fri, 01 Mar 2019 02:51:23 +0000
+Message-ID: <56559.patch.67f904856af4@nixpkgs.nixlore.dev>
+In-Reply-To: <56559@nixpkgs.nixlore.dev>
+References: <56559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56559/commits/67f904856af47117302472a2bb172e364db1ade8
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 * 30.pre2 source is no longer available, apparently
 
@@ -60,23 +60,39 @@ here's the diff from pre2 to pre9's CHANGELOG.h:
     o Propagate error codes out of main for get [iwconfig/iwlist/iwspy]
     	(From Guus Sliepen <guus@debian.org>)
     o Remove spurious commands from Czech iwconfig manpage.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../os-specific/linux/wireless-tools/default.nix | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56559
-base-commit: 898870824d708fac857479f755ab38a657905abc
+diff --git a/pkgs/os-specific/linux/wireless-tools/default.nix b/pkgs/os-specific/linux/wireless-tools/default.nix
+index f883bf0d2262..687bb7647cf8 100644
+--- a/pkgs/os-specific/linux/wireless-tools/default.nix
++++ b/pkgs/os-specific/linux/wireless-tools/default.nix
+@@ -1,17 +1,21 @@
+ {stdenv, fetchurl}:
+ 
+ stdenv.mkDerivation rec {
+-  name = "wireless-tools-${version}";
+-  version = "30.pre2";
++  pname = "wireless-tools";
++  version = "30.pre9";
+ 
+   src = fetchurl {
+     url = "http://www.hpl.hp.com/personal/Jean_Tourrilhes/Linux/wireless_tools.${version}.tar.gz";
+-    sha256 = "01lgf592nk8fnk7l5afqvar4szkngwpgcv4xh58qsg9wkkjlhnls";
++    sha256 = "0qscyd44jmhs4k32ggp107hlym1pcyjzihiai48xs7xzib4wbndb";
+   };
+ 
+-  preBuild = "
+-    makeFlagsArray=(PREFIX=$out CC=$CC LDCONFIG=: AR=$AR RANLIB=$RANLIB)
+-  ";
++  makeFlags = [
++    "PREFIX=${placeholder "out"}"
++    "CC:=$(CC)"
++    "AR:=$(AR)"
++    "RANLIB:=$(RANLIB)"
++    "LDCONFIG=:"
++  ];
+ 
+   meta = {
+     platforms = stdenv.lib.platforms.linux;
