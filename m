@@ -1,15 +1,21 @@
-From: "sgraf812" <sgraf812@users.noreply.github.com>
+From: "jakubgs" <jakubgs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix include path of libffi used in GHC build
-Date: Fri, 01 Mar 2019 12:18:19 +0000
-Message-ID: <56573.c468646995@nixpkgs.nixlore.dev>
-In-Reply-To: <56573@nixpkgs.nixlore.dev>
-References: <56573@nixpkgs.nixlore.dev>
+Subject: Make it easy for nix-copy-closure copy all contents of /nix/store
+Date: Fri, 01 Mar 2019 12:22:36 +0000
+Message-ID: <56574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56573#issuecomment-468646995
-X-GitHub-Login: sgraf812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56574
+X-GitHub-Login: jakubgs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Forgive my ignorance, but will this also be merged into 18.09?
+Currently in order to copy all contents of my `/nix/store` to another machine I have to do a clumsy:
+```
+find /nix/store/ -mindepth 1 -maxdepth 1 -not -name '.links' | \
+  xargs nix-copy-closure --to user@host.example.org
+```
+Something like a special `--all` or positional `all` argument to copy all contents of the store would make things much simpler. I'm just guessing but this is probably the main use case of `nix-copy-closure`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/56574
