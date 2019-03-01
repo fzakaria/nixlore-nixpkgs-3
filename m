@@ -1,36 +1,55 @@
-From: "Pierre Bourdon" <delroth@gmail.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tpm2-tss: 2.2.0 -> 2.2.1
-Date: Fri, 01 Mar 2019 00:26:34 +0000
-Message-ID: <56554.patch.b5d341e7f998@nixpkgs.nixlore.dev>
-In-Reply-To: <56554@nixpkgs.nixlore.dev>
-References: <56554@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/12] Initial WebAssembly/WASI cross-compilation support
+Date: Fri, 01 Mar 2019 00:27:42 +0000
+Message-ID: <56555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56554/commits/b5d341e7f9982b753c14e4326305012d493c4cd5
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56555
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/tpm2-tss/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/tpm2-tss/default.nix b/pkgs/development/libraries/tpm2-tss/default.nix
-index 0ea8107cad1b..d7dd0f76cd59 100644
---- a/pkgs/development/libraries/tpm2-tss/default.nix
-+++ b/pkgs/development/libraries/tpm2-tss/default.nix
-@@ -4,11 +4,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tpm2-tss";
--  version = "2.2.0";
-+  version = "2.2.1";
- 
-   src = fetchurl {
-     url = "https://github.com/tpm2-software/${pname}/releases/download/${version}/${pname}-${version}.tar.gz";
--    sha256 = "10r5wgrq21p0y700gh5iirh26pc5gsaib2b8b2nzmbr27apiw4y9";
-+    sha256 = "194k0gg75ygclwhb205zr26qrnx4hsik7pbazs39yf15js55bksv";
-   };
- 
-   nativeBuildInputs = [
+Need to add LLVM 8 to get this working. Can compile basic C programs. Things like C++ are unfortunately not supported right now.
+
+/cc @ElvishJerricco
+
+Test case:
+```
+with import <nixpkgs> {
+  crossSystem = (import <nixpkgs/lib>).systems.examples.wasi32;
+};
+let
+  cpp = builtins.toFile "test.c++" ''
+    #include <iostream>
+
+    int main() {
+      std::cout << "Hello world!" << std::endl;
+    }
+  '';
+in runCommandCC "cross-test" {} ''
+      $CXX -o test ${cpp}
+      ${stdenv.hostPlatform.emulator buildPackages} test > $out
+''
+```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56555
+base-commit: 84d00355e8b288a0700ea1590897b75297ec3877
