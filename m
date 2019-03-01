@@ -1,56 +1,42 @@
 From: "John Ericson" <git@JohnEricson.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] stdenv, compiler-rt: Compress WASI conditionals
-Date: Fri, 01 Mar 2019 00:27:48 +0000
-Message-ID: <56555.patch.1a7a96a093c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] compiler-rt: Don't try to build a test executable
+Date: Fri, 01 Mar 2019 00:27:49 +0000
+Message-ID: <56555.patch.9044f57d183d@nixpkgs.nixlore.dev>
 In-Reply-To: <56555@nixpkgs.nixlore.dev>
 References: <56555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56555/commits/1a7a96a093c8c3ee25ab18e36473394e1e2a5b0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56555/commits/9044f57d183dcf2443df52ccc58911970171584d
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Got this trick from stack overflow to avoid needing compiler-rt to link
+the test exe before building compiler-rt. a static lib isn't linked at
+all, and so breaks the cycle.
 ---
- pkgs/development/compilers/llvm/8/compiler-rt.nix | 4 +---
- pkgs/stdenv/generic/default.nix                   | 5 +----
- 2 files changed, 2 insertions(+), 7 deletions(-)
+ pkgs/development/compilers/llvm/8/compiler-rt.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/compilers/llvm/8/compiler-rt.nix b/pkgs/development/compilers/llvm/8/compiler-rt.nix
-index 3e225626aa6d..33eef4358256 100644
+index 33eef4358256..2b591cc94aff 100644
 --- a/pkgs/development/compilers/llvm/8/compiler-rt.nix
 +++ b/pkgs/development/compilers/llvm/8/compiler-rt.nix
-@@ -53,15 +53,13 @@ stdenv.mkDerivation rec {
-   '';
- 
-   # Hack around weird upsream RPATH bug
--  postInstall = stdenv.lib.optionalString stdenv.isDarwin ''
-+  postInstall = stdenv.lib.optionalString (stdenv.hostPlatform.isDarwin || stdenv.hostPlatform.isWasm) ''
-     ln -s "$out/lib"/*/* "$out/lib"
-   '' + stdenv.lib.optionalString (stdenv.hostPlatform.useLLVM or false) ''
-     ln -s $out/lib/*/clang_rt.crtbegin-*.o $out/lib/crtbegin.o
-     ln -s $out/lib/*/clang_rt.crtend-*.o $out/lib/crtend.o
-     ln -s $out/lib/*/clang_rt.crtbegin_shared-*.o $out/lib/crtbeginS.o
+@@ -19,6 +19,8 @@ stdenv.mkDerivation rec {
+     "-DCOMPILER_RT_BUILD_LIBFUZZER=OFF"
+     "-DCOMPILER_RT_BUILD_PROFILE=OFF"
+     "-DCOMPILER_RT_BAREMETAL_BUILD=ON"
++    #https://stackoverflow.com/questions/53633705/cmake-the-c-compiler-is-not-able-to-compile-a-simple-test-program
++    "-DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY"
+     "-DCMAKE_SIZEOF_VOID_P=${toString (stdenv.hostPlatform.parsed.cpu.bits / 8)}"
+   ] ++ stdenv.lib.optionals stdenv.hostPlatform.isMusl [
+     "-DCOMPILER_RT_BUILD_SANITIZERS=OFF"
+@@ -62,7 +64,5 @@ stdenv.mkDerivation rec {
      ln -s $out/lib/*/clang_rt.crtend_shared-*.o $out/lib/crtendS.o
--  '' + stdenv.lib.optionalString stdenv.hostPlatform.isWasm ''
--    ln -s $out/lib/*/* $out/lib
    '';
  
-   NIX_LDFLAGS = stdenv.lib.optionalString stdenv.hostPlatform.isWasm "--allow-undefined --no-entry";
-diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
-index ed022422c26e..1ef2ab52029b 100644
---- a/pkgs/stdenv/generic/default.nix
-+++ b/pkgs/stdenv/generic/default.nix
-@@ -88,10 +88,7 @@ let
-       # there (yet?) so it goes here until then.
-       preHook = preHook+ lib.optionalString buildPlatform.isDarwin ''
-         export NIX_BUILD_DONT_SET_RPATH=1
--      '' + lib.optionalString hostPlatform.isDarwin ''
--        export NIX_DONT_SET_RPATH=1
--        export NIX_NO_SELF_RPATH=1
--      '' + lib.optionalString (hostPlatform.parsed.kernel.execFormat != lib.systems.parse.execFormats.elf && hostPlatform.parsed.kernel.execFormat != lib.systems.parse.execFormats.macho) ''
-+      '' + lib.optionalString (hostPlatform.isDarwin || (hostPlatform.parsed.kernel.execFormat != lib.systems.parse.execFormats.elf && hostPlatform.parsed.kernel.execFormat != lib.systems.parse.execFormats.macho)) ''
-         export NIX_DONT_SET_RPATH=1
-         export NIX_NO_SELF_RPATH=1
-       ''
+-  NIX_LDFLAGS = stdenv.lib.optionalString stdenv.hostPlatform.isWasm "--allow-undefined --no-entry";
+-
+   enableParallelBuilding = true;
+ }
