@@ -1,59 +1,37 @@
-From: "hhm" <heehooman+vcs-ci@gmail.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] toybox: install all binary links in one directory
-Date: Fri, 01 Mar 2019 01:01:44 +0000
-Message-ID: <56556.patch.84f22dd86224@nixpkgs.nixlore.dev>
-In-Reply-To: <56556@nixpkgs.nixlore.dev>
-References: <56556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] redmine: 3.4.8 -> 3.4.9 & 4.0.1 -> 4.0.2
+Date: Fri, 01 Mar 2019 01:56:49 +0000
+Message-ID: <56557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56556/commits/84f22dd862242118ea8e75e7dbde3b30e4dddf99
-X-GitHub-Login: hhm0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56557
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also...
-- removes an unused parameter
-- patches all shebangs, not just those in "scripts" dir
-- add "which" to checkInputs for debug mode tests
----
- pkgs/tools/misc/toybox/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Minor version bump. I guess technically at this point this is a 19.03 backport as well.
 
-diff --git a/pkgs/tools/misc/toybox/default.nix b/pkgs/tools/misc/toybox/default.nix
-index 5a979be249e7..98fa06bccfd6 100644
---- a/pkgs/tools/misc/toybox/default.nix
-+++ b/pkgs/tools/misc/toybox/default.nix
-@@ -1,5 +1,5 @@
- {
--  stdenv, lib, fetchFromGitHub, buildPackages,
-+  stdenv, lib, fetchFromGitHub, which,
-   enableStatic ? false,
-   enableMinimal ? false,
-   extraConfig ? ""
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = lib.optionals enableStatic [ stdenv.cc.libc stdenv.cc.libc.static ];
- 
--  postPatch = "patchShebangs scripts";
-+  postPatch = "patchShebangs .";
- 
-   inherit extraConfig;
-   passAsFile = [ "extraConfig" ];
-@@ -43,12 +43,15 @@ stdenv.mkDerivation rec {
-     make oldconfig
-   '';
- 
--  makeFlags = [ "PREFIX=$(out)" ] ++ lib.optional enableStatic "LDFLAGS=--static";
-+  makeFlags = [ "PREFIX=$(out)/bin" ] ++ lib.optional enableStatic "LDFLAGS=--static";
-+
-+  installTargets = "install_flat";
- 
-   # tests currently (as of 0.8.0) get stuck in an infinite loop...
-   # ...this is fixed in latest git, so doCheck can likely be enabled for next release
-   # see https://github.com/landley/toybox/commit/b928ec480cd73fd83511c0f5ca786d1b9f3167c3
-   #doCheck = true;
-+  checkInputs = [ which ]; # used for tests with checkFlags = [ "DEBUG=true" ];
-   checkTarget = "tests";
- 
-   meta = with stdenv.lib; {
+http://www.redmine.org/projects/redmine/wiki/Changelog_3_4
+http://www.redmine.org/projects/redmine/wiki/Changelog_4_0
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56557
+base-commit: 898870824d708fac857479f755ab38a657905abc
