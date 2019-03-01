@@ -1,53 +1,40 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] libosinfo: 1.2.0 -> 1.4.0
-Date: Fri, 01 Mar 2019 21:31:22 +0000
-Message-ID: <56598.patch.1831d2c53109@nixpkgs.nixlore.dev>
-In-Reply-To: <56598@nixpkgs.nixlore.dev>
-References: <56598@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tinc_pre: fix error after openssl upgrade
+Date: Fri, 01 Mar 2019 21:38:19 +0000
+Message-ID: <56599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56598/commits/1831d2c53109fd57eb9e9604280ecb19c27de24d
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56599
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libosinfo/default.nix | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/libosinfo/default.nix b/pkgs/development/libraries/libosinfo/default.nix
-index e0f3be230709..e947ec22bf84 100644
---- a/pkgs/development/libraries/libosinfo/default.nix
-+++ b/pkgs/development/libraries/libosinfo/default.nix
-@@ -3,11 +3,11 @@
- }:
- 
- stdenv.mkDerivation rec {
--  name = "libosinfo-1.2.0";
-+  name = "libosinfo-1.4.0";
- 
-   src = fetchurl {
-     url = "https://releases.pagure.org/libosinfo/${name}.tar.gz";
--    sha256 = "0y2skfrcg38y212qqd26vs3sg566j3qnsgvvm23pfi4j7z7ly9gf";
-+    sha256 = "0ra1p2rnnwkq0181ayn0l0rs1pvk4a0i8fa08nqjfmqs5fl637m2";
-   };
- 
-   outputs = [ "out" "dev" "devdoc" ];
-@@ -20,16 +20,6 @@ stdenv.mkDerivation rec {
- 
-   patches = [
-     ./osinfo-db-data-dir.patch
--    # Fix bug causing tests to fail (and presumably the real scenarios they're representative of)
--    # using upstream commits:
--    (fetchpatch {
--      url = "https://gitlab.com/libosinfo/libosinfo/commit/b9cb227842948b1b2289cdd3e9b8d925664c2ee7.patch";
--      sha256 = "0nj0wmibq52j8qbzmxfzj76fpkqjs18kssbb9lmfhz16s30darbw";
--    })
--    (fetchpatch {
--      url = "https://gitlab.com/libosinfo/libosinfo/commit/e6168463f4fc659b9827b5c8694dc1c6d7d5239a.patch";
--      sha256 = "135yfhjm2wxip5dnng3r9k9igfhdi1083ys4a4f3ipjxfskcs9rv";
--    })
-   ];
- 
-   postPatch = ''
+With the openssl upgrade to 1.0.2r / 1.1.1b the tinc pre-release version
+stopped working due to a bug in tinc where an encryption function was
+used during decryption. I submitted a patch upstream [1] but that wasn't
+released yet.
+
+[1] http://git.tinc-vpn.org/git/browse?p=tinc;a=commit;h=2b0aeec02d64bb4724da9ff1dbc19b7d35d7c904
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS tested on 18.03 & compiled on 18.09
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56599
+base-commit: 9edb85130841e0e3b18f68564b68398a343cd230
