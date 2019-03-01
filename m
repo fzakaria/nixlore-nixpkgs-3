@@ -1,17 +1,15 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/plasma5: add xdg-user-dirs to create user directories
-Date: Fri, 01 Mar 2019 08:50:49 +0000
-Message-ID: <56553.r209476883@nixpkgs.nixlore.dev>
-In-Reply-To: <56553@nixpkgs.nixlore.dev>
-References: <56553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python: qiskit: 0.6.1 -> 0.7.3
+Date: Fri, 01 Mar 2019 08:56:56 +0000
+Message-ID: <56078.c468592602@nixpkgs.nixlore.dev>
+In-Reply-To: <56078@nixpkgs.nixlore.dev>
+References: <56078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56553#pullrequestreview-209476883
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56078#issuecomment-468592602
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bkchr <bkchr@users.noreply.github.com>
+scikit-build seems to be failing again :(
