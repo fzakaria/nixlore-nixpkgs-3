@@ -1,62 +1,37 @@
-From: "Johan Thomsen" <jth@dbc.dk>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/kubernetes: minor module fixes
-Date: Fri, 01 Mar 2019 19:34:04 +0000
-Message-ID: <56589.patch.80c4fd4f8570@nixpkgs.nixlore.dev>
-In-Reply-To: <56589@nixpkgs.nixlore.dev>
-References: <56589@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-synapse: 0.99.1.1 -> 0.99.2
+Date: Fri, 01 Mar 2019 19:38:25 +0000
+Message-ID: <56590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56589/commits/80c4fd4f8570bd921a44245e740b68256588ab1a
-X-GitHub-Login: johanot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56590
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- mkDefault etcd instance name
-- make sure ca-cert in mkKubeConfig can be overriden
-- fix controller-manager "tls-private-key-file" flag name
----
- nixos/modules/services/cluster/kubernetes/apiserver.nix         | 2 +-
- .../modules/services/cluster/kubernetes/controller-manager.nix  | 2 +-
- nixos/modules/services/cluster/kubernetes/default.nix           | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/cluster/kubernetes/apiserver.nix b/nixos/modules/services/cluster/kubernetes/apiserver.nix
-index 81e45b417de3..455d02396040 100644
---- a/nixos/modules/services/cluster/kubernetes/apiserver.nix
-+++ b/nixos/modules/services/cluster/kubernetes/apiserver.nix
-@@ -350,7 +350,7 @@ in
-           listenPeerUrls = mkDefault ["https://0.0.0.0:2380"];
-           advertiseClientUrls = mkDefault ["https://${top.masterAddress}:2379"];
-           initialCluster = mkDefault ["${top.masterAddress}=https://${top.masterAddress}:2380"];
--          name = top.masterAddress;
-+          name = mkDefault top.masterAddress;
-           initialAdvertisePeerUrls = mkDefault ["https://${top.masterAddress}:2380"];
-         };
- 
-diff --git a/nixos/modules/services/cluster/kubernetes/controller-manager.nix b/nixos/modules/services/cluster/kubernetes/controller-manager.nix
-index dff97f144d55..060fd9b78db6 100644
---- a/nixos/modules/services/cluster/kubernetes/controller-manager.nix
-+++ b/nixos/modules/services/cluster/kubernetes/controller-manager.nix
-@@ -131,7 +131,7 @@ in
-           ${optionalString (cfg.tlsCertFile!=null)
-             "--tls-cert-file=${cfg.tlsCertFile}"} \
-           ${optionalString (cfg.tlsKeyFile!=null)
--            "--tls-key-file=${cfg.tlsKeyFile}"} \
-+            "--tls-private-key-file=${cfg.tlsKeyFile}"} \
-           ${optionalString (elem "RBAC" top.apiserver.authorizationMode)
-             "--use-service-account-credentials"} \
-           ${optionalString (cfg.verbosity != null) "--v=${toString cfg.verbosity}"} \
-diff --git a/nixos/modules/services/cluster/kubernetes/default.nix b/nixos/modules/services/cluster/kubernetes/default.nix
-index 375e33e91b5a..3e53d18f8bbf 100644
---- a/nixos/modules/services/cluster/kubernetes/default.nix
-+++ b/nixos/modules/services/cluster/kubernetes/default.nix
-@@ -10,7 +10,7 @@ let
-     kind = "Config";
-     clusters = [{
-       name = "local";
--      cluster.certificate-authority = cfg.caFile;
-+      cluster.certificate-authority = conf.caFile or cfg.caFile;
-       cluster.server = conf.server;
-     }];
-     users = [{
+All tests are passing and my instance is running fine with this new version.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+CC package maintainers: @Ralith @roblabla @Ekleog
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56590
+base-commit: eef63417d46c2b093ecce0bf07411a2ae0bbbb1e
