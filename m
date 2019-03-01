@@ -1,31 +1,40 @@
-From: "Petr Kracik" <petrkr@petrkr.net>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] trezor-cipiher-key-value: changed license to GPLv3
-Date: Thu, 28 Feb 2019 23:56:50 +0000
-Message-ID: <56551.patch.85a5eae408ff@nixpkgs.nixlore.dev>
-In-Reply-To: <56551@nixpkgs.nixlore.dev>
-References: <56551@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pantheon.elementary-screenshot-tool: fix conceal text
+Date: Fri, 01 Mar 2019 00:06:55 +0000
+Message-ID: <56552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56551/commits/85a5eae408ff6fa668061961c7efc3dbf255d242
-X-GitHub-Login: petrkr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56552
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/trezor-cipher-key-value/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+The text concealment feature wasn't working.
+I recall my main concern before was that I didn't want to expose this font at all.
+But whatever I thought I was doing before wasn't working.
 
-diff --git a/pkgs/tools/misc/trezor-cipher-key-value/default.nix b/pkgs/tools/misc/trezor-cipher-key-value/default.nix
-index 570caba697d4..a5dc1a0756d2 100644
---- a/pkgs/tools/misc/trezor-cipher-key-value/default.nix
-+++ b/pkgs/tools/misc/trezor-cipher-key-value/default.nix
-@@ -30,7 +30,7 @@ buildGoPackage rec {
-   meta = with stdenv.lib; {
-     description = "Pipeline utlility to encrypt/decrypt values using TREZOR device";
-     homepage = https://www.github.com/xaionaro-go/trezorCipherKeyValue;
--    license = stdenv.lib.licenses.unfree;
-+    license = stdenv.lib.licenses.gpl3;
-     maintainers = with maintainers; [ petrkr ];
-     platforms = platforms.linux;
-   };
+###### Concealed Screenshot
+
+![screenshot from 2019-02-28 18 58 27](https://user-images.githubusercontent.com/28888242/53607206-a5e6da80-3bb5-11e9-800b-b1a96a0782ac.png)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56552
+base-commit: b6fae7b9934cf7c5664461455efa5df1fe901cff
