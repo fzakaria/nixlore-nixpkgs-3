@@ -1,40 +1,63 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] libiconv: get just headers from wasilibc
-Date: Fri, 01 Mar 2019 00:27:50 +0000
-Message-ID: <56555.patch.721832f97ec9@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] libcxxabi: apply libcxxabi-wasm patch
+Date: Fri, 01 Mar 2019 00:27:51 +0000
+Message-ID: <56555.patch.a4cfd5000446@nixpkgs.nixlore.dev>
 In-Reply-To: <56555@nixpkgs.nixlore.dev>
 References: <56555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56555/commits/721832f97ec96a4fd34549eada8c58314a457f9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56555/commits/a4cfd500044617059d0cfbe804c6814151f7c7e4
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/llvm/8/libc++abi.nix  |  3 ++-
+ .../compilers/llvm/8/libcxxabi-wasm.patch        | 16 ++++++++++++++++
+ 2 files changed, 18 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/compilers/llvm/8/libcxxabi-wasm.patch
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dae73418e203..fe39c4ec3306 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10311,7 +10311,7 @@ in
-     else if stdenv.targetPlatform.useiOSPrebuilt then targetPackages.darwin.iosSdkPkgs.libraries or darwin.iosSdkPkgs.libraries
-     else if name == "libSystem" then targetPackages.darwin.xcode
-     else if name == "nblibc" then targetPackages.netbsdCross.libc
--    else if name == "wasilibc" then targetPackages.wasilibc
-+    else if name == "wasilibc" then targetPackages.wasilibc or wasilibc
-     else throw "Unknown libc ${name}";
+diff --git a/pkgs/development/compilers/llvm/8/libc++abi.nix b/pkgs/development/compilers/llvm/8/libc++abi.nix
+index 8a5e1d32c42c..bb5b368267f2 100644
+--- a/pkgs/development/compilers/llvm/8/libc++abi.nix
++++ b/pkgs/development/compilers/llvm/8/libc++abi.nix
+@@ -13,7 +13,6 @@ stdenv.mkDerivation {
+     "-DLLVM_ENABLE_LIBCXX=ON"
+     "-DLIBCXXABI_USE_LLVM_UNWINDER=ON"
+   ] ++ stdenv.lib.optionals stdenv.hostPlatform.isWasm [
+-    "-DUNIX=ON"
+     "-DLIBCXXABI_ENABLE_THREADS=OFF"
+     "-DLIBCXXABI_ENABLE_EXCEPTIONS=OFF"
+   ] ++ stdenv.lib.optionals (!enableShared) [
+@@ -30,6 +29,8 @@ stdenv.mkDerivation {
+     export TRIPLE=x86_64-apple-darwin
+   '' + stdenv.lib.optionalString stdenv.hostPlatform.isMusl ''
+     patch -p1 -d $(ls -d libcxx-*) -i ${../libcxx-0001-musl-hacks.patch}
++  '' + stdenv.lib.optionalString stdenv.hostPlatform.isWasm ''
++    patch -p1 -d $(ls -d llvm-*) -i ${./libcxxabi-wasm.patch}
+   '';
  
-   libcCross = assert stdenv.targetPlatform != stdenv.buildPlatform; libcCrossChooser stdenv.targetPlatform.libc;
-@@ -11402,7 +11402,7 @@ in
-   # We also provide `libiconvReal`, which will always be a standalone libiconv,
-   # just in case you want it regardless of platform.
-   libiconv =
--    if (stdenv.hostPlatform.libc == "glibc" || stdenv.hostPlatform.libc == "musl")
-+    if lib.elem stdenv.hostPlatform.libc ["glibc" "musl" "wasilibc"]
-       then glibcIconv (if stdenv.hostPlatform != stdenv.buildPlatform
-                        then libcCross
-                        else stdenv.cc.libc)
+   installPhase = if stdenv.isDarwin
+diff --git a/pkgs/development/compilers/llvm/8/libcxxabi-wasm.patch b/pkgs/development/compilers/llvm/8/libcxxabi-wasm.patch
+new file mode 100644
+index 000000000000..4ebfe46aa813
+--- /dev/null
++++ b/pkgs/development/compilers/llvm/8/libcxxabi-wasm.patch
+@@ -0,0 +1,16 @@
++diff --git a/cmake/modules/HandleLLVMOptions.cmake b/cmake/modules/HandleLLVMOptions.cmake
++index 15497d405e0..33f7f18193a 100644
++--- a/cmake/modules/HandleLLVMOptions.cmake
+++++ b/cmake/modules/HandleLLVMOptions.cmake
++@@ -127,7 +127,10 @@ else(WIN32)
++       set(LLVM_HAVE_LINK_VERSION_SCRIPT 1)
++     endif()
++   else(FUCHSIA OR UNIX)
++-    MESSAGE(SEND_ERROR "Unable to determine platform")
+++    if(${CMAKE_SYSTEM_NAME} MATCHES "Wasi")
+++    else()
+++      MESSAGE(SEND_ERROR "Unable to determine platform")
+++    endif()
++   endif(FUCHSIA OR UNIX)
++ endif(WIN32)
++ 
