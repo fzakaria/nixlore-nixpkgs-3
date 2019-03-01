@@ -1,19 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "zachcoyle" <zachcoyle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] [18.09] Keybase updates
-Date: Fri, 01 Mar 2019 18:37:28 +0000
-Message-ID: <55429.c468765964@nixpkgs.nixlore.dev>
-In-Reply-To: <55429@nixpkgs.nixlore.dev>
-References: <55429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: init vim-prettier
+Date: Fri, 01 Mar 2019 21:50:40 +0000
+Message-ID: <55242.c468824149@nixpkgs.nixlore.dev>
+In-Reply-To: <55242@nixpkgs.nixlore.dev>
+References: <55242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55429#issuecomment-468765964
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55242#issuecomment-468824149
+X-GitHub-Login: zachcoyle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kalbasit Incoming in a moment 
-
-I wasn't sure what would be the best state to have `18.09` in for keybase.
-I guess having just kbfs outdated instead of everything would be better.
-We should probably fix https://github.com/NixOS/nixpkgs/pull/55679 soon, but it's not a discussion for `18.09`
+Closing this since I started using ALE instead.  Might revisit this later
