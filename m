@@ -1,21 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/nextcloud: Update recommended nginx settings
-Date: Fri, 01 Mar 2019 23:19:25 +0000
-Message-ID: <56496.rc261788659@nixpkgs.nixlore.dev>
-In-Reply-To: <56496.rc261469652@nixpkgs.nixlore.dev>
-References: <56496@nixpkgs.nixlore.dev> <56496.rc261469652@nixpkgs.nixlore.dev>
+Subject: Re: LLVM 8 (currently on -rc3)
+Date: Fri, 01 Mar 2019 23:37:39 +0000
+Message-ID: <56490.c468849334@nixpkgs.nixlore.dev>
+In-Reply-To: <56490@nixpkgs.nixlore.dev>
+References: <56490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56496#discussion_r261788659
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56490#issuecomment-468849334
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-> @@ -360,7 +361,7 @@ in {
->  
->        services.phpfpm = {
->          phpOptions = phpOptionsExtensions;
-
-Done, both moved to pool
+This looks to have been already tackled as part of https://github.com/NixOS/nixpkgs/pull/56555 -- modulo bumping to rc3 but that's generally easy once the new version is otherwise working :).
