@@ -1,17 +1,32 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtbase: let build use gold linker if it wants, maybe works now
-Date: Fri, 01 Mar 2019 08:49:37 +0000
-Message-ID: <56561.r209476435@nixpkgs.nixlore.dev>
-In-Reply-To: <56561@nixpkgs.nixlore.dev>
-References: <56561@nixpkgs.nixlore.dev>
+Subject: pythonPackages.wxPython: doesn't build on master
+Date: Fri, 01 Mar 2019 10:00:56 +0000
+Message-ID: <56569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56561#pullrequestreview-209476435
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56569
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Issue description
 
-Reviewed-by: bkchr <bkchr@users.noreply.github.com>
+The package doesn't build.
+
+### Steps to reproduce
+
+Run
+
+```
+$ nix-build -A pythonPackages.wxPython
+```
+
+and observe build failure.
+
+## Technical details
+
+nixpkgs @ 3944fa41a05f5334ec1f9d5405bfab863b9ba6f2
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/56569
