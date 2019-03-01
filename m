@@ -1,76 +1,39 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "sgraf812" <sgraf812@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mosquitto: 1.5.5 -> 1.5.8
-Date: Fri, 01 Mar 2019 11:06:05 +0000
-Message-ID: <56572.patch.0ab739278190@nixpkgs.nixlore.dev>
-In-Reply-To: <56572@nixpkgs.nixlore.dev>
-References: <56572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix include path of libffi used in GHC build
+Date: Fri, 01 Mar 2019 11:38:56 +0000
+Message-ID: <56573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56572/commits/0ab7392781901b38ca8dbf51a4d8884ed34fc195
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56573
+X-GitHub-Login: sgraf812
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5638a1c71738013e96a51b07ce7a39d76a33448c)
----
- pkgs/servers/mqtt/mosquitto/default.nix | 24 +++++++++++++++++-------
- 1 file changed, 17 insertions(+), 7 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/mqtt/mosquitto/default.nix b/pkgs/servers/mqtt/mosquitto/default.nix
-index 88de4316902b..781b4483a4b6 100644
---- a/pkgs/servers/mqtt/mosquitto/default.nix
-+++ b/pkgs/servers/mqtt/mosquitto/default.nix
-@@ -1,20 +1,27 @@
--{ stdenv, fetchFromGitHub, fetchpatch, cmake, docbook_xsl, libxslt
--, openssl, libuuid, libwebsockets, c-ares, libuv }:
-+{ stdenv, lib, fetchFromGitHub, fetchpatch, cmake, docbook_xsl, libxslt
-+, openssl, libuuid, libwebsockets, c-ares, libuv
-+, systemd ? null }:
- 
- stdenv.mkDerivation rec {
-   name = "mosquitto-${version}";
--  version = "1.5.5";
-+  version = "1.5.8";
- 
-   src = fetchFromGitHub {
-     owner  = "eclipse";
-     repo   = "mosquitto";
-     rev    = "v${version}";
--    sha256 = "1sfwmvrglfy5gqfk004kvbjldqr36dqz6xmppbgfhr47j5zs66xc";
-+    sha256 = "1rf8g6fq7g1mhwsajsgvvlynasybgc51v0qg5j6ynsxfh8yi7s6r";
-   };
- 
-   postPatch = ''
--    substituteInPlace man/manpage.xsl \
--      --replace /usr/share/xml/docbook/stylesheet/ ${docbook_xsl}/share/xml/
-+    for f in html manpage ; do
-+      substituteInPlace man/$f.xsl \
-+        --replace http://docbook.sourceforge.net/release/xsl/current ${docbook_xsl}/share/xml/docbook-xsl
-+    done
-+
-+    for f in {lib,lib/cpp,src}/CMakeLists.txt ; do
-+      substituteInPlace $f --replace /sbin/ldconfig true
-+    done
- 
-     # the manpages are not generated when using cmake
-     pushd man
-@@ -22,7 +29,9 @@ stdenv.mkDerivation rec {
-     popd
-   '';
- 
--  buildInputs = [ openssl libuuid libwebsockets c-ares libuv ];
-+  buildInputs = [
-+    openssl libuuid libwebsockets c-ares libuv
-+  ];
- 
-   nativeBuildInputs = [ cmake docbook_xsl libxslt ];
- 
-@@ -30,6 +39,7 @@ stdenv.mkDerivation rec {
- 
-   cmakeFlags = [
-     "-DWITH_THREADING=ON"
-+    "-DWITH_WEBSOCKETS=ON"
-   ];
- 
-   meta = with stdenv.lib; {
+See https://github.com/NixOS/nixpkgs/commit/a7c774300b7eab779afb9a81b3f02f3bed69c943. `$libffi/include` doesn't exist, so code depending on GHC's libffi is broken.
+
+###### Things done
+
+See the diff. I verified that it works as intended.
+
+- [x] Check that this builds GHC
+- [x] Check that the resulting GHC can be used to bootstrap GHC (as opposed to before)
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56573
+base-commit: 7455307b608fdbb33463c97d281016cefb24f68d
