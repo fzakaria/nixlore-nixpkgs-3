@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lndir: get rid of xorgproto dependency
-Date: Fri, 01 Mar 2019 18:11:13 +0000
-Message-ID: <56516.merged.1551463873@nixpkgs.nixlore.dev>
-In-Reply-To: <56516@nixpkgs.nixlore.dev>
-References: <56516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/plasma5: add xdg-user-dirs to create user directories
+Date: Fri, 01 Mar 2019 18:25:59 +0000
+Message-ID: <56553.merged.1551464759@nixpkgs.nixlore.dev>
+In-Reply-To: <56553@nixpkgs.nixlore.dev>
+References: <56553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56516
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56553
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 466f1d85d21f79237123d74598a3d7f073513685.
+Merged into master as b5df81f1a14fd79b9a0a77b425053ea31987bf54.
