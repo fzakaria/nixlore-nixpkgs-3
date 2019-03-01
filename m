@@ -1,17 +1,15 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qgis: 2.18.28 -> 3.4.5
-Date: Fri, 01 Mar 2019 09:12:05 +0000
-Message-ID: <56486.c468596820@nixpkgs.nixlore.dev>
-In-Reply-To: <56486@nixpkgs.nixlore.dev>
-References: <56486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Initialize python pyviz stack and intake
+Date: Fri, 01 Mar 2019 09:36:50 +0000
+Message-ID: <56303.merged.1551433010@nixpkgs.nixlore.dev>
+In-Reply-To: <56303@nixpkgs.nixlore.dev>
+References: <56303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56486#issuecomment-468596820
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56303
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh I have rebased onto master.
-
-I’ll check ASAP what is happening with qscintilla (qscintilla-qt5 is fixed as part of this PR).
+Merged into master as 7455307b608fdbb33463c97d281016cefb24f68d.
