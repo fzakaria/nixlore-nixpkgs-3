@@ -1,15 +1,29 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qgis: 2.18.28 -> 3.4.5
-Date: Fri, 01 Mar 2019 11:05:19 +0000
-Message-ID: <56486.c468629534@nixpkgs.nixlore.dev>
-In-Reply-To: <56486@nixpkgs.nixlore.dev>
-References: <56486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/nextcloud: Update recommended nginx settings
+Date: Fri, 01 Mar 2019 11:13:04 +0000
+Message-ID: <56496.rc261565236@nixpkgs.nixlore.dev>
+In-Reply-To: <56496.rc261243082@nixpkgs.nixlore.dev>
+References: <56496@nixpkgs.nixlore.dev> <56496.rc261243082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56486#issuecomment-468629534
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56496#discussion_r261565236
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh It seems that I have a new problem for qscintilla-qt5 after rebase. I’ll let you know as soon as I fix it.
+> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+> @@ -469,10 +471,12 @@ in {
+> [...]
+>                add_header X-Download-Options noopen;
+>                add_header X-Permitted-Cross-Domain-Policies none;
+> +              add_header Referrer-Policy no-referrer;
+>                error_page 403 /core/templates/403.php;
+>                error_page 404 /core/templates/404.php;
+>                client_max_body_size ${cfg.maxUploadSize};
+>                fastcgi_buffers 64 4K;
+> +              fastcgi_hide_header X-Powered-By;
+
+I did something similar for Apache in https://github.com/NixOS/nixpkgs/commit/1bec75301bd9d15c2ee0be4c587bc652f65df582
+
+I think it's a great idea for another PR 👍
