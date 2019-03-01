@@ -1,16 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] datadog-agent: update go packages and sub-packages
-Date: Fri, 01 Mar 2019 18:55:40 +0000
-Message-ID: <56567.c468771775@nixpkgs.nixlore.dev>
-In-Reply-To: <56567@nixpkgs.nixlore.dev>
-References: <56567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] afflib: 3.7.17 -> 3.7.18
+Date: Fri, 01 Mar 2019 18:57:28 +0000
+Message-ID: <56582.merged.1551466648@nixpkgs.nixlore.dev>
+In-Reply-To: <56582@nixpkgs.nixlore.dev>
+References: <56582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56567#issuecomment-468771775
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56582
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @FRidh 
-Datadog error build with latest updates. Error build package python2.7-pg8000-1.13.1. Need version 1.12.5
+Merged into master as ef5a166a9d4ab83d481bbb50c62888e668f71f40.
