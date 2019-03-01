@@ -1,63 +1,46 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] libcxxabi: apply libcxxabi-wasm patch
-Date: Fri, 01 Mar 2019 00:27:51 +0000
-Message-ID: <56555.patch.a4cfd5000446@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/12] wasilibc: use .imports file for lld
+Date: Fri, 01 Mar 2019 00:27:52 +0000
+Message-ID: <56555.patch.6948ffd39808@nixpkgs.nixlore.dev>
 In-Reply-To: <56555@nixpkgs.nixlore.dev>
 References: <56555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56555/commits/a4cfd500044617059d0cfbe804c6814151f7c7e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56555/commits/6948ffd398086f2da02397e1391c8f555c46f66f
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+instead of passing in the --allow-undefined-file, we can just let lld
+find the file.
 ---
- pkgs/development/compilers/llvm/8/libc++abi.nix  |  3 ++-
- .../compilers/llvm/8/libcxxabi-wasm.patch        | 16 ++++++++++++++++
- 2 files changed, 18 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/compilers/llvm/8/libcxxabi-wasm.patch
+ pkgs/build-support/cc-wrapper/default.nix       | 2 --
+ pkgs/development/libraries/wasilibc/default.nix | 1 +
+ 2 files changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/llvm/8/libc++abi.nix b/pkgs/development/compilers/llvm/8/libc++abi.nix
-index 8a5e1d32c42c..bb5b368267f2 100644
---- a/pkgs/development/compilers/llvm/8/libc++abi.nix
-+++ b/pkgs/development/compilers/llvm/8/libc++abi.nix
-@@ -13,7 +13,6 @@ stdenv.mkDerivation {
-     "-DLLVM_ENABLE_LIBCXX=ON"
-     "-DLIBCXXABI_USE_LLVM_UNWINDER=ON"
-   ] ++ stdenv.lib.optionals stdenv.hostPlatform.isWasm [
--    "-DUNIX=ON"
-     "-DLIBCXXABI_ENABLE_THREADS=OFF"
-     "-DLIBCXXABI_ENABLE_EXCEPTIONS=OFF"
-   ] ++ stdenv.lib.optionals (!enableShared) [
-@@ -30,6 +29,8 @@ stdenv.mkDerivation {
-     export TRIPLE=x86_64-apple-darwin
-   '' + stdenv.lib.optionalString stdenv.hostPlatform.isMusl ''
-     patch -p1 -d $(ls -d libcxx-*) -i ${../libcxx-0001-musl-hacks.patch}
-+  '' + stdenv.lib.optionalString stdenv.hostPlatform.isWasm ''
-+    patch -p1 -d $(ls -d llvm-*) -i ${./libcxxabi-wasm.patch}
+diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+index ddec3d0931ff..5f478c823e7a 100644
+--- a/pkgs/build-support/cc-wrapper/default.nix
++++ b/pkgs/build-support/cc-wrapper/default.nix
+@@ -301,8 +301,6 @@ stdenv.mkDerivation {
+ 
+     + optionalString targetPlatform.isWasm ''
+       hardening_unsupported_flags+=" stackprotector fortify pie pic"
+-    '' + optionalString (targetPlatform.isWasm && libc != null) ''
+-      echo "--allow-undefined-file=${libc}/share/wasm32-wasi/undefined-symbols.txt" >> $out/nix-support/cc-ldflags
+     ''
+ 
+     + optionalString (libc != null && targetPlatform.isAvr) ''
+diff --git a/pkgs/development/libraries/wasilibc/default.nix b/pkgs/development/libraries/wasilibc/default.nix
+index f783540797ce..229d67b81edd 100644
+--- a/pkgs/development/libraries/wasilibc/default.nix
++++ b/pkgs/development/libraries/wasilibc/default.nix
+@@ -17,6 +17,7 @@ stdenv.mkDerivation {
+ 
+   postInstall = ''
+     mv $out/lib/*/* $out/lib
++    ln -s $out/share/wasm32-wasi/undefined-symbols.txt $out/lib/wasi.imports
    '';
  
-   installPhase = if stdenv.isDarwin
-diff --git a/pkgs/development/compilers/llvm/8/libcxxabi-wasm.patch b/pkgs/development/compilers/llvm/8/libcxxabi-wasm.patch
-new file mode 100644
-index 000000000000..4ebfe46aa813
---- /dev/null
-+++ b/pkgs/development/compilers/llvm/8/libcxxabi-wasm.patch
-@@ -0,0 +1,16 @@
-+diff --git a/cmake/modules/HandleLLVMOptions.cmake b/cmake/modules/HandleLLVMOptions.cmake
-+index 15497d405e0..33f7f18193a 100644
-+--- a/cmake/modules/HandleLLVMOptions.cmake
-++++ b/cmake/modules/HandleLLVMOptions.cmake
-+@@ -127,7 +127,10 @@ else(WIN32)
-+       set(LLVM_HAVE_LINK_VERSION_SCRIPT 1)
-+     endif()
-+   else(FUCHSIA OR UNIX)
-+-    MESSAGE(SEND_ERROR "Unable to determine platform")
-++    if(${CMAKE_SYSTEM_NAME} MATCHES "Wasi")
-++    else()
-++      MESSAGE(SEND_ERROR "Unable to determine platform")
-++    endif()
-+   endif(FUCHSIA OR UNIX)
-+ endif(WIN32)
-+ 
+   meta = {
