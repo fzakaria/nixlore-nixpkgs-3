@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] datadog-agent: update go packages and sub-packages
-Date: Fri, 01 Mar 2019 08:06:13 +0000
-Message-ID: <56567.c468579289@nixpkgs.nixlore.dev>
-In-Reply-To: <56567@nixpkgs.nixlore.dev>
-References: <56567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust: 1.32.0 -> 1.33.0
+Date: Fri, 01 Mar 2019 08:10:56 +0000
+Message-ID: <56566.merged.1551427856@nixpkgs.nixlore.dev>
+In-Reply-To: <56566@nixpkgs.nixlore.dev>
+References: <56566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56567#issuecomment-468579289
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56566
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @kalbasit @rvl
+Merged into staging as 6d61a0b312f9277debf88a9f85feef5fd313f3d4.
