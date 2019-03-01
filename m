@@ -1,15 +1,17 @@
-From: "nathyong" <nathyong@users.noreply.github.com>
+From: "AMDphreak" <AMDphreak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inter: 3.1 -> 3.3
-Date: Thu, 28 Feb 2019 21:35:41 +0000
-Message-ID: <55985.c468447880@nixpkgs.nixlore.dev>
-In-Reply-To: <55985@nixpkgs.nixlore.dev>
-References: <55985@nixpkgs.nixlore.dev>
+Subject: Re: Brackets will not run
+Date: Fri, 01 Mar 2019 07:42:26 +0000
+Message-ID: <55810.c468573799@nixpkgs.nixlore.dev>
+In-Reply-To: <55810@nixpkgs.nixlore.dev>
+References: <55810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55985#issuecomment-468447880
-X-GitHub-Login: nathyong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55810#issuecomment-468573799
+X-GitHub-Login: AMDphreak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As per the release notes at https://github.com/rsms/inter/releases it appears that the font name has changed completely. As for the testing package on my local machine, it only has fonts under the name "Inter".
+> It's a matter of adding the missing librar(y|ies) to `bracketLibs`. Do you want to try a PR?
+
+Yes! I know how to do git fork/PR, but I don't know the process/syntax for including a missing library. Would you be able to teach me over a chat channel? I can sign up for a chat forum/slack/mattermost/Zulip/IRC. Btw Zulip is the best.
