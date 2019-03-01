@@ -1,42 +1,41 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "andrew-d" <andrew-d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] .github/CODEOWNERS: remove @ryantm from haskell
-Date: Fri, 01 Mar 2019 05:33:36 +0000
-Message-ID: <56564.patch.afa525bff98e@nixpkgs.nixlore.dev>
-In-Reply-To: <56564@nixpkgs.nixlore.dev>
-References: <56564@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plex: rewrite to use FHS userenv
+Date: Fri, 01 Mar 2019 06:16:15 +0000
+Message-ID: <56565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56564/commits/afa525bff98edded06b4c55a6f34d8a045773f9e
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56565
+X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm happy to keep helping out with Haskell infrastructure where I can,
-but I don't have a good system for handling the accidental codeowner
-pings caused by target branch switches.
----
- .github/CODEOWNERS | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+###### Motivation for this change
+This PR attempts to rewrite the Plex derivation and NixOS module to use `buildFHSUserEnv`. Plex downloads binary codecs from the internet and runs them, and this prevents errors when that happens. This PR is an alternative to #48506 that maintains compatibility with the previous Plex `dataDir` option.
 
-diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-index 5c2096cfe4d8..4d5f0f27e5c5 100644
---- a/.github/CODEOWNERS
-+++ b/.github/CODEOWNERS
-@@ -58,11 +58,11 @@
- /doc/languages-frameworks/python.section.md     @FRidh
- 
- # Haskell
--/pkgs/development/compilers/ghc                       @peti @ryantm @basvandijk
--/pkgs/development/haskell-modules                     @peti @ryantm @basvandijk
--/pkgs/development/haskell-modules/default.nix         @peti @ryantm @basvandijk
--/pkgs/development/haskell-modules/generic-builder.nix @peti @ryantm @basvandijk
--/pkgs/development/haskell-modules/hoogle.nix          @peti @ryantm @basvandijk
-+/pkgs/development/compilers/ghc                       @peti @basvandijk
-+/pkgs/development/haskell-modules                     @peti @basvandijk
-+/pkgs/development/haskell-modules/default.nix         @peti @basvandijk
-+/pkgs/development/haskell-modules/generic-builder.nix @peti @basvandijk
-+/pkgs/development/haskell-modules/hoogle.nix          @peti @basvandijk
- 
- # Perl
- /pkgs/development/interpreters/perl @volth
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+###### Remaining questions
+- We now default to a `dataDir` in `$HOME` if none is given to the FHS userenv, since that feels less likely to break without running as elevated permisisons (though the NixOS module keeps the previous default). Does this make sense?
+- Is there a nicer way to do the `plex` / `plexRaw` split that still allows overriding `plexRaw.src` for Plex Pass users?
+- Does this sound sensible?
+
+cc @yegortimoshenko @colemickens @dywedir @Forkk @LnL7 @pjones @thoughtpolice
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56565
+base-commit: 8f33fb51835324878eb914aa740618b18bc804bc
