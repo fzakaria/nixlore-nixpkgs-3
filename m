@@ -1,17 +1,36 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/CODEOWNERS: remove @ryantm from haskell
-Date: Fri, 01 Mar 2019 07:34:33 +0000
-Message-ID: <56564.c468571979@nixpkgs.nixlore.dev>
-In-Reply-To: <56564@nixpkgs.nixlore.dev>
-References: <56564@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rust: 1.32.0 -> 1.33.0
+Date: Fri, 01 Mar 2019 08:01:23 +0000
+Message-ID: <56566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56564#issuecomment-468571979
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56566
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, does @GrahamcOfBorg's ask-maintainers-for-review feature suffer from the same problem?  In any case, Borg has the advantage that we control the code (I think), so we could tweak it for our needs.
+###### Motivation for this change
+Bump rust to 1.33.0
 
-EDIT: I suppose it doesn't, as I'm in `meta.maintainers` for a couple dozen packages, I watch for these pings and I haven't noticed these problems so far.
+Tested on internal rust project and random crates in the tree.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56566
+base-commit: 63e68e5bb92baba6454d0cf7e966cdfaa22889c9
