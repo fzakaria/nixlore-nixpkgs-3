@@ -1,31 +1,40 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/pantheon: add elementary-redacted-script to fonts
-Date: Fri, 01 Mar 2019 00:06:57 +0000
-Message-ID: <56552.patch.59f47088fb2b@nixpkgs.nixlore.dev>
-In-Reply-To: <56552@nixpkgs.nixlore.dev>
-References: <56552@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/plasma5: add xdg-user-dirs to create user directories
+Date: Fri, 01 Mar 2019 00:16:23 +0000
+Message-ID: <56553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56552/commits/59f47088fb2bab57c6a8fef94eba52c4984a2f9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56553
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needed by elementary-screenshot-tool to conceal text.
----
- nixos/modules/services/x11/desktop-managers/pantheon.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
+I was testing installing the 19.03 beta with plasma5 and I noticed that the user directories weren't being created.
 
-diff --git a/nixos/modules/services/x11/desktop-managers/pantheon.nix b/nixos/modules/services/x11/desktop-managers/pantheon.nix
-index 0f49439bf7c8..1f5a8b18d790 100644
---- a/nixos/modules/services/x11/desktop-managers/pantheon.nix
-+++ b/nixos/modules/services/x11/desktop-managers/pantheon.nix
-@@ -184,6 +184,7 @@ in
-     fonts.fonts = with pkgs; [
-       opensans-ttf
-       roboto-mono
-+      pantheon.elementary-redacted-script # needed by screenshot-tool
-     ];
-     fonts.fontconfig.defaultFonts = {
-       monospace = [ "Roboto Mono" ];
+> The way it works is that xdg-user-dirs-update is run very early in the login phase. This program reads a configuration file, and a set of default directories. It then creates localized versions of these directories in the users home directory and sets up a config file in $(XDG_CONFIG_HOME)/user-dirs.dirs (XDG_CONFIG_HOME defaults to ~/.config) that applications can read to find these directories.
+
+Pretty sure just doing this should be enough.
+
+cc @bkchr
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56553
+base-commit: 898870824d708fac857479f755ab38a657905abc
