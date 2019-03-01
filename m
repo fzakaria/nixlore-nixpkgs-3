@@ -1,33 +1,38 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linux_testing_bcachefs, bcachefs-tools: 2019-03-13
-Date: Fri, 01 Mar 2019 03:51:39 +0000
-Message-ID: <56560@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bcachefs-tools: 2019-02-09 -> 2019-03-13
+Date: Fri, 01 Mar 2019 03:51:40 +0000
+Message-ID: <56560.patch.f1844ac44140@nixpkgs.nixlore.dev>
+In-Reply-To: <56560@nixpkgs.nixlore.dev>
+References: <56560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56560/commits/f1844ac441401e34371c379546d8a08f74e36bb9
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/filesystems/bcachefs-tools/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56560
-base-commit: f22aa01c7b3ef06e808dad5a67d630e24b3a0102
+diff --git a/pkgs/tools/filesystems/bcachefs-tools/default.nix b/pkgs/tools/filesystems/bcachefs-tools/default.nix
+index fc55352fa126..2e9bdff2aa38 100644
+--- a/pkgs/tools/filesystems/bcachefs-tools/default.nix
++++ b/pkgs/tools/filesystems/bcachefs-tools/default.nix
+@@ -3,12 +3,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "bcachefs-tools";
+-  version = "2019-02-09";
++  version = "2019-03-13";
+ 
+   src = fetchgit {
+     url = "https://evilpiepirate.org/git/bcachefs-tools.git";
+-    rev = "17c5215c1c542dd7b6b4f891a0da16d8c98e0591";
+-    sha256 = "1zm2lnvijfmz483m2nhxz1rhk7ghgh0c450nyiwi6wa7lc1y3339";
++    rev = "0894d547501fb9306ae7b1c669b66a7b49fb2205";
++    sha256 = "1vwzwag413kzlij2f1hw1b8g592m40dr03zwkc8k5snbl4daiwr6";
+   };
+ 
+   enableParallelBuilding = true;
