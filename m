@@ -1,37 +1,36 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] smemstat: 0.02.00 -> 0.02.03
-Date: Fri, 01 Mar 2019 14:38:32 +0000
-Message-ID: <56580.patch.fb5254dfae84@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] stress-ng: 0.09.49 -> 0.09.54
+Date: Fri, 01 Mar 2019 14:38:33 +0000
+Message-ID: <56580.patch.983c54dca564@nixpkgs.nixlore.dev>
 In-Reply-To: <56580@nixpkgs.nixlore.dev>
 References: <56580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56580/commits/fb5254dfae845c7738a751173a23262c6fa7c336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56580/commits/983c54dca56486eea33157a819fd0ab22fedff66
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Similarly move .tar.gz -> .tar.xz
 ---
- pkgs/os-specific/linux/smemstat/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/system/stress-ng/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/smemstat/default.nix b/pkgs/os-specific/linux/smemstat/default.nix
-index c4d699c395e4..6abbd2d1ec56 100644
---- a/pkgs/os-specific/linux/smemstat/default.nix
-+++ b/pkgs/os-specific/linux/smemstat/default.nix
-@@ -2,10 +2,10 @@
+diff --git a/pkgs/tools/system/stress-ng/default.nix b/pkgs/tools/system/stress-ng/default.nix
+index 0c5a088daf9c..8237a4928a0b 100644
+--- a/pkgs/tools/system/stress-ng/default.nix
++++ b/pkgs/tools/system/stress-ng/default.nix
+@@ -4,11 +4,11 @@
  
  stdenv.mkDerivation rec {
-   name = "smemstat-${version}";
--  version = "0.02.00";
-+  version = "0.02.03";
+   name = "stress-ng-${version}";
+-  version = "0.09.49";
++  version = "0.09.54";
+ 
    src = fetchurl {
--    url = "http://kernel.ubuntu.com/~cking/tarballs/smemstat/smemstat-${version}.tar.gz";
--    sha256 = "16in8bzsrrcz7mc5qvyvjkxgpzz4bnq8zvkb7vsv6qfgyd3xr1dp";
-+    url = "http://kernel.ubuntu.com/~cking/tarballs/smemstat/smemstat-${version}.tar.xz";
-+    sha256 = "04q06wb37n4g1dlsjl8j2bwzd7qis4wanm0f4xg8y29br6skljx1";
+     url = "https://kernel.ubuntu.com/~cking/tarballs/stress-ng/${name}.tar.xz";
+-    sha256 = "1ll2i7vgnwpfhvq963m2aqwffkrmjggnscpmwn8qbdh0a82lmq2x";
++    sha256 = "0qbgabrxm8aj4a6bgf55mi7rv9sqcgl3kkm7j3qhkqjfn9rqzslb";
    };
-   buildInputs = [ ncurses ];
-   installFlags = [ "DESTDIR=$(out)" ];
+ 
+   # All platforms inputs then Linux-only ones
