@@ -1,21 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enable debug symbols for all packages
-Date: Sat, 02 Mar 2019 18:04:13 +0000
-Message-ID: <18530.c468944670@nixpkgs.nixlore.dev>
-In-Reply-To: <18530@nixpkgs.nixlore.dev>
-References: <18530@nixpkgs.nixlore.dev>
+Subject: Re: Support declarative container options in imperative setup
+Date: Sat, 02 Mar 2019 19:27:44 +0000
+Message-ID: <18355.c468951962@nixpkgs.nixlore.dev>
+In-Reply-To: <18355@nixpkgs.nixlore.dev>
+References: <18355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18530#issuecomment-468944670
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18355#issuecomment-468951962
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> enabling debug symbols would significantly increase storage costs and increase build times
-
-I'd like to add that having debug symbols for all packages easily available would be a big boon for troubleshooting issues in production quickly.
-
-Debian/Ubuntu's `-dbg` packages are super useful here, and NixOS should have them too to be equally useful!
-
-I don't have a good answer to build times, but when it comes to storage, I wouldn't be surprised if the cost of one of us debugging a production segfault without debug info once per year far outweighs the storage costs for debug info.
+yep, I wanted to close *this* issue. Actually, I think integrating extra-container stuff into nixos-container isn't trivial, maybe better would be to design `nixos container` command from scratch (https://github.com/NixOS/nixpkgs/issues/54188), however that isn't trivial as well =)
