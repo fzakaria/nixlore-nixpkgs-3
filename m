@@ -1,17 +1,35 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [wip] haskell: try to fix #41340
-Date: Sat, 02 Mar 2019 19:15:13 +0000
-Message-ID: <56608.c468951008@nixpkgs.nixlore.dev>
-In-Reply-To: <56608@nixpkgs.nixlore.dev>
-References: <56608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] catimg: init at 2.5.0
+Date: Sat, 02 Mar 2019 19:22:06 +0000
+Message-ID: <56726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56608#issuecomment-468951008
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56726
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah there is definitely still a limit, but I don't think we ever hit it before 18.03. My understanding is this was a regression that only came up by 18.03. I think we can fix it by just eliminating all duplication, and I believe this haskell stuff cut it down by ~30%.
+###### Motivation for this change
 
-But, I'm also very skeptical of your claim that it has to be under 128KB. If true, that would mean that the Linux + GCC actually has a lower maximum argument count than macOS. In practice, I think I've only seen Linux hit it on Linux when we were still getting the 6x duplication. Almost every time this breaks macOS before it breaks Linux.
+program not packaged; it is useful to preview images on the console.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56726
+base-commit: 13182707e2f8d2c5343cf260a21d7efec999d3ec
