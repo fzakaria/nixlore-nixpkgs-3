@@ -1,44 +1,49 @@
-From: "jokogr" <jokogr@users.noreply.github.com>
+From: "Ioannis Koutras" <ioannis.koutras@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.libarcus: use pkgs.protobuf as input
-Date: Sat, 02 Mar 2019 13:18:48 +0000
-Message-ID: <56696@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.libarcus: use pkgs.protobuf as input
+Date: Sat, 02 Mar 2019 13:18:49 +0000
+Message-ID: <56696.patch.6a523a180a4a@nixpkgs.nixlore.dev>
+In-Reply-To: <56696@nixpkgs.nixlore.dev>
+References: <56696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56696/commits/6a523a180a4a9a2032ae06eb657848d65256d258
 X-GitHub-Login: jokogr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Cura was not building because of libarcus.
-
-Since https://github.com/NixOS/nixpkgs/commit/5c7531872fb55f42b03df9929f60cfb410cf7cc5 the protobuf Python module does not have protobuf library as a propagated build input.
-
 This commit makes pkgs.protobuf the input for libarcus, since the latter
 searches for the native protobuf library and not for the Python module.
-
-I have tested this by building and running Cura.
-
-/cc @FRidh
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/libarcus/default.nix | 3 ++-
+ pkgs/top-level/python-packages.nix                   | 2 +-
+ 2 files changed, 3 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56696
-base-commit: 82b38923c26d99196f62b9cea444f5d68258462c
+diff --git a/pkgs/development/python-modules/libarcus/default.nix b/pkgs/development/python-modules/libarcus/default.nix
+index 8d0bf2b7b17e..004fedf79b4d 100644
+--- a/pkgs/development/python-modules/libarcus/default.nix
++++ b/pkgs/development/python-modules/libarcus/default.nix
+@@ -15,8 +15,9 @@ buildPythonPackage rec {
+ 
+   disabled = pythonOlder "3.4.0";
+ 
+-  propagatedBuildInputs = [ sip protobuf ];
++  propagatedBuildInputs = [ sip ];
+   nativeBuildInputs = [ cmake ];
++  buildInputs = [ protobuf ];
+ 
+   postPatch = ''
+     # To workaround buggy SIP detection which overrides PYTHONPATH
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5acc12fe4ba9..99b2dc5ac384 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2996,7 +2996,7 @@ in {
+ 
+   fs-s3fs = callPackage ../development/python-modules/fs-s3fs { };
+ 
+-  libarcus = callPackage ../development/python-modules/libarcus { };
++  libarcus = callPackage ../development/python-modules/libarcus { inherit (pkgs) protobuf; };
+ 
+   libcloud = callPackage ../development/python-modules/libcloud { };
+ 
