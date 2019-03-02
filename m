@@ -1,15 +1,17 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] owncloud-client: 2.4.3 -> 2.5.3.11470
-Date: Sat, 02 Mar 2019 15:20:32 +0000
-Message-ID: <56114.c468929685@nixpkgs.nixlore.dev>
-In-Reply-To: <56114@nixpkgs.nixlore.dev>
-References: <56114@nixpkgs.nixlore.dev>
+Subject: Re: Java: multiple variations to install zulu on darwin and linux
+Date: Sat, 02 Mar 2019 15:25:20 +0000
+Message-ID: <56549.c468930056@nixpkgs.nixlore.dev>
+In-Reply-To: <56549@nixpkgs.nixlore.dev>
+References: <56549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56114#issuecomment-468929685
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56549#issuecomment-468930056
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we can skip it. It will be in 19.03. If someone really wants it in 18.09, they can ask for it and say why they need it.
+It'd be great to get openjdk to build or darwin.
+
+I'm also interested in looking into sharing / reusing the https://adoptopenjdk.net/ binaries.
