@@ -1,17 +1,19 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python: package set updates before branch-off
-Date: Sat, 02 Mar 2019 16:09:13 +0000
-Message-ID: <55757.c468933982@nixpkgs.nixlore.dev>
-In-Reply-To: <55757@nixpkgs.nixlore.dev>
-References: <55757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/prometheus: support v2
+Date: Sat, 02 Mar 2019 17:08:46 +0000
+Message-ID: <56037.c468939350@nixpkgs.nixlore.dev>
+In-Reply-To: <56037@nixpkgs.nixlore.dev>
+References: <56037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55757#issuecomment-468933982
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56037#issuecomment-468939350
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there any kind of policy on how to handle the fallout of breaking changes? I just spent quite some time bisecting the rpy2 failure to the strictDeps commit. I realize that it may not be realistic to expect the committer to fix all downstream issues, but I think doing nothing and hoping for maintainers / end-users to figure out the root cause of failures isn't optimal.
+@eonpatapon I think we should allow to run both in parallel as one of the main points of keeping both around is to allow users to implement what is recommended in the [prometehus migration guide](https://prometheus.io/docs/prometheus/latest/migration/#storage).
 
-Maybe we could at least notify maintainers / post about changes with big breaking potential on nixos-weekly / post on discourse.
+> To retain access to your historic monitoring data we recommend you run a non-scraping Prometheus instance running at least version 1.8.1 in parallel with your Prometheus 2.0 instance [...]
+
+If this is not possible we don't need to spend the effort and can directly replace 1 with 2.
