@@ -1,16 +1,15 @@
-From: "eljojo" <eljojo@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] NixOS: Run Docker containers as declarative systemd services
-Date: Sat, 02 Mar 2019 01:39:11 +0000
-Message-ID: <55179.c468868123@nixpkgs.nixlore.dev>
-In-Reply-To: <55179@nixpkgs.nixlore.dev>
-References: <55179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipfs-cluster: 0.7.0 -> 0.8.0
+Date: Sat, 02 Mar 2019 09:53:46 +0000
+Message-ID: <55466.merged.1551520426@nixpkgs.nixlore.dev>
+In-Reply-To: <55466@nixpkgs.nixlore.dev>
+References: <55466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55179#issuecomment-468868123
-X-GitHub-Login: eljojo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55466
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-👋 Hi everyone, I'm somewhat new to nixos but would like to try out this branch in my local system.
-Is there an easy way in which I can point to it? Any idea on when this will be publicly available?
+Merged into master as af0083f13516cc8cd74ec57bc08c9e1bf8965145.
