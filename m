@@ -1,27 +1,37 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/postgresql: add ensureDatabases & ensureUsers options
-Date: Sat, 02 Mar 2019 20:09:53 +0000
-Message-ID: <56720.rc261840260@nixpkgs.nixlore.dev>
-In-Reply-To: <56720.patch.7f3d0aee1c4f@nixpkgs.nixlore.dev>
-References: <56720@nixpkgs.nixlore.dev> <56720.patch.7f3d0aee1c4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell: fix removed aliases; fix OfBorg eval
+Date: Sat, 02 Mar 2019 20:51:03 +0000
+Message-ID: <56728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56720#discussion_r261840260
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56728
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/redmine.nix b/nixos/tests/redmine.nix
-> @@ -10,18 +10,19 @@ let
->    redmineTest = package: makeTest {
->      machine =
->        { config, pkgs, ... }:
-> -      { services.mysql.enable = true;
-> -        services.mysql.package = pkgs.mariadb;
-> -        services.mysql.ensureDatabases = [ "redmine" ];
-> -        services.mysql.ensureUsers = [
-> +      { services.postgresql.enable = true;
+###### Motivation for this change
 
-Can you make redmine+postgresql a separate test? So both mysql and pg backends are tested?
-In the end there will be 3 tests (3+mysql, 4+mysql, 4+pg)
+Fix master eval. Looks like `pkgs.gnome3.gtk` doesn't exist anymore, so we need to fix this hackage-packages update.
+
+cc @peti @jtojnar
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56728
+base-commit: f14e14ed34a63774808451253f97c082b4425f89
