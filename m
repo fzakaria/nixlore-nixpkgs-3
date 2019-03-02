@@ -1,17 +1,34 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "bricewge" <bricewge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.contribs.zorn-lemmas: 8.6.0 -> 8.8.0
-Date: Sat, 02 Mar 2019 17:34:52 +0000
-Message-ID: <56588.c468941746@nixpkgs.nixlore.dev>
-In-Reply-To: <56588@nixpkgs.nixlore.dev>
-References: <56588@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] miniflux: add service
+Date: Sat, 02 Mar 2019 17:43:43 +0000
+Message-ID: <56719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56588#issuecomment-468941746
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56719
+X-GitHub-Login: bricewge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now tested with Coq 8.6 -> 8.9. However, the version number is fake because no version compatible with Coq 8.9 has been tagged yet. So maybe we should wait on this before merging.
+###### Motivation for this change
+This is an update for the PR #52638 written by @nornagon to add a service for miniflux. It amend the initial PR with the remarks made by @Infinisil and two config options to specify the initial admin account.
 
-BTW, I think the `contribs` attribute set should be reexported as part of `coqPackages` as I did when introducing the `janeStreet` attribute set in `ocamlPackages` (see https://github.com/NixOS/nixpkgs/pull/25658/files#diff-10ffb37397df96f7c25aff8aaecefd78R876). WDYT @vbgl? That being said, contribs that are kept up-to-date with recent Coq versions are slowly being moved to coq-community (which also includes packages that were not contribs previously) so maybe we should just split these packages out of the `contribs` attribute set one by one.
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56719
+base-commit: 21d1b195c885f5bcef49f2d0485246ed8979f0a8
