@@ -1,20 +1,33 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome3.gdm: 3.30.2 -> 3.30.3
-Date: Sat, 02 Mar 2019 11:24:25 +0000
-Message-ID: <56668.c468911822@nixpkgs.nixlore.dev>
-In-Reply-To: <56668@nixpkgs.nixlore.dev>
-References: <56668@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python37Packages.cryptography: 2.5 -> 2.6.1
+Date: Sat, 02 Mar 2019 11:27:20 +0000
+Message-ID: <56690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56668#issuecomment-468911822
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56690
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[changelog](https://gitlab.gnome.org/GNOME/gdm/blob/1397118b6a7c2a32ff34a7efa1c7a345485cdc5d/NEWS):
+###### Motivation for this change
 
-- Screen lock bypass fix (when timed login is enabled) (CVE-2019-3825)
-- Translation updates
+###### Things done
 
-Should be backported to 19.03.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56690
+base-commit: bcc98586990309a8bc80a93238912904c6702a0a
