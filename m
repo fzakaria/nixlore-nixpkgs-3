@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/gnome-settings-daemon: init
-Date: Sat, 02 Mar 2019 13:44:09 +0000
-Message-ID: <56562.rc261827317@nixpkgs.nixlore.dev>
-In-Reply-To: <56562.rc261811444@nixpkgs.nixlore.dev>
-References: <56562@nixpkgs.nixlore.dev> <56562.rc261811444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.libarcus: use pkgs.protobuf as input
+Date: Sat, 02 Mar 2019 13:55:58 +0000
+Message-ID: <56696.c468922805@nixpkgs.nixlore.dev>
+In-Reply-To: <56696@nixpkgs.nixlore.dev>
+References: <56696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56562#discussion_r261827317
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56696#issuecomment-468922805
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktops/gnome3/gnome-settings-daemon.nix b/nixos/modules/services/desktops/gnome3/gnome-settings-daemon.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +  };
-> +
-> +
-> +  ###### implementation
-> +
-> +  config = mkIf cfg.enable {
-> +
-> +    environment.systemPackages = [ cfg.package ];
-
-Why did we not remove it from there?
+@GrahamcOfBorg build python3.pkgs.libarcus
