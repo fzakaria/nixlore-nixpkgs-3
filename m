@@ -1,23 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Initial WebAssembly/WASI cross-compilation support
-Date: Sat, 02 Mar 2019 21:38:11 +0000
-Message-ID: <56555.rc261843137@nixpkgs.nixlore.dev>
-In-Reply-To: <56555.patch.9abff4af4f07@nixpkgs.nixlore.dev>
-References: <56555@nixpkgs.nixlore.dev> <56555.patch.9abff4af4f07@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_luakit:_2017.08.10_=E2=86=92_2.1?=
+Date: Sat, 02 Mar 2019 22:51:05 +0000
+Message-ID: <56292.merged.1551567065@nixpkgs.nixlore.dev>
+In-Reply-To: <56292@nixpkgs.nixlore.dev>
+References: <56292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56555#discussion_r261843137
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56292
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
-> @@ -335,6 +340,8 @@ rec {
->    mkSkeletonFromList = l: {
->      "1" = if elemAt l 0 == "avr"
->        then { cpu = elemAt l 0; kernel = "none"; abi = "unknown"; }
-> +      else if elemAt l 0 == "wasm32" || elemAt l 0 == "wasm64"
-> +        then { cpu = elemAt l 0; vendor = "unknown"; kernel = "wasm"; abi = "wasm"; }
-
-The "wasm" kernel is probably incorrect... Not sure how else to get it work though
+Merged into master as aaca9c00f6ae27111a3148e22d97cb4a9a763f48.
