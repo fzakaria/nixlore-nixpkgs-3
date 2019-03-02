@@ -1,23 +1,17 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/postgresql: add ensureDatabases & ensureUsers options
-Date: Sat, 02 Mar 2019 22:35:18 +0000
-Message-ID: <56720.c468967065@nixpkgs.nixlore.dev>
-In-Reply-To: <56720@nixpkgs.nixlore.dev>
-References: <56720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 0.99.1.1 -> 0.99.2
+Date: Sat, 02 Mar 2019 22:37:18 +0000
+Message-ID: <56590.c468967224@nixpkgs.nixlore.dev>
+In-Reply-To: <56590@nixpkgs.nixlore.dev>
+References: <56590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56720#issuecomment-468967065
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56590#issuecomment-468967224
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse as I read docs, alter role won't remove permission unless you do ask it. For example, if you change `LOGIN` to `NOLOGIN`, then LOGIN permission will be removed. But this exactly what is asked, no?
+@GrahamcOfBorg build matrix-synapse nixosTests.matrix-synapse
 
-Also, note that `roleAttributes` is my addition, which is absent in mysql options. We can drop it, as interested parties can set adhoc:
-```
-systemd.services.postgres.postStart = lib.mkAfter ''
-  $PSQL -c "ALTER ROLE redmine WITH NOLOGIN"
-'';
-```
-Code will be simplified a bit.
+@pacien Thanks! BTW, you could consider adding yourself to ofborg so you could trigger this kind of builds yourself :) (the `matrix-synapse` one would be automatic, the `nixosTests.matrix-synapse` would have to be manual until ofborg is improved to take into account `passthru.tests` and we add the relevant line to the derivation) You can request addition to ofborg by opening a PR like https://github.com/NixOS/ofborg/pull/327
