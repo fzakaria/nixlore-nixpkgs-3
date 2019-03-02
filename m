@@ -1,25 +1,42 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] firefox 65.0.2 -> 66, 60.5.2esr -> 60.6.0esr, firefox-bin: 65.0.2 -> 66.0
-Date: Sat, 02 Mar 2019 11:11:14 +0000
-Message-ID: <56689@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] rust-cbindgen: 0.6.7 -> 0.8.0
+Date: Sat, 02 Mar 2019 11:11:15 +0000
+Message-ID: <56689.patch.f10d6564ea17@nixpkgs.nixlore.dev>
+In-Reply-To: <56689@nixpkgs.nixlore.dev>
+References: <56689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56689/commits/f10d6564ea1756c734f2fb09449ce4f802bbaee7
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-FireFox 66 will be released today. The final tarball is already released and the binaries are build.
-
-Changelog is not yet available but should be at:
-
-https://www.mozilla.org/en-US/firefox/66.0/releasenotes/
-and
-https://www.mozilla.org/en-US/firefox/60.6.0/releasenotes/
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/56689
-base-commit: 379ff387f493a25bc74b0c8a75a205267dde47bc
+ pkgs/development/tools/rust/cbindgen/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/cbindgen/default.nix b/pkgs/development/tools/rust/cbindgen/default.nix
+index 6b14f49716f2..403069d63b7b 100644
+--- a/pkgs/development/tools/rust/cbindgen/default.nix
++++ b/pkgs/development/tools/rust/cbindgen/default.nix
+@@ -2,16 +2,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   name = "rust-cbindgen-${version}";
+-  version = "0.6.7";
++  version = "0.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "eqrion";
+     repo = "cbindgen";
+     rev = "v${version}";
+-    sha256 = "0sgkgvkqrc6l46fvk6d9hsy0xrjpl2ix47f3cv5bi74dv8i4y2b4";
++    sha256 = "07cizbhr02x3rh07xhs10hzzs3lmmpf61g08sa62b98cgadvs9fq";
+   };
+ 
+-  cargoSha256 = "137dqj1sp02dh0dz9psf8i8q57gmz3rfgmwk073k7x5zzkgvj21c";
++  cargoSha256 = "00j5nm491zil6kpjns31qyd6z7iqd77b5qp4h7149s70qjwfq2cb";
+ 
+   buildInputs = stdenv.lib.optional stdenv.isDarwin Security;
+ 
