@@ -1,34 +1,41 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.WakaTime.vscode-wakatime: fix dependency path
-Date: Sat, 02 Mar 2019 03:51:57 +0000
-Message-ID: <56638@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.WakaTime.vscode-wakatime: fix dependency path
+Date: Sat, 02 Mar 2019 03:51:58 +0000
+Message-ID: <56638.patch.f6505ee31710@nixpkgs.nixlore.dev>
+In-Reply-To: <56638@nixpkgs.nixlore.dev>
+References: <56638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56638/commits/f6505ee317100730d74678b590fc36c7b69ad2e4
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Seems like a problem with the latest extension version. Don't really know why I just encountered this now.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/vscode-extensions/wakatime/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56638
-base-commit: 6f31a21f87c2c14bd3706588f43253f4970186eb
+diff --git a/pkgs/misc/vscode-extensions/wakatime/default.nix b/pkgs/misc/vscode-extensions/wakatime/default.nix
+index 77284e4dfa83..df69cb7065ba 100644
+--- a/pkgs/misc/vscode-extensions/wakatime/default.nix
++++ b/pkgs/misc/vscode-extensions/wakatime/default.nix
+@@ -1,4 +1,5 @@
+-{ stdenv, wakatime, vscode-utils }:
++{ stdenv
++, wakatime, vscode-utils }:
+ 
+ let
+   inherit (vscode-utils) buildVscodeMarketplaceExtension;
+@@ -12,9 +13,8 @@ in
+     };
+ 
+     postPatch = ''
+-      mkdir -p out/wakatime-master
+-
+-      cp -rt out/wakatime-master --no-preserve=all ${wakatime}/lib/python*/site-packages/wakatime
++      mkdir -p dist/wakatime-master
++      cp -rt dist/wakatime-master --no-preserve=all ${wakatime}/lib/python*/site-packages/wakatime
+     '';
+ 
+     meta = with stdenv.lib; {
