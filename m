@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] squeezelite: 2016-05-27 -> 2018-08-14
-Date: Sat, 23 Feb 2019 23:10:07 +0000
-Message-ID: <38033.merged.1550963407@nixpkgs.nixlore.dev>
-In-Reply-To: <38033@nixpkgs.nixlore.dev>
-References: <38033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] QGIS: 2.18.17 -> 3.0.1 plus required libs
+Date: Sat, 02 Mar 2019 02:37:19 +0000
+Message-ID: <38022.c468874160@nixpkgs.nixlore.dev>
+In-Reply-To: <38022@nixpkgs.nixlore.dev>
+References: <38022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38033
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38022#issuecomment-468874160
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7776de07f4b31428215960f7f4f51c41eff45977.
+New PR for QGIS 3.4.5 (=the new LTR version and now currently only LTR version): #56486
