@@ -1,19 +1,27 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome3.gdm: 3.30.2 -> 3.30.3
-Date: Sat, 02 Mar 2019 13:30:16 +0000
-Message-ID: <56668.r209867917@nixpkgs.nixlore.dev>
-In-Reply-To: <56668@nixpkgs.nixlore.dev>
-References: <56668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/gnome-settings-daemon: init
+Date: Sat, 02 Mar 2019 13:44:09 +0000
+Message-ID: <56562.rc261827317@nixpkgs.nixlore.dev>
+In-Reply-To: <56562.rc261811444@nixpkgs.nixlore.dev>
+References: <56562@nixpkgs.nixlore.dev> <56562.rc261811444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56668#pullrequestreview-209867917
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56562#discussion_r261827317
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/desktops/gnome3/gnome-settings-daemon.nix b/nixos/modules/services/desktops/gnome3/gnome-settings-daemon.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  };
+> +
+> +
+> +  ###### implementation
+> +
+> +  config = mkIf cfg.enable {
+> +
+> +    environment.systemPackages = [ cfg.package ];
 
-Works on my machine :+1:
-
-Reviewed-by: hedning <hedning@users.noreply.github.com>
+Why did we not remove it from there?
