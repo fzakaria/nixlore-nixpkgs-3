@@ -1,15 +1,17 @@
-From: "eonpatapon" <eonpatapon@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/prometheus: support v2
-Date: Sat, 02 Mar 2019 11:42:27 +0000
-Message-ID: <56037.c468912905@nixpkgs.nixlore.dev>
-In-Reply-To: <56037@nixpkgs.nixlore.dev>
-References: <56037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Python: package set updates before branch-off
+Date: Sat, 02 Mar 2019 16:09:13 +0000
+Message-ID: <55757.c468933982@nixpkgs.nixlore.dev>
+In-Reply-To: <55757@nixpkgs.nixlore.dev>
+References: <55757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56037#issuecomment-468912905
-X-GitHub-Login: eonpatapon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55757#issuecomment-468933982
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To move forward there must be a consensus on the way to go, this PR allows to run v1 or v2 (not both), or PR #49802 that allows to run v1 and v2 side by side. I don't know how this kind of choice is usually made in nixpkgs.
+Is there any kind of policy on how to handle the fallout of breaking changes? I just spent quite some time bisecting the rpy2 failure to the strictDeps commit. I realize that it may not be realistic to expect the committer to fix all downstream issues, but I think doing nothing and hoping for maintainers / end-users to figure out the root cause of failures isn't optimal.
+
+Maybe we could at least notify maintainers / post about changes with big breaking potential on nixos-weekly / post on discourse.
