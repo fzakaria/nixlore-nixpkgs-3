@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibus-engines.typing-booster-unwrapped: 2.5.0 -> 2.5.3
-Date: Sat, 02 Mar 2019 17:12:25 +0000
-Message-ID: <56701.c468939667@nixpkgs.nixlore.dev>
-In-Reply-To: <56701@nixpkgs.nixlore.dev>
-References: <56701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apache-jena-fuseki: 3.9.0 -> 3.10.0
+Date: Sat, 02 Mar 2019 17:18:32 +0000
+Message-ID: <56711.merged.1551547112@nixpkgs.nixlore.dev>
+In-Reply-To: <56711@nixpkgs.nixlore.dev>
+References: <56711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56701#issuecomment-468939667
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56711
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported as 740f0585bdfd17398813d00276f76b59064e2ab3. This package is fairly trivial and contains some minor fixes that should be available in the new release as well :)
+Merged into master as 3630a55dea8f3c7ff6048fa16276988af6e37859.
