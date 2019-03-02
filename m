@@ -1,64 +1,17 @@
-From: "Jaka Hudoklin" <jakahudoklin@gmail.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brig: init at 0.3.0
-Date: Sat, 02 Mar 2019 17:29:05 +0000
-Message-ID: <56718.patch.cdd8b9411cab@nixpkgs.nixlore.dev>
-In-Reply-To: <56718@nixpkgs.nixlore.dev>
-References: <56718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.contribs.zorn-lemmas: 8.6.0 -> 8.8.0
+Date: Sat, 02 Mar 2019 17:34:52 +0000
+Message-ID: <56588.c468941746@nixpkgs.nixlore.dev>
+In-Reply-To: <56588@nixpkgs.nixlore.dev>
+References: <56588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56718/commits/cdd8b9411cabb936eab3b1adc826acfca8c65ca6
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56588#issuecomment-468941746
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/brig/default.nix | 25 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/applications/networking/brig/default.nix
+Now tested with Coq 8.6 -> 8.9. However, the version number is fake because no version compatible with Coq 8.9 has been tagged yet. So maybe we should wait on this before merging.
 
-diff --git a/pkgs/applications/networking/brig/default.nix b/pkgs/applications/networking/brig/default.nix
-new file mode 100644
-index 000000000000..7c6f2d8a570f
---- /dev/null
-+++ b/pkgs/applications/networking/brig/default.nix
-@@ -0,0 +1,25 @@
-+{ stdenv, buildGoPackage, fetchFromGitHub, fetchgx }:
-+
-+buildGoPackage rec {
-+  name = "brig-${version}";
-+  version = "0.3.0";
-+  rev = "v${version}";
-+
-+  goPackagePath = "github.com/sahib/brig";
-+  subPackages = ["."];
-+
-+  src = fetchFromGitHub {
-+    owner = "sahib";
-+    repo = "brig";
-+    inherit rev;
-+    sha256 = "01hpb6cvq8cw21ka74jllggkv5pavc0sbl1207x32gzxslw3gsvy";
-+  };
-+
-+  meta = with stdenv.lib; {
-+    description = "File synchronization on top of ipfs with git like interface and FUSE filesystem";
-+    homepage = https://github.com/sahib/brig;
-+    license = licenses.agpl3;
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [ offline ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d08ee2c26e0b..d1474fb2e3d4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16351,6 +16351,8 @@ in
- 
-   notmuch-bower = callPackage ../applications/networking/mailreaders/notmuch-bower { };
- 
-+  brig = callPackages ../applications/networking/brig { };
-+
-   bristol = callPackage ../applications/audio/bristol { };
- 
-   bs1770gain = callPackage ../applications/audio/bs1770gain { };
+BTW, I think the `contribs` attribute set should be reexported as part of `coqPackages` as I did when introducing the `janeStreet` attribute set in `ocamlPackages` (see https://github.com/NixOS/nixpkgs/pull/25658/files#diff-10ffb37397df96f7c25aff8aaecefd78R876). WDYT @vbgl? That being said, contribs that are kept up-to-date with recent Coq versions are slowly being moved to coq-community (which also includes packages that were not contribs previously) so maybe we should just split these packages out of the `contribs` attribute set one by one.
