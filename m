@@ -1,37 +1,50 @@
-From: "fadenb" <fadenb@users.noreply.github.com>
+From: "Tristan Helmich (omniIT)" <tristan.helmich@omniit.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Graylog 3.0.0
-Date: Sat, 02 Mar 2019 17:04:48 +0000
-Message-ID: <56716@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] graylogPlugins: update
+Date: Sat, 02 Mar 2019 17:04:49 +0000
+Message-ID: <56716.patch.76b3c57ff063@nixpkgs.nixlore.dev>
+In-Reply-To: <56716@nixpkgs.nixlore.dev>
+References: <56716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56716/commits/76b3c57ff06365cdccd4c23fd5237d051c29e76b
 X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-New Graylog version available + new Graylog plugin versions available
-
-https://www.graylog.org/post/announcing-graylog-v3-0-ga
-http://docs.graylog.org/en/3.0/pages/upgrade/graylog-3.0.html
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+graylog-plugin-aggregates: 2.3.0 -> 2.4.0
+graylog-plugin-auth-sso: 2.4.2 -> 3.0.0
 ---
+ pkgs/tools/misc/graylog/plugins.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56716
-base-commit: 7a20d7c1168a27965e21645b897028158ddc60c1
+diff --git a/pkgs/tools/misc/graylog/plugins.nix b/pkgs/tools/misc/graylog/plugins.nix
+index a692933053df..dea71d146ed6 100644
+--- a/pkgs/tools/misc/graylog/plugins.nix
++++ b/pkgs/tools/misc/graylog/plugins.nix
+@@ -25,10 +25,10 @@ in {
+   aggregates = glPlugin rec {
+     name = "graylog-aggregates-${version}";
+     pluginName = "graylog-plugin-aggregates";
+-    version = "2.3.0";
++    version = "2.4.0";
+     src = fetchurl {
+       url = "https://github.com/cvtienhoven/${pluginName}/releases/download/${version}/${pluginName}-${version}.jar";
+-      sha256 = "0yy455wyr01ci3nqvbhzxs6r4bb3xgac0xcmqaim1wsm1fdfi2ws";
++      sha256 = "1c48almnjr0b6nvzagnb9yddqbcjs7yhrd5yc5fx9q7w3vxi50zp";
+     };
+     meta = {
+       homepage = https://github.com/cvtienhoven/graylog-plugin-aggregates;
+@@ -38,10 +38,10 @@ in {
+   auth_sso = glPlugin rec {
+     name = "graylog-auth-sso-${version}";
+     pluginName = "graylog-plugin-auth-sso";
+-    version = "2.4.2";
++    version = "3.0.0";
+     src = fetchurl {
+       url = "https://github.com/Graylog2/${pluginName}/releases/download/${version}/${pluginName}-${version}.jar";
+-      sha256 = "0nwzw7ddq2psnvj8jwaxp9i080l7y2daxy198wzb62m7i1srzcp8";
++      sha256 = "09y1s71mk8fm6lsghla7mrh9z5y230r8zpv84klhavh2dacs8gq5";
+     };
+     meta = {
+       homepage = https://github.com/Graylog2/graylog-plugin-auth-sso;
