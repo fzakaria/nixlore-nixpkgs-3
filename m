@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LLVM 8 (currently on -rc3)
-Date: Sat, 02 Mar 2019 09:30:09 +0000
-Message-ID: <56490.closed.1551519009@nixpkgs.nixlore.dev>
-In-Reply-To: <56490@nixpkgs.nixlore.dev>
-References: <56490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ping: init 0.6.0
+Date: Sat, 02 Mar 2019 10:24:53 +0000
+Message-ID: <56428.r209862880@nixpkgs.nixlore.dev>
+In-Reply-To: <56428@nixpkgs.nixlore.dev>
+References: <56428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56490
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56428#pullrequestreview-209862880
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
