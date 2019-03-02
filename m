@@ -1,49 +1,37 @@
 From: "Ioannis Koutras" <ioannis.koutras@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.libarcus: use pkgs.protobuf as input
-Date: Sat, 02 Mar 2019 13:18:49 +0000
-Message-ID: <56696.patch.6a523a180a4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] curaengine: add protobuf in buildInputs
+Date: Sat, 02 Mar 2019 13:18:50 +0000
+Message-ID: <56696.patch.c14eed2ac0e6@nixpkgs.nixlore.dev>
 In-Reply-To: <56696@nixpkgs.nixlore.dev>
 References: <56696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56696/commits/6a523a180a4a9a2032ae06eb657848d65256d258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56696/commits/c14eed2ac0e6e325d9c980990e46d93826325764
 X-GitHub-Login: jokogr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit makes pkgs.protobuf the input for libarcus, since the latter
-searches for the native protobuf library and not for the Python module.
 ---
- pkgs/development/python-modules/libarcus/default.nix | 3 ++-
- pkgs/top-level/python-packages.nix                   | 2 +-
- 2 files changed, 3 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/curaengine/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/libarcus/default.nix b/pkgs/development/python-modules/libarcus/default.nix
-index 8d0bf2b7b17e..004fedf79b4d 100644
---- a/pkgs/development/python-modules/libarcus/default.nix
-+++ b/pkgs/development/python-modules/libarcus/default.nix
-@@ -15,8 +15,9 @@ buildPythonPackage rec {
+diff --git a/pkgs/applications/misc/curaengine/default.nix b/pkgs/applications/misc/curaengine/default.nix
+index 22215a7e2c68..ac0f9d542dde 100644
+--- a/pkgs/applications/misc/curaengine/default.nix
++++ b/pkgs/applications/misc/curaengine/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, fetchpatch, cmake, libarcus, stb }:
++{ stdenv, fetchFromGitHub, fetchpatch, cmake, libarcus, stb, protobuf }:
  
-   disabled = pythonOlder "3.4.0";
+ stdenv.mkDerivation rec {
+   name = "curaengine-${version}";
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+   };
  
--  propagatedBuildInputs = [ sip protobuf ];
-+  propagatedBuildInputs = [ sip ];
    nativeBuildInputs = [ cmake ];
-+  buildInputs = [ protobuf ];
+-  buildInputs = [ libarcus stb ];
++  buildInputs = [ libarcus stb protobuf ];
  
-   postPatch = ''
-     # To workaround buggy SIP detection which overrides PYTHONPATH
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5acc12fe4ba9..99b2dc5ac384 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2996,7 +2996,7 @@ in {
- 
-   fs-s3fs = callPackage ../development/python-modules/fs-s3fs { };
- 
--  libarcus = callPackage ../development/python-modules/libarcus { };
-+  libarcus = callPackage ../development/python-modules/libarcus { inherit (pkgs) protobuf; };
- 
-   libcloud = callPackage ../development/python-modules/libcloud { };
+   cmakeFlags = [ "-DCURA_ENGINE_VERSION=${version}" ];
  
