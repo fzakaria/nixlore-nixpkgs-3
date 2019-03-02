@@ -1,113 +1,63 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python37Packages.cryptography: Improve the test vectors integration
-Date: Sat, 02 Mar 2019 11:27:21 +0000
-Message-ID: <56690.patch.22714ad6d057@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python37Packages.cryptography: 2.5 -> 2.6.1
+Date: Sat, 02 Mar 2019 11:27:22 +0000
+Message-ID: <56690.patch.047af233cd2d@nixpkgs.nixlore.dev>
 In-Reply-To: <56690@nixpkgs.nixlore.dev>
 References: <56690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56690/commits/22714ad6d05756a33219ae7a81fd8629001db3f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56690/commits/047af233cd2d8dd3606868d1cfbd3104bb28f58d
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should make the management easier. The package cryptography_vectors
-contains the test vectors for cryptography and should therefore always
-have the same version. By linking the version of cryptography_vectors to
-cryptography, this simply cannot be forgotten.
+Changelog:
+https://cryptography.io/en/latest/changelog/#v2-6-1
+
+Important changes:
+- BACKWARDS INCOMPATIBLE: Removed
+  cryptography.hazmat.primitives.asymmetric.utils.encode_rfc6979_signature
+  and
+  cryptography.hazmat.primitives.asymmetric.utils.decode_rfc6979_signature,
+  which had been deprecated for nearly 4 years. Use
+  encode_dss_signature() and decode_dss_signature() instead.
+- BACKWARDS INCOMPATIBLE: Removed cryptography.x509.Certificate.serial,
+  which had been deprecated for nearly 3 years. Use serial_number
+  instead.
 ---
- .../python-modules/cryptography/default.nix   |  3 +--
- .../python-modules/cryptography/vectors.nix   | 23 +++++++++++++++++++
- .../cryptography_vectors/default.nix          | 23 -------------------
- pkgs/top-level/python-packages.nix            |  2 +-
- 4 files changed, 25 insertions(+), 26 deletions(-)
- create mode 100644 pkgs/development/python-modules/cryptography/vectors.nix
- delete mode 100644 pkgs/development/python-modules/cryptography_vectors/default.nix
+ pkgs/development/python-modules/cryptography/default.nix | 4 ++--
+ pkgs/development/python-modules/cryptography/vectors.nix | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
-index dfbb14eb7e65..5e42774fdd97 100644
+index 5e42774fdd97..93bbc28340ed 100644
 --- a/pkgs/development/python-modules/cryptography/default.nix
 +++ b/pkgs/development/python-modules/cryptography/default.nix
-@@ -20,9 +20,8 @@
- }:
+@@ -21,11 +21,11 @@
  
  buildPythonPackage rec {
--  # also bump cryptography_vectors
    pname = "cryptography";
--  version = "2.5";
-+  version = "2.5"; # Also update the hash in vectors.nix
+-  version = "2.5"; # Also update the hash in vectors.nix
++  version = "2.6.1"; # Also update the hash in vectors.nix
  
    src = fetchPypi {
      inherit pname version;
+-    sha256 = "00c4d7gvsymlaw0r13zrm32dcnarmpayjyrh65yymlmr6mrbcij9";
++    sha256 = "19iwz5avym5zl6jrrrkym1rdaa9h61j20ph4cswsqgv8xg5j3j16";
+   };
+ 
+   outputs = [ "out" "dev" ];
 diff --git a/pkgs/development/python-modules/cryptography/vectors.nix b/pkgs/development/python-modules/cryptography/vectors.nix
-new file mode 100644
-index 000000000000..86b16586f684
---- /dev/null
+index 86b16586f684..5679905cd143 100644
+--- a/pkgs/development/python-modules/cryptography/vectors.nix
 +++ b/pkgs/development/python-modules/cryptography/vectors.nix
-@@ -0,0 +1,23 @@
-+{ buildPythonPackage, fetchPypi, lib, cryptography }:
-+
-+buildPythonPackage rec {
-+  pname = "cryptography_vectors";
-+  # The test vectors must have the same version as the cryptography package:
-+  version = cryptography.version;
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "15qfl3pnw2f11r0z0zhwl56f6pb60ysav8fxmpnz5p80cfwljdik";
-+  };
-+
-+  # No tests included
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "Test vectors for the cryptography package";
-+    homepage = https://cryptography.io/en/latest/development/test-vectors/;
-+    # Source: https://github.com/pyca/cryptography/tree/master/vectors;
-+    license = with licenses; [ asl20 bsd3 ];
-+    maintainers = with maintainers; [ primeos ];
-+  };
-+}
-diff --git a/pkgs/development/python-modules/cryptography_vectors/default.nix b/pkgs/development/python-modules/cryptography_vectors/default.nix
-deleted file mode 100644
-index f02a986ec023..000000000000
---- a/pkgs/development/python-modules/cryptography_vectors/default.nix
-+++ /dev/null
-@@ -1,23 +0,0 @@
--{ buildPythonPackage, fetchPypi, lib }:
--
--buildPythonPackage rec {
--  # also bump cryptography
--  pname = "cryptography_vectors";
--  version = "2.5";
--
--  src = fetchPypi {
--    inherit pname version;
+@@ -7,7 +7,7 @@ buildPythonPackage rec {
+ 
+   src = fetchPypi {
+     inherit pname version;
 -    sha256 = "15qfl3pnw2f11r0z0zhwl56f6pb60ysav8fxmpnz5p80cfwljdik";
--  };
--
--  # No tests included
--  doCheck = false;
--
--  meta = with lib; {
--    description = "Test vectors for the cryptography package";
--    homepage = https://cryptography.io/en/latest/development/test-vectors/;
--    # Source: https://github.com/pyca/cryptography/tree/master/vectors;
--    license = with licenses; [ asl20 bsd3 ];
--    maintainers = with maintainers; [ primeos ];
--  };
--}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index eb53f2dd5e02..0b7002cfe345 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1481,7 +1481,7 @@ in {
++    sha256 = "1bsqcv3h49dzqnyn29ijq8r7k1ra8ikl1y9qcpcns9nbvhaq3wq3";
+   };
  
-   cryptography = callPackage ../development/python-modules/cryptography { };
- 
--  cryptography_vectors = callPackage ../development/python-modules/cryptography_vectors { };
-+  cryptography_vectors = callPackage ../development/python-modules/cryptography/vectors.nix { };
- 
-   curtsies = callPackage ../development/python-modules/curtsies { };
- 
+   # No tests included
