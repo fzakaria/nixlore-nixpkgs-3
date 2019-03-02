@@ -1,17 +1,25 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] geoclue2: 2.5.1 -> 2.5.2
-Date: Sat, 02 Mar 2019 11:10:07 +0000
-Message-ID: <56637.c468910864@nixpkgs.nixlore.dev>
-In-Reply-To: <56637@nixpkgs.nixlore.dev>
-References: <56637@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] firefox 65.0.2 -> 66, 60.5.2esr -> 60.6.0esr, firefox-bin: 65.0.2 -> 66.0
+Date: Sat, 02 Mar 2019 11:11:14 +0000
+Message-ID: <56689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56637#issuecomment-468910864
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56689
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hm. So `xdg-desktop-portal` still doesn't like that `geoclue2`?
+###### Motivation for this change
 
-Or maybe I forgot to add it as a `buildInputs` :smile:
+FireFox 66 will be released today. The final tarball is already released and the binaries are build.
+
+Changelog is not yet available but should be at:
+
+https://www.mozilla.org/en-US/firefox/66.0/releasenotes/
+and
+https://www.mozilla.org/en-US/firefox/60.6.0/releasenotes/
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56689
+base-commit: 379ff387f493a25bc74b0c8a75a205267dde47bc
