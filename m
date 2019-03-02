@@ -1,32 +1,32 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] trash-cli: fix build by specifying checkInputs
-Date: Sat, 02 Mar 2019 15:31:22 +0000
-Message-ID: <56705.patch.f3f793ba3d7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] meld: fix checkPhase
+Date: Sat, 02 Mar 2019 15:31:23 +0000
+Message-ID: <56705.patch.99fac0a967e7@nixpkgs.nixlore.dev>
 In-Reply-To: <56705@nixpkgs.nixlore.dev>
 References: <56705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56705/commits/f3f793ba3d7f1e4b28a221bdf0cb5a317e2aa665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56705/commits/99fac0a967e76ef85303f16a051208627995703b
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably broke after a1a5ea59433257ab3a46bb67aaf05e9b7d8aa071
+Needs some more inputs after checkInputs went native.
 ---
- pkgs/tools/misc/trash-cli/default.nix | 2 +-
+ pkgs/applications/version-management/meld/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/misc/trash-cli/default.nix b/pkgs/tools/misc/trash-cli/default.nix
-index 7ae871afc783..6a3334165aec 100644
---- a/pkgs/tools/misc/trash-cli/default.nix
-+++ b/pkgs/tools/misc/trash-cli/default.nix
-@@ -28,7 +28,7 @@ python3Packages.buildPythonApplication rec {
-     })
+diff --git a/pkgs/applications/version-management/meld/default.nix b/pkgs/applications/version-management/meld/default.nix
+index 83f26fa08fc3..3177ee286736 100644
+--- a/pkgs/applications/version-management/meld/default.nix
++++ b/pkgs/applications/version-management/meld/default.nix
+@@ -19,7 +19,7 @@ python3.pkgs.buildPythonApplication rec {
+     gtk3 gtksourceview gnome3.gsettings-desktop-schemas gnome3.adwaita-icon-theme
    ];
+   propagatedBuildInputs = with python3.pkgs; [ pygobject3 pycairo ];
+-  checkInputs = [ xvfb_run python3.pkgs.pytest dbus ];
++  checkInputs = [ xvfb_run python3.pkgs.pytest dbus gtksourceview gtk3 ];
  
--  buildInputs = with python3Packages; [ nose mock ];
-+  checkInputs = with python3Packages; [ nose mock ];
- 
-   checkPhase = "nosetests";
- 
+   installPhase = ''
+     runHook preInstall
