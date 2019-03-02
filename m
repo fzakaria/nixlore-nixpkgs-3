@@ -1,63 +1,34 @@
-From: "laMudri" <laMudri@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ibus-table needs gsettings
-Date: Sat, 02 Mar 2019 01:03:58 +0000
-Message-ID: <56621@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shadowsocks-rust: init at 1.7.0
+Date: Sat, 02 Mar 2019 01:08:07 +0000
+Message-ID: <56622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56621
-X-GitHub-Login: laMudri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56622
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+Add https://github.com/shadowsocks/shadowsocks-rust
 
-Input methods based on `ibus-table` do not work as of 1a8c98fe5c6f425ea1ffc50c7a821e1d5dba51bf, at least on my machine as it is now. Upstream, I think the change comes from [this commit](https://github.com/mike-fabian/ibus-table/commit/f9195f877c5212fef0dfa446acb328c45ba5852b), which made `ibus-table` start using `gsettings`. Other IBus input methods still work (mozc, hangul, Anthy).
+###### Things done
 
-It feels as if this should have an easy solution amounting to “do what worked for other packages using `gsettings`”, but I can't work out what it is that they do that makes them work. It's also believable that `install-data-hook` from `Makefile.am` is not being run.
-
-### Steps to reproduce
-
-1) `$ ibus-daemon -rxv`
-```
-
-(ibus-dconf:2207): dconf-WARNING **: 00:44:04.045: unable to open named profile (ibus): using the null configuration.
-
-(ibus-ui-gtk3:2208): IBUS-WARNING **: 00:44:04.070: panel.vala:308: If you launch KDE5 on xterm, export XDG_CURRENT_DESKTOP=KDE before launch KDE5.
-
-(ibus-ui-gtk3:2208): IBUS-WARNING **: 00:44:04.140: ibus_bus_call_sync: org.freedesktop.DBus.Properties.Get: GDBus.Error:org.freedesktop.DBus.Error.Failed: No global engine.
-
-(ibus-ui-gtk3:2208): Gdk-CRITICAL **: 00:44:04.213: gdk_window_thaw_toplevel_updates: assertion 'window->update_and_descendants_freeze_count > 0' failed
-```
-2) Switch to an `ibus-table`-base input method (example: `ipa-x-sampa` from `ibus-table-others`).
-
-Then, the input method is not changed, and the rest of the output is:
-```
-(ibus-ui-gtk3:2208): IBUS-WARNING **: 00:44:35.000: ibus_bus_call_sync: org.freedesktop.IBus.SetGlobalEngine: GDBus.Error:org.freedesktop.DBus.Error.Failed: Set global engine failed: GDBus.Error:org.freedesktop.DBus.Error.Failed: Cannot find engine table:ipa-x-sampa
-
-(ibus-ui-gtk3:2208): IBUS-WARNING **: 00:44:35.000: panel.vala:1064: Switch engine to table:ipa-x-sampa failed.
-```
-
-Alternatively:
-
-1) `$ibus-setup`
-2) Try to open the preferences for an `ibus-table`-based input method.
-
-No preferences are shown. The following error message is printed.
-
-```
-(ibus-setup-table:3479): GLib-GIO-ERROR **: 00:51:41.715: Settings schema 'org.freedesktop.ibus.engine.table' is not installed
-```
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.102, NixOS, 19.03.git.2a81ece (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2`
- - channels(root): `""`
- - nixpkgs: `/home/james/nixpkgs`
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/56621
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56622
+base-commit: 0610d30e5b9920787c0b53a271b0cd1fde66aeb2
