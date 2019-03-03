@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/gnome-settings-daemon: init
-Date: Sun, 03 Mar 2019 01:09:33 +0000
-Message-ID: <56562.rc261847829@nixpkgs.nixlore.dev>
+Date: Sun, 03 Mar 2019 01:11:24 +0000
+Message-ID: <56562.rc261847859@nixpkgs.nixlore.dev>
 In-Reply-To: <56562.rc261811444@nixpkgs.nixlore.dev>
 References: <56562@nixpkgs.nixlore.dev> <56562.rc261811444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56562#discussion_r261847829
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56562#discussion_r261847859
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    environment.systemPackages = [ cfg.package ];
 
-I think we only need `share/polkit-1/actions` linked. We can use `pathsToLink` for that right?
+That would already be handled by the polkit module.
