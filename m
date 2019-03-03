@@ -1,39 +1,21 @@
-From: "timor" <timor.dd@googlemail.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libdwarf: add zlib to buildInputs
-Date: Sun, 03 Mar 2019 22:14:59 +0000
-Message-ID: <56792.patch.a07438d24b85@nixpkgs.nixlore.dev>
-In-Reply-To: <56792@nixpkgs.nixlore.dev>
-References: <56792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/70] Update macOS to 10.12
+Date: Sun, 03 Mar 2019 22:15:48 +0000
+Message-ID: <56744.c469070515@nixpkgs.nixlore.dev>
+In-Reply-To: <56744@nixpkgs.nixlore.dev>
+References: <56744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56792/commits/a07438d24b85bc05e1a4a2cb37d54074fd7910a5
-X-GitHub-Login: timor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56744#issuecomment-469070515
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this, `dwarfdump` gives errors when trying to show debug information
-with compressed dwarf sections.
----
- pkgs/development/libraries/libdwarf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Oh, does cf-private add `-framework CoreFoundation`? If so we can probably get rid of it in a bunch of other places.
 
-diff --git a/pkgs/development/libraries/libdwarf/default.nix b/pkgs/development/libraries/libdwarf/default.nix
-index edd84d5a9515..1a4da7713af4 100644
---- a/pkgs/development/libraries/libdwarf/default.nix
-+++ b/pkgs/development/libraries/libdwarf/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, libelf }:
-+{ stdenv, fetchurl, libelf, zlib }:
- 
- let
-   version = "20181024";
-@@ -24,7 +24,7 @@ in rec {
-     preConfigure = ''
-       cd libdwarf
-     '';
--    buildInputs = [ libelf ];
-+    buildInputs = [ libelf zlib ];
- 
-     installPhase = ''
-       mkdir -p $out/lib $out/include
+It adds /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation to get the objc runtime. It should only be needed if you get errors like:
+
+```
+_OBJC_CLASS_$_NSArray is undefined
+```
