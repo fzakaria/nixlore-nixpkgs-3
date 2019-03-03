@@ -1,39 +1,35 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "xiorcale" <xiorcale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] udiskie: run tests
-Date: Sun, 03 Mar 2019 12:56:42 +0000
-Message-ID: <56783.patch.6b076fa2bd58@nixpkgs.nixlore.dev>
-In-Reply-To: <56783@nixpkgs.nixlore.dev>
-References: <56783@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] torrential: init at 1.1.0
+Date: Sun, 03 Mar 2019 13:02:18 +0000
+Message-ID: <56784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56783/commits/6b076fa2bd580228f228119caee841fa867a21c0
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56784
+X-GitHub-Login: xiorcale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/udiskie/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/udiskie/default.nix b/pkgs/applications/misc/udiskie/default.nix
-index a923cf945f00..459104aba638 100644
---- a/pkgs/applications/misc/udiskie/default.nix
-+++ b/pkgs/applications/misc/udiskie/default.nix
-@@ -45,8 +45,14 @@ python3Packages.buildPythonApplication rec {
-     cp -v doc/udiskie.8 $out/share/man/man8/
-   '';
- 
--  # tests require dbusmock
--  doCheck = false;
-+  checkInputs = with python3Packages; [
-+    nose
-+    keyutils
-+  ];
-+
-+  checkPhase = ''
-+    nosetests
-+  '';
- 
-   meta = with stdenv.lib; {
-     description = "Removable disk automounter for udisks";
+Add a torrent client which is well integrated with the Pantheon Desktop.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56784
+base-commit: 20b066356a802d6b762bc7f7111ded849b3c8431
