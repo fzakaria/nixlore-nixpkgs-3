@@ -1,15 +1,38 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 51/75] Merge staging-next into staging
-Date: Sun, 03 Mar 2019 08:37:24 +0000
-Message-ID: <56772.patch.205e0fc5bd49@nixpkgs.nixlore.dev>
+Subject: [PATCH 52/75] numpy: 1.16.1 -> 1.16.2
+Date: Sun, 03 Mar 2019 08:37:25 +0000
+Message-ID: <56772.patch.e94519aae2de@nixpkgs.nixlore.dev>
 In-Reply-To: <56772@nixpkgs.nixlore.dev>
 References: <56772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56772/commits/205e0fc5bd49dcd21c14083246610f608e7b50c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56772/commits/e94519aae2de874bb687e2b323fda58c14c5cd62
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 205e0fc5bd49dcd21c14083246610f608e7b50c6 is a merge and has no patch of its own.]
+https://github.com/numpy/numpy/releases/tag/v1.16.2
+---
+ pkgs/development/python-modules/numpy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/numpy/default.nix b/pkgs/development/python-modules/numpy/default.nix
+index 291a80a521b4..b74bbf581d83 100644
+--- a/pkgs/development/python-modules/numpy/default.nix
++++ b/pkgs/development/python-modules/numpy/default.nix
+@@ -16,12 +16,12 @@ let
+   };
+ in buildPythonPackage rec {
+   pname = "numpy";
+-  version = "1.16.1";
++  version = "1.16.2";
+ 
+   src = fetchPypi {
+     inherit pname version;
+     extension = "zip";
+-    sha256 = "31d3fe5b673e99d33d70cfee2ea8fe8dccd60f265c3ed990873a88647e3dd288";
++    sha256 = "1c4inssky16p6ab63n1gass6dik1dzxrp3y7kmxbdq6xg4w2wsbc";
+   };
+ 
+   disabled = isPyPy;
