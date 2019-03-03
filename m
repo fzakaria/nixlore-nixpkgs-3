@@ -1,21 +1,15 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Usability: warn about nonexistent phases
-Date: Sun, 03 Mar 2019 13:46:58 +0000
-Message-ID: <56785@nixpkgs.nixlore.dev>
+Subject: Re: Usability: warn about nonexistent phases
+Date: Sun, 03 Mar 2019 14:00:41 +0000
+Message-ID: <56785.c469025674@nixpkgs.nixlore.dev>
+In-Reply-To: <56785@nixpkgs.nixlore.dev>
+References: <56785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56785
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56785#issuecomment-469025674
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is something I personally ran into when I tried to override a phase on an stdenv.mkDerivation derivative that set a custom builder; it would be nice (for newbies like me at least) if nixpkgs gave a warning when someone tries to use a phase that the builder doesn't provide.
-
-With my current understanding of the current model, there doesn't seem to be a reliable way to provide something like this. I was told `The current design is that "if its an attribute for stdenv, it gets passed as an environment variable to the builder", so there is no signature`.
-
-However maybe there is a mostly reasonable hack that could work?
-For example, if any of the usual phases are set, mkDerivation checks if their names exist as substrings of the builder, and if they do not, there is a warning. This could be problematic if the builder calls out to other files for various hooks, but the main builder could contain a comment or somesuch, which would satisfy the "substring exists" criterium?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/56785
+There seems to be a misunderstanding somewhere, possibly me not understanding what you mean/want.  If you provide your `builder = someScript`, it's _you_ (the builder) who defines anything around what it does (like "phases").  If you use stdenv's default builder, you have its phases where you may add `preFoo` or `postFoo` or redefine `fooPhase` &ndash; while retaining everything you don't touch.
