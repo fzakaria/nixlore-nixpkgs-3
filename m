@@ -1,48 +1,38 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/75] Revert "Merge #56170: Revert "file: 5.35 -> 5.36" (staging)"
-Date: Sun, 03 Mar 2019 08:37:16 +0000
-Message-ID: <56772.patch.7aea4cc094cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/75] libvdpau: 1.1.1 -> 1.2
+Date: Sun, 03 Mar 2019 08:37:17 +0000
+Message-ID: <56772.patch.392473f385da@nixpkgs.nixlore.dev>
 In-Reply-To: <56772@nixpkgs.nixlore.dev>
 References: <56772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56772/commits/7aea4cc094cb9be95738dd5735624b9a15a869fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56772/commits/392473f385da2c4998a91b589364e3bddc8cb651
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Try this again, seems to work now.
-
-Motivated by new version possibly fixing security issues
-described here:
-
-https://github.com/NixOS/nixpkgs/issues/56360
-
-This reverts commit 7d47102bbccb28cb3417dc949ad9df24e9d59686, reversing
-changes made to 2ed8187107c8efa3cf77311ef58cf3783e3dd749.
+https://lists.x.org/archives/xorg-announce/2019-February/002958.html
 ---
- pkgs/tools/misc/file/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libvdpau/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/misc/file/default.nix b/pkgs/tools/misc/file/default.nix
-index cefddbd65ef5..ed31d01f09d5 100644
---- a/pkgs/tools/misc/file/default.nix
-+++ b/pkgs/tools/misc/file/default.nix
-@@ -2,14 +2,14 @@
+diff --git a/pkgs/development/libraries/libvdpau/default.nix b/pkgs/development/libraries/libvdpau/default.nix
+index 52359a3a4cd6..a61b3c3f2ac9 100644
+--- a/pkgs/development/libraries/libvdpau/default.nix
++++ b/pkgs/development/libraries/libvdpau/default.nix
+@@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
-   name = "file-${version}";
--  version = "5.35";
-+  version = "5.36";
+   name = "libvdpau-${version}";
+-  version = "1.1.1";
++  version = "1.2";
  
    src = fetchurl {
-     urls = [
-       "ftp://ftp.astron.com/pub/file/${name}.tar.gz"
-       "https://distfiles.macports.org/file/${name}.tar.gz"
-     ];
--    sha256 = "0ijm1fabm68ykr1zbx0bxnka5jr3n42sj8y5mbkrnxs0fj0mxi1h";
-+    sha256 = "0ya330cdkvfi2d28h8gvhghj4gnhysmifmryysl0a97xq2884q7v";
+-    url = "https://people.freedesktop.org/~aplattner/vdpau/${name}.tar.bz2";
+-    sha256 = "857a01932609225b9a3a5bf222b85e39b55c08787d0ad427dbd9ec033d58d736";
++    url = "https://gitlab.freedesktop.org/vdpau/libvdpau/uploads/14b620084c027d546fa0b3f083b800c6/${name}.tar.bz2";
++    sha256 = "6a499b186f524e1c16b4f5b57a6a2de70dfceb25c4ee546515f26073cd33fa06";
    };
  
-   nativeBuildInputs = stdenv.lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) file;
+   outputs = [ "out" "dev" ];
