@@ -1,15 +1,24 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xournalpp: init at 1.0.8
-Date: Sun, 03 Mar 2019 14:21:26 +0000
-Message-ID: <56748.c469027619@nixpkgs.nixlore.dev>
-In-Reply-To: <56748@nixpkgs.nixlore.dev>
-References: <56748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/postgresql: add ensureDatabases & ensureUsers options
+Date: Sun, 03 Mar 2019 14:27:22 +0000
+Message-ID: <56720.c469028310@nixpkgs.nixlore.dev>
+In-Reply-To: <56720@nixpkgs.nixlore.dev>
+References: <56720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56748#issuecomment-469027619
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56720#issuecomment-469028310
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Runs and works with my wacom tablet in gnome on wayland :+1:
+Hey @danbst I've tried a couple variants of the "GRANT" sql you posted but I'm still having some trouble. Given I'm not very familiar with postgresql dialect I'm probably missing something very obvious and thought you might save me a few more minutes banging my head on it.
+
+`$PSQL -tAc "GRANT ${permission} ON DATABASE ${database} TO ${user.name}"`
+
+This generates the code you posted `$PSQL -tAc "GRANT ALL PRIVILEGES ON redmine.* TO redmine"` but I get this error:
+
+ERROR:  syntax error at or near "."
+LINE 1: GRANT ALL PRIVILEGES ON redmine.* TO redmine
+
+Aside from that, everything else look good?
