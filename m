@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Restrict vim update.py to generated.nix
-Date: Sun, 03 Mar 2019 22:12:51 +0000
-Message-ID: <56191.c469070267@nixpkgs.nixlore.dev>
-In-Reply-To: <56191@nixpkgs.nixlore.dev>
-References: <56191@nixpkgs.nixlore.dev>
+Subject: Re: Rust: cannot build multi-crate packages
+Date: Sun, 03 Mar 2019 22:18:07 +0000
+Message-ID: <56544.c469070721@nixpkgs.nixlore.dev>
+In-Reply-To: <56544@nixpkgs.nixlore.dev>
+References: <56544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56191#issuecomment-469070267
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56544#issuecomment-469070721
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot!
+cc @andir
