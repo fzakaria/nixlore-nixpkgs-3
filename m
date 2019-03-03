@@ -1,15 +1,15 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Request for new package: vimpager
-Date: Sun, 03 Mar 2019 08:11:14 +0000
-Message-ID: <56768.c468999431@nixpkgs.nixlore.dev>
-In-Reply-To: <56768@nixpkgs.nixlore.dev>
-References: <56768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] squirrel-sql: 3.9.0 -> 3.9.1
+Date: Sun, 03 Mar 2019 08:15:36 +0000
+Message-ID: <56751.merged.1551600936@nixpkgs.nixlore.dev>
+In-Reply-To: <56751@nixpkgs.nixlore.dev>
+References: <56751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56768#issuecomment-468999431
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56751
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't use neovim so it's strange for me to get a pager to use neovim. But I haven't compared.
+Merged into master as 63c99f3d4f69a216b0de7395875f248786ff529d.
