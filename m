@@ -1,39 +1,89 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] udiskie: fix build
-Date: Sun, 03 Mar 2019 12:56:40 +0000
-Message-ID: <56783@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] udiskie: fix build
+Date: Sun, 03 Mar 2019 12:56:41 +0000
+Message-ID: <56783.patch.887c31f14cb8@nixpkgs.nixlore.dev>
+In-Reply-To: <56783@nixpkgs.nixlore.dev>
+References: <56783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56783/commits/887c31f14cb8721d883f212a7517d2486976fb1b
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 It was broken by b4acd9772975d549f491d48debb679cf4ec78133.
 Fixes #56771.
-
-I'm not sure I know enough about GTK to determine which dependencies belong where. Feedback is welcome.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/udiskie/default.nix | 30 ++++++++++++++--------
+ pkgs/top-level/all-packages.nix            |  2 +-
+ 2 files changed, 20 insertions(+), 12 deletions(-)
 
-cc @teto
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56783
-base-commit: 20b066356a802d6b762bc7f7111ded849b3c8431
+diff --git a/pkgs/applications/misc/udiskie/default.nix b/pkgs/applications/misc/udiskie/default.nix
+index 1eb65098fd50..a923cf945f00 100644
+--- a/pkgs/applications/misc/udiskie/default.nix
++++ b/pkgs/applications/misc/udiskie/default.nix
+@@ -1,14 +1,11 @@
+ { stdenv, fetchFromGitHub, asciidoc-full, gettext
+ , gobject-introspection, gtk3, hicolor-icon-theme, libappindicator-gtk3, libnotify, librsvg
+ , udisks2, wrapGAppsHook
+-, buildPythonApplication
+-, docopt
+-, pygobject3
+-, pyyaml
++, python3Packages
+ }:
+ 
+-buildPythonApplication rec {
+-  name = "udiskie-${version}";
++python3Packages.buildPythonApplication rec {
++  pname = "udiskie";
+   version = "1.7.7";
+ 
+   src = fetchFromGitHub {
+@@ -18,16 +15,27 @@ buildPythonApplication rec {
+     sha256 = "1j17z26vy44il2s9zgchvhq280vq8ag64ddi35f35b444wz2azlb";
+   };
+ 
+-  buildInputs = [
++  nativeBuildInputs = [
++    gettext
+     asciidoc-full        # For building man page.
+-    hicolor-icon-theme
++    gobject-introspection
+     wrapGAppsHook
++  ];
++
++  buildInputs = [
++    hicolor-icon-theme
+     librsvg              # required for loading svg icons (udiskie uses svg icons)
++    gobject-introspection
++    libnotify
++    gtk3
++    udisks2
++    libappindicator-gtk3
+   ];
+ 
+-  propagatedBuildInputs = [
+-    gettext gobject-introspection gtk3 libnotify docopt
+-    pygobject3 pyyaml udisks2 libappindicator-gtk3
++  propagatedBuildInputs = with python3Packages; [
++    docopt
++    pygobject3
++    pyyaml
+   ];
+ 
+   postBuild = "make -C doc";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index df2adea4f070..6909d2bbf127 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19228,7 +19228,7 @@ in
+ 
+   udevil = callPackage ../applications/misc/udevil {};
+ 
+-  udiskie = python3Packages.callPackage ../applications/misc/udiskie { };
++  udiskie = callPackage ../applications/misc/udiskie { };
+ 
+   sakura = callPackage ../applications/misc/sakura { };
+ 
