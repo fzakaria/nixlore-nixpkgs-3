@@ -1,34 +1,40 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 58/70] e2fsprogs: check if e2scrub_all_cron exists
-Date: Sun, 03 Mar 2019 01:48:56 +0000
-Message-ID: <56744.patch.2522f58b0ec9@nixpkgs.nixlore.dev>
+Subject: [PATCH 59/70] tcpcrypt: darwin needs libpcap
+Date: Sun, 03 Mar 2019 01:48:57 +0000
+Message-ID: <56744.patch.f988cf4b86a4@nixpkgs.nixlore.dev>
 In-Reply-To: <56744@nixpkgs.nixlore.dev>
 References: <56744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56744/commits/2522f58b0ec9029622bcecafbdb0bf8de2ecd9a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56744/commits/f988cf4b86a49d571e17beee01c4a1d78d63a7d3
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-doesn’t exist on macos
 ---
- pkgs/tools/filesystems/e2fsprogs/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/tools/security/tcpcrypt/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/filesystems/e2fsprogs/default.nix b/pkgs/tools/filesystems/e2fsprogs/default.nix
-index e601a12e6e6f..11f107e994f9 100644
---- a/pkgs/tools/filesystems/e2fsprogs/default.nix
-+++ b/pkgs/tools/filesystems/e2fsprogs/default.nix
-@@ -39,7 +39,9 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/tools/security/tcpcrypt/default.nix b/pkgs/tools/security/tcpcrypt/default.nix
+index 7ffec8c4c884..3641472f2761 100644
+--- a/pkgs/tools/security/tcpcrypt/default.nix
++++ b/pkgs/tools/security/tcpcrypt/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchFromGitHub, autoreconfHook
+-, openssl
++, openssl, lib
+ , libcap, libpcap, libnfnetlink, libnetfilter_conntrack, libnetfilter_queue
+ }:
  
-   postInstall = ''
-     # avoid cycle between outputs
--    mv $out/lib/${pname}/e2scrub_all_cron $bin/bin/
-+    if [ -f $out/lib/${pname}/e2scrub_all_cron ]; then
-+      mv $out/lib/${pname}/e2scrub_all_cron $bin/bin/
-+    fi
-   '';
+@@ -20,8 +20,8 @@ stdenv.mkDerivation rec {
+ 
+   outputs = [ "bin" "dev" "out" ];
+   nativeBuildInputs = [ autoreconfHook ];
+-  buildInputs = [ openssl ]
+-    ++ optionals stdenv.isLinux [ libcap libpcap libnfnetlink libnetfilter_conntrack libnetfilter_queue ];
++  buildInputs = [ openssl libpcap ]
++    ++ optionals stdenv.isLinux [ libcap libnfnetlink libnetfilter_conntrack libnetfilter_queue ];
  
    enableParallelBuilding = true;
+ 
