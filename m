@@ -1,99 +1,21 @@
-From: "Kjuvi" <quentin.vaucher@protonmail.com>
+From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] torrential: init at 1.1.0
-Date: Sun, 03 Mar 2019 13:02:19 +0000
-Message-ID: <56784.patch.409e7f132c50@nixpkgs.nixlore.dev>
-In-Reply-To: <56784@nixpkgs.nixlore.dev>
-References: <56784@nixpkgs.nixlore.dev>
+Subject: Usability: warn about nonexistent phases
+Date: Sun, 03 Mar 2019 13:46:58 +0000
+Message-ID: <56785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56784/commits/409e7f132c50554dd90084294f7ae77661eba55b
-X-GitHub-Login: xiorcale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56785
+X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/p2p/torrential/default.nix     | 60 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 62 insertions(+)
- create mode 100644 pkgs/applications/networking/p2p/torrential/default.nix
+This is something I personally ran into when I tried to override a phase on an stdenv.mkDerivation derivative that set a custom builder; it would be nice (for newbies like me at least) if nixpkgs gave a warning when someone tries to use a phase that the builder doesn't provide.
 
-diff --git a/pkgs/applications/networking/p2p/torrential/default.nix b/pkgs/applications/networking/p2p/torrential/default.nix
-new file mode 100644
-index 000000000000..999f80a7bbd0
---- /dev/null
-+++ b/pkgs/applications/networking/p2p/torrential/default.nix
-@@ -0,0 +1,60 @@
-+{ stdenv
-+, fetchFromGitHub
-+, cmake
-+, pkgconfig
-+, pantheon
-+, curl
-+, glib
-+, gtk3
-+, hicolor-icon-theme
-+, libb64
-+, libevent
-+, libgee
-+, libnatpmp
-+, libunity
-+, miniupnpc
-+, openssl
-+, wrapGAppsHook }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "torrential";
-+  version = "1.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "davidmhewitt";
-+    repo = "torrential";
-+    rev = version;
-+    fetchSubmodules = true;
-+    sha256 = "17aby0c17ybyzyzyc1cg1j6q1a186801fy84avlaxahqp7vdammx";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pantheon.vala
-+    pkgconfig
-+    wrapGAppsHook
-+  ];
-+
-+  buildInputs = [
-+    curl
-+    glib
-+    gtk3
-+    hicolor-icon-theme
-+    libb64
-+    libevent
-+    libgee
-+    libnatpmp
-+    libunity
-+    miniupnpc
-+    openssl
-+    pantheon.granite
-+  ];
-+
-+  meta = with stdenv.lib; {
-+    description = "Download torrents in style with this speedy, minimalist torrent client for elementary OS";
-+    homepage = https://github.com/davidmhewitt/torrential;
-+    maintainers = with maintainers; [ kjuvi ] ++ pantheon.maintainers;
-+    platforms = platforms.linux;
-+    license = licenses.gpl3;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index df2adea4f070..92ee1709affc 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19707,6 +19707,8 @@ in
-     inherit (pythonPackages) wrapPython wxPython;
-   };
- 
-+  torrential = callPackage ../applications/networking/p2p/torrential { };
-+
-   tortoisehg = callPackage ../applications/version-management/tortoisehg { };
- 
-   toot = callPackage ../applications/misc/toot { };
+With my current understanding of the current model, there doesn't seem to be a reliable way to provide something like this. I was told `The current design is that "if its an attribute for stdenv, it gets passed as an environment variable to the builder", so there is no signature`.
+
+However maybe there is a mostly reasonable hack that could work?
+For example, if any of the usual phases are set, mkDerivation checks if their names exist as substrings of the builder, and if they do not, there is a warning. This could be problematic if the builder calls out to other files for various hooks, but the main builder could contain a comment or somesuch, which would satisfy the "substring exists" criterium?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/56785
