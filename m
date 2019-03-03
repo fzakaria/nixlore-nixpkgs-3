@@ -1,23 +1,36 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Sage python upgrade fixes
-Date: Sun, 03 Mar 2019 12:29:08 +0000
-Message-ID: <56781.rc261864925@nixpkgs.nixlore.dev>
-In-Reply-To: <56781.patch.c6e4e1dbdffd@nixpkgs.nixlore.dev>
-References: <56781@nixpkgs.nixlore.dev> <56781.patch.c6e4e1dbdffd@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] asciidoc: replace tetex by texlive
+Date: Sun, 03 Mar 2019 12:42:40 +0000
+Message-ID: <56782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56781#discussion_r261864925
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56782
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/rpy2/default.nix b/pkgs/development/python-modules/rpy2/default.nix
-> @@ -58,6 +58,10 @@ buildPythonPackage rec {
->        tidyr
->      ]) ++ extraRPackages ++ rWrapper.recommendedPackages;
->  
-> +    nativeBuildInputs = [
-> +      R # needed at setup time to detect R_HOME (alternatively set R_HOME explicitly)
+###### Motivation for this change
+Eventually get rid of tetex.
 
-@matthewbauer what is the right way to do this? This is probably wrong right? It would pick up the build `R` and not be able to find it at runtime.
+The closure size of `asciidocFull` is reduced from 1.1G to 870M. However, I'm not sure whether scheme-minimal and dvipng are sufficient.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56782
+base-commit: 93ce3df6b51d19afded3b50d99d7e88912cbc810
