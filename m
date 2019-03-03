@@ -1,35 +1,31 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/mate: cleanup
-Date: Sun, 03 Mar 2019 09:18:52 +0000
-Message-ID: <56774@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/mate: use gsd module
+Date: Sun, 03 Mar 2019 09:18:53 +0000
+Message-ID: <56774.patch.812b88f90232@nixpkgs.nixlore.dev>
+In-Reply-To: <56774@nixpkgs.nixlore.dev>
+References: <56774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56774/commits/812b88f90232f568a598a36cd37de97bb79bb62a
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Someone in IRC noticed that they couldn't execute `gsettings` because it wasn't installed, and other issue with `mate`.
-
-Mostly cleand up some cruft like setting `XCURSOR_PATH`, deferring configuration to enabling `gnome3` modules, and adding some things to `environment.systemPackages`.
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/x11/desktop-managers/mate.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56774
-base-commit: b421183b34799b9290313254b982fb9ae1db7711
+diff --git a/nixos/modules/services/x11/desktop-managers/mate.nix b/nixos/modules/services/x11/desktop-managers/mate.nix
+index d06f478cf4d7..4c46104ccaa3 100644
+--- a/nixos/modules/services/x11/desktop-managers/mate.nix
++++ b/nixos/modules/services/x11/desktop-managers/mate.nix
+@@ -98,6 +98,8 @@ in
+     ];
+ 
+     services.gnome3.gnome-keyring.enable = true;
++    services.gnome3.gnome-settings-daemon.enable = true;
++    services.gnome3.gnome-settings-daemon.package = pkgs.mate.mate-settings-daemon;
+     services.gnome3.gvfs.enable = true;
+     services.upower.enable = config.powerManagement.enable;
+ 
