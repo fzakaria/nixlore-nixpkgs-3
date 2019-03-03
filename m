@@ -1,87 +1,44 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/70] treewide: rename llvm-dsymutil to dsymutil
-Date: Sun, 03 Mar 2019 01:48:17 +0000
-Message-ID: <56744.patch.8cabf4d5c56e@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/70] guile: apply patch for macOS 10.12+
+Date: Sun, 03 Mar 2019 01:48:18 +0000
+Message-ID: <56744.patch.5428db7c7c24@nixpkgs.nixlore.dev>
 In-Reply-To: <56744@nixpkgs.nixlore.dev>
 References: <56744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56744/commits/8cabf4d5c56ef23eb79429e087dc702f049e9bfe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56744/commits/5428db7c7c24c9f3cf0612edc4a3d1d9366fcace
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a change introduced between llvm 5 and llvm 7.
 ---
- pkgs/development/compilers/go/1.10.nix               | 5 -----
- pkgs/development/compilers/go/1.11.nix               | 5 -----
- pkgs/development/tools/analysis/valgrind/default.nix | 8 +-------
- pkgs/os-specific/darwin/binutils/default.nix         | 2 +-
- 4 files changed, 2 insertions(+), 18 deletions(-)
+ pkgs/development/interpreters/guile/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/go/1.10.nix b/pkgs/development/compilers/go/1.10.nix
-index 5dce1529a8b8..5d571e03bd4d 100644
---- a/pkgs/development/compilers/go/1.10.nix
-+++ b/pkgs/development/compilers/go/1.10.nix
-@@ -131,11 +131,6 @@ stdenv.mkDerivation rec {
-     })
-   ];
+diff --git a/pkgs/development/interpreters/guile/default.nix b/pkgs/development/interpreters/guile/default.nix
+index 5e458c6e2ccc..fb8e75e8793a 100644
+--- a/pkgs/development/interpreters/guile/default.nix
++++ b/pkgs/development/interpreters/guile/default.nix
+@@ -2,6 +2,7 @@
+ , fetchurl, makeWrapper, gawk, pkgconfig
+ , libffi, libtool, readline, gmp, boehmgc, libunistring
+ , coverageAnalysis ? null
++, fetchpatch
+ }:
  
--  postPatch = optionalString stdenv.isDarwin ''
--    echo "substitute hardcoded dsymutil with ${llvm}/bin/llvm-dsymutil"
--    substituteInPlace "src/cmd/link/internal/ld/lib.go" --replace dsymutil ${llvm}/bin/llvm-dsymutil
--  '';
--
-   GOOS = if stdenv.isDarwin then "darwin" else "linux";
-   GOARCH = if stdenv.isDarwin then "amd64"
-            else if stdenv.hostPlatform.system == "i686-linux" then "386"
-diff --git a/pkgs/development/compilers/go/1.11.nix b/pkgs/development/compilers/go/1.11.nix
-index 1e3a63983f4a..ec22e4531404 100644
---- a/pkgs/development/compilers/go/1.11.nix
-+++ b/pkgs/development/compilers/go/1.11.nix
-@@ -136,11 +136,6 @@ stdenv.mkDerivation rec {
-     ./skip-test-extra-files-on-386.patch
-   ];
+ # Do either a coverage analysis build or a standard build.
+@@ -42,8 +43,11 @@
+   patches = [
+     ./eai_system.patch
+     ./riscv.patch
+-  ] ++
+-    (stdenv.lib.optional (coverageAnalysis != null) ./gcov-file-name.patch);
++  ] ++ stdenv.lib.optional (coverageAnalysis != null) ./gcov-file-name.patch
++    ++ stdenv.lib.optional stdenv.isDarwin (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/gtk-osx/raw/52898977f165777ad9ef169f7d4818f2d4c9b731/patches/guile-clocktime.patch";
++      sha256 = "12wvwdna9j8795x59ldryv9d84c1j3qdk2iskw09306idfsis207";
++    });
  
--  postPatch = optionalString stdenv.isDarwin ''
--    echo "substitute hardcoded dsymutil with ${llvm}/bin/llvm-dsymutil"
--    substituteInPlace "src/cmd/link/internal/ld/lib.go" --replace dsymutil ${llvm}/bin/llvm-dsymutil
--  '';
--
-   GOOS = stdenv.targetPlatform.parsed.kernel.name;
-   GOARCH = goarch stdenv.targetPlatform;
-   # GOHOSTOS/GOHOSTARCH must match the building system, not the host system.
-diff --git a/pkgs/development/tools/analysis/valgrind/default.nix b/pkgs/development/tools/analysis/valgrind/default.nix
-index 78f40913eb5f..9942123a5120 100644
---- a/pkgs/development/tools/analysis/valgrind/default.nix
-+++ b/pkgs/development/tools/analysis/valgrind/default.nix
-@@ -44,14 +44,8 @@ stdenv.mkDerivation rec {
-       substituteInPlace coregrind/Makefile.in \
-          --replace /usr/include/mach ${xnu}/include/mach
- 
--      echo "substitute hardcoded dsymutil with ${llvm}/bin/llvm-dsymutil"
--      find -name "Makefile.in" | while read file; do
--         substituteInPlace "$file" \
--           --replace dsymutil ${llvm}/bin/llvm-dsymutil
--      done
--
-       substituteInPlace coregrind/m_debuginfo/readmacho.c \
--         --replace /usr/bin/dsymutil ${llvm}/bin/llvm-dsymutil
-+         --replace /usr/bin/dsymutil ${stdenv.cc.bintools.bintools}/bin/dsymutil
- 
-       echo "substitute hardcoded /usr/bin/ld with ${cctools}/bin/ld"
-       substituteInPlace coregrind/link_tool_exe_darwin.in \
-diff --git a/pkgs/os-specific/darwin/binutils/default.nix b/pkgs/os-specific/darwin/binutils/default.nix
-index 3b5e8f1207a2..9f9a0c747247 100644
---- a/pkgs/os-specific/darwin/binutils/default.nix
-+++ b/pkgs/os-specific/darwin/binutils/default.nix
-@@ -35,7 +35,7 @@ stdenv.mkDerivation {
-       ln -sf "${cctools}/bin/$i" "$out/bin/$i"
-     done
- 
--    ln -s ${llvm}/bin/llvm-dsymutil $out/bin/dsymutil
-+    ln -s ${llvm}/bin/dsymutil $out/bin/dsymutil
- 
-     ln -s ${binutils-unwrapped.out}/share $out/share
- 
+   # Explicitly link against libgcc_s, to work around the infamous
+   # "libgcc_s.so.1 must be installed for pthread_cancel to work".
