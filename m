@@ -1,12 +1,12 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nixos-install: tell the user what to do if setting a root password failed
-Date: Sun, 03 Mar 2019 20:17:42 +0000
-Message-ID: <56790.rc261884665@nixpkgs.nixlore.dev>
-In-Reply-To: <56790.patch.eaf98c7bcf12@nixpkgs.nixlore.dev>
-References: <56790@nixpkgs.nixlore.dev> <56790.patch.eaf98c7bcf12@nixpkgs.nixlore.dev>
+Date: Sun, 03 Mar 2019 20:18:36 +0000
+Message-ID: <56790.rc261884706@nixpkgs.nixlore.dev>
+In-Reply-To: <56790.rc261884665@nixpkgs.nixlore.dev>
+References: <56790@nixpkgs.nixlore.dev> <56790.rc261884665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56790#discussion_r261884665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56790#discussion_r261884706
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        echo "Setting a root password failed with the above printed error."
 > +        echo 'You can set the root password manually by executing `nixos-enter` and then runnig `passwd` in the shell of the new system.'
 
-```suggestion
-        echo 'You can set the root password manually by executing `nixos-enter` and then running `passwd` in the shell of the new system.'
-```
+Is this always true, or do they need to pass `--root $mountPoint`, and what happens if passwd doesn't exist?
