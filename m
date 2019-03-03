@@ -1,15 +1,18 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.pkgs.hypothesis 3.79.3 -> 4.5.11
-Date: Sun, 03 Mar 2019 09:14:48 +0000
-Message-ID: <55897.closed.1551604488@nixpkgs.nixlore.dev>
-In-Reply-To: <55897@nixpkgs.nixlore.dev>
-References: <55897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qt511.qtwebkit: fix on darwin
+Date: Sun, 03 Mar 2019 16:01:28 +0000
+Message-ID: <55983.c469036426@nixpkgs.nixlore.dev>
+In-Reply-To: <55983@nixpkgs.nixlore.dev>
+References: <55983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55897
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55983#issuecomment-469036426
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This builds with
+```
+nix-review pr  --build-args "--option build-use-sandbox false" 55983 -p qt511.qtwebkit -p qt59.qtwebkit
+```
