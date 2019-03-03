@@ -1,15 +1,15 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: azure-mgmt-* packages don't build
-Date: Sun, 03 Mar 2019 10:13:48 +0000
-Message-ID: <52547.reopened.1551608028@nixpkgs.nixlore.dev>
-In-Reply-To: <52547@nixpkgs.nixlore.dev>
-References: <52547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ghc: Add `enableDwarf` flag, off by default.
+Date: Sun, 03 Mar 2019 19:06:55 +0000
+Message-ID: <52255.c469053351@nixpkgs.nixlore.dev>
+In-Reply-To: <52255@nixpkgs.nixlore.dev>
+References: <52255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52547
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52255#issuecomment-469053351
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+We could estimate price for our haskellPackages specifically, if you produce code.  See: https://github.com/NixOS/nixpkgs/issues/18530#issuecomment-469053062
