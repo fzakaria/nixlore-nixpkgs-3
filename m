@@ -1,37 +1,38 @@
-From: "Will Dietz" <github@wdtz.org>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/75] networkmanager: 1.14.4 -> 1.14.6 (#56253)
-Date: Sun, 03 Mar 2019 08:36:47 +0000
-Message-ID: <56772.patch.c39fb495dd04@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/75] libglvnd: fix darwin
+Date: Sun, 03 Mar 2019 08:36:48 +0000
+Message-ID: <56772.patch.fb5bd7256dee@nixpkgs.nixlore.dev>
 In-Reply-To: <56772@nixpkgs.nixlore.dev>
 References: <56772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56772/commits/c39fb495dd04fea11a2d462c8ccccbf78206e05e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56772/commits/fb5bd7256dee9b6d5b2a5e28a2d139e458e11783
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.freedesktop.org/NetworkManager/NetworkManager/blob/1.14.6/NEWS
+Unfortunately this had been broken for a while and i just realized it
+was broken. This adds a patch from upstream that fixes the
+issue (missing _u_execmem symbol).
 ---
- pkgs/tools/networking/network-manager/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libglvnd/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/networking/network-manager/default.nix b/pkgs/tools/networking/network-manager/default.nix
-index 48848c0ead72..f18e8ad9f5c0 100644
---- a/pkgs/tools/networking/network-manager/default.nix
-+++ b/pkgs/tools/networking/network-manager/default.nix
-@@ -9,11 +9,11 @@ let
-   pname = "NetworkManager";
- in stdenv.mkDerivation rec {
-   name = "network-manager-${version}";
--  version = "1.14.4";
-+  version = "1.14.6";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "064cgj9za0kzarks0lrv0qw2ysdphb5l97iw0c964bfiqzjfv8rm";
-+    sha256 = "0p9s6b1z9bdmzdjw2gnjsar1671vvcyy9inb0rxg1izf2nnwsfv9";
-   };
- 
+diff --git a/pkgs/development/libraries/libglvnd/default.nix b/pkgs/development/libraries/libglvnd/default.nix
+index 15efdd4fd4e4..c7b76497fa8c 100644
+--- a/pkgs/development/libraries/libglvnd/default.nix
++++ b/pkgs/development/libraries/libglvnd/default.nix
+@@ -38,7 +38,11 @@ in stdenv.mkDerivation rec {
+       url = "https://github.com/NVIDIA/libglvnd/commit/0177ade40262e31a80608a8e8e52d3da7163dccf.patch";
+       sha256 = "1rnz5jw2gvx4i1lcp0k85jz9xgr3dgzsd583m2dlxkaf2a09j89d";
+     })
+-  ];
++  ] ++ stdenv.lib.optional stdenv.isDarwin
++    (fetchpatch {
++      url = "https://github.com/NVIDIA/libglvnd/commit/294ccb2f49107432567e116e13efac586580a4cc.patch";
++      sha256 = "01339wg27cypv93221rhk3885vxbsg8kvbfyia77jmjdcnwrdwm2";
++    });
    outputs = [ "out" "dev" ];
+ 
+   passthru = { inherit driverLink; };
