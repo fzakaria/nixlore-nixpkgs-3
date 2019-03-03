@@ -1,60 +1,80 @@
 From: "Christian Albrecht" <christian.albrecht@mayflower.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/24] nixos/kubernetes: Seed docker images before kubelet service start
-Date: Sun, 03 Mar 2019 19:13:30 +0000
-Message-ID: <56789.patch.fd28c0a82a56@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/24] nixos/kubernetes: Put dashboard service account into bootstrapAddons
+Date: Sun, 03 Mar 2019 19:13:31 +0000
+Message-ID: <56789.patch.7df88bd802c9@nixpkgs.nixlore.dev>
 In-Reply-To: <56789@nixpkgs.nixlore.dev>
 References: <56789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56789/commits/fd28c0a82a56da127ad8e77d34941b57e9e46065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56789/commits/7df88bd802c939cb1118bd9c3208999796dc0795
 X-GitHub-Login: calbrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-to speed up startup time because it can be parallelized.
+to prevent errors in log about missing permissions when
+addon manager starts the dashboard.
 ---
- .../services/cluster/kubernetes/kubelet.nix   | 23 ++++++++++++++-----
- 1 file changed, 17 insertions(+), 6 deletions(-)
+ .../cluster/kubernetes/addons/dashboard.nix   | 36 +++++++++++--------
+ 1 file changed, 21 insertions(+), 15 deletions(-)
 
-diff --git a/nixos/modules/services/cluster/kubernetes/kubelet.nix b/nixos/modules/services/cluster/kubernetes/kubelet.nix
-index b3f3c0365642..0b1d2a67565c 100644
---- a/nixos/modules/services/cluster/kubernetes/kubelet.nix
-+++ b/nixos/modules/services/cluster/kubernetes/kubelet.nix
-@@ -257,12 +257,7 @@ in
-         before = [ "kubelet.target" ];
-         path = with pkgs; [ gitMinimal openssh docker utillinux iproute ethtool thin-provisioning-tools iptables socat ] ++ top.path;
-         preStart = ''
--          ${concatMapStrings (img: ''
--            echo "Seeding docker image: ${img}"
--            docker load <${img}
--          '') cfg.seedDockerImages}
--
--          rm /opt/cni/bin/* || true
-+          rm -f /opt/cni/bin/* || true
-           ${concatMapStrings (package: ''
-             echo "Linking cni package: ${package}"
-             ln -fs ${package}/bin/* /opt/cni/bin
-@@ -328,6 +323,22 @@ in
+diff --git a/nixos/modules/services/cluster/kubernetes/addons/dashboard.nix b/nixos/modules/services/cluster/kubernetes/addons/dashboard.nix
+index 454e7d35bc01..2295694ffc74 100644
+--- a/nixos/modules/services/cluster/kubernetes/addons/dashboard.nix
++++ b/nixos/modules/services/cluster/kubernetes/addons/dashboard.nix
+@@ -169,6 +169,23 @@ in {
+         };
+       };
  
-       systemd.services.docker.before = [ "kubelet.service" ];
- 
-+      systemd.services.docker-seed-images = {
-+        wantedBy = [ "docker.service" ];
-+        after = [ "docker.service" ];
-+        before = [ "kubelet.service" ];
-+        path = with pkgs; [ docker ];
-+        preStart = ''
-+          ${concatMapStrings (img: ''
-+            echo "Seeding docker image: ${img}"
-+            docker load <${img}
-+          '') cfg.seedDockerImages}
-+        '';
-+        script = "echo Ok";
-+        serviceConfig.Type = "oneshot";
-+        serviceConfig.Slice = "kubernetes.slice";
++      kubernetes-dashboard-cm = {
++        apiVersion = "v1";
++        kind = "ConfigMap";
++        metadata = {
++          labels = {
++            k8s-app = "kubernetes-dashboard";
++            # Allows editing resource and makes sure it is created first.
++            "addonmanager.kubernetes.io/mode" = "EnsureExists";
++          };
++          name = "kubernetes-dashboard-settings";
++          namespace = "kube-system";
++        };
 +      };
++    };
 +
-       systemd.services.node-online = {
-         wantedBy = [ "node-online.target" ];
-         after = [ "flannel.target" "kubelet.target" ];
++    services.kubernetes.addonManager.bootstrapAddons = mkMerge [{
++
+       kubernetes-dashboard-sa = {
+         apiVersion = "v1";
+         kind = "ServiceAccount";
+@@ -210,20 +227,9 @@ in {
+         };
+         type = "Opaque";
+       };
+-      kubernetes-dashboard-cm = {
+-        apiVersion = "v1";
+-        kind = "ConfigMap";
+-        metadata = {
+-          labels = {
+-            k8s-app = "kubernetes-dashboard";
+-            # Allows editing resource and makes sure it is created first.
+-            "addonmanager.kubernetes.io/mode" = "EnsureExists";
+-          };
+-          name = "kubernetes-dashboard-settings";
+-          namespace = "kube-system";
+-        };
+-      };
+-    } // (optionalAttrs cfg.rbac.enable
++    }
++
++    (optionalAttrs cfg.rbac.enable
+       (let
+         subjects = [{
+           kind = "ServiceAccount";
+@@ -323,6 +329,6 @@ in {
+             inherit subjects;
+           };
+         })
+-    ));
++    ))];
+   };
+ }
