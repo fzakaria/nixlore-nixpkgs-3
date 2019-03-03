@@ -1,24 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/postgresql: add ensureDatabases & ensureUsers options
-Date: Sun, 03 Mar 2019 14:27:22 +0000
-Message-ID: <56720.c469028310@nixpkgs.nixlore.dev>
-In-Reply-To: <56720@nixpkgs.nixlore.dev>
-References: <56720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dlib: improve AVX configuration
+Date: Sun, 03 Mar 2019 14:33:28 +0000
+Message-ID: <56786.c469028896@nixpkgs.nixlore.dev>
+In-Reply-To: <56786@nixpkgs.nixlore.dev>
+References: <56786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56720#issuecomment-469028310
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56786#issuecomment-469028896
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @danbst I've tried a couple variants of the "GRANT" sql you posted but I'm still having some trouble. Given I'm not very familiar with postgresql dialect I'm probably missing something very obvious and thought you might save me a few more minutes banging my head on it.
+> I don't think it's worth bothering with a having an option, since one can use overrideAttrs to modify configureFlags.
 
-`$PSQL -tAc "GRANT ${permission} ON DATABASE ${database} TO ${user.name}"`
-
-This generates the code you posted `$PSQL -tAc "GRANT ALL PRIVILEGES ON redmine.* TO redmine"` but I get this error:
-
-ERROR:  syntax error at or near "."
-LINE 1: GRANT ALL PRIVILEGES ON redmine.* TO redmine
-
-Aside from that, everything else look good?
+I'd prefer an explicit option though: this problem seems to be fairly common (even Hydra builders are affected), if somebody experiences such a problem, he can simply turn on the build option without knowing about details like which CMake flag to set or how to add further flags to `setup.py` when building python packages with Nix. IMHO we are responsible for this as maintainers.
