@@ -1,40 +1,37 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 68/70] spectral: add qtmacextras
-Date: Sun, 03 Mar 2019 01:49:06 +0000
-Message-ID: <56744.patch.18e7c5a91e9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 69/70] tokei: add libiconv for macos
+Date: Sun, 03 Mar 2019 01:49:07 +0000
+Message-ID: <56744.patch.29cdd08e8e76@nixpkgs.nixlore.dev>
 In-Reply-To: <56744@nixpkgs.nixlore.dev>
 References: <56744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56744/commits/18e7c5a91e9b3a80acb7db86397137524932a5ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56744/commits/29cdd08e8e7643002ab84c3a10f9b13a2de211f5
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/instant-messengers/spectral/default.nix        | 4 +++-
+ pkgs/development/tools/misc/tokei/default.nix | 4 +++-
  1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/spectral/default.nix b/pkgs/applications/networking/instant-messengers/spectral/default.nix
-index aff3cf82dc9b..72069ec81c1a 100644
---- a/pkgs/applications/networking/instant-messengers/spectral/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/spectral/default.nix
-@@ -5,6 +5,7 @@
- # Not mentioned but seems needed
- , qtgraphicaleffects
- , qtdeclarative
-+, qtmacextras
- }:
+diff --git a/pkgs/development/tools/misc/tokei/default.nix b/pkgs/development/tools/misc/tokei/default.nix
+index 65a210ed4b91..f9b4343a63a7 100644
+--- a/pkgs/development/tools/misc/tokei/default.nix
++++ b/pkgs/development/tools/misc/tokei/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, rustPlatform }:
++{ stdenv, fetchFromGitHub, rustPlatform, libiconv }:
  
- let
-@@ -37,7 +38,8 @@ in stdenv.mkDerivation rec {
+ rustPlatform.buildRustPackage rec {
+   pname = "tokei";
+@@ -13,6 +13,8 @@ rustPlatform.buildRustPackage rec {
  
-   nativeBuildInputs = [ pkgconfig qmake makeWrapper ];
-   buildInputs = [ qtbase qtquickcontrols2 qtmultimedia qtgraphicaleffects qtdeclarative ]
--    ++ stdenv.lib.optional stdenv.hostPlatform.isLinux libpulseaudio;
-+    ++ stdenv.lib.optional stdenv.hostPlatform.isLinux libpulseaudio
-+    ++ stdenv.lib.optional stdenv.hostPlatform.isDarwin qtmacextras;
+   cargoSha256 = "1xai3jxvs8r3s3v5d5w40miw6nihnj9gzlzzdrwphmgrkywr88c4";
  
++  buildInputs = [ libiconv ];
++
    meta = with stdenv.lib; {
-     description = "A glossy client for Matrix, written in QtQuick Controls 2 and C++";
+     description = "Program that displays statistics about your code";
+     homepage = https://github.com/XAMPPRocky/tokei;
