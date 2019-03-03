@@ -1,17 +1,18 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asciidoc: replace tetex by texlive
-Date: Sun, 03 Mar 2019 17:00:45 +0000
-Message-ID: <56782.r209920096@nixpkgs.nixlore.dev>
-In-Reply-To: <56782@nixpkgs.nixlore.dev>
-References: <56782@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emacs26: adds parameter siteStart: don't hard-code ./site-start.el
+Date: Sun, 03 Mar 2019 17:05:03 +0000
+Message-ID: <56787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56782#pullrequestreview-209920096
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56787
+X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This adds a parameter to allow specifying what site-start.el to use with emacs.
+cc @jwiegley ?
 
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56787
+base-commit: 2d20e8c5f2e029606e65d2e480b5d1d961c69f50
