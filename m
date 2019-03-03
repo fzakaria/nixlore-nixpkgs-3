@@ -1,104 +1,110 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/70] stdenv/darwin: move secure-format patch to gnum4
-Date: Sun, 03 Mar 2019 01:48:10 +0000
-Message-ID: <56744.patch.2ecc1d1599f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/70] Revert "Revert "patch-shebangs: respect cross compilation""
+Date: Sun, 03 Mar 2019 01:48:11 +0000
+Message-ID: <56744.patch.61bc03c017f1@nixpkgs.nixlore.dev>
 In-Reply-To: <56744@nixpkgs.nixlore.dev>
 References: <56744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56744/commits/2ecc1d1599f446579e0ba6e34fbb83296cc21ed4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56744/commits/61bc03c017f18e2fe54d209ae8ba8a42033b9564
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the only derivation that needs it anymore.
+This reverts commit 9c4b11e9a060de2175aef4d36881f97812ab17fe.
 ---
- .../tools/misc/gnum4/darwin-secure-format.patch   | 15 +++++++++++++++
- pkgs/development/tools/misc/gnum4/default.nix     |  3 ++-
- pkgs/stdenv/darwin/darwin-secure-format.patch     | 15 ---------------
- pkgs/stdenv/darwin/default.nix                    |  6 ------
- 4 files changed, 17 insertions(+), 22 deletions(-)
- create mode 100644 pkgs/development/tools/misc/gnum4/darwin-secure-format.patch
- delete mode 100644 pkgs/stdenv/darwin/darwin-secure-format.patch
+ .../setup-hooks/patch-shebangs.sh             | 53 +++++++++++++++++--
+ 1 file changed, 50 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/gnum4/darwin-secure-format.patch b/pkgs/development/tools/misc/gnum4/darwin-secure-format.patch
-new file mode 100644
-index 000000000000..b14d8be6ef16
---- /dev/null
-+++ b/pkgs/development/tools/misc/gnum4/darwin-secure-format.patch
-@@ -0,0 +1,15 @@
-+With format string strictness, High Sierra also enforces that %n isn't used
-+in dynamic format strings, but we should just disable its use on darwin in
-+general.
+diff --git a/pkgs/build-support/setup-hooks/patch-shebangs.sh b/pkgs/build-support/setup-hooks/patch-shebangs.sh
+index d26bf735d30a..441f230869b2 100644
+--- a/pkgs/build-support/setup-hooks/patch-shebangs.sh
++++ b/pkgs/build-support/setup-hooks/patch-shebangs.sh
+@@ -5,10 +5,32 @@
+ # rewritten to /nix/store/<hash>/bin/python.  Interpreters that are
+ # already in the store are left untouched.
+ 
+-fixupOutputHooks+=('if [ -z "$dontPatchShebangs" -a -e "$prefix" ]; then patchShebangs "$prefix"; fi')
++fixupOutputHooks+=(patchShebangsAuto)
 +
-+--- a/lib/vasnprintf.c	2017-06-22 15:19:15.000000000 -0700
-++++ b/lib/vasnprintf.c	2017-06-22 15:20:20.000000000 -0700
-+@@ -4869,7 +4869,7 @@ VASNPRINTF (DCHAR_T *resultbuf, size_t *
-+ #endif
-+                   *fbp = dp->conversion;
-+ #if USE_SNPRINTF
-+-# if !(((__GLIBC__ > 2 || (__GLIBC__ == 2 && __GLIBC_MINOR__ >= 3)) && !defined __UCLIBC__) || ((defined _WIN32 || defined __WIN32__) && ! defined __CYGWIN__))
-++# if !defined(__APPLE__) && !(((__GLIBC__ > 2 || (__GLIBC__ == 2 && __GLIBC_MINOR__ >= 3)) && !defined __UCLIBC__) || ((defined _WIN32 || defined __WIN32__) && ! defined __CYGWIN__))
-+                 fbp[1] = '%';
-+                 fbp[2] = 'n';
-+                 fbp[3] = '\0';
-diff --git a/pkgs/development/tools/misc/gnum4/default.nix b/pkgs/development/tools/misc/gnum4/default.nix
-index f477d42fcf14..afe9b59e012d 100644
---- a/pkgs/development/tools/misc/gnum4/default.nix
-+++ b/pkgs/development/tools/misc/gnum4/default.nix
-@@ -13,7 +13,8 @@ stdenv.mkDerivation rec {
-   configureFlags = [ "--with-syscmd-shell=${stdenv.shell}" ];
++# Run patch shebangs on a directory.
++# patchShebangs [--build | --host] directory
++
++# Flags:
++# --build : Lookup commands available at build-time
++# --host  : Lookup commands available at runtime
++
++# Example use cases,
++# $ patchShebangs --host /nix/store/...-hello-1.0/bin
++# $ patchShebangs --build configure
  
-   # Upstream is aware of it; it may be in the next release.
--  patches = [ ./s_isdir.patch ] ++ stdenv.lib.optional stdenv.hostPlatform.isDarwin stdenv.secure-format-patch;
-+  patches = [ ./s_isdir.patch ]
-+    ++ stdenv.lib.optional stdenv.isDarwin ./darwin-secure-format.patch;
+ patchShebangs() {
++    local pathName
++
++    if [ "$1" = "--host" ]; then
++        pathName=HOST_PATH
++        shift
++    elif [ "$1" = "--build" ]; then
++        pathName=PATH
++        shift
++    fi
++
+     local dir="$1"
++
+     header "patching script interpreter paths in $dir"
+     local f
+     local oldPath
+@@ -27,6 +49,14 @@ patchShebangs() {
+         oldInterpreterLine=$(head -1 "$f" | tail -c+3)
+         read -r oldPath arg0 args <<< "$oldInterpreterLine"
  
-   meta = {
-     homepage = https://www.gnu.org/software/m4/;
-diff --git a/pkgs/stdenv/darwin/darwin-secure-format.patch b/pkgs/stdenv/darwin/darwin-secure-format.patch
-deleted file mode 100644
-index b14d8be6ef16..000000000000
---- a/pkgs/stdenv/darwin/darwin-secure-format.patch
-+++ /dev/null
-@@ -1,15 +0,0 @@
--With format string strictness, High Sierra also enforces that %n isn't used
--in dynamic format strings, but we should just disable its use on darwin in
--general.
--
----- a/lib/vasnprintf.c	2017-06-22 15:19:15.000000000 -0700
--+++ b/lib/vasnprintf.c	2017-06-22 15:20:20.000000000 -0700
--@@ -4869,7 +4869,7 @@ VASNPRINTF (DCHAR_T *resultbuf, size_t *
-- #endif
--                   *fbp = dp->conversion;
-- #if USE_SNPRINTF
---# if !(((__GLIBC__ > 2 || (__GLIBC__ == 2 && __GLIBC_MINOR__ >= 3)) && !defined __UCLIBC__) || ((defined _WIN32 || defined __WIN32__) && ! defined __CYGWIN__))
--+# if !defined(__APPLE__) && !(((__GLIBC__ > 2 || (__GLIBC__ == 2 && __GLIBC_MINOR__ >= 3)) && !defined __UCLIBC__) || ((defined _WIN32 || defined __WIN32__) && ! defined __CYGWIN__))
--                 fbp[1] = '%';
--                 fbp[2] = 'n';
--                 fbp[3] = '\0';
-diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
-index edbc84b9a68a..3102b255c0a6 100644
---- a/pkgs/stdenv/darwin/default.nix
-+++ b/pkgs/stdenv/darwin/default.nix
-@@ -132,9 +132,6 @@ in rec {
-         extraAttrs = {
-           inherit platform;
-           parent = last;
--
--          # This is used all over the place so I figured I'd just leave it here for now
--          secure-format-patch = ./darwin-secure-format.patch;
-         };
-         overrides  = self: super: (overrides self super) // { fetchurl = thisStdenv.fetchurlBoot; };
-       };
-@@ -420,9 +417,6 @@ in rec {
-       inherit platform bootstrapTools;
-       libc         = pkgs.darwin.Libsystem;
-       shellPackage = pkgs.bash;
--
--      # This is used all over the place so I figured I'd just leave it here for now
--      secure-format-patch = ./darwin-secure-format.patch;
-     };
++        if [ -z "$pathName" ]; then
++            if [ -n "$strictDeps" ] && [[ "$f" = "$NIX_STORE"* ]]; then
++                pathName=HOST_PATH
++            else
++                pathName=PATH
++            fi
++        fi
++
+         if $(echo "$oldPath" | grep -q "/bin/env$"); then
+             # Check for unsupported 'env' functionality:
+             # - options: something starting with a '-'
+@@ -35,14 +65,17 @@ patchShebangs() {
+                 echo "$f: unsupported interpreter directive \"$oldInterpreterLine\" (set dontPatchShebangs=1 and handle shebang patching yourself)"
+                 exit 1
+             fi
+-            newPath="$(command -v "$arg0" || true)"
++
++            newPath="$(PATH="${!pathName}" command -v "$arg0" || true)"
+         else
+             if [ "$oldPath" = "" ]; then
+                 # If no interpreter is specified linux will use /bin/sh. Set
+                 # oldpath="/bin/sh" so that we get /nix/store/.../sh.
+                 oldPath="/bin/sh"
+             fi
+-            newPath="$(command -v "$(basename "$oldPath")" || true)"
++
++            newPath="$(PATH="${!pathName}" command -v "$(basename "$oldPath")" || true)"
++
+             args="$arg0 $args"
+         fi
  
-     allowedRequisites = (with pkgs; [
+@@ -65,3 +98,17 @@ patchShebangs() {
+ 
+     stopNest
+ }
++
++patchShebangsAuto () {
++    if [ -z "$dontPatchShebangs" -a -e "$prefix" ]; then
++
++        # Dev output will end up being run on the build platform. An
++        # example case of this is sdl2-config. Otherwise, we can just
++        # use the runtime path (--host).
++        if [ "$output" != out ] && [ "$output" = "${!outputDev}" ]; then
++            patchShebangs --build "$prefix"
++        else
++            patchShebangs --host "$prefix"
++        fi
++    fi
++}
