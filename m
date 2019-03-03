@@ -1,41 +1,110 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dlib: improve AVX configuration
-Date: Sun, 03 Mar 2019 14:05:34 +0000
-Message-ID: <56786@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dlib: add flag to disable AVX support
+Date: Sun, 03 Mar 2019 14:05:35 +0000
+Message-ID: <56786.patch.9732c4422591@nixpkgs.nixlore.dev>
+In-Reply-To: <56786@nixpkgs.nixlore.dev>
+References: <56786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56786/commits/9732c44225910d5726ff95a7ab8c9a4684dfec4d
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Especially older hardware doesn't support AVX instructions. DLib is
+still functional there, but significantly slower[1].
 
-This change aims to improve the overall situation of how AVX is used to compile DLib and its Python bindings. This PR consists of the following commits:
+By setting `avxInstructions` to false, DLib will be compiled without
+this feature.
 
-* `9732c44`: Adds `avxSupport` (true by default) to the `dlib` builds. If older hardware is used, DLib can be compiled without AVX.
-
-* `6fec5aa`: Bump face_recognition to 1.2.3 and disable the check phase for now to avoid breakage on Hydra builders without AVX support. After changes, maintainers should run `checkPhase` locally in a `nix-shell`.
-
-Please have a look at the full commit messages for more information.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+[1] http://dlib.net/compile.html
 ---
+ doc/package-notes.xml                         | 27 +++++++++++++++++++
+ pkgs/development/libraries/dlib/default.nix   |  5 ++++
+ .../python-modules/dlib/default.nix           |  7 ++++-
+ 3 files changed, 38 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56786
-base-commit: 768336a74b95f24c7b33daf8905bd822be03c78e
+diff --git a/doc/package-notes.xml b/doc/package-notes.xml
+index e23593107d8d..c93f99d256b9 100644
+--- a/doc/package-notes.xml
++++ b/doc/package-notes.xml
+@@ -882,6 +882,33 @@ citrix_receiver.override {
+     On NixOS it can be installed using the following expression:
+ <programlisting>{ pkgs, ... }: {
+   fonts.fonts = with pkgs; [ noto-fonts-emoji ];
++}</programlisting>
++   </para>
++  </section>
++ </section>
++ <section xml:id="dlib">
++  <title>DLib</title>
++
++  <para>
++    <link xlink:href="http://dlib.net/">DLib</link> is a modern, C++-based toolkit which
++    provides several machine learning algorithms.
++  </para>
++
++  <section xml:id="compiling-without-avx-support">
++   <title>Compiling without AVX support</title>
++
++   <para>
++     Especially older CPUs don't support
++     <link xlink:href="https://en.wikipedia.org/wiki/Advanced_Vector_Extensions">AVX</link>
++     (<abbrev>Advanced Vector Extensions</abbrev>) instructions that are used by DLib to
++     optimize their algorithms.
++   </para>
++
++   <para>
++    On the affected hardware errors like <literal>Illegal instruction</literal> will occur.
++    In those cases AVX support needs to be disabled:
++<programlisting>self: super: {
++  dlib = super.dlib.override { avxSupport = false; };
+ }</programlisting>
+    </para>
+   </section>
+diff --git a/pkgs/development/libraries/dlib/default.nix b/pkgs/development/libraries/dlib/default.nix
+index a88b3f1b9b68..67a56855bb79 100644
+--- a/pkgs/development/libraries/dlib/default.nix
++++ b/pkgs/development/libraries/dlib/default.nix
+@@ -1,5 +1,8 @@
+ { stdenv, lib, fetchFromGitHub, cmake, pkgconfig, libpng, libjpeg
+ , guiSupport ? false, libX11
++
++  # see http://dlib.net/compile.html
++, avxSupport ? true
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -17,6 +20,8 @@ stdenv.mkDerivation rec {
+     rm -rf dlib/external
+   '';
+ 
++  cmakeFlags = [ "-DUSE_AVX_INSTRUCTIONS=${if avxSupport then "yes" else "no"}" ];
++
+   enableParallelBuilding = true;
+   nativeBuildInputs = [ cmake pkgconfig ];
+   buildInputs = [ libpng libjpeg ] ++ lib.optional guiSupport libX11;
+diff --git a/pkgs/development/python-modules/dlib/default.nix b/pkgs/development/python-modules/dlib/default.nix
+index 90e2c526789f..c200b6959b64 100644
+--- a/pkgs/development/python-modules/dlib/default.nix
++++ b/pkgs/development/python-modules/dlib/default.nix
+@@ -1,12 +1,17 @@
+-{ buildPythonPackage, dlib, python, pytest }:
++{ buildPythonPackage, dlib, python, pytest, avxSupport ? true }:
+ 
+ buildPythonPackage {
+   inherit (dlib) name src nativeBuildInputs buildInputs meta;
+ 
++  # although AVX can be enabled, we never test with it. Some Hydra machines
++  # fail because of this, however their build results are probably used on hardware
++  # with AVX support.
+   checkPhase = ''
+     ${python.interpreter} nix_run_setup test --no USE_AVX_INSTRUCTIONS
+   '';
+ 
++  setupPyBuildFlags = [ "--${if avxSupport then "yes" else "no"} USE_AVX_INSTRUCTIONS" ];
++
+   patches = [ ./build-cores.patch ];
+ 
+   checkInputs = [ pytest ];
