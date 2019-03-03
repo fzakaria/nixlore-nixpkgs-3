@@ -1,23 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dlib: improve AVX configuration
-Date: Sun, 03 Mar 2019 14:36:40 +0000
-Message-ID: <56786.rc261870188@nixpkgs.nixlore.dev>
-In-Reply-To: <56786.rc261869367@nixpkgs.nixlore.dev>
-References: <56786@nixpkgs.nixlore.dev> <56786.rc261869367@nixpkgs.nixlore.dev>
+Subject: Re: Usability: warn about nonexistent phases
+Date: Sun, 03 Mar 2019 15:34:40 +0000
+Message-ID: <56785.c469034034@nixpkgs.nixlore.dev>
+In-Reply-To: <56785@nixpkgs.nixlore.dev>
+References: <56785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56786#discussion_r261870188
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56785#issuecomment-469034034
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/dlib/default.nix b/pkgs/development/libraries/dlib/default.nix
-> @@ -1,5 +1,8 @@
->  { stdenv, lib, fetchFromGitHub, cmake, pkgconfig, libpng, libjpeg
->  , guiSupport ? false, libX11
-> +
-> +  # see http://dlib.net/compile.html
-> +, avxInstructions ? true
-
-you're right, fixed.
+I see.  IMO there are lots of reason to try avoiding custom builders, this being one of them.  Well, `.overrideAttrs` might do such clever warnings, though I'm not very sure about that.  You'd also need a way of disabling such a warning (another attribute?).
