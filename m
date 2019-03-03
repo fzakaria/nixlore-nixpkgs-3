@@ -1,35 +1,47 @@
-From: "f--t" <f--t@users.noreply.github.com>
+From: "ft" <git@f-t.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pyqt4: fix nativeBuildInputs
-Date: Sun, 03 Mar 2019 07:19:18 +0000
-Message-ID: <56770@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pyqt4: fix nativeBuildInputs
+Date: Sun, 03 Mar 2019 07:19:19 +0000
+Message-ID: <56770.patch.e577737671ec@nixpkgs.nixlore.dev>
+In-Reply-To: <56770@nixpkgs.nixlore.dev>
+References: <56770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56770/commits/e577737671ec8350076b9f2b4ad4b3b9d911cbfe
 X-GitHub-Login: f--t
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-fixes the broken build.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/pyqt/4.x.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56770
-base-commit: 3c4c8b65001dc30ff5e5824ece397cae834baaa5
+diff --git a/pkgs/development/python-modules/pyqt/4.x.nix b/pkgs/development/python-modules/pyqt/4.x.nix
+index a747d42e418a..4b51678f0dc6 100644
+--- a/pkgs/development/python-modules/pyqt/4.x.nix
++++ b/pkgs/development/python-modules/pyqt/4.x.nix
+@@ -16,6 +16,12 @@ in buildPythonPackage {
+     sha256 = "1nw8r88a5g2d550yvklawlvns8gd5slw53yy688kxnsa65aln79w";
+   };
+ 
++  nativeBuildInputs = [ pkgconfig lndir qt4 ];
++
++  buildInputs = [ makeWrapper dbus ];
++
++  propagatedBuildInputs = [ sip ];
++
+   configurePhase = ''
+     mkdir -p $out
+     lndir ${dbus-python} $out
+@@ -41,11 +47,6 @@ in buildPythonPackage {
+     ${python.executable} configure.py $configureFlags "''${configureFlagsArray[@]}"
+   '';
+ 
+-  nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [ makeWrapper qt4 lndir dbus ];
+-
+-  propagatedBuildInputs = [ sip ];
+-
+   postInstall = ''
+     for i in $out/bin/*; do
+       wrapProgram $i --prefix PYTHONPATH : "$PYTHONPATH"
