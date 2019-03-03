@@ -1,34 +1,33 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 62/70] darwin-bootstrap: copy libLLVM dylib
-Date: Sun, 03 Mar 2019 01:49:00 +0000
-Message-ID: <56744.patch.f1461d8c3d62@nixpkgs.nixlore.dev>
+Subject: [PATCH 63/70] mosh: use llvm6 stdenv on clang stdenv
+Date: Sun, 03 Mar 2019 01:49:01 +0000
+Message-ID: <56744.patch.db032fe1dcce@nixpkgs.nixlore.dev>
 In-Reply-To: <56744@nixpkgs.nixlore.dev>
 References: <56744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56744/commits/f1461d8c3d627f3ac05d223d95b4961b3689fd52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56744/commits/db032fe1dcceff0e5d0edec312134cc1e98ffc2d
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is needed for the bootstrap tools to work:
-
-https://hydra.nixos.org/build/92534667
 ---
- pkgs/stdenv/darwin/make-bootstrap-tools.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/stdenv/darwin/make-bootstrap-tools.nix b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
-index a9e494346eaa..cfa8aac0578e 100644
---- a/pkgs/stdenv/darwin/make-bootstrap-tools.nix
-+++ b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
-@@ -86,6 +86,8 @@ in rec {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d972025d7cc0..00cdeeeb2975 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4458,7 +4458,9 @@ in
+     docbook-xsl = docbook_xsl;
+   };
  
-       cp -d ${llvmPackages.libcxx}/lib/libc++*.dylib $out/lib
-       cp -d ${llvmPackages.libcxxabi}/lib/libc++abi*.dylib $out/lib
-+      cp -d ${llvmPackages.llvm.lib}/lib/libLLVM.dylib $out/lib
-+      cp -d ${libffi}/lib/libffi*.dylib $out/lib
+-  mosh = callPackage ../tools/networking/mosh { };
++  mosh = callPackage ../tools/networking/mosh {
++    stdenv = if stdenv.cc.isClang then llvmPackages_6.stdenv else stdenv;
++  };
  
-       mkdir $out/include
-       cp -rd ${llvmPackages.libcxx}/include/c++     $out/include
+   motuclient = callPackage ../applications/science/misc/motu-client { };
+ 
