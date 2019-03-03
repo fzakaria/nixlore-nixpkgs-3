@@ -1,15 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add qtwebview to 5.11 and 5.12 packages
-Date: Sun, 03 Mar 2019 08:03:46 +0000
-Message-ID: <56577.merged.1551600226@nixpkgs.nixlore.dev>
-In-Reply-To: <56577@nixpkgs.nixlore.dev>
-References: <56577@nixpkgs.nixlore.dev>
+Subject: Re: Make it easy for nix-copy-closure copy all contents of /nix/store
+Date: Sun, 03 Mar 2019 08:07:37 +0000
+Message-ID: <56574.c468999200@nixpkgs.nixlore.dev>
+In-Reply-To: <56574@nixpkgs.nixlore.dev>
+References: <56574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56574#issuecomment-468999200
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f207bc59f1091ee9c1fa02c078df28b6be8ea185.
+`nix-copy-closure` has been replaced by the `nix copy` command, and what you're looking for exists there: `nix copy --all`.
