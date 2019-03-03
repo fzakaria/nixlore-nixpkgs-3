@@ -1,49 +1,34 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 61/70] rustc: use llvm5 for bootstrapping
-Date: Sun, 03 Mar 2019 01:48:59 +0000
-Message-ID: <56744.patch.f0b7561275eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 62/70] darwin-bootstrap: copy libLLVM dylib
+Date: Sun, 03 Mar 2019 01:49:00 +0000
+Message-ID: <56744.patch.f1461d8c3d62@nixpkgs.nixlore.dev>
 In-Reply-To: <56744@nixpkgs.nixlore.dev>
 References: <56744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56744/commits/f0b7561275eba64804854328fa77cf480e814f81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56744/commits/f1461d8c3d627f3ac05d223d95b4961b3689fd52
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/rust/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+This is needed for the bootstrap tools to work:
 
-diff --git a/pkgs/development/compilers/rust/default.nix b/pkgs/development/compilers/rust/default.nix
-index 47df7e716dc1..5c3c08952074 100644
---- a/pkgs/development/compilers/rust/default.nix
-+++ b/pkgs/development/compilers/rust/default.nix
-@@ -2,6 +2,8 @@
- , buildPackages
- , newScope, callPackage
- , CoreFoundation, Security
-+, llvmPackages_5
-+, pkgsBuildTarget, pkgsBuildBuild, pkgsBuildHost
- }: rec {
-   makeRustPlatform = { rustc, cargo, ... }: {
-     rust = {
-@@ -48,10 +50,15 @@
-       buildRustPackages = buildPackages.rust.packages.stable;
-       # Analogous to stdenv
-       rustPlatform = makeRustPlatform self.buildRustPackages;
--      rustc = self.callPackage ./rustc.nix {
-+      rustc = self.callPackage ./rustc.nix ({
-         # Use boot package set to break cycle
-         rustPlatform = bootRustPlatform;
--      };
-+      } // lib.optionalAttrs (stdenv.cc.isClang && stdenv.hostPlatform == stdenv.buildPlatform) {
-+        stdenv = llvmPackages_5.stdenv;
-+        pkgsBuildBuild = pkgsBuildBuild // { targetPackages.stdenv = llvmPackages_5.stdenv; };
-+        pkgsBuildHost = pkgsBuildBuild // { targetPackages.stdenv = llvmPackages_5.stdenv; };
-+        pkgsBuildTarget = pkgsBuildTarget // { targetPackages.stdenv = llvmPackages_5.stdenv; };
-+      });
-       cargo = self.callPackage ./cargo.nix {
-         # Use boot package set to break cycle
-         rustPlatform = bootRustPlatform;
+https://hydra.nixos.org/build/92534667
+---
+ pkgs/stdenv/darwin/make-bootstrap-tools.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/stdenv/darwin/make-bootstrap-tools.nix b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
+index a9e494346eaa..cfa8aac0578e 100644
+--- a/pkgs/stdenv/darwin/make-bootstrap-tools.nix
++++ b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
+@@ -86,6 +86,8 @@ in rec {
+ 
+       cp -d ${llvmPackages.libcxx}/lib/libc++*.dylib $out/lib
+       cp -d ${llvmPackages.libcxxabi}/lib/libc++abi*.dylib $out/lib
++      cp -d ${llvmPackages.llvm.lib}/lib/libLLVM.dylib $out/lib
++      cp -d ${libffi}/lib/libffi*.dylib $out/lib
+ 
+       mkdir $out/include
+       cp -rd ${llvmPackages.libcxx}/include/c++     $out/include
