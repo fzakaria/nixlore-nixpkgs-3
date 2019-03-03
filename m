@@ -1,36 +1,38 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] solr: 7.6.0 -> 7.7.1
-Date: Sun, 03 Mar 2019 02:20:44 +0000
-Message-ID: <56749@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] solr: 7.6.0 -> 7.7.1
+Date: Sun, 03 Mar 2019 02:20:45 +0000
+Message-ID: <56749.patch.cf80b011ee41@nixpkgs.nixlore.dev>
+In-Reply-To: <56749@nixpkgs.nixlore.dev>
+References: <56749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56749/commits/cf80b011ee41fd5e5ea1c9f07ff0a1d77c8a1fa8
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/pull/56746
-
-@ryantm FYI it looks like your bot was a version behind as 7.7.1 was released on March 1st... or does the bot lag behind a couple days?
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/search/solr/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56749
-base-commit: a3b6b49eac91baa25a01ef10b74a7aeb89a963a1
+diff --git a/pkgs/servers/search/solr/default.nix b/pkgs/servers/search/solr/default.nix
+index 8e72605b834f..6a32ce39d5ca 100644
+--- a/pkgs/servers/search/solr/default.nix
++++ b/pkgs/servers/search/solr/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, jre, makeWrapper }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "solr-${version}";
+-  version = "7.6.0";
++  pname = "solr";
++  version = "7.7.1";
+ 
+   src = fetchurl {
+     url = "mirror://apache/lucene/solr/${version}/solr-${version}.tgz";
+-    sha256 = "1marwyn7r85k5j28vwkl9n942gp52kjh6s1hbm357w8gnfh2bd1c";
++    sha256 = "1i189xhlxrpdqx2gx3r8s4dcd7nm74vjynwkrgv2hnq4mw95zf2g";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
