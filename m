@@ -1,96 +1,100 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 52/70] xcbuild: use llvm6-based xcbuild
-Date: Sun, 03 Mar 2019 01:48:50 +0000
-Message-ID: <56744.patch.ecffd43b4688@nixpkgs.nixlore.dev>
+Subject: [PATCH 53/70] treewide: disable tests on darwin
+Date: Sun, 03 Mar 2019 01:48:51 +0000
+Message-ID: <56744.patch.b1de8cf48055@nixpkgs.nixlore.dev>
 In-Reply-To: <56744@nixpkgs.nixlore.dev>
 References: <56744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56744/commits/ecffd43b4688f49ca9bc2996fc6d273806ce6189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56744/commits/b1de8cf480558598b6084ad65812c20713c462d8
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- tthsum
+- python-papis
+- python-sqlalchemy-migrate
+- python-xlib
+- dub
 ---
- pkgs/development/tools/xcbuild/wrapper.nix | 14 +++++++-------
- pkgs/top-level/all-packages.nix            |  8 ++++++++
- 2 files changed, 15 insertions(+), 7 deletions(-)
+ pkgs/applications/misc/tthsum/default.nix                      | 2 ++
+ pkgs/development/python-modules/papis/default.nix              | 3 +++
+ pkgs/development/python-modules/sqlalchemy-migrate/default.nix | 2 ++
+ pkgs/development/python-modules/xlib/default.nix               | 2 ++
+ pkgs/development/tools/build-managers/dub/default.nix          | 2 +-
+ 5 files changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/xcbuild/wrapper.nix b/pkgs/development/tools/xcbuild/wrapper.nix
-index 959c79405e86..902d21040501 100644
---- a/pkgs/development/tools/xcbuild/wrapper.nix
-+++ b/pkgs/development/tools/xcbuild/wrapper.nix
-@@ -1,6 +1,6 @@
- { stdenv, lib, buildPackages, makeWrapper, writeText, runCommand
- , CoreServices, ImageIO, CoreGraphics
--, runtimeShell
-+, runtimeShell, callPackage
- , xcodePlatform ? stdenv.targetPlatform.xcodePlatform or "MacOSX"
- , xcodeVer ? stdenv.targetPlatform.xcodeVer or "9.4.1"
- , sdkVer ? stdenv.targetPlatform.sdkVer or "10.10" }:
-@@ -14,20 +14,20 @@ let
-   sdkBuildVersion = "17E189";
-   xcodeSelectVersion = "2349";
+diff --git a/pkgs/applications/misc/tthsum/default.nix b/pkgs/applications/misc/tthsum/default.nix
+index 66bfcbcf4d9a..dbac56abaa1d 100644
+--- a/pkgs/applications/misc/tthsum/default.nix
++++ b/pkgs/applications/misc/tthsum/default.nix
+@@ -15,6 +15,8 @@ stdenv.mkDerivation rec {
+     cp obj-unix/tthsum $out/bin
+   '';
  
--  xcbuild = buildPackages.callPackage ./default.nix {
--    inherit CoreServices ImageIO CoreGraphics;
-+  xcbuild = callPackage ./default.nix {
-+    inherit CoreServices ImageIO CoreGraphics stdenv;
-   };
- 
--  toolchains = buildPackages.callPackage ./toolchains.nix {
--    inherit toolchainName;
-+  toolchains = callPackage ./toolchains.nix {
-+    inherit toolchainName stdenv;
-   };
- 
--  sdks = buildPackages.callPackage ./sdks.nix {
-+  sdks = callPackage ./sdks.nix {
-     inherit toolchainName sdkName xcodePlatform;
-     version = sdkVer;
-   };
- 
--  platforms = buildPackages.callPackage ./platforms.nix {
-+  platforms = callPackage ./platforms.nix {
-     inherit sdks xcodePlatform;
-   };
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a75b2ecc9ae2..6c0020b61771 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1280,6 +1280,7 @@ in
-   contacts = callPackage ../tools/misc/contacts {
-     inherit (darwin) cf-private;
-     inherit (darwin.apple_sdk.frameworks) Foundation AddressBook;
-+    xcbuildHook = xcbuild6Hook;
-   };
- 
-   compsize = callPackage ../os-specific/linux/compsize { };
-@@ -5062,6 +5063,7 @@ in
-   pinentry_mac = callPackage ../tools/security/pinentry/mac.nix {
-     inherit (darwin) cf-private;
-     inherit (darwin.apple_sdk.frameworks) Cocoa;
-+    xcbuildHook = xcbuild6Hook;
-   };
- 
-   pingtcp = callPackage ../tools/networking/pingtcp { };
-@@ -9533,11 +9535,17 @@ in
-   xcodebuild = callPackage ../development/tools/xcbuild/wrapper.nix {
-     inherit (darwin.apple_sdk.frameworks) CoreServices CoreGraphics ImageIO;
-   };
-+  xcodebuild6 = xcodebuild.override { stdenv = llvmPackages_6.stdenv; };
-   xcbuild = xcodebuild;
-   xcbuildHook = makeSetupHook {
-     deps = [ xcbuild ];
-   } ../development/tools/xcbuild/setup-hook.sh  ;
- 
-+  # xcbuild with llvm 6
-+  xcbuild6Hook = makeSetupHook {
-+    deps = [ xcodebuild6 ];
-+  } ../development/tools/xcbuild/setup-hook.sh  ;
++  doCheck = !stdenv.isDarwin;
 +
-   xcpretty = callPackage ../development/tools/xcpretty { };
+   meta = with stdenv.lib; {
+     description = "An md5sum-alike program that works with Tiger/THEX hashes";
+     longDescription = ''
+diff --git a/pkgs/development/python-modules/papis/default.nix b/pkgs/development/python-modules/papis/default.nix
+index d9be946900cb..5a9934d6be62 100644
+--- a/pkgs/development/python-modules/papis/default.nix
++++ b/pkgs/development/python-modules/papis/default.nix
+@@ -5,6 +5,7 @@
+ , prompt_toolkit, pygments
+ #, optional, dependencies
+ , jinja2, whoosh, pytest
++, stdenv
+ }:
  
-   xmlindent = callPackage ../development/web/xmlindent {};
+ buildPythonPackage rec {
+@@ -28,6 +29,8 @@ buildPythonPackage rec {
+     jinja2 whoosh
+   ];
+ 
++  doCheck = !stdenv.isDarwin;
++
+   checkInputs = ([
+     pytest
+   ]) ++ [
+diff --git a/pkgs/development/python-modules/sqlalchemy-migrate/default.nix b/pkgs/development/python-modules/sqlalchemy-migrate/default.nix
+index 9daf2a696c25..596f9e47a08d 100644
+--- a/pkgs/development/python-modules/sqlalchemy-migrate/default.nix
++++ b/pkgs/development/python-modules/sqlalchemy-migrate/default.nix
+@@ -21,6 +21,8 @@ buildPythonPackage rec {
+   checkInputs = [ unittest2 scripttest pytz mock testtools testrepository ];
+   propagatedBuildInputs = [ pbr tempita decorator sqlalchemy six sqlparse ];
+ 
++  doCheck = !stdenv.isDarwin;
++
+   prePatch = ''
+     sed -i -e /tempest-lib/d \
+            -e /testtools/d \
+diff --git a/pkgs/development/python-modules/xlib/default.nix b/pkgs/development/python-modules/xlib/default.nix
+index 0b0f60ea16ee..1903c3aaca88 100644
+--- a/pkgs/development/python-modules/xlib/default.nix
++++ b/pkgs/development/python-modules/xlib/default.nix
+@@ -30,6 +30,8 @@ buildPythonPackage rec {
+   buildInputs = [ xorg.libX11 ];
+   propagatedBuildInputs = [ six ];
+ 
++  doCheck = !stdenv.isDarwin;
++
+   meta = with stdenv.lib; {
+     description = "Fully functional X client library for Python programs";
+     homepage = http://python-xlib.sourceforge.net/;
+diff --git a/pkgs/development/tools/build-managers/dub/default.nix b/pkgs/development/tools/build-managers/dub/default.nix
+index 3f733e97eed9..7b882926e1f5 100644
+--- a/pkgs/development/tools/build-managers/dub/default.nix
++++ b/pkgs/development/tools/build-managers/dub/default.nix
+@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
+     ./build.sh
+   '';
+ 
+-  doCheck = true;
++  doCheck = !stdenv.isDarwin;
+ 
+   checkPhase = ''
+     export DUB=$NIX_BUILD_TOP/source/bin/dub
