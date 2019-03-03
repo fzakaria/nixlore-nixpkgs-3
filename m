@@ -1,35 +1,68 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Sage python upgrade fixes
-Date: Sun, 03 Mar 2019 12:27:15 +0000
-Message-ID: <56781@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] sage: patch for pip 19
+Date: Sun, 03 Mar 2019 12:27:16 +0000
+Message-ID: <56781.patch.2de81ee78fb6@nixpkgs.nixlore.dev>
+In-Reply-To: <56781@nixpkgs.nixlore.dev>
+References: <56781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56781/commits/2de81ee78fb62b257c5dff135964fc8b08504e5c
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+pip 19 introduced a deprecation warning for python 2.7. Since sage
+internally uses pip to query for installed packages, this deprecation
+warning will show up at unexpected times. That is ugly and messes with
+the testsuite.
 
-Fixes the sage build after it was broken by the pip upgrade & `strictDeps` in https://github.com/NixOS/nixpkgs/pull/55757.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Upstream: https://trac.sagemath.org/ticket/27405
 ---
+ .../sage/patches/ignore-pip-deprecation.patch | 22 +++++++++++++++++++
+ .../science/math/sage/sage-src.nix            |  3 +++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/applications/science/math/sage/patches/ignore-pip-deprecation.patch
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56781
-base-commit: 93ce3df6b51d19afded3b50d99d7e88912cbc810
+diff --git a/pkgs/applications/science/math/sage/patches/ignore-pip-deprecation.patch b/pkgs/applications/science/math/sage/patches/ignore-pip-deprecation.patch
+new file mode 100644
+index 000000000000..95b377dc9550
+--- /dev/null
++++ b/pkgs/applications/science/math/sage/patches/ignore-pip-deprecation.patch
+@@ -0,0 +1,22 @@
++diff --git a/src/sage/misc/package.py b/src/sage/misc/package.py
++index 689e5a23b9..4e16fe3a8d 100644
++--- a/src/sage/misc/package.py
+++++ b/src/sage/misc/package.py
++@@ -142,9 +142,14 @@ def pip_installed_packages():
++         sage: d['beautifulsoup']   # optional - beautifulsoup
++         u'...'
++     """
++-    proc = subprocess.Popen(["pip", "list", "--no-index", "--format", "json"], stdout=subprocess.PIPE)
++-    stdout = proc.communicate()[0].decode()
++-    return {package['name'].lower():package['version'] for package in json.loads(stdout)}
+++    with open(os.devnull, 'w')  as devnull:
+++        proc = subprocess.Popen(
+++            ["pip", "list", "--no-index", "--format", "json"],
+++            stdout=subprocess.PIPE,
+++            stderr=devnull,
+++        )
+++        stdout = proc.communicate()[0].decode()
+++        return {package['name'].lower():package['version'] for package in json.loads(stdout)}
++ 
++ def list_packages(*pkg_types, **opts):
++     r"""
+diff --git a/pkgs/applications/science/math/sage/sage-src.nix b/pkgs/applications/science/math/sage/sage-src.nix
+index 7302b5e337d0..834590216870 100644
+--- a/pkgs/applications/science/math/sage/sage-src.nix
++++ b/pkgs/applications/science/math/sage/sage-src.nix
+@@ -112,6 +112,9 @@ stdenv.mkDerivation rec {
+       url = "https://git.sagemath.org/sage.git/patch?id=a05b6b038e1571ab15464e98f76d1927c0c3fd12";
+       sha256 = "05yq97pq84xi60wb1p9skrad5h5x770gq98ll4frr7hvvmlwsf58";
+     })
++
++    # https://trac.sagemath.org/ticket/27405
++    ./patches/ignore-pip-deprecation.patch
+   ];
+ 
+   patches = nixPatches ++ packageUpgradePatches;
