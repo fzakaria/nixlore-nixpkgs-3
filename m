@@ -1,60 +1,64 @@
-From: "Will Dietz" <w@wdtz.org>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/75] sqlite{,-analyzer}: 3.26.0 -> 3.27.1
-Date: Sun, 03 Mar 2019 08:36:40 +0000
-Message-ID: <56772.patch.148d8392c0b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/75] glibc: fix cross-build
+Date: Sun, 03 Mar 2019 08:36:41 +0000
+Message-ID: <56772.patch.0e9ca1bfc188@nixpkgs.nixlore.dev>
 In-Reply-To: <56772@nixpkgs.nixlore.dev>
 References: <56772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56772/commits/148d8392c0b52f12d5152d27fb87f2ee6b94be98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56772/commits/0e9ca1bfc188007c811b2e544d30ba5f2cfa574f
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://sqlite.org/releaselog/3_27_1.html
-https://sqlite.org/releaselog/3_27_0.html
+glibc's buildsystem uses its own executables to generate locales.
+This does not work for cross-compilation so instead we use localedef
+from buildPackages.
 ---
- pkgs/development/libraries/sqlite/analyzer.nix | 6 +++---
- pkgs/development/libraries/sqlite/default.nix  | 6 +++---
- 2 files changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/libraries/glibc/default.nix | 23 +++++++++++++++++++-
+ 1 file changed, 22 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/sqlite/analyzer.nix b/pkgs/development/libraries/sqlite/analyzer.nix
-index 0a63f5e778a6..b8fa04c5192d 100644
---- a/pkgs/development/libraries/sqlite/analyzer.nix
-+++ b/pkgs/development/libraries/sqlite/analyzer.nix
-@@ -6,11 +6,11 @@ in
+diff --git a/pkgs/development/libraries/glibc/default.nix b/pkgs/development/libraries/glibc/default.nix
+index e46985d3fca8..561f8d255ce0 100644
+--- a/pkgs/development/libraries/glibc/default.nix
++++ b/pkgs/development/libraries/glibc/default.nix
+@@ -2,6 +2,7 @@
+ , withLinuxHeaders ? true
+ , profilingLibraries ? false
+ , withGd ? false
++, buildPackages
+ }:
  
- stdenv.mkDerivation rec {
-   name = "sqlite-analyzer-${version}";
--  version = "3.26.0";
-+  version = "3.27.1";
+ callPackage ./common.nix { inherit stdenv; } {
+@@ -55,9 +56,29 @@ callPackage ./common.nix { inherit stdenv; } {
+       fi
+     '';
  
-   src = assert version == sqlite.version; fetchurl {
--    url = "https://sqlite.org/2018/sqlite-src-${archiveVersion version}.zip";
--    sha256 = "0ysgi2jrl348amdfifsl3cx90d04bijm4pn4xnvivmi3m1dq4hp0";
-+    url = "https://sqlite.org/2019/sqlite-src-${archiveVersion version}.zip";
-+    sha256 = "11jrr14ld9cs9l5pz3z83xds1mhsqwgg47vwdx8rq6p667dc9z7h";
-   };
+-    postInstall = ''
++    postInstall = (if stdenv.hostPlatform == stdenv.buildPlatform then ''
+       echo SUPPORTED-LOCALES=C.UTF-8/UTF-8 > ../glibc-2*/localedata/SUPPORTED
+       make -j''${NIX_BUILD_CORES:-1} -l''${NIX_BUILD_CORES:-1} localedata/install-locales
++    '' else ''
++      # This is based on http://www.linuxfromscratch.org/lfs/view/development/chapter06/glibc.html
++      # Instead of using their patch to build a build-native localedef,
++      # we simply use the one from buildPackages
++      pushd ../glibc-2*/localedata
++      export I18NPATH=$PWD GCONV_PATH=$PWD/../iconvdata
++      mkdir -p $NIX_BUILD_TOP/${buildPackages.glibc}/lib/locale
++      ${stdenv.lib.getBin buildPackages.glibc}/bin/localedef \
++        --alias-file=../intl/locale.alias \
++        -i locales/C \
++        -f charmaps/UTF-8 \
++        --prefix $NIX_BUILD_TOP \
++        ${if stdenv.hostPlatform.parsed.cpu.significantByte.name == "littleEndian" then
++            "--little-endian"
++          else
++            "--big-endian"} \
++        C.UTF-8
++      cp -r $NIX_BUILD_TOP/${buildPackages.glibc}/lib/locale $out/lib
++      popd
++    '') + ''
  
-   nativeBuildInputs = [ unzip ];
-diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
-index 100f7fec06aa..d45484f9de93 100644
---- a/pkgs/development/libraries/sqlite/default.nix
-+++ b/pkgs/development/libraries/sqlite/default.nix
-@@ -10,12 +10,12 @@ in
+       test -f $out/etc/ld.so.cache && rm $out/etc/ld.so.cache
  
- stdenv.mkDerivation rec {
-   name = "sqlite-${version}";
--  version = "3.26.0";
-+  version = "3.27.1";
- 
-   # NB! Make sure to update analyzer.nix src (in the same directory).
-   src = fetchurl {
--    url = "https://sqlite.org/2018/sqlite-autoconf-${archiveVersion version}.tar.gz";
--    sha256 = "0pdzszb4sp73hl36siiv3p300jvfvbcdxi2rrmkwgs6inwznmajx";
-+    url = "https://sqlite.org/2019/sqlite-autoconf-${archiveVersion version}.tar.gz";
-+    sha256 = "1y7l225jm18fz6z3vyffrkl9k6qi964w1c5ri4giixizyy7jpaal";
-   };
- 
-   outputs = [ "bin" "dev" "out" ];
