@@ -1,59 +1,35 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xdm: 1.1.11 -> 1.1.12
-Date: Sun, 03 Mar 2019 03:36:55 +0000
-Message-ID: <56755.patch.de26a0a87d29@nixpkgs.nixlore.dev>
-In-Reply-To: <56755@nixpkgs.nixlore.dev>
-References: <56755@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] boehmgc: 8.0.2 -> 8.0.4
+Date: Sun, 03 Mar 2019 03:37:40 +0000
+Message-ID: <56756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56755/commits/de26a0a87d2907fa287a70347e0b31793f5db23e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56756
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lists.x.org/archives/xorg-announce/2019-March/002959.html
----
- pkgs/servers/x11/xorg/default.nix   | 10 +++++-----
- pkgs/servers/x11/xorg/tarballs.list |  2 +-
- 2 files changed, 6 insertions(+), 6 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 2d335cfa797c..a103af9ee68a 100644
---- a/pkgs/servers/x11/xorg/default.nix
-+++ b/pkgs/servers/x11/xorg/default.nix
-@@ -1612,16 +1612,16 @@ lib.makeScope newScope (self: with self; {
-     meta.platforms = stdenv.lib.platforms.unix;
-   }) {};
- 
--  xdm = callPackage ({ stdenv, pkgconfig, fetchurl, libX11, libXau, libXaw, libXdmcp, libXext, libXft, libXinerama, libXmu, libXpm, libXt }: stdenv.mkDerivation {
--    name = "xdm-1.1.11";
-+  xdm = callPackage ({ stdenv, pkgconfig, fetchurl, libX11, libXau, libXaw, libXdmcp, libXext, libXft, libXinerama, libXmu, libXpm, xorgproto, libXrender, libXt }: stdenv.mkDerivation {
-+    name = "xdm-1.1.12";
-     builder = ./builder.sh;
-     src = fetchurl {
--      url = mirror://xorg/individual/app/xdm-1.1.11.tar.bz2;
--      sha256 = "0iqw11977lpr9nk1is4fca84d531vck0mq7jldwl44m0vrnl5nnl";
-+      url = mirror://xorg/individual/app/xdm-1.1.12.tar.bz2;
-+      sha256 = "1x17hdymf6rd8jmh4n1sd4g5a8ayr5w94nwjw84qs2fs5pvq7lhd";
-     };
-     hardeningDisable = [ "bindnow" "relro" ];
-     nativeBuildInputs = [ pkgconfig ];
--    buildInputs = [ libX11 libXau libXaw libXdmcp libXext libXft libXinerama libXmu libXpm libXt ];
-+    buildInputs = [ libX11 libXau libXaw libXdmcp libXext libXft libXinerama libXmu libXpm xorgproto libXrender libXt ];
-     meta.platforms = stdenv.lib.platforms.unix;
-   }) {};
- 
-diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index ab6591547dba..16a4a4d09497 100644
---- a/pkgs/servers/x11/xorg/tarballs.list
-+++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -35,7 +35,7 @@ mirror://xorg/individual/app/xcmsdb-1.0.5.tar.bz2
- mirror://xorg/individual/app/xcompmgr-1.1.7.tar.bz2
- mirror://xorg/individual/app/xconsole-1.0.7.tar.bz2
- mirror://xorg/individual/app/xcursorgen-1.0.7.tar.bz2
--mirror://xorg/individual/app/xdm-1.1.11.tar.bz2
-+mirror://xorg/individual/app/xdm-1.1.12.tar.bz2
- mirror://xorg/individual/app/xdpyinfo-1.3.2.tar.bz2
- mirror://xorg/individual/app/xdriinfo-1.0.6.tar.bz2
- mirror://xorg/individual/app/xev-1.2.2.tar.bz2
+https://github.com/ivmai/bdwgc/releases/tag/v8.0.4
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56756
+base-commit: 1487031b239fba9838869fc85f141a12e9ee6213
