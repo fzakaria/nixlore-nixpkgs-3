@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-option trips upon types.submodule
-Date: Tue, 10 Jul 2018 14:20:56 +0000
-Message-ID: <13121.c403840083@nixpkgs.nixlore.dev>
-In-Reply-To: <13121@nixpkgs.nixlore.dev>
-References: <13121@nixpkgs.nixlore.dev>
+Subject: Re: wiki: Python discussion and Python and Plone development
+Date: Sun, 03 Mar 2019 19:57:18 +0000
+Message-ID: <13244.c469057855@nixpkgs.nixlore.dev>
+In-Reply-To: <13244@nixpkgs.nixlore.dev>
+References: <13244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13121#issuecomment-403840083
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13244#issuecomment-469057855
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ok, don't know enough about the module system. However I think that we might want to use another data format (e.g. something like this https://nixos.org/nixos/options.json ?)
+Nothing actionable here I think, so closing.
