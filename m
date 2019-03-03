@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rust: cannot build multi-crate packages
-Date: Sun, 03 Mar 2019 22:18:07 +0000
-Message-ID: <56544.c469070721@nixpkgs.nixlore.dev>
-In-Reply-To: <56544@nixpkgs.nixlore.dev>
-References: <56544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qt5.qtwebengine: fix on darwin (again)
+Date: Sun, 03 Mar 2019 23:03:22 +0000
+Message-ID: <56440.c469074755@nixpkgs.nixlore.dev>
+In-Reply-To: <56440@nixpkgs.nixlore.dev>
+References: <56440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56544#issuecomment-469070721
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56440#issuecomment-469074755
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @andir
+In the light of #56744 we don't need most of this. On master we would only need the "qt5.qtwebengine: disable platform check using patches". And, I guess, all of this can be backported to 19.03 if 10.12 SDK doesn't land there.
