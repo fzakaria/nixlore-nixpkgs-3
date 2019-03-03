@@ -1,33 +1,33 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/gnome-settings-daemon: init
-Date: Sun, 03 Mar 2019 01:33:45 +0000
-Message-ID: <56562.rc261848302@nixpkgs.nixlore.dev>
-In-Reply-To: <56562.rc261811444@nixpkgs.nixlore.dev>
-References: <56562@nixpkgs.nixlore.dev> <56562.rc261811444@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pytjon.pkgs.wptserve: correctly fix build
+Date: Sun, 03 Mar 2019 01:44:55 +0000
+Message-ID: <56743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56562#discussion_r261848302
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56743
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktops/gnome3/gnome-settings-daemon.nix b/nixos/modules/services/desktops/gnome3/gnome-settings-daemon.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +  };
-> +
-> +
-> +  ###### implementation
-> +
-> +  config = mkIf cfg.enable {
-> +
-> +    environment.systemPackages = [ cfg.package ];
+###### Motivation for this change
 
-using
-```nix
-environment.systemPackages = [ ... ] ++ pkgs.gnome3.corePackages;
-```
-and not using our gnome3 module.
+###### Things done
 
-But that really doesn't matter, I'll remove it from those lists.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56743
+base-commit: a3b6b49eac91baa25a01ef10b74a7aeb89a963a1
