@@ -1,33 +1,15 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 69/75] notary: disable tests (for now)
-Date: Sun, 03 Mar 2019 08:37:42 +0000
-Message-ID: <56772.patch.ba18b47c2a89@nixpkgs.nixlore.dev>
+Subject: [PATCH 70/75] Merge branch 'master' into staging-next
+Date: Sun, 03 Mar 2019 08:37:43 +0000
+Message-ID: <56772.patch.2771375d6e62@nixpkgs.nixlore.dev>
 In-Reply-To: <56772@nixpkgs.nixlore.dev>
 References: <56772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56772/commits/ba18b47c2a89f3bf5a5b34a4c514b0bf2f598a39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56772/commits/2771375d6e62d2ffdf4ee469a8a96f245afe321e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't really know anything about the package;
-I just noticed the regression on hydra.nixos.org.
----
- pkgs/tools/security/notary/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/security/notary/default.nix b/pkgs/tools/security/notary/default.nix
-index 071bfdaea005..221817b004df 100644
---- a/pkgs/tools/security/notary/default.nix
-+++ b/pkgs/tools/security/notary/default.nix
-@@ -30,7 +30,7 @@ buildGoPackage rec {
-     runHook postInstall
-   '';
- 
--  doCheck = true;
-+  #doCheck = true; # broken by tzdata: 2018g -> 2019a
-   checkPhase = ''
-     make test PKGS=github.com/theupdateframework/notary/cmd/notary
-   '';
+[nixlore: commit 2771375d6e62d2ffdf4ee469a8a96f245afe321e is a merge and has no patch of its own.]
