@@ -1,39 +1,40 @@
-From: "Jorge Acereda" <jacereda@gmail.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/75] lndir: get rid of xorgproto dependency
-Date: Sun, 03 Mar 2019 08:37:18 +0000
-Message-ID: <56772.patch.466f1d85d21f@nixpkgs.nixlore.dev>
+Subject: [PATCH 46/75] qtbase: let build use gold linker if it wants, maybe works now
+Date: Sun, 03 Mar 2019 08:37:19 +0000
+Message-ID: <56772.patch.5937a19a0618@nixpkgs.nixlore.dev>
 In-Reply-To: <56772@nixpkgs.nixlore.dev>
 References: <56772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56772/commits/466f1d85d21f79237123d74598a3d7f073513685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56772/commits/5937a19a061800a39af1b404e9654714f4380fc0
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/x11/xorg/overrides.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/development/libraries/qt-5/modules/qtbase.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index c368fa8ea6ef..d62d61b429ec 100644
---- a/pkgs/servers/x11/xorg/overrides.nix
-+++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -598,8 +598,16 @@ self: super:
-       }));
- 
-   lndir = super.lndir.overrideAttrs (attrs: {
-+    buildInputs = [];
-     preConfigure = ''
-+      export XPROTO_CFLAGS=" "
-+      export XPROTO_LIBS=" "
-       substituteInPlace lndir.c \
-+        --replace '<X11/Xos.h>' '<string.h>' \
-+        --replace '<X11/Xfuncproto.h>' '<unistd.h>' \
-+        --replace '_X_ATTRIBUTE_PRINTF(1,2)' '__attribute__((__format__(__printf__,1,2)))' \
-+        --replace '_X_ATTRIBUTE_PRINTF(2,3)' '__attribute__((__format__(__printf__,2,3)))' \
-+        --replace '_X_NORETURN' '__attribute__((noreturn))' \
-         --replace 'n_dirs--;' ""
-     '';
-   });
+diff --git a/pkgs/development/libraries/qt-5/modules/qtbase.nix b/pkgs/development/libraries/qt-5/modules/qtbase.nix
+index f5f5c69455f5..92ac8a242013 100644
+--- a/pkgs/development/libraries/qt-5/modules/qtbase.nix
++++ b/pkgs/development/libraries/qt-5/modules/qtbase.nix
+@@ -301,7 +301,6 @@ stdenv.mkDerivation {
+       then
+         [
+           "-platform macx-clang"
+-          "-no-use-gold-linker"
+           "-no-fontconfig"
+           "-qt-freetype"
+           "-qt-libpng"
+@@ -329,9 +328,6 @@ stdenv.mkDerivation {
+           "-glib"
+           "-system-libjpeg"
+           "-system-libpng"
+-          # gold linker of binutils 2.28 generates duplicate symbols
+-          # TODO: remove for newer version of binutils
+-          "-no-use-gold-linker"
+         ]
+         ++ lib.optional withGtk3 "-gtk"
+         ++ lib.optional (compareVersion "5.9.0" >= 0) "-inotify"
