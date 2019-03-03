@@ -1,38 +1,39 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "Jorge Acereda" <jacereda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/75] libvdpau: 1.1.1 -> 1.2
-Date: Sun, 03 Mar 2019 08:37:17 +0000
-Message-ID: <56772.patch.392473f385da@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/75] lndir: get rid of xorgproto dependency
+Date: Sun, 03 Mar 2019 08:37:18 +0000
+Message-ID: <56772.patch.466f1d85d21f@nixpkgs.nixlore.dev>
 In-Reply-To: <56772@nixpkgs.nixlore.dev>
 References: <56772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56772/commits/392473f385da2c4998a91b589364e3bddc8cb651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56772/commits/466f1d85d21f79237123d74598a3d7f073513685
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lists.x.org/archives/xorg-announce/2019-February/002958.html
 ---
- pkgs/development/libraries/libvdpau/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/x11/xorg/overrides.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/development/libraries/libvdpau/default.nix b/pkgs/development/libraries/libvdpau/default.nix
-index 52359a3a4cd6..a61b3c3f2ac9 100644
---- a/pkgs/development/libraries/libvdpau/default.nix
-+++ b/pkgs/development/libraries/libvdpau/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+index c368fa8ea6ef..d62d61b429ec 100644
+--- a/pkgs/servers/x11/xorg/overrides.nix
++++ b/pkgs/servers/x11/xorg/overrides.nix
+@@ -598,8 +598,16 @@ self: super:
+       }));
  
- stdenv.mkDerivation rec {
-   name = "libvdpau-${version}";
--  version = "1.1.1";
-+  version = "1.2";
- 
-   src = fetchurl {
--    url = "https://people.freedesktop.org/~aplattner/vdpau/${name}.tar.bz2";
--    sha256 = "857a01932609225b9a3a5bf222b85e39b55c08787d0ad427dbd9ec033d58d736";
-+    url = "https://gitlab.freedesktop.org/vdpau/libvdpau/uploads/14b620084c027d546fa0b3f083b800c6/${name}.tar.bz2";
-+    sha256 = "6a499b186f524e1c16b4f5b57a6a2de70dfceb25c4ee546515f26073cd33fa06";
-   };
- 
-   outputs = [ "out" "dev" ];
+   lndir = super.lndir.overrideAttrs (attrs: {
++    buildInputs = [];
+     preConfigure = ''
++      export XPROTO_CFLAGS=" "
++      export XPROTO_LIBS=" "
+       substituteInPlace lndir.c \
++        --replace '<X11/Xos.h>' '<string.h>' \
++        --replace '<X11/Xfuncproto.h>' '<unistd.h>' \
++        --replace '_X_ATTRIBUTE_PRINTF(1,2)' '__attribute__((__format__(__printf__,1,2)))' \
++        --replace '_X_ATTRIBUTE_PRINTF(2,3)' '__attribute__((__format__(__printf__,2,3)))' \
++        --replace '_X_NORETURN' '__attribute__((noreturn))' \
+         --replace 'n_dirs--;' ""
+     '';
+   });
