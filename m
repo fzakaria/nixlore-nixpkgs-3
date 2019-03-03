@@ -1,33 +1,35 @@
-From: "ft" <git@f-t.me>
+From: "f--t" <f--t@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rpy2: fix nativeBuildInputs dependency on R
-Date: Sun, 03 Mar 2019 07:18:25 +0000
-Message-ID: <56769.patch.76d97b42caca@nixpkgs.nixlore.dev>
-In-Reply-To: <56769@nixpkgs.nixlore.dev>
-References: <56769@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pyqt4: fix nativeBuildInputs
+Date: Sun, 03 Mar 2019 07:19:18 +0000
+Message-ID: <56770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56769/commits/76d97b42caca3a8bf0e23010208d785a209a9448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56770
 X-GitHub-Login: f--t
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rpy2/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/rpy2/default.nix b/pkgs/development/python-modules/rpy2/default.nix
-index 7ff5b0343ea1..771733126360 100644
---- a/pkgs/development/python-modules/rpy2/default.nix
-+++ b/pkgs/development/python-modules/rpy2/default.nix
-@@ -37,9 +37,9 @@ buildPythonPackage rec {
-       else
-         "1nrj8pgyxrwrfdrxzb4j3z1adjwjx1mr8d1n5cmrz4nhlzy8w7xr"; # 2.9.x
-     };
-+    nativeBuildInputs = [ R ];
-     buildInputs = [
-       readline
--      R
-       pcre
-       lzma
-       bzip2
+fixes the broken build.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56770
+base-commit: 3c4c8b65001dc30ff5e5824ece397cae834baaa5
