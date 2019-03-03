@@ -1,12 +1,12 @@
 From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python.pkgs.rpy2: fix strictDeps fallout
-Date: Sun, 03 Mar 2019 12:27:17 +0000
-Message-ID: <56781.patch.c6e4e1dbdffd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] sage: fix strictDeps fallout
+Date: Sun, 03 Mar 2019 12:27:18 +0000
+Message-ID: <56781.patch.9e3754786bd6@nixpkgs.nixlore.dev>
 In-Reply-To: <56781@nixpkgs.nixlore.dev>
 References: <56781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56781/commits/c6e4e1dbdffd5d2068ff182608e29a9055ab4188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56781/commits/9e3754786bd674ab1bcf80c25bd3a08120f6f1d6
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,21 +15,24 @@ Content-Transfer-Encoding: 8bit
 See https://github.com/NixOS/nixpkgs/pull/54182 and
 https://github.com/NixOS/nixpkgs/pull/55757.
 ---
- pkgs/development/python-modules/rpy2/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/applications/science/math/sage/sagelib.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/rpy2/default.nix b/pkgs/development/python-modules/rpy2/default.nix
-index 7ff5b0343ea1..1b4ab4d40db9 100644
---- a/pkgs/development/python-modules/rpy2/default.nix
-+++ b/pkgs/development/python-modules/rpy2/default.nix
-@@ -58,6 +58,10 @@ buildPythonPackage rec {
-       tidyr
-     ]) ++ extraRPackages ++ rWrapper.recommendedPackages;
+diff --git a/pkgs/applications/science/math/sage/sagelib.nix b/pkgs/applications/science/math/sage/sagelib.nix
+index 814eef9560e9..d7f9cb9ee321 100644
+--- a/pkgs/applications/science/math/sage/sagelib.nix
++++ b/pkgs/applications/science/math/sage/sagelib.nix
+@@ -65,11 +65,13 @@ buildPythonPackage rec {
+     perl
+     jupyter_core
+     pkg-config
++    pip # needed to query installed packages
+   ];
  
-+    nativeBuildInputs = [
-+      R # needed at setup time to detect R_HOME (alternatively set R_HOME explicitly)
-+    ];
-+
-     patches = [
-       # R_LIBS_SITE is used by the nix r package to point to the installed R libraries.
-       # This patch sets R_LIBS_SITE when rpy2 is imported.
+   buildInputs = [
+     gd
+     readline
++    iml
+   ];
+ 
+   propagatedBuildInputs = [
