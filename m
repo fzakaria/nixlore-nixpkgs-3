@@ -1,27 +1,51 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xournalpp: init at 1.0.8
-Date: Sun, 03 Mar 2019 14:08:53 +0000
-Message-ID: <56748.rc261869088@nixpkgs.nixlore.dev>
-In-Reply-To: <56748@nixpkgs.nixlore.dev>
-References: <56748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [wip] haskell: try to fix #41340
+Date: Sun, 03 Mar 2019 14:10:07 +0000
+Message-ID: <56608.c469026613@nixpkgs.nixlore.dev>
+In-Reply-To: <56608@nixpkgs.nixlore.dev>
+References: <56608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56748#discussion_r261869088
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56608#issuecomment-469026613
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/xournalpp/default.nix b/pkgs/applications/editors/xournalpp/default.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +  dontFixCmake = true;
-> +  preConfigure = ''
-> +    fixCmakeFiles .
-> +    sed -e 's|var/empty/local/bin/xopp-recording.sh|usr/local/bin/xopp-recording.sh|g' CMakeLists.txt > CMakeLists.txt.tmp
-> +    mv CMakeLists.txt.tmp CMakeLists.txt
-> +  '';
-> +
-> +  nativeBuildInputs = [ cmake gettext git makeWrapper pkgconfig ];
+> But, I'm also very skeptical of your claim that it has to be under 128KB.
 
-I'm able to build without git.
+@matthewbauer I've made a repro in Python on my Ubuntu 16.04:
+
+```python
+import os
+import sys
+
+# num_chars = 128000 # works
+# num_chars = (2**16) # works
+# num_chars = (2**17) # fails with E2BIG (Argument list too long)
+# num_chars = (2**17 - 3) # works
+num_chars = (2**17 - 2) # fails with E2BIG (Argument list too long)
+
+sys.stdout.write("trying with " + str(num_chars) + " chars\n")
+
+os.execve('/bin/true', [], {
+  'x': 'a' * num_chars
+})
+```
+
+This shows
+
+```
+trying with 131069 chars
+```
+
+and
+
+```
+trying with 131070 chars
+OSError: [Errno 7] Argument list too long
+```
+
+confirming the 128KB limit for me.
+
+Can you try this too?
