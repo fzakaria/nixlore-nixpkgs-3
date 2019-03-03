@@ -1,33 +1,40 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "HaoZeke" <rohit.goswami@aol.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/75] Staging next
-Date: Sun, 03 Mar 2019 08:36:33 +0000
-Message-ID: <56772@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/75] minuet: Fix build
+Date: Sun, 03 Mar 2019 08:36:34 +0000
+Message-ID: <56772.patch.5ab9f63c6c9e@nixpkgs.nixlore.dev>
+In-Reply-To: <56772@nixpkgs.nixlore.dev>
+References: <56772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56772/commits/5ab9f63c6c9e3435c57380107ba96ffa31c49420
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/kde/minuet.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56772
-base-commit: ef5fd41a1183a7bb23fdfac82203277e5d85ea8f
+diff --git a/pkgs/applications/kde/minuet.nix b/pkgs/applications/kde/minuet.nix
+index efe850ab414d..f711f759272c 100644
+--- a/pkgs/applications/kde/minuet.nix
++++ b/pkgs/applications/kde/minuet.nix
+@@ -2,7 +2,7 @@
+ , lib, extra-cmake-modules, gettext, python
+ , drumstick, fluidsynth
+ , kcoreaddons, kcrash, kdoctools
+-, qtquickcontrols2, qtsvg, qttools
++, qtquickcontrols2, qtsvg, qttools, qtdeclarative
+ }:
+ 
+ mkDerivation {
+@@ -12,7 +12,7 @@ mkDerivation {
+     maintainers = with maintainers; [ peterhoeg ];
+   };
+ 
+-  nativeBuildInputs = [ extra-cmake-modules gettext kdoctools python ];
++  nativeBuildInputs = [ extra-cmake-modules gettext kdoctools python qtdeclarative ];
+ 
+   propagatedBuildInputs = [
+     drumstick fluidsynth
