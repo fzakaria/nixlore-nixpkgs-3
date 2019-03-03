@@ -1,19 +1,19 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/redmine: fix permissions & cleanup
-Date: Sun, 03 Mar 2019 13:16:44 +0000
-Message-ID: <56243.r209910047@nixpkgs.nixlore.dev>
-In-Reply-To: <56243@nixpkgs.nixlore.dev>
-References: <56243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nginx: Enable TLS 1.3 support
+Date: Sun, 03 Mar 2019 13:18:05 +0000
+Message-ID: <56233.r209910118@nixpkgs.nixlore.dev>
+In-Reply-To: <56233@nixpkgs.nixlore.dev>
+References: <56233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56243#pullrequestreview-209910047
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56233#pullrequestreview-209910118
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM :+1:
+Looks good to me. The rephrasing also seems good.
 
-Reviewed-by: flokli <flokli@users.noreply.github.com>
+Reviewed-by: andir <andir@users.noreply.github.com>
