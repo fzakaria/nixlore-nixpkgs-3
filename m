@@ -1,62 +1,35 @@
-From: "buffet" <niclas@countingsort.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] filet: init at 0.1.0
-Date: Sun, 03 Mar 2019 12:24:43 +0000
-Message-ID: <56780.patch.9f55ff06cc4a@nixpkgs.nixlore.dev>
-In-Reply-To: <56780@nixpkgs.nixlore.dev>
-References: <56780@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Sage python upgrade fixes
+Date: Sun, 03 Mar 2019 12:27:15 +0000
+Message-ID: <56781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56780/commits/9f55ff06cc4a585cddc2a0cdb8c53cbd50a03514
-X-GitHub-Login: buffet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56781
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/filet/default.nix | 23 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/applications/misc/filet/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/filet/default.nix b/pkgs/applications/misc/filet/default.nix
-new file mode 100644
-index 000000000000..1e41cf4dd56a
---- /dev/null
-+++ b/pkgs/applications/misc/filet/default.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, fetchFromGitHub }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "filet";
-+  version = "0.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "buffet";
-+    repo = "filet";
-+    rev = version;
-+    sha256 = "0f73c4ipc13c7f4xzi3z103kvxpsw9chdfbvk0ahc60clkxy21k3";
-+  };
-+
-+  makeFlags = [ "PREFIX=$(out)" ];
-+
-+  meta = with stdenv.lib; {
-+    description = "A fucking fucking fast file fucker (afffff)";
-+    homepage = https://github.com/buffet/filet;
-+    license = licenses.mpl20;
-+    platforms = platforms.all;
-+    maintainers = with maintainers; [ buffet ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index df2adea4f070..f76504950fc1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2674,6 +2674,8 @@ in
- 
-   fileschanged = callPackage ../tools/misc/fileschanged { };
- 
-+  filet = callPackage ../applications/misc/filet { };
-+
-   findutils = callPackage ../tools/misc/findutils { };
- 
-   finger_bsd = callPackage ../tools/networking/bsd-finger { };
+Fixes the sage build after it was broken by the pip upgrade & `strictDeps` in https://github.com/NixOS/nixpkgs/pull/55757.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56781
+base-commit: 93ce3df6b51d19afded3b50d99d7e88912cbc810
