@@ -1,12 +1,12 @@
 From: "Christian Albrecht" <christian.albrecht@mayflower.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/24] Cleanup pki: proxy
-Date: Sun, 03 Mar 2019 19:13:46 +0000
-Message-ID: <56789.patch.46653f84c94a@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/24] Cleanup pki: scheduler
+Date: Sun, 03 Mar 2019 19:13:47 +0000
+Message-ID: <56789.patch.50c5f489ef4d@nixpkgs.nixlore.dev>
 In-Reply-To: <56789@nixpkgs.nixlore.dev>
 References: <56789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56789/commits/46653f84c94ab9190a6841dbbfd874bb25d2a7f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56789/commits/50c5f489ef4d9a1273860a5f5eaa9810f2c9d2ce
 X-GitHub-Login: calbrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,104 +14,104 @@ Content-Transfer-Encoding: 8bit
 
 ---
  .../services/cluster/kubernetes/pki.nix       | 17 ----------
- .../services/cluster/kubernetes/proxy.nix     | 34 ++++++++++++++-----
+ .../services/cluster/kubernetes/scheduler.nix | 34 ++++++++++++++-----
  2 files changed, 26 insertions(+), 25 deletions(-)
 
 diff --git a/nixos/modules/services/cluster/kubernetes/pki.nix b/nixos/modules/services/cluster/kubernetes/pki.nix
-index 92eefae5bda4..be0b50e93299 100644
+index be0b50e93299..6396ec229073 100644
 --- a/nixos/modules/services/cluster/kubernetes/pki.nix
 +++ b/nixos/modules/services/cluster/kubernetes/pki.nix
 @@ -124,10 +124,6 @@ in
        top.caFile
        certmgrAPITokenPath
      ];
--    proxyPaths = mkIf top.proxy.enable [
--      cfg.certs.kubeProxyClient.cert
--      cfg.certs.kubeProxyClient.key
+-    schedulerPaths = mkIf top.scheduler.enable [
+-      cfg.certs.schedulerClient.cert
+-      cfg.certs.schedulerClient.key
 -    ];
-     schedulerPaths = mkIf top.scheduler.enable [
-       cfg.certs.schedulerClient.cert
-       cfg.certs.schedulerClient.key
-@@ -366,19 +362,6 @@ in
-         127.0.0.1 etcd.${top.addons.dns.clusterDomain} etcd.local
-       '';
+   in
+   {
  
--      systemd.services.kube-proxy = mkIf top.proxy.enable {
--        environment = { inherit (top.pki.certs.kubeProxyClient) cert key; };
--        unitConfig.ConditionPathExists = proxyPaths;
+@@ -287,19 +283,6 @@ in
+         };
+       };
+ 
+-      systemd.services.kube-scheduler = mkIf top.scheduler.enable {
+-        environment = { inherit (top.pki.certs.schedulerClient) cert key; };
+-        unitConfig.ConditionPathExists = schedulerPaths;
 -      };
 -
--      systemd.paths.kube-proxy = mkIf top.proxy.enable {
--        wantedBy = [ "kube-proxy.service" ];
+-      systemd.paths.kube-scheduler = mkIf top.scheduler.enable {
+-        wantedBy = [ "kube-scheduler.service" ];
 -        pathConfig = {
--          PathExists = proxyPaths;
--          PathChanged = proxyPaths;
+-          PathExists = schedulerPaths;
+-          PathChanged = schedulerPaths;
 -        };
 -      };
 -
-       services.kubernetes = {
- 
-         apiserver = mkIf top.apiserver.enable (with cfg.certs.apiServer; {
-diff --git a/nixos/modules/services/cluster/kubernetes/proxy.nix b/nixos/modules/services/cluster/kubernetes/proxy.nix
-index 65d4f9ccbfcb..8a90542fe633 100644
---- a/nixos/modules/services/cluster/kubernetes/proxy.nix
-+++ b/nixos/modules/services/cluster/kubernetes/proxy.nix
-@@ -45,18 +45,27 @@ in
+       systemd.services.kube-control-plane-online.environment = let
+         client = with cfg.certs; if top.apiserver.enable then clusterAdmin else kubelet;
+       in {
+diff --git a/nixos/modules/services/cluster/kubernetes/scheduler.nix b/nixos/modules/services/cluster/kubernetes/scheduler.nix
+index 32a84563076b..d58528259547 100644
+--- a/nixos/modules/services/cluster/kubernetes/scheduler.nix
++++ b/nixos/modules/services/cluster/kubernetes/scheduler.nix
+@@ -56,18 +56,27 @@ in
    };
  
    ###### implementation
 -  config = mkIf cfg.enable {
--    systemd.services.kube-proxy = {
-+  config = let
+-    systemd.services.kube-scheduler = {
++  config =  let
 +
-+    proxyPaths = filter (a: a != null) [
++    schedulerPaths = filter (a: a != null) [
 +      cfg.kubeconfig.caFile
 +      cfg.kubeconfig.certFile
 +      cfg.kubeconfig.keyFile
 +    ];
 +
 +  in mkIf cfg.enable {
-+    systemd.services.kube-proxy = rec {
-       description = "Kubernetes Proxy Service";
-       wantedBy = [ "kube-node-online.target" ];
-       after = [ "kubelet-online.service" ];
-       before = [ "kube-node-online.target" ];
--      path = with pkgs; [ iptables conntrack_tools ];
-+      environment.KUBECONFIG = top.lib.mkKubeConfig "kube-proxy" cfg.kubeconfig;
-+      path = with pkgs; [ iptables conntrack_tools kubectl ];
++    systemd.services.kube-scheduler = rec {
+       description = "Kubernetes Scheduler Service";
+       wantedBy = [ "kube-control-plane-online.target" ];
+       after = [ "kube-apiserver.service" ];
+       before = [ "kube-control-plane-online.target" ];
++      environment.KUBECONFIG = top.lib.mkKubeConfig "kube-scheduler" cfg.kubeconfig;
++      path = [ pkgs.kubectl ];
        preStart = ''
--        ${top.lib.mkWaitCurl ( with config.systemd.services.kube-proxy; {
--          path = "/api/v1/nodes/${top.kubelet.hostname}";
+-        ${top.lib.mkWaitCurl ( with config.systemd.services.kube-scheduler; {
+-          sleep = 1;
+-          path = "/api";
 -          cacert = top.caFile;
 -        } // optionalAttrs (environment ? cert) { inherit (environment) cert key; })}
-+        until kubectl auth can-i get nodes/${top.kubelet.hostname} -q 2>/dev/null; do
-+          echo kubectl auth can-i get nodes/${top.kubelet.hostname}: exit status $?
++        until kubectl auth can-i get /api -q 2>/dev/null; do
++          echo kubectl auth can-i get /api: exit status $?
 +          sleep 2
 +        done
        '';
        serviceConfig = {
          Slice = "kubernetes.slice";
-@@ -66,7 +75,7 @@ in
-             "--cluster-cidr=${top.clusterCidr}"} \
+@@ -75,7 +84,7 @@ in
+           --address=${cfg.address} \
            ${optionalString (cfg.featureGates != [])
              "--feature-gates=${concatMapStringsSep "," (feature: "${feature}=true") cfg.featureGates}"} \
--          --kubeconfig=${top.lib.mkKubeConfig "kube-proxy" cfg.kubeconfig} \
+-          --kubeconfig=${top.lib.mkKubeConfig "kube-scheduler" cfg.kubeconfig} \
 +          --kubeconfig=${environment.KUBECONFIG} \
+           --leader-elect=${boolToString cfg.leaderElect} \
+           --port=${toString cfg.port} \
            ${optionalString (cfg.verbosity != null) "--v=${toString cfg.verbosity}"} \
-           ${cfg.extraOpts}
-         '';
-@@ -74,6 +83,15 @@ in
+@@ -87,6 +96,15 @@ in
          Restart = "on-failure";
          RestartSec = 5;
        };
-+      unitConfig.ConditionPathExists = proxyPaths;
++      unitConfig.ConditionPathExists = schedulerPaths;
 +    };
 +
-+    systemd.paths.kube-proxy = {
-+      wantedBy = [ "kube-proxy.service" ];
++    systemd.paths.kube-scheduler = {
++      wantedBy = [ "kube-scheduler.service" ];
 +      pathConfig = {
-+        PathExists = proxyPaths;
-+        PathChanged = proxyPaths;
++        PathExists = schedulerPaths;
++        PathChanged = schedulerPaths;
 +      };
      };
  
