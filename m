@@ -1,43 +1,44 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] cracklib: 2.9.6 -> 2.9.7, generate dictionary from wordlists
-Date: Mon, 04 Mar 2019 05:55:53 +0000
-Message-ID: <56805@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] cracklib: 2.9.6 -> 2.9.7
+Date: Mon, 04 Mar 2019 05:55:54 +0000
+Message-ID: <56805.patch.a3eccfd5b0a7@nixpkgs.nixlore.dev>
+In-Reply-To: <56805@nixpkgs.nixlore.dev>
+References: <56805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56805/commits/a3eccfd5b0a77f1ea040bb125d28743475c2c595
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+https://github.com/cracklib/cracklib/releases/tag/v2.9.7
 
-Fixes #56179.
+I haven't looked into the details but notes mention:
 
-Dictionary is generated from optionally-specified (override'able)
-list of files to include.
-
-This isn't entirely optimal
-(dictionary changes will trigger rebuild, and many packages depending)
-but provides better default behavior and can be improved in the future
-should that be found to be warranted.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+> apply patch to fix CVE-2016-6318 Stack-based buffer overflow when parsing large GECOS field
+> fix a buffer overflow processing long words
 ---
+ pkgs/development/libraries/cracklib/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56805
-base-commit: 2cba3d0803b2c42187d12d2eec1d1936300f1438
+diff --git a/pkgs/development/libraries/cracklib/default.nix b/pkgs/development/libraries/cracklib/default.nix
+index b75f03fab7c7..a2670bff6b7a 100644
+--- a/pkgs/development/libraries/cracklib/default.nix
++++ b/pkgs/development/libraries/cracklib/default.nix
+@@ -1,11 +1,12 @@
+ { stdenv, fetchurl, zlib, gettext }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "cracklib-2.9.6";
++  pname = "cracklib";
++  version = "2.9.7";
+ 
+   src = fetchurl {
+-    url = "https://github.com/cracklib/cracklib/releases/download/${name}/${name}.tar.gz";
+-    sha256 = "0hrkb0prf7n92w6rxgq0ilzkk6rkhpys2cfqkrbzswp27na7dkqp";
++    url = "https://github.com/${pname}/${pname}/releases/download/v${version}/${pname}-${version}.tar.bz2";
++    sha256 = "1rimpjsdnmw8f5b7k558cic41p2qy2n2yrlqp5vh7mp4162hk0py";
+   };
+ 
+   buildInputs = [ zlib gettext ];
