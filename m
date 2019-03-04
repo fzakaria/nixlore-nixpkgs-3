@@ -1,37 +1,46 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Tensorflow py2 fixes
-Date: Mon, 04 Mar 2019 13:13:07 +0000
-Message-ID: <56820@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.tensorflow-tensorboard: fix python2 build
+Date: Mon, 04 Mar 2019 13:13:08 +0000
+Message-ID: <56820.patch.9e95109b89fa@nixpkgs.nixlore.dev>
+In-Reply-To: <56820@nixpkgs.nixlore.dev>
+References: <56820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56820/commits/9e95109b89fa575e3c6f187aab10b250dc59e330
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-CC @FRidh @jyp @averelld
-
-Will merge this as soon as ofBorg approves to fix the current breakage on nixos-unstable.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fix build after https://github.com/NixOS/nixpkgs/pull/56669. Update the
+python2 hash and re-add the python2 `futures` dependency. Not sure if
+there was a reason for it to be removed in the first place.
 ---
+ .../tensorflow-tensorboard/default.nix               | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56820
-base-commit: 4901af69c567ac8ea8dd3783cc980f425cadd2dd
+diff --git a/pkgs/development/python-modules/tensorflow-tensorboard/default.nix b/pkgs/development/python-modules/tensorflow-tensorboard/default.nix
+index b196fc8edce6..7840e6de0092 100644
+--- a/pkgs/development/python-modules/tensorflow-tensorboard/default.nix
++++ b/pkgs/development/python-modules/tensorflow-tensorboard/default.nix
+@@ -26,12 +26,16 @@ buildPythonPackage rec {
+     sha256 = "19ixs811ndx8qh72dif0ywjss3rv7pf1khsgg6rvfjb9nw8wgjc2";
+   } else {
+     python = "py2";
+-    sha256 = "1mkyb5gn952i4s7fmc9ay4yh74ysrqbiqna6dl1qmahjpbaavbf5";
++    sha256 = "0qpv6jsf6jjvdl95qvarn006kfj5a99mq925d73xg4af50ssvkrf";
+   }));
+ 
+-  propagatedBuildInputs = [ numpy werkzeug protobuf
+-                            markdown
+-                            grpcio absl-py ]; # ++ lib.optional (!isPy3k) futures;
++  propagatedBuildInputs = [
++    numpy
++    werkzeug
++    protobuf
++    markdown
++    grpcio absl-py
++  ] ++ lib.optional (!isPy3k) futures;
+ 
+   meta = with stdenv.lib; {
+     description = "TensorFlow's Visualization Toolkit";
