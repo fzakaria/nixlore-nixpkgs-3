@@ -1,12 +1,12 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] ethminer: init at 0.18.0-rc.0
-Date: Mon, 04 Mar 2019 20:51:02 +0000
-Message-ID: <55422.rc262236794@nixpkgs.nixlore.dev>
+Date: Mon, 04 Mar 2019 20:51:29 +0000
+Message-ID: <55422.rc262236961@nixpkgs.nixlore.dev>
 In-Reply-To: <55422.patch.3325773754f8@nixpkgs.nixlore.dev>
 References: <55422@nixpkgs.nixlore.dev> <55422.patch.3325773754f8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55422#discussion_r262236794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55422#discussion_r262236961
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,114 @@
 > [...]
 > +
-> +      notify = mkOption {
-> +        type = types.string;
-> +        example = "email%40example.org";
-> +        description = "url encoded email address to register with pool.";
+> +      enable = mkOption {
+> +        type = types.bool;
+> +        default = false;
+> +        description = "enable ethminer ether mining.";
 > +      };
 > +
-> +      power = mkOption {
+> +      recheck = mkOption {
 
-How about `maxPower`
+How about `recheckInterval`
