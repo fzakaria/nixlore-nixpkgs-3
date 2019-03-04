@@ -1,35 +1,81 @@
-From: "callahad" <callahad@users.noreply.github.com>
+From: "Dan Callahan" <dan.callahan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] renpy: 7.1.3 -> 7.2.0
-Date: Mon, 04 Mar 2019 15:00:46 +0000
-Message-ID: <56825@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] renpy: 7.1.3 -> 7.2.0
+Date: Mon, 04 Mar 2019 15:00:47 +0000
+Message-ID: <56825.patch.154a7d3cfb83@nixpkgs.nixlore.dev>
+In-Reply-To: <56825@nixpkgs.nixlore.dev>
+References: <56825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56825/commits/154a7d3cfb831f96a54ffd63d31d2fb33f570d5f
 X-GitHub-Login: callahad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version bump, builds and runs locally.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/renpy/default.nix    |  4 ++--
+ .../python-modules/pygame_sdl2/default.nix         | 14 +++++---------
+ 2 files changed, 7 insertions(+), 11 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56825
-base-commit: 383cac432b090273085df5ee51e980389c1634f8
+diff --git a/pkgs/development/interpreters/renpy/default.nix b/pkgs/development/interpreters/renpy/default.nix
+index 947f05809034..1b40c71e2ea5 100644
+--- a/pkgs/development/interpreters/renpy/default.nix
++++ b/pkgs/development/interpreters/renpy/default.nix
+@@ -7,7 +7,7 @@ with pythonPackages;
+ 
+ stdenv.mkDerivation rec {
+   name = "renpy-${version}";
+-  version = "7.1.3";
++  version = "7.2.0";
+ 
+   meta = with stdenv.lib; {
+     description = "Ren'Py Visual Novel Engine";
+@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://www.renpy.org/dl/${version}/renpy-${version}-source.tar.bz2";
+-    sha256 = "0z6s1vzjb5jh0i79pv5kgynfrzqj1a1f3afrpmp2aaqbrljkidbn";
++    sha256 = "1pnzxmh37zzldvlyklk2wgc8xbh3hm3wwmbl70zdphybjrxvc7i5";
+   };
+ 
+   patches = [
+diff --git a/pkgs/development/python-modules/pygame_sdl2/default.nix b/pkgs/development/python-modules/pygame_sdl2/default.nix
+index 916bf7f692d2..18eced7e8067 100644
+--- a/pkgs/development/python-modules/pygame_sdl2/default.nix
++++ b/pkgs/development/python-modules/pygame_sdl2/default.nix
+@@ -4,12 +4,12 @@
+ buildPythonPackage rec {
+   pname = "pygame_sdl2";
+   version = "2.1.0";
+-  renpy_version = "6.99.14";
++  renpy_version = "7.2.0";
+   name = "${pname}-${version}-${renpy_version}";
+ 
+   src = fetchurl {
+     url = "https://www.renpy.org/dl/${renpy_version}/pygame_sdl2-${version}-for-renpy-${renpy_version}.tar.gz";
+-    sha256 = "1zsnb2bivbwysgxmfg9iv12arhpf3gqkmqinhciz955hlqv016b9";
++    sha256 = "1amgsb6mm8ssf7vdcs5dr8rlxrgyhh29m4i573z1cw61ynd7vgcw";
+   };
+ 
+   # force rebuild of headers needed for install
+@@ -17,17 +17,13 @@ buildPythonPackage rec {
+     rm -rf gen gen3
+   '';
+ 
+-  patches = [
+-    # fix for recent sdl2
+-    (fetchpatch {
+-      url = "https://github.com/apoleon/pygame_sdl2/commit/ced6051f4a4559a725804cc58c079e1efea0a573.patch";
+-      sha256 = "08rqjzvdlmmdf8kyd8ws5lzjy1mrwnds4fdy38inkyw7saydcxyr";
+-    })
++  nativeBuildInputs = [
++    SDL2.dev cython
+   ];
+ 
+   buildInputs = [
+     SDL2 SDL2_image SDL2_ttf SDL2_mixer
+-    cython libjpeg libpng
++    libjpeg libpng
+   ];
+ 
+ 
