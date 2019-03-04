@@ -1,17 +1,37 @@
-From: "MostAwesomeDude" <MostAwesomeDude@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] PyPy: 7.0.0
-Date: Mon, 04 Mar 2019 13:05:32 +0000
-Message-ID: <56817.c469245958@nixpkgs.nixlore.dev>
-In-Reply-To: <56817@nixpkgs.nixlore.dev>
-References: <56817@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trash-cli: fix build
+Date: Mon, 04 Mar 2019 13:08:24 +0000
+Message-ID: <56818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56817#issuecomment-469245958
-X-GitHub-Login: MostAwesomeDude
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56818
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is only about Python 2. Sorry about that; a missing character can make all the difference.
 
-CPython 2.7 is going away next year upstream, and I think that we can be prepared with PyPy.
+###### Motivation for this change
+
+More fallout from enabling strictDeps in #55757. `buildInputs` are not
+accessible from the check phase.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56818
+base-commit: 4901af69c567ac8ea8dd3783cc980f425cadd2dd
