@@ -1,35 +1,15 @@
-From: =?utf-8?q?Josef_Kemetm=C3=BCller?= <josef.kemetmueller@gmail.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] smbnetfs: Fix build against attr>=2.4.48
-Date: Mon, 04 Mar 2019 20:26:15 +0000
-Message-ID: <56843.patch.b7c146c08ef6@nixpkgs.nixlore.dev>
-In-Reply-To: <56843@nixpkgs.nixlore.dev>
-References: <56843@nixpkgs.nixlore.dev>
+Subject: Re: texlive.combine: Allow specification of dependencies
+Date: Mon, 04 Mar 2019 20:28:34 +0000
+Message-ID: <56840.c469409338@nixpkgs.nixlore.dev>
+In-Reply-To: <56840@nixpkgs.nixlore.dev>
+References: <56840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56843/commits/b7c146c08ef62bc02ac5ecc580163418f0f554e0
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56840#issuecomment-469409338
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The xattr.h header was removed from libattr in v2.4.48 but added to glibc in 2.27.
-The location moved from attr/xattr.h to sys/xattr.h.
----
- pkgs/tools/filesystems/smbnetfs/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/tools/filesystems/smbnetfs/default.nix b/pkgs/tools/filesystems/smbnetfs/default.nix
-index 8a9af4ba13c1..26cef4ac90f2 100644
---- a/pkgs/tools/filesystems/smbnetfs/default.nix
-+++ b/pkgs/tools/filesystems/smbnetfs/default.nix
-@@ -11,6 +11,10 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ pkgconfig autoconf ];
-   buildInputs = [ fuse samba glib attr libsecret ];
- 
-+  postPatch = ''
-+    substituteInPlace src/function.c --replace "attr/xattr.h" "sys/xattr.h"
-+  '';
-+
-   meta = with stdenv.lib; {
-     description = "A FUSE FS for mounting Samba shares";
-     maintainers = with maintainers; [ raskin ];
+It seems like texlive doesn't provide information about the dependencies of individual packages. I also don't think any other distro packages texlive at a such small granularity as we do, so it might be that nobody else had to solve this problem before.
