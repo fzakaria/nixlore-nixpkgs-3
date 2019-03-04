@@ -1,39 +1,40 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Fix cairocffi build
-Date: Mon, 04 Mar 2019 19:52:05 +0000
-Message-ID: <56839@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.qasm2image: require Python 3.5 at least
+Date: Mon, 04 Mar 2019 19:52:06 +0000
+Message-ID: <56839.patch.16c2c6b66da2@nixpkgs.nixlore.dev>
+In-Reply-To: <56839@nixpkgs.nixlore.dev>
+References: <56839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56839/commits/16c2c6b66da22bcb9ee8bf1150c7c2b6e29b4162
 X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-cairocffi doesn't build, preventing qtile from build.
-(patch doesn't applying correctly)
-
-Patch was refreshed, as well as more packages required for tests added.
-
-/cc @FRidh
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+According to `setup.py` in 0.8 older Python wouldn't work.
 ---
+ pkgs/development/python-modules/qasm2image/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56839
-base-commit: 128d96e3c354770f44cd4ea2f93815ab66a49655
+diff --git a/pkgs/development/python-modules/qasm2image/default.nix b/pkgs/development/python-modules/qasm2image/default.nix
+index 39c7b2055c1b..8a49e8418fd0 100644
+--- a/pkgs/development/python-modules/qasm2image/default.nix
++++ b/pkgs/development/python-modules/qasm2image/default.nix
+@@ -8,6 +8,7 @@
+ , svgwrite
+ , colorama
+ , python
++, pythonOlder
+ }:
+ 
+ buildPythonPackage rec {
+@@ -21,6 +22,8 @@ buildPythonPackage rec {
+     sha256 = "1bnkzv7wrdvrq71dmsqanb3v2hcsxh5zaglfcxm2d9zzpmvb4a2n";
+   };
+ 
++  disabled = pythonOlder "3.5";
++
+   propagatedBuildInputs = [
+     cairocffi
+     cairosvg
