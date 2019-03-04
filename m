@@ -1,33 +1,15 @@
-From: "Lancelot SIX" <lsix@lancelotsix.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.qscintilla: fix build
-Date: Mon, 04 Mar 2019 10:55:54 +0000
-Message-ID: <56811.patch.029aba960a2d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.qscintilla: fix build
+Date: Mon, 04 Mar 2019 11:10:15 +0000
+Message-ID: <56811.c469214264@nixpkgs.nixlore.dev>
 In-Reply-To: <56811@nixpkgs.nixlore.dev>
 References: <56811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56811/commits/029aba960a2d3af836d56bff0748a2e28af0bd9b
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56811#issuecomment-469214264
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/qscintilla/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/qscintilla/default.nix b/pkgs/development/python-modules/qscintilla/default.nix
-index c4ea8ff2e734..91c2009744f7 100644
---- a/pkgs/development/python-modules/qscintilla/default.nix
-+++ b/pkgs/development/python-modules/qscintilla/default.nix
-@@ -17,7 +17,9 @@ disabledIf (isPy3k || isPyPy)
- 
-     src = pkgs.qscintilla.src;
- 
--    buildInputs = [ pkgs.xorg.lndir pyqt4.qt pyqt4 ];
-+    nativeBuildInputs = [ pkgs.xorg.lndir ];
-+
-+    buildInputs = [ pyqt4.qt pyqt4 ];
- 
-     preConfigure = ''
-       mkdir -p $out
+Ahh, also related to the `strictDeps` change. This one was really vague. Thanks for fixing.
