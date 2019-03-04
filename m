@@ -1,26 +1,35 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "jpathy" <jpathy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pythonPackages.tensorflow: 1.11 -> 1.13.1
-Date: Mon, 04 Mar 2019 09:09:28 +0000
-Message-ID: <56669.rc261971126@nixpkgs.nixlore.dev>
-In-Reply-To: <56669.patch.e5ea929fac03@nixpkgs.nixlore.dev>
-References: <56669@nixpkgs.nixlore.dev> <56669.patch.e5ea929fac03@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Zotero: Fix to use patchelf instead of FHS Env.
+Date: Mon, 04 Mar 2019 09:55:41 +0000
+Message-ID: <56809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56669#discussion_r261971126
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56809
+X-GitHub-Login: jpathy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tensorflow-tensorboard/default.nix b/pkgs/development/python-modules/tensorflow-tensorboard/default.nix
-> @@ -22,13 +23,15 @@ buildPythonPackage rec {
->      format = "wheel";
->    } // (if isPy3k then {
->      python = "py3";
-> -    sha256 = "1nkd37zq9mk0gc9x6d4x8whahbx2cn0wl94lir3g1pibdzx9hc4v";
-> +    sha256 = "19ixs811ndx8qh72dif0ywjss3rv7pf1khsgg6rvfjb9nw8wgjc2";
->    } else {
->      python = "py2";
->      sha256 = "1mkyb5gn952i4s7fmc9ay4yh74ysrqbiqna6dl1qmahjpbaavbf5";
+Don't use buildFHSUserEnv and use patchelf to fix up the binary and libs. This should fix issue #48814.
 
-This should have been updated too. The python2 hash is wrong now.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56809
+base-commit: def5aeb17fad58ce39a108ebb2568825cae32ffb
