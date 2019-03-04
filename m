@@ -1,17 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cracklib "error loading dictionary"
-Date: Mon, 04 Mar 2019 05:27:25 +0000
-Message-ID: <56179.c469123395@nixpkgs.nixlore.dev>
-In-Reply-To: <56179@nixpkgs.nixlore.dev>
-References: <56179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-prefetch-github: 2.1 -> 2.2
+Date: Mon, 04 Mar 2019 06:08:02 +0000
+Message-ID: <56542.c469130362@nixpkgs.nixlore.dev>
+In-Reply-To: <56542@nixpkgs.nixlore.dev>
+References: <56542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56179#issuecomment-469123395
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56542#issuecomment-469130362
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was just looking at this while upgrading to 2.9.7-- AFAICT we 1)don't generate dictionary using small builtin list 2)don't generate dictionary using the accompanying wordlist ('cracklist-words') which is what I think we should do.
-
-The biggest barrier to submitting a fix is that I'm trying to see how/if this ever worked... :).  If anyone knows or has thoughts, please share! :)
+@seppeljordan yes, that's probably the best way
