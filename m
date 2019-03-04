@@ -1,34 +1,37 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] s6-portable-utils: 2.2.1.2 -> 2.2.1.3
-Date: Mon, 04 Mar 2019 01:00:37 +0000
-Message-ID: <56794.patch.ad924fb21a9b@nixpkgs.nixlore.dev>
-In-Reply-To: <56794@nixpkgs.nixlore.dev>
-References: <56794@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] ghc863: dont add extra libs
+Date: Mon, 04 Mar 2019 01:12:10 +0000
+Message-ID: <56795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56794/commits/ad924fb21a9be297e7f8c1cc59f3a7d5080a6c8d
-X-GitHub-Login: amazari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56795
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://skarnet.org/software/s6-portable-utils/upgrade.html
----
- pkgs/tools/misc/s6-portable-utils/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Don’t add -liconv to LDFLAGS automatically so that GHC will add it itself.
 
-diff --git a/pkgs/tools/misc/s6-portable-utils/default.nix b/pkgs/tools/misc/s6-portable-utils/default.nix
-index ae4385a0048a..97548cab8db8 100644
---- a/pkgs/tools/misc/s6-portable-utils/default.nix
-+++ b/pkgs/tools/misc/s6-portable-utils/default.nix
-@@ -7,8 +7,8 @@ let
- 
- in buildPackage {
-   pname = pname;
--  version = "2.2.1.2";
--  sha256 = "0if77z07rfygd1yk9d2abxkdbx3dg52vcjhb20isb8kvqxhkg8ih";
-+  version = "2.2.1.3";
-+  sha256 = "1ibjns1slyg1p7jl9irzlrjz8b01f506iw87g3s7db5arhf17vv2";
- 
-   description = "A set of tiny general Unix utilities optimized for simplicity and small size";
- 
+This was missing from 8.6.3.
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56795
+base-commit: 33b426d7a35dea7ce75af3a7c4844248016a64c2
