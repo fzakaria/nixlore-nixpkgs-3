@@ -1,34 +1,15 @@
-From: "Timo Kaufmann" <timokau@zoho.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.tensorflow: fix python<3.4 build
-Date: Mon, 04 Mar 2019 13:13:09 +0000
-Message-ID: <56820.patch.af7455b1c80c@nixpkgs.nixlore.dev>
-In-Reply-To: <56820@nixpkgs.nixlore.dev>
-References: <56820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] w3m: 0.5.3+git20180125 -> 0.5.3+git20190105
+Date: Mon, 04 Mar 2019 13:14:24 +0000
+Message-ID: <56802.c469248625@nixpkgs.nixlore.dev>
+In-Reply-To: <56802@nixpkgs.nixlore.dev>
+References: <56802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56820/commits/af7455b1c80cf81b98f8a205bf6d16c44518ea55
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56802#issuecomment-469248625
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was already added for the source build, but missing for the binary
-build.
----
- pkgs/development/python-modules/tensorflow/bin.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/tensorflow/bin.nix b/pkgs/development/python-modules/tensorflow/bin.nix
-index e1c25d9eca71..03f1e66bf501 100644
---- a/pkgs/development/python-modules/tensorflow/bin.nix
-+++ b/pkgs/development/python-modules/tensorflow/bin.nix
-@@ -55,7 +55,8 @@ in buildPythonPackage rec {
-   in fetchurl dls.${key};
- 
-   propagatedBuildInputs = [  protobuf numpy termcolor grpcio six astor absl-py gast tensorflow-estimator tensorflow-tensorboard keras-applications keras-preprocessing ]
--                 ++ lib.optional (!isPy3k) mock;
-+                 ++ lib.optional (!isPy3k) mock
-+                 ++ lib.optionals (pythonOlder "3.4") [ backports_weakref ];
- 
-   # Upstream has a pip hack that results in bin/tensorboard being in both tensorflow
-   # and the propageted input tensorflow-tensorboard which causes environment collisions.
+Looks like this causes a mass rebuild via `asciidoc`. Maybe we should get rid of that dependency...
