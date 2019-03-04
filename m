@@ -1,81 +1,43 @@
-From: "Dan Callahan" <dan.callahan@gmail.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] renpy: 7.1.3 -> 7.2.0
-Date: Mon, 04 Mar 2019 01:00:10 +0000
-Message-ID: <56794.patch.154a7d3cfb83@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] python.pkgs.rawkit: add patch for python37 compatibility
+Date: Mon, 04 Mar 2019 01:00:11 +0000
+Message-ID: <56794.patch.35848d284b4d@nixpkgs.nixlore.dev>
 In-Reply-To: <56794@nixpkgs.nixlore.dev>
 References: <56794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56794/commits/154a7d3cfb831f96a54ffd63d31d2fb33f570d5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56794/commits/35848d284b4d2ff8b5ebbb788104d2c170f76578
 X-GitHub-Login: amazari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/renpy/default.nix    |  4 ++--
- .../python-modules/pygame_sdl2/default.nix         | 14 +++++---------
- 2 files changed, 7 insertions(+), 11 deletions(-)
+ pkgs/development/python-modules/rawkit/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/interpreters/renpy/default.nix b/pkgs/development/interpreters/renpy/default.nix
-index 947f05809034..1b40c71e2ea5 100644
---- a/pkgs/development/interpreters/renpy/default.nix
-+++ b/pkgs/development/interpreters/renpy/default.nix
-@@ -7,7 +7,7 @@ with pythonPackages;
+diff --git a/pkgs/development/python-modules/rawkit/default.nix b/pkgs/development/python-modules/rawkit/default.nix
+index e8be12b26696..6bee2bf1b0a3 100644
+--- a/pkgs/development/python-modules/rawkit/default.nix
++++ b/pkgs/development/python-modules/rawkit/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchPypi, buildPythonPackage
++{ stdenv, fetchPypi, buildPythonPackage, fetchpatch
+ , libraw
+ , pytest, mock }:
  
- stdenv.mkDerivation rec {
-   name = "renpy-${version}";
--  version = "7.1.3";
-+  version = "7.2.0";
- 
-   meta = with stdenv.lib; {
-     description = "Ren'Py Visual Novel Engine";
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://www.renpy.org/dl/${version}/renpy-${version}-source.tar.bz2";
--    sha256 = "0z6s1vzjb5jh0i79pv5kgynfrzqj1a1f3afrpmp2aaqbrljkidbn";
-+    sha256 = "1pnzxmh37zzldvlyklk2wgc8xbh3hm3wwmbl70zdphybjrxvc7i5";
+@@ -11,6 +11,14 @@ buildPythonPackage rec {
+     sha256 = "0vrhrpr70i61y5q5ysk341x1539ff1q1k82g59zq69lv16s0f76s";
    };
  
-   patches = [
-diff --git a/pkgs/development/python-modules/pygame_sdl2/default.nix b/pkgs/development/python-modules/pygame_sdl2/default.nix
-index 916bf7f692d2..18eced7e8067 100644
---- a/pkgs/development/python-modules/pygame_sdl2/default.nix
-+++ b/pkgs/development/python-modules/pygame_sdl2/default.nix
-@@ -4,12 +4,12 @@
- buildPythonPackage rec {
-   pname = "pygame_sdl2";
-   version = "2.1.0";
--  renpy_version = "6.99.14";
-+  renpy_version = "7.2.0";
-   name = "${pname}-${version}-${renpy_version}";
++  patches = [
++    # Python 3.7 compatibility
++    (fetchpatch {
++      url = https://github.com/photoshell/rawkit/commit/663e90afa835d398aedd782c87b8cd0bff64bc9f.patch;
++      sha256 = "1cdw0x9bgk0b5jnpjnmd8jpbaryarr3cjqizq44366qh3l0jycxy";
++    })
++  ];
++
+   buildInputs = [ libraw ];
  
-   src = fetchurl {
-     url = "https://www.renpy.org/dl/${renpy_version}/pygame_sdl2-${version}-for-renpy-${renpy_version}.tar.gz";
--    sha256 = "1zsnb2bivbwysgxmfg9iv12arhpf3gqkmqinhciz955hlqv016b9";
-+    sha256 = "1amgsb6mm8ssf7vdcs5dr8rlxrgyhh29m4i573z1cw61ynd7vgcw";
-   };
- 
-   # force rebuild of headers needed for install
-@@ -17,17 +17,13 @@ buildPythonPackage rec {
-     rm -rf gen gen3
-   '';
- 
--  patches = [
--    # fix for recent sdl2
--    (fetchpatch {
--      url = "https://github.com/apoleon/pygame_sdl2/commit/ced6051f4a4559a725804cc58c079e1efea0a573.patch";
--      sha256 = "08rqjzvdlmmdf8kyd8ws5lzjy1mrwnds4fdy38inkyw7saydcxyr";
--    })
-+  nativeBuildInputs = [
-+    SDL2.dev cython
-   ];
- 
-   buildInputs = [
-     SDL2 SDL2_image SDL2_ttf SDL2_mixer
--    cython libjpeg libpng
-+    libjpeg libpng
-   ];
- 
- 
+   checkInputs = [ pytest mock ];
