@@ -1,26 +1,27 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Initial WebAssembly/WASI cross-compilation support
-Date: Mon, 04 Mar 2019 18:17:28 +0000
-Message-ID: <56555.rc262181494@nixpkgs.nixlore.dev>
-In-Reply-To: <56555.rc261470226@nixpkgs.nixlore.dev>
-References: <56555@nixpkgs.nixlore.dev> <56555.rc261470226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pantheon.elementary-screenshot-tool: fix conceal text
+Date: Mon, 04 Mar 2019 18:34:23 +0000
+Message-ID: <56552.rc262187679@nixpkgs.nixlore.dev>
+In-Reply-To: <56552.patch.86f4badc7d69@nixpkgs.nixlore.dev>
+References: <56552@nixpkgs.nixlore.dev> <56552.patch.86f4badc7d69@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56555#discussion_r262181494
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56552#discussion_r262187679
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/7/compiler-rt.nix b/pkgs/development/compilers/llvm/7/compiler-rt.nix
-> @@ -55,6 +57,11 @@ stdenv.mkDerivation rec {
->      ln -s $out/lib/*/cclang_rt.crtend-*.o $out/lib/linux/crtend.o
->      ln -s $out/lib/*/clang_rt.crtbegin_shared-*.o $out/lib/linux/crtbeginS.o
->      ln -s $out/lib/*/clang_rt.crtend_shared-*.o $out/lib/linux/crtendS.o
-> +  '' + stdenv.lib.optionalString stdenv.hostPlatform.isWasm ''
-> +    for f in crtbegin crtend crtbeginS crtendS; do
-> +      touch $f.c
-> +      $CC -c -o $out/lib/$f.o $f.c
-> +    done
+> diff --git a/pkgs/desktops/pantheon/artwork/elementary-redacted-script/default.nix b/pkgs/desktops/pantheon/artwork/elementary-redacted-script/default.nix
+> @@ -11,16 +11,23 @@ stdenv.mkDerivation rec {
+> [...]
+>      cp -a redacted/*.ttf $out/share/fonts/truetype/redacted-elementary
+>    '';
+>  
+>    meta = with stdenv.lib; {
+> -    description = "Redacted Script Font for elementary";
+> -    homepage = https://github.com/elementary/fonts;
+> +    description = "Font for concealing text";
+> +    homepage = https://github.com/elementary/fonts/redacted;
 
-Actually doesn't seem to be needed! recent clang must just be skipping crtbegin and crtend for webassembly!
+404
