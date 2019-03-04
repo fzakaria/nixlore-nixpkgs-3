@@ -1,33 +1,33 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.qscintilla: fix build
-Date: Mon, 04 Mar 2019 10:55:53 +0000
-Message-ID: <56811@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.qscintilla: fix build
+Date: Mon, 04 Mar 2019 10:55:54 +0000
+Message-ID: <56811.patch.029aba960a2d@nixpkgs.nixlore.dev>
+In-Reply-To: <56811@nixpkgs.nixlore.dev>
+References: <56811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56811/commits/029aba960a2d3af836d56bff0748a2e28af0bd9b
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/qscintilla/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56811
-base-commit: def5aeb17fad58ce39a108ebb2568825cae32ffb
+diff --git a/pkgs/development/python-modules/qscintilla/default.nix b/pkgs/development/python-modules/qscintilla/default.nix
+index c4ea8ff2e734..91c2009744f7 100644
+--- a/pkgs/development/python-modules/qscintilla/default.nix
++++ b/pkgs/development/python-modules/qscintilla/default.nix
+@@ -17,7 +17,9 @@ disabledIf (isPy3k || isPyPy)
+ 
+     src = pkgs.qscintilla.src;
+ 
+-    buildInputs = [ pkgs.xorg.lndir pyqt4.qt pyqt4 ];
++    nativeBuildInputs = [ pkgs.xorg.lndir ];
++
++    buildInputs = [ pyqt4.qt pyqt4 ];
+ 
+     preConfigure = ''
+       mkdir -p $out
