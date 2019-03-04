@@ -1,37 +1,37 @@
-From: "Timo Kaufmann" <timokau@zoho.com>
+From: "herrwiese" <herrwiese@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trash-cli: fix build
-Date: Mon, 04 Mar 2019 13:08:25 +0000
-Message-ID: <56818.patch.aff9ebbf879d@nixpkgs.nixlore.dev>
-In-Reply-To: <56818@nixpkgs.nixlore.dev>
-References: <56818@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gogs: 0.11.66 -> 0.11.86
+Date: Mon, 04 Mar 2019 13:12:39 +0000
+Message-ID: <56819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56818/commits/aff9ebbf879d2bbcc6562b74f9c95035c6d25d6f
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56819
+X-GitHub-Login: herrwiese
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-More fallout from enabling strictDeps in #55757. `buildInputs` are not
-accessible from the check phase.
----
- pkgs/tools/misc/trash-cli/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+This release especially addresses CVE-2018-20303.
 
-diff --git a/pkgs/tools/misc/trash-cli/default.nix b/pkgs/tools/misc/trash-cli/default.nix
-index 7ae871afc783..1f5a6c4ea4c2 100644
---- a/pkgs/tools/misc/trash-cli/default.nix
-+++ b/pkgs/tools/misc/trash-cli/default.nix
-@@ -28,8 +28,10 @@ python3Packages.buildPythonApplication rec {
-     })
-   ];
- 
--  buildInputs = with python3Packages; [ nose mock ];
--
-+  checkInputs = with python3Packages; [
-+    nose
-+    mock
-+  ];
-   checkPhase = "nosetests";
- 
-   meta = with stdenv.lib; {
+###### Motivation for this change
+
+Versions prior this one are vulnerable to a RCE attack.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56819
+base-commit: 4901af69c567ac8ea8dd3783cc980f425cadd2dd
