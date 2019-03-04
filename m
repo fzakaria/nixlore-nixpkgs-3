@@ -1,36 +1,35 @@
-From: "Lancelot SIX" <lsix@lancelotsix.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] octave: 4.4.1 -> 5.1.0
-Date: Mon, 04 Mar 2019 20:23:09 +0000
-Message-ID: <56842.patch.9b5b39f3d6d2@nixpkgs.nixlore.dev>
-In-Reply-To: <56842@nixpkgs.nixlore.dev>
-References: <56842@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] smbnetfs: Fix build
+Date: Mon, 04 Mar 2019 20:26:14 +0000
+Message-ID: <56843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56842/commits/9b5b39f3d6d2810e48d5f19657cf7fa4441272f4
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56843
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/octave/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+This fixes smbnetfs. Please backport to 19.03.
+ZHF-19.03: #56826
 
-diff --git a/pkgs/development/interpreters/octave/default.nix b/pkgs/development/interpreters/octave/default.nix
-index cbe919c70929..d3dda7655c2e 100644
---- a/pkgs/development/interpreters/octave/default.nix
-+++ b/pkgs/development/interpreters/octave/default.nix
-@@ -18,11 +18,11 @@ let
- in
- 
- stdenv.mkDerivation rec {
--  version = "4.4.1";
-+  version = "5.1.0";
-   name = "octave-${version}";
-   src = fetchurl {
-     url = "mirror://gnu/octave/${name}.tar.gz";
--    sha256 = "15xfcx6dc7p204b92i7va2a7ygff637l370x7zjj3vzl2brd1yq9";
-+    sha256 = "15blrldzwyxma16rnd4n01gnsrriii0dwmyca6m7qz62r8j12sz3";
-   };
- 
-   buildInputs = [ gfortran readline ncurses perl flex texinfo qhull
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56843
+base-commit: 47f8a520f8e6c3ceabd865d633871ecbbd201c91
