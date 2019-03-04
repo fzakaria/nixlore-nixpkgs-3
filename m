@@ -1,101 +1,44 @@
-From: "Florian Franzen" <Florian.Franzen@gmail.com>
+From: "Silvan Mosberger" <infinisil@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] thinkfan: add option for libatasmart support
-Date: Mon, 04 Mar 2019 00:58:59 +0000
-Message-ID: <56794.patch.1278615a4832@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] murmur_git: Fix
+Date: Mon, 04 Mar 2019 00:59:00 +0000
+Message-ID: <56794.patch.3b2168e2be3e@nixpkgs.nixlore.dev>
 In-Reply-To: <56794@nixpkgs.nixlore.dev>
 References: <56794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56794/commits/1278615a4832a8cb691b43a942d0dbce3eb73b9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56794/commits/3b2168e2be3e9d98658047bbdd183f6f4368f779
 X-GitHub-Login: amazari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/hardware/thinkfan.nix | 20 +++++++++++++++-----
- pkgs/tools/system/thinkfan/default.nix       |  7 ++++++-
- 2 files changed, 21 insertions(+), 6 deletions(-)
+Was failing with the following error:
 
-diff --git a/nixos/modules/services/hardware/thinkfan.nix b/nixos/modules/services/hardware/thinkfan.nix
-index d17121ca1c5b..7c105e99ca54 100644
---- a/nixos/modules/services/hardware/thinkfan.nix
-+++ b/nixos/modules/services/hardware/thinkfan.nix
-@@ -47,6 +47,8 @@ let
-     ${cfg.levels}
-   '';
- 
-+  thinkfan = pkgs.thinkfan.override { smartSupport = cfg.smartSupport; };
+  ServerDB: Database driver QSQLITE not available
+---
+ pkgs/applications/networking/mumble/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/mumble/default.nix b/pkgs/applications/networking/mumble/default.nix
+index 2d008492050d..d4e624e6ad5c 100644
+--- a/pkgs/applications/networking/mumble/default.nix
++++ b/pkgs/applications/networking/mumble/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, fetchFromGitHub, fetchpatch, pkgconfig
++{ stdenv, fetchurl, fetchFromGitHub, fetchpatch, makeWrapper, pkgconfig
+ , qt4, qmake4Hook, qt5, avahi, boost, libopus, libsndfile, protobuf, speex, libcap
+ , alsaLib, python
+ , jackSupport ? false, libjack2 ? null
+@@ -154,5 +154,12 @@ in {
+   murmur     = server stableSource;
+   murmur_git = (server gitSource).overrideAttrs (old: {
+     meta = old.meta // { broken = iceSupport; };
 +
- in {
- 
-   options = {
-@@ -61,6 +63,15 @@ in {
-         '';
-       };
- 
-+      smartSupport = mkOption {
-+        type = types.bool;
-+        default = false;
-+        description = ''
-+          Whether to build thinkfan with SMART support to read temperatures 
-+          directly from hard disks.
-+        '';
-+      };
++    nativeBuildInputs = old.nativeBuildInputs or [] ++ [ makeWrapper ];
 +
-       sensors = mkOption {
-         type = types.lines;
-         default = ''
-@@ -77,7 +88,7 @@ in {
-               Which may be provided by any hwmon drivers (keyword
-               hwmon)
- 
--            S.M.A.R.T. (since 0.9 and requires the USE_ATASMART compilation flag)
-+            S.M.A.R.T. (requires smartSupport to be enabled)
-               Which reads the temperature directly from the hard
-               disk using libatasmart (keyword atasmart)
- 
-@@ -125,18 +136,17 @@ in {
- 
-   config = mkIf cfg.enable {
- 
--    environment.systemPackages = [ pkgs.thinkfan ];
-+    environment.systemPackages = [ thinkfan ];
- 
-     systemd.services.thinkfan = {
-       description = "Thinkfan";
-       after = [ "basic.target" ];
-       wantedBy = [ "multi-user.target" ];
--      path = [ pkgs.thinkfan ];
--      serviceConfig.ExecStart = "${pkgs.thinkfan}/bin/thinkfan -n -c ${configFile}";
-+      path = [ thinkfan ];
-+      serviceConfig.ExecStart = "${thinkfan}/bin/thinkfan -n -c ${configFile}";
-     };
- 
-     boot.extraModprobeConfig = "options thinkpad_acpi experimental=1 fan_control=1";
- 
-   };
--
++    installPhase = old.installPhase or "" + ''
++      wrapProgram $out/bin/murmurd --suffix QT_PLUGIN_PATH : \
++        ${getBin qt5.qtbase}/${qt5.qtbase.qtPluginPrefix}
++    '';
+   });
  }
-diff --git a/pkgs/tools/system/thinkfan/default.nix b/pkgs/tools/system/thinkfan/default.nix
-index b9467902c1f4..dc63b97056a7 100644
---- a/pkgs/tools/system/thinkfan/default.nix
-+++ b/pkgs/tools/system/thinkfan/default.nix
-@@ -1,4 +1,5 @@
--{ stdenv, fetchurl, cmake }:
-+{ stdenv, fetchurl, cmake
-+, smartSupport ? false, libatasmart }:
- 
- stdenv.mkDerivation rec {
-   name = "thinkfan-${version}";
-@@ -11,6 +12,10 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ cmake ];
- 
-+  buildInputs = stdenv.lib.optional smartSupport libatasmart;
-+
-+  cmakeFlags = stdenv.lib.optional smartSupport "-DUSE_ATASMART=ON";
-+
-   installPhase = ''
-     install -Dm755 {.,$out/bin}/thinkfan
- 
