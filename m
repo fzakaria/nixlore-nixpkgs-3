@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] skawarePackages: skalibs 2.8.0.0 and updates all around
-Date: Mon, 04 Mar 2019 22:23:56 +0000
-Message-ID: <56824.merged.1551738236@nixpkgs.nixlore.dev>
-In-Reply-To: <56824@nixpkgs.nixlore.dev>
-References: <56824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/70] Update macOS to 10.12
+Date: Mon, 04 Mar 2019 22:26:55 +0000
+Message-ID: <56744.c469447297@nixpkgs.nixlore.dev>
+In-Reply-To: <56744@nixpkgs.nixlore.dev>
+References: <56744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56824
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56744#issuecomment-469447297
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94c25f6fb2d2d2674c8239dea5571abc40d49928.
+Yeah definitely!
