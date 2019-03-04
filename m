@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Latest sha256 for git-annex appears to be out of date
-Date: Mon, 04 Mar 2019 19:11:47 +0000
-Message-ID: <56836.c469382641@nixpkgs.nixlore.dev>
-In-Reply-To: <56836@nixpkgs.nixlore.dev>
-References: <56836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renpy: 7.1.3 -> 7.2.0
+Date: Mon, 04 Mar 2019 19:26:31 +0000
+Message-ID: <56825.merged.1551727591@nixpkgs.nixlore.dev>
+In-Reply-To: <56825@nixpkgs.nixlore.dev>
+References: <56825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56836#issuecomment-469382641
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56825
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If this problem still exists in recent versions of the master branch, then it's appropriate to update the sha265 value in the configuration-common.nix file. This phenomenon has nothing to do with Darwin. It's a consequence of the fact that we cannot use the source tarball for git-annex from Hackage, so we cannot auto detect the appropriate hash value easily when an update comes out.
+Merged into master as fce81a36b7103fb987a8439a070883f4cb2b6364.
