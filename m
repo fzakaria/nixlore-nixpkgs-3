@@ -1,30 +1,17 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openshot-qt icons do not appear
-Date: Sun, 17 Feb 2019 22:38:10 +0000
-Message-ID: <17964.c464519971@nixpkgs.nixlore.dev>
-In-Reply-To: <17964@nixpkgs.nixlore.dev>
-References: <17964@nixpkgs.nixlore.dev>
+Subject: Re: standardize multi-versioning suffix pattern in all-packages.nix
+Date: Mon, 04 Mar 2019 22:37:44 +0000
+Message-ID: <17625.c469450514@nixpkgs.nixlore.dev>
+In-Reply-To: <17625@nixpkgs.nixlore.dev>
+References: <17625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17964#issuecomment-464519971
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17625#issuecomment-469450514
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It still works for me, using GNOME 3 now.
+Closing as this should be a RFC, so that we could officially reach some kind of consensus on this question.
 
-`nix run nixpkgs.openshot-qt -c openshot-qt`
-
-![screenshot from 2019-02-17 23-35-43](https://user-images.githubusercontent.com/91113/52920457-cccb2400-330c-11e9-9f57-a6eea6bb9afa.png)
-
----
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.98, NixOS, 18.09.2137.168cbb39691 (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.3`
- - channels(davidak): `""`
- - channels(root): `"nixos-18.09.2137.168cbb39691, nixos-hardware, nixos-unstable-19.03pre169108.36f31600749"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+Feel free to reopen something against https://github.com/NixOS/rfcs/ , preferably pointing to this as prior discussion and summing the discussions here up :)
