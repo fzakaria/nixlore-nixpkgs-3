@@ -1,43 +1,48 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] python.pkgs.rawkit: add patch for python37 compatibility
-Date: Mon, 04 Mar 2019 01:00:11 +0000
-Message-ID: <56794.patch.35848d284b4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] python.pkgs.pymediainfo: fix build
+Date: Mon, 04 Mar 2019 01:00:12 +0000
+Message-ID: <56794.patch.4c0f0a014b06@nixpkgs.nixlore.dev>
 In-Reply-To: <56794@nixpkgs.nixlore.dev>
 References: <56794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56794/commits/35848d284b4d2ff8b5ebbb788104d2c170f76578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56794/commits/4c0f0a014b067e47d4d940aee470fb9397ee8d13
 X-GitHub-Login: amazari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/rawkit/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ .../python-modules/pymediainfo/default.nix    | 19 ++++++-------------
+ 1 file changed, 6 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rawkit/default.nix b/pkgs/development/python-modules/rawkit/default.nix
-index e8be12b26696..6bee2bf1b0a3 100644
---- a/pkgs/development/python-modules/rawkit/default.nix
-+++ b/pkgs/development/python-modules/rawkit/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchPypi, buildPythonPackage
-+{ stdenv, fetchPypi, buildPythonPackage, fetchpatch
- , libraw
- , pytest, mock }:
+diff --git a/pkgs/development/python-modules/pymediainfo/default.nix b/pkgs/development/python-modules/pymediainfo/default.nix
+index a7908171d699..61acce347ef0 100644
+--- a/pkgs/development/python-modules/pymediainfo/default.nix
++++ b/pkgs/development/python-modules/pymediainfo/default.nix
+@@ -14,19 +14,12 @@ buildPythonPackage rec {
  
-@@ -11,6 +11,14 @@ buildPythonPackage rec {
-     sha256 = "0vrhrpr70i61y5q5ysk341x1539ff1q1k82g59zq69lv16s0f76s";
-   };
+   postPatch = ''
+     substituteInPlace pymediainfo/__init__.py \
+-      --replace 'CDLL(library_file)' \
+-                'CDLL("${libmediainfo}/lib/libmediainfo${stdenv.hostPlatform.extensions.sharedLibrary}")' \
+-      --replace 'CDLL("libmediainfo.0.dylib")' \
+-                'CDLL("${libmediainfo}/lib/libmediainfo.0${stdenv.hostPlatform.extensions.sharedLibrary}")' \
+-      --replace 'CDLL("libmediainfo.dylib")' \
+-                'CDLL("${libmediainfo}/lib/libmediainfo${stdenv.hostPlatform.extensions.sharedLibrary}")' \
+-      --replace 'CDLL("libmediainfo.so.0")' \
+-                'CDLL("${libmediainfo}/lib/libmediainfo${stdenv.hostPlatform.extensions.sharedLibrary}.0")'
+-
+-    # Fix test, remove after version 2.3.0
+-    substituteInPlace tests/test_pymediainfo.py \
+-      --replace 'codec, "AVC"'    'format, "AVC"' \
+-      --replace 'codec, "AAC LC"' 'format, "AAC"'
++      --replace "libmediainfo.0.dylib" \
++                "${libmediainfo}/lib/libmediainfo.0${stdenv.hostPlatform.extensions.sharedLibrary}" \
++      --replace "libmediainfo.dylib" \
++                "${libmediainfo}/lib/libmediainfo${stdenv.hostPlatform.extensions.sharedLibrary}" \
++      --replace "libmediainfo.so.0" \
++                "${libmediainfo}/lib/libmediainfo${stdenv.hostPlatform.extensions.sharedLibrary}.0"
+   '';
  
-+  patches = [
-+    # Python 3.7 compatibility
-+    (fetchpatch {
-+      url = https://github.com/photoshell/rawkit/commit/663e90afa835d398aedd782c87b8cd0bff64bc9f.patch;
-+      sha256 = "1cdw0x9bgk0b5jnpjnmd8jpbaryarr3cjqizq44366qh3l0jycxy";
-+    })
-+  ];
-+
-   buildInputs = [ libraw ];
- 
-   checkInputs = [ pytest mock ];
+   nativeBuildInputs = [ setuptools_scm ];
