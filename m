@@ -1,27 +1,33 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plex: rewrite to use FHS userenv
-Date: Mon, 04 Mar 2019 20:09:50 +0000
-Message-ID: <56565.rc262223163@nixpkgs.nixlore.dev>
-In-Reply-To: <56565.patch.9f7f367bf5c1@nixpkgs.nixlore.dev>
-References: <56565@nixpkgs.nixlore.dev> <56565.patch.9f7f367bf5c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] octave: 4.4.1 -> 5.1.0
+Date: Mon, 04 Mar 2019 20:23:08 +0000
+Message-ID: <56842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56565#discussion_r262223163
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56842
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/plex/default.nix b/pkgs/servers/plex/default.nix
-> @@ -1,84 +1,102 @@
-> [...]
-> +  runScript = writeScript "plex-run-script" ''
-> +    #!${stdenv.shell}
->  
-> -  src = fetchurl {
-> -    url = "https://downloads.plex.tv/plex-media-server/${version}-${vsnHash}/plexmediaserver-${version}-${vsnHash}.x86_64.rpm";
-> -    inherit sha256;
-> -  };
-> +    set -eux
+###### Motivation for this change
 
-You can probably drop the `set -x` here
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56842
+base-commit: 47f8a520f8e6c3ceabd865d633871ecbbd201c91
