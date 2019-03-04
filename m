@@ -1,26 +1,19 @@
-From: "jwiegley" <jwiegley@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Latest sha256 for git-annex appears to be out of date
-Date: Mon, 04 Mar 2019 18:52:02 +0000
-Message-ID: <56836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] chromium: Add optional vaapi hw video decoding support
+Date: Mon, 04 Mar 2019 18:59:39 +0000
+Message-ID: <56794.c469378324@nixpkgs.nixlore.dev>
+In-Reply-To: <56794@nixpkgs.nixlore.dev>
+References: <56794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56836
-X-GitHub-Login: jwiegley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56794#issuecomment-469378324
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see the following when trying to update `git-annex` today:
+As a small note, in 73 and up, this is as simple as enabling `use_vaapi=true` as a GN flag: https://github.com/chromium/chromium/commit/31225b9c5f3f685d65f742dc129241c30c32157c
 
-```
-Vulcan ~/Products $ nix build --option build-use-substitutes false darwin.pkgs.gitAndTools.git-annex
-hash mismatch in fixed-output derivation '/nix/store/r71i5anr7k7514rq0rzx8bjdybjfj5sa-git-annex-7.20190219-src':
-  wanted: sha256:1v2v6cwy957y5rgclb66ia7bl5j5mx291s3lh2swa39q3420m6v0
-  got:    sha256:00k31p06pmzsd1gm3yw6b6sj06q9cj9cccxhqjqpzgyf1y5mjv2a
-cannot build derivation '/nix/store/6c3mcr2sznbpdjb59a72vni5q3k3lmnx-git-annex-7.20190219.drv': 1 dependencies couldn't be built
-```
+(in the GH UI, you can see that that commit is present in 73+ builds).
 
-@peti Is it safe to just update, or is this possibly a Darwin-related thing?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/56836
+Also, if I had to guess, as a result, the strategy in this PR might not work for beta/dev flavors of the chromium package.
