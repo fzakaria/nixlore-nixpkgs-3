@@ -1,39 +1,46 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] udiskie: run tests
-Date: Mon, 04 Mar 2019 00:59:31 +0000
-Message-ID: <56794.patch.6b076fa2bd58@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] go_1_12: switch to fetchurl for sha256 consistency on Darwin
+Date: Mon, 04 Mar 2019 00:59:32 +0000
+Message-ID: <56794.patch.252376c617aa@nixpkgs.nixlore.dev>
 In-Reply-To: <56794@nixpkgs.nixlore.dev>
 References: <56794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56794/commits/6b076fa2bd580228f228119caee841fa867a21c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56794/commits/252376c617aa8f3003b044c897643174c07dfbda
 X-GitHub-Login: amazari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+fetchFromGitHub and thus fetchzip hashes the contents of the archive and
+not the archive itself. Unicode file names lead to different checksums
+on HFS+ vs. other file systems because of Unicode normalisation
 ---
- pkgs/applications/misc/udiskie/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/go/1.12.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/misc/udiskie/default.nix b/pkgs/applications/misc/udiskie/default.nix
-index a923cf945f00..459104aba638 100644
---- a/pkgs/applications/misc/udiskie/default.nix
-+++ b/pkgs/applications/misc/udiskie/default.nix
-@@ -45,8 +45,14 @@ python3Packages.buildPythonApplication rec {
-     cp -v doc/udiskie.8 $out/share/man/man8/
-   '';
+diff --git a/pkgs/development/compilers/go/1.12.nix b/pkgs/development/compilers/go/1.12.nix
+index 33485ad38178..7a02bac3fdaf 100644
+--- a/pkgs/development/compilers/go/1.12.nix
++++ b/pkgs/development/compilers/go/1.12.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, tzdata, iana-etc, go_bootstrap, runCommand, writeScriptBin
++{ stdenv, fetchurl, tzdata, iana-etc, go_bootstrap, runCommand, writeScriptBin
+ , perl, which, pkgconfig, patch, procps, pcre, cacert, llvm, Security, Foundation
+ , mailcap, runtimeShell
+ , buildPackages, targetPackages }:
+@@ -31,11 +31,9 @@ stdenv.mkDerivation rec {
+   name = "go-${version}";
+   version = "1.12";
  
--  # tests require dbusmock
--  doCheck = false;
-+  checkInputs = with python3Packages; [
-+    nose
-+    keyutils
-+  ];
-+
-+  checkPhase = ''
-+    nosetests
-+  '';
+-  src = fetchFromGitHub {
+-    owner = "golang";
+-    repo = "go";
+-    rev = "go${version}";
+-    sha256 = "08j7ghcy5cs5p4sw5rqi57lzg52lrix8xbxn87y7y9sv6s3wx44n";
++  src = fetchurl {
++    url = "https://dl.google.com/go/go${version}.src.tar.gz";
++    sha256 = "1wl8kq21fbzmv4plnaza5acz8dhbaaq6smjzk3r6cf3l6qrkvi09";
+   };
  
-   meta = with stdenv.lib; {
-     description = "Removable disk automounter for udisks";
+   # perl is used for testing go vet
