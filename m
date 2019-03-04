@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "alesya-h" <alesya-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgeotiff: 1.4.2 -> 1.4.3
-Date: Sun, 03 Mar 2019 19:54:18 +0000
-Message-ID: <52853.merged.1551642858@nixpkgs.nixlore.dev>
-In-Reply-To: <52853@nixpkgs.nixlore.dev>
-References: <52853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terra: 2016-06-09 -> 1.0.0-beta1
+Date: Mon, 04 Mar 2019 04:32:11 +0000
+Message-ID: <52624.c469115113@nixpkgs.nixlore.dev>
+In-Reply-To: <52624@nixpkgs.nixlore.dev>
+References: <52624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52853
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52624#issuecomment-469115113
+X-GitHub-Login: alesya-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1769c12e53c4c7831dc714398d46b93d2619f24f.
+@ryantm thanks!
