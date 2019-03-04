@@ -1,38 +1,42 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] buildah: 1.4 -> 1.7.1
-Date: Mon, 04 Mar 2019 00:59:04 +0000
-Message-ID: <56794.patch.dceb0ce98ec4@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] emojione: 1.3 -> 1.4
+Date: Mon, 04 Mar 2019 00:59:05 +0000
+Message-ID: <56794.patch.75fa4e2509a5@nixpkgs.nixlore.dev>
 In-Reply-To: <56794@nixpkgs.nixlore.dev>
 References: <56794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56794/commits/dceb0ce98ec4fc9e54aa9adadd0fe9e08089be63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56794/commits/75fa4e2509a5e9b9cac33c1e461b601313e1a53e
 X-GitHub-Login: amazari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/eosrei/emojione-color-font/releases/tag/v1.4
+
+twemoji-color-font is suggested as replacement for unicode 11 and such,
+but as long as we have this expression might as well use latest.
 ---
- pkgs/development/tools/buildah/default.nix | 4 ++--
+ pkgs/data/fonts/emojione/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/buildah/default.nix b/pkgs/development/tools/buildah/default.nix
-index 8d2b1d17b2d5..c4e8c446e83d 100644
---- a/pkgs/development/tools/buildah/default.nix
-+++ b/pkgs/development/tools/buildah/default.nix
-@@ -3,13 +3,13 @@
- , go-md2man }:
+diff --git a/pkgs/data/fonts/emojione/default.nix b/pkgs/data/fonts/emojione/default.nix
+index 9d4c1e22e145..f466a5b230d0 100644
+--- a/pkgs/data/fonts/emojione/default.nix
++++ b/pkgs/data/fonts/emojione/default.nix
+@@ -2,13 +2,13 @@
  
- let
--  version = "1.4";
-+  version = "1.7.1";
+ stdenv.mkDerivation rec {
+   name = "emojione-${version}";
+-  version = "1.3";
++  version = "1.4";
  
    src = fetchFromGitHub {
+     owner = "eosrei";
+     repo = "emojione-color-font";
      rev = "v${version}";
-     owner = "containers";
-     repo = "buildah";
--    sha256 = "0b9pfi22qcqyp0im8vp02ibrwd49ghgi64d5l98z01cj52n2j2dz";
-+    sha256 = "083s0bcajks2qnxq6cn9lax5aiyvicf60rf3ifgqksl9skr748qb";
+-    sha256 = "0hgs661g1j91lkafhrfx5ix7ymarh5bzcx34r2id6jl7dc3j41l3";
++    sha256 = "1781kxfbhnvylypbkwxc3mx6hi0gcjisfjr9cf0jdz4d1zkf09b3";
    };
-   goPackagePath = "github.com/containers/buildah";
  
+   preBuild = ''
