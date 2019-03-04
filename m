@@ -1,63 +1,29 @@
-From: =?utf-8?q?Josef_Kemetm=C3=BCller?= <josef.kemetmueller@gmail.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.pyopencl: Fix build
-Date: Mon, 04 Mar 2019 20:55:45 +0000
-Message-ID: <56847.patch.886cb95433b8@nixpkgs.nixlore.dev>
-In-Reply-To: <56847@nixpkgs.nixlore.dev>
-References: <56847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miniflux: add service
+Date: Mon, 04 Mar 2019 20:56:03 +0000
+Message-ID: <56719.rc262238604@nixpkgs.nixlore.dev>
+In-Reply-To: <56719.patch.e8b68dd4f481@nixpkgs.nixlore.dev>
+References: <56719@nixpkgs.nixlore.dev> <56719.patch.e8b68dd4f481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56847/commits/886cb95433b8ce1686d3280d749b217f5f201ccc
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56719#discussion_r262238604
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/pyopencl/default.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+> diff --git a/nixos/modules/services/web-apps/miniflux.nix b/nixos/modules/services/web-apps/miniflux.nix
+> @@ -0,0 +1,123 @@
+> [...]
+> +
+> +      environment = {
+> +        LISTEN_ADDR = "${cfg.listenAddress}:${toString cfg.listenPort}";
+> +        DATABASE_URL = "postgresql://${dbUser}:${dbPassword}@${dbHost}/${dbName}?sslmode=disable";
+> +        RUN_MIGRATIONS = "1";
+> +        CREATE_ADMIN = "1";
+> +        ADMIN_USERNAME = "${cfg.adminUser}";
+> +        ADMIN_PASSWORD = "${cfg.adminPassword}";
 
-diff --git a/pkgs/development/python-modules/pyopencl/default.nix b/pkgs/development/python-modules/pyopencl/default.nix
-index 2aaabe0760f3..44849b44384f 100644
---- a/pkgs/development/python-modules/pyopencl/default.nix
-+++ b/pkgs/development/python-modules/pyopencl/default.nix
-@@ -1,4 +1,5 @@
- { stdenv
-+, python
- , fetchPypi
- , buildPythonPackage
- , Mako
-@@ -11,6 +12,7 @@
- , six
- , opencl-headers
- , ocl-icd
-+, pybind11
- }:
- 
- buildPythonPackage rec {
-@@ -18,7 +20,7 @@ buildPythonPackage rec {
-   version = "2018.2.3";
- 
-   checkInputs = [ pytest ];
--  buildInputs = [ opencl-headers ocl-icd ];
-+  buildInputs = [ opencl-headers ocl-icd pybind11 ];
- 
-   propagatedBuildInputs = [ numpy cffi pytools decorator appdirs six Mako ];
- 
-@@ -27,11 +29,14 @@ buildPythonPackage rec {
-     sha256 = "ebefe9505cad970dfb4c8024630ef5a546c68d22943dbb3e5677943a6d006ac6";
-   };
- 
--  # py.test is not needed during runtime, so remove it from `install_requires`
--  postPatch = ''
--    substituteInPlace setup.py --replace "pytest>=2" ""
-+  preBuild = ''
-+    export HOME=$(pwd)
-   '';
- 
-+  NIX_CFLAGS_COMPILE = [
-+    "-I${pybind11}/include/${python.libPrefix}/"
-+  ];
-+
-   # gcc: error: pygpu_language_opencl.cpp: No such file or directory
-   doCheck = false;
- 
+Would you be open to modifying the code to not store plaintext passwords in the Nix store? Instead of this approach you could generate an [EnvironmentFile](https://www.freedesktop.org/software/systemd/man/systemd.exec.html#EnvironmentFile=) in your preStart script which is only readable by your miniflux user and tell the service to use this generated file instead of storing your passwords in the environment variables defined in the world readable service file. The adminPassword option could be renamed to adminPasswordFile and the environment file could be populated with that so the user never has to enter a password value into the nix store.
+
+EDIT: I now see that @Infinisil suggested in the previous PR to *not* use an EnvironmentFile, but I'll point out that when he suggested that the code did *not* contain the ADMIN_PASSWORD variable. Had the code contained a sensitive password at that point I imagine the suggestion would not have been made.
