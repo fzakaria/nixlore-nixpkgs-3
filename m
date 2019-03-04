@@ -1,42 +1,54 @@
-From: "Tobias Happ" <tobias.happ@gmx.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] teamspeak_server: 3.5.1 -> 3.6.1
-Date: Mon, 04 Mar 2019 13:34:43 +0000
-Message-ID: <56821.patch.8565b89c3804@nixpkgs.nixlore.dev>
-In-Reply-To: <56821@nixpkgs.nixlore.dev>
-References: <56821@nixpkgs.nixlore.dev>
+Subject: initrd ipv6 support broken in 19.03
+Date: Mon, 04 Mar 2019 13:48:02 +0000
+Message-ID: <56822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56821/commits/8565b89c3804f2df664af4f1097f4e45e1844b06
-X-GitHub-Login: Gerschtli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56822
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/teamspeak/server.nix      | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Issue description
 
-diff --git a/pkgs/applications/networking/instant-messengers/teamspeak/server.nix b/pkgs/applications/networking/instant-messengers/teamspeak/server.nix
-index fdb3326803ce..f79622b39cfd 100644
---- a/pkgs/applications/networking/instant-messengers/teamspeak/server.nix
-+++ b/pkgs/applications/networking/instant-messengers/teamspeak/server.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchurl, makeWrapper }:
- 
- let
--  version = "3.5.1";
-+  version = "3.6.1";
-   arch = if stdenv.is64bit then "amd64" else "x86";
-   libDir = if stdenv.is64bit then "lib64" else "lib";
- in
-@@ -15,8 +15,8 @@ stdenv.mkDerivation {
-       "http://teamspeak.gameserver.gamed.de/ts3/releases/${version}/teamspeak3-server_linux_${arch}-${version}.tar.bz2"
-     ];
-     sha256 = if stdenv.is64bit
--      then "0ygb867ff2fvi9n9hgs4hldpg4y012w4i1d9cx4f5mpli1xim6da"
--      else "0g1cixsldpdbfzg2vain7h3hr5j3xjdngjw66r0aqnzbx743gjzj";
-+      then "0wgnb7fdy393anridymm1frlgr86j0awxnzvd498ar5fch06ij87"
-+      else "0x6p1z4qvgy464n6gnkaqrm7dns1ysyadm68sr260d39a7028q1c";
-   };
- 
-   buildInputs = [ makeWrapper ];
+On 19.03 IPv6 addresses cannot be configured within initrd, this is a regression from 18.09. The reponse from `ip addr add` is 
+
+> Operation not supported
+
+### Steps to reproduce
+
+Add `"ipv6"` to `boot.inird.availableKernelModules`.
+
+Enable initrd networking and configure IPv6 addresses in `postCommands`.
+
+```nix
+{
+  boot.initrd = {
+    network = {
+      enable = true;
+      postCommands = "
+        ${pkgs.iproute}/bin/ip addr add 2001:db8::1/64 dev eth0
+        ${pkgs.iproute}/bin/ip route add default via fe80::1 dev eth0
+      ";
+    };
+  };
+}
+```
+
+
+## Technical details
+
+```
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.104, NixOS, 19.03.git.dcb55ff (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2`
+ - channels(root): `"nixos-19.03.170684.07e2b59812d, nixos-unstable-19.09pre170705.1233c8d9e9b"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/56822
