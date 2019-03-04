@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "timor" <timor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] udiskie: fix build
-Date: Mon, 04 Mar 2019 06:46:36 +0000
-Message-ID: <56783.rc261937090@nixpkgs.nixlore.dev>
-In-Reply-To: <56783.rc261887048@nixpkgs.nixlore.dev>
-References: <56783@nixpkgs.nixlore.dev> <56783.rc261887048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdwarf: add zlib to buildInputs
+Date: Mon, 04 Mar 2019 06:51:34 +0000
+Message-ID: <56792.c469138623@nixpkgs.nixlore.dev>
+In-Reply-To: <56792@nixpkgs.nixlore.dev>
+References: <56792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56783#discussion_r261937090
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56792#issuecomment-469138623
+X-GitHub-Login: timor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/udiskie/default.nix b/pkgs/applications/misc/udiskie/default.nix
-> @@ -18,16 +15,27 @@ buildPythonApplication rec {
-> [...]
-> +    gobject-introspection
->      wrapGAppsHook
-> +  ];
-> +
-> +  buildInputs = [
-> +    hicolor-icon-theme
->      librsvg              # required for loading svg icons (udiskie uses svg icons)
-> +    gobject-introspection
-
-Weird, I would expect setup hooks to work front `nativeBuildInputs` even with `strictDeps`.
+For changes like this, should there be a version-suffix update?
