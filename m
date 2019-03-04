@@ -1,35 +1,35 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: =?utf-8?q?Josef_Kemetm=C3=BCller?= <josef.kemetmueller@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] smbnetfs: Fix build
-Date: Mon, 04 Mar 2019 20:26:14 +0000
-Message-ID: <56843@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] smbnetfs: Fix build against attr>=2.4.48
+Date: Mon, 04 Mar 2019 20:26:15 +0000
+Message-ID: <56843.patch.b7c146c08ef6@nixpkgs.nixlore.dev>
+In-Reply-To: <56843@nixpkgs.nixlore.dev>
+References: <56843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56843/commits/b7c146c08ef62bc02ac5ecc580163418f0f554e0
 X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This fixes smbnetfs. Please backport to 19.03.
-ZHF-19.03: #56826
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The xattr.h header was removed from libattr in v2.4.48 but added to glibc in 2.27.
+The location moved from attr/xattr.h to sys/xattr.h.
 ---
+ pkgs/tools/filesystems/smbnetfs/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56843
-base-commit: 47f8a520f8e6c3ceabd865d633871ecbbd201c91
+diff --git a/pkgs/tools/filesystems/smbnetfs/default.nix b/pkgs/tools/filesystems/smbnetfs/default.nix
+index 8a9af4ba13c1..26cef4ac90f2 100644
+--- a/pkgs/tools/filesystems/smbnetfs/default.nix
++++ b/pkgs/tools/filesystems/smbnetfs/default.nix
+@@ -11,6 +11,10 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkgconfig autoconf ];
+   buildInputs = [ fuse samba glib attr libsecret ];
+ 
++  postPatch = ''
++    substituteInPlace src/function.c --replace "attr/xattr.h" "sys/xattr.h"
++  '';
++
+   meta = with stdenv.lib; {
+     description = "A FUSE FS for mounting Samba shares";
+     maintainers = with maintainers; [ raskin ];
