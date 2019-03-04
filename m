@@ -1,23 +1,17 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add Darwin support for ccls
-Date: Mon, 04 Mar 2019 19:56:51 +0000
-Message-ID: <56673.rc262218905@nixpkgs.nixlore.dev>
-In-Reply-To: <56673.patch.41a675258f35@nixpkgs.nixlore.dev>
-References: <56673@nixpkgs.nixlore.dev> <56673.patch.41a675258f35@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gogs: 0.11.53 -> 0.11.86
+Date: Mon, 04 Mar 2019 19:57:00 +0000
+Message-ID: <56838.r210337454@nixpkgs.nixlore.dev>
+In-Reply-To: <56838@nixpkgs.nixlore.dev>
+References: <56838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56673#discussion_r262218905
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56838#pullrequestreview-210337454
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/ccls/default.nix b/pkgs/development/tools/misc/ccls/default.nix
-> @@ -13,9 +13,13 @@ stdenv.mkDerivation rec {
->    };
->  
->    nativeBuildInputs = [ cmake makeWrapper ];
-> -  buildInputs = with llvmPackages; [ clang-unwrapped llvm rapidjson ];
-> +  buildInputs = with llvmPackages; [ clang clang-unwrapped llvm rapidjson ];
+Approved.
 
-`clang` shouldn't be needed if it's already a clang based stdenv.
+Reviewed-by: dasJ <dasJ@users.noreply.github.com>
