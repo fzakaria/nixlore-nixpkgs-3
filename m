@@ -1,34 +1,34 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] execline: 2.5.0.1 -> 2.5.1.0
-Date: Mon, 04 Mar 2019 01:00:34 +0000
-Message-ID: <56794.patch.18ef1da03d40@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] s6: 2.7.2.2 -> 2.8.0.0
+Date: Mon, 04 Mar 2019 01:00:35 +0000
+Message-ID: <56794.patch.69a07d29fc0d@nixpkgs.nixlore.dev>
 In-Reply-To: <56794@nixpkgs.nixlore.dev>
 References: <56794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56794/commits/18ef1da03d4042ec68a607731041fd8d8bf7176b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56794/commits/69a07d29fc0d505782ce03c33f6a415d2825c462
 X-GitHub-Login: amazari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://skarnet.org/software/execline/upgrade.html
+https://skarnet.org/software/s6/upgrade.html
 ---
- pkgs/tools/misc/execline/default.nix | 4 ++--
+ pkgs/tools/system/s6/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/execline/default.nix b/pkgs/tools/misc/execline/default.nix
-index 770f4ae67f45..553a68abf0bf 100644
---- a/pkgs/tools/misc/execline/default.nix
-+++ b/pkgs/tools/misc/execline/default.nix
+diff --git a/pkgs/tools/system/s6/default.nix b/pkgs/tools/system/s6/default.nix
+index 4389755bc4c1..ff233e6ad94f 100644
+--- a/pkgs/tools/system/s6/default.nix
++++ b/pkgs/tools/system/s6/default.nix
 @@ -4,8 +4,8 @@ with skawarePackages;
  
  buildPackage {
-   pname = "execline";
--  version = "2.5.0.1";
--  sha256 = "0j8hwdw8wn0rv8njdza8fbgmvyjg7hqp3qlbw00i7fwskr7d21wd";
-+  version = "2.5.1.0";
-+  sha256 = "0xr6yb50wm6amj1wc7jmxyv7hvlx2ypbnww1vc288j275625d9xi";
+   pname = "s6";
+-  version = "2.7.2.2";
+-  sha256 = "0psjmfidjdciswakw9agzzniqfmhrr21765m0q77kwxg7iisgpsq";
++  version = "2.8.0.0";
++  sha256 = "01milx5shixvniaxxmanfzz54vcymjfi86433w62rk5ypvc94ir8";
  
-   description = "A small scripting language, to be used in place of a shell in non-interactive scripts";
+   description = "skarnet.org's small & secure supervision software suite";
  
