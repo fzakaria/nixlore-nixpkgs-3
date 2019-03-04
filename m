@@ -1,37 +1,62 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] texlive: 2018 -> 2018-final
-Date: Mon, 04 Mar 2019 02:54:19 +0000
-Message-ID: <56797@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] texlive: move fastUnique from default.nix to combine.nix
+Date: Mon, 04 Mar 2019 02:54:20 +0000
+Message-ID: <56797.patch.a1505f3c6ab3@nixpkgs.nixlore.dev>
+In-Reply-To: <56797@nixpkgs.nixlore.dev>
+References: <56797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56797/commits/a1505f3c6ab319af0c27f09a3a7faf84b474ca82
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-It's March, final texlive is out.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/typesetting/tex/texlive/combine.nix | 6 ++++++
+ pkgs/tools/typesetting/tex/texlive/default.nix | 8 +-------
+ 2 files changed, 7 insertions(+), 7 deletions(-)
 
-cc @bhipple
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56797
-base-commit: 7874ca5b610e66d99d0989956f9e69d589f16315
+diff --git a/pkgs/tools/typesetting/tex/texlive/combine.nix b/pkgs/tools/typesetting/tex/texlive/combine.nix
+index ea2926748198..d2608f89787b 100644
+--- a/pkgs/tools/typesetting/tex/texlive/combine.nix
++++ b/pkgs/tools/typesetting/tex/texlive/combine.nix
+@@ -31,6 +31,12 @@ let
+       ++ lib.optional (lib.any pkgNeedsRuby splitBin.wrong) ruby;
+   };
+ 
++  # TODO: replace by buitin once it exists
++  fastUnique = comparator: list: with lib;
++    let un_adj = l: if length l < 2 then l
++      else optional (head l != elemAt l 1) (head l) ++ un_adj (tail l);
++    in un_adj (lib.sort comparator list);
++
+   mkUniquePkgs = pkgs: fastUnique (a: b: a < b) # highlighting hack: >
+     # here we deal with those dummy packages needed for hyphenation filtering
+     (map (p: if lib.isDerivation p then p.outPath else "") pkgs);
+diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
+index 4904a60822a0..05e078f8be80 100644
+--- a/pkgs/tools/typesetting/tex/texlive/default.nix
++++ b/pkgs/tools/typesetting/tex/texlive/default.nix
+@@ -24,7 +24,7 @@ let
+ 
+   # function for creating a working environment from a set of TL packages
+   combine = import ./combine.nix {
+-    inherit bin combinePkgs buildEnv fastUnique lib makeWrapper writeText
++    inherit bin combinePkgs buildEnv lib makeWrapper writeText
+       stdenv python ruby perl;
+     ghostscript = ghostscriptX; # could be without X, probably, but we use X above
+   };
+@@ -171,12 +171,6 @@ let
+   combinePkgs = pkgSet: lib.concatLists # uniqueness is handled in `combine`
+     (lib.mapAttrsToList (_n: a: a.pkgs) pkgSet);
+ 
+-  # TODO: replace by buitin once it exists
+-  fastUnique = comparator: list: with lib;
+-    let un_adj = l: if length l < 2 then l
+-      else optional (head l != elemAt l 1) (head l) ++ un_adj (tail l);
+-    in un_adj (lib.sort comparator list);
+-
+ in
+   tl // {
+     inherit bin combine;
