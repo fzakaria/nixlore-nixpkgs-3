@@ -1,39 +1,46 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] ponyc: 0.26.0 -> 0.27.0
-Date: Mon, 04 Mar 2019 00:59:21 +0000
-Message-ID: <56794.patch.a30a76effac9@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] pony-stable: 0.1.6 -> 0.2.0
+Date: Mon, 04 Mar 2019 00:59:22 +0000
+Message-ID: <56794.patch.7565289ec7e0@nixpkgs.nixlore.dev>
 In-Reply-To: <56794@nixpkgs.nixlore.dev>
 References: <56794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56794/commits/a30a76effac9ca5b7f38fe675848d3e3cbb1b319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56794/commits/7565289ec7e004fc1349ee0fc5a10a890564f91c
 X-GitHub-Login: amazari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.ponylang.io/blog/2019/03/0.27.0-released/
 ---
- pkgs/development/compilers/ponyc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/ponyc/pony-stable.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/compilers/ponyc/default.nix b/pkgs/development/compilers/ponyc/default.nix
-index fbb4db72bd45..c1fbeefe2bdf 100644
---- a/pkgs/development/compilers/ponyc/default.nix
-+++ b/pkgs/development/compilers/ponyc/default.nix
-@@ -3,13 +3,13 @@
+diff --git a/pkgs/development/compilers/ponyc/pony-stable.nix b/pkgs/development/compilers/ponyc/pony-stable.nix
+index 6dfb099242d6..821a9b8125cd 100644
+--- a/pkgs/development/compilers/ponyc/pony-stable.nix
++++ b/pkgs/development/compilers/ponyc/pony-stable.nix
+@@ -2,20 +2,18 @@
  
- stdenv.mkDerivation ( rec {
-   name = "ponyc-${version}";
--  version = "0.26.0";
-+  version = "0.27.0";
+ stdenv.mkDerivation rec {
+   name = "pony-stable-${version}";
+-  version = "0.1.6";
++  version = "0.2.0";
  
    src = fetchFromGitHub {
      owner = "ponylang";
-     repo = "ponyc";
+     repo = "pony-stable";
      rev = version;
--    sha256 = "1k1ysqk7j8kpysndps2ic9hprvp0z0d32d6jvqlapjrfccghy7dh";
-+    sha256 = "11vdfvv9xirfi92y7zza9pqimfx33w74vw7rg5n7l60qqc8y2cla";
+-    sha256 = "02lqba75psnxcxj2y8lm1fy1hmwa088nvxjghhpnlkqbwz7wa2sw";
++    sha256 = "0zzcq0vsl6kcrsxwqzd3s9mq7aq5sg8si5c83rxyi9n6a06gnbh7";
    };
  
-   buildInputs = [ llvm makeWrapper which ];
+   buildInputs = [ ponyc ];
+ 
+-  installPhase = ''
+-    make prefix=$out install
+-  '';
++  installFlags = [ "prefix=${placeholder "out"}" "install" ];
+ 
+   meta = {
+     description = "A simple dependency manager for the Pony language.";
