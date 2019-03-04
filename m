@@ -1,35 +1,36 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] android-studio: 3.3.1.0 -> 3.3.2.0
-Date: Mon, 04 Mar 2019 01:00:21 +0000
-Message-ID: <56794.patch.6eb62cfc68bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] scdoc: 1.9.3 -> 1.9.4
+Date: Mon, 04 Mar 2019 01:00:22 +0000
+Message-ID: <56794.patch.217070368ae8@nixpkgs.nixlore.dev>
 In-Reply-To: <56794@nixpkgs.nixlore.dev>
 References: <56794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56794/commits/6eb62cfc68bbf34e355b011c5c05e9f30766845a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56794/commits/217070368ae81d41eb2f780093e4b580c6eb1b4a
 X-GitHub-Login: amazari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/android-studio/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/typesetting/scdoc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/android-studio/default.nix b/pkgs/applications/editors/android-studio/default.nix
-index 6c68c705b02b..ed471f04d0c9 100644
---- a/pkgs/applications/editors/android-studio/default.nix
-+++ b/pkgs/applications/editors/android-studio/default.nix
-@@ -8,9 +8,9 @@ let
-     inherit (gnome2) GConf gnome_vfs;
+diff --git a/pkgs/tools/typesetting/scdoc/default.nix b/pkgs/tools/typesetting/scdoc/default.nix
+index 43d880fdf9ab..17c153cd9f01 100644
+--- a/pkgs/tools/typesetting/scdoc/default.nix
++++ b/pkgs/tools/typesetting/scdoc/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "scdoc-${version}";
+-  version = "1.9.3";
++  version = "1.9.4";
+ 
+   src = fetchurl {
+     url = "https://git.sr.ht/~sircmpwn/scdoc/archive/${version}.tar.gz";
+-    sha256 = "1av933421a7g2c984l77gh1fwrhyqblglxr3px5qbng2sh7i33f6";
++    sha256 = "00zc3rzj97gscby31djlqyczvqpyhrl66i44czwzmmn7rc5j03m1";
    };
-   stableVersion = {
--    version = "3.3.1.0"; # "Android Studio 3.3.1"
--    build = "182.5264788";
--    sha256Hash = "0fghqkc8pkb7waxclm0qq4nlnsvmv9d3fcj5nnvgbfkjyw032q42";
-+    version = "3.3.2.0"; # "Android Studio 3.3.2"
-+    build = "182.5314842";
-+    sha256Hash = "0smh3d3v8n0isxg7fkls20622gp52f58i2b6wa4a0g8wnvmd6mw2";
-   };
-   betaVersion = {
-     version = "3.4.0.14"; # "Android Studio 3.4 Beta 5"
+ 
+   postPatch = ''
