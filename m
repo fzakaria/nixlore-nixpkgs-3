@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fragments: init at 1.3
-Date: Sun, 03 Mar 2019 23:46:41 +0000
-Message-ID: <56793.c469078400@nixpkgs.nixlore.dev>
-In-Reply-To: <56793@nixpkgs.nixlore.dev>
-References: <56793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] toybox: install all binary links in one directory
+Date: Mon, 04 Mar 2019 00:19:14 +0000
+Message-ID: <56556.r209941453@nixpkgs.nixlore.dev>
+In-Reply-To: <56556@nixpkgs.nixlore.dev>
+References: <56556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56793#issuecomment-469078400
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56556#pullrequestreview-209941453
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, `find_library` should always omit `lib` prefix. This is an upstream bug.
+Approved.
+
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>
