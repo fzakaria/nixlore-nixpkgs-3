@@ -1,98 +1,80 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] wireless-tools: 30.pre2 -> 30.pre9
-Date: Mon, 04 Mar 2019 00:59:09 +0000
-Message-ID: <56794.patch.67f904856af4@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] mosquitto: 1.5.5 -> 1.5.8 and add systemd support
+Date: Mon, 04 Mar 2019 00:59:10 +0000
+Message-ID: <56794.patch.5638a1c71738@nixpkgs.nixlore.dev>
 In-Reply-To: <56794@nixpkgs.nixlore.dev>
 References: <56794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56794/commits/67f904856af47117302472a2bb172e364db1ade8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56794/commits/5638a1c71738013e96a51b07ce7a39d76a33448c
 X-GitHub-Login: amazari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* 30.pre2 source is no longer available, apparently
-
-Since changelog seems to be only inside the sources,
-here's the diff from pre2 to pre9's CHANGELOG.h:
-
-    ---
-    o When using takeover, redo probing in case eth0 was in use [ifrename]
-    o Update Hotplug documentation, add uDev bits [HOTPLUG-UDEV.txt]
-    o Add ESSID bug patches and documentation [ESSID-BUG.txt]
-    o Make wireless.21.h LGPL as promised a long time ago [wireless.21.h]
-    ---
-    	(Bug reported by Shaddy Baddah)
-    o Fix unaligned access on SPARC in the 64->32 bit workaround [iwlib.c]
-    ---
-    	(From Maxime Charpenne <maxime.charpenne@free.fr>)
-    o Mise à jour de la traduction en francais des pages manuel [fr/*]
-    ---
-    o Use wireless.22.h, make it LGPL [iwlib.h/wireless.22.h]
-    o Show Scanning Capabilities in "iwlist event" [iwlist]
-    	(Bug reported by Nikita Zhernosenko)
-    o Fix parsing of retry/power when modifier is used [iwconfig]
-    	(Bug reported by Alexis Phoenix)
-    o Remove trailing '/' in INSTALL_* that fooled checkinstall [Makefile]
-    	(From Dan Williams <dcbw@redhat.com>)
-    o Scan capabilities in struct iw_range [wireless.h]
-    	(From Guus Sliepen <guus@debian.org>)
-    o Install localised man page [Makefile]
-    ---
-    o Fix #define that broke 32->64 bit workaround [wireless.22.h]
-    o Workaround kernel bug when getting ESSID [iwlib/iwconfig/iwgetid]
-    	(From Gerald Pfeifer  <gerald@pfeifer.com>)
-    o Fix gramar in man page, add about hidden networks [iwlist.8]
-    ---
-    	(From Reinette Chatre <reinette.chatre@intel.com>)
-    o Enable scan buffer to grow up to 65535 instead of 32768 [iwlist]
-    o Return a proper error if scan result exceed buffer max [iwlist]
-    	(From Jean Tourrilhes)
-    o Do above two fixes for the simple scan API [iwlib]
-    	(From Claudio Ferronato <claiudio@libero.it>)
-    o Spelling and typos in [iwconfig.8]
-    ---
-    o Create iwlib-private.h to minimise namespace pollution [iwlib]
-    o More fix to the 64->32bit band-aid for encode [iwlib]
-    o Update udev rule to remove a warning [19-udev-ifrename.rules]
-    	(from Ritesh Raj Sarraf <rrs@researchut.com> and Guus Sliepen)
-    o Propagate error codes out of main for get [iwconfig/iwlist/iwspy]
-    	(From Guus Sliepen <guus@debian.org>)
-    o Remove spurious commands from Czech iwconfig manpage.
 ---
- .../os-specific/linux/wireless-tools/default.nix | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+ pkgs/servers/mqtt/mosquitto/default.nix | 28 ++++++++++++++++---------
+ 1 file changed, 18 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/wireless-tools/default.nix b/pkgs/os-specific/linux/wireless-tools/default.nix
-index f883bf0d2262..687bb7647cf8 100644
---- a/pkgs/os-specific/linux/wireless-tools/default.nix
-+++ b/pkgs/os-specific/linux/wireless-tools/default.nix
-@@ -1,17 +1,21 @@
- {stdenv, fetchurl}:
+diff --git a/pkgs/servers/mqtt/mosquitto/default.nix b/pkgs/servers/mqtt/mosquitto/default.nix
+index a8203ce1b168..75a0498dd3f1 100644
+--- a/pkgs/servers/mqtt/mosquitto/default.nix
++++ b/pkgs/servers/mqtt/mosquitto/default.nix
+@@ -1,23 +1,29 @@
+-{ stdenv, fetchFromGitHub, fetchpatch, cmake, docbook_xsl, libxslt
+-, openssl, libuuid, libwebsockets, c-ares, libuv }:
++{ stdenv, lib, fetchFromGitHub, fetchpatch, cmake, docbook_xsl, libxslt
++, openssl, libuuid, libwebsockets, c-ares, libuv
++, systemd ? null }:
  
- stdenv.mkDerivation rec {
--  name = "wireless-tools-${version}";
--  version = "30.pre2";
-+  pname = "wireless-tools";
-+  version = "30.pre9";
+-stdenv.mkDerivation rec {
++let
++  withSystemd = stdenv.isLinux;
++
++in stdenv.mkDerivation rec {
+   name = "mosquitto-${version}";
+-  version = "1.5.5";
++  version = "1.5.8";
  
-   src = fetchurl {
-     url = "http://www.hpl.hp.com/personal/Jean_Tourrilhes/Linux/wireless_tools.${version}.tar.gz";
--    sha256 = "01lgf592nk8fnk7l5afqvar4szkngwpgcv4xh58qsg9wkkjlhnls";
-+    sha256 = "0qscyd44jmhs4k32ggp107hlym1pcyjzihiai48xs7xzib4wbndb";
+   src = fetchFromGitHub {
+     owner  = "eclipse";
+     repo   = "mosquitto";
+     rev    = "v${version}";
+-    sha256 = "1sfwmvrglfy5gqfk004kvbjldqr36dqz6xmppbgfhr47j5zs66xc";
++    sha256 = "1rf8g6fq7g1mhwsajsgvvlynasybgc51v0qg5j6ynsxfh8yi7s6r";
    };
  
--  preBuild = "
--    makeFlagsArray=(PREFIX=$out CC=$CC LDCONFIG=: AR=$AR RANLIB=$RANLIB)
--  ";
-+  makeFlags = [
-+    "PREFIX=${placeholder "out"}"
-+    "CC:=$(CC)"
-+    "AR:=$(AR)"
-+    "RANLIB:=$(RANLIB)"
-+    "LDCONFIG=:"
-+  ];
+   postPatch = ''
+-    substituteInPlace man/manpage.xsl \
+-      --replace /usr/share/xml/docbook/stylesheet/ ${docbook_xsl}/share/xml/
++    for f in html manpage ; do
++      substituteInPlace man/$f.xsl \
++        --replace http://docbook.sourceforge.net/release/xsl/current ${docbook_xsl}/share/xml/docbook-xsl
++    done
  
-   meta = {
-     platforms = stdenv.lib.platforms.linux;
+     for f in {lib,lib/cpp,src}/CMakeLists.txt ; do
+-      substituteInPlace $f --replace /sbin/ldconfig ldconfig
++      substituteInPlace $f --replace /sbin/ldconfig true
+     done
+ 
+     # the manpages are not generated when using cmake
+@@ -26,7 +32,9 @@ stdenv.mkDerivation rec {
+     popd
+   '';
+ 
+-  buildInputs = [ openssl libuuid libwebsockets c-ares libuv ];
++  buildInputs = [
++    openssl libuuid libwebsockets c-ares libuv
++  ] ++ lib.optional withSystemd systemd;
+ 
+   nativeBuildInputs = [ cmake docbook_xsl libxslt ];
+ 
+@@ -35,7 +43,7 @@ stdenv.mkDerivation rec {
+   cmakeFlags = [
+     "-DWITH_THREADING=ON"
+     "-DWITH_WEBSOCKETS=ON"
+-  ];
++  ] ++ lib.optional withSystemd "-DWITH_SYSTEMD=ON";
+ 
+   meta = with stdenv.lib; {
+     description = "An open source MQTT v3.1/3.1.1 broker";
