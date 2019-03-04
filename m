@@ -1,17 +1,15 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qgis: 2.18.28 -> 3.4.5
-Date: Mon, 04 Mar 2019 13:41:35 +0000
-Message-ID: <56486.c469256563@nixpkgs.nixlore.dev>
-In-Reply-To: <56486@nixpkgs.nixlore.dev>
-References: <56486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solc: 0.5.3 -> 0.5.4
+Date: Mon, 04 Mar 2019 13:47:57 +0000
+Message-ID: <56365.merged.1551707277@nixpkgs.nixlore.dev>
+In-Reply-To: <56365@nixpkgs.nixlore.dev>
+References: <56365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56486#issuecomment-469256563
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56365
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the build jobs are failing because of timeout, but this is not unexpected given the time required to build QGis.
-
-On aarch64-linux, the failure is related to qtwebkit, so unrelated to this PR.
+Merged into master as 1774c6809033b3d0b6400154b7eb4f8c0287abc2.
