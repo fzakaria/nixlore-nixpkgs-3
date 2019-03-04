@@ -1,20 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] texlive: 2018 -> 2018-final
-Date: Mon, 04 Mar 2019 23:24:31 +0000
-Message-ID: <56797.c469467358@nixpkgs.nixlore.dev>
-In-Reply-To: <56797@nixpkgs.nixlore.dev>
-References: <56797@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zram: revert "change default algorithm to zstd" (19.03)
+Date: Mon, 04 Mar 2019 23:36:58 +0000
+Message-ID: <56856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56797#issuecomment-469467358
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56856
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How about this for solution?
+19.03 default kernel is still 4.14, which doesn't support zstd. So,
+zramSwap in current fasion fails on default kernel.
 
-Perfect!
+Kernel was revert after my zram-zstd patch landed https://github.com/NixOS/nixpkgs/pull/55092
 
-Should we disable Biber's tests on ARM? I have no idea how to solve
-> Can't load '/nix/store/0wdrvy0yyqzjf20q2m2fw8njbk0c1367-perl5.28.1-Text-BibTeX-0.85/lib/perl5/site_perl/5.28.1/aarch64-linux-thread-multi/auto/Text/BibTeX/BibTeX.so' for module Text::BibTeX: libbtparse.so: cannot open shared object file: No such file or directory at /nix/store/sg676sz2hbjd3vhiq5zgyndbzka59iq1-perl-5.28.1/lib/perl5/5.28.1/aarch64-linux-thread-multi/DynaLoader.pm line 193.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56856
+base-commit: 48e828aa56124b9fac586b77cc884935471356a8
