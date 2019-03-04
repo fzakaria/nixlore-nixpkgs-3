@@ -1,76 +1,15 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "amazari" <amazari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] spectral: 2018-09-24 -> 2019-03-03
-Date: Mon, 04 Mar 2019 00:59:35 +0000
-Message-ID: <56794.patch.ad3d9c02041f@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] Merge pull request #56571 from peterhoeg/u/mqtt
+Date: Mon, 04 Mar 2019 00:59:36 +0000
+Message-ID: <56794.patch.011fe4a24618@nixpkgs.nixlore.dev>
 In-Reply-To: <56794@nixpkgs.nixlore.dev>
 References: <56794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56794/commits/ad3d9c02041f534de029fa75f2889e56bae8084f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56794/commits/011fe4a24618ef83a678e817ac9e87e64b2f8ba9
 X-GitHub-Login: amazari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Recent redesign, features, fixes.
----
- .../instant-messengers/spectral/default.nix   | 36 +++++++++++++------
- 1 file changed, 26 insertions(+), 10 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/spectral/default.nix b/pkgs/applications/networking/instant-messengers/spectral/default.nix
-index 5dd8bf5f69ab..aff3cf82dc9b 100644
---- a/pkgs/applications/networking/instant-messengers/spectral/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/spectral/default.nix
-@@ -1,26 +1,42 @@
- { stdenv, fetchgit
--, pkgconfig
-+, pkgconfig, makeWrapper
- , qmake, qtbase, qtquickcontrols2, qtmultimedia
- , libpulseaudio
- # Not mentioned but seems needed
- , qtgraphicaleffects
--# Unsure but needed by similar
--, qtdeclarative, qtsvg
-+, qtdeclarative
- }:
- 
--stdenv.mkDerivation rec {
--  name = "spectral-${version}";
--  version = "2018-09-24";
-+let
-+  # Following "borrowed" from yubikey-manager-qt
-+  qmlPath = qmlLib: "${qmlLib}/${qtbase.qtQmlPrefix}";
-+
-+  inherit (stdenv) lib;
-+
-+  qml2ImportPath = lib.concatMapStringsSep ":" qmlPath [
-+    qtbase.bin qtdeclarative.bin qtquickcontrols2.bin qtgraphicaleffects qtmultimedia
-+  ];
-+
-+in stdenv.mkDerivation rec {
-+  pname = "spectral";
-+  version = "2019-03-03";
- 
-   src = fetchgit {
-     url = "https://gitlab.com/b0/spectral.git";
--    rev = "c9d1d6887722860a52b597a0f74d0ce39c8622e1";
--    sha256 = "1ym8jlqls4lcq5rd81vxw1dni79fc6ph00ip8nsydl6i16fngl4c";
-+    rev = "0473f25d38a064ee4e18203ec16eeae84fea4866";
-+    sha256 = "1n09ginw6g0p42xj3zgxm52dvyyvj5psllv70vx21i50lvkbh9rw";
-     fetchSubmodules = true;
-   };
- 
--  nativeBuildInputs = [ pkgconfig qmake ];
--  buildInputs = [ qtbase qtquickcontrols2 qtmultimedia qtgraphicaleffects qtdeclarative qtsvg ]
-+  qmakeFlags = [ "CONFIG+=qtquickcompiler" "BUNDLE_FONT=true" ];
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/spectral \
-+      --set QML2_IMPORT_PATH "${qml2ImportPath}"
-+  '';
-+
-+  nativeBuildInputs = [ pkgconfig qmake makeWrapper ];
-+  buildInputs = [ qtbase qtquickcontrols2 qtmultimedia qtgraphicaleffects qtdeclarative ]
-     ++ stdenv.lib.optional stdenv.hostPlatform.isLinux libpulseaudio;
- 
-   meta = with stdenv.lib; {
+[nixlore: commit 011fe4a24618ef83a678e817ac9e87e64b2f8ba9 is a merge and has no patch of its own.]
