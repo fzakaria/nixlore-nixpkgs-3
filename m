@@ -1,27 +1,33 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solarc-gtk-theme: init at 1.0.2
-Date: Mon, 04 Mar 2019 10:51:25 +0000
-Message-ID: <56773.rc262008782@nixpkgs.nixlore.dev>
-In-Reply-To: <56773.patch.4430e0aa8f55@nixpkgs.nixlore.dev>
-References: <56773@nixpkgs.nixlore.dev> <56773.patch.4430e0aa8f55@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.qscintilla: fix build
+Date: Mon, 04 Mar 2019 10:55:53 +0000
+Message-ID: <56811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56773#discussion_r262008782
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56811
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/themes/solarc/default.nix b/pkgs/misc/themes/solarc/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +
-> +  buildPhase = ''
-> +    ./autogen.sh --prefix=$out
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Solarized version of the Arc theme";
-> +    homepage = https://github.com//solarc-gtk-theme;
+###### Motivation for this change
 
-The home page is not working.
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56811
+base-commit: def5aeb17fad58ce39a108ebb2568825cae32ffb
