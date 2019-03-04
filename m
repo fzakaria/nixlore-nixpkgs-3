@@ -1,36 +1,38 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] scdoc: 1.9.3 -> 1.9.4
-Date: Mon, 04 Mar 2019 01:00:22 +0000
-Message-ID: <56794.patch.217070368ae8@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] lf: 10 -> 11
+Date: Mon, 04 Mar 2019 01:00:23 +0000
+Message-ID: <56794.patch.47f8a520f8e6@nixpkgs.nixlore.dev>
 In-Reply-To: <56794@nixpkgs.nixlore.dev>
 References: <56794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56794/commits/217070368ae81d41eb2f780093e4b580c6eb1b4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56794/commits/47f8a520f8e6c3ceabd865d633871ecbbd201c91
 X-GitHub-Login: amazari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/typesetting/scdoc/default.nix | 4 ++--
+ pkgs/tools/misc/lf/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/typesetting/scdoc/default.nix b/pkgs/tools/typesetting/scdoc/default.nix
-index 43d880fdf9ab..17c153cd9f01 100644
---- a/pkgs/tools/typesetting/scdoc/default.nix
-+++ b/pkgs/tools/typesetting/scdoc/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/tools/misc/lf/default.nix b/pkgs/tools/misc/lf/default.nix
+index 86826f79b9a7..cd2b1b795f74 100644
+--- a/pkgs/tools/misc/lf/default.nix
++++ b/pkgs/tools/misc/lf/default.nix
+@@ -2,13 +2,13 @@
  
- stdenv.mkDerivation rec {
-   name = "scdoc-${version}";
--  version = "1.9.3";
-+  version = "1.9.4";
+ buildGoPackage rec {
+   name = "lf-${version}";
+-  version = "10";
++  version = "11";
  
-   src = fetchurl {
-     url = "https://git.sr.ht/~sircmpwn/scdoc/archive/${version}.tar.gz";
--    sha256 = "1av933421a7g2c984l77gh1fwrhyqblglxr3px5qbng2sh7i33f6";
-+    sha256 = "00zc3rzj97gscby31djlqyczvqpyhrl66i44czwzmmn7rc5j03m1";
+   src = fetchFromGitHub {
+     owner = "gokcehan";
+     repo = "lf";
+     rev = "r${version}";
+-    sha256 = "14wddjm6g5smb0s549nd7l2r3fcdd6k5p2cqq94j02n2jhlv0k6h";
++    sha256 = "13622sx6xmbm8gf38dn8y8mkfnlbpamg4hmzsy9jnzg4h8qbjm6b";
    };
  
-   postPatch = ''
+   goPackagePath = "github.com/gokcehan/lf";
