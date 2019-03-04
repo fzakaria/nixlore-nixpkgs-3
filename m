@@ -1,47 +1,60 @@
-From: "amazari" <amazari@users.noreply.github.com>
+From: "Mohammed Yaseen Mowzer" <yaseen@mowzer.co.za>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] chromium: Add optional vaapi hw video decoding support
-Date: Mon, 04 Mar 2019 00:58:57 +0000
-Message-ID: <56794@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] emacs: Link subdirs.el into emacs-packages-deps
+Date: Mon, 04 Mar 2019 00:58:58 +0000
+Message-ID: <56794.patch.d17d18ad81c0@nixpkgs.nixlore.dev>
+In-Reply-To: <56794@nixpkgs.nixlore.dev>
+References: <56794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56794/commits/d17d18ad81c07af2646a631e9ed129c54871b7a7
 X-GitHub-Login: amazari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add 'VAAPISupport' parameter to chromium expression. If set to true, a
-patch enabling hw video decoding through vaapi is applied.
+Emacs loads all the elisp files in the top-level of the site-lisp
+directory. However some packages (e.g. mu4e) put their elisp files in a
+subdirectory of site-lisp. Emacs will not load these packages unless
+subdirs.el is present.
 
-The patch originates from Arch Linux
-https://git.archlinux.org/svntogit/packages.git/plain/trunk/chromium-vaapi.patch?h=packages/chromium
-
-Tested on 72.xx
-
-###### Motivation for this change
-Using HW video decoding should improve performances and "smoothness" while reducing battery consumption.
-Seems to be a requested feature per issue #21481
-
-###### Things done
-Import a patch from Arch and enable its application behind the boolean VAAPISupport parameter for the chromium function (default = false).
-Naming of the parameter is debatable as there seems to be 2 conventions: xxxSupport and enableXxx.
-Also should the value be conditioned by the presence of the libva package and/or the presence of libva in opengl libs?
-Should an assertion be added to ensure that the version of chromium is equal to 72.xx ?
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This commit links the subdirs.el file from the emacs package into the
+emacs-package-deps package so that packages that put their elisp files
+in a subdirectory of site-lisp are loaded.
 ---
+ pkgs/build-support/emacs/wrapper.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56794
-base-commit: 8c4babb8ba22a9130560c207a0fcb2612b589d6c
+diff --git a/pkgs/build-support/emacs/wrapper.nix b/pkgs/build-support/emacs/wrapper.nix
+index e161daffbd37..dfdd5b60851d 100644
+--- a/pkgs/build-support/emacs/wrapper.nix
++++ b/pkgs/build-support/emacs/wrapper.nix
+@@ -121,21 +121,25 @@ stdenv.mkDerivation {
+ 
+      siteStart="$out/share/emacs/site-lisp/site-start.el"
+      siteStartByteCompiled="$siteStart"c
++     subdirs="$out/share/emacs/site-lisp/subdirs.el"
++     subdirsByteCompiled="$subdirs"c
+ 
+-     # A dependency may have brought the original siteStart, delete it and
+-     # create our own
++     # A dependency may have brought the original siteStart or subdirs, delete
++     # it and create our own
+      # Begin the new site-start.el by loading the original, which sets some
+      # NixOS-specific paths. Paths are searched in the reverse of the order
+      # they are specified in, so user and system profile paths are searched last.
+-     rm -f $siteStart $siteStartByteCompiled
++     rm -f $siteStart $siteStartByteCompiled $subdirs $subdirsByteCompiled
+      cat >"$siteStart" <<EOF
+ (load-file "$emacs/share/emacs/site-lisp/site-start.el")
+ (add-to-list 'load-path "$out/share/emacs/site-lisp")
+ (add-to-list 'exec-path "$out/bin")
+ EOF
++      # Link subdirs.el from the emacs distribution
++      ln -s $emacs/share/emacs/site-lisp/subdirs.el -T $subdirs
+ 
+      # Byte-compiling improves start-up time only slightly, but costs nothing.
+-     $emacs/bin/emacs --batch -f batch-byte-compile "$siteStart"
++     $emacs/bin/emacs --batch -f batch-byte-compile "$siteStart" "$subdirs"
+   '';
+ 
+   phases = [ "installPhase" ];
