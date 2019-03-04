@@ -1,58 +1,37 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] mosquitto (nixos): notify systemd when started
-Date: Mon, 04 Mar 2019 00:59:11 +0000
-Message-ID: <56794.patch.0e40b7bfc200@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] forkstat: 0.02.03 -> 0.02.09
+Date: Mon, 04 Mar 2019 00:59:12 +0000
+Message-ID: <56794.patch.f1cee22226a8@nixpkgs.nixlore.dev>
 In-Reply-To: <56794@nixpkgs.nixlore.dev>
 References: <56794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56794/commits/0e40b7bfc2004a5448aa3883a528e2b381d9d877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56794/commits/f1cee22226a86c4f240c4a3538f0c7c596bb2e4c
 X-GitHub-Login: amazari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+And move to .tar.xz since .tar.gz is only offered until 0.02.03.
 ---
- nixos/modules/services/networking/mosquitto.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/os-specific/linux/forkstat/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/networking/mosquitto.nix b/nixos/modules/services/networking/mosquitto.nix
-index 332dc541345e..9974cbd89d1e 100644
---- a/nixos/modules/services/networking/mosquitto.nix
-+++ b/nixos/modules/services/networking/mosquitto.nix
-@@ -17,7 +17,6 @@ let
-   '';
+diff --git a/pkgs/os-specific/linux/forkstat/default.nix b/pkgs/os-specific/linux/forkstat/default.nix
+index bde2cbbafa65..5d304d8ac035 100644
+--- a/pkgs/os-specific/linux/forkstat/default.nix
++++ b/pkgs/os-specific/linux/forkstat/default.nix
+@@ -2,10 +2,10 @@
  
-   mosquittoConf = pkgs.writeText "mosquitto.conf" ''
--    pid_file /run/mosquitto/pid
-     acl_file ${aclFile}
-     persistence true
-     allow_anonymous ${boolToString cfg.allowAnonymous}
-@@ -196,15 +195,15 @@ in
-       wantedBy = [ "multi-user.target" ];
-       after = [ "network.target" ];
-       serviceConfig = {
--        Type = "forking";
-+        Type = "notify";
-+        NotifyAccess = "main";
-         User = "mosquitto";
-         Group = "mosquitto";
-         RuntimeDirectory = "mosquitto";
-         WorkingDirectory = cfg.dataDir;
-         Restart = "on-failure";
--        ExecStart = "${pkgs.mosquitto}/bin/mosquitto -c ${mosquittoConf} -d";
-+        ExecStart = "${pkgs.mosquitto}/bin/mosquitto -c ${mosquittoConf}";
-         ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
--        PIDFile = "/run/mosquitto/pid";
-       };
-       preStart = ''
-         rm -f ${cfg.dataDir}/passwd
-@@ -214,7 +213,7 @@ in
-           if c.hashedPassword != null then
-             "echo '${n}:${c.hashedPassword}' >> ${cfg.dataDir}/passwd"
-           else optionalString (c.password != null)
--            "${pkgs.mosquitto}/bin/mosquitto_passwd -b ${cfg.dataDir}/passwd ${n} ${c.password}"
-+            "${pkgs.mosquitto}/bin/mosquitto_passwd -b ${cfg.dataDir}/passwd ${n} '${c.password}'"
-         ) cfg.users);
-     };
- 
+ stdenv.mkDerivation rec {
+   name = "forkstat-${version}";
+-  version = "0.02.03";
++  version = "0.02.09";
+   src = fetchurl {
+-    url = "http://kernel.ubuntu.com/~cking/tarballs/forkstat/forkstat-${version}.tar.gz";
+-    sha256 = "1dl95ijs9bs9s9i629bi88qmvxjl25ym742gc063bysbp8drban1";
++    url = "http://kernel.ubuntu.com/~cking/tarballs/forkstat/forkstat-${version}.tar.xz";
++    sha256 = "1h5ha9w6rawh9kx39swjxs029202qxi0j9w38y7ilwq5pj447bxw";
+   };
+   installFlags = [ "DESTDIR=$(out)" ];
+   postInstall = ''
