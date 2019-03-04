@@ -1,39 +1,37 @@
-From: "Andreas Wiese" <aw-nixos@meterriblecrew.net>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gogs: 0.11.66 -> 0.11.86
-Date: Mon, 04 Mar 2019 13:12:40 +0000
-Message-ID: <56819.patch.bfbb210f2c2d@nixpkgs.nixlore.dev>
-In-Reply-To: <56819@nixpkgs.nixlore.dev>
-References: <56819@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Tensorflow py2 fixes
+Date: Mon, 04 Mar 2019 13:13:07 +0000
+Message-ID: <56820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56819/commits/bfbb210f2c2da597aa7eeb92020d35146c90fc21
-X-GitHub-Login: herrwiese
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56820
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This release especially addresses CVE-2018-20303.
----
- pkgs/applications/version-management/gogs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/version-management/gogs/default.nix b/pkgs/applications/version-management/gogs/default.nix
-index 56e411368961..0b63a8f21985 100644
---- a/pkgs/applications/version-management/gogs/default.nix
-+++ b/pkgs/applications/version-management/gogs/default.nix
-@@ -7,13 +7,13 @@ with stdenv.lib;
- 
- buildGoPackage rec {
-   name = "gogs-${version}";
--  version = "0.11.66";
-+  version = "0.11.86";
- 
-   src = fetchFromGitHub {
-     owner = "gogs";
-     repo = "gogs";
-     rev = "v${version}";
--    sha256 = "1b9ilk4xlsllsj5pzmxwsz4a1zvgd06a8mi9ni9hbvmfl3w8xf28";
-+    sha256 = "0l8mwy0cyy3cdxqinf8ydb35kf7c8pj09xrhpr7rr7lldnvczabw";
-   };
- 
-   patches = [ ./static-root-path.patch ];
+CC @FRidh @jyp @averelld
+
+Will merge this as soon as ofBorg approves to fix the current breakage on nixos-unstable.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56820
+base-commit: 4901af69c567ac8ea8dd3783cc980f425cadd2dd
