@@ -1,24 +1,15 @@
-From: "callahad" <callahad@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Digikam 6.0.0 can't play videos (missing ffmpeg)
-Date: Mon, 04 Mar 2019 11:41:31 +0000
-Message-ID: <56812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.qscintilla: fix build
+Date: Mon, 04 Mar 2019 11:47:25 +0000
+Message-ID: <56811.merged.1551700045@nixpkgs.nixlore.dev>
+In-Reply-To: <56811@nixpkgs.nixlore.dev>
+References: <56811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56812
-X-GitHub-Login: callahad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56811
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-Video playback is broken in Digikam 6.
-
-During the configure phase, it reports:
-
-`-- ENABLE_MEDIAPLAYER option is enabled but FFMpeg cannot be found. Media player support is disabled.`
-
-This is fixed by #56144
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/56812
+Merged into master as ba519fb2a3c9538267a4645378dda1a362c61bbe.
