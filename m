@@ -1,33 +1,34 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] skawarePackages: skalibs 2.8.0.0 and updates all around
-Date: Mon, 04 Mar 2019 14:47:15 +0000
-Message-ID: <56824@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] skalibs: 2.7.0.0 -> 2.8.0.0
+Date: Mon, 04 Mar 2019 14:47:16 +0000
+Message-ID: <56824.patch.65bbf0a4313d@nixpkgs.nixlore.dev>
+In-Reply-To: <56824@nixpkgs.nixlore.dev>
+References: <56824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56824/commits/65bbf0a4313dd779f5f7b3b5c639261023f9dedd
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+https://skarnet.org/software/skalibs/upgrade.html
 ---
+ pkgs/development/libraries/skalibs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56824
-base-commit: 27cb0669c61703fdcb2a496d8ff1157c394e0f8d
+diff --git a/pkgs/development/libraries/skalibs/default.nix b/pkgs/development/libraries/skalibs/default.nix
+index 0667e1265b34..e56d677e8a46 100644
+--- a/pkgs/development/libraries/skalibs/default.nix
++++ b/pkgs/development/libraries/skalibs/default.nix
+@@ -4,8 +4,8 @@ with skawarePackages;
+ 
+ buildPackage {
+   pname = "skalibs";
+-  version = "2.7.0.0";
+-  sha256 = "0mnprdf4w4ami0db22rwd111m037cdmn2p8xa4i8cbwxcrv4sjcn";
++  version = "2.8.0.0";
++  sha256 = "06hyiq68jh32qwr2mydw3dbnm4zzpynnnmprd5g4iqavsycyvh53";
+ 
+   description = "A set of general-purpose C programming libraries";
+ 
