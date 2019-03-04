@@ -1,49 +1,26 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nginx: Support additional listen parameters
-Date: Mon, 04 Mar 2019 18:12:07 +0000
-Message-ID: <56835.patch.57e8b48a5a47@nixpkgs.nixlore.dev>
-In-Reply-To: <56835@nixpkgs.nixlore.dev>
-References: <56835@nixpkgs.nixlore.dev>
+Subject: Latest sha256 for git-annex appears to be out of date
+Date: Mon, 04 Mar 2019 18:52:02 +0000
+Message-ID: <56836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56835/commits/57e8b48a5a47b2666489a07644ac882cbe7aa2c5
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56836
+X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-servers/nginx/default.nix       | 3 ++-
- nixos/modules/services/web-servers/nginx/vhost-options.nix | 1 +
- 2 files changed, 3 insertions(+), 1 deletion(-)
+I see the following when trying to update `git-annex` today:
 
-diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-index 8474926d1790..1c9fbe048f84 100644
---- a/nixos/modules/services/web-servers/nginx/default.nix
-+++ b/nixos/modules/services/web-servers/nginx/default.nix
-@@ -194,11 +194,12 @@ let
-             then filter (x: x.ssl) defaultListen
-             else defaultListen;
- 
--        listenString = { addr, port, ssl, ... }:
-+        listenString = { addr, port, ssl, extraParameters ? [], ... }:
-           "listen ${addr}:${toString port} "
-           + optionalString ssl "ssl "
-           + optionalString (ssl && vhost.http2) "http2 "
-           + optionalString vhost.default "default_server "
-+          + optionalString (extraParameters != []) (concatStringsSep " " extraParameters)
-           + ";";
- 
-         redirectListen = filter (x: !x.ssl) defaultListen;
-diff --git a/nixos/modules/services/web-servers/nginx/vhost-options.nix b/nixos/modules/services/web-servers/nginx/vhost-options.nix
-index 6a50d8ed5cd4..15b933c984a6 100644
---- a/nixos/modules/services/web-servers/nginx/vhost-options.nix
-+++ b/nixos/modules/services/web-servers/nginx/vhost-options.nix
-@@ -31,6 +31,7 @@ with lib;
-         addr = mkOption { type = str;  description = "IP address.";  };
-         port = mkOption { type = int;  description = "Port number."; default = 80; };
-         ssl  = mkOption { type = bool; description = "Enable SSL.";  default = false; };
-+        extraParameters = mkOption { type = listOf str; description = "Extra parameters of this listen directive."; default = []; example = [ "reuseport" "deferred" ]; };
-       }; });
-       default = [];
-       example = [
+```
+Vulcan ~/Products $ nix build --option build-use-substitutes false darwin.pkgs.gitAndTools.git-annex
+hash mismatch in fixed-output derivation '/nix/store/r71i5anr7k7514rq0rzx8bjdybjfj5sa-git-annex-7.20190219-src':
+  wanted: sha256:1v2v6cwy957y5rgclb66ia7bl5j5mx291s3lh2swa39q3420m6v0
+  got:    sha256:00k31p06pmzsd1gm3yw6b6sj06q9cj9cccxhqjqpzgyf1y5mjv2a
+cannot build derivation '/nix/store/6c3mcr2sznbpdjb59a72vni5q3k3lmnx-git-annex-7.20190219.drv': 1 dependencies couldn't be built
+```
+
+@peti Is it safe to just update, or is this possibly a Darwin-related thing?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/56836
