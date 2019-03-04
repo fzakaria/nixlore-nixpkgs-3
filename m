@@ -1,60 +1,101 @@
-From: "Mohammed Yaseen Mowzer" <yaseen@mowzer.co.za>
+From: "Florian Franzen" <Florian.Franzen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] emacs: Link subdirs.el into emacs-packages-deps
-Date: Mon, 04 Mar 2019 00:58:58 +0000
-Message-ID: <56794.patch.d17d18ad81c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] thinkfan: add option for libatasmart support
+Date: Mon, 04 Mar 2019 00:58:59 +0000
+Message-ID: <56794.patch.1278615a4832@nixpkgs.nixlore.dev>
 In-Reply-To: <56794@nixpkgs.nixlore.dev>
 References: <56794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56794/commits/d17d18ad81c07af2646a631e9ed129c54871b7a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56794/commits/1278615a4832a8cb691b43a942d0dbce3eb73b9e
 X-GitHub-Login: amazari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Emacs loads all the elisp files in the top-level of the site-lisp
-directory. However some packages (e.g. mu4e) put their elisp files in a
-subdirectory of site-lisp. Emacs will not load these packages unless
-subdirs.el is present.
-
-This commit links the subdirs.el file from the emacs package into the
-emacs-package-deps package so that packages that put their elisp files
-in a subdirectory of site-lisp are loaded.
 ---
- pkgs/build-support/emacs/wrapper.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ nixos/modules/services/hardware/thinkfan.nix | 20 +++++++++++++++-----
+ pkgs/tools/system/thinkfan/default.nix       |  7 ++++++-
+ 2 files changed, 21 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/build-support/emacs/wrapper.nix b/pkgs/build-support/emacs/wrapper.nix
-index e161daffbd37..dfdd5b60851d 100644
---- a/pkgs/build-support/emacs/wrapper.nix
-+++ b/pkgs/build-support/emacs/wrapper.nix
-@@ -121,21 +121,25 @@ stdenv.mkDerivation {
- 
-      siteStart="$out/share/emacs/site-lisp/site-start.el"
-      siteStartByteCompiled="$siteStart"c
-+     subdirs="$out/share/emacs/site-lisp/subdirs.el"
-+     subdirsByteCompiled="$subdirs"c
- 
--     # A dependency may have brought the original siteStart, delete it and
--     # create our own
-+     # A dependency may have brought the original siteStart or subdirs, delete
-+     # it and create our own
-      # Begin the new site-start.el by loading the original, which sets some
-      # NixOS-specific paths. Paths are searched in the reverse of the order
-      # they are specified in, so user and system profile paths are searched last.
--     rm -f $siteStart $siteStartByteCompiled
-+     rm -f $siteStart $siteStartByteCompiled $subdirs $subdirsByteCompiled
-      cat >"$siteStart" <<EOF
- (load-file "$emacs/share/emacs/site-lisp/site-start.el")
- (add-to-list 'load-path "$out/share/emacs/site-lisp")
- (add-to-list 'exec-path "$out/bin")
- EOF
-+      # Link subdirs.el from the emacs distribution
-+      ln -s $emacs/share/emacs/site-lisp/subdirs.el -T $subdirs
- 
-      # Byte-compiling improves start-up time only slightly, but costs nothing.
--     $emacs/bin/emacs --batch -f batch-byte-compile "$siteStart"
-+     $emacs/bin/emacs --batch -f batch-byte-compile "$siteStart" "$subdirs"
+diff --git a/nixos/modules/services/hardware/thinkfan.nix b/nixos/modules/services/hardware/thinkfan.nix
+index d17121ca1c5b..7c105e99ca54 100644
+--- a/nixos/modules/services/hardware/thinkfan.nix
++++ b/nixos/modules/services/hardware/thinkfan.nix
+@@ -47,6 +47,8 @@ let
+     ${cfg.levels}
    '';
  
-   phases = [ "installPhase" ];
++  thinkfan = pkgs.thinkfan.override { smartSupport = cfg.smartSupport; };
++
+ in {
+ 
+   options = {
+@@ -61,6 +63,15 @@ in {
+         '';
+       };
+ 
++      smartSupport = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Whether to build thinkfan with SMART support to read temperatures 
++          directly from hard disks.
++        '';
++      };
++
+       sensors = mkOption {
+         type = types.lines;
+         default = ''
+@@ -77,7 +88,7 @@ in {
+               Which may be provided by any hwmon drivers (keyword
+               hwmon)
+ 
+-            S.M.A.R.T. (since 0.9 and requires the USE_ATASMART compilation flag)
++            S.M.A.R.T. (requires smartSupport to be enabled)
+               Which reads the temperature directly from the hard
+               disk using libatasmart (keyword atasmart)
+ 
+@@ -125,18 +136,17 @@ in {
+ 
+   config = mkIf cfg.enable {
+ 
+-    environment.systemPackages = [ pkgs.thinkfan ];
++    environment.systemPackages = [ thinkfan ];
+ 
+     systemd.services.thinkfan = {
+       description = "Thinkfan";
+       after = [ "basic.target" ];
+       wantedBy = [ "multi-user.target" ];
+-      path = [ pkgs.thinkfan ];
+-      serviceConfig.ExecStart = "${pkgs.thinkfan}/bin/thinkfan -n -c ${configFile}";
++      path = [ thinkfan ];
++      serviceConfig.ExecStart = "${thinkfan}/bin/thinkfan -n -c ${configFile}";
+     };
+ 
+     boot.extraModprobeConfig = "options thinkpad_acpi experimental=1 fan_control=1";
+ 
+   };
+-
+ }
+diff --git a/pkgs/tools/system/thinkfan/default.nix b/pkgs/tools/system/thinkfan/default.nix
+index b9467902c1f4..dc63b97056a7 100644
+--- a/pkgs/tools/system/thinkfan/default.nix
++++ b/pkgs/tools/system/thinkfan/default.nix
+@@ -1,4 +1,5 @@
+-{ stdenv, fetchurl, cmake }:
++{ stdenv, fetchurl, cmake
++, smartSupport ? false, libatasmart }:
+ 
+ stdenv.mkDerivation rec {
+   name = "thinkfan-${version}";
+@@ -11,6 +12,10 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ cmake ];
+ 
++  buildInputs = stdenv.lib.optional smartSupport libatasmart;
++
++  cmakeFlags = stdenv.lib.optional smartSupport "-DUSE_ATASMART=ON";
++
+   installPhase = ''
+     install -Dm755 {.,$out/bin}/thinkfan
+ 
