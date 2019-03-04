@@ -1,38 +1,39 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] libpqxx: 6.3.2 -> 6.3.3
-Date: Mon, 04 Mar 2019 00:59:20 +0000
-Message-ID: <56794.patch.b83cca680643@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] ponyc: 0.26.0 -> 0.27.0
+Date: Mon, 04 Mar 2019 00:59:21 +0000
+Message-ID: <56794.patch.a30a76effac9@nixpkgs.nixlore.dev>
 In-Reply-To: <56794@nixpkgs.nixlore.dev>
 References: <56794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56794/commits/b83cca6806435b1f9ce3145fed0d420655ee9388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56794/commits/a30a76effac9ca5b7f38fe675848d3e3cbb1b319
 X-GitHub-Login: amazari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://www.ponylang.io/blog/2019/03/0.27.0-released/
 ---
- pkgs/development/libraries/libpqxx/default.nix | 4 ++--
+ pkgs/development/compilers/ponyc/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libpqxx/default.nix b/pkgs/development/libraries/libpqxx/default.nix
-index c92703813380..ff7b7a1af1f3 100644
---- a/pkgs/development/libraries/libpqxx/default.nix
-+++ b/pkgs/development/libraries/libpqxx/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/compilers/ponyc/default.nix b/pkgs/development/compilers/ponyc/default.nix
+index fbb4db72bd45..c1fbeefe2bdf 100644
+--- a/pkgs/development/compilers/ponyc/default.nix
++++ b/pkgs/development/compilers/ponyc/default.nix
+@@ -3,13 +3,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "libpqxx";
--  version = "6.3.2";
-+  version = "6.3.3";
+ stdenv.mkDerivation ( rec {
+   name = "ponyc-${version}";
+-  version = "0.26.0";
++  version = "0.27.0";
  
    src = fetchFromGitHub {
-     owner = "jtv";
-     repo = pname;
+     owner = "ponylang";
+     repo = "ponyc";
      rev = version;
--    sha256 = "0g0c45dl4llx1j083b0i141fvm5v426xdvh3pqnrpbcnj0bgb6g7";
-+    sha256 = "1gfi4ghnhzlkdza2ifvg6b2rk5qn0swq7ykphwmwalb166vj2wlx";
+-    sha256 = "1k1ysqk7j8kpysndps2ic9hprvp0z0d32d6jvqlapjrfccghy7dh";
++    sha256 = "11vdfvv9xirfi92y7zza9pqimfx33w74vw7rg5n7l60qqc8y2cla";
    };
  
-   nativeBuildInputs = [ gnused python2 ];
+   buildInputs = [ llvm makeWrapper which ];
