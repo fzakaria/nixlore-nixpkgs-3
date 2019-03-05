@@ -1,19 +1,19 @@
-From: "artemist" <artemist@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openafs: Add support for Linux 5.0 to openafs_1_8
-Date: Tue, 05 Mar 2019 16:34:36 +0000
-Message-ID: <56859.rc262577915@nixpkgs.nixlore.dev>
-In-Reply-To: <56859.rc262541778@nixpkgs.nixlore.dev>
-References: <56859@nixpkgs.nixlore.dev> <56859.rc262541778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zfs: 0.7.12 -> 0.7.13
+Date: Tue, 05 Mar 2019 16:41:59 +0000
+Message-ID: <56886.r210787980@nixpkgs.nixlore.dev>
+In-Reply-To: <56886@nixpkgs.nixlore.dev>
+References: <56886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56859#discussion_r262577915
-X-GitHub-Login: artemist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56886#pullrequestreview-210787980
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/openafs/1.8/patches/do_settimeofday.patch b/pkgs/servers/openafs/1.8/patches/do_settimeofday.patch
-> @@ -0,0 +1,60 @@
-> +commit aa80f892ec39e2984818090a6bb2047430836ee2
+Approved.
 
-It seems my problem with fetchpatch was assuming `nix-prefetch-url` would give me the right hashes. I've switched to fetchpatch.
+I can confirm that the test runs successfully.
+
+Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>
