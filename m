@@ -1,19 +1,21 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/davmail: init
-Date: Tue, 05 Mar 2019 04:05:21 +0000
-Message-ID: <52096.c469529003@nixpkgs.nixlore.dev>
+Date: Tue, 05 Mar 2019 11:49:04 +0000
+Message-ID: <52096.c469651439@nixpkgs.nixlore.dev>
 In-Reply-To: <52096@nixpkgs.nixlore.dev>
 References: <52096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52096#issuecomment-469529003
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52096#issuecomment-469651439
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Infinisil The options I added are the *bare* minimum required to operate the service and nothing more (except extraConfig, of course).
+@furrycatherder The problem with that is that you need to know the syntax of the file, and you can't set options in multiple NixOS modules and expect them to merge properly. Strings can only be concatenated together, whereas a Nix value can be merged nicely, which is invaluable for modularity.
 
-I've followed the conversations about reducing options which exist for no reason other than "because I can add them" and understand the problem. I've looked at some of the modules I have written and wish I understood these problems back then... but in this scenario I feel like all these options are justified.
+@aanderse But then you have the problems of: You can't detect when the user tries to override logFilePath in extraConfig, it will just be ignored or so. Such a `config` option I described is very much like a semantic `extraConfig` type, except that the `extra` part falls away, because we don't need such a hardcoded config file anymore.
 
-I'll take a look at your linked PR to analyze what you did, but I think that absolutely required options for a service to run should still be listed individually, no?
+Note that doing it this way doesn't in any way limit what default values you may set, you can just do `{ config.services.davmail.config.ports.smtp = mkDefault 1025; }`, etc. So these options aren't really necessary.
+
+In my opinion, NixOS options should ideally only be used for things that *interact* with other parts of NixOS. E.g. take a look at [my murmur module](https://github.com/Infinisil/system/blob/master/config/new-modules/murmur.nix#L22). There's options `enable`, `config`, `openFirewall` and `acmeDomain`, and each of those interact with other modules.
