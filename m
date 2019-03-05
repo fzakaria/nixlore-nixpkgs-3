@@ -1,12 +1,12 @@
 From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kubernetes: set current-context and context name correctly
-Date: Tue, 05 Mar 2019 07:02:24 +0000
-Message-ID: <56864.rc262368601@nixpkgs.nixlore.dev>
+Date: Tue, 05 Mar 2019 07:02:44 +0000
+Message-ID: <56864.rc262368679@nixpkgs.nixlore.dev>
 In-Reply-To: <56864.patch.d05be834d0ff@nixpkgs.nixlore.dev>
 References: <56864@nixpkgs.nixlore.dev> <56864.patch.d05be834d0ff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56864#discussion_r262368601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56864#discussion_r262368679
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,9 +19,7 @@ Content-Transfer-Encoding: 8bit
 >        };
 > -      current-context = "local";
 > +      name = name;
+>      }];
+> +    current-context = "local";
 
-```suggestion
-      inherit name;
-```
-
-also move it to the top.
+should this be an option?
