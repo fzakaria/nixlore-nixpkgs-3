@@ -1,20 +1,33 @@
-From: "baracoder" <baracoder@users.noreply.github.com>
+From: "stephengroat" <stephengroat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: smartgithg: install_freedesktop_items.sh: Permission denied
-Date: Tue, 05 Mar 2019 19:40:36 +0000
-Message-ID: <56878.c469829331@nixpkgs.nixlore.dev>
-In-Reply-To: <56878@nixpkgs.nixlore.dev>
-References: <56878@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform-providers.ansible: init at 0.0.4
+Date: Tue, 05 Mar 2019 19:45:10 +0000
+Message-ID: <56906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56878#issuecomment-469829331
-X-GitHub-Login: baracoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56906
+X-GitHub-Login: stephengroat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of bisect:
-```
-# only skipped commits left to test
-# possible first bad commit: [d531da6f8ae7a8dab806bcd3211cd84d2d189d24] Merge pull request #54094 from rnhmjoj/shell
-# possible first bad commit: [4eca960cb4ed5e68b93d112fd90623a5a2bae433] Merge #53946: attr: fix issues with 2.4.48
-```
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56906
+base-commit: 1aa0980e1a6a0e099e1622aedd821468795de14b
