@@ -1,88 +1,85 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] references-by-popularity: create debug output
-Date: Tue, 05 Mar 2019 22:36:16 +0000
-Message-ID: <56920.patch.f17c143da10d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] references-by-popularity: cache computation to avoid memory bloat
+Date: Tue, 05 Mar 2019 22:36:17 +0000
+Message-ID: <56920.patch.49917928dda0@nixpkgs.nixlore.dev>
 In-Reply-To: <56920@nixpkgs.nixlore.dev>
 References: <56920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56920/commits/f17c143da10d4c057368c5fa2425f496c338cbd1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56920/commits/49917928dda0d2353030f9df579051d8ac00e750
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 54826e7471fb5c8ccfff47fd0389f7a89ec3b67d)
+On very large graphs (14k+ paths), we'd end up with a massive in
+memory tree of mostly duplication.
+
+We can safely cache trees and point back to them later, saving
+memory.
+
+(cherry picked from commit 09362bc3e88f7e78953bcd312b6bd86191ce4d65)
 ---
- .../references-by-popularity/closure-graph.py | 23 ++++++++++++++++++-
- 1 file changed, 22 insertions(+), 1 deletion(-)
+ .../references-by-popularity/closure-graph.py | 34 ++++++++++++++++---
+ 1 file changed, 30 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/build-support/references-by-popularity/closure-graph.py b/pkgs/build-support/references-by-popularity/closure-graph.py
-index d67a5dfcf140..145ba1bc9b3f 100644
+index 145ba1bc9b3f..579f3b041fa8 100644
 --- a/pkgs/build-support/references-by-popularity/closure-graph.py
 +++ b/pkgs/build-support/references-by-popularity/closure-graph.py
-@@ -117,6 +117,17 @@ import unittest
- from pprint import pprint
- from collections import defaultdict
- 
-+
-+def debug(msg, *args, **kwargs):
-+    if False:
-+        print(
-+            "DEBUG: {}".format(
-+                msg.format(*args, **kwargs)
-+            ),
-+            file=sys.stderr
-+        )
-+
-+
- # Find paths in the original dataset which are never referenced by
- # any other paths
- def find_roots(closures):
-@@ -330,6 +341,7 @@ class TestMakeLookup(unittest.TestCase):
+@@ -338,11 +338,23 @@ class TestMakeLookup(unittest.TestCase):
+ #                   /nix/store/tux: {}
+ #   }
+ # }
++subgraphs_cache = {}
  def make_graph_segment_from_root(root, lookup):
++    global subgraphs_cache
      children = {}
      for ref in lookup[root]:
-+        debug("Making graph segments on {}".format(ref))
-         children[ref] = make_graph_segment_from_root(ref, lookup)
+-        debug("Making graph segments on {}".format(ref))
+-        children[ref] = make_graph_segment_from_root(ref, lookup)
++        # make_graph_segment_from_root is a pure function, and will
++        # always return the same result based on a given input. Thus,
++        # cache computation.
++        #
++        # Python's assignment will use a pointer, preventing memory
++        # bloat for large graphs.
++        if ref not in subgraphs_cache:
++            debug("Subgraph Cache miss on {}".format(ref))
++            subgraphs_cache[ref] = make_graph_segment_from_root(ref, lookup)
++        else:
++            debug("Subgraph Cache hit on {}".format(ref))
++        children[ref] = subgraphs_cache[ref]
      return children
  
-@@ -384,6 +396,7 @@ class TestMakeGraphSegmentFromRoot(unittest.TestCase):
+ class TestMakeGraphSegmentFromRoot(unittest.TestCase):
+@@ -393,13 +405,27 @@ class TestMakeGraphSegmentFromRoot(unittest.TestCase):
+ #   /nix/store/baz: 4
+ #   /nix/store/tux: 6
+ # ]
++popularity_cache = {}
  def graph_popularity_contest(full_graph):
++    global popularity_cache
      popularity = defaultdict(int)
      for path, subgraph in full_graph.items():
-+        debug("Calculating popularity under {}".format(path))
+-        debug("Calculating popularity under {}".format(path))
          popularity[path] += 1
-         subcontest = graph_popularity_contest(subgraph)
+-        subcontest = graph_popularity_contest(subgraph)
++        # graph_popularity_contest is a pure function, and will
++        # always return the same result based on a given input. Thus,
++        # cache computation.
++        #
++        # Python's assignment will use a pointer, preventing memory
++        # bloat for large graphs.
++        if path not in popularity_cache:
++            debug("Popularity Cache miss on {}", path)
++            popularity_cache[path] = graph_popularity_contest(subgraph)
++        else:
++            debug("Popularity Cache hit on {}", path)
++
++        subcontest = popularity_cache[path]
          for subpath, subpopularity in subcontest.items():
-@@ -474,6 +487,7 @@ def main():
-     filename = sys.argv[1]
-     key = sys.argv[2]
++            debug("Calculating popularity for {}", subpath)
+             popularity[subpath] += subpopularity + 1
  
-+    debug("Loading from {}", filename)
-     with open(filename) as f:
-         data = json.load(f)
- 
-@@ -497,14 +511,21 @@ def main():
-     # ]
-     graph = data[key]
- 
-+    debug("Finding roots from {}", key)
-     roots = find_roots(graph);
-+    debug("Making lookup for {}", key)
-     lookup = make_lookup(graph)
- 
-     full_graph = {}
-     for root in roots:
-+        debug("Making full graph for {}", root)
-         full_graph[root] = make_graph_segment_from_root(root, lookup)
- 
--    ordered = order_by_popularity(graph_popularity_contest(full_graph))
-+    debug("Running contest")
-+    contest = graph_popularity_contest(full_graph)
-+    debug("Ordering by popularity")
-+    ordered = order_by_popularity(contest)
-+    debug("Checking for missing paths")
-     missing = []
-     for path in all_paths(graph):
-         if path not in ordered:
+     return popularity
