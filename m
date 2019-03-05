@@ -1,160 +1,39 @@
-From: "Clemens Fruhwirth" <clemens@endorphin.org>
+From: "tokudan" <tokudan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zfs: 0.7.12 -> 0.7.13
-Date: Tue, 05 Mar 2019 13:54:27 +0000
-Message-ID: <56882.patch.4a7fe5c8ca31@nixpkgs.nixlore.dev>
-In-Reply-To: <56882@nixpkgs.nixlore.dev>
-References: <56882@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [WIP] filezilla: 3.31.0 -> 3.40.0, libfilezilla: 0.13.0 -> 0.15.1
+Date: Tue, 05 Mar 2019 13:59:51 +0000
+Message-ID: <56883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56882/commits/4a7fe5c8ca31a5fb1671bc8e1f976864f0018032
-X-GitHub-Login: clefru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56883
+X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/zfs/default.nix        |  13 +--
- .../linux/zfs/install_prefix.patch            | 106 ++++++++++++++++++
- 2 files changed, 110 insertions(+), 9 deletions(-)
- create mode 100644 pkgs/os-specific/linux/zfs/install_prefix.patch
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
-index 73be13e17afe..5aa91445e098 100644
---- a/pkgs/os-specific/linux/zfs/default.nix
-+++ b/pkgs/os-specific/linux/zfs/default.nix
-@@ -159,19 +159,14 @@ in {
-   # to be adapted
-   zfsStable = common {
-     # comment/uncomment if breaking kernel versions are known
--    incompatibleKernelVersion = "4.20";
-+    # incompatibleKernelVersion = "";
- 
-     # this package should point to the latest release.
--    version = "0.7.12";
-+    version = "0.7.13";
- 
--    sha256 = "1j432nb3a86isghdysir9xi6l5djmb5fbc5s9zr0rwg4ziisskbh";
-+    sha256 = "1l77bq7pvc54vl15pnrjd0njgpf00qjzy0x85dpfh5jxng84x1fb";
- 
--    extraPatches = [
--      (fetchpatch {
--        url = "https://github.com/Mic92/zfs/compare/zfs-0.7.0-rc3...nixos-zfs-0.7.0-rc3.patch";
--        sha256 = "1vlw98v8xvi8qapzl1jwm69qmfslwnbg3ry1lmacndaxnyckkvhh";
--      })
--    ];
-+    extraPatches = [ ./install_prefix.patch ];
- 
-     inherit spl;
-   };
-diff --git a/pkgs/os-specific/linux/zfs/install_prefix.patch b/pkgs/os-specific/linux/zfs/install_prefix.patch
-new file mode 100644
-index 000000000000..4a8d4018f135
---- /dev/null
-+++ b/pkgs/os-specific/linux/zfs/install_prefix.patch
-@@ -0,0 +1,106 @@
-+--- a/Makefile.am
-++++ b/Makefile.am
-+@@ -11,10 +11,10 @@
-+ if CONFIG_KERNEL
-+ SUBDIRS += module
-+ 
-+-extradir = @prefix@/src/zfs-$(VERSION)
-++extradir = @prefix@/libexec/zfs-$(VERSION)
-+ extra_HEADERS = zfs.release.in zfs_config.h.in
-+ 
-+-kerneldir = @prefix@/src/zfs-$(VERSION)/$(LINUX_VERSION)
-++kerneldir = @prefix@/zfs-$(VERSION)/$(LINUX_VERSION)
-+ nodist_kernel_HEADERS = zfs.release zfs_config.h module/$(LINUX_SYMBOLS)
-+ endif
-+ 
-+--- a/include/Makefile.am
-++++ b/include/Makefile.am
-+@@ -29,6 +29,6 @@
-+ endif
-+ 
-+ if CONFIG_KERNEL
-+-kerneldir = @prefix@/src/zfs-$(VERSION)/include
-++kerneldir = @prefix@/include
-+ kernel_HEADERS = $(COMMON_H) $(KERNEL_H)
-+ endif
-+--- a/include/linux/Makefile.am
-++++ b/include/linux/Makefile.am
-+@@ -21,6 +21,6 @@
-+ endif
-+ 
-+ if CONFIG_KERNEL
-+-kerneldir = @prefix@/src/zfs-$(VERSION)/include/linux
-++kerneldir = @prefix@/include/linux
-+ kernel_HEADERS = $(COMMON_H) $(KERNEL_H)
-+ endif
-+--- a/include/sys/Makefile.am
-++++ b/include/sys/Makefile.am
-+@@ -129,6 +129,6 @@
-+ endif
-+ 
-+ if CONFIG_KERNEL
-+-kerneldir = @prefix@/src/zfs-$(VERSION)/include/sys
-++kerneldir = @prefix@/include/sys
-+ kernel_HEADERS = $(COMMON_H) $(KERNEL_H)
-+ endif
-+--- a/include/sys/fm/Makefile.am
-++++ b/include/sys/fm/Makefile.am
-+@@ -16,6 +16,6 @@
-+ endif
-+ 
-+ if CONFIG_KERNEL
-+-kerneldir = @prefix@/src/zfs-$(VERSION)/include/sys/fm
-++kerneldir = @prefix@/include/sys/fm
-+ kernel_HEADERS = $(COMMON_H) $(KERNEL_H)
-+ endif
-+--- a/include/sys/fm/fs/Makefile.am
-++++ b/include/sys/fm/fs/Makefile.am
-+@@ -13,6 +13,6 @@
-+ endif
-+ 
-+ if CONFIG_KERNEL
-+-kerneldir = @prefix@/src/zfs-$(VERSION)/include/sys/fm/fs
-++kerneldir = @prefix@/include/sys/fm/fs
-+ kernel_HEADERS = $(COMMON_H) $(KERNEL_H)
-+ endif
-+--- a/include/sys/fs/Makefile.am
-++++ b/include/sys/fs/Makefile.am
-+@@ -13,6 +13,6 @@
-+ endif
-+ 
-+ if CONFIG_KERNEL
-+-kerneldir = @prefix@/src/zfs-$(VERSION)/include/sys/fs
-++kerneldir = @prefix@/include/sys/fs
-+ kernel_HEADERS = $(COMMON_H) $(KERNEL_H)
-+ endif
-+--- a/module/Makefile.in
-++++ b/module/Makefile.in
-+@@ -35,6 +35,8 @@
-+ 	fi
-+ 	list='$(SUBDIR_TARGETS)'; for targetdir in $$list; do \
-+ 		$(MAKE) -C $$targetdir; \
-+ 	done
-++	@# when copying a file out of the nix store, we need to make it writable again.
-++	chmod +w @SPL_SYMBOLS@
-+ 	$(MAKE) -C @LINUX_OBJ@ M=`pwd` @KERNELMAKE_PARAMS@ CONFIG_ZFS=m $@
-+ 
-+@@ -50,15 +52,15 @@
-+ modules_install:
-+ 	@# Install the kernel modules
-+ 	$(MAKE) -C @LINUX_OBJ@ M=`pwd` $@ \
-+-		INSTALL_MOD_PATH=$(DESTDIR)$(INSTALL_MOD_PATH) \
-++		INSTALL_MOD_PATH=@prefix@/$(INSTALL_MOD_PATH) \
-+ 		INSTALL_MOD_DIR=$(INSTALL_MOD_DIR) \
-+ 		KERNELRELEASE=@LINUX_VERSION@
-+ 	@# Remove extraneous build products when packaging
-+-	kmoddir=$(DESTDIR)$(INSTALL_MOD_PATH)/lib/modules/@LINUX_VERSION@; \
-+-	if [ -n "$(DESTDIR)" ]; then \
-++	kmoddir=@prefix@/$(INSTALL_MOD_PATH)/lib/modules/@LINUX_VERSION@; \
-++	if [ -n "@prefix@" ]; then \
-+ 		find $$kmoddir -name 'modules.*' | xargs $(RM); \
-+ 	fi
-+-	sysmap=$(DESTDIR)$(INSTALL_MOD_PATH)/boot/System.map-@LINUX_VERSION@; \
-++	sysmap=@prefix@/$(INSTALL_MOD_PATH)/boot/System.map-@LINUX_VERSION@; \
-+ 	if [ -f $$sysmap ]; then \
-+ 		depmod -ae -F $$sysmap @LINUX_VERSION@; \
-+ 	fi
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+The filezilla project has migrated their source away from sourceforge, so the source is now pulled from their subversion repo. This also required some additional preparation with the auto*-tools.
+The download link to their current source code uses some changing hash and timestamp, so it's probably unreliable.
+
+Important: I've only verified these changes against release-18.09 and it's working for me.
+Building against master and the new release-19.03 branch results in SIGSEGV when starting filezilla, which I believe is due to some incompatible mixing of the building and running gtk libraries, with similar output as observed in #56832
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56883
+base-commit: 0b76b2d2af79d666aa7dcd4552abd574c7c1e7d9
