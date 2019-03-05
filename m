@@ -1,21 +1,15 @@
-From: "dguibert" <dguibert@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] davmail: 4.8.6 -> 5.2.0
-Date: Tue, 05 Mar 2019 08:56:22 +0000
-Message-ID: <56532.r210556674@nixpkgs.nixlore.dev>
-In-Reply-To: <56532@nixpkgs.nixlore.dev>
-References: <56532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metrics.nix: add nix-env.qaCountDrv metric
+Date: Tue, 05 Mar 2019 09:08:04 +0000
+Message-ID: <56201.c469599449@nixpkgs.nixlore.dev>
+In-Reply-To: <56201@nixpkgs.nixlore.dev>
+References: <56201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56532#pullrequestreview-210556674
-X-GitHub-Login: dguibert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56201#issuecomment-469599449
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good.
-
-I'd just need to override jre to be oraclejre8 as the new O365Interactive protocol requires JavaFX support.
-
-Reviewed-by: dguibert <dguibert@users.noreply.github.com>
+Awesome, thanks!
