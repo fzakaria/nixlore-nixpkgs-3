@@ -1,46 +1,39 @@
-From: "Stephen" <stephen@egroat.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.ansible: init at 0.0.4
-Date: Tue, 05 Mar 2019 19:45:11 +0000
-Message-ID: <56906.patch.bf34b05cf1f1@nixpkgs.nixlore.dev>
-In-Reply-To: <56906@nixpkgs.nixlore.dev>
-References: <56906@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python: make it possible to disable the python setup-hook
+Date: Tue, 05 Mar 2019 19:49:15 +0000
+Message-ID: <56907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56906/commits/bf34b05cf1f1e52bfc7ecba3c217fbfc482f4646
-X-GitHub-Login: stephengroat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56907
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/data.nix        | 7 +++++++
- .../networking/cluster/terraform-providers/providers.txt   | 3 +++
- 2 files changed, 10 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/data.nix b/pkgs/applications/networking/cluster/terraform-providers/data.nix
-index ba3607359e36..dd296f17f29a 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/data.nix
-+++ b/pkgs/applications/networking/cluster/terraform-providers/data.nix
-@@ -707,4 +707,11 @@
-       version = "0.2.0";
-       sha256  = "0ic5b9djhnb1bs2bz3zdprgy3r55dng09xgc4d9l9fyp85g2amaz";
-     };
-+  ansible =
-+    {
-+      owner   = "nbering";
-+      repo    = "terraform-provider-ansible";
-+      version = "0.0.4";
-+      sha256  = "125a8vbpnahaxxrxj3mp0kj6ajssxnfb6l0spgnf118wg3bvlmw5";
-+    };
- }
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.txt b/pkgs/applications/networking/cluster/terraform-providers/providers.txt
-index 3352fb79f1e7..c5d6fda16514 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.txt
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.txt
-@@ -20,3 +20,6 @@ tweag/terraform-provider-secret
- 
- # include terraform-provider-segment
- ajbosco/terraform-provider-segment
-+
-+# include terraform-provider-ansible
-+nbering/terraform-provider-ansible
+Without this it's impossible to use a python binary that depends on a
+different python version then what's used during the current build.
+I think it would be better to get rid of it in the future and only apply it for a specific set of inputs (eg `pythonDepends` or move it to mkPythonPackage.
+
+/cc @FRidh
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56907
+base-commit: 347680df964c6024c795918365c33284da9ad472
