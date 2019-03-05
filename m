@@ -1,39 +1,35 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python: make it possible to disable the python setup-hook
-Date: Tue, 05 Mar 2019 19:49:15 +0000
-Message-ID: <56907@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python: make it possible to disable the python setup-hook
+Date: Tue, 05 Mar 2019 19:49:16 +0000
+Message-ID: <56907.patch.0789d5469894@nixpkgs.nixlore.dev>
+In-Reply-To: <56907@nixpkgs.nixlore.dev>
+References: <56907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56907/commits/0789d546989445f7fe3d766955db22e1c9c04a80
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Without this it's impossible to use a python binary that depends on a
-different python version then what's used during the current build.
-I think it would be better to get rid of it in the future and only apply it for a specific set of inputs (eg `pythonDepends` or move it to mkPythonPackage.
-
-/cc @FRidh
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+different python version than what's used during the current build.
 ---
+ pkgs/development/interpreters/python/setup-hook.sh | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56907
-base-commit: 347680df964c6024c795918365c33284da9ad472
+diff --git a/pkgs/development/interpreters/python/setup-hook.sh b/pkgs/development/interpreters/python/setup-hook.sh
+index 77ec9e9ac0bf..523df5762fad 100644
+--- a/pkgs/development/interpreters/python/setup-hook.sh
++++ b/pkgs/development/interpreters/python/setup-hook.sh
+@@ -12,7 +12,9 @@ toPythonPath() {
+     echo $result
+ }
+ 
+-addEnvHooks "$hostOffset" addPythonPath
++if [ -z "${dontAddPythonPath:-}" ]; then
++    addEnvHooks "$hostOffset" addPythonPath
++fi
+ 
+ # Determinism: The interpreter is patched to write null timestamps when compiling python files.
+ # This way python doesn't try to update them when we freeze timestamps in nix store.
