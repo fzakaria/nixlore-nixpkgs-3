@@ -1,39 +1,21 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "jokogr" <jokogr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zeronet: 0.6.4 -> 0.6.5
-Date: Tue, 05 Mar 2019 08:23:06 +0000
-Message-ID: <56870.patch.66b6b3b4e940@nixpkgs.nixlore.dev>
-In-Reply-To: <56870@nixpkgs.nixlore.dev>
-References: <56870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pugixml: Fix pkg-config file installation and use fetchFromGitHub [19.03]
+Date: Tue, 05 Mar 2019 08:28:39 +0000
+Message-ID: <56832.r210545037@nixpkgs.nixlore.dev>
+In-Reply-To: <56832@nixpkgs.nixlore.dev>
+References: <56832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56870/commits/66b6b3b4e940d163e95212f93b2532f41a6b0674
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56832#pullrequestreview-210545037
+X-GitHub-Login: jokogr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/p2p/zeronet/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/p2p/zeronet/default.nix b/pkgs/applications/networking/p2p/zeronet/default.nix
-index 1dc4e3e43513..88f07f0a8a50 100644
---- a/pkgs/applications/networking/p2p/zeronet/default.nix
-+++ b/pkgs/applications/networking/p2p/zeronet/default.nix
-@@ -2,14 +2,14 @@
- 
- python2Packages.buildPythonApplication rec {
-   pname = "zeronet";
--  version = "0.6.4";
-+  version = "0.6.5";
-   format = "other";
- 
-   src = fetchFromGitHub {
-     owner = "HelloZeroNet";
-     repo = "ZeroNet";
-     rev = "v${version}";
--    sha256 = "04mpnkx0pbvcfjs337f0ajabdbh6h0gypnaz6n395avkf8r1g4c3";
-+    sha256 = "1b9jg525jq40czyw9xh9ck90fl9rzrdmzl2mzhqqhz23idb60j4a";
-   };
- 
-   propagatedBuildInputs = with python2Packages; [ msgpack gevent ];
+I've applied this to `release-19.03` and it was properly working for me, I've managed even to resume a transfer and session manager was working.
+
+@tokudan Could you maybe start this with an empty `.config/filezilla`?
+
+Reviewed-by: jokogr <jokogr@users.noreply.github.com>
