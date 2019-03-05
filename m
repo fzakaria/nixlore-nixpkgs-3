@@ -1,15 +1,15 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc: Small updates about wireless configuration.
-Date: Tue, 05 Mar 2019 02:28:04 +0000
-Message-ID: <55918.c469510128@nixpkgs.nixlore.dev>
-In-Reply-To: <55918@nixpkgs.nixlore.dev>
-References: <55918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Python: package set updates before branch-off
+Date: Tue, 05 Mar 2019 06:36:23 +0000
+Message-ID: <55757.c469558284@nixpkgs.nixlore.dev>
+In-Reply-To: <55757@nixpkgs.nixlore.dev>
+References: <55757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55918#issuecomment-469510128
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55757#issuecomment-469558284
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks! When there is no network, any piece of information helps.
+@dotlambda that's correct, it needs to be in both. `strictDeps` only handles the things on `PATH`, but it doesn't consider distinguishing whether the libraries need to be available for the host machine or not.
