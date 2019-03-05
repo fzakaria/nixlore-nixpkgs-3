@@ -1,37 +1,43 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "Vincent Demeester" <vincent@sbr.pm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go-outline: unstable-2017-08-04 -> unstable-2018-11-22
-Date: Tue, 05 Mar 2019 17:47:06 +0000
-Message-ID: <56896@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go-outline: unstable-2017-08-04 -> unstable-2018-11-22
+Date: Tue, 05 Mar 2019 17:47:07 +0000
+Message-ID: <56896.patch.6d50f93faa2a@nixpkgs.nixlore.dev>
+In-Reply-To: <56896@nixpkgs.nixlore.dev>
+References: <56896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56896/commits/6d50f93faa2a06fb5ab54f1936217549d09b2d9b
 X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Vincent Demeester <vincent@sbr.pm>
-
-###### Motivation for this change
-
-Bump to a more recent version
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/go-outline/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56896
-base-commit: 756e7cd84e38dd7dd2e80200e85a238bbe6a3628
+diff --git a/pkgs/development/tools/go-outline/default.nix b/pkgs/development/tools/go-outline/default.nix
+index 5e1cd03e0af5..4df506f908fc 100644
+--- a/pkgs/development/tools/go-outline/default.nix
++++ b/pkgs/development/tools/go-outline/default.nix
+@@ -2,8 +2,8 @@
+ 
+ buildGoPackage rec {
+   name = "go-outline-${version}";
+-  version = "unstable-2017-08-04";
+-  rev = "9e9d089bb61a5ce4f8e0c8d8dc5b4e41b0e02a48";
++  version = "unstable-2018-11-22";
++  rev = "7182a932836a71948db4a81991a494751eccfe77";
+ 
+   goPackagePath = "github.com/ramya-rao-a/go-outline";
+   goDeps = ./deps.nix;
+@@ -12,7 +12,7 @@ buildGoPackage rec {
+     inherit rev;
+     owner = "ramya-rao-a";
+     repo = "go-outline";
+-    sha256 = "0kbkv4d6q9w0d41m00sqdm10l0sg56mv8y6rmidqs152mm2w13x0";
++    sha256 = "0p381yvwvff0i4i7mf5v1k2q1lb0rs2xkjgv67n1cw2573c613r1";
+   };
+ 
+   meta = {
