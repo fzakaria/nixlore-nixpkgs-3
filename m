@@ -1,35 +1,50 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pari: fix off-by-one error
-Date: Tue, 05 Mar 2019 19:31:54 +0000
-Message-ID: <56905@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pari: slight refactoring
+Date: Tue, 05 Mar 2019 19:31:55 +0000
+Message-ID: <56905.patch.5a23cb575e75@nixpkgs.nixlore.dev>
+In-Reply-To: <56905@nixpkgs.nixlore.dev>
+References: <56905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56905/commits/5a23cb575e7509f09b55a7435d7e4cdbb7bd119b
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes an upstream bug, brought to my attention by sage. May cause a segfault (or even have security implications, though unlikely). While I'm at it I've also done a slight refactoring and added myself as a maintainer (so that I'll be notified on changes which may break sage).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Use pname, one line per argument.
 ---
+ pkgs/applications/science/math/pari/default.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56905
-base-commit: 025960d2296456b8a4cc3b2bcd5a6c624c68a54b
+diff --git a/pkgs/applications/science/math/pari/default.nix b/pkgs/applications/science/math/pari/default.nix
+index 32e4d81acec0..919feedec04a 100644
+--- a/pkgs/applications/science/math/pari/default.nix
++++ b/pkgs/applications/science/math/pari/default.nix
+@@ -1,17 +1,21 @@
+-{ stdenv, fetchurl
+-, gmp, readline, libX11, tex, perl
++{ stdenv
++, fetchurl
++, gmp
++, readline
++, libX11
++, tex
++, perl
+ , withThread ? true, libpthreadstubs
+ }:
+ 
+ assert withThread -> libpthreadstubs != null;
+ 
+ stdenv.mkDerivation rec {
+-
+-  name = "pari-${version}";
++  pname = "pari";
+   version = "2.11.1";
+ 
+   src = fetchurl {
+-    url = "https://pari.math.u-bordeaux.fr/pub/pari/unix/${name}.tar.gz";
++    url = "https://pari.math.u-bordeaux.fr/pub/pari/unix/${pname}-${version}.tar.gz";
+     sha256 = "1jfax92jpydjd02fwl30r6b8kfzqqd6sm4yx94gidyz9lqjb7a94";
+   };
+ 
