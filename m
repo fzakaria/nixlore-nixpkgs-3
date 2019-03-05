@@ -1,21 +1,19 @@
 From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] waybar: init at 0.4.0
-Date: Tue, 05 Mar 2019 09:12:44 +0000
-Message-ID: <54627.c469601025@nixpkgs.nixlore.dev>
-In-Reply-To: <54627@nixpkgs.nixlore.dev>
-References: <54627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grub: Support 32bit EFI on 64bit platforms
+Date: Tue, 05 Mar 2019 10:24:33 +0000
+Message-ID: <54625.c469626334@nixpkgs.nixlore.dev>
+In-Reply-To: <54625@nixpkgs.nixlore.dev>
+References: <54625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54627#issuecomment-469601025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54625#issuecomment-469626334
 X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In do not want to make ```waybar``` sway-only as it is not by design. That is why I made it depend on the ```graphical-session.target``` instead, which should be the correct and general way (see e.g. #22671).
+Seems like we just missed the windows for 19.03. I assumed mixed (U)EFI support seems to be on the agenda of at least a few people.
 
-@primeos Thank you for your feedback. As ```SWAYSOCK``` is needed inside a sway session for the IPC message client to function anyway, any systemd solution will have to take care of this as well. If I find some time to clean up my solution, I will make sure to open a pull request and let you know.
+@matthewbauer Did you have time to look at this yet? If ```targetPkgs``` hits to close to home, I can name it anything else.
 
-Hardcoding ```SWAYSOCK``` is not sensible solution as the name always contains the process id of sway (i.e. ```/run/user/1000/sway-ipc.1000.1547.sock```).
-
-@alyssais I have no plans to change this further, thank you for your help to get this merged.
+@samueldr Anything else I can do to move this along?
