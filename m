@@ -1,28 +1,26 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "amazari" <amazari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python: make it possible to disable the python setup-hook
-Date: Tue, 05 Mar 2019 20:34:07 +0000
-Message-ID: <56907.c469846658@nixpkgs.nixlore.dev>
-In-Reply-To: <56907@nixpkgs.nixlore.dev>
-References: <56907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] chromium: Add optional vaapi hw video decoding support
+Date: Tue, 05 Mar 2019 20:40:36 +0000
+Message-ID: <56794.rc262680592@nixpkgs.nixlore.dev>
+In-Reply-To: <56794.rc262302074@nixpkgs.nixlore.dev>
+References: <56794@nixpkgs.nixlore.dev> <56794.rc262302074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56907#issuecomment-469846658
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56794#discussion_r262680592
+X-GitHub-Login: amazari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's a simple example. Having mkPythonPackage bring packages into scope automatically is fine, but there are cases where a build wants more than one interpreter available without pulling in propagated packages through PYTHONPATH.
+> diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+> @@ -127,6 +128,7 @@ let
+>        ++ optionals gnomeSupport [ gnome.GConf libgcrypt ]
+>        ++ optionals cupsSupport [ libgcrypt cups ]
+>        ++ optional pulseSupport libpulseaudio
+> +      ++ optional (VAAPISupport && (versionRange "72" "73")) libva
 
-```nix
-{ stdenv, python3, awscli }:
-
-stdenv.mkDerivation {
-  name = "example";
-  buildInputs = [ python3 awscli ];
-  buildCommand = ''
-    python3 -c 'import sys'
-    touch $out
-  '';
-}
+yeah I guess we could replace that by a 
+```suggestion
+      ++ optional (VAAPISupport && (versionAtLeast version "73")) libva
 ```
+as future versions will, whatever is the patchset required, need libva build dep.
