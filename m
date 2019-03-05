@@ -1,33 +1,24 @@
-From: "memberbetty" <memberbetty@users.noreply.github.com>
+From: "calbrecht" <calbrecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: wireshark crashes on closing of window
-Date: Tue, 05 Mar 2019 11:02:07 +0000
-Message-ID: <56876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] nixos/kubernetes: stabilize cluster deployment/startup across machines
+Date: Tue, 05 Mar 2019 11:04:46 +0000
+Message-ID: <56789.rc262449629@nixpkgs.nixlore.dev>
+In-Reply-To: <56789.rc262420683@nixpkgs.nixlore.dev>
+References: <56789@nixpkgs.nixlore.dev> <56789.rc262420683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56876
-X-GitHub-Login: memberbetty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56789#discussion_r262449629
+X-GitHub-Login: calbrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-wireshark crashes on closing of window
+> diff --git a/nixos/modules/services/cluster/kubernetes/addon-manager.nix b/nixos/modules/services/cluster/kubernetes/addon-manager.nix
+> @@ -72,7 +72,7 @@ in
+>      systemd.services.kube-addon-manager = {
+>        description = "Kubernetes addon manager";
+>        wantedBy = [ "kubernetes.target" ];
+> -      after = [ "kube-apiserver.service" ];
+> +      after = [ "kube-apiserver-online.target" "node-online.target" ];
 
-### Steps to reproduce
-1. Add user foo to group wireshark
-2. Run `wireshark` # in a shell as user foo
-3. Use mouse to close window
-4. See "segmentation fault" output on shell
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.98, NixOS, 18.09.git.e542fc2 (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.1.3`
- - channels(root): `"nixos-18.09.1571.7795a7ad5f0"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/56876
+The reason i made the addon-manager depend on node-online.target is that i wanted to make sure fannel already configured and restarted docker at the time of requesting new containers to be started.
+I thought if they were requested earlier they had to be destroyed and restarted to actually be connected to the newly created subnet. And if this is a non-issue then it is just a matter of my preference to not start services that cannot function correctly and therefore just spam the logs with warnings about not being able to find the node.
