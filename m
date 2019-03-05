@@ -1,35 +1,26 @@
-From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
+From: "jokogr" <jokogr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] arpack: fix tests on darwin
-Date: Tue, 05 Mar 2019 16:45:27 +0000
-Message-ID: <56891.patch.70867a92f6d8@nixpkgs.nixlore.dev>
-In-Reply-To: <56891@nixpkgs.nixlore.dev>
-References: <56891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [WIP] filezilla: 3.31.0 -> 3.40.0, libfilezilla: 0.13.0 -> 0.15.1
+Date: Tue, 05 Mar 2019 16:49:00 +0000
+Message-ID: <56883.c469757462@nixpkgs.nixlore.dev>
+In-Reply-To: <56883@nixpkgs.nixlore.dev>
+References: <56883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56891/commits/70867a92f6d8a43f03b03eee93c7eff885a76368
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56883#issuecomment-469757462
+X-GitHub-Login: jokogr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/science/math/arpack/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+OK, my commits are mostly cleaning things up:
 
-diff --git a/pkgs/development/libraries/science/math/arpack/default.nix b/pkgs/development/libraries/science/math/arpack/default.nix
-index 8541384e8313..05373cd1cbda 100644
---- a/pkgs/development/libraries/science/math/arpack/default.nix
-+++ b/pkgs/development/libraries/science/math/arpack/default.nix
-@@ -28,8 +28,11 @@ stdenv.mkDerivation {
-     "-DINTERFACE64=${optionalString openblas.blas64 "1"}"
-   ];
- 
--  preCheck = ''
-+  preCheck = if stdenv.isDarwin then ''
-+    export DYLD_LIBRARY_PATH=$DYLD_LIBRARY_PATH:`pwd`/lib
-+  '' else ''
-     export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:`pwd`/lib
-+  '' + ''
-     # Prevent tests from using all cores
-     export OMP_NUM_THREADS=2
-   '';
+* Switched back to `fetchurl`
+* For these source files there is no need for autoreconf
+* Move some dependencies to `nativeBuildInputs` or remove them totally
+* Add configure flag `--disable-autoupdatecheck` to FileZilla
+* Set `enableParallelBuilding` to true
+* Get `gtk` through `wxGTK30`
+
+Unfortunately it has still assertion failures and it segfaults whenever Session Manager pops up.
+
+A quick FileZilla code finds `wxStaticCast` in `src/dbus/wxdbusconnection.h`, not sure if it is related to the segfault.
