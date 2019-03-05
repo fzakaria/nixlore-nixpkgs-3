@@ -1,17 +1,37 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: parted: build failure
-Date: Tue, 05 Mar 2019 12:44:00 +0000
-Message-ID: <56737.c469666283@nixpkgs.nixlore.dev>
-In-Reply-To: <56737@nixpkgs.nixlore.dev>
-References: <56737@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] minishift: 1.31.0 -> 1.32.0
+Date: Tue, 05 Mar 2019 12:53:02 +0000
+Message-ID: <56881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56737#issuecomment-469666283
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56881
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's why I've made sure to build from the directory instead of the channels - that should have been enough for purity, should it not? Otherwise I would expect the `doCheck = false` overlay that I created as a reaction to first encountering this to hide the error. I've defined all my overlays via nixpkgs.overlays, there are none in `.config/nixpkgs/overlays`.
-I've also made sure to ťry with both a nix-daemon of version 2.1.3 and 2.2.
-The only idea I have left is the kernel version??
+Signed-off-by: Vincent Demeester <vincent@sbr.pm>
+
+###### Motivation for this change
+
+Bump to latest release
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56881
+base-commit: b36dc66bfea6b0a733cf13bed85d80462d39c736
