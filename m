@@ -1,36 +1,50 @@
-From: "aaronjanse" <aaronjanse@users.noreply.github.com>
+From: "Aaron Janse" <aaron@ajanse.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] protonmail-bridge: 1.1.1-1 -> 1.1.3-1
-Date: Tue, 05 Mar 2019 23:43:26 +0000
-Message-ID: <56926@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] protonmail-bridge: 1.1.1-1 -> 1.1.3-1
+Date: Tue, 05 Mar 2019 23:43:27 +0000
+Message-ID: <56926.patch.a8fccc2dd457@nixpkgs.nixlore.dev>
+In-Reply-To: <56926@nixpkgs.nixlore.dev>
+References: <56926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56926/commits/a8fccc2dd45727cdc3c33c42ff27424756953271
 X-GitHub-Login: aaronjanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes MIME for sending messages. I don't know how to see the changelog again after closing the dialog, but I know the bugfixes included MIME.
-
-With this change, I can now send emails from the Geary email client.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Includes MIME bugfixes
 ---
+ pkgs/applications/networking/protonmail-bridge/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56926
-base-commit: d3ff902e946aa7eed206332c14b7caad06ee233d
+diff --git a/pkgs/applications/networking/protonmail-bridge/default.nix b/pkgs/applications/networking/protonmail-bridge/default.nix
+index 7557f04dc581..eac1acb1e6a3 100644
+--- a/pkgs/applications/networking/protonmail-bridge/default.nix
++++ b/pkgs/applications/networking/protonmail-bridge/default.nix
+@@ -2,7 +2,7 @@
+   libsecret, libGL, libpulseaudio, glib, makeWrapper, makeDesktopItem }:
+ 
+ let
+-  version = "1.1.1-1";
++  version = "1.1.3-1";
+ 
+   description = ''
+     An application that runs on your computer in the background and seamlessly encrypts
+@@ -25,7 +25,7 @@ in stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://protonmail.com/download/protonmail-bridge_${version}_amd64.deb";
+-    sha256 = "148syyz92yqxp2fw18fhflhmdrakxz7cc30va7h0pwysz97gni2p";
++    sha256 = "15kyhyx1v4bb2sqzwq7bqrxxw7g733p5jnsgjqka2ygzg6dl2c5n";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
+@@ -40,7 +40,7 @@ in stdenv.mkDerivation rec {
+     mkdir -p $out/{bin,lib,share/applications}
+     mkdir -p $out/share/{applications,icons/hicolor/scalable/apps}
+ 
+-    cp -r usr/lib/protonmail/bridge/protonmail-bridge{,.sh} $out/lib
++    cp -r usr/lib/protonmail/bridge/protonmail-bridge $out/lib
+     cp usr/share/icons/protonmail/ProtonMail_Bridge.svg $out/share/icons/hicolor/scalable/apps/protonmail-bridge.svg
+     cp ${desktopItem}/share/applications/* $out/share/applications
+ 
