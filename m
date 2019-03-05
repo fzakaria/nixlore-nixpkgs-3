@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openafs: Add support for Linux 5.0 to openafs_1_8
-Date: Tue, 05 Mar 2019 17:12:47 +0000
-Message-ID: <56859.c469767884@nixpkgs.nixlore.dev>
-In-Reply-To: <56859@nixpkgs.nixlore.dev>
-References: <56859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sile: build and install documentation (self test)
+Date: Tue, 05 Mar 2019 17:15:03 +0000
+Message-ID: <56873.r210806976@nixpkgs.nixlore.dev>
+In-Reply-To: <56873@nixpkgs.nixlore.dev>
+References: <56873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56859#issuecomment-469767884
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56873#pullrequestreview-210806976
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build linuxPackages_5_0.openafs_1_8
+The addition of the fonts could be mentioned in the commit message.
