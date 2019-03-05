@@ -1,32 +1,20 @@
-From: "seqizz" <seqizz@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing man pages for passExtensions packages?
-Date: Tue, 05 Mar 2019 09:08:12 +0000
-Message-ID: <56850.c469599502@nixpkgs.nixlore.dev>
-In-Reply-To: <56850@nixpkgs.nixlore.dev>
-References: <56850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fix cairocffi build
+Date: Tue, 05 Mar 2019 09:09:07 +0000
+Message-ID: <56839.c469599811@nixpkgs.nixlore.dev>
+In-Reply-To: <56839@nixpkgs.nixlore.dev>
+References: <56839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56850#issuecomment-469599502
-X-GitHub-Login: seqizz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56839#issuecomment-469599811
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, I realized even my packaged extension has a man page installed, it's not linked to current system's man directory. Do we have a documentation about that? I can scan the extensions and include if documentation is available:
+On Tue, Mar 05, 2019 at 12:29:50AM -0800, Frederik Rietdijk wrote:
+> @GrahamcOfBorg python2.pkgs.cairocffi python3.pkgs.cairocffi
+> 
 
-```
-~> find /nix/store/nmbfax24yjw97mqh0rrqw1zqphhcc24p-pass-genphrase-0.1/   
-/nix/store/nmbfax24yjw97mqh0rrqw1zqphhcc24p-pass-genphrase-0.1/
-/nix/store/nmbfax24yjw97mqh0rrqw1zqphhcc24p-pass-genphrase-0.1/lib
-/nix/store/nmbfax24yjw97mqh0rrqw1zqphhcc24p-pass-genphrase-0.1/lib/password-store
-/nix/store/nmbfax24yjw97mqh0rrqw1zqphhcc24p-pass-genphrase-0.1/lib/password-store/extensions
-/nix/store/nmbfax24yjw97mqh0rrqw1zqphhcc24p-pass-genphrase-0.1/lib/password-store/extensions/genphrase-resources
-/nix/store/nmbfax24yjw97mqh0rrqw1zqphhcc24p-pass-genphrase-0.1/lib/password-store/extensions/genphrase-resources/_phrase.py
-/nix/store/nmbfax24yjw97mqh0rrqw1zqphhcc24p-pass-genphrase-0.1/lib/password-store/extensions/genphrase-resources/eff_large_wordlist.txt
-/nix/store/nmbfax24yjw97mqh0rrqw1zqphhcc24p-pass-genphrase-0.1/lib/password-store/extensions/genphrase.bash
-/nix/store/nmbfax24yjw97mqh0rrqw1zqphhcc24p-pass-genphrase-0.1/share
-/nix/store/nmbfax24yjw97mqh0rrqw1zqphhcc24p-pass-genphrase-0.1/share/man
-/nix/store/nmbfax24yjw97mqh0rrqw1zqphhcc24p-pass-genphrase-0.1/share/man/man1
-/nix/store/nmbfax24yjw97mqh0rrqw1zqphhcc24p-pass-genphrase-0.1/share/man/man1/pass-genphrase.1.gz
-
-```
+FYI cairocffi is 3.5+ library now.
+Probably I should add assert as well.
