@@ -1,35 +1,30 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] build-support/docker: fix the build of tarsum with Go 1.12
-Date: Tue, 05 Mar 2019 18:54:57 +0000
-Message-ID: <56902@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] build-support/docker: fix the build of tarsum with Go 1.12
+Date: Tue, 05 Mar 2019 18:54:58 +0000
+Message-ID: <56902.patch.9b22a51712a8@nixpkgs.nixlore.dev>
+In-Reply-To: <56902@nixpkgs.nixlore.dev>
+References: <56902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56902/commits/9b22a51712a81a14e1f0892bc6d94b7ee9d6d81b
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-In #56500, go was updated to 1.12 and the build of tarsum is now failing.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/docker/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56902
-base-commit: 1aa0980e1a6a0e099e1622aedd821468795de14b
+diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+index 011ff3685093..8d47f1570138 100644
+--- a/pkgs/build-support/docker/default.nix
++++ b/pkgs/build-support/docker/default.nix
+@@ -77,6 +77,7 @@ rec {
+ 
+     cp ${./tarsum.go} tarsum.go
+     export GOPATH=$(pwd)
++    export GOCACHE="$TMPDIR/go-cache"
+     mkdir -p src/github.com/docker/docker/pkg
+     ln -sT ${docker.src}/components/engine/pkg/tarsum src/github.com/docker/docker/pkg/tarsum
+     go build
