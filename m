@@ -1,21 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zram: revert "change default algorithm to zstd" (19.03)
-Date: Tue, 05 Mar 2019 22:12:27 +0000
-Message-ID: <56856.r210948010@nixpkgs.nixlore.dev>
-In-Reply-To: <56856@nixpkgs.nixlore.dev>
-References: <56856@nixpkgs.nixlore.dev>
+Subject: Re: NixOS 19.03 manual does not note changes to kernel configuration
+Date: Tue, 05 Mar 2019 22:14:06 +0000
+Message-ID: <56827.c469879552@nixpkgs.nixlore.dev>
+In-Reply-To: <56827@nixpkgs.nixlore.dev>
+References: <56827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56856#pullrequestreview-210948010
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56827#issuecomment-469879552
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good.
-
-I think cherry-picking to master from 19.03 would be weird though.
-
-Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
+I think we definitely want to put it in the release notes. It's kind of on the edge between Nixpkgs and NixOS but might as well make it available in NixOS release notes.
