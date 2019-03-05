@@ -1,15 +1,23 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dockerTools broken
-Date: Tue, 05 Mar 2019 08:32:05 +0000
-Message-ID: <56209.closed.1551774725@nixpkgs.nixlore.dev>
-In-Reply-To: <56209@nixpkgs.nixlore.dev>
-References: <56209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qgis: 2.18.28 -> 3.4.5
+Date: Tue, 05 Mar 2019 08:33:08 +0000
+Message-ID: <56486.rc262391680@nixpkgs.nixlore.dev>
+In-Reply-To: <56486.rc262262037@nixpkgs.nixlore.dev>
+References: <56486@nixpkgs.nixlore.dev> <56486.rc262262037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56209
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56486#discussion_r262391680
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/applications/gis/grass/default.nix b/pkgs/applications/gis/grass/default.nix
+> @@ -85,7 +85,7 @@ stdenv.mkDerivation {
+>  
+>    meta = {
+>      homepage = http://grass.osgeo.org/;
+> -    description = "GIS software suite used for geospatial data management and analysis, image processing, graphics and maps production, spatial modeling, and visualization";
+> +    description = "A Free and Open Source Geographic Information System";
+
+You are absolutely right… :man_facepalming:
