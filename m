@@ -1,30 +1,35 @@
-From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] build-support/docker: fix the build of tarsum with Go 1.12
-Date: Tue, 05 Mar 2019 18:54:58 +0000
-Message-ID: <56902.patch.9b22a51712a8@nixpkgs.nixlore.dev>
-In-Reply-To: <56902@nixpkgs.nixlore.dev>
-References: <56902@nixpkgs.nixlore.dev>
+Subject: Re: gnutar in the stdenv links against impure frameworks on darwin
+Date: Tue, 05 Mar 2019 18:58:37 +0000
+Message-ID: <56591.c469814505@nixpkgs.nixlore.dev>
+In-Reply-To: <56591@nixpkgs.nixlore.dev>
+References: <56591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56902/commits/9b22a51712a81a14e1f0892bc6d94b7ee9d6d81b
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56591#issuecomment-469814505
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/docker/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Yes, the way impure system frameworks currently work breaks with sandboxing. Anything with impure runtime dependencies will break. I've been using a slightly more relaxed sandbox for a while which avoids this issue.
 
-diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
-index 011ff3685093..8d47f1570138 100644
---- a/pkgs/build-support/docker/default.nix
-+++ b/pkgs/build-support/docker/default.nix
-@@ -77,6 +77,7 @@ rec {
+```
+extra-sandbox-paths = /System/Library/Frameworks /System/Library/PrivateFrameworks /usr/lib /private/tmp /private/var/tmp /usr/bin/env
+```
+
+However this particular case shouldn't be using impure frameworks at all, tar from the stdenv doesn't link against swift-corefoundation for some reason.
+
+```bash
+# pkgs.gnutar
+$ otool -l /nix/store/pcqwzk22fsf4c90fhc5iwayqkhwy6aba-gnutar-1.31/bin/tar
+Load command 15
+          cmd LC_RPATH
+      cmdsize 96
+         path /nix/store/mnr82qqf4pkwbvzpvkzp9lcxb6f0b456-swift-corefoundation/Library/Frameworks (offset 12)
+```
+```bash
+# pkgs.stdenv.__bootPackages.gnutar
+$ otool -l /nix/store/64v13d0ggyw7gy0aym562xnrcvg97vs5-gnutar-1.31/bin/tar
  
-     cp ${./tarsum.go} tarsum.go
-     export GOPATH=$(pwd)
-+    export GOCACHE="$TMPDIR/go-cache"
-     mkdir -p src/github.com/docker/docker/pkg
-     ln -sT ${docker.src}/components/engine/pkg/tarsum src/github.com/docker/docker/pkg/tarsum
-     go build
+```
