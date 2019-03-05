@@ -1,27 +1,36 @@
-From: "johanot" <johanot@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] nixos/kubernetes: stabilize cluster deployment/startup across machines
-Date: Tue, 05 Mar 2019 09:24:47 +0000
-Message-ID: <56789.rc262410120@nixpkgs.nixlore.dev>
-In-Reply-To: <56789.patch.ea6985ffc1af@nixpkgs.nixlore.dev>
-References: <56789@nixpkgs.nixlore.dev> <56789.patch.ea6985ffc1af@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python.pkgs.bpython: correct Exec in bpython.desktop
+Date: Tue, 05 Mar 2019 09:32:40 +0000
+Message-ID: <56872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56789#discussion_r262410120
-X-GitHub-Login: johanot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56872
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/cluster/kubernetes/flannel.nix b/nixos/modules/services/cluster/kubernetes/flannel.nix
-> @@ -91,44 +112,69 @@ in
-> [...]
-> -        apiVersion = "rbac.authorization.k8s.io/v1beta1";
-> -        kind = "ClusterRoleBinding";
-> -        metadata = { name = "flannel"; };
-> -        roleRef = {
-> -          apiGroup = "rbac.authorization.k8s.io";
-> -          kind = "ClusterRole";
-> -          name = "flannel";
-> +    systemd.services.flannel-rbac-bootstrap = mkIf (top.apiserver.enable && (elem "RBAC" top.apiserver.authorizationMode)) {
+###### Motivation for this change
+fixes https://github.com/NixOS/nixpkgs/issues/56831
 
-May I ask why you changed this? Flannel doesn't need RBAC permissions if it doesn't use kubernetes as storage backend, which is why the mkIf previously has a guard for the flannel storage backend option. Futhermore; the addonManager bootstrap addons were used to assign privileges, but you created a separate service - why?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @Soft
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56872
+base-commit: 9b3e5a3aab728e7cea2da12b6db300136604be3a
