@@ -1,15 +1,19 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "artemist" <artemist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wireshark crashes on closing of window
-Date: Tue, 05 Mar 2019 16:32:38 +0000
-Message-ID: <56876.c469750048@nixpkgs.nixlore.dev>
-In-Reply-To: <56876@nixpkgs.nixlore.dev>
-References: <56876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openafs: Add support for Linux 5.0 to openafs_1_8
+Date: Tue, 05 Mar 2019 16:34:36 +0000
+Message-ID: <56859.rc262577915@nixpkgs.nixlore.dev>
+In-Reply-To: <56859.rc262541778@nixpkgs.nixlore.dev>
+References: <56859@nixpkgs.nixlore.dev> <56859.rc262541778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56876#issuecomment-469750048
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56859#discussion_r262577915
+X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-could it be a wireshark bug ? don't happen on unstable. You could try https://github.com/NixOS/nixpkgs/pull/56776
+> diff --git a/pkgs/servers/openafs/1.8/patches/do_settimeofday.patch b/pkgs/servers/openafs/1.8/patches/do_settimeofday.patch
+> @@ -0,0 +1,60 @@
+> +commit aa80f892ec39e2984818090a6bb2047430836ee2
+
+It seems my problem with fetchpatch was assuming `nix-prefetch-url` would give me the right hashes. I've switched to fetchpatch.
