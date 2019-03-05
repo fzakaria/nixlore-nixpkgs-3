@@ -1,33 +1,35 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "woffs" <woffs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocaml: 4.08.0+beta1 -> 4.08.0+beta2
-Date: Tue, 05 Mar 2019 10:53:12 +0000
-Message-ID: <56874.patch.fe7d896f85d3@nixpkgs.nixlore.dev>
-In-Reply-To: <56874@nixpkgs.nixlore.dev>
-References: <56874@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shotcut: 18.12.23 -> 19.02.28
+Date: Tue, 05 Mar 2019 10:53:21 +0000
+Message-ID: <56875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56874/commits/fe7d896f85d3c8b25097c3e582118f6b6835eff2
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56875
+X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/ocaml/4.08.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+fixes build with qt 5.12, apparently
 
-diff --git a/pkgs/development/compilers/ocaml/4.08.nix b/pkgs/development/compilers/ocaml/4.08.nix
-index c6d0a114974f..92b2badf6a4c 100644
---- a/pkgs/development/compilers/ocaml/4.08.nix
-+++ b/pkgs/development/compilers/ocaml/4.08.nix
-@@ -1,8 +1,8 @@
- import ./generic.nix {
-   major_version = "4";
-   minor_version = "08";
--  patch_version = "0+beta1";
--  sha256 = "1jgvp4pyhrg27wqpsx88kacw3ymjiz44nms9lzbh5s8pp05z5f5f";
-+  patch_version = "0+beta2";
-+  sha256 = "1ngsrw74f3hahzsglxkrdxzv86bkmpsiaaynnzjwfwyzvy8sqrac";
- 
-   # If the executable is stripped it does not work
-   dontStrip = true;
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56875
+base-commit: bf444fd4426dcecda07ba8477a9332cfc479fb3c
