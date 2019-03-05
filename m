@@ -1,48 +1,61 @@
 From: "Ioannis Koutras" <ioannis.koutras@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] fixup! libfilezilla: 0.13.0 -> 0.15.1
-Date: Tue, 05 Mar 2019 13:59:54 +0000
-Message-ID: <56883.patch.614c2936fdde@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] fixup! filezilla: 3.31.0 -> 3.40.0
+Date: Tue, 05 Mar 2019 13:59:55 +0000
+Message-ID: <56883.patch.ffb1627dc034@nixpkgs.nixlore.dev>
 In-Reply-To: <56883@nixpkgs.nixlore.dev>
 References: <56883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56883/commits/614c2936fddec84d0dc15c4ad139a6756963d334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56883/commits/ffb1627dc034033ea1abc8c31c558ec8994b350c
 X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libfilezilla/default.nix            | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+ .../networking/ftp/filezilla/default.nix      | 22 +++++++++----------
+ 1 file changed, 10 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/libraries/libfilezilla/default.nix b/pkgs/development/libraries/libfilezilla/default.nix
-index cf83f539bfa2..ee44ffc74405 100644
---- a/pkgs/development/libraries/libfilezilla/default.nix
-+++ b/pkgs/development/libraries/libfilezilla/default.nix
-@@ -1,19 +1,16 @@
--{ stdenv, fetchsvn, autoconf, automake, libtool, nettle, pkgconfig }:
-+{ stdenv, fetchurl, pkgconfig, nettle }:
+diff --git a/pkgs/applications/networking/ftp/filezilla/default.nix b/pkgs/applications/networking/ftp/filezilla/default.nix
+index 5a11c66dc4d9..58544c5b1c2f 100644
+--- a/pkgs/applications/networking/ftp/filezilla/default.nix
++++ b/pkgs/applications/networking/ftp/filezilla/default.nix
+@@ -1,28 +1,26 @@
+-{ stdenv, fetchsvn, autoconf, automake, libtool
+-,  dbus, gnutls, wxGTK30, libidn, tinyxml, gettext
+-, pkgconfig, xdg_utils, gtk2, sqlite, pugixml, libfilezilla, nettle }:
++{ stdenv, fetchurl, dbus, gnutls, wxGTK30, libidn, tinyxml, gettext
++, pkgconfig, xdg_utils, sqlite, pugixml, libfilezilla }:
  
  stdenv.mkDerivation rec {
-   name = "libfilezilla-${version}";
-   version = "0.15.1";
+   name = "filezilla-${version}";
+   version = "3.40.0";
  
 -  src = fetchsvn {
--    url = "https://svn.filezilla-project.org/svn/libfilezilla/tags/${version}";
--    sha256 = "0nhi75rr0hzql7533i78bkvnrjgh0dv5g5vfwfidjkli2xk9i867";
+-    url = "https://svn.filezilla-project.org/svn/FileZilla3/tags/${version}";
+-    sha256 = "0sxik1kjyjbpjkf74yzp9lmi6sxmrqqd3a2y3nz7ampyr1ayv5dz";
 +  src = fetchurl {
-+    url = "https://download.filezilla-project.org/libfilezilla/${name}.tar.bz2";
-+    sha256 = "17zlhw5b1a7jzh50cbpy2is3sps5lnzch5yf9qm7mwrviw9c8j10";
++    url = "https://download.filezilla-project.org/client/FileZilla_${version}_src.tar.bz2";
++    sha256 = "11b0410fcwrahq5dd7ph10bc09m62sxra4bjp0kj5gph822s0v63";
    };
  
--  buildInputs = [ autoconf automake libtool nettle pkgconfig ];
--
+   configureFlags = [
+     "--disable-manualupdatecheck"
++    "--disable-autoupdatecheck"
+   ];
+ 
+-  nativeBuildInputs = [ autoconf automake libtool pkgconfig ];
++  nativeBuildInputs = [ pkgconfig gettext ];
+   buildInputs = [
+-    dbus gnutls wxGTK30 libidn tinyxml gettext xdg_utils gtk2 sqlite
+-    pugixml libfilezilla nettle ];
++    dbus gnutls wxGTK30 libidn tinyxml xdg_utils wxGTK30.gtk sqlite
++    pugixml libfilezilla ];
+ 
 -  preConfigure = ''
 -    autoreconf -i
 -    '';
-+  nativeBuildInputs = [ pkgconfig ];
-+  buildInputs = [ nettle ];
++  enableParallelBuilding = true;
  
    meta = with stdenv.lib; {
-     homepage = https://lib.filezilla-project.org/;
+     homepage = https://filezilla-project.org/;
