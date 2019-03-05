@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/mate: cleanup
-Date: Tue, 05 Mar 2019 02:43:56 +0000
-Message-ID: <56774.rc262328514@nixpkgs.nixlore.dev>
+Date: Tue, 05 Mar 2019 02:45:24 +0000
+Message-ID: <56774.rc262328822@nixpkgs.nixlore.dev>
 In-Reply-To: <56774.rc262244237@nixpkgs.nixlore.dev>
 References: <56774@nixpkgs.nixlore.dev> <56774.rc262244237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56774#discussion_r262328514
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56774#discussion_r262328822
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -        # Update user dirs as described in http://freedesktop.org/wiki/Software/xdg-user-dirs/
 > -        ${pkgs.xdg-user-dirs}/bin/xdg-user-dirs-update
 
-Hmm, checking out https://freedesktop.org/wiki/Software/xdg-user-dirs/ it seems that that update thing will also localize these directories and do some more stuff.
+Yep, I've done the same for plasma https://github.com/NixOS/nixpkgs/pull/56553
