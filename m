@@ -1,17 +1,35 @@
-From: "artemist" <artemist@users.noreply.github.com>
+From: "stephengroat" <stephengroat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openafs: Add support for Linux 5.0 to openafs_1_8
-Date: Tue, 05 Mar 2019 04:08:13 +0000
-Message-ID: <56859.c469529501@nixpkgs.nixlore.dev>
-In-Reply-To: <56859@nixpkgs.nixlore.dev>
-References: <56859@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] terraform-providers.segment: init at 0.2.0
+Date: Tue, 05 Mar 2019 04:32:31 +0000
+Message-ID: <56865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56859#issuecomment-469529501
-X-GitHub-Login: artemist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56865
+X-GitHub-Login: stephengroat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build linuxPackages_5_0.openafs_1_8
+###### Motivation for this change
 
-Edit, oops, I can't do this. Can someone else run this for me?
+add segment terraform provider
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56865
+base-commit: d45ba336b28661b16e6c8bb027bb68ba4e62c1c6
