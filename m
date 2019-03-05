@@ -1,19 +1,37 @@
-From: "CrazedProgrammer" <CrazedProgrammer@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS 19.03 manual does not note changes to kernel configuration
-Date: Tue, 05 Mar 2019 14:25:21 +0000
-Message-ID: <56827.c469698691@nixpkgs.nixlore.dev>
-In-Reply-To: <56827@nixpkgs.nixlore.dev>
-References: <56827@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode: patch vscode wrapper to use predetermined path
+Date: Tue, 05 Mar 2019 14:25:48 +0000
+Message-ID: <56885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56827#issuecomment-469698691
-X-GitHub-Login: CrazedProgrammer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56885
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I understand, thanks for the response. Now that I look at it, the previous incompatible changes in 18.09 (extraConfig -> structuredExtraConfig) weren't mentioned in the release notes for 18.09 either.
+###### Motivation for this change
 
-This is how I got it working again in my config, in case anyone's interested: https://github.com/CrazedProgrammer/nix/commit/2d13a24bdb0ba2cf346d9fb57d435c0492b87cf7.
+Currently, vscode fails to start with:
+```
+/nix/store/b835qr7gcvf86vmb54dchwcnsckalv6s-vscode-1.31.1/bin/.code-wrapped: line 35: /nix/store/b835qr7gcvf86vmb54dchwcnsckalv6s-vscode-1.31.1/lib/vscode/bin/../code: No such file or directory
+```
+###### Things done
 
-Should this issue be closed?
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56885
+base-commit: f8039e1425985d81fe4f6f6e3f55727bf3f4513a
