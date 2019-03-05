@@ -1,15 +1,67 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mapnik: Fix build
-Date: Tue, 05 Mar 2019 22:20:36 +0000
-Message-ID: <56845.merged.1551824436@nixpkgs.nixlore.dev>
-In-Reply-To: <56845@nixpkgs.nixlore.dev>
-References: <56845@nixpkgs.nixlore.dev>
+Subject: Flit command not found when buildPythonPackage format='flit'
+Date: Tue, 05 Mar 2019 22:24:04 +0000
+Message-ID: <56917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56845
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56917
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a23bf67c2af64915f5a6469f72f3d4862d4b9f4a.
+## Issue description
+
+I am getting an error when using the most recent of nixpkgs with building flit packages. I get the following error (also this is not the first time I've had the error). 
+
+```
+/nix/store/63karsgdg7fm3q0if4zfd7apbd8ac1ci-stdenv-linux/setup: line 1312: flit: command not found
+```
+
+Looking at https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/interpreters/python/build-python-package-flit.nix we see the following build process.
+
+```
+buildPhase = attrs.buildPhase or ''
+    runHook preBuild
+    flit build --format wheel
+    runHook postBuild
+  '';
+```
+
+This fixed the issue for me but I am not sure if it is the correct approach
+
+```
+buildPhase = attrs.buildPhase or ''
+    runHook preBuild
+    ${python.interpreter} -m flit build --format wheel
+    runHook postBuild
+  '';
+```
+
+
+The example where I got this to fail (you won't be able to run this...)
+
+```
+  tableau = pythonPackages.buildPythonPackage rec {
+    name = "tableau";
+    format = "flit";
+
+    src = builtins.filterSource
+             (path: _: !builtins.elem  (builtins.baseNameOf path) [".git" "result"])
+             ./.;
+
+    checkInputs = testRequirements;
+    propagatedBuildInputs = buildRequirements;
+
+    buildPhase = ''
+      ${pythonPackages.python.interpreter} -m flit build --format wheel
+    '';
+
+    checkPhase = ''
+      pytest --ignore=tests/test_reader.py
+    '';
+  };
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/56917
