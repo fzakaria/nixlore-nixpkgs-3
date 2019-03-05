@@ -1,15 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.gcovr: Fix build
-Date: Tue, 05 Mar 2019 01:15:39 +0000
-Message-ID: <56851.c469494293@nixpkgs.nixlore.dev>
-In-Reply-To: <56851@nixpkgs.nixlore.dev>
-References: <56851@nixpkgs.nixlore.dev>
+Subject: Re: Zero Hydra Failures: 19.03 edition
+Date: Tue, 05 Mar 2019 01:21:51 +0000
+Message-ID: <56826.c469495710@nixpkgs.nixlore.dev>
+In-Reply-To: <56826@nixpkgs.nixlore.dev>
+References: <56826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56851#issuecomment-469494293
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56826#issuecomment-469495710
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you also use the `https` url for the homepage?
+`pythonPackages.thumbor` is broken as it's incompatible with `numpy` 1.16, however [there's an upstream fix](https://github.com/thumbor/thumbor/pull/1171).
+
+It's transitively broken on master, I'm currently lookingi nto the build issues.
