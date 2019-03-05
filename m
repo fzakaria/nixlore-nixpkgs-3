@@ -1,69 +1,37 @@
-From: "baracoder" <baracoder@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: smartgithg: install_freedesktop_items.sh: Permission denied
-Date: Tue, 05 Mar 2019 11:48:18 +0000
-Message-ID: <56878@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] minikube: 0.30.0 -> 0.35.0
+Date: Tue, 05 Mar 2019 12:17:25 +0000
+Message-ID: <56879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56878
-X-GitHub-Login: baracoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56879
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Signed-off-by: Vincent Demeester <vincent@sbr.pm>
 
-The same build worked before. Now the bundled script is not executable. I would know a workaround, but I would like to know why it stopped working.
+###### Motivation for this change
 
-I will try to bisect it when I have time today
+Bump to latest version (k8s bump to 1.13.2)
 
-### Steps to reproduce
+###### Things done
 
-1. Checkout master branch of nixpkgs
-2. Try to build `smartgithg`
-```
-nix-build /path/to/nixpkgs -A smartgithg --arg config '{ allowUnfree = true; }'
-...
-/nix/store/63karsgdg7fm3q0if4zfd7apbd8ac1ci-stdenv-linux/setup: line 1299: /nix/store/kzlgjv3xscc9g6ix38lflh1gz6hghvhn-install_freedesktop_items.sh: Permission denied
-builder for '/nix/store/49f6csj2dyasslg9fxrkb2slpf1ay8xc-smartgithg-18.2.4.drv' failed with exit code 126
-error: build of '/nix/store/49f6csj2dyasslg9fxrkb2slpf1ay8xc-smartgithg-18.2.4.drv' failed
-```
-The script is executable:
-```
-ls -l ./pkgs/applications/version-management/smartgithg
-total 8
--rw-r--r-- 1 bara bara 1910 Mar  5 10:40 default.nix
--rwxr-xr-x 1 bara bara  524 Mar  5 10:40 install_freedesktop_items.sh
-```
-
-The stored file isn't
-```
-ls -l /nix/store/kzlgjv3xscc9g6ix38lflh1gz6hghvhn-install_freedesktop_items.sh
--r--r--r-- 1 root root 582 Jan  1  1970 /nix/store/kzlgjv3xscc9g6ix38lflh1gz6hghvhn-install_freedesktop_items.sh
-```
-
-The file is added like this
-```
-    install_freedesktop_items = substituteAll {
-      inherit (stdenv) shell;
-      src = ./install_freedesktop_items.sh;
-    };
-
-```
-and then referenced in the build script
-```
-    ${install_freedesktop_items} "${pkg_path}/bin" "$out"
-```
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.20.7, NixOS, 19.03pre169108.36f31600749 (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2`
- - channels(bara): `""`
- - channels(root): `"nixos-19.03pre169108.36f31600749, nixos-unstable"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/56878
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56879
+base-commit: 0b76b2d2af79d666aa7dcd4552abd574c7c1e7d9
