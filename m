@@ -1,83 +1,35 @@
-From: "Graham Christensen" <graham@grahamc.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] references-by-popularity: cache computation to avoid memory bloat
-Date: Tue, 05 Mar 2019 22:32:08 +0000
-Message-ID: <56918.patch.09362bc3e88f@nixpkgs.nixlore.dev>
-In-Reply-To: <56918@nixpkgs.nixlore.dev>
-References: <56918@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Closure graph memory (18.09)
+Date: Tue, 05 Mar 2019 22:35:50 +0000
+Message-ID: <56919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56918/commits/09362bc3e88f7e78953bcd312b6bd86191ce4d65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56919
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On very large graphs (14k+ paths), we'd end up with a massive in
-memory tree of mostly duplication.
+###### Motivation for this change
 
-We can safely cache trees and point back to them later, saving
-memory.
+Backport https://github.com/NixOS/nixpkgs/pull/56918
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- .../references-by-popularity/closure-graph.py | 34 ++++++++++++++++---
- 1 file changed, 30 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/build-support/references-by-popularity/closure-graph.py b/pkgs/build-support/references-by-popularity/closure-graph.py
-index 145ba1bc9b3f..579f3b041fa8 100644
---- a/pkgs/build-support/references-by-popularity/closure-graph.py
-+++ b/pkgs/build-support/references-by-popularity/closure-graph.py
-@@ -338,11 +338,23 @@ class TestMakeLookup(unittest.TestCase):
- #                   /nix/store/tux: {}
- #   }
- # }
-+subgraphs_cache = {}
- def make_graph_segment_from_root(root, lookup):
-+    global subgraphs_cache
-     children = {}
-     for ref in lookup[root]:
--        debug("Making graph segments on {}".format(ref))
--        children[ref] = make_graph_segment_from_root(ref, lookup)
-+        # make_graph_segment_from_root is a pure function, and will
-+        # always return the same result based on a given input. Thus,
-+        # cache computation.
-+        #
-+        # Python's assignment will use a pointer, preventing memory
-+        # bloat for large graphs.
-+        if ref not in subgraphs_cache:
-+            debug("Subgraph Cache miss on {}".format(ref))
-+            subgraphs_cache[ref] = make_graph_segment_from_root(ref, lookup)
-+        else:
-+            debug("Subgraph Cache hit on {}".format(ref))
-+        children[ref] = subgraphs_cache[ref]
-     return children
- 
- class TestMakeGraphSegmentFromRoot(unittest.TestCase):
-@@ -393,13 +405,27 @@ class TestMakeGraphSegmentFromRoot(unittest.TestCase):
- #   /nix/store/baz: 4
- #   /nix/store/tux: 6
- # ]
-+popularity_cache = {}
- def graph_popularity_contest(full_graph):
-+    global popularity_cache
-     popularity = defaultdict(int)
-     for path, subgraph in full_graph.items():
--        debug("Calculating popularity under {}".format(path))
-         popularity[path] += 1
--        subcontest = graph_popularity_contest(subgraph)
-+        # graph_popularity_contest is a pure function, and will
-+        # always return the same result based on a given input. Thus,
-+        # cache computation.
-+        #
-+        # Python's assignment will use a pointer, preventing memory
-+        # bloat for large graphs.
-+        if path not in popularity_cache:
-+            debug("Popularity Cache miss on {}", path)
-+            popularity_cache[path] = graph_popularity_contest(subgraph)
-+        else:
-+            debug("Popularity Cache hit on {}", path)
-+
-+        subcontest = popularity_cache[path]
-         for subpath, subpopularity in subcontest.items():
-+            debug("Calculating popularity for {}", subpath)
-             popularity[subpath] += subpopularity + 1
- 
-     return popularity
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56919
+base-commit: 343abf7730fb4ea5046a60a553720004e6789d54
