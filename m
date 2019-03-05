@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Request for `nix-build` to have a flag that disables the `checkPhase`.
-Date: Tue, 05 Mar 2019 08:47:27 +0000
-Message-ID: <55425.c469592676@nixpkgs.nixlore.dev>
-In-Reply-To: <55425@nixpkgs.nixlore.dev>
-References: <55425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thinkfan: add option for libatasmart support
+Date: Tue, 05 Mar 2019 10:29:03 +0000
+Message-ID: <55142.c469627788@nixpkgs.nixlore.dev>
+In-Reply-To: <55142@nixpkgs.nixlore.dev>
+References: <55142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55425#issuecomment-469592676
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55142#issuecomment-469627788
+X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@CMCDragonkai please check the Nix manual...
+I have been using this to keep my NAS hard drives nice and cool for a while now and it works just fine.
+
+@Infinisil and @domenkozar, is there any chance to see this merged?
