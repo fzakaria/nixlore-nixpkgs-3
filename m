@@ -1,37 +1,66 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "Patrick Hilhorst" <git@hilhorst.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode: patch vscode wrapper to use predetermined path
-Date: Tue, 05 Mar 2019 14:25:48 +0000
-Message-ID: <56885@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode: patch vscode wrapper to use predetermined path
+Date: Tue, 05 Mar 2019 14:25:49 +0000
+Message-ID: <56885.patch.55aea6cf517b@nixpkgs.nixlore.dev>
+In-Reply-To: <56885@nixpkgs.nixlore.dev>
+References: <56885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56885/commits/55aea6cf517b8001e5ffba7d4e9e1b1ab3d33c0f
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Currently, vscode fails to start with:
-```
-/nix/store/b835qr7gcvf86vmb54dchwcnsckalv6s-vscode-1.31.1/bin/.code-wrapped: line 35: /nix/store/b835qr7gcvf86vmb54dchwcnsckalv6s-vscode-1.31.1/lib/vscode/bin/../code: No such file or directory
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../editors/vscode/Absolute_VSCODE_PATH.patch | 24 +++++++++++++++++++
+ pkgs/applications/editors/vscode/default.nix  |  5 ++++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/applications/editors/vscode/Absolute_VSCODE_PATH.patch
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56885
-base-commit: f8039e1425985d81fe4f6f6e3f55727bf3f4513a
+diff --git a/pkgs/applications/editors/vscode/Absolute_VSCODE_PATH.patch b/pkgs/applications/editors/vscode/Absolute_VSCODE_PATH.patch
+new file mode 100644
+index 000000000000..6e0e5c927616
+--- /dev/null
++++ b/pkgs/applications/editors/vscode/Absolute_VSCODE_PATH.patch
+@@ -0,0 +1,24 @@
++diff --git a/resources/linux/bin/code.sh b/resources/linux/bin/code.sh
++index 55f50b6f1c..3552f0c4fa 100755
++--- a/bin/code
+++++ b/bin/code
++@@ -17,18 +17,7 @@ if [ "$(id -u)" = "0" ]; then
++ 	fi
++ fi
++ 
++-if [ ! -L $0 ]; then
++-	# if path is not a symlink, find relatively
++-	VSCODE_PATH="$(dirname $0)/.."
++-else
++-	if which readlink >/dev/null; then
++-		# if readlink exists, follow the symlink and find relatively
++-		VSCODE_PATH="$(dirname $(readlink -f $0))/.."
++-	else
++-		# else use the standard install location
++-		VSCODE_PATH="/usr/share/code"
++-	fi
++-fi
+++VSCODE_PATH="@out@/lib/vscode/"
++ 
++ ELECTRON="$VSCODE_PATH/@@NAME@@"
++ CLI="$VSCODE_PATH/resources/app/out/cli.js"
+diff --git a/pkgs/applications/editors/vscode/default.nix b/pkgs/applications/editors/vscode/default.nix
+index 78d7d96d3961..317c4a7e0472 100644
+--- a/pkgs/applications/editors/vscode/default.nix
++++ b/pkgs/applications/editors/vscode/default.nix
+@@ -87,6 +87,11 @@ in
+     dontBuild = true;
+     dontConfigure = true;
+ 
++    patchPhase = ''
++      substituteAll ${./Absolute_VSCODE_PATH.patch} ../Absolute_VSCODE_PATH.patch
++      patch -p1 ../Absolute_VSCODE_PATH.patch
++    '';
++
+     installPhase =
+       if system == "x86_64-darwin" then ''
+         mkdir -p $out/lib/vscode $out/bin
