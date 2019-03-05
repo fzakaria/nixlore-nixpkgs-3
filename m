@@ -1,39 +1,36 @@
 From: "Alexandre Mazari" <scaroo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] zoneminder: fix initial database creation
-Date: Tue, 05 Mar 2019 16:03:03 +0000
-Message-ID: <56889.patch.028c9b3ed269@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] zoneminder: Fix mysql username to match unix username
+Date: Tue, 05 Mar 2019 16:03:04 +0000
+Message-ID: <56889.patch.cc41d73bbc8d@nixpkgs.nixlore.dev>
 In-Reply-To: <56889@nixpkgs.nixlore.dev>
 References: <56889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56889/commits/028c9b3ed26926fd647de3e5dfbe5bc15b0ada02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56889/commits/cc41d73bbc8d3b2894b20ac61f5d01533456e813
 X-GitHub-Login: amazari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Move initialDatabases directive from the 'ensureUsers' scope to the correct outer 'mysql' one.
+When database.createLocally is used, a mysql user is created with the ensureUsers directive.
+It ensures that the unix user with the name provided exists and can connect to MySQL through socket.
+Thus, the MySQL username used by php/perl scripts must match the unix user owning the server PID.
+
+This patch sets the default mysql to 'zoneminder' instead of 'zmuser'.
 ---
- nixos/modules/services/misc/zoneminder.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/services/misc/zoneminder.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/misc/zoneminder.nix b/nixos/modules/services/misc/zoneminder.nix
-index ae7de7850d9f..225123b7f1ed 100644
+index 225123b7f1ed..d3eebb3d6717 100644
 --- a/nixos/modules/services/misc/zoneminder.nix
 +++ b/nixos/modules/services/misc/zoneminder.nix
-@@ -205,12 +205,12 @@ in {
- 
-       mysql = lib.mkIf cfg.database.createLocally {
-         ensureDatabases = [ cfg.database.name ];
-+        initialDatabases = [{
-+          inherit (cfg.database) name; schema = "${pkg}/share/zoneminder/db/zm_create.sql";
-+        }];
-         ensureUsers = [{
-           name = cfg.database.username;
-           ensurePermissions = { "${cfg.database.name}.*" = "ALL PRIVILEGES"; };
--          initialDatabases = [
--            { inherit (cfg.database) name; schema = "${pkg}/share/zoneminder/db/zm_create.sql"; }
--          ];
-         }];
-       };
+@@ -49,7 +49,7 @@ let
+     # Database
+     ZM_DB_TYPE=mysql
+     ZM_DB_HOST=${cfg.database.host}
+-    ZM_DB_NAME=${cfg.database.name}
++    ZM_DB_NAME=${if cfg.database.createLocally user else cfg.database.name}
+     ZM_DB_USER=${cfg.database.username}
+     ZM_DB_PASS=${cfg.database.password}
  
