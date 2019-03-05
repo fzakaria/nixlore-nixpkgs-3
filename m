@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mapnik: Fix build
-Date: Tue, 05 Mar 2019 22:25:37 +0000
-Message-ID: <56845.c469883138@nixpkgs.nixlore.dev>
-In-Reply-To: <56845@nixpkgs.nixlore.dev>
-References: <56845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minishift: 1.31.0 -> 1.32.0
+Date: Tue, 05 Mar 2019 22:26:26 +0000
+Message-ID: <56881.merged.1551824786@nixpkgs.nixlore.dev>
+In-Reply-To: <56881@nixpkgs.nixlore.dev>
+References: <56881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56845#issuecomment-469883138
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56881
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported to 19.03 in 4933ebf8194475676ce04e076122c1998915ca06
+Merged into master as d098f1311e0cca2878d33ab47c7cf73a236aaa92.
