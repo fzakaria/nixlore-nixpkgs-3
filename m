@@ -1,23 +1,43 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "artemist" <artemist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/mate: cleanup
-Date: Tue, 05 Mar 2019 02:45:24 +0000
-Message-ID: <56774.rc262328822@nixpkgs.nixlore.dev>
-In-Reply-To: <56774.rc262244237@nixpkgs.nixlore.dev>
-References: <56774@nixpkgs.nixlore.dev> <56774.rc262244237@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] openafs: fix OpenAFS 1.6 on Linux 4.20
+Date: Tue, 05 Mar 2019 03:19:41 +0000
+Message-ID: <56862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56774#discussion_r262328822
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56862
+X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/desktop-managers/mate.nix b/nixos/modules/services/x11/desktop-managers/mate.nix
-> @@ -78,9 +75,6 @@ in
->          # Add mate-control-center paths to some XDG variables because its schemas are needed by mate-settings-daemon, and mate-settings-daemon is a dependency for mate-control-center (that is, they are mutually recursive)
->          ${addToXDGDirs pkgs.mate.mate-control-center}
->  
-> -        # Update user dirs as described in http://freedesktop.org/wiki/Software/xdg-user-dirs/
-> -        ${pkgs.xdg-user-dirs}/bin/xdg-user-dirs-update
+###### Motivation for this change
+I have been requested to add linuxPackages_latest support to OpenAFS 1.6. I found working patches, although not enough for 5.0
 
-Yep, I've done the same for plasma https://github.com/NixOS/nixpkgs/pull/56553
+###### Things done
+This patch cherry-picks commits from the OpenAFS git repository using
+`git show` to add support for Linux 4.20 for OpenAFS 1.6.
+
+There do not seem to be patches in the Git repository for full Linux 5.0
+support, although I have added the ones which exist so far.
+
+This patch has been tested on Linux 4.4, 4.14, 4.20, and is confirmed to
+fail on Linux 5.0. It does not change the drv of the openafs package,
+only linuxPackages_*.openafs.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56862
+base-commit: 6ab2aea0035a3540feb126b72b0568b874b97225
