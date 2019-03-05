@@ -1,19 +1,35 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: patch vscode wrapper to use predetermined path
-Date: Tue, 05 Mar 2019 22:35:54 +0000
-Message-ID: <56885.rc262720521@nixpkgs.nixlore.dev>
-In-Reply-To: <56885.patch.55aea6cf517b@nixpkgs.nixlore.dev>
-References: <56885@nixpkgs.nixlore.dev> <56885.patch.55aea6cf517b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Closure graph memory (19.03)
+Date: Tue, 05 Mar 2019 22:36:15 +0000
+Message-ID: <56920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56885#discussion_r262720521
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56920
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/Absolute_VSCODE_PATH.patch b/pkgs/applications/editors/vscode/Absolute_VSCODE_PATH.patch
-> @@ -0,0 +1,24 @@
-> +diff --git a/resources/linux/bin/code.sh b/resources/linux/bin/code.sh
+###### Motivation for this change
 
-This isn't a source build, so this patch will have no effect.
+Backport https://github.com/NixOS/nixpkgs/pull/56918
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56920
+base-commit: 4933ebf8194475676ce04e076122c1998915ca06
