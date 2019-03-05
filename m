@@ -1,27 +1,32 @@
-From: "johanot" <johanot@users.noreply.github.com>
+From: "seqizz" <seqizz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] nixos/kubernetes: stabilize cluster deployment/startup across machines
-Date: Tue, 05 Mar 2019 09:08:10 +0000
-Message-ID: <56789.rc262403827@nixpkgs.nixlore.dev>
-In-Reply-To: <56789.patch.e3a80ebc40c9@nixpkgs.nixlore.dev>
-References: <56789@nixpkgs.nixlore.dev> <56789.patch.e3a80ebc40c9@nixpkgs.nixlore.dev>
+Subject: Re: Missing man pages for passExtensions packages?
+Date: Tue, 05 Mar 2019 09:08:12 +0000
+Message-ID: <56850.c469599502@nixpkgs.nixlore.dev>
+In-Reply-To: <56850@nixpkgs.nixlore.dev>
+References: <56850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56789#discussion_r262403827
-X-GitHub-Login: johanot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56850#issuecomment-469599502
+X-GitHub-Login: seqizz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/cluster/kubernetes/pki.nix b/nixos/modules/services/cluster/kubernetes/pki.nix
-> @@ -186,14 +236,18 @@ in
-> [...]
-> +          }}
->          fi
->        '')
->        ];
->        serviceConfig = {
-> -        RestartSec = "10s";
-> +        TimeoutSec = "500";
-> +        RestartSec = "1s";
+Hmm, I realized even my packaged extension has a man page installed, it's not linked to current system's man directory. Do we have a documentation about that? I can scan the extensions and include if documentation is available:
 
-Do we really want this to try and restart every second without no `StartLimit` or anything?
+```
+~> find /nix/store/nmbfax24yjw97mqh0rrqw1zqphhcc24p-pass-genphrase-0.1/   
+/nix/store/nmbfax24yjw97mqh0rrqw1zqphhcc24p-pass-genphrase-0.1/
+/nix/store/nmbfax24yjw97mqh0rrqw1zqphhcc24p-pass-genphrase-0.1/lib
+/nix/store/nmbfax24yjw97mqh0rrqw1zqphhcc24p-pass-genphrase-0.1/lib/password-store
+/nix/store/nmbfax24yjw97mqh0rrqw1zqphhcc24p-pass-genphrase-0.1/lib/password-store/extensions
+/nix/store/nmbfax24yjw97mqh0rrqw1zqphhcc24p-pass-genphrase-0.1/lib/password-store/extensions/genphrase-resources
+/nix/store/nmbfax24yjw97mqh0rrqw1zqphhcc24p-pass-genphrase-0.1/lib/password-store/extensions/genphrase-resources/_phrase.py
+/nix/store/nmbfax24yjw97mqh0rrqw1zqphhcc24p-pass-genphrase-0.1/lib/password-store/extensions/genphrase-resources/eff_large_wordlist.txt
+/nix/store/nmbfax24yjw97mqh0rrqw1zqphhcc24p-pass-genphrase-0.1/lib/password-store/extensions/genphrase.bash
+/nix/store/nmbfax24yjw97mqh0rrqw1zqphhcc24p-pass-genphrase-0.1/share
+/nix/store/nmbfax24yjw97mqh0rrqw1zqphhcc24p-pass-genphrase-0.1/share/man
+/nix/store/nmbfax24yjw97mqh0rrqw1zqphhcc24p-pass-genphrase-0.1/share/man/man1
+/nix/store/nmbfax24yjw97mqh0rrqw1zqphhcc24p-pass-genphrase-0.1/share/man/man1/pass-genphrase.1.gz
+
+```
