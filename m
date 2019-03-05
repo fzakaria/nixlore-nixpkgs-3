@@ -1,17 +1,33 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] module system: revert "remove types.optionSet", just deprecate
-Date: Tue, 05 Mar 2019 00:03:55 +0000
-Message-ID: <56857.c469478242@nixpkgs.nixlore.dev>
-In-Reply-To: <56857@nixpkgs.nixlore.dev>
-References: <56857@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] arx-libertatis: 2018-08-26 -> 2019-02-16
+Date: Tue, 05 Mar 2019 00:08:50 +0000
+Message-ID: <56858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56857#issuecomment-469478242
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56858
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd much rather see NixOps just cherry-pick the fix in a new release really. My intuition is that the cost of keeping technical debt in nixpkgs for 3 releases will be much higher than the cost of doing a point release for NixOps and getting that in 19.03.
+###### Motivation for this change
+Regular update + fix for #56826 
 
-Is there anyone with NixOps commit rights who could take care of that? I've tried getting a hold of someone on https://github.com/NixOS/nixops/pull/1088#issuecomment-469007594 but no replies so far.
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested by played the demo
+- [x] Tested compilation of all pkgs that depend on this change (none)
+- [x] Tested execution of all binary files
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56858
+base-commit: bc85062aa13530f233268dc3bc348e616ea6439b
