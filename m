@@ -1,39 +1,87 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] references-by-popularity: get a handle on memory usage
-Date: Tue, 05 Mar 2019 22:32:06 +0000
-Message-ID: <56918@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] references-by-popularity: create debug output
+Date: Tue, 05 Mar 2019 22:32:07 +0000
+Message-ID: <56918.patch.54826e7471fb@nixpkgs.nixlore.dev>
+In-Reply-To: <56918@nixpkgs.nixlore.dev>
+References: <56918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56918/commits/54826e7471fb5c8ccfff47fd0389f7a89ec3b67d
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-On very large graphs (~15k paths in this case) which have substantially sized subgraphs which are referred to many times, it is possible for the current code to OOM at the subgraph calculation phase:
-
-![image](https://user-images.githubusercontent.com/76716/53842069-73016580-3f6c-11e9-8b30-e87ab6621495.png)
-
-This PR adds memoization to the subgraph calculation, allowing the algorithm to complete even on very large graphs within a reasonable time.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../references-by-popularity/closure-graph.py | 23 ++++++++++++++++++-
+ 1 file changed, 22 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56918
-base-commit: d098f1311e0cca2878d33ab47c7cf73a236aaa92
+diff --git a/pkgs/build-support/references-by-popularity/closure-graph.py b/pkgs/build-support/references-by-popularity/closure-graph.py
+index d67a5dfcf140..145ba1bc9b3f 100644
+--- a/pkgs/build-support/references-by-popularity/closure-graph.py
++++ b/pkgs/build-support/references-by-popularity/closure-graph.py
+@@ -117,6 +117,17 @@ import unittest
+ from pprint import pprint
+ from collections import defaultdict
+ 
++
++def debug(msg, *args, **kwargs):
++    if False:
++        print(
++            "DEBUG: {}".format(
++                msg.format(*args, **kwargs)
++            ),
++            file=sys.stderr
++        )
++
++
+ # Find paths in the original dataset which are never referenced by
+ # any other paths
+ def find_roots(closures):
+@@ -330,6 +341,7 @@ class TestMakeLookup(unittest.TestCase):
+ def make_graph_segment_from_root(root, lookup):
+     children = {}
+     for ref in lookup[root]:
++        debug("Making graph segments on {}".format(ref))
+         children[ref] = make_graph_segment_from_root(ref, lookup)
+     return children
+ 
+@@ -384,6 +396,7 @@ class TestMakeGraphSegmentFromRoot(unittest.TestCase):
+ def graph_popularity_contest(full_graph):
+     popularity = defaultdict(int)
+     for path, subgraph in full_graph.items():
++        debug("Calculating popularity under {}".format(path))
+         popularity[path] += 1
+         subcontest = graph_popularity_contest(subgraph)
+         for subpath, subpopularity in subcontest.items():
+@@ -474,6 +487,7 @@ def main():
+     filename = sys.argv[1]
+     key = sys.argv[2]
+ 
++    debug("Loading from {}", filename)
+     with open(filename) as f:
+         data = json.load(f)
+ 
+@@ -497,14 +511,21 @@ def main():
+     # ]
+     graph = data[key]
+ 
++    debug("Finding roots from {}", key)
+     roots = find_roots(graph);
++    debug("Making lookup for {}", key)
+     lookup = make_lookup(graph)
+ 
+     full_graph = {}
+     for root in roots:
++        debug("Making full graph for {}", root)
+         full_graph[root] = make_graph_segment_from_root(root, lookup)
+ 
+-    ordered = order_by_popularity(graph_popularity_contest(full_graph))
++    debug("Running contest")
++    contest = graph_popularity_contest(full_graph)
++    debug("Ordering by popularity")
++    ordered = order_by_popularity(contest)
++    debug("Checking for missing paths")
+     missing = []
+     for path in all_paths(graph):
+         if path not in ordered:
