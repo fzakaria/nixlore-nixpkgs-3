@@ -1,36 +1,34 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python.pkgs.bpython: correct Exec in bpython.desktop
-Date: Tue, 05 Mar 2019 09:32:40 +0000
-Message-ID: <56872@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python.pkgs.bpython: correct Exec in bpython.desktop
+Date: Tue, 05 Mar 2019 09:32:41 +0000
+Message-ID: <56872.patch.b0a9ac798a33@nixpkgs.nixlore.dev>
+In-Reply-To: <56872@nixpkgs.nixlore.dev>
+References: <56872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56872/commits/b0a9ac798a3304d54398222f77b0f24561af6908
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-fixes https://github.com/NixOS/nixpkgs/issues/56831
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/bpython/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-cc @Soft
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56872
-base-commit: 9b3e5a3aab728e7cea2da12b6db300136604be3a
+diff --git a/pkgs/development/python-modules/bpython/default.nix b/pkgs/development/python-modules/bpython/default.nix
+index ad80e5647a48..c1d9a1a8f82f 100644
+--- a/pkgs/development/python-modules/bpython/default.nix
++++ b/pkgs/development/python-modules/bpython/default.nix
+@@ -11,6 +11,11 @@ buildPythonPackage rec {
+ 
+   propagatedBuildInputs = [ curtsies greenlet pygments requests urwid ];
+ 
++  postInstall = ''
++    substituteInPlace "$out/share/applications/bpython.desktop" \
++      --replace "Exec=/usr/bin/bpython" "Exec=$out/bin/bpython"
++  '';
++
+   checkInputs = [ mock ];
+ 
+   # tests fail: https://github.com/bpython/bpython/issues/712
