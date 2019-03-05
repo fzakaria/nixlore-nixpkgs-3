@@ -1,22 +1,37 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] chromium: Add optional vaapi hw video decoding support
-Date: Tue, 05 Mar 2019 17:19:58 +0000
-Message-ID: <56794.c469770743@nixpkgs.nixlore.dev>
-In-Reply-To: <56794@nixpkgs.nixlore.dev>
-References: <56794@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] traefik: 1.7.8 -> 1.7.9
+Date: Tue, 05 Mar 2019 17:34:25 +0000
+Message-ID: <56894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56794#issuecomment-469770743
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56894
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a build that is built similarly, this is the error I get when I run: `GDK_BACKEND=x11 /nix/store/lxvj286d3iwh975ijczkcqnb9cbzn8gg-chromium-72.0.3626.121/bin/chromium --v=3 --log-level=0 --enable-logging=stderr &> foo.txt` and then search foo.txt for libva/vaapi:
+Signed-off-by: Vincent Demeester <vincent@sbr.pm>
 
-```
-[1077:1077:0305/090408.109028:VERBOSE1:va_stubs.cc(637)] dlopen(libva.so.2) failed, dlerror() says:
-libva.so.2: cannot open shared object file: No such file or directory
-```
+###### Motivation for this change
 
-`libva` is in `buildInputs`. Maybe Chromium is doing something in `va_stubs.cc` that we need to patch for use on Nix?
+Bump to latest minor version
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56894
+base-commit: 756e7cd84e38dd7dd2e80200e85a238bbe6a3628
