@@ -1,23 +1,17 @@
-From: "johanot" <johanot@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] nixos/kubernetes: stabilize cluster deployment/startup across machines
-Date: Tue, 05 Mar 2019 09:50:14 +0000
-Message-ID: <56789.rc262420683@nixpkgs.nixlore.dev>
-In-Reply-To: <56789.patch.ee9dd4386a06@nixpkgs.nixlore.dev>
-References: <56789@nixpkgs.nixlore.dev> <56789.patch.ee9dd4386a06@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python.pkgs.bpython: correct Exec in bpython.desktop
+Date: Tue, 05 Mar 2019 09:52:18 +0000
+Message-ID: <56872.c469614758@nixpkgs.nixlore.dev>
+In-Reply-To: <56872@nixpkgs.nixlore.dev>
+References: <56872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56789#discussion_r262420683
-X-GitHub-Login: johanot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56872#issuecomment-469614758
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/cluster/kubernetes/addon-manager.nix b/nixos/modules/services/cluster/kubernetes/addon-manager.nix
-> @@ -72,7 +72,7 @@ in
->      systemd.services.kube-addon-manager = {
->        description = "Kubernetes addon manager";
->        wantedBy = [ "kubernetes.target" ];
-> -      after = [ "kube-apiserver.service" ];
-> +      after = [ "kube-apiserver-online.target" "node-online.target" ];
+> We could use a `patchDesktops` command, like `patchShebangs`.
 
-The addon manager doesn't require `node-online` does it? Isn't it just about submitting something to the apiserver. Whatever is submitted will be scheduled later, when one or more nodes come online.
+I can't find such a script. Can you point me to the implementation or an example usage?
