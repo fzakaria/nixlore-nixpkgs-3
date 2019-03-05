@@ -1,28 +1,20 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "baracoder" <baracoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [18.09] X-Server fails to start since latest update
-Date: Tue, 05 Mar 2019 19:33:28 +0000
-Message-ID: <56904.c469826747@nixpkgs.nixlore.dev>
-In-Reply-To: <56904@nixpkgs.nixlore.dev>
-References: <56904@nixpkgs.nixlore.dev>
+Subject: Re: smartgithg: install_freedesktop_items.sh: Permission denied
+Date: Tue, 05 Mar 2019 19:40:36 +0000
+Message-ID: <56878.c469829331@nixpkgs.nixlore.dev>
+In-Reply-To: <56878@nixpkgs.nixlore.dev>
+References: <56878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56904#issuecomment-469826747
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56878#issuecomment-469829331
+X-GitHub-Login: baracoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If this becomes important: The kernel was updated from 4.14.102 to 4.14.104. The kernel log can be shown with this:
-
+Result of bisect:
 ```
-# in the kernel repository
-$ git remote add stable git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git
-$ git fetch stable linux-4.14.y
-$ git log --oneline 5461ace2e2f7..30921fc1e5fc
+# only skipped commits left to test
+# possible first bad commit: [d531da6f8ae7a8dab806bcd3211cd84d2d189d24] Merge pull request #54094 from rnhmjoj/shell
+# possible first bad commit: [4eca960cb4ed5e68b93d112fd90623a5a2bae433] Merge #53946: attr: fix issues with 2.4.48
 ```
-
-Lets just hope the bug is in nixpkgs/nixos.
-
----
-
-My system configuration changed slighly between my last generation and my problematic one, but I only removed xfce4 stuff because I switched back to i3. So nothing too crazy. And the journal does not show anything xfce-specific as far as I can tell.
