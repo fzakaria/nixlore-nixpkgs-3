@@ -1,35 +1,29 @@
-From: "stephengroat" <stephengroat@users.noreply.github.com>
+From: "Stephen" <stephengroat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] terraform-providers.segment: init at 0.2.0
-Date: Tue, 05 Mar 2019 04:32:31 +0000
-Message-ID: <56865@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] add segment terraform provider
+Date: Tue, 05 Mar 2019 04:32:32 +0000
+Message-ID: <56865.patch.9245c4f40de9@nixpkgs.nixlore.dev>
+In-Reply-To: <56865@nixpkgs.nixlore.dev>
+References: <56865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56865/commits/9245c4f40de9de2cdceb38f752b6f6d44955c0d5
 X-GitHub-Login: stephengroat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-add segment terraform provider
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../networking/cluster/terraform-providers/providers.txt       | 3 +++
+ 1 file changed, 3 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56865
-base-commit: d45ba336b28661b16e6c8bb027bb68ba4e62c1c6
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.txt b/pkgs/applications/networking/cluster/terraform-providers/providers.txt
+index c32d6d7b7d6a..3352fb79f1e7 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/providers.txt
++++ b/pkgs/applications/networking/cluster/terraform-providers/providers.txt
+@@ -17,3 +17,6 @@ tweag/terraform-provider-nixos
+ 
+ # include terraform-provider-secret
+ tweag/terraform-provider-secret
++
++# include terraform-provider-segment
++ajbosco/terraform-provider-segment
