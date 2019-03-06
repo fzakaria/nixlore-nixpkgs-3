@@ -1,41 +1,45 @@
 From: "Herwig Hochleitner" <herwig@bendlas.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 56/83] webkitgtk: 2.22.6 -> 2.22.7
-Date: Wed, 06 Mar 2019 07:43:10 +0000
-Message-ID: <56935.patch.960d7de8690a@nixpkgs.nixlore.dev>
+Subject: [PATCH 57/83] leiningen: 2.9.0 -> 2.9.1
+Date: Wed, 06 Mar 2019 07:43:11 +0000
+Message-ID: <56935.patch.004d1422922b@nixpkgs.nixlore.dev>
 In-Reply-To: <56935@nixpkgs.nixlore.dev>
 References: <56935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56935/commits/960d7de8690a92a564f9f31a62c0538ef914e3ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56935/commits/004d1422922beb2b6801eff6c0195fa8b9aacf77
 X-GitHub-Login: rydnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 26d8a8c0eb2a88d55694249b099cdd2c89b2b06d)
+(cherry picked from commit 025c2abd08de80609b961c8c8176a2be390a6d88)
 ---
- pkgs/development/libraries/webkitgtk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/build-managers/leiningen/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
-index aa05161d19c0..27f0c4ea0b5b 100644
---- a/pkgs/development/libraries/webkitgtk/default.nix
-+++ b/pkgs/development/libraries/webkitgtk/default.nix
-@@ -15,7 +15,7 @@ assert stdenv.isDarwin -> !enableGtk2Plugins;
- with stdenv.lib;
- stdenv.mkDerivation rec {
-   name = "webkitgtk-${version}";
--  version = "2.22.6";
-+  version = "2.22.7";
+diff --git a/pkgs/development/tools/build-managers/leiningen/default.nix b/pkgs/development/tools/build-managers/leiningen/default.nix
+index 66e6dcbc0598..5e03474bf10d 100644
+--- a/pkgs/development/tools/build-managers/leiningen/default.nix
++++ b/pkgs/development/tools/build-managers/leiningen/default.nix
+@@ -3,18 +3,18 @@
  
-   meta = {
-     description = "Web content rendering engine, GTK+ port";
-@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
+ stdenv.mkDerivation rec {
+   pname = "leiningen";
+-  version = "2.9.0";
++  version = "2.9.1";
+   name = "${pname}-${version}";
  
    src = fetchurl {
-     url = "https://webkitgtk.org/releases/${name}.tar.xz";
--    sha256 = "0ny8azipr2dmdk79qrf4hvb2p4k5b3af38szjhmhg8mh1nfdp46z";
-+    sha256 = "1zrhmz90sn30zgyflj4i86fsscws10xsi2kfs87nj2nd0pbggrjb";
+     url = "https://raw.github.com/technomancy/leiningen/${version}/bin/lein-pkg";
+-    sha256 = "18wwcc956w1ii6zf8zjndgvmc614s18nxz3dary2iigbfq4y0asc";
++    sha256 = "1h0gpzpr7xk6hvmrrq41bcp2k9aai348baf8ad9bxvci01n4zb12";
    };
  
-   patches = optionals stdenv.isDarwin [
+   jarsrc = fetchurl {
+     # NOTE: This is actually a .jar, Github has issues
+     url = "https://github.com/technomancy/leiningen/releases/download/${version}/${name}-standalone.zip";
+-    sha256 = "07pw852w57w3lj3fddlxfzjsln90q52dwxvxpz9qbprw8p2xfrim";
++    sha256 = "1y2mva5s2w2szzn1b9rhz0dvkffls4ravii677ybcf2w9wd86z7a";
+   };
+ 
+   JARNAME = "${name}-standalone.jar";
