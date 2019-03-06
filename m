@@ -1,64 +1,56 @@
-From: "Tristan Helmich (omniIT)" <tristan.helmich@omniit.de>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 77/83] graylog: 2.5.1 -> 3.0.0
-Date: Wed, 06 Mar 2019 07:43:31 +0000
-Message-ID: <56935.patch.f58c39a4e64c@nixpkgs.nixlore.dev>
+Subject: [PATCH 78/83] nixos-rebuild: get Nix from channel
+Date: Wed, 06 Mar 2019 07:43:32 +0000
+Message-ID: <56935.patch.2df16bf647ad@nixpkgs.nixlore.dev>
 In-Reply-To: <56935@nixpkgs.nixlore.dev>
 References: <56935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56935/commits/f58c39a4e64c0346d41d858debcc68bb3fa89819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56935/commits/2df16bf647ad8f840b15f661f3fe6d55ce7ef08a
 X-GitHub-Login: rydnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9efddfa2c15e298218eda81c45d0319dba18b069)
----
- nixos/doc/manual/release-notes/rl-1903.xml | 5 +++++
- pkgs/tools/misc/graylog/default.nix        | 6 +++---
- 2 files changed, 8 insertions(+), 3 deletions(-)
+If our old Nix can’t evaluate the Nixpkgs channel, try the fallback
+from the new channel /first/. That way we can upgrade Nix to a newer
+version and support breaking changes to Nix (like seen in the upgrade
+o Nix 2.0).
 
-diff --git a/nixos/doc/manual/release-notes/rl-1903.xml b/nixos/doc/manual/release-notes/rl-1903.xml
-index 7e4faf918029..a9670b141d6b 100644
---- a/nixos/doc/manual/release-notes/rl-1903.xml
-+++ b/nixos/doc/manual/release-notes/rl-1903.xml
-@@ -465,6 +465,11 @@
-      been removed.
-     </para>
-    </listitem>
-+   <listitem>
-+    <para>
-+     <literal>graylog</literal> has been upgraded from version 2.* to 3.*. Some setups making use of extraConfig (especially those exposing Graylog via reverse proxies) need to be updated as upstream removed/replaced some settings. See <link xlink:href="http://docs.graylog.org/en/3.0/pages/upgrade/graylog-3.0.html#simplified-http-interface-configuration">Upgrading Graylog</link> for details.
-+    </para>
-+   </listitem>
-   </itemizedlist>
-  </section>
+This change should be backported to older NixOS versions!
+
+(cherry picked from commit 475c8aa018bbdd99e7e9d693c7207cdccdcde7b3)
+---
+ nixos/modules/installer/tools/nixos-rebuild.sh | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/installer/tools/nixos-rebuild.sh b/nixos/modules/installer/tools/nixos-rebuild.sh
+index 27e5b5d8c704..6a08c9b4c6c6 100644
+--- a/nixos/modules/installer/tools/nixos-rebuild.sh
++++ b/nixos/modules/installer/tools/nixos-rebuild.sh
+@@ -267,6 +267,14 @@ if [ -n "$rollback" -o "$action" = dry-build ]; then
+     buildNix=
+ fi
  
-diff --git a/pkgs/tools/misc/graylog/default.nix b/pkgs/tools/misc/graylog/default.nix
-index 2f7d5e2a82cf..238a60211c81 100644
---- a/pkgs/tools/misc/graylog/default.nix
-+++ b/pkgs/tools/misc/graylog/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl, makeWrapper, jre_headless }:
- 
- stdenv.mkDerivation rec {
--  version = "2.5.1";
-+  version = "3.0.0";
-   name = "graylog-${version}";
- 
-   src = fetchurl {
-     url = "https://packages.graylog2.org/releases/graylog/graylog-${version}.tgz";
--    sha256 = "1n7s6j36rs4dj27fz5n7gvxagx6w4lhi1z2xhryc41pz77mjrnkb";
-+    sha256 = "1jcc254z4xqybm1f5r0g4dfyd9ji0z5g45hcnds32w9h8zqk391k";
-   };
- 
-   dontBuild = true;
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
- 
-   installPhase = ''
-     mkdir -p $out
--    cp -r {graylog.jar,lib,bin,plugin,data} $out
-+    cp -r {graylog.jar,lib,bin,plugin} $out
-     wrapProgram $out/bin/graylogctl $makeWrapperArgs
-   '';
- 
++nixSystem() {
++    machine="$(uname -m)"
++    if [[ "$machine" =~ i.86 ]]; then
++        machine=i686
++    fi
++    echo $machine-linux
++}
++
+ prebuiltNix() {
+     machine="$1"
+     if [ "$machine" = x86_64 ]; then
+@@ -286,7 +294,9 @@ if [ -n "$buildNix" ]; then
+     nixDrv=
+     if ! nixDrv="$(nix-instantiate '<nixpkgs/nixos>' --add-root $tmpDir/nix.drv --indirect -A config.nix.package.out "${extraBuildFlags[@]}")"; then
+         if ! nixDrv="$(nix-instantiate '<nixpkgs>' --add-root $tmpDir/nix.drv --indirect -A nix "${extraBuildFlags[@]}")"; then
+-            nixStorePath="$(prebuiltNix "$(uname -m)")"
++            if ! nixStorePath="$(nix-instantiate --eval '<nixpkgs/nixos/modules/installer/tools/nix-fallback-paths.nix>' -A $(nixSystem) | sed -e 's/^"//' -e 's/"$//')"; then
++                nixStorePath="$(prebuiltNix "$(uname -m)")"
++            fi
+             if ! nix-store -r $nixStorePath --add-root $tmpDir/nix --indirect \
+                 --option extra-binary-caches https://cache.nixos.org/; then
+                 echo "warning: don't know how to get latest Nix" >&2
