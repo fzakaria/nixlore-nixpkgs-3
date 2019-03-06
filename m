@@ -1,27 +1,27 @@
-From: "calbrecht" <calbrecht@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] nixos/kubernetes: stabilize cluster deployment/startup across machines
-Date: Wed, 06 Mar 2019 16:10:57 +0000
-Message-ID: <56789.rc263014760@nixpkgs.nixlore.dev>
-In-Reply-To: <56789.rc262414192@nixpkgs.nixlore.dev>
-References: <56789@nixpkgs.nixlore.dev> <56789.rc262414192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/knot: init
+Date: Wed, 06 Mar 2019 16:11:28 +0000
+Message-ID: <56922.rc263015015@nixpkgs.nixlore.dev>
+In-Reply-To: <56922.rc262953872@nixpkgs.nixlore.dev>
+References: <56922@nixpkgs.nixlore.dev> <56922.rc262953872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56789#discussion_r263014760
-X-GitHub-Login: calbrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56922#discussion_r263015015
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/cluster/kubernetes/flannel.nix b/nixos/modules/services/cluster/kubernetes/flannel.nix
-> @@ -91,44 +112,69 @@ in
+> diff --git a/nixos/modules/services/networking/knot.nix b/nixos/modules/services/networking/knot.nix
+> @@ -0,0 +1,94 @@
 > [...]
-> +      in ''
-> +        ${top.lib.mkWaitCurl (with top.pki.certs.clusterAdmin; {
-> +          path = "/";
-> +          cacert = top.caFile;
-> +          inherit cert key;
-> +        })}
+> +        description = ''
+> +          List of additional command line paramters for knotd
+> +        '';
+> +      };
 > +
-> +        kubectl -s ${top.apiserverAddress} --certificate-authority=${top.caFile} --client-certificate=${top.pki.certs.clusterAdmin.cert} --client-key=${top.pki.certs.clusterAdmin.key} apply -f ${concatStringsSep " \\\n -f " files}
+> +      extraConfig = mkOption {
+> +        type = types.lines;
+> +        default = false;
 
-Removed the bootstrapping in https://github.com/NixOS/nixpkgs/commit/6e9037fed0ce0b55ef37188ec1a58e18e196a780
+Knot seems to be fine with an empty config, so if that is sufficient to enable the service I'd stick with `""`.
