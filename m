@@ -1,27 +1,35 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sources: Add explicitSource
-Date: Wed, 06 Mar 2019 21:12:44 +0000
-Message-ID: <56985.rc263137208@nixpkgs.nixlore.dev>
-In-Reply-To: <56985.patch.d3dcd7168343@nixpkgs.nixlore.dev>
-References: <56985@nixpkgs.nixlore.dev> <56985.patch.d3dcd7168343@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Plasma5: Use upstream xsession/wayland-session files
+Date: Wed, 06 Mar 2019 21:14:13 +0000
+Message-ID: <56988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56985#discussion_r263137208
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56988
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/sources.nix b/lib/sources.nix
-> @@ -101,4 +101,201 @@ rec {
-> [...]
-> +  #
-> +  # But consider that in most cases you will not want to include files
-> +  # that are not relevant for the build, such as `.nix` files, so that
-> +  # input hashes do not change unnecessarily.
-> +  #
-> +  # If you want to combine it with other filters, use `explicitSourceFilter`
-> +  # directly instead.
-> +  explicitFilterSource = name: topPath: filterArgs:
+This also enables Wayland for plasma5.
 
-I have a feeling this will get confusing, `explicitFilterSource` vs `explicitSourceFilter`. How about renaming `explicitSourceFilter` -> `explicitFilter`.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56988
+base-commit: 994a2319a17a5ef8d0f05f3171814df405b2ec60
