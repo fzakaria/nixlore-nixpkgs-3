@@ -1,44 +1,49 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/83] nixos/plasma5: add xdg-user-dirs to create user directories
-Date: Wed, 06 Mar 2019 07:42:38 +0000
-Message-ID: <56935.patch.bb6b91d3f713@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/83] grafana: 5.4.3 -> 6.0.0 (#56412)
+Date: Wed, 06 Mar 2019 07:42:39 +0000
+Message-ID: <56935.patch.732a84dfb48c@nixpkgs.nixlore.dev>
 In-Reply-To: <56935@nixpkgs.nixlore.dev>
 References: <56935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56935/commits/bb6b91d3f713f82041d5492939346914a330b7b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56935/commits/732a84dfb48ccd81c18a95d6bd3f36c82c9c0b2e
 X-GitHub-Login: rydnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2e5f64bb83c41586f3c33505ce0f80075ff8cb4f)
+(cherry picked from commit 52ea2f59f56435e970c8bba3ca3a7fa9bfd1cc22)
 ---
- nixos/modules/services/x11/desktop-managers/plasma5.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/servers/monitoring/grafana/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/x11/desktop-managers/plasma5.nix b/nixos/modules/services/x11/desktop-managers/plasma5.nix
-index 704cc78c1528..ace9dd5321be 100644
---- a/nixos/modules/services/x11/desktop-managers/plasma5.nix
-+++ b/nixos/modules/services/x11/desktop-managers/plasma5.nix
-@@ -163,6 +163,8 @@ in
+diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
+index 1d8f9ca3c799..721f4a043028 100644
+--- a/pkgs/servers/monitoring/grafana/default.nix
++++ b/pkgs/servers/monitoring/grafana/default.nix
+@@ -1,20 +1,22 @@
+ { lib, buildGoPackage, fetchurl, fetchFromGitHub, phantomjs2 }:
  
-           libsForQt56.phonon-backend-gstreamer
-           libsForQt5.phonon-backend-gstreamer
+ buildGoPackage rec {
+-  version = "5.4.3";
++  version = "6.0.0";
+   name = "grafana-${version}";
+   goPackagePath = "github.com/grafana/grafana";
+ 
++  excludedPackages = [ "release_publisher" ];
 +
-+          xdg-user-dirs # Update user dirs as described in https://freedesktop.org/wiki/Software/xdg-user-dirs/
-         ]
+   src = fetchFromGitHub {
+     rev = "v${version}";
+     owner = "grafana";
+     repo = "grafana";
+-    sha256 = "11fwb80a9qqlzmg11vw4llfa0mz80jkljg0gmp0sbv6c9jspqncv";
++    sha256 = "1dacji3b8iqfx92cb6psrhvg2hym8xl1lzfn7yvyss4vjj7pmbbc";
+   };
  
-         ++ lib.optionals cfg.enableQt4Support [ pkgs.phonon-backend-gstreamer ]
-@@ -175,9 +177,9 @@ in
-         ++ lib.optional config.services.colord.enable colord-kde
-         ++ lib.optionals config.services.samba.enable [ kdenetwork-filesharing pkgs.samba ];
+   srcStatic = fetchurl {
+     url = "https://s3-us-west-2.amazonaws.com/grafana-releases/release/grafana-${version}.linux-amd64.tar.gz";
+-    sha256 = "141msgrxdn4nmwp6jhh3zg5zcbj82pxdr7ysc5v28rh9paj79yyd";
++    sha256 = "02c7klma5zl1mcis7gnbfi56i59ps7i757yyy8v9gnp5ynnb55v4";
+   };
  
--      environment.pathsToLink = [ 
-+      environment.pathsToLink = [
-         # FIXME: modules should link subdirs of `/share` rather than relying on this
--        "/share" 
-+        "/share"
-       ];
- 
-       environment.etc = singleton {
+   postPatch = ''
