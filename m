@@ -1,48 +1,27 @@
-From: "Alexander Kahl" <ak@sodosopa.io>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libselinux: 2.7 -> 2.8
-Date: Wed, 06 Mar 2019 14:58:15 +0000
-Message-ID: <56961.patch.148147d7e483@nixpkgs.nixlore.dev>
-In-Reply-To: <56961@nixpkgs.nixlore.dev>
-References: <56961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/knot: init
+Date: Wed, 06 Mar 2019 14:59:48 +0000
+Message-ID: <56922.rc262978421@nixpkgs.nixlore.dev>
+In-Reply-To: <56922.rc262826629@nixpkgs.nixlore.dev>
+References: <56922@nixpkgs.nixlore.dev> <56922.rc262826629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56961/commits/148147d7e4837ad5132eff21d079b020640741f5
-X-GitHub-Login: outergod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56922#discussion_r262978421
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/libselinux/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/networking/knot.nix b/nixos/modules/services/networking/knot.nix
+> @@ -0,0 +1,94 @@
+> [...]
+> +      wantedBy = [ "multi-user.target" ];
+> +      wants = [ "network.target" ];
+> +      after = ["network.target" ];
+> +
+> +      serviceConfig = {
+> +        Type = "notify";
+> +        ExecStart = "${cfg.package}/bin/knotd --config=${knotConfCheck configFile} --socket=${socketFile} ${concatStringsSep " " cfg.extraArgs}";
+> +        ExecReload = "${cfg.package}/bin/knotc --config=${knotConfCheck configFile} --socket=${socketFile} reload";
 
-diff --git a/pkgs/os-specific/linux/libselinux/default.nix b/pkgs/os-specific/linux/libselinux/default.nix
-index 51e1a3220941..a836d6baec11 100644
---- a/pkgs/os-specific/linux/libselinux/default.nix
-+++ b/pkgs/os-specific/linux/libselinux/default.nix
-@@ -9,14 +9,14 @@ with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   name = "libselinux-${version}";
--  version = "2.7";
-+  version = "2.8";
-   inherit (libsepol) se_release se_url;
- 
-   outputs = [ "bin" "out" "dev" "man" "py" ];
- 
-   src = fetchurl {
-     url = "${se_url}/${se_release}/libselinux-${version}.tar.gz";
--    sha256 = "0mwcq78v6ngbq06xmb9dvilpg0jnl2vs9fgrpakhmmiskdvc1znh";
-+    sha256 = "1qc7c6lzvhs9sdgqalg1rxni3a88d989hgrw5f8i1kj3fvn9dnri";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ] ++ optionals enablePython [ swig python ];
-@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
-     "MAN3DIR=$(man)/share/man/man3"
-     "MAN5DIR=$(man)/share/man/man5"
-     "MAN8DIR=$(man)/share/man/man8"
--    "PYSITEDIR=$(py)/${python.sitePackages}"
-+    "PYTHONLIBDIR=$(py)/${python.sitePackages}"
-     "SBINDIR=$(bin)/sbin"
-     "SHLIBDIR=$(out)/lib"
- 
+Yes, that's what I had in mind &ndash; moving the code into the let-expression above.
