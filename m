@@ -1,31 +1,38 @@
-From: "Thomas Kim Pham" <thomas.pham@ithings.ch>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] change derivation name construction
-Date: Wed, 06 Mar 2019 21:00:02 +0000
-Message-ID: <56986.patch.6967c0e26886@nixpkgs.nixlore.dev>
-In-Reply-To: <56986@nixpkgs.nixlore.dev>
-References: <56986@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nextcloud: fix escapings and ocm-provider
+Date: Wed, 06 Mar 2019 21:00:52 +0000
+Message-ID: <56987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56986/commits/6967c0e26886f9b97285017f79385bdbc1b8aa69
-X-GitHub-Login: thpham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56987
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/virtualisation/azure-agent.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/virtualisation/azure-agent.nix b/nixos/modules/virtualisation/azure-agent.nix
-index efe8a2802118..d1322dc7e80c 100644
---- a/nixos/modules/virtualisation/azure-agent.nix
-+++ b/nixos/modules/virtualisation/azure-agent.nix
-@@ -7,7 +7,7 @@ let
-   cfg = config.virtualisation.azure.agent;
- 
-   waagent = with pkgs; stdenv.mkDerivation rec {
--    name = "waagent-2.2";
-+    pname = "waagent";
-     version = "2.2.36";
-     src = pkgs.fetchFromGitHub {
-       owner = "Azure";
+Follow up to #56496.
+
+- Fixes the `ocm-provider` url that was incorectly handled
+- Adjust some character escapings so that the resulting `nginx.conf` matches https://docs.nextcloud.com/server/15/admin_manual/installation/nginx.html more closely.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56987
+base-commit: 38ee19986dabaa4cfbc307eb27c8f2f15bec2634
