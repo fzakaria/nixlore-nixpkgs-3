@@ -1,35 +1,39 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: =?utf-8?q?Josef_Kemetm=C3=BCller?= <josef.kemetmueller@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sewer: Fix build
-Date: Wed, 06 Mar 2019 20:14:05 +0000
-Message-ID: <56981@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sewer: Fix build
+Date: Wed, 06 Mar 2019 20:14:06 +0000
+Message-ID: <56981.patch.19fc5cb3db9f@nixpkgs.nixlore.dev>
+In-Reply-To: <56981@nixpkgs.nixlore.dev>
+References: <56981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56981/commits/19fc5cb3db9f5f58c7067fe1276fa00157da6a7d
 X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This fixes sewer. Please backport to 19.03.
-ZHF-19.03: #56826
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The sed expression actually caused an error on hydra:
+```
+sed: -e expression #1, char 18: Invalid collation character
+```
+It seems to build fine without it however.
 ---
+ pkgs/tools/admin/sewer/default.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56981
-base-commit: b1f767ef90233fb2157113655a1180e090efdb65
+diff --git a/pkgs/tools/admin/sewer/default.nix b/pkgs/tools/admin/sewer/default.nix
+index 5410d0c833df..df6077c4cbf6 100644
+--- a/pkgs/tools/admin/sewer/default.nix
++++ b/pkgs/tools/admin/sewer/default.nix
+@@ -11,11 +11,6 @@ python3Packages.buildPythonApplication rec {
+ 
+   propagatedBuildInputs = with python3Packages; [ pyopenssl requests tldextract ];
+ 
+-  postPatch = ''
+-    # The README has non-ascii characters which makes setup.py crash.
+-    sed -i 's/[\d128-\d255]//g' README.md
+-  '';
+-
+   meta = with stdenv.lib; {
+     homepage = https://github.com/komuw/sewer;
+     description = "ACME client";
