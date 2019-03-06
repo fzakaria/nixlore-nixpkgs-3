@@ -1,22 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unit: add service unit and update package
-Date: Wed, 06 Mar 2019 18:20:28 +0000
-Message-ID: <56423.rc263070676@nixpkgs.nixlore.dev>
-In-Reply-To: <56423.rc263066958@nixpkgs.nixlore.dev>
-References: <56423@nixpkgs.nixlore.dev> <56423.rc263066958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Trezor luks
+Date: Wed, 06 Mar 2019 18:22:06 +0000
+Message-ID: <56551.c470218348@nixpkgs.nixlore.dev>
+In-Reply-To: <56551@nixpkgs.nixlore.dev>
+References: <56551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56423#discussion_r263070676
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56551#issuecomment-470218348
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/unit/default.nix b/nixos/modules/services/web-servers/unit/default.nix
-> @@ -17,6 +17,16 @@ in {
->          defaultText = "pkgs.unit";
->          description = "Unit package to use.";
->        };
-> +      user = mkOption {
-
-I can not say whether me need a hard coding fixation of the user or not. Need to check working with nginx with rooless mode
+@petrkr I believe `nix-channel --help` is meant for those cases, I haven't used it personally though. It should work the same way but without needing git.
