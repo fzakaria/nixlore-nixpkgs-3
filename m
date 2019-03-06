@@ -1,15 +1,22 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pari: fix off-by-one error
-Date: Wed, 06 Mar 2019 11:00:07 +0000
-Message-ID: <56905.merged.1551870007@nixpkgs.nixlore.dev>
-In-Reply-To: <56905@nixpkgs.nixlore.dev>
-References: <56905@nixpkgs.nixlore.dev>
+Subject: Re: stage-2-init: directory contains user files. Symlinking may fail.
+Date: Wed, 06 Mar 2019 11:38:04 +0000
+Message-ID: <56932.c470075723@nixpkgs.nixlore.dev>
+In-Reply-To: <56932@nixpkgs.nixlore.dev>
+References: <56932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56905
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56932#issuecomment-470075723
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b57d852af77203edf4d319fc8ea0dddf42d871b.
+The warning being thrown is caused by the `environment.etc` module.
+
+The following script https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/system/etc/setup-etc.pl#L82
+is called during `stage-2-init` to make sure that `/etc` is populated with configuration files from `/nix/store`
+
+If there is a potential conflict  (because, for example, you manually put a file in `/etc/dbus` ) it will warn you that you are touching files that might conflict with NixOS.
+
+To find out what's up, I would suggest running `ls -al` in the warned directories, and see which files are not symlinks to stuff in the `/nix/store`
