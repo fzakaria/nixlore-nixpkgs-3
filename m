@@ -1,35 +1,41 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] notmuch: 0.28.2 -> 0.28.3
-Date: Wed, 06 Mar 2019 20:18:40 +0000
-Message-ID: <56982@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] notmuch: 0.28.2 -> 0.28.3
+Date: Wed, 06 Mar 2019 20:18:41 +0000
+Message-ID: <56982.patch.865c15b27a14@nixpkgs.nixlore.dev>
+In-Reply-To: <56982@nixpkgs.nixlore.dev>
+References: <56982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56982/commits/865c15b27a14be57e98561a056f12fc2026a568f
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://notmuchmail.org/pipermail/notmuch/2019/027481.html
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/mailreaders/notmuch/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56982
-base-commit: b1f767ef90233fb2157113655a1180e090efdb65
+diff --git a/pkgs/applications/networking/mailreaders/notmuch/default.nix b/pkgs/applications/networking/mailreaders/notmuch/default.nix
+index b6d552d96d50..305535029c28 100644
+--- a/pkgs/applications/networking/mailreaders/notmuch/default.nix
++++ b/pkgs/applications/networking/mailreaders/notmuch/default.nix
+@@ -12,7 +12,7 @@
+ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.28.2";
++  version = "0.28.3";
+   name = "notmuch-${version}";
+ 
+   passthru = {
+@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://notmuchmail.org/releases/${name}.tar.gz";
+-    sha256 = "0cg9ff7h7mklgbqqknxigxxx1j3p3s2a9cxvrs5ih7j56f04k9l5";
++    sha256 = "1v0ff6qqwj42p3n6qw30czzqi52nvgf3dn05vd7a03g39a5js8af";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
