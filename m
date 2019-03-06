@@ -1,22 +1,41 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "karolchmist" <karolchmist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] shelldap: init at 1.4.0
-Date: Wed, 06 Mar 2019 06:04:14 +0000
-Message-ID: <56933.rc262801574@nixpkgs.nixlore.dev>
-In-Reply-To: <56933.rc262762271@nixpkgs.nixlore.dev>
-References: <56933@nixpkgs.nixlore.dev> <56933.rc262762271@nixpkgs.nixlore.dev>
+Subject: Terminator doesn't work
+Date: Wed, 06 Mar 2019 07:41:19 +0000
+Message-ID: <56934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56933#discussion_r262801574
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56934
+X-GitHub-Login: karolchmist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -5416,6 +5416,8 @@ in
->  
->    sharutils = callPackage ../tools/archivers/sharutils { };
->  
-> +  shelldap = perlPackages.Shelldap;
+## Issue description
 
-I'm with @grahamc on this.
+Terminator doesn't work on latest `nixos-unstable`. It used to work until the last update of my NixOS.
+
+### Steps to reproduce
+
+While trying to run `terminator`, I get 
+```
+You need to install the python bindings for gobject, gtk and pango to run Terminator.
+```
+
+My terminator links to 
+```
+/nix/store/wqlm1fi4d50wzzqan3bq4hqskrckxzhy-terminator-1.91/bin/terminator
+```
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.104, NixOS, 19.09.git.34aa254 (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2`
+ - channels(karol): `""`
+ - channels(root): `""`
+ - nixpkgs: `/etc/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/56934
