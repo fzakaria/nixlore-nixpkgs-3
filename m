@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] datadog-agent: update go packages and sub-packages
-Date: Wed, 06 Mar 2019 04:45:00 +0000
-Message-ID: <56567.c469966599@nixpkgs.nixlore.dev>
-In-Reply-To: <56567@nixpkgs.nixlore.dev>
-References: <56567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wireshark: 2.6.6 -> 3.0.1 [RDY]
+Date: Wed, 06 Mar 2019 04:48:44 +0000
+Message-ID: <56776.c469967242@nixpkgs.nixlore.dev>
+In-Reply-To: <56776@nixpkgs.nixlore.dev>
+References: <56776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56567#issuecomment-469966599
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56776#issuecomment-469967242
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+I've done a bit of testing and basic usage looks fine
