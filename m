@@ -1,17 +1,18 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "tazjin" <tazjin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [wip] haskell: try to fix #41340
-Date: Wed, 06 Mar 2019 21:07:35 +0000
-Message-ID: <56608.c470276935@nixpkgs.nixlore.dev>
-In-Reply-To: <56608@nixpkgs.nixlore.dev>
-References: <56608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sources: Add explicitSource
+Date: Wed, 06 Mar 2019 21:09:27 +0000
+Message-ID: <56985.c470277577@nixpkgs.nixlore.dev>
+In-Reply-To: <56985@nixpkgs.nixlore.dev>
+References: <56985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56608#issuecomment-470276935
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56985#issuecomment-470277577
+X-GitHub-Login: tazjin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do you have an example package where you hit this on Linux?
+Very cool! One request from my side would be to ensure the doc comments are formatted in the loose convention understood by [nixdoc](
+https://github.com/tazjin/nixdoc). This means using multi-line comments for "public" functions (those which should be included in the docs), having a `Type:` line and putting examples at the end following an `Example:` line. See #49383 for examples.
 
-Not any more. I have a project with 360 recursive Haskell dependencies total, which had hit the limit originally, but some of the previous flag deduplication improvements (see also https://github.com/NixOS/nixpkgs/issues/49206#issuecomment-470275375) brought some integer factor improvements that brought it back under the limit. I expect to hit it again as the project grows.
+We don't include `sources.nix` in the manual generation yet, but we should and this would help 🙂
