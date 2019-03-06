@@ -1,55 +1,22 @@
-From: "Pascal Bach" <pascal.bach@nextrem.ch>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nextcloud: fix escapings and ocm-provider
-Date: Wed, 06 Mar 2019 21:00:53 +0000
-Message-ID: <56987.patch.415b92765351@nixpkgs.nixlore.dev>
-In-Reply-To: <56987@nixpkgs.nixlore.dev>
-References: <56987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] shelldap: init at 1.4.0
+Date: Wed, 06 Mar 2019 21:02:17 +0000
+Message-ID: <56933.rc263133192@nixpkgs.nixlore.dev>
+In-Reply-To: <56933.rc262762271@nixpkgs.nixlore.dev>
+References: <56933@nixpkgs.nixlore.dev> <56933.rc262762271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56987/commits/415b92765351aa44a698c866c2eb5a3dd60c036c
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56933#discussion_r263133192
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/nextcloud.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -5416,6 +5416,8 @@ in
+>  
+>    sharutils = callPackage ../tools/archivers/sharutils { };
+>  
+> +  shelldap = perlPackages.Shelldap;
 
-diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-index 498e3fdb23af..5ad241ace5c8 100644
---- a/nixos/modules/services/web-apps/nextcloud.nix
-+++ b/nixos/modules/services/web-apps/nextcloud.nix
-@@ -427,19 +427,19 @@ in {
-                 priority = 210;
-                 extraConfig = "return 301 $scheme://$host/remote.php/dav;";
-               };
--              "~ ^/(?:build|tests|config|lib|3rdparty|templates|data)/" = {
-+              "~ ^\\/(?:build|tests|config|lib|3rdparty|templates|data)\\/" = {
-                 priority = 300;
-                 extraConfig = "deny all;";
-               };
--              "~ ^/(?:\\.|autotest|occ|issue|indie|db_|console)" = {
-+              "~ ^\\/(?:\\.|autotest|occ|issue|indie|db_|console)" = {
-                 priority = 300;
-                 extraConfig = "deny all;";
-               };
--              "~ ^/(?:index|remote|public|cron|core/ajax/update|status|ocs/v[12]|updater/.+|ocs-provider/.+)\\.php(?:$|/)" = {
-+              "~ ^\\/(?:index|remote|public|cron|core/ajax\\/update|status|ocs\\/v[12]|updater\\/.+|ocs-provider\\/.+|ocm-provider\\/.+)\\.php(?:$|\\/)" = {
-                 priority = 500;
-                 extraConfig = ''
-                   include ${config.services.nginx.package}/conf/fastcgi.conf;
--                  fastcgi_split_path_info ^(.+\.php)(/.*)$;
-+                  fastcgi_split_path_info ^(.+\.php)(\\/.*)$;
-                   fastcgi_param PATH_INFO $fastcgi_path_info;
-                   fastcgi_param HTTPS ${if cfg.https then "on" else "off"};
-                   fastcgi_param modHeadersAvailable true;
-@@ -450,7 +450,7 @@ in {
-                   fastcgi_read_timeout 120s;
-                 '';
-               };
--              "~ ^/(?:updater|ocs-provider|ocm-provider)(?:$|\/)".extraConfig = ''
-+              "~ ^\\/(?:updater|ocs-provider|ocm-provider)(?:$|\\/)".extraConfig = ''
-                 try_files $uri/ =404;
-                 index index.php;
-               '';
+Is it better that way?
