@@ -1,39 +1,35 @@
-From: "kyren" <kyren@users.noreply.github.com>
+From: "kyren" <kerriganw@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stepmania: switch to clangStdenv
-Date: Wed, 06 Mar 2019 19:46:05 +0000
-Message-ID: <56977@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stepmania: switch to clangStdenv
+Date: Wed, 06 Mar 2019 19:46:06 +0000
+Message-ID: <56977.patch.ff6e4b44dc55@nixpkgs.nixlore.dev>
+In-Reply-To: <56977@nixpkgs.nixlore.dev>
+References: <56977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56977/commits/ff6e4b44dc55ea3d7e0b1331621ea3f67b5e6a69
 X-GitHub-Login: kyren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #54227
-
-###### Motivation for this change
-
-Stepmania crashes on every NixOS computer I have tried without this patch, after this patch it works fine.
-
-Like I said in #54227, I don't know if this is a mis-compilation or UB in stepmania that I can't find, and if it is mis-compilation I don't know what specific gcc bug it is.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Stepmania appears to be miscompiled with gcc, fixes #54227
 ---
+ pkgs/games/stepmania/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56977
-base-commit: b144b7868b380445eecdde2e7b101bb2bc8ab061
+diff --git a/pkgs/games/stepmania/default.nix b/pkgs/games/stepmania/default.nix
+index 4f9406abd835..75d28d467762 100644
+--- a/pkgs/games/stepmania/default.nix
++++ b/pkgs/games/stepmania/default.nix
+@@ -1,9 +1,9 @@
+-{ stdenv, lib, fetchFromGitHub, cmake, nasm
++{ clangStdenv, lib, fetchFromGitHub, cmake, nasm
+ , gtk2, glib, ffmpeg, alsaLib, libmad, libogg, libvorbis
+ , glew, libpulseaudio, udev
+ }:
+ 
+-stdenv.mkDerivation rec {
++clangStdenv.mkDerivation rec {
+   name = "stepmania-${version}";
+   version = "5.0.12";
+ 
