@@ -1,17 +1,22 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] julia: remove 0.6.4 (julia_06)
-Date: Wed, 06 Mar 2019 05:51:21 +0000
-Message-ID: <56913.r211053392@nixpkgs.nixlore.dev>
-In-Reply-To: <56913@nixpkgs.nixlore.dev>
-References: <56913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] shelldap: init at 1.4.0
+Date: Wed, 06 Mar 2019 06:04:14 +0000
+Message-ID: <56933.rc262801574@nixpkgs.nixlore.dev>
+In-Reply-To: <56933.rc262762271@nixpkgs.nixlore.dev>
+References: <56933@nixpkgs.nixlore.dev> <56933.rc262762271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56913#pullrequestreview-211053392
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56933#discussion_r262801574
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -5416,6 +5416,8 @@ in
+>  
+>    sharutils = callPackage ../tools/archivers/sharutils { };
+>  
+> +  shelldap = perlPackages.Shelldap;
 
-Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
+I'm with @grahamc on this.
