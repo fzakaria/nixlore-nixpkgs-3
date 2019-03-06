@@ -1,32 +1,34 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/83] nginxMainline: 1.15.8 -> 1.15.9 (#56416)
-Date: Wed, 06 Mar 2019 07:42:54 +0000
-Message-ID: <56935.patch.ec3dfa04edf7@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/83] ffmpeg: 4.1 -> 4.1.1
+Date: Wed, 06 Mar 2019 07:42:55 +0000
+Message-ID: <56935.patch.16bc15dd200f@nixpkgs.nixlore.dev>
 In-Reply-To: <56935@nixpkgs.nixlore.dev>
 References: <56935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56935/commits/ec3dfa04edf76cba8bb3f75194810a274342215c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56935/commits/16bc15dd200f582bc58695bb6a4b7bd422991feb
 X-GitHub-Login: rydnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2576d09716323d39c1faae0ecab0be45b4c68851)
+https://git.ffmpeg.org/gitweb/ffmpeg.git/shortlog/n4.1.1
+(cherry picked from commit b3171efe3b9d99ca4966afaa79dc3d86b794d7ae)
 ---
- pkgs/servers/http/nginx/mainline.nix | 4 ++--
+ pkgs/development/libraries/ffmpeg/4.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/http/nginx/mainline.nix b/pkgs/servers/http/nginx/mainline.nix
-index 3f4f99acbc65..d86a78187e5f 100644
---- a/pkgs/servers/http/nginx/mainline.nix
-+++ b/pkgs/servers/http/nginx/mainline.nix
-@@ -1,6 +1,6 @@
- { callPackage, ... }@args:
+diff --git a/pkgs/development/libraries/ffmpeg/4.nix b/pkgs/development/libraries/ffmpeg/4.nix
+index 9821357de3b9..738411d398df 100644
+--- a/pkgs/development/libraries/ffmpeg/4.nix
++++ b/pkgs/development/libraries/ffmpeg/4.nix
+@@ -6,7 +6,7 @@
  
- callPackage ./generic.nix (args // {
--  version = "1.15.8";
--  sha256 = "11q7njr0khv8hb96bclyw5f75gvm12nw3jjgmq9rifbym2yazgd8";
-+  version = "1.15.9";
-+  sha256 = "0hxfsz1117r91b9fb5hjddyrf1czvb36lh1z7zalqqdskfcbmkz4";
+ callPackage ./generic.nix (args // rec {
+   version = "${branch}";
+-  branch = "4.1";
+-  sha256 = "19d16dhb4gx3akhbqd8844awx1axxli91bsjwsm4qp2a4i1zp15n";
++  branch = "4.1.1";
++  sha256 = "0n5hz98gcyznj8lnqma6c9004vhcdzv67a4angnd1k6ai8xhxd0c";
+   darwinFrameworks = [ Cocoa CoreMedia ];
  })
