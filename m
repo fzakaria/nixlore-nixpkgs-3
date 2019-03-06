@@ -1,15 +1,15 @@
-From: "baracoder" <baracoder@users.noreply.github.com>
+From: "zarybnicky" <zarybnicky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nvidia_x11: 2019-02-22
-Date: Wed, 06 Mar 2019 12:41:57 +0000
-Message-ID: <56211.c470092956@nixpkgs.nixlore.dev>
-In-Reply-To: <56211@nixpkgs.nixlore.dev>
-References: <56211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipenv: fix python loading issue
+Date: Wed, 06 Mar 2019 13:10:51 +0000
+Message-ID: <56495.c470101308@nixpkgs.nixlore.dev>
+In-Reply-To: <56495@nixpkgs.nixlore.dev>
+References: <56495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56211#issuecomment-470092956
-X-GitHub-Login: baracoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56495#issuecomment-470101308
+X-GitHub-Login: zarybnicky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me, I have tested it on 4.20.11 :+1:
+I can confirm that this fixes virtualenv creation (e.g. `pipenv --python 3`) and doesn't break virtualenv usage.
