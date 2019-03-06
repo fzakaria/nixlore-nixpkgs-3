@@ -1,24 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "pespin" <pespin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grub: Support 32bit EFI on 64bit platforms
-Date: Tue, 05 Mar 2019 22:03:34 +0000
-Message-ID: <54625.rc262710214@nixpkgs.nixlore.dev>
-In-Reply-To: <54625.rc262709526@nixpkgs.nixlore.dev>
-References: <54625@nixpkgs.nixlore.dev> <54625.rc262709526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libosmocore: 0.12.1 -> 1.0.1
+Date: Wed, 06 Mar 2019 17:58:21 +0000
+Message-ID: <54778.c470210205@nixpkgs.nixlore.dev>
+In-Reply-To: <54778@nixpkgs.nixlore.dev>
+References: <54778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54625#discussion_r262710214
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54778#issuecomment-470210205
+X-GitHub-Login: pespin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/grub/grub.nix b/nixos/modules/system/boot/loader/grub/grub.nix
-> @@ -8,13 +8,15 @@ let
->  
->    efi = config.boot.loader.efi;
->  
-> -  realGrub = if cfg.version == 1 then pkgs.grub
-> -    else if cfg.zfsSupport then pkgs.grub2.override { zfsSupport = true; }
-> +  targetPkgs = if cfg.forcei686 then pkgs.pkgsi686Linux else pkgs;
-
-Actually grubPkgs makes sense for consistencyt.
+Hi, can you please have a look at https://osmocom.org/issues/3722 and see if the MacOS build issue is indeed fixed for you when using libosmocore 1.0.1?
