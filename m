@@ -1,15 +1,21 @@
-From: "bbarker" <bbarker@users.noreply.github.com>
+From: "nomeata" <nomeata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Azure version of NixOS blob
-Date: Wed, 13 Feb 2019 20:29:46 +0000
-Message-ID: <36262.c463356063@nixpkgs.nixlore.dev>
-In-Reply-To: <36262@nixpkgs.nixlore.dev>
-References: <36262@nixpkgs.nixlore.dev>
+Subject: Re: Cross Compiling Haskell to Windows
+Date: Wed, 06 Mar 2019 21:13:23 +0000
+Message-ID: <36200.c470278863@nixpkgs.nixlore.dev>
+In-Reply-To: <36200@nixpkgs.nixlore.dev>
+References: <36200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36262#issuecomment-463356063
-X-GitHub-Login: bbarker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36200#issuecomment-470278863
+X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(If @colemickens doesn't want to maintain the public images, I'd probably be happy to "maintain" them for a while, as long as I needn't be too diligent, and as long as it doesn't cost beyond minimal $ (sorry, not an Azure user yet, but likely will be soon)).
+What is the state of this? Is this related to the cross compilation support that I can get (in theory) via
+```
+nix-build -A pkgsCross.mingw32.haskellPackages.hello
+```
+or is that separate endevour?
+
+(I’d be very keen on using nix and cross compilations to make the Windows releases for [`tttool`](https://github.com/entropia/tip-toi-reveng), my probably most impactful Haskell program so far.)
