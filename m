@@ -1,24 +1,27 @@
-From: "calbrecht" <calbrecht@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] nixos/kubernetes: stabilize cluster deployment/startup across machines
-Date: Wed, 06 Mar 2019 16:58:39 +0000
-Message-ID: <56789.rc263038076@nixpkgs.nixlore.dev>
-In-Reply-To: <56789.rc262428599@nixpkgs.nixlore.dev>
-References: <56789@nixpkgs.nixlore.dev> <56789.rc262428599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] strongswan: Make it build on macOS
+Date: Wed, 06 Mar 2019 17:16:08 +0000
+Message-ID: <56969.rc263045601@nixpkgs.nixlore.dev>
+In-Reply-To: <56969.patch.1609f860f58b@nixpkgs.nixlore.dev>
+References: <56969@nixpkgs.nixlore.dev> <56969.patch.1609f860f58b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56789#discussion_r263038076
-X-GitHub-Login: calbrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56969#discussion_r263045601
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/cluster/kubernetes/apiserver.nix b/nixos/modules/services/cluster/kubernetes/apiserver.nix
-> @@ -272,11 +272,30 @@ in
->    ###### implementation
->    config = mkMerge [
->  
-> -    (mkIf cfg.enable {
-> +    (mkIf cfg.enable (let
-> +      apiserverPaths = [
+> diff --git a/pkgs/tools/networking/strongswan/default.nix b/pkgs/tools/networking/strongswan/default.nix
+> @@ -89,15 +99,27 @@ stdenv.mkDerivation rec {
+> [...]
+>           "--enable-nm"
+> -         "--with-nm-ca-dir=/etc/ssl/certs"
+> +         "--with-nm-ca-dir=/etc/ssl/certs" ]
+> +    # Taken from: https://wiki.strongswan.org/projects/strongswan/wiki/MacOSX
+> +    ++ optionals stdenv.isDarwin [
+> +      "--disable-systemd"
+> +      "--disable-xauth-pam"
+> +      "--disable-dependency-tracking"  # from homebrew
 
-Moved the remaining path units and usage in https://github.com/NixOS/nixpkgs/pull/56789/commits/ff382c18c8f8e3eba1fc3ff331b7146bcb3af674
+This should be supplied by stdenv by default already
