@@ -1,58 +1,42 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/83] nixos/nextcloud: add overwriteProtocol option
-Date: Wed, 06 Mar 2019 07:42:42 +0000
-Message-ID: <56935.patch.e6d9eddf21e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/83] radvd: 2.17 -> 2.18
+Date: Wed, 06 Mar 2019 07:42:43 +0000
+Message-ID: <56935.patch.3f4d22f41a45@nixpkgs.nixlore.dev>
 In-Reply-To: <56935@nixpkgs.nixlore.dev>
 References: <56935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56935/commits/e6d9eddf21e60ebc202b295a0c52b247e5189338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56935/commits/3f4d22f41a45b08206bb0c1882a4a3785802ca77
 X-GitHub-Login: rydnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The overwriteprotocol option can be used to force Nextcloud to generate
-URLs with the given protocol. This is useful for instances behind
-reverse proxies that serve Nextcloud with HTTPS.
+First release in over a year, not sure of changelog.
 
-In this case Nextcloud can't determine the proper protocol and it needs
-to be configured manually.
+Release announcement:
+http://lists.litech.org/pipermail/radvd-announce-l/2019-February/000045.html
 
-(cherry picked from commit b42c24f7f27a6a232f61a7c24afd7a7d00f21479)
+(cherry picked from commit e8f4e5af8d6e85cf1ca07598d2f747995f76f16a)
 ---
- nixos/modules/services/web-apps/nextcloud.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ pkgs/tools/networking/radvd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-index 49d8836b8ad2..68b875333d6b 100644
---- a/nixos/modules/services/web-apps/nextcloud.nix
-+++ b/nixos/modules/services/web-apps/nextcloud.nix
-@@ -223,6 +223,19 @@ in {
-           <literal>services.nextcloud.hostname</literal> here.
-         '';
-       };
-+
-+      overwriteProtocol = mkOption {
-+        type = types.nullOr (types.enum [ "http" "https" ]);
-+        default = null;
-+        example = "https";
-+
-+        description = ''
-+          Force Nextcloud to always use HTTPS i.e. for link generation. Nextcloud
-+          uses the currently used protocol by default, but when behind a reverse-proxy,
-+          it may use <literal>http</literal> for everything although Nextcloud
-+          may be served via HTTPS.
-+        '';
-+      };
-     };
+diff --git a/pkgs/tools/networking/radvd/default.nix b/pkgs/tools/networking/radvd/default.nix
+index b8fa92e32022..98466a800a34 100644
+--- a/pkgs/tools/networking/radvd/default.nix
++++ b/pkgs/tools/networking/radvd/default.nix
+@@ -2,11 +2,11 @@
  
-     caching = {
-@@ -287,6 +300,7 @@ in {
-               ${optionalString cfg.caching.apcu "'memcache.local' => '\\OC\\Memcache\\APCu',"}
-               'log_type' => 'syslog',
-               'log_level' => '${builtins.toString cfg.logLevel}',
-+              ${optionalString (cfg.config.overwriteProtocol != null) "'overwriteprotocol' => '${cfg.config.overwriteProtocol}',"}
-             ];
-           '';
-           occInstallCmd = let
+ stdenv.mkDerivation rec {
+   name = "radvd-${version}";
+-  version = "2.17";
++  version = "2.18";
+ 
+   src = fetchurl {
+     url = "http://www.litech.org/radvd/dist/${name}.tar.xz";
+-    sha256 = "1md6n63sg1n9x8yv0p7fwm1xxaiadj1q3mpadiqsvn14y1ddc2av";
++    sha256 = "1p2wlv3djvla0r84hdncc3wfa530xigs7z9ssc2v5r1pcpzgxgz1";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig bison flex check ];
