@@ -1,41 +1,46 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: =?utf-8?q?Josef_Kemetm=C3=BCller?= <josef.kemetmueller@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.wrf-python: Fix build
-Date: Wed, 06 Mar 2019 21:26:09 +0000
-Message-ID: <56989@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.wrf-python: Fix build
+Date: Wed, 06 Mar 2019 21:26:10 +0000
+Message-ID: <56989.patch.1b4c9622d9b0@nixpkgs.nixlore.dev>
+In-Reply-To: <56989@nixpkgs.nixlore.dev>
+References: <56989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56989/commits/1b4c9622d9b0fb13041f35f5b356c79e091baa1d
 X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 The latest changes to support better cross-compilation compatibility
 have introduced a stricter handling of dependency specification in
 python. Since b4acd977, gfortran should be put into nativeBuildInputs,
 as it's a build-time only dependency for wrf-python. Similarly, mock is
 only required when testing, so it should go to checkInputs.
-Please backport to 19.03.
-ZHF-19.03: #56826
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/wrf-python/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56989
-base-commit: 9735dbcbb1f23d6ad0882710dd84784ad3163564
+diff --git a/pkgs/development/python-modules/wrf-python/default.nix b/pkgs/development/python-modules/wrf-python/default.nix
+index 8e9358dd473a..3adbaa942dd5 100644
+--- a/pkgs/development/python-modules/wrf-python/default.nix
++++ b/pkgs/development/python-modules/wrf-python/default.nix
+@@ -16,13 +16,14 @@ buildPythonPackage rec {
+     numpy
+     xarray
+   ];
+-  buildInputs = [
++
++  nativeBuildInputs = [
+     gfortran
+-  ] ++ lib.optional (pythonOlder "3.3") mock;
+-  
++  ];
++
+   checkInputs = [
+     netcdf4
+-  ];
++  ] ++ lib.optional (pythonOlder "3.3") mock;
+ 
+   doCheck = true;
+   checkPhase = ''
