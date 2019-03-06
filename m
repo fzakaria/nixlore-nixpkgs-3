@@ -1,24 +1,36 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "qolii" <qolii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] chromium (72): Add hardware video decoding using VAAPI
-Date: Wed, 06 Mar 2019 22:28:24 +0000
-Message-ID: <56973.rc263164416@nixpkgs.nixlore.dev>
-In-Reply-To: <56973.rc263109007@nixpkgs.nixlore.dev>
-References: <56973@nixpkgs.nixlore.dev> <56973.rc263109007@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] zsh-git-prompt: switch to a new fork.
+Date: Wed, 06 Mar 2019 22:31:16 +0000
+Message-ID: <56996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56973#discussion_r263164416
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56996
+X-GitHub-Login: qolii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-> @@ -143,6 +145,11 @@ let
->        # ++ optional (versionRange "68" "72") ( githubPatch "<patch>" "0000000000000000000000000000000000000000000000000000000000000000" )
->      ] ++ optionals (!stdenv.cc.isClang && (versionRange "71" "72")) [
->        ( githubPatch "65be571f6ac2f7942b4df9e50b24da517f829eec" "1sqv0aba0mpdi4x4f21zdkxz2cf8ji55ffgbfcr88c5gcg0qn2jh" )
-> +    ] ++ optionals (VAAPISupport && (versionRange "72" "73")) [
-> +      ./patches/enable-vaapi-72.patch
-> +      ./patches/vaapi-relax-the-version-check-for-VA-API-72.patch
+###### Motivation for this change
+The [git repo](https://github.com/olivierverdier/zsh-git-prompt) this package is based on has been left unmaintained for some years. Based on [a thread](https://github.com/olivierverdier/zsh-git-prompt/issues/123) in that repo, [a new(-ish) fork](https://github.com/starcraftman/zsh-git-prompt) seems to have emerged with fixes and ongoing maintainership. I found this while looking for solutions to issues I was seeing with the existing package, and this solved them all for me.
 
-To put it another way, if all three channels build with this and these patches still apply, then I think it's fine you have it here.
+I propose we switch our package to point to this fork instead. I have been using this change for the last week or so and found it generally works well. Wider testing is probably needed(!)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56996
+base-commit: 01ad1729214c4bb3ef77551c3744dd0aa3f79181
