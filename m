@@ -1,15 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "dniku" <dniku@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: X Windows freezes on launch since upgrading to 17.03
-Date: Fri, 01 Mar 2019 21:33:09 +0000
-Message-ID: <29290.c468819171@nixpkgs.nixlore.dev>
-In-Reply-To: <29290@nixpkgs.nixlore.dev>
-References: <29290@nixpkgs.nixlore.dev>
+Subject: Re: programs.gnupg.agent.enable = true generates warnings when .gnupg does not exist
+Date: Wed, 06 Mar 2019 15:19:53 +0000
+Message-ID: <29331.c470147046@nixpkgs.nixlore.dev>
+In-Reply-To: <29331@nixpkgs.nixlore.dev>
+References: <29331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29290#issuecomment-468819171
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29331#issuecomment-470147046
+X-GitHub-Login: dniku
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(triage) is this still an issue?
+Reproducible on 18.09.
