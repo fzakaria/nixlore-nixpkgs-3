@@ -1,45 +1,67 @@
-From: =?utf-8?b?Q2xhZXMgV2FsbGluICjpn4vlmInoqqAp?= <claes.wallin@greatsinodevelopment.com>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 59/83] racket{,-minimal}: add cacert to nativeBuildInputs, silence warnings
-Date: Wed, 06 Mar 2019 07:43:13 +0000
-Message-ID: <56935.patch.7d6764b2b387@nixpkgs.nixlore.dev>
+Subject: [PATCH 60/83] nixos-rebuild: add changelog/docs for edit subcommand
+Date: Wed, 06 Mar 2019 07:43:14 +0000
+Message-ID: <56935.patch.a7ffe9c4b1b7@nixpkgs.nixlore.dev>
 In-Reply-To: <56935@nixpkgs.nixlore.dev>
 References: <56935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56935/commits/7d6764b2b3875113f27b0901110601652aa2b5d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56935/commits/a7ffe9c4b1b71a7d91a41f2b9dcb15c8e93a0a64
 X-GitHub-Login: rydnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We don't actually perform any network access, but since Racket 7.0,
-when certain modules are loaded, they emit an annoying warning.
-While compiling the bundled packages, this happens over and over and
-pollutes the logs.
-
-Having a correct SSL configuration prevents the warnings.
-
-(cherry picked from commit f0fbed569035513397324e1845a4e118c39906a2)
+(cherry picked from commit ad0b82d067ae29d41662e225552470c2507a7c39)
 ---
- pkgs/development/interpreters/racket/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ nixos/doc/manual/man-nixos-rebuild.xml     | 13 +++++++++++++
+ nixos/doc/manual/release-notes/rl-1903.xml |  5 +++++
+ 2 files changed, 18 insertions(+)
 
-diff --git a/pkgs/development/interpreters/racket/default.nix b/pkgs/development/interpreters/racket/default.nix
-index 2d4008d69b98..d363996a1c51 100644
---- a/pkgs/development/interpreters/racket/default.nix
-+++ b/pkgs/development/interpreters/racket/default.nix
-@@ -1,4 +1,5 @@
- { stdenv, fetchurl, makeFontsConf, makeWrapper
-+, cacert
- , cairo, coreutils, fontconfig, freefont_ttf
- , glib, gmp
- , gtk3
-@@ -60,7 +61,7 @@ stdenv.mkDerivation rec {
-     (stdenv.lib.optionalString stdenv.isDarwin "-framework CoreFoundation")
-   ];
+diff --git a/nixos/doc/manual/man-nixos-rebuild.xml b/nixos/doc/manual/man-nixos-rebuild.xml
+index b6a247286d4b..cc223ff1a32f 100644
+--- a/nixos/doc/manual/man-nixos-rebuild.xml
++++ b/nixos/doc/manual/man-nixos-rebuild.xml
+@@ -38,6 +38,10 @@
+     <option>dry-activate</option>
+    </arg>
  
--  nativeBuildInputs = [ wrapGAppsHook ];
-+  nativeBuildInputs = [ cacert wrapGAppsHook ];
- 
-   buildInputs = [ fontconfig libffi libtool sqlite gsettings-desktop-schemas gtk3 ]
-     ++ stdenv.lib.optionals stdenv.isDarwin [ libiconv CoreFoundation ];
++   <arg choice='plain'>
++    <option>edit</option>
++   </arg>
++
+    <arg choice='plain'>
+     <option>build-vm</option>
+    </arg>
+@@ -188,6 +192,15 @@ $ nix-build /path/to/nixpkgs/nixos -A system
+       </para>
+      </listitem>
+     </varlistentry>
++    <varlistentry>
++     <term>
++      <option>edit</option>
++     </term>
++     <listitem>
++      <para>
++        Opens <filename>configuration.nix</filename> in the default editor.
++      </para>
++     </listitem>
+     <varlistentry>
+      <term>
+       <option>build-vm</option>
+diff --git a/nixos/doc/manual/release-notes/rl-1903.xml b/nixos/doc/manual/release-notes/rl-1903.xml
+index 78fb52371715..7e4faf918029 100644
+--- a/nixos/doc/manual/release-notes/rl-1903.xml
++++ b/nixos/doc/manual/release-notes/rl-1903.xml
+@@ -659,6 +659,11 @@
+        An upgrade guide can be found <link xlink:href="https://www.open-mpi.org/faq/?category=mpi-removed">here</link>.
+      </para>
+    </listitem>
++   <listitem>
++     <para>
++       A new subcommand <command>nixos-rebuild edit</command> was added.
++     </para>
++   </listitem>
+   </itemizedlist>
+  </section>
+ </section>
