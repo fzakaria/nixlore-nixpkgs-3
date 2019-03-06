@@ -1,33 +1,24 @@
-From: =?utf-8?q?Josef_Kemetm=C3=BCller?= <josef.kemetmueller@gmail.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xorg.oclock: Fix build
-Date: Wed, 06 Mar 2019 19:52:51 +0000
-Message-ID: <56978.patch.d55c04b6db1b@nixpkgs.nixlore.dev>
-In-Reply-To: <56978@nixpkgs.nixlore.dev>
-References: <56978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] chromium (72): Add hardware video decoding using VAAPI
+Date: Wed, 06 Mar 2019 19:55:39 +0000
+Message-ID: <56973.rc263109007@nixpkgs.nixlore.dev>
+In-Reply-To: <56973.patch.fb74cae28e5a@nixpkgs.nixlore.dev>
+References: <56973@nixpkgs.nixlore.dev> <56973.patch.fb74cae28e5a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56978/commits/d55c04b6db1b8c31a184c70a5f413a00971fb583
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56973#discussion_r263109007
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/x11/xorg/overrides.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+> @@ -143,6 +145,11 @@ let
+>        # ++ optional (versionRange "68" "72") ( githubPatch "<patch>" "0000000000000000000000000000000000000000000000000000000000000000" )
+>      ] ++ optionals (!stdenv.cc.isClang && (versionRange "71" "72")) [
+>        ( githubPatch "65be571f6ac2f7942b4df9e50b24da517f829eec" "1sqv0aba0mpdi4x4f21zdkxz2cf8ji55ffgbfcr88c5gcg0qn2jh" )
+> +    ] ++ optionals (VAAPISupport && (versionRange "72" "73")) [
+> +      ./patches/enable-vaapi-72.patch
+> +      ./patches/vaapi-relax-the-version-check-for-VA-API-72.patch
 
-diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index bd529c178f4f..fd0162be0bfb 100644
---- a/pkgs/servers/x11/xorg/overrides.nix
-+++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -285,6 +285,10 @@ self: super:
-     meta = attrs.meta // { platforms = stdenv.lib.platforms.linux; };
-   });
- 
-+  oclock = super.oclock.overrideAttrs (attrs: {
-+    buildInputs = attrs.buildInputs ++ [ self.libxkbfile ];
-+  });
-+
-   setxkbmap = super.setxkbmap.overrideAttrs (attrs: {
-     postInstall =
-       ''
+I'm not sure if there's any reason to include the libva version relaxations, they're already in the tree anyway (just a matter of time until the patches don't apply), and it shouldn't be a problem, right? (this comment applies to both of the VA_CHECK patches)
