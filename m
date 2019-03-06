@@ -1,37 +1,63 @@
-From: "Stephen" <stephengroat@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gcompris: fix build
-Date: Wed, 06 Mar 2019 00:21:29 +0000
-Message-ID: <56929.patch.86cb9d3b6183@nixpkgs.nixlore.dev>
-In-Reply-To: <56929@nixpkgs.nixlore.dev>
-References: <56929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] chromium: Add optional vaapi hw video decoding support
+Date: Wed, 06 Mar 2019 00:37:45 +0000
+Message-ID: <56794.c469917464@nixpkgs.nixlore.dev>
+In-Reply-To: <56794@nixpkgs.nixlore.dev>
+References: <56794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56929/commits/86cb9d3b6183d8ae0302f80fb4aae45389675c6a
-X-GitHub-Login: stephengroat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56794#issuecomment-469917464
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/gcompris/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@amazari I've done just that in my branch and I am progressing further (I'd had to do that already to enable Ozone). I have just been reluctant to post updates as I don't want to spam too much. Also, I fear that some other complications around libva (https://github.com/NixOS/nixpkgs/issues/55975) are related (I can cause similar errors as below with mpv+x11 but not with mpv+wayland.)
 
-diff --git a/pkgs/games/gcompris/default.nix b/pkgs/games/gcompris/default.nix
-index 52d0bf778f94..8425933928d5 100644
---- a/pkgs/games/gcompris/default.nix
-+++ b/pkgs/games/gcompris/default.nix
-@@ -1,4 +1,4 @@
--{stdenv, cmake, qtbase, fetchurl, qtdeclarative, qtmultimedia, qttools, qtsensors, qmlbox2d, gettext, qtquickcontrols, qtgraphicaleffects, makeWrapper,
-+{stdenv, cmake, qtbase, fetchurl, qtdeclarative, qtmultimedia, qttools, qtsensors, qmlbox2d, gettext, qtquickcontrols, qtgraphicaleffects, qtxmlpatterns, makeWrapper,
-   gst_all_1, ninja
- }:
- stdenv.mkDerivation rec {
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
-   cmakeFlags = "-DQML_BOX2D_LIBRARY=${qmlbox2d}/${qtbase.qtQmlPrefix}/Box2D.2.0";
- 
-   nativeBuildInputs = [ cmake ninja makeWrapper ];
--  buildInputs = [ qtbase qtdeclarative qttools qtsensors qmlbox2d gettext qtquickcontrols qtmultimedia qtgraphicaleffects] ++ soundPlugins;
-+  buildInputs = [ qtbase qtdeclarative qttools qtsensors qmlbox2d gettext qtquickcontrols qtmultimedia qtgraphicaleffects qtxmlpatterns] ++ soundPlugins;
-   soundPlugins = with gst_all_1; [gst-plugins-good gstreamer gst-plugins-base gst-plugins-bad];
- 
-   postInstall = ''
+**Attempt 1** Naive:
+```shell
+[cole@xeep:~]$ unset LIBVA_DRIVER_NAME # it's not normally set
+[cole@xeep:~]$ GDK_BACKEND=x11 /nix/store/65n4m3rkn9q2bfcrmz2xpp61823v7cwm-chromium-72.0.3626.121/bin/chromium --log-level=9 --enable-logging=stderr --v=9 &> log.txt
+[cole@xeep:~]$ cat log.txt | grep libva
+libva error: va_getDriverName() failed with unknown libva error,driver_name=(null)
+```
+
+**Attempt 1** Explicit: i965
+```shell
+[cole@xeep:~]$ ls /run/opengl-driver/lib/dri | grep drv_video | grep i965
+i965_drv_video.la
+i965_drv_video.so
+[cole@xeep:~]$ export LIBVA_DRIVER_NAME=i965
+[cole@xeep:~]$ GDK_BACKEND=x11 /nix/store/65n4m3rkn9q2bfcrmz2xpp61823v7cwm-chromium-72.0.3626.121/bin/chromium --log-level=9 --enable-logging=stderr --v=9 &> log.txt
+[cole@xeep:~]$ cat log.txt | grep libva
+libva error: /run/opengl-driver/lib/dri/i965_drv_video.so init failed
+[17809:17809:0305/163001.156500:ERROR:vaapi_wrapper.cc(324)] vaInitialize failed: unknown libva error
+```
+
+I'm wondering if this is related to my local workaround for #55975.
+
+**Attempt 2** Explicit: iHD
+If you have `intel-media-driver` installed in nixos's opengl drivers:
+```shell
+[cole@xeep:~]$ ls /run/opengl-driver/lib/dri | grep drv_video | grep iHD
+iHD_drv_video.so
+[cole@xeep:~]$ export LIBVA_DRIVER_NAME=iHD
+[cole@xeep:~]$ GDK_BACKEND=x11 /nix/store/65n4m3rkn9q2bfcrmz2xpp61823v7cwm-chromium-72.0.3626.121/bin/chromium --log-level=9 --enable-logging=stderr --v=9 &> log.txt
+[cole@xeep:~]$ cat log.txt | grep libva
+[cole@xeep:~]$ cat log.txt | grep --text vaapi
+[19095:19095:0305/163315.855345:VERBOSE2:vaapi_video_encode_accelerator.cc(202)] VaapiVideoEncodeAccelerator(): 
+[19095:19095:0305/163315.855375:VERBOSE2:vaapi_video_encode_accelerator.cc(206)] ~VaapiVideoEncodeAccelerator(): 
+[19095:19095:0305/163315.855389:VERBOSE2:vaapi_jpeg_decode_accelerator.cc(306)] ~VaapiJpegDecodeAccelerator(): Destroying VaapiJpegDecodeAccelerator
+[19095:19095:0305/163317.384730:VERBOSE2:vaapi_video_decode_accelerator.cc(198)] Initialize(): Initializing VAVDA, profile: h264 main
+[19095:19312:0305/163317.385901:VERBOSE2:vaapi_video_decode_accelerator.cc(446)] DecodeTask(): Decoder requesting a new set of surfaces
+[19095:19095:0305/163317.385941:VERBOSE2:vaapi_video_decode_accelerator.cc(499)] InitiateSurfaceSetChange(): Initiating surface set change
+[19095:19095:0305/163317.385964:VERBOSE2:vaapi_video_decode_accelerator.cc(543)] TryFinishSurfaceSetChange(): Requesting 11 pictures of size: 1280x720
+[19316:19316:0305/163317.489346:VERBOSE2:vaapi_video_encode_accelerator.cc(202)] VaapiVideoEncodeAccelerator(): 
+[19316:19316:0305/163317.489375:VERBOSE2:vaapi_video_encode_accelerator.cc(206)] ~VaapiVideoEncodeAccelerator(): 
+[19316:19316:0305/163317.489392:VERBOSE2:vaapi_jpeg_decode_accelerator.cc(306)] ~VaapiJpegDecodeAccelerator(): Destroying VaapiJpegDecodeAccelerator
+```
+
+[screenshot of media-internals with iHD](https://user-images.githubusercontent.com/327028/53847280-dedfd000-3f64-11e9-9f93-5eb275b5de96.png)
+
+
+Does this mean it is working?
