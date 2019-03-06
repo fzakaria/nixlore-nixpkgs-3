@@ -1,27 +1,27 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] unit: add service unit and update package
-Date: Wed, 06 Mar 2019 14:24:45 +0000
-Message-ID: <56423.rc262962094@nixpkgs.nixlore.dev>
-In-Reply-To: <56423.rc262246800@nixpkgs.nixlore.dev>
-References: <56423@nixpkgs.nixlore.dev> <56423.rc262246800@nixpkgs.nixlore.dev>
+Date: Wed, 06 Mar 2019 14:26:22 +0000
+Message-ID: <56423.rc262962776@nixpkgs.nixlore.dev>
+In-Reply-To: <56423.patch.42a99b1be295@nixpkgs.nixlore.dev>
+References: <56423@nixpkgs.nixlore.dev> <56423.patch.42a99b1be295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56423#discussion_r262962094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56423#discussion_r262962776
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/web-servers/unit/default.nix b/nixos/modules/services/web-servers/unit/default.nix
-> @@ -0,0 +1,70 @@
+> @@ -0,0 +1,102 @@
 > [...]
-> +        type = types.lines;
-> +        default = ''
-> +          {
-> +            "listeners": {},
-> +            "applications": {}
-> +          }
+> +        Type = "simple";
+> +        ExecStart = ''
+> +          ${cfg.package}/bin/unitd --control 'unix:/run/unit/control.unit.sock' --pid '/run/unit/unit.pid' \
+> +                                   --log '${cfg.logDir}/unit.log' --state '${cfg.stateDir}' --no-daemon \
+> +                                   --user 'nobody' --group 'nogroup'
 > +        '';
-> +        description = "Unit configuration in JSON format.";
+> +        RuntimeDirectory = "unit";
+> +        RuntimeDirectoryMode = "0755";
 
-I mean in the description
+That's the default as well, no need to set it. Same with `Type = "simple"`. We don't set defaults usually, even when they're set upstream (I guess upstream just didn't know they're defaults).
