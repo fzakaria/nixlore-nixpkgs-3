@@ -1,17 +1,35 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "xiorcale" <xiorcale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xournalpp: init at 1.0.8
-Date: Wed, 06 Mar 2019 09:31:24 +0000
-Message-ID: <56748.c470035446@nixpkgs.nixlore.dev>
-In-Reply-To: <56748@nixpkgs.nixlore.dev>
-References: <56748@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] appeditor: init at 1.1.0
+Date: Wed, 06 Mar 2019 09:33:47 +0000
+Message-ID: <56939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56748#issuecomment-470035446
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56939
+X-GitHub-Login: xiorcale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you :-)
+###### Motivation for this change
 
-19.03 backport in fab178056f2fc4d5f31dd6028339292b9031a5a7.
+Edit the Pantheon application menu
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56939
+base-commit: 80d032b13bdf2c41fac1c35b79bc07e78d8794dd
