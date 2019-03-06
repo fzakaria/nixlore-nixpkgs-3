@@ -1,34 +1,35 @@
 From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] singularity: remove the temporary go_1_11 assignment to go
-Date: Wed, 06 Mar 2019 00:09:32 +0000
-Message-ID: <56927.patch.c64eda961acb@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] mirrorbits: build with Go 1.11
+Date: Wed, 06 Mar 2019 00:09:33 +0000
+Message-ID: <56927.patch.ee81ceb5cfc2@nixpkgs.nixlore.dev>
 In-Reply-To: <56927@nixpkgs.nixlore.dev>
 References: <56927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56927/commits/c64eda961acb99fba2cb8fee2c6b78d7df0d438e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56927/commits/ee81ceb5cfc2346f75d88dd0820eadd52cf9df66
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ pkgs/top-level/all-packages.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fe6d51b09c0e..c304d8443d11 100644
+index c304d8443d11..c5888e53f319 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -17684,10 +17684,7 @@ in
+@@ -4261,7 +4261,11 @@ in
  
-   slack-term = callPackage ../applications/networking/instant-messengers/slack-term { };
+   miredo = callPackage ../tools/networking/miredo { };
  
--  singularity = callPackage ../applications/virtualization/singularity {
--    # XXX: the build is finding references to Go when compiled with go v1.12
--    go = go_1_11;
--  };
-+  singularity = callPackage ../applications/virtualization/singularity { };
+-  mirrorbits = callPackage ../servers/mirrorbits { };
++  mirrorbits = callPackage ../servers/mirrorbits {
++    # XXX: bettercap is failing with Go 1.12. Error is related to cgo, an
++    # update to this package might fix it.
++    buildGoPackage = buildGo111Package;
++  };
  
-   spectmorph = callPackage ../applications/audio/spectmorph { };
+   mitmproxy = callPackage ../tools/networking/mitmproxy { };
  
