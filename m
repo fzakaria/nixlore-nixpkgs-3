@@ -1,12 +1,12 @@
 From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] chromium (72): Add hardware video decoding using VAAPI
-Date: Wed, 06 Mar 2019 19:55:39 +0000
-Message-ID: <56973.rc263109007@nixpkgs.nixlore.dev>
+Date: Wed, 06 Mar 2019 19:56:08 +0000
+Message-ID: <56973.rc263109200@nixpkgs.nixlore.dev>
 In-Reply-To: <56973.patch.fb74cae28e5a@nixpkgs.nixlore.dev>
 References: <56973@nixpkgs.nixlore.dev> <56973.patch.fb74cae28e5a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56973#discussion_r263109007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56973#discussion_r263109200
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,5 +20,6 @@ Content-Transfer-Encoding: 8bit
 > +    ] ++ optionals (VAAPISupport && (versionRange "72" "73")) [
 > +      ./patches/enable-vaapi-72.patch
 > +      ./patches/vaapi-relax-the-version-check-for-VA-API-72.patch
+> +      ./patches/enable-mojo-video-decoders-by-default-72.patch
 
-I'm not sure if there's any reason to include the libva version relaxations, they're already in the tree anyway (just a matter of time until the patches don't apply), and it shouldn't be a problem, right? (this comment applies to both of the VA_CHECK patches)
+The other patches should be applied to versions > 72, not clamped to 73.
