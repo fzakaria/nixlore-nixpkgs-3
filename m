@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Remove old Julia versions
-Date: Wed, 06 Mar 2019 08:36:20 +0000
-Message-ID: <51506.closed.1551861380@nixpkgs.nixlore.dev>
-In-Reply-To: <51506@nixpkgs.nixlore.dev>
-References: <51506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdeconnect: init module
+Date: Wed, 06 Mar 2019 21:11:52 +0000
+Message-ID: <51474.c470278386@nixpkgs.nixlore.dev>
+In-Reply-To: <51474@nixpkgs.nixlore.dev>
+References: <51474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51506
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51474#issuecomment-470278386
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Hey, I already made an attempt for this, some time ago [here](https://github.com/NixOS/nixpkgs/pull/27806)
