@@ -1,37 +1,40 @@
-From: "Simon Lackerbauer" <simon@lackerbauer.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/83] atlassian-crowd: 3.3.3 -> 3.3.4
-Date: Wed, 06 Mar 2019 07:42:46 +0000
-Message-ID: <56935.patch.88c0b50e091b@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/83] linux: 5.0-rc7 -> 5.0-rc8
+Date: Wed, 06 Mar 2019 07:42:47 +0000
+Message-ID: <56935.patch.bbd87a4d22c4@nixpkgs.nixlore.dev>
 In-Reply-To: <56935@nixpkgs.nixlore.dev>
 References: <56935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56935/commits/88c0b50e091b330124fac42ec6685a846e3fc46e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56935/commits/bbd87a4d22c4416c7dda939cd42cd582c47f6d35
 X-GitHub-Login: rydnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 373d97527a4271989f1e2ffee69ae856b9f16bc2)
+(cherry picked from commit 408e4457f1233e354cf04375b82464c5c0fbc4b6)
 ---
- pkgs/servers/atlassian/crowd.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kernel/linux-testing.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/atlassian/crowd.nix b/pkgs/servers/atlassian/crowd.nix
-index 6bde7e187d78..2b32357089e0 100644
---- a/pkgs/servers/atlassian/crowd.nix
-+++ b/pkgs/servers/atlassian/crowd.nix
-@@ -3,11 +3,11 @@
+diff --git a/pkgs/os-specific/linux/kernel/linux-testing.nix b/pkgs/os-specific/linux/kernel/linux-testing.nix
+index ed6852464445..375a71789bee 100644
+--- a/pkgs/os-specific/linux/kernel/linux-testing.nix
++++ b/pkgs/os-specific/linux/kernel/linux-testing.nix
+@@ -1,13 +1,13 @@
+ { stdenv, buildPackages, fetchurl, perl, buildLinux, libelf, utillinux, ... } @ args:
  
- stdenv.mkDerivation rec {
-   name = "atlassian-crowd-${version}";
--  version = "3.3.3";
-+  version = "3.3.4";
+ buildLinux (args // rec {
+-  version = "5.0-rc7";
+-  modDirVersion = "5.0.0-rc7";
++  version = "5.0-rc8";
++  modDirVersion = "5.0.0-rc8";
+   extraMeta.branch = "5.0";
  
    src = fetchurl {
-     url = "https://www.atlassian.com/software/crowd/downloads/binary/${name}.tar.gz";
--    sha256 = "1mdjxr4p56rlsgnv78bfnlwmniv8hv3hdxnfvqzsmvv88s3z7c66";
-+    sha256 = "007jyizrkmn97kfkczpsk8128qsd5lj2343vfhd70w82p01qjy21";
+     url = "https://git.kernel.org/torvalds/t/linux-${version}.tar.gz";
+-    sha256 = "0x5jvv4n9l1gisc0q9m9r7173d9qwpl6crd59fbmasbmvi9lnp41";
++    sha256 = "1i58jljwc2y58ggahmh5643h3nckf3k00d0qnni4s9z1xw3w143p";
    };
  
-   phases = [ "unpackPhase" "buildPhase" "installPhase" "fixupPhase" ];
+   # Should the testing kernels ever be built on Hydra?
