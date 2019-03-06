@@ -1,114 +1,19 @@
 From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zoom-us: don't set dontPatchELF
-Date: Wed, 06 Mar 2019 12:05:57 +0000
-Message-ID: <55566.c470083274@nixpkgs.nixlore.dev>
+Date: Wed, 06 Mar 2019 12:15:36 +0000
+Message-ID: <55566.c470085882@nixpkgs.nixlore.dev>
 In-Reply-To: <55566@nixpkgs.nixlore.dev>
 References: <55566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55566#issuecomment-470083274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55566#issuecomment-470085882
 X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting. I'm on 7ef9879769546ddbe410d741574cbc8383b5ed0d and here's what I have
+@kamilchm can you also post your build log
 ```
-$ ldd /nix/store/c7az0vsj7a36jdcpzp0v9b0fbmr9vw2z-zoom-us-2.7.162522.0121/share/zoom-us/zoom
-        linux-vdso.so.1 (0x00007ffd877f9000)
-        libuuid.so.1 => /nix/store/qswxiwzbl80c4b3krhnifyglprg415zx-util-linux-2.33.1/lib/libuuid.so.1 (0x00007fdb73f05000)
-        libdl.so.2 => /nix/store/sw54ph775lw7b9g4hlfvpx6fmlvdy8qi-glibc-2.27/lib/libdl.so.2 (0x00007fdb73efe000)
-        libX11.so.6 => /nix/store/z6nlq8k2ba0cs0n2q8fqwzckjki2whrw-libX11-1.6.7/lib/libX11.so.6 (0x00007fdb73dbc000)
-        librt.so.1 => /nix/store/sw54ph775lw7b9g4hlfvpx6fmlvdy8qi-glibc-2.27/lib/librt.so.1 (0x00007fdb73db2000)
-        libxcb.so.1 => /nix/store/qi8s5srwx75l293drnlqvfb8mnhapxa4-libxcb-1.13.1/lib/libxcb.so.1 (0x00007fdb73d87000)
-        libxcb-xfixes.so.0 => /nix/store/qi8s5srwx75l293drnlqvfb8mnhapxa4-libxcb-1.13.1/lib/libxcb-xfixes.so.0 (0x00007fdb73d7d000)
-        libxcb-shape.so.0 => /nix/store/qi8s5srwx75l293drnlqvfb8mnhapxa4-libxcb-1.13.1/lib/libxcb-shape.so.0 (0x00007fdb73d77000)
-        libxcb-shm.so.0 => /nix/store/qi8s5srwx75l293drnlqvfb8mnhapxa4-libxcb-1.13.1/lib/libxcb-shm.so.0 (0x00007fdb73d70000)
-        libxcb-randr.so.0 => /nix/store/qi8s5srwx75l293drnlqvfb8mnhapxa4-libxcb-1.13.1/lib/libxcb-randr.so.0 (0x00007fdb73d5d000)
-        libxcb-image.so.0 => /nix/store/5xwpvcaa46l2xzr9ahc7p9d0l33x2ybl-xcb-util-image-0.4.0/lib/libxcb-image.so.0 (0x00007fdb73d56000)
-        libxcb-keysyms.so.1 => /nix/store/36jhcylqyfp0lpsm822hbxsj5g6lba2f-xcb-util-keysyms-0.4.0/lib/libxcb-keysyms.so.1 (0x00007fdb73d51000)
-        libxcb-xtest.so.0 => /nix/store/qi8s5srwx75l293drnlqvfb8mnhapxa4-libxcb-1.13.1/lib/libxcb-xtest.so.0 (0x00007fdb73d4c000)
-        libXfixes.so.3 => /nix/store/kf9q21bg2bryl03q8jqd8gl58fn0sfp4-libXfixes-5.0.3/lib/libXfixes.so.3 (0x00007fdb73d44000)
-        libglib-2.0.so.0 => /nix/store/6i3zqxizaliin2j4ag7fh7adwywhmhch-glib-2.58.2/lib/libglib-2.0.so.0 (0x00007fdb73c01000)
-        libdbus-1.so.3 => /nix/store/i8sjz5xjcihqwwm9232mz6fcj718jnyl-dbus-1.12.12-lib/lib/libdbus-1.so.3 (0x00007fdb73bad000)
-        libQt5WebEngineWidgets.so.5 => /nix/store/rj8kdjc2digg548rvsi9n2llbpwrm4cl-qtwebengine-5.9.7/lib/libQt5WebEngineWidgets.so.5 (0x00007fdb73b67000)
-        libQt5WebEngineCore.so.5 => /nix/store/rj8kdjc2digg548rvsi9n2llbpwrm4cl-qtwebengine-5.9.7/lib/libQt5WebEngineCore.so.5 (0x00007fdb6d1c6000)
-        libQt5Quick.so.5 => /nix/store/y4sy7f4rxs2qyi9627xpj2f91hab18g1-qtdeclarative-5.9.7/lib/libQt5Quick.so.5 (0x00007fdb6cd72000)
-        libQt5PrintSupport.so.5 => /nix/store/ydkvwzfq5qjgcs9zj1msrkvxhyqwggcg-qtbase-5.9.7/lib/libQt5PrintSupport.so.5 (0x00007fdb6ccff000)
-        libQt5Widgets.so.5 => /nix/store/ydkvwzfq5qjgcs9zj1msrkvxhyqwggcg-qtbase-5.9.7/lib/libQt5Widgets.so.5 (0x00007fdb6c6a6000)
-        libQt5Gui.so.5 => /nix/store/ydkvwzfq5qjgcs9zj1msrkvxhyqwggcg-qtbase-5.9.7/lib/libQt5Gui.so.5 (0x00007fdb6c13d000)
-        libQt5WebChannel.so.5 => /nix/store/rqvx0f3g2cdlv066z1jqj1ys5qcgvxbj-qtwebchannel-5.9.7/lib/libQt5WebChannel.so.5 (0x00007fdb6c11c000)
-        libQt5Qml.so.5 => /nix/store/y4sy7f4rxs2qyi9627xpj2f91hab18g1-qtdeclarative-5.9.7/lib/libQt5Qml.so.5 (0x00007fdb6bd15000)
-        libQt5Network.so.5 => /nix/store/ydkvwzfq5qjgcs9zj1msrkvxhyqwggcg-qtbase-5.9.7/lib/libQt5Network.so.5 (0x00007fdb6bb89000)
-        libQt5Script.so.5 => /nix/store/qcxrirg55wsqlk2g269ajkzrn1y5z7av-zoom-us-qt-5.9.7/lib/libQt5Script.so.5 (0x00007fdb6b8f5000)
-        libQt5DBus.so.5 => /nix/store/ydkvwzfq5qjgcs9zj1msrkvxhyqwggcg-qtbase-5.9.7/lib/libQt5DBus.so.5 (0x00007fdb6b868000)
-        libQt5Positioning.so.5 => /nix/store/783fcjdrarz0kqzysrqnd5gxpy2r49ib-qtlocation-5.9.7/lib/libQt5Positioning.so.5 (0x00007fdb6b805000)
-        libQt5Core.so.5 => /nix/store/ydkvwzfq5qjgcs9zj1msrkvxhyqwggcg-qtbase-5.9.7/lib/libQt5Core.so.5 (0x00007fdb6b2ff000)
-        libGL.so.1 => /nix/store/f2j6cvbzys5a3hr4h6266wmdwvsdk6jp-libGL-1.0.0/lib/libGL.so.1 (0x00007fdb6b26b000)
-        libpthread.so.0 => /nix/store/sw54ph775lw7b9g4hlfvpx6fmlvdy8qi-glibc-2.27/lib/libpthread.so.0 (0x00007fdb6b24a000)
-        libstdc++.so.6 => /nix/store/zma4brilgnwffh3qm8n9215frfj0n10g-gcc-7.4.0-lib/lib/../lib64/libstdc++.so.6 (0x00007fdb6b0be000)
-        libm.so.6 => /nix/store/sw54ph775lw7b9g4hlfvpx6fmlvdy8qi-glibc-2.27/lib/libm.so.6 (0x00007fdb6af28000)
-        libc.so.6 => /nix/store/sw54ph775lw7b9g4hlfvpx6fmlvdy8qi-glibc-2.27/lib/libc.so.6 (0x00007fdb6ad72000)
-        libgcc_s.so.1 => /nix/store/zma4brilgnwffh3qm8n9215frfj0n10g-gcc-7.4.0-lib/lib/../lib64/libgcc_s.so.1 (0x00007fdb6ad59000)
-        /nix/store/sw54ph775lw7b9g4hlfvpx6fmlvdy8qi-glibc-2.27/lib/ld-linux-x86-64.so.2 => /nix/store/sw54ph775lw7b9g4hlfvpx6fmlvdy8qi-glibc-2.27/lib64/ld-linux-x86-64.so.2 (0x00007fdb73f10000)
-        libXau.so.6 => /nix/store/2kryrbsfbnpby9hwqzcxgq8562x2kr05-libXau-1.0.8/lib/libXau.so.6 (0x00007fdb6ad54000)
-        libXdmcp.so.6 => /nix/store/ln0c2xxp5n9l6avi3wxg05h8a72v3by4-libXdmcp-1.1.2/lib/libXdmcp.so.6 (0x00007fdb6ad4c000)
-        libxcb-util.so.1 => /nix/store/ijisp5wwygn6yqv4smjapyfqxxysk0i8-xcb-util-0.4.0/lib/libxcb-util.so.1 (0x00007fdb6ad42000)
-        libpcre.so.1 => /nix/store/pxkciklhcbsawajaqgknxi9r1ggl2mj1-pcre-8.42/lib/libpcre.so.1 (0x00007fdb6acce000)
-        libsystemd.so.0 => /nix/store/k4s63l497v5viyqk507v2jxfndapddvd-systemd-239.20190219-lib/lib/libsystemd.so.0 (0x00007fdb6ac1d000)
-        libQt5QuickWidgets.so.5 => /nix/store/y4sy7f4rxs2qyi9627xpj2f91hab18g1-qtdeclarative-5.9.7/lib/libQt5QuickWidgets.so.5 (0x00007fdb6ac06000)
-        libgmodule-2.0.so.0 => /nix/store/6i3zqxizaliin2j4ag7fh7adwywhmhch-glib-2.58.2/lib/libgmodule-2.0.so.0 (0x00007fdb6abfd000)
-        libgobject-2.0.so.0 => /nix/store/6i3zqxizaliin2j4ag7fh7adwywhmhch-glib-2.58.2/lib/libgobject-2.0.so.0 (0x00007fdb6aba1000)
-        libgthread-2.0.so.0 => /nix/store/6i3zqxizaliin2j4ag7fh7adwywhmhch-glib-2.58.2/lib/libgthread-2.0.so.0 (0x00007fdb6ab9c000)
-        libsmime3.so => /nix/store/f6jsdmrwx5d54mib9rgjkv45dnz619h1-nss-3.42/lib64/libsmime3.so (0x00007fdb6ab70000)
-        libnss3.so => /nix/store/f6jsdmrwx5d54mib9rgjkv45dnz619h1-nss-3.42/lib64/libnss3.so (0x00007fdb6aa43000)
-        libnssutil3.so => /nix/store/f6jsdmrwx5d54mib9rgjkv45dnz619h1-nss-3.42/lib64/libnssutil3.so (0x00007fdb6aa10000)
-        libplds4.so => /nix/store/1jp715irnll6q7f9590fd66lzzpbg5gq-nspr-4.20/lib/libplds4.so (0x00007fdb6aa0b000)
-        libplc4.so => /nix/store/1jp715irnll6q7f9590fd66lzzpbg5gq-nspr-4.20/lib/libplc4.so (0x00007fdb6aa04000)
-        libnspr4.so => /nix/store/1jp715irnll6q7f9590fd66lzzpbg5gq-nspr-4.20/lib/libnspr4.so (0x00007fdb6a9c2000)
-        libevent-2.1.so.6 => /nix/store/nlb60fnfplq6jf12pwihjdsrz4v2s1z4-libevent-2.1.8/lib/libevent-2.1.so.6 (0x00007fdb6a968000)
-        libX11-xcb.so.1 => /nix/store/z6nlq8k2ba0cs0n2q8fqwzckjki2whrw-libX11-1.6.7/lib/libX11-xcb.so.1 (0x00007fdb6a963000)
-        libXcomposite.so.1 => /nix/store/hnjrz6kssqd1qqmp9r1rlgp0dr8zswxv-libXcomposite-0.4.4/lib/libXcomposite.so.1 (0x00007fdb6a95e000)
-        libXcursor.so.1 => /nix/store/1yprdm4z4iywmi9r1rn7idcv6bfw3mlk-libXcursor-1.1.15/lib/libXcursor.so.1 (0x00007fdb6a951000)
-        libXdamage.so.1 => /nix/store/4mdzad3knhwqf59mvr1h4i3p2q7nfl56-libXdamage-1.1.4/lib/libXdamage.so.1 (0x00007fdb6a94c000)
-        libXext.so.6 => /nix/store/585g56kwwbwcl14har03pp9ri3w2lnw2-libXext-1.3.3/lib/libXext.so.6 (0x00007fdb6a937000)
-        libXi.so.6 => /nix/store/dxk8n1c6r5kx7043pzc1cm2zsqfp1vry-libXi-1.7.9/lib/libXi.so.6 (0x00007fdb6a922000)
-        libXrender.so.1 => /nix/store/c8v7wsm6s0hi6zdwggb4psf7svssbsff-libXrender-0.9.10/lib/libXrender.so.1 (0x00007fdb6a915000)
-        libXtst.so.6 => /nix/store/r7gl3rlg0qbaa0jc0qdfv62dc31syfzr-libXtst-1.2.3/lib/libXtst.so.6 (0x00007fdb6a90c000)
-        libXss.so.1 => /nix/store/4r8l3p07aa7svnv80qsvawwdlycc7xxk-libXScrnSaver-1.2.3/lib/libXss.so.1 (0x00007fdb6a907000)
-        libfontconfig.so.1 => /nix/store/shjh8jsn0k8c35pyqif4qxza02rdw7qv-fontconfig-2.12.6-lib/lib/libfontconfig.so.1 (0x00007fdb6a8bf000)
-        libfreetype.so.6 => /nix/store/6c34rlvybgl7xcvbgychcpd0kfd6vyd6-freetype-2.9.1/lib/libfreetype.so.6 (0x00007fdb6a804000)
-        libexpat.so.1 => /nix/store/p10krqbs61npps7mk362f0rv054w1ks7-expat-2.2.6/lib/libexpat.so.1 (0x00007fdb6a7ce000)
-        libz.so.1 => /nix/store/k2b04j3h9qlycljfr8czy1ijmyx54hgr-zlib-1.2.11/lib/libz.so.1 (0x00007fdb6a7af000)
-        libharfbuzz.so.0 => /nix/store/pzy8p1rxagsainmb596y7lx54q719mn8-harfbuzz-2.3.1/lib/libharfbuzz.so.0 (0x00007fdb6a6ab000)
-        libpng16.so.16 => /nix/store/parrh56r6sr4ccp9ypl4sh7h5b19rijg-libpng-apng-1.6.36/lib/libpng16.so.16 (0x00007fdb6a672000)
-        libjpeg.so.62 => /nix/store/c77839bs99lw2j87bfnvlpy99g52jsyp-libjpeg-turbo-2.0.1/lib/libjpeg.so.62 (0x00007fdb6a5da000)
-        libXrandr.so.2 => /nix/store/ifw36x60dw1h00xpixwpq9wknc1m5lp2-libXrandr-1.5.1/lib/libXrandr.so.2 (0x00007fdb6a5cd000)
-        libresolv.so.2 => /nix/store/sw54ph775lw7b9g4hlfvpx6fmlvdy8qi-glibc-2.27/lib/libresolv.so.2 (0x00007fdb6a5b2000)
-        libopus.so.0 => /nix/store/8ci9bjl3b1hypm49029f3m2vv2g2w7vx-libopus-1.3/lib/libopus.so.0 (0x00007fdb6a553000)
-        libasound.so.2 => /nix/store/p8qq2l55ayb20mn319gdv80cmvy995c0-alsa-lib-1.1.8/lib/libasound.so.2 (0x00007fdb6a44f000)
-        libsnappy.so.1 => /nix/store/bwavf098d7c48in9mbl2i7jj0lp4pgds-snappy-1.1.7/lib/libsnappy.so.1 (0x00007fdb6a442000)
-        libminizip.so.1 => /nix/store/qp8b64i17ms80pr9p8z1bv6jcsifgp4c-minizip-1.2.11/lib/libminizip.so.1 (0x00007fdb6a434000)
-        libwebpdemux.so.2 => /nix/store/d2b6l29xa7srp8k6ylv5yi5qgbp0cnj7-libwebp-1.0.2/lib/libwebpdemux.so.2 (0x00007fdb6a42e000)
-        libwebp.so.7 => /nix/store/d2b6l29xa7srp8k6ylv5yi5qgbp0cnj7-libwebp-1.0.2/lib/libwebp.so.7 (0x00007fdb6a3bb000)
-        libEGL.so.1 => /nix/store/f2j6cvbzys5a3hr4h6266wmdwvsdk6jp-libGL-1.0.0/lib/libEGL.so.1 (0x00007fdb6a3a6000)
-        libssl.so.1.0.0 => /nix/store/3fvdj5ipc1xp815dy3m9cigzczaknwgg-openssl-1.0.2q/lib/libssl.so.1.0.0 (0x00007fdb6a330000)
-        libcrypto.so.1.0.0 => /nix/store/3fvdj5ipc1xp815dy3m9cigzczaknwgg-openssl-1.0.2q/lib/libcrypto.so.1.0.0 (0x00007fdb6a0c6000)
-        libicui18n.so.59 => /nix/store/sfkxng2z0k2jcsrm81w50c900xsfmvf7-icu4c-59.1/lib/libicui18n.so.59 (0x00007fdb69e3e000)
-        libicuuc.so.59 => /nix/store/sfkxng2z0k2jcsrm81w50c900xsfmvf7-icu4c-59.1/lib/libicuuc.so.59 (0x00007fdb69c88000)
-        libicudata.so.59 => /nix/store/sfkxng2z0k2jcsrm81w50c900xsfmvf7-icu4c-59.1/lib/libicudata.so.59 (0x00007fdb68373000)
-        libpcre2-16.so.0 => /nix/store/l1ak0a69anyc9k80swgnxx00v5cr05fv-pcre2-10.32/lib/libpcre2-16.so.0 (0x00007fdb682f6000)
-        libGLX.so.0 => /nix/store/wxwgnkw7mi5kjxqpncqhqqm7mslgmin3-libglvnd-1.0.0/lib/libGLX.so.0 (0x00007fdb682c0000)
-        libGLdispatch.so.0 => /nix/store/wxwgnkw7mi5kjxqpncqhqqm7mslgmin3-libglvnd-1.0.0/lib/libGLdispatch.so.0 (0x00007fdb68207000)
-        liblzma.so.5 => /nix/store/rndhjkifmrp0rqi4mihd0n67sfh39dxl-xz-5.2.4/lib/liblzma.so.5 (0x00007fdb681de000)
-        liblz4.so.1 => /nix/store/9kzy23nwk0d0pmz93arwcnfs4770v0ka-lz4-1.8.3/lib/liblz4.so.1 (0x00007fdb681a8000)
-        libcap.so.2 => /nix/store/6v5fhg10g3b5zaqpp3rcw4hw1bwjwfjs-libcap-2.26-lib/lib/libcap.so.2 (0x00007fdb6819f000)
-        libmount.so.1 => /nix/store/qswxiwzbl80c4b3krhnifyglprg415zx-util-linux-2.33.1/lib/libmount.so.1 (0x00007fdb68140000)
-        libgcrypt.so.20 => /nix/store/fhbxjnc6pzndl02bh2x9p3gaacv32j5j-libgcrypt-1.8.4/lib/libgcrypt.so.20 (0x00007fdb68020000)
-        libffi.so.6 => /nix/store/karxq4hlfmfj0c3yk4wv5mfaz06p70k8-libffi-3.2.1/lib/../lib64/libffi.so.6 (0x00007fdb68013000)
-        libbz2.so.1 => /nix/store/3d88cf66llbhcwl3r8g5rmd24i6yh31p-bzip2-1.0.6.0.1/lib/libbz2.so.1 (0x00007fdb67fff000)
-        libgraphite2.so.3 => /nix/store/g55pnb58jvmp1az9nlwb0sjas2rgwx1h-graphite2-1.3.6/lib/libgraphite2.so.3 (0x00007fdb67fca000)
-        libblkid.so.1 => /nix/store/qswxiwzbl80c4b3krhnifyglprg415zx-util-linux-2.33.1/lib/libblkid.so.1 (0x00007fdb67f75000)
-        libgpg-error.so.0 => /nix/store/sahixfdkcd7x1xsjzqrw9bmxw8c9nxdi-libgpg-error-1.34/lib/libgpg-error.so.0 (0x00007fdb67f4f000)
+nix log /nix/store/c7az0vsj7a36jdcpzp0v9b0fbmr9vw2z-zoom-us-2.7.162522.0121
 ```
-Time to find source of impurity!
+?
