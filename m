@@ -1,38 +1,32 @@
-From: "buffet" <niclas@countingsort.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] filet: 0.1.0 -> 0.1.1
-Date: Wed, 06 Mar 2019 09:06:23 +0000
-Message-ID: <56938.patch.cec49033bf05@nixpkgs.nixlore.dev>
-In-Reply-To: <56938@nixpkgs.nixlore.dev>
-References: <56938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sile: build and install documentation (self test)
+Date: Wed, 06 Mar 2019 09:26:49 +0000
+Message-ID: <56873.rc262855309@nixpkgs.nixlore.dev>
+In-Reply-To: <56873.patch.b08408566d4e@nixpkgs.nixlore.dev>
+References: <56873@nixpkgs.nixlore.dev> <56873.patch.b08408566d4e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56938/commits/cec49033bf051272310b5ed80c0ca8a1dd7b86a5
-X-GitHub-Login: buffet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56873#discussion_r262855309
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/filet/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/typesetting/sile/default.nix b/pkgs/tools/typesetting/sile/default.nix
+> @@ -40,15 +41,31 @@ stdenv.mkDerivation rec {
+> [...]
+> +      gentium
+> +      gentium-book-basic
+> +      dejavu_fonts
+> +    ];
+> +  };
+> +
+> +  buildPhase = ''
+> +   make all documentation/developers.pdf documentation/sile.pdf
 
-diff --git a/pkgs/applications/misc/filet/default.nix b/pkgs/applications/misc/filet/default.nix
-index 1e41cf4dd56a..a06ad36acd30 100644
---- a/pkgs/applications/misc/filet/default.nix
-+++ b/pkgs/applications/misc/filet/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "filet";
--  version = "0.1.0";
-+  version = "0.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "buffet";
-     repo = "filet";
-     rev = version;
--    sha256 = "0f73c4ipc13c7f4xzi3z103kvxpsw9chdfbvk0ahc60clkxy21k3";
-+    sha256 = "0mpq0jlm7z853ybmijm2s7vb97afhjj80kgsc65ajb5lg95k6mnm";
-   };
- 
-   makeFlags = [ "PREFIX=$(out)" ];
+Sorry I forgot that comment: What about putting it in `postBuild`? That would leave the nix-magic of the buildPhase intact.
+```
+postBuild = ''
+  make documentation/developers.pdf documentation/sile.pdf
+'';
+```
