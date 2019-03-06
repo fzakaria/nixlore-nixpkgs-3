@@ -1,39 +1,44 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "Will Dietz" <github@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/83] python3Packages.trezor: 0.11.1 -> 0.11.2 (#56517)
-Date: Wed, 06 Mar 2019 07:42:49 +0000
-Message-ID: <56935.patch.acc8749b9ffb@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/83] minio: 2019-01-31 -> 2019-02-26 (#56475)
+Date: Wed, 06 Mar 2019 07:42:50 +0000
+Message-ID: <56935.patch.dd01509e4b2b@nixpkgs.nixlore.dev>
 In-Reply-To: <56935@nixpkgs.nixlore.dev>
 References: <56935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56935/commits/acc8749b9ffb16199545e6ab6805316623d2aaa8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56935/commits/dd01509e4b2b9e1b93d9fce58d7992c9d3b45291
 X-GitHub-Login: rydnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 391436134e5581c0035060f61baceaeb0ea625e9)
+https://github.com/minio/minio/releases/tag/RELEASE.2019-02-26T19-51-46Z
+https://github.com/minio/minio/releases/tag/RELEASE.2019-02-20T22-44-29Z (security)
+https://github.com/minio/minio/releases/tag/RELEASE.2019-02-14T00-21-45Z
+https://github.com/minio/minio/releases/tag/RELEASE.2019-02-12T21-58-47Z (critical)
+https://github.com/minio/minio/releases/tag/RELEASE.2019-02-06T21-16-36Z
+(cherry picked from commit 569c594e8e8005c7cb865ba4947dd26550ea5d12)
 ---
- pkgs/development/python-modules/trezor/default.nix | 4 ++--
+ pkgs/servers/minio/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/trezor/default.nix b/pkgs/development/python-modules/trezor/default.nix
-index 7808eb359326..4a2920418f1c 100644
---- a/pkgs/development/python-modules/trezor/default.nix
-+++ b/pkgs/development/python-modules/trezor/default.nix
-@@ -14,13 +14,13 @@
+diff --git a/pkgs/servers/minio/default.nix b/pkgs/servers/minio/default.nix
+index 1dcac1f9a822..faec807c4b8e 100644
+--- a/pkgs/servers/minio/default.nix
++++ b/pkgs/servers/minio/default.nix
+@@ -2,13 +2,13 @@
  
- buildPythonPackage rec {
-   pname = "trezor";
--  version = "0.11.1";
-+  version = "0.11.2";
+ buildGoPackage rec {
+   name = "minio-${version}";
+-  version = "2019-01-31T00-31-19Z";
++  version = "2019-02-26T19-51-46Z";
  
-   disabled = !isPy3k;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "6043f321d856e1b45b9df0c37810264f08d065bb56cd999f61a05fe2906e9e18";
-+    sha256 = "a6f4b47b37a21247535fc43411cb70a8c61ef0a5a2dfee668bd05611e2741fb8";
+   src = fetchFromGitHub {
+     owner = "minio";
+     repo = "minio";
+     rev = "RELEASE.${version}";
+-    sha256 = "0rvvjgnbk9khi443bahrg6iqa5lhmv8gydg96vgkrby13r1yy84k";
++    sha256 = "1f2c7wzcb47msb0iqrcc0idz39wdm9fz61q835ks1nx4qs6hi2db";
    };
  
-   propagatedBuildInputs = [ typing-extensions protobuf hidapi ecdsa mnemonic requests pyblake2 click construct libusb1 rlp ];
+   goPackagePath = "github.com/minio/minio";
