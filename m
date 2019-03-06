@@ -1,45 +1,58 @@
-From: "Matthieu Coudron" <coudron@iij.ad.jp>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/83] services.nextcloud: add logLevel (#56400)
-Date: Wed, 06 Mar 2019 07:42:41 +0000
-Message-ID: <56935.patch.d5ea7d1fb559@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/83] nixos/nextcloud: add overwriteProtocol option
+Date: Wed, 06 Mar 2019 07:42:42 +0000
+Message-ID: <56935.patch.e6d9eddf21e6@nixpkgs.nixlore.dev>
 In-Reply-To: <56935@nixpkgs.nixlore.dev>
 References: <56935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56935/commits/d5ea7d1fb559c7cb6facaef0dc128ac5755c95f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56935/commits/e6d9eddf21e60ebc202b295a0c52b247e5189338
 X-GitHub-Login: rydnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-a vlaue between 0 and 4 to help debug problems
+The overwriteprotocol option can be used to force Nextcloud to generate
+URLs with the given protocol. This is useful for instances behind
+reverse proxies that serve Nextcloud with HTTPS.
 
-(cherry picked from commit 20bbfc39e4ed6a67fec2ff018cf7e752867c4b91)
+In this case Nextcloud can't determine the proper protocol and it needs
+to be configured manually.
+
+(cherry picked from commit b42c24f7f27a6a232f61a7c24afd7a7d00f21479)
 ---
- nixos/modules/services/web-apps/nextcloud.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ nixos/modules/services/web-apps/nextcloud.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
 diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-index ee1354d6a997..49d8836b8ad2 100644
+index 49d8836b8ad2..68b875333d6b 100644
 --- a/nixos/modules/services/web-apps/nextcloud.nix
 +++ b/nixos/modules/services/web-apps/nextcloud.nix
-@@ -45,6 +45,11 @@ in {
-       default = "/var/lib/nextcloud";
-       description = "Storage path of nextcloud.";
+@@ -223,6 +223,19 @@ in {
+           <literal>services.nextcloud.hostname</literal> here.
+         '';
+       };
++
++      overwriteProtocol = mkOption {
++        type = types.nullOr (types.enum [ "http" "https" ]);
++        default = null;
++        example = "https";
++
++        description = ''
++          Force Nextcloud to always use HTTPS i.e. for link generation. Nextcloud
++          uses the currently used protocol by default, but when behind a reverse-proxy,
++          it may use <literal>http</literal> for everything although Nextcloud
++          may be served via HTTPS.
++        '';
++      };
      };
-+    logLevel = mkOption {
-+      type = types.ints.between 0 4;
-+      default = 2;
-+      description = "Log level value between 0 (DEBUG) and 4 (FATAL).";
-+    };
-     https = mkOption {
-       type = types.bool;
-       default = false;
-@@ -281,6 +286,7 @@ in {
-               'skeletondirectory' => '${cfg.skeletonDirectory}',
+ 
+     caching = {
+@@ -287,6 +300,7 @@ in {
                ${optionalString cfg.caching.apcu "'memcache.local' => '\\OC\\Memcache\\APCu',"}
                'log_type' => 'syslog',
-+              'log_level' => '${builtins.toString cfg.logLevel}',
+               'log_level' => '${builtins.toString cfg.logLevel}',
++              ${optionalString (cfg.config.overwriteProtocol != null) "'overwriteprotocol' => '${cfg.config.overwriteProtocol}',"}
              ];
            '';
            occInstallCmd = let
