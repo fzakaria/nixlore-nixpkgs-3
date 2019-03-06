@@ -1,15 +1,24 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "SchrodingerZhu" <SchrodingerZhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jx: init at 1.3.955
-Date: Wed, 06 Mar 2019 00:52:58 +0000
-Message-ID: <56924.merged.1551833578@nixpkgs.nixlore.dev>
-In-Reply-To: <56924@nixpkgs.nixlore.dev>
-References: <56924@nixpkgs.nixlore.dev>
+Subject: The installation of linux kernel 5.0 hardened is broken
+Date: Wed, 06 Mar 2019 00:57:35 +0000
+Message-ID: <56931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56924
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56931
+X-GitHub-Login: SchrodingerZhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5cc74fc94ac0bb1446a326d810ecaaa26ca841b9.
+## Issue description
+The compilation of kernel source is stopped of an error:
+```
+modDirVersion 5.0.0-rc8 specified in the Nix expression is wrong, it should be: 5.0.0-rc8-hardened
+```
+Also Nvidia-beta falied to compile. seems that a CONSTANT `AS_***` should be changed.
+### Steps to reproduce
+
+Just compile it.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/56931
