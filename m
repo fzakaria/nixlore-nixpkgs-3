@@ -1,13 +1,13 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Transient R test failure on hydra 18.09
-Date: Tue, 05 Mar 2019 19:51:55 +0000
-Message-ID: <51516.closed.1551815515@nixpkgs.nixlore.dev>
-In-Reply-To: <51516@nixpkgs.nixlore.dev>
-References: <51516@nixpkgs.nixlore.dev>
+Subject: Re: Remove old Julia versions
+Date: Wed, 06 Mar 2019 08:36:20 +0000
+Message-ID: <51506.closed.1551861380@nixpkgs.nixlore.dev>
+In-Reply-To: <51506@nixpkgs.nixlore.dev>
+References: <51506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51516
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51506
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
