@@ -1,40 +1,43 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "Julien Moutinho" <julm+nix@autogeree.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 48/83] linux: 4.20.12 -> 4.20.13
-Date: Wed, 06 Mar 2019 07:43:02 +0000
-Message-ID: <56935.patch.44e80e344a9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 49/83] rmilter: fix inetSocket
+Date: Wed, 06 Mar 2019 07:43:03 +0000
+Message-ID: <56935.patch.5e8b8b44e6e2@nixpkgs.nixlore.dev>
 In-Reply-To: <56935@nixpkgs.nixlore.dev>
 References: <56935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56935/commits/44e80e344a9a558f7b91a8471ec73f4f82ff30d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56935/commits/5e8b8b44e6e298e9a28d5409b0a6c517c75588ef
 X-GitHub-Login: rydnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cab4a718deeba06d9b1dd10292fab5de5a847f0b)
+IPv6 address has to be between [] and the port after.
+
+(cherry picked from commit 2a61c058c61b38ad358f7c05bf7a8aa53348c0a3)
 ---
- pkgs/os-specific/linux/kernel/linux-4.20.nix | 4 ++--
+ nixos/modules/services/mail/rmilter.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.20.nix b/pkgs/os-specific/linux/kernel/linux-4.20.nix
-index d15ab1070eef..0ccffd918321 100644
---- a/pkgs/os-specific/linux/kernel/linux-4.20.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-4.20.nix
-@@ -3,7 +3,7 @@
- with stdenv.lib;
+diff --git a/nixos/modules/services/mail/rmilter.nix b/nixos/modules/services/mail/rmilter.nix
+index 492c64583219..466365b6b305 100644
+--- a/nixos/modules/services/mail/rmilter.nix
++++ b/nixos/modules/services/mail/rmilter.nix
+@@ -8,7 +8,7 @@ let
+   postfixCfg = config.services.postfix;
+   cfg = config.services.rmilter;
  
- buildLinux (args // rec {
--  version = "4.20.12";
-+  version = "4.20.13";
+-  inetSocket = addr: port: "inet:[${toString port}@${addr}]";
++  inetSocket = addr: port: "inet:${addr}:${toString port}";
+   unixSocket = sock: "unix:${sock}";
  
-   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-   modDirVersion = if (modDirVersionArg == null) then concatStrings (intersperse "." (take 3 (splitString "." "${version}.0"))) else modDirVersionArg;
-@@ -13,6 +13,6 @@ buildLinux (args // rec {
+   systemdSocket = if cfg.bindSocket.type == "unix" then cfg.bindSocket.path
+@@ -97,7 +97,7 @@ in
  
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
--    sha256 = "0155hmkw2vdywnd6ygp057nw395yj5k7273kw02hh9cmh4q49x8w";
-+    sha256 = "1h8axf8wg3g87kjaan2241zq83n5p5769anmc3i8mrm4y2saswqf";
-   };
- } // (args.argsOverride or {}))
+       bindSocket.address = mkOption {
+         type = types.str;
+-        default = "::1";
++        default = "[::1]";
+         example = "0.0.0.0";
+         description = ''
+           Inet address to listen on.
