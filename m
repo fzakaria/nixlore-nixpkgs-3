@@ -1,22 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [18.09] X-Server fails to start since latest update
-Date: Wed, 06 Mar 2019 21:05:35 +0000
-Message-ID: <56904.c470276206@nixpkgs.nixlore.dev>
-In-Reply-To: <56904@nixpkgs.nixlore.dev>
-References: <56904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [wip] haskell: try to fix #41340
+Date: Wed, 06 Mar 2019 21:07:35 +0000
+Message-ID: <56608.c470276935@nixpkgs.nixlore.dev>
+In-Reply-To: <56608@nixpkgs.nixlore.dev>
+References: <56608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56904#issuecomment-470276206
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56608#issuecomment-470276935
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did not change (nor touch) this setting on this device:
+> Do you have an example package where you hit this on Linux?
 
-```
-$  git log --grep videoDrivers --format="%ai"
-2016-05-24 11:42:52 +0200
-2016-05-24 11:41:38 +0200
-2016-05-22 18:46:19 +0200
-```
+Not any more. I have a project with 360 recursive Haskell dependencies total, which had hit the limit originally, but some of the previous flag deduplication improvements (see also https://github.com/NixOS/nixpkgs/issues/49206#issuecomment-470275375) brought some integer factor improvements that brought it back under the limit. I expect to hit it again as the project grows.
