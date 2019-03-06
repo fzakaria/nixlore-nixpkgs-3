@@ -1,22 +1,22 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] shelldap: init at 1.4.0
-Date: Wed, 06 Mar 2019 21:03:19 +0000
-Message-ID: <56933.rc263133580@nixpkgs.nixlore.dev>
-In-Reply-To: <56933.rc262907074@nixpkgs.nixlore.dev>
-References: <56933@nixpkgs.nixlore.dev> <56933.rc262907074@nixpkgs.nixlore.dev>
+Subject: Re: [18.09] X-Server fails to start since latest update
+Date: Wed, 06 Mar 2019 21:05:35 +0000
+Message-ID: <56904.c470276206@nixpkgs.nixlore.dev>
+In-Reply-To: <56904@nixpkgs.nixlore.dev>
+References: <56904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56933#discussion_r263133580
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56904#issuecomment-470276206
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -4738,6 +4738,11 @@
->      github = "tobimpub";
->      name = "Tobias Mayer";
->    };
-> +  tobiasBora = {
+I did not change (nor touch) this setting on this device:
 
-Ok, I created 3 commits, one for maintainer, one for the dependencies in perlpackage, one for the package.
+```
+$  git log --grep videoDrivers --format="%ai"
+2016-05-24 11:42:52 +0200
+2016-05-24 11:41:38 +0200
+2016-05-22 18:46:19 +0200
+```
