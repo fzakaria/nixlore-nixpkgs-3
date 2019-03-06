@@ -1,22 +1,25 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] shelldap: init at 1.4.0
-Date: Wed, 06 Mar 2019 11:48:05 +0000
-Message-ID: <56933.rc262907074@nixpkgs.nixlore.dev>
-In-Reply-To: <56933.patch.ec7f8929b6fc@nixpkgs.nixlore.dev>
-References: <56933@nixpkgs.nixlore.dev> <56933.patch.ec7f8929b6fc@nixpkgs.nixlore.dev>
+Subject: openblas: build broken on aarch64 (master & release 19.03)
+Date: Wed, 06 Mar 2019 11:59:02 +0000
+Message-ID: <56949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56933#discussion_r262907074
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56949
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -4738,6 +4738,11 @@
->      github = "tobimpub";
->      name = "Tobias Mayer";
->    };
-> +  tobiasBora = {
+## Issue description
+It looks like that https://github.com/NixOS/nixpkgs/pull/56216 broke the build on aarch64:
+```
+gfortran: error: unrecognized command line option '-m64'
+```
 
-Generally they want this in a separate commit.
+### Steps to reproduce
+For example see https://hydra.nixos.org/build/89399945 for a build log.
+
+CC @ttuegel @dtzWill
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/56949
