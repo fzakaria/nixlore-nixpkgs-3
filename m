@@ -1,19 +1,35 @@
-From: "amazari" <amazari@users.noreply.github.com>
+From: "stephengroat" <stephengroat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] chromium: Add optional vaapi hw video decoding support
-Date: Wed, 06 Mar 2019 00:17:58 +0000
-Message-ID: <56794.c469913089@nixpkgs.nixlore.dev>
-In-Reply-To: <56794@nixpkgs.nixlore.dev>
-References: <56794@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gcompris: fix build
+Date: Wed, 06 Mar 2019 00:21:28 +0000
+Message-ID: <56929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56794#issuecomment-469913089
-X-GitHub-Login: amazari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56929
+X-GitHub-Login: stephengroat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@colemickens thanks for the input. I actually get the same log.
+###### Motivation for this change
 
-Looks like libva is linked at runtime through dlopen and not the usual linker. So the lib file aint in the standard LIBDIR and can't be resolved.
-Reading from the manual, adding it to ''runtimeDependencies'' should make it visible at runtime through some LD_LIBRARY_PATH or linking magic.
-I have a build going on overnight and will report back ASAP.
+Fix
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56929
+base-commit: fe190d2e83e3fe953d6f37096ae61b113dbe2ae4
