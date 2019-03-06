@@ -1,15 +1,39 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "qolii" <qolii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azure-mgmt-*: re-init older versions for use with nixops
-Date: Wed, 06 Mar 2019 22:11:32 +0000
-Message-ID: <56775.c470297929@nixpkgs.nixlore.dev>
-In-Reply-To: <56775@nixpkgs.nixlore.dev>
-References: <56775@nixpkgs.nixlore.dev>
+Subject: replacement of openssl with libressl with a overlay results in evaluation failures
+Date: Wed, 06 Mar 2019 22:15:28 +0000
+Message-ID: <56994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56775#issuecomment-470297929
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56994
+X-GitHub-Login: qolii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backported to 19.03 in 17a5b644249ef82f714e0e4150dbd019df273a52.
+## Issue description
+Something changed recently, breaking the libressl derivation.
+
+### Steps to reproduce
+I globally override openssl with libressl using 
+```
+packageOverrides = pkgs: rec {
+  openssl = pkgs.libressl_2_8.override { fetchurl = pkgs.stdenv.fetchurlBoot; };
+};
+```
+This usually works, but something must have changed, because I now see the error:
+```
+error: anonymous function at /nix/nixpkgs/pkgs/development/libraries/libressl/default.nix:1:1 called with unexpected argument 'buildPackages', at /nix/nixpkgs/lib/customisation.nix:124:63
+(use '--show-trace' to show detailed location information)
+```
+Naively adding `buildPackages` to the libressl derivation's arguments set then yields:
+```
+error: anonymous function at /nix/nixpkgs/pkgs/development/libraries/libressl/default.nix:1:1 called with unexpected argument 'perl', at /nix/nixpkgs/lib/customisation.nix:124:63
+(use '--show-trace' to show detailed location information)
+building the system configuration...
+```
+And finally, adding `perl` makes everything build correctly.
+
+I'm happy to submit a PR with this fix (or one just adding `...` instead of these named inputs), but it doesn't seem very neat to do that. Is there a better way?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/56994
