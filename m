@@ -1,21 +1,37 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "iimog" <iimog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: setup hook of gobject-introspection in nativeBuildInputs does not run with strictDeps
-Date: Wed, 06 Mar 2019 10:44:35 +0000
-Message-ID: <56943.c470059976@nixpkgs.nixlore.dev>
-In-Reply-To: <56943@nixpkgs.nixlore.dev>
-References: <56943@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rPackages.phytools: fix installation
+Date: Wed, 06 Mar 2019 10:46:02 +0000
+Message-ID: <56946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56943#issuecomment-470059976
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56946
+X-GitHub-Login: iimog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this is another issue caused `strictDeps` being enabled for Python packages (https://github.com/NixOS/nixpkgs/pull/54182); I also noticed it in https://github.com/NixOS/nixpkgs/pull/56783#discussion_r261937090.
+###### Motivation for this change
 
-`strictDeps` probably prevents the setup hook in `nativeBuildInputs` from running; though, I would expect `hostOffset` to work:
+Installation of rPackages.phytools fails using the current master branch of NixOS/nixpkgs (18.09-beta-20444-g66d5e3e4d56). As reported in #55418 the cause of the error is the missing buildInput `pkgs.which`.
 
-https://github.com/NixOS/nixpkgs/blob/51174e7b7b464519f65cd878c0c668b4325fb2d1/pkgs/development/libraries/gobject-introspection/setup-hook.sh#L13
+This pull request fixes #55418
 
-We will need to fix the setup hook? cc @Ericson2314 @hedning
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56946
+base-commit: 51174e7b7b464519f65cd878c0c668b4325fb2d1
