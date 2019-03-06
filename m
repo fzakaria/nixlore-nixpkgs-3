@@ -1,36 +1,50 @@
-From: "outergod" <outergod@users.noreply.github.com>
+From: "Alexander Kahl" <ak@sodosopa.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] libsemanage: 2.7 -> 2.8
-Date: Wed, 06 Mar 2019 15:00:17 +0000
-Message-ID: <56962@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libsepol: 2.7 -> 2.8
+Date: Wed, 06 Mar 2019 15:00:18 +0000
+Message-ID: <56962.patch.f3bf206def06@nixpkgs.nixlore.dev>
+In-Reply-To: <56962@nixpkgs.nixlore.dev>
+References: <56962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56962/commits/f3bf206def06e69aed4903c85ed7ede458dc3df2
 X-GitHub-Login: outergod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update libsemanage to 2.8, required to fix NixOS/nix#2374.
-Depends on #56960 and #56961 .
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/libsepol/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56962
-base-commit: de4f6d15302907de6905e9b3cb411d4ed170c462
+diff --git a/pkgs/os-specific/linux/libsepol/default.nix b/pkgs/os-specific/linux/libsepol/default.nix
+index f16c241a0a1f..e704b427cafc 100644
+--- a/pkgs/os-specific/linux/libsepol/default.nix
++++ b/pkgs/os-specific/linux/libsepol/default.nix
+@@ -2,15 +2,15 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "libsepol-${version}";
+-  version = "2.7";
+-  se_release = "20170804";
++  version = "2.8";
++  se_release = "20180524";
+   se_url = "https://raw.githubusercontent.com/wiki/SELinuxProject/selinux/files/releases";
+ 
+   outputs = [ "bin" "out" "dev" "man" ];
+ 
+   src = fetchurl {
+     url = "${se_url}/${se_release}/libsepol-${version}.tar.gz";
+-    sha256 = "1rzr90d3f1g5wy1b8sh6fgnqb9migys2zgpjmpakn6lhxkc3p7fn";
++    sha256 = "1mi4kpx7b94wjphv8k2fz5b8rd7mllvq1k4ssjxg1gjjhdm93mis";
+   };
+ 
+   nativeBuildInputs = [ flex ];
+@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
+     description = "SELinux binary policy manipulation library";
+     homepage = http://userspace.selinuxproject.org;
+     platforms = platforms.linux;
+-    maintainers = [ maintainers.phreedom ];
++    maintainers = with maintainers; [ phreedom e-user ];
+     license = stdenv.lib.licenses.gpl2;
+   };
+ }
