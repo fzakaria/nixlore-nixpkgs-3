@@ -1,35 +1,34 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "tobiasBora" <tobias.bora@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] shelldap: init at 1.4.0
-Date: Wed, 06 Mar 2019 01:39:12 +0000
-Message-ID: <56933@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Add maintainer tobiasBora
+Date: Wed, 06 Mar 2019 01:39:13 +0000
+Message-ID: <56933.patch.ec7f8929b6fc@nixpkgs.nixlore.dev>
+In-Reply-To: <56933@nixpkgs.nixlore.dev>
+References: <56933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56933/commits/ec7f8929b6fc6eab0e9c8d07d28698b6505123cb
 X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Integrate the tool shelldap (that let you browse in shelldap like in a shell).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56933
-base-commit: 804e5e18e980b1e6f7305cf86d1e8f7bead1fe2a
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3b9ccb36482a..df1c645abb26 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -4738,6 +4738,11 @@
+     github = "tobimpub";
+     name = "Tobias Mayer";
+   };
++  tobiasBora = {
++    email = "tobias.bora.list@gmail.com";
++    github = "tobiasBora";
++    name = "Tobias Bora";
++  };
+   tohl = {
+     email = "tom@logand.com";
+     github = "tohl";
