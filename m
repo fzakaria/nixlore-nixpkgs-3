@@ -1,47 +1,37 @@
 From: "Alexander Kahl" <ak@sodosopa.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] semodule-utils: 2.7 -> 2.8
-Date: Wed, 06 Mar 2019 15:06:42 +0000
-Message-ID: <56965.patch.595c586ac35a@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] checkpolicy: 2.7 -> 2.8
+Date: Wed, 06 Mar 2019 15:06:43 +0000
+Message-ID: <56965.patch.d83800b47ade@nixpkgs.nixlore.dev>
 In-Reply-To: <56965@nixpkgs.nixlore.dev>
 References: <56965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56965/commits/595c586ac35a059d2db6def90d3500bd57c317eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56965/commits/d83800b47ade45724ad963a7215255c6fdceb885
 X-GitHub-Login: outergod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/semodule-utils/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/os-specific/linux/checkpolicy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/semodule-utils/default.nix b/pkgs/os-specific/linux/semodule-utils/default.nix
-index 10ba1a3c7d07..50ae98b80d24 100644
---- a/pkgs/os-specific/linux/semodule-utils/default.nix
-+++ b/pkgs/os-specific/linux/semodule-utils/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/os-specific/linux/checkpolicy/default.nix b/pkgs/os-specific/linux/checkpolicy/default.nix
+index 674b695b1eee..575264a483dc 100644
+--- a/pkgs/os-specific/linux/checkpolicy/default.nix
++++ b/pkgs/os-specific/linux/checkpolicy/default.nix
+@@ -2,12 +2,12 @@
  
  stdenv.mkDerivation rec {
-   name = "semodule-utils-${version}";
+   name = "checkpolicy-${version}";
 -  version = "2.7";
 +  version = "2.8";
- 
    inherit (libsepol) se_release se_url;
  
    src = fetchurl {
-     url = "${se_url}/${se_release}/${name}.tar.gz";
--    sha256 = "1fl60x4w8rn5bcwy68sy48aydwsn1a17d48slni4sfx4c8rqpjch";
-+    sha256 = "1pya3i6ggpl9hzfjhy74n4c91yqyzr6spkj3n5078qqc0w9rrxa4";
+     url = "${se_url}/${se_release}/checkpolicy-${version}.tar.gz";
+-    sha256 = "009j9jc0hi4l7k8f21hn8fm25n0mqgzdpd4nk30nds6d3nglf4sl";
++    sha256 = "1j4lh44nikxahkrbiz5265ar9fqxrzm6a4vlpz1mi3mq4hf83v4x";
    };
  
-   buildInputs = [ libsepol ];
-@@ -21,7 +21,6 @@ stdenv.mkDerivation rec {
-   meta = with stdenv.lib; {
-     description = "SELinux policy core utilities (packaging additions)";
-     license = licenses.gpl2;
--    inherit (libsepol.meta) homepage platforms;
--    maintainers = [ maintainers.e-user ];
-+    inherit (libsepol.meta) homepage platforms maintainers;
-   };
- }
+   nativeBuildInputs = [ bison flex ];
