@@ -1,57 +1,45 @@
-From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ghidra: use autoPatchelfHook
-Date: Wed, 06 Mar 2019 13:41:49 +0000
-Message-ID: <56959.patch.2385d153bab7@nixpkgs.nixlore.dev>
-In-Reply-To: <56959@nixpkgs.nixlore.dev>
-References: <56959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/knot: init
+Date: Wed, 06 Mar 2019 13:57:24 +0000
+Message-ID: <56922.rc262951081@nixpkgs.nixlore.dev>
+In-Reply-To: <56922.patch.a978d3dcd2aa@nixpkgs.nixlore.dev>
+References: <56922@nixpkgs.nixlore.dev> <56922.patch.a978d3dcd2aa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56959/commits/2385d153bab79e1919e4c3040b3263961cf3a042
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56922#discussion_r262951081
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/ghidra/default.nix | 20 +++++++-------------
- 1 file changed, 7 insertions(+), 13 deletions(-)
+> diff --git a/nixos/modules/services/networking/knot.nix b/nixos/modules/services/networking/knot.nix
+> @@ -0,0 +1,94 @@
+> [...]
+> +      wants = [ "network.target" ];
+> +      after = ["network.target" ];
+> +
+> +      serviceConfig = {
+> +        Type = "notify";
+> +        ExecStart = "${cfg.package}/bin/knotd --config=${knotConfCheck configFile} --socket=${socketFile} ${concatStringsSep " " cfg.extraArgs}";
+> +        ExecReload = "${cfg.package}/bin/knotc --config=${knotConfCheck configFile} --socket=${socketFile} reload";
+> +        CapabilityBoundingSet="CAP_NET_BIND_SERVICE CAP_SETPCAP";
 
-diff --git a/pkgs/tools/security/ghidra/default.nix b/pkgs/tools/security/ghidra/default.nix
-index 1b62741f2a5d..71cda94d5f8a 100644
---- a/pkgs/tools/security/ghidra/default.nix
-+++ b/pkgs/tools/security/ghidra/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, unzip, lib, makeWrapper, patchelf
-+{ stdenv, fetchurl, unzip, lib, makeWrapper, autoPatchelfHook
- , openjdk11, pam
- }: let
- 
-@@ -15,22 +15,16 @@ in stdenv.mkDerivation {
- 
-   nativeBuildInputs = [
-     makeWrapper
--    patchelf
-+    autoPatchelfHook
-     unzip
-   ];
- 
--  dontStrip = true;
--
--  postPatch = ''
--    for f in Ghidra/Features/Decompiler/os/linux64/* GPL/DemanglerGnu/os/linux64/*; do
--      patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
--        --set-rpath "${stdenv.cc.libc}/lib:${stdenv.cc.cc.lib}/lib" "$f"
--    done
-+  buildInputs = [
-+    stdenv.cc.cc.lib
-+    pam
-+  ];
- 
--    for f in Ghidra/Features/GhidraServer/os/linux64/*; do
--      patchelf --set-rpath "${stdenv.cc.libc}/lib:${pam}/lib" "$f"
--    done
--  '';
-+  dontStrip = true;
- 
-   installPhase = ''
-     mkdir -p "${pkg_path}"
+nitpick: I'd like the spaces around the attributes/values to be the same throughout the file/section.
+
+For example
+```nix
+{
+  Type = "notify";
+  NoNewPrivileges=true;
+  RuntimeDirectory="knot";
+}
+```
+vs 
+```nix
+{
+  Type = "notify";
+  NoNewPrivileges = true;
+  RuntimeDirectory = "knot";
+}
+```
+The later version is how I prefer it :)
