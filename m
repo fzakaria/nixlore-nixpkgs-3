@@ -1,27 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "kyren" <kyren@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unit: add service unit and update package
-Date: Wed, 06 Mar 2019 18:35:08 +0000
-Message-ID: <56423.rc263076420@nixpkgs.nixlore.dev>
-In-Reply-To: <56423.rc263038905@nixpkgs.nixlore.dev>
-References: <56423@nixpkgs.nixlore.dev> <56423.rc263038905@nixpkgs.nixlore.dev>
+Subject: Re: Possible error following multiple relative symlinks from /etc
+Date: Wed, 06 Mar 2019 20:29:27 +0000
+Message-ID: <56278.c470264066@nixpkgs.nixlore.dev>
+In-Reply-To: <56278@nixpkgs.nixlore.dev>
+References: <56278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56423#discussion_r263076420
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56278#issuecomment-470264066
+X-GitHub-Login: kyren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/unit/default.nix b/nixos/modules/services/web-servers/unit/default.nix
-> @@ -0,0 +1,100 @@
-> [...]
-> +                    "disable_functions": "exec,passthru,shell_exec,system"
-> +                  }
-> +                }
-> +              }
-> +            }
-> +          }
-> +        '';
-> +        description = literalExample ''Unit configuration in JSON format.'';
-
-Yes, `literalExample` is for *examples*
+This seems to be resolved now that #54980 is reverted 👍
