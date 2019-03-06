@@ -1,35 +1,31 @@
-From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
+From: =?utf-8?q?Pierre-=C3=89tienne_Meunier?= <pe@pijul.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildRustCrate: Fixing CARGO_MANIFEST_DIR
-Date: Wed, 06 Mar 2019 12:34:16 +0000
-Message-ID: <56951@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildRustCrate: Fixing CARGO_MANIFEST_DIR
+Date: Wed, 06 Mar 2019 12:34:17 +0000
+Message-ID: <56951.patch.3dd1a72969da@nixpkgs.nixlore.dev>
+In-Reply-To: <56951@nixpkgs.nixlore.dev>
+References: <56951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56951/commits/3dd1a72969da6bf1a5ef35f527622586c71aa88e
 X-GitHub-Login: P-E-Meunier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-buildRustCrate was not setting the `CARGO_MANIFEST_DIR` variable correctly. This PR fixes it.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/rust/build-rust-crate/configure-crate.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/56951
-base-commit: 3aae18f7dd60c32094de3df999b702f9ecedd689
+diff --git a/pkgs/build-support/rust/build-rust-crate/configure-crate.nix b/pkgs/build-support/rust/build-rust-crate/configure-crate.nix
+index 9f499e4f5e72..b184d363d554 100644
+--- a/pkgs/build-support/rust/build-rust-crate/configure-crate.nix
++++ b/pkgs/build-support/rust/build-rust-crate/configure-crate.nix
+@@ -81,7 +81,7 @@ in ''
+   export CARGO_CFG_TARGET_POINTER_WIDTH=${toString stdenv.hostPlatform.parsed.cpu.bits}
+   export CARGO_CFG_TARGET_VENDOR=${stdenv.hostPlatform.parsed.vendor.name}
+ 
+-  export CARGO_MANIFEST_DIR="."
++  export CARGO_MANIFEST_DIR=$(pwd)
+   export DEBUG="${toString (!release)}"
+   export OPT_LEVEL="${toString optLevel}"
+   export TARGET="${stdenv.hostPlatform.config}"
