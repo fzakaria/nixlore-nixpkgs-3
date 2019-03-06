@@ -1,15 +1,19 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wireshark: 2.6.6 -> 3.0.1 [RDY]
-Date: Wed, 06 Mar 2019 04:48:44 +0000
-Message-ID: <56776.c469967242@nixpkgs.nixlore.dev>
-In-Reply-To: <56776@nixpkgs.nixlore.dev>
-References: <56776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openafs: fix OpenAFS 1.6 on Linux 4.20
+Date: Wed, 06 Mar 2019 05:08:10 +0000
+Message-ID: <56862.r211045807@nixpkgs.nixlore.dev>
+In-Reply-To: <56862@nixpkgs.nixlore.dev>
+References: <56862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56776#issuecomment-469967242
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56862#pullrequestreview-211045807
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've done a bit of testing and basic usage looks fine
+Approved.
+
+Builds against most kernels (except hardened). Works.
+
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>
