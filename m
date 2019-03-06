@@ -1,19 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/davmail: init
-Date: Wed, 06 Mar 2019 02:19:33 +0000
-Message-ID: <52096.c469940144@nixpkgs.nixlore.dev>
+Date: Wed, 06 Mar 2019 11:14:35 +0000
+Message-ID: <52096.c470069120@nixpkgs.nixlore.dev>
 In-Reply-To: <52096@nixpkgs.nixlore.dev>
 References: <52096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52096#issuecomment-469940144
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52096#issuecomment-470069120
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This "replace all options with a config option set" is definitely a larger discussion that needs to happen. You have some great points. I'd like to hear from more people like you (ie. those much smarter than myself smiley ) on both sides of the discussion and hopefully get some sort of consensus. Have you started an RFC by chance?
+@Infinisil on irc we had discussed the idea of fewer options being better, but still having the ability to tweak if needed. The url is a required value (with no default) as noted in your code. If we saw config as that last resort a sysadmin had to take to tweak the app for some special use case then I still think url should be a NixOS option. Consider that as soon as you need to tweak config you need applicationt specific knowledge, you have to read documentation on the app you are configuring. We had discussed how NixOS is awesome because you don't need application specific knowledge, you just type services.foo.enable = true; and you're done.
 
-Thanks, I haven't started an RFC yet, but I probably will at some point (soon?)
+The thing that bothers me here is that in order to get the app working I need to tweak the config which means I need to read the manual. In the case of davmail only the url really jumps out at me as needing to be an option and documented in NixOS.
 
-@aanderse @furrycatherder I've rewritten this module to have such a `config` option here: https://github.com/Infinisil/nixpkgs/blob/pr/52096/nixos/modules/services/mail/davmail.nix . What do you think?
+Thoughts?
