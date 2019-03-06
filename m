@@ -1,49 +1,51 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/83] grafana: 5.4.3 -> 6.0.0 (#56412)
-Date: Wed, 06 Mar 2019 07:42:39 +0000
-Message-ID: <56935.patch.732a84dfb48c@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/83] tinc_pre: fix error after openssl upgrade
+Date: Wed, 06 Mar 2019 07:42:40 +0000
+Message-ID: <56935.patch.b2d02f97ec61@nixpkgs.nixlore.dev>
 In-Reply-To: <56935@nixpkgs.nixlore.dev>
 References: <56935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56935/commits/732a84dfb48ccd81c18a95d6bd3f36c82c9c0b2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56935/commits/b2d02f97ec617f3f752445d1c26364a0bd01b3e2
 X-GitHub-Login: rydnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 52ea2f59f56435e970c8bba3ca3a7fa9bfd1cc22)
----
- pkgs/servers/monitoring/grafana/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+With the openssl upgrade to 1.0.2r / 1.1.1b the tinc pre-release version
+stopped working due to a bug in tinc where an encryption function was
+used during decryption. I submitted a patch upstream [1] but that wasn't
+released yet.
 
-diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
-index 1d8f9ca3c799..721f4a043028 100644
---- a/pkgs/servers/monitoring/grafana/default.nix
-+++ b/pkgs/servers/monitoring/grafana/default.nix
-@@ -1,20 +1,22 @@
- { lib, buildGoPackage, fetchurl, fetchFromGitHub, phantomjs2 }:
+[1] http://git.tinc-vpn.org/git/browse?p=tinc;a=commit;h=2b0aeec02d64bb4724da9ff1dbc19b7d35d7c904
+
+(cherry picked from commit 447c21089ba055f151d49b362576e1cf12065948)
+---
+ pkgs/tools/networking/tinc/pre.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/networking/tinc/pre.nix b/pkgs/tools/networking/tinc/pre.nix
+index 4c3c428d3f01..df9eb9bdad25 100644
+--- a/pkgs/tools/networking/tinc/pre.nix
++++ b/pkgs/tools/networking/tinc/pre.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchgit, autoreconfHook, texinfo, ncurses, readline, zlib, lzo, openssl }:
++{ stdenv, fetchgit, fetchpatch, autoreconfHook, texinfo, ncurses, readline, zlib, lzo, openssl }:
  
- buildGoPackage rec {
--  version = "5.4.3";
-+  version = "6.0.0";
-   name = "grafana-${version}";
-   goPackagePath = "github.com/grafana/grafana";
+ stdenv.mkDerivation rec {
+   name = "tinc-${version}";
+@@ -12,6 +12,14 @@ stdenv.mkDerivation rec {
  
-+  excludedPackages = [ "release_publisher" ];
+   outputs = [ "out" "man" "info" ];
+ 
++  patches = [
++    (fetchpatch {
++      name = "tinc-openssl-1.0.2r.patch";
++      url = "http://git.tinc-vpn.org/git/browse?p=tinc;a=patch;h=2b0aeec02d64bb4724da9ff1dbc19b7d35d7c904";
++      sha256 = "0kidzlmgl0cin4g54ygcxa0jbq9vwlk3dyq5f65nkjd8yvayfzi8";
++    })
++  ];
 +
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "grafana";
-     repo = "grafana";
--    sha256 = "11fwb80a9qqlzmg11vw4llfa0mz80jkljg0gmp0sbv6c9jspqncv";
-+    sha256 = "1dacji3b8iqfx92cb6psrhvg2hym8xl1lzfn7yvyss4vjj7pmbbc";
-   };
+   nativeBuildInputs = [ autoreconfHook texinfo ];
+   buildInputs = [ ncurses readline zlib lzo openssl ];
  
-   srcStatic = fetchurl {
-     url = "https://s3-us-west-2.amazonaws.com/grafana-releases/release/grafana-${version}.linux-amd64.tar.gz";
--    sha256 = "141msgrxdn4nmwp6jhh3zg5zcbj82pxdr7ysc5v28rh9paj79yyd";
-+    sha256 = "02c7klma5zl1mcis7gnbfi56i59ps7i757yyy8v9gnp5ynnb55v4";
-   };
- 
-   postPatch = ''
