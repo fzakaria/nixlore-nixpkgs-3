@@ -1,15 +1,15 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/snapserver: init
-Date: Wed, 06 Mar 2019 22:41:08 +0000
-Message-ID: <55936.c470306677@nixpkgs.nixlore.dev>
+Date: Wed, 06 Mar 2019 23:00:49 +0000
+Message-ID: <55936.merged.1551913249@nixpkgs.nixlore.dev>
 In-Reply-To: <55936@nixpkgs.nixlore.dev>
 References: <55936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55936#issuecomment-470306677
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55936
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done and done.
+Merged into master as 502a4263a34a2a2e870c04b9e34ee23d05fa66cd.
