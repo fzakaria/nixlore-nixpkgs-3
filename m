@@ -1,24 +1,36 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: chromium-72.0.3626.121 is actually a vulnerable 72.0.3626.119
-Date: Wed, 06 Mar 2019 22:57:53 +0000
-Message-ID: <56998@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cgui: 2.0.3 -> 2.1.0 (to fix build)
+Date: Wed, 06 Mar 2019 23:00:47 +0000
+Message-ID: <56999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56998
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56999
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+Hydra build was broken due to missing linking against the math library. Could have been fixed by adding `NIX_LDFLAGS=-lm`, but upgrading the package also solved it.
+Please backport to 19.03.
+ZHF-19.03: #56826
 
-.119 is exploitable, .121 is [fixed](https://chromereleases.googleblog.com/2019/03/stable-channel-update-for-desktop.html). The chromium in NixOS [has version 72.0.3626.121](https://github.com/NixOS/nixpkgs/blob/01ad1729214c4bb3ef77551c3744dd0aa3f79181/pkgs/applications/networking/browsers/chromium/upstream-info.nix), but chromium itself reports .119. Is it patched or not?
+###### Things done
 
-`tar -xvf /nix/store/ydy3zyb4hz5dh0j4gkmdfqjlk18ra8js-chromium-72.0.3626.121.tar.xz` also shows `chromium-72.0.3626.119/`.
-
-### Steps to reproduce
-
-Install chromium on nixpkgs master, open chrome://version/, observe `72.0.3626.119`.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/56998
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/56999
+base-commit: 01ad1729214c4bb3ef77551c3744dd0aa3f79181
