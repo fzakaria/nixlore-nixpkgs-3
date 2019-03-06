@@ -1,15 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Use openssl 1.1 by default
-Date: Wed, 06 Mar 2019 19:34:53 +0000
-Message-ID: <22357.c470245129@nixpkgs.nixlore.dev>
-In-Reply-To: <22357@nixpkgs.nixlore.dev>
-References: <22357@nixpkgs.nixlore.dev>
+Subject: Re: uptimed: No database
+Date: Wed, 06 Mar 2019 21:20:29 +0000
+Message-ID: <22437.c470281273@nixpkgs.nixlore.dev>
+In-Reply-To: <22437@nixpkgs.nixlore.dev>
+References: <22437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22357#issuecomment-470245129
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22437#issuecomment-470281273
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased on current staging & add an updated version of the qt59 patch
+Because I do not care anymore and nobody else seems to care either. Do you want me to reopen?
