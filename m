@@ -1,13 +1,13 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] unit: add service unit and update package
-Date: Wed, 06 Mar 2019 18:10:48 +0000
-Message-ID: <56423.rc263066958@nixpkgs.nixlore.dev>
-In-Reply-To: <56423.patch.42a99b1be295@nixpkgs.nixlore.dev>
-References: <56423@nixpkgs.nixlore.dev> <56423.patch.42a99b1be295@nixpkgs.nixlore.dev>
+Date: Wed, 06 Mar 2019 18:20:28 +0000
+Message-ID: <56423.rc263070676@nixpkgs.nixlore.dev>
+In-Reply-To: <56423.rc263066958@nixpkgs.nixlore.dev>
+References: <56423@nixpkgs.nixlore.dev> <56423.rc263066958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56423#discussion_r263066958
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56423#discussion_r263070676
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >        };
 > +      user = mkOption {
 
-Many modules do provide a user and group option, though if you don't explicitly need to please consider just hard coding the the user and group and not leave an option.
+I can not say whether me need a hard coding fixation of the user or not. Need to check working with nginx with rooless mode
