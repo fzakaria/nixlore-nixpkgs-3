@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update to gnome-3.32
-Date: Wed, 06 Mar 2019 17:19:10 +0000
-Message-ID: <56966.c470195812@nixpkgs.nixlore.dev>
-In-Reply-To: <56966@nixpkgs.nixlore.dev>
-References: <56966@nixpkgs.nixlore.dev>
+Subject: Re: gnutar in the stdenv links against impure frameworks on darwin
+Date: Wed, 06 Mar 2019 17:25:28 +0000
+Message-ID: <56591.c470198257@nixpkgs.nixlore.dev>
+In-Reply-To: <56591@nixpkgs.nixlore.dev>
+References: <56591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56966#issuecomment-470195812
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56591#issuecomment-470198257
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, `wrapGAppsHook` is native Nix object so we should use camelCaps.
+It's in this pr for now: https://github.com/NixOS/nixpkgs/pull/56744
+
+We can pull it out if that one gets stalled though.
