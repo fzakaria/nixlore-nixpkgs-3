@@ -1,15 +1,35 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sile: build and install documentation (self test)
-Date: Thu, 07 Mar 2019 12:40:54 +0000
-Message-ID: <56873.merged.1551962454@nixpkgs.nixlore.dev>
-In-Reply-To: <56873@nixpkgs.nixlore.dev>
-References: <56873@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/openldap: Fix quoting of log level
+Date: Thu, 07 Mar 2019 12:54:49 +0000
+Message-ID: <57020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56873
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57020
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f96a9fbce0629c9efdf5491636904400795b7d0.
+###### Motivation for this change
+
+You cannot specify multiple log levels right now (like `acl trace`).
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57020
+base-commit: 7f96a9fbce0629c9efdf5491636904400795b7d0
