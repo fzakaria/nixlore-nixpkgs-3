@@ -1,15 +1,17 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "buffet" <buffet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] w3m: 0.5.3+git20180125 -> 0.5.3+git20190105
-Date: Thu, 07 Mar 2019 21:35:16 +0000
-Message-ID: <56802.c470703932@nixpkgs.nixlore.dev>
-In-Reply-To: <56802@nixpkgs.nixlore.dev>
-References: <56802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] filet: 0.1.1 -> 0.1.2
+Date: Thu, 07 Mar 2019 21:35:20 +0000
+Message-ID: <57032.c470703962@nixpkgs.nixlore.dev>
+In-Reply-To: <57032@nixpkgs.nixlore.dev>
+References: <57032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56802#issuecomment-470703932
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57032#issuecomment-470703962
+X-GitHub-Login: buffet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, I meant trying to build asciidoc without w3m. Not sure that would work though. If it does, it's still a one-time mass rebuild...
+> Please either fix the build on darwin or restrict platforms to `platforms.linux`.
+
+"Fixed". I just checked and #56938 is also broken, but has been merged.
