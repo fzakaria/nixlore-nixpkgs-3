@@ -1,47 +1,33 @@
-From: "buffet" <niclas@countingsort.com>
+From: "Shou" <Shou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] filet: 0.1.1 -> 0.1.2
-Date: Thu, 07 Mar 2019 17:46:12 +0000
-Message-ID: <57032.patch.0bf1f8214d0c@nixpkgs.nixlore.dev>
-In-Reply-To: <57032@nixpkgs.nixlore.dev>
-References: <57032@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mkchromecast: init at 0.3.8.1
+Date: Thu, 07 Mar 2019 17:49:42 +0000
+Message-ID: <57033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57032/commits/0bf1f8214d0ce4eeccaa70a18480d23d3b54b027
-X-GitHub-Login: buffet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57033
+X-GitHub-Login: Shou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/filet/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/filet/default.nix b/pkgs/applications/misc/filet/default.nix
-index a06ad36acd30..e80cc43fe87e 100644
---- a/pkgs/applications/misc/filet/default.nix
-+++ b/pkgs/applications/misc/filet/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "filet";
--  version = "0.1.1";
-+  version = "0.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "buffet";
-     repo = "filet";
-     rev = version;
--    sha256 = "0mpq0jlm7z853ybmijm2s7vb97afhjj80kgsc65ajb5lg95k6mnm";
-+    sha256 = "0fk616rsninl97x4g1f4blidw6drh5dvjy6s41yf6zgragrr2xh5";
-   };
- 
-   makeFlags = [ "PREFIX=$(out)" ];
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
-     description = "A fucking fucking fast file fucker (afffff)";
-     homepage = https://github.com/buffet/filet;
-     license = licenses.mpl20;
--    platforms = platforms.all;
-+    platforms = platforms.linux;
-     maintainers = with maintainers; [ buffet ];
-   };
- }
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57033
+base-commit: 597a1e7f2d9a1252266191cbad67e5ae01cf9417
