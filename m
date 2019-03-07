@@ -1,50 +1,36 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] gnome3.gnome-software: 3.30.6 -> 3.32.0
-Date: Thu, 07 Mar 2019 15:11:50 +0000
-Message-ID: <57027.patch.76b8e4e43bb9@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] gnome3.gnome-system-monitor: 3.30.0 -> 3.32.0
+Date: Thu, 07 Mar 2019 15:11:51 +0000
+Message-ID: <57027.patch.df566ba05495@nixpkgs.nixlore.dev>
 In-Reply-To: <57027@nixpkgs.nixlore.dev>
 References: <57027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57027/commits/76b8e4e43bb95f072e9b008f87093aa9d59cd19b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57027/commits/df566ba054958f175bfc52bb346b2826c321e2ee
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add new dependencies libxmlb and gnome-online-accounts
 ---
- pkgs/desktops/gnome-3/core/gnome-software/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/desktops/gnome-3/core/gnome-system-monitor/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/gnome-software/default.nix b/pkgs/desktops/gnome-3/core/gnome-software/default.nix
-index cab777f4febe..5682c34031fe 100644
---- a/pkgs/desktops/gnome-3/core/gnome-software/default.nix
-+++ b/pkgs/desktops/gnome-3/core/gnome-software/default.nix
-@@ -1,15 +1,15 @@
- { stdenv, fetchurl, substituteAll, pkgconfig, meson, ninja, gettext, gnome3, wrapGAppsHook, packagekit, ostree
- , glib, appstream-glib, libsoup, polkit, isocodes, gspell, libxslt, gobject-introspection, flatpak, fwupd
--, gtk3, gsettings-desktop-schemas, gnome-desktop
-+, gtk3, gsettings-desktop-schemas, gnome-desktop, libxmlb, gnome-online-accounts
- , json-glib, libsecret, valgrind-light, docbook_xsl, docbook_xml_dtd_42, docbook_xml_dtd_43, gtk-doc, desktop-file-utils }:
+diff --git a/pkgs/desktops/gnome-3/core/gnome-system-monitor/default.nix b/pkgs/desktops/gnome-3/core/gnome-system-monitor/default.nix
+index 4b02411b4863..34fd83f03a64 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-system-monitor/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-system-monitor/default.nix
+@@ -4,11 +4,11 @@
  
  stdenv.mkDerivation rec {
-   name = "gnome-software-${version}";
--  version = "3.30.6";
+   name = "gnome-system-monitor-${version}";
+-  version = "3.30.0";
 +  version = "3.32.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-software/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "00lh1ifgcs888i0774qdz2pzd5vnzcc5kvx20lcmgk37vvf0qqsl";
-+    sha256 = "19hrvkyavrfrhs19ii4ky5bpzsijiyq2vcxb5s4xk13xv8ys2151";
+     url = "mirror://gnome/sources/gnome-system-monitor/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "0g0y565bjs6bdszrnxsz1f7hcm1x59i3mfvplysirh7nz3hpz888";
++    sha256 = "1qvpibyhdcmscyja5a5i5nc206vmqw8xp3p8mgcignyi5njc805g";
    };
  
-   patches = [
-@@ -29,6 +29,7 @@ stdenv.mkDerivation rec {
-     gsettings-desktop-schemas gnome-desktop
-     gspell json-glib libsecret ostree
-     polkit flatpak fwupd
-+    libxmlb gnome-online-accounts
-   ];
- 
-   mesonFlags = [
+   doCheck = true;
