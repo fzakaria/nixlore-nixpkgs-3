@@ -1,41 +1,40 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] jsonrpc-glib: 3.30.1 -> 3.32.0
-Date: Thu, 07 Mar 2019 15:12:32 +0000
-Message-ID: <57027.patch.93c0842af249@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] chrome-gnome-shell: 10 -> 10.1
+Date: Thu, 07 Mar 2019 15:12:33 +0000
+Message-ID: <57027.patch.67b97b615c1f@nixpkgs.nixlore.dev>
 In-Reply-To: <57027@nixpkgs.nixlore.dev>
 References: <57027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57027/commits/93c0842af249f44374ff0ef70fbe880af9b9082d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57027/commits/67b97b615c1fcadd3362b01bd6cf28618f0b89e6
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/jsonrpc-glib/blob/3.32.0/NEWS
 ---
- pkgs/development/libraries/jsonrpc-glib/default.nix | 4 ++--
+ .../gnome-3/extensions/chrome-gnome-shell/default.nix         | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/jsonrpc-glib/default.nix b/pkgs/development/libraries/jsonrpc-glib/default.nix
-index 2324f1280a5e..8012c6b3b149 100644
---- a/pkgs/development/libraries/jsonrpc-glib/default.nix
-+++ b/pkgs/development/libraries/jsonrpc-glib/default.nix
+diff --git a/pkgs/desktops/gnome-3/extensions/chrome-gnome-shell/default.nix b/pkgs/desktops/gnome-3/extensions/chrome-gnome-shell/default.nix
+index 3064b62f2a4a..755c8e1b02fb 100644
+--- a/pkgs/desktops/gnome-3/extensions/chrome-gnome-shell/default.nix
++++ b/pkgs/desktops/gnome-3/extensions/chrome-gnome-shell/default.nix
 @@ -1,7 +1,7 @@
- { stdenv, fetchurl, meson, ninja, glib, json-glib, pkgconfig, gobject-introspection, vala, gtk-doc, docbook_xsl, docbook_xml_dtd_43, gnome3 }:
- stdenv.mkDerivation rec {
-   pname = "jsonrpc-glib";
--  version = "3.30.1";
-+  version = "3.32.0";
+ {stdenv, fetchurl, cmake, ninja, jq, python3, gnome3, wrapGAppsHook}:
  
-   outputs = [ "out" "dev" "devdoc" ];
+ let
+-  version = "10";
++  version = "10.1";
  
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+   inherit (python3.pkgs) python pygobject3 requests;
+ in stdenv.mkDerivation rec {
+@@ -9,7 +9,7 @@ in stdenv.mkDerivation rec {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1iqxfdymsspsn1xr5bv7xllw73yhqq6k9bfixsggrf2g85pwwxdn";
-+    sha256 = "1sx6xvzzdm9k0vfmpgg07abz7a9kar20h1a9ml0wgjdxr0valq5w";
+     url = "mirror://gnome/sources/chrome-gnome-shell/${version}/${name}.tar.xz";
+-    sha256 = "1wp6qvcp758yfj8xlj15sk1d3jsb1p8136y8xxwpi9wfdjpzjs8j";
++    sha256 = "0f54xyamm383ypbh0ndkza0pif6ljddg2f947p265fkqj3p4zban";
    };
  
-   mesonFlags = [
+   nativeBuildInputs = [ cmake ninja jq wrapGAppsHook ];
