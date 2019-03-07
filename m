@@ -1,15 +1,15 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plantuml: downgrade graphviz to 2.32
-Date: Wed, 06 Mar 2019 23:58:53 +0000
-Message-ID: <56957.c470325994@nixpkgs.nixlore.dev>
-In-Reply-To: <56957@nixpkgs.nixlore.dev>
-References: <56957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/auto-upgrade: enable service only when it's enabled in options
+Date: Thu, 07 Mar 2019 00:03:46 +0000
+Message-ID: <56948.c470327191@nixpkgs.nixlore.dev>
+In-Reply-To: <56948@nixpkgs.nixlore.dev>
+References: <56948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56957#issuecomment-470325994
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56948#issuecomment-470327191
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's no consensus on moving package defaults (as opposed to option defaults) to the expressions themselves. I think we should, but changes like these are in progress ATM, so I think this PR is okay as is for now.
+@Infinisil thanks!
