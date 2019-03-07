@@ -1,36 +1,49 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnome3.geary: 0.13.1 -> 0.13.2
-Date: Thu, 07 Mar 2019 19:27:16 +0000
-Message-ID: <57041@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome3.geary: 0.13.1 -> 0.13.2
+Date: Thu, 07 Mar 2019 19:27:17 +0000
+Message-ID: <57041.patch.deb8936aba69@nixpkgs.nixlore.dev>
+In-Reply-To: <57041@nixpkgs.nixlore.dev>
+References: <57041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57041/commits/deb8936aba69847cd0c14253b64a4a2fa90b32ac
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Build/tested on slightly different branch, but minor bump so shouldn't
-have many surprises...
-
 ---
+ pkgs/desktops/gnome-3/misc/geary/default.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57041
-base-commit: 39495404a3eebbe8cb7f324901aa3608fcc21e54
+diff --git a/pkgs/desktops/gnome-3/misc/geary/default.nix b/pkgs/desktops/gnome-3/misc/geary/default.nix
+index c522fbec57b0..154ebb04a4b3 100644
+--- a/pkgs/desktops/gnome-3/misc/geary/default.nix
++++ b/pkgs/desktops/gnome-3/misc/geary/default.nix
+@@ -6,11 +6,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "geary";
+-  version = "0.13.1";
++  version = "0.13.2";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0h9pf2mdskq7mylib1m9hw86nwfmdzyngjl7ywangqipm1k5svjx";
++    sha256 = "1fp3zzgpkm1l4d0g5194wnriz2spxa9kgrgy98kvvffl7ac860kk";
+   };
+ 
+   patches = [
+@@ -20,12 +20,6 @@ stdenv.mkDerivation rec {
+       url = https://gitlab.gnome.org/GNOME/geary/commit/d2f1b1076aa942d140e83fdf03b66621c11229f5.patch;
+       sha256 = "1dsj4ybnibpi572w9hafm0w90jbjv7wzdl6j8d4c2qg5h7knlvfk";
+     })
+-    # Fixes tests on Aarch64
+-    # https://gitlab.gnome.org/GNOME/geary/issues/259
+-    (fetchpatch {
+-      url = https://gitlab.gnome.org/GNOME/geary/commit/9c3fdbfb5c792daeb9c3924f798fa83a15096d8a.patch;
+-      sha256 = "1ihjxnaj0g6gx264kd8cbhs88yp37vwmmcd3lvmz44agf7qcv2ri";
+-    })
+   ];
+ 
+   nativeBuildInputs = [
