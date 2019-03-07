@@ -1,37 +1,31 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.m2crypto: swig2 as nativeBuildInput so it can be invoked
-Date: Thu, 07 Mar 2019 23:39:59 +0000
-Message-ID: <57055@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.m2crypto: swig2 as nativeBuildInput so it can be invoked
+Date: Thu, 07 Mar 2019 23:40:00 +0000
+Message-ID: <57055.patch.10646d5e62bf@nixpkgs.nixlore.dev>
+In-Reply-To: <57055@nixpkgs.nixlore.dev>
+References: <57055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57055/commits/10646d5e62bf6fa10924d07be8e4385a6658b077
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Fixes #56993.
-
-Assuming accepted, should be backported if needed.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/m2crypto/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57055
-base-commit: 9c88a4162ac03fc7da6cf39b03481545d8bb77e6
+diff --git a/pkgs/development/python-modules/m2crypto/default.nix b/pkgs/development/python-modules/m2crypto/default.nix
+index 4cab8f47250f..c0e91542d38a 100644
+--- a/pkgs/development/python-modules/m2crypto/default.nix
++++ b/pkgs/development/python-modules/m2crypto/default.nix
+@@ -25,6 +25,7 @@ buildPythonPackage rec {
+   ];
+   patchFlags = "-p0";
+ 
++  nativeBuildInputs = [ swig2 ];
+   buildInputs = [ swig2 openssl ];
+ 
+   propagatedBuildInputs = [ typing ];
