@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update to gnome-3.32
-Date: Thu, 07 Mar 2019 03:34:21 +0000
-Message-ID: <56966.c470371435@nixpkgs.nixlore.dev>
-In-Reply-To: <56966@nixpkgs.nixlore.dev>
-References: <56966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] initial ghidra-9.0
+Date: Thu, 07 Mar 2019 03:48:20 +0000
+Message-ID: <56959.c470373837@nixpkgs.nixlore.dev>
+In-Reply-To: <56959@nixpkgs.nixlore.dev>
+References: <56959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56966#issuecomment-470371435
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56959#issuecomment-470373837
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hedning  Went ahead and got something for gnome-books here https://github.com/worldofpeace/nixpkgs/commit/2979d10fdf4f71ab32b877cbc8d6b7f27c7e1c54
+I wonder if we should wait for its source to be public?
