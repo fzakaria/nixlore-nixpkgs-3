@@ -1,15 +1,15 @@
-From: "jficz" <jficz@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] datovka, libisds: init at 4.12.0 and 0.10.8; added maintainer cptMikky
-Date: Thu, 07 Mar 2019 18:18:16 +0000
-Message-ID: <57031.c470636919@nixpkgs.nixlore.dev>
-In-Reply-To: <57031@nixpkgs.nixlore.dev>
-References: <57031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] superTuxKart: fix broken build
+Date: Thu, 07 Mar 2019 18:20:10 +0000
+Message-ID: <56995.c470637534@nixpkgs.nixlore.dev>
+In-Reply-To: <56995@nixpkgs.nixlore.dev>
+References: <56995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57031#issuecomment-470636919
-X-GitHub-Login: jficz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56995#issuecomment-470637534
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should I squash the changes? Or maybe separate them to three commits (add maintainer, add libisds, add datovka)? Or should I just leave the PR as it is?
+Is master also affected by this?
