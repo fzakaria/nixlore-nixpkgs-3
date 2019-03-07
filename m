@@ -1,25 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openshot-qt: Title generator don't work
-Date: Wed, 13 Feb 2019 05:37:42 +0000
-Message-ID: <32898.c463066523@nixpkgs.nixlore.dev>
-In-Reply-To: <32898@nixpkgs.nixlore.dev>
-References: <32898@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_"=D0=BA=D0=BE=D0=BD=D1=81=D1=82=D1=80=D1=83=D0=BA=D1=82?= =?utf-8?q?=D0=BE=D1=80_=D1=82=D0=B0=D0=B1=D0=BB=D0=B8=D1=86"_in_LibreOffi?= =?utf-8?q?ce_Base_table_designer_window_title?=
+Date: Thu, 07 Mar 2019 12:42:27 +0000
+Message-ID: <32596.c470510880@nixpkgs.nixlore.dev>
+In-Reply-To: <32596@nixpkgs.nixlore.dev>
+References: <32596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32898#issuecomment-463066523
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32596#issuecomment-470510880
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now i can select one theme, but then no other.
-
-`PermissionError: [Errno 13] Permission denied: '/home/davidak/.openshot_qt/title/temp.svg'
-`
-
-```
-[davidak@X230:~]$ ll /home/davidak/.openshot_qt/title/temp.svg
--r--r--r-- 1 davidak users 20661 13. Feb 06:35 /home/davidak/.openshot_qt/title/temp.svg
-```
-
-That's probably due to nix store being read only.
+@das-g can you still reproduce this ?
