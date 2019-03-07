@@ -1,80 +1,42 @@
-From: "Bryan Richter" <bryan.richter@relexsolutions.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <rschuetz17@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pyhocon: init at version 0.3.51
-Date: Thu, 07 Mar 2019 14:25:01 +0000
-Message-ID: <57025.patch.b1911bf3c5e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] Remove explicit dep on setuptools
+Date: Thu, 07 Mar 2019 14:25:02 +0000
+Message-ID: <57025.patch.8260a1d53600@nixpkgs.nixlore.dev>
 In-Reply-To: <57025@nixpkgs.nixlore.dev>
 References: <57025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57025/commits/b1911bf3c5e8780c9a2439d4051cd1703c1173e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57025/commits/8260a1d53600d335658cd4a22acc7d06e505fadc
 X-GitHub-Login: chreekat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Per PR review.
+
+Co-Authored-By: chreekat <b@chreekat.net>
 ---
- .../python-modules/pyhocon/default.nix        | 41 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyhocon/default.nix
+ pkgs/development/python-modules/pyhocon/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pyhocon/default.nix b/pkgs/development/python-modules/pyhocon/default.nix
-new file mode 100644
-index 000000000000..7dbfd86d449b
---- /dev/null
+index 7dbfd86d449b..b8af12d1a63c 100644
+--- a/pkgs/development/python-modules/pyhocon/default.nix
 +++ b/pkgs/development/python-modules/pyhocon/default.nix
-@@ -0,0 +1,41 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+# Runtime inputs:
-+, pyparsing
-+# Check inputs:
-+, setuptools
-+, pytest
-+, mock
-+}:
-+
-+buildPythonPackage rec{
-+  pname = "pyhocon";
-+  version = "0.3.51";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "10l014br012fa583rnj3wqf6g9gmljamcwpw4snqwwg15i0dmkll";
-+  };
-+
-+  propagatedBuildInputs = [ pyparsing ];
-+
-+  checkInputs = [ setuptools pytest mock ];
-+
-+  # Tests fail because necessary data files aren't packaged for PyPi yet.
-+  # See https://github.com/chimpler/pyhocon/pull/203
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    homepage = https://github.com/chimpler/pyhocon/;
-+    description = "HOCON parser for Python";
-+    # Long description copied from <GitHub>/setup.py on 2019-03-06.
-+    longDescription = ''
-+      A HOCON parser for Python. It additionally provides a tool
-+      (pyhocon) to convert any HOCON content into json, yaml and properties
-+      format
-+    '';
-+    license = licenses.asl20;
-+    maintainers = [ maintainers.chreekat ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7d213e148633..835b9fd872cc 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3894,6 +3894,8 @@ in {
+@@ -4,7 +4,6 @@
+ # Runtime inputs:
+ , pyparsing
+ # Check inputs:
+-, setuptools
+ , pytest
+ , mock
+ }:
+@@ -20,7 +19,7 @@ buildPythonPackage rec{
  
-   purepng = callPackage ../development/python-modules/purepng { };
+   propagatedBuildInputs = [ pyparsing ];
  
-+  pyhocon = callPackage ../development/python-modules/pyhocon { };
-+
-   pymaging = callPackage ../development/python-modules/pymaging { };
+-  checkInputs = [ setuptools pytest mock ];
++  checkInputs = [ pytest mock ];
  
-   pymaging_png = callPackage ../development/python-modules/pymaging_png { };
+   # Tests fail because necessary data files aren't packaged for PyPi yet.
+   # See https://github.com/chimpler/pyhocon/pull/203
