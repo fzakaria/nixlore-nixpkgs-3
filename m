@@ -1,26 +1,19 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Provide regulatory.db info via /lib/firmware when supported
-Date: Thu, 07 Mar 2019 22:53:21 +0000
-Message-ID: <57053@nixpkgs.nixlore.dev>
+Subject: Re: texlive.combine: Allow specification of dependencies
+Date: Thu, 07 Mar 2019 22:53:34 +0000
+Message-ID: <56840.c470732782@nixpkgs.nixlore.dev>
+In-Reply-To: <56840@nixpkgs.nixlore.dev>
+References: <56840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57053
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56840#issuecomment-470732782
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+In texlive the user has to install dependencies of individual packages manually  unless they use one of the predefined schemes.
 
-Newer kernels (4.15+) can look for wireless regulatory info from `/lib/firmware` (for us this is `/run/current-system/firmware`  I think?),
-replacing the need for user-space helper like `crda`.
-(at least in the common case, I believe)
+I see no practical way to add this feature until texlive provides full dependency information for each package in an easily parseable way. And even then I'm not quite sure it would be worth the effort.
 
-## Links to resources/related info
-
-* https://git.kernel.org/pub/scm/linux/kernel/git/mcgrof/crda.git/commit/ <-- latest CRDA git adds note about this
-* Not the same as the `internal` regdb, although I'm not sure the difference is as important for NiXOS'ers compared to other distributions. Info on internal: https://wireless.wiki.kernel.org/en/developers/regulatory/crda#config_cfg80211_internal_regdb
-* https://bugs.archlinux.org/task/57563
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/57053
+So I propose to close this issue as "won't fix".
