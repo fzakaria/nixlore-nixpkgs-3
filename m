@@ -1,24 +1,33 @@
-From: "calbrecht" <calbrecht@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] nixos/kubernetes: stabilize cluster deployment/startup across machines
-Date: Thu, 07 Mar 2019 13:43:41 +0000
-Message-ID: <56789.rc263386563@nixpkgs.nixlore.dev>
-In-Reply-To: <56789.rc263355435@nixpkgs.nixlore.dev>
-References: <56789@nixpkgs.nixlore.dev> <56789.rc263355435@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] crystal: fix build on Darwin
+Date: Thu, 07 Mar 2019 13:46:25 +0000
+Message-ID: <57023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56789#discussion_r263386563
-X-GitHub-Login: calbrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57023
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/cluster/kubernetes/default.nix b/nixos/modules/services/cluster/kubernetes/default.nix
-> @@ -73,6 +73,18 @@ let
->      };
->    };
->  
-> +  mkWaitCurl = { address ? cfg.apiserverAddress, sleep ? 2, path ? "", args ? "-o /dev/null",
+###### Motivation for this change
 
-@johanot Ok, so you have the `cfssl` service running on the `masterAddress`, right?
+###### Things done
 
-However, the issue here was that i defined `kube-control-plane-online` service and target within `apiserver.nix` but outside of the `mkIf cfg.enabled` set, which led to evaluation of this function declaration in every other nix-build, probably. Fixed this in https://github.com/NixOS/nixpkgs/pull/56789/commits/154356d820179a04c073ceadad0a4594ec18bf7d
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57023
+base-commit: 2a6f518b908dea13cbf7e87fc5fd2d3ead080a18
