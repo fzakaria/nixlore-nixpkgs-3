@@ -1,54 +1,36 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] glib-networking: 2.58.0 -> 2.60.1
-Date: Thu, 07 Mar 2019 15:11:15 +0000
-Message-ID: <57027.patch.f95d5f08cf9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] vte: 0.54.3 -> 0.56.0
+Date: Thu, 07 Mar 2019 15:11:16 +0000
+Message-ID: <57027.patch.3335779cc0a3@nixpkgs.nixlore.dev>
 In-Reply-To: <57027@nixpkgs.nixlore.dev>
 References: <57027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57027/commits/f95d5f08cf9af2754d640b5ad512324a9a2f2e14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57027/commits/3335779cc0a388b2824f951a1486508b3a8f3ca1
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/glib-networking/blob/2.60.1/NEWS
-
-* fixes the telepathy-idle CPU load issue
 ---
- pkgs/development/libraries/glib-networking/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/vte/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/glib-networking/default.nix b/pkgs/development/libraries/glib-networking/default.nix
-index e8105ef08237..ab5826bc796c 100644
---- a/pkgs/development/libraries/glib-networking/default.nix
-+++ b/pkgs/development/libraries/glib-networking/default.nix
-@@ -3,14 +3,14 @@
+diff --git a/pkgs/development/libraries/vte/default.nix b/pkgs/development/libraries/vte/default.nix
+index 97bb961c4bc5..38e96570f270 100644
+--- a/pkgs/development/libraries/vte/default.nix
++++ b/pkgs/development/libraries/vte/default.nix
+@@ -5,11 +5,11 @@
  
- let
-   pname = "glib-networking";
--  version = "2.58.0";
-+  version = "2.60.1";
- in
  stdenv.mkDerivation rec {
-   name = "${pname}-${version}";
+   pname = "vte";
+-  version = "0.54.3";
++  version = "0.56.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "0s006gs9nsq6mg31spqha1jffzmp6qjh10y27h0fxf1iw1ah5ymx";
-+    sha256 = "14jx8ca7plgh196629ghj41gsaha0aza222g64093hjsm8pnn76p";
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "1zgb8jgi6sr4km58zfml8zkm24qipbngl2h7s5razhi5a0a84dk9";
++    sha256 = "1w5p26p7gadvh49g28m2yiihpmhhxlsc7ad1qvgvfnwxdgk51asz";
    };
- 
-   outputs = [ "out" "dev" ]; # to deal with propagatedBuildInputs
-@@ -28,6 +28,11 @@ stdenv.mkDerivation rec {
-   ];
-   propagatedBuildInputs = [ glib gnutls p11-kit libproxy gsettings-desktop-schemas ];
- 
-+  mesonFlags = [
-+    # Default auto detection doesn't work
-+    "-Dgnutls=enabled"
-+  ];
-+
-   doCheck = false; # tests need to access the certificates (among other things)
  
    passthru = {
