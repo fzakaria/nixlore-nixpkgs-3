@@ -1,17 +1,23 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "memberbetty" <memberbetty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/openldap: Fix quoting of log level
-Date: Thu, 07 Mar 2019 13:29:53 +0000
-Message-ID: <57020.c470525395@nixpkgs.nixlore.dev>
-In-Reply-To: <57020@nixpkgs.nixlore.dev>
-References: <57020@nixpkgs.nixlore.dev>
+Subject: Missing package google-auth-oauthlib
+Date: Thu, 07 Mar 2019 13:34:59 +0000
+Message-ID: <57022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57020#issuecomment-470525395
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57022
+X-GitHub-Login: memberbetty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Where is it documented that it should be able to take string values like that, like the nixos module example says?
+## Issue description
+Google has the following instructions to interact with G Suite, but it seems that we are missing `google-auth-oauthlib` in nixpkgs. 
 
-man slapd, man slapd.conf.
+> pip install --upgrade google-api-python-client google-auth-httplib2 google-auth-oauthlib
+
+## Technical details
+
+18.09/master
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/57022
