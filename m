@@ -1,15 +1,15 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obelisk: 0.3.0 -> 0.4.0
-Date: Thu, 07 Mar 2019 03:10:17 +0000
-Message-ID: <56829.merged.1551928217@nixpkgs.nixlore.dev>
-In-Reply-To: <56829@nixpkgs.nixlore.dev>
-References: <56829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arx-libertatis: 2018-08-26 -> 2019-02-16
+Date: Thu, 07 Mar 2019 03:27:04 +0000
+Message-ID: <56858.c470370149@nixpkgs.nixlore.dev>
+In-Reply-To: <56858@nixpkgs.nixlore.dev>
+References: <56858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56858#issuecomment-470370149
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b144b7868b380445eecdde2e7b101bb2bc8ab061.
+Already failing on aarch64 before
