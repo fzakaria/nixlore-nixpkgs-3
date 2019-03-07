@@ -1,15 +1,17 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unifiStable: 5.10.17 -> 5.10.19
-Date: Thu, 07 Mar 2019 19:57:11 +0000
-Message-ID: <56992.c470671119@nixpkgs.nixlore.dev>
-In-Reply-To: <56992@nixpkgs.nixlore.dev>
-References: <56992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmus: add mpris support on linux
+Date: Thu, 07 Mar 2019 19:58:01 +0000
+Message-ID: <57004.c470671400@nixpkgs.nixlore.dev>
+In-Reply-To: <57004@nixpkgs.nixlore.dev>
+References: <57004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56992#issuecomment-470671119
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57004#issuecomment-470671400
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ofborg doesn't build it due to its unfree license. Anyway, LGTM.
+@oxij Looks like systemd from the Makefile: https://github.com/cmus/cmus/blob/967a470b31ed2e6fc737ae523ba24b4dfdf81595/Makefile#L25
+
+No need to make optional as systemd is a hard dependency on Linux.
