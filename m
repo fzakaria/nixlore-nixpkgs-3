@@ -1,17 +1,22 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "pedropombeiro" <pedropombeiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] chromium (72): Add hardware video decoding using VAAPI
-Date: Thu, 07 Mar 2019 20:05:12 +0000
-Message-ID: <56973.c470673921@nixpkgs.nixlore.dev>
-In-Reply-To: <56973@nixpkgs.nixlore.dev>
-References: <56973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nsis: init at 3.04
+Date: Thu, 07 Mar 2019 20:10:54 +0000
+Message-ID: <56990.rc263548378@nixpkgs.nixlore.dev>
+In-Reply-To: <56990.rc263521213@nixpkgs.nixlore.dev>
+References: <56990@nixpkgs.nixlore.dev> <56990.rc263521213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56973#issuecomment-470673921
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56990#discussion_r263548378
+X-GitHub-Login: pedropombeiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried running this build, and it works, but I couldn't determine vaapi status, because my NVIDIA GPU doesn't support it. Is vdpau support on your radar as well?
-Apparently this can be done with something called `libva-vdpau-driver-chromium`
-https://wiki.archlinux.org/index.php/Hardware_video_acceleration
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -23332,4 +23332,5 @@ in
+>      stdenv = crossLibcStdenv;
+>    };
+>  
+> +  nsis = callPackage ../development/tools/nsis { };
+
+Wasn't aware of that, thanks!
