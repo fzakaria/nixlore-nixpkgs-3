@@ -1,35 +1,29 @@
-From: "akru" <akru@users.noreply.github.com>
+From: "Alexander Krupenkin" <mail@akru.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] cargo-vendor: 0.1.13 -> 0.1.23
-Date: Thu, 07 Mar 2019 11:24:08 +0000
-Message-ID: <57017@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] cargo-vendor: 0.1.13 -> 0.1.23
+Date: Thu, 07 Mar 2019 11:24:09 +0000
+Message-ID: <57017.patch.a4902a33bf3d@nixpkgs.nixlore.dev>
+In-Reply-To: <57017@nixpkgs.nixlore.dev>
+References: <57017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57017/commits/a4902a33bf3d8deb2713f51f281462ad3fee7790
 X-GitHub-Login: akru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upgrade cargo-vendor to 0.1.23 is required for support build edition 2018 crates.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../rust/cargo-vendor/cargo-vendor.nix        | 2170 +++------
+ .../rust/cargo-vendor/default.nix             |    6 +-
+ pkgs/build-support/rust/crates-io.nix         | 3943 +++++++++++++++++
+ .../rust/default-crate-overrides.nix          |   10 +-
+ 4 files changed, 4639 insertions(+), 1490 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57017
-base-commit: 97d35b251b2547dc7196193afb63c643717220d0
+[nixlore: this patch is 287923 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/build-support/rust/cargo-vendor/cargo-vendor.nix b/pkgs/build-support/rust/cargo-vendor/cargo-vendor.nix
+diff --git a/pkgs/build-support/rust/cargo-vendor/default.nix b/pkgs/build-support/rust/cargo-vendor/default.nix
+diff --git a/pkgs/build-support/rust/crates-io.nix b/pkgs/build-support/rust/crates-io.nix
+diff --git a/pkgs/build-support/rust/default-crate-overrides.nix b/pkgs/build-support/rust/default-crate-overrides.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/a4902a33bf3d8deb2713f51f281462ad3fee7790.patch
