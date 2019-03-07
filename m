@@ -1,37 +1,49 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Chromium dev and beta might be vulnerable to CVE-2019-5786
-Date: Thu, 07 Mar 2019 04:40:33 +0000
-Message-ID: <57007@nixpkgs.nixlore.dev>
+Subject: Bad virtualenv patch breaking pipenv on Python 3.7.2
+Date: Thu, 07 Mar 2019 05:14:16 +0000
+Message-ID: <57008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57007
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57008
+X-GitHub-Login: matthew-piziak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
 
-I spent some time trying to figure out whether dev and beta are vulnerable. It seems like the commit which fixes the vulnerability is this one:
+Any `pipenv` command results in this:
+```
+Using base prefix '/nix/store/p6x8n1v3axgd48s8il2q97w6408bf67x-python3-3.7.2-env'
+Traceback (most recent call last):
+  File "/nix/store/clwdqf1zrhv3gcbrrca2cklrs0xkpj26-python3.7-virtualenv-16.4.1/bin/.virtualenv-wrapped", line 11, in <module>
+    sys.exit(main())
+  File "/nix/store/p6x8n1v3axgd48s8il2q97w6408bf67x-python3-3.7.2-env/lib/python3.7/site-packages/virtualenv.py", line 810, in main
+    symlink=options.symlink,
+  File "/nix/store/p6x8n1v3axgd48s8il2q97w6408bf67x-python3-3.7.2-env/lib/python3.7/site-packages/virtualenv.py", line 1088, in create_environment
+    install_python(home_dir, lib_dir, inc_dir, bin_dir, site_packages=site_packages, clear=clear, symlink=symlink)
+  File "/nix/store/p6x8n1v3axgd48s8il2q97w6408bf67x-python3-3.7.2-env/lib/python3.7/site-packages/virtualenv.py", line 1385, in install_python
+    wrapper_path = join(prefix, "lib", py_version, "site-packages")
+NameError: name 'py_version' is not defined
+```
+...which, I mean, yeah, it's not available as far as I can tell, but I think it's a bug resulting from an outdated patch here: https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/virtualenv/virtualenv-change-prefix.patch
 
-https://github.com/chromium/chromium/commit/ba9748e78ec7e9c0d594e7edf7b2c07ea2a90449 (for dev)
-
-https://github.com/chromium/chromium/commit/0b8ac062693ce67019dfef28f76e0c79db8fa0a3 (for beta)
-
-The first dev tag is 74.0.3721.0, the version I see in nixpkgs is 74.0.3717.0
-
-The first beta tag is 73.0.3683.60, the version I see in nixpkgs is 73.0.3683.56
-
-@bendlas @Infinisil @ivan 
+I hard-coded `py_version` in that file to the version that I needed, and now I can use `pipenv` again.
 
 ### Steps to reproduce
 
-
+On unstable, install `pipenv` and try to run `pipenv install` in an empty directory.
 
 ## Technical details
 
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.17.19, NixOS, 18.03.133402.cb0e20d6db9 (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.4`
+ - channels(root): `"nixpkgs-18.03.133402.cb0e20d6db9, unstable-19.09pre171786.34aa254f9eb"`
+ - channels(matt): `"unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/57007
+GitHub: https://github.com/NixOS/nixpkgs/issues/57008
