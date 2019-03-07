@@ -1,15 +1,15 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kde-applications: 18.12.1 -> 18.12.3
-Date: Thu, 07 Mar 2019 13:12:47 +0000
-Message-ID: <56155.c470519852@nixpkgs.nixlore.dev>
-In-Reply-To: <56155@nixpkgs.nixlore.dev>
-References: <56155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jazzy: 0.9.0 -> 0.9.5
+Date: Thu, 07 Mar 2019 14:17:02 +0000
+Message-ID: <56399.merged.1551968222@nixpkgs.nixlore.dev>
+In-Reply-To: <56399@nixpkgs.nixlore.dev>
+References: <56399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56155#issuecomment-470519852
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56399
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-18.12.3 is out, I will update this PR later today
+Merged into master as 5b4152a911f61b2a6e23d668f6f2f3abe4b79c0b.
