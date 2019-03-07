@@ -1,91 +1,117 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] gnome3.gnome-books: init at 3.32.0
-Date: Thu, 07 Mar 2019 15:12:25 +0000
-Message-ID: <57027.patch.25c99e15fb8e@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] gnome3.gnome-user-share: 3.28.0 -> 3.32.0.1
+Date: Thu, 07 Mar 2019 15:12:26 +0000
+Message-ID: <57027.patch.e6255808ca9d@nixpkgs.nixlore.dev>
 In-Reply-To: <57027@nixpkgs.nixlore.dev>
 References: <57027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57027/commits/25c99e15fb8ec4b1913093227051d8964e97c84f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57027/commits/e6255808ca9d2417480b579476eba9f6fbf03482
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+cleanup
 ---
- .../gnome-3/apps/gnome-books/default.nix      | 52 +++++++++++++++++++
- pkgs/desktops/gnome-3/default.nix             |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/desktops/gnome-3/apps/gnome-books/default.nix
+ .../gnome-3/core/gnome-user-share/default.nix | 72 ++++++++++++-------
+ 1 file changed, 45 insertions(+), 27 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/apps/gnome-books/default.nix b/pkgs/desktops/gnome-3/apps/gnome-books/default.nix
-new file mode 100644
-index 000000000000..b9fb2dc05a06
---- /dev/null
-+++ b/pkgs/desktops/gnome-3/apps/gnome-books/default.nix
-@@ -0,0 +1,52 @@
-+{ stdenv, meson, ninja, gettext, fetchurl, evince, gjs
-+, pkgconfig, gtk3, glib, tracker, tracker-miners, libxslt
-+, webkitgtk, gnome-desktop, libgepub, gnome3, gdk_pixbuf
-+, gsettings-desktop-schemas, adwaita-icon-theme, docbook_xsl
-+, docbook_xml_dtd_42, desktop-file-utils, python3
-+, gobject-introspection, wrapGAppsHook }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "gnome-books";
-+  version = "3.32.0";
-+
-+  src = fetchurl {
+diff --git a/pkgs/desktops/gnome-3/core/gnome-user-share/default.nix b/pkgs/desktops/gnome-3/core/gnome-user-share/default.nix
+index 134ba41d6534..65f9fb0db806 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-user-share/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-user-share/default.nix
+@@ -1,25 +1,30 @@
+-{ stdenv, intltool, fetchurl, apacheHttpd, nautilus
+-, pkgconfig, gtk3, glib, libxml2, systemd, adwaita-icon-theme
+-, wrapGAppsHook, itstool, libnotify, libtool, mod_dnssd
+-, gnome3, librsvg, gdk_pixbuf, file, libcanberra-gtk3 }:
++{ stdenv
++, gettext
++, fetchurl
++, apacheHttpd
++, nautilus
++, pkgconfig
++, gtk3
++, glib
++, libxml2
++, systemd
++, wrapGAppsHook
++, itstool
++, libnotify
++, mod_dnssd
++, gnome3
++, libcanberra-gtk3
++}:
+ 
+ stdenv.mkDerivation rec {
+-  name = "gnome-user-share-${version}";
+-  version = "3.28.0";
++  pname = "gnome-user-share";
++  version = "3.32.0.1";
+ 
+   src = fetchurl {
+-    url = "mirror://gnome/sources/gnome-user-share/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "04wjnrcdlmyszj582nsda32sgi44nwgrw2ksy11xp17nb09d7m09";
 +    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-+    sha256 = "1wkcywcwwszj9mldr0lngczqdz7hys08rr1nd2k6rs8ykzs2z7m4";
-+  };
-+
-+  mesonFlags = [
-+    "--buildtype=plain"
++    sha256 = "16w6n0cjyzp8vln3zspvab8jhjprpvs88xc9x7bvigg0wry74945";
+   };
+ 
+-  passthru = {
+-    updateScript = gnome3.updateScript { packageName = "gnome-user-share"; attrPath = "gnome3.gnome-user-share"; };
+-  };
+-
+-  doCheck = true;
+-
+-  NIX_CFLAGS_COMPILE = "-I${glib.dev}/include/gio-unix-2.0";
+-
+   preConfigure = ''
+     sed -e 's,^LoadModule dnssd_module.\+,LoadModule dnssd_module ${mod_dnssd}/modules/mod_dnssd.so,' \
+       -e 's,''${HTTP_MODULES_PATH},${apacheHttpd}/modules,' \
+@@ -29,22 +34,35 @@ stdenv.mkDerivation rec {
+   configureFlags = [
+     "--with-httpd=${apacheHttpd.out}/bin/httpd"
+     "--with-modules-path=${apacheHttpd.dev}/modules"
+-    "--with-systemduserunitdir=$(out)/etc/systemd/user"
+-    "--with-nautilusdir=$(out)/lib/nautilus/extensions-3.0"
++    "--with-systemduserunitdir=${placeholder ''out''}/etc/systemd/user"
++    "--with-nautilusdir=${placeholder ''out''}/lib/nautilus/extensions-3.0"
 +  ];
 +
 +  nativeBuildInputs = [
-+    meson ninja pkgconfig gettext libxslt desktop-file-utils
-+    docbook_xsl docbook_xml_dtd_42 wrapGAppsHook python3
-+  ];
-+
-+  buildInputs = [
-+    gtk3 glib gsettings-desktop-schemas
-+    gdk_pixbuf adwaita-icon-theme evince
-+    webkitgtk gjs gobject-introspection tracker
-+    tracker-miners gnome-desktop libgepub
-+  ];
-+
-+  postPatch = ''
-+    chmod +x meson_post_install.py # patchShebangs requires executable file
-+    patchShebangs meson_post_install.py
-+  '';
++    pkgconfig
++    gettext
++    itstool
++    libxml2
++    wrapGAppsHook
+   ];
+ 
+-  nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [
+-    gtk3 glib intltool itstool libxml2 libtool
+-    wrapGAppsHook file gdk_pixbuf adwaita-icon-theme librsvg
+-    nautilus libnotify libcanberra-gtk3 systemd
++    gtk3
++    glib
++    nautilus
++    libnotify
++    libcanberra-gtk3
++    systemd
+   ];
+ 
+-  postInstall = ''
+-    mkdir -p $out/share/gsettings-schemas/$name
+-    mv $out/share/glib-2.0 $out/share/gsettings-schemas/$name
+-    glib-compile-schemas "$out/share/gsettings-schemas/$name/glib-2.0/schemas"
+-  '';
++  doCheck = true;
 +
 +  passthru = {
 +    updateScript = gnome3.updateScript {
-+      packageName = "gnome-books";
-+      attrPath = "gnome3.gnome-books";
++      packageName = pname;
++      attrPath = "gnome3.${pname}";
 +    };
 +  };
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://wiki.gnome.org/Apps/Books;
-+    description = "An e-book manager application for GNOME";
-+    maintainers = gnome3.maintainers;
-+    license = licenses.gpl2Plus;
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/desktops/gnome-3/default.nix b/pkgs/desktops/gnome-3/default.nix
-index 092406b188fb..b120b693d657 100644
---- a/pkgs/desktops/gnome-3/default.nix
-+++ b/pkgs/desktops/gnome-3/default.nix
-@@ -229,6 +229,8 @@ lib.makeScope pkgs.newScope (self: with self; {
  
-   glade = callPackage ./apps/glade { };
- 
-+  gnome-books = callPackage ./apps/gnome-books { };
-+
-   gnome-boxes = callPackage ./apps/gnome-boxes { };
- 
-   gnome-calendar = callPackage ./apps/gnome-calendar { };
+   meta = with stdenv.lib; {
+     homepage = https://help.gnome.org/users/gnome-user-share/3.8;
