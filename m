@@ -1,40 +1,35 @@
-From: "mogorman" <mogorman@users.noreply.github.com>
+From: "polynomial" <polynomial@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cozy-0.6.7 fails to run
-Date: Thu, 07 Mar 2019 16:02:49 +0000
-Message-ID: <57029@nixpkgs.nixlore.dev>
+Subject: MariaDB/MySQL `mysqldumpslow` command needs shebang fixes
+Date: Thu, 07 Mar 2019 16:06:24 +0000
+Message-ID: <57030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57029
-X-GitHub-Login: mogorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57030
+X-GitHub-Login: polynomial
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
-i tried installing the version of cozy that is in nixpkgs git repo. It crashes on running.
+```
+bsmith0pts/2bsmith-y900~ mysqldumpslow
+zsh: /run/current-system/sw/bin/mysqldumpslow: bad interpreter: /var/empty/bin/perl: no such file or directory
+bsmith0pts/2bsmith-y900~ ls -l /run/current-system/sw/bin/mysqldumpslow
+26769263 4 lrwxrwxrwx 1 root root 77 Dec 31  1969 /run/current-system/sw/bin/mysqldumpslow -> /nix/store/k8rcqcrky18iba8z9zbp25ijn0jmwnxm-mariadb-10.2.17/bin/mysqldumpslow*
+bsmith0pts/2bsmith-y900~ head -1 /run/current-system/sw/bin/mysqldumpslow
+#!/var/empty/bin/perl
+```
+
 
 ### Steps to reproduce
-nix-env -i cozy -f ~/code/nixos/nixpkgs/
-cozy
-Traceback (most recent call last):
-  File "/nix/store/jjz2dzbd4i1yrwnq26g8490zcn6dd9ip-cozy-0.6.7/bin/..com.github.geigi.cozy-wrapped-wrapped", line 36, in <module>
-    from cozy.ui import CozyUI
-  File "/nix/store/jjz2dzbd4i1yrwnq26g8490zcn6dd9ip-cozy-0.6.7/lib/python3.7/site-packages/cozy/ui.py", line 5, in <module>
-    gi.require_version('Gst', '1.0')
-  File "/nix/store/kiw47xswi1041sbvbgrlfy0xs0zlwyvk-python3.7-pygobject-3.30.4/lib/python3.7/site-packages/gi/__init__.py", line 129, in require_version
-    raise ValueError('Namespace %s not available' % namespace)
-ValueError: Namespace Gst not available
+
+Install the MySQL or MariaDB packages and try and use this tool.
+
 
 ## Technical details
 
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.26, NixOS, 18.09.2318.4c089d328fe (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.3`
- - channels(root): `"nixos-18.09.2318.4c089d328fe"`
- - channels(mog): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/57029
+GitHub: https://github.com/NixOS/nixpkgs/issues/57030
