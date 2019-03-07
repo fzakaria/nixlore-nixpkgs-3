@@ -1,15 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pythonPackages.pyhocon: init at 0.3.51
-Date: Thu, 07 Mar 2019 17:37:25 +0000
-Message-ID: <57025.c470622322@nixpkgs.nixlore.dev>
-In-Reply-To: <57025@nixpkgs.nixlore.dev>
-References: <57025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] auto-patchelf: don't use grep -q, as it causes Broken pipe
+Date: Thu, 07 Mar 2019 17:38:59 +0000
+Message-ID: <56958.rc263491941@nixpkgs.nixlore.dev>
+In-Reply-To: <56958.patch.87dfe893bdd1@nixpkgs.nixlore.dev>
+References: <56958@nixpkgs.nixlore.dev> <56958.patch.87dfe893bdd1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57025#issuecomment-470622322
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56958#discussion_r263491941
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python3.pkgs.pyhocon python2.pkgs.pyhocon
+> diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.sh b/pkgs/build-support/setup-hooks/auto-patchelf.sh
+> @@ -207,10 +209,11 @@ autoPatchelf() {
+> [...]
+>        segmentHeaders="$(LANG=C readelf -l "$file")"
+>        # Skip if the ELF file doesn't have segment headers (eg. object files).
+> -      echo "$segmentHeaders" | grep -q '^Program Headers:' || continue
+> +      # not using grep -q, because it can cause Broken pipe
+> +      [ -n "$(echo "$segmentHeaders" | grep '^Program Headers:')" ] || continue
+>        if isExecutable "$file"; then
+>            # Skip if the executable is statically linked.
+> -          echo "$segmentHeaders" | grep -q "^ *INTERP\\>" || continue
+
+This shouldn't ever result in a broken pipe error, at least in this context, so we don't need the workaround here.
