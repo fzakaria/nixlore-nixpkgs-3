@@ -1,34 +1,38 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cmus: add mpris support on linux
-Date: Thu, 07 Mar 2019 01:34:16 +0000
-Message-ID: <57004@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cmus: add mpris support on linux
+Date: Thu, 07 Mar 2019 01:34:17 +0000
+Message-ID: <57004.patch.906017daf5a6@nixpkgs.nixlore.dev>
+In-Reply-To: <57004@nixpkgs.nixlore.dev>
+References: <57004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57004/commits/906017daf5a69cc16de022dcd8564f09d644f4a8
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/issues/56813
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/cmus/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57004
-base-commit: 39495404a3eebbe8cb7f324901aa3608fcc21e54
+diff --git a/pkgs/applications/audio/cmus/default.nix b/pkgs/applications/audio/cmus/default.nix
+index 9f69e305f249..b574993338de 100644
+--- a/pkgs/applications/audio/cmus/default.nix
++++ b/pkgs/applications/audio/cmus/default.nix
+@@ -8,6 +8,7 @@
+ , samplerateSupport ? jackSupport, libsamplerate ? null
+ , ossSupport ? false, alsaOss ? null
+ , pulseaudioSupport ? config.pulseaudio or false, libpulseaudio ? null
++, mprisSupport ? stdenv.isLinux, systemd ? null
+ 
+ # TODO: add these
+ #, artsSupport
+@@ -60,6 +61,7 @@ let
+     (mkFlag samplerateSupport "CONFIG_SAMPLERATE=y" libsamplerate)
+     (mkFlag ossSupport        "CONFIG_OSS=y"        alsaOss)
+     (mkFlag pulseaudioSupport "CONFIG_PULSE=y"      libpulseaudio)
++    (mkFlag mprisSupport      "CONFIG_MPRIS=y"      systemd)
+ 
+     #(mkFlag artsSupport      "CONFIG_ARTS=y")
+     #(mkFlag roarSupport      "CONFIG_ROAR=y")
