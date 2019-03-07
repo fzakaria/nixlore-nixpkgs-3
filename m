@@ -1,35 +1,33 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] linuxPackages.bcc: fix build
-Date: Thu, 07 Mar 2019 22:43:50 +0000
-Message-ID: <57051.patch.dd7d9d6fe249@nixpkgs.nixlore.dev>
-In-Reply-To: <57051@nixpkgs.nixlore.dev>
-References: <57051@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] broot: 0.6.3 -> 0.7.1
+Date: Thu, 07 Mar 2019 22:44:30 +0000
+Message-ID: <57052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57051/commits/dd7d9d6fe249fa525c736044845e3cf8a0050a57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57052
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-flex is needed as buildInput too (headers, libfl),
-recent strictDeps change in python caught this.
+###### Motivation for this change
 
-Fixes #56724
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/os-specific/linux/bcc/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/bcc/default.nix b/pkgs/os-specific/linux/bcc/default.nix
-index c676e3b52fcf..f5166a1c8403 100644
---- a/pkgs/os-specific/linux/bcc/default.nix
-+++ b/pkgs/os-specific/linux/bcc/default.nix
-@@ -19,7 +19,7 @@ python.pkgs.buildPythonApplication rec {
-   buildInputs = [
-     llvmPackages.llvm llvmPackages.clang-unwrapped kernel
-     elfutils luajit netperf iperf
--    systemtap.stapBuild
-+    systemtap.stapBuild flex
-   ];
- 
-   patches = [
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57052
+base-commit: 27fd948cf7a91c0d93f223423bc1c1c48be60eb4
