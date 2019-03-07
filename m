@@ -1,33 +1,30 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] crystal: fix build on Darwin
-Date: Thu, 07 Mar 2019 13:46:25 +0000
-Message-ID: <57023@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] crystal: fix build on Darwin
+Date: Thu, 07 Mar 2019 13:46:26 +0000
+Message-ID: <57023.patch.5b52e90e4a12@nixpkgs.nixlore.dev>
+In-Reply-To: <57023@nixpkgs.nixlore.dev>
+References: <57023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57023/commits/5b52e90e4a12943652c7e0e34763d210afe23d18
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/crystal/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57023
-base-commit: 2a6f518b908dea13cbf7e87fc5fd2d3ead080a18
+diff --git a/pkgs/development/compilers/crystal/default.nix b/pkgs/development/compilers/crystal/default.nix
+index b2b92908f954..3c6f3693401d 100644
+--- a/pkgs/development/compilers/crystal/default.nix
++++ b/pkgs/development/compilers/crystal/default.nix
+@@ -73,6 +73,7 @@ let
+ 
+     FLAGS = [
+       "--release"
++      "--no-debug"
+       "--single-module" # needed for deterministic builds
+     ];
+ 
