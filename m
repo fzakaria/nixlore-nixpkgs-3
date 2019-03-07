@@ -1,31 +1,32 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python.pkgs.astral: improve checkPhase
-Date: Thu, 07 Mar 2019 09:31:21 +0000
-Message-ID: <57012.patch.ceb5c0fa56da@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] home-assistant: allow beta versions in parse-requirements.py
+Date: Thu, 07 Mar 2019 09:31:22 +0000
+Message-ID: <57012.patch.dc39d02e0026@nixpkgs.nixlore.dev>
 In-Reply-To: <57012@nixpkgs.nixlore.dev>
 References: <57012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57012/commits/ceb5c0fa56da135394934f0869a7d32f2a062d0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57012/commits/dc39d02e00266e026dad259bc7362986d65b30f7
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/astral/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/servers/home-assistant/parse-requirements.py | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/astral/default.nix b/pkgs/development/python-modules/astral/default.nix
-index 75f0b632e877..5338b67b50da 100644
---- a/pkgs/development/python-modules/astral/default.nix
-+++ b/pkgs/development/python-modules/astral/default.nix
-@@ -13,8 +13,6 @@ buildPythonPackage rec {
+diff --git a/pkgs/servers/home-assistant/parse-requirements.py b/pkgs/servers/home-assistant/parse-requirements.py
+index 8012c5a341f1..e61d616d6a71 100755
+--- a/pkgs/servers/home-assistant/parse-requirements.py
++++ b/pkgs/servers/home-assistant/parse-requirements.py
+@@ -36,7 +36,8 @@ PKG_PREFERENCES = {
  
-   checkInputs = [ pytest ];
-   checkPhase = ''
--    # https://github.com/sffjunkie/astral/pull/26
--    touch src/test/.api_key
-     py.test -m "not webtest"
-   '';
+ def get_version():
+     with open(os.path.dirname(sys.argv[0]) + '/default.nix') as f:
+-        m = re.search('hassVersion = "([\\d\\.]+)";', f.read())
++        # A version consists of digits, dots, and possibly a "b" (for beta)
++        m = re.search('hassVersion = "([\\d\\.b]+)";', f.read())
+         return m.group(1)
  
+ def parse_components(version='master'):
