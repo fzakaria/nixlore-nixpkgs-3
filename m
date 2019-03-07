@@ -1,35 +1,36 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] man-pages: 4.16 -> 5.00
-Date: Thu, 07 Mar 2019 19:24:20 +0000
-Message-ID: <57039@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] man-pages: 4.16 -> 5.00
+Date: Thu, 07 Mar 2019 19:24:21 +0000
+Message-ID: <57039.patch.6be6d36824be@nixpkgs.nixlore.dev>
+In-Reply-To: <57039@nixpkgs.nixlore.dev>
+References: <57039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57039/commits/6be6d36824beda409091db30edae5ab8fc694636
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-**backport candidate** (once merged)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/data/documentation/man-pages/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57039
-base-commit: cf1de3c2df3d4ca558e81a62ba475ab8a4d9fce6
+diff --git a/pkgs/data/documentation/man-pages/default.nix b/pkgs/data/documentation/man-pages/default.nix
+index 6d657472e66f..280202c2200d 100644
+--- a/pkgs/data/documentation/man-pages/default.nix
++++ b/pkgs/data/documentation/man-pages/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "man-pages-${version}";
+-  version = "4.16";
++  version = "5.00";
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/docs/man-pages/${name}.tar.xz";
+-    sha256 = "1d2d6llazg3inwjiz22cn46mbm5ydpbyh9qb55z4j3nm4w6wrzs7";
++    sha256 = "006rcqhs4ay9q8wip2kbgk3065gwvfbzrqgv2dsydwvcnwv50bss";
+   };
+ 
+   makeFlags = [ "MANDIR=$(out)/share/man" ];
