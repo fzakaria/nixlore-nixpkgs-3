@@ -1,15 +1,17 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bird: minor updates
-Date: Thu, 07 Mar 2019 15:20:12 +0000
-Message-ID: <57016.merged.1551972012@nixpkgs.nixlore.dev>
-In-Reply-To: <57016@nixpkgs.nixlore.dev>
-References: <57016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers: introduce mkTerraformProvider
+Date: Thu, 07 Mar 2019 15:23:38 +0000
+Message-ID: <57026.r211844444@nixpkgs.nixlore.dev>
+In-Reply-To: <57026@nixpkgs.nixlore.dev>
+References: <57026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57016
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57026#pullrequestreview-211844444
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ebb8a07062c076c0289db781674d1e46d65972a0.
+Approved.
+
+Reviewed-by: Mic92 <Mic92@users.noreply.github.com>
