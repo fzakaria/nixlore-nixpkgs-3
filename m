@@ -1,15 +1,15 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Chromium dev and beta might be vulnerable to CVE-2019-5786
-Date: Thu, 07 Mar 2019 19:32:12 +0000
-Message-ID: <57007.c470662645@nixpkgs.nixlore.dev>
-In-Reply-To: <57007@nixpkgs.nixlore.dev>
-References: <57007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustup: 1.16.0 -> 1.17.0
+Date: Thu, 07 Mar 2019 19:36:47 +0000
+Message-ID: <57019.merged.1551987407@nixpkgs.nixlore.dev>
+In-Reply-To: <57019@nixpkgs.nixlore.dev>
+References: <57019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57007#issuecomment-470662645
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57019
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-has this been resolved with https://github.com/NixOS/nixpkgs/issues/56998 et al?
+Merged into master as f161478646215040b7aac0501a7f22ec0598a0a9.
