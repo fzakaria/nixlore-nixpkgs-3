@@ -1,19 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmus: add mpris support on linux
-Date: Thu, 07 Mar 2019 21:29:41 +0000
-Message-ID: <57004.c470702154@nixpkgs.nixlore.dev>
-In-Reply-To: <57004@nixpkgs.nixlore.dev>
-References: <57004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] w3m: 0.5.3+git20180125 -> 0.5.3+git20190105
+Date: Thu, 07 Mar 2019 21:35:16 +0000
+Message-ID: <56802.c470703932@nixpkgs.nixlore.dev>
+In-Reply-To: <56802@nixpkgs.nixlore.dev>
+References: <56802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57004#issuecomment-470702154
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56802#issuecomment-470703932
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good point.
-
-My understanding of MPRIS was also that the communication happened over dbus, but again it looks like you can (and cmus does) use libsystemd: https://github.com/cmus/cmus/blob/483d1862ed023c3e00f2c8c4e71da40022af2f78/configure#L584
-
-I've made the dependency optional via mprisSupport and cleaned up a bit. How does this look to you?
+No, I meant trying to build asciidoc without w3m. Not sure that would work though. If it does, it's still a one-time mass rebuild...
