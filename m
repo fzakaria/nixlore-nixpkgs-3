@@ -1,16 +1,15 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cmus: MPRIS is disabled
-Date: Thu, 07 Mar 2019 01:40:41 +0000
-Message-ID: <56813.c470348390@nixpkgs.nixlore.dev>
-In-Reply-To: <56813@nixpkgs.nixlore.dev>
-References: <56813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmus: add mpris support on linux
+Date: Thu, 07 Mar 2019 01:53:11 +0000
+Message-ID: <57004.c470351073@nixpkgs.nixlore.dev>
+In-Reply-To: <57004@nixpkgs.nixlore.dev>
+References: <57004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56813#issuecomment-470348390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57004#issuecomment-470351073
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@callahad I've made the same mistake on nativeBuildInputs before and was told this:
-> Dependencies that are run during build should go to nativeBuildInputs, runtime dependencies go to buildInputs
+ping @oxij as the listed maintainer.
