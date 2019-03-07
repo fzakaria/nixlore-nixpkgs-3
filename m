@@ -1,15 +1,15 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GTK apps run from emacs daemon do not have KDE style
-Date: Fri, 01 Mar 2019 01:49:34 +0000
-Message-ID: <48551.closed.1551404974@nixpkgs.nixlore.dev>
-In-Reply-To: <48551@nixpkgs.nixlore.dev>
-References: <48551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nginx: if root is in Nix store, use path's hash as ETag
+Date: Thu, 07 Mar 2019 08:52:38 +0000
+Message-ID: <48337.c470439480@nixpkgs.nixlore.dev>
+In-Reply-To: <48337@nixpkgs.nixlore.dev>
+References: <48337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48551
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48337#issuecomment-470439480
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@GrahamcOfBorg build nginx
