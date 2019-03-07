@@ -1,41 +1,49 @@
 From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers.0x4A6F: update handle
-Date: Thu, 07 Mar 2019 22:56:40 +0000
-Message-ID: <57054@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers.0x4A6F: update handle - add github - add key
+Date: Thu, 07 Mar 2019 22:56:41 +0000
+Message-ID: <57054.patch.4c171bdd458a@nixpkgs.nixlore.dev>
+In-Reply-To: <57054@nixpkgs.nixlore.dev>
+References: <57054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57054/commits/4c171bdd458a769315847318303781ef4f275605
 X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- add github
-- add key
-
-###### Motivation for this change
-
-Update my handle to reflect github username.
-#34984
-
-Add key, as I sign all my commits.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57054
-base-commit: 9c88a4162ac03fc7da6cf39b03481545d8bb77e6
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 752e2ae67b30..97779fde1329 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -38,6 +38,15 @@
+   See `./scripts/check-maintainer-github-handles.sh` for an example on how to work with this data.
+   */
+ {
++  "0x4A6F" = {
++    email = "0x4A6F@shackspace.de";
++    name = "Joachim Ernst";
++    github = "0x4A6F";
++    keys = [{
++      longkeyid = "rsa8192/0x87027528B006D66D";
++      fingerprint = "F466 A548 AD3F C1F1 8C88  4576 8702 7528 B006 D66D";
++    }];
++  };
+   "1000101" = {
+     email = "jan.hrnko@satoshilabs.com";
+     github = "1000101";
+@@ -2237,10 +2246,6 @@
+     github = "jmettes";
+     name = "Jonathan Mettes";
+   };
+-  Jo = {
+-    email = "0x4A6F@shackspace.de";
+-    name = "Joachim Ernst";
+-  };
+   joachifm = {
+     email = "joachifm@fastmail.fm";
+     github = "joachifm";
