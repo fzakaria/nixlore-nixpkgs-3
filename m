@@ -1,40 +1,40 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] chrome-gnome-shell: 10 -> 10.1
-Date: Thu, 07 Mar 2019 15:12:33 +0000
-Message-ID: <57027.patch.67b97b615c1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] template-glib: 3.30.0 -> 3.32.0
+Date: Thu, 07 Mar 2019 15:12:34 +0000
+Message-ID: <57027.patch.c85d2489cf13@nixpkgs.nixlore.dev>
 In-Reply-To: <57027@nixpkgs.nixlore.dev>
 References: <57027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57027/commits/67b97b615c1fcadd3362b01bd6cf28618f0b89e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57027/commits/c85d2489cf134b51231cde7ff0b22e7184ef6cc7
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://gitlab.gnome.org/GNOME/template-glib/blob/3.32.0/NEWS
 ---
- .../gnome-3/extensions/chrome-gnome-shell/default.nix         | 4 ++--
+ pkgs/development/libraries/template-glib/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/extensions/chrome-gnome-shell/default.nix b/pkgs/desktops/gnome-3/extensions/chrome-gnome-shell/default.nix
-index 3064b62f2a4a..755c8e1b02fb 100644
---- a/pkgs/desktops/gnome-3/extensions/chrome-gnome-shell/default.nix
-+++ b/pkgs/desktops/gnome-3/extensions/chrome-gnome-shell/default.nix
-@@ -1,7 +1,7 @@
- {stdenv, fetchurl, cmake, ninja, jq, python3, gnome3, wrapGAppsHook}:
- 
+diff --git a/pkgs/development/libraries/template-glib/default.nix b/pkgs/development/libraries/template-glib/default.nix
+index 2b63bab0eade..4314abd2548a 100644
+--- a/pkgs/development/libraries/template-glib/default.nix
++++ b/pkgs/development/libraries/template-glib/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchurl, meson, ninja, pkgconfig, glib, gobject-introspection, flex, bison, vala, gettext, gnome3, gtk-doc, docbook_xsl, docbook_xml_dtd_43 }:
  let
--  version = "10";
-+  version = "10.1";
- 
-   inherit (python3.pkgs) python pygobject3 requests;
- in stdenv.mkDerivation rec {
-@@ -9,7 +9,7 @@ in stdenv.mkDerivation rec {
+-  version = "3.30.0";
++  version = "3.32.0";
+   pname = "template-glib";
+ in
+ stdenv.mkDerivation {
+@@ -10,7 +10,7 @@ stdenv.mkDerivation {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/chrome-gnome-shell/${version}/${name}.tar.xz";
--    sha256 = "1wp6qvcp758yfj8xlj15sk1d3jsb1p8136y8xxwpi9wfdjpzjs8j";
-+    sha256 = "0f54xyamm383ypbh0ndkza0pif6ljddg2f947p265fkqj3p4zban";
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0j9ndswl3fc0ymbqd6kk7yw3sniij3dgczc665p06wgw3cwhssfg";
++    sha256 = "1g0zx0sxpw8kqp7p3sgl9kngaqrg9xl6cir24nrahks0vgsk98rr";
    };
  
-   nativeBuildInputs = [ cmake ninja jq wrapGAppsHook ];
+   buildInputs = [ meson ninja pkgconfig gettext flex bison vala glib gtk-doc docbook_xsl docbook_xml_dtd_43 ];
