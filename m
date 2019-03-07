@@ -1,24 +1,27 @@
-From: "johanot" <johanot@users.noreply.github.com>
+From: "vanzef" <vanzef@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] nixos/kubernetes: stabilize cluster deployment/startup across machines
-Date: Thu, 07 Mar 2019 11:23:13 +0000
-Message-ID: <56789.rc263340535@nixpkgs.nixlore.dev>
-In-Reply-To: <56789.rc262422736@nixpkgs.nixlore.dev>
-References: <56789@nixpkgs.nixlore.dev> <56789.rc262422736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marisa-python: fix build
+Date: Thu, 07 Mar 2019 11:24:08 +0000
+Message-ID: <57013.rc263340795@nixpkgs.nixlore.dev>
+In-Reply-To: <57013.rc263325964@nixpkgs.nixlore.dev>
+References: <57013@nixpkgs.nixlore.dev> <57013.rc263325964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56789#discussion_r263340535
-X-GitHub-Login: johanot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57013#discussion_r263340795
+X-GitHub-Login: vanzef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/cluster/kubernetes/kubelet.nix b/nixos/modules/services/cluster/kubernetes/kubelet.nix
-> @@ -354,5 +405,16 @@ in
->        };
->      })
+> diff --git a/pkgs/development/python-modules/marisa/default.nix b/pkgs/development/python-modules/marisa/default.nix
+> @@ -7,12 +7,14 @@ buildPythonPackage rec {
+> [...]
+> -    rev   = "59e410597981475bae94d9d9eb252c1d9790dc2f";
+> -    sha256 = "0z4bf55np08q3cbi6gvj3cpw3zp8kf2d0jq6k74pjk066m7rapbb";
+> +    rev   = "8dba9850b89d7828ebf33b8ab84df2b54d31260b";
+> +    sha256 = "0pkp9fggk53lxlicfwrskgx33qplc4v6njbavlnz4x4z63zd4933";
+>    };
 >  
-> +    {
-> +      systemd.targets.kubelet = {
-> +        wantedBy = [ "node-online.target" ];
+>    nativeBuildInputs = [ swig marisa ];
+>    buildinputs = [ marisa ];
 
-Looks good!
+You're right, `NIX_CFLAGS_COMPILE` isn't necessary either. Strange it was working with the typo until recently.
