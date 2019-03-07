@@ -1,15 +1,26 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Gnome 3.32
-Date: Thu, 07 Mar 2019 16:44:54 +0000
-Message-ID: <57027.c470601674@nixpkgs.nixlore.dev>
-In-Reply-To: <57027@nixpkgs.nixlore.dev>
-References: <57027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] superTuxKart: fix broken build
+Date: Thu, 07 Mar 2019 16:46:04 +0000
+Message-ID: <56995.rc263469926@nixpkgs.nixlore.dev>
+In-Reply-To: <56995.rc263463341@nixpkgs.nixlore.dev>
+References: <56995@nixpkgs.nixlore.dev> <56995.rc263463341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57027#issuecomment-470601674
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56995#discussion_r263469926
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Regarding libsoup, it was previously propagated by libchamplain but meson port moved it to Requires.private` so I stopped propagating it https://github.com/NixOS/nixpkgs/commit/6b8c1d9f4e792914fcad718d7e9b661c636de921 I added it to eds to fix elementary calendar https://github.com/NixOS/nixpkgs/commit/025960d2296456b8a4cc3b2bcd5a6c624c68a54b
+> diff --git a/pkgs/games/super-tux-kart/default.nix b/pkgs/games/super-tux-kart/default.nix
+> @@ -34,6 +34,14 @@ in stdenv.mkDerivation rec {
+>      curl fribidi bluez libjpeg libpng
+>    ];
+>  
+> +  # https://github.com/supertuxkart/stk-code/issues/3557#issuecomment-440794379
+> +  patches = [
+> +    (fetchpatch {
+> +      url = "https://github.com/supertuxkart/stk-code/commit/3a3953f38c3555e87f3608d0291dbfccf34e9775.patch";
+> +      sha256 = "04kyq3dgfrvai4favn759qh4f3i9fkcsbav0y6hbl6cx73658rfd";
+
+Right... Sorry about that. Thanks!
