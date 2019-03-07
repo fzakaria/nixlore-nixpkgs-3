@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uwsgi: 2.0.17.1 -> 2.0.18
-Date: Thu, 07 Mar 2019 15:18:26 +0000
-Message-ID: <55815.merged.1551971906@nixpkgs.nixlore.dev>
-In-Reply-To: <55815@nixpkgs.nixlore.dev>
-References: <55815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claws-mail: add build dependency (libical) for vcalendar plugin
+Date: Thu, 07 Mar 2019 15:19:20 +0000
+Message-ID: <55782.c470566967@nixpkgs.nixlore.dev>
+In-Reply-To: <55782@nixpkgs.nixlore.dev>
+References: <55782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55815
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55782#issuecomment-470566967
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4415dc5fef6dd555e2b0ac1f96a119a879c3297c.
+Did you closed this by accident (overwriting your commit) ?
