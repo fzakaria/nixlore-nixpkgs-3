@@ -1,15 +1,26 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unifont{,_upper}: 11.0.03 -> 12.0.01
-Date: Thu, 07 Mar 2019 22:44:53 +0000
-Message-ID: <57005.c470729352@nixpkgs.nixlore.dev>
-In-Reply-To: <57005@nixpkgs.nixlore.dev>
-References: <57005@nixpkgs.nixlore.dev>
+Subject: Provide regulatory.db info via /lib/firmware when supported
+Date: Thu, 07 Mar 2019 22:53:21 +0000
+Message-ID: <57053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57005#issuecomment-470729352
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57053
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also cherry-picked to the release-19.03 branch.
+## Issue description
+
+Newer kernels (4.15+) can look for wireless regulatory info from `/lib/firmware` (for us this is `/run/current-system/firmware`  I think?),
+replacing the need for user-space helper like `crda`.
+(at least in the common case, I believe)
+
+## Links to resources/related info
+
+* https://git.kernel.org/pub/scm/linux/kernel/git/mcgrof/crda.git/commit/ <-- latest CRDA git adds note about this
+* Not the same as the `internal` regdb, although I'm not sure the difference is as important for NiXOS'ers compared to other distributions. Info on internal: https://wireless.wiki.kernel.org/en/developers/regulatory/crda#config_cfg80211_internal_regdb
+* https://bugs.archlinux.org/task/57563
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/57053
