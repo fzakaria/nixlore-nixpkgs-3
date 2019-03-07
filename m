@@ -1,15 +1,16 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] birdfont: 2.25.0 -> 2.26.0
-Date: Thu, 07 Mar 2019 01:39:02 +0000
-Message-ID: <56984.merged.1551922742@nixpkgs.nixlore.dev>
-In-Reply-To: <56984@nixpkgs.nixlore.dev>
-References: <56984@nixpkgs.nixlore.dev>
+Subject: Re: cmus: MPRIS is disabled
+Date: Thu, 07 Mar 2019 01:40:41 +0000
+Message-ID: <56813.c470348390@nixpkgs.nixlore.dev>
+In-Reply-To: <56813@nixpkgs.nixlore.dev>
+References: <56813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56984
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56813#issuecomment-470348390
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f686206fb4b7971d6562fcde35fdc0f106c0469b.
+@callahad I've made the same mistake on nativeBuildInputs before and was told this:
+> Dependencies that are run during build should go to nativeBuildInputs, runtime dependencies go to buildInputs
