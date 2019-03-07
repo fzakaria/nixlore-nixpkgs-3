@@ -1,17 +1,15 @@
-From: "elseym" <elseym@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireguard-go: 0.0.20181001 -> 0.0.20181222
-Date: Thu, 07 Mar 2019 08:24:22 +0000
-Message-ID: <56232.c470431112@nixpkgs.nixlore.dev>
-In-Reply-To: <56232@nixpkgs.nixlore.dev>
-References: <56232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Django updates
+Date: Thu, 07 Mar 2019 08:51:07 +0000
+Message-ID: <56491.merged.1551948667@nixpkgs.nixlore.dev>
+In-Reply-To: <56491@nixpkgs.nixlore.dev>
+References: <56491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56232#issuecomment-470431112
-X-GitHub-Login: elseym
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56491
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks, should i rebase this again on top of master or is this mergeable?
-
-@kirelagin gonna have a look at `wireguard-tools` it in the next couple of days :)
+Merged into master as e5091dea9e0a2141b0fc622519c8b06e26407c7b.
