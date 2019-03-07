@@ -1,35 +1,31 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/openldap: Fix quoting of log level
-Date: Thu, 07 Mar 2019 12:54:49 +0000
-Message-ID: <57020@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/openldap: Fix quoting of log level
+Date: Thu, 07 Mar 2019 12:54:50 +0000
+Message-ID: <57020.patch.eef92b5270ef@nixpkgs.nixlore.dev>
+In-Reply-To: <57020@nixpkgs.nixlore.dev>
+References: <57020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57020/commits/eef92b5270ef1558c108b30ebd1b36a17ca90248
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-You cannot specify multiple log levels right now (like `acl trace`).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/databases/openldap.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57020
-base-commit: 7f96a9fbce0629c9efdf5491636904400795b7d0
+diff --git a/nixos/modules/services/databases/openldap.nix b/nixos/modules/services/databases/openldap.nix
+index e996211be7da..5c302752781e 100644
+--- a/nixos/modules/services/databases/openldap.nix
++++ b/nixos/modules/services/databases/openldap.nix
+@@ -146,7 +146,7 @@ in
+         chown -R "${cfg.user}:${cfg.group}" "${cfg.dataDir}"
+       '';
+       serviceConfig.ExecStart =
+-        "${openldap.out}/libexec/slapd -d ${cfg.logLevel} " +
++        "${openldap.out}/libexec/slapd -d '${cfg.logLevel}' " +
+           "-u '${cfg.user}' -g '${cfg.group}' " +
+           "-h '${concatStringsSep " " cfg.urlList}' " +
+           "${configOpts}";
