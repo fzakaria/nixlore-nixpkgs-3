@@ -1,27 +1,33 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "buffet" <buffet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] auto-patchelf: don't use grep -q, as it causes Broken pipe
-Date: Thu, 07 Mar 2019 17:43:32 +0000
-Message-ID: <56958.rc263493770@nixpkgs.nixlore.dev>
-In-Reply-To: <56958.rc263491941@nixpkgs.nixlore.dev>
-References: <56958@nixpkgs.nixlore.dev> <56958.rc263491941@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] filet: 0.1.1 -> 0.1.2
+Date: Thu, 07 Mar 2019 17:46:11 +0000
+Message-ID: <57032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56958#discussion_r263493770
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57032
+X-GitHub-Login: buffet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.sh b/pkgs/build-support/setup-hooks/auto-patchelf.sh
-> @@ -207,10 +209,11 @@ autoPatchelf() {
-> [...]
->        segmentHeaders="$(LANG=C readelf -l "$file")"
->        # Skip if the ELF file doesn't have segment headers (eg. object files).
-> -      echo "$segmentHeaders" | grep -q '^Program Headers:' || continue
-> +      # not using grep -q, because it can cause Broken pipe
-> +      [ -n "$(echo "$segmentHeaders" | grep '^Program Headers:')" ] || continue
->        if isExecutable "$file"; then
->            # Skip if the executable is statically linked.
-> -          echo "$segmentHeaders" | grep -q "^ *INTERP\\>" || continue
+###### Motivation for this change
 
-@danbst: Hm, apparently according to your description it does. Do you have an output of `strace`?
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57032
+base-commit: 39495404a3eebbe8cb7f324901aa3608fcc21e54
