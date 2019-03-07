@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] filet: 0.1.1 -> 0.1.2
-Date: Thu, 07 Mar 2019 22:34:35 +0000
-Message-ID: <57032.merged.1551998075@nixpkgs.nixlore.dev>
-In-Reply-To: <57032@nixpkgs.nixlore.dev>
-References: <57032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unifont{,_upper}: 11.0.03 -> 12.0.01
+Date: Thu, 07 Mar 2019 22:38:33 +0000
+Message-ID: <57005.c470726886@nixpkgs.nixlore.dev>
+In-Reply-To: <57005@nixpkgs.nixlore.dev>
+References: <57005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57032
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57005#issuecomment-470726886
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 12153dc4cccc83a0b4b88981bdcf7a327c4815a7.
+Looking good, thanks for the update. Rebased to master in 27fd948cf7a91c0d93f223423bc1c1c48be60eb4.
