@@ -1,19 +1,19 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: texlive.combine: Allow specification of dependencies
-Date: Thu, 07 Mar 2019 22:53:34 +0000
-Message-ID: <56840.c470732782@nixpkgs.nixlore.dev>
-In-Reply-To: <56840@nixpkgs.nixlore.dev>
-References: <56840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: 1.31.1 -> 1.32.0
+Date: Thu, 07 Mar 2019 22:54:33 +0000
+Message-ID: <57047.r212065176@nixpkgs.nixlore.dev>
+In-Reply-To: <57047@nixpkgs.nixlore.dev>
+References: <57047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56840#issuecomment-470732782
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57047#pullrequestreview-212065176
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In texlive the user has to install dependencies of individual packages manually  unless they use one of the predefined schemes.
+Approved.
 
-I see no practical way to add this feature until texlive provides full dependency information for each package in an easily parseable way. And even then I'm not quite sure it would be worth the effort.
+Builds and executes on NixOS, and I've verified all the hashes.
 
-So I propose to close this issue as "won't fix".
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
