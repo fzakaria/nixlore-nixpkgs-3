@@ -1,59 +1,67 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] gnome3.sushi: 3.30.0 -> 3.32.0
-Date: Thu, 07 Mar 2019 15:11:57 +0000
-Message-ID: <57027.patch.e026e259f36a@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] gnome3.totem: 3.30.0 -> 3.32.0
+Date: Thu, 07 Mar 2019 15:11:58 +0000
+Message-ID: <57027.patch.b6183023e3bf@nixpkgs.nixlore.dev>
 In-Reply-To: <57027@nixpkgs.nixlore.dev>
 References: <57027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57027/commits/e026e259f36ab5ad0e2b32a349ff4e7f959d5a59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57027/commits/b6183023e3bf9b329fb69ead8ec12661c9628f10
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- port to meson
-- replace intltool with gettext
-- remove no longer leaky dependencies
+- tests now require DISPLAY access
 ---
- pkgs/desktops/gnome-3/core/sushi/default.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ pkgs/desktops/gnome-3/core/totem/default.nix | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/sushi/default.nix b/pkgs/desktops/gnome-3/core/sushi/default.nix
-index 77c216e73764..478aac8c1731 100644
---- a/pkgs/desktops/gnome-3/core/sushi/default.nix
-+++ b/pkgs/desktops/gnome-3/core/sushi/default.nix
-@@ -1,25 +1,25 @@
--{ stdenv, fetchurl, pkgconfig, file, intltool, gobject-introspection, glib
--, clutter-gtk, clutter-gst, gnome3, aspell, hspell, gtksourceview, gjs
-+{ stdenv, fetchurl, pkgconfig, meson, gettext, gobject-introspection, glib
-+, clutter-gtk, clutter-gst, gnome3, gtksourceview, gjs
- , webkitgtk, libmusicbrainz5, icu, wrapGAppsHook, gst_all_1
--, gdk_pixbuf, librsvg, gtk3, harfbuzz }:
-+, gdk_pixbuf, librsvg, gtk3, harfbuzz, ninja }:
+diff --git a/pkgs/desktops/gnome-3/core/totem/default.nix b/pkgs/desktops/gnome-3/core/totem/default.nix
+index d4a66b6c4936..d3319c4522e4 100644
+--- a/pkgs/desktops/gnome-3/core/totem/default.nix
++++ b/pkgs/desktops/gnome-3/core/totem/default.nix
+@@ -1,24 +1,22 @@
+-{ stdenv, fetchurl, meson, ninja, intltool, gst_all_1
++{ stdenv, fetchurl, meson, ninja, gettext, gst_all_1
+ , clutter-gtk, clutter-gst, python3Packages, shared-mime-info
+ , pkgconfig, gtk3, glib, gobject-introspection, totem-pl-parser
+ , wrapGAppsHook, itstool, libxml2, vala, gnome3, grilo, grilo-plugins
+ , libpeas, adwaita-icon-theme, gnome-desktop, gsettings-desktop-schemas
+-, gdk_pixbuf, tracker, nautilus }:
++, gdk_pixbuf, tracker, nautilus, xvfb_run }:
  
  stdenv.mkDerivation rec {
-   name = "sushi-${version}";
+   name = "totem-${version}";
 -  version = "3.30.0";
 +  version = "3.32.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/sushi/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "0zpaiw5r734fky3zq95a6szwn7srbkpixajqg2xvdivhhx4mbnnj";
-+    sha256 = "0f1i8qp39gq749h90f7nwgrj4q6y55jnyh62n1v8hxvlk0b2wqnx";
+     url = "mirror://gnome/sources/totem/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "0rahkybxbmxhlmrrgrzxny1xm7wycx7ib4blxp1i2l1q3i8s84b0";
++    sha256 = "12iykwslvnpgmrm4bcchx5rzn2g4rl5r9s86n2001djn58yw6m6r";
    };
  
--  nativeBuildInputs = [ pkgconfig file intltool gobject-introspection wrapGAppsHook ];
-+  nativeBuildInputs = [
-+    pkgconfig meson ninja gettext gobject-introspection wrapGAppsHook
-+  ];
+   doCheck = true;
+ 
+-  NIX_CFLAGS_COMPILE = "-I${glib.dev}/include/gio-unix-2.0";
+-
+-  nativeBuildInputs = [ meson ninja vala pkgconfig intltool python3Packages.python itstool gobject-introspection wrapGAppsHook ];
++  nativeBuildInputs = [ meson ninja vala pkgconfig gettext python3Packages.python itstool gobject-introspection wrapGAppsHook ];
    buildInputs = [
-     glib gtk3 gnome3.evince icu harfbuzz
-     clutter-gtk clutter-gst gjs gtksourceview gdk_pixbuf
-     librsvg libmusicbrainz5 webkitgtk
-     gst_all_1.gstreamer gst_all_1.gst-plugins-base gst_all_1.gst-plugins-good
--    # cannot find -laspell, -lhspell
--    aspell hspell
+     gtk3 glib grilo clutter-gtk clutter-gst totem-pl-parser grilo-plugins
+     gst_all_1.gstreamer gst_all_1.gst-plugins-base gst_all_1.gst-plugins-good gst_all_1.gst-plugins-bad
+@@ -41,6 +39,13 @@ stdenv.mkDerivation rec {
+     "-Denable-vala=no"
    ];
  
-   enableParallelBuilding = true;
++  checkInputs = [ xvfb_run ];
++
++  checkPhase = ''
++    xvfb-run -s '-screen 0 800x600x24' \
++      ninja test
++  '';
++
+   wrapPrefixVariables = [ "PYTHONPATH" ];
+ 
+   passthru = {
