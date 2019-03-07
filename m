@@ -1,81 +1,39 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] pango: 1.42.4 -> 1.43.0
-Date: Thu, 07 Mar 2019 15:12:37 +0000
-Message-ID: <57027.patch.902d38e9b347@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] shared-mime-info: 1.10 -> 1.12
+Date: Thu, 07 Mar 2019 15:12:38 +0000
+Message-ID: <57027.patch.a31bdd64aff3@nixpkgs.nixlore.dev>
 In-Reply-To: <57027@nixpkgs.nixlore.dev>
 References: <57027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57027/commits/902d38e9b3473d08850cff8362ef87c6678b895c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57027/commits/a31bdd64aff34e8ee84e16a98c86c989fb312d68
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New meson build didn't specify gobject as a required dependency, pull in
-upstream patch to fix.
-
-Also move harfbuzz and fribid to buildInputs as those are actually private deps.
 ---
- pkgs/development/libraries/pango/default.nix | 29 ++++++++++++++++----
- 1 file changed, 24 insertions(+), 5 deletions(-)
+ pkgs/data/misc/shared-mime-info/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/pango/default.nix b/pkgs/development/libraries/pango/default.nix
-index 7b1d69ed42b0..6fbae1fa3c34 100644
---- a/pkgs/development/libraries/pango/default.nix
-+++ b/pkgs/development/libraries/pango/default.nix
-@@ -1,30 +1,49 @@
- { stdenv, fetchurl, pkgconfig, libXft, cairo, harfbuzz
- , libintl, gobject-introspection, darwin, fribidi, gnome3
- , gtk-doc, docbook_xsl, docbook_xml_dtd_43, makeFontsConf, freefont_ttf
-+, meson, ninja, glib
- }:
+diff --git a/pkgs/data/misc/shared-mime-info/default.nix b/pkgs/data/misc/shared-mime-info/default.nix
+index f82ae5f1f9f2..6d29d8760734 100644
+--- a/pkgs/data/misc/shared-mime-info/default.nix
++++ b/pkgs/data/misc/shared-mime-info/default.nix
+@@ -1,13 +1,13 @@
+ {stdenv, fetchurl, pkgconfig, gettext, perlPackages, intltool
+ , libxml2, glib}:
  
- with stdenv.lib;
- 
- let
-   pname = "pango";
--  version = "1.42.4";
-+  version = "1.43.0";
- in stdenv.mkDerivation rec {
-   name = "${pname}-${version}";
+-let version = "1.10"; in
++let version = "1.12"; in
+ stdenv.mkDerivation rec {
+   name = "shared-mime-info-${version}";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "17bwb7dgbncrfsmchlib03k9n3xaalirb39g3yb43gg8cg6p8aqx";
-+    sha256 = "1lnxldmv1a12dq5h0dlq5jyzl4w75k76dp8cn360x2ijlm9w5h6j";
+-    url = "http://freedesktop.org/~hadess/${name}.tar.xz";
+-    sha256 = "1gxyvwym3xgpmp262gfn8jg5sla6k5hy6m6dmy6grgiq90xsh9f6";
++    url = "https://gitlab.freedesktop.org/xdg/shared-mime-info/uploads/80c7f1afbcad2769f38aeb9ba6317a51/shared-mime-info-1.12.tar.xz";
++    sha256 = "0gj0pp36qpsr9w6v4nywnjpcisadwkndapqsjn0ny3gd0zzg1chq";
    };
  
-   outputs = [ "bin" "dev" "out" "devdoc" ];
- 
--  nativeBuildInputs = [ pkgconfig gobject-introspection gtk-doc docbook_xsl docbook_xml_dtd_43 ];
--  buildInputs = optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [
-+  nativeBuildInputs = [
-+    meson ninja
-+    pkgconfig gobject-introspection gtk-doc docbook_xsl docbook_xml_dtd_43
-+  ];
-+  buildInputs = [
-+    harfbuzz fribidi
-+  ] ++ optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [
-+    ApplicationServices
-     Carbon
-     CoreGraphics
-     CoreText
-   ]);
--  propagatedBuildInputs = [ cairo harfbuzz libXft libintl fribidi ];
-+  propagatedBuildInputs = [ cairo glib libXft libintl ];
-+
-+  patches = [
-+    (fetchurl {
-+      # Add gobject-2 to .pc file
-+      url = "https://gitlab.gnome.org/GNOME/pango/commit/546f4c242d6f4fe312de3b7c918a848e5172e18d.patch";
-+      sha256 = "034na38cq98vk8gggn3yfr65jmv3jgig8d25zg89wydrandp14yr";
-+    })
-+  ];
-+
-+  mesonFlags = [
-+    "-Denable_docs=true"
-+  ];
- 
-   enableParallelBuilding = true;
- 
+   nativeBuildInputs = [ pkgconfig gettext intltool ] ++ (with perlPackages; [ perl XMLParser ]);
