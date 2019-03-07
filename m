@@ -1,17 +1,21 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Fix cairocffi build
-Date: Thu, 07 Mar 2019 20:22:21 +0000
-Message-ID: <56839.c470679448@nixpkgs.nixlore.dev>
-In-Reply-To: <56839@nixpkgs.nixlore.dev>
-References: <56839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python37Packages.cryptography: 2.5 -> 2.6.1
+Date: Thu, 07 Mar 2019 20:24:18 +0000
+Message-ID: <56690.r212001384@nixpkgs.nixlore.dev>
+In-Reply-To: <56690@nixpkgs.nixlore.dev>
+References: <56690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56839#issuecomment-470679448
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56690#pullrequestreview-212001384
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 ``cairocffi_py2`` be better name, than ``_1``.
+Approved.
 
-Other option -- add some backporing patch to this package, I am ok with both solutions.
+LGTM!
+
+Looking at changelog for 2.6.1, this also helps use OpenSSL 1.1.x goodness once we switch over!
+
+Reviewed-by: dtzWill <dtzWill@users.noreply.github.com>
