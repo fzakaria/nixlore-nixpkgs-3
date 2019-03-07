@@ -1,46 +1,36 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] gnome3.accerciser: 3.22.0 -> 3.32.0
-Date: Thu, 07 Mar 2019 15:12:04 +0000
-Message-ID: <57027.patch.2426447d3c55@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] gnome3.cheese: 3.30.0 -> 3.32.0
+Date: Thu, 07 Mar 2019 15:12:05 +0000
+Message-ID: <57027.patch.49fa47cba589@nixpkgs.nixlore.dev>
 In-Reply-To: <57027@nixpkgs.nixlore.dev>
 References: <57027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57027/commits/2426447d3c554198c1236368c81a7368d6909d20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57027/commits/49fa47cba589d30b24de36199a8358e4badfc2e8
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/accerciser/blob/3.32.0/NEWS
 ---
- pkgs/desktops/gnome-3/apps/accerciser/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/desktops/gnome-3/apps/cheese/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/apps/accerciser/default.nix b/pkgs/desktops/gnome-3/apps/accerciser/default.nix
-index 4815103893f0..4bd2348cb4cb 100644
---- a/pkgs/desktops/gnome-3/apps/accerciser/default.nix
-+++ b/pkgs/desktops/gnome-3/apps/accerciser/default.nix
-@@ -1,18 +1,18 @@
- { stdenv, fetchurl, pkgconfig, gnome3, gtk3, wrapGAppsHook, gobject-introspection
- , itstool, libxml2, python3Packages, at-spi2-core
--, dbus, intltool, libwnck3 }:
-+, dbus, gettext, libwnck3 }:
+diff --git a/pkgs/desktops/gnome-3/apps/cheese/default.nix b/pkgs/desktops/gnome-3/apps/cheese/default.nix
+index ea2091524c9c..38000a70f175 100644
+--- a/pkgs/desktops/gnome-3/apps/cheese/default.nix
++++ b/pkgs/desktops/gnome-3/apps/cheese/default.nix
+@@ -6,11 +6,11 @@
  
  stdenv.mkDerivation rec {
-   name = "accerciser-${version}";
--  version = "3.22.0";
+   name = "cheese-${version}";
+-  version = "3.30.0";
 +  version = "3.32.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/accerciser/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "883306274442c7ecc076b24afca5190c835c40871ded1b9790da69347e9ca3c5";
-+    sha256 = "1j7wlks6j77kfjrw6lx1g0apsy2wwca63jsm5994av5l6xs8xd5m";
+     url = "mirror://gnome/sources/cheese/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "0zz2bgjaf2lsmfs3zn24925vbjb0rycr39i288brlbzixrpcyljr";
++    sha256 = "0ahkfs6v9qraz607k2sr4qw9a59lg2m8kiw5nxhc65qql110sjsl";
    };
  
-   nativeBuildInputs = [
--    pkgconfig wrapGAppsHook itstool intltool
-+    pkgconfig wrapGAppsHook itstool gettext
-     gobject-introspection # For setup hook
-   ];
-   buildInputs = [
+   passthru = {
