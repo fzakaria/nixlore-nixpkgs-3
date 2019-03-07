@@ -1,16 +1,15 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireguard-go: 0.0.20181001 -> 0.0.20181222
-Date: Thu, 07 Mar 2019 08:13:57 +0000
-Message-ID: <56232.c470428243@nixpkgs.nixlore.dev>
-In-Reply-To: <56232@nixpkgs.nixlore.dev>
-References: <56232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "Merge pull request #54980 from danbst/etc-relative"
+Date: Thu, 07 Mar 2019 08:14:21 +0000
+Message-ID: <56507.c470428353@nixpkgs.nixlore.dev>
+In-Reply-To: <56507@nixpkgs.nixlore.dev>
+References: <56507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56232#issuecomment-470428243
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56507#issuecomment-470428353
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-👍
-@elseym While you are at it, could you bump `wireguard-tools` too, please?
+Actually, I push via HTTPS, but using a push token instead of password.
