@@ -1,35 +1,37 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] trilium: 0.29.1 -> 0.30.4
-Date: Fri, 08 Mar 2019 00:32:19 +0000
-Message-ID: <57056@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] trilium: 0.29.1 -> 0.30.4
+Date: Fri, 08 Mar 2019 00:32:20 +0000
+Message-ID: <57056.patch.c78c5226596c@nixpkgs.nixlore.dev>
+In-Reply-To: <57056@nixpkgs.nixlore.dev>
+References: <57056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57056/commits/c78c5226596ccca415c21606294e9072408c86aa
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://github.com/zadam/trilium/releases/tag/v0.30.4
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/office/trilium/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57056
-base-commit: 9c88a4162ac03fc7da6cf39b03481545d8bb77e6
+diff --git a/pkgs/applications/office/trilium/default.nix b/pkgs/applications/office/trilium/default.nix
+index 7ea4de464661..dc9f0b89b2ff 100644
+--- a/pkgs/applications/office/trilium/default.nix
++++ b/pkgs/applications/office/trilium/default.nix
+@@ -13,11 +13,11 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   name = "trilium-${version}";
+-  version = "0.29.1";
++  version = "0.30.4";
+ 
+   src = fetchurl {
+     url = "https://github.com/zadam/trilium/releases/download/v${version}/trilium-linux-x64-${version}.tar.xz";
+-    sha256 = "1yyd650l628x3kvyn73d5b35sj7ixmdlqkb6h1swdjp0z2n00w4w";
++    sha256 = "1541z56rk329sj7a20llhhmv2f552amj1n3cisvqga4gn2yq3hnm";
+   };
+ 
+   # Fetch from source repo, no longer included in release.
