@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/openldap: Fix quoting of log level
-Date: Fri, 08 Mar 2019 00:27:48 +0000
-Message-ID: <57020.c470756156@nixpkgs.nixlore.dev>
-In-Reply-To: <57020@nixpkgs.nixlore.dev>
-References: <57020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmus: add mpris support on linux
+Date: Fri, 08 Mar 2019 00:45:24 +0000
+Message-ID: <57004.c470759763@nixpkgs.nixlore.dev>
+In-Reply-To: <57004@nixpkgs.nixlore.dev>
+References: <57004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57020#issuecomment-470756156
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57004#issuecomment-470759763
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Btw, there's `lib.escapeShellArg` you could've used instead, which also escapes `'` properly
+Yep, LGTM. Thanks!
+
+@7c6f434c, could you merge this please?
