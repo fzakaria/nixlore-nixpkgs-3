@@ -1,62 +1,47 @@
 From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/13] terminal-parrot: indent and use version when fetching dependencies
-Date: Fri, 08 Mar 2019 17:43:54 +0000
-Message-ID: <57080.patch.cfbe152ae87c@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/13] terminal-parrot: 1.1.0 -> 1.1.1 using buildGoModule
+Date: Fri, 08 Mar 2019 17:43:55 +0000
+Message-ID: <57080.patch.a7586b3055e7@nixpkgs.nixlore.dev>
 In-Reply-To: <57080@nixpkgs.nixlore.dev>
 References: <57080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57080/commits/cfbe152ae87cf6897a774117788b15a135c6d3d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57080/commits/a7586b3055e7b350ced4f0d1663e52d2e6a01d78
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../misc/terminal-parrot/default.nix          | 33 ++++++++++---------
- 1 file changed, 17 insertions(+), 16 deletions(-)
+ pkgs/applications/misc/terminal-parrot/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/applications/misc/terminal-parrot/default.nix b/pkgs/applications/misc/terminal-parrot/default.nix
-index a34c5e4766ac..c14594719e20 100644
+index c14594719e20..2ae86c5d5102 100644
 --- a/pkgs/applications/misc/terminal-parrot/default.nix
 +++ b/pkgs/applications/misc/terminal-parrot/default.nix
-@@ -1,22 +1,23 @@
- { stdenv, buildGoPackage, fetchFromGitHub }:
+@@ -1,18 +1,18 @@
+-{ stdenv, buildGoPackage, fetchFromGitHub }:
++{ stdenv, buildGoModule, fetchFromGitHub }:
  
- buildGoPackage rec {
--    name = "terminal-parrot-1.1.0";
--    version = "1.1.0";
--    goPackagePath = "github.com/jmhobbs/terminal-parrot";
-+  name = "terminal-parrot-${version}";
-+  version = "1.1.0";
+-buildGoPackage rec {
++buildGoModule rec {
+   name = "terminal-parrot-${version}";
+-  version = "1.1.0";
+-
+-  goPackagePath = "github.com/jmhobbs/terminal-parrot";
++  version = "1.1.1";
  
--    src = fetchFromGitHub {
--        owner = "jmhobbs";
--        repo = "terminal-parrot";
--        rev = "22c9bde916c12d8b13cf80ab252995dbf47837d1";
--        sha256 = "1mrxmifsmndf6hdq1956p1gyrrp3abh3rmwjcmxar8x2wqbv748y";
--    };
-+  goPackagePath = "github.com/jmhobbs/terminal-parrot";
+   src = fetchFromGitHub {
+     owner = "jmhobbs";
+     repo = "terminal-parrot";
+     rev = "${version}";
+-    sha256 = "1mrxmifsmndf6hdq1956p1gyrrp3abh3rmwjcmxar8x2wqbv748y";
++    sha256 = "1b4vr4s1zpkpf5kc1r2kdlp3hf88qp1f7h05g8kd62zf4sfbj722";
+   };
  
--    meta = with stdenv.lib; {
--        description = "Shows colorful, animated party parrot in your terminial";
--        homepage = https://github.com/jmhobbs/terminal-parrot;
--        license = licenses.mit;
--        platforms = platforms.all;
--        maintainers = [ maintainers.heel ];
--    };
-+  src = fetchFromGitHub {
-+    owner = "jmhobbs";
-+    repo = "terminal-parrot";
-+    rev = "${version}";
-+    sha256 = "1mrxmifsmndf6hdq1956p1gyrrp3abh3rmwjcmxar8x2wqbv748y";
-+  };
++  modSha256 = "0ymqhrkgk94z4f2p3c6v75g2h8qlqzdi7byivqzxzmdczmq9zq2s";
 +
-+  meta = with stdenv.lib; {
-+    description = "Shows colorful, animated party parrot in your terminial";
-+    homepage = https://github.com/jmhobbs/terminal-parrot;
-+    license = licenses.mit;
-+    platforms = platforms.all;
-+    maintainers = [ maintainers.heel ];
-+  };
- }
+   meta = with stdenv.lib; {
+     description = "Shows colorful, animated party parrot in your terminial";
+     homepage = https://github.com/jmhobbs/terminal-parrot;
