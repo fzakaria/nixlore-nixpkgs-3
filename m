@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmus: add mpris support on linux
-Date: Fri, 08 Mar 2019 21:04:11 +0000
-Message-ID: <57004.merged.1552079051@nixpkgs.nixlore.dev>
-In-Reply-To: <57004@nixpkgs.nixlore.dev>
-References: <57004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kustomize: 2.0.1 -> 2.0.3
+Date: Fri, 08 Mar 2019 21:04:57 +0000
+Message-ID: <56944.merged.1552079097@nixpkgs.nixlore.dev>
+In-Reply-To: <56944@nixpkgs.nixlore.dev>
+References: <56944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57004
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56944
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7788f714da395f684185b6f60d656c2b0df65f98.
+Merged into master as 2d4d6181b392ab258aca60a1377d8d218d7ae541.
