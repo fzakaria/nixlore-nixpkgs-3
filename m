@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: purescript failing to build
-Date: Thu, 07 Mar 2019 07:39:09 +0000
-Message-ID: <53597.closed.1551944349@nixpkgs.nixlore.dev>
-In-Reply-To: <53597@nixpkgs.nixlore.dev>
-References: <53597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel-remote: init at 2019-01-12
+Date: Fri, 08 Mar 2019 00:54:50 +0000
+Message-ID: <53840.c470761561@nixpkgs.nixlore.dev>
+In-Reply-To: <53840@nixpkgs.nixlore.dev>
+References: <53840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53597
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53840#issuecomment-470761561
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+ping @Profpatsch
