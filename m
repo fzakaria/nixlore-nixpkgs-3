@@ -1,15 +1,15 @@
-From: "qolii" <qolii@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zsh-git-prompt: switch to a new fork.
-Date: Fri, 08 Mar 2019 22:28:56 +0000
-Message-ID: <56996.c471098167@nixpkgs.nixlore.dev>
-In-Reply-To: <56996@nixpkgs.nixlore.dev>
-References: <56996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chirp: 20190206 -> 20190304
+Date: Fri, 08 Mar 2019 22:29:08 +0000
+Message-ID: <56869.c471098218@nixpkgs.nixlore.dev>
+In-Reply-To: <56869@nixpkgs.nixlore.dev>
+References: <56869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56996#issuecomment-471098167
-X-GitHub-Login: qolii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56869#issuecomment-471098218
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Also, thanks!)
+@GrahamcOfBorg build chirp
