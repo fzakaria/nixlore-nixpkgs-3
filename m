@@ -1,30 +1,17 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] Typed `nixpkgs.config` with Gentoo-like use-flags
-Date: Fri, 08 Mar 2019 10:28:30 +0000
-Message-ID: <56227.rc263731964@nixpkgs.nixlore.dev>
-In-Reply-To: <56227.patch.a043d6af4406@nixpkgs.nixlore.dev>
-References: <56227@nixpkgs.nixlore.dev> <56227.patch.a043d6af4406@nixpkgs.nixlore.dev>
+Date: Fri, 08 Mar 2019 10:31:22 +0000
+Message-ID: <56227.c470882257@nixpkgs.nixlore.dev>
+In-Reply-To: <56227@nixpkgs.nixlore.dev>
+References: <56227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56227#discussion_r263731964
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56227#issuecomment-470882257
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/config.nix b/pkgs/top-level/config.nix
-> @@ -48,4 +69,8 @@ in {
->  
->    inherit options;
->  
-> +  imports = [
-> +    (mkRenamedOptionModule [ "platform" ] [ "localSystem" "platform" ])
-> +  ];
+> I've cherry-picked
 
-This causes some failures:
-```
-[~/dev/nixpkgs]$ nix eval -f ./. config
-error: The option `platform' is used but not defined.
-(use '--show-trace' to show detailed location information)
-```
-Without this it works.
+Thanks, wait a bit with the rest, I want to finish the marriage between this and NixOS's `nixpkgs.config` first.
