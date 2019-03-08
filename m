@@ -1,38 +1,31 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: virt-manager error start
-Date: Fri, 08 Mar 2019 19:54:08 +0000
-Message-ID: <57085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntp: 4.2.8p12 -> 4.2.8p13
+Date: Fri, 08 Mar 2019 20:02:00 +0000
+Message-ID: <57059.c471058198@nixpkgs.nixlore.dev>
+In-Reply-To: <57059@nixpkgs.nixlore.dev>
+References: <57059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57085
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57059#issuecomment-471058198
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Error start virt-manager
-```
-Traceback (most recent call last):
-  File "/nix/store/wx0xkbhc00zh12ydyncq4jvyw9rhhg09-virt-manager-2.1.0/share/virt-manager/virt-manager", line 17, in <module>
-    gi.require_version('LibvirtGLib', '1.0')
-  File "/nix/store/kiw47xswi1041sbvbgrlfy0xs0zlwyvk-python3.7-pygobject-3.30.4/lib/python3.7/site-packages/gi/__init__.py", line 129, in require_version
-    raise ValueError('Namespace %s not available' % namespace)
-ValueError: Namespace LibvirtGLib not available
+Yes, security fix!
 
-```
-### Steps to reproduce
-Install virt-manager - nix-env -iA nixos.virtmanager
-and run app
+slackware-security@ links to this CVE (no details yet) in their update:
 
-## Technical details
- - system: `"x86_64-linux"`
- - host os: `Linux 4.20.14, NixOS, 19.09pre172235.9fa52ae9a22 (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2`
- - channels(root): `"nixos-19.09pre172235.9fa52ae9a22"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2019-8936
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/57085
+(and ntp.org makes it pretty clear as well :))
+
+Thanks for asking!
+
+On Fri, 08 Mar 2019 01:24:08 -0800, markuskowa <notifications@github.com> wrote:
+> Warrants a back-port to 19.03?
+>
+> --
+> You are receiving this because you authored the thread.
+> Reply to this email directly or view it on GitHub:
+> https://github.com/NixOS/nixpkgs/pull/57059#issuecomment-470862101Non-text part: text/html
