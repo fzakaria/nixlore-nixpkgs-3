@@ -1,27 +1,17 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] zsh-git-prompt: switch to a new fork.
-Date: Fri, 08 Mar 2019 17:46:52 +0000
-Message-ID: <56996.rc263867019@nixpkgs.nixlore.dev>
-In-Reply-To: <56996.patch.d7310a8092be@nixpkgs.nixlore.dev>
-References: <56996@nixpkgs.nixlore.dev> <56996.patch.d7310a8092be@nixpkgs.nixlore.dev>
+Date: Fri, 08 Mar 2019 17:47:30 +0000
+Message-ID: <56996.r212397731@nixpkgs.nixlore.dev>
+In-Reply-To: <56996@nixpkgs.nixlore.dev>
+References: <56996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56996#discussion_r263867019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56996#pullrequestreview-212397731
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/zsh/zsh-git-prompt/default.nix b/pkgs/shells/zsh/zsh-git-prompt/default.nix
-> @@ -38,9 +38,9 @@ haskellPackages.callPackage
-> [...]
->       version = "0.5";
->       src = fetchgit {
-> -       url = "https://github.com/olivierverdier/zsh-git-prompt.git";
-> -       rev = "0a6c8b610e799040b612db8888945f502a2ddd9d";
-> -       sha256 = "19x1gf1r6l7r6i7vhhsgzcbdlnr648jx8j84nk2zv1b8igh205hw";
-> +       url = "https://github.com/starcraftman/zsh-git-prompt.git";
-> +       rev = "11b83ba3b85d14c66cf2ab79faefab6d838da28e";
-> +       sha256 = "04aylsjfb03ckw219plkzpyiq4j9g66bjxa5pa56h1p7df6pjssb";
+Changes requested.
 
-Can you switch this to `fetchFromGitHub`?
+Other than the following this looks good to me, seems to work fine
