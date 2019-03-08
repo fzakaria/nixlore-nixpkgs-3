@@ -1,15 +1,16 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gmsh: 4.1.5 -> 4.2.1
-Date: Fri, 08 Mar 2019 11:06:50 +0000
-Message-ID: <57069.c470892161@nixpkgs.nixlore.dev>
-In-Reply-To: <57069@nixpkgs.nixlore.dev>
-References: <57069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xteddy: init at 2.2
+Date: Fri, 08 Mar 2019 12:04:16 +0000
+Message-ID: <57057.c470906240@nixpkgs.nixlore.dev>
+In-Reply-To: <57057@nixpkgs.nixlore.dev>
+References: <57057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57069#issuecomment-470892161
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57057#issuecomment-470906240
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+@GrahamcOfBorg eval
+@GrahamcOfBorg build xteddy
