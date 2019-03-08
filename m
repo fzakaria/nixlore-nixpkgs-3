@@ -1,34 +1,31 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/redmine: replace imagemagickBig with imagemagick
-Date: Fri, 08 Mar 2019 16:24:14 +0000
-Message-ID: <57078@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/redmine: replace imagemagickBig with imagemagick
+Date: Fri, 08 Mar 2019 16:24:15 +0000
+Message-ID: <57078.patch.f5a16c6dda6f@nixpkgs.nixlore.dev>
+In-Reply-To: <57078@nixpkgs.nixlore.dev>
+References: <57078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57078/commits/f5a16c6dda6f33a13b230219f4def17f3b0fd706
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/pull/55634
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/misc/redmine.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57078
-base-commit: 6f73b3360ec17c3de974d0f43ebacbd7da64f5a4
+diff --git a/nixos/modules/services/misc/redmine.nix b/nixos/modules/services/misc/redmine.nix
+index c38138d7c978..91ddf2c3edf3 100644
+--- a/nixos/modules/services/misc/redmine.nix
++++ b/nixos/modules/services/misc/redmine.nix
+@@ -266,7 +266,7 @@ in
+       environment.REDMINE_LANG = "en";
+       environment.SCHEMA = "${cfg.stateDir}/cache/schema.db";
+       path = with pkgs; [
+-        imagemagickBig
++        imagemagick
+         bazaar
+         cvs
+         darcs
