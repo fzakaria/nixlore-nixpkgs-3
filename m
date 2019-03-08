@@ -1,15 +1,17 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python2Packages.moinmoin: 1.9.9 -> 1.9.10
-Date: Fri, 08 Mar 2019 22:17:37 +0000
-Message-ID: <56970.c471095353@nixpkgs.nixlore.dev>
-In-Reply-To: <56970@nixpkgs.nixlore.dev>
-References: <56970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zsh-git-prompt: switch to a new fork.
+Date: Fri, 08 Mar 2019 22:18:45 +0000
+Message-ID: <56996.r212504167@nixpkgs.nixlore.dev>
+In-Reply-To: <56996@nixpkgs.nixlore.dev>
+References: <56996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56970#issuecomment-471095353
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56996#pullrequestreview-212504167
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python27Packages.moinmoin
+Approved.
+
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>
