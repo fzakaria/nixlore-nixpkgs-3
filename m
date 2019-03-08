@@ -1,18 +1,15 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `dockerTool.buildImage`: parent image symlinked directory could be ignored
-Date: Fri, 08 Mar 2019 13:31:51 +0000
-Message-ID: <57073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] strongswan: 5.7.1 -> 5.7.2
+Date: Fri, 08 Mar 2019 13:42:02 +0000
+Message-ID: <57072.c470932151@nixpkgs.nixlore.dev>
+In-Reply-To: <57072@nixpkgs.nixlore.dev>
+References: <57072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57073
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57072#issuecomment-470932151
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If a parent image contains a symlinked directory such as `/bin -> /usr/bin` and if  the child image `contents` contains a file in `/bin`, the parent symlink will be ignored and replaced by the new `/bin` directory at runtime.
-
-The `docker` behavior would be to write the content to `/usr/bin` instead of `/bin`.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/57073
+@GrahamcOfBorg test strongswan-swanctl
