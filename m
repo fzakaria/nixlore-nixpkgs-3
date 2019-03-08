@@ -1,18 +1,38 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] doc/reviewing-contributions: nix-review instead of nox-review
-Date: Fri, 08 Mar 2019 14:29:06 +0000
-Message-ID: <57076@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nix-review: 1.0.5 -> 2.0.0
+Date: Fri, 08 Mar 2019 14:29:07 +0000
+Message-ID: <57076.patch.eb5afaf06b09@nixpkgs.nixlore.dev>
+In-Reply-To: <57076@nixpkgs.nixlore.dev>
+References: <57076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57076/commits/eb5afaf06b092469cc3875f48aa20879573f404f
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is faster, handles more edge cases and allows to test/review the built
-packages interactively.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/57076
-base-commit: f0888669451889fbf33ce1a2905e5f6e4a92f1fe
+ pkgs/tools/package-management/nix-review/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/package-management/nix-review/default.nix b/pkgs/tools/package-management/nix-review/default.nix
+index a57056569c08..367405f552fb 100644
+--- a/pkgs/tools/package-management/nix-review/default.nix
++++ b/pkgs/tools/package-management/nix-review/default.nix
+@@ -8,13 +8,13 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "nix-review";
+-  version = "1.0.5";
++  version = "2.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Mic92";
+     repo = "nix-review";
+     rev = version;
+-    sha256 = "13dv2zpnhf218hfmixsgsbvy9zgrp7b0d125hvq8sk5x57f6114q";
++    sha256 = "1hichipf02yz9n2n1fnky5rm9wxwcd04xlr0y05y78ixw8xb5ah0";
+   };
+ 
+   makeWrapperArgs = [
