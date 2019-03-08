@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fixed fatal error with libX11 and libGL while building playonlinux
-Date: Fri, 08 Mar 2019 16:15:10 +0000
-Message-ID: <56997.c470984417@nixpkgs.nixlore.dev>
-In-Reply-To: <56997@nixpkgs.nixlore.dev>
-References: <56997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmus: add mpris support on linux
+Date: Fri, 08 Mar 2019 16:38:26 +0000
+Message-ID: <57004.c470992684@nixpkgs.nixlore.dev>
+In-Reply-To: <57004@nixpkgs.nixlore.dev>
+References: <57004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56997#issuecomment-470984417
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57004#issuecomment-470992684
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And I actually think you should get the drivers from `/run/opengl-driver/lib` instead of adding `libGL`
+cmus was already not building on darwin it appears: https://hydra.nixos.org/eval/1508607?filter=cmus&compare=1508574&full=#tabs-still-fail
+
+@Mic92 Look good to merge?
