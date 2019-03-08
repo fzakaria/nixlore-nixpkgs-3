@@ -1,28 +1,25 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Typed `nixpkgs.config` with Gentoo-like use-flags
-Date: Fri, 08 Mar 2019 01:26:53 +0000
-Message-ID: <56227.c470768121@nixpkgs.nixlore.dev>
-In-Reply-To: <56227@nixpkgs.nixlore.dev>
-References: <56227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyopencl: fix build
+Date: Fri, 08 Mar 2019 06:09:17 +0000
+Message-ID: <56082.rc263674510@nixpkgs.nixlore.dev>
+In-Reply-To: <56082.rc263627087@nixpkgs.nixlore.dev>
+References: <56082@nixpkgs.nixlore.dev> <56082.rc263627087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56227#issuecomment-470768121
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56082#discussion_r263674510
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `extraScope` should be function type, similar to `packageOverrides`.
-> The example below doesn't work...
+> diff --git a/pkgs/development/python-modules/pybind11/default.nix b/pkgs/development/python-modules/pybind11/default.nix
+> @@ -9,6 +9,13 @@ buildPythonPackage rec {
+>      sha256 = "1kz1z2cg3q901q9spkdhksmcfiskaghzmbb9ivr5mva856yvnak4";
+>    };
+>  
+> +  patches = [
+> +    (fetchpatch {
+> +      url = https://github.com/pybind/pybind11/commit/44a40dd61e5178985cfb1150cf05e6bfcec73042.patch;
+> +      sha256 = "1w55ldna72gdx481j9qxj6mah106i2p7ihvsml19l2lld54ylrfy";
 
-What example? I fear by making it into a function we might end up with `extraScopeOverlays` or something.
-
-> huh, just discovered https://github.com/NixOS/nixpkgs/commit/7e48ecc0c00086455268960b6bc444efb4320821
-
-<sarcasm>It looks to me like `haskellPackageOverrides` is missing there :]</sarcasm>
-
-Btw, on that point, it is still not exactly clear to me what to do with `nixos/modules/misc/nixpkgs.nix`, evaluating `pkgs/top-level/config.nix` introduced here twice is not nice, IMHO. Doing `nixpkgs.config` merging only in NixOS is not nice either. The only way I have ATM consists of collecting assignments to `nixpkgs.config` without merging them in NixOS and supplying that list to `pkgs` for merging here. Thoughts?
-
-> ... which leads us to #44601 and added controversies
-
-It also reminds me that my comments with long technical arguments addressed to nixpkgs core members tend to be ignored. ¯\_(ツ)_/¯
+fixed.
