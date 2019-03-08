@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: neovim fails to build since Luarocks update
-Date: Fri, 08 Mar 2019 04:27:34 +0000
-Message-ID: <57043.c470800765@nixpkgs.nixlore.dev>
-In-Reply-To: <57043@nixpkgs.nixlore.dev>
-References: <57043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] electron{,_3}: updates (fixes, security?)
+Date: Fri, 08 Mar 2019 06:06:30 +0000
+Message-ID: <56799.c470816957@nixpkgs.nixlore.dev>
+In-Reply-To: <56799@nixpkgs.nixlore.dev>
+References: <56799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57043#issuecomment-470800765
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56799#issuecomment-470816957
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hopefully https://github.com/NixOS/nixpkgs/pull/57060 should fix it. sorry for that, I tested the lua updater worked correctly but not neovim.
+Backported to 19.03, thanks!
