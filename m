@@ -1,36 +1,32 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildLuarocksPackage: adjust the manifest path
-Date: Fri, 08 Mar 2019 04:25:59 +0000
-Message-ID: <57060@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildLuarocksPackage: adjust the manifest path
+Date: Fri, 08 Mar 2019 04:26:00 +0000
+Message-ID: <57060.patch.16e3574e2903@nixpkgs.nixlore.dev>
+In-Reply-To: <57060@nixpkgs.nixlore.dev>
+References: <57060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57060/commits/16e3574e29039c28dea84caff88d5970fc1743b9
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 the new luarocks 3.0.4 uses different paths for the manifests, hence creating new collisions.
-
-###### Motivation for this change
-fixes https://github.com/NixOS/nixpkgs/issues/57043
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/lua-5/build-lua-package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57060
-base-commit: 727246c4407688c08194601699c03a95ef9f2353
+diff --git a/pkgs/development/interpreters/lua-5/build-lua-package.nix b/pkgs/development/interpreters/lua-5/build-lua-package.nix
+index b1175c2fa459..6b356831b3bb 100644
+--- a/pkgs/development/interpreters/lua-5/build-lua-package.nix
++++ b/pkgs/development/interpreters/lua-5/build-lua-package.nix
+@@ -165,7 +165,7 @@ builtins.removeAttrs attrs ["disabled" "checkInputs"] // {
+     # to prevent collisions when creating environments
+     # also added -f as it doesn't always exist
+     # don't remove the whole directory as
+-    rm -rf $out/lib/luarocks/rocks/manifest
++    rm -rf $out/lib/luarocks/rocks-${lua.luaversion}/manifest
+ 
+     runHook postInstall
+   '';
