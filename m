@@ -1,25 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyopencl: fix build
-Date: Fri, 08 Mar 2019 06:09:17 +0000
-Message-ID: <56082.rc263674510@nixpkgs.nixlore.dev>
-In-Reply-To: <56082.rc263627087@nixpkgs.nixlore.dev>
-References: <56082@nixpkgs.nixlore.dev> <56082.rc263627087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unit: add service unit and update package
+Date: Fri, 08 Mar 2019 06:15:15 +0000
+Message-ID: <56423.c470818633@nixpkgs.nixlore.dev>
+In-Reply-To: <56423@nixpkgs.nixlore.dev>
+References: <56423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56082#discussion_r263674510
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56423#issuecomment-470818633
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pybind11/default.nix b/pkgs/development/python-modules/pybind11/default.nix
-> @@ -9,6 +9,13 @@ buildPythonPackage rec {
->      sha256 = "1kz1z2cg3q901q9spkdhksmcfiskaghzmbb9ivr5mva856yvnak4";
->    };
->  
-> +  patches = [
-> +    (fetchpatch {
-> +      url = https://github.com/pybind/pybind11/commit/44a40dd61e5178985cfb1150cf05e6bfcec73042.patch;
-> +      sha256 = "1w55ldna72gdx481j9qxj6mah106i2p7ihvsml19l2lld54ylrfy";
-
-fixed.
+Enable rootless mode. Please recheck.
