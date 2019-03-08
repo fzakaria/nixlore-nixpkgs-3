@@ -1,13 +1,13 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildbot tests failing on 18.09
-Date: Thu, 07 Mar 2019 18:20:19 +0000
-Message-ID: <56053.closed.1551982819@nixpkgs.nixlore.dev>
-In-Reply-To: <56053@nixpkgs.nixlore.dev>
-References: <56053@nixpkgs.nixlore.dev>
+Subject: Re: Emacs daemon doesn't see SSH_AUTH_SOCK from gnupg
+Date: Fri, 08 Mar 2019 00:46:35 +0000
+Message-ID: <55733.closed.1552005995@nixpkgs.nixlore.dev>
+In-Reply-To: <55733@nixpkgs.nixlore.dev>
+References: <55733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56053
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55733
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
