@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nixos-install: tell the user what to do if setting a root password failed
-Date: Fri, 08 Mar 2019 20:05:48 +0000
-Message-ID: <56790.merged.1552075548@nixpkgs.nixlore.dev>
-In-Reply-To: <56790@nixpkgs.nixlore.dev>
-References: <56790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cargo-vendor: 0.1.13 -> 0.1.23
+Date: Fri, 08 Mar 2019 20:06:05 +0000
+Message-ID: <57017.c471059453@nixpkgs.nixlore.dev>
+In-Reply-To: <57017@nixpkgs.nixlore.dev>
+References: <57017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56790
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57017#issuecomment-471059453
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a95182882fb1d4bc203c07b655f57fe0a4b2b8f4.
+@dtzWill how did you test it? I had to run `--check` on the `cargoDeps` attribute to actually re-run the whole cargo-vendor thing.
