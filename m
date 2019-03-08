@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Emacs daemon doesn't see SSH_AUTH_SOCK from gnupg
-Date: Fri, 08 Mar 2019 00:46:35 +0000
-Message-ID: <55733.closed.1552005995@nixpkgs.nixlore.dev>
-In-Reply-To: <55733@nixpkgs.nixlore.dev>
-References: <55733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Update Vulkan packages
+Date: Fri, 08 Mar 2019 02:56:57 +0000
+Message-ID: <55959.c470786070@nixpkgs.nixlore.dev>
+In-Reply-To: <55959@nixpkgs.nixlore.dev>
+References: <55959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55733
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55959#issuecomment-470786070
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Any thoughts? Was hoping to get this in for 19.03.
