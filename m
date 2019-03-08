@@ -1,37 +1,26 @@
-From: "Silvan Mosberger" <infinisil@icloud.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sonata: Fix build
-Date: Fri, 08 Mar 2019 23:31:16 +0000
-Message-ID: <57096.patch.ba691817cafe@nixpkgs.nixlore.dev>
-In-Reply-To: <57096@nixpkgs.nixlore.dev>
-References: <57096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] turses: Fix
+Date: Fri, 08 Mar 2019 23:44:28 +0000
+Message-ID: <57092.rc263966613@nixpkgs.nixlore.dev>
+In-Reply-To: <57092.rc263943550@nixpkgs.nixlore.dev>
+References: <57092@nixpkgs.nixlore.dev> <57092.rc263943550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57096/commits/ba691817cafe8a8e203291673d1ceff3c5f48939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57092#discussion_r263966613
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/sonata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/instant-messengers/turses/default.nix b/pkgs/applications/networking/instant-messengers/turses/default.nix
+> @@ -1,7 +1,9 @@
+> -{ stdenv, python3Packages }:
+> +{ stdenv, python36Packages }:
+> 
+>  with stdenv.lib;
+> -with python3Packages;
+> +
+> +# Needs Python <3.7 for now, see https://github.com/louipc/turses/issues/4
+> +with python36Packages;
 
-diff --git a/pkgs/applications/audio/sonata/default.nix b/pkgs/applications/audio/sonata/default.nix
-index 4e24f1edf49a..5c22e3e77510 100644
---- a/pkgs/applications/audio/sonata/default.nix
-+++ b/pkgs/applications/audio/sonata/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, pkgconfig, intltool, wrapGAppsHook
-+{ stdenv, fetchFromGitHub, pkgconfig, gettext, intltool, wrapGAppsHook
- , python3Packages, gnome3, gtk3, gobject-introspection}:
- 
- let
-@@ -16,7 +16,7 @@ in buildPythonApplication rec {
- 
-   disabled = !isPy3k;
- 
--  nativeBuildInputs = [ pkgconfig ];
-+  nativeBuildInputs = [ pkgconfig gettext ];
-   buildInputs = [
-     intltool wrapGAppsHook
-     gnome3.adwaita-icon-theme
+So you just want such a `disabled = ...` line?
