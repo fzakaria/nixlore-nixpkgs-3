@@ -1,15 +1,27 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: fix escapings and ocm-provider
-Date: Fri, 08 Mar 2019 15:49:37 +0000
-Message-ID: <56987.merged.1552060177@nixpkgs.nixlore.dev>
-In-Reply-To: <56987@nixpkgs.nixlore.dev>
-References: <56987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] azure waagent: 2.0 -> 2.2.36
+Date: Fri, 08 Mar 2019 15:55:38 +0000
+Message-ID: <56986.rc263828019@nixpkgs.nixlore.dev>
+In-Reply-To: <56986.patch.6967c0e26886@nixpkgs.nixlore.dev>
+References: <56986@nixpkgs.nixlore.dev> <56986.patch.6967c0e26886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56986#discussion_r263828019
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 21c6592a421507ae0ecaf0b1df28b7f6f7b80515.
+> diff --git a/nixos/modules/virtualisation/azure-agent.nix b/nixos/modules/virtualisation/azure-agent.nix
+> @@ -23,21 +24,23 @@ let
+> [...]
+>        substituteInPlace config/99-azure-product-uuid.rules \
+>            --replace /bin/chmod "${coreutils}/bin/chmod"
+>        mkdir -p $out/lib/udev/rules.d
+>        cp config/*.rules $out/lib/udev/rules.d
+>  
+>        mkdir -p $out/bin
+> -      cp waagent $out/bin/
+> +      cp bin/waagent2.0 $out/bin/waagent
+
+Why is this now named differently upstream? Doesn't this usually indicate backwards incompatibility?
