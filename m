@@ -1,15 +1,15 @@
-From: "w4" <w4@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nginx: support h2c
-Date: Fri, 08 Mar 2019 17:51:42 +0000
-Message-ID: <55192.c471016843@nixpkgs.nixlore.dev>
+Date: Fri, 08 Mar 2019 20:08:36 +0000
+Message-ID: <55192.merged.1552075716@nixpkgs.nixlore.dev>
 In-Reply-To: <55192@nixpkgs.nixlore.dev>
 References: <55192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55192#issuecomment-471016843
-X-GitHub-Login: w4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55192
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops yeah sorry about that, fixed
+Merged into master as eeb373386f91e6ac6aed05f836c7eb65e791a0e7.
