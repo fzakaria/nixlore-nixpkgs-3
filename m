@@ -1,23 +1,27 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireless-regdb: 2018.10.24 -> 2019.03.01
-Date: Fri, 08 Mar 2019 19:36:21 +0000
-Message-ID: <57049.c471049942@nixpkgs.nixlore.dev>
-In-Reply-To: <57049@nixpkgs.nixlore.dev>
-References: <57049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Gnome 3.32
+Date: Fri, 08 Mar 2019 19:39:23 +0000
+Message-ID: <57027.rc263904371@nixpkgs.nixlore.dev>
+In-Reply-To: <57027.rc263894332@nixpkgs.nixlore.dev>
+References: <57027@nixpkgs.nixlore.dev> <57027.rc263894332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57049#issuecomment-471049942
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57027#discussion_r263904371
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I think so! Good call.
+> diff --git a/nixos/modules/services/desktops/gnome3/gnome-settings-daemon.nix b/nixos/modules/services/desktops/gnome3/gnome-settings-daemon.nix
+> @@ -40,6 +40,18 @@ in
+> [...]
+>  
+> +    security.wrappers.gsd-backlight-helper.source = "${pkgs.gnome3.gnome-settings-daemon}/libexec/gsd-backlight-helper";
+> +
+> +    nixpkgs.overlays = [
+> +      (self: super: {
+> +        gnome3 = super.gnome3.overrideScope' (gself: gsuper: {
+> +          gnome-settings-daemon = gsuper.gnome-settings-daemon.override {
+> +            inherit (config.security) wrapperDir;
 
-On Thu, 07 Mar 2019 23:20:39 -0800, Jörg Thalheim <notifications@github.com> wrote:
-> We should also backport this, no?
->
-> --
-> You are receiving this because you authored the thread.
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/pull/57049#issuecomment-470831670Non-text part: text/html
+Yeah, I missed it is not supposed to be modified. We can drop this.
