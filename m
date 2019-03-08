@@ -1,15 +1,15 @@
-From: "callahad" <callahad@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dsseries: init at 1.0.5-1
-Date: Fri, 08 Mar 2019 15:23:01 +0000
-Message-ID: <57077.c470965493@nixpkgs.nixlore.dev>
-In-Reply-To: <57077@nixpkgs.nixlore.dev>
-References: <57077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] strongswan: 5.7.1 -> 5.7.2
+Date: Fri, 08 Mar 2019 15:29:50 +0000
+Message-ID: <57072.merged.1552058990@nixpkgs.nixlore.dev>
+In-Reply-To: <57072@nixpkgs.nixlore.dev>
+References: <57072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57077#issuecomment-470965493
-X-GitHub-Login: callahad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57072
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc: @pjones you might be interested in this, since you originally blazed this trail
+Merged into master as 6b9d8a21fe3a21c23432bef91889a5c1fbc7f54e.
