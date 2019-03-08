@@ -1,18 +1,16 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Why are there two attribute paths for yarn?
-Date: Fri, 08 Mar 2019 06:22:16 +0000
-Message-ID: <56038.c470819907@nixpkgs.nixlore.dev>
-In-Reply-To: <56038@nixpkgs.nixlore.dev>
-References: <56038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] system.requiredKernelConfig: packages contraints
+Date: Fri, 08 Mar 2019 08:32:50 +0000
+Message-ID: <55755.c470848203@nixpkgs.nixlore.dev>
+In-Reply-To: <55755@nixpkgs.nixlore.dev>
+References: <55755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56038#issuecomment-470819907
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55755#issuecomment-470848203
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-from the PR https://github.com/NixOS/nixpkgs/pull/21892 which introduced it:
-> [...] this allows to install with any npm residuals, amen.
-
-note also that yarn developers recommend against using npm to install it https://github.com/yarnpkg/website/issues/650
+so I just wonder if the idea could make it into nixos (disabled by default as it's hard to automatically build a correct kernel config) ? then I can refine the implementation (which is a copy/paste hack right now).
+In a nutshell, if you set `boot.enforceRequiredConfig = true` and add openvswitch to systemPackages, nix adds CONFIG_OPENVSWITCH to the config.
