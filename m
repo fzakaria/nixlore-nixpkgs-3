@@ -1,17 +1,18 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nodejs_{6,8,10,11}_x: update, security fixes
-Date: Fri, 08 Mar 2019 14:19:26 +0000
-Message-ID: <57074.r212300523@nixpkgs.nixlore.dev>
-In-Reply-To: <57074@nixpkgs.nixlore.dev>
-References: <57074@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] doc/reviewing-contributions: nix-review instead of nox-review
+Date: Fri, 08 Mar 2019 14:29:06 +0000
+Message-ID: <57076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57074#pullrequestreview-212300523
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57076
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+It is faster, handles more edge cases and allows to test/review the built
+packages interactively.
 
-Reviewed-by: marsam <marsam@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57076
+base-commit: f0888669451889fbf33ce1a2905e5f6e4a92f1fe
