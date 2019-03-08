@@ -1,15 +1,17 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unit: add service unit and update package
-Date: Fri, 08 Mar 2019 06:15:15 +0000
-Message-ID: <56423.c470818633@nixpkgs.nixlore.dev>
-In-Reply-To: <56423@nixpkgs.nixlore.dev>
-References: <56423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hdaps: automatically enable the hdapsd kernel module
+Date: Fri, 08 Mar 2019 06:34:55 +0000
+Message-ID: <56309.c470822269@nixpkgs.nixlore.dev>
+In-Reply-To: <56309@nixpkgs.nixlore.dev>
+References: <56309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56423#issuecomment-470818633
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56309#issuecomment-470822269
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enable rootless mode. Please recheck.
+This pull request has been mentioned on **Nix community**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nixos-19-03-feature-freeze/1950/44
