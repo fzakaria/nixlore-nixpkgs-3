@@ -1,31 +1,18 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Update Vulkan packages
-Date: Fri, 08 Mar 2019 06:19:03 +0000
-Message-ID: <55959.rc263675953@nixpkgs.nixlore.dev>
-In-Reply-To: <55959@nixpkgs.nixlore.dev>
-References: <55959@nixpkgs.nixlore.dev>
+Subject: Re: Why are there two attribute paths for yarn?
+Date: Fri, 08 Mar 2019 06:22:16 +0000
+Message-ID: <56038.c470819907@nixpkgs.nixlore.dev>
+In-Reply-To: <56038@nixpkgs.nixlore.dev>
+References: <56038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55959#discussion_r263675953
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56038#issuecomment-470819907
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/glslang/base.nix b/pkgs/development/compilers/glslang/base.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +  inherit version;
-> +
-> +  src = fetchFromGitHub ({
-> +    owner = "KhronosGroup";
-> +    repo = "glslang";
-> +  } // own-src);
-> +
-> +  buildInputs = [ cmake python bison jq ];
+from the PR https://github.com/NixOS/nixpkgs/pull/21892 which introduced it:
+> [...] this allows to install with any npm residuals, amen.
 
-All of those looks like build-time dependencies in which case:
-
-```suggestion
-  nativeBuildInputs = [ cmake python bison jq ];
-```
+note also that yarn developers recommend against using npm to install it https://github.com/yarnpkg/website/issues/650
