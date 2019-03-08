@@ -1,15 +1,15 @@
-From: "knl" <knl@users.noreply.github.com>
+From: "callahad" <callahad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] strongswan: 5.7.1 -> 5.7.2
-Date: Fri, 08 Mar 2019 15:20:21 +0000
-Message-ID: <57072.c470964483@nixpkgs.nixlore.dev>
-In-Reply-To: <57072@nixpkgs.nixlore.dev>
-References: <57072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dsseries: init at 1.0.5-1
+Date: Fri, 08 Mar 2019 15:23:01 +0000
+Message-ID: <57077.c470965493@nixpkgs.nixlore.dev>
+In-Reply-To: <57077@nixpkgs.nixlore.dev>
+References: <57077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57072#issuecomment-470964483
-X-GitHub-Login: knl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57077#issuecomment-470965493
+X-GitHub-Login: callahad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's always the best strategy :)
+cc: @pjones you might be interested in this, since you originally blazed this trail
