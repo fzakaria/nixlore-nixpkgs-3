@@ -1,15 +1,27 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "nand0p" <nand0p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] doc: update lua documentation
-Date: Fri, 08 Mar 2019 04:39:06 +0000
-Message-ID: <55302.c470802433@nixpkgs.nixlore.dev>
-In-Reply-To: <55302@nixpkgs.nixlore.dev>
-References: <55302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ethminer: init at 0.18.0-rc.0
+Date: Fri, 08 Mar 2019 14:31:06 +0000
+Message-ID: <55422.rc263795677@nixpkgs.nixlore.dev>
+In-Reply-To: <55422.rc262234092@nixpkgs.nixlore.dev>
+References: <55422@nixpkgs.nixlore.dev> <55422.rc262234092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55302#issuecomment-470802433
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55422#discussion_r263795677
+X-GitHub-Login: nand0p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-git blames @grahamc and @vcunat for  lua.xml : so I would like to complete this before the upcoming nixos release. At first, I thought I could get rid of buildLuaPackage along with its doc but now it appears wiser to keep both so I need to merge the old (.xml) and my new doc (.md). How would you recommend to proceed ? I suppose it's best if I merge both the lua.xml and lua.section.md in one file but which one ? I find editing the markdown easier but ultimately am ok with converting markdown to the xml format.
+> diff --git a/nixos/modules/services/misc/ethminer.nix b/nixos/modules/services/misc/ethminer.nix
+> @@ -0,0 +1,114 @@
+> [...]
+> +        type = types.int;
+> +        default = -3333;
+> +        description = "ethminer api port. minus sign puts api in read-only mode.";
+> +      };
+> +
+> +      wallet = mkOption {
+> +        type = types.string;
+> +        example = "0x0484A1EfB3C88B0C7dE21919D480fF51099c8113";
+
+https://etherscan.io/address/0x0484A1EfB3C88B0C7dE21919D480fF51099c8113 this is just an example of a real, but unused address.
