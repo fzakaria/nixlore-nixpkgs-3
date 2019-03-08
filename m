@@ -1,34 +1,68 @@
 From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/13] hetzner-kube: set the version via ldflags
-Date: Fri, 08 Mar 2019 17:43:58 +0000
-Message-ID: <57080.patch.8f8e71c0a15c@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/13] mod: init at 0.2.0
+Date: Fri, 08 Mar 2019 17:43:59 +0000
+Message-ID: <57080.patch.d45408bd4862@nixpkgs.nixlore.dev>
 In-Reply-To: <57080@nixpkgs.nixlore.dev>
 References: <57080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57080/commits/8f8e71c0a15cd419742cc0d1f6644a6f5ae8664d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57080/commits/d45408bd48628db7d632e03297b8c31ed7c06d51
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/networking/cluster/hetzner-kube/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/tools/mod/default.nix | 29 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/tools/mod/default.nix
 
-diff --git a/pkgs/applications/networking/cluster/hetzner-kube/default.nix b/pkgs/applications/networking/cluster/hetzner-kube/default.nix
-index cd2bcbbfe3cc..259f7982a6b8 100644
---- a/pkgs/applications/networking/cluster/hetzner-kube/default.nix
-+++ b/pkgs/applications/networking/cluster/hetzner-kube/default.nix
-@@ -13,6 +13,11 @@ buildGoModule rec {
- 
-   modSha256 = "1mx74nci7j7h44pw1qf5fxkvfnhppj46898f8895ay8hhxd28lbm";
- 
-+  buildFlagsArray = ''
-+    -ldflags=
-+    -X github.com/xetys/hetzner-kube/cmd.version=${version}
-+  '';
+diff --git a/pkgs/development/tools/mod/default.nix b/pkgs/development/tools/mod/default.nix
+new file mode 100644
+index 000000000000..cb5743745c1b
+--- /dev/null
++++ b/pkgs/development/tools/mod/default.nix
+@@ -0,0 +1,29 @@
++{ buildGoModule, fetchFromGitHub, lib }:
 +
-   meta = {
-     description = "A CLI tool for provisioning Kubernetes clusters on Hetzner Cloud";
-     homepage = https://github.com/xetys/hetzner-kube;
++buildGoModule rec {
++  name = "mod-${version}";
++  version = "0.2.0";
++
++  src = fetchFromGitHub {
++    owner = "marwan-at-work";
++    repo = "mod";
++    rev = "v${version}";
++    sha256 = "1v7qy0q6fb9amcggwzdygl290zhr3w3zgmig2rm5zx91kw973sqc";
++  };
++
++  modSha256 = "0j0c5idgwclszsmay7av9y3lcwfk72ml06nwll3fz404hx8vla6y";
++
++  subPackages = [ "cmd/mod" ];
++
++  meta = with lib; {
++    description = "Automated Semantic Import Versioning Upgrades for Go";
++    longDescription = ''
++      Command line tool to upgrade/downgrade Semantic Import Versioning in Go
++      Modules.
++      '';
++    homepage = https://github.com/marwan-at-work/mod;
++    license = licenses.mit;
++    maintainers = with maintainers; [ kalbasit ];
++    platforms = platforms.linux ++ platforms.darwin;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a59625e0c954..0ff97fdbc0b3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -235,6 +235,8 @@ in
+ 
+   pet = callPackage ../development/tools/pet { };
+ 
++  mod = callPackage ../development/tools/mod { };
++
+   mht2htm = callPackage ../tools/misc/mht2htm { };
+ 
+   fetchpatch = callPackage ../build-support/fetchpatch { };
