@@ -1,13 +1,13 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xteddy: init at 2.2
-Date: Fri, 08 Mar 2019 16:55:38 +0000
-Message-ID: <57057.rc263850381@nixpkgs.nixlore.dev>
+Date: Fri, 08 Mar 2019 16:57:23 +0000
+Message-ID: <57057.rc263851020@nixpkgs.nixlore.dev>
 In-Reply-To: <57057.rc263849499@nixpkgs.nixlore.dev>
 References: <57057@nixpkgs.nixlore.dev> <57057.rc263849499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57057#discussion_r263850381
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57057#discussion_r263851020
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  meta = with stdenv.lib; {
 > +    description = "cuddly teddy bear for your X desktop";
 
-Sorry I did overlook that earlier. You can just use the "commit suggestion" button. I will squash the commit then.
+Ah good to know!
