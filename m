@@ -1,12 +1,12 @@
 From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] Typed `nixpkgs.config` with Gentoo-like use-flags
-Date: Fri, 08 Mar 2019 09:41:57 +0000
-Message-ID: <56227.rc263718588@nixpkgs.nixlore.dev>
-In-Reply-To: <56227.patch.a043d6af4406@nixpkgs.nixlore.dev>
-References: <56227@nixpkgs.nixlore.dev> <56227.patch.a043d6af4406@nixpkgs.nixlore.dev>
+Date: Fri, 08 Mar 2019 09:49:46 +0000
+Message-ID: <56227.rc263721090@nixpkgs.nixlore.dev>
+In-Reply-To: <56227.rc263718588@nixpkgs.nixlore.dev>
+References: <56227@nixpkgs.nixlore.dev> <56227.rc263718588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56227#discussion_r263718588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56227#discussion_r263721090
 X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +    # > $ nix-instantiate --eval -E 'with import ./lib; let f = systems.elaborate; x = { system = "x86_64-linux"; }; in f x == f x'
 > +    # > false
 
-:scream:
+that's because `(f x).emulator` is LAMBDA, so it's a feature. 
+```
+nix-repl> f = x: x
+
+nix-repl> f == f
+false
+```
