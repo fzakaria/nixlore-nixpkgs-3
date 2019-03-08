@@ -1,15 +1,16 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podman: 1.1.0 -> 1.1.2
-Date: Fri, 08 Mar 2019 21:27:58 +0000
-Message-ID: <56945.c471082060@nixpkgs.nixlore.dev>
-In-Reply-To: <56945@nixpkgs.nixlore.dev>
-References: <56945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gohufont: 2.0 -> 2.1
+Date: Fri, 08 Mar 2019 21:31:55 +0000
+Message-ID: <56707.c471083126@nixpkgs.nixlore.dev>
+In-Reply-To: <56707@nixpkgs.nixlore.dev>
+References: <56707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56945#issuecomment-471082060
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56707#issuecomment-471083126
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build podman
+Argh, it must be still nondeterministic: on my machine I can build it with this hash.
+I don't know what else to do.
