@@ -1,27 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "w4" <w4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ethminer: init at 0.18.0-rc.0
-Date: Fri, 08 Mar 2019 14:51:42 +0000
-Message-ID: <55422.rc263803093@nixpkgs.nixlore.dev>
-In-Reply-To: <55422.rc262234092@nixpkgs.nixlore.dev>
-References: <55422@nixpkgs.nixlore.dev> <55422.rc262234092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: support h2c
+Date: Fri, 08 Mar 2019 17:51:42 +0000
+Message-ID: <55192.c471016843@nixpkgs.nixlore.dev>
+In-Reply-To: <55192@nixpkgs.nixlore.dev>
+References: <55192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55422#discussion_r263803093
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55192#issuecomment-471016843
+X-GitHub-Login: w4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/ethminer.nix b/nixos/modules/services/misc/ethminer.nix
-> @@ -0,0 +1,114 @@
-> [...]
-> +        type = types.int;
-> +        default = -3333;
-> +        description = "ethminer api port. minus sign puts api in read-only mode.";
-> +      };
-> +
-> +      wallet = mkOption {
-> +        type = types.string;
-> +        example = "0x0484A1EfB3C88B0C7dE21919D480fF51099c8113";
-
-Eh.. I think it's best to just pick a random number here instead of an actual address
+Oops yeah sorry about that, fixed
