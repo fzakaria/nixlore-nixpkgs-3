@@ -1,15 +1,15 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.gyp: add Xcode 10 support
-Date: Fri, 08 Mar 2019 00:54:27 +0000
-Message-ID: <48737.c470761490@nixpkgs.nixlore.dev>
-In-Reply-To: <48737@nixpkgs.nixlore.dev>
-References: <48737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Security Update: pythonPackages.moinmoin: 1.9.9 -> 1.9.10
+Date: Fri, 08 Mar 2019 22:21:58 +0000
+Message-ID: <48589.c471096385@nixpkgs.nixlore.dev>
+In-Reply-To: <48589@nixpkgs.nixlore.dev>
+References: <48589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48737#issuecomment-470761490
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48589#issuecomment-471096385
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @FRidh
+closing in favor of #56970
