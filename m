@@ -1,68 +1,35 @@
-From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/13] mod: init at 0.2.0
-Date: Fri, 08 Mar 2019 17:43:59 +0000
-Message-ID: <57080.patch.d45408bd4862@nixpkgs.nixlore.dev>
-In-Reply-To: <57080@nixpkgs.nixlore.dev>
-References: <57080@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libxmlb: 0.1.6 -> 0.1.7
+Date: Fri, 08 Mar 2019 17:57:46 +0000
+Message-ID: <57081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57080/commits/d45408bd48628db7d632e03297b8c31ed7c06d51
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57081
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/mod/default.nix | 29 ++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix        |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/development/tools/mod/default.nix
+https://github.com/hughsie/libxmlb/commit/dad8a84f249c5bad6abd10fb0c8ab8e00641c278
 
-diff --git a/pkgs/development/tools/mod/default.nix b/pkgs/development/tools/mod/default.nix
-new file mode 100644
-index 000000000000..cb5743745c1b
---- /dev/null
-+++ b/pkgs/development/tools/mod/default.nix
-@@ -0,0 +1,29 @@
-+{ buildGoModule, fetchFromGitHub, lib }:
-+
-+buildGoModule rec {
-+  name = "mod-${version}";
-+  version = "0.2.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "marwan-at-work";
-+    repo = "mod";
-+    rev = "v${version}";
-+    sha256 = "1v7qy0q6fb9amcggwzdygl290zhr3w3zgmig2rm5zx91kw973sqc";
-+  };
-+
-+  modSha256 = "0j0c5idgwclszsmay7av9y3lcwfk72ml06nwll3fz404hx8vla6y";
-+
-+  subPackages = [ "cmd/mod" ];
-+
-+  meta = with lib; {
-+    description = "Automated Semantic Import Versioning Upgrades for Go";
-+    longDescription = ''
-+      Command line tool to upgrade/downgrade Semantic Import Versioning in Go
-+      Modules.
-+      '';
-+    homepage = https://github.com/marwan-at-work/mod;
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ kalbasit ];
-+    platforms = platforms.linux ++ platforms.darwin;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a59625e0c954..0ff97fdbc0b3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -235,6 +235,8 @@ in
- 
-   pet = callPackage ../development/tools/pet { };
- 
-+  mod = callPackage ../development/tools/mod { };
-+
-   mht2htm = callPackage ../tools/misc/mht2htm { };
- 
-   fetchpatch = callPackage ../build-support/fetchpatch { };
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57081
+base-commit: 76701c95fc10b4d53f96364354d5f38d2ff49c2f
