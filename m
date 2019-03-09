@@ -1,28 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] turses: Fix
-Date: Sat, 09 Mar 2019 00:47:04 +0000
-Message-ID: <57092.rc263975342@nixpkgs.nixlore.dev>
-In-Reply-To: <57092.rc263943550@nixpkgs.nixlore.dev>
-References: <57092@nixpkgs.nixlore.dev> <57092.rc263943550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: Makes the -dev output reproducible
+Date: Sat, 09 Mar 2019 00:52:45 +0000
+Message-ID: <57100.r212535667@nixpkgs.nixlore.dev>
+In-Reply-To: <57100@nixpkgs.nixlore.dev>
+References: <57100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57092#discussion_r263975342
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57100#pullrequestreview-212535667
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/turses/default.nix b/pkgs/applications/networking/instant-messengers/turses/default.nix
-> @@ -1,7 +1,9 @@
-> -{ stdenv, python3Packages }:
-> +{ stdenv, python36Packages }:
-> 
->  with stdenv.lib;
-> -with python3Packages;
-> +
-> +# Needs Python <3.7 for now, see https://github.com/louipc/turses/issues/4
-> +with python36Packages;
+Approved.
 
-> So you just want such a `disabled = ...` line?
+LGTM... :)
 
-Yep.
+Reviewed-by: grahamc <grahamc@users.noreply.github.com>
