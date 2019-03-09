@@ -1,15 +1,17 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "amazari" <amazari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/postgresql: add ensureDatabases & ensureUsers options
-Date: Sat, 09 Mar 2019 15:59:59 +0000
-Message-ID: <56720.c471194925@nixpkgs.nixlore.dev>
-In-Reply-To: <56720@nixpkgs.nixlore.dev>
-References: <56720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix locally created database
+Date: Sat, 09 Mar 2019 16:29:02 +0000
+Message-ID: <56889.c471197888@nixpkgs.nixlore.dev>
+In-Reply-To: <56889@nixpkgs.nixlore.dev>
+References: <56889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56720#issuecomment-471194925
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56889#issuecomment-471197888
+X-GitHub-Login: amazari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've discovered bug-report https://github.com/NixOS/nixpkgs/pull/56889, which is an example of what can happen when option is not typed. I think "ensureUsers" should be converted to typed submodule, both here and in MySQL.
+Thanks @danbst for the merge.
+Sadly I ***ed up and made a stupid mistake. It is fixed in #57125 . Would you mind reviewing it so master doesn't stay broken for too long ?
+Sorry for that!
