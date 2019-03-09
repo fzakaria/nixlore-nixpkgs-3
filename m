@@ -1,15 +1,20 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 63: net-snmp-5.8: 1 advisory
-Date: Sat, 09 Mar 2019 23:10:48 +0000
-Message-ID: <57177.c471230628@nixpkgs.nixlore.dev>
-In-Reply-To: <57177@nixpkgs.nixlore.dev>
-References: <57177@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 63: nmap-7.70: 1 advisory
+Date: Sat, 09 Mar 2019 23:11:30 +0000
+Message-ID: <57178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57177#issuecomment-471230628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57178
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also #56363
+[search](https://search.nix.gsc.io/?q=nmap&i=fosho&repos=nixos-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=nmap+in%3Apath&type=Code)
+
+* [ ] [CVE-2018-15173](https://nvd.nist.gov/vuln/detail/CVE-2018-15173) (nixos-19.03)
+
+Scanned versions: nixos-19.03: 5847485e3ec. May contain false positives.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/57178
