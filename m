@@ -1,36 +1,37 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "Pascal Wittmann" <mail@pascal-wittmann.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aide: 0.16 -> 0.16.1
-Date: Sat, 09 Mar 2019 12:34:43 +0000
-Message-ID: <57115@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aide: 0.16 -> 0.16.1
+Date: Sat, 09 Mar 2019 12:34:44 +0000
+Message-ID: <57115.patch.2e1217fb4861@nixpkgs.nixlore.dev>
+In-Reply-To: <57115@nixpkgs.nixlore.dev>
+References: <57115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57115/commits/2e1217fb48615a9ec43a6aa50e89360ba553d82c
 X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-* Fixes compatibility problems with attr-2.4.48 (see #53716).
-* Project moved to github.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/aide/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57115
-base-commit: 84be644f87493ab5bc874580c1d45d7635d6547f
+diff --git a/pkgs/tools/security/aide/default.nix b/pkgs/tools/security/aide/default.nix
+index 40cfcaf28fe4..6fbc411bf75c 100644
+--- a/pkgs/tools/security/aide/default.nix
++++ b/pkgs/tools/security/aide/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "aide-${version}";
+-  version = "0.16";
++  version = "0.16.1";
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/aide/${version}/aide-${version}.tar.gz";
+-    sha256 = "0ibkv4z2gk14fn014kq13rp2ysiq6nn2cflv2q5i7zf466hm6758";
++    url = "https://github.com/aide/aide/releases/download/v${version}/${name}.tar.gz";
++    sha256 = "1dqhc0c24wa4zid06pfy61k357yvzh28ij86bk9jf6hcqzn7qaqg";
+   };
+ 
+   buildInputs = [ flex bison libmhash zlib acl attr libselinux pcre ];
