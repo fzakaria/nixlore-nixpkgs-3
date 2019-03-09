@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: support h2c
-Date: Fri, 08 Mar 2019 20:08:36 +0000
-Message-ID: <55192.merged.1552075716@nixpkgs.nixlore.dev>
-In-Reply-To: <55192@nixpkgs.nixlore.dev>
-References: <55192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocropus: 20170811 -> 1.3.3
+Date: Sat, 09 Mar 2019 04:47:06 +0000
+Message-ID: <55542.c471145343@nixpkgs.nixlore.dev>
+In-Reply-To: <55542@nixpkgs.nixlore.dev>
+References: <55542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55192
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55542#issuecomment-471145343
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eeb373386f91e6ac6aed05f836c7eb65e791a0e7.
+aarch64-linux was already failing on hydra before this
