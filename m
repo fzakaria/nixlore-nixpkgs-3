@@ -1,37 +1,50 @@
-From: "Silvan Mosberger" <infinisil@icloud.com>
+From: "lrworth" <lrworth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sad: Fix build
-Date: Sat, 09 Mar 2019 00:08:38 +0000
-Message-ID: <57098.patch.8ca1c925c6f4@nixpkgs.nixlore.dev>
-In-Reply-To: <57098@nixpkgs.nixlore.dev>
-References: <57098@nixpkgs.nixlore.dev>
+Subject: vim-stylish-haskell must depend on haskellPackages.stylish-haskell
+Date: Sat, 09 Mar 2019 00:30:11 +0000
+Message-ID: <57099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57098/commits/8ca1c925c6f4f0fb2974dbd382506b8a21f95086
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57099
+X-GitHub-Login: lrworth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/logic/sad/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/applications/science/logic/sad/default.nix b/pkgs/applications/science/logic/sad/default.nix
-index 426f1928938c..8e94356f376a 100644
---- a/pkgs/applications/science/logic/sad/default.nix
-+++ b/pkgs/applications/science/logic/sad/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, ghc, spass }:
-+{ stdenv, fetchurl, haskell, spass }:
- 
- stdenv.mkDerivation {
-   name = "system-for-automated-deduction-2.3.25";
-@@ -6,7 +6,7 @@ stdenv.mkDerivation {
-     url = "http://nevidal.org/download/sad-2.3-25.tar.gz";
-     sha256 = "10jd93xgarik7xwys5lq7fx4vqp7c0yg1gfin9cqfch1k1v8ap4b";
+vim-stylish-haskell plugin (nixpkgs.vimPlugins.vim-stylish-haskell) has a runtime dependency on stylish-haskell (nixpkgs.haskellPackages.stylish-haskell) which is not declared.
+
+### Steps to reproduce
+
+1. Place this in ~/.config/nixpkgs/config.nix:
+```
+{
+   packageOverrides = pkgs: with pkgs; {
+      neovim = neovim.override {
+        configure = {
+          packages.myVimPackage = with pkgs.vimPlugins; {
+            start = [ vim-stylish-haskell ];
+          };
+        };
+      };
    };
--  buildInputs = [ ghc spass ];
-+  buildInputs = [ haskell.compiler.ghc844 spass ];
-   patches = [
-     ./patch
-     # Since the LTS 12.0 update, <> is an operator in Prelude, colliding with
+}
+```
+2. `nix-env -i neovim`
+3. Open a Haskell file, e.g. `nvim test.hs`.
+4. Save it `:w!`
+
+Observe error message about bash being run with no arguments. This does not happen if you have previously run `nix-env -iA nixpkgs.haskellPackages.stylish-haskell`.
+
+## Technical details
+
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 18.2.0, macOS 10.14.3`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.2.1`
+ - channels(lukeworth): `"nixpkgs-19.09pre171945.b36dc66bfea"`
+ - nixpkgs: `/Users/lukeworth/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/57099
