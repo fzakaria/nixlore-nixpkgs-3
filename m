@@ -1,29 +1,35 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.rfc3986: fix pytest dependency
-Date: Sat, 09 Mar 2019 16:35:45 +0000
-Message-ID: <57119.rc264005524@nixpkgs.nixlore.dev>
-In-Reply-To: <57119.patch.47dd2b4c6ec5@nixpkgs.nixlore.dev>
-References: <57119@nixpkgs.nixlore.dev> <57119.patch.47dd2b4c6ec5@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.pyext: 0.6 -> 0.8
+Date: Sat, 09 Mar 2019 16:36:50 +0000
+Message-ID: <57128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57119#discussion_r264005524
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57128
+X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/rfc3986/default.nix b/pkgs/development/python-modules/rfc3986/default.nix
-> @@ -10,7 +10,7 @@ buildPythonPackage rec {
->      sha256 = "1qf4dyxvjs7mxrxc0gr7gzyn4iflb2wgq01r5pzrxac8rnvy8fmw";
->    };
->  
-> -  buildInputs = [ pytest ];
-> +  checkInputs = [ pytest ];
->    checkPhase = ''
->      py.test
+###### Motivation for this change
 
-```suggestion
-    pytest
-```
+Updates pyext to the latest version.
 
-Old command
+###### Things done
+
+- [x] Tested using sandboxing
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57128
+base-commit: a923a5bbdc14a4461faa9673c385c1a6c3810411
