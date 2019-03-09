@@ -1,54 +1,33 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/pantheon: more mkDefault
-Date: Sat, 09 Mar 2019 22:35:28 +0000
-Message-ID: <57174.patch.36d4dba3171d@nixpkgs.nixlore.dev>
-In-Reply-To: <57174@nixpkgs.nixlore.dev>
-References: <57174@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firefox: Fixes build with rust 1.33
+Date: Sat, 09 Mar 2019 22:49:32 +0000
+Message-ID: <57175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57174/commits/36d4dba3171dc8bfbb41865fe4287cccd6296ded
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57175
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../modules/services/x11/desktop-managers/pantheon.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/x11/desktop-managers/pantheon.nix b/nixos/modules/services/x11/desktop-managers/pantheon.nix
-index 2d8b628d503d..67faddb1ddb9 100644
---- a/nixos/modules/services/x11/desktop-managers/pantheon.nix
-+++ b/nixos/modules/services/x11/desktop-managers/pantheon.nix
-@@ -108,26 +108,26 @@ in
-       ([ pkgs.pantheon.switchboard-plug-power ])
-       (mkIf config.services.printing.enable  ([pkgs.system-config-printer]) )
-     ];
--    services.pantheon.contractor.enable = true;
-+    services.pantheon.contractor.enable = mkDefault true;
-     services.geoclue2.enable = mkDefault true;
-     # pantheon has pantheon-agent-geoclue2
-     services.geoclue2.enableDemoAgent = false;
-     services.gnome3.at-spi2-core.enable = true;
-     services.gnome3.evolution-data-server.enable = true;
--    services.gnome3.file-roller.enable = true;
-+    services.gnome3.file-roller.enable = mkDefault true;
-     # TODO: gnome-keyring's xdg autostarts will still be in the environment (from elementary-session-settings) if disabled forcefully
-     services.gnome3.gnome-keyring.enable = true;
-     services.gnome3.gnome-settings-daemon.enable = true;
-     services.gnome3.gnome-settings-daemon.package = pkgs.pantheon.elementary-settings-daemon;
-     services.gnome3.gvfs.enable = true;
--    services.gnome3.rygel.enable = true;
--    services.gsignond.enable = true;
-+    services.gnome3.rygel.enable = mkDefault true;
-+    services.gsignond.enable = mkDefault true;
-     services.gsignond.plugins = with pkgs.gsignondPlugins; [ lastfm mail oauth ];
-     services.udisks2.enable = true;
-     services.upower.enable = config.powerManagement.enable;
-     services.xserver.libinput.enable = mkDefault true;
-     services.xserver.updateDbusEnvironment = true;
--    services.zeitgeist.enable = true;
-+    services.zeitgeist.enable = mkDefault true;
- 
-     networking.networkmanager.enable = mkDefault true;
-     networking.networkmanager.basePackages =
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57175
+base-commit: 5fca2dbb8c8a7c49dd1e41d5d7d6d777af33ccdd
