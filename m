@@ -1,13 +1,13 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] unit: add service unit and update package
-Date: Sat, 09 Mar 2019 11:45:28 +0000
-Message-ID: <56423.rc263996291@nixpkgs.nixlore.dev>
-In-Reply-To: <56423.patch.42a99b1be295@nixpkgs.nixlore.dev>
-References: <56423@nixpkgs.nixlore.dev> <56423.patch.42a99b1be295@nixpkgs.nixlore.dev>
+Date: Sat, 09 Mar 2019 11:48:13 +0000
+Message-ID: <56423.rc263996393@nixpkgs.nixlore.dev>
+In-Reply-To: <56423.rc263996291@nixpkgs.nixlore.dev>
+References: <56423@nixpkgs.nixlore.dev> <56423.rc263996291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56423#discussion_r263996291
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56423#discussion_r263996393
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +-    if (init->user_cred != NULL && getuid() == 0) {
 > ++    if (init->user_cred != NULL) {
 
-Why is this OK? Do you have a blog post from the developers explaining this? Will the software run as expected if you make this change? Some sort of explanation of proof of why this is OK would be appreciated.
+Taken from here - https://github.com/nginx/unit/issues/228
