@@ -1,36 +1,73 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/pantheon cleanup
-Date: Sat, 09 Mar 2019 22:35:26 +0000
-Message-ID: <57174@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/pantheon: cleanup systemPackages
+Date: Sat, 09 Mar 2019 22:35:27 +0000
+Message-ID: <57174.patch.c41a2d28d3fd@nixpkgs.nixlore.dev>
+In-Reply-To: <57174@nixpkgs.nixlore.dev>
+References: <57174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57174/commits/c41a2d28d3fd63cbc994fede20e813cf13759bfe
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Basically use `mkDefault` more where we should, and add other programs that aren't a part of `pantheon.apps` to be filtered out with `removePackagesByName`.
+We don't need gnome-bluetooth because its executables
+path is already hardcoded into the contractor file, as that's
+the only place it is needed.
+Don't think we need gnome-power-manager either.
 
-Additionally remove some programs that don't need to be in `systemPackages`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Also add programs like geary to removePackagesByName.
 ---
+ .../x11/desktop-managers/pantheon.nix         | 23 +++++++++----------
+ 1 file changed, 11 insertions(+), 12 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57174
-base-commit: 6ad76ff1ba73d08e1583d71ad8373b9a96c7834c
+diff --git a/nixos/modules/services/x11/desktop-managers/pantheon.nix b/nixos/modules/services/x11/desktop-managers/pantheon.nix
+index dd901d98f617..2d8b628d503d 100644
+--- a/nixos/modules/services/x11/desktop-managers/pantheon.nix
++++ b/nixos/modules/services/x11/desktop-managers/pantheon.nix
+@@ -152,19 +152,15 @@ in
+       "/share"
+     ];
+ 
+-    environment.systemPackages = pkgs.pantheon.artwork ++ pkgs.pantheon.desktop ++ pkgs.pantheon.services ++ cfg.sessionPath
+-      ++ (pkgs.gnome3.removePackagesByName pkgs.pantheon.apps config.environment.pantheon.excludePackages)
+-      ++ (with pkgs.gnome3;
+-      [
+-        adwaita-icon-theme
+-        dconf
+-        epiphany
++    environment.systemPackages =
++      pkgs.pantheon.artwork ++ pkgs.pantheon.desktop ++ pkgs.pantheon.services ++ cfg.sessionPath
++      ++ (with pkgs; gnome3.removePackagesByName
++      ([
++        gnome3.geary
++        gnome3.epiphany
++        gnome3.gnome-font-viewer
+         evince
+-        geary
+-        gnome-bluetooth
+-        gnome-font-viewer
+-        gnome-power-manager
+-      ])
++      ] ++ pantheon.apps) config.environment.pantheon.excludePackages)
+       ++ (with pkgs;
+       [
+         adwaita-qt
+@@ -172,6 +168,8 @@ in
+         glib
+         glib-networking
+         gnome-menus
++        gnome3.adwaita-icon-theme
++        gnome3.dconf
+         gtk3.out
+         hicolor-icon-theme
+         lightlocker
+@@ -187,6 +185,7 @@ in
+       roboto-mono
+       pantheon.elementary-redacted-script # needed by screenshot-tool
+     ];
++
+     fonts.fontconfig.defaultFonts = {
+       monospace = [ "Roboto Mono" ];
+       sansSerif = [ "Open Sans" ];
