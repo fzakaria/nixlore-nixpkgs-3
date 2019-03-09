@@ -1,37 +1,15 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Typed `nixpkgs.config` married to NixOS
-Date: Sat, 09 Mar 2019 14:58:11 +0000
-Message-ID: <57123.c471186589@nixpkgs.nixlore.dev>
-In-Reply-To: <57123@nixpkgs.nixlore.dev>
-References: <57123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre: 3.39.1 -> 3.40.1
+Date: Sat, 09 Mar 2019 15:00:57 +0000
+Message-ID: <57111.merged.1552143657@nixpkgs.nixlore.dev>
+In-Reply-To: <57111@nixpkgs.nixlore.dev>
+References: <57111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57123#issuecomment-471186589
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57111
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Btw, changes in metrics of `nix-env -f . -qaP --drv-path --out-path` between the parent of 570aed4b46916551da969c4daeef0322461ac2fe and this HEAD:
-
-Before:
-
-```
-time 47.205 s
-maxresident 4264000 KiB
-allocations 6007093832 B
-values 80800261
-```
-
-After:
-
-```
-time 47.047 s
-maxresident 4241936 KiB
-allocations 5956525992 B
-values 79612951
-```
-
-I wouldn't believe the time metric, it's too random, but the rest are most certainly valid.
-
-So, despite adding type checking to `nixpkgs.config` I _improved_ all the things :]
+Merged into master as 32e9296244a697d12cfd7f56bae784f0d71e3624.
