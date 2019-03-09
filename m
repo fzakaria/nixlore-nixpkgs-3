@@ -1,27 +1,27 @@
 From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx: do not run anything as root
-Date: Sat, 09 Mar 2019 11:58:12 +0000
-Message-ID: <56255.rc263996677@nixpkgs.nixlore.dev>
-In-Reply-To: <56255.rc263996492@nixpkgs.nixlore.dev>
-References: <56255@nixpkgs.nixlore.dev> <56255.rc263996492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unit: add service unit and update package
+Date: Sat, 09 Mar 2019 12:01:16 +0000
+Message-ID: <56423.rc263996780@nixpkgs.nixlore.dev>
+In-Reply-To: <56423.rc263996291@nixpkgs.nixlore.dev>
+References: <56423@nixpkgs.nixlore.dev> <56423.rc263996291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56255#discussion_r263996677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56423#discussion_r263996780
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-> @@ -372,10 +371,10 @@ in
+> diff --git a/pkgs/servers/http/unit/unit-rootless.patch b/pkgs/servers/http/unit/unit-rootless.patch
+> @@ -0,0 +1,24 @@
 > [...]
-> -          test -d ${cfg.stateDir}/logs || mkdir -m 750 -p ${cfg.stateDir}/logs  
-> -          test `stat -c %a ${cfg.stateDir}` = "750" || chmod 750 ${cfg.stateDir}
-> -          test `stat -c %a ${cfg.stateDir}/logs` = "750" || chmod 750 ${cfg.stateDir}/logs
-> -          chown -R ${cfg.user}:${cfg.group} ${cfg.stateDir}
-> +          test -d '${cfg.stateDir}/logs' || mkdir -p -m 750 '${cfg.stateDir}/logs'
-> +          test `stat -c %a '${cfg.stateDir}'` = "750" || chmod 750 '${cfg.stateDir}'
-> +          test `stat -c %a '${cfg.stateDir}/logs'` = "750" || chmod 750 '${cfg.stateDir}/logs'
-> +          chown -R ${cfg.user}:${cfg.group} '${cfg.stateDir}'
+> +--- a/src/nxt_process.c
+> ++++ b/src/nxt_process.c
+> +@@ -136,7 +136,7 @@ nxt_process_start(nxt_task_t *task, nxt_process_t *process)
+> +
+> +     nxt_random_init(&thread->random);
+> +
+> +-    if (init->user_cred != NULL && getuid() == 0) {
+> ++    if (init->user_cred != NULL) {
 
-Before running nginx requires creation folder '${cfg.stateDir}/logs'
+Not merged to upstream, temporary solution. Probably the developers then finalize
