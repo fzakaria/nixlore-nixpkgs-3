@@ -1,15 +1,27 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knot-dns: 2.7.6 -> 2.8.0
-Date: Sat, 09 Mar 2019 04:31:04 +0000
-Message-ID: <56974.merged.1552105864@nixpkgs.nixlore.dev>
-In-Reply-To: <56974@nixpkgs.nixlore.dev>
-References: <56974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Minidlna: Allow more configuration options
+Date: Sat, 09 Mar 2019 05:14:34 +0000
+Message-ID: <57036.rc263987197@nixpkgs.nixlore.dev>
+In-Reply-To: <57036.patch.d228a2d93f2d@nixpkgs.nixlore.dev>
+References: <57036@nixpkgs.nixlore.dev> <57036.patch.d228a2d93f2d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56974
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57036#discussion_r263987197
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 08c589b90f6a3ba4a75a05a4c03539ee663893ee.
+> diff --git a/nixos/tests/minidlna.nix b/nixos/tests/minidlna.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +album_art_names=Cover.jpg/cover.jpg/AlbumArtSmall.jpg/albumartsmall.jpg
+> +album_art_names=AlbumArt.jpg/albumart.jpg/Album.jpg/album.jpg
+> +album_art_names=Folder.jpg/folder.jpg/Thumb.jpg/thumb.jpg
+> +notify_interval=60
+> +          '';
+> +        };
+> +      };
+> +    client = { ... }: { };
+
+Why is this declared? Isn't being used.
