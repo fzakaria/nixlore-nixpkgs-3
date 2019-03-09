@@ -1,27 +1,19 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dlib: improve AVX configuration
-Date: Sat, 09 Mar 2019 14:01:13 +0000
-Message-ID: <56786.rc264000345@nixpkgs.nixlore.dev>
-In-Reply-To: <56786.rc263269673@nixpkgs.nixlore.dev>
-References: <56786@nixpkgs.nixlore.dev> <56786.rc263269673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fix cairocffi build
+Date: Sat, 09 Mar 2019 14:07:41 +0000
+Message-ID: <56839.c471180719@nixpkgs.nixlore.dev>
+In-Reply-To: <56839@nixpkgs.nixlore.dev>
+References: <56839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56786#discussion_r264000345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56839#issuecomment-471180719
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dlib/default.nix b/pkgs/development/python-modules/dlib/default.nix
-> @@ -1,12 +1,17 @@
-> [...]
->  buildPythonPackage {
->    inherit (dlib) name src nativeBuildInputs buildInputs meta;
->  
-> +  # although AVX can be enabled, we never test with it. Some Hydra machines
-> +  # fail because of this, however their build results are probably used on hardware
-> +  # with AVX support.
->    checkPhase = ''
->      ${python.interpreter} nix_run_setup test --no USE_AVX_INSTRUCTIONS
+> I mean, if you take commit, which removing 2.x support, make reversing patch, and will support it ;)
 
-May I ask how you'd implement this currently? If I understand the discourse thread you've linked correctly, precise matching of optimization flags isn't implemented yet.
+I doubt that it'll be that easy. Python 2.x and 3.x diverge pretty much.
+
+But I'll have a look at this and see how to proceed here :)
