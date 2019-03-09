@@ -1,58 +1,46 @@
 From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/firewall: use types.port where appropriate
-Date: Sat, 09 Mar 2019 19:05:30 +0000
-Message-ID: <57139.patch.843215ac1c84@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/firewall: canonicalize firewall ports lists
+Date: Sat, 09 Mar 2019 19:05:31 +0000
+Message-ID: <57139.patch.18bc8203a107@nixpkgs.nixlore.dev>
 In-Reply-To: <57139@nixpkgs.nixlore.dev>
 References: <57139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57139/commits/843215ac1c84eaab283f8ccc0b40c9cd37097c44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57139/commits/18bc8203a10720a4db98670cbcbe75aa0579c145
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fixes #56086.
 ---
- nixos/modules/services/networking/firewall.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ nixos/modules/services/networking/firewall.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/nixos/modules/services/networking/firewall.nix b/nixos/modules/services/networking/firewall.nix
-index aba64e4f60ff..73feba242a11 100644
+index 73feba242a11..4ea891262e56 100644
 --- a/nixos/modules/services/networking/firewall.nix
 +++ b/nixos/modules/services/networking/firewall.nix
-@@ -263,7 +263,7 @@ let
+@@ -261,10 +261,14 @@ let
+     fi
+   '';
  
++  canonicalizePortList =
++    ports: lib.unique (builtins.sort builtins.lessThan ports);
++
    commonOptions = {
      allowedTCPPorts = mkOption {
--      type = types.listOf types.int;
-+      type = types.listOf types.port;
+       type = types.listOf types.port;
        default = [ ];
++      apply = canonicalizePortList;
        example = [ 22 80 ];
        description =
-@@ -274,7 +274,7 @@ let
-     };
- 
-     allowedTCPPortRanges = mkOption {
--      type = types.listOf (types.attrsOf types.int);
-+      type = types.listOf (types.attrsOf types.port);
-       default = [ ];
-       example = [ { from = 8999; to = 9003; } ];
-       description =
-@@ -285,7 +285,7 @@ let
-     };
- 
+         '' 
+@@ -287,6 +291,7 @@ let
      allowedUDPPorts = mkOption {
--      type = types.listOf types.int;
-+      type = types.listOf types.port;
+       type = types.listOf types.port;
        default = [ ];
++      apply = canonicalizePortList;
        example = [ 53 ];
        description =
-@@ -295,7 +295,7 @@ let
-     };
- 
-     allowedUDPPortRanges = mkOption {
--      type = types.listOf (types.attrsOf types.int);
-+      type = types.listOf (types.attrsOf types.port);
-       default = [ ];
-       example = [ { from = 60000; to = 61000; } ];
-       description =
+         ''
