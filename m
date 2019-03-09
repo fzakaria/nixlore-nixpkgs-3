@@ -1,39 +1,58 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/firewall: canonicalize ports lists
-Date: Sat, 09 Mar 2019 19:05:29 +0000
-Message-ID: <57139@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/firewall: use types.port where appropriate
+Date: Sat, 09 Mar 2019 19:05:30 +0000
+Message-ID: <57139.patch.843215ac1c84@nixpkgs.nixlore.dev>
+In-Reply-To: <57139@nixpkgs.nixlore.dev>
+References: <57139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57139/commits/843215ac1c84eaab283f8ccc0b40c9cd37097c44
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Avoids duplicate firewall entries and makes the iptables output easier to read by having rules sorted by port number.
-
-Used the opportunity to use types.port where applicable.
-
-@GrahamcOfBorg test firewall
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/networking/firewall.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57139
-base-commit: 1f8aa8bf1c66f1e816bee550e34d2c0aa0bd40c7
+diff --git a/nixos/modules/services/networking/firewall.nix b/nixos/modules/services/networking/firewall.nix
+index aba64e4f60ff..73feba242a11 100644
+--- a/nixos/modules/services/networking/firewall.nix
++++ b/nixos/modules/services/networking/firewall.nix
+@@ -263,7 +263,7 @@ let
+ 
+   commonOptions = {
+     allowedTCPPorts = mkOption {
+-      type = types.listOf types.int;
++      type = types.listOf types.port;
+       default = [ ];
+       example = [ 22 80 ];
+       description =
+@@ -274,7 +274,7 @@ let
+     };
+ 
+     allowedTCPPortRanges = mkOption {
+-      type = types.listOf (types.attrsOf types.int);
++      type = types.listOf (types.attrsOf types.port);
+       default = [ ];
+       example = [ { from = 8999; to = 9003; } ];
+       description =
+@@ -285,7 +285,7 @@ let
+     };
+ 
+     allowedUDPPorts = mkOption {
+-      type = types.listOf types.int;
++      type = types.listOf types.port;
+       default = [ ];
+       example = [ 53 ];
+       description =
+@@ -295,7 +295,7 @@ let
+     };
+ 
+     allowedUDPPortRanges = mkOption {
+-      type = types.listOf (types.attrsOf types.int);
++      type = types.listOf (types.attrsOf types.port);
+       default = [ ];
+       example = [ { from = 60000; to = 61000; } ];
+       description =
