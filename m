@@ -1,12 +1,12 @@
 From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nginx: do not run anything as root
-Date: Sat, 09 Mar 2019 18:02:02 +0000
-Message-ID: <56255.rc264008470@nixpkgs.nixlore.dev>
+Date: Sat, 09 Mar 2019 18:03:05 +0000
+Message-ID: <56255.rc264008504@nixpkgs.nixlore.dev>
 In-Reply-To: <56255.rc262307012@nixpkgs.nixlore.dev>
 References: <56255@nixpkgs.nixlore.dev> <56255.rc262307012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56255#discussion_r264008470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56255#discussion_r264008504
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          test `stat -c %a '${cfg.stateDir}'` = "750" || chmod 750 '${cfg.stateDir}'
 > +          test `stat -c %a '${cfg.stateDir}/logs'` = "750" || chmod 750 '${cfg.stateDir}/logs'
 
-Try starting with a proper configuration file. By default, it redirects the log to stderr.
+See also: https://github.com/NixOS/nixpkgs/blob/532a80b94225065858855d75ba320c311b094b41/nixos/modules/services/web-servers/nginx/default.nix#L357
