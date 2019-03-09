@@ -1,35 +1,35 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] appimage-run improvements
-Date: Sat, 09 Mar 2019 21:13:50 +0000
-Message-ID: <57169@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] appimage-run: add usage message
+Date: Sat, 09 Mar 2019 21:13:51 +0000
+Message-ID: <57169.patch.6af25fd1ad75@nixpkgs.nixlore.dev>
+In-Reply-To: <57169@nixpkgs.nixlore.dev>
+References: <57169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57169/commits/6af25fd1ad751b9aa0338b576cae10f1302cf2b0
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes https://github.com/NixOS/nixpkgs/issues/57127. CC @tilpner.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/package-management/appimage-run/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57169
-base-commit: b8243d104f63e83eb7bf799e89a5d93d0a2edeac
+diff --git a/pkgs/tools/package-management/appimage-run/default.nix b/pkgs/tools/package-management/appimage-run/default.nix
+index 49fe307667af..6f31be56dbed 100644
+--- a/pkgs/tools/package-management/appimage-run/default.nix
++++ b/pkgs/tools/package-management/appimage-run/default.nix
+@@ -10,6 +10,12 @@ in buildFHSUserEnv (fhsArgs // {
+ 
+   runScript = writeScript "appimage-exec" ''
+     #!${runtimeShell}
++    if [ $# -eq 0 ]; then 
++      echo "Usage: $0 FILE [OPTION...]"
++      echo
++      echo "If you want to execute a custom command in the appimage's environment, set the APPIMAGE_DEBUG_EXEC environment variable."
++      exit 1
++    fi
+     APPIMAGE="$(realpath "$1")"
+ 
+     if [ ! -x "$APPIMAGE" ]; then
