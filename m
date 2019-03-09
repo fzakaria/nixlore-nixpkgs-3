@@ -1,21 +1,35 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pull-request-template: Add the link on tests documentation?
-Date: Sat, 09 Mar 2019 10:45:59 +0000
-Message-ID: <57075.c471166309@nixpkgs.nixlore.dev>
-In-Reply-To: <57075@nixpkgs.nixlore.dev>
-References: <57075@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] calibre: 3.39.1 -> 3.40.1
+Date: Sat, 09 Mar 2019 11:18:02 +0000
+Message-ID: <57111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57075#issuecomment-471166309
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57111
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I thought so as well but i was not so blunt as to propose the removal of the initial one.
+###### Motivation for this change
 
-this section is for newcomers, so newcomer's opinion is valuable here!
+See https://calibre-ebook.com/whats-new
 
-> So do i adapt the commit to drop the first link?
+###### Things done
 
-Yup. Manual has that link in the first line anyway
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57111
+base-commit: 9df6083b720b9a0c4e491b78efbda1d4a1c98194
