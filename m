@@ -1,13 +1,13 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nginx: do not run anything as root
-Date: Sat, 09 Mar 2019 17:24:58 +0000
-Message-ID: <56255.rc264007228@nixpkgs.nixlore.dev>
+Date: Sat, 09 Mar 2019 17:42:03 +0000
+Message-ID: <56255.rc264007723@nixpkgs.nixlore.dev>
 In-Reply-To: <56255.rc262307012@nixpkgs.nixlore.dev>
 References: <56255@nixpkgs.nixlore.dev> <56255.rc262307012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56255#discussion_r264007228
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56255#discussion_r264007723
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +          test `stat -c %a '${cfg.stateDir}'` = "750" || chmod 750 '${cfg.stateDir}'
 > +          test `stat -c %a '${cfg.stateDir}/logs'` = "750" || chmod 750 '${cfg.stateDir}/logs'
 
-Normally these commands will be ran, when directories already exist. And "test" is faster than "mkdir", because it is built-in command in bash. So "test" makes service startup a bit faster, except for the first startup, when directories do not exist yet.
+This "a bit" is too a bit.
+
+Also, this duplicates `tmpfiles` configuration. Why both?
+Except for `logs`... But I don't see `logs` usage in this module. Looks like by default nginx logs errors to stderr (journald) and access log isn't set, so why create logs dir explicitly?
