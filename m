@@ -1,18 +1,23 @@
 From: "amazari" <amazari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] chromium (72): Add hardware video decoding using VAAPI
-Date: Sat, 09 Mar 2019 14:07:54 +0000
-Message-ID: <56973.c471180740@nixpkgs.nixlore.dev>
-In-Reply-To: <56973@nixpkgs.nixlore.dev>
-References: <56973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix locally created database
+Date: Sat, 09 Mar 2019 14:10:02 +0000
+Message-ID: <56889.rc264000614@nixpkgs.nixlore.dev>
+In-Reply-To: <56889.rc263995422@nixpkgs.nixlore.dev>
+References: <56889@nixpkgs.nixlore.dev> <56889.rc263995422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56973#issuecomment-471180740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56889#discussion_r264000614
 X-GitHub-Login: amazari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bendlas Thanks for the infos regarding incremental compilation. I'll look into it.
-Also, from what I am reading, the nvidia support requires patching libva-vdpau so is not related to the PR. Having no Nvidia GPU at hand, I wont be able to do the job.
+> diff --git a/nixos/modules/services/misc/zoneminder.nix b/nixos/modules/services/misc/zoneminder.nix
+> @@ -49,7 +49,7 @@ let
+>      # Database
+>      ZM_DB_TYPE=mysql
+>      ZM_DB_HOST=${cfg.database.host}
+> -    ZM_DB_NAME=${cfg.database.name}
+> +    ZM_DB_NAME=${if cfg.database.createLocally user else cfg.database.name}
 
-@colemickens is the current state of the PR what you have in mind ? Could you check if it works ok with the non-stable channels ? I dont have the cpu power to build them in a reasonable time.
+Yup, sorry about that. Will fix that asap, thanks for looking into it.
