@@ -1,20 +1,26 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: Makes the -dev output reproducible
-Date: Sat, 09 Mar 2019 01:05:15 +0000
-Message-ID: <57100.c471129702@nixpkgs.nixlore.dev>
-In-Reply-To: <57100@nixpkgs.nixlore.dev>
-References: <57100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] turses: Fix
+Date: Sat, 09 Mar 2019 01:16:34 +0000
+Message-ID: <57092.rc263978250@nixpkgs.nixlore.dev>
+In-Reply-To: <57092.rc263943550@nixpkgs.nixlore.dev>
+References: <57092@nixpkgs.nixlore.dev> <57092.rc263943550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57100#issuecomment-471129702
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57092#discussion_r263978250
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fails with 4.20, I'm thinking they changed just enough not to be an issue.
+> diff --git a/pkgs/applications/networking/instant-messengers/turses/default.nix b/pkgs/applications/networking/instant-messengers/turses/default.nix
+> @@ -1,7 +1,9 @@
+> -{ stdenv, python3Packages }:
+> +{ stdenv, python36Packages }:
+> 
+>  with stdenv.lib;
+> -with python3Packages;
+> +
+> +# Needs Python <3.7 for now, see https://github.com/louipc/turses/issues/4
+> +with python36Packages;
 
-```
-rm: missing operand
-Try 'rm --help' for more information.
-```
+Did that :)
