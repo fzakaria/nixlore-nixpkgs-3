@@ -1,34 +1,30 @@
-From: "critbase" <critbase@users.noreply.github.com>
+From: "Nathan" <dhanas.nathan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pcsx2: add -DXDG_STD build flag
-Date: Sat, 09 Mar 2019 04:07:24 +0000
-Message-ID: <57103@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pcsx2: add -DXDG_STD build flag
+Date: Sat, 09 Mar 2019 04:07:25 +0000
+Message-ID: <57103.patch.636f156b9128@nixpkgs.nixlore.dev>
+In-Reply-To: <57103@nixpkgs.nixlore.dev>
+References: <57103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57103/commits/636f156b9128d6b95b0aaeee8eb9967d89c2cd1d
 X-GitHub-Login: critbase
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-To make PCSX2 behave like most other applications and respect XDG data directories, rather than dump a folder in $HOME
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/emulators/pcsx2/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57103
-base-commit: 4a48f6ac98bf3b389cc854840bb059b0a9e8241a
+diff --git a/pkgs/misc/emulators/pcsx2/default.nix b/pkgs/misc/emulators/pcsx2/default.nix
+index 95e94eeaff51..851c05c0578b 100644
+--- a/pkgs/misc/emulators/pcsx2/default.nix
++++ b/pkgs/misc/emulators/pcsx2/default.nix
+@@ -35,6 +35,7 @@ stdenv.mkDerivation rec {
+       -DPACKAGE_MODE=TRUE \
+       -DPLUGIN_DIR="$out/lib/pcsx2" \
+       -DREBUILD_SHADER=TRUE \
++      -DXDG_STD=TRUE \
+       ..
+   '';
+ 
