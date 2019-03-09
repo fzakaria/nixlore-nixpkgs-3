@@ -1,38 +1,31 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] lib/types.nix: add `lazyAttrsOf`
-Date: Sat, 09 Mar 2019 14:42:12 +0000
-Message-ID: <57123.patch.c7d13f083a57@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] pkgs/top-level/config.nix: use `lazyAttrsOf` for `mkOverrides`
+Date: Sat, 09 Mar 2019 14:42:13 +0000
+Message-ID: <57123.patch.bc61a1b6695a@nixpkgs.nixlore.dev>
 In-Reply-To: <57123@nixpkgs.nixlore.dev>
 References: <57123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57123/commits/c7d13f083a57ed0c0f2b951876faf10034f8092f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57123/commits/bc61a1b6695a46c3844fd1946a72237826ad23be
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/types.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/top-level/config.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/lib/types.nix b/lib/types.nix
-index 8d07b44a8c31..b11bcb436f52 100644
---- a/lib/types.nix
-+++ b/lib/types.nix
-@@ -291,6 +291,15 @@ rec {
-       functor = (defaultFunctor name) // { wrapped = elemType; };
-     };
+diff --git a/pkgs/top-level/config.nix b/pkgs/top-level/config.nix
+index 60d1538d07e1..d8b39791a758 100644
+--- a/pkgs/top-level/config.nix
++++ b/pkgs/top-level/config.nix
+@@ -27,7 +27,7 @@ let
+   });
  
-+    # Same as attrsOf, but lazy towards attribute values (at the cost of not supporting mkIf and etc)
-+    lazyAttrsOf = elemType: attrsOf elemType // {
-+      merge = loc: defs: zipAttrsWith (name: defs:
-+            (mergeDefinitions (loc ++ [name]) elemType defs).mergedValue
-+          )
-+          # Push down position info.
-+          (map (def: mapAttrs (n: v: { inherit (def) file; value = v; }) def.value) defs);
-+    };
-+
-     # List or attribute set of ...
-     loaOf = elemType:
-       let
+   mkOverrides = args: mkMassRebuild ({
+-    type = types.functionTo (types.attrsOf (types.uniq types.unspecified));
++    type = types.functionTo (types.lazyAttrsOf (types.uniq types.unspecified));
+     default = super: {};
+   } // args);
+ 
