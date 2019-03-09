@@ -1,46 +1,21 @@
-From: "Pierre Bourdon" <delroth@gmail.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/firewall: canonicalize firewall ports lists
-Date: Sat, 09 Mar 2019 19:05:31 +0000
-Message-ID: <57139.patch.18bc8203a107@nixpkgs.nixlore.dev>
-In-Reply-To: <57139@nixpkgs.nixlore.dev>
-References: <57139@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 63: cairo-1.16.0: 2 advisories
+Date: Sat, 09 Mar 2019 19:05:32 +0000
+Message-ID: <57140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57139/commits/18bc8203a10720a4db98670cbcbe75aa0579c145
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57140
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #56086.
----
- nixos/modules/services/networking/firewall.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+[search](https://search.nix.gsc.io/?q=cairo&i=fosho&repos=nixos-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=cairo+in%3Apath&type=Code)
 
-diff --git a/nixos/modules/services/networking/firewall.nix b/nixos/modules/services/networking/firewall.nix
-index 73feba242a11..4ea891262e56 100644
---- a/nixos/modules/services/networking/firewall.nix
-+++ b/nixos/modules/services/networking/firewall.nix
-@@ -261,10 +261,14 @@ let
-     fi
-   '';
- 
-+  canonicalizePortList =
-+    ports: lib.unique (builtins.sort builtins.lessThan ports);
-+
-   commonOptions = {
-     allowedTCPPorts = mkOption {
-       type = types.listOf types.port;
-       default = [ ];
-+      apply = canonicalizePortList;
-       example = [ 22 80 ];
-       description =
-         '' 
-@@ -287,6 +291,7 @@ let
-     allowedUDPPorts = mkOption {
-       type = types.listOf types.port;
-       default = [ ];
-+      apply = canonicalizePortList;
-       example = [ 53 ];
-       description =
-         ''
+* [ ] [CVE-2019-6461](https://nvd.nist.gov/vuln/detail/CVE-2019-6461) (nixos-19.03)
+* [ ] [CVE-2019-6462](https://nvd.nist.gov/vuln/detail/CVE-2019-6462) (nixos-19.03)
+
+Scanned versions: nixos-19.03: 5847485e3ec. May contain false positives.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/57140
