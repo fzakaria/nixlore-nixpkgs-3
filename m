@@ -1,27 +1,27 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unit: add service unit and update package
-Date: Sat, 09 Mar 2019 11:48:13 +0000
-Message-ID: <56423.rc263996393@nixpkgs.nixlore.dev>
-In-Reply-To: <56423.rc263996291@nixpkgs.nixlore.dev>
-References: <56423@nixpkgs.nixlore.dev> <56423.rc263996291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx: do not run anything as root
+Date: Sat, 09 Mar 2019 11:51:00 +0000
+Message-ID: <56255.rc263996492@nixpkgs.nixlore.dev>
+In-Reply-To: <56255.patch.2a413da57efc@nixpkgs.nixlore.dev>
+References: <56255@nixpkgs.nixlore.dev> <56255.patch.2a413da57efc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56423#discussion_r263996393
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56255#discussion_r263996492
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/unit/unit-rootless.patch b/pkgs/servers/http/unit/unit-rootless.patch
-> @@ -0,0 +1,24 @@
+> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+> @@ -372,10 +371,10 @@ in
 > [...]
-> +--- a/src/nxt_process.c
-> ++++ b/src/nxt_process.c
-> +@@ -136,7 +136,7 @@ nxt_process_start(nxt_task_t *task, nxt_process_t *process)
-> +
-> +     nxt_random_init(&thread->random);
-> +
-> +-    if (init->user_cred != NULL && getuid() == 0) {
-> ++    if (init->user_cred != NULL) {
+> -          test -d ${cfg.stateDir}/logs || mkdir -m 750 -p ${cfg.stateDir}/logs  
+> -          test `stat -c %a ${cfg.stateDir}` = "750" || chmod 750 ${cfg.stateDir}
+> -          test `stat -c %a ${cfg.stateDir}/logs` = "750" || chmod 750 ${cfg.stateDir}/logs
+> -          chown -R ${cfg.user}:${cfg.group} ${cfg.stateDir}
+> +          test -d '${cfg.stateDir}/logs' || mkdir -p -m 750 '${cfg.stateDir}/logs'
+> +          test `stat -c %a '${cfg.stateDir}'` = "750" || chmod 750 '${cfg.stateDir}'
+> +          test `stat -c %a '${cfg.stateDir}/logs'` = "750" || chmod 750 '${cfg.stateDir}/logs'
+> +          chown -R ${cfg.user}:${cfg.group} '${cfg.stateDir}'
 
-Taken from here - https://github.com/nginx/unit/issues/228
+The chown is no longer require (or effective) as the preStart doesn't run as root anymore. Please remove.
