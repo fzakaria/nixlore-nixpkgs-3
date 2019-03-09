@@ -1,38 +1,31 @@
-From: "sveitser" <sveitser@users.noreply.github.com>
+From: "sveitser" <sveitser@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.rfc3986: fix pytest dependency
-Date: Sat, 09 Mar 2019 13:43:51 +0000
-Message-ID: <57119@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.rfc3986: fix pytest dependency
+Date: Sat, 09 Mar 2019 13:43:52 +0000
+Message-ID: <57119.patch.a554b1c71f47@nixpkgs.nixlore.dev>
+In-Reply-To: <57119@nixpkgs.nixlore.dev>
+References: <57119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57119/commits/a554b1c71f47cb3ae842d948116c5d969b805b91
 X-GitHub-Login: sveitser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Build fails with
-```
-/nix/store/63karsgdg7fm3q0if4zfd7apbd8ac1ci-stdenv-linux/setup: line 1311: py.test: command not found
-```
-https://hydra.nixos.org/build/89616980/nixlog/1/tail
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/rfc3986/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57119
-base-commit: 777e94d903795d5028865d0bb0b76fef330eabb7
+diff --git a/pkgs/development/python-modules/rfc3986/default.nix b/pkgs/development/python-modules/rfc3986/default.nix
+index b2675d04d5b0..2b1d769ea0c3 100644
+--- a/pkgs/development/python-modules/rfc3986/default.nix
++++ b/pkgs/development/python-modules/rfc3986/default.nix
+@@ -10,7 +10,7 @@ buildPythonPackage rec {
+     sha256 = "1qf4dyxvjs7mxrxc0gr7gzyn4iflb2wgq01r5pzrxac8rnvy8fmw";
+   };
+ 
+-  buildInputs = [ pytest ];
++  checkInputs = [ pytest ];
+   checkPhase = ''
+     py.test
+   '';
