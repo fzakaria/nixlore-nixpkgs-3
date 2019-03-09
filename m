@@ -1,13 +1,13 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nginx: do not run anything as root
-Date: Sat, 09 Mar 2019 18:30:05 +0000
-Message-ID: <56255.rc264009402@nixpkgs.nixlore.dev>
-In-Reply-To: <56255.patch.2a413da57efc@nixpkgs.nixlore.dev>
-References: <56255@nixpkgs.nixlore.dev> <56255.patch.2a413da57efc@nixpkgs.nixlore.dev>
+Date: Sat, 09 Mar 2019 18:41:07 +0000
+Message-ID: <56255.rc264009819@nixpkgs.nixlore.dev>
+In-Reply-To: <56255.rc264009402@nixpkgs.nixlore.dev>
+References: <56255@nixpkgs.nixlore.dev> <56255.rc264009402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56255#discussion_r264009402
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56255#discussion_r264009819
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,13 @@ Content-Transfer-Encoding: 8bit
 > -          chown -R ${cfg.user}:${cfg.group} ${cfg.stateDir}
 > +          ${cfg.package}/bin/nginx -c '${configFile}' -p '${cfg.stateDir}' -t
 
-Maybe add `defaultText` to not have the hardcoded nginx package path
+Fixed config. 
+This variant not worked
+```
+      preStart =  mkOption {
+        type = types.lines;
+        default = ''
+          ${cfg.package}/bin/nginx -c '${configFile}' -p '${cfg.stateDir}' -t
+        '';
+
+```
