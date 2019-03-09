@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkchromecast: init at 0.3.8.1
-Date: Sat, 09 Mar 2019 11:30:10 +0000
-Message-ID: <57033.rc263995952@nixpkgs.nixlore.dev>
-In-Reply-To: <57033.rc263995796@nixpkgs.nixlore.dev>
-References: <57033@nixpkgs.nixlore.dev> <57033.rc263995796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] compcert: 3.4 -> 3.5
+Date: Sat, 09 Mar 2019 11:49:27 +0000
+Message-ID: <56846.merged.1552132167@nixpkgs.nixlore.dev>
+In-Reply-To: <56846@nixpkgs.nixlore.dev>
+References: <56846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57033#discussion_r263995952
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56846
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mkchromecast/default.nix b/pkgs/applications/networking/mkchromecast/default.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +    requests
-> +    pkgs.vorbis-tools
-> +    pkgs.sox
-> +    pkgs.flac
-> +    pkgs.faac
-> +    pkgs.lame
-> +    pkgs.ffmpeg
-> +    pkgs.nodejs
-
-Actually no need to patch. We can just use `makeWrapper` to add these packages to `$PATH`.
+Merged into master as 3c9bfa32e21817260473000dbe0e77b553c417aa.
