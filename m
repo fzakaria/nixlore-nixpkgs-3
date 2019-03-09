@@ -1,27 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "RubenAstudillo" <RubenAstudillo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Gnome 3.32
-Date: Sat, 09 Mar 2019 21:18:38 +0000
-Message-ID: <57027.rc264014921@nixpkgs.nixlore.dev>
-In-Reply-To: <57027.rc264013579@nixpkgs.nixlore.dev>
-References: <57027@nixpkgs.nixlore.dev> <57027.rc264013579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stepmania: 5.0.12 -> 5.1.0-b2
+Date: Sat, 09 Mar 2019 22:14:20 +0000
+Message-ID: <56765.c471227086@nixpkgs.nixlore.dev>
+In-Reply-To: <56765@nixpkgs.nixlore.dev>
+References: <56765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57027#discussion_r264014921
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56765#issuecomment-471227086
+X-GitHub-Login: RubenAstudillo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-3/apps/gedit/block-update-desktop.patch b/pkgs/desktops/gnome-3/apps/gedit/block-update-desktop.patch
-> @@ -0,0 +1,15 @@
-> [...]
-> +     subprocess.call(['gtk-update-icon-cache', '-qtf',
-> +                      os.path.join(datadir, 'icons', 'hicolor')])
-> + 
-> +-    print('Updating desktop database...')
-> +-    subprocess.call(['update-desktop-database', '-q',
-> +-                     os.path.join(datadir, 'applications')])
-> ++    # print('Updating desktop database...')
-> ++    # subprocess.call(['update-desktop-database', '-q',
-
-Yep, and then the setup hook will remove this file so we don't have collisions.
+Yeah, I don't how that happened. Sorry.
