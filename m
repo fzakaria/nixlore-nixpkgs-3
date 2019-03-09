@@ -1,35 +1,74 @@
-From: "ar1a" <ar1a@users.noreply.github.com>
+From: "Aria Edmonds" <aria@ar1as.space>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pb_cli: 1.0 -> 2019-03-10
-Date: Sat, 09 Mar 2019 19:49:23 +0000
-Message-ID: <57167@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pb_cli: 1.0 -> 2019-03-10
+Date: Sat, 09 Mar 2019 19:49:24 +0000
+Message-ID: <57167.patch.57bfa0c39522@nixpkgs.nixlore.dev>
+In-Reply-To: <57167@nixpkgs.nixlore.dev>
+References: <57167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57167/commits/57bfa0c395229e49ee623098df7563d8b9f8f101
 X-GitHub-Login: ar1a
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-ptpb.pw was recently permanentely shut down (ptpb/pb#246), and was subsequently changed to point to 0x0.st (ptpb/pb_cli@6b9ce1ee45fe651d06d7c479a20026a173dd328b). The patches were removed because they were upstreamed (ptpb/pb_cli@cf22aa2c0c19c79356861986cc80bedb232eca7d). I think a backend change that has different behaviour would count as a version bump. It was also licensed as gpl3 (ptpb/pb_cli#12).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/pb_cli/0001-eval-fix.patch | 10 ----------
+ pkgs/tools/misc/pb_cli/default.nix         | 13 ++++++-------
+ 2 files changed, 6 insertions(+), 17 deletions(-)
+ delete mode 100644 pkgs/tools/misc/pb_cli/0001-eval-fix.patch
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57167
-base-commit: 1e7bac94014a429db63ed106b1ec8782414aed6c
+diff --git a/pkgs/tools/misc/pb_cli/0001-eval-fix.patch b/pkgs/tools/misc/pb_cli/0001-eval-fix.patch
+deleted file mode 100644
+index 7188cf372977..000000000000
+--- a/pkgs/tools/misc/pb_cli/0001-eval-fix.patch
++++ /dev/null
+@@ -1,10 +0,0 @@
+-diff --git a/src/pb.sh b/src/pb.sh
+-index be1e472..eb9e6f9 100755
+---- a/src/pb.sh
+-+++ b/src/pb.sh
+-@@ -61,4 +61,4 @@ pb () {
+-   esac
+- }
+-
+--eval " ${0##*/}" "$@"
+-+pb "$@"
+diff --git a/pkgs/tools/misc/pb_cli/default.nix b/pkgs/tools/misc/pb_cli/default.nix
+index 6fab44891c52..10fe3169bfbd 100644
+--- a/pkgs/tools/misc/pb_cli/default.nix
++++ b/pkgs/tools/misc/pb_cli/default.nix
+@@ -6,18 +6,16 @@ assert video -> capture != null;
+ assert clipboard -> xclip != null;
+ 
+ stdenv.mkDerivation rec {
+-  name = "pb_cli-${version}";
+-  version = "1.0";
++  name = "pb_cli-unstable-${version}";
++  version = "2019-03-10";
+ 
+   src = fetchFromGitHub {
+     owner = "ptpb";
+     repo = "pb_cli";
+-    rev  = "5242382b3d6b5c0ddaf6e4843a69746b40866e57";
+-    sha256 = "0543x3377apinhxnsfq82zlp5sm8g1bf6hmsvvcwra5rsshv2ybk";
++    rev  = "6b9ce1ee45fe651d06d7c479a20026a173dd328b";
++    sha256 = "0w6a789zffvz4ixsb92q45n5s4xyx7s2l2f07972i3dajaaai8z7";
+   };
+ 
+-  patches = [ ./0001-eval-fix.patch ];
+-
+   buildInputs = [ makeWrapper ];
+ 
+   liveDeps = [ jq curl ] ++ stdenv.lib.optional screenshots maim
+@@ -33,8 +31,9 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   meta = with stdenv.lib; {
+-    description = "A no bullshit ptpb client";
++    description = "A no bullshit 0x0.st client";
+     homepage = "https://github.com/ptpb/pb_cli";
+     maintainers = [ maintainers.ar1a ];
++    license = licenses.gpl3Plus;
+   };
+ }
