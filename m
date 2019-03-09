@@ -1,27 +1,27 @@
-From: "Shou" <Shou@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkchromecast: init at 0.3.8.1
-Date: Sat, 09 Mar 2019 13:54:34 +0000
-Message-ID: <57033.rc264000105@nixpkgs.nixlore.dev>
-In-Reply-To: <57033.rc263995796@nixpkgs.nixlore.dev>
-References: <57033@nixpkgs.nixlore.dev> <57033.rc263995796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dlib: improve AVX configuration
+Date: Sat, 09 Mar 2019 14:01:13 +0000
+Message-ID: <56786.rc264000345@nixpkgs.nixlore.dev>
+In-Reply-To: <56786.rc263269673@nixpkgs.nixlore.dev>
+References: <56786@nixpkgs.nixlore.dev> <56786.rc263269673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57033#discussion_r264000105
-X-GitHub-Login: Shou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56786#discussion_r264000345
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mkchromecast/default.nix b/pkgs/applications/networking/mkchromecast/default.nix
-> @@ -0,0 +1,73 @@
+> diff --git a/pkgs/development/python-modules/dlib/default.nix b/pkgs/development/python-modules/dlib/default.nix
+> @@ -1,12 +1,17 @@
 > [...]
-> +    requests
-> +    pkgs.vorbis-tools
-> +    pkgs.sox
-> +    pkgs.flac
-> +    pkgs.faac
-> +    pkgs.lame
-> +    pkgs.ffmpeg
-> +    pkgs.nodejs
+>  buildPythonPackage {
+>    inherit (dlib) name src nativeBuildInputs buildInputs meta;
+>  
+> +  # although AVX can be enabled, we never test with it. Some Hydra machines
+> +  # fail because of this, however their build results are probably used on hardware
+> +  # with AVX support.
+>    checkPhase = ''
+>      ${python.interpreter} nix_run_setup test --no USE_AVX_INSTRUCTIONS
 
-As in another `--prefix` with `--prefix PATH : "$ffmpeg.outPath/bin:$PATH"`? What's the best way to go about doing this?
+May I ask how you'd implement this currently? If I understand the discourse thread you've linked correctly, precise matching of optimization flags isn't implemented yet.
