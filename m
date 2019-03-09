@@ -1,29 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mkchromecast: init at 0.3.8.1
-Date: Sat, 09 Mar 2019 11:24:30 +0000
-Message-ID: <57033.rc263995846@nixpkgs.nixlore.dev>
-In-Reply-To: <57033.patch.f6da38a42b66@nixpkgs.nixlore.dev>
-References: <57033@nixpkgs.nixlore.dev> <57033.patch.f6da38a42b66@nixpkgs.nixlore.dev>
+Date: Sat, 09 Mar 2019 11:29:17 +0000
+Message-ID: <57033.r212557462@nixpkgs.nixlore.dev>
+In-Reply-To: <57033@nixpkgs.nixlore.dev>
+References: <57033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57033#discussion_r263995846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57033#pullrequestreview-212557462
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mkchromecast/default.nix b/pkgs/applications/networking/mkchromecast/default.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +    install -Dm 644 -t $out/share/images/ images/google*.png
-> +    install -Dm 644 images/mkchromecast.xpm $out/share/pixmaps/mkchromecast.xpm
-> +    install -Dm 755 mkchromecast.py $out/bin/mkchromecast
-> +    wrapProgram "$out/bin/mkchromecast" --prefix PYTHONPATH : "$out/lib:$out/lib/mkchromecast/getch:$PYTHONPATH" \
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = "https://github.com/muammar/mkchromecast";
-
-```suggestion
-    homepage = https://github.com/muammar/mkchromecast;
-```
+Changes requested.
