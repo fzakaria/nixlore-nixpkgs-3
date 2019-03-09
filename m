@@ -1,35 +1,37 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "Pascal Wittmann" <mail@pascal-wittmann.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] calibre: 3.39.1 -> 3.40.1
-Date: Sat, 09 Mar 2019 11:18:02 +0000
-Message-ID: <57111@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] calibre: 3.39.1 -> 3.40.1
+Date: Sat, 09 Mar 2019 11:18:03 +0000
+Message-ID: <57111.patch.7c1ad7678059@nixpkgs.nixlore.dev>
+In-Reply-To: <57111@nixpkgs.nixlore.dev>
+References: <57111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57111/commits/7c1ad76780592d5a1ae5edb991f5c24f548fcc44
 X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-See https://calibre-ebook.com/whats-new
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/calibre/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57111
-base-commit: 9df6083b720b9a0c4e491b78efbda1d4a1c98194
+diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
+index b52156beac6d..39b4dbe0fe50 100644
+--- a/pkgs/applications/misc/calibre/default.nix
++++ b/pkgs/applications/misc/calibre/default.nix
+@@ -5,12 +5,12 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "3.39.1";
++  version = "3.40.1";
+   name = "calibre-${version}";
+ 
+   src = fetchurl {
+     url = "https://download.calibre-ebook.com/${version}/${name}.tar.xz";
+-    sha256 = "08c1wsdn0giv9zfb6bis9bbrw687rci8fs26qsal8ijmjk55dfsh";
++    sha256 = "1s1kq8axfymr7agg7dqw47kanlrkzzhsy8pcj1fs5644zjp5n0bq";
+   };
+ 
+   patches = [
