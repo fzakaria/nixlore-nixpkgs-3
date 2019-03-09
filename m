@@ -1,19 +1,24 @@
-From: "DanBurton" <DanBurton@users.noreply.github.com>
+From: "dhess" <dhess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: "haskellPackages.extend" and "haskellPackages.override" are incompatible
-Date: Sat, 09 Mar 2019 19:54:01 +0000
-Message-ID: <26561.c471216289@nixpkgs.nixlore.dev>
+Date: Sat, 09 Mar 2019 20:42:36 +0000
+Message-ID: <26561.c471220218@nixpkgs.nixlore.dev>
 In-Reply-To: <26561@nixpkgs.nixlore.dev>
 References: <26561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26561#issuecomment-471216289
-X-GitHub-Login: DanBurton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26561#issuecomment-471220218
+X-GitHub-Login: dhess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump. Still confused about which to use, though the gist of it seems to currently be "use override, but you have to manually preserve old overrides".
+@DanBurton Here is what I'm using, based on @ElvishJerricco's [suggestion earlier in the thread](
+https://github.com/NixOS/nixpkgs/issues/26561#issuecomment-354862897):
 
-I made an attempt at abstracting the "correct" override pattern, though I'm fairly sure it's wrong in some way.
+https://github.com/dhess/dhess-lib-nix/blob/f3f9660c4d86eabee40fd587b15c3535936857a3/overlays/haskell/lib.nix#L11
 
-https://gist.github.com/DanBurton/bf79410a9ed639bcd3d66dac58b645d3
+The syntax of `properExtend` is exactly the same as `extend`; e.g.:
+
+https://github.com/dhess/dhess-nix/blob/8d2b3a1e840cc906224284f463ed990d8c13f07d/overlays/haskell-packages.nix#L18
+
+Using this function has fixed a few problems I was having with `extend`.
