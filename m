@@ -1,15 +1,20 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vulnix: 1.7.1 -> 1.8.0
-Date: Sat, 09 Mar 2019 19:03:07 +0000
-Message-ID: <57132.merged.1552158187@nixpkgs.nixlore.dev>
-In-Reply-To: <57132@nixpkgs.nixlore.dev>
-References: <57132@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 63: binutils-2.30: 1 advisory
+Date: Sat, 09 Mar 2019 19:03:44 +0000
+Message-ID: <57138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57132
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57138
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f8aa8bf1c66f1e816bee550e34d2c0aa0bd40c7.
+[search](https://search.nix.gsc.io/?q=binutils&i=fosho&repos=nixos-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=binutils+in%3Apath&type=Code)
+
+* [ ] [CVE-2018-14038](https://nvd.nist.gov/vuln/detail/CVE-2018-14038) (nixos-18.09)
+
+Scanned versions: nixos-18.09: 37694c8cc0e. May contain false positives.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/57138
