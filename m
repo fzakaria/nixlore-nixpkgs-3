@@ -1,27 +1,26 @@
 From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nginx: do not run anything as root
-Date: Sat, 09 Mar 2019 18:26:57 +0000
-Message-ID: <56255.rc264009301@nixpkgs.nixlore.dev>
-In-Reply-To: <56255.rc262307012@nixpkgs.nixlore.dev>
-References: <56255@nixpkgs.nixlore.dev> <56255.rc262307012@nixpkgs.nixlore.dev>
+Date: Sat, 09 Mar 2019 18:30:05 +0000
+Message-ID: <56255.rc264009402@nixpkgs.nixlore.dev>
+In-Reply-To: <56255.patch.2a413da57efc@nixpkgs.nixlore.dev>
+References: <56255@nixpkgs.nixlore.dev> <56255.patch.2a413da57efc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56255#discussion_r264009301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56255#discussion_r264009402
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-> @@ -372,10 +372,10 @@ in
-> [...]
+> @@ -372,10 +372,7 @@ in
+>        preStart =  mkOption {
+>          type = types.lines;
 >          default = ''
 > -          test -d ${cfg.stateDir}/logs || mkdir -m 750 -p ${cfg.stateDir}/logs  
 > -          test `stat -c %a ${cfg.stateDir}` = "750" || chmod 750 ${cfg.stateDir}
 > -          test `stat -c %a ${cfg.stateDir}/logs` = "750" || chmod 750 ${cfg.stateDir}/logs
 > -          chown -R ${cfg.user}:${cfg.group} ${cfg.stateDir}
-> +          test -d '${cfg.stateDir}/logs' || mkdir -p -m 750 '${cfg.stateDir}/logs'
-> +          test `stat -c %a '${cfg.stateDir}'` = "750" || chmod 750 '${cfg.stateDir}'
-> +          test `stat -c %a '${cfg.stateDir}/logs'` = "750" || chmod 750 '${cfg.stateDir}/logs'
+> +          ${cfg.package}/bin/nginx -c '${configFile}' -p '${cfg.stateDir}' -t
 
-@Izorkin Looks great now! :shipit:
+Maybe add `defaultText` to not have the hardcoded nginx package path
