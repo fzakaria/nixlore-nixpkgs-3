@@ -1,13 +1,13 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] Gnome 3.32
-Date: Sat, 09 Mar 2019 21:15:41 +0000
-Message-ID: <57027.rc264014827@nixpkgs.nixlore.dev>
+Date: Sat, 09 Mar 2019 21:18:38 +0000
+Message-ID: <57027.rc264014921@nixpkgs.nixlore.dev>
 In-Reply-To: <57027.rc264013579@nixpkgs.nixlore.dev>
 References: <57027@nixpkgs.nixlore.dev> <57027.rc264013579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57027#discussion_r264014827
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57027#discussion_r264014921
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > ++    # print('Updating desktop database...')
 > ++    # subprocess.call(['update-desktop-database', '-q',
 
-Hmm, right the commit message is misleading, the problem was most likely not having access to `update-desktop-database`. Might be better to add `desktop-file-utils` to nativeBuildInputs I guess.
+Yep, and then the setup hook will remove this file so we don't have collisions.
