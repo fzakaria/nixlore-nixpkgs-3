@@ -1,35 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx: do not run anything as root
-Date: Sat, 09 Mar 2019 18:41:07 +0000
-Message-ID: <56255.rc264009819@nixpkgs.nixlore.dev>
-In-Reply-To: <56255.rc264009402@nixpkgs.nixlore.dev>
-References: <56255@nixpkgs.nixlore.dev> <56255.rc264009402@nixpkgs.nixlore.dev>
+Subject: Re: networking.firewall.allowed{TCP,UDP}Ports should not generate duplicate filtering rules
+Date: Sat, 09 Mar 2019 19:05:54 +0000
+Message-ID: <56086.c471212355@nixpkgs.nixlore.dev>
+In-Reply-To: <56086@nixpkgs.nixlore.dev>
+References: <56086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56255#discussion_r264009819
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56086#issuecomment-471212355
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-> @@ -372,10 +372,7 @@ in
->        preStart =  mkOption {
->          type = types.lines;
->          default = ''
-> -          test -d ${cfg.stateDir}/logs || mkdir -m 750 -p ${cfg.stateDir}/logs  
-> -          test `stat -c %a ${cfg.stateDir}` = "750" || chmod 750 ${cfg.stateDir}
-> -          test `stat -c %a ${cfg.stateDir}/logs` = "750" || chmod 750 ${cfg.stateDir}/logs
-> -          chown -R ${cfg.user}:${cfg.group} ${cfg.stateDir}
-> +          ${cfg.package}/bin/nginx -c '${configFile}' -p '${cfg.stateDir}' -t
-
-Fixed config. 
-This variant not worked
-```
-      preStart =  mkOption {
-        type = types.lines;
-        default = ''
-          ${cfg.package}/bin/nginx -c '${configFile}' -p '${cfg.stateDir}' -t
-        '';
-
-```
+#57139
