@@ -1,15 +1,23 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dlib: improve AVX configuration
-Date: Sat, 09 Mar 2019 17:57:52 +0000
-Message-ID: <56786.c471206259@nixpkgs.nixlore.dev>
-In-Reply-To: <56786@nixpkgs.nixlore.dev>
-References: <56786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] shelldap: init at 1.4.0
+Date: Sat, 09 Mar 2019 18:04:43 +0000
+Message-ID: <56933.c471206963@nixpkgs.nixlore.dev>
+In-Reply-To: <56933@nixpkgs.nixlore.dev>
+References: <56933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56786#issuecomment-471206259
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56933#issuecomment-471206963
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh anything else to add? I'd love to see this merged :)
+Darwin build is failing:
+
+```
+ld: unknown option: -mmacosx-version-min=10.10
+Couldn't execute ld HASCOMPILERhT0p/TESTHrUY.o -o HASCOMPILERhT0p/TESTHrUY.bundle  -mmacosx-version-min=10.10 -bundle -undefined dynamic_lookup -L/no-such-path/lib -fstack-protector-strong : Inappropriate ioctl for device at Makefile.PL line 8.
+Sorry! YAML::Syck requires a compiler in order to be built.
+```
+
+@LnL7 thoughts on why it's failing?
