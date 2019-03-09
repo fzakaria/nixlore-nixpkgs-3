@@ -1,12 +1,12 @@
 From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nginx: do not run anything as root
-Date: Sat, 09 Mar 2019 18:10:48 +0000
-Message-ID: <56255.rc264008741@nixpkgs.nixlore.dev>
+Date: Sat, 09 Mar 2019 18:19:54 +0000
+Message-ID: <56255.rc264009041@nixpkgs.nixlore.dev>
 In-Reply-To: <56255.rc262307012@nixpkgs.nixlore.dev>
 References: <56255@nixpkgs.nixlore.dev> <56255.rc262307012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56255#discussion_r264008741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56255#discussion_r264009041
 X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          test `stat -c %a '${cfg.stateDir}'` = "750" || chmod 750 '${cfg.stateDir}'
 > +          test `stat -c %a '${cfg.stateDir}/logs'` = "750" || chmod 750 '${cfg.stateDir}/logs'
 
-@Izorkin indeed! Maybe then add it to tmpfiles config and remove here?
+@dasJ it sounds like a bug in nginx - it requires that logs directory even for `error_log stderr`
