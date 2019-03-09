@@ -1,23 +1,20 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _0x0: init at 2018-06-24
-Date: Sat, 09 Mar 2019 18:58:20 +0000
-Message-ID: <57135.rc264010417@nixpkgs.nixlore.dev>
-In-Reply-To: <57135.patch.582374ea9edb@nixpkgs.nixlore.dev>
-References: <57135@nixpkgs.nixlore.dev> <57135.patch.582374ea9edb@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 63: avahi-0.7: 1 advisory
+Date: Sat, 09 Mar 2019 19:02:34 +0000
+Message-ID: <57137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57135#discussion_r264010417
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57137
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/0x0/default.nix b/pkgs/tools/misc/0x0/default.nix
-> @@ -0,0 +1,30 @@
-> +{ stdenv, pkgs, xsel, curl, fetchFromGitLab, makeWrapper}:
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "0x0-${version}";
-> +  version = "1.0";
+[search](https://search.nix.gsc.io/?q=avahi&i=fosho&repos=nixos-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=avahi+in%3Apath&type=Code)
 
-I wouldn't call that 1.0, to be honest; something date-based is probably more suitable.
+* [x] [CVE-2017-6519](https://nvd.nist.gov/vuln/detail/CVE-2017-6519) (nixos-unstable, nixos-19.03, nixos-18.09)
+
+Scanned versions: nixos-unstable: 34aa254f9eb; nixos-19.03: 5847485e3ec; nixos-18.09: 37694c8cc0e. May contain false positives.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/57137
