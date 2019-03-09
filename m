@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mkchromecast: init at 0.3.8.1
-Date: Sat, 09 Mar 2019 11:22:24 +0000
-Message-ID: <57033.rc263995797@nixpkgs.nixlore.dev>
+Date: Sat, 09 Mar 2019 11:22:54 +0000
+Message-ID: <57033.rc263995803@nixpkgs.nixlore.dev>
 In-Reply-To: <57033.patch.f6da38a42b66@nixpkgs.nixlore.dev>
 References: <57033@nixpkgs.nixlore.dev> <57033.patch.f6da38a42b66@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57033#discussion_r263995797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57033#discussion_r263995803
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,8 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/networking/mkchromecast/default.nix b/pkgs/applications/networking/mkchromecast/default.nix
 > @@ -0,0 +1,73 @@
-> +{ pkgs, stdenv, fetchurl, python3Packages, python3, makeWrapper
+> [...]
+> +    pkgs.vorbis-tools
+> +    pkgs.sox
+> +    pkgs.flac
+> +    pkgs.faac
+> +    pkgs.lame
+> +    pkgs.ffmpeg
+> +    pkgs.nodejs
+> +  ] ++ stdenv.lib.optional alsaSupport [ pkgs.alsaLib pkgs.alsaUtils pkgs.ffmpeg ]
 
-```suggestion
-{ lib, fetchFromGitHub, python3Packages, makeWrapper, sox, flac
-```
+ffmpeg is already unconditionally a dependency
