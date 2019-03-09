@@ -1,50 +1,38 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/12] !fixup pkgs/top-level: introduce `configs` argument and marry `nixpkgs.config` of NixOS to it
-Date: Sat, 09 Mar 2019 14:42:11 +0000
-Message-ID: <57123.patch.db773249693e@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/12] lib/types.nix: add `lazyAttrsOf`
+Date: Sat, 09 Mar 2019 14:42:12 +0000
+Message-ID: <57123.patch.c7d13f083a57@nixpkgs.nixlore.dev>
 In-Reply-To: <57123@nixpkgs.nixlore.dev>
 References: <57123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57123/commits/db773249693e86325c065985a25f10b9dcd5037b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57123/commits/c7d13f083a57ed0c0f2b951876faf10034f8092f
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/default.nix | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
+ lib/types.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/top-level/default.nix b/pkgs/top-level/default.nix
-index 075bc431321d..2fdba23d1c97 100644
---- a/pkgs/top-level/default.nix
-+++ b/pkgs/top-level/default.nix
-@@ -58,10 +58,10 @@ in let
-                 else lib.systems.elaborate crossSystem0;
+diff --git a/lib/types.nix b/lib/types.nix
+index 8d07b44a8c31..b11bcb436f52 100644
+--- a/lib/types.nix
++++ b/lib/types.nix
+@@ -291,6 +291,15 @@ rec {
+       functor = (defaultFunctor name) // { wrapped = elemType; };
+     };
  
-   # Massage e into a NixOS module.
-+  # We need all this stuff only because we want to support unknown options,
-+  # without them this can be simplified a lot.
-   mkModule = e: { options, ... }@args:
-     let
--      # We need all this stuff only because we want to support unknown options,
--      # without them this can be simplified a lot.
-       unify = file: value: lib.unifyModuleSyntax file file (lib.applyIfFunction file value args);
- 
-       fake = "nixpkgs.configs element";
-@@ -112,14 +112,6 @@ in let
-   # compiling toolchains and 32-bit packages on x86_64). In both those cases we
-   # want the provided non-native `localSystem` argument to affect the stdenv
-   # chosen.
--  #
--  # NB!!! This thing gets its `config` argument from `args`, i.e. it's actually
--  # `config0`. It is important to keep it to `config0` format (as opposed to the
--  # result of `evalModules`, i.e. the `config` variable above) throughout all
--  # nixpkgs evaluations since the above function `config0 -> config` implemented
--  # via `evalModules` is not idempotent. In other words, if you add `config` to
--  # `newArgs`, expect strange very hard to debug errors! (Yes, I'm speaking from
--  # experience here.)
-   nixpkgsFun = newArgs: import ./. (args // newArgs);
- 
-   # Partially apply some arguments for building bootstraping stage pkgs
++    # Same as attrsOf, but lazy towards attribute values (at the cost of not supporting mkIf and etc)
++    lazyAttrsOf = elemType: attrsOf elemType // {
++      merge = loc: defs: zipAttrsWith (name: defs:
++            (mergeDefinitions (loc ++ [name]) elemType defs).mergedValue
++          )
++          # Push down position info.
++          (map (def: mapAttrs (n: v: { inherit (def) file; value = v; }) def.value) defs);
++    };
++
+     # List or attribute set of ...
+     loaOf = elemType:
+       let
