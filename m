@@ -1,23 +1,20 @@
-From: "ar1a" <ar1a@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pb_cli: 1.0 -> 2019-03-10
-Date: Sat, 09 Mar 2019 23:16:21 +0000
-Message-ID: <57167.rc264017965@nixpkgs.nixlore.dev>
-In-Reply-To: <57167.rc264017834@nixpkgs.nixlore.dev>
-References: <57167@nixpkgs.nixlore.dev> <57167.rc264017834@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 63: qemu-3.1.0: 1 advisory
+Date: Sat, 09 Mar 2019 23:16:45 +0000
+Message-ID: <57187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57167#discussion_r264017965
-X-GitHub-Login: ar1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57187
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/pb_cli/default.nix b/pkgs/tools/misc/pb_cli/default.nix
-> @@ -7,17 +7,15 @@ assert clipboard -> xclip != null;
->  
->  stdenv.mkDerivation rec {
->    name = "pb_cli-${version}";
-> -  version = "1.0";
-> +  version = "2.0";
+[search](https://search.nix.gsc.io/?q=qemu&i=fosho&repos=nixos-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=qemu+in%3Apath&type=Code)
 
-thanks, fixed
+* [x] [CVE-2019-3812](https://nvd.nist.gov/vuln/detail/CVE-2019-3812) (nixos-19.03)
+
+Scanned versions: nixos-19.03: 5847485e3ec. May contain false positives.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/57187
