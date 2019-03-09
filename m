@@ -1,64 +1,27 @@
-From: "Florian Franzen" <Florian.Franzen@gmail.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.joblib: 0.12.4 -> 0.13.2
-Date: Sat, 09 Mar 2019 23:03:37 +0000
-Message-ID: <57176.patch.225bd7734049@nixpkgs.nixlore.dev>
-In-Reply-To: <57176@nixpkgs.nixlore.dev>
-References: <57176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pb_cli: 1.0 -> 2019-03-10
+Date: Sat, 09 Mar 2019 23:10:14 +0000
+Message-ID: <57167.rc264017834@nixpkgs.nixlore.dev>
+In-Reply-To: <57167.patch.57bfa0c39522@nixpkgs.nixlore.dev>
+References: <57167@nixpkgs.nixlore.dev> <57167.patch.57bfa0c39522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57176/commits/225bd773404936aa378c15b491e43d55a651b644
-X-GitHub-Login: FlorianFranzen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57167#discussion_r264017834
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/joblib/default.nix           | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/tools/misc/pb_cli/default.nix b/pkgs/tools/misc/pb_cli/default.nix
+> @@ -7,17 +7,15 @@ assert clipboard -> xclip != null;
+>  
+>  stdenv.mkDerivation rec {
+>    name = "pb_cli-${version}";
+> -  version = "1.0";
+> +  version = "2.0";
 
-diff --git a/pkgs/development/python-modules/joblib/default.nix b/pkgs/development/python-modules/joblib/default.nix
-index d96752ba05f3..67c4037a511b 100644
---- a/pkgs/development/python-modules/joblib/default.nix
-+++ b/pkgs/development/python-modules/joblib/default.nix
-@@ -1,5 +1,6 @@
- { lib
- , buildPythonPackage
-+, fetchpatch
- , fetchFromGitHub
- , sphinx
- , numpydoc
-@@ -10,21 +11,31 @@
- 
- buildPythonPackage rec {
-   pname = "joblib";
--  version = "0.12.4";
-+  version = "0.13.2";
- 
-   # get full repository inorder to run tests
-   src = fetchFromGitHub {
-     owner = "joblib";
-     repo = pname;
-     rev = version;
--    sha256 = "06zszgp7wpa4jr554wkk6kkigp4k9n5ad5h08i6w9qih963rlimb";
-+    sha256 = "11bspmm2is8akcld2kh6bgp0in1ggdy91qsk5zqybzgapc8b4zdf";
-   };
- 
-+  patches = [
-+    # python-lz4 compatibility
-+    (fetchpatch {
-+      url = "https://github.com/joblib/joblib/pull/847.patch";
-+      sha256 = "0b381d1jzbn6ymj9r859ijk4yk9sd00giv51nqwzbbcmpv17kdas";
-+    })
-+  ];
-+
-   checkInputs = [ sphinx numpydoc pytest ];
-   propagatedBuildInputs = [ python-lz4 ];
- 
-+  # test_disk_used is broken
-+  # https://github.com/joblib/joblib/issues/57
-   checkPhase = ''
--    py.test joblib
-+    py.test joblib -k "not test_disk_used"
-   '';
- 
-   meta = {
+Thanks for the update! Please correct me if I'm wrong, but it looks like this version number 2.0 is something invented for Nixpkgs.
+
+https://nixos.org/nixpkgs/manual/#sec-package-naming
+
+> If a package is not a release but a commit from a repository, then the version part of the name must be the date of that (fetched) commit. The date must be in "YYYY-MM-DD" format. Also append "unstable" to the name - e.g., "pkgname-unstable-2014-09-23".
