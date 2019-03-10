@@ -1,35 +1,39 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.ocp-index: 1.1.8 -> 1.1.9
-Date: Sun, 10 Mar 2019 14:52:28 +0000
-Message-ID: <57251@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.ocp-index: 1.1.8 -> 1.1.9
+Date: Sun, 10 Mar 2019 14:52:29 +0000
+Message-ID: <57251.patch.3f675bd710da@nixpkgs.nixlore.dev>
+In-Reply-To: <57251@nixpkgs.nixlore.dev>
+References: <57251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57251/commits/3f675bd710da25a4aa5038dc6f8ff64dfb9d0daa
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Compatibility with dune ≥ 1.7
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/ocaml/ocp-index/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57251
-base-commit: 132a9a0c32b8e2c1c0f97cb27d2e980a7c5e554c
+diff --git a/pkgs/development/tools/ocaml/ocp-index/default.nix b/pkgs/development/tools/ocaml/ocp-index/default.nix
+index 6bc397cffcbe..79be6a8170ca 100644
+--- a/pkgs/development/tools/ocaml/ocp-index/default.nix
++++ b/pkgs/development/tools/ocaml/ocp-index/default.nix
+@@ -2,14 +2,14 @@
+ 
+ stdenv.mkDerivation rec {
+ 
+-  version = "1.1.8";
++  version = "1.1.9";
+   name = "ocaml${ocaml.version}-ocp-index-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "OCamlPro";
+     repo = "ocp-index";
+     rev = version;
+-    sha256 = "0hfiwqi60xnwsmj7fmv1sk2gzr6wxdzbgd5zli2xnfrjvb4ydv12";
++    sha256 = "0dq1kap16xfajc6gg9hbiadax782winpvxnr3dkm2ncznnxds37p";
+   };
+ 
+   buildInputs = [ ocaml findlib dune ocp-build cmdliner re ];
