@@ -1,35 +1,37 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ipe: 7.2.10 -> 7.2.11, touchup
-Date: Sun, 10 Mar 2019 01:30:50 +0000
-Message-ID: <57200@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ipe: 7.2.10 -> 7.2.11
+Date: Sun, 10 Mar 2019 01:30:51 +0000
+Message-ID: <57200.patch.39a85789319e@nixpkgs.nixlore.dev>
+In-Reply-To: <57200@nixpkgs.nixlore.dev>
+References: <57200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57200/commits/39a85789319e2971d3f0a1910d8d95136c3509c8
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://mailman.science.uu.nl/pipermail/ipe-announce/2019-March/000082.html
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/graphics/ipe/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57200
-base-commit: 5511fd131827e90aae761091b4e3063af835cd45
+diff --git a/pkgs/applications/graphics/ipe/default.nix b/pkgs/applications/graphics/ipe/default.nix
+index d30f8c209c54..cfe51de3cc5c 100644
+--- a/pkgs/applications/graphics/ipe/default.nix
++++ b/pkgs/applications/graphics/ipe/default.nix
+@@ -3,11 +3,11 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "ipe-7.2.10";
++  name = "ipe-7.2.11";
+ 
+   src = fetchurl {
+     url = "https://dl.bintray.com/otfried/generic/ipe/7.2/${name}-src.tar.gz";
+-    sha256 = "0gw45d0albrsa0pbc5g4w3fmmjfxrdbpzyc7723ncbhncdyda01h";
++    sha256 = "09d71fdpiz359mcnb57460w2mcfizvlnidd6g1k4c3v6rglwlbd2";
+   };
+ 
+   sourceRoot = "${name}/src";
