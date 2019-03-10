@@ -1,35 +1,28 @@
-From: "Jos van Bakel" <jos@codeaddict.org>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.rbtools: fix tests
-Date: Sun, 10 Mar 2019 16:27:52 +0000
-Message-ID: <57258.patch.f24c7832689e@nixpkgs.nixlore.dev>
-In-Reply-To: <57258@nixpkgs.nixlore.dev>
-References: <57258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: Fixes build with rust 1.33
+Date: Sun, 10 Mar 2019 16:31:08 +0000
+Message-ID: <57175.rc264047156@nixpkgs.nixlore.dev>
+In-Reply-To: <57175.patch.42e99eb9a1f0@nixpkgs.nixlore.dev>
+References: <57175@nixpkgs.nixlore.dev> <57175.patch.42e99eb9a1f0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57258/commits/f24c7832689e5f82986d9d355ffa00131a261dad
-X-GitHub-Login: c0deaddict
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57175#discussion_r264047156
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rbtools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+> @@ -92,6 +92,15 @@ let
+>  
+>    browserPatches = [
+>      ./env_var_for_system_dir.patch
+> +    (fetchpatch {
 
-diff --git a/pkgs/development/python-modules/rbtools/default.nix b/pkgs/development/python-modules/rbtools/default.nix
-index 3be8bb99bbe4..e394b9646430 100644
---- a/pkgs/development/python-modules/rbtools/default.nix
-+++ b/pkgs/development/python-modules/rbtools/default.nix
-@@ -16,10 +16,10 @@ buildPythonPackage rec {
-     sha256 = "1ng8l8cx81cz23ls7fq9wz4ijs0zbbaqh4kj0mj6plzcqcf8na4i";
-   };
- 
--  buildInputs = [ nose ];
-+  checkInputs = [ nose ];
-   propagatedBuildInputs = [ six ];
- 
--  checkPhase = "nosetests";
-+  checkPhase = "LC_ALL=C nosetests";
- 
-   meta = with stdenv.lib; {
-     homepage = https://www.reviewboard.org/docs/rbtools/dev/;
+I do not think that these belong here. They do not apply to say `firefox-esr-60`. We are building a lot of different FireFox flavors from the same common expressions. The tor browsers also use this expression.
+
+There is two ways I could see this work:
+* Find a generic solution that works on "all" the flavors.
+* Use a patch specific to the flavor. E.g. pull from the ESR repo when building the ESR version(s) etc..
+
+I prefer the 2nd approach as that will allow us to remove that from specific versions without triggering rebuilds of all the others.
