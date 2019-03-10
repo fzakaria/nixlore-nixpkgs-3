@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python35: fix build on macOS
-Date: Sun, 10 Mar 2019 09:39:01 +0000
-Message-ID: <57215.c471272106@nixpkgs.nixlore.dev>
-In-Reply-To: <57215@nixpkgs.nixlore.dev>
-References: <57215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ccls: 0.20181225.8 -> 0.20190301
+Date: Sun, 10 Mar 2019 09:43:40 +0000
+Message-ID: <57217.merged.1552211020@nixpkgs.nixlore.dev>
+In-Reply-To: <57217@nixpkgs.nixlore.dev>
+References: <57217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57215#issuecomment-471272106
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57217
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python35 python python3
+Merged into master as fc3f98bb7d88be2d8d2aff7d384d65a245bf5aaf.
