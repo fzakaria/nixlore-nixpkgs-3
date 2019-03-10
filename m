@@ -1,37 +1,38 @@
-From: "L-as" <L-as@users.noreply.github.com>
+From: "Las" <las@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-vendor: 0.1.13 -> 0.1.23
-Date: Sun, 10 Mar 2019 21:21:30 +0000
-Message-ID: <57299@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-vendor: 0.1.13 -> 0.1.23
+Date: Sun, 10 Mar 2019 21:21:31 +0000
+Message-ID: <57299.patch.d541bed9e9af@nixpkgs.nixlore.dev>
+In-Reply-To: <57299@nixpkgs.nixlore.dev>
+References: <57299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57299/commits/d541bed9e9af4b59feaa5dbd35a904c8b5cbe315
 X-GitHub-Login: L-as
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 This will make rustPlatform.buildRustPackage work with crates
 making use of newer cargo features, such as renaming crates.
 In addition, some old hacks were removed from the default
 crate overrides.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../build-support/rust/cargo-vendor/Cargo.nix |  589 +++
+ .../rust/cargo-vendor/cargo-vendor.nix        | 1487 ------
+ .../rust/cargo-vendor/crates-io.nix           | 4604 +++++++++++++++++
+ .../rust/cargo-vendor/default.nix             |   11 +-
+ .../rust/default-crate-overrides.nix          |   14 -
+ 5 files changed, 5195 insertions(+), 1510 deletions(-)
+ create mode 100644 pkgs/build-support/rust/cargo-vendor/Cargo.nix
+ delete mode 100644 pkgs/build-support/rust/cargo-vendor/cargo-vendor.nix
+ create mode 100644 pkgs/build-support/rust/cargo-vendor/crates-io.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57299
-base-commit: 88d9ef9e1f4242125573579f4ff015a65264f402
+[nixlore: this patch is 306680 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/build-support/rust/cargo-vendor/Cargo.nix b/pkgs/build-support/rust/cargo-vendor/Cargo.nix
+diff --git a/pkgs/build-support/rust/cargo-vendor/cargo-vendor.nix b/pkgs/build-support/rust/cargo-vendor/cargo-vendor.nix
+diff --git a/pkgs/build-support/rust/cargo-vendor/crates-io.nix b/pkgs/build-support/rust/cargo-vendor/crates-io.nix
+diff --git a/pkgs/build-support/rust/cargo-vendor/default.nix b/pkgs/build-support/rust/cargo-vendor/default.nix
+diff --git a/pkgs/build-support/rust/default-crate-overrides.nix b/pkgs/build-support/rust/default-crate-overrides.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/d541bed9e9af4b59feaa5dbd35a904c8b5cbe315.patch
