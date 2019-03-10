@@ -1,15 +1,17 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: remove carnix from the nixpkgs manual
-Date: Sun, 10 Mar 2019 22:36:12 +0000
-Message-ID: <57235.c471361180@nixpkgs.nixlore.dev>
-In-Reply-To: <57235@nixpkgs.nixlore.dev>
-References: <57235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yubioath-desktop: prefix QML2_IMPORT_PATH
+Date: Sun, 10 Mar 2019 22:43:24 +0000
+Message-ID: <57122.c471361750@nixpkgs.nixlore.dev>
+In-Reply-To: <57122@nixpkgs.nixlore.dev>
+References: <57122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57235#issuecomment-471361180
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57122#issuecomment-471361750
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue hasn't been fixed yet, I think this should be reopened.
+backported to 19.03 in 50876481a01.
+
+18.09 is still on 3.1.0, which seems to be much older (more Python and less QT, not using pyotherside at all) - so it's not affected.
