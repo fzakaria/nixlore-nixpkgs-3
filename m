@@ -1,15 +1,21 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "sveitser" <sveitser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] appeditor: init at 1.1.0
-Date: Sun, 10 Mar 2019 01:32:00 +0000
-Message-ID: <56939.merged.1552181520@nixpkgs.nixlore.dev>
-In-Reply-To: <56939@nixpkgs.nixlore.dev>
-References: <56939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pytorch: Use nativeBuildInputs to specify binary build dependencies.
+Date: Sun, 10 Mar 2019 01:53:05 +0000
+Message-ID: <56991.c471238971@nixpkgs.nixlore.dev>
+In-Reply-To: <56991@nixpkgs.nixlore.dev>
+References: <56991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56939
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56991#issuecomment-471238971
+X-GitHub-Login: sveitser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 213d6dd6ac1e440e95398448dae4bd6cf24989dd.
+@dnaq Thank you! Can confirm that this builds with cuda support and that support is there after building, 
+```
+>>> import torch
+>>> torch.cuda.is_available()
+True
+```
+Why not open a PR with this? It might be work in progress but is IMO much better than the current situation.
