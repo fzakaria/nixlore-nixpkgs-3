@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 62: bind-9.12.2: 1 advisory
-Date: Sun, 10 Mar 2019 09:28:43 +0000
-Message-ID: <56358.closed.1552210123@nixpkgs.nixlore.dev>
-In-Reply-To: <56358@nixpkgs.nixlore.dev>
-References: <56358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] systemd: 239.20190219 -> 241.20190221
+Date: Sun, 10 Mar 2019 12:51:24 +0000
+Message-ID: <56184.c471285156@nixpkgs.nixlore.dev>
+In-Reply-To: <56184@nixpkgs.nixlore.dev>
+References: <56184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56358
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56184#issuecomment-471285156
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Worst case we can backport the cgroups patch on the `v239` branch if this doesn't land into `19.03`
