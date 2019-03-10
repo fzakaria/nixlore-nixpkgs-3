@@ -1,84 +1,31 @@
 From: "Johan Thomsen" <jth@dbc.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/gitlab: improved test to check download of repository archives
-Date: Sun, 10 Mar 2019 22:14:13 +0000
-Message-ID: <57304.patch.00f7b11c9609@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/gitlab: added gzip and bzip2 as dependencies for gitaly
+Date: Sun, 10 Mar 2019 22:14:14 +0000
+Message-ID: <57304.patch.9376f1db001c@nixpkgs.nixlore.dev>
 In-Reply-To: <57304@nixpkgs.nixlore.dev>
 References: <57304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57304/commits/00f7b11c960948019e0eb81e59daf943cab3af32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57304/commits/9376f1db001c9706d9c178e7dd3c82800f83a8ba
 X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/gitlab.nix | 36 +++++++++++++++++++++++++++++++++---
- 1 file changed, 33 insertions(+), 3 deletions(-)
+ nixos/modules/services/misc/gitlab.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/tests/gitlab.nix b/nixos/tests/gitlab.nix
-index 16e0dd723ecf..ac733461932d 100644
---- a/nixos/tests/gitlab.nix
-+++ b/nixos/tests/gitlab.nix
-@@ -1,5 +1,8 @@
- # This test runs gitlab and checks if it works
- 
-+let
-+  initialRootPassword = "notproduction";
-+in
- import ./make-test.nix ({ pkgs, lib, ...} : with lib; {
-   name = "gitlab";
-   meta = with pkgs.stdenv.lib.maintainers; {
-@@ -27,7 +30,7 @@ import ./make-test.nix ({ pkgs, lib, ...} : with lib; {
-       services.gitlab = {
-         enable = true;
-         databasePassword = "dbPassword";
--        initialRootPassword = "notproduction";
-+        inherit initialRootPassword;
-         smtp.enable = true;
-         secrets = {
-           secret = "secret";
-@@ -69,7 +72,27 @@ import ./make-test.nix ({ pkgs, lib, ...} : with lib; {
-     };
-   };
- 
--  testScript = ''
-+  testScript =
-+  let
-+    auth = pkgs.writeText "auth.json" (builtins.toJSON {
-+      grant_type = "password";
-+      username = "root";
-+      password = initialRootPassword;
-+    });
-+
-+    createProject = pkgs.writeText "create-project.json" (builtins.toJSON {
-+      name = "test";
-+    });
-+
-+    putFile = pkgs.writeText "put-file.json" (builtins.toJSON {
-+      branch = "master";
-+      author_email = "author@example.com";
-+      author_name = "Firstname Lastname";
-+      content = "some content";
-+      commit_message = "create a new file";
-+    });
-+  in
-+  ''
-     $gitlab->start();
-     $gitlab->waitForUnit("gitaly.service");
-     $gitlab->waitForUnit("gitlab-workhorse.service");
-@@ -78,6 +101,13 @@ import ./make-test.nix ({ pkgs, lib, ...} : with lib; {
-     $gitlab->waitForFile("/var/gitlab/state/tmp/sockets/gitlab.socket");
-     $gitlab->waitUntilSucceeds("curl -sSf http://gitlab/users/sign_in");
-     $gitlab->succeed("curl -isSf http://gitlab  | grep -i location | grep -q http://gitlab/users/sign_in");
--    $gitlab->succeed("${pkgs.sudo}/bin/sudo -u gitlab -H gitlab-rake gitlab:check 1>&2")
-+    $gitlab->succeed("${pkgs.sudo}/bin/sudo -u gitlab -H gitlab-rake gitlab:check 1>&2");
-+    $gitlab->succeed("echo \"Authorization: Bearer \$(curl -X POST -H 'Content-Type: application/json' -d @${auth} http://gitlab/oauth/token | ${pkgs.jq}/bin/jq -r '.access_token')\" >/tmp/headers");
-+    $gitlab->succeed("curl -X POST -H 'Content-Type: application/json' -H @/tmp/headers -d @${createProject} http://gitlab/api/v4/projects");
-+    $gitlab->succeed("curl -X POST -H 'Content-Type: application/json' -H @/tmp/headers -d @${putFile} http://gitlab/api/v4/projects/1/repository/files/some-file.txt");
-+    $gitlab->succeed("curl -H @/tmp/headers http://gitlab/api/v4/projects/1/repository/archive.tar.gz > /tmp/archive.tar.gz");
-+    $gitlab->succeed("curl -H @/tmp/headers http://gitlab/api/v4/projects/1/repository/archive.tar.bz2 > /tmp/archive.tar.bz2");
-+    $gitlab->succeed("test -s /tmp/archive.tar.gz");
-+    $gitlab->succeed("test -s /tmp/archive.tar.bz2");
-   '';
- })
+diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+index b8617e48d8e0..baa1c855c116 100644
+--- a/nixos/modules/services/misc/gitlab.nix
++++ b/nixos/modules/services/misc/gitlab.nix
+@@ -515,6 +515,8 @@ in {
+         gitAndTools.git
+         cfg.packages.gitaly.rubyEnv
+         cfg.packages.gitaly.rubyEnv.wrappedRuby
++        gzip
++        bzip2
+       ];
+       serviceConfig = {
+         Type = "simple";
