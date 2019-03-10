@@ -1,52 +1,45 @@
 From: "David Meister" <thedavidmeister@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] bump monero-gui version to match monero version
-Date: Sun, 10 Mar 2019 12:53:34 +0000
-Message-ID: <57247.patch.d6ecb3f7535c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] update monero patch for 0.14.0.2
+Date: Sun, 10 Mar 2019 12:53:35 +0000
+Message-ID: <57247.patch.b2d6b5704274@nixpkgs.nixlore.dev>
 In-Reply-To: <57247@nixpkgs.nixlore.dev>
 References: <57247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57247/commits/d6ecb3f7535c7fd2e7c3c07ee2c82bfa136e3384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57247/commits/b2d6b570427488d9c88164a54159efbdcbe9422e
 X-GitHub-Login: thedavidmeister
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/altcoins/monero-gui/default.nix | 4 ++--
- pkgs/applications/altcoins/monero/default.nix     | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ .../altcoins/monero-gui/move-log-file.patch          | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/altcoins/monero-gui/default.nix b/pkgs/applications/altcoins/monero-gui/default.nix
-index 331ef6b92a4f..fdfc350961c7 100644
---- a/pkgs/applications/altcoins/monero-gui/default.nix
-+++ b/pkgs/applications/altcoins/monero-gui/default.nix
-@@ -13,13 +13,13 @@ with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   name = "monero-gui-${version}";
--  version = "0.13.0.4";
-+  version = "0.14.0.0";
- 
-   src = fetchFromGitHub {
-     owner  = "monero-project";
-     repo   = "monero-gui";
-     rev    = "v${version}";
--    sha256 = "142yj5s15bhm300dislq3x5inw1f37shnrd5vyj78jjcvry3wymw";
-+    sha256 = "1l4kx2vidr7bpds43jdbwyaz0q1dy7sricpz061ff1fkappbxdh8";
-   };
- 
-   nativeBuildInputs = [ qmake pkgconfig ];
-diff --git a/pkgs/applications/altcoins/monero/default.nix b/pkgs/applications/altcoins/monero/default.nix
-index bd56156b67b7..94c277f63eb0 100644
---- a/pkgs/applications/altcoins/monero/default.nix
-+++ b/pkgs/applications/altcoins/monero/default.nix
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
-   src = fetchgit {
-     url    = "https://github.com/monero-project/monero.git";
-     rev    = "v${version}";
--    sha256 = "1ambgakapijhsi1pd70vw8vvnlwa3nid944lqkbfq3wl25lmc70d";
-+    sha256 = "1471iy6c8dfdqcmcwcp0m7fp9xl74dcm5hqlfdfi217abhawfs8k";
-   };
- 
-   nativeBuildInputs = [ cmake pkgconfig git ];
+diff --git a/pkgs/applications/altcoins/monero-gui/move-log-file.patch b/pkgs/applications/altcoins/monero-gui/move-log-file.patch
+index 74f817d81350..ae733151622d 100644
+--- a/pkgs/applications/altcoins/monero-gui/move-log-file.patch
++++ b/pkgs/applications/altcoins/monero-gui/move-log-file.patch
+@@ -13,15 +13,17 @@ index 79223c0..e80b317 100644
+      parser.addHelpOption();
+      parser.process(app);
+ diff --git a/Logger.cpp b/Logger.cpp
+-index 660bafc..dae24d4 100644
++index 6b1daba..c357762 100644
+ --- a/Logger.cpp
+ +++ b/Logger.cpp
+-@@ -15,7 +15,7 @@ static const QString default_name = "monero-wallet-gui.log";
+- #elif defined(Q_OS_MAC)
+-     static const QString osPath = QStandardPaths::standardLocations(QStandardPaths::HomeLocation).at(0) + "/Library/Logs";
++@@ -28,8 +28,8 @@ static const QString defaultLogName = "monero-wallet-gui.log";
++     static const QString appFolder = "Library/Logs";
+  #else // linux + bsd
++     //HomeLocation = "~"
+ -    static const QString osPath = QStandardPaths::standardLocations(QStandardPaths::HomeLocation).at(0);
++-    static const QString appFolder = ".bitmonero";
+ +    static const QString osPath = QStandardPaths::standardLocations(QStandardPaths::CacheLocation).at(0);
+++    static const QString appFolder = "bitmonero";
+  #endif
+- 
++
+  
