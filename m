@@ -1,39 +1,38 @@
 From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] docker: export GOCACHE for all platforms
-Date: Sun, 10 Mar 2019 21:07:24 +0000
-Message-ID: <57296.patch.eee09b103c6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] gitlab-shell: export GOCACHE in the installPhase
+Date: Sun, 10 Mar 2019 21:07:25 +0000
+Message-ID: <57296.patch.483d823ec4da@nixpkgs.nixlore.dev>
 In-Reply-To: <57296@nixpkgs.nixlore.dev>
 References: <57296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57296/commits/eee09b103c6a519ab4ef36f2a854157f5c1ffffe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57296/commits/483d823ec4dace48815fa00596b9589142ae2350
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+TMPDIR, in `GOCACHE = "$TMPDIR";`, will not be intepreted  when it's set
+outside of a phase.
 ---
- pkgs/applications/virtualization/docker/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ .../version-management/gitlab/gitlab-shell/default.nix        | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
-index d4ba9568fed4..b634625206a6 100644
---- a/pkgs/applications/virtualization/docker/default.nix
-+++ b/pkgs/applications/virtualization/docker/default.nix
-@@ -94,13 +94,14 @@ rec {
+diff --git a/pkgs/applications/version-management/gitlab/gitlab-shell/default.nix b/pkgs/applications/version-management/gitlab/gitlab-shell/default.nix
+index b9423ccb328a..bb48a441253f 100644
+--- a/pkgs/applications/version-management/gitlab/gitlab-shell/default.nix
++++ b/pkgs/applications/version-management/gitlab/gitlab-shell/default.nix
+@@ -13,11 +13,11 @@ stdenv.mkDerivation rec {
  
-     dontStrip = true;
+   buildInputs = [ ruby bundler go ];
  
--    buildPhase = (optionalString (stdenv.isLinux) ''
-+    buildPhase = ''
-+      export GOCACHE="$TMPDIR/go-cache"
-+    '' + (optionalString (stdenv.isLinux) ''
-       # build engine
-       cd ./components/engine
-       export AUTO_GOPATH=1
-       export DOCKER_GITCOMMIT="${rev}"
-       export VERSION="${version}"
--      export GOCACHE="$TMPDIR/go-cache"
-       ./hack/make.sh dynbinary
-       cd -
-     '') + ''
+-  GOCACHE="$TMPDIR/go-cache";
+-
+   patches = [ ./remove-hardcoded-locations.patch ];
+ 
+   installPhase = ''
++    export GOCACHE="$TMPDIR/go-cache"
++
+     ruby bin/compile
+     mkdir -p $out/
+     cp -R . $out/
