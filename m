@@ -1,37 +1,28 @@
-From: "kostspielig" <kostspielig@gmail.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bigwig-studio2: 2.4.3->2.5
-Date: Sun, 10 Mar 2019 09:07:44 +0000
-Message-ID: <57230.patch.3b4f54aa38e2@nixpkgs.nixlore.dev>
-In-Reply-To: <57230@nixpkgs.nixlore.dev>
-References: <57230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Typed `nixpkgs.config` married to NixOS
+Date: Sun, 10 Mar 2019 09:19:32 +0000
+Message-ID: <57123.c471270871@nixpkgs.nixlore.dev>
+In-Reply-To: <57123@nixpkgs.nixlore.dev>
+References: <57123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57230/commits/3b4f54aa38e2c459f8b9b53ea5cb662e203d13b3
-X-GitHub-Login: kostspielig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57123#issuecomment-471270871
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to newever version
----
- pkgs/applications/audio/bitwig-studio/bitwig-studio2.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> ```
+> # simple-2-modules.nix
+> with import ./simple-module-generator.nix;
+> {
+>   imports = [ module1 module2 ];
+> }
+> ```
+> ```
+> nix-repl> evalModules { modules = [ ../simple-2-modules.nix ]; }
+> { config = «error: The option `error' defined in `/home/danbst/dev/simple-2-modules.nix' does not exist.»; options = { ... }; }
+> ```
+> Error is not in `simple-2-modules.nix` file.
 
-diff --git a/pkgs/applications/audio/bitwig-studio/bitwig-studio2.nix b/pkgs/applications/audio/bitwig-studio/bitwig-studio2.nix
-index 0b7adefb3056..065dd01c8626 100644
---- a/pkgs/applications/audio/bitwig-studio/bitwig-studio2.nix
-+++ b/pkgs/applications/audio/bitwig-studio/bitwig-studio2.nix
-@@ -3,11 +3,11 @@
- 
- bitwig-studio1.overrideAttrs (oldAttrs: rec {
-   name = "bitwig-studio-${version}";
--  version = "2.4.3";
-+  version = "2.5";
- 
-   src = fetchurl {
-     url    = "https://downloads.bitwig.com/stable/${version}/bitwig-studio-${version}.deb";
--    sha256 = "17754y4ni0zj9vjxl8ldivi33gdb0nk6sdlcmlpskgffrlx8di08";
-+    sha256 = "1zkiz36lhck3qvl0cp0dq6pwbv4lx4sh9wh0ga92kx5zhvbjm098";
-   };
- 
-   runtimeDependencies = [
+Well, sure, but it works the same on master and I don't see how this can be fixed using the current NixOS modules infra, if you don't specify `file` nor import the module via a path so that `evalModules` would set `file` for you it will be a "best guess", so to say.
