@@ -1,17 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Typed `nixpkgs.config` married to NixOS
-Date: Sun, 10 Mar 2019 14:00:16 +0000
-Message-ID: <57123.c471308769@nixpkgs.nixlore.dev>
-In-Reply-To: <57123@nixpkgs.nixlore.dev>
-References: <57123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] WIP: update monero to v0.14.0.2
+Date: Sun, 10 Mar 2019 14:05:45 +0000
+Message-ID: <57247.c471309213@nixpkgs.nixlore.dev>
+In-Reply-To: <57247@nixpkgs.nixlore.dev>
+References: <57247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57123#issuecomment-471308769
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57247#issuecomment-471309213
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But in the meantime I was thinking that maybe it would make sense to make `haskellPackageOverrides` into the default for `haskell.packageOverrides`. E.g. suppose you want to override several `ghc` versions at the same time.
-
-I am sorry, but I don't understand what you mean.
+I have an update ready for monero but I paused is it since I couldn't get the GUI to run, though it builds fine. I'll give it another try soon.
