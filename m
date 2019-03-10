@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xcode-sdk-pkgs: add sdk to extraPackages
-Date: Sat, 09 Mar 2019 23:06:25 +0000
-Message-ID: <56392.closed.1552172785@nixpkgs.nixlore.dev>
-In-Reply-To: <56392@nixpkgs.nixlore.dev>
-References: <56392@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 62: file-5.35: 4 advisories
+Date: Sun, 10 Mar 2019 09:03:10 +0000
+Message-ID: <56360.closed.1552208590@nixpkgs.nixlore.dev>
+In-Reply-To: <56360@nixpkgs.nixlore.dev>
+References: <56360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56392
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56360
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
