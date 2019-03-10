@@ -1,94 +1,70 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pythonPackages.jaraco_itertools: fix build
-Date: Sun, 10 Mar 2019 15:51:07 +0000
-Message-ID: <57256.patch.eede376d7371@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] pythonPackages.jaraco_text: 2.0 -> 3.0
+Date: Sun, 10 Mar 2019 15:51:08 +0000
+Message-ID: <57256.patch.4c57b5e89627@nixpkgs.nixlore.dev>
 In-Reply-To: <57256@nixpkgs.nixlore.dev>
 References: <57256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57256/commits/eede376d73716798093930369a3c76cde7af6a28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57256/commits/4c57b5e896272e430a8667278102952ec50cac9a
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package currently fails because of some flake8 violations. However
-invalid coding style shouldn't break the Nix package.
+This fixes the dependency cycle between `jaraco_text` and
+`jaraco_collections`. Reported upstream in https://github.com/jaraco/jaraco.text/issues/3
 
-See also https://hydra.nixos.org/build/90115508
+See also https://hydra.nixos.org/build/90307068
+See also https://hydra.nixos.org/build/90310398
 Addresses #56826
 ---
- ...t-run-flake8-checks-during-the-build.patch | 38 +++++++++++++++++++
- .../jaraco_itertools/default.nix              |  7 +++-
- 2 files changed, 43 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/development/python-modules/jaraco_itertools/0001-Don-t-run-flake8-checks-during-the-build.patch
+ .../python-modules/jaraco_collections/default.nix        | 5 +++--
+ pkgs/development/python-modules/jaraco_text/default.nix  | 9 +++++----
+ 2 files changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jaraco_itertools/0001-Don-t-run-flake8-checks-during-the-build.patch b/pkgs/development/python-modules/jaraco_itertools/0001-Don-t-run-flake8-checks-during-the-build.patch
-new file mode 100644
-index 000000000000..43530fcc3285
---- /dev/null
-+++ b/pkgs/development/python-modules/jaraco_itertools/0001-Don-t-run-flake8-checks-during-the-build.patch
-@@ -0,0 +1,38 @@
-+From fcffcc61e432e5250e7fbfb1ecbe0f1cac3006cf Mon Sep 17 00:00:00 2001
-+From: Maximilian Bosch <maximilian@mbosch.me>
-+Date: Sun, 10 Mar 2019 13:10:18 +0100
-+Subject: [PATCH] Don't run flake8 checks during the build
-+
-+If the code simply violates their code style, the Nix package shouldn't fail.
-+---
-+ pytest.ini | 2 +-
-+ setup.cfg  | 1 -
-+ 2 files changed, 1 insertion(+), 2 deletions(-)
-+
-+diff --git a/pytest.ini b/pytest.ini
-+index d165e5e..d8e4694 100644
-+--- a/pytest.ini
-++++ b/pytest.ini
-+@@ -1,6 +1,6 @@
-+ [pytest]
-+ norecursedirs=dist build .tox .eggs
-+-addopts=--doctest-modules --flake8
-++addopts=--doctest-modules
-+ doctest_optionflags=ALLOW_UNICODE ELLIPSIS ALLOW_BYTES
-+ filterwarnings=
-+ 	ignore:Possible nested set::pycodestyle:113
-+diff --git a/setup.cfg b/setup.cfg
-+index 9f3517f..c9033ec 100644
-+--- a/setup.cfg
-++++ b/setup.cfg
-+@@ -30,7 +30,6 @@ setup_requires = setuptools_scm >= 1.15.0
-+ testing = 
-+ 	pytest >= 3.5, !=3.7.3
-+ 	pytest-checkdocs
-+-	pytest-flake8
-+ docs = 
-+ 	sphinx
-+ 	jaraco.packaging >= 3.2
-+-- 
-+2.18.1
-+
-diff --git a/pkgs/development/python-modules/jaraco_itertools/default.nix b/pkgs/development/python-modules/jaraco_itertools/default.nix
-index 4057d7ad2758..cbf966785e17 100644
---- a/pkgs/development/python-modules/jaraco_itertools/default.nix
-+++ b/pkgs/development/python-modules/jaraco_itertools/default.nix
+diff --git a/pkgs/development/python-modules/jaraco_collections/default.nix b/pkgs/development/python-modules/jaraco_collections/default.nix
+index c0b30edb9ad4..8fde41e9b499 100644
+--- a/pkgs/development/python-modules/jaraco_collections/default.nix
++++ b/pkgs/development/python-modules/jaraco_collections/default.nix
 @@ -1,5 +1,6 @@
- { lib, buildPythonPackage, fetchPypi, setuptools_scm
--, inflect, more-itertools, six, pytest, pytest-flake8 }:
-+, inflect, more-itertools, six, pytest
+ { buildPythonPackage, fetchPypi, setuptools_scm
+-, six, jaraco_classes }:
++, six, jaraco_classes, jaraco_text
 +}:
  
  buildPythonPackage rec {
-   pname = "jaraco.itertools";
-@@ -10,9 +11,11 @@ buildPythonPackage rec {
-     sha256 = "d1380ed961c9a4724f0bcca85d2bffebaa2507adfde535d5ee717441c9105fae";
-   };
+   pname = "jaraco.collections";
+@@ -11,7 +12,7 @@ buildPythonPackage rec {
  
-+  patches = [ ./0001-Don-t-run-flake8-checks-during-the-build.patch ];
-+
+   doCheck = false;
    buildInputs = [ setuptools_scm ];
-   propagatedBuildInputs = [ inflect more-itertools six ];
--  checkInputs = [ pytest pytest-flake8 ];
-+  checkInputs = [ pytest ];
+-  propagatedBuildInputs = [ six jaraco_classes ];
++  propagatedBuildInputs = [ six jaraco_classes jaraco_text ];
  
-   checkPhase = ''
-     pytest
+   # break dependency cycle
+   patchPhase = ''
+diff --git a/pkgs/development/python-modules/jaraco_text/default.nix b/pkgs/development/python-modules/jaraco_text/default.nix
+index 222a92e60fb6..6087258a289b 100644
+--- a/pkgs/development/python-modules/jaraco_text/default.nix
++++ b/pkgs/development/python-modules/jaraco_text/default.nix
+@@ -1,14 +1,15 @@
+ { buildPythonPackage, fetchPypi, setuptools_scm
+-, jaraco_functools, jaraco_collections }:
++, jaraco_functools
++}:
+ 
+ buildPythonPackage rec {
+   pname = "jaraco.text";
+-  version = "2.0";
++  version = "3.0";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "3660678d395073626e72a455b24bacf07c064138a4cc6c1dae63e616f22478aa";
++    sha256 = "1l5hq2jvz9xj05aayc42f85v8wx8rpi16lxph8blw51wgnvymsyx";
+   };
+   doCheck = false;
+   buildInputs =[ setuptools_scm ];
+-  propagatedBuildInputs = [ jaraco_functools jaraco_collections ];
++  propagatedBuildInputs = [ jaraco_functools ];
+ }
