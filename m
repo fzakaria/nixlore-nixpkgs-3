@@ -1,17 +1,19 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mbrola: init at 3.0.1h
-Date: Sat, 09 Mar 2019 15:02:09 +0000
-Message-ID: <45580.r212564008@nixpkgs.nixlore.dev>
-In-Reply-To: <45580@nixpkgs.nixlore.dev>
-References: <45580@nixpkgs.nixlore.dev>
+Subject: Re: haskell developPackage error: creating directory '/nix/var
+Date: Sun, 10 Mar 2019 17:19:00 +0000
+Message-ID: <45775.c471325338@nixpkgs.nixlore.dev>
+In-Reply-To: <45775@nixpkgs.nixlore.dev>
+References: <45775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45580#pullrequestreview-212564008
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45775#issuecomment-471325338
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I got this error for a different reason.
 
-Address jtojnar's comments
+I had my Haskell package named differently (e.g. `nix-batch`) from the directory it was in (e.g. `nix-batch-hs`)
+
+I read the code and realised it expects the directory to be named the same. In my case I just renamed the directory.
