@@ -1,35 +1,31 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] autorandr: install bash completions properly
-Date: Sun, 10 Mar 2019 17:07:59 +0000
-Message-ID: <57261@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] autorandr: install bash completions properly
+Date: Sun, 10 Mar 2019 17:08:00 +0000
+Message-ID: <57261.patch.0015e526c7a3@nixpkgs.nixlore.dev>
+In-Reply-To: <57261@nixpkgs.nixlore.dev>
+References: <57261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57261/commits/0015e526c7a3a70db5055b9e68c951a21cc3519f
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Previously they were in `$out` and hence not loaded by `bash`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/autorandr/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57261
-base-commit: db66867b9de99eacafe71558fe1cf9a1c41e12ab
+diff --git a/pkgs/tools/misc/autorandr/default.nix b/pkgs/tools/misc/autorandr/default.nix
+index 9a62f8c3fbf7..3ebf09bf139b 100644
+--- a/pkgs/tools/misc/autorandr/default.nix
++++ b/pkgs/tools/misc/autorandr/default.nix
+@@ -24,7 +24,7 @@ in
+       runHook preInstall
+       make install TARGETS='autorandr' PREFIX=$out
+ 
+-      make install TARGETS='bash_completion' DESTDIR=$out
++      make install TARGETS='bash_completion' DESTDIR=$out/share/bash-completion/completions
+ 
+       make install TARGETS='autostart_config' PREFIX=$out DESTDIR=$out
+ 
