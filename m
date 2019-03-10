@@ -1,17 +1,15 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: backport hunspell 1.7.0 support from upstream
-Date: Sun, 10 Mar 2019 17:32:20 +0000
-Message-ID: <57237.r212613092@nixpkgs.nixlore.dev>
-In-Reply-To: <57237@nixpkgs.nixlore.dev>
-References: <57237@nixpkgs.nixlore.dev>
+Subject: Re: Steam won't install - cannot download ... from any mirror
+Date: Sun, 10 Mar 2019 17:41:29 +0000
+Message-ID: <57254.c471327222@nixpkgs.nixlore.dev>
+In-Reply-To: <57254@nixpkgs.nixlore.dev>
+References: <57254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57237#pullrequestreview-212613092
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57254#issuecomment-471327222
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: hedning <hedning@users.noreply.github.com>
+Cannot reproduce, all nixpkgs versions I see in your issue can build steam just fine. Maybe try again? Also please don't omit the last lines of the error, these are very important for being able to reproduce it (by being able to see the exact drv path that failed).
