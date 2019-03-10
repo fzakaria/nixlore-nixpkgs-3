@@ -1,41 +1,37 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iosevka-bin: 2.1.0 -> 2.2.0
-Date: Sun, 10 Mar 2019 00:45:18 +0000
-Message-ID: <57196.patch.c950db7e6170@nixpkgs.nixlore.dev>
-In-Reply-To: <57196@nixpkgs.nixlore.dev>
-References: <57196@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] capitaine-cursors: 2.1 -> 3
+Date: Sun, 10 Mar 2019 00:49:11 +0000
+Message-ID: <57197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57196/commits/c950db7e6170d33689c7bff6c51a655b393d1127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57197
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/be5invis/Iosevka/releases/tag/v2.2.0
----
- pkgs/data/fonts/iosevka/bin.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/data/fonts/iosevka/bin.nix b/pkgs/data/fonts/iosevka/bin.nix
-index 4adb0928d4fa..5a3d308b492e 100644
---- a/pkgs/data/fonts/iosevka/bin.nix
-+++ b/pkgs/data/fonts/iosevka/bin.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchzip }:
- 
- let
--  version = "2.1.0";
-+  version = "2.2.0";
- in fetchzip rec {
-   name = "iosevka-bin-${version}";
- 
-@@ -12,7 +12,7 @@ in fetchzip rec {
-     unzip -j $downloadedFile \*.ttc -d $out/share/fonts/iosevka
-   '';
- 
--  sha256 = "0hx91pdkiw0qvkkl7qnl78p5afldcmn18l5m1iclldnvrghrxizz";
-+  sha256 = "038jpax2kgpknqzlg4iip4213f5lbs99iixsxccxy1bg4w7liqsa";
- 
-   meta = with stdenv.lib; {
-     homepage = https://be5invis.github.io/Iosevka/;
+Adds white variant!
+
+And compared to 2.1, more sizes and better crosshair!
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57197
+base-commit: 5511fd131827e90aae761091b4e3063af835cd45
