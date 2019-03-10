@@ -1,28 +1,35 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "c0deaddict" <c0deaddict@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ephemeral: init at 4.2.0
-Date: Sun, 10 Mar 2019 16:26:52 +0000
-Message-ID: <57246.rc264046981@nixpkgs.nixlore.dev>
-In-Reply-To: <57246.patch.9af6e96775c4@nixpkgs.nixlore.dev>
-References: <57246@nixpkgs.nixlore.dev> <57246.patch.9af6e96775c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.rbtools: fix tests
+Date: Sun, 10 Mar 2019 16:27:51 +0000
+Message-ID: <57258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57246#discussion_r264046981
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57258
+X-GitHub-Login: c0deaddict
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/ephemeral/default.nix b/pkgs/applications/networking/browsers/ephemeral/default.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +    chmod +x meson/post_install.py
-> +    patchShebangs meson/post_install.py
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "The always-incognito web browser";
-> +    homepage = https://github.com/cassidyjames/ephemeral;
-> +    maintainers = with maintainers; [ kjuvi ] ++ pantheon.maintainers;
+###### Motivation for this change
 
-Does it really makes sense to add all pantheon maintainers to ephermal as well?
-Otherwise the PR looks good to me.
+rbtools was broken, in the checkPhase it could not find the `nosetests` executable.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57258
+base-commit: 132a9a0c32b8e2c1c0f97cb27d2e980a7c5e554c
