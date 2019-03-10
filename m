@@ -1,31 +1,31 @@
 From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] deepin.go-gir-generator: fix the GOCACHE make flag
-Date: Sun, 10 Mar 2019 21:07:27 +0000
-Message-ID: <57296.patch.f10522dab000@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] boringssl: export GOCACHE in the makeFlags
+Date: Sun, 10 Mar 2019 21:07:28 +0000
+Message-ID: <57296.patch.b39fc3a0bc22@nixpkgs.nixlore.dev>
 In-Reply-To: <57296@nixpkgs.nixlore.dev>
 References: <57296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57296/commits/f10522dab000daee2aa96f14fcd9647787bd1cc2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57296/commits/b39fc3a0bc221f3347055c5e59ca897e8df8db80
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/deepin/go-gir-generator/default.nix | 2 +-
+ pkgs/development/libraries/boringssl/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/desktops/deepin/go-gir-generator/default.nix b/pkgs/desktops/deepin/go-gir-generator/default.nix
-index e6e70d2c1673..bd979b31784f 100644
---- a/pkgs/desktops/deepin/go-gir-generator/default.nix
-+++ b/pkgs/desktops/deepin/go-gir-generator/default.nix
-@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/boringssl/default.nix b/pkgs/development/libraries/boringssl/default.nix
+index 1fa503ad955d..ee62d5423a15 100644
+--- a/pkgs/development/libraries/boringssl/default.nix
++++ b/pkgs/development/libraries/boringssl/default.nix
+@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
+   enableParallelBuilding = true;
+   NIX_CFLAGS_COMPILE = "-Wno-error";
  
-   makeFlags = [
-     "PREFIX=$(out)"
--    "GOCACHE=$TMPDIR/go-cache"
-+    "GOCACHE=$(TMPDIR)/go-cache"
-   ];
+-  GOCACHE="$TMPDIR/go-cache";
++  makeFlags = [ "GOCACHE=$(TMPDIR)/go-cache" ];
  
-   passthru.updateScript = deepin.updateScript { inherit name; };
+   installPhase = ''
+     mkdir -p $out/bin $out/include $out/lib
