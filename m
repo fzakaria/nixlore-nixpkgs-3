@@ -1,79 +1,42 @@
 From: "geistesk" <github.jyf300hj@0x21.biz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] zathura-cb: init at 0.1.8
-Date: Sun, 10 Mar 2019 21:38:37 +0000
-Message-ID: <57301.patch.4f468bf84b6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] zathura-pdf-mupdf: changed src back to pwmt.org
+Date: Sun, 10 Mar 2019 21:38:38 +0000
+Message-ID: <57301.patch.7219b33070c0@nixpkgs.nixlore.dev>
 In-Reply-To: <57301@nixpkgs.nixlore.dev>
 References: <57301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57301/commits/4f468bf84b6b717c31914b8b366b333a2f2cd4aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57301/commits/7219b33070c0428e66e0ef5f6bc6d45219609361
 X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/zathura/cb/default.nix | 27 +++++++++++++++++++
- pkgs/applications/misc/zathura/default.nix    |  7 +++--
- 2 files changed, 32 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/applications/misc/zathura/cb/default.nix
+ .../applications/misc/zathura/pdf-mupdf/default.nix | 13 +++----------
+ 1 file changed, 3 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/applications/misc/zathura/cb/default.nix b/pkgs/applications/misc/zathura/cb/default.nix
-new file mode 100644
-index 000000000000..73276b45f5dc
---- /dev/null
-+++ b/pkgs/applications/misc/zathura/cb/default.nix
-@@ -0,0 +1,27 @@
-+{ stdenv, lib, fetchurl, meson, ninja, pkgconfig, zathura_core, girara, libarchive, gettext }:
-+
-+stdenv.mkDerivation rec {
-+  name = "zathura-cb-0.1.8";
-+
+diff --git a/pkgs/applications/misc/zathura/pdf-mupdf/default.nix b/pkgs/applications/misc/zathura/pdf-mupdf/default.nix
+index 709c1edb0b83..125673087e38 100644
+--- a/pkgs/applications/misc/zathura/pdf-mupdf/default.nix
++++ b/pkgs/applications/misc/zathura/pdf-mupdf/default.nix
+@@ -5,16 +5,9 @@ stdenv.mkDerivation rec {
+   version = "0.3.4";
+   name = "zathura-pdf-mupdf-${version}";
+ 
+-  # pwmt.org server was down at the time of last update
+-  # src = fetchurl {
+-  #   url = "https://pwmt.org/projects/zathura-pdf-mupdf/download/${name}.tar.xz";
+-  #   sha256 = "1zbaqimav4wfgimpy3nfzl10qj7vyv23rdy2z5z7z93jwbp2rc2j";
+-  # };
+-  src = fetchFromGitHub {
+-    owner = "pwmt";
+-    repo = "zathura-pdf-mupdf";
+-    rev = version;
+-    sha256 = "1m4w4jrybpjmx6pi33a5saxzmfd8rrym2k13jpd1fv543s17d9dy";
 +  src = fetchurl {
-+    url = "https://pwmt.org/projects/zathura/plugins/download/${name}.tar.xz";
-+    sha256 = "1i6cf0vks501cggwvfsl6qb7mdaf3sszdymphimfvnspw810faj5";
-+  };
-+
-+  nativeBuildInputs = [ meson ninja pkgconfig gettext ];
-+  buildInputs = [ libarchive zathura_core girara ];
-+
-+  PKG_CONFIG_ZATHURA_PLUGINDIR = "lib/zathura";
-+
-+  meta = with lib; {
-+    homepage = https://pwmt.org/projects/zathura-cb/;
-+    description = "A zathura CB plugin";
-+    longDescription = ''
-+      The zathura-cb plugin adds comic book support to zathura.
-+      '';
-+    license = licenses.zlib;
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [ geistesk ];
-+  };
-+}
-+
-diff --git a/pkgs/applications/misc/zathura/default.nix b/pkgs/applications/misc/zathura/default.nix
-index 315df5639466..aa371b25804f 100644
---- a/pkgs/applications/misc/zathura/default.nix
-+++ b/pkgs/applications/misc/zathura/default.nix
-@@ -12,16 +12,19 @@ let
-       inherit synctexSupport;
-     };
++    url = "https://pwmt.org/projects/zathura-pdf-mupdf/download/${name}.tar.xz";
++    sha256 = "166d5nz47ixzwj4pixsd5fd9qvjf5v34cdqi3p72vr23pswk2hyn";
+   };
  
--    zathura_pdf_poppler = callPackage ./pdf-poppler { };
-+    zathura_cb = callPackage ./cb { };
-+
-+    zathura_djvu = callPackage ./djvu { };
- 
-     zathura_pdf_mupdf = callPackage ./pdf-mupdf { };
- 
--    zathura_djvu = callPackage ./djvu { };
-+    zathura_pdf_poppler = callPackage ./pdf-poppler { };
- 
-     zathura_ps = callPackage ./ps { };
- 
-     zathuraWrapper = callPackage ./wrapper.nix {
-       plugins = [
-+        zathura_cb
-         zathura_djvu
-         zathura_ps
-         (if useMupdf then zathura_pdf_mupdf else zathura_pdf_poppler)
+   nativeBuildInputs = [ meson ninja pkgconfig ];
