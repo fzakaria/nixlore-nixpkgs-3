@@ -1,15 +1,20 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "sgraf812" <sgraf812@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ima-evm-utils: apply upstream fix for attr-2.4.48 compatibility (19.03)
-Date: Sun, 10 Mar 2019 20:22:04 +0000
-Message-ID: <57289.c471340524@nixpkgs.nixlore.dev>
-In-Reply-To: <57289@nixpkgs.nixlore.dev>
-References: <57289@nixpkgs.nixlore.dev>
+Subject: Can't start X11 in Hyper-V VM because "no screen detected"
+Date: Sun, 10 Mar 2019 20:22:22 +0000
+Message-ID: <57290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57289#issuecomment-471340524
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57290
+X-GitHub-Login: sgraf812
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build ima-evm-utils
+Here's a screenshot of my X.log: https://usercontent.irccloud-cdn.com/file/P368XbTL/X.log.png
+
+I added a RemoteFX Graphics Card to my Hyper-V machine config, to no avail. I played around with the hypervGuest module, but it had no effect.
+
+When I asked around on #nixos, someone suggested a fix for this: I had to add `services.xserver = { modules = [ pkgs.xorg.xf86videofbdev ]; videoDrivers = [ "hyperv_fb" ]; };` and now all is well. The question is: Couldn't hypervGuest do this automatically for me?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/57290
