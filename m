@@ -1,15 +1,17 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] armadillo: 9.200.7 -> 9.200.8
-Date: Sun, 10 Mar 2019 10:42:33 +0000
-Message-ID: <57206.c471276280@nixpkgs.nixlore.dev>
-In-Reply-To: <57206@nixpkgs.nixlore.dev>
-References: <57206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddcutil: 0.9.4 -> 0.9.5
+Date: Sun, 10 Mar 2019 10:53:09 +0000
+Message-ID: <57225.r212597078@nixpkgs.nixlore.dev>
+In-Reply-To: <57225@nixpkgs.nixlore.dev>
+References: <57225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57206#issuecomment-471276280
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57225#pullrequestreview-212597078
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamcofborg build gnss-sdr openmolcas
+Approved.
+
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
