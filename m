@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bdf2psf: 1.189 -> 1.190
-Date: Sun, 10 Mar 2019 14:08:25 +0000
-Message-ID: <57213.merged.1552226905@nixpkgs.nixlore.dev>
-In-Reply-To: <57213@nixpkgs.nixlore.dev>
-References: <57213@nixpkgs.nixlore.dev>
+Subject: Re: fromXML builtin?
+Date: Sun, 10 Mar 2019 14:11:27 +0000
+Message-ID: <57239.c471309668@nixpkgs.nixlore.dev>
+In-Reply-To: <57239@nixpkgs.nixlore.dev>
+References: <57239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57213
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57239#issuecomment-471309668
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aeb707d1a9f5152eee455b16e0d9ba24f25f9102.
+I think that varies.  For Haskell I think Peti runs the thing by hand.  @r-ryantm is fully automated, I suspect.
