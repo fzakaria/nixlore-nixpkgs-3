@@ -1,27 +1,16 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ephemeral: init at 4.2.0
-Date: Sun, 10 Mar 2019 23:00:19 +0000
-Message-ID: <57246.rc264063790@nixpkgs.nixlore.dev>
-In-Reply-To: <57246.patch.9af6e96775c4@nixpkgs.nixlore.dev>
-References: <57246@nixpkgs.nixlore.dev> <57246.patch.9af6e96775c4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-vendor: 0.1.13 -> 0.1.23
+Date: Sun, 10 Mar 2019 23:01:22 +0000
+Message-ID: <57299.c471363183@nixpkgs.nixlore.dev>
+In-Reply-To: <57299@nixpkgs.nixlore.dev>
+References: <57299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57246#discussion_r264063790
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57299#issuecomment-471363183
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/ephemeral/default.nix b/pkgs/applications/networking/browsers/ephemeral/default.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +    ninja
-> +    pantheon.vala
-> +    pkgconfig
-> +    wrapGAppsHook
-> +  ];
-> +
-> +  buildInputs = [
-> +    desktop-file-utils
-
-This is probably a `nativeBuildInputs`.
+Thank you for the contribution!
+Please take a look at https://github.com/NixOS/nixpkgs/pull/57017
