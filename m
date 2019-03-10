@@ -1,15 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Running heavy tests that want servers in checkPhase
-Date: Sun, 10 Mar 2019 17:46:11 +0000
-Message-ID: <57250.c471327608@nixpkgs.nixlore.dev>
-In-Reply-To: <57250@nixpkgs.nixlore.dev>
-References: <57250@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libreoffice: 6.1.4.2 -> 6.1.5.2, 6.2.1.2
+Date: Sun, 10 Mar 2019 17:49:50 +0000
+Message-ID: <57266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57250#issuecomment-471327608
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57266
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What might work is to look at [what the mysql NixOS service does](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/databases/mysql.nix#L279), and to replicate that in the Nix build. The only potential problem I see is that mysql might want to run as root.
+###### Motivation for this change
+
+LibreOffice update.
+
+###### Things done
+
+[x] LibreOffice Still: built and executed on `x86_64-linux` (NixOS-like)
+
+##### Status
+
+This is the latest LibreOffice update — will probably backport to 19.03 because starting a stable cycle with obsolete LibreOffice Still is unfortunate.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57266
+base-commit: 92ec809473e02f34aa756eb9b725266e4d2a7fbf
