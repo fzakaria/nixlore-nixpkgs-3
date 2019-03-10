@@ -1,27 +1,21 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miniflux: add service
-Date: Sun, 10 Mar 2019 04:17:28 +0000
-Message-ID: <56719.rc264022970@nixpkgs.nixlore.dev>
-In-Reply-To: <56719.rc262235022@nixpkgs.nixlore.dev>
-References: <56719@nixpkgs.nixlore.dev> <56719.rc262235022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] buildGoPackage: update Go to version 1.12
+Date: Sun, 10 Mar 2019 07:30:59 +0000
+Message-ID: <56927.r212590467@nixpkgs.nixlore.dev>
+In-Reply-To: <56927@nixpkgs.nixlore.dev>
+References: <56927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56719#discussion_r264022970
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56927#pullrequestreview-212590467
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/miniflux.nix b/nixos/modules/services/web-apps/miniflux.nix
-> @@ -0,0 +1,123 @@
-> [...]
-> +    systemd.services.miniflux = {
-> +      description = "Miniflux service";
-> +      wantedBy = [ "multi-user.target" ];
-> +      requires = [ "postgresql.service" ];
-> +      after = [ "network.target" "postgresql.service" ];
-> +
-> +      serviceConfig = {
-> +        PermissionsStartOnly = true;
+Approved.
 
-There are several ways to achieve this without the PR I mentioned. I will try to get the postgresql PR through as quick as I can, though.
+I'm not a go person, but it seems good.  Upstream claims a very high level of compatibility.
+
+Going through staging should give a little time to fix (unlikely) "disasters", so I don't think we need to wait now for more contributors to notice.
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
