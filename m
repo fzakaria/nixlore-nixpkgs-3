@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "vlaci" <vlaci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] buildGoPackage: update Go to version 1.12
-Date: Sun, 10 Mar 2019 07:31:55 +0000
-Message-ID: <56927.merged.1552203115@nixpkgs.nixlore.dev>
-In-Reply-To: <56927@nixpkgs.nixlore.dev>
-References: <56927@nixpkgs.nixlore.dev>
+Subject: Re: Standard library headers are not found with ccls
+Date: Sun, 10 Mar 2019 09:50:18 +0000
+Message-ID: <56841.c471272812@nixpkgs.nixlore.dev>
+In-Reply-To: <56841@nixpkgs.nixlore.dev>
+References: <56841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56927
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56841#issuecomment-471272812
+X-GitHub-Login: vlaci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c2194113908fdfa30e4618990e6392663015457b.
+It works fine after updating to `19.03beta171516.52565a88187`
