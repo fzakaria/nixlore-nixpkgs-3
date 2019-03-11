@@ -1,23 +1,35 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nixos/redmine: replace imagemagickBig with imagemagick" (#57078)
-Date: Mon, 11 Mar 2019 17:29:19 +0000
-Message-ID: <57371.rc264344781@nixpkgs.nixlore.dev>
-In-Reply-To: <57371.patch.159c018c7ade@nixpkgs.nixlore.dev>
-References: <57371@nixpkgs.nixlore.dev> <57371.patch.159c018c7ade@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kmod: 25 -> 26
+Date: Mon, 11 Mar 2019 17:34:05 +0000
+Message-ID: <57418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57371#discussion_r264344781
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57418
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/redmine.nix b/nixos/modules/services/misc/redmine.nix
-> @@ -266,7 +266,7 @@ in
->        environment.REDMINE_LANG = "en";
->        environment.SCHEMA = "${cfg.stateDir}/cache/schema.db";
->        path = with pkgs; [
-> -        imagemagick
-> +        imagemagickBig
+https://lwn.net/Articles/779249/
 
-Does redmine use features that are only available in `imagemagickBig`?
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57418
+base-commit: 37eba81c7b08ea5456777877de671cd6abcd4c0d
