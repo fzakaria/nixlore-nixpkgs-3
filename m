@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pantheon not working
+Subject: Re: [PATCH 0/1] python37Packages.radio_beam: 0.2 -> 0.3.1
 Date: Mon, 11 Mar 2019 21:54:57 +0000
-Message-ID: <57327.c471750530@nixpkgs.nixlore.dev>
-In-Reply-To: <57327@nixpkgs.nixlore.dev>
-References: <57327@nixpkgs.nixlore.dev>
+Message-ID: <57450.c471750539@nixpkgs.nixlore.dev>
+In-Reply-To: <57450@nixpkgs.nixlore.dev>
+References: <57450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57327#issuecomment-471750530
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57450#issuecomment-471750539
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is not starting the accessibility bus necessary to allow accessibility functions in the greeter? I would consider the unavailability of a11y bus to be a bug.
+Looks good to me.
