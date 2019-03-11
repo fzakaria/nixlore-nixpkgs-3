@@ -1,36 +1,45 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Sarah Brofeldt" <sbrofeldt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pgcli: Patch tests
-Date: Mon, 11 Mar 2019 15:21:55 +0000
-Message-ID: <57402@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pgcli: Patch tests
+Date: Mon, 11 Mar 2019 15:21:56 +0000
+Message-ID: <57402.patch.5471f8d7edbd@nixpkgs.nixlore.dev>
+In-Reply-To: <57402@nixpkgs.nixlore.dev>
+References: <57402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57402/commits/5471f8d7edbd46be0a1dde3e93d746783cd2c944
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Patches the tests until the next pgcli release fixes them
-
-Should be backported to 19.03
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/database/pgcli/default.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57402
-base-commit: 2dd32530797701829c1f4ae44da4f2483e663716
+diff --git a/pkgs/development/tools/database/pgcli/default.nix b/pkgs/development/tools/database/pgcli/default.nix
+index f2346480776c..602eb33fdc1c 100644
+--- a/pkgs/development/tools/database/pgcli/default.nix
++++ b/pkgs/development/tools/database/pgcli/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, python3Packages, fetchFromGitHub }:
++{ lib, python3Packages, fetchFromGitHub, fetchpatch }:
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "pgcli";
+@@ -13,6 +13,16 @@ python3Packages.buildPythonApplication rec {
+     sha256 = "1p4j2dbcfxd3kz86qi519jkqjx1mg5wdgn1gxdjx3lk1vpsd7x04";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      # TODO: Remove with next pgcli release. Fixes TypeError in tests
++      # https://github.com/dbcli/pgcli/pull/1006
++      url = https://github.com/dbcli/pgcli/commit/351135b61ef9ad3184c49a406544708daf589fe3.patch;
++      sha256 = "08131y0lv1v760i0ypcx2hljx066ks93kp96xkv3bycxnavvcl53";
++      excludes = [ "changelog.rst" ];
++    })
++  ];
++
+   propagatedBuildInputs = with python3Packages; [
+     cli-helpers click configobj humanize prompt_toolkit psycopg2
+     pygments sqlparse pgspecial setproctitle keyring
