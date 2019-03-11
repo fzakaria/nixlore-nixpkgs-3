@@ -1,15 +1,18 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: remove carnix from the nixpkgs manual
-Date: Mon, 11 Mar 2019 21:57:13 +0000
-Message-ID: <57235.c471752073@nixpkgs.nixlore.dev>
-In-Reply-To: <57235@nixpkgs.nixlore.dev>
-References: <57235@nixpkgs.nixlore.dev>
+Subject: Re: Pantheon not working
+Date: Mon, 11 Mar 2019 21:59:43 +0000
+Message-ID: <57327.c471753363@nixpkgs.nixlore.dev>
+In-Reply-To: <57327@nixpkgs.nixlore.dev>
+References: <57327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57235#issuecomment-471752073
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57327#issuecomment-471753363
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is not a nixpkgs issue, as @P-E-Meunier elaborated. If you don't like that carnix changed the syntax you should [file an issue for carnix](https://nest.pijul.com/pmeunier/carnix:master/discussions)
+> Is not starting the accessibility bus necessary to allow accessibility functions in the greeter? I would consider the unavailability of a11y bus to be a bug.
+
+I can enable the `Large Font` and `High Contrast` features in that greeter. 
+Are their other one's for that greeter?
