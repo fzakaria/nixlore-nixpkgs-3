@@ -1,15 +1,33 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "573" <573@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: Fixes build with rust 1.33
-Date: Mon, 11 Mar 2019 12:53:47 +0000
-Message-ID: <57175.c471526695@nixpkgs.nixlore.dev>
-In-Reply-To: <57175@nixpkgs.nixlore.dev>
-References: <57175@nixpkgs.nixlore.dev>
+Subject: nix-build Cargo.nix fails
+Date: Mon, 11 Mar 2019 13:01:21 +0000
+Message-ID: <57379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57175#issuecomment-471526695
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57379
+X-GitHub-Login: 573
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well the point was that the ESR release probably still fails to build with the bumped rustc. I did not expect so many intermediate packages to still be built. That is also what I was trying to hint to in my previous comments. We can not just apply that patch for `firefox` but also `firefox-esr-60` will need some mangling with the build pieces (until Mozilla releases a version that is fixed).
+## Issue description
+
+Running `nix-build Cargo.nix -A hello` following the "User's Guide to the Rust Infrastructure" in Nix Manual fails regarding pkg-config (https://gist.github.com/573/bfed92ee79c7658708557618c93f3786#file-logfile-L91) although "missing library" is installed (https://gist.github.com/573/bfed92ee79c7658708557618c93f3786#file-logfile-L115).
+
+### Steps to reproduce
+
+https://gist.github.com/573/bfed92ee79c7658708557618c93f3786#file-readme-md
+
+## Technical details
+
+> $ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.4.0-17134-Microsoft, Arch Linux, noversion`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.2.1`
+ - channels(dkahlenberg): `"nixpkgs-19.03pre167327.11cf7d6e1ff"`
+ - nixpkgs: `/home/dkahlenberg/.nix-defexpr/channels/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/57379
