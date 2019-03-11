@@ -1,36 +1,24 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postfix: 3.4.0 -> 3.4.3
-Date: Mon, 11 Mar 2019 11:04:14 +0000
-Message-ID: <57368.patch.d8dc5447ecc1@nixpkgs.nixlore.dev>
-In-Reply-To: <57368@nixpkgs.nixlore.dev>
-References: <57368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lsd: init at 0.13.0
+Date: Mon, 11 Mar 2019 11:07:20 +0000
+Message-ID: <57116.c471496915@nixpkgs.nixlore.dev>
+In-Reply-To: <57116@nixpkgs.nixlore.dev>
+References: <57116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57368/commits/d8dc5447ecc1a844ff3a185e93910b12dda77859
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57116#issuecomment-471496915
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mail/postfix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks for your review!
 
-diff --git a/pkgs/servers/mail/postfix/default.nix b/pkgs/servers/mail/postfix/default.nix
-index 33443552f601..4c1420b1ae20 100644
---- a/pkgs/servers/mail/postfix/default.nix
-+++ b/pkgs/servers/mail/postfix/default.nix
-@@ -26,11 +26,11 @@ in stdenv.mkDerivation rec {
- 
-   name = "postfix-${version}";
- 
--  version = "3.4.0";
-+  version = "3.4.3";
- 
-   src = fetchurl {
-     url = "ftp://ftp.cs.uu.nl/mirror/postfix/postfix-release/official/${name}.tar.gz";
--    sha256 = "1sgy9apffi6daf3zsmkg8b3wzbhz8x9j7pr45mvqsf2hwm1ds6sr";
-+    sha256 = "1c4ga3p0jshs9xyfq07j6jl9hj42p47q6nbmy42cijax90bhayz3";
-   };
- 
-   nativeBuildInputs = [ makeWrapper m4 ];
+> However they didn't work with zsh or fish.
+
+I used the completions paths which are commonly used in other nix expressions:
+https://github.com/nixos/nixpkgs/blob/c08f80839fc2dda8bfde1f4fd08b08d0403ae487/pkgs/applications/misc/ddgr/default.nix#L21-L24
+https://github.com/nixos/nixpkgs/blob/c08f80839fc2dda8bfde1f4fd08b08d0403ae487/pkgs/tools/misc/fd/default.nix#L21-L24
+
+I personally use bash, but I've tested on zsh and seems to be working
+![image](https://user-images.githubusercontent.com/65531/54119339-14e8de00-43c3-11e9-87b5-8311719a5618.png)
