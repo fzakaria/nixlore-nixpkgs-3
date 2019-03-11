@@ -1,56 +1,35 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: turses crashes when config file exists
-Date: Mon, 11 Mar 2019 22:34:58 +0000
-Message-ID: <57460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing: 1.0.1 -> 1.1.0
+Date: Mon, 11 Mar 2019 22:35:25 +0000
+Message-ID: <57364.c471767098@nixpkgs.nixlore.dev>
+In-Reply-To: <57364@nixpkgs.nixlore.dev>
+References: <57364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57460
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57364#issuecomment-471767098
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-If you start `turses` without a config file, then it starts fine. But when later you exit it and start again, then it crashes with:
+that is odd, I get the same hashes with nix-prefetch-git
 ```
-Traceback (most recent call last):
-  File "/nix/store/sq21f09xlsm7bjd6vrihl9zg49alsvpr-python3.6-turses-0.3.1/bin/.turses-wrapped", line 12, in <module>
-    sys.exit(main())
-  File "/nix/store/sq21f09xlsm7bjd6vrihl9zg49alsvpr-python3.6-turses-0.3.1/lib/python3.6/site-packages/turses/cli.py", line 146, in main
-    configuration.load()
-  File "/nix/store/sq21f09xlsm7bjd6vrihl9zg49alsvpr-python3.6-turses-0.3.1/lib/python3.6/site-packages/turses/config.py", line 504, in load
-    self._init_config()
-  File "/nix/store/sq21f09xlsm7bjd6vrihl9zg49alsvpr-python3.6-turses-0.3.1/lib/python3.6/site-packages/turses/config.py", line 513, in _init_config
-    self.parse_config_file(self.config_file)
-  File "/nix/store/sq21f09xlsm7bjd6vrihl9zg49alsvpr-python3.6-turses-0.3.1/lib/python3.6/site-packages/turses/config.py", line 716, in parse_config_file
-    self._parse_styles(conf)
-  File "/nix/store/sq21f09xlsm7bjd6vrihl9zg49alsvpr-python3.6-turses-0.3.1/lib/python3.6/site-packages/turses/config.py", line 760, in _parse_styles
-    conf.get(SECTION_STYLES, style), 'utf-8')
-TypeError: decoding str is not supported
+$ nix-prefetch-git https://github.com/oschwald/geoip2-golang --rev v1.1.0 2>/dev/null
+{
+  "url": "https://github.com/oschwald/geoip2-golang",
+  "rev": "5b1dc16861f81d05d9836bb21c2d0d65282fc0b8",
+  "date": "2017-04-23T14:58:58-07:00",
+  "sha256": "0v698bzs8lb59cqpsa9cf4sl8rdsvnnmaravhbfn6g6i511ppclr",
+  "fetchSubmodules": false
+}
 ```
-This error was fixed in https://github.com/louipc/turses/commit/be0961b51f502d49fd9e2e5253ac130e543a31c7?diff=split but it's not part of tool official releases. (Note that the original upstream repo no longer exists; so we should switch to `louipc` fork of it.
-
-### Steps to reproduce
-1. nix-env -f . -i python3.6-turses
-2. turses
-3. close it with "q".
-4. turses
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
 ```
-[ihar@dell:~/git/nixpkgs]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.105, NixOS, 18.09.2317.18fec2687c0 (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.3`
- - channels(root): `"nixos-18.09.2317.18fec2687c0"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+$ nix-prefetch-git https://github.com/oschwald/maxminddb-golang --rev 26fe5ace1c70 2>/dev/null
+{
+  "url": "https://github.com/oschwald/maxminddb-golang",
+  "rev": "26fe5ace1c706491c2936119e1dc69c1a9c04d7f",
+  "date": "2017-09-01T06:40:56-07:00",
+  "sha256": "1i6d935f3cv9djpjvc2ibh8aps8jqvg454b9pkwg2h98al759ggk",
+  "fetchSubmodules": false
+}
 ```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/57460
