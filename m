@@ -1,241 +1,66 @@
-From: "Tadeo Kondrak" <me@tadeo.ca>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/sway: remove; nixos/sway-beta: rename to sway
-Date: Mon, 11 Mar 2019 16:37:57 +0000
-Message-ID: <57413.patch.160bc4cfb9c0@nixpkgs.nixlore.dev>
-In-Reply-To: <57413@nixpkgs.nixlore.dev>
-References: <57413@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] sway: Switch to 1.0
+Date: Mon, 11 Mar 2019 16:39:33 +0000
+Message-ID: <57414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57413/commits/160bc4cfb9c02a62a034a513110735797f228dbe
-X-GitHub-Login: tadeokondrak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57414
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/module-list.nix        |  1 -
- nixos/modules/programs/sway-beta.nix | 91 ----------------------------
- nixos/modules/programs/sway.nix      | 57 +++++++++--------
- 3 files changed, 28 insertions(+), 121 deletions(-)
- delete mode 100644 nixos/modules/programs/sway-beta.nix
+#### First commit (moves sway-beta to sway)
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 032452428f18..2c7b15e65c49 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -129,7 +129,6 @@
-   ./programs/sysdig.nix
-   ./programs/systemtap.nix
-   ./programs/sway.nix
--  ./programs/sway-beta.nix
-   ./programs/thefuck.nix
-   ./programs/tmux.nix
-   ./programs/udevil.nix
-diff --git a/nixos/modules/programs/sway-beta.nix b/nixos/modules/programs/sway-beta.nix
-deleted file mode 100644
-index 3c235de0ce63..000000000000
---- a/nixos/modules/programs/sway-beta.nix
-+++ /dev/null
-@@ -1,91 +0,0 @@
--{ config, pkgs, lib, ... }:
--
--with lib;
--
--let
--  cfg = config.programs.sway-beta;
--  swayPackage = cfg.package;
--
--  swayWrapped = pkgs.writeShellScriptBin "sway" ''
--    set -o errexit
--
--    if [ ! "$_SWAY_WRAPPER_ALREADY_EXECUTED" ]; then
--      export _SWAY_WRAPPER_ALREADY_EXECUTED=1
--      ${cfg.extraSessionCommands}
--    fi
--
--    if [ "$DBUS_SESSION_BUS_ADDRESS" ]; then
--      export DBUS_SESSION_BUS_ADDRESS
--      exec ${swayPackage}/bin/sway "$@"
--    else
--      exec ${pkgs.dbus}/bin/dbus-run-session ${swayPackage}/bin/sway "$@"
--    fi
--  '';
--  swayJoined = pkgs.symlinkJoin {
--    name = "sway-joined";
--    paths = [ swayWrapped swayPackage ];
--  };
--in {
--  options.programs.sway-beta = {
--    enable = mkEnableOption ''
--      Sway, the i3-compatible tiling Wayland compositor. This module will be removed after the final release of Sway 1.0
--    '';
--
--    package = mkOption {
--      type = types.package;
--      default = pkgs.sway-beta;
--      defaultText = "pkgs.sway-beta";
--      description = ''
--        The package to be used for `sway`.
--      '';
--    };
--
--    extraSessionCommands = mkOption {
--      type = types.lines;
--      default = "";
--      example = ''
--        export SDL_VIDEODRIVER=wayland
--        # needs qt5.qtwayland in systemPackages
--        export QT_QPA_PLATFORM=wayland
--        export QT_WAYLAND_DISABLE_WINDOWDECORATION="1"
--        # Fix for some Java AWT applications (e.g. Android Studio),
--        # use this if they aren't displayed properly:
--        export _JAVA_AWT_WM_NONREPARENTING=1
--      '';
--      description = ''
--        Shell commands executed just before Sway is started.
--      '';
--    };
--
--    extraPackages = mkOption {
--      type = with types; listOf package;
--      default = with pkgs; [
--        swaylock swayidle
--        xwayland rxvt_unicode dmenu
--      ];
--      defaultText = literalExample ''
--        with pkgs; [ swaylock swayidle xwayland rxvt_unicode dmenu ];
--      '';
--      example = literalExample ''
--        with pkgs; [
--          xwayland
--          i3status i3status-rust
--          termite rofi light
--        ]
--      '';
--      description = ''
--        Extra packages to be installed system wide.
--      '';
--    };
--  };
--
--  config = mkIf cfg.enable {
--    environment.systemPackages = [ swayJoined ] ++ cfg.extraPackages;
--    security.pam.services.swaylock = {};
--    hardware.opengl.enable = mkDefault true;
--    fonts.enableDefaultFonts = mkDefault true;
--    programs.dconf.enable = mkDefault true;
--  };
--
--  meta.maintainers = with lib.maintainers; [ gnidorah primeos colemickens ];
--}
-diff --git a/nixos/modules/programs/sway.nix b/nixos/modules/programs/sway.nix
-index b3847db8cd9c..f636c5aab84b 100644
---- a/nixos/modules/programs/sway.nix
-+++ b/nixos/modules/programs/sway.nix
-@@ -4,7 +4,7 @@ with lib;
- 
- let
-   cfg = config.programs.sway;
--  swayPackage = pkgs.sway;
-+  swayPackage = cfg.package;
- 
-   swayWrapped = pkgs.writeShellScriptBin "sway" ''
-     set -o errexit
-@@ -16,9 +16,9 @@ let
- 
-     if [ "$DBUS_SESSION_BUS_ADDRESS" ]; then
-       export DBUS_SESSION_BUS_ADDRESS
--      exec sway-setcap "$@"
-+      exec ${swayPackage}/bin/sway "$@"
-     else
--      exec ${pkgs.dbus}/bin/dbus-run-session sway-setcap "$@"
-+      exec ${pkgs.dbus}/bin/dbus-run-session ${swayPackage}/bin/sway "$@"
-     fi
-   '';
-   swayJoined = pkgs.symlinkJoin {
-@@ -28,22 +28,29 @@ let
- in {
-   options.programs.sway = {
-     enable = mkEnableOption ''
--      the tiling Wayland compositor Sway. After adding yourself to the "sway"
--      group you can manually launch Sway by executing "sway" from a terminal.
--      If you call "sway" with any parameters the extraSessionCommands won't be
--      executed and Sway won't be launched with dbus-launch'';
-+      Sway, the i3-compatible tiling Wayland compositor.
-+    '';
-+
-+    package = mkOption {
-+      type = types.package;
-+      default = pkgs.sway;
-+      defaultText = "pkgs.sway";
-+      description = ''
-+        The package to be used for `sway`.
-+      '';
-+    };
- 
-     extraSessionCommands = mkOption {
-       type = types.lines;
-       default = "";
-       example = ''
--        # Define a keymap (US QWERTY is the default)
--        export XKB_DEFAULT_LAYOUT=de,us
--        export XKB_DEFAULT_VARIANT=nodeadkeys
--        export XKB_DEFAULT_OPTIONS=grp:alt_shift_toggle,caps:escape
--        # Change the Keyboard repeat delay and rate
--        export WLC_REPEAT_DELAY=660
--        export WLC_REPEAT_RATE=25
-+        export SDL_VIDEODRIVER=wayland
-+        # needs qt5.qtwayland in systemPackages
-+        export QT_QPA_PLATFORM=wayland
-+        export QT_WAYLAND_DISABLE_WINDOWDECORATION="1"
-+        # Fix for some Java AWT applications (e.g. Android Studio),
-+        # use this if they aren't displayed properly:
-+        export _JAVA_AWT_WM_NONREPARENTING=1
-       '';
-       description = ''
-         Shell commands executed just before Sway is started.
-@@ -53,14 +60,17 @@ in {
-     extraPackages = mkOption {
-       type = with types; listOf package;
-       default = with pkgs; [
--        i3status xwayland rxvt_unicode dmenu
-+        swaylock swayidle
-+        xwayland rxvt_unicode dmenu
-       ];
-       defaultText = literalExample ''
--        with pkgs; [ i3status xwayland rxvt_unicode dmenu ];
-+        with pkgs; [ swaylock swayidle xwayland rxvt_unicode dmenu ];
-       '';
-       example = literalExample ''
-         with pkgs; [
--          i3lock light termite
-+          xwayland
-+          i3status i3status-rust
-+          termite rofi light
-         ]
-       '';
-       description = ''
-@@ -71,22 +81,11 @@ in {
- 
-   config = mkIf cfg.enable {
-     environment.systemPackages = [ swayJoined ] ++ cfg.extraPackages;
--    security.wrappers.sway = {
--      program = "sway-setcap";
--      source = "${swayPackage}/bin/sway";
--      capabilities = "cap_sys_ptrace,cap_sys_tty_config=eip";
--      owner = "root";
--      group = "sway";
--      permissions = "u+rx,g+rx";
--    };
--
--    users.groups.sway = {};
-     security.pam.services.swaylock = {};
--
-     hardware.opengl.enable = mkDefault true;
-     fonts.enableDefaultFonts = mkDefault true;
-     programs.dconf.enable = mkDefault true;
-   };
- 
--  meta.maintainers = with lib.maintainers; [ gnidorah primeos ];
-+  meta.maintainers = with lib.maintainers; [ gnidorah primeos colemickens ];
- }
+This is the result of executing:
+git mv -f pkgs/applications/window-managers/sway/beta.nix pkgs/applications/window-managers/sway/default.nix
+git mv -f nixos/modules/programs/sway-beta.nix nixos/modules/programs/sway.nix
+
+And removing sway-beta from the following files:
+pkgs/top-level/all-packages.nix
+nixos/modules/module-list.nix
+
+#### Second commit (manual changes)
+
+Should be a separate commit to keep the history readable.
+
+#### TODOs
+
+- [x] Compare modules. Do we need a release-notes entry? -> There are a few breaking changes but Sway is probably not relevant enough and most users probably already use 1.0 or can easily update their configuration.
+  - `sway-beta` introduced a package option.
+  - The new module does not need any capabilities anymore and drops the `sway` group.
+  - The keymap may now be specified withing Sway's configuration file (TODO: Does `XKB_DEFAULT_*` still work?)
+  - `WLC_REPEAT_*` will most likely not work anymore.
+  - We've removed `i3status` by default, this can break setups (should we re-add it?).
+  - `swaylock` and `swayidle` are now separate packages.
+  - From the [upstream release notes](https://github.com/swaywm/sway/releases/tag/1.0):
+    - We have completely overhauled the codebase. Some behaviors were changed to match i3 behavior, in breaking ways. There are likely many bugs we don't know about. Your millage may vary.
+    - swaygrab has been removed. For screenshots, try grim, and for video capture try wlstream
+    - Experimental Nvidia support has been deprecated since its inception, and has now been removed entirely. Please use nouveau and consider future purchases from GPU vendors that support open source. Other proprietary drivers are also unsupported.
+    - swaylock is now distributed separately
+    - swayidle, a new idle management daemon, is available separately
+- [ ] Backport to 19.03.
+- [ ] Test different setups / collect feedback - are our current defaults ok?
+- [x] Wait for an official patch to fix the build. -> Official patch is now applied.
+- [x] Verify that `security.d/00-defaults` works correctly and review `sway-security`. -> `security.d` is irrelevant ATM ([source](https://github.com/swaywm/sway/blob/2510e3df384d9ab7b27e66c27371ec44606f5d8e/sway/config.c#L418)) and the `sway-security` man page is not in 1.0. (`config.d` is also empty.)
+- [x] cc @gnidorah @Synthetica9 @colemickens
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57414
+base-commit: 128d96e3c354770f44cd4ea2f93815ab66a49655
