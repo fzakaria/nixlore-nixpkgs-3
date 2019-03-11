@@ -1,32 +1,33 @@
-From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos dwm: start user installed dwm if available
-Date: Mon, 11 Mar 2019 19:22:30 +0000
-Message-ID: <57434.patch.9f7f16cd7b0c@nixpkgs.nixlore.dev>
-In-Reply-To: <57434@nixpkgs.nixlore.dev>
-References: <57434@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] findnewest: init at 0.3
+Date: Mon, 11 Mar 2019 19:39:53 +0000
+Message-ID: <57435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57434/commits/9f7f16cd7b0c7fc13119b72135e15807b70599af
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57435
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-dwm has no configuration file. The user has to install his own version.
----
- nixos/modules/services/x11/window-managers/dwm.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/x11/window-managers/dwm.nix b/nixos/modules/services/x11/window-managers/dwm.nix
-index a74bfce097de..7777913ce1e6 100644
---- a/nixos/modules/services/x11/window-managers/dwm.nix
-+++ b/nixos/modules/services/x11/window-managers/dwm.nix
-@@ -25,7 +25,7 @@ in
-       { name = "dwm";
-         start =
-           ''
--            ${pkgs.dwm}/bin/dwm &
-+            dwm &
-             waitPID=$!
-           '';
-       };
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57435
+base-commit: c6ed0f964bdfb322fc19f1b2bb1f787119f54738
