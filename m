@@ -1,19 +1,15 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "elohmeier" <elohmeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell developPackage error: creating directory '/nix/var
-Date: Sun, 10 Mar 2019 17:19:00 +0000
-Message-ID: <45775.c471325338@nixpkgs.nixlore.dev>
-In-Reply-To: <45775@nixpkgs.nixlore.dev>
-References: <45775@nixpkgs.nixlore.dev>
+Subject: Re: vim_configurable starts XQuartz on startup on darwin
+Date: Mon, 11 Mar 2019 11:10:21 +0000
+Message-ID: <45883.c471497724@nixpkgs.nixlore.dev>
+In-Reply-To: <45883@nixpkgs.nixlore.dev>
+References: <45883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45775#issuecomment-471325338
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45883#issuecomment-471497724
+X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got this error for a different reason.
-
-I had my Haskell package named differently (e.g. `nix-batch`) from the directory it was in (e.g. `nix-batch-hs`)
-
-I read the code and realised it expects the directory to be named the same. In my case I just renamed the directory.
+Is there already a workaround to this problem?
