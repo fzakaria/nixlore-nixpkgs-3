@@ -1,15 +1,15 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] octave: 4.4.1 -> 5.1.0
-Date: Mon, 11 Mar 2019 10:02:32 +0000
-Message-ID: <56842.merged.1552298552@nixpkgs.nixlore.dev>
-In-Reply-To: <56842@nixpkgs.nixlore.dev>
-References: <56842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRustPackage: Allow pname attribute
+Date: Mon, 11 Mar 2019 10:08:01 +0000
+Message-ID: <56634.merged.1552298881@nixpkgs.nixlore.dev>
+In-Reply-To: <56634@nixpkgs.nixlore.dev>
+References: <56634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56842
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56634
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c03e90831b3ea8df334d12b7b81f8528e033105.
+Merged into master as cd498f7c802d7322d8e92298c1a84f93c054eaf7.
