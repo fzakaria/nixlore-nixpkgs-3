@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] chromium (72): Add hardware video decoding using VAAPI
-Date: Mon, 11 Mar 2019 03:51:28 +0000
-Message-ID: <56973.c471395772@nixpkgs.nixlore.dev>
-In-Reply-To: <56973@nixpkgs.nixlore.dev>
-References: <56973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wireshark: 2.6.6 -> 3.0.1 [RDY]
+Date: Mon, 11 Mar 2019 03:58:49 +0000
+Message-ID: <56776.c471396766@nixpkgs.nixlore.dev>
+In-Reply-To: <56776@nixpkgs.nixlore.dev>
+References: <56776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56973#issuecomment-471395772
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56776#issuecomment-471396766
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bendlas AFAIK, the VDPAU-VAAPI-translation is somewhat buggy, which is why it isn't generally included.
+callout to darwin users to break the cycle ref
