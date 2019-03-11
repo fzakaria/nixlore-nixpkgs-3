@@ -1,33 +1,40 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.WakaTime.vscode-wakatime: 1.2.7 -> 1.2.13
-Date: Mon, 11 Mar 2019 01:49:54 +0000
-Message-ID: <57325@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.WakaTime.vscode-wakatime: 1.2.7 -> 1.2.13
+Date: Mon, 11 Mar 2019 01:49:55 +0000
+Message-ID: <57325.patch.7e335a37d0cb@nixpkgs.nixlore.dev>
+In-Reply-To: <57325@nixpkgs.nixlore.dev>
+References: <57325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57325/commits/7e335a37d0cbc2f31240bea34109a18b23d8aebb
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/vscode-extensions/wakatime/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57325
-base-commit: d4559c372d99a84b6aec5d4b679e1248078bc44a
+diff --git a/pkgs/misc/vscode-extensions/wakatime/default.nix b/pkgs/misc/vscode-extensions/wakatime/default.nix
+index df69cb7065ba..746eeef83668 100644
+--- a/pkgs/misc/vscode-extensions/wakatime/default.nix
++++ b/pkgs/misc/vscode-extensions/wakatime/default.nix
+@@ -8,13 +8,13 @@ in
+     mktplcRef = {
+       name = "vscode-wakatime";
+       publisher = "WakaTime";
+-      version = "1.2.7";
+-      sha256 = "1z1l9jbx7y7y643qxp76bxkpik4kbcqkw1492s11mrflqlfasyfn";
++      version = "1.2.13";
++      sha256 = "0zidlc1flgw8h9l5ph98xh6anxhggk4vpmq6k1k2sfzrrjypymgf";
+     };
+ 
+     postPatch = ''
+-      mkdir -p dist/wakatime-master
+-      cp -rt dist/wakatime-master --no-preserve=all ${wakatime}/lib/python*/site-packages/wakatime
++      mkdir -p wakatime-master
++      cp -rt wakatime-master --no-preserve=all ${wakatime}/lib/python*/site-packages/wakatime
+     '';
+ 
+     meta = with stdenv.lib; {
