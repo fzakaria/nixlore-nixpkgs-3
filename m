@@ -1,17 +1,17 @@
-From: "smaret" <smaret@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pythonPackages.aplpy: init at 2.0.3
-Date: Mon, 11 Mar 2019 20:02:42 +0000
-Message-ID: <55711.c471701240@nixpkgs.nixlore.dev>
-In-Reply-To: <55711@nixpkgs.nixlore.dev>
-References: <55711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thinkfan: 0.9.3 -> 1.0.1
+Date: Mon, 11 Mar 2019 20:04:03 +0000
+Message-ID: <55895.c471702033@nixpkgs.nixlore.dev>
+In-Reply-To: <55895@nixpkgs.nixlore.dev>
+References: <55895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55711#issuecomment-471701240
-X-GitHub-Login: smaret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55895#issuecomment-471702033
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I finally managed to get the sandbox working on Darwin 🎉
+Hi @geekware ! Thanks for your contribution so far. Do you need any specific assistance getting this wrapped up?
 
-The download error was caused by an automatic update of the `astropy-helpers` module during the setup. I've patched the `setup.cfg` to fix it. The build log looks good now.
+The suggestions above can be incorporated by amending and force pushing your commit on your branch. :)
