@@ -1,15 +1,16 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] WIP: update monero to v0.14.0.2
-Date: Mon, 11 Mar 2019 09:02:19 +0000
-Message-ID: <57247.c471456561@nixpkgs.nixlore.dev>
-In-Reply-To: <57247@nixpkgs.nixlore.dev>
-References: <57247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gifski: init at 0.8.7
+Date: Mon, 11 Mar 2019 09:15:48 +0000
+Message-ID: <57347.c471460809@nixpkgs.nixlore.dev>
+In-Reply-To: <57347@nixpkgs.nixlore.dev>
+References: <57347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57247#issuecomment-471456561
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57347#issuecomment-471460809
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the meantime you can grab the updated patch [here](https://github.com/NixOS/nixpkgs/blob/198c554b97fdf3d4122ca155d39ac82e4b170e0c/pkgs/applications/altcoins/monero-gui/move-log-file.patch) and fix the build.
+Let's check darwin build
+@GrahamcOfBorg build gifski
