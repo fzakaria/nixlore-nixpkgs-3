@@ -1,86 +1,123 @@
-From: "Rodney Lorrimar" <dev@rodney.id.au>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pythonPackages.aioresponses: init at 0.6.0
-Date: Mon, 11 Mar 2019 23:35:15 +0000
-Message-ID: <57469.patch.8b4269bc1e16@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python.pkgs.zeep: enable tests for python3
+Date: Mon, 11 Mar 2019 23:35:16 +0000
+Message-ID: <57469.patch.b716b4d7324a@nixpkgs.nixlore.dev>
 In-Reply-To: <57469@nixpkgs.nixlore.dev>
 References: <57469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57469/commits/8b4269bc1e167a3a69e9fb28724d25d02d127efb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57469/commits/b716b4d7324a215c4f65e9b0ceb64e7124bbb73e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aioresponses/default.nix   | 47 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/aioresponses/default.nix
+ .../python-modules/zeep/default.nix           | 55 ++++++-------------
+ 1 file changed, 17 insertions(+), 38 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioresponses/default.nix b/pkgs/development/python-modules/aioresponses/default.nix
-new file mode 100644
-index 000000000000..55120ad58038
---- /dev/null
-+++ b/pkgs/development/python-modules/aioresponses/default.nix
-@@ -0,0 +1,47 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, pythonOlder
-+, pbr
+diff --git a/pkgs/development/python-modules/zeep/default.nix b/pkgs/development/python-modules/zeep/default.nix
+index 45e9fc01def6..0513183d484c 100644
+--- a/pkgs/development/python-modules/zeep/default.nix
++++ b/pkgs/development/python-modules/zeep/default.nix
+@@ -1,26 +1,27 @@
+ { fetchPypi
+ , lib
+ , buildPythonPackage
+-, python
+ , isPy3k
+ , appdirs
++, attrs
+ , cached-property
+ , defusedxml
+ , isodate
+ , lxml
+-, pytz
++, requests
+ , requests_toolbelt
+ , six
++, pytz
++, tornado
 +, aiohttp
-+, ddt
-+, asynctest
-+, pytest
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "aioresponses";
-+  version = "0.6.0";
-+  disabled = pythonOlder "3.5";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0ii1jiwb8qa2y8cqa1zqn7mjax9l8bpf16k4clv616mxw1l0bvs6";
-+  };
-+
-+  nativeBuildInputs = [
-+    pbr
-+  ];
-+
-+  propagatedBuildInputs = [
-+    aiohttp
-+  ];
-+
+ # test dependencies
+ , freezegun
+ , mock
+-, nose
+ , pretend
+-, pytest
++, pytest_3
+ , pytestcov
+ , requests-mock
+-, tornado
+-, attrs
++, aioresponses
+ }:
+ 
+ buildPythonPackage rec {
+@@ -33,56 +34,34 @@ buildPythonPackage rec {
+   };
+ 
+   propagatedBuildInputs = [
+-    attrs
+     appdirs
++    attrs
+     cached-property
+     defusedxml
+     isodate
+     lxml
+-    pytz
++    requests
+     requests_toolbelt
+     six
+-  ];
+-
+-  # testtools dependency not supported for py3k
+-  doCheck = !isPy3k;
++    pytz
+ 
+-  checkInputs = [
++    # optional requirements
+     tornado
+-  ];
++  ] ++ lib.optional isPy3k aiohttp;
+ 
+-  buildInputs = if isPy3k then [] else [
 +  checkInputs = [
-+    asynctest
-+    ddt
-+    pytest
-+  ];
-+
-+  # Skip a test which makes requests to httpbin.org
-+  checkPhase = ''
-+    pytest -k "not test_address_as_instance_of_url_combined_with_pass_through"
-+  '';
-+
-+  meta = {
-+    description = "A helper to mock/fake web requests in python aiohttp package";
-+    homepage = https://github.com/pnuckowski/aioresponses;
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ rvl ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d3ec3961f7e2..b9bc41f381d4 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -921,6 +921,8 @@ in {
+     freezegun
+     mock
+-    nose
+     pretend
+-    pytest
+     pytestcov
++    pytest_3
+     requests-mock
+-  ];
+-
+-  patchPhase = ''
+-    # remove overly strict bounds and lint requirements
+-    sed -e "s/freezegun==.*'/freezegun'/" \
+-        -e "s/pytest-cov==.*'/pytest-cov'/" \
+-        -e "s/'isort.*//" \
+-        -e "s/'flake8.*//" \
+-        -i setup.py
+-
+-    # locale.preferredencoding() != 'utf-8'
+-    sed -e "s/xsd', 'r')/xsd', 'r', encoding='utf-8')/" -i tests/*.py
+-
+-    # cache defaults to home directory, which doesn't exist
+-    sed -e "s|SqliteCache()|SqliteCache(path='./zeeptest.db')|" \
+-        -i tests/test_transports.py
+-
+-    # requires xmlsec python module
+-    rm tests/test_wsse_signature.py
+-  '';
++  ] ++ lib.optional isPy3k aioresponses;
  
-   aioprocessing = callPackage ../development/python-modules/aioprocessing { };
+   checkPhase = ''
+     runHook preCheck
+-    ${python.interpreter} -m pytest tests
++    # ignored tests requires xmlsec python module
++    HOME=$(mktemp -d) pytest tests --ignore tests/test_wsse_signature.py
+     runHook postCheck
+   '';
  
-+  aioresponses = callPackage ../development/python-modules/aioresponses { };
-+
-   aiorpcx = callPackage ../development/python-modules/aiorpcx { };
- 
-   aiounifi = callPackage ../development/python-modules/aiounifi { };
