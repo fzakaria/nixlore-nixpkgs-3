@@ -1,21 +1,17 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clang does not add executable rights to an existing output file on macOS
-Date: Mon, 11 Mar 2019 22:50:15 +0000
-Message-ID: <57120.c471771267@nixpkgs.nixlore.dev>
-In-Reply-To: <57120@nixpkgs.nixlore.dev>
-References: <57120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing: 1.0.1 -> 1.1.0
+Date: Mon, 11 Mar 2019 22:57:01 +0000
+Message-ID: <57364.c471773310@nixpkgs.nixlore.dev>
+In-Reply-To: <57364@nixpkgs.nixlore.dev>
+References: <57364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57120#issuecomment-471771267
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57364#issuecomment-471773310
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cctools is released by Apple as free software so we don't think there is any issue there. Our usage of some SDKs like Cocoa and Foundation is a legitimate concern though.
+I ran `nix-build ~/nixpkgs -A syncthing` on my local checkout of this PR branch as usual without prefetching, and got the same hash mismatches as @bachp.  x86_64-linux here.
 
-There are other benefits besides the licensing issue though. Because we build the toolchain ourselves, we aren't tied to the often out-of-date toolchain that is preinstalled on macOS. The user doesn't even need CommandLineTools or Xcode.app installed, because the whole toolchain is free software and they can just download it from the binary cache. We don't have to rely on the user having the right Xcode version installed before we can compile things.
-
-I definitely want Nix on macOS to be production ready. For things like C/C++ and Haskell I would hesitantly say it is but other languages there is definitely a lot of work to do. I definitely understand the frustration with the differences from the official Apple SDK though.
-
-In this case, I'm not sure if using the official SDK would completely fix the issue. If you had a pre-APFS Xcode version installed and updated to High Sierra you would see this problem too.
+I recall seeing similar issues in the past which turned out to be caused by differences of macOS vs linux file systems (case-sensitive vs. non-case-sensitive).  Could this be the cause here? If you have access to both a mac and a linux box you can have a look...
