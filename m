@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sway: Switch to 1.0
-Date: Mon, 11 Mar 2019 22:59:32 +0000
-Message-ID: <57414.rc264463997@nixpkgs.nixlore.dev>
-In-Reply-To: <57414.patch.578fe3f5a02f@nixpkgs.nixlore.dev>
-References: <57414@nixpkgs.nixlore.dev> <57414.patch.578fe3f5a02f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lightdm_gtk_greeter: cleanup
+Date: Mon, 11 Mar 2019 23:01:32 +0000
+Message-ID: <57462.c471774464@nixpkgs.nixlore.dev>
+In-Reply-To: <57462@nixpkgs.nixlore.dev>
+References: <57462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57414#discussion_r264463997
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57462#issuecomment-471774464
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/sway/default.nix b/pkgs/applications/window-managers/sway/default.nix
-> @@ -1,40 +1,57 @@
-> [...]
-> +{ stdenv, fetchFromGitHub, fetchpatch
-> +, meson, ninja
-> +, pkgconfig, scdoc
-> +, wayland, libxkbcommon, pcre, json_c, dbus, libevdev
-> +, pango, cairo, libinput, libcap, pam, gdk_pixbuf
-> +, wlroots, wayland-protocols
->  , buildDocs ? true
->  }:
-
-Can we just build the docs unconditionally into a separate output?
+Ran the gnome3 test and the lightdm test with success
