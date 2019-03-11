@@ -1,30 +1,29 @@
-From: "Travis A. Everett" <travis.a.everett@gmail.com>
+From: "nathantalewis" <nathantalewis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pdfgrep: relax platform from linux to unix
-Date: Mon, 11 Mar 2019 20:29:18 +0000
-Message-ID: <57444.patch.95aef953225b@nixpkgs.nixlore.dev>
-In-Reply-To: <57444@nixpkgs.nixlore.dev>
-References: <57444@nixpkgs.nixlore.dev>
+Subject: gnucash: No suitable backend for sqlite save files
+Date: Mon, 11 Mar 2019 20:29:31 +0000
+Message-ID: <57445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57444/commits/95aef953225b0a81e00d0a30dab7bac45cb2cb22
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57445
+X-GitHub-Login: nathantalewis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/typesetting/pdfgrep/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Issue description
+Using gnucash-3.2, I am trying to open a save file that is in the sqlite format. I get a `No suitable backend was found for <filename>.` error. Also, when going to "Save as..." from the File menu, the only Data Format available in the dropdown is `xml`.
 
-diff --git a/pkgs/tools/typesetting/pdfgrep/default.nix b/pkgs/tools/typesetting/pdfgrep/default.nix
-index 5f35beac2d0d..38382689edce 100644
---- a/pkgs/tools/typesetting/pdfgrep/default.nix
-+++ b/pkgs/tools/typesetting/pdfgrep/default.nix
-@@ -23,6 +23,6 @@ stdenv.mkDerivation rec {
-     homepage = https://pdfgrep.org/;
-     license = stdenv.lib.licenses.gpl2Plus;
-     maintainers = with stdenv.lib.maintainers; [ qknight fpletz ];
--    platforms = with stdenv.lib.platforms; linux;
-+    platforms = with stdenv.lib.platforms; unix;
-   };
- }
+### Steps to reproduce
+Open gnucash, go to File > Save As..., try to select the sqlite data format (or any data format other than xml).
+
+## Technical details
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.95, NixOS, 18.09.1985.749a3a0d00b (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.3`
+ - channels(<username>): `"nixos-unstable-19.09pre172038.5d3fd3674a6"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/57445
