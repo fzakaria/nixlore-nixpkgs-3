@@ -1,15 +1,44 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zathura: 0.4.1 -> 0.4.3, new features and plugin
-Date: Mon, 11 Mar 2019 05:36:44 +0000
-Message-ID: <57291.merged.1552282604@nixpkgs.nixlore.dev>
-In-Reply-To: <57291@nixpkgs.nixlore.dev>
-References: <57291@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coreutils: 8.30 -> 8.31, touchups
+Date: Mon, 11 Mar 2019 05:39:55 +0000
+Message-ID: <57339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57291
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57339
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a41d0304f26ae6880166b5869b78dccdeeb7f58.
+###### Motivation for this change
+
+Release notes:
+
+https://savannah.gnu.org/forum/forum.php?forum_id=9394
+
+Touchups:
+* enable tests w/musl (disable 2 gnulib tests)
+* improve tests we modify: use exit code 77 to
+  indicate test skipped (causing it to be reportd as SKIP)
+
+Note: Not yet on mirrors, but can be (manually) fetched from primary
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57339
+base-commit: 92b4cb1ba88ebec9d0a68f1720e0f1e7d1d6ec30
