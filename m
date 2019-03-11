@@ -1,38 +1,43 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] yubikey-manager: 2.0.0 -> 2.1.0
-Date: Mon, 11 Mar 2019 14:37:22 +0000
-Message-ID: <57393.patch.ab58dc1357a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] yubikey-manager-qt: 1.1.0 -> 1.1.1
+Date: Mon, 11 Mar 2019 14:37:23 +0000
+Message-ID: <57393.patch.71596b10f2e7@nixpkgs.nixlore.dev>
 In-Reply-To: <57393@nixpkgs.nixlore.dev>
 References: <57393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57393/commits/ab58dc1357a00f323ded81a3b670dbda75224cab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57393/commits/71596b10f2e7626a70376289d92c11e9237abbe0
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/yubikey-manager/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/yubikey-manager-qt/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/misc/yubikey-manager/default.nix b/pkgs/tools/misc/yubikey-manager/default.nix
-index df07c291e26b..294e613a1bb5 100644
---- a/pkgs/tools/misc/yubikey-manager/default.nix
-+++ b/pkgs/tools/misc/yubikey-manager/default.nix
-@@ -2,11 +2,12 @@
-   yubikey-personalization, libu2f-host, libusb1 }:
+diff --git a/pkgs/tools/misc/yubikey-manager-qt/default.nix b/pkgs/tools/misc/yubikey-manager-qt/default.nix
+index c8521efb28d6..7cc3b69165a3 100644
+--- a/pkgs/tools/misc/yubikey-manager-qt/default.nix
++++ b/pkgs/tools/misc/yubikey-manager-qt/default.nix
+@@ -27,17 +27,15 @@ let
  
- python3Packages.buildPythonPackage rec {
--  name = "yubikey-manager-2.0.0";
-+  pname = "yubikey-manager";
-+  version = "2.1.0";
+ in stdenv.mkDerivation rec {
+   pname = "yubikey-manager-qt";
+-  version = "1.1.0";
++  version = "1.1.1";
  
-   srcs = fetchurl {
--    url = "https://developers.yubico.com/yubikey-manager/Releases/${name}.tar.gz";
--    sha256 = "1x36pyg9g3by2pa11j6d73d79sdlb7qy98lwwn05f43fjm74qnz9";
+   src = fetchurl {
+-    url = "https://developers.yubico.com/yubikey-manager-qt/Releases/${pname}-${version}.tar.gz";
+-    sha256 = "8049a233a8cca07543d745a9f619c0fc3afb324f5d0030b93f037b34ac1c5e66";
 +    url = "https://developers.yubico.com/${pname}/Releases/${pname}-${version}.tar.gz";
-+    sha256 = "11rsmcaj60k3y5m5gdhr2nbbz0w5dm3m04klyxz0fh5hnpcmr7fm";
++    sha256 = "0hcfl0mh4gqy9c8ghmi58asqr8v009n6li0mgcy3r8fyjr7qryvy";
    };
  
-   propagatedBuildInputs =
+   nativeBuildInputs = [ makeWrapper python3.pkgs.wrapPython qmake ];
+ 
+-  sourceRoot = ".";
+-
+   postPatch = ''
+     substituteInPlace ykman-gui/deployment.pri --replace '/usr/bin' "$out/bin"
+   '';
