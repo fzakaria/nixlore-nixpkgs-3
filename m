@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "kierdavis" <kierdavis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: relax platform definition for smenu?
-Date: Mon, 11 Mar 2019 17:08:56 +0000
-Message-ID: <57410.c471632073@nixpkgs.nixlore.dev>
-In-Reply-To: <57410@nixpkgs.nixlore.dev>
-References: <57410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.poetry: Fix build
+Date: Mon, 11 Mar 2019 17:11:16 +0000
+Message-ID: <57408.c471633054@nixpkgs.nixlore.dev>
+In-Reply-To: <57408@nixpkgs.nixlore.dev>
+References: <57408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57410#issuecomment-471632073
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57408#issuecomment-471633054
+X-GitHub-Login: kierdavis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would you mind making a pull request?
+@Mic92 Thanks! Yes, this package needs fixing in `release-19.03` too.
