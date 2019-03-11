@@ -1,39 +1,21 @@
-From: "Sarah Brofeldt" <sbrofeldt@gmail.com>
+From: "kierdavis" <kierdavis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mitmproxy: Fix tests with pytest >= 4.x
-Date: Mon, 11 Mar 2019 16:10:27 +0000
-Message-ID: <57411.patch.e1e5df688a60@nixpkgs.nixlore.dev>
-In-Reply-To: <57411@nixpkgs.nixlore.dev>
-References: <57411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.poetry: Fix build
+Date: Mon, 11 Mar 2019 16:13:44 +0000
+Message-ID: <57408.r212935385@nixpkgs.nixlore.dev>
+In-Reply-To: <57408@nixpkgs.nixlore.dev>
+References: <57408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57411/commits/e1e5df688a60dcb6736a367619749e428178dded
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57408#pullrequestreview-212935385
+X-GitHub-Login: kierdavis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/mitmproxy/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+Approved.
 
-diff --git a/pkgs/tools/networking/mitmproxy/default.nix b/pkgs/tools/networking/mitmproxy/default.nix
-index 97d5d5129edb..ee331648e75f 100644
---- a/pkgs/tools/networking/mitmproxy/default.nix
-+++ b/pkgs/tools/networking/mitmproxy/default.nix
-@@ -32,6 +32,16 @@ buildPythonPackage rec {
-       # We strip these bounds anyway
-       excludes = [ "setup.py" ];
-     })
-+    (fetchpatch {
-+      # Fix for newer pytest disallowing calling fixtures
-+      # https://github.com/mitmproxy/mitmproxy/issues/3403
-+      # TODO: remove on next update
-+      name = "dont-call-fixtures.patch";
-+      url = https://github.com/mitmproxy/mitmproxy/commit/ce28721458c8cc71de86513a5110676e9763041b.patch;
-+      sha256 = "05pljr28lx7l1xgswqr9sz8dnhvc7npzh8xg2p9hignf159kd54d";
-+      # Irrelevant in nixpkgs
-+      excludes = [ "setup.py" "setup.cfg" "release/docker/*" ];
-+    })
-   ];
- 
-   postPatch = ''
+Works fine for me (tested `poetry install` and `poetry run` on an existing python project).
+
+Thanks! :+1:
+
+Reviewed-by: kierdavis <kierdavis@users.noreply.github.com>
