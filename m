@@ -1,19 +1,40 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "jabranham" <jabranham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] buildGoModule: building Go binaries in two phases
-Date: Mon, 11 Mar 2019 15:12:01 +0000
-Message-ID: <57080.c471580154@nixpkgs.nixlore.dev>
-In-Reply-To: <57080@nixpkgs.nixlore.dev>
-References: <57080@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] R: 3.5.2 -> 3.5.3
+Date: Mon, 11 Mar 2019 15:12:04 +0000
+Message-ID: <57400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57080#issuecomment-471580154
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57400
+X-GitHub-Login: jabranham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I agree with the overall design. I just would keep the API of `buildGoModule` a bit more consistent with other builders and therefore easier to learn. So instead of introducing `fetchAttrs` and `buildAttrs` all meta data could be flattened into the derivation itself. For `buildRustPackage` we have an attribute called `cargoSha256`. For `buildGoModule` this could become `vendorSha256`.
+###### Motivation for this change
+Upstream release
 
-SGTM, thank you for the review! I'm working on flattening the attributes now.
+There was this warning during the build but things seem to work fine anyway:
 
-I'm also aware that the build is failing, I was tired last night and had to push as-is so I can continue from my travel laptop this morning :)
+```
+./configure: line 11093: /usr/bin/file: No such file or directory
+```
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57400
+base-commit: 2dd32530797701829c1f4ae44da4f2483e663716
