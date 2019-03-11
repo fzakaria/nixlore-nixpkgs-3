@@ -1,36 +1,39 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Sarah Brofeldt" <sbrofeldt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mitmproxy: wsproto and pytest fixes
-Date: Mon, 11 Mar 2019 16:10:25 +0000
-Message-ID: <57411@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mitmproxy: Fix build with wsproto >= 0.13
+Date: Mon, 11 Mar 2019 16:10:26 +0000
+Message-ID: <57411.patch.3df55b80bbd6@nixpkgs.nixlore.dev>
+In-Reply-To: <57411@nixpkgs.nixlore.dev>
+References: <57411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57411/commits/3df55b80bbd68f66168913e519a3506b1b32e588
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Pull in a few more patches to bring mitmproxy in line with nixpkgs proper until a new release is in.
-
-Needs backport to 19.03
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/mitmproxy/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57411
-base-commit: eb2a26f5c61e8cb705bc4a9579502002ebe7ba0c
+diff --git a/pkgs/tools/networking/mitmproxy/default.nix b/pkgs/tools/networking/mitmproxy/default.nix
+index d06399169707..97d5d5129edb 100644
+--- a/pkgs/tools/networking/mitmproxy/default.nix
++++ b/pkgs/tools/networking/mitmproxy/default.nix
+@@ -22,6 +22,16 @@ buildPythonPackage rec {
+       url = "https://github.com/mitmproxy/mitmproxy/commit/1b6a8d6acd3d70f9b9627ad4ae9def08103f8250.patch";
+       sha256 = "03y79c25yir7d8xj79czdc81y3irqq1i3ks9ca0mv1az8b7xsvfv";
+     })
++    (fetchpatch {
++      # 0.13 <= wsproto < 0.14 patch
++      # https://github.com/mitmproxy/mitmproxy/issues/3459
++      # TODO: remove on next update
++      name = "wsproto-0.13.patch";
++      url = https://github.com/mitmproxy/mitmproxy/commit/70777a1b6ed64af9cafcdef223a8a260ecc96864.patch;
++      sha256 = "1ddxdr7js510kzyq3gyks4k5k1n8zb1i9amxw7wzmi1dcg8kqw9a";
++      # We strip these bounds anyway
++      excludes = [ "setup.py" ];
++    })
+   ];
+ 
+   postPatch = ''
