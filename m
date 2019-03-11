@@ -1,88 +1,133 @@
 From: "Tadeo Kondrak" <me@tadeo.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] sway-beta: remove
-Date: Mon, 11 Mar 2019 15:45:43 +0000
-Message-ID: <57405.patch.ebd387c8b0da@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] nixos/sway: update to support sway 1.0
+Date: Mon, 11 Mar 2019 15:45:44 +0000
+Message-ID: <57405.patch.769aa6ce171e@nixpkgs.nixlore.dev>
 In-Reply-To: <57405@nixpkgs.nixlore.dev>
 References: <57405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57405/commits/ebd387c8b0dab2a1dbe054df2a7f65206e2076a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57405/commits/769aa6ce171e1a5603e7125d75ca81fbbf01fe15
 X-GitHub-Login: tadeokondrak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-removed in favour of main sway package, which is now 1.0
+removes old module and replaces it with sway-beta
 ---
- .../window-managers/sway/beta.nix             | 49 -------------------
- pkgs/top-level/all-packages.nix               |  1 -
- 2 files changed, 50 deletions(-)
- delete mode 100644 pkgs/applications/window-managers/sway/beta.nix
+ nixos/modules/programs/sway.nix | 59 ++++++++++++++++-----------------
+ 1 file changed, 29 insertions(+), 30 deletions(-)
 
-diff --git a/pkgs/applications/window-managers/sway/beta.nix b/pkgs/applications/window-managers/sway/beta.nix
-deleted file mode 100644
-index 83c8e9328caf..000000000000
---- a/pkgs/applications/window-managers/sway/beta.nix
-+++ /dev/null
-@@ -1,49 +0,0 @@
--{ stdenv, fetchFromGitHub
--, meson, ninja
--, pkgconfig, scdoc
--, wayland, libxkbcommon, pcre, json_c, dbus, libevdev
--, pango, cairo, libinput, libcap, pam, gdk_pixbuf
--, wlroots, wayland-protocols
--, buildDocs ? true
--}:
--
--stdenv.mkDerivation rec {
--  name = "${pname}-${version}";
--  pname = "sway";
--  version = "1.0-rc5";
--
--  src = fetchFromGitHub {
--    owner = "swaywm";
--    repo = "sway";
--    rev = version;
--    sha256 = "1jkacibmxy9rpq5mxnq7bkwcy0c592zk4vf20j5qbbljp9h7c87i";
--  };
--
--  postPatch = ''
--    sed -iE "s/version: '1.0',/version: '${version}',/" meson.build
--  '';
--
--  nativeBuildInputs = [
--    pkgconfig meson ninja
--  ] ++ stdenv.lib.optional buildDocs scdoc;
--
--  buildInputs = [
--    wayland libxkbcommon pcre json_c dbus libevdev
--    pango cairo libinput libcap pam gdk_pixbuf
--    wlroots wayland-protocols
--  ];
--
--  enableParallelBuilding = true;
--
--  mesonFlags = [
--    "-Dxwayland=enabled" "-Dgdk-pixbuf=enabled" "-Dtray=enabled"
--  ] ++ stdenv.lib.optional buildDocs "-Dman-pages=enabled";
--
--  meta = with stdenv.lib; {
--    description = "i3-compatible window manager for Wayland";
--    homepage    = https://swaywm.org;
--    license     = licenses.mit;
--    platforms   = platforms.linux;
--    maintainers = with maintainers; [ primeos synthetica ];
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 839d22137b4f..6547967272d3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17711,7 +17711,6 @@ in
-   orbment = callPackage ../applications/window-managers/orbment { };
+diff --git a/nixos/modules/programs/sway.nix b/nixos/modules/programs/sway.nix
+index b3847db8cd9c..a1dd899aead5 100644
+--- a/nixos/modules/programs/sway.nix
++++ b/nixos/modules/programs/sway.nix
+@@ -4,7 +4,7 @@ with lib;
  
-   sway = callPackage ../applications/window-managers/sway { };
--  sway-beta = callPackage ../applications/window-managers/sway/beta.nix { };
-   swayidle = callPackage ../applications/window-managers/sway/idle.nix { };
-   swaylock = callPackage ../applications/window-managers/sway/lock.nix { };
+ let
+   cfg = config.programs.sway;
+-  swayPackage = pkgs.sway;
++  swayPackage = cfg.package;
  
+   swayWrapped = pkgs.writeShellScriptBin "sway" ''
+     set -o errexit
+@@ -16,9 +16,9 @@ let
+ 
+     if [ "$DBUS_SESSION_BUS_ADDRESS" ]; then
+       export DBUS_SESSION_BUS_ADDRESS
+-      exec sway-setcap "$@"
++      exec ${swayPackage}/bin/sway "$@"
+     else
+-      exec ${pkgs.dbus}/bin/dbus-run-session sway-setcap "$@"
++      exec ${pkgs.dbus}/bin/dbus-run-session ${swayPackage}/bin/sway "$@"
+     fi
+   '';
+   swayJoined = pkgs.symlinkJoin {
+@@ -26,24 +26,31 @@ let
+     paths = [ swayWrapped swayPackage ];
+   };
+ in {
+-  options.programs.sway = {
++  options.programs.sway= {
+     enable = mkEnableOption ''
+-      the tiling Wayland compositor Sway. After adding yourself to the "sway"
+-      group you can manually launch Sway by executing "sway" from a terminal.
+-      If you call "sway" with any parameters the extraSessionCommands won't be
+-      executed and Sway won't be launched with dbus-launch'';
++      Sway, the i3-compatible tiling Wayland compositor.
++    '';
++
++    package = mkOption {
++      type = types.package;
++      default = pkgs.sway;
++      defaultText = "pkgs.sway";
++      description = ''
++        The package to be used for `sway`.
++      '';
++    };
+ 
+     extraSessionCommands = mkOption {
+       type = types.lines;
+       default = "";
+       example = ''
+-        # Define a keymap (US QWERTY is the default)
+-        export XKB_DEFAULT_LAYOUT=de,us
+-        export XKB_DEFAULT_VARIANT=nodeadkeys
+-        export XKB_DEFAULT_OPTIONS=grp:alt_shift_toggle,caps:escape
+-        # Change the Keyboard repeat delay and rate
+-        export WLC_REPEAT_DELAY=660
+-        export WLC_REPEAT_RATE=25
++        export SDL_VIDEODRIVER=wayland
++        # needs qt5.qtwayland in systemPackages
++        export QT_QPA_PLATFORM=wayland
++        export QT_WAYLAND_DISABLE_WINDOWDECORATION="1"
++        # Fix for some Java AWT applications (e.g. Android Studio),
++        # use this if they aren't displayed properly:
++        export _JAVA_AWT_WM_NONREPARENTING=1
+       '';
+       description = ''
+         Shell commands executed just before Sway is started.
+@@ -53,14 +60,17 @@ in {
+     extraPackages = mkOption {
+       type = with types; listOf package;
+       default = with pkgs; [
+-        i3status xwayland rxvt_unicode dmenu
++        swaylock swayidle
++        xwayland rxvt_unicode dmenu
+       ];
+       defaultText = literalExample ''
+-        with pkgs; [ i3status xwayland rxvt_unicode dmenu ];
++        with pkgs; [ swaylock swayidle xwayland rxvt_unicode dmenu ];
+       '';
+       example = literalExample ''
+         with pkgs; [
+-          i3lock light termite
++          xwayland
++          i3status i3status-rust
++          termite rofi light
+         ]
+       '';
+       description = ''
+@@ -71,22 +81,11 @@ in {
+ 
+   config = mkIf cfg.enable {
+     environment.systemPackages = [ swayJoined ] ++ cfg.extraPackages;
+-    security.wrappers.sway = {
+-      program = "sway-setcap";
+-      source = "${swayPackage}/bin/sway";
+-      capabilities = "cap_sys_ptrace,cap_sys_tty_config=eip";
+-      owner = "root";
+-      group = "sway";
+-      permissions = "u+rx,g+rx";
+-    };
+-
+-    users.groups.sway = {};
+     security.pam.services.swaylock = {};
+-
+     hardware.opengl.enable = mkDefault true;
+     fonts.enableDefaultFonts = mkDefault true;
+     programs.dconf.enable = mkDefault true;
+   };
+ 
+-  meta.maintainers = with lib.maintainers; [ gnidorah primeos ];
++  meta.maintainers = with lib.maintainers; [ gnidorah primeos colemickens ];
+ }
