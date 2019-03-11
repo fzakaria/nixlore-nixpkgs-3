@@ -1,10 +1,12 @@
-From: "kierdavis" <kierdavis@users.noreply.github.com>
+From: "Kier Davis" <kierdavis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pius: fix dependencies
-Date: Mon, 11 Mar 2019 13:53:03 +0000
-Message-ID: <57386@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pius: fix dependencies
+Date: Mon, 11 Mar 2019 13:53:04 +0000
+Message-ID: <57386.patch.d700803323c2@nixpkgs.nixlore.dev>
+In-Reply-To: <57386@nixpkgs.nixlore.dev>
+References: <57386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57386/commits/d700803323c20c8c5657eaf47d3214870fbeedce
 X-GitHub-Login: kierdavis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,24 +24,21 @@ been included in the derivation a long time ago, since the `pius`,
 Annoyingly, `pius` still uses `distutils` rather than `setuptools`
 which seems to happily install the package without checking that
 its dependencies have been installed.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-  - Before 344407416, after 398863960, difference +54456544
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/pius/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57386
-base-commit: 48b9a4a4a516a409dca8da7b9ee6ea983aac0a0b
+diff --git a/pkgs/tools/security/pius/default.nix b/pkgs/tools/security/pius/default.nix
+index 2a48bf2c2c6c..0fcf5d9a7992 100644
+--- a/pkgs/tools/security/pius/default.nix
++++ b/pkgs/tools/security/pius/default.nix
+@@ -18,7 +18,8 @@ pythonPackages.buildPythonApplication {
+     done
+   '';
+ 
+-  buildInputs = [ perl ];
++  nativeBuildInputs = [ perl ];
++  propagatedBuildInputs = with pythonPackages; [ six ];
+ 
+   meta = {
+     homepage = https://www.phildev.net/pius/;
