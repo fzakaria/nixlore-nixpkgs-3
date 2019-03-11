@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild: elevate privileges when necessary
-Date: Mon, 11 Mar 2019 10:13:07 +0000
-Message-ID: <57333.c471480079@nixpkgs.nixlore.dev>
-In-Reply-To: <57333@nixpkgs.nixlore.dev>
-References: <57333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice: 6.1.4.2 -> 6.1.5.2, 6.2.1.2
+Date: Mon, 11 Mar 2019 10:13:16 +0000
+Message-ID: <57266.c471480124@nixpkgs.nixlore.dev>
+In-Reply-To: <57266@nixpkgs.nixlore.dev>
+References: <57266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57333#issuecomment-471480079
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57266#issuecomment-471480124
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You should do this instead: https://github.com/NixOS/nixpkgs/issues/55802
+libreoffice-fresh fails a few tests re:odfvalidator? Not sure what's going on there....
+
+Trying libreoffice-still presently... (build build build :))
