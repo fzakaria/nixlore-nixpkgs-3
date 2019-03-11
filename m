@@ -1,15 +1,17 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wmfs: init at 201902
-Date: Mon, 11 Mar 2019 08:22:39 +0000
-Message-ID: <56132.c471445023@nixpkgs.nixlore.dev>
-In-Reply-To: <56132@nixpkgs.nixlore.dev>
-References: <56132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] vimPlugins: add vim-sneak, unicode.vim, nvim-hs.vim, far.vim, vim-rsi
+Date: Mon, 11 Mar 2019 09:32:11 +0000
+Message-ID: <56503.c471466188@nixpkgs.nixlore.dev>
+In-Reply-To: <56503@nixpkgs.nixlore.dev>
+References: <56503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56132#issuecomment-471445023
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56503#issuecomment-471466188
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build wmfs
+I fixed the issue with unicode.vim (the author released a new version that fixed the problem).
+The order of the commit is not the best maybe but generated.nix does contain far-vim.
+Ready to merge hopefully.
