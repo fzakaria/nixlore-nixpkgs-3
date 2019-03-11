@@ -1,17 +1,19 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Pantheon not working
-Date: Mon, 11 Mar 2019 05:00:15 +0000
-Message-ID: <57327.c471404943@nixpkgs.nixlore.dev>
+Date: Mon, 11 Mar 2019 05:03:52 +0000
+Message-ID: <57327.c471405448@nixpkgs.nixlore.dev>
 In-Reply-To: <57327@nixpkgs.nixlore.dev>
 References: <57327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57327#issuecomment-471404943
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57327#issuecomment-471405448
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like lightdm _really_ prefers the last used session stored in `~/.dmrc`, choosing it even if it doesn't exist (and dosen't bother invalidating it either when things fails).
+Right, forgot about the .dmrc.
+Even mentioned that in the op of https://github.com/NixOS/nixpkgs/pull/48637
 
-Remove `~/.dmrc` and start up pantheon again, that should make it work (at least it ran without any problems in a VM after I cleared out an old dmrc).
+I think maybe we could patch lightdm to forget about `.dmrc`?
+Think fedora has one too.
