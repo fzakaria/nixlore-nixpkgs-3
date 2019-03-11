@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcompris: 0.95 -> 0.96
-Date: Mon, 11 Mar 2019 13:05:36 +0000
-Message-ID: <57240.merged.1552309536@nixpkgs.nixlore.dev>
-In-Reply-To: <57240@nixpkgs.nixlore.dev>
-References: <57240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postfix: 3.4.0 -> 3.4.1
+Date: Mon, 11 Mar 2019 13:07:06 +0000
+Message-ID: <57373.c471530737@nixpkgs.nixlore.dev>
+In-Reply-To: <57373@nixpkgs.nixlore.dev>
+References: <57373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57240
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57373#issuecomment-471530737
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8bb3919ea9988b845223a203e2f2a6854df11068.
+There is another PR that updates postfix to a newer version (#57368). I think we should prefer the other one.
