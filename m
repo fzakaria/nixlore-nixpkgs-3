@@ -1,66 +1,41 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] logitech (nixos): support module for logitech input devices
-Date: Mon, 11 Mar 2019 05:13:26 +0000
-Message-ID: <57337.patch.fe97297bb1c3@nixpkgs.nixlore.dev>
-In-Reply-To: <57337@nixpkgs.nixlore.dev>
-References: <57337@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lightdm: disable writing dmrc files to home
+Date: Mon, 11 Mar 2019 05:22:23 +0000
+Message-ID: <57338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57337/commits/fe97297bb1c3794e90f7acc39eb97720866fd6c4
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57338
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/hardware/logitech.nix | 28 ++++++++++++++++++++++++++++
- nixos/modules/module-list.nix       |  1 +
- 2 files changed, 29 insertions(+)
- create mode 100644 nixos/modules/hardware/logitech.nix
+Can cause issues where lightdm prefers the last saved session in .dmrc
+even if it doesn't exist anymore, preventing people from logging in to
+a session.
 
-diff --git a/nixos/modules/hardware/logitech.nix b/nixos/modules/hardware/logitech.nix
-new file mode 100644
-index 000000000000..d6f43bdddcc8
---- /dev/null
-+++ b/nixos/modules/hardware/logitech.nix
-@@ -0,0 +1,28 @@
-+{ config, lib, pkgs, ... }:
-+
-+with lib;
-+
-+let
-+  cfg = config.hardware.logitech;
-+
-+in {
-+  options.hardware.logitech = {
-+    enable = mkEnableOption "Logitech Devices";
-+
-+    enableGraphical = mkOption {
-+      type = types.bool;
-+      default = false;
-+      description = "Enable graphical support applications.";
-+    };
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+    environment.systemPackages = [
-+      pkgs.ltunify
-+    ] ++ lib.optional cfg.enableGraphical pkgs.solaar;
-+
-+    # ltunifi and solaar both provide udev rules but the most up-to-date have been split
-+    # out into a dedicated derivation
-+    services.udev.packages = with pkgs; [ logitech-udev-rules ];
-+  };
-+}
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index b2f2c1ac8cbc..505d5a0b5c33 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -45,6 +45,7 @@
-   ./hardware/sensor/iio.nix
-   ./hardware/ksm.nix
-   ./hardware/ledger.nix
-+  ./hardware/logitech.nix
-   ./hardware/mcelog.nix
-   ./hardware/network/b43.nix
-   ./hardware/nitrokey.nix
+###### Motivation for this change
+IMHO `.dmrc` don't really have a place in NixOS
+and with AccountsService I don't think they'll be missed.
+
+Patch is from fedora packaging, is actually this upstream pr https://github.com/CanonicalLtd/lightdm/pull/5
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57338
+base-commit: cc29045d99f4be008cfb7e8f31fd4e67623e0432
