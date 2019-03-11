@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cmus: MPRIS is disabled
-Date: Mon, 11 Mar 2019 10:15:59 +0000
-Message-ID: <56813.c471480935@nixpkgs.nixlore.dev>
-In-Reply-To: <56813@nixpkgs.nixlore.dev>
-References: <56813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] broot: 0.6.3 -> 0.7.1
+Date: Mon, 11 Mar 2019 10:16:06 +0000
+Message-ID: <57052.merged.1552299366@nixpkgs.nixlore.dev>
+In-Reply-To: <57052@nixpkgs.nixlore.dev>
+References: <57052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56813#issuecomment-471480935
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57052
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@callahad the PR to add support was merged so this issue can be closed now.
+Merged into master as b4bc6155ba383dbc6f83d047d7150f6b0b08ee76.
