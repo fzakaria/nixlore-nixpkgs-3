@@ -1,15 +1,15 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nixos/redmine: replace imagemagickBig with imagemagick" (#57078)
-Date: Mon, 11 Mar 2019 17:58:28 +0000
-Message-ID: <57371.closed.1552327108@nixpkgs.nixlore.dev>
-In-Reply-To: <57371@nixpkgs.nixlore.dev>
-References: <57371@nixpkgs.nixlore.dev>
+Subject: Re: relax platform definition for smenu?
+Date: Mon, 11 Mar 2019 18:04:09 +0000
+Message-ID: <57410.c471654705@nixpkgs.nixlore.dev>
+In-Reply-To: <57410@nixpkgs.nixlore.dev>
+References: <57410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57371
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57410#issuecomment-471654705
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I don't, but I'm not in the loop and won't be of much use if it's any more involved than changing it to `platforms.all`.
