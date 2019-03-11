@@ -1,17 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zero Hydra Failures: 19.03 edition
-Date: Mon, 11 Mar 2019 01:18:29 +0000
-Message-ID: <56826.c471374767@nixpkgs.nixlore.dev>
-In-Reply-To: <56826@nixpkgs.nixlore.dev>
-References: <56826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wireshark: 2.6.6 -> 3.0.1 [RDY]
+Date: Mon, 11 Mar 2019 02:30:56 +0000
+Message-ID: <56776.c471384227@nixpkgs.nixlore.dev>
+In-Reply-To: <56776@nixpkgs.nixlore.dev>
+References: <56776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56826#issuecomment-471374767
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56776#issuecomment-471384227
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We had per platform issues for discussion last release https://github.com/NixOS/nixpkgs/issues/45961
-
-Perhaps we should do that again @lheckemann?
+@lsix doesn't seem necessary anymore, I removed the mention.
