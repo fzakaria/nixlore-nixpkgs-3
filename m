@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linuxPackages.bcc: fix build
-Date: Mon, 11 Mar 2019 17:47:31 +0000
-Message-ID: <56833.rc264352485@nixpkgs.nixlore.dev>
-In-Reply-To: <56833.patch.a55c66c6ae15@nixpkgs.nixlore.dev>
-References: <56833@nixpkgs.nixlore.dev> <56833.patch.a55c66c6ae15@nixpkgs.nixlore.dev>
+Date: Mon, 11 Mar 2019 18:05:55 +0000
+Message-ID: <56833.rc264360628@nixpkgs.nixlore.dev>
+In-Reply-To: <56833.rc264352485@nixpkgs.nixlore.dev>
+References: <56833@nixpkgs.nixlore.dev> <56833.rc264352485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56833#discussion_r264352485
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56833#discussion_r264360628
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    systemtap.stapBuild
 > +    systemtap.stapBuild flex
 
-`natveBuildInputs`?
+No, it *was* in there already.  But apparently it needs flex headers; I don't really know why.
