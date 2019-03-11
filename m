@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel-remote: init at 2019-01-12
-Date: Mon, 11 Mar 2019 10:11:00 +0000
-Message-ID: <53840.merged.1552299060@nixpkgs.nixlore.dev>
-In-Reply-To: <53840@nixpkgs.nixlore.dev>
-References: <53840@nixpkgs.nixlore.dev>
+Subject: Re: attr-2.4.48 causes various breakage due to deprecrated attr/xattr.h
+Date: Mon, 11 Mar 2019 15:45:49 +0000
+Message-ID: <53716.c471596773@nixpkgs.nixlore.dev>
+In-Reply-To: <53716@nixpkgs.nixlore.dev>
+References: <53716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53840
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53716#issuecomment-471596773
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 130d987ab1fab4a92c55dd82428eabd6b2537431.
+I've send patches for haskellPackages.xattr (already accepted) and areca to upstream. I wanted to do the same for mhddfs but I coun't find a ways to propose the fix. All other packages already have a patch upstream.
