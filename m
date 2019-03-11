@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.poetry: Fix build
-Date: Mon, 11 Mar 2019 16:54:49 +0000
-Message-ID: <57408.c471626053@nixpkgs.nixlore.dev>
-In-Reply-To: <57408@nixpkgs.nixlore.dev>
-References: <57408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] buildGoModule: building Go binaries in two phases
+Date: Mon, 11 Mar 2019 16:55:05 +0000
+Message-ID: <57080.c471626165@nixpkgs.nixlore.dev>
+In-Reply-To: <57080@nixpkgs.nixlore.dev>
+References: <57080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57408#issuecomment-471626053
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57080#issuecomment-471626165
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is a backport to 19.03 required?
+@GrahamcOfBorg build jx pet hugo gotools
