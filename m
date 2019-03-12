@@ -1,15 +1,15 @@
-From: "cleverca22" <cleverca22@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Discord: 0.0.8 -> 0.0.9
-Date: Tue, 12 Mar 2019 17:08:06 +0000
-Message-ID: <57528.c472092853@nixpkgs.nixlore.dev>
-In-Reply-To: <57528@nixpkgs.nixlore.dev>
-References: <57528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nx-libs: 3.5.99.18 -> 3.5.99.19
+Date: Tue, 12 Mar 2019 17:30:22 +0000
+Message-ID: <57336.merged.1552411822@nixpkgs.nixlore.dev>
+In-Reply-To: <57336@nixpkgs.nixlore.dev>
+References: <57336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57528#issuecomment-472092853
-X-GitHub-Login: cleverca22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57336
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build discord
+Merged into master as 8b6f94e26dce23534af8e461448a9ba061b22725.
