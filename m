@@ -1,15 +1,15 @@
-From: "NickSeagull" <NickSeagull@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: 0.0.8 -> 0.0.9
-Date: Tue, 12 Mar 2019 21:22:49 +0000
-Message-ID: <57538.c472186629@nixpkgs.nixlore.dev>
-In-Reply-To: <57538@nixpkgs.nixlore.dev>
-References: <57538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.rbtools: fix tests
+Date: Tue, 12 Mar 2019 21:22:58 +0000
+Message-ID: <57258.c472186668@nixpkgs.nixlore.dev>
+In-Reply-To: <57258@nixpkgs.nixlore.dev>
+References: <57258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57538#issuecomment-472186629
-X-GitHub-Login: NickSeagull
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57258#issuecomment-472186668
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Woops, thanks!
+@GrahamcOfBorg build python27Packages.rbtools
