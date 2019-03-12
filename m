@@ -1,37 +1,34 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "AesaKamar" <AesaKamar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linuxPackages.wireguard: fix build
-Date: Tue, 12 Mar 2019 19:32:35 +0000
-Message-ID: <57534.patch.2c3ab523d3fc@nixpkgs.nixlore.dev>
-In-Reply-To: <57534@nixpkgs.nixlore.dev>
-References: <57534@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scalafmt: 1.5.1 -> 2.0.0-RC5
+Date: Tue, 12 Mar 2019 19:40:11 +0000
+Message-ID: <57535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57534/commits/2c3ab523d3fc47c2bbb1a34e09096e02be884fde
-X-GitHub-Login: elseym
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57535
+X-GitHub-Login: AesaKamar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ensure that only module-related targets from the project's Makefile are
-built.
+###### Motivation for this change
+Update Scalafmt with new features
 
-Co-authored-by: elseym <elseym@me.com>
-Co-authored-by: Franz Pletz <fpletz@fnordicwalking.de>
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/os-specific/linux/wireguard/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/wireguard/default.nix b/pkgs/os-specific/linux/wireguard/default.nix
-index e103de3e1b71..02e08bec7ad7 100644
---- a/pkgs/os-specific/linux/wireguard/default.nix
-+++ b/pkgs/os-specific/linux/wireguard/default.nix
-@@ -21,7 +21,8 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ perl ] ++ kernel.moduleBuildDependencies;
- 
--  buildPhase = "make module";
-+  buildFlags = [ "module" ];
-+  installTargets = [ "module-install" ];
- 
-   meta = with stdenv.lib; {
-     inherit (wireguard-tools.meta) homepage license maintainers;
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57535
+base-commit: 4aeafc6b63fbf9b0207ce51a3bbf0bc81c807115
