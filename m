@@ -1,28 +1,88 @@
-From: "andrewchambers" <andrewchambers@users.noreply.github.com>
+From: "Andrew Chambers" <ac@acha.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Add the Janet programming language.
-Date: Tue, 12 Mar 2019 22:50:51 +0000
-Message-ID: <57549@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Add the Janet programming language.
+Date: Tue, 12 Mar 2019 22:50:52 +0000
+Message-ID: <57549.patch.b36951b2395d@nixpkgs.nixlore.dev>
+In-Reply-To: <57549@nixpkgs.nixlore.dev>
+References: <57549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57549/commits/b36951b2395d9728e90e2c327017d10f7fbee82a
 X-GitHub-Login: andrewchambers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/57549
-base-commit: 34fd0cc79305aa71706e9b350983878f43c18b67
+ maintainers/maintainer-list.nix               |  5 +++
+ .../interpreters/janet/default.nix            | 32 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 3 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/interpreters/janet/default.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index be9721d961d3..a3bbdcdc1047 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -335,6 +335,11 @@
+     github = "andrew-d";
+     name = "Andrew Dunham";
+   };
++  andrewchambers = {
++    email = "ac@acha.ninja";
++    github = "andrewchambers";
++    name = "Andrew Chambers";
++  };
+   andrewrk = {
+     email = "superjoe30@gmail.com";
+     github = "andrewrk";
+diff --git a/pkgs/development/interpreters/janet/default.nix b/pkgs/development/interpreters/janet/default.nix
+new file mode 100644
+index 000000000000..7daf767b71d2
+--- /dev/null
++++ b/pkgs/development/interpreters/janet/default.nix
+@@ -0,0 +1,32 @@
++{ stdenv, fetchFromGitHub }:
++stdenv.mkDerivation rec {
++  name = "janet-${version}";
++
++  version = "0.4.0";
++
++  src = fetchFromGitHub {
++    owner = "janet-lang";
++    repo = "janet";
++    rev = "v${version}";
++    sha256 = "1590f1fxb6qfhf1vp2xhbvdn2jfrgipn5572cckk1ma7f13jnkpy";
++  };
++
++  JANET_BUILD=''\"release\"'';
++
++  buildPhase = ''
++    PREFIX="$out" make
++  '';
++
++  installPhase = ''
++    mkdir "$out"
++    PREFIX="$out" make install
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Janet programming language";
++    homepage = https://janet-lang.org/;
++    license = stdenv.lib.licenses.mit;
++    platforms = platforms.all;
++    maintainers = with stdenv.lib.maintainers; [ andrewchambers ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e4e345545207..e996a6d74572 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7809,6 +7809,8 @@ in
+ 
+   j = callPackage ../development/interpreters/j {};
+ 
++  janet = callPackage ../development/interpreters/janet {};
++
+   jimtcl = callPackage ../development/interpreters/jimtcl {};
+ 
+   jmeter = callPackage ../applications/networking/jmeter {};
