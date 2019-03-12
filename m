@@ -1,13 +1,13 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/knot: init
-Date: Tue, 12 Mar 2019 15:31:33 +0000
-Message-ID: <56922.rc264739320@nixpkgs.nixlore.dev>
+Date: Tue, 12 Mar 2019 15:36:00 +0000
+Message-ID: <56922.rc264741496@nixpkgs.nixlore.dev>
 In-Reply-To: <56922.rc264733081@nixpkgs.nixlore.dev>
 References: <56922@nixpkgs.nixlore.dev> <56922.rc264733081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56922#discussion_r264739320
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56922#discussion_r264741496
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        ln -s "${cfg.package}/bin/$executable" "$out/bin/$executable"
 > +      done
 
-Actually, what we could additionally build is the html docs, i.e. offline version of https://www.knot-dns.cz/documentation/  I can modify the `knot-dns` expression to produce those, if you find them useful.
+I've actually always viewed more extensive documentation on project websites. Especially since servers usually run headless and are configured from machines that have access to a browser.
