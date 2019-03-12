@@ -1,150 +1,139 @@
 From: "aszlig" <aszlig@nix.build>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] nixos/confinement: Allow to configure /bin/sh
-Date: Tue, 12 Mar 2019 13:29:34 +0000
-Message-ID: <57519.patch.46f7dd436f4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] nixos/confinement: Allow to include the full unit
+Date: Tue, 12 Mar 2019 13:29:35 +0000
+Message-ID: <57519.patch.9e9af4f9c076@nixpkgs.nixlore.dev>
 In-Reply-To: <57519@nixpkgs.nixlore.dev>
 References: <57519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57519/commits/46f7dd436f4b10d9c6cdde737d4da3ffce8e88be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57519/commits/9e9af4f9c076f382bc40821551beaeb68ca071cd
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another thing requested by @edolstra in [1]:
+From @edolstra at [1]:
 
-  We should not provide a different /bin/sh in the chroot, that's just
-  asking for confusion and random shell script breakage. It should be
-  the same shell (i.e. bash) as in a regular environment.
+  BTW we probably should take the closure of the whole unit rather than
+  just the exec commands, to handle things like Environment variables.
 
-While I personally would even go as far to even have a very restricted
-shell that is not even a shell and basically *only* allows "/bin/sh -c"
-with only *very* minimal parsing of shell syntax, I do agree that people
-expect /bin/sh to be bash (or the one configured by environment.binsh)
-on NixOS.
+With this commit, there is now a "fullUnit" option, which can be enabled
+to include the full closure of the service unit into the chroot.
 
-So this should make both others and me happy in that I could just use
-confinement.binSh = "${pkgs.dash}/bin/dash" for the services I confine.
+However, I did not enable this by default, because I do disagree here
+and *especially* things like environment variables or environment files
+shouldn't be in the closure of the chroot.
+
+For example if you have something like:
+
+  { pkgs, ... }:
+
+  {
+    systemd.services.foobar = {
+      serviceConfig.EnvironmentFile = ${pkgs.writeText "secrets" ''
+        user=admin
+        password=abcdefg
+      '';
+    };
+  }
+
+We really do not want the *file* to end up in the chroot, but rather
+just the environment variables to be exported.
+
+Another thing is that this makes it less predictable what actually will
+end up in the chroot, because we have a "globalEnvironment" option that
+will get merged in as well, so users adding stuff to that option will
+also make it available in confined units.
+
+I also added a big fat warning about that in the description of the
+fullUnit option.
 
 [1]: https://github.com/NixOS/nixpkgs/pull/57519#issuecomment-472855704
 
 Signed-off-by: aszlig <aszlig@nix.build>
 ---
- .../modules/security/systemd-confinement.nix  | 35 ++++++++++++-------
- nixos/tests/systemd-confinement.nix           | 26 ++++++++++++++
- 2 files changed, 49 insertions(+), 12 deletions(-)
+ .../modules/security/systemd-confinement.nix  | 27 ++++++++++++++++---
+ nixos/tests/systemd-confinement.nix           | 13 +++++++++
+ 2 files changed, 37 insertions(+), 3 deletions(-)
 
 diff --git a/nixos/modules/security/systemd-confinement.nix b/nixos/modules/security/systemd-confinement.nix
-index dc53bbc4dbb9..a8367ca5eede 100644
+index a8367ca5eede..fc0ce020afc7 100644
 --- a/nixos/modules/security/systemd-confinement.nix
 +++ b/nixos/modules/security/systemd-confinement.nix
-@@ -1,6 +1,7 @@
- { config, pkgs, lib, ... }:
- 
- let
-+  toplevelConfig = config;
-   inherit (lib) types;
-   inherit (import ../system/boot/systemd-lib.nix {
-     inherit config pkgs lib;
-@@ -44,12 +45,15 @@ in {
+@@ -21,6 +21,22 @@ in {
          '';
        };
  
--      options.confinement.withBinSh = lib.mkOption {
--        type = types.bool;
--        default = true;
-+      options.confinement.binSh = lib.mkOption {
-+        type = types.nullOr types.path;
-+        default = toplevelConfig.environment.binsh;
-+        defaultText = "config.environment.binsh";
-+        example = lib.literalExample "\${pkgs.dash}/bin/dash";
-         description = ''
--          Whether to symlink <command>dash</command> as
--          <filename>/bin/sh</filename> to the chroot.
-+          The program to make available as <filename>/bin/sh</filename> inside
-+          the chroot. If this is set to <literal>null</literal>, no
-+          <filename>/bin/sh</filename> is provided at all.
++      options.confinement.fullUnit = lib.mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Whether to include the full closure of the systemd unit file into the
++          chroot, instead of just the dependencies for the executables.
++
++          <warning><para>While it may be tempting to just enable this option to
++          make things work quickly, please be aware that this might add paths
++          to the closure of the chroot that you didn't anticipate. It's better
++          to use <option>confinement.packages</option> to <emphasis
++          role="strong">explicitly</emphasis> add additional store paths to the
++          chroot.</para></warning>
++        '';
++      };
++
+       options.confinement.packages = lib.mkOption {
+         type = types.listOf (types.either types.str types.package);
+         default = [];
+@@ -32,7 +48,9 @@ in {
+           ${lib.concatMapStringsSep ", " mkScOption [
+             "ExecReload" "ExecStartPost" "ExecStartPre" "ExecStop"
+             "ExecStopPost"
+-          ]} and ${mkScOption "ExecStart"} options.
++          ]} and ${mkScOption "ExecStart"} options. If you want to have all the
++          dependencies of this systemd unit, you can use
++          <option>confinement.fullUnit</option>.
  
-           This is useful for some applications, which for example use the
-           <citerefentry>
-@@ -81,15 +85,14 @@ in {
-         '';
-       };
+           <note><para><emphasis role="strong">Only</emphasis> the latter
+           (${mkScOption "ExecStart"}) will be used if
+@@ -87,7 +105,7 @@ in {
  
--      config = lib.mkIf config.confinement.enable {
--        serviceConfig = let
--          rootName = "${mkPathSafeName name}-chroot";
--        in {
-+      config = let
-+        rootName = "${mkPathSafeName name}-chroot";
-+        inherit (config.confinement) binSh;
-+      in lib.mkIf config.confinement.enable {
-+        serviceConfig = {
+       config = let
+         rootName = "${mkPathSafeName name}-chroot";
+-        inherit (config.confinement) binSh;
++        inherit (config.confinement) binSh fullUnit;
+       in lib.mkIf config.confinement.enable {
+         serviceConfig = {
            RootDirectory = pkgs.runCommand rootName {} "mkdir \"$out\"";
-           TemporaryFileSystem = "/";
-           MountFlags = lib.mkDefault "private";
--        } // lib.optionalAttrs config.confinement.withBinSh {
--          BindReadOnlyPaths = [ "${pkgs.dash}/bin/dash:/bin/sh" ];
-         } // lib.optionalAttrs (config.confinement.mode == "full-apivfs") {
-           MountAPIVFS = true;
-           PrivateDevices = true;
-@@ -108,7 +111,7 @@ in {
+@@ -111,7 +129,10 @@ in {
            execPkgs = lib.concatMap (opt: let
              isSet = config.serviceConfig ? ${opt};
            in lib.optional isSet config.serviceConfig.${opt}) execOpts;
--        in execPkgs ++ lib.optional config.confinement.withBinSh pkgs.dash;
-+        in execPkgs ++ lib.optional (binSh != null) binSh;
+-        in execPkgs ++ lib.optional (binSh != null) binSh;
++          unitAttrs = toplevelConfig.systemd.units."${name}.service";
++          allPkgs = lib.singleton (builtins.toJSON unitAttrs);
++          unitPkgs = if fullUnit then allPkgs else execPkgs;
++        in unitPkgs ++ lib.optional (binSh != null) binSh;
        };
      }));
    };
-@@ -146,6 +149,14 @@ in {
- 
-       echo '[Service]' > "$serviceFile"
- 
-+      # /bin/sh is special here, because the option value could contain a
-+      # symlink and we need to properly resolve it.
-+      ${lib.optionalString (cfg.confinement.binSh != null) ''
-+        binsh=${lib.escapeShellArg cfg.confinement.binSh}
-+        realprog="$(readlink -e "$binsh")"
-+        echo "BindReadOnlyPaths=$realprog:/bin/sh" >> "$serviceFile"
-+      ''}
-+
-       while read storePath; do
-         if [ -L "$storePath" ]; then
-           # Currently, systemd can't cope with symlinks in Bind(ReadOnly)Paths,
 diff --git a/nixos/tests/systemd-confinement.nix b/nixos/tests/systemd-confinement.nix
-index 448d34ec30bb..63cb074d7ca1 100644
+index 63cb074d7ca1..b7b10fb36aac 100644
 --- a/nixos/tests/systemd-confinement.nix
 +++ b/nixos/tests/systemd-confinement.nix
-@@ -106,6 +106,32 @@ import ./make-test.nix {
-           $machine->succeed('test ! -e /tmp/canary');
+@@ -132,6 +132,19 @@ import ./make-test.nix {
+           );
          '';
        }
-+      { description = "check if /bin/sh works";
++      { description = "check if only Exec* dependencies are included";
++        config.environment.FOOBAR = pkgs.writeText "foobar" "eek\n";
 +        testScript = ''
-+          $machine->succeed(
-+            'chroot-exec test -e /bin/sh',
-+            'test "$(chroot-exec \'/bin/sh -c "echo bar"\')" = bar',
-+          );
++          $machine->succeed('test "$(chroot-exec \'cat "$FOOBAR"\')" != eek');
 +        '';
 +      }
-+      { description = "check if suppressing /bin/sh works";
-+        config.confinement.binSh = null;
++      { description = "check if all unit dependencies are included";
++        config.environment.FOOBAR = pkgs.writeText "foobar" "eek\n";
++        config.confinement.fullUnit = true;
 +        testScript = ''
-+          $machine->succeed(
-+            'chroot-exec test ! -e /bin/sh',
-+            'test "$(chroot-exec \'/bin/sh -c "echo foo"\')" != foo',
-+          );
-+        '';
-+      }
-+      { description = "check if we can set /bin/sh to something different";
-+        config.confinement.binSh = "${pkgs.hello}/bin/hello";
-+        testScript = ''
-+          $machine->succeed(
-+            'chroot-exec test -e /bin/sh',
-+            'test "$(chroot-exec /bin/sh -g foo)" = foo',
-+          );
++          $machine->succeed('test "$(chroot-exec \'cat "$FOOBAR"\')" = eek');
 +        '';
 +      }
      ];
