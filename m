@@ -1,15 +1,16 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidia building failure for linux 5
-Date: Tue, 12 Mar 2019 20:43:48 +0000
-Message-ID: <57062.c472173389@nixpkgs.nixlore.dev>
-In-Reply-To: <57062@nixpkgs.nixlore.dev>
-References: <57062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing: 1.0.1 -> 1.1.0
+Date: Tue, 12 Mar 2019 20:48:51 +0000
+Message-ID: <57364.c472175123@nixpkgs.nixlore.dev>
+In-Reply-To: <57364@nixpkgs.nixlore.dev>
+References: <57364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57062#issuecomment-472173389
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57364#issuecomment-472175123
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should still be fixed in master, although with the `418.43` release.
+Thank you!
+@GrahamcOfBorg build syncthing
