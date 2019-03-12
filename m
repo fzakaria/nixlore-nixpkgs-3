@@ -1,15 +1,15 @@
-From: "ar1a" <ar1a@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Discord: 0.0.8 -> 0.0.9
-Date: Tue, 12 Mar 2019 21:01:37 +0000
-Message-ID: <57528.c472179455@nixpkgs.nixlore.dev>
-In-Reply-To: <57528@nixpkgs.nixlore.dev>
-References: <57528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireguard-tools: 0.0.20190123 -> 0.0.20190227
+Date: Tue, 12 Mar 2019 21:05:03 +0000
+Message-ID: <57504.c472180625@nixpkgs.nixlore.dev>
+In-Reply-To: <57504@nixpkgs.nixlore.dev>
+References: <57504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57528#issuecomment-472179455
-X-GitHub-Login: ar1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57504#issuecomment-472180625
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace thanks for the input, all done!
+closing in favor of #57534
