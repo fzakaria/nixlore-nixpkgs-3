@@ -1,34 +1,44 @@
-From: "AesaKamar" <AesaKamar@users.noreply.github.com>
+From: "AesaKamar" <aesa.kamar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scalafmt: 1.5.1 -> 2.0.0-RC5
-Date: Tue, 12 Mar 2019 19:40:11 +0000
-Message-ID: <57535@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scalafmt: 1.5.1 -> 2.0.0-RC5
+Date: Tue, 12 Mar 2019 19:40:12 +0000
+Message-ID: <57535.patch.c16366d5b9f6@nixpkgs.nixlore.dev>
+In-Reply-To: <57535@nixpkgs.nixlore.dev>
+References: <57535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57535/commits/c16366d5b9f635f8c1a4e273caee0e558b832cd1
 X-GitHub-Login: AesaKamar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update Scalafmt with new features
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/scalafmt/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57535
-base-commit: 4aeafc6b63fbf9b0207ce51a3bbf0bc81c807115
+diff --git a/pkgs/development/tools/scalafmt/default.nix b/pkgs/development/tools/scalafmt/default.nix
+index 40ed7f44d8c3..0181f9317b74 100644
+--- a/pkgs/development/tools/scalafmt/default.nix
++++ b/pkgs/development/tools/scalafmt/default.nix
+@@ -2,18 +2,18 @@
+ 
+ let
+   baseName = "scalafmt";
+-  version = "1.5.1";
++  version = "2.0.0-RC5";
+   deps = stdenv.mkDerivation {
+     name = "${baseName}-deps-${version}";
+     buildCommand = ''
+       export COURSIER_CACHE=$(pwd)
+-      ${coursier}/bin/coursier fetch com.geirsson:scalafmt-cli_2.12:${version} > deps
++      ${coursier}/bin/coursier fetch org.scalameta:scalafmt-cli_2.12:${version} > deps
+       mkdir -p $out/share/java
+       cp $(< deps) $out/share/java/
+     '';
+     outputHashMode = "recursive";
+     outputHashAlgo = "sha256";
+-    outputHash     = "15xfys9wdlx3rrqb2ab6qcfngkf6sa8v8q8shh10kk8jrc30g6dk";
++    outputHash     = "0y2nja4dj3l7f7m9dxr8xwda8vv27dwj090gfsa78a20vq1d3xxw";
+   };
+ in
+ stdenv.mkDerivation rec {
