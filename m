@@ -1,12 +1,12 @@
 From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] musly: init at unstable-2017-04-26
-Date: Tue, 12 Mar 2019 14:40:56 +0000
-Message-ID: <57389.rc264713728@nixpkgs.nixlore.dev>
+Date: Tue, 12 Mar 2019 14:41:06 +0000
+Message-ID: <57389.rc264713820@nixpkgs.nixlore.dev>
 In-Reply-To: <57389.patch.e3521e9d8fc5@nixpkgs.nixlore.dev>
 References: <57389@nixpkgs.nixlore.dev> <57389.patch.e3521e9d8fc5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57389#discussion_r264713728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57389#discussion_r264713820
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,5 +18,8 @@ Content-Transfer-Encoding: 8bit
 > +stdenv.mkDerivation rec {
 > +  name = "musly-${version}";
 > +  version = "0.2";
+> +  src = fetchFromGitHub {
+> +    owner = "dominikschnitzer";
+> +    repo = "musly";
 
-There's no tag named 0.2, since you pick a random git revision you should put the commit-date here instead, the form `unstable-YYYY-MM-DD`  is usually quite accepted.
+`repo = pname;`
