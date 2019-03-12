@@ -1,27 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/knot: init
-Date: Tue, 12 Mar 2019 15:48:49 +0000
-Message-ID: <56922.rc264747853@nixpkgs.nixlore.dev>
-In-Reply-To: <56922.rc264733081@nixpkgs.nixlore.dev>
-References: <56922@nixpkgs.nixlore.dev> <56922.rc264733081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Gnome 3.32
+Date: Tue, 12 Mar 2019 16:26:43 +0000
+Message-ID: <57027.c472074743@nixpkgs.nixlore.dev>
+In-Reply-To: <57027@nixpkgs.nixlore.dev>
+References: <57027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56922#discussion_r264747853
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57027#issuecomment-472074743
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/knot.nix b/nixos/modules/services/networking/knot.nix
-> @@ -0,0 +1,93 @@
-> [...]
-> +        --add-flags "--config=${configFile}" \
-> +        --add-flags "--socket=${socketFile}"
-> +      makeWrapper ${cfg.package}/bin/keymgr "$out/bin/keymgr" \
-> +        --add-flags "--config=${configFile}"
-> +      for executable in kdig khost kjournalprint knsec3hash knsupdate kzonecheck
-> +      do
-> +        ln -s "${cfg.package}/bin/$executable" "$out/bin/$executable"
-> +      done
-
-Right... it would be more like installing the docs (without the server) on the dev machine while having just the binaries (without docs) on the server.  I suppose people are used to online docs nowadays.
+http://www.imagination-land.org/posts/2019-03-12-gpaste-3.32.0-released.html
