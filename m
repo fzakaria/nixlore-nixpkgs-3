@@ -1,24 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/knot: init
-Date: Tue, 12 Mar 2019 18:45:47 +0000
-Message-ID: <56922.c472132840@nixpkgs.nixlore.dev>
-In-Reply-To: <56922@nixpkgs.nixlore.dev>
-References: <56922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] texlive: 2018 -> 2018-final
+Date: Tue, 12 Mar 2019 21:00:57 +0000
+Message-ID: <56797.c472179193@nixpkgs.nixlore.dev>
+In-Reply-To: <56797@nixpkgs.nixlore.dev>
+References: <56797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56922#issuecomment-472132840
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56797#issuecomment-472179193
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The last commit adds tests, I adapted the test set already used by nsd.
-
-- server on 192.168.0.1/24 and fd00::1/64
-  - knotd binds against IPv4 and IPv6 wildcards
-  - provides the `example.com` and `sub.example.com` zones
-  - `sub.example.com` is delegated in `example.com` to itself
-- client on 192.168.0.2/24 and fd00::2/64
-  - interrogates knotd on IPv4 and IPv6 using khost
-    - tests for missing A and AAAA
-    - tests for SOA, NS, A and AAA
+backported to 19.03 in  9e762daa738..734fdd9916c
