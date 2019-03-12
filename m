@@ -1,32 +1,15 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glava: correctly display version information
-Date: Tue, 12 Mar 2019 21:05:26 +0000
-Message-ID: <57537.patch.50b23ffe8e21@nixpkgs.nixlore.dev>
-In-Reply-To: <57537@nixpkgs.nixlore.dev>
-References: <57537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Discord: 0.0.8 -> 0.0.9
+Date: Tue, 12 Mar 2019 21:05:51 +0000
+Message-ID: <57528.merged.1552424751@nixpkgs.nixlore.dev>
+In-Reply-To: <57528@nixpkgs.nixlore.dev>
+References: <57528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57537/commits/50b23ffe8e2143fa69020544be8f4a8db441bf13
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57528
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/glava/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/applications/misc/glava/default.nix b/pkgs/applications/misc/glava/default.nix
-index 38ee3fb73eb7..6426ec053e61 100644
---- a/pkgs/applications/misc/glava/default.nix
-+++ b/pkgs/applications/misc/glava/default.nix
-@@ -45,6 +45,9 @@ in
-     ];
- 
-     preConfigure = ''
-+      substituteInPlace Makefile \
-+        --replace 'unknown' 'v${version}'
-+
-       export CFLAGS="-march=native"
-     '';
- 
+Merged into master as 24c02a0f5dd18434fd497634beaa776dd7fd0156.
