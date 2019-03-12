@@ -1,28 +1,15 @@
-From: "bakape" <bakape@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emscripten: 1.37.36 -> 1.38.28
-Date: Tue, 12 Mar 2019 17:58:11 +0000
-Message-ID: <56406.c472113837@nixpkgs.nixlore.dev>
-In-Reply-To: <56406@nixpkgs.nixlore.dev>
-References: <56406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Rust Cross Compilation (1.32.0)
+Date: Tue, 12 Mar 2019 18:00:28 +0000
+Message-ID: <56540.c472114762@nixpkgs.nixlore.dev>
+In-Reply-To: <56540@nixpkgs.nixlore.dev>
+References: <56540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56406#issuecomment-472113837
-X-GitHub-Login: bakape
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56540#issuecomment-472114762
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can ignore the WASM client for now. It has been postponed to v6-7.
-
-On Tue, 12 Mar 2019, 19:11 チルノ, <notifications@github.com> wrote:
-
-> Okay interesting, emscripten compiles on 1.37.36, but not on this commit.
->
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/56406#issuecomment-472094049>, or mute
-> the thread
-> <https://github.com/notifications/unsubscribe-auth/AHfPsECuwwQjr5mgoO1I-G_WBqrU7T10ks5vV9-pgaJpZM4bR2eF>
-> .
->
+@illegalprime could be. I have not figured out yet, how I can run gdb on the build compiler otherwise I would set a breakpoint in the right location. The hack is ok right now, also annoying because it forces cross-compilers to build a rustc they probably never need. Maybe this can be reported upstream though. I wonder how they build those stdlibs.
