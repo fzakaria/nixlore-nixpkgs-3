@@ -1,36 +1,44 @@
-From: "markus2342" <markus2342@users.noreply.github.com>
+From: "Markus" <john.subscriber@markus.institute>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/kubernetes: Add preferredAddressTypes option to apiserver
-Date: Tue, 12 Mar 2019 15:05:37 +0000
-Message-ID: <57523@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/kubernetes: Add preferredAddressTypes option to apiserver
+Date: Tue, 12 Mar 2019 15:05:38 +0000
+Message-ID: <57523.patch.87d1a826272e@nixpkgs.nixlore.dev>
+In-Reply-To: <57523@nixpkgs.nixlore.dev>
+References: <57523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57523/commits/87d1a826272ec3ecb1a7ad44b07375d2eb093965
 X-GitHub-Login: markus2342
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The --preferred-address-types option in the kubernetes apiserver enables the user to specify whether other kubernetes nodes should be connected to through e.g. their hostname or node IP.
-The default prefers hostname which can lead to errors in some setups, where the hostname does not resolve.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/cluster/kubernetes/apiserver.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57523
-base-commit: 44afc81af10cd67b820e0ffeaea31ece2be9f36f
+diff --git a/nixos/modules/services/cluster/kubernetes/apiserver.nix b/nixos/modules/services/cluster/kubernetes/apiserver.nix
+index 455d02396040..50932cbe6cb2 100644
+--- a/nixos/modules/services/cluster/kubernetes/apiserver.nix
++++ b/nixos/modules/services/cluster/kubernetes/apiserver.nix
+@@ -184,6 +184,12 @@ in
+       type = bool;
+     };
+ 
++    preferredAddressTypes = mkOption {
++      description = "List of the preferred NodeAddressTypes to use for kubelet connections.";
++      type = nullOr str;
++      default = null;
++    };
++
+     runtimeConfig = mkOption {
+       description = ''
+         Api runtime configuration. See
+@@ -316,6 +322,8 @@ in
+                 "--kubelet-client-certificate=${cfg.kubeletClientCertFile}"} \
+               ${optionalString (cfg.kubeletClientKeyFile != null)
+                 "--kubelet-client-key=${cfg.kubeletClientKeyFile}"} \
++              ${optionalString (cfg.preferredAddressTypes != null)
++                "--kubelet-preferred-address-types=${cfg.preferredAddressTypes}"} \
+               --insecure-bind-address=${cfg.insecureBindAddress} \
+               --insecure-port=${toString cfg.insecurePort} \
+               ${optionalString (cfg.runtimeConfig != "")
