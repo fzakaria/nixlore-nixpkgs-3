@@ -1,35 +1,48 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dqlite: 0.2.5 -> 0.2.6, sqlite-replication: 3.24 -> 3.27.2
-Date: Tue, 12 Mar 2019 15:43:26 +0000
-Message-ID: <57525@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sqlite-replication: 3.24.0+replication3 -> 3.27.2+replication3
+Date: Tue, 12 Mar 2019 15:43:27 +0000
+Message-ID: <57525.patch.83ec8704d0d4@nixpkgs.nixlore.dev>
+In-Reply-To: <57525@nixpkgs.nixlore.dev>
+References: <57525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57525/commits/83ec8704d0d4c88a14fa7e0aec4c05b5b8e36e6d
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump dqlite and sqlite-replication
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/all-packages.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57525
-base-commit: 7e71cd829290b5a5521f7feef8c0c55d3eb087f0
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e4e345545207..9e0870791264 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12727,12 +12727,12 @@ in
+ 
+   sqlite-replication = sqlite.overrideAttrs (oldAttrs: rec {
+     name = "sqlite-${version}";
+-    version = "3.24.0+replication3";
++    version = "3.27.2+replication3";
+     src = pkgs.fetchFromGitHub {
+       owner = "CanonicalLtd";
+       repo = "sqlite";
+       rev = "version-${version}";
+-      sha256 = "19557b7aick1pxk0gw013cf5jy42i7539qn1ziza8dzy16a6zs8b";
++      sha256 = "1aw1naa5y25ial251f74h039pgcz92p4b3994jvfzqpjlz06qwvw";
+     };
+     nativeBuildInputs = [ pkgs.tcl ];
+     configureFlags = oldAttrs.configureFlags ++ [
+@@ -12741,8 +12741,8 @@ in
+       "--disable-tcl"
+     ];
+     preConfigure = ''
+-      echo "D 2018-08-01T13:22:18" > manifest
+-      echo -n "c94dbda1a570c1ab180e7694afd3cc7116268c06" > manifest.uuid
++      echo "D 2019-03-09T15:45:46" > manifest
++      echo -n "8250984a368079bb1838d48d99f8c1a6282e00bc" > manifest.uuid
+     '';
+   });
+ 
