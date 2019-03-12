@@ -1,12 +1,12 @@
 From: "amazari" <amazari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] chromium (72): Add hardware video decoding using VAAPI
-Date: Tue, 12 Mar 2019 12:09:18 +0000
-Message-ID: <56973.rc264645755@nixpkgs.nixlore.dev>
-In-Reply-To: <56973.rc263109200@nixpkgs.nixlore.dev>
-References: <56973@nixpkgs.nixlore.dev> <56973.rc263109200@nixpkgs.nixlore.dev>
+Date: Tue, 12 Mar 2019 12:09:24 +0000
+Message-ID: <56973.rc264645827@nixpkgs.nixlore.dev>
+In-Reply-To: <56973.rc263109007@nixpkgs.nixlore.dev>
+References: <56973@nixpkgs.nixlore.dev> <56973.rc263109007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56973#discussion_r264645755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56973#discussion_r264645827
 X-GitHub-Login: amazari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,6 +20,5 @@ Content-Transfer-Encoding: 8bit
 > +    ] ++ optionals (VAAPISupport && (versionRange "72" "73")) [
 > +      ./patches/enable-vaapi-72.patch
 > +      ./patches/vaapi-relax-the-version-check-for-VA-API-72.patch
-> +      ./patches/enable-mojo-video-decoders-by-default-72.patch
 
 Done
