@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Gnome 3.32
-Date: Tue, 12 Mar 2019 16:26:43 +0000
-Message-ID: <57027.c472074743@nixpkgs.nixlore.dev>
-In-Reply-To: <57027@nixpkgs.nixlore.dev>
-References: <57027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocaml: 4.08.0+beta1 -> 4.08.0+beta2
+Date: Tue, 12 Mar 2019 17:01:38 +0000
+Message-ID: <56874.merged.1552410098@nixpkgs.nixlore.dev>
+In-Reply-To: <56874@nixpkgs.nixlore.dev>
+References: <56874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57027#issuecomment-472074743
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56874
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-http://www.imagination-land.org/posts/2019-03-12-gpaste-3.32.0-released.html
+Merged into master as 6e4b622cb48e4192e211b352b1c83c8192ad9ac5.
