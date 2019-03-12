@@ -1,32 +1,22 @@
-From: "rht" <rht@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bad virtualenv patch breaking pipenv on Python 3.7.2
-Date: Tue, 12 Mar 2019 14:02:09 +0000
-Message-ID: <57008.c472013370@nixpkgs.nixlore.dev>
-In-Reply-To: <57008@nixpkgs.nixlore.dev>
-References: <57008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] chromium (72): Add hardware video decoding using VAAPI
+Date: Tue, 12 Mar 2019 14:09:51 +0000
+Message-ID: <56973.rc264697230@nixpkgs.nixlore.dev>
+In-Reply-To: <56973.rc264084803@nixpkgs.nixlore.dev>
+References: <56973@nixpkgs.nixlore.dev> <56973.rc264084803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57008#issuecomment-472013370
-X-GitHub-Login: rht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56973#discussion_r264697230
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My current workaround for patching configuration.nix (this is probably more verbose than it should be)
-```
-nixpkgs.config.packageOverrides = pkgs : rec {
-      python37Packages = pkgs.python37Packages.override (oldAttrs: {
-        overrides = self: super: {
-          virtualenv = super.virtualenv.overrideAttrs ( z : rec {
-            postPatch = ''
-              substituteInPlace virtualenv.py --replace "py_version" "PY_VERSION"
-            '';
-          });
-        };
-      });
-```
-~This uncovers more error after creating the virtualenv symlinks:~ Nvm, it works. I had to do more cleanup in addition to `find $VENVPATH -type l delete` before refreshing the venv.
-```
-Fatal Python error: initfsencoding: Unable to get the locale encoding
-LookupError: no codec search functions registered: can't find encoding
-```
+> diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
+> @@ -13,8 +13,11 @@
+>  , cupsSupport ? true
+>  , pulseSupport ? config.pulseaudio or stdenv.isLinux
+>  , commandLineArgs ? ""
+> +, VAAPISupport ? false, libva ? null
+
+I'm fine with enabling by default on master. I'd leave it disabled by default on 19.03 (for now).
