@@ -1,17 +1,19 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Discord: 0.0.8 -> 0.0.9
-Date: Tue, 12 Mar 2019 19:06:05 +0000
-Message-ID: <57528.c472139983@nixpkgs.nixlore.dev>
-In-Reply-To: <57528@nixpkgs.nixlore.dev>
-References: <57528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] you-get: 0.4.1205 -> 0.4.1270
+Date: Tue, 12 Mar 2019 19:09:42 +0000
+Message-ID: <57518.r213595475@nixpkgs.nixlore.dev>
+In-Reply-To: <57518@nixpkgs.nixlore.dev>
+References: <57518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57528#issuecomment-472139983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57518#pullrequestreview-213595475
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Discord becomes unusable when the version is bumped. Could this be backported?
+Approved.
 
-Yes, all updates to discord will need to be backported. I can perform this for you once it is merged.
+Downloaded some media just fine.
+
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
