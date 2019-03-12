@@ -1,16 +1,15 @@
-From: "baracoder" <baracoder@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Discord: 0.0.8 -> 0.0.9
-Date: Tue, 12 Mar 2019 18:35:46 +0000
-Message-ID: <57528.c472129086@nixpkgs.nixlore.dev>
-In-Reply-To: <57528@nixpkgs.nixlore.dev>
-References: <57528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] totem-pl-parser: 3.26.2 -> 3.26.3
+Date: Tue, 12 Mar 2019 18:59:57 +0000
+Message-ID: <57492.c472137879@nixpkgs.nixlore.dev>
+In-Reply-To: <57492@nixpkgs.nixlore.dev>
+References: <57492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57528#issuecomment-472129086
-X-GitHub-Login: baracoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57492#issuecomment-472137879
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is working. :+1: 
-It is a pain that they disable the old version immediately.
+[News](https://gitlab.gnome.org/GNOME/totem-pl-parser/blob/V_3_26_3/NEWS#L4)
