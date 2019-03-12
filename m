@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "florianjacob" <florianjacob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gohufont: 2.0 -> 2.1
-Date: Tue, 12 Mar 2019 22:51:53 +0000
-Message-ID: <56707.c472211462@nixpkgs.nixlore.dev>
-In-Reply-To: <56707@nixpkgs.nixlore.dev>
-References: <56707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/postgresql: add ensureDatabases & ensureUsers options
+Date: Tue, 12 Mar 2019 22:54:44 +0000
+Message-ID: <56720.c472212182@nixpkgs.nixlore.dev>
+In-Reply-To: <56720@nixpkgs.nixlore.dev>
+References: <56720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56707#issuecomment-472211462
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56720#issuecomment-472212182
+X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build gohufont
+@aanderse done: https://github.com/NixOS/nixpkgs/pull/57550
