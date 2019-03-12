@@ -1,24 +1,15 @@
-From: "ArdaXi" <ArdaXi@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nginx: non-HTTPS vhosts are broken
-Date: Tue, 12 Mar 2019 15:29:44 +0000
-Message-ID: <57324.c472049218@nixpkgs.nixlore.dev>
-In-Reply-To: <57324@nixpkgs.nixlore.dev>
-References: <57324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice: 6.1.4.2 -> 6.1.5.2, 6.2.1.2
+Date: Tue, 12 Mar 2019 15:30:20 +0000
+Message-ID: <57266.c472049487@nixpkgs.nixlore.dev>
+In-Reply-To: <57266@nixpkgs.nixlore.dev>
+References: <57266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57324#issuecomment-472049218
-X-GitHub-Login: ArdaXi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57266#issuecomment-472049487
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I feel like the simplest way to support this would be to have a separate setting to specifically indicate whether you want http2 where `ssl = false`.
-
-I'm not aware of any major browser that supports HTTP/2 without encryption, so for most users a listen directive without ssl but with http2 is highly undesirable. Given that consideration, having to put an extra option in each vhost when http2 is wanted without encryption does not seem unreasonable.
-
-I would do something like
-
-```
-+ optionalString (ssl && vhost.http2) "http2 "
-+ optionalString (!ssl && vhost.http2-plain) "http2 "
-```
+ARGGH. Full round-trip import-export-import fails for _many_ entries. Not sure what to do about all that…
