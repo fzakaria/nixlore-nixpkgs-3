@@ -1,22 +1,21 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] chromium (72): Add hardware video decoding using VAAPI
-Date: Tue, 12 Mar 2019 14:09:51 +0000
-Message-ID: <56973.rc264697230@nixpkgs.nixlore.dev>
-In-Reply-To: <56973.rc264084803@nixpkgs.nixlore.dev>
-References: <56973@nixpkgs.nixlore.dev> <56973.rc264084803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/knot: init
+Date: Tue, 12 Mar 2019 14:11:58 +0000
+Message-ID: <56922.c472017231@nixpkgs.nixlore.dev>
+In-Reply-To: <56922@nixpkgs.nixlore.dev>
+References: <56922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56973#discussion_r264697230
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56922#issuecomment-472017231
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
-> @@ -13,8 +13,11 @@
->  , cupsSupport ? true
->  , pulseSupport ? config.pulseaudio or stdenv.isLinux
->  , commandLineArgs ? ""
-> +, VAAPISupport ? false, libva ? null
+Thanks for your reviews. I made the following changes:
 
-I'm fine with enabling by default on master. I'd leave it disabled by default on 19.03 (for now).
+-  Added `SystemCallArchitectures=native` to prevent circumvention of `RestrictAddressFamilies` via syscalls against non-native ABIs
+- Dropped `StartLimitInterval`, it was a leftover from copying and pasting an example systemd unit description
+- Restricted `StateDirectoryMode` from `0755` to `0700`
+
+I'm looking into tests right now. Also I'm still wondering what (the package, the module, something else?) is responsible for getting man pages into the system environment.
