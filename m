@@ -1,27 +1,27 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] Rust Cross Compilation (1.32.0)
-Date: Tue, 12 Mar 2019 20:44:33 +0000
-Message-ID: <56540.rc264876161@nixpkgs.nixlore.dev>
-In-Reply-To: <56540.rc264787001@nixpkgs.nixlore.dev>
-References: <56540@nixpkgs.nixlore.dev> <56540.rc264787001@nixpkgs.nixlore.dev>
+Date: Tue, 12 Mar 2019 20:47:57 +0000
+Message-ID: <56540.rc264877490@nixpkgs.nixlore.dev>
+In-Reply-To: <56540.patch.839152809645@nixpkgs.nixlore.dev>
+References: <56540@nixpkgs.nixlore.dev> <56540.patch.839152809645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56540#discussion_r264876161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56540#discussion_r264877490
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/p2p/synapse-bt/default.nix b/pkgs/applications/networking/p2p/synapse-bt/default.nix
-> @@ -13,10 +13,13 @@ rustPlatform.buildRustPackage rec {
+> diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
+> @@ -57,27 +49,67 @@ stdenv.mkDerivation {
 > [...]
->  
-> -  buildInputs = [ pkgconfig openssl ] ++ stdenv.lib.optional stdenv.isDarwin Security;
-> +  nativeBuildInputs = [ pkgconfig ];
-> +  buildInputs = [ openssl ] ++ stdenv.lib.optional stdenv.isDarwin Security;
->  
->    cargoBuildFlags = [ "--all" ];
->  
-> +  PKG_CONFIG_ALLOW_CROSS = 1;
+> +    setBuild  = "--set=target.${stdenv.buildPlatform.config}";
+> +    setTarget = "--set=target.${stdenv.targetPlatform.config}";
+> +    ccForHost  = "${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc";
+> +    cxxForHost = "${stdenv.cc}/bin/${stdenv.cc.targetPrefix}c++";
+> +    ccForBuild  = "${buildPackages.stdenv.cc}/bin/${buildPackages.stdenv.cc.targetPrefix}cc";
+> +    cxxForBuild = "${buildPackages.stdenv.cc}/bin/${buildPackages.stdenv.cc.targetPrefix}c++";
+> +    ccForTarget  = "${targetPackages.stdenv.cc}/bin/${targetPackages.stdenv.cc.targetPrefix}cc";
+> +    cxxForTarget = "${targetPackages.stdenv.cc}/bin/${targetPackages.stdenv.cc.targetPrefix}c++";
 
-Actually it is a pkgconfig-rs thing i think
+This looks wrong. /cc @ericson2314
