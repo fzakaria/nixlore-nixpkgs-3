@@ -1,15 +1,18 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] totem-pl-parser: 3.26.2 -> 3.26.3
-Date: Tue, 12 Mar 2019 19:00:22 +0000
-Message-ID: <57492.merged.1552417222@nixpkgs.nixlore.dev>
-In-Reply-To: <57492@nixpkgs.nixlore.dev>
-References: <57492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Discord: 0.0.8 -> 0.0.9
+Date: Tue, 12 Mar 2019 19:03:32 +0000
+Message-ID: <57528.c472139093@nixpkgs.nixlore.dev>
+In-Reply-To: <57528@nixpkgs.nixlore.dev>
+References: <57528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57528#issuecomment-472139093
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0262fab0248a74bacc71aab21151ff6b5639266a.
+> It is working. +1
+> It is a pain that they disable the old version immediately.
+
+See https://github.com/NixOS/nixpkgs/issues/54003 discussion for possible solutions for this problem.
