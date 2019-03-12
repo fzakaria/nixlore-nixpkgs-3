@@ -1,27 +1,17 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] e2fsprogs: 1.44.5 -> 1.45.0
-Date: Tue, 12 Mar 2019 23:33:57 +0000
-Message-ID: <57229.rc264925272@nixpkgs.nixlore.dev>
-In-Reply-To: <57229.rc264757988@nixpkgs.nixlore.dev>
-References: <57229@nixpkgs.nixlore.dev> <57229.rc264757988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protozero: 1.6.4 -> 1.6.7
+Date: Tue, 12 Mar 2019 23:48:19 +0000
+Message-ID: <57376.r213703974@nixpkgs.nixlore.dev>
+In-Reply-To: <57376@nixpkgs.nixlore.dev>
+References: <57376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57229#discussion_r264925272
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57376#pullrequestreview-213703974
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/e2fsprogs/default.nix b/pkgs/tools/filesystems/e2fsprogs/default.nix
-> @@ -34,12 +35,11 @@ stdenv.mkDerivation rec {
-> [...]
-> +  doCheck = true;
->  
-> -  # hacky way to make it install *.pc
->    postInstall = ''
-> -    make install-libs
-> -    rm "$out"/lib/*.a
-> +    # avoid cycle between outputs
-> +    mv $out/lib/${pname}/e2scrub_all_cron $bin/bin/
+Approved.
 
-It doesn't appear to be-- we don't `install-crontab` which would be the only reference to it AFAICT.  Perhaps we could remove it but it doesn't hurt anything by keeping it either... :)
+Reviewed-by: das-g <das-g@users.noreply.github.com>
