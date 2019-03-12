@@ -1,42 +1,57 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] dqlite: 0.2.5 -> 0.2.6, enable tests + pname-ify
-Date: Tue, 12 Mar 2019 21:27:44 +0000
-Message-ID: <57540.patch.e5a71bd9f796@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] lxd: 3.10 -> 3.11, patch vendored go-dqlite to fix w/dqlite 0.2.6
+Date: Tue, 12 Mar 2019 21:27:45 +0000
+Message-ID: <57540.patch.c3fb95b4ee66@nixpkgs.nixlore.dev>
 In-Reply-To: <57540@nixpkgs.nixlore.dev>
 References: <57540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57540/commits/e5a71bd9f7963ed9114f7cbab82ce8dad0895698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57540/commits/c3fb95b4ee667224739b0389899d4f08f9ac24eb
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/CanonicalLtd/dqlite/releases/tag/v0.2.6
 ---
- pkgs/development/libraries/dqlite/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/tools/admin/lxd/default.nix | 18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/dqlite/default.nix b/pkgs/development/libraries/dqlite/default.nix
-index edb8c968aae6..093abe085f0a 100644
---- a/pkgs/development/libraries/dqlite/default.nix
-+++ b/pkgs/development/libraries/dqlite/default.nix
-@@ -3,14 +3,14 @@
- with stdenv.lib;
+diff --git a/pkgs/tools/admin/lxd/default.nix b/pkgs/tools/admin/lxd/default.nix
+index e037541557c7..a94cf1d37ec5 100644
+--- a/pkgs/tools/admin/lxd/default.nix
++++ b/pkgs/tools/admin/lxd/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, pkgconfig, lxc, buildGoPackage, fetchurl
++{ stdenv, pkgconfig, lxc, buildGoPackage, fetchurl, fetchpatch
+ , makeWrapper, acl, rsync, gnutar, xz, btrfs-progs, gzip, dnsmasq
+ , squashfsTools, iproute, iptables, ebtables, libcap, dqlite
+ , sqlite-replication
+@@ -7,15 +7,25 @@
+ }:
  
- stdenv.mkDerivation rec {
--  name = "dqlite-${version}";
--  version = "0.2.5";
-+  pname = "dqlite";
-+  version = "0.2.6";
+ buildGoPackage rec {
+-  name = "lxd-3.10";
++  pname = "lxd";
++  version = "3.11";
  
-   src = fetchFromGitHub {
-     owner = "CanonicalLtd";
--    repo = "dqlite";
-+    repo = pname;
-     rev = "v${version}";
--    sha256 = "0pv7nf4siijlcy5asrl8j1ib3viifk65yzqzckarm2mcl16y7fc3";
-+    sha256 = "13l7na5858v2ah1vim6lafmzajgkymfi5rd6bk14cm4vcnxc40wb";
+   goPackagePath = "github.com/lxc/lxd";
+ 
+   src = fetchurl {
+-    url = "https://github.com/lxc/lxd/releases/download/${name}/${name}.tar.gz";
+-    sha256 = "0vd0p3xf54s7f9vcjfiin29py6hxyyxnisvp6am67l5nwhg7rnnc";
++    url = "https://github.com/lxc/lxd/releases/download/${pname}-${version}/${pname}-${version}.tar.gz";
++    sha256 = "0xxzrwhyzzp23arj57vjs1yh91gy3r4wpd5qy9ksifzd390clf2x";
    };
  
-   nativeBuildInputs = [ autoreconfHook pkgconfig ];
++  patches = [
++    (fetchpatch {
++      url = https://github.com/CanonicalLtd/go-dqlite/commit/88a96df66e3e3bdc290fd4a0d41615d284d2c92c.patch;
++      sha256 = "0z6r4shh1rlf0in9xk1gi6ms2kcvplc3878106d2zzzfz7ad83a4";
++      extraPrefix = "dist/src/github.com/CanonicalLtd/go-dqlite/";
++      stripLen = 1;
++    })
++  ];
++
+   preBuild = ''
+     # unpack vendor
+     pushd go/src/github.com/lxc/lxd
