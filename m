@@ -1,17 +1,34 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protozero: 1.6.4 -> 1.6.7
-Date: Tue, 12 Mar 2019 23:48:19 +0000
-Message-ID: <57376.r213703974@nixpkgs.nixlore.dev>
-In-Reply-To: <57376@nixpkgs.nixlore.dev>
-References: <57376@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] termtosvg: fetch source from pypi
+Date: Tue, 12 Mar 2019 23:48:48 +0000
+Message-ID: <57551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57376#pullrequestreview-213703974
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57551
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+Fixes https://github.com/NixOS/nixpkgs/issues/57433
 
-Reviewed-by: das-g <das-g@users.noreply.github.com>
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57551
+base-commit: 65898a4ddb4d18a11d1c47af006844e7b1b62c88
