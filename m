@@ -1,15 +1,15 @@
 From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] live555: 2019.02.03 -> 2019.03.06
-Date: Tue, 12 Mar 2019 21:57:43 +0000
-Message-ID: <57305.c472197436@nixpkgs.nixlore.dev>
-In-Reply-To: <57305@nixpkgs.nixlore.dev>
-References: <57305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darktable: 2.6.0 -> 2.6.1
+Date: Tue, 12 Mar 2019 22:00:04 +0000
+Message-ID: <57224.c472198154@nixpkgs.nixlore.dev>
+In-Reply-To: <57224@nixpkgs.nixlore.dev>
+References: <57224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57305#issuecomment-472197436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57224#issuecomment-472198154
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build vlc
+Darwin failure is unrelated to this PR, has been there since  November: https://hydra.nixos.org/job/nixpkgs/trunk/darktable.x86_64-darwin/all
