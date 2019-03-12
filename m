@@ -1,17 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thinkfan: 0.9.3 -> 1.0.1
-Date: Mon, 11 Mar 2019 20:04:03 +0000
-Message-ID: <55895.c471702033@nixpkgs.nixlore.dev>
-In-Reply-To: <55895@nixpkgs.nixlore.dev>
-References: <55895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyo3-pack: 0.3.8 -> 0.5.0
+Date: Tue, 12 Mar 2019 18:51:37 +0000
+Message-ID: <56032.c472134914@nixpkgs.nixlore.dev>
+In-Reply-To: <56032@nixpkgs.nixlore.dev>
+References: <56032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55895#issuecomment-471702033
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56032#issuecomment-472134914
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @geekware ! Thanks for your contribution so far. Do you need any specific assistance getting this wrapped up?
-
-The suggestions above can be incorporated by amending and force pushing your commit on your branch. :)
+We are currently on rustc 1.32.0, so, I guess, we are waiting for 1.33.0?
