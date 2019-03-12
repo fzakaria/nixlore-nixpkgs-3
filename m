@@ -1,28 +1,35 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "canndrew" <canndrew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sway: Switch to 1.0
-Date: Tue, 12 Mar 2019 05:12:22 +0000
-Message-ID: <57414.rc264523665@nixpkgs.nixlore.dev>
-In-Reply-To: <57414.rc264463997@nixpkgs.nixlore.dev>
-References: <57414@nixpkgs.nixlore.dev> <57414.rc264463997@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] picotts: init at 2018-10-19
+Date: Tue, 12 Mar 2019 06:03:00 +0000
+Message-ID: <57486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57414#discussion_r264523665
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57486
+X-GitHub-Login: canndrew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/sway/default.nix b/pkgs/applications/window-managers/sway/default.nix
-> @@ -1,40 +1,57 @@
-> [...]
-> +{ stdenv, fetchFromGitHub, fetchpatch
-> +, meson, ninja
-> +, pkgconfig, scdoc
-> +, wayland, libxkbcommon, pcre, json_c, dbus, libevdev
-> +, pango, cairo, libinput, libcap, pam, gdk_pixbuf
-> +, wlroots, wayland-protocols
->  , buildDocs ? true
->  }:
+###### Motivation for this change
 
-@jtojnar Turning this conditional off helped when I've developed my patch for 0.x branch of sway. Docs were building slow by some reason, postponing test times.
-I don't see such issue now, suggest to drop it and always build docs.
+I wanted to be able to use this program: https://github.com/naggety/picotts
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57486
+base-commit: 4d4b67b65e831159430a036f64d323e3cc007701
