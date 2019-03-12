@@ -1,10 +1,12 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "Antoine Eiche" <lewo@abesis.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dockerTools.buildImage.runAsRoot: preserve layers ordering at image unpacking
-Date: Tue, 12 Mar 2019 11:07:29 +0000
-Message-ID: <57505@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dockerTools.buildImage.runAsRoot: preserve layers ordering at image unpacking
+Date: Tue, 12 Mar 2019 11:07:30 +0000
+Message-ID: <57505.patch.fe6860800b1e@nixpkgs.nixlore.dev>
+In-Reply-To: <57505@nixpkgs.nixlore.dev>
+References: <57505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57505/commits/fe6860800b1e3729e6d05968f788c2b0eb7f8a01
 X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,25 +16,20 @@ This patch preserves the ordering of layers of a parent image when the
 image is unpacked.
 
 Fixes #55290
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/docker/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57505
-base-commit: b6a6f7ac989d782e67a9a8ef7abac83355858977
+diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+index 8d47f1570138..6efb447e1424 100644
+--- a/pkgs/build-support/docker/default.nix
++++ b/pkgs/build-support/docker/default.nix
+@@ -200,7 +200,7 @@ rec {
+       # Unpack all of the parent layers into the image.
+       lowerdir=""
+       extractionID=0
+-      for layerTar in $(cat layer-list); do
++      for layerTar in $(tac layer-list); do
+         echo "Unpacking layer $layerTar"
+         extractionID=$((extractionID + 1))
+ 
