@@ -1,16 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "johanot" <johanot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing: 1.0.1 -> 1.1.0
-Date: Tue, 12 Mar 2019 20:48:51 +0000
-Message-ID: <57364.c472175123@nixpkgs.nixlore.dev>
-In-Reply-To: <57364@nixpkgs.nixlore.dev>
-References: <57364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/gitlab fix tar.gz and tar.bz2 archive download
+Date: Tue, 12 Mar 2019 20:50:50 +0000
+Message-ID: <57304.c472175757@nixpkgs.nixlore.dev>
+In-Reply-To: <57304@nixpkgs.nixlore.dev>
+References: <57304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57364#issuecomment-472175123
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57304#issuecomment-472175757
+X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
-@GrahamcOfBorg build syncthing
+@globin Thanks. Want me to open a new PR for 19.03 or will you cherry-pick? :-)
