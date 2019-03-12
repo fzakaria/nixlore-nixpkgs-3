@@ -1,31 +1,37 @@
-From: "Ethan Glasser-Camp" <ethan@betacantrips.com>
+From: "elseym" <elseym@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] virtualenv: Update patch for 16.2.0
-Date: Tue, 12 Mar 2019 19:30:52 +0000
-Message-ID: <57533.patch.767f738abc11@nixpkgs.nixlore.dev>
-In-Reply-To: <57533@nixpkgs.nixlore.dev>
-References: <57533@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] wireguard-tools: 0.0.20190123 -> 0.0.20190227
+Date: Tue, 12 Mar 2019 19:32:33 +0000
+Message-ID: <57534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57533/commits/767f738abc11b8b35ede5415bdfde0452efcdb5c
-X-GitHub-Login: glasserc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57534
+X-GitHub-Login: elseym
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/virtualenv/virtualenv-change-prefix.patch    | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/virtualenv/virtualenv-change-prefix.patch b/pkgs/development/python-modules/virtualenv/virtualenv-change-prefix.patch
-index 934426bf6ca2..4378e00bb1fc 100644
---- a/pkgs/development/python-modules/virtualenv/virtualenv-change-prefix.patch
-+++ b/pkgs/development/python-modules/virtualenv/virtualenv-change-prefix.patch
-@@ -52,7 +52,7 @@ index bcf3225..3530997 100755
-      site_filename_dst = change_prefix(site_filename, home_dir)
-      site_dir = os.path.dirname(site_filename_dst)
-      writefile(site_filename_dst, SITE_PY)
--+    wrapper_path = join(prefix, "lib", py_version, "site-packages")
-++    wrapper_path = join(prefix, "lib", PY_VERSION, "site-packages")
- +    writefile(
- +        join(site_dir, 'sitecustomize.py',),
- +        "import sys; sys.path.append('%s')" % wrapper_path
+update wireguard-tools
+
+/cc @kirelagin
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57534
+base-commit: 128d96e3c354770f44cd4ea2f93815ab66a49655
