@@ -1,24 +1,17 @@
-From: "amazari" <amazari@users.noreply.github.com>
+From: "florianjacob" <florianjacob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] chromium (72): Add hardware video decoding using VAAPI
-Date: Tue, 12 Mar 2019 12:09:24 +0000
-Message-ID: <56973.rc264645827@nixpkgs.nixlore.dev>
-In-Reply-To: <56973.rc263109007@nixpkgs.nixlore.dev>
-References: <56973@nixpkgs.nixlore.dev> <56973.rc263109007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/postgresql: add ensureDatabases & ensureUsers options
+Date: Tue, 12 Mar 2019 12:39:58 +0000
+Message-ID: <56720.c471983349@nixpkgs.nixlore.dev>
+In-Reply-To: <56720@nixpkgs.nixlore.dev>
+References: <56720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56973#discussion_r264645827
-X-GitHub-Login: amazari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56720#issuecomment-471983349
+X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-> @@ -143,6 +145,11 @@ let
->        # ++ optional (versionRange "68" "72") ( githubPatch "<patch>" "0000000000000000000000000000000000000000000000000000000000000000" )
->      ] ++ optionals (!stdenv.cc.isClang && (versionRange "71" "72")) [
->        ( githubPatch "65be571f6ac2f7942b4df9e50b24da517f829eec" "1sqv0aba0mpdi4x4f21zdkxz2cf8ji55ffgbfcr88c5gcg0qn2jh" )
-> +    ] ++ optionals (VAAPISupport && (versionRange "72" "73")) [
-> +      ./patches/enable-vaapi-72.patch
-> +      ./patches/vaapi-relax-the-version-check-for-VA-API-72.patch
+@aanderse I'll see what I can do this evening for the MySQL part, which you then can integrate here as well (don't have much experience with postgresql). At the time of writing `ensurePermissions`, I just didn't knew any better.
 
-Done
+:+1: for bringing this to postgresql too, the amount of code to create postgresql databases splattered all over different services is indeed painstaking to see.
