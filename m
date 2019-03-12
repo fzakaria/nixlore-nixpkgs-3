@@ -1,32 +1,35 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "florianjacob" <florianjacob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] !fixup
-Date: Tue, 12 Mar 2019 22:50:54 +0000
-Message-ID: <57549.patch.516e8a481e2c@nixpkgs.nixlore.dev>
-In-Reply-To: <57549@nixpkgs.nixlore.dev>
-References: <57549@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/mysql: specify option types, add tests
+Date: Tue, 12 Mar 2019 22:53:59 +0000
+Message-ID: <57550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57549/commits/516e8a481e2cc59fd79a55d687064d0583261114
-X-GitHub-Login: andrewchambers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57550
+X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/janet/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+###### Motivation for this change
+Prevent bugs, as mentioned in
+https://github.com/NixOS/nixpkgs/pull/56720#issuecomment-471194925
 
-diff --git a/pkgs/development/interpreters/janet/default.nix b/pkgs/development/interpreters/janet/default.nix
-index 5e469d1b25f2..00acfd0df8c1 100644
---- a/pkgs/development/interpreters/janet/default.nix
-+++ b/pkgs/development/interpreters/janet/default.nix
-@@ -1,8 +1,7 @@
- { stdenv, fetchFromGitHub }:
- 
- stdenv.mkDerivation rec {
--  name = "janet-${version}";
--
-+  pname = "janet";
-   version = "0.4.0";
- 
-   src = fetchFromGitHub {
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57550
+base-commit: b81e42ec797603ef3c7869d0038636e4775fe5e8
