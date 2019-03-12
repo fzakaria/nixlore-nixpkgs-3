@@ -1,15 +1,33 @@
-From: "andreabedini" <andreabedini@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.aws-sam-translator: 1.9.1 -> 1.10.0
-Date: Tue, 12 Mar 2019 01:47:39 +0000
-Message-ID: <57381.c471815017@nixpkgs.nixlore.dev>
-In-Reply-To: <57381@nixpkgs.nixlore.dev>
-References: <57381@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glava: 1.5.8 -> 1.6.0
+Date: Tue, 12 Mar 2019 02:06:27 +0000
+Message-ID: <57476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57381#issuecomment-471815017
-X-GitHub-Login: andreabedini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57476
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks good (or should I say harmless) to me.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57476
+base-commit: f3c66bb31e50f010be3f8d5bb6214c47b1a225b8
