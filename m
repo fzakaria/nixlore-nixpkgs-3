@@ -1,75 +1,36 @@
-From: "Cedric Cellier" <rixed@happyleptic.org>
+From: "f--t" <f--t@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] junkie: init at 2.8.0
-Date: Tue, 12 Mar 2019 12:05:30 +0000
-Message-ID: <57510.patch.1881bd83ccd6@nixpkgs.nixlore.dev>
-In-Reply-To: <57510@nixpkgs.nixlore.dev>
-References: <57510@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] krita: 4.1.7.101 -> 4.1.8
+Date: Tue, 12 Mar 2019 12:06:58 +0000
+Message-ID: <57511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57510/commits/1881bd83ccd6d0d4dcfab0228744be5de8d565a2
-X-GitHub-Login: rixed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57511
+X-GitHub-Login: f--t
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/junkie/default.nix | 36 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/tools/networking/junkie/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/junkie/default.nix b/pkgs/tools/networking/junkie/default.nix
-new file mode 100644
-index 000000000000..68b1b158524a
---- /dev/null
-+++ b/pkgs/tools/networking/junkie/default.nix
-@@ -0,0 +1,36 @@
-+{ stdenv, fetchFromGitHub, pkgconfig, libpcap, guile, openssl }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "junkie";
-+  version = "2.8.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "rixed";
-+    repo = "junkie";
-+    rev = "v${version}";
-+    sha256 = "c9b57bd6e06d4f90e6a88b775f33fa00f66313ba0f663df70198eddf1d4be298";
-+  };
-+  buildInputs = [ libpcap guile openssl ];
-+  nativeBuildInputs = [ pkgconfig ];
-+  configureFlags = [
-+    "GUILELIBDIR=\${out}/share/guile/site"
-+    "GUILECACHEDIR=\${out}/lib/guile/ccache"
-+  ];
-+
-+  meta = {
-+    description = "Deep packet inspection swiss-army knife";
-+    homepage = "https://github.com/rixed/junkie";
-+    license = stdenv.lib.licenses.agpl3Plus;
-+    maintainers = [ stdenv.lib.maintainers.rixed ];
-+    platforms = stdenv.lib.platforms.unix;
-+    longDescription = ''
-+      Junkie is a network sniffer like Tcpdump or Wireshark, but designed to
-+      be easy to program and extend.
-+
-+      It comes with several command line tools to demonstrate this:
-+      - a packet dumper;
-+      - a nettop tool;
-+      - a tool listing TLS certificates...
-+    '';
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 665b1ce7766f..172b0608b524 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3610,6 +3610,8 @@ in
- 
-   jnettop = callPackage ../tools/networking/jnettop { };
- 
-+  junkie = callPackage ../tools/networking/junkie { };
-+
-   go-jira = callPackage ../applications/misc/go-jira { };
- 
-   john = callPackage ../tools/security/john { };
+1. upgraded krita
+2. fixed the issue regarding python dependency for building the extensions
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57511
+base-commit: 2c07a0800a76be01a3c255f39e21877a9a389f84
