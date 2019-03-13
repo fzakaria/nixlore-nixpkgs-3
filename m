@@ -1,60 +1,27 @@
-From: "Artemis Tosini" <me@artem.ist>
+From: "jD91mZM2" <jD91mZM2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nginx: add return option to location
-Date: Wed, 13 Mar 2019 17:52:37 +0000
-Message-ID: <57596.patch.fee854ed01d1@nixpkgs.nixlore.dev>
-In-Reply-To: <57596@nixpkgs.nixlore.dev>
-References: <57596@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-tree: v0.22.0 -> v0.25.0
+Date: Wed, 13 Mar 2019 18:27:59 +0000
+Message-ID: <57597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57596/commits/fee854ed01d1df73fd64cf42d228697341b4377f
-X-GitHub-Login: artemist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57597
+X-GitHub-Login: jD91mZM2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-servers/nginx/default.nix     | 3 ++-
- .../services/web-servers/nginx/location-options.nix      | 9 +++++++++
- 2 files changed, 11 insertions(+), 1 deletion(-)
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-index cfd7c8f4e5bf..9f9e080bd92c 100644
---- a/nixos/modules/services/web-servers/nginx/default.nix
-+++ b/nixos/modules/services/web-servers/nginx/default.nix
-@@ -276,6 +276,7 @@ let
-       ${optionalString (config.tryFiles != null) "try_files ${config.tryFiles};"}
-       ${optionalString (config.root != null) "root ${config.root};"}
-       ${optionalString (config.alias != null) "alias ${config.alias};"}
-+      ${optionalString (config.return != null) "return ${config.return};"}
-       ${config.extraConfig}
-       ${optionalString (config.proxyPass != null && cfg.recommendedProxySettings) "include ${recommendedProxyConfig};"}
-     }
-@@ -373,7 +374,7 @@ in
-       preStart =  mkOption {
-         type = types.lines;
-         default = ''
--          test -d ${cfg.stateDir}/logs || mkdir -m 750 -p ${cfg.stateDir}/logs  
-+          test -d ${cfg.stateDir}/logs || mkdir -m 750 -p ${cfg.stateDir}/logs
-           test `stat -c %a ${cfg.stateDir}` = "750" || chmod 750 ${cfg.stateDir}
-           test `stat -c %a ${cfg.stateDir}/logs` = "750" || chmod 750 ${cfg.stateDir}/logs
-           chown -R ${cfg.user}:${cfg.group} ${cfg.stateDir}
-diff --git a/nixos/modules/services/web-servers/nginx/location-options.nix b/nixos/modules/services/web-servers/nginx/location-options.nix
-index 9b44433d3845..aeb9b1dd79ef 100644
---- a/nixos/modules/services/web-servers/nginx/location-options.nix
-+++ b/nixos/modules/services/web-servers/nginx/location-options.nix
-@@ -64,6 +64,15 @@ with lib;
-       '';
-     };
- 
-+    return = mkOption {
-+      type = types.nullOr types.str;
-+      default = null;
-+      example = "301 http://example.com$request_uri;";
-+      description = ''
-+        Adds a return directive, for e.g. redirections.
-+      '';
-+    };
-+
-     extraConfig = mkOption {
-       type = types.lines;
-       default = "";
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57597
+base-commit: bc9a42e07a5cc2341f2549b252bc6c5648938eae
