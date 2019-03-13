@@ -1,17 +1,15 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos: make symlinks in `/etc` relative (except `/etc/static`)
-Date: Wed, 13 Mar 2019 02:05:22 +0000
-Message-ID: <54980.c472250621@nixpkgs.nixlore.dev>
-In-Reply-To: <54980@nixpkgs.nixlore.dev>
-References: <54980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grub: Support 32bit EFI on 64bit platforms
+Date: Wed, 13 Mar 2019 08:27:33 +0000
+Message-ID: <54625.c472325570@nixpkgs.nixlore.dev>
+In-Reply-To: <54625@nixpkgs.nixlore.dev>
+References: <54625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54980#issuecomment-472250621
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54625#issuecomment-472325570
+X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@danbst It turns out that checking if the symlink resolves to something inside /etc/static is indeed difficult. I think that you need to perform symlink resolution, just like the kernel does. The algorithm is not trivial to implement, but my rust (and python) versions are in http://github.com/layus/readlinks.
-
-Reimplementing this in perl will be error prone. My own implementation is still buggy.
+Glad to hear that. What is missing to get this merged?
