@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/mysql: specify option types, add tests
-Date: Wed, 13 Mar 2019 20:07:53 +0000
-Message-ID: <57550.c472584999@nixpkgs.nixlore.dev>
-In-Reply-To: <57550@nixpkgs.nixlore.dev>
-References: <57550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geary: 0.13.2 -> 0.13.3
+Date: Wed, 13 Mar 2019 20:41:11 +0000
+Message-ID: <57392.c472596753@nixpkgs.nixlore.dev>
+In-Reply-To: <57392@nixpkgs.nixlore.dev>
+References: <57392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57550#issuecomment-472584999
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57392#issuecomment-472596753
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PS. @ryantm have you had any thoughts on https://github.com/NixOS/nixpkgs/issues/50403? Any thoughts from you, @florianjacob?
+Sticks in https://github.com/NixOS/nixpkgs/pull/57027
