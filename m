@@ -1,15 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geary: 0.13.2 -> 0.13.3
-Date: Wed, 13 Mar 2019 20:41:11 +0000
-Message-ID: <57392.closed.1552509671@nixpkgs.nixlore.dev>
-In-Reply-To: <57392@nixpkgs.nixlore.dev>
-References: <57392@nixpkgs.nixlore.dev>
+Subject: Re: nvidia building failure for linux 5
+Date: Wed, 13 Mar 2019 20:52:44 +0000
+Message-ID: <57062.c472600820@nixpkgs.nixlore.dev>
+In-Reply-To: <57062@nixpkgs.nixlore.dev>
+References: <57062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57392
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57062#issuecomment-472600820
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Either switch to a channel that has the commit or see here [1].
+
+[1] https://github.com/NixOS/nixpkgs/issues/51768#issuecomment-446859746
