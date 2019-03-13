@@ -1,102 +1,41 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "Milan Svoboda" <milan.svoboda@centrum.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] aws-google-auth: init at 0.0.29
-Date: Wed, 13 Mar 2019 16:30:19 +0000
-Message-ID: <57588.patch.c2b2843d3924@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] DMD to provide libphobos2.so.x.y
+Date: Wed, 13 Mar 2019 16:30:20 +0000
+Message-ID: <57588.patch.f3b123e57483@nixpkgs.nixlore.dev>
 In-Reply-To: <57588@nixpkgs.nixlore.dev>
 References: <57588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57588/commits/c2b2843d39243f135b32008883816c29def6c508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57588/commits/f3b123e57483e115e00d246afdb6238546c5a3d2
 X-GitHub-Login: Zer0-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f15aecd1bb5333afa730af354b3e1458f284daa5)
+(cherry picked from commit 3f634dd88c8794319ef1e4ac692ea0687c46d8c4)
 ---
- pkgs/tools/admin/aws-google-auth/default.nix | 62 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 +
- 2 files changed, 64 insertions(+)
- create mode 100644 pkgs/tools/admin/aws-google-auth/default.nix
+ pkgs/development/compilers/dmd/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/admin/aws-google-auth/default.nix b/pkgs/tools/admin/aws-google-auth/default.nix
-new file mode 100644
-index 000000000000..5d4ba0bfbc8c
---- /dev/null
-+++ b/pkgs/tools/admin/aws-google-auth/default.nix
-@@ -0,0 +1,62 @@
-+{ lib
-+, buildPythonApplication
-+, fetchFromGitHub
-+, beautifulsoup4
-+, boto3
-+, configparser
-+, keyring
-+, keyrings-alt
-+, lxml
-+, pillow
-+, requests
-+, six
-+, tabulate
-+, tzlocal
-+, nose
-+, mock
-+, withU2F ? false, python-u2flib-host
-+}:
-+
-+buildPythonApplication rec {
-+  pname = "aws-google-auth";
-+  version = "0.0.29";
-+
-+  # Pypi doesn't ship the tests, so we fetch directly from GitHub
-+  # https://github.com/cevoaustralia/aws-google-auth/issues/120
-+  src = fetchFromGitHub {
-+    owner = "cevoaustralia";
-+    repo = "aws-google-auth";
-+    rev = version;
-+    sha256 = "06dalrwjy1sbc5wvj5ip4h999izlb0j5g6b6f3l5znnsm0vfvfia";
-+  };
-+
-+  propagatedBuildInputs = [ 
-+    beautifulsoup4
-+    boto3
-+    configparser
-+    keyring
-+    keyrings-alt
-+    lxml
-+    pillow
-+    requests
-+    six
-+    tabulate
-+    tzlocal
-+  ] ++ lib.optional withU2F python-u2flib-host;
-+  
-+  checkInputs = [ 
-+    mock
-+    nose 
-+  ];
-+
-+  preCheck = ''
-+    export HOME=$TMPDIR
-+  '';
-+
-+  meta = with lib; {
-+    description = "Acquire AWS STS (temporary) credentials via Google Apps SAML Single Sign On";
-+    homepage = https://github.com/cevoaustralia/aws-google-auth;
-+    maintainers = [ maintainers.marsam ];
-+    license = licenses.mit;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a4531f670745..1fd7036ac878 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -583,6 +583,8 @@ with pkgs;
+diff --git a/pkgs/development/compilers/dmd/default.nix b/pkgs/development/compilers/dmd/default.nix
+index 90e5cfe74119..484833ffe734 100644
+--- a/pkgs/development/compilers/dmd/default.nix
++++ b/pkgs/development/compilers/dmd/default.nix
+@@ -121,8 +121,6 @@ let
+         cd ..
+     '';
  
-   awslogs = callPackage ../tools/admin/awslogs { };
+-    extension = if stdenv.hostPlatform.isDarwin then "a" else "{a,so}";
+-    
+     dontStrip = true;
  
-+  aws-google-auth = pythonPackages.callPackage ../tools/admin/aws-google-auth { };
-+
-   aws-okta = callPackage ../tools/security/aws-okta { };
+     installPhase = ''
+@@ -143,7 +141,7 @@ let
  
-   aws-rotate-key = callPackage ../tools/admin/aws-rotate-key { };
+         cd ../phobos
+         mkdir $out/lib
+-        cp generated/${osname}/release/${bits}/libphobos2.${extension} $out/lib
++        cp generated/${osname}/release/${bits}/libphobos2.* $out/lib
+ 
+         cp -r std $out/include/d2
+         cp -r etc $out/include/d2
