@@ -1,43 +1,52 @@
-From: "Voob of Doom" <vod@njk.li>
+From: "Frederik Rietdijk" <freddyrietdijk@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] ncurses: 6.1-20181027 -> 6.1-20190112
-Date: Wed, 13 Mar 2019 16:30:37 +0000
-Message-ID: <57588.patch.3f69c99c2e85@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] ncurses: use github mirror
+Date: Wed, 13 Mar 2019 16:30:38 +0000
+Message-ID: <57588.patch.a35ecf097358@nixpkgs.nixlore.dev>
 In-Reply-To: <57588@nixpkgs.nixlore.dev>
 References: <57588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57588/commits/3f69c99c2e8512ba2f38d9674a76db8d2ef4dfd2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57588/commits/a35ecf097358c067e7c2a0133dfec873577aee84
 X-GitHub-Login: Zer0-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-v6.1-20181027 url is 404.
+Development releases of ncurses are uploaded but often also removed
+again. This is causing a lot of trouble, so let's instead use a
+GitHub mirror.
 
-(cherry picked from commit 138720f2f1169384f5958b27b7f0745bef15e7a1)
+(cherry picked from commit 43e867a226a8dc5c9c968aeae1c526697c71cd32)
 ---
- pkgs/development/libraries/ncurses/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/ncurses/default.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
-index ab93830cef5d..665729c495cf 100644
+index 665729c495cf..a076c99de74f 100644
 --- a/pkgs/development/libraries/ncurses/default.nix
 +++ b/pkgs/development/libraries/ncurses/default.nix
-@@ -13,7 +13,7 @@
+@@ -13,15 +13,18 @@
  }:
  
  stdenv.mkDerivation rec {
--  version = "6.1-20181027";
-+  version = "6.1-20190112";
++  # Note the revision needs to be adjusted.
+   version = "6.1-20190112";
    name = "ncurses-${version}" + lib.optionalString (abiVersion == "5") "-abi5-compat";
  
-   src = fetchurl {
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
-       "https://invisible-mirror.net/archives/ncurses/current/ncurses-${version}.tgz"
-       "ftp://ftp.invisible-island.net/ncurses/current/ncurses-${version}.tgz"
-     ];
--    sha256 = "1xn6wpi22jc61158w4ifq6s1fvilhmsy1in2srn3plk8pm0d4902";
-+    sha256 = "10s9r1lci2zym401ddw4w9cb3jmgprjnzpzr08djl3mmr0vpqnx2";
+-  src = fetchurl {
+-    urls = [
+-      "https://invisible-mirror.net/archives/ncurses/current/ncurses-${version}.tgz"
+-      "ftp://ftp.invisible-island.net/ncurses/current/ncurses-${version}.tgz"
+-    ];
+-    sha256 = "10s9r1lci2zym401ddw4w9cb3jmgprjnzpzr08djl3mmr0vpqnx2";
++  # We cannot use fetchFromGitHub (which calls fetchzip)
++  # because we need to be able to use fetchurlBoot.
++  src = let
++    # Note the version needs to be adjusted.
++    rev = "acb4184f8f69fddd052a3daa8c8675f4bf8ce369";
++  in fetchurl {
++    url = "https://github.com/mirror/ncurses/archive/${rev}.tar.gz";
++    sha256 = "1z8v63cj2y7dxf4m1api8cvk0ns9frif9c60m2sxhibs06pjy4q0";
    };
  
    patches = lib.optional (!stdenv.cc.isClang) ./clang.patch;
