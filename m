@@ -1,31 +1,22 @@
-From: "Robert Djubek" <envy1988@gmail.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vim-plugins: typo propogatedBuildInputs -> propagatedBuildInputs
-Date: Wed, 13 Mar 2019 00:33:13 +0000
-Message-ID: <57553.patch.d8e8c4e362b8@nixpkgs.nixlore.dev>
-In-Reply-To: <57553@nixpkgs.nixlore.dev>
-References: <57553@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] WIP: firefox/wrapper.nix: make firefox wrapper configurable by the user
+Date: Wed, 13 Mar 2019 00:46:33 +0000
+Message-ID: <57554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57553/commits/d8e8c4e362b88c3bdb84276ea7f7b9752ddcc1ef
-X-GitHub-Login: Kiwi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57554
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/overrides.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
-index 8b7789cf6226..8a27972736cf 100644
---- a/pkgs/misc/vim-plugins/overrides.nix
-+++ b/pkgs/misc/vim-plugins/overrides.nix
-@@ -62,7 +62,7 @@ self: super: {
-     version = "0.1.140";
-     src = LanguageClient-neovim-src;
- 
--    propogatedBuildInputs = [ LanguageClient-neovim-bin ];
-+    propagatedBuildInputs = [ LanguageClient-neovim-bin ];
- 
-     preFixup = ''
-       substituteInPlace "$out"/share/vim-plugins/LanguageClient-neovim/autoload/LanguageClient.vim \
+This is a proof of principle for allowing firefox and its variants to be customized and extended more easily.
+Could be a first step towards solving #15959.
+
+Very WIP at the moment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57554
+base-commit: 158bc85918af0493274432accbc73f22d2b98de6
