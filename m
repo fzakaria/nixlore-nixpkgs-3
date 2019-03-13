@@ -1,41 +1,34 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] go_1_10: 1.10.7 -> 1.10.8 (security)
-Date: Wed, 13 Mar 2019 16:30:57 +0000
-Message-ID: <57588.patch.374f74c13995@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] go_1_9: mark as insecure (see the parent commit)
+Date: Wed, 13 Mar 2019 16:30:58 +0000
+Message-ID: <57588.patch.5a3e195bcb32@nixpkgs.nixlore.dev>
 In-Reply-To: <57588@nixpkgs.nixlore.dev>
 References: <57588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57588/commits/374f74c13995a8f718eecb51c42355f332055ed4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57588/commits/5a3e195bcb32a3d8c73b3d597ea316cd51d421ef
 X-GitHub-Login: Zer0-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://groups.google.com/forum/#!topic/golang-announce/mVeX35iXuSw
-https://github.com/NixOS/nixpkgs/pull/54658
-(cherry picked from commit d32e779ae850a7053218ebc6d99d34a3f2e6eed3)
----
- pkgs/development/compilers/go/1.10.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Upstream only supports two latest releases.
+https://github.com/golang/go/issues/29903#issuecomment-457307356
 
-diff --git a/pkgs/development/compilers/go/1.10.nix b/pkgs/development/compilers/go/1.10.nix
-index c4427cff91c4..7c662d0d0fc6 100644
---- a/pkgs/development/compilers/go/1.10.nix
-+++ b/pkgs/development/compilers/go/1.10.nix
-@@ -25,13 +25,13 @@ in
+(cherry picked from commit a687ef973990cbde6dd350a8db54deb86a4c5d83)
+---
+ pkgs/development/compilers/go/1.9.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/compilers/go/1.9.nix b/pkgs/development/compilers/go/1.9.nix
+index 48f16c3ffa5a..a939b4206856 100644
+--- a/pkgs/development/compilers/go/1.9.nix
++++ b/pkgs/development/compilers/go/1.9.nix
+@@ -180,6 +180,7 @@ stdenv.mkDerivation rec {
+   disallowedReferences = [ go_bootstrap ];
  
- stdenv.mkDerivation rec {
-   name = "go-${version}";
--  version = "1.10.7";
-+  version = "1.10.8";
- 
-   src = fetchFromGitHub {
-     owner = "golang";
-     repo = "go";
-     rev = "go${version}";
--    sha256 = "1alc7dagijdg4p4hhvlznlgcxsl8gz94v7p9wk3kn303y782dl41";
-+    sha256 = "1yynv105wh8pwiq61v4yg5i50k13g3x634x60mhxhv4gj9cq06cx";
-   };
- 
-   GOCACHE = "off";
+   meta = with stdenv.lib; {
++    knownVulnerabilities = [ "CVE-2019-6486" ];
+     branch = "1.9";
+     homepage = http://golang.org/;
+     description = "The Go Programming language";
