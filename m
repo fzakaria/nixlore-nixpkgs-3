@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: setup hook of gobject-introspection in nativeBuildInputs does not run with strictDeps
-Date: Wed, 13 Mar 2019 19:21:44 +0000
-Message-ID: <56943.c472568643@nixpkgs.nixlore.dev>
-In-Reply-To: <56943@nixpkgs.nixlore.dev>
-References: <56943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] initial ghidra-9.0
+Date: Wed, 13 Mar 2019 19:40:19 +0000
+Message-ID: <56959.c472575286@nixpkgs.nixlore.dev>
+In-Reply-To: <56959@nixpkgs.nixlore.dev>
+References: <56959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56943#issuecomment-472568643
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56959#issuecomment-472575286
+X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After [discussion on IRC](https://logs.nix.samueldr.com/nixos-dev/2019-03-13#1552504560-1552486051;) we have decided to move `make_gobject_introspection_find_gir_files` and `giDiscoverSelf` into a separated setup hook and to add `make_gobject_introspection_find_gir_files` to `$targetOffset`.
+Yeah that seems correct.
