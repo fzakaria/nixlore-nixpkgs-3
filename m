@@ -1,25 +1,22 @@
-From: "aaronjanse" <aaronjanse@users.noreply.github.com>
+From: "marius851000" <marius851000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild: elevate privileges when necessary
-Date: Wed, 13 Mar 2019 06:30:32 +0000
-Message-ID: <57333.rc264988866@nixpkgs.nixlore.dev>
-In-Reply-To: <57333.rc264965726@nixpkgs.nixlore.dev>
-References: <57333@nixpkgs.nixlore.dev> <57333.rc264965726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openmw: 0.43 -> 0.44
+Date: Wed, 13 Mar 2019 07:34:15 +0000
+Message-ID: <57493.rc265001665@nixpkgs.nixlore.dev>
+In-Reply-To: <57493.rc264858940@nixpkgs.nixlore.dev>
+References: <57493@nixpkgs.nixlore.dev> <57493.rc264858940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57333#discussion_r264988866
-X-GitHub-Login: aaronjanse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57493#discussion_r265001665
+X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/tools/nixos-rebuild.sh b/nixos/modules/installer/tools/nixos-rebuild.sh
-> @@ -97,6 +97,15 @@ while [ "$#" -gt 0 ]; do
->  done
->  
->  
-> +# if necessary, request elevated privileges early on
-> +if [ "$action" = switch -o "$action" = boot -o "$action" = test -o "$upgrade" = 1 ]; then
-> +       if [ $EUID != 0 ]; then
-> +               sudo "$0" "$origArgs"
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -2782,6 +2782,11 @@
+>      github = "2chilled";
+>      name = "Matthias Herrmann";
+>    };
+> +  marius851000 = {
 
-Fixed.
+No, that was just an error - from other package I created.
