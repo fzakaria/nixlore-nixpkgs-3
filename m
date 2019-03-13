@@ -1,15 +1,37 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.hakyll: bump pandoc dependency to 2.7
+Subject: [PATCH 004/100] mate.mate-polkit: 1.20.1 -> 1.20.2
 Date: Wed, 13 Mar 2019 16:30:01 +0000
-Message-ID: <57587.r214068745@nixpkgs.nixlore.dev>
-In-Reply-To: <57587@nixpkgs.nixlore.dev>
-References: <57587@nixpkgs.nixlore.dev>
+Message-ID: <57588.patch.980c1d50a236@nixpkgs.nixlore.dev>
+In-Reply-To: <57588@nixpkgs.nixlore.dev>
+References: <57588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57587#pullrequestreview-214068745
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57588/commits/980c1d50a236b9893a99d720d33cf30f52247de5
+X-GitHub-Login: Zer0-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+(cherry picked from commit 9f79190976c8674f2f55b3b324e71d4df68a3e66)
+---
+ pkgs/desktops/mate/mate-polkit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/mate/mate-polkit/default.nix b/pkgs/desktops/mate/mate-polkit/default.nix
+index a65077872cfb..678ffe857ff4 100644
+--- a/pkgs/desktops/mate/mate-polkit/default.nix
++++ b/pkgs/desktops/mate/mate-polkit/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "mate-polkit-${version}";
+-  version = "1.20.1";
++  version = "1.20.2";
+ 
+   src = fetchurl {
+     url = "http://pub.mate-desktop.org/releases/${mate.getRelease version}/${name}.tar.xz";
+-    sha256 = "05g6k5z903p9p0dbi0y61z5chip52gqrhy5zrjn6xjxv1ad29lsk";
++    sha256 = "0zajisavrxiynmp4qg7zamvkpnhy9nra01czwn21h6hm2yakbayr";
+   };
+ 
+   nativeBuildInputs = [
