@@ -1,15 +1,15 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dockerTools buildImage was broken by c88337
-Date: Tue, 12 Mar 2019 11:08:46 +0000
-Message-ID: <55290.c471956740@nixpkgs.nixlore.dev>
-In-Reply-To: <55290@nixpkgs.nixlore.dev>
-References: <55290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prometheus: use append instead of insert for opening firewalls
+Date: Wed, 13 Mar 2019 00:22:08 +0000
+Message-ID: <55224.c472231548@nixpkgs.nixlore.dev>
+In-Reply-To: <55224@nixpkgs.nixlore.dev>
+References: <55224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55290#issuecomment-471956740
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55224#issuecomment-472231548
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thomasjm Does #57505 fix this issue?
+@WilliButz what do you think about this?
