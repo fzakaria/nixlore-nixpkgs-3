@@ -1,15 +1,15 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] initial ghidra-9.0
-Date: Wed, 13 Mar 2019 19:40:19 +0000
-Message-ID: <56959.c472575286@nixpkgs.nixlore.dev>
-In-Reply-To: <56959@nixpkgs.nixlore.dev>
-References: <56959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Gnome 3.32
+Date: Wed, 13 Mar 2019 20:43:36 +0000
+Message-ID: <57027.c472597664@nixpkgs.nixlore.dev>
+In-Reply-To: <57027@nixpkgs.nixlore.dev>
+References: <57027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56959#issuecomment-472575286
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57027#issuecomment-472597664
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah that seems correct.
+https://github.com/NixOS/nixpkgs/pull/57027/commits/768ec43b222555f072a14c2fbaa330ea5c03ca2c has been superseded by https://github.com/NixOS/nixpkgs/commit/a72bb4615560425d27116cd1fa9ae1ced7e32758
