@@ -1,71 +1,48 @@
-From: "Cole Mickens" <cole.mickens@gmail.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libdrm: build with meson
-Date: Wed, 13 Mar 2019 06:36:50 +0000
-Message-ID: <57562.patch.2a867e4642bf@nixpkgs.nixlore.dev>
-In-Reply-To: <57562@nixpkgs.nixlore.dev>
-References: <57562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pacman: 5.1.2 -> 5.1.3
+Date: Wed, 13 Mar 2019 09:18:13 +0000
+Message-ID: <57563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57562/commits/2a867e4642bfbbfca6995090522962de0a8a1c95
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57563
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libdrm/default.nix | 27 +++++++++++--------
- 1 file changed, 16 insertions(+), 11 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/libdrm/default.nix b/pkgs/development/libraries/libdrm/default.nix
-index a0bd7d864548..ecbb15697a2b 100644
---- a/pkgs/development/libraries/libdrm/default.nix
-+++ b/pkgs/development/libraries/libdrm/default.nix
-@@ -1,18 +1,21 @@
--{ stdenv, fetchurl, pkgconfig, libpthreadstubs, libpciaccess, valgrind-light }:
-+{ stdenv, fetchgit, meson, ninja, pkgconfig,
-+  libpthreadstubs, libpciaccess, valgrind-light }:
- 
- stdenv.mkDerivation rec {
--  name = "libdrm-2.4.97";
--
--  src = fetchurl {
--    url = "https://dri.freedesktop.org/libdrm/${name}.tar.bz2";
--    sha256 = "08yimlp6jir1rs5ajgdx74xa5qdzcqahpdzdk0rmkmhh7vdcrl3p";
-+  name = "libdrm-${version}";
-+  version = "2.4.97";
-+  rev = "${name}";
-+  sha256 = "065w0zyyfv3yzlw76pvsdjrkxd46wp5cwv472766is0mbi212rdp";
-+
-+  src = fetchgit {
-+    url = "https://gitlab.freedesktop.org/mesa/drm";
-+    inherit rev sha256;
-   };
- 
-   outputs = [ "out" "dev" "bin" ];
- 
--  nativeBuildInputs = [ pkgconfig ];
-+  nativeBuildInputs = [ pkgconfig meson ninja ];
-   buildInputs = [ libpthreadstubs libpciaccess valgrind-light ];
--    # libdrm as of 2.4.70 does not actually do anything with udev.
- 
-   patches = stdenv.lib.optional stdenv.isDarwin ./libdrm-apple.patch;
- 
-@@ -25,13 +28,15 @@ stdenv.mkDerivation rec {
-   preConfigure = stdenv.lib.optionalString stdenv.isDarwin
-     "echo : \\\${ac_cv_func_clock_gettime=\'yes\'} > config.cache";
- 
--  configureFlags = [ "--enable-install-test-programs" ]
-+  mesonFlags =
-+    [ "-Dinstall-test-programs=true" ]
-     ++ stdenv.lib.optionals (stdenv.isAarch32 || stdenv.isAarch64)
-       [ "--enable-tegra-experimental-api" "--enable-etnaviv-experimental-api" ]
--    ++ stdenv.lib.optional stdenv.isDarwin "-C"
--    ++ stdenv.lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) "--disable-intel"
-+    ++ stdenv.lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) "-Dintel=false"
-     ;
- 
-+  enableParallelBuilding = true;
-+
-   meta = {
-     homepage = https://dri.freedesktop.org/libdrm/;
-     description = "Library for accessing the kernel's Direct Rendering Manager";
+Not listed on official website[1],
+but present in release directory[2]...
+and seems legit[3][4]
+
+Fixes CVE, looks like:
+
+https://lwn.net/Articles/782828/
+
+[1] https://www.archlinux.org/pacman/#_releases
+[2] https://sources.archlinux.org/other/pacman/
+[3] https://git.archlinux.org/svntogit/packages.git/commit/trunk?h=packages/pacman&id=f48884ebff6788406fe1911f179a363bd2aeb9b1
+[4] https://lists.archlinux.org/pipermail/pacman-dev/2019-March/023208.html
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+build-tested, works well enough for `pacman -V` :innocent:.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57563
+base-commit: 128d96e3c354770f44cd4ea2f93815ab66a49655
