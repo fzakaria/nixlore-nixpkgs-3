@@ -1,52 +1,66 @@
-From: "Frederik Rietdijk" <freddyrietdijk@fridh.nl>
+From: "Eelco Dolstra" <edolstra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] ncurses: use github mirror
-Date: Wed, 13 Mar 2019 16:30:38 +0000
-Message-ID: <57588.patch.a35ecf097358@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] Fix copy-tarballs.pl
+Date: Wed, 13 Mar 2019 16:30:39 +0000
+Message-ID: <57588.patch.261251b29d67@nixpkgs.nixlore.dev>
 In-Reply-To: <57588@nixpkgs.nixlore.dev>
 References: <57588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57588/commits/a35ecf097358c067e7c2a0133dfec873577aee84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57588/commits/261251b29d674ad94263598c1428cf041732c543
 X-GitHub-Login: Zer0-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Development releases of ncurses are uploaded but often also removed
-again. This is causing a lot of trouble, so let's instead use a
-GitHub mirror.
-
-(cherry picked from commit 43e867a226a8dc5c9c968aeae1c526697c71cd32)
+(cherry picked from commit 11cf7d6e1ffd5fbc09a51b76d668ad0858a772ed)
 ---
- pkgs/development/libraries/ncurses/default.nix | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+ maintainers/scripts/copy-tarballs.pl  | 10 +++++-----
+ maintainers/scripts/find-tarballs.nix |  2 +-
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
-index 665729c495cf..a076c99de74f 100644
---- a/pkgs/development/libraries/ncurses/default.nix
-+++ b/pkgs/development/libraries/ncurses/default.nix
-@@ -13,15 +13,18 @@
- }:
+diff --git a/maintainers/scripts/copy-tarballs.pl b/maintainers/scripts/copy-tarballs.pl
+index 31e6045fb645..59696a4432d8 100755
+--- a/maintainers/scripts/copy-tarballs.pl
++++ b/maintainers/scripts/copy-tarballs.pl
+@@ -1,5 +1,5 @@
+ #! /usr/bin/env nix-shell
+-#! nix-shell -i perl -p perl perlPackages.NetAmazonS3 perlPackages.FileSlurp nixUnstable nixUnstable.perl-bindings
++#! nix-shell -i perl -p perl perlPackages.NetAmazonS3 perlPackages.FileSlurp perlPackages.JSON perlPackages.LWPProtocolHttps nixUnstable nixUnstable.perl-bindings
  
- stdenv.mkDerivation rec {
-+  # Note the revision needs to be adjusted.
-   version = "6.1-20190112";
-   name = "ncurses-${version}" + lib.optionalString (abiVersion == "5") "-abi5-compat";
+ # This command uploads tarballs to tarballs.nixos.org, the
+ # content-addressed cache used by fetchurl as a fallback for when
+@@ -101,8 +101,8 @@ sub uploadFile {
+         my ($name, $dest) = @_;
+         #print STDERR "linking $name to $dest...\n";
+         $bucket->add_key($name, "", {
+-	    'x-amz-website-redirect-location' => "/" . $dest,
+-	    'x-amz-acl' => "public-read"
++            'x-amz-website-redirect-location' => "/" . $dest,
++            'x-amz-acl' => "public-read"
+         })
+             or die "failed to create redirect from $name to $dest\n";
+         $cache{$name} = 1;
+@@ -116,8 +116,8 @@ sub uploadFile {
+     # Upload the file as sha512/<hash-in-base-16>.
+     print STDERR "uploading $fn to $mainKey...\n";
+     $bucket->add_key_filename($mainKey, $fn, {
+-	'x-amz-meta-original-name' => $name,
+-	'x-amz-acl' => "public-read"
++        'x-amz-meta-original-name' => $name,
++        'x-amz-acl' => "public-read"
+     })
+         or die "failed to upload $fn to $mainKey\n";
+     $cache{$mainKey} = 1;
+diff --git a/maintainers/scripts/find-tarballs.nix b/maintainers/scripts/find-tarballs.nix
+index bd6afda900c8..52cce9099183 100644
+--- a/maintainers/scripts/find-tarballs.nix
++++ b/maintainers/scripts/find-tarballs.nix
+@@ -31,7 +31,7 @@ let
+     if !canEval x then []
+     else if isDerivation x then optional (canEval x.drvPath) x
+     else if isList x then concatLists (map derivationsIn' x)
+-    else if isAttrs x then concatLists (mapAttrsToList (n: v: derivationsIn' v) x)
++    else if isAttrs x then concatLists (mapAttrsToList (n: v: addErrorContext "while finding tarballs in '${n}':" (derivationsIn' v)) x)
+     else [ ];
  
--  src = fetchurl {
--    urls = [
--      "https://invisible-mirror.net/archives/ncurses/current/ncurses-${version}.tgz"
--      "ftp://ftp.invisible-island.net/ncurses/current/ncurses-${version}.tgz"
--    ];
--    sha256 = "10s9r1lci2zym401ddw4w9cb3jmgprjnzpzr08djl3mmr0vpqnx2";
-+  # We cannot use fetchFromGitHub (which calls fetchzip)
-+  # because we need to be able to use fetchurlBoot.
-+  src = let
-+    # Note the version needs to be adjusted.
-+    rev = "acb4184f8f69fddd052a3daa8c8675f4bf8ce369";
-+  in fetchurl {
-+    url = "https://github.com/mirror/ncurses/archive/${rev}.tar.gz";
-+    sha256 = "1z8v63cj2y7dxf4m1api8cvk0ns9frif9c60m2sxhibs06pjy4q0";
-   };
- 
-   patches = lib.optional (!stdenv.cc.isClang) ./clang.patch;
+   keyDrv = drv: if canEval drv.drvPath then { key = drv.drvPath; value = drv; } else { };
