@@ -1,21 +1,23 @@
 From: "tilpner" <tilpner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] appimage-run improvements
-Date: Wed, 13 Mar 2019 10:21:25 +0000
-Message-ID: <57169.r213861636@nixpkgs.nixlore.dev>
-In-Reply-To: <57169@nixpkgs.nixlore.dev>
-References: <57169@nixpkgs.nixlore.dev>
+Date: Wed, 13 Mar 2019 10:24:26 +0000
+Message-ID: <57169.rc265059477@nixpkgs.nixlore.dev>
+In-Reply-To: <57169.patch.19e075b53b82@nixpkgs.nixlore.dev>
+References: <57169@nixpkgs.nixlore.dev> <57169.patch.19e075b53b82@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57169#pullrequestreview-213861636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57169#discussion_r265059477
 X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/package-management/appimage-run/default.nix b/pkgs/tools/package-management/appimage-run/default.nix
+> @@ -10,7 +10,15 @@ in buildFHSUserEnv (fhsArgs // {
+>  
+>    runScript = writeScript "appimage-exec" ''
+>      #!${runtimeShell}
+> +    if [ $# -le 0 ]; then 
+> +      echo "Uage: $0 FILE [OPTION...]"
 
-Looks good. I'm slightly against including gdb (but the environment is already huge, maybe it's the wrong place to save space).
-
-Consider addressing the style nitpick, and then let's merge it.
-
-Reviewed-by: tilpner <tilpner@users.noreply.github.com>
+Should be "Usage"
