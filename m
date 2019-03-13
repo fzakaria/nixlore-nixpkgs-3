@@ -1,65 +1,41 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] datadog-agent: 6.4.2 -> 6.8.3
-Date: Wed, 13 Mar 2019 16:31:21 +0000
-Message-ID: <57588.patch.f54482f59a6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] datadog-agent: 6.8.3 -> 6.9.0
+Date: Wed, 13 Mar 2019 16:31:22 +0000
+Message-ID: <57588.patch.47be5473a2f1@nixpkgs.nixlore.dev>
 In-Reply-To: <57588@nixpkgs.nixlore.dev>
 References: <57588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57588/commits/f54482f59a6d2273cef90b636705a065fe75c7f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57588/commits/47be5473a2f1bd9b53a16489c991ccd14afc24a3
 X-GitHub-Login: Zer0-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 47a8b13efa502f883034b2e23579d010e840d911)
+(cherry picked from commit 73b317d923ba1f7b35c06b2b7bf1036395a0b93f)
 Signed-off-by: Domen Kožar <domen@dev.si>
 ---
- nixos/modules/services/monitoring/datadog-agent.nix | 2 +-
- pkgs/tools/networking/dd-agent/6.nix                | 8 ++++----
- 2 files changed, 5 insertions(+), 5 deletions(-)
+ pkgs/tools/networking/dd-agent/6.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/monitoring/datadog-agent.nix b/nixos/modules/services/monitoring/datadog-agent.nix
-index 8fd3455a238f..9192e341ab08 100644
---- a/nixos/modules/services/monitoring/datadog-agent.nix
-+++ b/nixos/modules/services/monitoring/datadog-agent.nix
-@@ -176,7 +176,7 @@ in {
-       type = types.attrs;
-       default = {
-         init_config = {};
--        instances = [ { use-mount = "no"; } ];
-+        instances = [ { use_mount = "false"; } ];
-       };
-     };
- 
 diff --git a/pkgs/tools/networking/dd-agent/6.nix b/pkgs/tools/networking/dd-agent/6.nix
-index b26e915e6909..a4a3cc86f97b 100644
+index a4a3cc86f97b..16955f9c4f1a 100644
 --- a/pkgs/tools/networking/dd-agent/6.nix
 +++ b/pkgs/tools/networking/dd-agent/6.nix
 @@ -6,14 +6,14 @@ let
  
  in buildGoPackage rec {
    name = "datadog-agent-${version}";
--  version = "6.4.2";
-+  version = "6.8.3";
+-  version = "6.8.3";
++  version = "6.9.0";
    owner   = "DataDog";
    repo    = "datadog-agent";
  
    src = fetchFromGitHub {
      inherit owner repo;
--    rev    = "155fddb3547919bd54530dfdb250e0cb2defae7d";
--    sha256 = "0l7ic0p2h27x386k1gzzm20af2s06cpalmqz0h0c5zq4wszmw5zy";
-+    rev    = "${version}";
-+    sha256 = "18kk3f10pbcxplshxzbblga6bqlkk5mgy536yy27j463l4xps92q";
+     rev    = "${version}";
+-    sha256 = "18kk3f10pbcxplshxzbblga6bqlkk5mgy536yy27j463l4xps92q";
++    sha256 = "1ddzml9ip5nm5z6cmnsrqxlmcr8411qlyr05hky7yn1dacin9ifw";
    };
  
    subPackages = [
-@@ -57,7 +57,7 @@ in buildGoPackage rec {
-   # into standard paths.
-   postInstall = ''
-     mkdir -p $bin/${python.sitePackages} $bin/share/datadog-agent
--    cp -R $src/cmd/agent/dist/{conf.d,trace-agent.conf} $bin/share/datadog-agent
-+    cp -R $src/cmd/agent/dist/conf.d $bin/share/datadog-agent
-     cp -R $src/cmd/agent/dist/{checks,utils,config.py} $bin/${python.sitePackages}
- 
-     cp -R $src/pkg/status/dist/templates $bin/share/datadog-agent
