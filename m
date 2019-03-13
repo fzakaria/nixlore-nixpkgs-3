@@ -1,37 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] mate.mate-panel: 1.21.1 -> 1.20.4
-Date: Wed, 13 Mar 2019 16:30:00 +0000
-Message-ID: <57588.patch.1a3b4abb16a4@nixpkgs.nixlore.dev>
-In-Reply-To: <57588@nixpkgs.nixlore.dev>
-References: <57588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.hakyll: bump pandoc dependency to 2.7
+Date: Wed, 13 Mar 2019 16:30:01 +0000
+Message-ID: <57587.r214068745@nixpkgs.nixlore.dev>
+In-Reply-To: <57587@nixpkgs.nixlore.dev>
+References: <57587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57588/commits/1a3b4abb16a44c7177280ba0661e50843208d1f9
-X-GitHub-Login: Zer0-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57587#pullrequestreview-214068745
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 276da98ded7d8ea99527eb217e495ce34befa562)
----
- pkgs/desktops/mate/mate-panel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/desktops/mate/mate-panel/default.nix b/pkgs/desktops/mate/mate-panel/default.nix
-index 92da012ca7da..7f084362add9 100644
---- a/pkgs/desktops/mate/mate-panel/default.nix
-+++ b/pkgs/desktops/mate/mate-panel/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "mate-panel-${version}";
--  version = "1.21.1";
-+  version = "1.20.4";
- 
-   src = fetchurl {
-     url = "http://pub.mate-desktop.org/releases/${mate.getRelease version}/${name}.tar.xz";
--    sha256 = "0093pimqkx5db2nciksgrmq02hldg08p7hghafky3njl0kzv8l5z";
-+    sha256 = "02pdrwgl3plgv6l6nc45nsnmjppkxs4ybggwibd6mm777i9nb44d";
-   };
- 
-   nativeBuildInputs = [
+Changes requested.
