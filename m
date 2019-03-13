@@ -1,62 +1,39 @@
 From: "adamtulinius" <adamtulinius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ipxe build failures on 19.03
-Date: Wed, 13 Mar 2019 13:07:47 +0000
-Message-ID: <57581@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ipxe: 20180220 -> 20190310
+Date: Wed, 13 Mar 2019 13:19:44 +0000
+Message-ID: <57582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57582
 X-GitHub-Login: adamtulinius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-We use ipxe based on clever's setup (https://github.com/cleverca22/nixos-configs/blob/master/netboot_server.nix) like this:
+This fixes #57581 by updating iPXE to a newer version, which incorporates the patch from https://bugzilla.opensuse.org/show_bug.cgi?id=1105510, which has been upstreamed.
 
-```
-  ipxe' = pkgs.ipxe.overrideDerivation (drv: {
-    installPhase = ''
-      ${drv.installPhase}
-      make $makeFlags bin-x86_64-efi/ipxe.efi bin-i386-efi/ipxe.efi
-      cp -v bin-x86_64-efi/ipxe.efi $out/x86_64-ipxe.efi
-    '';
-  });
-```
+Please cherry-pick to 19.03
 
-This causes the following build failure on 19.03:
-```
-  [HOSTCC] util/elf2efi64
-  [VERSION] bin-x86_64-efi/version.ipxe.efi.o
-  [LD] bin-x86_64-efi/ipxe.efi.tmp
-  [FINISH] bin-x86_64-efi/ipxe.efi
-Unrecognised relocation type 4
-make[1]: *** [Makefile.efi:26: bin-x86_64-efi/ipxe.efi] Error 1
-rm bin-x86_64-efi/version.ipxe.efi.o
-make: *** [Makefile.housekeeping:259: bin-x86_64-efi/ipxe.efi] Error 2
-builder for '/nix/store/y1nv3mpmmfm0wmxhwdxazdmf7g2l5wfh-ipxe-20180220-47849be.drv' failed with exit code 2
-cannot build derivation '/nix/store/x28j6ym3dj9jy217wrg0vln93xr0v6xa-morph.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/x28j6ym3dj9jy217wrg0vln93xr0v6xa-morph.drv' failed
-Error while running `nix build ...`: See above.ERROR: Job failed: exit status 1
-```
+###### Things done
 
-Googling around for "Unrecognised relocation type 4" and ipxe returns https://bugzilla.opensuse.org/show_bug.cgi?id=1105510, indicating it's fixed upstream (it is, I have a PR coming).
+Tested by making a server boot over the network with ipxe
 
-
-### Steps to reproduce
-
-See the override above
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.0.1, NixOS, 19.03.git.5f3be9b (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2`
- - channels(root): `""`
- - channels(atu): `""`
- - nixpkgs: `/etc/nixos/nixpkgs`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/57581
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57582
+base-commit: 0139c4ba2bb2e987da7811558765cf774151d132
