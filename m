@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wireguard-tools: 0.0.20190123 -> 0.0.20190227
-Date: Wed, 13 Mar 2019 22:27:59 +0000
-Message-ID: <57534.c472630909@nixpkgs.nixlore.dev>
-In-Reply-To: <57534@nixpkgs.nixlore.dev>
-References: <57534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Typed `nixpkgs.config` married to NixOS
+Date: Wed, 13 Mar 2019 22:38:35 +0000
+Message-ID: <57123.c472633843@nixpkgs.nixlore.dev>
+In-Reply-To: <57123@nixpkgs.nixlore.dev>
+References: <57123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57534#issuecomment-472630909
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57123#issuecomment-472633843
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-build failures look like a missing dependency
+@oxij Your thoughts about overlays in config are very interesting!
