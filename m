@@ -1,34 +1,30 @@
-From: "langston-barrett" <langston-barrett@users.noreply.github.com>
+From: "Langston Barrett" <langston.barrett@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rr: include gdb as a propagated input
-Date: Wed, 13 Mar 2019 16:43:48 +0000
-Message-ID: <57590@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rr: include gdb as a propagated input
+Date: Wed, 13 Mar 2019 16:43:49 +0000
+Message-ID: <57590.patch.19f8051af80a@nixpkgs.nixlore.dev>
+In-Reply-To: <57590@nixpkgs.nixlore.dev>
+References: <57590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57590/commits/19f8051af80a40c5b81ef6ea80a29026d74e1a63
 X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-`rr` crashes at runtime when `gdb` isn't available
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/analysis/rr/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57590
-base-commit: 88cd06d0f22cf7008e9480d804593978d5e0a45f
+diff --git a/pkgs/development/tools/analysis/rr/default.nix b/pkgs/development/tools/analysis/rr/default.nix
+index cd2fb21209c4..db87aba7bfcd 100644
+--- a/pkgs/development/tools/analysis/rr/default.nix
++++ b/pkgs/development/tools/analysis/rr/default.nix
+@@ -25,6 +25,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     cmake libpfm zlib python2Packages.python python2Packages.pexpect which procps gdb capnproto
+   ];
++  propagatedBuildInputs = [ gdb ]; # needs GDB to replay programs at runtime
+   cmakeFlags = [
+     "-DCMAKE_C_FLAGS_RELEASE:STRING="
+     "-DCMAKE_CXX_FLAGS_RELEASE:STRING="
