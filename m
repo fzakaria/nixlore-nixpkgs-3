@@ -1,16 +1,16 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lightdm_gtk_greeter: fix configureFlags to not be one long string
-Date: Wed, 13 Mar 2019 04:18:16 +0000
-Message-ID: <57560@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lightdm_gtk_greeter: fix configureFlags to not be one long string
+Date: Wed, 13 Mar 2019 04:18:17 +0000
+Message-ID: <57560.patch.7971975f29dc@nixpkgs.nixlore.dev>
+In-Reply-To: <57560@nixpkgs.nixlore.dev>
+References: <57560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57560/commits/7971975f29dc7a056bee2e0f1da1d47b16939ad8
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 For whatever reason, setting `configureFlagsArray` causes
 the configure invocation to escape spaces between parameters:
@@ -22,25 +22,36 @@ lightdm pretty badly for me and it's not hard to imagine why :).
 
 Instead, use configureFlags as normal but just append the command
 in `preConfigure` directly, so we can preserve the space.
-
-cc @worldofpeace
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../display-managers/lightdm/gtk-greeter.nix             | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57560
-base-commit: 402e7f9d0a07968d83f68779ff8f2ffc84f6c745
+diff --git a/pkgs/applications/display-managers/lightdm/gtk-greeter.nix b/pkgs/applications/display-managers/lightdm/gtk-greeter.nix
+index 094a92ab0143..61db182f7446 100644
+--- a/pkgs/applications/display-managers/lightdm/gtk-greeter.nix
++++ b/pkgs/applications/display-managers/lightdm/gtk-greeter.nix
+@@ -23,18 +23,21 @@ stdenv.mkDerivation rec {
+   buildInputs = [ lightdm exo intltool makeWrapper hicolor-icon-theme ]
+     ++ (if useGTK2 then [ gtk2 ] else [ gtk3 ]);
+ 
+-  configureFlagsArray = [
++  configureFlags = [
+     "--localstatedir=/var"
+     "--sysconfdir=/etc"
+     "--disable-indicator-services-command"
+-    "--enable-at-spi-command=${at-spi2-core}/libexec/at-spi-bus-launcher  --launch-immediately"
+   ] ++ stdenv.lib.optional useGTK2 "--with-gtk2";
+ 
++  preConfigure = ''
++    configureFlagsArray+=( --enable-at-spi-command="${at-spi2-core}/libexec/at-spi-bus-launcher --launch-immediately" )
++  '';
++
+   NIX_CFLAGS_COMPILE = [ "-Wno-error=deprecated-declarations" ];
+ 
+   installFlags = [
+     "localstatedir=\${TMPDIR}"
+-    "sysconfdir=\${out}/etc"
++    "sysconfdir=${placeholder "out"}/etc"
+   ];
+ 
+   postInstall = ''
