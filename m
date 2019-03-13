@@ -1,49 +1,41 @@
-From: "allowthere" <31812983+allowthere@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] go: 1.11.4 -> 1.11.5
-Date: Wed, 13 Mar 2019 16:30:56 +0000
-Message-ID: <57588.patch.ef8659b7edc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] go_1_10: 1.10.7 -> 1.10.8 (security)
+Date: Wed, 13 Mar 2019 16:30:57 +0000
+Message-ID: <57588.patch.374f74c13995@nixpkgs.nixlore.dev>
 In-Reply-To: <57588@nixpkgs.nixlore.dev>
 References: <57588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57588/commits/ef8659b7edc18655d214eac63cab277910d7e1e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57588/commits/374f74c13995a8f718eecb51c42355f332055ed4
 X-GitHub-Login: Zer0-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://groups.google.com/forum/#!msg/golang-announce/mVeX35iXuSw/Flp8FX7QEAAJ
-
-We have just released Go 1.11.5 and Go 1.10.8 to address a recently reported security issue. We recommend that all users update to one of these releases (if you’re not sure which, choose Go 1.11.5).
-
-This DoS vulnerability in the crypto/elliptic implementations of the P-521 and P-384 elliptic curves may let an attacker craft inputs that consume excessive amounts of CPU.
-
-These inputs might be delivered via TLS handshakes, X.509 certificates, JWT tokens, ECDH shares or ECDSA signatures. In some cases, if an ECDH private key is reused more than once, the attack can also lead to key recovery.
-
-The issue is CVE-2019-6486 and Go issue golang.org/issue/29903. See the Go issue for more details.
-
-(cherry picked from commit d803da845f866b9ff0fcbb4aea341d28fd59655a)
+https://groups.google.com/forum/#!topic/golang-announce/mVeX35iXuSw
+https://github.com/NixOS/nixpkgs/pull/54658
+(cherry picked from commit d32e779ae850a7053218ebc6d99d34a3f2e6eed3)
 ---
- pkgs/development/compilers/go/1.11.nix | 4 ++--
+ pkgs/development/compilers/go/1.10.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/go/1.11.nix b/pkgs/development/compilers/go/1.11.nix
-index 5cf645e522fc..eec455761f12 100644
---- a/pkgs/development/compilers/go/1.11.nix
-+++ b/pkgs/development/compilers/go/1.11.nix
+diff --git a/pkgs/development/compilers/go/1.10.nix b/pkgs/development/compilers/go/1.10.nix
+index c4427cff91c4..7c662d0d0fc6 100644
+--- a/pkgs/development/compilers/go/1.10.nix
++++ b/pkgs/development/compilers/go/1.10.nix
 @@ -25,13 +25,13 @@ in
  
  stdenv.mkDerivation rec {
    name = "go-${version}";
--  version = "1.11.4";
-+  version = "1.11.5";
+-  version = "1.10.7";
++  version = "1.10.8";
  
    src = fetchFromGitHub {
      owner = "golang";
      repo = "go";
      rev = "go${version}";
--    sha256 = "036nc17hffy0gcfs9j64qzwpjry65znbm4klf2h0xn81dp8d6mxk";
-+    sha256 = "0d45057rc0bngq0nja847cagxji42qmlywr68f0dkg51im8nyr9y";
+-    sha256 = "1alc7dagijdg4p4hhvlznlgcxsl8gz94v7p9wk3kn303y782dl41";
++    sha256 = "1yynv105wh8pwiq61v4yg5i50k13g3x634x60mhxhv4gj9cq06cx";
    };
  
    GOCACHE = "off";
