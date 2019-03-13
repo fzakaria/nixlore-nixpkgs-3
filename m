@@ -1,35 +1,23 @@
-From: "cryptix" <cryptix@users.noreply.github.com>
+From: "Henry" <cryptix@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ssb-server: 13 > 15
-Date: Wed, 13 Mar 2019 10:59:42 +0000
-Message-ID: <57572@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ssb-server: 13 > 15
+Date: Wed, 13 Mar 2019 10:59:43 +0000
+Message-ID: <57572.patch.7598b2ab119f@nixpkgs.nixlore.dev>
+In-Reply-To: <57572@nixpkgs.nixlore.dev>
+References: <57572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57572/commits/7598b2ab119fe5aa814ce748e9945577df6b0e79
 X-GitHub-Login: cryptix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-the scuttlebot was deprecated at 13.0.0, it's new name is ssb-server, which currently is at 14.1.7.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../node-packages/node-packages-v10.nix       | 3360 ++++++++++-------
+ 1 file changed, 1900 insertions(+), 1460 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57572
-base-commit: cfe629e42d3a5e3da3839ec09057ac6e31d20ef4
+[nixlore: this patch is 312820 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/node-packages/node-packages-v10.nix b/pkgs/development/node-packages/node-packages-v10.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/7598b2ab119fe5aa814ce748e9945577df6b0e79.patch
