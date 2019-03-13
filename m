@@ -1,38 +1,31 @@
-From: "Kiwi" <Kiwi@users.noreply.github.com>
+From: "Robert Djubek" <envy1988@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vim-plugins: typo propogatedBuildInputs -> propagatedBuildInputs
-Date: Wed, 13 Mar 2019 00:33:12 +0000
-Message-ID: <57553@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vim-plugins: typo propogatedBuildInputs -> propagatedBuildInputs
+Date: Wed, 13 Mar 2019 00:33:13 +0000
+Message-ID: <57553.patch.d8e8c4e362b8@nixpkgs.nixlore.dev>
+In-Reply-To: <57553@nixpkgs.nixlore.dev>
+References: <57553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57553/commits/d8e8c4e362b88c3bdb84276ea7f7b9752ddcc1ef
 X-GitHub-Login: Kiwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I was adding a package and had propogatedBuildInputs and went to look for examples and found that no other package except mine and this spells it like that.... (amusingly if you grep too much of your system you will find there are other programs that have the misspelling 'propogated' in them)
-
-###### Things done
-Used the worldly accepted spelling of propagated
-I ran the nox-review wip on it successfully
-Spent way too much time trying to figure out all of this github/gpg/nixpkgs stuff
-Learned how to spell propagated in English
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/vim-plugins/overrides.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57553
-base-commit: f4d24273e526e6c9879238d821856f022b9a4d23
+diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
+index 8b7789cf6226..8a27972736cf 100644
+--- a/pkgs/misc/vim-plugins/overrides.nix
++++ b/pkgs/misc/vim-plugins/overrides.nix
+@@ -62,7 +62,7 @@ self: super: {
+     version = "0.1.140";
+     src = LanguageClient-neovim-src;
+ 
+-    propogatedBuildInputs = [ LanguageClient-neovim-bin ];
++    propagatedBuildInputs = [ LanguageClient-neovim-bin ];
+ 
+     preFixup = ''
+       substituteInPlace "$out"/share/vim-plugins/LanguageClient-neovim/autoload/LanguageClient.vim \
