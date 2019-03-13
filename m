@@ -1,23 +1,36 @@
-From: "adamtulinius" <adamtulinius@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZooKeeper clustering broken on 19.03 due to /etc/hosts change
-Date: Wed, 13 Mar 2019 12:01:59 +0000
-Message-ID: <57566.c472393910@nixpkgs.nixlore.dev>
-In-Reply-To: <57566@nixpkgs.nixlore.dev>
-References: <57566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] exim: Fix build with LDAP (#56058)
+Date: Wed, 13 Mar 2019 12:57:01 +0000
+Message-ID: <57579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57566#issuecomment-472393910
-X-GitHub-Login: adamtulinius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57579
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I guess, the simplest solution is to add something like `networking.permanentIPv4` defaulting to `127.0.1.1` and use that in `/etc/hosts` generator.
+###### Motivation for this change
 
-Yeah, but having a primary IP-address is also kinda weird, in a world with multiple NIC's per host. On the other hand aliasing all statically configured addresses also seem like it might cause trouble, as you allure to.
+Backport #56058 to 19.03
+cc @veprbl @4z3
 
-We had to work around it with etcd as well, apparently, so it's not just ZooKeeper.
+###### Things done
 
-What's the purpose of the `127.0.1.1 $hostname` line? The sources I've found states the line is added to fix a quirk in gnome.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-(thanks for the reply)
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57579
+base-commit: aa34ca05fe5b0bc2cc36d67aed023110da226164
