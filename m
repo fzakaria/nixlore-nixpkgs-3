@@ -1,23 +1,19 @@
-From: "tadfisher" <tadfisher@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Request to add options for configuring the IO scheduler for NixOS
-Date: Wed, 13 Mar 2019 17:04:17 +0000
-Message-ID: <57577.c472515019@nixpkgs.nixlore.dev>
-In-Reply-To: <57577@nixpkgs.nixlore.dev>
-References: <57577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] solaar: 2018-02-02 -> 2019-01-30 + udev rules inclusion
+Date: Wed, 13 Mar 2019 17:09:30 +0000
+Message-ID: <57592.c472517217@nixpkgs.nixlore.dev>
+In-Reply-To: <57592@nixpkgs.nixlore.dev>
+References: <57592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57577#issuecomment-472515019
-X-GitHub-Login: tadfisher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57592#issuecomment-472517217
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The proper way to do this is to use udev.
+Also took the opportunity to cleanup using pname/version and removing a now unused attribute.
 
-For example, this is in my configuration:
+From nixpkgs manual:
 
-```nix
-  services.udev.extraRules = ''
-    ACTION=="add|change", KERNEL=="[sv]d[a-z]", ATTR{queue/rotational}=="0", ATTR{queue/scheduler}="bfq"
-  '';
-```
+>  namePrefix: Prepends text to ${name} parameter. In case of libraries, this defaults to "python3.5-" for Python 3.5, etc., and in case of applications to "".
