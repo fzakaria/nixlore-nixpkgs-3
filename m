@@ -1,33 +1,42 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pgcenter: 0.5.0 -> 0.6.1
-Date: Wed, 13 Mar 2019 11:35:11 +0000
-Message-ID: <57574@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pgcenter: 0.5.0 -> 0.6.1
+Date: Wed, 13 Mar 2019 11:35:12 +0000
+Message-ID: <57574.patch.690fe3db3839@nixpkgs.nixlore.dev>
+In-Reply-To: <57574@nixpkgs.nixlore.dev>
+References: <57574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57574/commits/690fe3db38391125f60d9794ede588638b823a20
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/pgcenter/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57574
-base-commit: 0139c4ba2bb2e987da7811558765cf774151d132
+diff --git a/pkgs/tools/misc/pgcenter/default.nix b/pkgs/tools/misc/pgcenter/default.nix
+index 81a98b562f71..c3c1d4aa48ba 100644
+--- a/pkgs/tools/misc/pgcenter/default.nix
++++ b/pkgs/tools/misc/pgcenter/default.nix
+@@ -1,8 +1,8 @@
+ { stdenv, buildGoPackage, fetchFromGitHub }:
+ 
+ buildGoPackage rec {
+-  name = "pgcenter-${version}";
+-  version = "0.5.0";
++  pname = "pgcenter";
++  version = "0.6.1";
+ 
+   goPackagePath = "github.com/lesovsky/pgcenter";
+ 
+@@ -10,7 +10,7 @@ buildGoPackage rec {
+     owner  = "lesovsky";
+     repo   = "pgcenter";
+     rev    = "v${version}";
+-    sha256 = "1bbpzli8hh5356gink6byk085zyfwxi8wigdy5cbadppx4qnk078";
++    sha256 = "12wyi6vc3i0dq76mrvv5r632ks90xppcra5g7rjf54vg4291kycy";
+   };
+ 
+   goDeps = ./deps.nix;
