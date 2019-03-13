@@ -1,15 +1,15 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP: firefox/wrapper.nix: make firefox wrapper configurable by the user
-Date: Wed, 13 Mar 2019 01:17:48 +0000
-Message-ID: <57554.c472241945@nixpkgs.nixlore.dev>
-In-Reply-To: <57554@nixpkgs.nixlore.dev>
-References: <57554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.weboob: fix build
+Date: Wed, 13 Mar 2019 02:15:27 +0000
+Message-ID: <57555.c472252386@nixpkgs.nixlore.dev>
+In-Reply-To: <57555@nixpkgs.nixlore.dev>
+References: <57555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57554#issuecomment-472241945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57555#issuecomment-472252386
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice, I too discovered that we could accomplish this with policies, good to see something in the works :+1:
+@GrahamcOfBorg build pythonPackages.weboob python3Packages.weboob
