@@ -1,38 +1,22 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "adamtulinius" <adamtulinius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] drawpile: add some comments explaining the deps
-Date: Wed, 13 Mar 2019 10:32:34 +0000
-Message-ID: <57568.patch.1a39920ae072@nixpkgs.nixlore.dev>
-In-Reply-To: <57568@nixpkgs.nixlore.dev>
-References: <57568@nixpkgs.nixlore.dev>
+Subject: Re: ZooKeeper clustering broken on 19.03 due to /etc/hosts change
+Date: Wed, 13 Mar 2019 10:33:42 +0000
+Message-ID: <57566.c472367445@nixpkgs.nixlore.dev>
+In-Reply-To: <57566@nixpkgs.nixlore.dev>
+References: <57566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57568/commits/1a39920ae0728331e5b9e639ddf90094594100b3
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57566#issuecomment-472367445
+X-GitHub-Login: adamtulinius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/drawpile/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+On 18.09 the netstat output is like this instead:
+```$ netstat -nlp
+[snip]
+tcp        0      0 172.20.40.43:3888       0.0.0.0:*               LISTEN      -              
+tcp        0      0 0.0.0.0:2181            0.0.0.0:*               LISTEN  
+```
 
-diff --git a/pkgs/applications/graphics/drawpile/default.nix b/pkgs/applications/graphics/drawpile/default.nix
-index 40d47905c77e..713eb4bfbb12 100644
---- a/pkgs/applications/graphics/drawpile/default.nix
-+++ b/pkgs/applications/graphics/drawpile/default.nix
-@@ -26,12 +26,15 @@ stdenv.mkDerivation rec {
-     extra-cmake-modules
-   ];
-   buildInputs = [
-+    # common deps:
-     cmake
-     qtbase qtsvg qtmultimedia qttools
-     karchive
-     # optional deps:
-+    #   server-specific:
-     libsodium # ext-auth support
-     libmicrohttpd # HTTP admin api
-+    #   client-specific:
-     giflib # gif animation export support
-     miniupnpc # automatic port forwarding
-     kdnssd # local server discovery with Zeroconf
+Which works fine.
