@@ -1,25 +1,17 @@
-From: "betaboon" <betaboon@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.python-jsonrpc-server: 0.0.2 -> 0.1.2
-Date: Tue, 12 Mar 2019 15:34:50 +0000
-Message-ID: <54684.c472051399@nixpkgs.nixlore.dev>
-In-Reply-To: <54684@nixpkgs.nixlore.dev>
-References: <54684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos: make symlinks in `/etc` relative (except `/etc/static`)
+Date: Wed, 13 Mar 2019 02:05:22 +0000
+Message-ID: <54980.c472250621@nixpkgs.nixlore.dev>
+In-Reply-To: <54980@nixpkgs.nixlore.dev>
+References: <54980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54684#issuecomment-472051399
-X-GitHub-Login: betaboon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54980#issuecomment-472250621
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just tested this locally in order to build `python-language-server-0.25.0`, which failed.
-`python-language-server-0.25.0` complains that it requires `python-jsonrpc-server>=0.1.0`.
+@danbst It turns out that checking if the symlink resolves to something inside /etc/static is indeed difficult. I think that you need to perform symlink resolution, just like the kernel does. The algorithm is not trivial to implement, but my rust (and python) versions are in http://github.com/layus/readlinks.
 
-`python-jsonrpc-server` seems to be using `warner/python-versioneer` which seems to try creating the version from git-information at build-time. (which ofc does not work due to the way we clone the repos)
-
-after adding a patch to `setup.py` for test-purposes it works:
-```
-  postPatch = ''
-    sed -i 's/version=versioneer.get_version(),/version="${version}",/g' setup.py
-  '';
-```
+Reimplementing this in perl will be error prone. My own implementation is still buggy.
