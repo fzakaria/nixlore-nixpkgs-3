@@ -1,33 +1,34 @@
-From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
+From: "Zer0-" <Zer0-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] fixup! merge: fixing changes with nixpkgs since pull-request
-Date: Wed, 13 Mar 2019 16:31:37 +0000
-Message-ID: <57588.patch.802e8d2676e5@nixpkgs.nixlore.dev>
-In-Reply-To: <57588@nixpkgs.nixlore.dev>
-References: <57588@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] paulstretch: init at version 2.2-2
+Date: Wed, 13 Mar 2019 16:33:06 +0000
+Message-ID: <57589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57588/commits/802e8d2676e529462e26d7559d9300f1a8eba1b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57589
 X-GitHub-Login: Zer0-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 027b9beb583935a734c3d81dbf09862af3ee8293)
----
- pkgs/development/python-modules/distributed/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+###### Motivation for this change
+This awesome little program is not in nixpkgs yet.
 
-diff --git a/pkgs/development/python-modules/distributed/default.nix b/pkgs/development/python-modules/distributed/default.nix
-index d909a6993a04..987b64439a53 100644
---- a/pkgs/development/python-modules/distributed/default.nix
-+++ b/pkgs/development/python-modules/distributed/default.nix
-@@ -50,6 +50,9 @@ buildPythonPackage rec {
-     py.test distributed -m "not avoid-travis" -r s --timeout-method=thread --timeout=0 --durations=20 --ignore="distributed/cli/tests"
-   '';
- 
-+  # when tested random tests would fail and not repeatably
-+  doCheck = false;
-+
-   meta = {
-     description = "Distributed computation in Python.";
-     homepage = http://distributed.readthedocs.io/en/latest/;
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57589
+base-commit: 0c53b75ea61ff7ac316da8f746fa4cdee59ee9e0
