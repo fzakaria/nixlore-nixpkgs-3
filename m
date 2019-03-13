@@ -1,17 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gohufont: 2.0 -> 2.1
-Date: Wed, 13 Mar 2019 10:24:15 +0000
-Message-ID: <56707.c472364195@nixpkgs.nixlore.dev>
-In-Reply-To: <56707@nixpkgs.nixlore.dev>
-References: <56707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fix cairocffi build
+Date: Wed, 13 Mar 2019 10:46:29 +0000
+Message-ID: <56839.r213875551@nixpkgs.nixlore.dev>
+In-Reply-To: <56839@nixpkgs.nixlore.dev>
+References: <56839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56707#issuecomment-472364195
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56839#pullrequestreview-213875551
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I removed the gzipping part and it seems reproducible now.
-I don't understand why: there are many fixed-output derivations using gzip, so it's supposedly deterministic... unless there is a bug triggered by these particular files.
-Debian [reported](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=647522) this issue in the past but it has been fixed, maybe it's a new incarnation of it.
+Approved.
+
+Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
