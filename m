@@ -1,151 +1,78 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_026/100]_ghc:_don=E2=80=99t_add_libiconv_automatically?=
-Date: Wed, 13 Mar 2019 16:30:23 +0000
-Message-ID: <57588.patch.88157a2a4898@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] icu63: init at 63.1
+Date: Wed, 13 Mar 2019 16:30:24 +0000
+Message-ID: <57588.patch.335f87f88c80@nixpkgs.nixlore.dev>
 In-Reply-To: <57588@nixpkgs.nixlore.dev>
 References: <57588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57588/commits/88157a2a4898d5d6ed811dbedd9cb53dabd98c40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57588/commits/335f87f88c80b050be56877b2b04ba6e5a74267b
 X-GitHub-Login: Zer0-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ghc needs it to fail to correctly detect it for later.
+(cherry picked from commit 70b8ab6e7265561afa0f80a2f3cfb9c079579f2a)
 ---
- doc/stdenv.xml                                  | 17 +++++++++++++++++
- pkgs/development/compilers/ghc/8.2.2.nix        |  3 +++
- pkgs/development/compilers/ghc/8.4.4.nix        |  3 +++
- pkgs/development/compilers/ghc/8.6.1.nix        |  3 +++
- pkgs/development/compilers/ghc/8.6.2.nix        |  3 +++
- pkgs/development/compilers/ghc/head.nix         |  3 +++
- .../libraries/gettext/gettext-setup-hook.sh     |  2 +-
- .../libraries/libiconv/setup-hook.sh            |  6 ++++--
- 8 files changed, 37 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/icu/63.nix   | 14 ++++++++++++++
+ pkgs/development/libraries/icu/base.nix |  4 ++--
+ pkgs/top-level/all-packages.nix         |  5 +++++
+ 3 files changed, 21 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/libraries/icu/63.nix
 
-diff --git a/doc/stdenv.xml b/doc/stdenv.xml
-index 4efd4278576b..a890099d754b 100644
---- a/doc/stdenv.xml
-+++ b/doc/stdenv.xml
-@@ -2467,6 +2467,23 @@ addEnvHooks "$hostOffset" myBashFunction
-       </para>
-      </listitem>
-     </varlistentry>
-+    <varlistentry>
-+     <term>
-+      libiconv, libintl
-+     </term>
-+     <listitem>
-+       <para>
-+	 A few libraries automatically add to
-+	 <literal>NIX_LDFLAGS</literal> their library, making their
-+	 symbols automatically available to the linker. This includes
-+	 libiconv and libintl (gettext). This is done to provide
-+	 compatibility between GNU Linux, where libiconv and libintl
-+	 are bundled in, and other systems where that might not be the
-+	 case. Sometimes, this behavior is not desired. To disable
-+	 this behavior, set <literal>dontAddExtraLibs</literal>.
-+       </para>
-+     </listitem>
-+    </varlistentry>
-    </variablelist>
-   </para>
-  </section>
-diff --git a/pkgs/development/compilers/ghc/8.2.2.nix b/pkgs/development/compilers/ghc/8.2.2.nix
-index b548b05339e4..f51aaa3aea5a 100644
---- a/pkgs/development/compilers/ghc/8.2.2.nix
-+++ b/pkgs/development/compilers/ghc/8.2.2.nix
-@@ -206,6 +206,9 @@ stdenv.mkDerivation (rec {
-     "--disable-large-address-space"
-   ];
- 
-+  # Don’t add -liconv to LDFLAGS automatically so that GHC will add it itself.
-+  dontAddExtraLibs = true;
+diff --git a/pkgs/development/libraries/icu/63.nix b/pkgs/development/libraries/icu/63.nix
+new file mode 100644
+index 000000000000..719318990c62
+--- /dev/null
++++ b/pkgs/development/libraries/icu/63.nix
+@@ -0,0 +1,14 @@
++{ stdenv, lib, fetchurl, fetchpatch, fixDarwinDylibNames, nativeBuildRoot }:
 +
-   # Make sure we never relax`$PATH` and hooks support for compatability.
-   strictDeps = true;
++import ./base.nix {
++  version = "63.1";
++  sha256 = "17fbk0lm2clsxbmjzvyp245ayx0n4chji3ky1f3fbz2ljjv91i05";
++  patches = [
++    # https://bugzilla.mozilla.org/show_bug.cgi?id=1499398
++    (fetchpatch {
++      url = https://github.com/unicode-org/icu/commit/8baff8f03e07d8e02304d0c888d0bb21ad2eeb01.patch;
++      sha256 = "1awfa98ljcf95a85cssahw6bvdnpbq5brf1kgspy14w4mlmhd0jb";
++    })
++  ];
++  patchFlags = [ "-p3" ];
++} { inherit stdenv lib fetchurl fixDarwinDylibNames nativeBuildRoot; }
+diff --git a/pkgs/development/libraries/icu/base.nix b/pkgs/development/libraries/icu/base.nix
+index 8ad58c5f90b0..0a8cb7d46843 100644
+--- a/pkgs/development/libraries/icu/base.nix
++++ b/pkgs/development/libraries/icu/base.nix
+@@ -1,5 +1,5 @@
+ { version, sha256, patches ? [], patchFlags ? "" }:
+-{ stdenv, fetchurl, fixDarwinDylibNames
++{ stdenv, lib, fetchurl, fixDarwinDylibNames
+   # Cross-compiled icu4c requires a build-root of a native compile
+ , buildRootOnly ? false, nativeBuildRoot
+ }:
+@@ -20,7 +20,7 @@ let
+     '';
  
-diff --git a/pkgs/development/compilers/ghc/8.4.4.nix b/pkgs/development/compilers/ghc/8.4.4.nix
-index 0588d7fba921..33430620dfd9 100644
---- a/pkgs/development/compilers/ghc/8.4.4.nix
-+++ b/pkgs/development/compilers/ghc/8.4.4.nix
-@@ -182,6 +182,9 @@ stdenv.mkDerivation (rec {
-   # Make sure we never relax`$PATH` and hooks support for compatability.
-   strictDeps = true;
+     # https://sourceware.org/glibc/wiki/Release/2.26#Removal_of_.27xlocale.h.27
+-    postPatch = if (stdenv.hostPlatform.libc == "glibc" || stdenv.hostPlatform.libc == "musl")
++    postPatch = if (stdenv.hostPlatform.libc == "glibc" || stdenv.hostPlatform.libc == "musl") && lib.versionOlder version "62.1"
+       then "substituteInPlace i18n/digitlst.cpp --replace '<xlocale.h>' '<locale.h>'"
+       else null; # won't find locale_t on darwin
  
-+  # Don’t add -liconv to LDFLAGS automatically so that GHC will add it itself.
-+  dontAddExtraLibs = true;
-+
-   nativeBuildInputs = [
-     perl autoconf automake m4 python3
-     ghc bootPkgs.alex bootPkgs.happy bootPkgs.hscolour
-diff --git a/pkgs/development/compilers/ghc/8.6.1.nix b/pkgs/development/compilers/ghc/8.6.1.nix
-index 62ea39791b90..d9defb11269f 100644
---- a/pkgs/development/compilers/ghc/8.6.1.nix
-+++ b/pkgs/development/compilers/ghc/8.6.1.nix
-@@ -167,6 +167,9 @@ stdenv.mkDerivation (rec {
-   # Make sure we never relax`$PATH` and hooks support for compatability.
-   strictDeps = true;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a4531f670745..7b8743cff1b4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10004,6 +10004,11 @@ with pkgs;
+   } // (stdenv.lib.optionalAttrs (stdenv.cc.isGNU && stdenv.hostPlatform.isi686) {
+       stdenv = overrideCC stdenv gcc6; # with gcc-7: undefined reference to `__divmoddi4'
+     }));
++  icu63 = callPackage ../development/libraries/icu/63.nix ({
++    nativeBuildRoot = buildPackages.icu63.override { buildRootOnly = true; };
++  } // (stdenv.lib.optionalAttrs (stdenv.cc.isGNU && stdenv.hostPlatform.isi686) {
++      stdenv = overrideCC stdenv gcc6; # with gcc-7: undefined reference to `__divmoddi4'
++    }));
  
-+  # Don’t add -liconv to LDFLAGS automatically so that GHC will add it itself.
-+  dontAddExtraLibs = true;
-+
-   nativeBuildInputs = [
-     perl autoconf automake m4 python3
-     ghc bootPkgs.alex bootPkgs.happy bootPkgs.hscolour
-diff --git a/pkgs/development/compilers/ghc/8.6.2.nix b/pkgs/development/compilers/ghc/8.6.2.nix
-index 6470f7b02957..7ea1b16ee641 100644
---- a/pkgs/development/compilers/ghc/8.6.2.nix
-+++ b/pkgs/development/compilers/ghc/8.6.2.nix
-@@ -167,6 +167,9 @@ stdenv.mkDerivation (rec {
-   # Make sure we never relax`$PATH` and hooks support for compatability.
-   strictDeps = true;
+   icu = icu59;
  
-+  # Don’t add -liconv to LDFLAGS automatically so that GHC will add it itself.
-+  dontAddExtraLibs = true;
-+
-   nativeBuildInputs = [
-     perl autoconf automake m4 python3
-     ghc bootPkgs.alex bootPkgs.happy bootPkgs.hscolour
-diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
-index 6546959e0a24..f2ee47a3d39f 100644
---- a/pkgs/development/compilers/ghc/head.nix
-+++ b/pkgs/development/compilers/ghc/head.nix
-@@ -149,6 +149,9 @@ stdenv.mkDerivation (rec {
-   # Make sure we never relax`$PATH` and hooks support for compatability.
-   strictDeps = true;
- 
-+  # Don’t add -liconv to LDFLAGS automatically so that GHC will add it itself.
-+  dontAddExtraLibs = true;
-+
-   nativeBuildInputs = [
-     perl autoconf automake m4 python3
-     ghc bootPkgs.alex bootPkgs.happy bootPkgs.hscolour
-diff --git a/pkgs/development/libraries/gettext/gettext-setup-hook.sh b/pkgs/development/libraries/gettext/gettext-setup-hook.sh
-index 0a6bc0dd253a..ad3763c29b64 100644
---- a/pkgs/development/libraries/gettext/gettext-setup-hook.sh
-+++ b/pkgs/development/libraries/gettext/gettext-setup-hook.sh
-@@ -10,7 +10,7 @@ addEnvHooks "$hostOffset" gettextDataDirsHook
- 
- # libintl must be listed in load flags on non-Glibc
- # it doesn't hurt to have it in Glibc either though
--if [ ! -z "@gettextNeedsLdflags@" ]; then
-+if [ -n "@gettextNeedsLdflags@" -a -z "$dontAddExtraLibs" ]; then
-     # See pkgs/build-support/setup-hooks/role.bash
-     getHostRole
-     export NIX_${role_pre}LDFLAGS+=" -lintl"
-diff --git a/pkgs/development/libraries/libiconv/setup-hook.sh b/pkgs/development/libraries/libiconv/setup-hook.sh
-index d20e94513e26..f89361a62998 100644
---- a/pkgs/development/libraries/libiconv/setup-hook.sh
-+++ b/pkgs/development/libraries/libiconv/setup-hook.sh
-@@ -2,5 +2,7 @@
- # it doesn't hurt to have it in Glibc either though
- 
- # See pkgs/build-support/setup-hooks/role.bash
--getHostRole
--export NIX_${role_pre}LDFLAGS+=" -liconv"
-+if [ -z "$dontAddExtraLibs" ]; then
-+    getHostRole
-+    export NIX_${role_pre}LDFLAGS+=" -liconv"
-+fi
