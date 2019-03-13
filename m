@@ -1,17 +1,37 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZooKeeper clustering broken on 19.03 due to /etc/hosts change
-Date: Wed, 13 Mar 2019 13:31:49 +0000
-Message-ID: <57566.c472422760@nixpkgs.nixlore.dev>
-In-Reply-To: <57566@nixpkgs.nixlore.dev>
-References: <57566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.sphinxcontrib-tikz: init at 0.4.6
+Date: Wed, 13 Mar 2019 13:52:09 +0000
+Message-ID: <57583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57566#issuecomment-472422760
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57583
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What's the purpose of the `127.0.1.1 $hostname` line? The sources I've found states the line is added to fix a quirk in gnome.
+Limited texlive package to minimal packages schema-small + standalone + pgfplots
 
-A lot of stuff needs hostname aliased to something. For instance, without that line on a DHCP-configured NixOS host with DNS a server that doesn't automap DHCP-issued hostnames to their addresses (e.g. most commercial home routers) firefox and emacs will hang for a while on startup trying to resolve hostname via DNS, some SMTP clients will hang and then complain about a wrong EHLO line, etc etc. See #47241, #36261 and all the linked PRs and issues.
+###### Motivation for this change
+
+I want tikz for my documentation (nothing beats tikz in editable graphics :) )
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57583
+base-commit: b4522d230ee7ddfb99a1b6c3cd09cc91e7f6cd00
