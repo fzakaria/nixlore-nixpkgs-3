@@ -1,23 +1,17 @@
-From: "tilpner" <tilpner@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] appimage-run improvements
-Date: Wed, 13 Mar 2019 10:24:26 +0000
-Message-ID: <57169.rc265059477@nixpkgs.nixlore.dev>
-In-Reply-To: <57169.patch.19e075b53b82@nixpkgs.nixlore.dev>
-References: <57169@nixpkgs.nixlore.dev> <57169.patch.19e075b53b82@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nodejs_{6,8,10,11}_x: update, security fixes
+Date: Wed, 13 Mar 2019 10:42:19 +0000
+Message-ID: <57074.c472370545@nixpkgs.nixlore.dev>
+In-Reply-To: <57074@nixpkgs.nixlore.dev>
+References: <57074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57169#discussion_r265059477
-X-GitHub-Login: tilpner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57074#issuecomment-472370545
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/appimage-run/default.nix b/pkgs/tools/package-management/appimage-run/default.nix
-> @@ -10,7 +10,15 @@ in buildFHSUserEnv (fhsArgs // {
->  
->    runScript = writeScript "appimage-exec" ''
->      #!${runtimeShell}
-> +    if [ $# -le 0 ]; then 
-> +      echo "Uage: $0 FILE [OPTION...]"
+According to hydra it does not fail: https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.maxima.x86_64-linux
 
-Should be "Usage"
+But it is probably no reason to not merge this. I do not see how they both are related. I think at the time I used `nix-review pr ...` and that also tried to build maxima. It seems to work just fine now.
