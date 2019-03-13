@@ -1,43 +1,24 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode: 1.32.1 -> 1.32.2
-Date: Wed, 13 Mar 2019 23:51:57 +0000
-Message-ID: <57613.patch.50fd53218807@nixpkgs.nixlore.dev>
-In-Reply-To: <57613@nixpkgs.nixlore.dev>
-References: <57613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liberation_ttf: 2.00.4 -> 2.00.5
+Date: Wed, 13 Mar 2019 23:54:54 +0000
+Message-ID: <57604.c472651276@nixpkgs.nixlore.dev>
+In-Reply-To: <57604@nixpkgs.nixlore.dev>
+References: <57604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57613/commits/50fd532188072de4bca5e78de9b45fbcdfed93c0
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57604#issuecomment-472651276
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+I was wondering-- our use of outputHash style here seems .. fragile?
 
-diff --git a/pkgs/applications/editors/vscode/default.nix b/pkgs/applications/editors/vscode/default.nix
-index 0506250766b0..29cc60c812f6 100644
---- a/pkgs/applications/editors/vscode/default.nix
-+++ b/pkgs/applications/editors/vscode/default.nix
-@@ -18,16 +18,16 @@ let
-   }.${system};
- 
-   sha256 = {
--    "i686-linux" = "0iqsbny25946fyvrm8qwgbd1xmwb8psg2n2c4wdk8x52259pxfvq";
--    "x86_64-linux" = "0v1gbaqlaismrykl8igks5dl9bh5xh56v5aw8mffg8wxdr0alrvv";
--    "x86_64-darwin" = "0awq1jgqbpirrhs09x7hn4m96idb4lazm053nf5jf5yrx8pq1l9i";
-+    "i686-linux" = "08pyc33v2k00r3xasl3nxy090kv75l25l0kc42b5wnf46n6l50rz";
-+    "x86_64-linux" = "1r139a8ddxw9pww773f8p10hy6kkakn9ql83ab2pg7nzy9r0kfmk";
-+    "x86_64-darwin" = "11i5w0hdyjhjprckvcazwcj56l8bflbrgs3gzdhl8n5cjgxmxnzk";
-   }.${system};
- 
-   archive_fmt = if system == "x86_64-darwin" then "zip" else "tar.gz";
- in
-   stdenv.mkDerivation rec {
-     name = "vscode-${version}";
--    version = "1.32.1";
-+    version = "1.32.2";
- 
-     src = fetchurl {
-       name = "VSCode_${version}_${plat}.${archive_fmt}";
+Not entirely surprised the hash is different, the two main dependencies here are fontforge and fonttools and I'm on much newer fontforge and slightly newer fonttools (former is chasing git, latter I will make a PR for soon oops).
+
+Fixing the hash is easy enough, but that doesn't seem like the right answer.
+If we're fetching the fonts maybe we should just grab the prebuild files instead?
+
+Previously: https://github.com/NixOS/nixpkgs/pull/51331 and its successor https://github.com/NixOS/nixpkgs/pull/51956
+
+cc @worldofpeace as involved with those (along with a certain @dtzWill character... :))
