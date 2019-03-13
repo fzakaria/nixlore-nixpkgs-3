@@ -1,38 +1,38 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/virtualbox: add swap file
-Date: Wed, 13 Mar 2019 01:27:43 +0000
-Message-ID: <57557@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/virtualbox: add swap file
+Date: Wed, 13 Mar 2019 01:27:44 +0000
+Message-ID: <57557.patch.dbc4543812ab@nixpkgs.nixlore.dev>
+In-Reply-To: <57557@nixpkgs.nixlore.dev>
+References: <57557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57557/commits/dbc4543812ab9cee01ed800d2da91a644aa65be3
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Puts 4G swap in /var/swap of OVA. This serves as backup when you hit
+Puts 2G swap in /var/swap of OVA. This serves as backup when you hit
 the memory cap for the image.
 
-I need to test this some more to make sure there are no regressions.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fixes #57171 and fixes #22696
 ---
+ nixos/modules/virtualisation/virtualbox-image.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57557
-base-commit: cd8697da9fe25604a5379274f347ce37526670c5
+diff --git a/nixos/modules/virtualisation/virtualbox-image.nix b/nixos/modules/virtualisation/virtualbox-image.nix
+index 037c0d2f0d82..a9cb61c7164a 100644
+--- a/nixos/modules/virtualisation/virtualbox-image.nix
++++ b/nixos/modules/virtualisation/virtualbox-image.nix
+@@ -99,6 +99,11 @@ in {
+     boot.growPartition = true;
+     boot.loader.grub.device = "/dev/sda";
+ 
++    swap.swapDevices = {
++      device = "/var/swap";
++      size = 2048;
++    };
++
+     virtualisation.virtualbox.guest.enable = true;
+ 
+   };
