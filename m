@@ -1,17 +1,16 @@
-From: "bwolf" <bwolf@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add Darwin support for ccls
-Date: Wed, 13 Mar 2019 13:00:12 +0000
-Message-ID: <56673.c472411790@nixpkgs.nixlore.dev>
-In-Reply-To: <56673@nixpkgs.nixlore.dev>
-References: <56673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] initial ghidra-9.0
+Date: Wed, 13 Mar 2019 13:30:58 +0000
+Message-ID: <56959.c472422395@nixpkgs.nixlore.dev>
+In-Reply-To: <56959@nixpkgs.nixlore.dev>
+References: <56959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56673#issuecomment-472411790
-X-GitHub-Login: bwolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56959#issuecomment-472422395
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It seems like PR #56645 changed something with llvmPackages. On macOS llvmPackages_latest doesn't provide the latest LLVM anymore. Version 5 is used instead, and ccls requires a newer version.
-
-This is exactly the behaviour which I observed. For me this also applies to packages like `cmake`, which is annoying when you require a newer toolchain.
+@deliciouslytyped sent me this example using autoPatchelfHook: https://bpaste.net/show/1a7ad6fa151e
+which is slightly shorter.
