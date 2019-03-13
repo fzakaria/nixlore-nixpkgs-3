@@ -1,15 +1,17 @@
-From: "smaret" <smaret@users.noreply.github.com>
+From: "haslersn" <haslersn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pythonPackages.aplpy: init at 2.0.3
-Date: Wed, 13 Mar 2019 09:15:19 +0000
-Message-ID: <55711.c472340267@nixpkgs.nixlore.dev>
-In-Reply-To: <55711@nixpkgs.nixlore.dev>
-References: <55711@nixpkgs.nixlore.dev>
+Subject: Re: Fujitsu Touchpad works only while ZFS supported
+Date: Wed, 13 Mar 2019 14:08:12 +0000
+Message-ID: <55806.c472436462@nixpkgs.nixlore.dev>
+In-Reply-To: <55806@nixpkgs.nixlore.dev>
+References: <55806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55711#issuecomment-472340267
-X-GitHub-Login: smaret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55806#issuecomment-472436462
+X-GitHub-Login: haslersn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda Can you please have a look at this when you get a chance? I think that the PR is now ready for merging.
+Update: Even with ZFS support enabled, it *sometimes* doesn't work but then works after rebooting a few times. Without ZFS enabled, it never worked.
+
+I currently don't have time to debug it further.
