@@ -1,35 +1,52 @@
-From: "pedropombeiro" <pedropombeiro@users.noreply.github.com>
+From: "Pedro Pombeiro" <pombeirp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] appimagekit: add some fixes
-Date: Wed, 13 Mar 2019 16:47:35 +0000
-Message-ID: <57591@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] appimagekit: fix usage of `file` so it works on NixOS
+Date: Wed, 13 Mar 2019 16:47:36 +0000
+Message-ID: <57591.patch.5a67eac2591b@nixpkgs.nixlore.dev>
+In-Reply-To: <57591@nixpkgs.nixlore.dev>
+References: <57591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57591/commits/5a67eac2591b632c9a67a2f07d4a3c8020b1a8c2
 X-GitHub-Login: pedropombeiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-appimagetool fails on NixOS because it relies on the hardcoded path `/usr/bin/file`. This PR adds the `file` Nix expression to `appimagekit` and patches the sources so they use the Nix file command. It also adds [missing binaries](https://github.com/AppImage/AppImageKit/blob/master/build-appdir.sh#L25) from the output.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../package-management/appimagekit/default.nix      |  2 +-
+ pkgs/tools/package-management/appimagekit/nix.patch | 13 +++++++++++++
+ 2 files changed, 14 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57591
-base-commit: ccaf6d4e14484df888e0fdfa13ef8d31e492558f
+diff --git a/pkgs/tools/package-management/appimagekit/default.nix b/pkgs/tools/package-management/appimagekit/default.nix
+index 2c389c144b1e..a5a98f6e0eca 100644
+--- a/pkgs/tools/package-management/appimagekit/default.nix
++++ b/pkgs/tools/package-management/appimagekit/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchFromGitHub
+ , pkgconfig, cmake, autoconf, automake, libtool
+-, wget, xxd, desktop-file-utils
++, wget, xxd, desktop-file-utils, file
+ , glib, zlib, cairo, openssl, fuse, xz, squashfuse, inotify-tools, libarchive
+ , squashfsTools
+ , gtest
+diff --git a/pkgs/tools/package-management/appimagekit/nix.patch b/pkgs/tools/package-management/appimagekit/nix.patch
+index 9725cef5ba7d..33b311ae492b 100644
+--- a/pkgs/tools/package-management/appimagekit/nix.patch
++++ b/pkgs/tools/package-management/appimagekit/nix.patch
+@@ -172,3 +172,16 @@ index cf5fd5c..4f48dbc 100644
+  #include "shared.h"
+  
+  #if HAVE_LIBARCHIVE3 == 1 // CentOS
++diff --git a/src/appimagetool.c b/src/appimagetool.c
++index 69beaa1..b797ae6 100644
++--- a/src/appimagetool.c
+++++ b/src/appimagetool.c
++@@ -348,7 +345,7 @@ void extract_arch_from_text(gchar *archname, const gchar* sourcename, bool* arch
++ void guess_arch_of_file(const gchar *archfile, bool* archs) {
++     char line[PATH_MAX];
++     char command[PATH_MAX];
++-    sprintf(command, "/usr/bin/file -L -N -b %s", archfile);
+++    sprintf(command, "file -L -N -b %s", archfile);
++     FILE* fp = popen(command, "r");
++     if (fp == NULL)
++         die("Failed to run file command");
