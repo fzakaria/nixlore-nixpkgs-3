@@ -1,32 +1,33 @@
-From: "Ingolf Wagner" <contact@ingolf-wagner.de>
+From: =?utf-8?q?Kristoffer_S=C3=B8holm?= <k.soeholm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] rustc: mark compileprocess as timeconsuming
-Date: Wed, 13 Mar 2019 16:30:41 +0000
-Message-ID: <57588.patch.b7088935d6ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] buildFHSUserEnv: use runScript in env (#49077)
+Date: Wed, 13 Mar 2019 16:30:42 +0000
+Message-ID: <57588.patch.6f05dea39076@nixpkgs.nixlore.dev>
 In-Reply-To: <57588@nixpkgs.nixlore.dev>
 References: <57588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57588/commits/b7088935d6ed7119d7b5a11564303fccfca014f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57588/commits/6f05dea390768f1750912fbc72e8526dd29d91d3
 X-GitHub-Login: Zer0-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c5f0dbb660fc30adcd2f804f3257b57dac063649)
+This makes its behaviour conform to what is implied in the
+documentation.
 ---
- pkgs/development/compilers/rust/rustc.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/build-support/build-fhs-userenv/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
-index 9c9788ff4834..a63ef7d68532 100644
---- a/pkgs/development/compilers/rust/rustc.nix
-+++ b/pkgs/development/compilers/rust/rustc.nix
-@@ -166,6 +166,8 @@ stdenv.mkDerivation {
-   # https://github.com/rust-lang/rust/issues/30181
-   # enableParallelBuilding = false;
- 
-+  requiredSystemFeatures = [ "big-parallel" ];
-+
-   meta = with stdenv.lib; {
-     homepage = https://www.rust-lang.org/;
-     description = "A safe, concurrent, practical language";
+diff --git a/pkgs/build-support/build-fhs-userenv/default.nix b/pkgs/build-support/build-fhs-userenv/default.nix
+index c733556de45c..2bad200efc4d 100644
+--- a/pkgs/build-support/build-fhs-userenv/default.nix
++++ b/pkgs/build-support/build-fhs-userenv/default.nix
+@@ -28,7 +28,7 @@ in runCommand name {
+   passthru = passthru // {
+     env = runCommand "${name}-shell-env" {
+       shellHook = ''
+-        exec ${chrootenv} ${init "bash"} "$(pwd)"
++        exec ${chrootenv} ${init runScript} "$(pwd)"
+       '';
+     } ''
+       echo >&2 ""
