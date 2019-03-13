@@ -1,38 +1,22 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/virtualbox: add swap file
-Date: Wed, 13 Mar 2019 01:27:44 +0000
-Message-ID: <57557.patch.dbc4543812ab@nixpkgs.nixlore.dev>
-In-Reply-To: <57557@nixpkgs.nixlore.dev>
-References: <57557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pdfminer: 20170720 -> 20181108
+Date: Wed, 13 Mar 2019 01:33:26 +0000
+Message-ID: <57556.rc264946764@nixpkgs.nixlore.dev>
+In-Reply-To: <57556@nixpkgs.nixlore.dev>
+References: <57556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57557/commits/dbc4543812ab9cee01ed800d2da91a644aa65be3
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57556#discussion_r264946764
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Puts 2G swap in /var/swap of OVA. This serves as backup when you hit
-the memory cap for the image.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -5330,6 +5330,8 @@ in {
+>  
+>    rubymarshal = callPackage ../development/python-modules/rubymarshal { };
+>  
+> +  ruffus = callPackage ../development/python-modules/ruffus { };
 
-Fixes #57171 and fixes #22696
----
- nixos/modules/virtualisation/virtualbox-image.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/nixos/modules/virtualisation/virtualbox-image.nix b/nixos/modules/virtualisation/virtualbox-image.nix
-index 037c0d2f0d82..a9cb61c7164a 100644
---- a/nixos/modules/virtualisation/virtualbox-image.nix
-+++ b/nixos/modules/virtualisation/virtualbox-image.nix
-@@ -99,6 +99,11 @@ in {
-     boot.growPartition = true;
-     boot.loader.grub.device = "/dev/sda";
- 
-+    swap.swapDevices = {
-+      device = "/var/swap";
-+      size = 2048;
-+    };
-+
-     virtualisation.virtualbox.guest.enable = true;
- 
-   };
+Probably didn't mean for that to happen
