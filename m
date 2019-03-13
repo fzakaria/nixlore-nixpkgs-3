@@ -1,42 +1,15 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "Zer0-" <Zer0-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] systemd-cryptsetup-generator: fixup linkage
-Date: Wed, 13 Mar 2019 16:30:47 +0000
-Message-ID: <57588.patch.09218fe5de4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] Merge pull request #54505 from andir/18.09/firefox65
+Date: Wed, 13 Mar 2019 16:30:48 +0000
+Message-ID: <57588.patch.73c0c699ebad@nixpkgs.nixlore.dev>
 In-Reply-To: <57588@nixpkgs.nixlore.dev>
 References: <57588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57588/commits/09218fe5de4e85d182a1e55386996cd284ad4049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57588/commits/73c0c699ebadaffa3c11771f36896115bbe21db7
 X-GitHub-Login: Zer0-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It got broken by a6fc462b5 #53483.
-But IMO it's *this* expression that was written in a too fragile way.
-
-(cherry picked from commit 2c226107cb544c1f9baf08f9cfa149023cda78e4)
----
- pkgs/os-specific/linux/systemd/cryptsetup-generator.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/systemd/cryptsetup-generator.nix b/pkgs/os-specific/linux/systemd/cryptsetup-generator.nix
-index 703d13126a3f..2ff0e4cd38fd 100644
---- a/pkgs/os-specific/linux/systemd/cryptsetup-generator.nix
-+++ b/pkgs/os-specific/linux/systemd/cryptsetup-generator.nix
-@@ -14,12 +14,13 @@ systemd.overrideAttrs (p: {
-   # As ninja install is not used here, the rpath needs to be manually fixed.
-   # Otherwise the resulting binary doesn't properly link against systemd-shared.so
-   postFixup = ''
--    sharedLib=libsystemd-shared-${p.version}.so
-     for prog in `find $out -type f -executable`; do
--      (patchelf --print-needed $prog | grep $sharedLib > /dev/null) && (
-+      (patchelf --print-needed $prog | grep 'libsystemd-shared-.*\.so' > /dev/null) && (
-         patchelf --set-rpath `patchelf --print-rpath $prog`:"$out/lib/systemd" $prog
-       ) || true
-     done
-+    # test it's OK
-+    "$out"/lib/systemd/systemd-cryptsetup
-   '';
- 
-   installPhase = ''
+[nixlore: commit 73c0c699ebadaffa3c11771f36896115bbe21db7 is a merge and has no patch of its own.]
