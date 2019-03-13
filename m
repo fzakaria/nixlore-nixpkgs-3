@@ -1,27 +1,37 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "florianjacob" <florianjacob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gscrabble: init at unstable-2019-03-11
-Date: Mon, 11 Mar 2019 17:59:35 +0000
-Message-ID: <44505.rc264357937@nixpkgs.nixlore.dev>
-In-Reply-To: <44505.rc207748374@nixpkgs.nixlore.dev>
-References: <44505@nixpkgs.nixlore.dev> <44505.rc207748374@nixpkgs.nixlore.dev>
+Subject: Re: Export buildRPackage
+Date: Wed, 13 Mar 2019 14:17:22 +0000
+Message-ID: <44290.c472440209@nixpkgs.nixlore.dev>
+In-Reply-To: <44290@nixpkgs.nixlore.dev>
+References: <44290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44505#discussion_r264357937
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44290#issuecomment-472440209
+X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/gscrabble/default.nix b/pkgs/games/gscrabble/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  propagatedBuildInputs = with python3Packages; [
-> +    gtk3
-> +    gst-python
-> +    pygobject3
-> +  ];
-> +
-> +  propagatedUserEnvPkgs = [
-> +    gnome3.gnome-icon-theme-symbolic
+For the next one finding this issue and wondering how to actually *use* the now exported `buildRPackages`, this nix code exemplarily shows how to install the patchwork package directly from github sourcess:
 
-The requirement was removed from docs: https://github.com/RaaH/gscrabble/issues/3
+```nix
+(pkgs.rWrapper.override {
+  packages = with pkgs.rPackages; let
+    patchwork = buildRPackage {
+      name = "patchwork";
+      src = pkgs.fetchFromGitHub {
+        owner = "thomasp85";
+        repo = "patchwork";
+        rev = "fd7958bae3e7a1e30237c751952e412a0a1d1242";
+        sha256 = "00fq520xwy1ysg4k8x48x9b0yy9wyi8y8zj6dvxjg4bwx0yyp6s4";
+      };
+      propagatedBuildInputs = [ ggplot2 ];
+      nativeBuildInputs = [ ggplot2 ];
+    };
+  in [
+    ggplot2
+    patchwork
+  ];
+})
+```
+(not sure about `propagatedBuildInputs` / `nativeBuildInputs`, thas is copied from https://github.com/NixOS/nixpkgs/blob/7fcfbcdbc9646c74ee8e5da766217bbd56612d5b/pkgs/development/r-modules/default.nix#L33)
