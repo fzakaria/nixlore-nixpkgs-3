@@ -1,17 +1,17 @@
-From: "memberbetty" <memberbetty@users.noreply.github.com>
+From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bpython depends on which
-Date: Wed, 13 Mar 2019 15:28:33 +0000
-Message-ID: <56941.c472472302@nixpkgs.nixlore.dev>
-In-Reply-To: <56941@nixpkgs.nixlore.dev>
-References: <56941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] initial ghidra-9.0
+Date: Wed, 13 Mar 2019 15:31:45 +0000
+Message-ID: <56959.c472473871@nixpkgs.nixlore.dev>
+In-Reply-To: <56959@nixpkgs.nixlore.dev>
+References: <56959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56941#issuecomment-472472302
-X-GitHub-Login: memberbetty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56959#issuecomment-472473871
+X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Linux it should have `xclip` in its dependencies. Otherwise `--pure` is still going to fail. 
+I really can't help but start the bikeshed that that's not an RCE, but sure I don't see why we can't make it default to not exposing it over the regular network, but people should ideally have a firewall running anyway?
 
-The whole point of being able to run something via `nix-shell --pure` is that *all* dependencies are in, and if you have to know about random run-time dependencies that are not obvious, some advantages are nullified.
+(edit: wording)
