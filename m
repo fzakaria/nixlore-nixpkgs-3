@@ -1,59 +1,52 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "Vladimir Mosienko" <vm.drwowa@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] firefoxPackages: support building with firefox 65
-Date: Wed, 13 Mar 2019 16:30:28 +0000
-Message-ID: <57588.patch.e76e8909c689@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] teamviewer: 13.1.3026 -> 14.1.3399
+Date: Wed, 13 Mar 2019 16:30:29 +0000
+Message-ID: <57588.patch.c7ae9a29ffac@nixpkgs.nixlore.dev>
 In-Reply-To: <57588@nixpkgs.nixlore.dev>
 References: <57588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57588/commits/e76e8909c689e62b2dceefc8733ff6b9875a50c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57588/commits/c7ae9a29ffac1e23a55ba5570a30f47553567c79
 X-GitHub-Login: Zer0-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Firefox >=65 will depend on icu >=63. All the older firefox versions
-(and derived packages) seem to work fine with this change.
-
-Also the system path environment patch will fail to apply since there
-was a trivial whitespace change in the source file. By adding `-l` to
-patch we can avoid having to track two patches that do basically the
-same. Having patchFlags per file without resorting to pre-/postPatch
-would be nicer but there doesn't seem to be a facility for that right
-now.
-
-(cherry picked from commit e37b765e7897c015153552d4e33a8571ab9c5457)
+(cherry picked from commit 2a858b3f76620eb07230067f919ebf941e680e9a)
 ---
- pkgs/applications/networking/browsers/firefox/common.nix | 5 +++++
- pkgs/top-level/all-packages.nix                          | 2 +-
- 2 files changed, 6 insertions(+), 1 deletion(-)
+ pkgs/applications/networking/remote/teamviewer/default.nix | 6 +++---
+ pkgs/top-level/all-packages.nix                            | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index 65cef3da9687..1431034cd5e8 100644
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -86,6 +86,11 @@ stdenv.mkDerivation (rec {
+diff --git a/pkgs/applications/networking/remote/teamviewer/default.nix b/pkgs/applications/networking/remote/teamviewer/default.nix
+index e4715cce8e18..9bfaad8a5bc4 100644
+--- a/pkgs/applications/networking/remote/teamviewer/default.nix
++++ b/pkgs/applications/networking/remote/teamviewer/default.nix
+@@ -3,11 +3,11 @@
  
-   inherit src patches meta;
+ stdenv.mkDerivation rec {
+   name = "teamviewer-${version}";
+-  version = "13.1.3026";
++  version = "14.1.3399";
  
-+  # Ignore trivial whitespace changes in patches, this fixes compatibility of
-+  # ./env_var_for_system_dir.patch with Firefox >=65 without having to track
-+  # two patches.
-+  patchFlags = [ "-p1" "-l" ];
-+
-   buildInputs = [
-     gtk2 perl zip libIDL libjpeg zlib bzip2
-     dbus dbus-glib pango freetype fontconfig xorg.libXi xorg.libXcursor
+   src = fetchurl {
+-    url = "https://dl.tvcdn.de/download/linux/version_13x/teamviewer_${version}_amd64.deb";
+-    sha256 = "14zaa1xjdfmgbbq40is5mllqcd9zan03sblkzajswd5gps7crsik";
++    url = "https://dl.tvcdn.de/download/linux/version_14x/teamviewer_${version}_amd64.deb";
++    sha256 = "166ndijis2i3afz3l6nsnrdhs56v33w5cnjd0m7giqj0fbq43ws5";
+   };
+ 
+   unpackPhase = ''
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 50d452177f3b..078f6b800bd5 100644
+index 1fd7036ac878..9270841a3e67 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -16571,7 +16571,7 @@ with pkgs;
-       libpng = libpng_apng;
-       python = python2;
-       gnused = gnused_422;
--      icu = icu59;
-+      icu = icu63;
-       inherit (darwin.apple_sdk.frameworks) CoreMedia ExceptionHandling
-                                             Kerberos AVFoundation MediaToolbox
-                                             CoreLocation Foundation AddressBook;
+@@ -5499,7 +5499,7 @@ with pkgs;
+ 
+   ted = callPackage ../tools/typesetting/ted { };
+ 
+-  teamviewer = libsForQt5.callPackage ../applications/networking/remote/teamviewer { };
++  teamviewer = libsForQt56.callPackage ../applications/networking/remote/teamviewer { };
+ 
+   telegraf = callPackage ../servers/monitoring/telegraf { };
+ 
