@@ -1,40 +1,32 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] linux: 4.19.17 -> 4.19.18
-Date: Wed, 13 Mar 2019 16:30:53 +0000
-Message-ID: <57588.patch.0576b0236940@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] nixos/google-compute-image: don't use <nixpkgs> (#54539)
+Date: Wed, 13 Mar 2019 16:30:54 +0000
+Message-ID: <57588.patch.e39e43a349d5@nixpkgs.nixlore.dev>
 In-Reply-To: <57588@nixpkgs.nixlore.dev>
 References: <57588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57588/commits/0576b0236940a69118c3cb1ab6406792185c7c1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57588/commits/e39e43a349d5f4f661d929fbe9a31129bda0acb2
 X-GitHub-Login: Zer0-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4ab5604c857622cc3d2f3b195d374b82def782ab)
+Avoid loading code from the NIX_PATH as it prevents pinning
 ---
- pkgs/os-specific/linux/kernel/linux-4.19.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/virtualisation/google-compute-image.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.19.nix b/pkgs/os-specific/linux/kernel/linux-4.19.nix
-index 08cee977da5d..997a54bde819 100644
---- a/pkgs/os-specific/linux/kernel/linux-4.19.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-4.19.nix
-@@ -3,7 +3,7 @@
- with stdenv.lib;
- 
- buildLinux (args // rec {
--  version = "4.19.17";
-+  version = "4.19.18";
- 
-   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-   modDirVersion = if (modDirVersionArg == null) then concatStrings (intersperse "." (take 3 (splitString "." "${version}.0"))) else modDirVersionArg;
-@@ -13,6 +13,6 @@ buildLinux (args // rec {
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
--    sha256 = "0nfb5ipr6ay7ymvjm0nbk7mwxsvyyv43nl1lcg6jq99dgahr4bc7";
-+    sha256 = "1wgk1zpv3nyz44zb2j3qjrp35hkh2cfjg8m8smy8nxmzz5lc1zaz";
-   };
- } // (args.argsOverride or {}))
+diff --git a/nixos/modules/virtualisation/google-compute-image.nix b/nixos/modules/virtualisation/google-compute-image.nix
+index 2cd64e8e2e41..b2bdab0c8d32 100644
+--- a/nixos/modules/virtualisation/google-compute-image.nix
++++ b/nixos/modules/virtualisation/google-compute-image.nix
+@@ -18,7 +18,7 @@ in
+       rm $out/disk.raw
+       popd
+     '';
+-    configFile = <nixpkgs/nixos/modules/virtualisation/google-compute-config.nix>;
++    configFile = ./google-compute-config.nix;
+     format = "raw";
+     inherit diskSize;
+     inherit config lib pkgs;
