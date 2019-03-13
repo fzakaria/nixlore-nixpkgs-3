@@ -1,35 +1,41 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] liberation_ttf: 2.00.4 -> 2.00.5
-Date: Wed, 13 Mar 2019 22:22:59 +0000
-Message-ID: <57604@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] liberation_ttf: 2.00.4 -> 2.00.5
+Date: Wed, 13 Mar 2019 22:23:00 +0000
+Message-ID: <57604.patch.7b9e2bec5138@nixpkgs.nixlore.dev>
+In-Reply-To: <57604@nixpkgs.nixlore.dev>
+References: <57604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57604/commits/7b9e2bec51385c52963b6d2924731dbb9e83139a
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://github.com/liberationfonts/liberation-fonts/blob/2.00.5/ChangeLog
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/data/fonts/redhat-liberation-fonts/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57604
-base-commit: c1d70b580180f62a808314411ba3a3b043c4ceff
+diff --git a/pkgs/data/fonts/redhat-liberation-fonts/default.nix b/pkgs/data/fonts/redhat-liberation-fonts/default.nix
+index 0ee2a0c308c5..45b3e47829d8 100644
+--- a/pkgs/data/fonts/redhat-liberation-fonts/default.nix
++++ b/pkgs/data/fonts/redhat-liberation-fonts/default.nix
+@@ -62,14 +62,14 @@ in {
+   };
+   liberation_ttf_v2 = common rec {
+     repo = "liberation-fonts";
+-    version = "2.00.4";
++    version = "2.00.5";
+     nativeBuildInputs = [ fontforge fonttools ];
+     postPatch = ''
+       substituteInPlace scripts/setisFixedPitch-fonttools.py --replace \
+         'font = ttLib.TTFont(fontfile)' \
+         'font = ttLib.TTFont(fontfile, recalcTimestamp=False)'
+     '';
+-    sha256 = "14bn1zlhyr4qaz5z2sx4h115pnbd41ix1vky8fxm2lx76xrjjiaa";
+-    outputHash = "14c0c5n4vzd5y0hf9jkh48h12kkd8hlg94npbmv41j449g6wv6vn";
++    sha256 = "0nc2ap9c0r524yiz93bakv2xjn346f919bpnjwzfhg5har3acsz9";
++    outputHash = "0zx7h3l3wbk75haq4gkfdbhmvjrdplx4896865nq7hsknbwjn12c";
+   };
+ }
