@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Kaali" <Kaali@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Use llvmPackages_7 explicitly for ccls
-Date: Wed, 13 Mar 2019 11:28:07 +0000
-Message-ID: <57565.rc265082227@nixpkgs.nixlore.dev>
+Date: Wed, 13 Mar 2019 11:29:14 +0000
+Message-ID: <57565.rc265082581@nixpkgs.nixlore.dev>
 In-Reply-To: <57565.rc265081818@nixpkgs.nixlore.dev>
 References: <57565@nixpkgs.nixlore.dev> <57565.rc265081818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57565#discussion_r265082227
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57565#discussion_r265082581
+X-GitHub-Login: Kaali
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    llvmPackages = llvmPackages_latest;
 > -    stdenv = llvmPackages_latest.stdenv;
 
-So maybe the actual problem is, that it does not work with llvm 8.
+Ah. That might actually be it. Maybe the version 5 thing was me misreading build output.
