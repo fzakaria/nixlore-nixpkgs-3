@@ -1,69 +1,34 @@
-From: "Philipp Volguine" <phil.volguine@gmail.com>
+From: "langston-barrett" <langston-barrett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Implement suggested fixes for pull request
-Date: Wed, 13 Mar 2019 16:33:08 +0000
-Message-ID: <57589.patch.b2ad47046223@nixpkgs.nixlore.dev>
-In-Reply-To: <57589@nixpkgs.nixlore.dev>
-References: <57589@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rr: include gdb as a propagated input
+Date: Wed, 13 Mar 2019 16:43:48 +0000
+Message-ID: <57590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57589/commits/b2ad47046223f7d7ab3a0a38f5b8a1c7f7949a3d
-X-GitHub-Login: Zer0-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57590
+X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
--punctuation
--move pkgconfig to nativeBuildInputs
--removed importing nixpkgs (mistake)
--use install command for installPhase
----
- pkgs/applications/audio/paulstretch/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+###### Motivation for this change
+`rr` crashes at runtime when `gdb` isn't available
 
-diff --git a/pkgs/applications/audio/paulstretch/default.nix b/pkgs/applications/audio/paulstretch/default.nix
-index a172238c8674..ce627eb79b63 100644
---- a/pkgs/applications/audio/paulstretch/default.nix
-+++ b/pkgs/applications/audio/paulstretch/default.nix
-@@ -12,7 +12,6 @@
- , portaudio
- , libsamplerate
- }:
--with (import <nixpkgs> {});
- 
- stdenv.mkDerivation rec {
-   name = "${pname}-${version}";
-@@ -20,7 +19,7 @@ stdenv.mkDerivation rec {
-   version = "2.2-2";
- 
-   meta = with stdenv.lib;
--    { description = "Produces high quality extreme sound stretching.";
-+    { description = "Produces high quality extreme sound stretching";
-       longDescription = ''
-         This is a program for stretching the audio. It is suitable only for
-         extreme sound stretching of the audio (like 50x) and for applying
-@@ -39,6 +38,8 @@ stdenv.mkDerivation rec {
-     sha256 = "06dy03dbz1yznhsn0xvsnkpc5drzwrgxbxdx0hfpsjn2xcg0jrnc";
-   };
- 
-+  nativeBuildInputs = [ pkgconfig ];
-+
-   buildInputs = [
-     audiofile
-     libvorbis
-@@ -46,7 +47,6 @@ stdenv.mkDerivation rec {
-     fftw
-     fftwFloat
-     minixml
--    pkgconfig
-     libmad
-     libjack2
-     portaudio
-@@ -58,7 +58,6 @@ stdenv.mkDerivation rec {
-   '';
- 
-   installPhase = ''
--    mkdir $out
--    cp paulstretch $out
-+    install -Dm555 ./paulstretch $out/bin/paulstretch
-   '';
- }
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57590
+base-commit: 88cd06d0f22cf7008e9480d804593978d5e0a45f
