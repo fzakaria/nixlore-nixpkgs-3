@@ -1,10 +1,12 @@
-From: "Kaali" <Kaali@users.noreply.github.com>
+From: =?utf-8?q?V=C3=A4in=C3=B6_J=C3=A4rvel=C3=A4?= <vaino@jarve.la>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Use llvmPackages_7 explicitly for ccls
-Date: Wed, 13 Mar 2019 10:20:31 +0000
-Message-ID: <57565@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Use llvmPackages_7 explicitly for ccls
+Date: Wed, 13 Mar 2019 10:20:32 +0000
+Message-ID: <57565.patch.4c53321e9636@nixpkgs.nixlore.dev>
+In-Reply-To: <57565@nixpkgs.nixlore.dev>
+References: <57565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57565/commits/4c53321e9636217a7e521a812ddec0b8b0bc2207
 X-GitHub-Login: Kaali
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,27 +14,22 @@ Content-Transfer-Encoding: 8bit
 
 llvmPackages_latest picks too old LLVM for ccls on macOS. Which breaks
 the build.
-
-###### Motivation for this change
-
-For some reason after merging https://github.com/NixOS/nixpkgs/pull/56673 llvmPackages_latest behaviour has changed. Instead of using the actual latest version on macOS, it uses a version that has Clang 5.x which is too old for ccls.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/all-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57565
-base-commit: 128d96e3c354770f44cd4ea2f93815ab66a49655
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fb50ca7532d5..0a4c5ceec152 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8589,8 +8589,8 @@ in
+   };
+ 
+   ccls = callPackage ../development/tools/misc/ccls {
+-    llvmPackages = llvmPackages_latest;
+-    stdenv = llvmPackages_latest.stdenv;
++    llvmPackages = llvmPackages_7;
++    stdenv = llvmPackages_7.stdenv;
+   };
+ 
+   credstash = with python3Packages; toPythonApplication credstash;
