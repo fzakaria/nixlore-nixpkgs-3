@@ -1,80 +1,39 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <rschuetz17@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] qt59.qtvirtualkeyboard: fix CVE-2018-19865
-Date: Wed, 13 Mar 2019 16:31:17 +0000
-Message-ID: <57588.patch.0d6c4a88e29d@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] python.pkgs.django_1_8: mark as insecure (#54937)
+Date: Wed, 13 Mar 2019 16:31:18 +0000
+Message-ID: <57588.patch.f944ffecb983@nixpkgs.nixlore.dev>
 In-Reply-To: <57588@nixpkgs.nixlore.dev>
 References: <57588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57588/commits/0d6c4a88e29dcd5d6d5a7e8a95d70ae32c6b3212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57588/commits/f944ffecb9831a9632fde670855bd531578e2dbc
 X-GitHub-Login: Zer0-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CVE-2018-19865 tracks the issue of qtvirtualkeyboard where it logs all
-user input. With this commit we are applying the recommended patches
-form the upstream project.
+Since CVE-2018-14574 and CVE-2019-3498 affect 1.11, it is very likely
+they also apply to 1.8. However, Django 1.8 has reached EOL in April
+2018 and the patches were not backported.
 
-More details can be obtained from the Qt annoucement [1].
-
-[1] https://blog.qt.io/blog/2018/12/04/qt-5-11-3-released-important-security-updates/
-
-(cherry picked from commit 66601282cca987bb23a8eac95aac0c1e4d3c9e2f)
+(cherry picked from commit c6e08579c503a8d0d3790bd32d229c93877333d6)
 ---
- .../libraries/qt-5/5.9/default.nix            | 21 ++++++++++++++++++-
- pkgs/top-level/all-packages.nix               |  2 +-
- 2 files changed, 21 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/django/1_8.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/libraries/qt-5/5.9/default.nix b/pkgs/development/libraries/qt-5/5.9/default.nix
-index 755e6a9487e7..bd334f846ce4 100644
---- a/pkgs/development/libraries/qt-5/5.9/default.nix
-+++ b/pkgs/development/libraries/qt-5/5.9/default.nix
-@@ -17,7 +17,7 @@ top-level attribute to `top-level/all-packages.nix`.
- 
- {
-   newScope,
--  stdenv, fetchurl, makeSetupHook,
-+  stdenv, fetchurl, fetchpatch, makeSetupHook,
-   bison, cups ? null, harfbuzz, libGL, perl,
-   gstreamer, gst-plugins-base, gtk3, dconf,
- 
-@@ -44,6 +44,25 @@ let
-     qttools = [ ./qttools.patch ];
-     qtwebengine = optional stdenv.needsPax ./qtwebengine-paxmark-mksnapshot.patch;
-     qtwebkit = [ ./qtwebkit.patch ];
-+    qtvirtualkeyboard = [
-+      (fetchpatch {
-+        name = "CVE-2018-19865-A.patch";
-+        url = "https://codereview.qt-project.org/gitweb?p=qt/qtvirtualkeyboard.git;a=patch;h=61780a113f02b3c62fb14516fe8ea47d91f9ed9a";
-+        sha256 = "0jd4nzaz9ndm9ryvrkav7kjs437l661288diklhbmgh249f8gki0";
-+      })
-+      (fetchpatch {
-+        name = "CVE-2018-19865-B.patch";
-+        url = "https://codereview.qt-project.org/gitweb?p=qt/qtvirtualkeyboard.git;a=patch;h=c0ac7a4c684e2fed60a72ceee53da89eea3f95a7";
-+        sha256 = "0yvxrx5vx6845vgnq8ml3q93y61py5j0bvhqj7nqvpbmyj1wy1p3";
-+
-+      })
-+      (fetchpatch {
-+        name = "CVE-2018-19865-C.patch";
-+        url = "https://codereview.qt-project.org/gitweb?p=qt/qtvirtualkeyboard.git;a=patch;h=a2e7b8412f56841e12ed20a39f4a38e32d3c1e30";
-+        sha256 = "1yijysa9gy5xbxndx5ri0dkfrjqja0d1bsx52qz4mhzi4pkbib02";
-+      })
+diff --git a/pkgs/development/python-modules/django/1_8.nix b/pkgs/development/python-modules/django/1_8.nix
+index 30d75e73c68d..ee2408f73405 100644
+--- a/pkgs/development/python-modules/django/1_8.nix
++++ b/pkgs/development/python-modules/django/1_8.nix
+@@ -25,6 +25,11 @@ buildPythonPackage rec {
+     description = "A high-level Python Web framework";
+     homepage = https://www.djangoproject.com/;
+     license = licenses.bsd0;
++    knownVulnerabilities = [
++      # The patches were not backported due to Django 1.8 having reached EOL
++      https://www.djangoproject.com/weblog/2018/aug/01/security-releases/
++      https://www.djangoproject.com/weblog/2019/jan/04/security-releases/
 +    ];
-+
    };
  
-   mkDerivation =
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 75590382a90a..438e885ff855 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11754,7 +11754,7 @@ with pkgs;
-   qt59 = recurseIntoAttrs (makeOverridable
-     (import ../development/libraries/qt-5/5.9) {
-       inherit newScope;
--      inherit stdenv fetchurl makeSetupHook;
-+      inherit stdenv fetchurl fetchpatch makeSetupHook;
-       bison = bison2; # error: too few arguments to function 'int yylex(...
-       inherit cups;
-       harfbuzz = harfbuzzFull;
+ }
