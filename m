@@ -1,15 +1,15 @@
 From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] wireguard-tools: 0.0.20190123 -> 0.0.20190227
-Date: Wed, 13 Mar 2019 22:20:33 +0000
-Message-ID: <57534.c472628768@nixpkgs.nixlore.dev>
+Date: Wed, 13 Mar 2019 22:27:59 +0000
+Message-ID: <57534.c472630909@nixpkgs.nixlore.dev>
 In-Reply-To: <57534@nixpkgs.nixlore.dev>
 References: <57534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57534#issuecomment-472628768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57534#issuecomment-472630909
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build wireguard-tools linuxPackages.wireguard
+build failures look like a missing dependency
