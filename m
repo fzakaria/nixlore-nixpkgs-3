@@ -1,41 +1,34 @@
-From: "dywedir" <dywedir@pm.me>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tiled: 1.2.2 -> 1.2.3
-Date: Wed, 13 Mar 2019 23:44:05 +0000
-Message-ID: <57612.patch.92ea2c2ffd1d@nixpkgs.nixlore.dev>
-In-Reply-To: <57612@nixpkgs.nixlore.dev>
-References: <57612@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode: 1.32.1 -> 1.32.2
+Date: Wed, 13 Mar 2019 23:51:56 +0000
+Message-ID: <57613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57612/commits/92ea2c2ffd1d069e4b9f29a683d08810c332db9d
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57613
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/tiled/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
+Last one this iteration.
 
-diff --git a/pkgs/applications/editors/tiled/default.nix b/pkgs/applications/editors/tiled/default.nix
-index ecdd7853d70c..1cfb04b7b2ef 100644
---- a/pkgs/applications/editors/tiled/default.nix
-+++ b/pkgs/applications/editors/tiled/default.nix
-@@ -2,14 +2,14 @@
- , python, qtbase, qttools }:
- 
- stdenv.mkDerivation rec {
--  name = "tiled-${version}";
--  version = "1.2.2";
-+  pname = "tiled";
-+  version = "1.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "bjorn";
--    repo = "tiled";
-+    repo = pname;
-     rev = "v${version}";
--    sha256 = "1yqw10izqhsnqwgxvws2n4ymcwawbh86srv7qmjwbsay752pfgfh";
-+    sha256 = "1zsfhw539zwyf5qfnirzkkgy5bmrrs2cry4gimrhpky9fjlaa9h8";
-   };
- 
-   nativeBuildInputs = [ pkgconfig qmake ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57613
+base-commit: 0a8d74d95761c32147a72f16954455e64f33ba13
