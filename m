@@ -1,19 +1,35 @@
-From: "fugidev" <fugidev@users.noreply.github.com>
+From: "Kiwi" <Kiwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sable-next-unwrapped, sable-next: init at 26.12.2
-Date: Mon, 14 Dec 2026 09:59:34 +0000
-Message-ID: <577286.c7694675399@nixpkgs.nixlore.dev>
-In-Reply-To: <577286@nixpkgs.nixlore.dev>
-References: <577286@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.pdfminer: 20170720 -> 20181108
+Date: Wed, 13 Mar 2019 01:17:00 +0000
+Message-ID: <57556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577286#issuecomment-7694675399
-X-GitHub-Login: fugidev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57556
+X-GitHub-Login: Kiwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  sable legacy has been unmaintained, so I think it should be dropped. `sable` package should just become `sable-next`.
+###### Motivation for this change
+In the course of adding a new package I found that it needed a newer version of pdfminer_six than we had so I updated to the latest version
 
-As was previously discussed here, the `sable` package cannot just become `sable-next` in place, there is no migration path (anymore). This would log people out of their sessions without warning, possibly causing them to lose access to their chats.
+###### Things done
+i did a nox-review wip and other than the packages that didn't work anyway (see #57555) everything seems fine. Also successfully executed everything in bin
 
-The old package should probably be marked insecure, but not dropped, IMO.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57556
+base-commit: f4d24273e526e6c9879238d821856f022b9a4d23
