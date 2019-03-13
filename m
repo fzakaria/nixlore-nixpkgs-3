@@ -1,24 +1,34 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "Zer0-" <Zer0-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.hakyll: bump pandoc dependency to 2.7
-Date: Wed, 13 Mar 2019 16:29:47 +0000
-Message-ID: <57587.rc265218366@nixpkgs.nixlore.dev>
-In-Reply-To: <57587.patch.b82150c8c2d7@nixpkgs.nixlore.dev>
-References: <57587@nixpkgs.nixlore.dev> <57587.patch.b82150c8c2d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] paulstretch: init at 2.2-2
+Date: Wed, 13 Mar 2019 16:29:57 +0000
+Message-ID: <57588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57587#discussion_r265218366
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57588
+X-GitHub-Login: Zer0-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -165,8 +165,7 @@ self: super: {
->      then dontCheck (overrideCabal super.hakyll (drv: {
->        testToolDepends = [];
->      }))
-> -    # https://github.com/jaspervdj/hakyll/issues/491
-> -    else dontCheck super.hakyll;
-> +    else appendPatch super.hakyll ./patches/hakyll-version-bounds.patch;
+###### Motivation for this change
+This awesome little program is not in nixpkgs yet.
 
-Please download that patch from https://patch-diff.githubusercontent.com/raw/jaspervdj/hakyll/pull/691.patch instead of checking it into the Nixpkgs repository.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57588
+base-commit: 88cd06d0f22cf7008e9480d804593978d5e0a45f
