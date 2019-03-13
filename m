@@ -1,43 +1,23 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "strager" <strager@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/knot: init
-Date: Wed, 13 Mar 2019 15:54:52 +0000
-Message-ID: <56922.c472484268@nixpkgs.nixlore.dev>
-In-Reply-To: <56922@nixpkgs.nixlore.dev>
-References: <56922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty: support macOS
+Date: Wed, 13 Mar 2019 16:28:59 +0000
+Message-ID: <56740.c472499686@nixpkgs.nixlore.dev>
+In-Reply-To: <56740@nixpkgs.nixlore.dev>
+References: <56740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56922#issuecomment-472484268
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56740#issuecomment-472499686
+X-GitHub-Login: strager
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, unfortunately that does not seem to change the behaviour.
+> For some reason this doesn't build on darwin. Complains about a missing header:
+>
+> ```
+> /tmp/nix-build-kitty-0.13.3.drv-0/source/kitty/logging.c:14:10: fatal error: 'os/log.h' file not found
+> #include <os/log.h>
+> ```
+kitty requires macOS 10.12 or newer.
 
-Edit: Additionally moving {journal,timer,key}-db to `/var/lib/knot` did the trick!
-
-```yaml
-template:
-  - id: default
-    storage: /nix/store/rrip306yqhjf221z5aaaak9g5ar8az7i-zonefiles
-    dnssec-signing: on
-    zonefile-sync: -1
-    zonefile-load: difference
-    journal-content: changes
-    journal-db: /var/lib/knot/journal
-    kasp-db: /var/lib/knot/kasp
-    timer-db: /var/lib/knot/timer
-```
-
-```
-Mar 13 17:05:25 juno knotd[27485]: info: starting server
-Mar 13 17:05:25 juno knotd[27485]: info: [_acme.example.com.] zone file parsed, serial 1552493084
-Mar 13 17:05:25 juno knotd[27485]: notice: [_acme.example.com.] DNSSEC, KSK submission, waiting for confirmation
-Mar 13 17:05:25 juno knotd[27485]: info: [_acme.example.com.] DNSSEC, key, tag 20176, algorithm ECDSAP256SHA256, KSK, public, ready, active
-Mar 13 17:05:25 juno knotd[27485]: info: [_acme.example.com.] DNSSEC, key, tag 30650, algorithm ECDSAP256SHA256, public, active
-Mar 13 17:05:25 juno knotd[27485]: info: [_acme.example.com.] DNSSEC, signing started
-Mar 13 17:05:25 juno knotd[27485]: info: [_acme.example.com.] DNSSEC, successfully signed
-Mar 13 17:05:25 juno knotd[27485]: info: [_acme.example.com.] loaded, serial none -> 1552493084 -> 1552493085, 1375 bytes
-Mar 13 17:05:25 juno knotd[27485]: info: [_acme.example.com.] DNSSEC, next signing at 2019-03-20T17:05:25
-Mar 13 17:05:25 juno knotd[27485]: info: server started in the foreground, PID 27485
-``
+I wrote a patch which backports kitty to macOS 10.11, but it wasn't merged upstream: https://github.com/kovidgoyal/kitty/pull/1430
