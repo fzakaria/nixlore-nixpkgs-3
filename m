@@ -1,41 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Zer0-" <Zer0-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] mate.mate-panel: add gobjectIntrospection
-Date: Wed, 13 Mar 2019 16:30:17 +0000
-Message-ID: <57588.patch.a6be46458492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] paulstretch: init at 2.2-2
+Date: Wed, 13 Mar 2019 16:30:18 +0000
+Message-ID: <57588.closed.1552494618@nixpkgs.nixlore.dev>
 In-Reply-To: <57588@nixpkgs.nixlore.dev>
 References: <57588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57588/commits/a6be46458492b014b2c4df9097d6db26fa5ed28a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57588
 X-GitHub-Login: Zer0-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1101ebb4fe42e365fc1401c57c30e8ee8ba0ca4c)
----
- pkgs/desktops/mate/mate-panel/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/desktops/mate/mate-panel/default.nix b/pkgs/desktops/mate/mate-panel/default.nix
-index 7f084362add9..d869426335f4 100644
---- a/pkgs/desktops/mate/mate-panel/default.nix
-+++ b/pkgs/desktops/mate/mate-panel/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pkgconfig, intltool, itstool, glib, dbus-glib, libwnck3, librsvg, libxml2, gnome3, mate, hicolor-icon-theme, wrapGAppsHook }:
-+{ stdenv, fetchurl, pkgconfig, intltool, itstool, glib, dbus-glib, libwnck3, librsvg, libxml2, gnome3, mate, hicolor-icon-theme, gobjectIntrospection, wrapGAppsHook }:
- 
- stdenv.mkDerivation rec {
-   name = "mate-panel-${version}";
-@@ -10,9 +10,10 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [
--    pkgconfig
-+    gobjectIntrospection
-     intltool
-     itstool
-+    pkgconfig
-     wrapGAppsHook
-   ];
- 
+Closed without merging.
