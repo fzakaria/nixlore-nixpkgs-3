@@ -1,66 +1,36 @@
-From: "Eelco Dolstra" <edolstra@gmail.com>
+From: "Pascal Wittmann" <mail@pascal-wittmann.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] Fix copy-tarballs.pl
-Date: Wed, 13 Mar 2019 16:30:39 +0000
-Message-ID: <57588.patch.261251b29d67@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] autossh: 1.4f -> 1.5.g
+Date: Wed, 13 Mar 2019 16:30:40 +0000
+Message-ID: <57588.patch.ea58d40cfd13@nixpkgs.nixlore.dev>
 In-Reply-To: <57588@nixpkgs.nixlore.dev>
 References: <57588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57588/commits/261251b29d674ad94263598c1428cf041732c543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57588/commits/ea58d40cfd13a0b64a3844696b55bb262e4ec815
 X-GitHub-Login: Zer0-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 11cf7d6e1ffd5fbc09a51b76d668ad0858a772ed)
 ---
- maintainers/scripts/copy-tarballs.pl  | 10 +++++-----
- maintainers/scripts/find-tarballs.nix |  2 +-
- 2 files changed, 6 insertions(+), 6 deletions(-)
+ pkgs/tools/networking/autossh/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/maintainers/scripts/copy-tarballs.pl b/maintainers/scripts/copy-tarballs.pl
-index 31e6045fb645..59696a4432d8 100755
---- a/maintainers/scripts/copy-tarballs.pl
-+++ b/maintainers/scripts/copy-tarballs.pl
-@@ -1,5 +1,5 @@
- #! /usr/bin/env nix-shell
--#! nix-shell -i perl -p perl perlPackages.NetAmazonS3 perlPackages.FileSlurp nixUnstable nixUnstable.perl-bindings
-+#! nix-shell -i perl -p perl perlPackages.NetAmazonS3 perlPackages.FileSlurp perlPackages.JSON perlPackages.LWPProtocolHttps nixUnstable nixUnstable.perl-bindings
+diff --git a/pkgs/tools/networking/autossh/default.nix b/pkgs/tools/networking/autossh/default.nix
+index 452837ef2e4f..a123e551a90a 100644
+--- a/pkgs/tools/networking/autossh/default.nix
++++ b/pkgs/tools/networking/autossh/default.nix
+@@ -1,11 +1,11 @@
+ {stdenv, fetchurl, openssh}:
  
- # This command uploads tarballs to tarballs.nixos.org, the
- # content-addressed cache used by fetchurl as a fallback for when
-@@ -101,8 +101,8 @@ sub uploadFile {
-         my ($name, $dest) = @_;
-         #print STDERR "linking $name to $dest...\n";
-         $bucket->add_key($name, "", {
--	    'x-amz-website-redirect-location' => "/" . $dest,
--	    'x-amz-acl' => "public-read"
-+            'x-amz-website-redirect-location' => "/" . $dest,
-+            'x-amz-acl' => "public-read"
-         })
-             or die "failed to create redirect from $name to $dest\n";
-         $cache{$name} = 1;
-@@ -116,8 +116,8 @@ sub uploadFile {
-     # Upload the file as sha512/<hash-in-base-16>.
-     print STDERR "uploading $fn to $mainKey...\n";
-     $bucket->add_key_filename($mainKey, $fn, {
--	'x-amz-meta-original-name' => $name,
--	'x-amz-acl' => "public-read"
-+        'x-amz-meta-original-name' => $name,
-+        'x-amz-acl' => "public-read"
-     })
-         or die "failed to upload $fn to $mainKey\n";
-     $cache{$mainKey} = 1;
-diff --git a/maintainers/scripts/find-tarballs.nix b/maintainers/scripts/find-tarballs.nix
-index bd6afda900c8..52cce9099183 100644
---- a/maintainers/scripts/find-tarballs.nix
-+++ b/maintainers/scripts/find-tarballs.nix
-@@ -31,7 +31,7 @@ let
-     if !canEval x then []
-     else if isDerivation x then optional (canEval x.drvPath) x
-     else if isList x then concatLists (map derivationsIn' x)
--    else if isAttrs x then concatLists (mapAttrsToList (n: v: derivationsIn' v) x)
-+    else if isAttrs x then concatLists (mapAttrsToList (n: v: addErrorContext "while finding tarballs in '${n}':" (derivationsIn' v)) x)
-     else [ ];
- 
-   keyDrv = drv: if canEval drv.drvPath then { key = drv.drvPath; value = drv; } else { };
+ stdenv.mkDerivation rec {
+-  name = "autossh-1.4f";
++  name = "autossh-1.4g";
+   
+   src = fetchurl {
+     url = "http://www.harding.motd.ca/autossh/${name}.tgz";
+-    sha256 = "1wpqwa2872nqgqbhnb6nnkrlzpdawd5k69gh1qp68354pvhyawh1";
++    sha256 = "0xqjw8df68f4kzkns5gcah61s5wk0m44qdk2z1d6388w6viwxhsz";
+   };
+   
+   buildInputs = [ openssh ];
