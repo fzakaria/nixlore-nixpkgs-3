@@ -1,34 +1,38 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "bgamari" <bgamari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Request to add options for configuring the IO scheduler for NixOS
-Date: Wed, 13 Mar 2019 11:56:43 +0000
-Message-ID: <57577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/gitlab: Allow configuration of extra initializers
+Date: Wed, 13 Mar 2019 11:58:41 +0000
+Message-ID: <57578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57577
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57578
+X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right now there's no option for NixOS users to configure the IO schedulers for the disk block devices.
+This adds a configuration option allowing the addition of additional
+initializers in config/extra-gitlab.rb.
 
-To do this right now, one has to write an activation script that iterates over each block device and sets the IO scheduler. 
+###### Motivation for this change
 
-Something like this:
+Some GitLab configuration (e.g. mail configuration) is only configurable via initializers.
 
-```
-    system.activationScripts.diskScheduler = ''
-      for path in "''${disks[@]}"; do
-        echo noop >/sys/block/$(
-          ${pkgs.coreutils}/bin/basename $(
-            ${pkgs.coreutils}/bin/readlink -f $path
-          )
-        )/queue/scheduler
-      done
-    '';
-```
+###### Things done
 
-It would be really nice and robust, if NixOS had dedicated option to do this. It would have to be configurable on each block device. So it would not correspond to the `fileSystems` option. Instead it would be more closer to the `swapDevices` option. Perhaps we should have a `blockDevices` option in general that organises all the options relating to connected block devices (which would have to be separate from udev like devices).
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/57577
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57578
+base-commit: 9e693a074d0c725f575742d7b2b7318cc7ec6dee
