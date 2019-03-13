@@ -1,35 +1,61 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "nyanloutre" <paul@nyanlout.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Electron cash update
-Date: Wed, 13 Mar 2019 17:24:58 +0000
-Message-ID: <57594@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.qdarkstyle: init at 2.6.5
+Date: Wed, 13 Mar 2019 17:24:59 +0000
+Message-ID: <57594.patch.9b9f4d90059a@nixpkgs.nixlore.dev>
+In-Reply-To: <57594@nixpkgs.nixlore.dev>
+References: <57594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57594/commits/9b9f4d90059a2b23290a42cf276736122fedcd46
 X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix failed build
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/qdarkstyle/default.nix     | 22 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/development/python-modules/qdarkstyle/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57594
-base-commit: be261a1ede38562324e0a25c4a87418f959975b8
+diff --git a/pkgs/development/python-modules/qdarkstyle/default.nix b/pkgs/development/python-modules/qdarkstyle/default.nix
+new file mode 100644
+index 000000000000..99d9ba8cf8a3
+--- /dev/null
++++ b/pkgs/development/python-modules/qdarkstyle/default.nix
+@@ -0,0 +1,22 @@
++{ lib, fetchPypi, buildPythonPackage }:
++
++buildPythonPackage rec {
++  pname = "qdarkstyle";
++  version = "2.6.5";
++
++  src = fetchPypi {
++    inherit version;
++    pname = "QDarkStyle";
++    sha256 = "96b14cd0440a0f73db4e14c5accdaa08072625d0395ae011d444508cbd73eb9e";
++  };
++
++  # No tests available
++  doCheck = false;
++
++  meta = with lib; {
++    description = "A dark stylesheet for Python and Qt applications";
++    homepage = https://github.com/ColinDuquesnoy/QDarkStyleSheet;
++    license = licenses.mit;
++    maintainers = with maintainers; [ nyanloutre ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7d213e148633..904bc04ab8c1 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3983,6 +3983,8 @@ in {
+ 
+   retry_decorator = callPackage ../development/python-modules/retry_decorator { };
+ 
++  qdarkstyle = callPackage ../development/python-modules/qdarkstyle { };
++
+   quamash = callPackage ../development/python-modules/quamash { };
+ 
+   quandl = callPackage ../development/python-modules/quandl { };
