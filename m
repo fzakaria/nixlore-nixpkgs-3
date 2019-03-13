@@ -1,20 +1,41 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_wrapGAppsHook:_add_package=E2=80=99s_own_module?= =?utf-8?q?s_to_GIO=5FEXTRA=5FMODULES?=
-Date: Wed, 13 Mar 2019 22:31:12 +0000
-Message-ID: <57603.c472631800@nixpkgs.nixlore.dev>
-In-Reply-To: <57603@nixpkgs.nixlore.dev>
-References: <57603@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gitAndTools.lab: 0.14.0 -> 0.15.2
+Date: Wed, 13 Mar 2019 22:32:37 +0000
+Message-ID: <57607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57603#issuecomment-472631800
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57607
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```ShellSession
-$ cat $(nix-build -A gvfs)/libexec/gvfsd-fuse | rg GIO_EXTRA_MODULES
-export GIO_EXTRA_MODULES='/nix/store/hvdwscbv3w6f5wr7liri89g473v6r6v9-dconf-0.30.1-lib/lib/gio/modules'${GIO_EXTRA_MODULES:+':'}$GIO_EXTRA_MODULES
-export GIO_EXTRA_MODULES='/nix/store/hvdwscbv3w6f5wr7liri89g473v6r6v9-dconf-0.30.1-lib/lib/gio/modules'${GIO_EXTRA_MODULES:+':'}$GIO_EXTRA_MODULES
-export GIO_EXTRA_MODULES='/nix/store/27yrqjjig6qz3hbkzpkwivmzakas5lw5-gvfs-1.38.1/lib/gio/modules'${GIO_EXTRA_MODULES:+':'}$GIO_EXTRA_MODULES
-```
+###### Motivation for this change
+
+ https://github.com/zaquestion/lab/releases/tag/v0.15.0
+ https://github.com/zaquestion/lab/releases/tag/v0.15.1
+ https://github.com/zaquestion/lab/releases/tag/v0.15.2
+
+Second commit is a manual touchup--
+needed to fix the file vgo2nix generated,
+looks like it doesn't (?) handle the "replace" feature used.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57607
+base-commit: e933c7875b7f1e466f7e939848487da5a48ffaf2
