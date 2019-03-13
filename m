@@ -1,15 +1,17 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] initial ghidra-9.0
-Date: Wed, 13 Mar 2019 14:54:07 +0000
-Message-ID: <56959.c472456488@nixpkgs.nixlore.dev>
+Date: Wed, 13 Mar 2019 15:18:44 +0000
+Message-ID: <56959.c472467424@nixpkgs.nixlore.dev>
 In-Reply-To: <56959@nixpkgs.nixlore.dev>
 References: <56959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56959#issuecomment-472456488
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56959#issuecomment-472467424
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Or ghidra-bin-nsa even? ;)
+Maybe we want to disable the RCE:
+
+https://twitter.com/hackerfantastic/status/1103087869063704576
