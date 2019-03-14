@@ -1,40 +1,39 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] minio: 2019-01-23T23-18-58Z -> 2019-01-31T00-31-19Z
-Date: Thu, 14 Mar 2019 21:24:07 +0000
-Message-ID: <57667.patch.9e7dfa983ede@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] minio-client: 2018-12-27T00-37-49Z -> 2019-01-30T19-57-22Z
+Date: Thu, 14 Mar 2019 21:24:08 +0000
+Message-ID: <57667.patch.addb7f23ebc1@nixpkgs.nixlore.dev>
 In-Reply-To: <57667@nixpkgs.nixlore.dev>
 References: <57667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57667/commits/9e7dfa983ede35b122e0084f95288b0055361ebb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57667/commits/addb7f23ebc1318069ac6d3213c9f20008f1164a
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 16994118ba0666c22c45f20f50775741dc6f1caa)
+(cherry picked from commit d60c38ad9bc441336d51d08e49f5e302d14e1fb6)
 ---
- pkgs/servers/minio/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/tools/networking/minio-client/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/minio/default.nix b/pkgs/servers/minio/default.nix
-index 2afcea8a73ea..1dcac1f9a822 100644
---- a/pkgs/servers/minio/default.nix
-+++ b/pkgs/servers/minio/default.nix
-@@ -2,14 +2,13 @@
- 
+diff --git a/pkgs/tools/networking/minio-client/default.nix b/pkgs/tools/networking/minio-client/default.nix
+index 7234d73e1144..3a3ca03f18ae 100644
+--- a/pkgs/tools/networking/minio-client/default.nix
++++ b/pkgs/tools/networking/minio-client/default.nix
+@@ -3,13 +3,13 @@
  buildGoPackage rec {
-   name = "minio-${version}";
--
--  version = "2018-12-27T18-33-08Z";
-+  version = "2019-01-31T00-31-19Z";
+   name = "minio-client-${version}";
+ 
+-  version = "2018-12-27T00-37-49Z";
++  version = "2019-01-30T19-57-22Z";
  
    src = fetchFromGitHub {
      owner = "minio";
-     repo = "minio";
+     repo = "mc";
      rev = "RELEASE.${version}";
--    sha256 = "076m4w6z2adl8pi9x7in8s2pa51vj4qlk3m32ibh6yhqfzpbfgd2";
-+    sha256 = "0rvvjgnbk9khi443bahrg6iqa5lhmv8gydg96vgkrby13r1yy84k";
+-    sha256 = "1hbw3yam5lc9414f3f8yh32ycj0wz2xc934ksvjnrhkk4xzyal6h";
++    sha256 = "1w0ig0daf0zxpkz449xq2hm7ajhzn8hlnnmpac6ip82qy53xnbm4";
    };
  
-   goPackagePath = "github.com/minio/minio";
+   goPackagePath = "github.com/minio/mc";
