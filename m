@@ -1,31 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Make wrapGAppsHook & co. idempotent
-Date: Thu, 14 Mar 2019 12:36:14 +0000
-Message-ID: <57638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.sphinxcontrib-tikz: init at 0.4.6
+Date: Thu, 14 Mar 2019 12:51:11 +0000
+Message-ID: <57583.rc265552360@nixpkgs.nixlore.dev>
+In-Reply-To: <57583.rc265505026@nixpkgs.nixlore.dev>
+References: <57583@nixpkgs.nixlore.dev> <57583.rc265505026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57638
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57583#discussion_r265552360
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As the [manual](https://nixos.org/nixpkgs/manual/#ssec-setup-hooks) says:
+> diff --git a/pkgs/development/python-modules/sphinxcontrib-tikz/default.nix b/pkgs/development/python-modules/sphinxcontrib-tikz/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  version = "0.4.6";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "4f362b11e3c2bd17d5f0f07fec03917c16fc5bbcda6fe31ee137c547ed6b03a3";
+> +  };
+> +
+> +  propagatedBuildInputs = [ sphinx pdf2svg texLive ];
 
-> However, a dependency specified twice will have its setup hook run twice, and that could easily change the build environment (though a well-written setup hook will therefore strive to be idempotent so this is in fact not observable).
-
-This is not maintained by our GNOME setup hooks, especially since we often use `gappsWrapperArgs` directly:
-
-```ShellSession
-$ cat $(nix-build -A gvfs)/libexec/gvfsd-fuse | rg GIO_EXTRA_MODULES
-export GIO_EXTRA_MODULES='/nix/store/hvdwscbv3w6f5wr7liri89g473v6r6v9-dconf-0.30.1-lib/lib/gio/modules'${GIO_EXTRA_MODULES:+':'}$GIO_EXTRA_MODULES
-export GIO_EXTRA_MODULES='/nix/store/hvdwscbv3w6f5wr7liri89g473v6r6v9-dconf-0.30.1-lib/lib/gio/modules'${GIO_EXTRA_MODULES:+':'}$GIO_EXTRA_MODULES
-export GIO_EXTRA_MODULES='/nix/store/27yrqjjig6qz3hbkzpkwivmzakas5lw5-gvfs-1.38.1/lib/gio/modules'${GIO_EXTRA_MODULES:+':'}$GIO_EXTRA_MODULES
-```
-
-Related: https://discourse.nixos.org/t/declarative-wrappers/1775
-
-cc @hedning @worldofpeace
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/57638
+This package will not work without pdf2svg and texlive. Curious how in general this is handled? I realize that both of those package have a lot of dependencies.
