@@ -1,10 +1,12 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [READY] linux_mptcp: 0.94.1 -> 0.94.3
-Date: Thu, 14 Mar 2019 07:27:53 +0000
-Message-ID: <57628@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux_mptcp: 0.94.1 -> 0.94.3
+Date: Thu, 14 Mar 2019 07:27:54 +0000
+Message-ID: <57628.patch.38d04cd671cf@nixpkgs.nixlore.dev>
+In-Reply-To: <57628@nixpkgs.nixlore.dev>
+References: <57628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57628/commits/38d04cd671cf7633e2a7df11b4b92563a3b38445
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -56,25 +58,82 @@ How to install (if you have our bintray repositories setup)
 The config-file of these pre-compiled images has also been updated with more
 complete configurations, including also CONFIG_MEMCG (cfr.:
 https://github.com/multipath-tcp/mptcp/issues/321).
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/kernel/linux-mptcp.nix | 51 ++++++++++---------
+ 1 file changed, 27 insertions(+), 24 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57628
-base-commit: 419fbda8d9c4b0b591e7edf8c32dd4736f12ddee
+diff --git a/pkgs/os-specific/linux/kernel/linux-mptcp.nix b/pkgs/os-specific/linux/kernel/linux-mptcp.nix
+index 7375daf61da5..d96853eb7cfc 100644
+--- a/pkgs/os-specific/linux/kernel/linux-mptcp.nix
++++ b/pkgs/os-specific/linux/kernel/linux-mptcp.nix
+@@ -1,10 +1,11 @@
+-{ stdenv, buildPackages, fetchFromGitHub, perl, buildLinux, ... } @ args:
+-
+-buildLinux (rec {
+-  mptcpVersion = "0.94.1";
+-  modDirVersion = "4.14.70";
++{ stdenv, buildPackages, fetchFromGitHub, perl, buildLinux, structuredExtraConfig ? {}, ... } @ args:
++let
++  mptcpVersion = "0.94.3";
++  modDirVersion = "4.14.105";
++in
++buildLinux ({
+   version = "${modDirVersion}-mptcp_v${mptcpVersion}";
+-  # autoModules= true;
++  inherit modDirVersion;
+ 
+   extraMeta = {
+     branch = "4.4";
+@@ -15,32 +16,34 @@ buildLinux (rec {
+     owner = "multipath-tcp";
+     repo = "mptcp";
+     rev = "v${mptcpVersion}";
+-    sha256 = "13mi672jr1x463kzig1hi9cpdi8x6nqdfd4bqlrjn8zca48f4ln4";
++    sha256 = "1pic86icrlmxajw4hkqyljha8a3k4w9kb5z74xj4yiyapmk9wprm";
+   };
+ 
+-  extraConfig = ''
+-    IPV6 y
+-    MPTCP y
+-    IP_MULTIPLE_TABLES y
++  structuredExtraConfig = with import ../../../../lib/kernel.nix { inherit (stdenv) lib; version = null; };
++    stdenv.lib.mkMerge [ {
++    IPV6               = yes;
++    MPTCP              = yes;
++    IP_MULTIPLE_TABLES = yes;
+ 
+     # Enable advanced path-managers...
+-    MPTCP_PM_ADVANCED y
+-    MPTCP_FULLMESH y
+-    MPTCP_NDIFFPORTS y
++    MPTCP_PM_ADVANCED = yes;
++    MPTCP_FULLMESH = yes;
++    MPTCP_NDIFFPORTS = yes;
+     # ... but use none by default.
+     # The default is safer if source policy routing is not setup.
+-    DEFAULT_DUMMY y
+-    DEFAULT_MPTCP_PM default
++    DEFAULT_DUMMY = yes;
++    DEFAULT_MPTCP_PM.freeform = "default";
+ 
+     # MPTCP scheduler selection.
+-    MPTCP_SCHED_ADVANCED y
+-    DEFAULT_MPTCP_SCHED default
++    MPTCP_SCHED_ADVANCED = yes;
++    DEFAULT_MPTCP_SCHED.freeform = "default";
+ 
+     # Smarter TCP congestion controllers
+-    TCP_CONG_LIA m
+-    TCP_CONG_OLIA m
+-    TCP_CONG_WVEGAS m
+-    TCP_CONG_BALIA m
+-
+-  '' + (args.extraConfig or "");
++    TCP_CONG_LIA = module;
++    TCP_CONG_OLIA = module;
++    TCP_CONG_WVEGAS = module;
++    TCP_CONG_BALIA = module;
++  }
++  structuredExtraConfig
++  ];
+ } // args)
