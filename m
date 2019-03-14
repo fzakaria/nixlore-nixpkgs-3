@@ -1,37 +1,43 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "Daniel Barlow" <dan@telent.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] linux: 4.4.172 -> 4.4.173
-Date: Thu, 14 Mar 2019 21:24:15 +0000
-Message-ID: <57667.patch.919c37786ca8@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] make-closure needs build system mkdir and jq
+Date: Thu, 14 Mar 2019 21:24:16 +0000
+Message-ID: <57667.patch.987d4b9cb440@nixpkgs.nixlore.dev>
 In-Reply-To: <57667@nixpkgs.nixlore.dev>
 References: <57667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57667/commits/919c37786ca80de6d13af215873176a8820aac28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57667/commits/987d4b9cb440810adc878c6772043c1cdc68071a
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a957cc42cfd072019120b8b2eae680625c7d844e)
+Make make-closure work when cross-compiling
+
+(cherry picked from commit f9f6ddc083f2183f042bfcf1d0bba8e42b920110)
 ---
- pkgs/os-specific/linux/kernel/linux-4.4.nix | 4 ++--
+ pkgs/build-support/closure-info.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.4.nix b/pkgs/os-specific/linux/kernel/linux-4.4.nix
-index 335abe645beb..9095a63355b5 100644
---- a/pkgs/os-specific/linux/kernel/linux-4.4.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-4.4.nix
-@@ -1,11 +1,11 @@
- { stdenv, buildPackages, fetchurl, perl, buildLinux, ... } @ args:
+diff --git a/pkgs/build-support/closure-info.nix b/pkgs/build-support/closure-info.nix
+index 58d70b4b0631..28f2802a5bce 100644
+--- a/pkgs/build-support/closure-info.nix
++++ b/pkgs/build-support/closure-info.nix
+@@ -4,7 +4,7 @@
+ # "nix-store --load-db" and "nix-store --register-validity
+ # --hash-given".
  
- buildLinux (args // rec {
--  version = "4.4.172";
-+  version = "4.4.173";
-   extraMeta.branch = "4.4";
+-{ stdenv, coreutils, jq }:
++{ stdenv, coreutils, jq, buildPackages }:
  
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
--    sha256 = "1yrrwvj260sqnn8qh7a2b31d31jjnap6qh2f6jhdy275q6rickgv";
-+    sha256 = "0wj2y6y2ac5m6p6ghb4rmxfdxyx0gq7yv7b0qzmdyh4dkpi7qa0f";
-   };
- } // (args.argsOverride or {}))
+ { rootPaths }:
+ 
+@@ -17,7 +17,7 @@ stdenv.mkDerivation {
+ 
+   exportReferencesGraph.closure = rootPaths;
+ 
+-  PATH = "${coreutils}/bin:${jq}/bin";
++  PATH = "${buildPackages.coreutils}/bin:${buildPackages.jq}/bin";
+ 
+   builder = builtins.toFile "builder"
+     ''
