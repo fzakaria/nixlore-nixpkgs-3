@@ -1,38 +1,17 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glava: 1.6.0 -> 1.6.3
-Date: Thu, 14 Mar 2019 22:23:17 +0000
-Message-ID: <57672.patch.9d9203140c92@nixpkgs.nixlore.dev>
-In-Reply-To: <57672@nixpkgs.nixlore.dev>
-References: <57672@nixpkgs.nixlore.dev>
+Subject: Re: Trouble building eclipse 3.5.2 in old nixpkgs from 2010 (aside: referencing "expired" binary caches)
+Date: Thu, 14 Mar 2019 22:41:11 +0000
+Message-ID: <57666.c473093438@nixpkgs.nixlore.dev>
+In-Reply-To: <57666@nixpkgs.nixlore.dev>
+References: <57666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57672/commits/9d9203140c927c24340d87a81a8ae3f15aef5dc6
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57666#issuecomment-473093438
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/glava/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> since (sadly imo) nixpkgs only really accepts one version of a package at a time
 
-diff --git a/pkgs/applications/misc/glava/default.nix b/pkgs/applications/misc/glava/default.nix
-index 6426ec053e61..3831780c7919 100644
---- a/pkgs/applications/misc/glava/default.nix
-+++ b/pkgs/applications/misc/glava/default.nix
-@@ -22,13 +22,13 @@ let
- in
-   stdenv.mkDerivation rec {
-     name = "glava-${version}";
--    version = "1.6.0";
-+    version = "1.6.3";
- 
-     src = fetchFromGitHub {
-       owner = "wacossusca34";
-       repo = "glava";
-       rev = "v${version}";
--      sha256 = "1zzaq9x98prlgjnb3fxbrnhqpg50f9qqkwl6r4a1xnsfs93qmqpl";
-+      sha256 = "0kqkjxmpqkmgby05lsf6c6iwm45n33jk5qy6gi3zvjx4q4yzal1i";
-     };
- 
-     buildInputs = [
+This is not true. We are fine with multiple versions of single package, as long as there is good enough reason to keep the old one. Most of the time there is not any, so the concerns about maintenance costs of extra packages and security issues of ancient code prevail.
