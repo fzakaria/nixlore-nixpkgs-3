@@ -1,35 +1,42 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitAndTools.gitRemoteGcrypt: Add missing dependencies
-Date: Thu, 14 Mar 2019 12:34:22 +0000
-Message-ID: <57637@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitAndTools.gitRemoteGcrypt: Add missing dependencies
+Date: Thu, 14 Mar 2019 12:34:23 +0000
+Message-ID: <57637.patch.834ec79bdbb1@nixpkgs.nixlore.dev>
+In-Reply-To: <57637@nixpkgs.nixlore.dev>
+References: <57637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57637/commits/834ec79bdbb18ae2ede7abe503dfd20e64ab39de
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Add the runtime dependencies coreutils, gawk, gnused and gnugrep.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../git-and-tools/git-remote-gcrypt/default.nix           | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57637
-base-commit: 871cd756c8a398b1949c527588ae6f0f1a682ccb
+diff --git a/pkgs/applications/version-management/git-and-tools/git-remote-gcrypt/default.nix b/pkgs/applications/version-management/git-and-tools/git-remote-gcrypt/default.nix
+index a8df4846bf5c..5a5b666b7cdf 100644
+--- a/pkgs/applications/version-management/git-and-tools/git-remote-gcrypt/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git-remote-gcrypt/default.nix
+@@ -1,4 +1,7 @@
+-{ stdenv, fetchFromGitHub, docutils, makeWrapper, gnupg1compat, curl, rsync }:
++{ stdenv, fetchFromGitHub, docutils, makeWrapper
++, gnupg1compat, curl, rsync, coreutils
++, gawk, gnused, gnugrep
++}:
+ 
+ stdenv.mkDerivation rec {
+   name = "git-remote-gcrypt-${version}";
+@@ -19,7 +22,8 @@ stdenv.mkDerivation rec {
+   installPhase = ''
+     prefix="$out" ./install.sh
+     wrapProgram "$out/bin/git-remote-gcrypt" \
+-      --prefix PATH ":" "${stdenv.lib.makeBinPath [ gnupg1compat curl rsync ]}"
++      --prefix PATH ":" "${stdenv.lib.makeBinPath [ gnupg1compat curl rsync coreutils
++                                                    gawk gnused gnugrep ]}"
+   '';
+ 
+   meta = with stdenv.lib; {
