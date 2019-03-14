@@ -1,17 +1,17 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] buildGoModule: building Go binaries in two phases
-Date: Thu, 14 Mar 2019 18:16:00 +0000
-Message-ID: <57080.c472997257@nixpkgs.nixlore.dev>
-In-Reply-To: <57080@nixpkgs.nixlore.dev>
-References: <57080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos: Add 'confinement' options to systemd.services
+Date: Thu, 14 Mar 2019 18:20:16 +0000
+Message-ID: <57519.c472998941@nixpkgs.nixlore.dev>
+In-Reply-To: <57519@nixpkgs.nixlore.dev>
+References: <57519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57080#issuecomment-472997257
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57519#issuecomment-472998941
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 I've addressed your comments. I have also conducted some tests to verify with certainty that the modules downloaded are not affected by changes to the upstream repository, such as with the release of a new verison. This PR is now clear to be merged as well.
+@edolstra: Rebased with a few fixups and added the things you mentioned, except the one about adding the full unit closure to the chroot. When looking at how I used this in the past, I frequently use `EnvironmentFile`/`environment` to pass secrets to the service. I wouldn't want those to ever be available to the service in question and as mentioned, there is still the `packages` option to provide extra paths to add to the closure.
 
-PTAL.
+I could however add an option which allows to include the full unit closure, but I'm very reluctant to make it the default.
