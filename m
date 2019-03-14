@@ -1,21 +1,35 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_wrapGAppsHook:_add_package=E2=80=99s_own_module?= =?utf-8?q?s_to_GIO=5FEXTRA=5FMODULES?=
-Date: Thu, 14 Mar 2019 12:21:41 +0000
-Message-ID: <57603.c472829996@nixpkgs.nixlore.dev>
-In-Reply-To: <57603@nixpkgs.nixlore.dev>
-References: <57603@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitAndTools.gitRemoteGcrypt: Add missing dependencies
+Date: Thu, 14 Mar 2019 12:34:22 +0000
+Message-ID: <57637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57603#issuecomment-472829996
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57637
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, our setup hooks are not well written :grin: 
+###### Motivation for this change
 
-> However, a dependency specified twice will have its setup hook run twice, and that could easily change the build environment (though a well-written setup hook will therefore strive to be idempotent so this is in fact not observable).
->
-> —https://nixos.org/nixpkgs/manual/#ssec-setup-hooks
+Add the runtime dependencies coreutils, gawk, gnused and gnugrep.
 
-Edit: split off an issue https://github.com/NixOS/nixpkgs/issues/57638
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57637
+base-commit: 871cd756c8a398b1949c527588ae6f0f1a682ccb
