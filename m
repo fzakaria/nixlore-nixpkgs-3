@@ -1,15 +1,32 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "peterromfeldhk" <peterromfeldhk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Rust Cross Compilation (1.32.0)
-Date: Wed, 13 Mar 2019 23:29:33 +0000
-Message-ID: <56540.c472645998@nixpkgs.nixlore.dev>
-In-Reply-To: <56540@nixpkgs.nixlore.dev>
-References: <56540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jazzy: 0.9.0 -> 0.9.5
+Date: Thu, 14 Mar 2019 01:30:19 +0000
+Message-ID: <56399.c472669001@nixpkgs.nixlore.dev>
+In-Reply-To: <56399@nixpkgs.nixlore.dev>
+References: <56399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56540#issuecomment-472645998
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56399#issuecomment-472669001
+X-GitHub-Login: peterromfeldhk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/57611/files is something that would make this easier.
+its not like i can merge it :/ why do i need to respond if there is nothing
+i can do?
+
+On Thu, Mar 7, 2019 at 6:06 AM Lily Ballard <notifications@github.com>
+wrote:
+
+> I've updated the commit to add myself as a maintainer of the package as
+> well, as @peterromfeldhk <https://github.com/peterromfeldhk> does not
+> seem to be particularly responsive.
+>
+> —
+> You are receiving this because you were mentioned.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/56399#issuecomment-470296537>, or mute
+> the thread
+> <https://github.com/notifications/unsubscribe-auth/AFQpu8F9y29tPg_XB4JREg1uzyWtAC5lks5vUDwAgaJpZM4bRfwi>
+> .
+>
