@@ -1,15 +1,16 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "ThibautMarty" <ThibautMarty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openmw: 0.43 -> 0.44
-Date: Thu, 14 Mar 2019 18:34:55 +0000
-Message-ID: <57493.merged.1552588495@nixpkgs.nixlore.dev>
-In-Reply-To: <57493@nixpkgs.nixlore.dev>
-References: <57493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kicad: fix #49089 by adding libraries files
+Date: Thu, 14 Mar 2019 18:46:17 +0000
+Message-ID: <57452.c473009052@nixpkgs.nixlore.dev>
+In-Reply-To: <57452@nixpkgs.nixlore.dev>
+References: <57452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57493
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57452#issuecomment-473009052
+X-GitHub-Login: ThibautMarty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9034847242eaa034ffa26ef1f75ae25458899c3d.
+Hum, on second thought, it may be good to have a package with the 3D packages.
+It's useless to recompile KiCad just to add data libraries, but "necessary" with Nix for the binary to find them. Installing 3D packages is basically extracting the tarball. "Advanced" users can point KiCad (in preferences) to this package if they want it.
