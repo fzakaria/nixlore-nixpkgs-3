@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nixos-install: tell the user what to do if setting a root password failed
-Date: Thu, 14 Mar 2019 11:29:27 +0000
-Message-ID: <56790.c472812588@nixpkgs.nixlore.dev>
-In-Reply-To: <56790@nixpkgs.nixlore.dev>
-References: <56790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] initial ghidra-9.0
+Date: Thu, 14 Mar 2019 14:37:52 +0000
+Message-ID: <56959.c472890592@nixpkgs.nixlore.dev>
+In-Reply-To: <56959@nixpkgs.nixlore.dev>
+References: <56959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56790#issuecomment-472812588
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56959#issuecomment-472890592
+X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Talked to @lheckemann in person yesterday he told me to go for it with the backport. Now backported as ed21cf98709b370e138009f8315e000848a21870.
+So, I haven't looked at this part much, so I don't know how it will interact with nix-y stuff, there's plugin support for eclipse, for the scripting stuff (see the scripting tutorial in the docs folder), is there anything that we should do to get that to work?
