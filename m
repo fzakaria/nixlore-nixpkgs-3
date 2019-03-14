@@ -1,56 +1,37 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] tor-browser-bundle-bin: 8.0.4 -> 8.0.5
-Date: Thu, 14 Mar 2019 21:24:51 +0000
-Message-ID: <57667.patch.d064b2241505@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] libu2f-host: 1.1.6 -> 1.1.7 (CVE-2018-20340)
+Date: Thu, 14 Mar 2019 21:24:52 +0000
+Message-ID: <57667.patch.d77086474416@nixpkgs.nixlore.dev>
 In-Reply-To: <57667@nixpkgs.nixlore.dev>
 References: <57667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57667/commits/d064b22415059a818a09ee245ad92f8519665929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57667/commits/d770864744167bceb4e92c6d6f1da7e5e99a6ef3
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://blog.torproject.org/new-release-tor-browser-805
-
-* demote github URL, it doesn't have newest
-  (including 8.0.4 which this upgrades from)
-
-(cherry picked from commit 791a6c493788c3dfe3e39f7e027bdeba738ed24d)
+(cherry picked from commit da9fdcb1f08b805b592727c50e7495941ec88723)
 ---
- .../browsers/tor-browser-bundle-bin/default.nix           | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/libu2f-host/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-index da3e16aaf045..dc832851e16b 100644
---- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-+++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-@@ -103,7 +103,7 @@ let
-   fteLibPath = makeLibraryPath [ stdenv.cc.cc gmp ];
+diff --git a/pkgs/development/libraries/libu2f-host/default.nix b/pkgs/development/libraries/libu2f-host/default.nix
+index 675ca1cd220b..7f9841b966ad 100644
+--- a/pkgs/development/libraries/libu2f-host/default.nix
++++ b/pkgs/development/libraries/libu2f-host/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, pkgconfig, json_c, hidapi }:
  
-   # Upstream source
--  version = "8.0.4";
-+  version = "8.0.5";
+ stdenv.mkDerivation rec {
+-  name = "libu2f-host-1.1.6";
++  name = "libu2f-host-1.1.7";
  
-   lang = "en-US";
- 
-@@ -113,15 +113,15 @@ let
-         "https://github.com/TheTorProject/gettorbrowser/releases/download/v${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
-         "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
-       ];
--      sha256 = "1hclxqk54w1diyr8lrgirhy6cwmw2rccg174hgv39zrj2a5ajvmm";
-+      sha256 = "0afrq5vy6rxj4p2dm7kaiq3d3iv4g8ivn7nfqx0z8h1wikyaf5di";
-     };
- 
-     "i686-linux" = fetchurl {
-       urls = [
--        "https://github.com/TheTorProject/gettorbrowser/releases/download/v${version}/tor-browser-linux32-${version}_${lang}.tar.xz"
-         "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz"
-+        "https://github.com/TheTorProject/gettorbrowser/releases/download/v${version}/tor-browser-linux32-${version}_${lang}.tar.xz"
-       ];
--      sha256 = "16393icjcck7brng1kq1vf4nacllcz1m3q3w2vs9rdkjfsazqh42";
-+      sha256 = "113vn2fyw9sjxz24b2m6z4kw46rqgxglrna1lg9ji6zhkfb044vv";
-     };
+   src = fetchurl {
+     url = "https://developers.yubico.com/libu2f-host/Releases/${name}.tar.xz";
+-    sha256 = "19xxwwqfzg3njfpxvhlyxd05wjwsdw3m4lpn7gk31cna6agbp82d";
++    sha256 = "1zyws91b1fsbfwn3f23ry9a9zr0i1a1hqmhk3v1qnlvp56gjayli";
    };
- in
+ 
+   nativeBuildInputs = [ pkgconfig ];
