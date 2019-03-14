@@ -1,47 +1,22 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Typed `nixpkgs.config` married to NixOS
-Date: Thu, 14 Mar 2019 16:32:26 +0000
-Message-ID: <57123.c472950968@nixpkgs.nixlore.dev>
-In-Reply-To: <57123@nixpkgs.nixlore.dev>
-References: <57123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] musly: init at unstable-2017-04-26
+Date: Thu, 14 Mar 2019 16:56:47 +0000
+Message-ID: <57389.rc265669296@nixpkgs.nixlore.dev>
+In-Reply-To: <57389.rc264712844@nixpkgs.nixlore.dev>
+References: <57389@nixpkgs.nixlore.dev> <57389.rc264712844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57123#issuecomment-472950968
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57389#discussion_r265669296
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But the actual implementation needs some more work because ATM the fixpoint over pkgs is made too late in `stage.nix` and `config.nix` is fed with the resulting `pkgs` which means that, e.g.
->
-> ```
-> { pkgs, ... }:
-> {
->   config = {
->     packageOverrides = _: {
->       hello-test = pkgs.hello;
->     };
->   };
-> }
-> ```
->
-> fails with infinite recursion error.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -1765,6 +1765,11 @@
+>      github = "Gerschtli";
+>      name = "Tobias Happ";
+>    };
+> +  ggpeti = {
 
-Ha-ha, turns out the problem was with `attrsOf`, not with the fixpointing of `pkgs`. I made a variant of `attrsOf` that is lazy in its attribute values and everything now works.
-
-I.e. `packageOverrides` is now equivalent to an overlay for free. Example:
-
-```
-{ pkgs, ... }:
-{
-  config = {
-    packageOverrides = super: {
-      libcardiacarrest = super.libcardiacarrest.overrideAttrs (oldAttrs: { name = "ha-ha" + oldAttrs.name; });
-      libpulseaudio = pkgs.libcardiacarrest;
-      hello-test = pkgs.hello;
-    };
-  };
-}
-```
-
-:]
+@ggPeti If it breaks checks we'd just have to re-eval them, and breaking them is probably not your fault. We'd prefer if it's separate since the commits become more independent.
