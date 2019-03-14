@@ -1,15 +1,37 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: 1.32.1 -> 1.32.2
-Date: Thu, 14 Mar 2019 00:42:34 +0000
-Message-ID: <57613.merged.1552524154@nixpkgs.nixlore.dev>
-In-Reply-To: <57613@nixpkgs.nixlore.dev>
-References: <57613@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Librem5 phone apps
+Date: Thu, 14 Mar 2019 01:00:54 +0000
+Message-ID: <57614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57613
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57614
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ecc6ee8f1d34927d5aae246894e9aab8a5d2fe82.
+###### Motivation for this change
+Another mostly useless draft I am posting because it might be interesting for someone.
+
+Other interesting software:
+- [ ] https://github.com/jpakkane/ofono-phonesim
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57614
+base-commit: 3d91781151e69ea3519d30241635f8de5d11db65
