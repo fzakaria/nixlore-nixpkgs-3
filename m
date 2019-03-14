@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pythonPackages.aplpy: init at 2.0.3
-Date: Wed, 13 Mar 2019 23:09:47 +0000
-Message-ID: <55711.r214254586@nixpkgs.nixlore.dev>
-In-Reply-To: <55711@nixpkgs.nixlore.dev>
-References: <55711@nixpkgs.nixlore.dev>
+Subject: Re: Fujitsu Touchpad works only while ZFS supported
+Date: Thu, 14 Mar 2019 05:11:49 +0000
+Message-ID: <55806.c472706706@nixpkgs.nixlore.dev>
+In-Reply-To: <55806@nixpkgs.nixlore.dev>
+References: <55806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55711#pullrequestreview-214254586
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55806#issuecomment-472706706
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Thanks for the interesting observation… (stil no idea, obviously)
