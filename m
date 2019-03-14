@@ -1,33 +1,36 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ethtool: 4.19 -> 5.0
-Date: Thu, 14 Mar 2019 05:49:50 +0000
-Message-ID: <57624@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ethtool: 4.19 -> 5.0
+Date: Thu, 14 Mar 2019 05:49:51 +0000
+Message-ID: <57624.patch.b1afe4a4cf49@nixpkgs.nixlore.dev>
+In-Reply-To: <57624@nixpkgs.nixlore.dev>
+References: <57624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57624/commits/b1afe4a4cf4955eb47abbc0eafe7ffaf35406757
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/ethtool/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57624
-base-commit: 92ec809473e02f34aa756eb9b725266e4d2a7fbf
+diff --git a/pkgs/tools/misc/ethtool/default.nix b/pkgs/tools/misc/ethtool/default.nix
+index 5bca02037c7b..43682d9c8473 100644
+--- a/pkgs/tools/misc/ethtool/default.nix
++++ b/pkgs/tools/misc/ethtool/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "ethtool-${version}";
+-  version = "4.19";
++  version = "5.0";
+ 
+   src = fetchurl {
+     url = "mirror://kernel/software/network/ethtool/${name}.tar.xz";
+-    sha256 = "1j6hyr809af2m3gqm11hdfwks5kljqy1ikspq3d9rhj29qv6r2mi";
++    sha256 = "16gfkf001mdid1vjrxwri7fs4iwiy6d4lkrssljr2n13y0xj7m7c";
+   };
+ 
+   meta = with stdenv.lib; {
