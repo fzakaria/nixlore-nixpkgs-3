@@ -1,33 +1,55 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "Ingo Blechschmidt" <iblech@web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kfind: init at 18.12.1
-Date: Thu, 14 Mar 2019 18:52:33 +0000
-Message-ID: <57657@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kfind: init at 18.12.1
+Date: Thu, 14 Mar 2019 18:52:34 +0000
+Message-ID: <57657.patch.1703627f8809@nixpkgs.nixlore.dev>
+In-Reply-To: <57657@nixpkgs.nixlore.dev>
+References: <57657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57657/commits/1703627f8809ab115a81792f0b62fc71705c8002
 X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/kde/default.nix |  1 +
+ pkgs/applications/kde/kfind.nix   | 17 +++++++++++++++++
+ 2 files changed, 18 insertions(+)
+ create mode 100644 pkgs/applications/kde/kfind.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57657
-base-commit: 8dcba2b842259b8b747dba6a4891b8cad3e4c03f
+diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
+index b9b318e75c3e..818b047af04f 100644
+--- a/pkgs/applications/kde/default.nix
++++ b/pkgs/applications/kde/default.nix
+@@ -108,6 +108,7 @@ let
+       kdf = callPackage ./kdf.nix {};
+       kdialog = callPackage ./kdialog.nix {};
+       keditbookmarks = callPackage ./keditbookmarks.nix {};
++      kfind = callPackage ./kfind.nix {};
+       kget = callPackage ./kget.nix {};
+       kgpg = callPackage ./kgpg.nix {};
+       khelpcenter = callPackage ./khelpcenter.nix {};
+diff --git a/pkgs/applications/kde/kfind.nix b/pkgs/applications/kde/kfind.nix
+new file mode 100644
+index 000000000000..10932b38032c
+--- /dev/null
++++ b/pkgs/applications/kde/kfind.nix
+@@ -0,0 +1,17 @@
++{
++  mkDerivation, lib,
++  extra-cmake-modules, kdoctools,
++  karchive, kcoreaddons, kfilemetadata, ktextwidgets, kwidgetsaddons, kio
++}:
++
++mkDerivation {
++  name = "kfind";
++  meta = {
++    license = with lib.licenses; [ gpl2 ];
++    maintainers = [ lib.maintainers.iblech ];
++  };
++  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
++  buildInputs = [
++    karchive kcoreaddons kfilemetadata ktextwidgets kwidgetsaddons kio
++  ];
++}
