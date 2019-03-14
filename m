@@ -1,17 +1,15 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos: Add 'confinement' options to systemd.services
-Date: Thu, 14 Mar 2019 19:06:00 +0000
-Message-ID: <57519.c473016306@nixpkgs.nixlore.dev>
-In-Reply-To: <57519@nixpkgs.nixlore.dev>
-References: <57519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_latest-libre: fix build
+Date: Thu, 14 Mar 2019 19:08:24 +0000
+Message-ID: <57454.merged.1552590504@nixpkgs.nixlore.dev>
+In-Reply-To: <57454@nixpkgs.nixlore.dev>
+References: <57454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57519#issuecomment-473016306
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57454
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I could however add an option which allows to include the full unit closure, but I'm very reluctant to make it the default.
-
-Added.
+Merged into master as 65bba7cbdf9c5a55e3a69421451296164a99d722.
