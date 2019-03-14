@@ -1,17 +1,29 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] musly: init at unstable-2017-04-26
-Date: Thu, 14 Mar 2019 16:57:59 +0000
-Message-ID: <57389.c472962788@nixpkgs.nixlore.dev>
-In-Reply-To: <57389@nixpkgs.nixlore.dev>
-References: <57389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] buildGoModule: building Go binaries in two phases
+Date: Thu, 14 Mar 2019 17:02:39 +0000
+Message-ID: <57080.rc265671951@nixpkgs.nixlore.dev>
+In-Reply-To: <57080.patch.28435e47b149@nixpkgs.nixlore.dev>
+References: <57080@nixpkgs.nixlore.dev> <57080.patch.28435e47b149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57389#issuecomment-472962788
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57080#discussion_r265671951
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ggPeti We'd also prefer if you squash your commits with the license fix.
+> diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
+> @@ -146,11 +135,9 @@ let
+> [...]
+>          if [ -n "$subPackages" ]; then
+> -          echo "$subPackages" | sed "s,\(^\| \),\1$goPackagePath/,g"
+> +          echo "./$subPackages"
+>          else
+> -          pushd "$NIX_BUILD_TOP/go/src" >/dev/null
+> -          find "$goPackagePath" -type f -name \*$type.go -exec dirname {} \; | grep -v "/vendor/" | sort | uniq
+> -          popd >/dev/null
+> +          find . -type f -name \*$type.go -exec dirname {} \; | grep -v "/vendor/" | sort | uniq
 
-@GrahamcOfBorg build musly
+```suggestion
+          find . -type f -name \*$type.go -exec dirname {} \; | grep -v "/vendor/" | sort --unique
+```
