@@ -1,37 +1,62 @@
-From: "stephengroat" <stephengroat@users.noreply.github.com>
+From: "Stephen" <stephen@egroat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bitcoinarmory: fix build
-Date: Thu, 14 Mar 2019 23:28:24 +0000
-Message-ID: <57674@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bitcoinarmory: fix build
+Date: Thu, 14 Mar 2019 23:28:25 +0000
+Message-ID: <57674.patch.2b74bd159804@nixpkgs.nixlore.dev>
+In-Reply-To: <57674@nixpkgs.nixlore.dev>
+References: <57674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57674/commits/2b74bd1598046f80aadd582b145ad7ab06586b9b
 X-GitHub-Login: stephengroat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 for #56826 see https://hydra.nixos.org/build/90482597/nixlog/2
-
-###### Motivation for this change
-
-#56826
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/bitcoinarmory/default.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57674
-base-commit: 2e76e35df6b3e3499339c45873564fe7f96ee370
+diff --git a/pkgs/applications/misc/bitcoinarmory/default.nix b/pkgs/applications/misc/bitcoinarmory/default.nix
+index 3245a56e9de3..9c99dcee2b3c 100644
+--- a/pkgs/applications/misc/bitcoinarmory/default.nix
++++ b/pkgs/applications/misc/bitcoinarmory/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchFromGitHub, pythonPackages
+ , pkgconfig, autoreconfHook, rsync
+-, swig, qt4, fcgi
++, swig, qt48Full, fcgi
+ , bitcoin, procps, utillinux
+ }:
+ let
+@@ -16,7 +16,6 @@ in buildPythonApplication {
+     owner = "goatpig";
+     repo = "BitcoinArmory";
+     rev = "v${version}";
+-    #sha256 = "023c7q1glhrkn4djz3pf28ckd1na52lsagv4iyfgchqvw7qm7yx2";
+     sha256 = "0pjk5qx16n3kvs9py62666qkwp2awkgd87by4karbj7vk6p1l14h"; fetchSubmodules = true;
+   };
+ 
+@@ -25,14 +24,18 @@ in buildPythonApplication {
+   # FIXME bitcoind doesn't die on shutdown. Need some sort of patch to fix that.
+   #patches = [ ./shutdown-fix.patch ];
+ 
+-  nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [
++  nativeBuildInputs = [
+     autoreconfHook
++    pkgconfig
+     swig
+-    qt4
+-    fcgi
++    pyqt4
++    qt48Full
+     rsync # used by silly install script (TODO patch upstream)
+   ];
++  buildInputs = [
++    qt48Full
++    fcgi
++  ];
+ 
+   propagatedBuildInputs = [
+     pyqt4
