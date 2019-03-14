@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avocode: 3.6.2 -> 3.6.12
-Date: Thu, 14 Mar 2019 19:52:29 +0000
-Message-ID: <57658.merged.1552593149@nixpkgs.nixlore.dev>
-In-Reply-To: <57658@nixpkgs.nixlore.dev>
-References: <57658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitAndTools.lab: 0.14.0 -> 0.15.2
+Date: Thu, 14 Mar 2019 20:01:11 +0000
+Message-ID: <57607.merged.1552593671@nixpkgs.nixlore.dev>
+In-Reply-To: <57607@nixpkgs.nixlore.dev>
+References: <57607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57658
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57607
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f74e248c55122a839fd1f678e0301c3410d048b.
+Merged into master as f22aa01c7b3ef06e808dad5a67d630e24b3a0102.
