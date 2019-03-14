@@ -1,39 +1,52 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] minio-client: 2018-12-27T00-37-49Z -> 2019-01-30T19-57-22Z
-Date: Thu, 14 Mar 2019 21:24:08 +0000
-Message-ID: <57667.patch.addb7f23ebc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] gitlab-runner: 11.6.0 -> 11.7.0
+Date: Thu, 14 Mar 2019 21:24:09 +0000
+Message-ID: <57667.patch.2578fa2c9617@nixpkgs.nixlore.dev>
 In-Reply-To: <57667@nixpkgs.nixlore.dev>
 References: <57667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57667/commits/addb7f23ebc1318069ac6d3213c9f20008f1164a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57667/commits/2578fa2c96179130654eedb17577d9f1eed4ba3f
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d60c38ad9bc441336d51d08e49f5e302d14e1fb6)
+(cherry picked from commit 30c40858bd7fb2bd59636c94472c9466705f320b)
 ---
- pkgs/tools/networking/minio-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../continuous-integration/gitlab-runner/default.nix      | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/networking/minio-client/default.nix b/pkgs/tools/networking/minio-client/default.nix
-index 7234d73e1144..3a3ca03f18ae 100644
---- a/pkgs/tools/networking/minio-client/default.nix
-+++ b/pkgs/tools/networking/minio-client/default.nix
-@@ -3,13 +3,13 @@
- buildGoPackage rec {
-   name = "minio-client-${version}";
+diff --git a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
+index 93f389e6879a..ae9fa6b3690c 100644
+--- a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
++++ b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
+@@ -1,16 +1,16 @@
+ { lib, buildGoPackage, fetchFromGitLab, fetchurl }:
  
--  version = "2018-12-27T00-37-49Z";
-+  version = "2019-01-30T19-57-22Z";
- 
-   src = fetchFromGitHub {
-     owner = "minio";
-     repo = "mc";
-     rev = "RELEASE.${version}";
--    sha256 = "1hbw3yam5lc9414f3f8yh32ycj0wz2xc934ksvjnrhkk4xzyal6h";
-+    sha256 = "1w0ig0daf0zxpkz449xq2hm7ajhzn8hlnnmpac6ip82qy53xnbm4";
+ let
+-  version = "11.6.0";
++  version = "11.7.0";
+   # Gitlab runner embeds some docker images these are prebuilt for arm and x86_64
+   docker_x86_64 = fetchurl {
+     url = "https://gitlab-runner-downloads.s3.amazonaws.com/v${version}/helper-images/prebuilt-x86_64.tar.xz";
+-    sha256 = "16xwj962biny18ci8lvfc6r6jq9vcdlc8vs6w7d5yzvd9x55rvwd";
++    sha256 = "1q8m2hi85kh01lz6agp76ppny3ik5m61v5l3ipha4jf6k90140k8";
    };
  
-   goPackagePath = "github.com/minio/mc";
+   docker_arm = fetchurl {
+     url = "https://gitlab-runner-downloads.s3.amazonaws.com/v${version}/helper-images/prebuilt-arm.tar.xz";
+-    sha256 = "05wb7imly0c5zqmxrgdpls8izsq1g409nh31yf6j0sr76m8qkvf9";
++    sha256 = "1325jh984hv7yhc977d271866i5gq78lmw4h16sj5i8zny4wzgz5";
+   };
+ in
+ buildGoPackage rec {
+@@ -29,7 +29,7 @@ buildGoPackage rec {
+     owner = "gitlab-org";
+     repo = "gitlab-runner";
+     rev = "v${version}";
+-    sha256 = "1g9wyi9n9xvynvn7c8kjzm5pznyw7w4ziklxjniaa69idzgvbl5g";
++    sha256 = "119azvkbx6gmmh7y166jxaja0a6n8lghmslsyar95dxw8akxrfzz";
+   };
+ 
+   patches = [ ./fix-shell-path.patch ];
