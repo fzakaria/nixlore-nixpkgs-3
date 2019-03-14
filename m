@@ -1,15 +1,21 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: Fixes build with rust 1.33
-Date: Thu, 14 Mar 2019 10:28:51 +0000
-Message-ID: <57175.c472792319@nixpkgs.nixlore.dev>
-In-Reply-To: <57175@nixpkgs.nixlore.dev>
-References: <57175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.cbor2: init at 4.1.2
+Date: Thu, 14 Mar 2019 10:32:27 +0000
+Message-ID: <57507.rc265505521@nixpkgs.nixlore.dev>
+In-Reply-To: <57507.patch.c495f56ba470@nixpkgs.nixlore.dev>
+References: <57507@nixpkgs.nixlore.dev> <57507.patch.c495f56ba470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57175#issuecomment-472792319
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57507#discussion_r265505521
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am trying to figure that out by building https://hg.mozilla.org/mozilla-unified/rev/FIREFOX_60_6_0esr_BUILD2 on top of the current staging branch. Will report back once I have results.
+> diff --git a/pkgs/development/python-modules/cbor2/default.nix b/pkgs/development/python-modules/cbor2/default.nix
+> @@ -0,0 +1,23 @@
+> +{ stdenv, buildPythonPackage, fetchPypi, pytest, pytestcov, setuptools_scm }:
+
+```suggestion
+{ lib, buildPythonPackage, fetchPypi, pytest, pytestcov, setuptools_scm }:
+```
