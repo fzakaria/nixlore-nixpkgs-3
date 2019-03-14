@@ -1,37 +1,40 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libseccomp: 2.3.3 -> 2.4.0
-Date: Thu, 14 Mar 2019 21:28:26 +0000
-Message-ID: <57669.patch.862ea070aa90@nixpkgs.nixlore.dev>
-In-Reply-To: <57669@nixpkgs.nixlore.dev>
-References: <57669@nixpkgs.nixlore.dev>
+Subject: busybox assumes you are using GCC when cross compiling
+Date: Thu, 14 Mar 2019 21:37:56 +0000
+Message-ID: <57670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57669/commits/862ea070aa9091c96c5755aeef59680ea8c231f4
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57670
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/seccomp/libseccomp/releases/tag/v2.4.0
----
- pkgs/development/libraries/libseccomp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/development/libraries/libseccomp/default.nix b/pkgs/development/libraries/libseccomp/default.nix
-index 1f188f98f038..0571cc5b3ac5 100644
---- a/pkgs/development/libraries/libseccomp/default.nix
-+++ b/pkgs/development/libraries/libseccomp/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "libseccomp-${version}";
--  version = "2.3.3";
-+  version = "2.4.0";
- 
-   src = fetchurl {
-     url = "https://github.com/seccomp/libseccomp/releases/download/v${version}/libseccomp-${version}.tar.gz";
--    sha256 = "0mdiyfljrkfl50q1m3ws8yfcyfjwf1zgkvcva8ffcwncji18zhkz";
-+    sha256 = "0paj1szszpf8plykrd66jqg1x3kmqs395rbjskahld2bnplcfx1f";
-   };
- 
-   outputs = [ "out" "lib" "dev" "man" ];
+Cross compiling busybox with Clang gives an error when it tries to use gcc:
+
+```
+/build/busybox-1.30.1/scripts/gcc-version.sh: line 11: x86_64-unknown-linux-musl-gcc: command not found
+@nix { "action": "setPhase", "phase": "buildPhase" }
+building
+build flags: -j6 -l6 SHELL=/nix/store/cinw572b38aln37glr0zb8lxwrgaffl4-bash-4.4-p23/bin/bash
+/build/busybox-1.30.1/scripts/gcc-version.sh: line 11: x86_64-unknown-linux-musl-gcc: command not found
+  SPLIT   include/autoconf.h -> include/config/*
+  GEN     include/bbconfigopts.h
+  GEN     include/common_bufsiz.h
+  GEN     include/embedded_scripts.h
+  HOSTCC  applets/usage
+  HOSTCC  applets/applet_tables
+  GEN     include/usage_compressed.h
+  GEN     include/applet_tables.h include/NUM_APPLETS.h
+  GEN     include/applet_tables.h include/NUM_APPLETS.h
+  CC      applets/applets.o
+/nix/store/cinw572b38aln37glr0zb8lxwrgaffl4-bash-4.4-p23/bin/bash: x86_64-unknown-linux-musl-gcc: command not found
+make[1]: *** [scripts/Makefile.build:198: applets/applets.o] Error 127
+make[1]: *** Waiting for unfinished jobs....
+  HOSTCC  applets/usage_pod
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/57670
