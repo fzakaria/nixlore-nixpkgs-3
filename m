@@ -1,35 +1,54 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coqPackages.contribs.containers: enable for Coq 8.9
-Date: Thu, 14 Mar 2019 12:55:52 +0000
-Message-ID: <57639@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coqPackages.contribs.containers: enable for Coq 8.9
+Date: Thu, 14 Mar 2019 12:55:53 +0000
+Message-ID: <57639.patch.52c6d08262cc@nixpkgs.nixlore.dev>
+In-Reply-To: <57639@nixpkgs.nixlore.dev>
+References: <57639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57639/commits/52c6d08262ccf9dadbf6317a48f20b1bc5a56cc7
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Compatibility with Coq 8.9
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/coq-modules/contribs/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57639
-base-commit: 871cd756c8a398b1949c527588ae6f0f1a682ccb
+diff --git a/pkgs/development/coq-modules/contribs/default.nix b/pkgs/development/coq-modules/contribs/default.nix
+index 596c1cd07d3d..faf7db09ff9b 100644
+--- a/pkgs/development/coq-modules/contribs/default.nix
++++ b/pkgs/development/coq-modules/contribs/default.nix
+@@ -14,7 +14,9 @@ let mkContrib = repo: revs: param:
+ 
+     buildInputs = with coq.ocamlPackages; [ ocaml camlp5 findlib coq ];
+ 
+-    installFlags = "COQLIB=$(out)/lib/coq/${coq.coq-version}/";
++    installFlags =
++       stdenv.lib.optional (stdenv.lib.versionAtLeast coq.coq-version "8.9") "-f Makefile.coq"
++    ++ [ "COQLIB=$(out)/lib/coq/${coq.coq-version}/" ];
+ 
+     passthru = {
+       compatibleCoqVersions = v: builtins.elem v revs;
+@@ -196,7 +198,7 @@ let mkContrib = repo: revs: param:
+     sha256 = "1ddwzg12pbzpnz3njin4zhpph92kscrbsn3bzds26yj8fp76zc33";
+   };
+ 
+-  containers = mkContrib "containers" [ "8.6" "8.7" "8.8" ] {
++  containers = mkContrib "containers" [ "8.6" "8.7" "8.8" "8.9" ] {
+     "8.6" = {
+       version = "8.6.0";
+       rev = "fa1fec7";
+@@ -212,6 +214,11 @@ let mkContrib = repo: revs: param:
+       rev = "52b86bed1671321b25fe4d7495558f9f221b12aa";
+       sha256 = "0hbnrwdgryr52170cfrlbiymr88jsyxilnpr343vnprqq3zk1xz0";
+     };
++    "8.9" = {
++      version = "20190222";
++      rev = "aa33052c1edfc5a65885942a67c2773b5d96f8cc";
++      sha256 = "0mjgfdr9bzsch0dlk4vq1frkaig14dqh46r54cv0l15flxapg0iw";
++    };
+   }."${coq.coq-version}";
+ 
+   continuations = mkContrib "continuations" [ ] {
