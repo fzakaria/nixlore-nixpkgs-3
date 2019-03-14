@@ -1,27 +1,16 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "ThibautMarty" <ThibautMarty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] buildGoModule: building Go binaries in two phases
-Date: Thu, 14 Mar 2019 17:32:20 +0000
-Message-ID: <57080.rc265685195@nixpkgs.nixlore.dev>
-In-Reply-To: <57080.rc265675006@nixpkgs.nixlore.dev>
-References: <57080@nixpkgs.nixlore.dev> <57080.rc265675006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kicad: fix #49089 by adding libraries files
+Date: Thu, 14 Mar 2019 17:48:11 +0000
+Message-ID: <57452.c472985644@nixpkgs.nixlore.dev>
+In-Reply-To: <57452@nixpkgs.nixlore.dev>
+References: <57452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57080#discussion_r265685195
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57452#issuecomment-472985644
+X-GitHub-Login: ThibautMarty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/go.xml b/doc/languages-frameworks/go.xml
-> @@ -3,12 +3,107 @@
-> [...]
-> +    </listitem>
-> +   </itemizedlist>
-> +  </para>
-> +
-> +  <example xml:id='ex-buildGoModule'>
-> +   <title>buildGoModule</title>
-> +<programlisting>
-> +pet = buildGoModule rec {
-
-I've updated the function and fix gotools that got broken by this change. I'm rebasing and testing locally, will push in a second.
+I don't fully agree for removing version without 3D. I agree that the version without libraries is now useless because the user can override the libraries paths, while it was not possible (I think) in my first draft because of the wrapper. Furthermore, they are mandatory for any basic usage, except for advanced users who could use custom/development libraries.
+On the contrary, the 3D packages can be seen, IMHO, as a add-on that is not necessary. I don't feel comfortable adding 5GiB to the closure size for an add-on… For instance, the Archlinux packages split the libraries in two parts: 3d packages and the others.
