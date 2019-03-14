@@ -1,16 +1,17 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fix: csound-manual by using newer git revision
+Subject: [PATCH 000/100] xscreensaver: Enable perl modules needed for RSS image fetch (#57629)
 Date: Thu, 14 Mar 2019 21:23:38 +0000
-Message-ID: <57663.c473069089@nixpkgs.nixlore.dev>
-In-Reply-To: <57663@nixpkgs.nixlore.dev>
-References: <57663@nixpkgs.nixlore.dev>
+Message-ID: <57667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57663#issuecomment-473069089
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57667
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-relevant for 19.03, #56826 
-@GrahamcOfBorg build csound-manual
+(cherry picked from commit 47304663666056fb3a01ee6e9a9c3ee476a928e1)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57667
+base-commit: 2c4e220e719f7db56e4ff6a2d39c511f5fb6db0e
