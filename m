@@ -1,42 +1,31 @@
-From: "talyz" <kim.lindberger@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitAndTools.gitRemoteGcrypt: Add missing dependencies
-Date: Thu, 14 Mar 2019 12:34:23 +0000
-Message-ID: <57637.patch.834ec79bdbb1@nixpkgs.nixlore.dev>
-In-Reply-To: <57637@nixpkgs.nixlore.dev>
-References: <57637@nixpkgs.nixlore.dev>
+Subject: Make wrapGAppsHook & co. idempotent
+Date: Thu, 14 Mar 2019 12:36:14 +0000
+Message-ID: <57638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57637/commits/834ec79bdbb18ae2ede7abe503dfd20e64ab39de
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57638
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add the runtime dependencies coreutils, gawk, gnused and gnugrep.
----
- .../git-and-tools/git-remote-gcrypt/default.nix           | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+As the [manual](https://nixos.org/nixpkgs/manual/#ssec-setup-hooks) says:
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git-remote-gcrypt/default.nix b/pkgs/applications/version-management/git-and-tools/git-remote-gcrypt/default.nix
-index a8df4846bf5c..5a5b666b7cdf 100644
---- a/pkgs/applications/version-management/git-and-tools/git-remote-gcrypt/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git-remote-gcrypt/default.nix
-@@ -1,4 +1,7 @@
--{ stdenv, fetchFromGitHub, docutils, makeWrapper, gnupg1compat, curl, rsync }:
-+{ stdenv, fetchFromGitHub, docutils, makeWrapper
-+, gnupg1compat, curl, rsync, coreutils
-+, gawk, gnused, gnugrep
-+}:
- 
- stdenv.mkDerivation rec {
-   name = "git-remote-gcrypt-${version}";
-@@ -19,7 +22,8 @@ stdenv.mkDerivation rec {
-   installPhase = ''
-     prefix="$out" ./install.sh
-     wrapProgram "$out/bin/git-remote-gcrypt" \
--      --prefix PATH ":" "${stdenv.lib.makeBinPath [ gnupg1compat curl rsync ]}"
-+      --prefix PATH ":" "${stdenv.lib.makeBinPath [ gnupg1compat curl rsync coreutils
-+                                                    gawk gnused gnugrep ]}"
-   '';
- 
-   meta = with stdenv.lib; {
+> However, a dependency specified twice will have its setup hook run twice, and that could easily change the build environment (though a well-written setup hook will therefore strive to be idempotent so this is in fact not observable).
+
+This is not maintained by our GNOME setup hooks, especially since we often use `gappsWrapperArgs` directly:
+
+```ShellSession
+$ cat $(nix-build -A gvfs)/libexec/gvfsd-fuse | rg GIO_EXTRA_MODULES
+export GIO_EXTRA_MODULES='/nix/store/hvdwscbv3w6f5wr7liri89g473v6r6v9-dconf-0.30.1-lib/lib/gio/modules'${GIO_EXTRA_MODULES:+':'}$GIO_EXTRA_MODULES
+export GIO_EXTRA_MODULES='/nix/store/hvdwscbv3w6f5wr7liri89g473v6r6v9-dconf-0.30.1-lib/lib/gio/modules'${GIO_EXTRA_MODULES:+':'}$GIO_EXTRA_MODULES
+export GIO_EXTRA_MODULES='/nix/store/27yrqjjig6qz3hbkzpkwivmzakas5lw5-gvfs-1.38.1/lib/gio/modules'${GIO_EXTRA_MODULES:+':'}$GIO_EXTRA_MODULES
+```
+
+Related: https://discourse.nixos.org/t/declarative-wrappers/1775
+
+cc @hedning @worldofpeace
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/57638
