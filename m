@@ -1,30 +1,32 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Herman Fries" <h.fries@nyris.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] nixos/ndppd: register test
-Date: Thu, 14 Mar 2019 21:24:05 +0000
-Message-ID: <57667.patch.38a99219f3cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] tensorflow: Add contrib/tensor_forest to rpath
+Date: Thu, 14 Mar 2019 21:24:06 +0000
+Message-ID: <57667.patch.a8511a6f86a6@nixpkgs.nixlore.dev>
 In-Reply-To: <57667@nixpkgs.nixlore.dev>
 References: <57667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57667/commits/38a99219f3cbf45d6a2c8b6d58cd4eaf9ce1af13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57667/commits/a8511a6f86a6aa9cc94a2418963012622a44fdb4
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 69af83b202743f53e7488d0167c712bb95efd612)
 ---
- nixos/release.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/python-modules/tensorflow/bin.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/release.nix b/nixos/release.nix
-index 6ea075eedae0..5222fd36a4f5 100644
---- a/nixos/release.nix
-+++ b/nixos/release.nix
-@@ -357,6 +357,7 @@ in rec {
-   tests.nat.firewall = callTest tests/nat.nix { withFirewall = true; };
-   tests.nat.firewall-conntrack = callTest tests/nat.nix { withFirewall = true; withConntrackHelpers = true; };
-   tests.nat.standalone = callTest tests/nat.nix { withFirewall = false; };
-+  tests.ndppd = callTest tests/ndppd.nix { };
-   tests.netdata = callTest tests/netdata.nix { };
-   tests.networking.networkd = callSubTests tests/networking.nix { networkd = true; };
-   tests.networking.scripted = callSubTests tests/networking.nix { networkd = false; };
+diff --git a/pkgs/development/python-modules/tensorflow/bin.nix b/pkgs/development/python-modules/tensorflow/bin.nix
+index b09da2d4cecf..cad2a93640ae 100644
+--- a/pkgs/development/python-modules/tensorflow/bin.nix
++++ b/pkgs/development/python-modules/tensorflow/bin.nix
+@@ -72,7 +72,7 @@ in buildPythonPackage rec {
+       ([ stdenv.cc.cc.lib zlib ] ++ lib.optionals cudaSupport [ cudatoolkit_joined cudnn nvidia_x11 ]);
+   in
+   lib.optionalString (stdenv.isLinux) ''
+-    rrPath="$out/${python.sitePackages}/tensorflow/:${rpath}"
++    rrPath="$out/${python.sitePackages}/tensorflow/:$out/${python.sitePackages}/tensorflow/contrib/tensor_forest/:${rpath}"
+     internalLibPath="$out/${python.sitePackages}/tensorflow/python/_pywrap_tensorflow_internal.so"
+     find $out -name '*${stdenv.hostPlatform.extensions.sharedLibrary}' -exec patchelf --set-rpath "$rrPath" {} \;
+   '';
