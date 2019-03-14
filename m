@@ -1,68 +1,26 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "timor" <timor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.xlib: 0.17 -> 0.25, enable tests
-Date: Thu, 14 Mar 2019 16:31:01 +0000
-Message-ID: <57621.c472950306@nixpkgs.nixlore.dev>
-In-Reply-To: <57621@nixpkgs.nixlore.dev>
-References: <57621@nixpkgs.nixlore.dev>
+Subject: Changing requiredSystemFeatures changes hash
+Date: Thu, 14 Mar 2019 16:32:49 +0000
+Message-ID: <57649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57621#issuecomment-472950306
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57649
+X-GitHub-Login: timor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for feedback and explanation! Updated accordingly! :)
+In our setup, a hydra instance provides pre-built packages for all our necessary NixOS configuration, CI, etc...
 
-On Thu, 14 Mar 2019 03:18:37 -0700, Robert Schütz <notifications@github.com> wrote:
-> dotlambda requested changes on this pull request.
->
->
->
-> >    };
->
-> -  # Tests require `pyutil' so disable them to avoid circular references.
-> -  doCheck = false;
-> +  doCheck = true;
->
-> That's set automatically.
-> ```suggestion
-> ```
->
-> >
-> -  propagatedBuildInputs = [ six setuptools_scm pkgs.xorg.libX11 ];
-> +  checkPhase = ''
-> +    python runtests.py
->
-> ```suggestion
->     ${python.interpreter} runtests.py
-> ```
-> That's needed because e.g. PyPy has a different executable name.
->
-> >
-> -  propagatedBuildInputs = [ six setuptools_scm pkgs.xorg.libX11 ];
-> +  checkPhase = ''
-> +    python runtests.py
-> +  '';
-> +
-> +  checkInputs = [ mock nose utillinux /* mcookie */ xorg.xauth xorg.xorgserver /* xvfb */ ];
-> +  buildInputs = [ setuptools_scm ];
->
-> I guess that should be `nativeBuildInputs`.
->
-> >
-> -  propagatedBuildInputs = [ six setuptools_scm pkgs.xorg.libX11 ];
-> +  checkPhase = ''
-> +    python runtests.py
-> +  '';
-> +
-> +  checkInputs = [ mock nose utillinux /* mcookie */ xorg.xauth xorg.xorgserver /* xvfb */ ];
-> +  buildInputs = [ setuptools_scm ];
-> +  propagatedBuildInputs = [ six xorg.libX11 ];
->
-> `libX11` probably belongs in `buildInputs`
->
-> --
-> You are receiving this because you authored the thread.
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/pull/57621#pullrequestreview-214419371Non-text part: text/html
+We encountered a problem when we needed finer control over which build host gets assigned certain build steps.  Specifically rustc was repeatedly assigned to a machine that could not handle it.  (`big-parallel` had not been added to `rustc` on that nixpkgs channel).  To work around that, we changed the `requiredSystemFeatures` attribute in an overlay, to make sure the build does not fail because of resource restrictions.
+
+Unfortunately, this changes the hash of the derivation, and thus all downstream dependencies.  This means that the official binary cache cannot serve these packages anymore, as only our local binary cache produces them, although nothing in the final artifacts is different from the original package(s).
+
+As far as I can tell, `requiredSystemFeatures` should not have any influence on the artifact itself, only on the way it is built.  If that is the case, would it be feasible to have it not influence the resulting hash?
+
+If not, is there any other way to influence per-package hydra behavior?
+
+Possibly related: #16263
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/57649
