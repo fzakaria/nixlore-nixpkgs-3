@@ -1,16 +1,33 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.distro: fix build
-Date: Thu, 14 Mar 2019 15:24:27 +0000
-Message-ID: <57634.c472916796@nixpkgs.nixlore.dev>
-In-Reply-To: <57634@nixpkgs.nixlore.dev>
-References: <57634@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emacs-all-the-icons-fonts: 3.1.1 -> 3.2.0
+Date: Thu, 14 Mar 2019 15:29:55 +0000
+Message-ID: <57644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57634#issuecomment-472916796
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57644
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Curiously their tests are passing on travis-ci https://travis-ci.org/nir0s/distro. 
-I initially tried to check about why they are failing on nix with no luck. I'm going to continue investigating later, otherwise I'm going to report it upstream.
+###### Motivation for this change
+
+Update to version [3.2.0](https://github.com/domtronn/all-the-icons.el/releases/tag/3.2.0)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57644
+base-commit: 4f74e248c55122a839fd1f678e0301c3410d048b
