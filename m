@@ -1,40 +1,36 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "Austin Seipp" <aseipp@pobox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] linux: 4.19.20 -> 4.19.21
-Date: Thu, 14 Mar 2019 21:25:04 +0000
-Message-ID: <57667.patch.a0ba6c218267@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] foundationdb60: 6.0.15 -> 6.0.18
+Date: Thu, 14 Mar 2019 21:25:05 +0000
+Message-ID: <57667.patch.1669f07c758b@nixpkgs.nixlore.dev>
 In-Reply-To: <57667@nixpkgs.nixlore.dev>
 References: <57667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57667/commits/a0ba6c2182677529f7002ddb9be3134dd6a0215c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57667/commits/1669f07c758b6db8877c104cb5478abcc986cddc
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c7e17fa49ce786593a42928838ca48d8aeb95ea8)
+Signed-off-by: Austin Seipp <aseipp@pobox.com>
+(cherry picked from commit c19807e25d11d4d7cee7e588c2269c445b1bdb66,
+without dependent patches, to bump version directly from 6.0.15)
 ---
- pkgs/os-specific/linux/kernel/linux-4.19.nix | 4 ++--
+ pkgs/servers/foundationdb/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.19.nix b/pkgs/os-specific/linux/kernel/linux-4.19.nix
-index b88196754a19..200264df22a5 100644
---- a/pkgs/os-specific/linux/kernel/linux-4.19.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-4.19.nix
-@@ -3,7 +3,7 @@
- with stdenv.lib;
- 
- buildLinux (args // rec {
--  version = "4.19.20";
-+  version = "4.19.21";
- 
-   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-   modDirVersion = if (modDirVersionArg == null) then concatStrings (intersperse "." (take 3 (splitString "." "${version}.0"))) else modDirVersionArg;
-@@ -13,6 +13,6 @@ buildLinux (args // rec {
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
--    sha256 = "1904zamsxxzm0qbjv9mprxamhs7a3dymxl0yfj777gylv9v2fzfw";
-+    sha256 = "1hdvk1lz9gi8b6gahqqb1r5zzndfw86qzsg1fji0shgy4vkys26v";
+diff --git a/pkgs/servers/foundationdb/default.nix b/pkgs/servers/foundationdb/default.nix
+index 8af94d4f2d92..358439e04a39 100644
+--- a/pkgs/servers/foundationdb/default.nix
++++ b/pkgs/servers/foundationdb/default.nix
+@@ -187,8 +187,8 @@ in with builtins; {
    };
- } // (args.argsOverride or {}))
+ 
+   foundationdb60 = makeFdb rec {
+-    version = "6.0.15";
++    version = "6.0.18";
+     branch  = "release-6.0";
+-    sha256  = "1z8104nj1qn738bs1zjiq1mdn8dnj4vksb3fh503mf3ygl54mjbw";
++    sha256  = "0q1mscailad0z7zf1nypv4g7gx3damfp45nf8nzyq47nsw5gz69p";
+   };
+ }
