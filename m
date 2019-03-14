@@ -1,16 +1,15 @@
-From: "ThibautMarty" <ThibautMarty@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] kicad: fix #49089 by adding libraries files
-Date: Thu, 14 Mar 2019 18:46:17 +0000
-Message-ID: <57452.c473009052@nixpkgs.nixlore.dev>
-In-Reply-To: <57452@nixpkgs.nixlore.dev>
-References: <57452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] R: 3.5.2 -> 3.5.3
+Date: Thu, 14 Mar 2019 18:54:44 +0000
+Message-ID: <57400.closed.1552589684@nixpkgs.nixlore.dev>
+In-Reply-To: <57400@nixpkgs.nixlore.dev>
+References: <57400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57452#issuecomment-473009052
-X-GitHub-Login: ThibautMarty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57400
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hum, on second thought, it may be good to have a package with the 3D packages.
-It's useless to recompile KiCad just to add data libraries, but "necessary" with Nix for the binary to find them. Installing 3D packages is basically extracting the tarball. "Advanced" users can point KiCad (in preferences) to this package if they want it.
+Closed without merging.
