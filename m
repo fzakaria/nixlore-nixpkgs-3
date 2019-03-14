@@ -1,44 +1,57 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] buildbot: fix CVE-2019-7313
-Date: Thu, 14 Mar 2019 21:24:00 +0000
-Message-ID: <57667.patch.dbb9f8818af7@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] qgis: 2.18.22 -> 2.18.28
+Date: Thu, 14 Mar 2019 21:24:01 +0000
+Message-ID: <57667.patch.d4a1e8975a63@nixpkgs.nixlore.dev>
 In-Reply-To: <57667@nixpkgs.nixlore.dev>
 References: <57667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57667/commits/dbb9f8818af7cf2ea91b89f7d80a8fb1800cbfb5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57667/commits/d4a1e8975a63edaddf1ccfa9dd7dd6ac0b5f6a47
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 76b1610a35a6fe1082a892afa89345021dbdb475)
 ---
- .../tools/build-managers/buildbot/default.nix         | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ pkgs/applications/gis/qgis/default.nix | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/build-managers/buildbot/default.nix b/pkgs/development/tools/build-managers/buildbot/default.nix
-index adb279cdea68..f26c2503fbd0 100644
---- a/pkgs/development/tools/build-managers/buildbot/default.nix
-+++ b/pkgs/development/tools/build-managers/buildbot/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, openssh, buildbot-worker, buildbot-pkg, pythonPackages, runCommand, makeWrapper }:
-+{ stdenv, fetchpatch, openssh, buildbot-worker, buildbot-pkg, pythonPackages, runCommand, makeWrapper }:
+diff --git a/pkgs/applications/gis/qgis/default.nix b/pkgs/applications/gis/qgis/default.nix
+index 8f06a659f60c..1ab295968ede 100644
+--- a/pkgs/applications/gis/qgis/default.nix
++++ b/pkgs/applications/gis/qgis/default.nix
+@@ -1,11 +1,11 @@
+-{ stdenv, fetchurl, gdal, cmake, qt4, flex, bison, proj, geos, xlibsWrapper, sqlite, gsl
++{ stdenv, fetchurl, fetchpatch, gdal, cmake, qt4, flex, bison, proj, geos, xlibsWrapper, sqlite, gsl
+ , qwt, fcgi, python2Packages, libspatialindex, libspatialite, qscintilla, postgresql, makeWrapper
+ , qjson, qca2, txt2tags, openssl, darwin, pkgconfig
+ , withGrass ? true, grass, IOKit, ApplicationServices
+ }:
  
- let
-   withPlugins = plugins: runCommand "wrapped-${package.name}" {
-@@ -74,6 +74,15 @@ let
-       # This patch disables the test that tries to read /etc/os-release which
-       # is not accessible in sandboxed builds.
-       ./skip_test_linux_distro.patch
+ stdenv.mkDerivation rec {
+-  name = "qgis-2.18.22";
++  name = "qgis-2.18.28";
+ 
+   buildInputs = [ gdal qt4 flex openssl bison proj geos xlibsWrapper sqlite gsl qwt qscintilla
+     fcgi libspatialindex libspatialite postgresql qjson qca2 txt2tags pkgconfig ]
+@@ -34,9 +34,18 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://qgis.org/downloads/${name}.tar.bz2";
+-    sha256 = "00b3a2hfn3i7bdx7x96vz2nj0976vpkhid4ss7n8c33fdvw3k82a";
++    sha256 = "18pijqls1isd2bpg0mkrw07jqvdfaiwwb9mvz7p2xrgqcjx7dxsq";
+   };
+ 
++  patches = [
++    # already merged upstream in QGIS-3.*, but needs to be backported to QGIS-2
++    (fetchpatch {
++      url = "https://patch-diff.githubusercontent.com/raw/qgis/QGIS/pull/7263.patch";
++      name = "Ensure_qgis.db_is_writable_when_copied_from_RO_source";
++      sha256 = "19wr2kz0x8x6p2n0ylzd4lqrdmbkxyxr0zpwf2vl9hdp92rdjxbv";
++    })
++  ];
 +
-+      # CVE-2019-7313
-+      # https://github.com/buildbot/buildbot/wiki/CRLF-injection-in-Buildbot-login-and-logout-redirect-code
-+      # https://github.com/buildbot/buildbot/compare/v1.8.0...v1.8.1
-+      (fetchpatch {
-+        url = "https://github.com/buildbot/buildbot/commit/bdae9fea4e8978b19e12425776b2d083febd91a6.diff";
-+        sha256 = "18fbcbqphs8jjmfvjjcbcnv5wj87mj6jv9lmx17lfhpi5hg2axph";
-+        stripLen = 1;
-+      })
-     ];
- 
-     # TimeoutErrors on slow machines -> aarch64
+   # CMAKE_FIND_FRAMEWORK=never stops the installer choosing system
+   # installed frameworks
+   # QGIS_MACAPP_BUNDLE=0 stops the installer copying the Qt binaries into the
