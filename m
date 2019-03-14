@@ -1,58 +1,31 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3.pkgs.python-engineio: 3.0.0 -> 3.4.3
-Date: Thu, 14 Mar 2019 11:15:34 +0000
-Message-ID: <57635.patch.f94dc01e751f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3.pkgs.engineio: limit to linux
+Date: Thu, 14 Mar 2019 11:15:35 +0000
+Message-ID: <57635.patch.42bc96105f0b@nixpkgs.nixlore.dev>
 In-Reply-To: <57635@nixpkgs.nixlore.dev>
 References: <57635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57635/commits/f94dc01e751fdc17f3d5f7f7b4dc201fcb686238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57635/commits/42bc96105f0b1d7a6e78155abe23088719c163fe
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes build of python-socketio
+probably has never build on macOS.
 ---
- .../python-modules/python-engineio/default.nix         | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/python-engineio/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/python-engineio/default.nix b/pkgs/development/python-modules/python-engineio/default.nix
-index 1ea6dd89f2a4..1f64ff13fa03 100644
+index 1f64ff13fa03..7e5be24efaa2 100644
 --- a/pkgs/development/python-modules/python-engineio/default.nix
 +++ b/pkgs/development/python-modules/python-engineio/default.nix
-@@ -8,18 +8,21 @@
- , iana-etc
- , libredirect
- , aiohttp
-+, websockets
-+, websocket_client
-+, requests
- , tornado
- }:
- 
- buildPythonPackage rec {
-   pname = "python-engineio";
--  version = "3.0.0";
-+  version = "3.4.3";
- 
-   src = fetchFromGitHub {
-     owner = "miguelgrinberg";
-     repo = "python-engineio";
-     rev = "v${version}";
--    sha256 = "1v510fhn0li808ar2cmwh5nijacy5x60q9x4gm0b34j6mkmc59ph";
-+    sha256 = "0wk81rqigw47z087f5kc7b9iwqggypxc62q8q818qyzqwb93ysxf";
+@@ -50,6 +50,7 @@ buildPythonPackage rec {
+     description = "Engine.IO server";
+     homepage = http://github.com/miguelgrinberg/python-engineio/;
+     license = licenses.mit;
++    platforms = platforms.linux;
+     maintainers = [ maintainers.mic92 ];
    };
- 
-   propagatedBuildInputs = [
-@@ -30,7 +33,10 @@ buildPythonPackage rec {
-     eventlet
-     mock
-     aiohttp
-+    websockets
-+    websocket_client
-     tornado
-+    requests
-   ];
- 
-   # make /etc/protocols accessible to fix socket.getprotobyname('tcp') in sandbox
+ }
