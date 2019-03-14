@@ -1,37 +1,36 @@
-From: "Roosemberth Palacios" <roosembert.palacios@epfl.ch>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] youtube-dl: 2019.01.17 -> 2019.01.30.1 (#55076)
-Date: Thu, 14 Mar 2019 21:23:55 +0000
-Message-ID: <57667.patch.2ff7ef373e50@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] qt56.qtvirtualkeyboard: init at 5.6.3
+Date: Thu, 14 Mar 2019 21:23:56 +0000
+Message-ID: <57667.patch.a3c82b97afff@nixpkgs.nixlore.dev>
 In-Reply-To: <57667@nixpkgs.nixlore.dev>
 References: <57667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57667/commits/2ff7ef373e50c220f824d04a3bb5b819c3484b12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57667/commits/a3c82b97afff3d1fb7c7c46c6e8b04251f7c0429
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Roosembert Palacios <roosembert.palacios@epfl.ch>
----
- pkgs/tools/misc/youtube-dl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This adds the "missing" qtvirtualkeyboard module of qt56. I just add
+this so I can apply (& test) the patches for a CVE in the next commit.
+This might seem strange but in case anyone decided to add / use this in
+the future we are on the safe(r) side.
 
-diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
-index 23cbfd3428fe..9937d00a6250 100644
---- a/pkgs/tools/misc/youtube-dl/default.nix
-+++ b/pkgs/tools/misc/youtube-dl/default.nix
-@@ -19,11 +19,11 @@ buildPythonPackage rec {
-   # The websites youtube-dl deals with are a very moving target. That means that
-   # downloads break constantly. Because of that, updates should always be backported
-   # to the latest stable release.
--  version = "2019.01.17";
-+  version = "2019.01.30.1";
+(cherry picked from commit 295a210a23b23e165dc2a6f1f845f550ce3a2c74)
+---
+ pkgs/development/libraries/qt-5/5.6/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/libraries/qt-5/5.6/default.nix b/pkgs/development/libraries/qt-5/5.6/default.nix
+index 8732b1061342..8485f8e36ddb 100644
+--- a/pkgs/development/libraries/qt-5/5.6/default.nix
++++ b/pkgs/development/libraries/qt-5/5.6/default.nix
+@@ -111,6 +111,7 @@ let
+       /* qtwinextras = not packaged */
+       qtx11extras = callPackage ../modules/qtx11extras.nix {};
+       qtxmlpatterns = callPackage ../modules/qtxmlpatterns.nix {};
++      qtvirtualkeyboard = callPackage ../modules/qtvirtualkeyboard.nix {};
  
-   src = fetchurl {
-     url = "https://yt-dl.org/downloads/${version}/${pname}-${version}.tar.gz";
--    sha256 = "0fxajwv81b0bjw9qlwmxd4r93yp5nnqll79vhic0vy72ii0093r7";
-+    sha256 = "0wamv1fs4w8jjx67p60rgrgdi6k04yy0h4p3cwscza5pzhpmvnlf";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+       env = callPackage ../qt-env.nix {};
+       full = env "qt-full-${qtbase.version}" [
