@@ -1,32 +1,32 @@
 From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] linux: 4.14.96 -> 4.14.97
-Date: Thu, 14 Mar 2019 21:23:39 +0000
-Message-ID: <57667.patch.4bb7f3408c9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] linux: 4.19.18 -> 4.19.19
+Date: Thu, 14 Mar 2019 21:23:40 +0000
+Message-ID: <57667.patch.76fc5f47b3d9@nixpkgs.nixlore.dev>
 In-Reply-To: <57667@nixpkgs.nixlore.dev>
 References: <57667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57667/commits/4bb7f3408c9bb631f3b376280e818854f60b6cab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57667/commits/76fc5f47b3d914b596fcd4f1daf02de4966e277a
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f623daca2115815eefe51fd4dcf76eedbe8e78d1)
+(cherry picked from commit e4c1ce97c38a6a2501cc46e332dbefe43cce5a4d)
 ---
- pkgs/os-specific/linux/kernel/linux-4.14.nix | 4 ++--
+ pkgs/os-specific/linux/kernel/linux-4.19.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.14.nix b/pkgs/os-specific/linux/kernel/linux-4.14.nix
-index c1e6d1ae6101..a63dd96a7b62 100644
---- a/pkgs/os-specific/linux/kernel/linux-4.14.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-4.14.nix
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.19.nix b/pkgs/os-specific/linux/kernel/linux-4.19.nix
+index 997a54bde819..05cfbb781734 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.19.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.19.nix
 @@ -3,7 +3,7 @@
  with stdenv.lib;
  
  buildLinux (args // rec {
--  version = "4.14.96";
-+  version = "4.14.97";
+-  version = "4.19.18";
++  version = "4.19.19";
  
    # modDirVersion needs to be x.y.z, will automatically add .0 if needed
    modDirVersion = if (modDirVersionArg == null) then concatStrings (intersperse "." (take 3 (splitString "." "${version}.0"))) else modDirVersionArg;
@@ -34,7 +34,7 @@ index c1e6d1ae6101..a63dd96a7b62 100644
  
    src = fetchurl {
      url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
--    sha256 = "1dgcy0wy56rqd4w6qsbzassfwbamcxnyirfwr077wss13apaw38i";
-+    sha256 = "1x25x6scd81npiald8i5ybb5yy3n0dh6x56avm0n5z5bvlqwilld";
+-    sha256 = "1wgk1zpv3nyz44zb2j3qjrp35hkh2cfjg8m8smy8nxmzz5lc1zaz";
++    sha256 = "1gb98s14w8gzbgd9r6hmppal92lqfjhf1s1rn1p6k7a7f3vcmbwr";
    };
  } // (args.argsOverride or {}))
