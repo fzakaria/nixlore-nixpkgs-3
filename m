@@ -1,12 +1,12 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] junkie: init at 2.8.0
-Date: Thu, 14 Mar 2019 19:10:03 +0000
-Message-ID: <57510.rc265725859@nixpkgs.nixlore.dev>
+Date: Thu, 14 Mar 2019 19:12:07 +0000
+Message-ID: <57510.rc265726555@nixpkgs.nixlore.dev>
 In-Reply-To: <57510.patch.1881bd83ccd6@nixpkgs.nixlore.dev>
 References: <57510@nixpkgs.nixlore.dev> <57510.patch.1881bd83ccd6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57510#discussion_r265725859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57510#discussion_r265726555
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/tools/networking/junkie/default.nix b/pkgs/tools/networking/junkie/default.nix
 > @@ -0,0 +1,33 @@
 > [...]
-> +  name = "junkie-${version}";
-> +  version = "2.8.0";
+> +    "GUILECACHEDIR=\${out}/lib/guile/ccache"
+> +  ];
 > +
-> +  src = fetchurl {
-> +    url = https://github.com/rixed/junkie/archive/v2.8.0.tar.gz;
-> +    sha256 = "c9b57bd6e06d4f90e6a88b775f33fa00f66313ba0f663df70198eddf1d4be298";
-> +  };
-> +  buildInputs = [ pkgconfig libpcap guile openssl ];
+> +  meta = {
+> +    description = "Deep packet inspection swiss-army knife";
+> +    homepage = "https://github.com/rixed/junkie";
+> +    license = stdenv.lib.licenses.agpl3Plus;
+> +    maintainers = [ "rixed-github@happyleptic.org" ];
 
-`pkgconfig` should be in `nativeBuildInputs` because it's only used at build time
+Add yourself to [maintainer-list.nix](https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix) instead in a separate first commit in this PR.
