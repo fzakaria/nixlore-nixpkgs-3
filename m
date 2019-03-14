@@ -1,19 +1,15 @@
-From: "hlolli" <hlolli@users.noreply.github.com>
+From: "aaronjanse" <aaronjanse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] csound-qt 0.9.6-beta2 -> 0.9.6-beta3, plus python-qt include changes
-Date: Thu, 14 Mar 2019 21:43:42 +0000
-Message-ID: <56050.c473076569@nixpkgs.nixlore.dev>
-In-Reply-To: <56050@nixpkgs.nixlore.dev>
-References: <56050@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild: Ask for admin privileges
+Date: Thu, 14 Mar 2019 22:47:04 +0000
+Message-ID: <55802.c473094848@nixpkgs.nixlore.dev>
+In-Reply-To: <55802@nixpkgs.nixlore.dev>
+References: <55802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56050#issuecomment-473076569
-X-GitHub-Login: hlolli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55802#issuecomment-473094848
+X-GitHub-Login: aaronjanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah sorry
-
-https://hydra.nixos.org/build/90579703
-
-nevermind
+Relevant: https://discourse.nixos.org/t/error-on-nixos-rebuild-with-an-empty-configuration-file/1555
