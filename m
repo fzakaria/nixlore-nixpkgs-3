@@ -1,24 +1,47 @@
-From: "SmilingHorse" <SmilingHorse@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vlc doesn't work
-Date: Thu, 14 Mar 2019 16:28:24 +0000
-Message-ID: <57214.c472949132@nixpkgs.nixlore.dev>
-In-Reply-To: <57214@nixpkgs.nixlore.dev>
-References: <57214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Typed `nixpkgs.config` married to NixOS
+Date: Thu, 14 Mar 2019 16:32:26 +0000
+Message-ID: <57123.c472950968@nixpkgs.nixlore.dev>
+In-Reply-To: <57123@nixpkgs.nixlore.dev>
+References: <57123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57214#issuecomment-472949132
-X-GitHub-Login: SmilingHorse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57123#issuecomment-472950968
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-same:
+> But the actual implementation needs some more work because ATM the fixpoint over pkgs is made too late in `stage.nix` and `config.nix` is fed with the resulting `pkgs` which means that, e.g.
+>
+> ```
+> { pkgs, ... }:
+> {
+>   config = {
+>     packageOverrides = _: {
+>       hello-test = pkgs.hello;
+>     };
+>   };
+> }
+> ```
+>
+> fails with infinite recursion error.
+
+Ha-ha, turns out the problem was with `attrsOf`, not with the fixpointing of `pkgs`. I made a variant of `attrsOf` that is lazy in its attribute values and everything now works.
+
+I.e. `packageOverrides` is now equivalent to an overlay for free. Example:
+
 ```
-$ vlc
-VLC media player 3.0.4 Vetinari (revision 3.0.4-0-gf615db6332)
-[0000000001d225d0] main libvlc: Running vlc with the default interface. Use 'cvlc' to use vlc without interface.
-Cannot mix incompatible Qt library (version 0x50b01) with this library (version 0x50b03)
-Aborted
+{ pkgs, ... }:
+{
+  config = {
+    packageOverrides = super: {
+      libcardiacarrest = super.libcardiacarrest.overrideAttrs (oldAttrs: { name = "ha-ha" + oldAttrs.name; });
+      libpulseaudio = pkgs.libcardiacarrest;
+      hello-test = pkgs.hello;
+    };
+  };
+}
 ```
 
-cvlc works fine for both audio and video files though without the on-screen interface so you're limited to the keybindings for navigation: https://wiki.videolan.org/QtHotkeys/
+:]
