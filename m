@@ -1,44 +1,44 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] Revert "qt59-qtbase: fix darwin build with clang-5"
-Date: Thu, 14 Mar 2019 21:23:59 +0000
-Message-ID: <57667.patch.1e2c3bedbb8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] buildbot: fix CVE-2019-7313
+Date: Thu, 14 Mar 2019 21:24:00 +0000
+Message-ID: <57667.patch.dbb9f8818af7@nixpkgs.nixlore.dev>
 In-Reply-To: <57667@nixpkgs.nixlore.dev>
 References: <57667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57667/commits/1e2c3bedbb8f4cf1a565cb724ac8c7a7b28807d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57667/commits/dbb9f8818af7cf2ea91b89f7d80a8fb1800cbfb5
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The fix is already included in Qt 5.9.7
-
-This reverts commit 0bf153f9c08c7284f68808b9e9e475ed9469c8b3.
-
-(cherry picked from commit fd75bbccb94746d93ffc9f50e2cff7388c0dd390)
 ---
- .../libraries/qt-5/5.9/qtbase-darwin.patch          | 13 -------------
- 1 file changed, 13 deletions(-)
+ .../tools/build-managers/buildbot/default.nix         | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtbase-darwin.patch b/pkgs/development/libraries/qt-5/5.9/qtbase-darwin.patch
-index 1c3a9b05cb24..875fba12e2fb 100644
---- a/pkgs/development/libraries/qt-5/5.9/qtbase-darwin.patch
-+++ b/pkgs/development/libraries/qt-5/5.9/qtbase-darwin.patch
-@@ -1,16 +1,3 @@
--diff --git a/src/platformsupport/fontdatabases/mac/qfontengine_coretext.mm b/src/platformsupport/fontdatabases/mac/qfontengine_coretext.mm
--index 66baf16..89794ef 100644
----- a/src/platformsupport/fontdatabases/mac/qfontengine_coretext.mm
--+++ b/src/platformsupport/fontdatabases/mac/qfontengine_coretext.mm
--@@ -830,7 +830,7 @@ void QCoreTextFontEngine::getUnscaledGlyph(glyph_t glyph, QPainterPath *path, gl
-- 
-- QFixed QCoreTextFontEngine::emSquareSize() const
-- {
---    return QFixed::QFixed(int(CTFontGetUnitsPerEm(ctfont)));
--+    return QFixed(int(CTFontGetUnitsPerEm(ctfont)));
-- }
-- 
-- QFontEngine *QCoreTextFontEngine::cloneWithSize(qreal pixelSize) const
- diff --git a/src/plugins/bearer/corewlan/qcorewlanengine.mm b/src/plugins/bearer/corewlan/qcorewlanengine.mm
- index 341d3bc..3368234 100644
- --- a/src/plugins/bearer/corewlan/qcorewlanengine.mm
+diff --git a/pkgs/development/tools/build-managers/buildbot/default.nix b/pkgs/development/tools/build-managers/buildbot/default.nix
+index adb279cdea68..f26c2503fbd0 100644
+--- a/pkgs/development/tools/build-managers/buildbot/default.nix
++++ b/pkgs/development/tools/build-managers/buildbot/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, openssh, buildbot-worker, buildbot-pkg, pythonPackages, runCommand, makeWrapper }:
++{ stdenv, fetchpatch, openssh, buildbot-worker, buildbot-pkg, pythonPackages, runCommand, makeWrapper }:
+ 
+ let
+   withPlugins = plugins: runCommand "wrapped-${package.name}" {
+@@ -74,6 +74,15 @@ let
+       # This patch disables the test that tries to read /etc/os-release which
+       # is not accessible in sandboxed builds.
+       ./skip_test_linux_distro.patch
++
++      # CVE-2019-7313
++      # https://github.com/buildbot/buildbot/wiki/CRLF-injection-in-Buildbot-login-and-logout-redirect-code
++      # https://github.com/buildbot/buildbot/compare/v1.8.0...v1.8.1
++      (fetchpatch {
++        url = "https://github.com/buildbot/buildbot/commit/bdae9fea4e8978b19e12425776b2d083febd91a6.diff";
++        sha256 = "18fbcbqphs8jjmfvjjcbcnv5wj87mj6jv9lmx17lfhpi5hg2axph";
++        stripLen = 1;
++      })
+     ];
+ 
+     # TimeoutErrors on slow machines -> aarch64
