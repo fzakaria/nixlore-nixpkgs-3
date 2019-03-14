@@ -1,54 +1,46 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coqPackages.contribs.containers: enable for Coq 8.9
-Date: Thu, 14 Mar 2019 12:55:53 +0000
-Message-ID: <57639.patch.52c6d08262cc@nixpkgs.nixlore.dev>
-In-Reply-To: <57639@nixpkgs.nixlore.dev>
-References: <57639@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] treewide: fix some typos
+Date: Thu, 14 Mar 2019 14:10:43 +0000
+Message-ID: <57640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57639/commits/52c6d08262ccf9dadbf6317a48f20b1bc5a56cc7
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57640
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/coq-modules/contribs/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+# `git log`
 
-diff --git a/pkgs/development/coq-modules/contribs/default.nix b/pkgs/development/coq-modules/contribs/default.nix
-index 596c1cd07d3d..faf7db09ff9b 100644
---- a/pkgs/development/coq-modules/contribs/default.nix
-+++ b/pkgs/development/coq-modules/contribs/default.nix
-@@ -14,7 +14,9 @@ let mkContrib = repo: revs: param:
- 
-     buildInputs = with coq.ocamlPackages; [ ocaml camlp5 findlib coq ];
- 
--    installFlags = "COQLIB=$(out)/lib/coq/${coq.coq-version}/";
-+    installFlags =
-+       stdenv.lib.optional (stdenv.lib.versionAtLeast coq.coq-version "8.9") "-f Makefile.coq"
-+    ++ [ "COQLIB=$(out)/lib/coq/${coq.coq-version}/" ];
- 
-     passthru = {
-       compatibleCoqVersions = v: builtins.elem v revs;
-@@ -196,7 +198,7 @@ let mkContrib = repo: revs: param:
-     sha256 = "1ddwzg12pbzpnz3njin4zhpph92kscrbsn3bzds26yj8fp76zc33";
-   };
- 
--  containers = mkContrib "containers" [ "8.6" "8.7" "8.8" ] {
-+  containers = mkContrib "containers" [ "8.6" "8.7" "8.8" "8.9" ] {
-     "8.6" = {
-       version = "8.6.0";
-       rev = "fa1fec7";
-@@ -212,6 +214,11 @@ let mkContrib = repo: revs: param:
-       rev = "52b86bed1671321b25fe4d7495558f9f221b12aa";
-       sha256 = "0hbnrwdgryr52170cfrlbiymr88jsyxilnpr343vnprqq3zk1xz0";
-     };
-+    "8.9" = {
-+      version = "20190222";
-+      rev = "aa33052c1edfc5a65885942a67c2773b5d96f8cc";
-+      sha256 = "0mjgfdr9bzsch0dlk4vq1frkaig14dqh46r54cv0l15flxapg0iw";
-+    };
-   }."${coq.coq-version}";
- 
-   continuations = mkContrib "continuations" [ ] {
+- pkgs/stdenv/booter.nix: fix a typo
+
+- treewide: `stdenv.config` -> `config`
+
+  That attribute does not exist.
+
+# `nix-instantiate` environment
+
+- Host OS: Linux 4.9, SLNOS 19.09
+- Nix: nix-env (Nix) 2.2
+- Multi-user: yes
+- Sandbox: yes
+- NIXPKGS_CONFIG:
+
+```nix
+{
+  checkMeta = true;
+  doCheckByDefault = false;
+}
+```
+
+# `nix-env -qaP` diffs
+
+- On x86_64-linux: noop
+- On aarch64-linux: noop
+- On x86_64-darwin: noop
+
+/cc @7c6f434c
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57640
+base-commit: c22922e25148220a423ef628bb564c7cd18d54d2
