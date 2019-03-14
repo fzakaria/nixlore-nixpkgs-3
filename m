@@ -1,46 +1,25 @@
-From: "talyz" <kim.lindberger@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] amazon-image.nix: Resolve failure to include resize2fs
-Date: Thu, 14 Mar 2019 10:28:34 +0000
-Message-ID: <57633.patch.261372b69c69@nixpkgs.nixlore.dev>
-In-Reply-To: <57633@nixpkgs.nixlore.dev>
-References: <57633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.sphinxcontrib-tikz: init at 0.4.6
+Date: Thu, 14 Mar 2019 10:30:15 +0000
+Message-ID: <57583.rc265504655@nixpkgs.nixlore.dev>
+In-Reply-To: <57583.patch.be4f84414eb4@nixpkgs.nixlore.dev>
+References: <57583@nixpkgs.nixlore.dev> <57583.patch.be4f84414eb4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57633/commits/261372b69c69134944add26bd4e9a58c9570ab73
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57583#discussion_r265504655
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since 34234dcb511, for resize2fs to be automatically included in
-initrd, a filesystem needed for boot must be explicitly defined as an
-ext* type filesystem.
----
- nixos/maintainers/scripts/ec2/amazon-image.nix | 1 +
- nixos/modules/virtualisation/amazon-image.nix  | 1 +
- 2 files changed, 2 insertions(+)
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -4556,6 +4556,10 @@ in {
+>  
+>    sphinxcontrib-spelling = callPackage ../development/python-modules/sphinxcontrib-spelling { };
+>  
+> +  sphinxcontrib-tikz = callPackage ../development/python-modules/sphinxcontrib-tikz {
+> +    texLive = pkgs.texlive.combine { inherit (pkgs.texlive) scheme-small standalone pgfplots; };
 
-diff --git a/nixos/maintainers/scripts/ec2/amazon-image.nix b/nixos/maintainers/scripts/ec2/amazon-image.nix
-index eeae27ede0f8..88d95e675447 100644
---- a/nixos/maintainers/scripts/ec2/amazon-image.nix
-+++ b/nixos/maintainers/scripts/ec2/amazon-image.nix
-@@ -53,6 +53,7 @@ in {
-     pkgs = import ../../../.. { inherit (pkgs) system; }; # ensure we use the regular qemu-kvm package
-     partitionTableType = if config.ec2.hvm then "legacy" else "none";
-     diskSize = cfg.sizeMB;
-+    fsType = "ext4";
-     configFile = pkgs.writeText "configuration.nix"
-       ''
-         {
-diff --git a/nixos/modules/virtualisation/amazon-image.nix b/nixos/modules/virtualisation/amazon-image.nix
-index 6f4f99caa6f1..d67790702f1f 100644
---- a/nixos/modules/virtualisation/amazon-image.nix
-+++ b/nixos/modules/virtualisation/amazon-image.nix
-@@ -31,6 +31,7 @@ in
- 
-     fileSystems."/" = {
-       device = "/dev/disk/by-label/nixos";
-+      fsType = "ext4";
-       autoResize = true;
-     };
- 
+```suggestion
+    texlive = pkgs.texlive.combine { inherit (pkgs.texlive) scheme-small standalone pgfplots; };
+```
