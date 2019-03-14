@@ -1,17 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3.pkgs.python-engineio: 3.0.0 -> 3.4.3
-Date: Thu, 14 Mar 2019 11:19:31 +0000
-Message-ID: <57635.c472809249@nixpkgs.nixlore.dev>
-In-Reply-To: <57635@nixpkgs.nixlore.dev>
-References: <57635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Electron cash update
+Date: Thu, 14 Mar 2019 11:21:32 +0000
+Message-ID: <57594.c472809834@nixpkgs.nixlore.dev>
+In-Reply-To: <57594@nixpkgs.nixlore.dev>
+References: <57594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57635#issuecomment-472809249
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57594#issuecomment-472809834
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-@GrahamcOfBorg build python37Packages.flask-socketio python37Packages.python-engineio python37Packages.python-socketio gdbgui
-```
+cherry picked in 3eb63d12194 and 97042d883f3
