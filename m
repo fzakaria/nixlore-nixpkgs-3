@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreoffice: 6.1.4.2 -> 6.1.5.2, 6.2.1.2
-Date: Thu, 14 Mar 2019 20:40:48 +0000
-Message-ID: <57266.c473052835@nixpkgs.nixlore.dev>
-In-Reply-To: <57266@nixpkgs.nixlore.dev>
-References: <57266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] buildGoModule: building Go binaries in two phases
+Date: Thu, 14 Mar 2019 20:41:02 +0000
+Message-ID: <57080.r214752258@nixpkgs.nixlore.dev>
+In-Reply-To: <57080@nixpkgs.nixlore.dev>
+References: <57080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57266#issuecomment-473052835
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57080#pullrequestreview-214752258
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lheckemann any preferences regarding handling this LibreOffice update?
+Approved.
+
+Reviewed-by: Mic92 <Mic92@users.noreply.github.com>
