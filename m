@@ -1,15 +1,17 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netdata: lm-sensor support
-Date: Thu, 14 Mar 2019 11:01:24 +0000
-Message-ID: <57044.c472803694@nixpkgs.nixlore.dev>
-In-Reply-To: <57044@nixpkgs.nixlore.dev>
-References: <57044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cargo-vendor: 0.1.13 -> 0.1.23
+Date: Thu, 14 Mar 2019 11:06:46 +0000
+Message-ID: <57017.c472805380@nixpkgs.nixlore.dev>
+In-Reply-To: <57017@nixpkgs.nixlore.dev>
+References: <57017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57044#issuecomment-472803694
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57017#issuecomment-472805380
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, lm_sensors is not compatible with MacOS. Maybe I should put a conditional ?
+@dtzWill I tried to again on a newly installed NixOS packet.net machine. Cloned nixpkgs and ran `nix-build -I nixpkgs=. '<nixpkgs>' -A parity.cargoDeps --check`. Segfaults like on all my other machines.
+
+What differences are there between our systems?
