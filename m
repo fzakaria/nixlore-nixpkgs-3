@@ -1,44 +1,36 @@
-From: "Pascal Wittmann" <pascal.wittmann@red6-es.de>
+From: "Robin Stumm" <serverkorken@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] nagstamon: 2.0.1 -> 3.2.1
-Date: Thu, 14 Mar 2019 21:24:28 +0000
-Message-ID: <57667.patch.13050bedc49f@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] nixos/mysql: fix option `ensureDatabases`
+Date: Thu, 14 Mar 2019 21:24:29 +0000
+Message-ID: <57667.patch.6792ad7f1eb9@nixpkgs.nixlore.dev>
 In-Reply-To: <57667@nixpkgs.nixlore.dev>
 References: <57667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57667/commits/13050bedc49f89ab76a5f72a7c90b4c3af39514e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57667/commits/6792ad7f1eb97f17ff94d7a2783867b73859e8e5
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/nagstamon/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The database name needs to be quoted
+in case it contains special characters
+so the MySQL service does not fail to start.
 
-diff --git a/pkgs/tools/misc/nagstamon/default.nix b/pkgs/tools/misc/nagstamon/default.nix
-index 3163b78437ec..57036acb58e8 100644
---- a/pkgs/tools/misc/nagstamon/default.nix
-+++ b/pkgs/tools/misc/nagstamon/default.nix
-@@ -2,18 +2,18 @@
- 
- pythonPackages.buildPythonApplication rec {
-   name = "nagstamon-${version}";
--  version = "2.0.1";
-+  version = "3.2.1";
- 
-   src = fetchurl {
-     url = "https://nagstamon.ifw-dresden.de/files/stable/Nagstamon-${version}.tar.gz";
--    sha256 = "3d4b22190d47250b175a4a70b12391c694ba2399832320887e5909e1ce3dfd7b";
-+    sha256 = "1048x55g3nlyyggn6a36xmj24w4hv08llg58f4hzc0fwg074cd58";
-   };
- 
-   # Test assumes darwin
-   doCheck = false;
- 
-   propagatedBuildInputs = with pythonPackages; [ configparser pyqt5 psutil requests
--     beautifulsoup4  ];
-+     beautifulsoup4 keyring requests-kerberos kerberos lxml ];
- 
-   meta = with stdenv.lib; {
-     description = "A status monitor for the desktop";
+(cherry picked from commit 429c0bf60cc6aba6e80b4528215a9494bdfaf2c3)
+---
+ nixos/modules/services/databases/mysql.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
+index 612849bc2c54..51d3875740eb 100644
+--- a/nixos/modules/services/databases/mysql.nix
++++ b/nixos/modules/services/databases/mysql.nix
+@@ -361,7 +361,7 @@ in
+             ${optionalString (cfg.ensureDatabases != []) ''
+               (
+               ${concatMapStrings (database: ''
+-                echo "CREATE DATABASE IF NOT EXISTS ${database};"
++                echo "CREATE DATABASE IF NOT EXISTS \`${database}\`;"
+               '') cfg.ensureDatabases}
+               ) | ${mysql}/bin/mysql -u root -N
+             ''}
