@@ -1,15 +1,15 @@
 From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcmis: 0.5.0 -> 0.5.2, new home, fix and enable tests + man
-Date: Thu, 14 Mar 2019 19:18:00 +0000
-Message-ID: <57349.merged.1552591080@nixpkgs.nixlore.dev>
-In-Reply-To: <57349@nixpkgs.nixlore.dev>
-References: <57349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nghttp2: 1.36.0 -> 1.37.0
+Date: Thu, 14 Mar 2019 19:18:52 +0000
+Message-ID: <57539.merged.1552591132@nixpkgs.nixlore.dev>
+In-Reply-To: <57539@nixpkgs.nixlore.dev>
+References: <57539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57539
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c024d6368f27e7730f9d4eec098dba321f2bc8f.
+Merged into staging as 20c0730565a1cce27b26c83eb3acfda070c6d9bd.
