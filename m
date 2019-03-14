@@ -1,15 +1,34 @@
-From: "terlar" <terlar@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacs: too many subdirs included in load-path
-Date: Thu, 14 Mar 2019 09:26:00 +0000
-Message-ID: <57622.c472769752@nixpkgs.nixlore.dev>
-In-Reply-To: <57622@nixpkgs.nixlore.dev>
-References: <57622@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python.pkgs.shapely: fix tests on Darwin
+Date: Thu, 14 Mar 2019 09:26:56 +0000
+Message-ID: <57630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57622#issuecomment-472769752
-X-GitHub-Login: terlar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57630
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes and there is also the case of `realgud` where adding the load path to those scripts which is conflicting with `python` and `js` which is required in a different way by the package, but the filenames will cause them to be wrongly required if they are in the load-path.
+###### Motivation for this change
+https://hydra.nixos.org/build/89708540/nixlog/1
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57630
+base-commit: 47304663666056fb3a01ee6e9a9c3ee476a928e1
