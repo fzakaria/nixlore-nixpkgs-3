@@ -1,39 +1,84 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnome3.gnome-settings-daemon: fix #14168
-Date: Thu, 14 Mar 2019 02:19:14 +0000
-Message-ID: <57620@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome3.gnome-settings-daemon: fix #14168
+Date: Thu, 14 Mar 2019 02:19:15 +0000
+Message-ID: <57620.patch.f6e92290b371@nixpkgs.nixlore.dev>
+In-Reply-To: <57620@nixpkgs.nixlore.dev>
+References: <57620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57620/commits/f6e92290b371a71aec02483e87f629c7df26aab1
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Originally from https://github.com/NixOS/nixpkgs/pull/54584 then got moved to the 3.32 pr.
+The issue in brief is caused by the fact that gnome-settings-daemon is
+non-restartable and if the policy definitions change in any way
+it won't propagate to the running system because of that.
 
-However GitHub hides long discussions in prs that get really long, like the one's for major GNOME3 updates. So putting bugfixes in there, where discussion is important to be easily accessible, isn't a good idea.
-
-~~This is blocked by https://github.com/NixOS/nixpkgs/pull/57027 because it depends on code added
-in that release.~~
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+By patching references to the backlight helper to
+/run/current-system/sw/bin/gsd-backlight-helper
+the polkit policy will not undergo a change.
 ---
+ .../core/gnome-settings-daemon/default.nix    |  7 +++++
+ .../global-backlight-helper.patch             | 26 +++++++++++++++++++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/desktops/gnome-3/core/gnome-settings-daemon/global-backlight-helper.patch
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57620
-base-commit: 40d2f43fe5db04a40919f84dab7888503a2446df
+diff --git a/pkgs/desktops/gnome-3/core/gnome-settings-daemon/default.nix b/pkgs/desktops/gnome-3/core/gnome-settings-daemon/default.nix
+index f51270bcbd20..899b55b25636 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-settings-daemon/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-settings-daemon/default.nix
+@@ -50,6 +50,7 @@ stdenv.mkDerivation rec {
+       src = ./fix-paths.patch;
+       inherit tzdata;
+     })
++    ./global-backlight-helper.patch
+   ];
+ 
+   nativeBuildInputs = [
+@@ -93,6 +94,12 @@ stdenv.mkDerivation rec {
+     "-Dudev_dir=${placeholder "out"}/lib/udev"
+   ];
+ 
++  # So the polkit policy can reference /run/current-system/sw/bin/gnome-settings-daemon/gsd-backlight-helper
++  postFixup = ''
++    mkdir -p $out/bin/gnome-settings-daemon
++    ln -s $out/libexec/gsd-backlight-helper $out/bin/gnome-settings-daemon/gsd-backlight-helper
++  '';
++
+   postPatch = ''
+     for f in gnome-settings-daemon/codegen.py plugins/power/gsd-power-constants-update.pl meson_post_install.py; do
+       chmod +x $f
+diff --git a/pkgs/desktops/gnome-3/core/gnome-settings-daemon/global-backlight-helper.patch b/pkgs/desktops/gnome-3/core/gnome-settings-daemon/global-backlight-helper.patch
+new file mode 100644
+index 000000000000..8f3951af2da8
+--- /dev/null
++++ b/pkgs/desktops/gnome-3/core/gnome-settings-daemon/global-backlight-helper.patch
+@@ -0,0 +1,26 @@
++diff --git a/plugins/power/gsd-backlight.c b/plugins/power/gsd-backlight.c
++index d7d10fd2..5619d6ad 100644
++--- a/plugins/power/gsd-backlight.c
+++++ b/plugins/power/gsd-backlight.c
++@@ -358,7 +358,7 @@ gsd_backlight_run_set_helper (GsdBacklight *backlight, GTask *task)
++                 proc = g_subprocess_new (G_SUBPROCESS_FLAGS_STDOUT_SILENCE,
++                                          &error,
++                                          "pkexec",
++-                                         LIBEXECDIR "/gsd-backlight-helper",
+++                                         "/run/current-system/sw/bin/gnome-settings-daemon/gsd-backlight-helper",
++                                          g_udev_device_get_sysfs_path (backlight->udev_device),
++                                          data->value_str, NULL);
++         } else {
++diff --git a/plugins/power/org.gnome.settings-daemon.plugins.power.policy.in.in b/plugins/power/org.gnome.settings-daemon.plugins.power.policy.in.in
++index f16300f8..79d6bd17 100644
++--- a/plugins/power/org.gnome.settings-daemon.plugins.power.policy.in.in
+++++ b/plugins/power/org.gnome.settings-daemon.plugins.power.policy.in.in
++@@ -25,7 +25,7 @@
++       <allow_inactive>no</allow_inactive>
++       <allow_active>yes</allow_active>
++     </defaults>
++-    <annotate key="org.freedesktop.policykit.exec.path">@libexecdir@/gsd-backlight-helper</annotate>
+++    <annotate key="org.freedesktop.policykit.exec.path">/run/current-system/sw/bin/gnome-settings-daemon/gsd-backlight-helper</annotate>
++   </action>
++
++ </policyconfig>
