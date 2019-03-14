@@ -1,35 +1,58 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3.pkgs.python-engineio: 3.0.0 -> 3.4.3
-Date: Thu, 14 Mar 2019 11:15:33 +0000
-Message-ID: <57635@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3.pkgs.python-engineio: 3.0.0 -> 3.4.3
+Date: Thu, 14 Mar 2019 11:15:34 +0000
+Message-ID: <57635.patch.f94dc01e751f@nixpkgs.nixlore.dev>
+In-Reply-To: <57635@nixpkgs.nixlore.dev>
+References: <57635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57635/commits/f94dc01e751fdc17f3d5f7f7b4dc201fcb686238
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 fixes build of python-socketio
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/python-engineio/default.nix         | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57635
-base-commit: c4c37f3414565308fab726ceaf44b4b4f0671e15
+diff --git a/pkgs/development/python-modules/python-engineio/default.nix b/pkgs/development/python-modules/python-engineio/default.nix
+index 1ea6dd89f2a4..1f64ff13fa03 100644
+--- a/pkgs/development/python-modules/python-engineio/default.nix
++++ b/pkgs/development/python-modules/python-engineio/default.nix
+@@ -8,18 +8,21 @@
+ , iana-etc
+ , libredirect
+ , aiohttp
++, websockets
++, websocket_client
++, requests
+ , tornado
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "python-engineio";
+-  version = "3.0.0";
++  version = "3.4.3";
+ 
+   src = fetchFromGitHub {
+     owner = "miguelgrinberg";
+     repo = "python-engineio";
+     rev = "v${version}";
+-    sha256 = "1v510fhn0li808ar2cmwh5nijacy5x60q9x4gm0b34j6mkmc59ph";
++    sha256 = "0wk81rqigw47z087f5kc7b9iwqggypxc62q8q818qyzqwb93ysxf";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -30,7 +33,10 @@ buildPythonPackage rec {
+     eventlet
+     mock
+     aiohttp
++    websockets
++    websocket_client
+     tornado
++    requests
+   ];
+ 
+   # make /etc/protocols accessible to fix socket.getprotobyname('tcp') in sandbox
