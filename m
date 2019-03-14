@@ -1,57 +1,88 @@
-From: "Lancelot SIX" <lsix@lancelotsix.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] qgis: 2.18.22 -> 2.18.28
-Date: Thu, 14 Mar 2019 21:24:01 +0000
-Message-ID: <57667.patch.d4a1e8975a63@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] nixos/tests: add ndppd test
+Date: Thu, 14 Mar 2019 21:24:02 +0000
+Message-ID: <57667.patch.43d2810d73e9@nixpkgs.nixlore.dev>
 In-Reply-To: <57667@nixpkgs.nixlore.dev>
 References: <57667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57667/commits/d4a1e8975a63edaddf1ccfa9dd7dd6ac0b5f6a47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57667/commits/43d2810d73e93542fd2e9305def86e4a8fa9beb3
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 76b1610a35a6fe1082a892afa89345021dbdb475)
+(cherry picked from commit f1b91b5726c901ccb7056836d0882c7532883b36)
+Signed-off-by: Maximilian Bosch <maximilian@mbosch.me>
 ---
- pkgs/applications/gis/qgis/default.nix | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+ nixos/tests/ndppd.nix | 61 +++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 61 insertions(+)
+ create mode 100644 nixos/tests/ndppd.nix
 
-diff --git a/pkgs/applications/gis/qgis/default.nix b/pkgs/applications/gis/qgis/default.nix
-index 8f06a659f60c..1ab295968ede 100644
---- a/pkgs/applications/gis/qgis/default.nix
-+++ b/pkgs/applications/gis/qgis/default.nix
-@@ -1,11 +1,11 @@
--{ stdenv, fetchurl, gdal, cmake, qt4, flex, bison, proj, geos, xlibsWrapper, sqlite, gsl
-+{ stdenv, fetchurl, fetchpatch, gdal, cmake, qt4, flex, bison, proj, geos, xlibsWrapper, sqlite, gsl
- , qwt, fcgi, python2Packages, libspatialindex, libspatialite, qscintilla, postgresql, makeWrapper
- , qjson, qca2, txt2tags, openssl, darwin, pkgconfig
- , withGrass ? true, grass, IOKit, ApplicationServices
- }:
- 
- stdenv.mkDerivation rec {
--  name = "qgis-2.18.22";
-+  name = "qgis-2.18.28";
- 
-   buildInputs = [ gdal qt4 flex openssl bison proj geos xlibsWrapper sqlite gsl qwt qscintilla
-     fcgi libspatialindex libspatialite postgresql qjson qca2 txt2tags pkgconfig ]
-@@ -34,9 +34,18 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://qgis.org/downloads/${name}.tar.bz2";
--    sha256 = "00b3a2hfn3i7bdx7x96vz2nj0976vpkhid4ss7n8c33fdvw3k82a";
-+    sha256 = "18pijqls1isd2bpg0mkrw07jqvdfaiwwb9mvz7p2xrgqcjx7dxsq";
-   };
- 
-+  patches = [
-+    # already merged upstream in QGIS-3.*, but needs to be backported to QGIS-2
-+    (fetchpatch {
-+      url = "https://patch-diff.githubusercontent.com/raw/qgis/QGIS/pull/7263.patch";
-+      name = "Ensure_qgis.db_is_writable_when_copied_from_RO_source";
-+      sha256 = "19wr2kz0x8x6p2n0ylzd4lqrdmbkxyxr0zpwf2vl9hdp92rdjxbv";
-+    })
-+  ];
+diff --git a/nixos/tests/ndppd.nix b/nixos/tests/ndppd.nix
+new file mode 100644
+index 000000000000..9f24eb6d9d45
+--- /dev/null
++++ b/nixos/tests/ndppd.nix
+@@ -0,0 +1,61 @@
++import ./make-test.nix ({ pkgs, lib, ...} : {
++  name = "ndppd";
++  meta = with pkgs.stdenv.lib.maintainers; {
++    maintainers = [ fpletz ];
++  };
 +
-   # CMAKE_FIND_FRAMEWORK=never stops the installer choosing system
-   # installed frameworks
-   # QGIS_MACAPP_BUNDLE=0 stops the installer copying the Qt binaries into the
++  nodes = {
++    upstream = { pkgs, ... }: {
++      environment.systemPackages = [ pkgs.tcpdump ];
++      networking.useDHCP = false;
++      networking.interfaces = {
++        eth1 = {
++          ipv6.addresses = [
++            { address = "fd23::1"; prefixLength = 112; }
++          ];
++          ipv6.routes = [
++            { address = "fd42::";
++              prefixLength = 112;
++            }
++          ];
++        };
++      };
++    };
++    server = { pkgs, ... }: {
++      boot.kernel.sysctl = {
++        "net.ipv6.conf.all.forwarding" = "1";
++        "net.ipv6.conf.default.forwarding" = "1";
++      };
++      environment.systemPackages = [ pkgs.tcpdump ];
++      networking.useDHCP = false;
++      networking.interfaces = {
++        eth1 = {
++          ipv6.addresses = [
++            { address = "fd23::2"; prefixLength = 112; }
++          ];
++        };
++      };
++      services.ndppd = {
++        enable = true;
++        interface = "eth1";
++        network = "fd42::/112";
++      };
++      containers.client = {
++        autoStart = true;
++        privateNetwork = true;
++        hostAddress = "192.168.255.1";
++        localAddress = "192.168.255.2";
++        hostAddress6 = "fd42::1";
++        localAddress6 = "fd42::2";
++        config = {};
++      };
++    };
++  };
++
++  testScript = ''
++    startAll;
++    $server->waitForUnit("multi-user.target");
++    $upstream->waitForUnit("multi-user.target");
++    $upstream->waitUntilSucceeds("ping -c5 fd42::2");
++  '';
++})
