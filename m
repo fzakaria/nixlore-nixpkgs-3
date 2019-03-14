@@ -1,36 +1,63 @@
-From: "CrazedProgrammer" <CrazedProgrammer@users.noreply.github.com>
+From: "CrazedProgrammer" <crazedprogrammer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wf-recorder: init at unstable-2019-03-12
-Date: Thu, 14 Mar 2019 20:21:16 +0000
-Message-ID: <57662@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wf-recorder: init at unstable-2019-03-12
+Date: Thu, 14 Mar 2019 20:21:17 +0000
+Message-ID: <57662.patch.bc9d5b7bef77@nixpkgs.nixlore.dev>
+In-Reply-To: <57662@nixpkgs.nixlore.dev>
+References: <57662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57662/commits/bc9d5b7bef77e37885b76e9c5e9d19dc4f840a9f
 X-GitHub-Login: CrazedProgrammer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Adds [wf-recorder](https://github.com/ammen99/wf-recorder), a program for making screen captures on wlroots-based compositors like Sway.
-
-See also: #57602.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../video/wf-recorder/default.nix             | 24 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/applications/video/wf-recorder/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57662
-base-commit: 056b9d0085ed02c4524bf206d0112685327f0eef
+diff --git a/pkgs/applications/video/wf-recorder/default.nix b/pkgs/applications/video/wf-recorder/default.nix
+new file mode 100644
+index 000000000000..cdeade6196ee
+--- /dev/null
++++ b/pkgs/applications/video/wf-recorder/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, fetchFromGitHub, meson, ninja, pkgconfig, wayland, wayland-protocols, ffmpeg, x264 }:
++
++stdenv.mkDerivation rec {
++  pname = "wf-recorder";
++  version = "unstable-2019-03-12";
++
++  src = fetchFromGitHub {
++    owner = "ammen99";
++    repo = pname;
++    rev = "e6ea77a2569c04975cab8655f5ad4dbcf86df1f5";
++    sha256 = "1jhj5syzy8i8f9b3j4g12jmc5fcsiv4df9hgribdvw61v5pfz9g1";
++  };
++
++  nativeBuildInputs = [ meson ninja pkgconfig ];
++  buildInputs = [ wayland wayland-protocols ffmpeg x264 ];
++
++  meta = with stdenv.lib; {
++    description = "Utility program for screen recording of wlroots-based compositors";
++    homepage = https://github.com/ammen99/wf-recorder;
++    license = licenses.mit;
++    maintainers = with maintainers; [ CrazedProgrammer ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fb0d1246e352..4f4301d627c6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6148,6 +6148,8 @@ in
+ 
+   welkin = callPackage ../tools/graphics/welkin {};
+ 
++  wf-recorder = callPackage ../applications/video/wf-recorder { };
++
+   whipper = callPackage ../applications/audio/whipper { };
+ 
+   whois = callPackage ../tools/networking/whois { };
