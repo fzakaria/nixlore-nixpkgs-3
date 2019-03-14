@@ -1,17 +1,38 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xscreensaver: Enable perl modules needed for RSS image fetch (#57629)
-Date: Thu, 14 Mar 2019 21:27:47 +0000
-Message-ID: <57668.c473070848@nixpkgs.nixlore.dev>
-In-Reply-To: <57668@nixpkgs.nixlore.dev>
-References: <57668@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libseccomp: 2.3.3 -> 2.4.0
+Date: Thu, 14 Mar 2019 21:28:25 +0000
+Message-ID: <57669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57668#issuecomment-473070848
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57669
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@7c6f434c this is `xscreensaver` perl backport. It required a slight adjustment to fit the branch. I am not sure if it's customary in this project to include adjustments as a separate patch on top or to meld it into the original cherry-picked commit. Here, I melded it in the original one, but if it's done differently here, please tell me.
+###### Motivation for this change
 
-Thanks.
+https://github.com/seccomp/libseccomp/releases/tag/v2.4.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Have not build-tested this "yet",
+due to triggering so many rebuilds.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57669
+base-commit: c0f08b80a2760f40dedf4dab181c554146d1fd33
