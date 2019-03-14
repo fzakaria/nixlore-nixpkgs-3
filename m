@@ -1,15 +1,15 @@
-From: "shosti" <shosti@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] convox: init at 20171002150509
-Date: Wed, 06 Mar 2019 04:20:12 +0000
-Message-ID: <30377.closed.1551846012@nixpkgs.nixlore.dev>
-In-Reply-To: <30377@nixpkgs.nixlore.dev>
-References: <30377@nixpkgs.nixlore.dev>
+Subject: Re: Mixing incompatible Qt library (version 0x50902) with this library (version 0x50901)
+Date: Thu, 14 Mar 2019 23:58:12 +0000
+Message-ID: <30551.c473109416@nixpkgs.nixlore.dev>
+In-Reply-To: <30551@nixpkgs.nixlore.dev>
+References: <30551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30377
-X-GitHub-Login: shosti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30551#issuecomment-473109416
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Dupe of #37864
