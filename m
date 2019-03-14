@@ -1,24 +1,19 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liberation_ttf: 2.00.4 -> 2.00.5
-Date: Wed, 13 Mar 2019 23:54:54 +0000
-Message-ID: <57604.c472651276@nixpkgs.nixlore.dev>
-In-Reply-To: <57604@nixpkgs.nixlore.dev>
-References: <57604@nixpkgs.nixlore.dev>
+Subject: Re: update.nix: Allow creating commits
+Date: Thu, 14 Mar 2019 00:28:03 +0000
+Message-ID: <57609.c472657677@nixpkgs.nixlore.dev>
+In-Reply-To: <57609@nixpkgs.nixlore.dev>
+References: <57609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57604#issuecomment-472651276
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57609#issuecomment-472657677
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was wondering-- our use of outputHash style here seems .. fragile?
+Yeah I totally agree that we should spend time getting this, as to not waste time with manually doing all of that. It's also more prone it human error due to the drone like nature of it.
 
-Not entirely surprised the hash is different, the two main dependencies here are fontforge and fonttools and I'm on much newer fontforge and slightly newer fonttools (former is chasing git, latter I will make a PR for soon oops).
+> Ideally, the script would even allow to create squash commits when new version is released before the branch is merged to master.
 
-Fixing the hash is easy enough, but that doesn't seem like the right answer.
-If we're fetching the fonts maybe we should just grab the prebuild files instead?
-
-Previously: https://github.com/NixOS/nixpkgs/pull/51331 and its successor https://github.com/NixOS/nixpkgs/pull/51956
-
-cc @worldofpeace as involved with those (along with a certain @dtzWill character... :))
+Yep also a chore to automate :+1:
