@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "hlolli" <hlolli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openmw: 0.43.0 -> 0.44.0
-Date: Thu, 14 Mar 2019 18:37:13 +0000
-Message-ID: <55760.c473005436@nixpkgs.nixlore.dev>
-In-Reply-To: <55760@nixpkgs.nixlore.dev>
-References: <55760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] csound-qt 0.9.6-beta2 -> 0.9.6-beta3, plus python-qt include changes
+Date: Thu, 14 Mar 2019 21:42:19 +0000
+Message-ID: <56050.c473076062@nixpkgs.nixlore.dev>
+In-Reply-To: <56050@nixpkgs.nixlore.dev>
+References: <56050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55760#issuecomment-473005436
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56050#issuecomment-473076062
+X-GitHub-Login: hlolli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure if `thinkfan` update is relevant to `openmw` or not. If it's still actual, feel free to submit in another PR. Thanks.
+This is not being built on Hydra? I'm trying to understand why it keeps attempting to build aplha2
