@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.sphinxcontrib-tikz: init at 0.4.6
-Date: Thu, 14 Mar 2019 10:31:10 +0000
-Message-ID: <57583.rc265505026@nixpkgs.nixlore.dev>
-In-Reply-To: <57583.patch.be4f84414eb4@nixpkgs.nixlore.dev>
-References: <57583@nixpkgs.nixlore.dev> <57583.patch.be4f84414eb4@nixpkgs.nixlore.dev>
+Date: Thu, 14 Mar 2019 10:31:32 +0000
+Message-ID: <57583.rc265505169@nixpkgs.nixlore.dev>
+In-Reply-To: <57583.rc265505026@nixpkgs.nixlore.dev>
+References: <57583@nixpkgs.nixlore.dev> <57583.rc265505026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57583#discussion_r265505026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57583#discussion_r265505169
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  propagatedBuildInputs = [ sphinx pdf2svg texLive ];
 
-TeXLive should not be propagated.
+...as well as pdf2svg
