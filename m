@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreutils: 8.30 -> 8.31, touchups
-Date: Thu, 14 Mar 2019 19:22:22 +0000
-Message-ID: <57339.c473021990@nixpkgs.nixlore.dev>
-In-Reply-To: <57339@nixpkgs.nixlore.dev>
-References: <57339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] urh: 2.5.5 -> 2.5.6
+Date: Thu, 14 Mar 2019 19:23:53 +0000
+Message-ID: <57497.c473022574@nixpkgs.nixlore.dev>
+In-Reply-To: <57497@nixpkgs.nixlore.dev>
+References: <57497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57339#issuecomment-473021990
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57497#issuecomment-473022574
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(ty for the reviewer suggestions, github ^_^)
+Failure on aarch is caused by a dependency, urh built on aarch previously, so I'll merge it like this
