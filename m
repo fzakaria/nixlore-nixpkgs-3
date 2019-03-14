@@ -1,44 +1,88 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.weboob: add pyqt5 as native input
-Date: Thu, 14 Mar 2019 17:41:04 +0000
-Message-ID: <57653.patch.72679615a102@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python.pkgs.google_api_python_client: conditionally override for python2.7
+Date: Thu, 14 Mar 2019 17:41:05 +0000
+Message-ID: <57653.patch.fb2af2a5741a@nixpkgs.nixlore.dev>
 In-Reply-To: <57653@nixpkgs.nixlore.dev>
 References: <57653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57653/commits/72679615a102ed8a74aa4971c0288f136bb4726b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57653/commits/fb2af2a5741a40372c368a3e701b6c035cd9d0d0
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Didn't notice it wasn't there. This should make it so we
-don't have to set the environment variable anymore.
 ---
- pkgs/development/python-modules/weboob/default.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+ .../google-api-python-client/default.nix          |  1 -
+ .../development/python-modules/weboob/default.nix | 15 ++-------------
+ pkgs/top-level/python-packages.nix                | 12 +++++++++++-
+ 3 files changed, 13 insertions(+), 15 deletions(-)
 
+diff --git a/pkgs/development/python-modules/google-api-python-client/default.nix b/pkgs/development/python-modules/google-api-python-client/default.nix
+index 89c7c6b8df80..291d038258fb 100644
+--- a/pkgs/development/python-modules/google-api-python-client/default.nix
++++ b/pkgs/development/python-modules/google-api-python-client/default.nix
+@@ -4,7 +4,6 @@
+ buildPythonPackage rec {
+   pname = "google-api-python-client";
+   version = "1.7.8";
+-  #disabled = !isPy3k; # TODO: Python 2.7 was deprecated but weboob still depends on it.
+ 
+   src = fetchPypi {
+     inherit pname version;
 diff --git a/pkgs/development/python-modules/weboob/default.nix b/pkgs/development/python-modules/weboob/default.nix
-index a3d06a248c30..fd617299aa0d 100644
+index fd617299aa0d..26eca0d24cc1 100644
 --- a/pkgs/development/python-modules/weboob/default.nix
 +++ b/pkgs/development/python-modules/weboob/default.nix
-@@ -40,17 +40,12 @@ in buildPythonPackage rec {
-     }; p' weboob/browser/browsers.py weboob/browser/pages.py
-   '';
+@@ -6,18 +6,7 @@
+ , unidecode
+ }:
  
--  # Would fail with `Could not find executable: pyuic5`.
--  # That executable will be looked up from an environment variable
--  # in this format when available
--  #
--  # See: https://git.weboob.org/weboob/weboob/blob/1.3/setup.py#L32
--  PYUIC5_EXECUTABLE = "${pyqt5}/bin/pyuic5";
--
-   setupPyBuildFlags = ["--qt" "--xdg"];
- 
-   checkInputs = [ nose ];
- 
-+  nativeBuildInputs = [ pyqt5 ];
-+
+-let
+-  # Support for Python 2.7 was dropped in 1.7.7
+-  google_api_python_client_python27 = google_api_python_client.overrideDerivation
+-    (oldAttrs: rec {
+-      pname = "google-api-python-client";
+-      version = "1.7.6";
+-      src = fetchPypi {
+-        inherit pname version;
+-        sha256 = "14w5sdrp0bk9n0r2lmpqmrbf2zclpfq6q7giyahnskkfzdkb165z";
+-      };
+-    });
+-in buildPythonPackage rec {
++buildPythonPackage rec {
+   pname = "weboob";
+   version = "1.3";
+   disabled = ! isPy27;
+@@ -49,7 +38,7 @@ in buildPythonPackage rec {
    propagatedBuildInputs = [ pillow prettytable pyyaml dateutil
      gdata requests mechanize feedparser lxml gnupg pyqt5 libyaml
      simplejson cssselect futures pdfminer termcolor
+-    google_api_python_client_python27 html2text unidecode ];
++    google_api_python_client html2text unidecode ];
+ 
+   checkPhase = ''
+     nosetests
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index aaff85fc832f..11f51c39eb43 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2685,7 +2685,17 @@ in {
+ 
+   google_api_core = callPackage ../development/python-modules/google_api_core { };
+ 
+-  google_api_python_client = callPackage ../development/python-modules/google-api-python-client { };
++  google_api_python_client = let
++    google_api_python_client = callPackage ../development/python-modules/google-api-python-client { };
++  in if isPy3k then google_api_python_client else
++    # Python 2.7 support was deprecated but is still needed by weboob
++    google_api_python_client.overridePythonAttrs (old: rec {
++      version = "1.7.6";
++      src = old.src.override {
++        inherit version;
++        sha256 = "14w5sdrp0bk9n0r2lmpqmrbf2zclpfq6q7giyahnskkfzdkb165z";
++      };
++    });
+ 
+   google_apputils = callPackage ../development/python-modules/google_apputils { };
+ 
