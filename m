@@ -1,47 +1,43 @@
-From: "Averell Dalton" <averell+nixpkgs@rxd4.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] nextcloud-client: fix crash
-Date: Thu, 14 Mar 2019 21:25:17 +0000
-Message-ID: <57667.patch.c4cf19fe20b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] Revert "linux: 4.14.98 -> 4.14.99"
+Date: Thu, 14 Mar 2019 21:25:18 +0000
+Message-ID: <57667.patch.3d99234ce77e@nixpkgs.nixlore.dev>
 In-Reply-To: <57667@nixpkgs.nixlore.dev>
 References: <57667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57667/commits/c4cf19fe20b9f01580af704d00be54dfa68091e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57667/commits/3d99234ce77e7a584f7b95b88a224851aec5e571
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cfc7cdac452170ee07363d2a707d36dcb4441083)
-Signed-off-by: Maximilian Bosch <maximilian@mbosch.me>
----
- .../networking/nextcloud-client/default.nix           | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+This reverts commit 0e1eb30a1d92d3ac0573fefd33a8f039b0e8e36b.
+It broke the installer tests, e.g. https://hydra.nixos.org/build/88704861
 
-diff --git a/pkgs/applications/networking/nextcloud-client/default.nix b/pkgs/applications/networking/nextcloud-client/default.nix
-index 4eaf2fa2b911..666da1fef8bc 100644
---- a/pkgs/applications/networking/nextcloud-client/default.nix
-+++ b/pkgs/applications/networking/nextcloud-client/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchgit, cmake, pkgconfig, qtbase, qtwebkit, qtkeychain, qttools, sqlite
--, inotify-tools, makeWrapper, libgnome-keyring, openssl_1_1_0, pcre, qtwebengine
-+, inotify-tools, makeWrapper, libgnome-keyring, openssl_1_1_0, pcre, qtwebengine, fetchpatch
- }:
+(cherry picked from commit 01d8894c4d0f7fdd4f3534e6268b8e4c503d7258)
+---
+ pkgs/os-specific/linux/kernel/linux-4.14.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.14.nix b/pkgs/os-specific/linux/kernel/linux-4.14.nix
+index 5f333205dd52..78448b4bc389 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.14.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.14.nix
+@@ -3,7 +3,7 @@
+ with stdenv.lib;
  
- stdenv.mkDerivation rec {
-@@ -13,6 +13,15 @@ stdenv.mkDerivation rec {
-     fetchSubmodules = true;
+ buildLinux (args // rec {
+-  version = "4.14.99";
++  version = "4.14.98";
+ 
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = if (modDirVersionArg == null) then concatStrings (intersperse "." (take 3 (splitString "." "${version}.0"))) else modDirVersionArg;
+@@ -13,6 +13,6 @@ buildLinux (args // rec {
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
+-    sha256 = "02pbi5jck6fp7y5lihn077i0j3hssxcrbsfbxlyp62xjsnp8rycg";
++    sha256 = "0pqc04ij6qdfhh3rpakas0qc0vqj8mm120z64q9v9vxin5qi20lg";
    };
- 
-+  # Patches contained in next (>2.5.1) release
-+  patches = [
-+    (fetchpatch {
-+      name = "fix-qtwebengine-crash";
-+      url = "https://patch-diff.githubusercontent.com/raw/nextcloud/desktop/pull/959.patch";
-+      sha256 = "00qx976az2rb1gwl1rxapm8gqj42yzqp8k2fasn3h7b30lnxdyr0";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ pkgconfig cmake makeWrapper ];
- 
-   buildInputs = [ qtbase qtwebkit qtkeychain qttools qtwebengine sqlite openssl_1_1_0.out pcre inotify-tools ];
+ } // (args.argsOverride or {}))
