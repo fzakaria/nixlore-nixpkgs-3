@@ -1,140 +1,15 @@
-From: "terlar" <terlar@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add subdirectories of site-lisp/ to Emacs' load-path
-Date: Tue, 12 Mar 2019 23:34:30 +0000
-Message-ID: <33412.c472221358@nixpkgs.nixlore.dev>
-In-Reply-To: <33412@nixpkgs.nixlore.dev>
-References: <33412@nixpkgs.nixlore.dev>
+Subject: Re: isabelle: /jre/bin/java not found
+Date: Thu, 14 Mar 2019 10:59:55 +0000
+Message-ID: <33337.closed.1552561195@nixpkgs.nixlore.dev>
+In-Reply-To: <33337@nixpkgs.nixlore.dev>
+References: <33337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33412#issuecomment-472221358
-X-GitHub-Login: terlar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33337
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here is an example of bad load-path and this is just a subset of them all, nix-shell to reproduce:
-
-```
-nix-shell -p '(pkgs.emacsPackagesNgGen pkgs.emacs26).emacsWithPackages(epkgs: (with epkgs.melpaPackages; [ realgud ansible parrot alchemist ]))' --run 'emacs -Q'
-```
-
-```
-(
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa" 
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/alchemist-20180312.604"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/ansible-20180812.1814"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/company-20181221.738"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/dash-20180910.1156"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/elixir-mode-20180711.545"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/epl-20180205.1249"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/f-20180106.122"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/load-relative-20170526.310"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/loc-changes-20160801.1008"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/parrot-20181026.912"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/pkg-info-20150517.443"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/realgud-20181210.1125"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/s-20180406.108"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/test-simple-20170527.832"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/alchemist-20180312.604/alchemist-server" 
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/ansible-20180812.1814/dict"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/ansible-20180812.1814/snippets"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/parrot-20181026.912/img"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/realgud-20181210.1125/realgud" 
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/alchemist-20180312.604/alchemist-server/lib"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/alchemist-20180312.604/alchemist-server/test"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/ansible-20180812.1814/snippets/text-mode"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/ansible-20180812.1814/snippets/yaml-mode" 
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/parrot-20181026.912/img/confused" 
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/parrot-20181026.912/img/default"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/parrot-20181026.912/img/emacs"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/parrot-20181026.912/img/nyan"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/parrot-20181026.912/img/rotating" 
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/parrot-20181026.912/img/science"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/parrot-20181026.912/img/thumbsup"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/realgud-20181210.1125/realgud/common"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/realgud-20181210.1125/realgud/debugger"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/realgud-20181210.1125/realgud/lang"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/alchemist-20180312.604/alchemist-server/lib/api"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/alchemist-20180312.604/alchemist-server/lib/helpers"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/alchemist-20180312.604/alchemist-server/lib/server"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/alchemist-20180312.604/alchemist-server/test/api"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/alchemist-20180312.604/alchemist-server/test/fixtures"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/alchemist-20180312.604/alchemist-server/test/helpers"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/alchemist-20180312.604/alchemist-server/test/server"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/ansible-20180812.1814/snippets/text-mode/ansible" 
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/realgud-20181210.1125/realgud/common/buffer"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/realgud-20181210.1125/realgud/debugger/bashdb"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/realgud-20181210.1125/realgud/debugger/gdb" 
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/realgud-20181210.1125/realgud/debugger/gub"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/realgud-20181210.1125/realgud/debugger/ipdb"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/realgud-20181210.1125/realgud/debugger/jdb"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/realgud-20181210.1125/realgud/debugger/kshdb"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/realgud-20181210.1125/realgud/debugger/nodejs" 
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/realgud-20181210.1125/realgud/debugger/pdb"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/realgud-20181210.1125/realgud/debugger/perldb"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/realgud-20181210.1125/realgud/debugger/rdebug"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/realgud-20181210.1125/realgud/debugger/remake" 
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/realgud-20181210.1125/realgud/debugger/trepan"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/realgud-20181210.1125/realgud/debugger/trepan.pl"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/realgud-20181210.1125/realgud/debugger/trepan2"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/realgud-20181210.1125/realgud/debugger/trepan3k"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/realgud-20181210.1125/realgud/debugger/trepanjs"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/realgud-20181210.1125/realgud/debugger/zshdb"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/ansible-20180812.1814/snippets/text-mode/ansible/a10"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/ansible-20180812.1814/snippets/text-mode/ansible/amazon"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/ansible-20180812.1814/snippets/text-mode/ansible/azure"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/ansible-20180812.1814/snippets/text-mode/ansible/basics"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/ansible-20180812.1814/snippets/text-mode/ansible/citrix" 
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/ansible-20180812.1814/snippets/text-mode/ansible/commands"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/ansible-20180812.1814/snippets/text-mode/ansible/digital_ocean"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/ansible-20180812.1814/snippets/text-mode/ansible/docker" 
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/ansible-20180812.1814/snippets/text-mode/ansible/f5"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/ansible-20180812.1814/snippets/text-mode/ansible/files"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/ansible-20180812.1814/snippets/text-mode/ansible/google" 
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/ansible-20180812.1814/snippets/text-mode/ansible/helper" 
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/ansible-20180812.1814/snippets/text-mode/ansible/inventory"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/ansible-20180812.1814/snippets/text-mode/ansible/language"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/ansible-20180812.1814/snippets/text-mode/ansible/linode"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/ansible-20180812.1814/snippets/text-mode/ansible/logic"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/ansible-20180812.1814/snippets/text-mode/ansible/messaging"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/ansible-20180812.1814/snippets/text-mode/ansible/misc"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/ansible-20180812.1814/snippets/text-mode/ansible/monitoring"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/ansible-20180812.1814/snippets/text-mode/ansible/mysql"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/ansible-20180812.1814/snippets/text-mode/ansible/network"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/ansible-20180812.1814/snippets/text-mode/ansible/notification"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/ansible-20180812.1814/snippets/text-mode/ansible/openstack"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/ansible-20180812.1814/snippets/text-mode/ansible/os"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/ansible-20180812.1814/snippets/text-mode/ansible/postgresql"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/ansible-20180812.1814/snippets/text-mode/ansible/rackspace"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/ansible-20180812.1814/snippets/text-mode/ansible/source_control"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/ansible-20180812.1814/snippets/text-mode/ansible/system"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/ansible-20180812.1814/snippets/text-mode/ansible/vmware"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/ansible-20180812.1814/snippets/text-mode/ansible/web_infrastructure"
-"/nix/store/481qlvqh4q259bsqi2zngk0fk290sv7n-emacs-packages-deps/share/emacs/site-lisp/elpa/ansible-20180812.1814/snippets/text-mode/ansible/windows"
-"/nix/store/p1if8dbvw752c5n4qrxrnkyjz45q0sln-emacs-26.1/share/emacs/26.1/lisp"
-"/nix/store/p1if8dbvw752c5n4qrxrnkyjz45q0sln-emacs-26.1/share/emacs/26.1/lisp/vc"
-"/nix/store/p1if8dbvw752c5n4qrxrnkyjz45q0sln-emacs-26.1/share/emacs/26.1/lisp/url"
-"/nix/store/p1if8dbvw752c5n4qrxrnkyjz45q0sln-emacs-26.1/share/emacs/26.1/lisp/textmodes"
-"/nix/store/p1if8dbvw752c5n4qrxrnkyjz45q0sln-emacs-26.1/share/emacs/26.1/lisp/progmodes"
-"/nix/store/p1if8dbvw752c5n4qrxrnkyjz45q0sln-emacs-26.1/share/emacs/26.1/lisp/play"
-"/nix/store/p1if8dbvw752c5n4qrxrnkyjz45q0sln-emacs-26.1/share/emacs/26.1/lisp/org"
-"/nix/store/p1if8dbvw752c5n4qrxrnkyjz45q0sln-emacs-26.1/share/emacs/26.1/lisp/nxml"
-"/nix/store/p1if8dbvw752c5n4qrxrnkyjz45q0sln-emacs-26.1/share/emacs/26.1/lisp/net"
-"/nix/store/p1if8dbvw752c5n4qrxrnkyjz45q0sln-emacs-26.1/share/emacs/26.1/lisp/mh-e"
-"/nix/store/p1if8dbvw752c5n4qrxrnkyjz45q0sln-emacs-26.1/share/emacs/26.1/lisp/mail"
-"/nix/store/p1if8dbvw752c5n4qrxrnkyjz45q0sln-emacs-26.1/share/emacs/26.1/lisp/leim" 
-"/nix/store/p1if8dbvw752c5n4qrxrnkyjz45q0sln-emacs-26.1/share/emacs/26.1/lisp/language"
-"/nix/store/p1if8dbvw752c5n4qrxrnkyjz45q0sln-emacs-26.1/share/emacs/26.1/lisp/international"
-"/nix/store/p1if8dbvw752c5n4qrxrnkyjz45q0sln-emacs-26.1/share/emacs/26.1/lisp/image" 
-"/nix/store/p1if8dbvw752c5n4qrxrnkyjz45q0sln-emacs-26.1/share/emacs/26.1/lisp/gnus" 
-"/nix/store/p1if8dbvw752c5n4qrxrnkyjz45q0sln-emacs-26.1/share/emacs/26.1/lisp/eshell"
-"/nix/store/p1if8dbvw752c5n4qrxrnkyjz45q0sln-emacs-26.1/share/emacs/26.1/lisp/erc" 
-"/nix/store/p1if8dbvw752c5n4qrxrnkyjz45q0sln-emacs-26.1/share/emacs/26.1/lisp/emulation" 
-"/nix/store/p1if8dbvw752c5n4qrxrnkyjz45q0sln-emacs-26.1/share/emacs/26.1/lisp/emacs-lisp"
-"/nix/store/p1if8dbvw752c5n4qrxrnkyjz45q0sln-emacs-26.1/share/emacs/26.1/lisp/cedet"
-"/nix/store/p1if8dbvw752c5n4qrxrnkyjz45q0sln-emacs-26.1/share/emacs/26.1/lisp/calendar"
-"/nix/store/p1if8dbvw752c5n4qrxrnkyjz45q0sln-emacs-26.1/share/emacs/26.1/lisp/calc" 
-"/nix/store/p1if8dbvw752c5n4qrxrnkyjz45q0sln-emacs-26.1/share/emacs/26.1/lisp/obsolete"
-)
-```
+Closed.
