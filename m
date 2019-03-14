@@ -1,36 +1,36 @@
-From: "Herwig Hochleitner" <herwig@bendlas.net>
+From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] i2p: 0.9.35 -> 0.9.38
-Date: Thu, 14 Mar 2019 21:23:50 +0000
-Message-ID: <57667.patch.77e29cd5fa39@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] nixops: 1.6 -> 1.6.1
+Date: Thu, 14 Mar 2019 21:23:51 +0000
+Message-ID: <57667.patch.10dbdd30d199@nixpkgs.nixlore.dev>
 In-Reply-To: <57667@nixpkgs.nixlore.dev>
 References: <57667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57667/commits/77e29cd5fa397c23596a03a34a2c63086b030abb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57667/commits/10dbdd30d199146bf9b41c029127ffe7b92caff2
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f7165b2ad610a3b19dee81ae8b431873ffd4d702)
+(cherry picked from commit 8b85a86023a62800370c52e2068226eb4207f046)
+Signed-off-by: Domen Kožar <domen@dev.si>
 ---
- pkgs/tools/networking/i2p/default.nix | 4 ++--
+ pkgs/tools/package-management/nixops/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/i2p/default.nix b/pkgs/tools/networking/i2p/default.nix
-index 55abeb4f583d..da01236a1173 100644
---- a/pkgs/tools/networking/i2p/default.nix
-+++ b/pkgs/tools/networking/i2p/default.nix
-@@ -27,10 +27,10 @@ let wrapper = stdenv.mkDerivation rec {
- in
+diff --git a/pkgs/tools/package-management/nixops/default.nix b/pkgs/tools/package-management/nixops/default.nix
+index ec82115087b7..56e0a31a97ec 100644
+--- a/pkgs/tools/package-management/nixops/default.nix
++++ b/pkgs/tools/package-management/nixops/default.nix
+@@ -1,9 +1,9 @@
+ { callPackage, fetchurl }:
  
- stdenv.mkDerivation rec {
--  name = "i2p-0.9.35";
-+  name = "i2p-0.9.38";
+ callPackage ./generic.nix (rec {
+-  version = "1.6";
++  version = "1.6.1";
    src = fetchurl {
-     url = "https://github.com/i2p/i2p.i2p/archive/${name}.tar.gz";
--    sha256 = "02p76vn1777lgv4zs27r6i9s4yk7b2x61b25i8dqmn6j60y3fa4g";
-+    sha256 = "0fxn8q6ccpjxr41s97nmjxg7hx12dzwrm5a7gyxgr44r7l77qlv6";
+     url = "http://nixos.org/releases/nixops/nixops-${version}/nixops-${version}.tar.bz2";
+-    sha256 = "0f8ql1a9maf9swl8q054b1haxqckdn78p2xgpwl7paxc98l67i7x";
++    sha256 = "0lfx5fhyg3z6725ydsk0ibg5qqzp5s0x9nbdww02k8s307axiah3";
    };
-   buildInputs = [ jdk ant gettext which ];
-   patches = [ ./i2p.patch ];
+ })
