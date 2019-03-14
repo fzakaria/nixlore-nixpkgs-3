@@ -1,38 +1,36 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "Herwig Hochleitner" <herwig@bendlas.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] python: distributed: 1.23.1 -> 1.23.3
-Date: Thu, 14 Mar 2019 21:23:49 +0000
-Message-ID: <57667.patch.5272775da644@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] i2p: 0.9.35 -> 0.9.38
+Date: Thu, 14 Mar 2019 21:23:50 +0000
+Message-ID: <57667.patch.77e29cd5fa39@nixpkgs.nixlore.dev>
 In-Reply-To: <57667@nixpkgs.nixlore.dev>
 References: <57667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57667/commits/5272775da644892b013816af2ade04c75710d61d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57667/commits/77e29cd5fa397c23596a03a34a2c63086b030abb
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e8783b82841b60709e34ebbff9f685b9c7239f33)
+(cherry picked from commit f7165b2ad610a3b19dee81ae8b431873ffd4d702)
 ---
- pkgs/development/python-modules/distributed/default.nix | 4 ++--
+ pkgs/tools/networking/i2p/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/distributed/default.nix b/pkgs/development/python-modules/distributed/default.nix
-index 694bc2ce4f94..65d0b1ab77f1 100644
---- a/pkgs/development/python-modules/distributed/default.nix
-+++ b/pkgs/development/python-modules/distributed/default.nix
-@@ -26,12 +26,12 @@
+diff --git a/pkgs/tools/networking/i2p/default.nix b/pkgs/tools/networking/i2p/default.nix
+index 55abeb4f583d..da01236a1173 100644
+--- a/pkgs/tools/networking/i2p/default.nix
++++ b/pkgs/tools/networking/i2p/default.nix
+@@ -27,10 +27,10 @@ let wrapper = stdenv.mkDerivation rec {
+ in
  
- buildPythonPackage rec {
-   pname = "distributed";
--  version = "1.23.1";
-+  version = "1.23.3";
- 
-   # get full repository need conftest.py to run tests
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "9d4693442efe40e05e4304fe6d8174989c6eb4bad1afe70480c98263ef8e1cdb";
-+    sha256 = "2d48a4de280fd7243ca76f9b12db5fe2486fc89dcdb510c77fa51f51733a04cc";
+ stdenv.mkDerivation rec {
+-  name = "i2p-0.9.35";
++  name = "i2p-0.9.38";
+   src = fetchurl {
+     url = "https://github.com/i2p/i2p.i2p/archive/${name}.tar.gz";
+-    sha256 = "02p76vn1777lgv4zs27r6i9s4yk7b2x61b25i8dqmn6j60y3fa4g";
++    sha256 = "0fxn8q6ccpjxr41s97nmjxg7hx12dzwrm5a7gyxgr44r7l77qlv6";
    };
- 
-   checkInputs = [ pytest pytest-repeat pytest-faulthandler pytest-timeout mock joblib ];
+   buildInputs = [ jdk ant gettext which ];
+   patches = [ ./i2p.patch ];
