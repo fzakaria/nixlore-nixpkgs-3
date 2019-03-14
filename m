@@ -1,45 +1,59 @@
-From: "hlolli" <hlolli@users.noreply.github.com>
+From: "hlolli" <hlolli@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fix: csound-manual by using newer git revision
-Date: Thu, 14 Mar 2019 20:36:23 +0000
-Message-ID: <57663@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fix: csound-manual by using newer git revision
+Date: Thu, 14 Mar 2019 20:36:24 +0000
+Message-ID: <57663.patch.1a814d901f8a@nixpkgs.nixlore.dev>
+In-Reply-To: <57663@nixpkgs.nixlore.dev>
+References: <57663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57663/commits/1a814d901f8af37cc41daf5ac5daa7c0c379c8e1
 X-GitHub-Login: hlolli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-With tag 6.12.0 this error is produced
-```
-Traceback (most recent call last):
-  File "csd2docbook.py", line 373, in <module>
-    CsoundScoreLexer.tokens['root'][3] = (stateTuple[0], Token.Name.Builtin, stateTuple[2])
-IndexError: tuple index out of range
-make[1]: *** [Makefile:700: examples-xml/stamp] Error 1
-```
-This only started to happen recently after I updated my channels.
-
-###### Things done
-
-So tried the master branch of the manual, and it works, no idea what was done from the tagging to today. So I'm worried if I'm not versioning this right, if I should use the revision as version number, or it's ok to keep it like this, there hasn't been any new release of the csound manual.
-
-- [ x ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ x ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../audio/csound/csound-manual/default.nix    | 24 +++++++++----------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57663
-base-commit: 1a2c78b420f7af6fa0bbc4d1bb011ca8bbc6de67
+diff --git a/pkgs/applications/audio/csound/csound-manual/default.nix b/pkgs/applications/audio/csound/csound-manual/default.nix
+index f82ec7a4ea13..628eef570d37 100644
+--- a/pkgs/applications/audio/csound/csound-manual/default.nix
++++ b/pkgs/applications/audio/csound/csound-manual/default.nix
+@@ -1,19 +1,20 @@
+-{ 
+-  stdenv, fetchurl, docbook_xsl,
+-  docbook_xml_dtd_45, python, pygments, 
+-  libxslt 
++{
++  stdenv, fetchFromGitHub, docbook_xsl,
++  docbook_xml_dtd_45, python, pygments,
++  libxslt
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "6.12.0";
+-  name = "csound-manual-${version}";
+-  
+-  src = fetchurl {
+-    url = "https://github.com/csound/manual/archive/${version}.tar.gz";
+-    sha256 = "1v1scp468rnfbcajnp020kdj8zigimc2mbcwzxxqi8sf8paccdrp";
++  version = "3b0bdc83f9245261b4b85a57c3ed636d5d924a4f";
++  pname = "csound-manual";
++
++  src = fetchFromGitHub {
++    owner = "csound";
++    repo = "manual";
++    rev = "3b0bdc83f9245261b4b85a57c3ed636d5d924a4f";
++    sha256 = "074byjhaxraapyg54dxgg7hi1d4978aa9c1rmyi50p970nsxnacn";
+   };
+ 
+-
+   prePatch = ''
+     substituteInPlace manual.xml \
+       --replace "http://www.oasis-open.org/docbook/xml/4.5/docbookx.dtd" \
+@@ -41,4 +42,3 @@ stdenv.mkDerivation rec {
+     platforms = stdenv.lib.platforms.all;
+   };
+ }
+-
