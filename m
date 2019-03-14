@@ -1,64 +1,30 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] ndppd: don't use weird upstream systemd service unit
-Date: Thu, 14 Mar 2019 21:24:04 +0000
-Message-ID: <57667.patch.961794963b53@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] nixos/ndppd: register test
+Date: Thu, 14 Mar 2019 21:24:05 +0000
+Message-ID: <57667.patch.38a99219f3cb@nixpkgs.nixlore.dev>
 In-Reply-To: <57667@nixpkgs.nixlore.dev>
 References: <57667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57667/commits/961794963b539c53a4c20dc70e37df86558799ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57667/commits/38a99219f3cbf45d6a2c8b6d58cd4eaf9ce1af13
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2746973061f8e62c4decdf8e131c7db06f5c511f)
-Signed-off-by: Maximilian Bosch <maximilian@mbosch.me>
 ---
- nixos/modules/services/networking/ndppd.nix    |  2 ++
- pkgs/applications/networking/ndppd/default.nix | 14 ++------------
- 2 files changed, 4 insertions(+), 12 deletions(-)
+ nixos/release.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/modules/services/networking/ndppd.nix b/nixos/modules/services/networking/ndppd.nix
-index 54a6e393657f..ba17f1ba825a 100644
---- a/nixos/modules/services/networking/ndppd.nix
-+++ b/nixos/modules/services/networking/ndppd.nix
-@@ -157,6 +157,8 @@ in {
-     };
- 
-     systemd.services.ndppd = {
-+      description = "NDP Proxy Daemon";
-+      documentation = [ "man:ndppd(1)" "man:ndppd.conf(5)" ];
-       after = [ "network-pre.target" ];
-       wantedBy = [ "multi-user.target" ];
-       serviceConfig.ExecStart = "${pkgs.ndppd}/bin/ndppd -c ${ndppdConf}";
-diff --git a/pkgs/applications/networking/ndppd/default.nix b/pkgs/applications/networking/ndppd/default.nix
-index a5eb9021048e..6e6315ced7df 100644
---- a/pkgs/applications/networking/ndppd/default.nix
-+++ b/pkgs/applications/networking/ndppd/default.nix
-@@ -1,11 +1,6 @@
--{ stdenv, fetchFromGitHub, fetchurl, gzip, ... }:
-+{ stdenv, fetchFromGitHub, fetchurl, gzip }:
- 
--let
--  serviceFile = fetchurl {
--    url = "https://raw.githubusercontent.com/DanielAdolfsson/ndppd/f37e8eb33dc68b3385ecba9b36a5efd92755580f/ndppd.service";
--    sha256 = "1zf54pzjfj9j9gr48075njqrgad4myd3dqmhvzxmjy4gjy9ixmyh";
--  };
--in stdenv.mkDerivation rec {
-+stdenv.mkDerivation rec {
-   name = "ndppd-${version}";
-   version = "0.2.5";
- 
-@@ -27,11 +22,6 @@ in stdenv.mkDerivation rec {
-   postInstall = ''
-     mkdir -p $out/etc
-     cp ndppd.conf-dist $out/etc/ndppd.conf
--
--    mkdir -p $out/lib/systemd/system
--    # service file needed for our module is not in release yet
--    substitute ${serviceFile} $out/lib/systemd/system/ndppd.service \
--      --replace /usr/sbin/ndppd $out/sbin/ndppd
-   '';
- 
-   meta = {
+diff --git a/nixos/release.nix b/nixos/release.nix
+index 6ea075eedae0..5222fd36a4f5 100644
+--- a/nixos/release.nix
++++ b/nixos/release.nix
+@@ -357,6 +357,7 @@ in rec {
+   tests.nat.firewall = callTest tests/nat.nix { withFirewall = true; };
+   tests.nat.firewall-conntrack = callTest tests/nat.nix { withFirewall = true; withConntrackHelpers = true; };
+   tests.nat.standalone = callTest tests/nat.nix { withFirewall = false; };
++  tests.ndppd = callTest tests/ndppd.nix { };
+   tests.netdata = callTest tests/netdata.nix { };
+   tests.networking.networkd = callSubTests tests/networking.nix { networkd = true; };
+   tests.networking.scripted = callSubTests tests/networking.nix { networkd = false; };
