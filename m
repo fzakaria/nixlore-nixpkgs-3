@@ -1,88 +1,211 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "elseym" <elseym@me.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] nixos/tests: add ndppd test
-Date: Thu, 14 Mar 2019 21:24:02 +0000
-Message-ID: <57667.patch.43d2810d73e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] ndppd module: refactor
+Date: Thu, 14 Mar 2019 21:24:03 +0000
+Message-ID: <57667.patch.b9d797fb4460@nixpkgs.nixlore.dev>
 In-Reply-To: <57667@nixpkgs.nixlore.dev>
 References: <57667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57667/commits/43d2810d73e93542fd2e9305def86e4a8fa9beb3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57667/commits/b9d797fb44606eefb5a83621ad81c359f778e839
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f1b91b5726c901ccb7056836d0882c7532883b36)
+(cherry picked from commit 4ce1c5938905eedd1050f0be8a0c6a69587f5aac)
 Signed-off-by: Maximilian Bosch <maximilian@mbosch.me>
 ---
- nixos/tests/ndppd.nix | 61 +++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 61 insertions(+)
- create mode 100644 nixos/tests/ndppd.nix
+ nixos/modules/services/networking/ndppd.nix | 168 +++++++++++++++++---
+ 1 file changed, 143 insertions(+), 25 deletions(-)
 
-diff --git a/nixos/tests/ndppd.nix b/nixos/tests/ndppd.nix
-new file mode 100644
-index 000000000000..9f24eb6d9d45
---- /dev/null
-+++ b/nixos/tests/ndppd.nix
-@@ -0,0 +1,61 @@
-+import ./make-test.nix ({ pkgs, lib, ...} : {
-+  name = "ndppd";
-+  meta = with pkgs.stdenv.lib.maintainers; {
-+    maintainers = [ fpletz ];
-+  };
+diff --git a/nixos/modules/services/networking/ndppd.nix b/nixos/modules/services/networking/ndppd.nix
+index 1d6c48dd8d37..54a6e393657f 100644
+--- a/nixos/modules/services/networking/ndppd.nix
++++ b/nixos/modules/services/networking/ndppd.nix
+@@ -5,43 +5,161 @@ with lib;
+ let
+   cfg = config.services.ndppd;
+ 
+-  configFile = pkgs.runCommand "ndppd.conf" {} ''
+-    substitute ${pkgs.ndppd}/etc/ndppd.conf $out \
+-      --replace eth0 ${cfg.interface} \
+-      --replace 1111:: ${cfg.network}
+-  '';
+-in {
+-  options = {
+-    services.ndppd = {
+-      enable = mkEnableOption "daemon that proxies NDP (Neighbor Discovery Protocol) messages between interfaces";
++  render = s: f: concatStringsSep "\n" (mapAttrsToList f s);
++  prefer = a: b: if a != null then a else b;
 +
-+  nodes = {
-+    upstream = { pkgs, ... }: {
-+      environment.systemPackages = [ pkgs.tcpdump ];
-+      networking.useDHCP = false;
-+      networking.interfaces = {
-+        eth1 = {
-+          ipv6.addresses = [
-+            { address = "fd23::1"; prefixLength = 112; }
-+          ];
-+          ipv6.routes = [
-+            { address = "fd42::";
-+              prefixLength = 112;
-+            }
-+          ];
-+        };
++  ndppdConf = prefer cfg.configFile (pkgs.writeText "ndppd.conf" ''
++    route-ttl ${toString cfg.routeTTL}
++    ${render cfg.proxies (proxyInterfaceName: proxy: ''
++    proxy ${prefer proxy.interface proxyInterfaceName} {
++      router ${boolToString proxy.router}
++      timeout ${toString proxy.timeout}
++      ttl ${toString proxy.ttl}
++      ${render proxy.rules (ruleNetworkName: rule: ''
++      rule ${prefer rule.network ruleNetworkName} {
++        ${rule.method}${if rule.method == "iface" then " ${rule.interface}" else ""}
++      }'')}
++    }'')}
++  '');
++
++  proxy = types.submodule {
++    options = {
+       interface = mkOption {
+-        type = types.string;
+-        default = "eth0";
+-        example = "ens3";
+-        description = "Interface which is on link-level with router.";
++        type = types.nullOr types.str;
++        description = ''
++          Listen for any Neighbor Solicitation messages on this interface,
++          and respond to them according to a set of rules.
++          Defaults to the name of the attrset.
++        '';
++        default = null;
++      };
++      router = mkOption {
++        type = types.bool;
++        description = ''
++          Turns on or off the router flag for Neighbor Advertisement Messages.
++        '';
++        default = true;
++      };
++      timeout = mkOption {
++        type = types.int;
++        description = ''
++          Controls how long to wait for a Neighbor Advertisment Message before 
++          invalidating the entry, in milliseconds.
++        '';
++        default = 500;
++      };
++      ttl = mkOption {
++        type = types.int;
++        description = ''
++          Controls how long a valid or invalid entry remains in the cache, in 
++          milliseconds.
++        '';
++        default = 30000;
+       };
++      rules = mkOption {
++        type = types.attrsOf rule;
++        description = ''
++          This is a rule that the target address is to match against. If no netmask
++          is provided, /128 is assumed. You may have several rule sections, and the
++          addresses may or may not overlap.
++        '';
++        default = {};
 +      };
 +    };
-+    server = { pkgs, ... }: {
-+      boot.kernel.sysctl = {
-+        "net.ipv6.conf.all.forwarding" = "1";
-+        "net.ipv6.conf.default.forwarding" = "1";
++  };
++
++  rule = types.submodule {
++    options = {
+       network = mkOption {
+-        type = types.string;
+-        default = "1111::";
+-        example = "2001:DB8::/32";
+-        description = "Network that we proxy.";
++        type = types.nullOr types.str;
++        description = ''
++          This is the target address is to match against. If no netmask
++          is provided, /128 is assumed. The addresses of serveral rules
++          may or may not overlap.
++          Defaults to the name of the attrset.
++        '';
++        default = null;
 +      };
-+      environment.systemPackages = [ pkgs.tcpdump ];
-+      networking.useDHCP = false;
-+      networking.interfaces = {
-+        eth1 = {
-+          ipv6.addresses = [
-+            { address = "fd23::2"; prefixLength = 112; }
-+          ];
-+        };
-+      };
-+      services.ndppd = {
-+        enable = true;
-+        interface = "eth1";
-+        network = "fd42::/112";
-+      };
-+      containers.client = {
-+        autoStart = true;
-+        privateNetwork = true;
-+        hostAddress = "192.168.255.1";
-+        localAddress = "192.168.255.2";
-+        hostAddress6 = "fd42::1";
-+        localAddress6 = "fd42::2";
-+        config = {};
-+      };
++      method = mkOption {
++        type = types.enum [ "static" "iface" "auto" ];
++        description = ''
++          static: Immediately answer any Neighbor Solicitation Messages
++            (if they match the IP rule).
++          iface: Forward the Neighbor Solicitation Message through the specified
++            interface and only respond if a matching Neighbor Advertisement
++            Message is received.
++          auto: Same as iface, but instead of manually specifying the outgoing
++            interface, check for a matching route in /proc/net/ipv6_route.
++        '';
++        default = "auto";
+       };
+-      configFile = mkOption {
+-        type = types.nullOr types.path;
++      interface = mkOption {
++        type = types.nullOr types.str;
++        description = "Interface to use when method is iface.";
+         default = null;
+-        description = "Path to configuration file.";
+       };
+     };
+   };
+ 
++in {
++  options.services.ndppd = {
++    enable = mkEnableOption "daemon that proxies NDP (Neighbor Discovery Protocol) messages between interfaces";
++    interface = mkOption {
++      type = types.nullOr types.str;
++      description = ''
++        Interface which is on link-level with router.
++        (Legacy option, use services.ndppd.proxies.&lt;interface&gt;.rules.&lt;network&gt; instead)
++      '';
++      default = null;
++      example = "eth0";
++    };
++    network = mkOption {
++      type = types.nullOr types.str;
++      description = ''
++        Network that we proxy.
++        (Legacy option, use services.ndppd.proxies.&lt;interface&gt;.rules.&lt;network&gt; instead)
++      '';
++      default = null;
++      example = "1111::/64";
++    };
++    configFile = mkOption {
++      type = types.nullOr types.path;
++      description = "Path to configuration file.";
++      default = null;
++    };
++    routeTTL = mkOption {
++      type = types.int;
++      description = ''
++        This tells 'ndppd' how often to reload the route file /proc/net/ipv6_route,
++        in milliseconds.
++      '';
++      default = 30000;
++    };
++    proxies = mkOption {
++      type = types.attrsOf proxy;
++      description = ''
++        This sets up a listener, that will listen for any Neighbor Solicitation
++        messages, and respond to them according to a set of rules.
++      '';
++      default = {};
++      example = { "eth0".rules."1111::/64" = {}; };
 +    };
 +  };
 +
-+  testScript = ''
-+    startAll;
-+    $server->waitForUnit("multi-user.target");
-+    $upstream->waitForUnit("multi-user.target");
-+    $upstream->waitUntilSucceeds("ping -c5 fd42::2");
-+  '';
-+})
+   config = mkIf cfg.enable {
+-    systemd.packages = [ pkgs.ndppd ];
+-    environment.etc."ndppd.conf".source = if (cfg.configFile != null) then cfg.configFile else configFile;
++    warnings = mkIf (cfg.interface != null && cfg.network != null) [ ''
++      The options services.ndppd.interface and services.ndppd.network will probably be removed soon,
++      please use services.ndppd.proxies.<interface>.rules.<network> instead.
++    '' ];
++
++    services.ndppd.proxies = mkIf (cfg.interface != null && cfg.network != null) {
++      "${cfg.interface}".rules."${cfg.network}" = {};
++    };
++
+     systemd.services.ndppd = {
+-      serviceConfig.RuntimeDirectory = [ "ndppd" ];
++      after = [ "network-pre.target" ];
+       wantedBy = [ "multi-user.target" ];
++      serviceConfig.ExecStart = "${pkgs.ndppd}/bin/ndppd -c ${ndppdConf}";
+     };
+   };
+-
+-  meta.maintainers = with maintainers; [ gnidorah ];
+ }
