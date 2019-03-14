@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "NickSeagull" <NickSeagull@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] containerd: 1.2.4 -> 1.2.5
-Date: Thu, 14 Mar 2019 18:55:13 +0000
-Message-ID: <57646.merged.1552589713@nixpkgs.nixlore.dev>
-In-Reply-To: <57646@nixpkgs.nixlore.dev>
-References: <57646@nixpkgs.nixlore.dev>
+Subject: Re: generic-lens not building on OSX
+Date: Thu, 14 Mar 2019 18:56:05 +0000
+Message-ID: <57636.c473012757@nixpkgs.nixlore.dev>
+In-Reply-To: <57636@nixpkgs.nixlore.dev>
+References: <57636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57646
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57636#issuecomment-473012757
+X-GitHub-Login: NickSeagull
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef1cdfb9a7e8409b23311edbafefd1c1e143094c.
+Apparently, if I override my package set with `hint = self.callHackage "generic-lens" "1.1.0.0" {}` it builds properly. What is causing the library to be patched?
