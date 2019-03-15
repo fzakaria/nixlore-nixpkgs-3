@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/davmail: init
-Date: Sat, 09 Mar 2019 21:41:56 +0000
-Message-ID: <52096.merged.1552167716@nixpkgs.nixlore.dev>
-In-Reply-To: <52096@nixpkgs.nixlore.dev>
-References: <52096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.vega_datasets: 0.5.0 -> 0.6.0
+Date: Fri, 15 Mar 2019 16:23:17 +0000
+Message-ID: <52083.c473351767@nixpkgs.nixlore.dev>
+In-Reply-To: <52083@nixpkgs.nixlore.dev>
+References: <52083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52096
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52083#issuecomment-473351767
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ad76ff1ba73d08e1583d71ad8373b9a96c7834c.
+obsolete, newer version in master
