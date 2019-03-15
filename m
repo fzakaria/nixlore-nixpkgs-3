@@ -1,36 +1,34 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] vala updates
-Date: Fri, 15 Mar 2019 17:55:40 +0000
-Message-ID: <57709@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] vala_0_36: 0.36.17 -> 0.36.18
+Date: Fri, 15 Mar 2019 17:55:41 +0000
+Message-ID: <57709.patch.a92396afdc66@nixpkgs.nixlore.dev>
+In-Reply-To: <57709@nixpkgs.nixlore.dev>
+References: <57709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57709/commits/a92396afdc66931275aeca989586bbaf49fa0c37
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/pull/57027
-
-I feel like we have maybe one too many compiler versions here, so I'd like to know which one would be acceptable for removal.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+https://gitlab.gnome.org/GNOME/vala/raw/0.36.18/NEWS
 ---
+ pkgs/development/compilers/vala/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57709
-base-commit: d22aeb0c4393354b0060c172d24ad86308f9299e
+diff --git a/pkgs/development/compilers/vala/default.nix b/pkgs/development/compilers/vala/default.nix
+index d94437b6a167..947c3be0eb7f 100644
+--- a/pkgs/development/compilers/vala/default.nix
++++ b/pkgs/development/compilers/vala/default.nix
+@@ -95,8 +95,8 @@ let
+ in rec {
+   vala_0_36 = generic {
+     major   = "0.36";
+-    minor   = "17";
+-    sha256  = "1f6qg40zd6jzhbwr3dy4fb66k4qs1xlk2whdyqh64zxxjw0k9pv7";
++    minor   = "18";
++    sha256  = "0csb9skgy663y05kl813dsarzjbfcdsmx5fvz13p8gas3hycciq9";
+   };
+ 
+   vala_0_38 = generic {
