@@ -1,15 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pango: make x11 optional, disabled on darwin
-Date: Fri, 15 Mar 2019 21:02:06 +0000
-Message-ID: <57685.c473439938@nixpkgs.nixlore.dev>
-In-Reply-To: <57685@nixpkgs.nixlore.dev>
-References: <57685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fix: csound-manual by using newer git revision
+Date: Fri, 15 Mar 2019 21:02:47 +0000
+Message-ID: <57663.rc266145936@nixpkgs.nixlore.dev>
+In-Reply-To: <57663.rc265828554@nixpkgs.nixlore.dev>
+References: <57663@nixpkgs.nixlore.dev> <57663.rc265828554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57685#issuecomment-473439938
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57663#discussion_r266145936
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Substantially yes, but automatic merge will produce a conflict (both add some conditional build inputs, both change the argument list).
+> diff --git a/pkgs/applications/audio/csound/csound-manual/default.nix b/pkgs/applications/audio/csound/csound-manual/default.nix
+> @@ -1,18 +1,19 @@
+> [...]
+> -    url = "https://github.com/csound/manual/archive/${version}.tar.gz";
+> -    sha256 = "1v1scp468rnfbcajnp020kdj8zigimc2mbcwzxxqi8sf8paccdrp";
+> -  };
+>  
+> +  src = fetchFromGitHub {
+> +    owner = "csound";
+> +    repo = "manual";
+> +    rev = "3b0bdc83f9245261b4b85a57c3ed636d5d924a4f";
+
+There are a lot of projects which don't have their tags edited on GitHub (only then it's considered a "release" by GitHub).
