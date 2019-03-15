@@ -1,33 +1,50 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] python.pkgs.pyyaml: 3.13 -> 5.1
-Date: Fri, 15 Mar 2019 10:12:31 +0000
-Message-ID: <57688@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] python.pkgs.pyyaml: 3.13 -> 5.1
+Date: Fri, 15 Mar 2019 10:12:32 +0000
+Message-ID: <57688.patch.566bd2605b02@nixpkgs.nixlore.dev>
+In-Reply-To: <57688@nixpkgs.nixlore.dev>
+References: <57688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57688/commits/566bd2605b0220116a3771dbc34d675aa7396cc6
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../development/python-modules/pyyaml/default.nix | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57688
-base-commit: 78f322099106a962b49af9625b975775ae09e4b2
+diff --git a/pkgs/development/python-modules/pyyaml/default.nix b/pkgs/development/python-modules/pyyaml/default.nix
+index b4732e34c4ef..84dfb549fe1c 100644
+--- a/pkgs/development/python-modules/pyyaml/default.nix
++++ b/pkgs/development/python-modules/pyyaml/default.nix
+@@ -1,17 +1,22 @@
+-{ lib, buildPythonPackage, fetchPypi, libyaml, buildPackages }:
++{ lib, buildPythonPackage, fetchPypi, cython, libyaml, buildPackages }:
+ 
+ buildPythonPackage rec {
+   pname = "PyYAML";
+-  version = "3.13";
++  version = "5.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "3ef3092145e9b70e3ddd2c7ad59bdd0252a94dfe3949721633e41344de00a6bf";
++    sha256 = "436bc774ecf7c103814098159fbb84c2715d25980175292c648f2da143909f95";
+   };
+ 
+-  nativeBuildInputs = [ buildPackages.stdenv.cc ];
++  # force regeneration using Cython
++  postPatch = ''
++    rm ext/_yaml.c
++  '';
+ 
+-  propagatedBuildInputs = [ libyaml ];
++  nativeBuildInputs = [ cython buildPackages.stdenv.cc ];
++
++  buildInputs = [ libyaml ];
+ 
+   meta = with lib; {
+     description = "The next generation YAML parser and emitter for Python";
