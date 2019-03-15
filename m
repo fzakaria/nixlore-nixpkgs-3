@@ -1,37 +1,47 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python.pkgs.pyalgotrade: fix build
-Date: Fri, 15 Mar 2019 21:20:23 +0000
-Message-ID: <57724@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python.pkgs.ws4py: enable for all Python versions
+Date: Fri, 15 Mar 2019 21:20:24 +0000
+Message-ID: <57724.patch.ae5b83683af8@nixpkgs.nixlore.dev>
+In-Reply-To: <57724@nixpkgs.nixlore.dev>
+References: <57724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57724/commits/ae5b83683af823e532f3b9bdd5fe755717375087
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Doing a PR because I get transient download errors locally.
-EDIT: Seems they are also experienced by ofborg.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/ws4py/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-cc @offlinehacker
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57724
-base-commit: 913e33897c6101de3bc4bfee46fc5f22cb50543b
+diff --git a/pkgs/development/python-modules/ws4py/default.nix b/pkgs/development/python-modules/ws4py/default.nix
+index 3d81fe532aba..60f0f3cc9696 100644
+--- a/pkgs/development/python-modules/ws4py/default.nix
++++ b/pkgs/development/python-modules/ws4py/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, buildPythonPackage, fetchPypi, pytest, mock, git, asyncio
++{ stdenv, buildPythonPackage, fetchPypi, pytest, mock, git
+ , cherrypy, gevent, tornado }:
+ 
+ buildPythonPackage rec {
+@@ -11,15 +11,16 @@ buildPythonPackage rec {
+   };
+ 
+   checkInputs = [ pytest mock git ];
+-  propagatedBuildInputs = [ asyncio cherrypy gevent tornado ];
++  propagatedBuildInputs = [ cherrypy gevent tornado ];
+ 
+   checkPhase = ''
+-    pytest -k 'not test_timeout_when_no_registered_fds and not test_mainloop_can_be_stopped_when_no_websocket_were_registered'
++    pytest
+   '';
+ 
+   meta = with stdenv.lib; {
+     homepage = https://ws4py.readthedocs.org;
+     description = "A WebSocket package for Python";
+     maintainers = with maintainers; [ rickynils ];
++    license = licenses.bsd3;
+   };
+ }
