@@ -1,18 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "leo60228" <leo60228@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] msbuild: init at 15.8
-Date: Fri, 15 Mar 2019 14:31:20 +0000
-Message-ID: <50842.c473308286@nixpkgs.nixlore.dev>
+Date: Fri, 15 Mar 2019 14:33:22 +0000
+Message-ID: <50842.c473309053@nixpkgs.nixlore.dev>
 In-Reply-To: <50842@nixpkgs.nixlore.dev>
 References: <50842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50842#issuecomment-473308286
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50842#issuecomment-473309053
+X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure, @leo60228 do you still have the expression?
-If you don't have enough time for it, it could still be there for someone to pick up.
-
-It would improve the situation for getting source builds for applications that need msbuild dramatically, because we'd actually have it.
+I still have it, but I don't have time for it. I'll try and push it later.
