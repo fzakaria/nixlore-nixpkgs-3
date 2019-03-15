@@ -1,59 +1,97 @@
-From: "aaronjanse" <aaronjanse@users.noreply.github.com>
+From: "Aaron Janse" <aaron@ajanse.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/manual: rename "Configuration Syntax" section to "Options Management" [WIP]
-Date: Fri, 15 Mar 2019 00:26:48 +0000
-Message-ID: <57675@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/manual: rename config-syntax.xml to options-mgmt.xml
+Date: Fri, 15 Mar 2019 00:26:49 +0000
+Message-ID: <57675.patch.22a862ae1099@nixpkgs.nixlore.dev>
+In-Reply-To: <57675@nixpkgs.nixlore.dev>
+References: <57675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57675/commits/22a862ae10993bf7a48f65829822fa2bb5262e28
 X-GitHub-Login: aaronjanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The current sections under _Section II: Configuration_ of the NixOS Manual are as follows:
-```
-5. Configuration Syntax
-    5.1. NixOS Configuration File
-    5.2. Abstractions
-    5.3. Modularity
-    5.4. Syntax Summary
-6. Package Management
-    6.1. Declarative Package Management
-        6.1.1. Customising Packages
-        6.1.2. Adding Custom Packages
-    6.2. Ad-Hoc Package Management
-7. User Management
-8. [...]
-```
-I propose changing the title of the "Configuration Syntax" section to "Options Management."
-
-Although renaming the section involves some minor changes to its contents, this should make its contents much more easily discovered by new users of NixOS reading the Table of Contents.
-
-In addition to better matching the contents of the section, it would allow for new sub-sections to be made in the future to further document the options management process, since the currently-named "Configuration Syntax" section is the best place in the manual to do so.
-
-The reason for proposing this is https://github.com/nixos/nixpkgs/issues/49899: better document `nixos-options`. If we rename this section, it would allow us to, in the future, add a subsection to specifically document accessing option values, among other things.
-
-Most of the contents for a hypothetical "Accessing Option Values" section values is already written, found in [5.3 Modularity]. A dedicated section in the future would allow for further elaboration along with being more discoverable for readers who have not read the manual from start to finish (i.e. most, if not all, non-advanced users of NixOS, I assume).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../manual/configuration/config-syntax.xml    | 25 -------------------
+ .../manual/configuration/configuration.xml    |  2 +-
+ .../doc/manual/configuration/options-mgmt.xml | 25 +++++++++++++++++++
+ 3 files changed, 26 insertions(+), 26 deletions(-)
+ delete mode 100644 nixos/doc/manual/configuration/config-syntax.xml
+ create mode 100644 nixos/doc/manual/configuration/options-mgmt.xml
 
-Since this is a non-minor change, I assume that I will likely have to make some changes based on feedback, assuming this is eligible for being merged at all. Because of this, I marked the title with `[WIP]`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57675
-base-commit: 2e76e35df6b3e3499339c45873564fe7f96ee370
+diff --git a/nixos/doc/manual/configuration/config-syntax.xml b/nixos/doc/manual/configuration/config-syntax.xml
+deleted file mode 100644
+index 5ef498cf9ae3..000000000000
+--- a/nixos/doc/manual/configuration/config-syntax.xml
++++ /dev/null
+@@ -1,25 +0,0 @@
+-<chapter xmlns="http://docbook.org/ns/docbook"
+-         xmlns:xlink="http://www.w3.org/1999/xlink"
+-         xmlns:xi="http://www.w3.org/2001/XInclude"
+-         version="5.0"
+-         xml:id="sec-configuration-syntax">
+- <title>Configuration Syntax</title>
+- <para>
+-  The NixOS configuration file
+-  <filename>/etc/nixos/configuration.nix</filename> is actually a <emphasis>Nix
+-  expression</emphasis>, which is the Nix package manager’s purely functional
+-  language for describing how to build packages and configurations. This means
+-  you have all the expressive power of that language at your disposal,
+-  including the ability to abstract over common patterns, which is very useful
+-  when managing complex systems. The syntax and semantics of the Nix language
+-  are fully described in the
+-  <link
+-xlink:href="http://nixos.org/nix/manual/#chap-writing-nix-expressions">Nix
+-  manual</link>, but here we give a short overview of the most important
+-  constructs useful in NixOS configuration files.
+- </para>
+- <xi:include href="config-file.xml" />
+- <xi:include href="abstractions.xml" />
+- <xi:include href="modularity.xml" />
+- <xi:include href="summary.xml" />
+-</chapter>
+diff --git a/nixos/doc/manual/configuration/configuration.xml b/nixos/doc/manual/configuration/configuration.xml
+index 507d28814ead..529591ad4a67 100644
+--- a/nixos/doc/manual/configuration/configuration.xml
++++ b/nixos/doc/manual/configuration/configuration.xml
+@@ -13,7 +13,7 @@
+    effect after you run <command>nixos-rebuild</command>.
+   </para>
+  </partintro>
+- <xi:include href="config-syntax.xml" />
++ <xi:include href="options-mgmt.xml" />
+  <xi:include href="package-mgmt.xml" />
+  <xi:include href="user-mgmt.xml" />
+  <xi:include href="file-systems.xml" />
+diff --git a/nixos/doc/manual/configuration/options-mgmt.xml b/nixos/doc/manual/configuration/options-mgmt.xml
+new file mode 100644
+index 000000000000..5ef498cf9ae3
+--- /dev/null
++++ b/nixos/doc/manual/configuration/options-mgmt.xml
+@@ -0,0 +1,25 @@
++<chapter xmlns="http://docbook.org/ns/docbook"
++         xmlns:xlink="http://www.w3.org/1999/xlink"
++         xmlns:xi="http://www.w3.org/2001/XInclude"
++         version="5.0"
++         xml:id="sec-configuration-syntax">
++ <title>Configuration Syntax</title>
++ <para>
++  The NixOS configuration file
++  <filename>/etc/nixos/configuration.nix</filename> is actually a <emphasis>Nix
++  expression</emphasis>, which is the Nix package manager’s purely functional
++  language for describing how to build packages and configurations. This means
++  you have all the expressive power of that language at your disposal,
++  including the ability to abstract over common patterns, which is very useful
++  when managing complex systems. The syntax and semantics of the Nix language
++  are fully described in the
++  <link
++xlink:href="http://nixos.org/nix/manual/#chap-writing-nix-expressions">Nix
++  manual</link>, but here we give a short overview of the most important
++  constructs useful in NixOS configuration files.
++ </para>
++ <xi:include href="config-file.xml" />
++ <xi:include href="abstractions.xml" />
++ <xi:include href="modularity.xml" />
++ <xi:include href="summary.xml" />
++</chapter>
