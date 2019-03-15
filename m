@@ -1,15 +1,15 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix build of xfstests (19.03)
-Date: Fri, 15 Mar 2019 08:11:28 +0000
-Message-ID: <57165.merged.1552637488@nixpkgs.nixlore.dev>
-In-Reply-To: <57165@nixpkgs.nixlore.dev>
-References: <57165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice: 6.1.4.2 -> 6.1.5.2, 6.2.1.2
+Date: Fri, 15 Mar 2019 08:26:33 +0000
+Message-ID: <57266.c473199241@nixpkgs.nixlore.dev>
+In-Reply-To: <57266@nixpkgs.nixlore.dev>
+References: <57266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57165
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57266#issuecomment-473199241
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.03 as 8238393becfe730207b7662d6e2104a724d53041.
+Let;s test this a bit right now then. Backported as c6e60578b6d.
