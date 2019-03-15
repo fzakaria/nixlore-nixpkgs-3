@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] offlineimap: 7.2.2 -> 7.2.3
-Date: Fri, 15 Mar 2019 01:54:17 +0000
-Message-ID: <57345.c473129847@nixpkgs.nixlore.dev>
-In-Reply-To: <57345@nixpkgs.nixlore.dev>
-References: <57345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos: Add 'confinement' options to systemd.services
+Date: Fri, 15 Mar 2019 01:55:58 +0000
+Message-ID: <57519.rc265827010@nixpkgs.nixlore.dev>
+In-Reply-To: <57519.rc265815991@nixpkgs.nixlore.dev>
+References: <57519@nixpkgs.nixlore.dev> <57519.rc265815991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57345#issuecomment-473129847
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57519#discussion_r265827010
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As this is a patch release with a bugfix I decided to backport: ac24779e765659e5eb88ab927cc907733a94a5f1
+> diff --git a/nixos/modules/security/systemd-confinement.nix b/nixos/modules/security/systemd-confinement.nix
+> @@ -0,0 +1,192 @@
+> [...]
+> +            <refentrytitle>system</refentrytitle>
+> +            <manvolnum>3</manvolnum>
+> +          </citerefentry> library function to execute commands.
+> +        '';
+> +      };
+> +
+> +      options.confinement.mode = lib.mkOption {
+> +        type = types.enum [ "full-apivfs" "chroot-only" ];
+
+Yeah, but this all is still possible if we remove this option and have a `full-apivfs` setup by default (setting all the `serviceConfig` sandboxy values to `true` with a `mkDefault`), and then let the service writers turn off every protection they don't want manually.
