@@ -1,15 +1,17 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "t184256" <t184256@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] labelimg: fix build
-Date: Fri, 15 Mar 2019 19:50:04 +0000
-Message-ID: <57714.merged.1552679404@nixpkgs.nixlore.dev>
-In-Reply-To: <57714@nixpkgs.nixlore.dev>
-References: <57714@nixpkgs.nixlore.dev>
+Subject: Re: sway: Optimal NixOS integration
+Date: Fri, 15 Mar 2019 20:02:10 +0000
+Message-ID: <57602.c473423046@nixpkgs.nixlore.dev>
+In-Reply-To: <57602@nixpkgs.nixlore.dev>
+References: <57602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57714
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57602#issuecomment-473423046
+X-GitHub-Login: t184256
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a14a7d958fb48a13c8a6fcb1fb385cac363ce3d4.
+> What benefits it brings?
+
+Starting sway itself, presumably.
