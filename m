@@ -1,27 +1,36 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/matrix: write manual section
-Date: Fri, 15 Mar 2019 17:55:21 +0000
-Message-ID: <57699.rc266089039@nixpkgs.nixlore.dev>
-In-Reply-To: <57699.patch.ef52869ef1e0@nixpkgs.nixlore.dev>
-References: <57699@nixpkgs.nixlore.dev> <57699.patch.ef52869ef1e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] vala updates
+Date: Fri, 15 Mar 2019 17:55:40 +0000
+Message-ID: <57709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57699#discussion_r266089039
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57709
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/configuration/matrix.xml b/nixos/doc/manual/configuration/matrix.xml
-> @@ -0,0 +1,183 @@
-> [...]
-> +      fqdn = let
-> +        join = hostName: domain: hostName + optionalString (domain != null) ".${domain}";
-> +        in join config.networking.hostName config.networking.domain;
-> +
-> +    in {
-> +      networking = {
-> +        hostName = "jellyfish";
-> +        domain = "nixos.org";
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/pull/57027
 
-There is no matrix server for nixos.org; so maybe replace by `myhostname` and `example.org`?
+I feel like we have maybe one too many compiler versions here, so I'd like to know which one would be acceptable for removal.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57709
+base-commit: d22aeb0c4393354b0060c172d24ad86308f9299e
