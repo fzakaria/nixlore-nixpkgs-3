@@ -1,18 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/virtualbox: add swap file
-Date: Fri, 15 Mar 2019 18:53:17 +0000
-Message-ID: <57557.c473403747@nixpkgs.nixlore.dev>
-In-Reply-To: <57557@nixpkgs.nixlore.dev>
-References: <57557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Go: 1.11.5 -> 1.11.6 and 1.12 -> 1.12.1
+Date: Fri, 15 Mar 2019 19:00:27 +0000
+Message-ID: <57711.c473405974@nixpkgs.nixlore.dev>
+In-Reply-To: <57711@nixpkgs.nixlore.dev>
+References: <57711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57557#issuecomment-473403747
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57711#issuecomment-473405974
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> though I think 2Gb should be enough. 
-
-I agree, and believe it's generally better to give VMs only a small amount of local swap space.
-If they use more than that you can assign them more memory, that's what ballooning and overcommiting are for...
+@GrahamcOfBorg build go_1_11 go_1_12 jx pet docker
