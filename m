@@ -1,37 +1,34 @@
-From: "terlar" <terlar@users.noreply.github.com>
+From: "Terje Larsen" <terlar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.google-auth-oauthlib: init at 0.2.0
-Date: Fri, 15 Mar 2019 17:29:43 +0000
-Message-ID: <57705@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add terlar
+Date: Fri, 15 Mar 2019 17:29:44 +0000
+Message-ID: <57705.patch.683f02ecd217@nixpkgs.nixlore.dev>
+In-Reply-To: <57705@nixpkgs.nixlore.dev>
+References: <57705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57705/commits/683f02ecd21721632a77948232d3cd79cebb8af3
 X-GitHub-Login: terlar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I had this in my overlays and since there are other people using it I thought I would contribute it here.
-
-fixes #57022
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57705
-base-commit: 4c2e0637c72371347a30bd946d9a711bdd9953e0
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 268c8ef16a39..bcb94ab5d60a 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -4683,6 +4683,11 @@
+     github = "teozkr";
+     name = "Teo Klestrup Röijezon";
+   };
++  terlar = {
++    email = "terlar@gmail.com";
++    github = "terlar";
++    name = "Terje Larsen";
++  };
+   teto = {
+     email = "mcoudron@hotmail.com";
+     github = "teto";
