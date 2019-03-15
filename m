@@ -1,29 +1,27 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wf-recorder: init at unstable-2019-03-12
-Date: Fri, 15 Mar 2019 02:26:10 +0000
-Message-ID: <57662.rc265831150@nixpkgs.nixlore.dev>
-In-Reply-To: <57662.patch.bc9d5b7bef77@nixpkgs.nixlore.dev>
-References: <57662@nixpkgs.nixlore.dev> <57662.patch.bc9d5b7bef77@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fix: csound-manual by using newer git revision
+Date: Fri, 15 Mar 2019 02:28:21 +0000
+Message-ID: <57663.rc265831442@nixpkgs.nixlore.dev>
+In-Reply-To: <57663.rc265828554@nixpkgs.nixlore.dev>
+References: <57663@nixpkgs.nixlore.dev> <57663.rc265828554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57662#discussion_r265831150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57663#discussion_r265831442
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/wf-recorder/default.nix b/pkgs/applications/video/wf-recorder/default.nix
-> @@ -0,0 +1,26 @@
+> diff --git a/pkgs/applications/audio/csound/csound-manual/default.nix b/pkgs/applications/audio/csound/csound-manual/default.nix
+> @@ -1,18 +1,19 @@
 > [...]
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "wf-recorder-${version}";
-> +  version = "2019-03-12";
-> +
+> -    url = "https://github.com/csound/manual/archive/${version}.tar.gz";
+> -    sha256 = "1v1scp468rnfbcajnp020kdj8zigimc2mbcwzxxqi8sf8paccdrp";
+> -  };
+>  
 > +  src = fetchFromGitHub {
-> +    owner = "ammen99";
-> +    repo = "wf-recorder";
+> +    owner = "csound";
+> +    repo = "manual";
+> +    rev = "3b0bdc83f9245261b4b85a57c3ed636d5d924a4f";
 
-```suggestion
-    repo = pname;
-```
+You don't need a release, there is already a tag for 6.12.0.
