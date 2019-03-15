@@ -1,15 +1,15 @@
 From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.vega_datasets: 0.5.0 -> 0.6.0
-Date: Fri, 15 Mar 2019 16:23:17 +0000
-Message-ID: <52083.closed.1552666997@nixpkgs.nixlore.dev>
-In-Reply-To: <52083@nixpkgs.nixlore.dev>
-References: <52083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pg_cron: 1.1.2 -> 1.1.3
+Date: Fri, 15 Mar 2019 16:29:04 +0000
+Message-ID: <52139.c473353938@nixpkgs.nixlore.dev>
+In-Reply-To: <52139@nixpkgs.nixlore.dev>
+References: <52139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52139#issuecomment-473353938
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+postgresql extensions were reorganized, closing so the bot will pick up the bump again
