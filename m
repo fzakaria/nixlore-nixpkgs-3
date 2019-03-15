@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wireguard-tools: 0.0.20190123 -> 0.0.20190227
-Date: Fri, 15 Mar 2019 22:01:38 +0000
-Message-ID: <57534.merged.1552687298@nixpkgs.nixlore.dev>
-In-Reply-To: <57534@nixpkgs.nixlore.dev>
-References: <57534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darktable: 2.6.0 -> 2.6.1
+Date: Fri, 15 Mar 2019 22:10:28 +0000
+Message-ID: <57224.merged.1552687828@nixpkgs.nixlore.dev>
+In-Reply-To: <57224@nixpkgs.nixlore.dev>
+References: <57224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57534
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57224
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eec84d5e849bc1e214b5baf12d1855f8b4ab6aee.
+Merged into master as 2e53b1ddaf4acc19e1500db59fb8cc0c01ca2fe8.
