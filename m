@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mycli fails to install
-Date: Fri, 15 Mar 2019 21:31:02 +0000
-Message-ID: <57093.closed.1552685462@nixpkgs.nixlore.dev>
-In-Reply-To: <57093@nixpkgs.nixlore.dev>
-References: <57093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wireguard-tools: 0.0.20190123 -> 0.0.20190227
+Date: Fri, 15 Mar 2019 21:47:38 +0000
+Message-ID: <57534.c473451537@nixpkgs.nixlore.dev>
+In-Reply-To: <57534@nixpkgs.nixlore.dev>
+References: <57534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57093
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57534#issuecomment-473451537
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@GrahamcOfBorg build wireguard-tools linuxPackages.wireguard
