@@ -1,103 +1,59 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freetype2: 2.9.1 -> 2.10.0
-Date: Fri, 15 Mar 2019 14:05:49 +0000
-Message-ID: <57696.patch.dd48bd53cf45@nixpkgs.nixlore.dev>
-In-Reply-To: <57696@nixpkgs.nixlore.dev>
-References: <57696@nixpkgs.nixlore.dev>
+Subject: mkl: incorrect install_name on Darwin
+Date: Fri, 15 Mar 2019 14:06:01 +0000
+Message-ID: <57697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57696/commits/dd48bd53cf458e0cffec28f7ef3ab763cb22b6e7
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57697
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-http://lists.nongnu.org/archive/html/freetype-announce/2019-03/msg00000.html
----
- pkgs/development/libraries/freetype/default.nix |  8 ++++----
- .../freetype/enable-subpixel-rendering.patch    | 17 ++++++++---------
- .../freetype/enable-table-validation.patch      | 12 +++++-------
- 3 files changed, 17 insertions(+), 20 deletions(-)
+## Issue description
 
-diff --git a/pkgs/development/libraries/freetype/default.nix b/pkgs/development/libraries/freetype/default.nix
-index 76df9514cf4a..4658ac049df9 100644
---- a/pkgs/development/libraries/freetype/default.nix
-+++ b/pkgs/development/libraries/freetype/default.nix
-@@ -13,8 +13,8 @@ let
-   inherit (stdenv.lib) optional optionalString;
- 
- in stdenv.mkDerivation rec {
--  name = "freetype-${version}";
--  version = "2.9.1";
-+  pname = "freetype";
-+  version = "2.10.0";
- 
-   meta = with stdenv.lib; {
-     description = "A font rendering engine";
-@@ -32,8 +32,8 @@ in stdenv.mkDerivation rec {
-   };
- 
-   src = fetchurl {
--    url = "mirror://savannah/freetype/${name}.tar.bz2";
--    sha256 = "0kg8w6qyiizlyzh4a8lpzslipcbv96hcg3rqqpnxba8ffbm8g3fv";
-+    url = "mirror://savannah/${pname}/${pname}-${version}.tar.bz2";
-+    sha256 = "01mybx78n3n9dhzylbrdy42wxdwfn8rp514qdkzjy6b5ij965k7w";
-   };
- 
-   propagatedBuildInputs = [ zlib bzip2 libpng ]; # needed when linking against freetype
-diff --git a/pkgs/development/libraries/freetype/enable-subpixel-rendering.patch b/pkgs/development/libraries/freetype/enable-subpixel-rendering.patch
-index 4f908343e8c1..6b3577eb4f02 100644
---- a/pkgs/development/libraries/freetype/enable-subpixel-rendering.patch
-+++ b/pkgs/development/libraries/freetype/enable-subpixel-rendering.patch
-@@ -1,13 +1,12 @@
--Index: freetype-2.7.1/include/freetype/config/ftoption.h
--===================================================================
----- freetype-2.7.1.orig/include/freetype/config/ftoption.h
--+++ freetype-2.7.1/include/freetype/config/ftoption.h
--@@ -122,7 +122,7 @@ FT_BEGIN_HEADER
--   /* This is done to allow FreeType clients to run unmodified, forcing     */
--   /* them to display normal gray-level anti-aliased glyphs.                */
--   /*                                                                       */
-+Index: freetype-2.10.0/include/freetype/config/ftoption.h
-+--- a/include/freetype/config/ftoption.h
-++++ b/include/freetype/config/ftoption.h
-+@@ -126,7 +126,7 @@ FT_BEGIN_HEADER
-+    * macro is not defined, FreeType offers alternative LCD rendering
-+    * technology that produces excellent output without LCD filtering.
-+    */
- -/* #define FT_CONFIG_OPTION_SUBPIXEL_RENDERING */
- +#define FT_CONFIG_OPTION_SUBPIXEL_RENDERING
-  
-  
--   /*************************************************************************/
-+   /**************************************************************************
-diff --git a/pkgs/development/libraries/freetype/enable-table-validation.patch b/pkgs/development/libraries/freetype/enable-table-validation.patch
-index 37419f14f40f..bd964c3342d8 100644
---- a/pkgs/development/libraries/freetype/enable-table-validation.patch
-+++ b/pkgs/development/libraries/freetype/enable-table-validation.patch
-@@ -1,20 +1,18 @@
--Index: freetype-2.7.1/modules.cfg
-+Index: freetype-2.10.0/modules.cfg
- ===================================================================
----- freetype-2.7.1.orig/modules.cfg
--+++ freetype-2.7.1/modules.cfg
--@@ -120,7 +120,7 @@ AUX_MODULES += cache
-+--- freetype-2.10.0.orig/modules.cfg
-++++ freetype-2.10.0/modules.cfg
-+@@ -120,6 +120,6 @@ AUX_MODULES += cache
-  # TrueType GX/AAT table validation.  Needs ftgxval.c below.
-  #
-- # No FT_CONFIG_OPTION_PIC support.
- -# AUX_MODULES += gxvalid
- +AUX_MODULES += gxvalid
-  
-  # Support for streams compressed with gzip (files with suffix .gz).
-  #
--@@ -143,7 +143,7 @@ AUX_MODULES += bzip2
-+@@ -143,6 +143,6 @@ AUX_MODULES += bzip2
-  # OpenType table validation.  Needs ftotval.c below.
-  #
-- # No FT_CONFIG_OPTION_PIC support.
- -# AUX_MODULES += otvalid
- +AUX_MODULES += otvalid
-  
+On Darwin, build `numpy` with `mkl` support fails with the following error message:
+```
+running install tests
+/private/var/folders/r2/zwnv7zsd4bd99mqkn4mhqxn800034l/T/nix-build-python3.7-numpy-1.16.1.drv-0/numpy-1.16.1/dist /private/var/folders/r2/zwnv7zsd4bd99mqkn4mhqxn800034l/T/nix-build-python3.7-numpy-1.16.1.drv-0/numpy-1.16.1
+Traceback (most recent call last):
+  File "/nix/store/hkc0b2xa80jwahgbpc1hnlizhn2fs79k-python3.7-numpy-1.16.1/lib/python3.7/site-packages/numpy/core/__init__.py", line 16, in <module>
+    from . import multiarray
+  File "/nix/store/hkc0b2xa80jwahgbpc1hnlizhn2fs79k-python3.7-numpy-1.16.1/lib/python3.7/site-packages/numpy/core/multiarray.py", line 12, in <module>
+    from . import overrides
+  File "/nix/store/hkc0b2xa80jwahgbpc1hnlizhn2fs79k-python3.7-numpy-1.16.1/lib/python3.7/site-packages/numpy/core/overrides.py", line 6, in <module>
+    from numpy.core._multiarray_umath import (
+ImportError: dlopen(/nix/store/hkc0b2xa80jwahgbpc1hnlizhn2fs79k-python3.7-numpy-1.16.1/lib/python3.7/site-packages/numpy/core/_multiarray_umath.cpython-37m-darwin.so, 2): Library not loaded: @rpath/libmkl_rt.dylib
+  Referenced from: /nix/store/hkc0b2xa80jwahgbpc1hnlizhn2fs79k-python3.7-numpy-1.16.1/lib/python3.7/site-packages/numpy/core/_multiarray_umath.cpython-37m-darwin.so
+  Reason: image not found
+```
+### Steps to reproduce
+
+Create the following overlay (as per the documentation):
+```
+self: super: {
+  python37 = super.python37.override {
+    packageOverrides = python-self: python-super: {
+      numpy = python-super.numpy.override {
+        blas = super.pkgs.mkl;
+      };
+    };
+  };
+}
+```
+and then build the package:
+```
+nix-build '<nixpkgs>' -A python3Packages.numpy
+```
+## Technical details
+
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 18.2.0, macOS 10.14.3`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2`
+ - channels(smaret): `"nixpkgs-19.03pre170546.0f43790d2ce"`
+ - nixpkgs: `/nix/store/pinfra2z615k0452ya61daqcdg9vxidm-master.tar.gz`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/57697
