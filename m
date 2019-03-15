@@ -1,22 +1,38 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sway: Optimal NixOS integration
-Date: Fri, 15 Mar 2019 19:31:33 +0000
-Message-ID: <57602.c473414738@nixpkgs.nixlore.dev>
-In-Reply-To: <57602@nixpkgs.nixlore.dev>
-References: <57602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/icingaweb2: Replace most options with toINI
+Date: Fri, 15 Mar 2019 19:38:56 +0000
+Message-ID: <57716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57602#issuecomment-473414738
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57716
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Useful software (for Wayland in general) in nixpkgs:
-> wallutils
+###### Motivation for this change
 
-Don't see it in nixpkgs.
+@Infinisil asked me in the original PR (#55957) to reduce the number of options.
+I hope this does it.
 
-> systemd integration (user units) - WIP: #54627 (comment)
+cc @ryantm
 
-What benefits it brings? sway is capable to run applications on start by itself.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57716
+base-commit: 6815e3c72ea3ffb1bb43f7a06eb60463f3e06340
