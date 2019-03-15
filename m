@@ -1,21 +1,41 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/manual: document auto-login
-Date: Fri, 15 Mar 2019 14:03:10 +0000
-Message-ID: <57561.c473297820@nixpkgs.nixlore.dev>
-In-Reply-To: <57561@nixpkgs.nixlore.dev>
-References: <57561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freetype2: 2.9.1 -> 2.10.0
+Date: Fri, 15 Mar 2019 14:05:48 +0000
+Message-ID: <57696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57561#issuecomment-473297820
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57696
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do we really want to duplicate every option in the manual itself? Domen’s suggestion sounds better to me:
+###### Motivation for this change
 
-> Issue tracker is good. I think these docs should be in autoLogin.enable description
+http://lists.nongnu.org/archive/html/freetype-announce/2019-03/msg00000.html
 
-Also, would not it be better to improve the option defaults as described in the issue?
+Rendering fonts like it's 2019 \o/.
 
-> If only one displayManager and one windowManager is enabled, I'd expect the defaults to be set to automatically. The setup above seems unnecessarily verbose.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Built and tested a few desktops apps (GTK3, soon QT5).
+
+So far so good :).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57696
+base-commit: 1e0661cd60269f6910285997485a50215e226e19
