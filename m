@@ -1,15 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] modemmanager: 1.7.990 -> 1.10.0
-Date: Fri, 15 Mar 2019 14:23:54 +0000
-Message-ID: <57689.c473305381@nixpkgs.nixlore.dev>
-In-Reply-To: <57689@nixpkgs.nixlore.dev>
-References: <57689@nixpkgs.nixlore.dev>
+Date: Fri, 15 Mar 2019 14:26:23 +0000
+Message-ID: <57689.rc266003435@nixpkgs.nixlore.dev>
+In-Reply-To: <57689.patch.cb962e829cc9@nixpkgs.nixlore.dev>
+References: <57689@nixpkgs.nixlore.dev> <57689.patch.cb962e829cc9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57689#issuecomment-473305381
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57689#discussion_r266003435
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Think I did all the things, just need to verify that we actually fixed https://github.com/NixOS/nixpkgs/issues/41055 by linking the service relatively.
+> diff --git a/pkgs/tools/networking/modem-manager/default.nix b/pkgs/tools/networking/modem-manager/default.nix
+> @@ -1,56 +1,48 @@
+> [...]
+> +  preCheck = ''
+> +    export G_TEST_DBUS_DAEMON="${dbus.daemon}/bin/dbus-daemon"
+> +  '';
+> +
+> +  doCheck = true;
+>  
+>    preInstall = ''
+>      mkdir -p $out/etc/systemd/system
+
+Do we still need this?
