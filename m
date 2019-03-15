@@ -1,17 +1,15 @@
-From: "florianjacob" <florianjacob@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/postgresql: add ensureDatabases & ensureUsers options
-Date: Fri, 15 Mar 2019 16:03:09 +0000
-Message-ID: <56720.c473344204@nixpkgs.nixlore.dev>
-In-Reply-To: <56720@nixpkgs.nixlore.dev>
-References: <56720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eccodes: 2.10.0 -> 2.12.0
+Date: Fri, 15 Mar 2019 16:04:36 +0000
+Message-ID: <56633.merged.1552665876@nixpkgs.nixlore.dev>
+In-Reply-To: <56633@nixpkgs.nixlore.dev>
+References: <56633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56720#issuecomment-473344204
-X-GitHub-Login: florianjacob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56633
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd personally be very cautious regarding the unified frontend to both databases, as whatever differences the two databases have or will develop in the future might bite us, similar to the issues with `networking.interfaces` backed by either systemd-networkd or the scripted backend.
-
-I'd focus more on two separate, well-designed frontends for each database type, but them being as similar as possible, and think later whether we can combine those interfaces under a common umbrella somehow. Though I have to say I don't have enough postgresql experience to really be able to tell how different they behave, might work out well in this specific case.
+Merged into master as 485035dda0a9ade4ec682d3772953ac6110251a2.
