@@ -1,27 +1,27 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] modemmanager: 1.7.990 -> 1.10.0
-Date: Fri, 15 Mar 2019 12:27:40 +0000
-Message-ID: <57689.rc265960171@nixpkgs.nixlore.dev>
-In-Reply-To: <57689.patch.fd5c74c25c7c@nixpkgs.nixlore.dev>
-References: <57689@nixpkgs.nixlore.dev> <57689.patch.fd5c74c25c7c@nixpkgs.nixlore.dev>
+Date: Fri, 15 Mar 2019 12:36:33 +0000
+Message-ID: <57689.rc265962625@nixpkgs.nixlore.dev>
+In-Reply-To: <57689.patch.cb962e829cc9@nixpkgs.nixlore.dev>
+References: <57689@nixpkgs.nixlore.dev> <57689.patch.cb962e829cc9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57689#discussion_r265960171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57689#discussion_r265962625
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libqmi/default.nix b/pkgs/development/libraries/libqmi/default.nix
-> @@ -1,23 +1,36 @@
+> diff --git a/pkgs/tools/networking/modem-manager/default.nix b/pkgs/tools/networking/modem-manager/default.nix
+> @@ -1,38 +1,37 @@
 > [...]
-> +    sha256 = "09w20dsgr16bgbqw5ds7r6j2s6ihwyalh9zpbjhcn7cvm0afbwgi";
->    };
+>      "--localstatedir=/var"
+> -    "--with-suspend-resume=systemd"
+> +    "--with-systemd-suspend-resume"
+> +    "--with-systemd-journal"
+>    ];
 >  
->    outputs = [ "out" "dev" "devdoc" ];
->  
-> -  preBuild = ''
-> +  preConfigure = ''
->      patchShebangs .
+> -  installFlags = [ "DESTDIR=\${out}" ];
+> +  installFlags = [ "DESTDIR=${placeholder ''out''}" ];
 
-This should be more specific to avoid overpatching (not sure if this is actually a problem) and make reasoning about this cleaner. Also, this is usually done in `postPatch`.
+We would want to avoid this as described in https://github.com/NixOS/nixpkgs/pull/51382#issuecomment-443504896 (even if we keep the wrong service name for now).
