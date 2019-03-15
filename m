@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitcoinarmory: fix build
-Date: Fri, 15 Mar 2019 17:11:45 +0000
-Message-ID: <57674.merged.1552669905@nixpkgs.nixlore.dev>
-In-Reply-To: <57674@nixpkgs.nixlore.dev>
-References: <57674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] modemmanager: 1.7.990 -> 1.10.0
+Date: Fri, 15 Mar 2019 17:13:05 +0000
+Message-ID: <57689.c473370036@nixpkgs.nixlore.dev>
+In-Reply-To: <57689@nixpkgs.nixlore.dev>
+References: <57689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57674
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57689#issuecomment-473370036
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7251fc2d4599770a7bf58de8d41f98b907dae829.
+Still see the issue described at https://github.com/NixOS/nixpkgs/issues/41055#issuecomment-394640702 so I'm not going to link it relatively.
