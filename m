@@ -1,27 +1,18 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/mysql: specify option types, add tests
-Date: Fri, 15 Mar 2019 14:02:33 +0000
-Message-ID: <57550.rc265993220@nixpkgs.nixlore.dev>
-In-Reply-To: <57550.patch.5bec5e8cb159@nixpkgs.nixlore.dev>
-References: <57550@nixpkgs.nixlore.dev> <57550.patch.5bec5e8cb159@nixpkgs.nixlore.dev>
+Subject: Re: mycli fails to install
+Date: Fri, 15 Mar 2019 14:16:01 +0000
+Message-ID: <57093.c473302439@nixpkgs.nixlore.dev>
+In-Reply-To: <57093@nixpkgs.nixlore.dev>
+References: <57093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57550#discussion_r265993220
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57093#issuecomment-473302439
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
-> @@ -134,6 +154,36 @@ in
-> [...]
-> +
-> +                For more information on how to specify the target
-> +                and on which privileges exist, see the
-> +                <link xlink:href="https://mariadb.com/kb/en/library/grant/">GRANT syntax</link>.
-> +                The attributes are used as `GRANT ''${attrName} ON ''${attrValue}`.
-> +              '';
-> +              example = {
-> +                "database.*" = "ALL PRIVILEGES";
+We had the same problem with `pgcli` some days ago: #57402
 
-This needs `example = literalExample ''...` to show up correcly formatted in the docs
+There's a PR filed against upstream that should fix it: https://github.com/dbcli/mycli/pull/711
+I'll check if this fixes the Nix package as well.
