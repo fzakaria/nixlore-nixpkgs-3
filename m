@@ -1,35 +1,22 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Gnome 3.32
-Date: Fri, 15 Mar 2019 14:59:36 +0000
-Message-ID: <57027.c473319494@nixpkgs.nixlore.dev>
-In-Reply-To: <57027@nixpkgs.nixlore.dev>
-References: <57027@nixpkgs.nixlore.dev>
+Subject: Re: Zero Hydra Failures: 19.03 edition
+Date: Fri, 15 Mar 2019 15:37:17 +0000
+Message-ID: <56826.c473334156@nixpkgs.nixlore.dev>
+In-Reply-To: <56826@nixpkgs.nixlore.dev>
+References: <56826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57027#issuecomment-473319494
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56826#issuecomment-473334156
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-dconf fails tests on aarch64, just disable them there perhaps?
+@lheckemann @samueldr instructions above say
 
-edit: gobject-introspection too, same failure mode:
+> Create a PR containing the fix against the release-19.03 branch (or staging-19.03 if it causes a mass rebuild) 
 
-TypeError: can only concatenate str (not "bytes") to str
-> Traceback (most recent call last):
-  File "/nix/store/3a8pwr7fn3vapya7hhjf0b6k0qk3q3nl-meson-0.49.1/lib/python3.7/site-packages/mesonbuild/mesonmain.py", line 112, in run
-    return options.run_func(options)
-  File "/nix/store/3a8pwr7fn3vapya7hhjf0b6k0qk3q3nl-meson-0.49.1/lib/python3.7/site-packages/mesonbuild/mtest.py", line 805, in run
-    return th.doit()
-  File "/nix/store/3a8pwr7fn3vapya7hhjf0b6k0qk3q3nl-meson-0.49.1/lib/python3.7/site-packages/mesonbuild/mtest.py", line 555, in doit
-    self.run_tests(tests)
-  File "/nix/store/3a8pwr7fn3vapya7hhjf0b6k0qk3q3nl-meson-0.49.1/lib/python3.7/site-packages/mesonbuild/mtest.py", line 715, in run_tests
-    self.drain_futures(futures)
-  File "/nix/store/3a8pwr7fn3vapya7hhjf0b6k0qk3q3nl-meson-0.49.1/lib/python3.7/site-packages/mesonbuild/mtest.py", line 732, in drain_futures
-    self.print_stats(numlen, tests, name, result.result(), i)
-  File "/nix/store/3a8pwr7fn3vapya7hhjf0b6k0qk3q3nl-meson-0.49.1/lib/python3.7/site-packages/mesonbuild/mtest.py", line 505, in print_stats
-    result_str += "\n\n" + result.get_log()
-  File "/nix/store/3a8pwr7fn3vapya7hhjf0b6k0qk3q3nl-meson-0.49.1/lib/python3.7/site-packages/mesonbuild/mtest.py", line 178, in get_log
-    res += self.stde
-TypeError: can only concatenate str (not "bytes") to str
+I thought our usual practice was to apply fixes to master first and backport them - at least if it's broken on master as well. Looks like most people still do it that way. 
+Has the recommended workflow changed for this release? If not, I suggest to clarify the instructions.
+
+(Asking this because I just realized I merged a PR that followed the above instruction, and now I have to "forward-port" it to master)
