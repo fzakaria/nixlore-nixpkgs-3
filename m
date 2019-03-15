@@ -1,15 +1,15 @@
-From: "smaret" <smaret@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mkl: incorrect install_name on Darwin
-Date: Fri, 15 Mar 2019 14:08:44 +0000
-Message-ID: <57697.c473299805@nixpkgs.nixlore.dev>
-In-Reply-To: <57697@nixpkgs.nixlore.dev>
-References: <57697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitea: Add support for the REQUIRE_SIGNIN_VIEW option
+Date: Fri, 15 Mar 2019 14:08:59 +0000
+Message-ID: <57671.c473299862@nixpkgs.nixlore.dev>
+In-Reply-To: <57671@nixpkgs.nixlore.dev>
+References: <57671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57697#issuecomment-473299805
-X-GitHub-Login: smaret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57671#issuecomment-473299862
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @costrouc @FRidh
+@aanderse Yeah it would be a good candidate, but so would lots of other services and PRs. I'd rather focus on writing an RFC for it, which I already started with.
