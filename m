@@ -1,67 +1,28 @@
-From: "stefano-m" <stefano-m@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libseccomp: update to 2.4.0 to fix a security bug (incorrect generation of syscall argument filters)
-Date: Fri, 15 Mar 2019 23:58:48 +0000
-Message-ID: <57734@nixpkgs.nixlore.dev>
+Subject: Re: kodiPlain.aarch64-linux failing to build on aarch64 on master and release-18.09
+Date: Fri, 15 Mar 2019 23:59:06 +0000
+Message-ID: <57733.c473476316@nixpkgs.nixlore.dev>
+In-Reply-To: <57733@nixpkgs.nixlore.dev>
+References: <57733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57734
-X-GitHub-Login: stefano-m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57733#issuecomment-473476316
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[EDIT] Cc: @grahamc @fpletz @domenkozar (NixOS securiy team https://nixos.org/nixos/security.html)
+https://hydra.nixos.org/build/89032524 was the first failing build on release-18.09. The changes since the last successful build are all JDK/JRE related: https://paste.debian.net/1073300/
 
-## Issue description
+[kodiPlain's build error](https://hydra.nixos.org/build/89032524/nixlog/1) suggests a problem with Freetype:
 
-The current version of libseccomp at the time of writing is 2.3.3 for both the 18.09 and unstable channels.
+    build/video/video.a(Teletext.cpp.o):Teletext.cpp:function CTeletextDecoder::EndDecoder(): error: undefined reference to 'FTC_Manager_Done'
+    build/video/video.a(Teletext.cpp.o):Teletext.cpp:function CTeletextDecoder::RenderCharIntern(TextRenderInfo_t*, int, TextPageAttr_t*, int, int): error: undefined reference to 'FTC_SBitCache_Lookup'
 
-Quoting https://seclists.org/oss-sec/2019/q1/179 (emphasis mine)
+and I see that from that log file that cmake has managed to grab freetype from the JRE (unexpected!):
 
-> libseccomp: incorrect generation of syscall argument filters
->
-> Jann Horn (CC'd) identified a problem in current versions of
-libseccomp where the library did not correctly generate 64-bit syscall
-argument comparisons using the arithmetic operators (LT, GT, LE, GE).
-Jann has done a search using codesearch.debian.net and it would appear
-that only **systemd** and **Tor** are using libseccomp in such a way as to
-trigger the bad code.  In the case of systemd this appears to affect
-the socket address family and scheduling class filters.  In the case
-of Tor it appears that the bad filters could impact the memory
-addresses passed to mprotect(2).
->
-> The libseccomp v2.4.0 release fixes this problem, and should be a
-direct drop-in replacement for previous v2.x releases.  Due the
-complexity, and associated risk, of backporting the fix to the v2.3.x
-release stream, I've made the difficult decision not to backport the
-fix.  Further, I'm not aware of any workarounds for this issue.
-Adminstrators and distros are strongly encouraged to upgrade to
-libseccomp v2.4.0 as soon as possible.
-> 
-> The related GitHub issue, complete with a brief discussion of the
-problem and a list of the assocated patches can be found at the link
-below:
-> 
-> * https://github.com/seccomp/libseccomp/issues/139
->
-> The libseccomp v2.4.0 release can be found at the link below:
->
-> * https://github.com/seccomp/libseccomp/releases/tag/v2.4.0
+    -- Found FreeType: /nix/store/3vslpb5ksghr02vb58vvpv2c3hv1ig32-adoptopenjdk-jre-hotspot-bin-11.0.2/lib/libfreetype.so (found version "22.0.16") 
 
-### Steps to reproduce
+Compare that to [kodiPlain's last successful build log](https://hydra.nixos.org/build/88979570/log), in which cmake found freetype from freetype (as expected):
 
-N/A
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.105, NixOS, 18.09.2327.37694c8cc0e (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2`
- - channels(root): `"nixos-18.09.2327.37694c8cc0e"`
- - channels(user): `"unstable-19.09pre172038.5d3fd3674a6"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/57734
+    -- Found FreeType: /nix/store/p14jcjs9ij0jfd9pgyq7gxpdl8k1kgj1-freetype-2.9/lib/libfreetype.so (found version "22.0.16")
