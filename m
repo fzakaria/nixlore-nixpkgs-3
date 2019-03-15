@@ -1,27 +1,16 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos: Add 'confinement' options to systemd.services
-Date: Fri, 15 Mar 2019 02:25:47 +0000
-Message-ID: <57519.rc265831110@nixpkgs.nixlore.dev>
-In-Reply-To: <57519.rc265815991@nixpkgs.nixlore.dev>
-References: <57519@nixpkgs.nixlore.dev> <57519.rc265815991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] WIP: firefox/wrapper.nix: make firefox wrapper configurable by the user
+Date: Fri, 15 Mar 2019 02:31:02 +0000
+Message-ID: <57554.c473136084@nixpkgs.nixlore.dev>
+In-Reply-To: <57554@nixpkgs.nixlore.dev>
+References: <57554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57519#discussion_r265831110
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57554#issuecomment-473136084
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/systemd-confinement.nix b/nixos/modules/security/systemd-confinement.nix
-> @@ -0,0 +1,192 @@
-> [...]
-> +            <refentrytitle>system</refentrytitle>
-> +            <manvolnum>3</manvolnum>
-> +          </citerefentry> library function to execute commands.
-> +        '';
-> +      };
-> +
-> +      options.confinement.mode = lib.mkOption {
-> +        type = types.enum [ "full-apivfs" "chroot-only" ];
-
-Alright this sounds more reasonable then.
+Ok, I ended up adding the docs to [package-notes.xml](https://github.com/NixOS/nixpkgs/blob/master/doc/package-notes.xml). But we really need a separate manual for packages / package options.
+Or user docs in general...
