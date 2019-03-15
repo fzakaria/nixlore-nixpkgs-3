@@ -1,19 +1,26 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "edude03" <edude03@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/manual: clarify declarative packages section
-Date: Fri, 15 Mar 2019 05:51:53 +0000
-Message-ID: <57617.r214874737@nixpkgs.nixlore.dev>
-In-Reply-To: <57617@nixpkgs.nixlore.dev>
-References: <57617@nixpkgs.nixlore.dev>
+Subject: darwin: telepresence doesn't build due to fuse dependency
+Date: Fri, 15 Mar 2019 06:08:21 +0000
+Message-ID: <57680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57617#pullrequestreview-214874737
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57680
+X-GitHub-Login: edude03
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Issue description
+Like #36346, telepresence doesn't build on darwin due to the `sshfs-fuse` dependency. Presumably, this could be resolved if we could package osxfuse. 
 
-Looks OK to me, I wish @AMDphreak have verified that this indeed clarifies section.
+### Steps to reproduce
 
-Reviewed-by: danbst <danbst@users.noreply.github.com>
+
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/57680
