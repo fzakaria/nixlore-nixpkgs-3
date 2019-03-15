@@ -1,15 +1,15 @@
-From: "JonathanReeve" <JonathanReeve@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: New package: nltk data?
-Date: Fri, 15 Mar 2019 18:32:18 +0000
-Message-ID: <56094.c473397194@nixpkgs.nixlore.dev>
-In-Reply-To: <56094@nixpkgs.nixlore.dev>
-References: <56094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mesa: build with meson
+Date: Fri, 15 Mar 2019 18:50:17 +0000
+Message-ID: <56199.c473402849@nixpkgs.nixlore.dev>
+In-Reply-To: <56199@nixpkgs.nixlore.dev>
+References: <56199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56094#issuecomment-473397194
-X-GitHub-Login: JonathanReeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56199#issuecomment-473402849
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh or @rvl, maybe one of you could give this a shot?
+Thanks for this @eadwu. I'll adapt my changes in #57562 to just change libdrm over to meson, since your changes here look cleaner and more comprehensive than my mesa changes.
