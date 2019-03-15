@@ -1,46 +1,54 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] pubs: fix test broken by PyYAML 5.1
-Date: Fri, 15 Mar 2019 10:12:37 +0000
-Message-ID: <57688.patch.32f6b9f3bd1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] python3.pkgs.Nikola: remove pyyaml dependency
+Date: Fri, 15 Mar 2019 10:12:38 +0000
+Message-ID: <57688.patch.4a61c6975f2b@nixpkgs.nixlore.dev>
 In-Reply-To: <57688@nixpkgs.nixlore.dev>
 References: <57688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57688/commits/32f6b9f3bd1ea656611501a37ea48f8975eb8eab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57688/commits/4a61c6975f2b80ca723bbfc3dc826b9830177042
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+See https://github.com/getnikola/nikola/pull/3223.
 ---
- pkgs/tools/misc/pubs/default.nix | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/Nikola/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/misc/pubs/default.nix b/pkgs/tools/misc/pubs/default.nix
-index fcf67870e878..4e840957ce32 100644
---- a/pkgs/tools/misc/pubs/default.nix
-+++ b/pkgs/tools/misc/pubs/default.nix
-@@ -11,11 +11,18 @@ python3Packages.buildPythonApplication rec {
-     sha256 = "16zwdqfbmlla6906g3a57a4nj8wnl11fq78r20qms717bzv211j0";
-   };
+diff --git a/pkgs/development/python-modules/Nikola/default.nix b/pkgs/development/python-modules/Nikola/default.nix
+index 55c6c6ec95f0..06bcde602a7b 100644
+--- a/pkgs/development/python-modules/Nikola/default.nix
++++ b/pkgs/development/python-modules/Nikola/default.nix
+@@ -19,7 +19,6 @@
+ , PyRSS2Gen
+ , Logbook
+ , blinker
+-, setuptools
+ , natsort
+ , requests
+ , piexif
+@@ -28,7 +27,6 @@
+ , jinja2
+ , Babel
+ , freezegun
+-, pyyaml
+ , toml
+ , notebook
+ , ruamel_yaml
+@@ -46,9 +44,11 @@ buildPythonPackage rec {
+   checkInputs = [ pytest pytestcov mock glibcLocales freezegun ];
  
--  # Fix for bibtexparser 1.1.0
--  patches = fetchpatch {
--    url = https://github.com/pubs/pubs/pull/185/commits/e58ae98b93b8364a07fd5f5f452ba88ad332c948.patch;
--    sha256 = "1n7zrk119v395jj8wqg8wlymc9l9pq3v752yy3kam9kflc0aashp";
--  };
-+  patches = [
-+    # Fix for bibtexparser 1.1.0
-+    (fetchpatch {
-+      url = https://github.com/pubs/pubs/pull/185/commits/e58ae98b93b8364a07fd5f5f452ba88ad332c948.patch;
-+      sha256 = "1n7zrk119v395jj8wqg8wlymc9l9pq3v752yy3kam9kflc0aashp";
-+    })
-+    # Fix test broken by PyYAML 5.1
-+    (fetchpatch {
-+      url = https://github.com/pubs/pubs/pull/194/commits/c3cb713ae76528eeeaaeb948fe319a76ab3934d8.patch;
-+      sha256 = "05as418m7wzs65839bb91b2jrs8l68z8ldcjcd9cn4b9fcgsf3rk";
-+    })
-+  ];
+   propagatedBuildInputs = [
+-    pygments pillow dateutil docutils Mako unidecode lxml Yapsy PyRSS2Gen
+-    Logbook blinker setuptools natsort requests piexif markdown phpserialize
+-    jinja2 doit Babel pyyaml toml notebook ruamel_yaml
++    # requirements.txt
++    doit pygments pillow dateutil docutils Mako markdown unidecode
++    lxml Yapsy PyRSS2Gen Logbook blinker natsort requests piexif Babel
++    # requirements-extras.txt
++    phpserialize jinja2 toml notebook ruamel_yaml
+   ];
  
-   propagatedBuildInputs = with python3Packages; [
-     argcomplete dateutil configobj feedparser bibtexparser pyyaml requests six beautifulsoup4
+   src = fetchPypi {
