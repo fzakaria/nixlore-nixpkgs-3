@@ -1,27 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fix: csound-manual by using newer git revision
-Date: Fri, 15 Mar 2019 21:02:47 +0000
-Message-ID: <57663.rc266145936@nixpkgs.nixlore.dev>
-In-Reply-To: <57663.rc265828554@nixpkgs.nixlore.dev>
-References: <57663@nixpkgs.nixlore.dev> <57663.rc265828554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.google-auth-oauthlib: init at 0.2.0
+Date: Fri, 15 Mar 2019 21:04:06 +0000
+Message-ID: <57705.rc266146279@nixpkgs.nixlore.dev>
+In-Reply-To: <57705.rc266092130@nixpkgs.nixlore.dev>
+References: <57705@nixpkgs.nixlore.dev> <57705.rc266092130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57663#discussion_r266145936
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57705#discussion_r266146279
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/csound/csound-manual/default.nix b/pkgs/applications/audio/csound/csound-manual/default.nix
-> @@ -1,18 +1,19 @@
+> diff --git a/pkgs/development/python-modules/google-auth-oauthlib/default.nix b/pkgs/development/python-modules/google-auth-oauthlib/default.nix
+> @@ -0,0 +1,38 @@
 > [...]
-> -    url = "https://github.com/csound/manual/archive/${version}.tar.gz";
-> -    sha256 = "1v1scp468rnfbcajnp020kdj8zigimc2mbcwzxxqi8sf8paccdrp";
-> -  };
->  
-> +  src = fetchFromGitHub {
-> +    owner = "csound";
-> +    repo = "manual";
-> +    rev = "3b0bdc83f9245261b4b85a57c3ed636d5d924a4f";
+> +    py.test
+> +  '';
+> +
+> +  meta = {
+> +    description = "Google Authentication Library: oauthlib integration";
+> +    homepage = https://github.com/GoogleCloudPlatform/google-auth-library-python-oauthlib;
+> +    license = lib.licenses.asl20;
+> +  };
 
-There are a lot of projects which don't have their tags edited on GitHub (only then it's considered a "release" by GitHub).
+You should do so in a separate commit.
