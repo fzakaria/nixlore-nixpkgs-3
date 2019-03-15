@@ -1,17 +1,33 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Trouble building eclipse 3.5.2 in old nixpkgs from 2010 (aside: referencing "expired" binary caches)
-Date: Fri, 15 Mar 2019 08:47:07 +0000
-Message-ID: <57666.c473204661@nixpkgs.nixlore.dev>
-In-Reply-To: <57666@nixpkgs.nixlore.dev>
-References: <57666@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dtc: 1.4.7 -> 1.5.0
+Date: Fri, 15 Mar 2019 09:01:19 +0000
+Message-ID: <57682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57666#issuecomment-473204661
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57682
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. Keeping all version in-tree would require some kind of policy for choosing the moment we give up on updating the deps.
+###### Motivation for this change
 
-2. Maybe if it is a problem only with `stdenv`, we should just document how to get the list of things to fetch, and how to prefetch them using a fresh Nixpkgs checkout?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57682
+base-commit: 66504c067147c5cde8f07d1efd173b03140246f0
