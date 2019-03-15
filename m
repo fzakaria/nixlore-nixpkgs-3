@@ -1,19 +1,34 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "rszibele" <rszibele@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Trouble building eclipse 3.5.2 in old nixpkgs from 2010 (aside: referencing "expired" binary caches)
-Date: Fri, 15 Mar 2019 12:58:31 +0000
-Message-ID: <57666.c473276013@nixpkgs.nixlore.dev>
-In-Reply-To: <57666@nixpkgs.nixlore.dev>
-References: <57666@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] netbeans: 8.2 -> 10.0
+Date: Fri, 15 Mar 2019 13:12:26 +0000
+Message-ID: <57691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57666#issuecomment-473276013
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57691
+X-GitHub-Login: rszibele
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@7c6f434c To be fair, currently the problem seems to be a matter of the old sha256 interface having been removed or somesuch / the cache being reorganized. Though in the theoretical case that sha256 is insecure I'm not sure what to do about that. 
+###### Motivation for this change
+Latest upstream version is 10.0 with JDK 11 support. The created `.desktop` file also didn't have any icon associated with it and meta information needed to be amended (license, homepage).
 
-I'd be quite happy if it was just a documentation problem, if it's a solution that's still reasonably viable for a user.
+###### Things done
 
-However currently what I did, was I had to run through the build process numerous times to collect the names of the failing fetches, and then google for the archives, and add them using `--add-fixed`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57691
+base-commit: 92ce24853dc64c25cb1a45c5b2b37da5b1342eab
