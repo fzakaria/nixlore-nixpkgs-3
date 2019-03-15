@@ -1,34 +1,38 @@
-From: "laMudri" <laMudri@users.noreply.github.com>
+From: "laMudri" <lamudri@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ibus-table: revert 1.9.21 -> 1.9.20
-Date: Fri, 15 Mar 2019 23:38:51 +0000
-Message-ID: <57732@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ibus-engines.table: 1.9.21 -> 1.9.20 [revert]
+Date: Fri, 15 Mar 2019 23:38:52 +0000
+Message-ID: <57732.patch.8364fde355c7@nixpkgs.nixlore.dev>
+In-Reply-To: <57732@nixpkgs.nixlore.dev>
+References: <57732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57732/commits/8364fde355c7aa7a8d46ba9ddd88ca7a8d5e3baa
 X-GitHub-Login: laMudri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Reverts the two commits of #53080, because of issue #56621.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/inputmethods/ibus-engines/ibus-table/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57732
-base-commit: ca494bf6c3881124ced632f7b4072e8d1cee0bd3
+diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-table/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-table/default.nix
+index 3f2ab1fc96a9..9b7895d614bc 100644
+--- a/pkgs/tools/inputmethods/ibus-engines/ibus-table/default.nix
++++ b/pkgs/tools/inputmethods/ibus-engines/ibus-table/default.nix
+@@ -5,13 +5,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "ibus-table-${version}";
+-  version = "1.9.21";
++  version = "1.9.20";
+ 
+   src = fetchFromGitHub {
+     owner  = "kaio";
+     repo   = "ibus-table";
+     rev    = version;
+-    sha256 = "1rswbhbfvir443mw3p7xw6calkpfss4fcgn8nhfnrbin49q6w1vm";
++    sha256 = "12rsbg8pfh567bd0n376qciclq5jr63h5gwcm54cs796bxls4w2j";
+   };
+ 
+   postPatch = ''
