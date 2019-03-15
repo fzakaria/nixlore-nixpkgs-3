@@ -1,15 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] pythonPackages.aplpy: init at 2.0.3
-Date: Fri, 15 Mar 2019 14:44:44 +0000
-Message-ID: <55711.c473313557@nixpkgs.nixlore.dev>
+Date: Fri, 15 Mar 2019 15:36:04 +0000
+Message-ID: <55711.merged.1552664164@nixpkgs.nixlore.dev>
 In-Reply-To: <55711@nixpkgs.nixlore.dev>
 References: <55711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55711#issuecomment-473313557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55711
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python3.pkgs.aplpy
+Merged into master as d50fe701af800b31c40d11769036d9230304c5ff.
