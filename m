@@ -1,15 +1,15 @@
-From: "petrkr" <petrkr@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Flexibee accounting system, initial commit
-Date: Fri, 15 Mar 2019 12:25:25 +0000
-Message-ID: <56336.c473266217@nixpkgs.nixlore.dev>
-In-Reply-To: <56336@nixpkgs.nixlore.dev>
-References: <56336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualbox: add warning for ineffective nixpkgs config
+Date: Fri, 15 Mar 2019 13:26:30 +0000
+Message-ID: <56322.c473284953@nixpkgs.nixlore.dev>
+In-Reply-To: <56322@nixpkgs.nixlore.dev>
+References: <56322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56336#issuecomment-473266217
-X-GitHub-Login: petrkr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56322#issuecomment-473284953
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Moved usr/share to root of package. Moved usr/bin to bin as hidden with postfix -wrapped (as makewrapper do). Rebased to latest master. Tested - works fine
+Ah yeah I made a mistake in showing the warnings code, it's a list of strings, not just a string, I didn't test this, was hoping you'd do it when changing the code.
