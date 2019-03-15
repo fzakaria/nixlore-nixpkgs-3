@@ -1,29 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] modemmanager: 1.7.990 -> 1.10.0
-Date: Fri, 15 Mar 2019 17:33:32 +0000
-Message-ID: <57689.rc266081009@nixpkgs.nixlore.dev>
-In-Reply-To: <57689.patch.005c3cffc15c@nixpkgs.nixlore.dev>
-References: <57689@nixpkgs.nixlore.dev> <57689.patch.005c3cffc15c@nixpkgs.nixlore.dev>
+Subject: Re: Trouble building eclipse 3.5.2 in old nixpkgs from 2010 (aside: referencing "expired" binary caches)
+Date: Fri, 15 Mar 2019 17:38:06 +0000
+Message-ID: <57666.c473378869@nixpkgs.nixlore.dev>
+In-Reply-To: <57666@nixpkgs.nixlore.dev>
+References: <57666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57689#discussion_r266081009
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57666#issuecomment-473378869
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libmbim/default.nix b/pkgs/development/libraries/libmbim/default.nix
-> @@ -1,21 +1,32 @@
-> [...]
-> +    libgudev
-> +    systemd
-> +  ];
-> +
-> +  doCheck = true;
->  
->    meta = with stdenv.lib; {
->      homepage = http://www.freedesktop.org/software/libmbim/;
-
-```suggestion
-    homepage = https://www.freedesktop.org/wiki/Software/libmbim/;
-```
+Well, I can only hope there are not additional fetching problems to arise… Otherwise I hoped this could be useful for triage, too. If I decide to continue in general, I will create specific issues.
