@@ -1,17 +1,21 @@
-From: "catern" <catern@users.noreply.github.com>
+From: "aaronjanse" <aaronjanse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rr: include gdb as a propagated input
-Date: Fri, 15 Mar 2019 14:39:44 +0000
-Message-ID: <57590.c473311542@nixpkgs.nixlore.dev>
-In-Reply-To: <57590@nixpkgs.nixlore.dev>
-References: <57590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/manual: document auto-login
+Date: Fri, 15 Mar 2019 14:55:18 +0000
+Message-ID: <57561.c473317752@nixpkgs.nixlore.dev>
+In-Reply-To: <57561@nixpkgs.nixlore.dev>
+References: <57561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57590#issuecomment-473311542
-X-GitHub-Login: catern
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57561#issuecomment-473317752
+X-GitHub-Login: aaronjanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-wrapProgram works but it would be even better if you could just patch the software to hardcode the path of gdb at build time. That would be more idiomatic Nix, would be slightly more reliable, and would remove the unnecessary shell script wrapper.
+Defaults being set automatically makes sense.
 
-Hopefully rr only actually has the string "gdb" in one place, which it uses to look gdb up on PATH; in which case you can just replace that string with the full Nix path.
+Of course auto-login is something that should be enabled manually.
+
+Unlike a lot of other options in the manual, I'd argue that auto-login is not something many users would know about. Therefore, unlike nginx etc, users would not know to look for it if it was not easily discoverable in the manual
+
+I think it's placement after the window manager & desktop environment section should make it very discoverable for new users.
