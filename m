@@ -1,47 +1,34 @@
-From: "Aria Edmonds" <aria@ar1as.space>
+From: "laMudri" <laMudri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obs-studio: 22.0.3 -> 23.0.2
-Date: Fri, 15 Mar 2019 23:23:39 +0000
-Message-ID: <57731.patch.2a2fe2bea471@nixpkgs.nixlore.dev>
-In-Reply-To: <57731@nixpkgs.nixlore.dev>
-References: <57731@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ibus-table: revert 1.9.21 -> 1.9.20
+Date: Fri, 15 Mar 2019 23:38:51 +0000
+Message-ID: <57732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57731/commits/2a2fe2bea47138862ee5127d3433932430335a5b
-X-GitHub-Login: ar1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57732
+X-GitHub-Login: laMudri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/obs-studio/default.nix | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+###### Motivation for this change
+Reverts the two commits of #53080, because of issue #56621.
 
-diff --git a/pkgs/applications/video/obs-studio/default.nix b/pkgs/applications/video/obs-studio/default.nix
-index 7211f9ff3d14..14e7c81aa5b8 100644
---- a/pkgs/applications/video/obs-studio/default.nix
-+++ b/pkgs/applications/video/obs-studio/default.nix
-@@ -36,22 +36,15 @@ let
-   optional = stdenv.lib.optional;
- in stdenv.mkDerivation rec {
-   name = "obs-studio-${version}";
--  version = "22.0.3";
-+  version = "23.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "jp9000";
-     repo = "obs-studio";
-     rev = "${version}";
--    sha256 = "0ri9qkqk3h71b1a5bwpjzqdr21bbmfqbykg48l779d20zln23n1i";
-+    sha256 = "1c0a5vy4h3qwz69qw3bydyk7r651ib5a9jna4yj6c25p3p9isdvp";
-   };
- 
--  patches = [
--    (fetchpatch {
--      url = "https://patch-diff.githubusercontent.com/raw/obsproject/obs-studio/pull/1557.diff";
--      sha256 = "162fnkxh2wyn6wrrm1kzv7c2mn96kx35vlmk2qwn1nqlifbpsfyq";
--    })
--  ];
--
-   nativeBuildInputs = [ cmake
-                         pkgconfig
-                       ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57732
+base-commit: ca494bf6c3881124ced632f7b4072e8d1cee0bd3
