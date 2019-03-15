@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] vala updates
-Date: Fri, 15 Mar 2019 18:10:49 +0000
-Message-ID: <57709.c473390243@nixpkgs.nixlore.dev>
-In-Reply-To: <57709@nixpkgs.nixlore.dev>
-References: <57709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/matrix: write manual section
+Date: Fri, 15 Mar 2019 18:19:18 +0000
+Message-ID: <57699.r215150986@nixpkgs.nixlore.dev>
+In-Reply-To: <57699@nixpkgs.nixlore.dev>
+References: <57699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57709#issuecomment-473390243
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57699#pullrequestreview-215150986
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream usually supports three most recent branches so ideally, we would not keep more than these. Personally, I would just keep the latest branch but elementary probably depends on the ancient version in Ubuntu LTS and we also have a lot of Vala abandonware, so we might not afford to drop that much yet.
+@florianjacob As this is a manual change only, I'm pretty sure it'll be OK to backport, so feel free to add a link to the 19.03 changelog :) I'll merge once the link is added and @pacien 's comments are addressed, thanks a lot!
