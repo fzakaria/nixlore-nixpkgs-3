@@ -1,27 +1,23 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] modemmanager: 1.7.990 -> 1.10.0
-Date: Fri, 15 Mar 2019 14:33:21 +0000
-Message-ID: <57689.rc266006462@nixpkgs.nixlore.dev>
-In-Reply-To: <57689.rc266003435@nixpkgs.nixlore.dev>
-References: <57689@nixpkgs.nixlore.dev> <57689.rc266003435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] odyssey: init at 2019-03-12
+Date: Fri, 15 Mar 2019 14:36:26 +0000
+Message-ID: <57576.rc266007869@nixpkgs.nixlore.dev>
+In-Reply-To: <57576.rc265836115@nixpkgs.nixlore.dev>
+References: <57576@nixpkgs.nixlore.dev> <57576.rc265836115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57689#discussion_r266006462
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57576#discussion_r266007869
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/modem-manager/default.nix b/pkgs/tools/networking/modem-manager/default.nix
-> @@ -1,56 +1,48 @@
-> [...]
-> +  preCheck = ''
-> +    export G_TEST_DBUS_DAEMON="${dbus.daemon}/bin/dbus-daemon"
-> +  '';
+> diff --git a/pkgs/tools/misc/odyssey/default.nix b/pkgs/tools/misc/odyssey/default.nix
+> @@ -0,0 +1,28 @@
+> +{ stdenv, fetchFromGitHub, cmake, openssl }:
 > +
-> +  doCheck = true;
->  
->    preInstall = ''
->      mkdir -p $out/etc/systemd/system
+> +stdenv.mkDerivation rec {
+> +  pname = "odyssey";
+> +  version = "2019-03-12";
 
-No, dropped it
+Fixed. I didn't know about this, thanks!
