@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sbot: init at 9d686ee70c6b2073da626fa08e38a8e988b5c5b4
-Date: Wed, 27 Feb 2019 15:44:08 +0000
-Message-ID: <21809.closed.1551282248@nixpkgs.nixlore.dev>
-In-Reply-To: <21809@nixpkgs.nixlore.dev>
-References: <21809@nixpkgs.nixlore.dev>
+Subject: Re: Raspberry Pi 3 Support
+Date: Fri, 15 Mar 2019 09:20:30 +0000
+Message-ID: <22014.c473214106@nixpkgs.nixlore.dev>
+In-Reply-To: <22014@nixpkgs.nixlore.dev>
+References: <22014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21809
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22014#issuecomment-473214106
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Hey, did anyone knows how to enable overlays with the upstream kernel?
