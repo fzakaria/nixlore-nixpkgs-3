@@ -1,44 +1,47 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] libmbim: 1.16.2 -> 1.18.0
-Date: Fri, 15 Mar 2019 12:08:27 +0000
-Message-ID: <57689.patch.005c3cffc15c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] libqmi: 1.20.2 -> 1.22.2
+Date: Fri, 15 Mar 2019 12:08:28 +0000
+Message-ID: <57689.patch.fd5c74c25c7c@nixpkgs.nixlore.dev>
 In-Reply-To: <57689@nixpkgs.nixlore.dev>
 References: <57689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57689/commits/005c3cffc15c1f15bb72d9bef25002f8027ca1c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57689/commits/fd5c74c25c7cf7f1ac0a898c95940db3e29c7f2e
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/libraries/libmbim/default.nix | 31 +++++++++++++------
- 1 file changed, 21 insertions(+), 10 deletions(-)
+Drop --enable-mbim-qmux because we have libmbim >= 1.14.0 [0]
 
-diff --git a/pkgs/development/libraries/libmbim/default.nix b/pkgs/development/libraries/libmbim/default.nix
-index 17632c678c46..021cfbb1bb48 100644
---- a/pkgs/development/libraries/libmbim/default.nix
-+++ b/pkgs/development/libraries/libmbim/default.nix
-@@ -1,24 +1,35 @@
--{ stdenv, fetchurl, pkgconfig, glib, python, udev, libgudev }:
-+{ stdenv, fetchurl, pkgconfig, glib, python3, systemd, libgudev }:
+[0]: https://gitlab.freedesktop.org/mobile-broadband/libqmi/blob/1.16.0/NEWS#L5
+---
+ pkgs/development/libraries/libqmi/default.nix | 31 ++++++++++++-------
+ 1 file changed, 20 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/libraries/libqmi/default.nix b/pkgs/development/libraries/libqmi/default.nix
+index 99383fe6450c..083b5c8bc851 100644
+--- a/pkgs/development/libraries/libqmi/default.nix
++++ b/pkgs/development/libraries/libqmi/default.nix
+@@ -1,26 +1,35 @@
+-{ stdenv, fetchurl, pkgconfig, glib, python, libgudev, libmbim }:
++{ stdenv, fetchurl, pkgconfig, glib, python3, libgudev, libmbim }:
  
  stdenv.mkDerivation rec {
--  name = "libmbim-1.16.2";
-+  pname = "libmbim";
-+  version = "1.18.0";
+-  name = "libqmi-1.20.2";
++  pname = "libqmi";
++  version = "1.22.2";
  
    src = fetchurl {
--    url = "https://www.freedesktop.org/software/libmbim/${name}.tar.xz";
--    sha256 = "0qmjvjbgs9m8qsaiq5arikzglgaas9hh1968bi7sy3905kp4yjgb";
-+    url = "https://www.freedesktop.org/software/libmbim/${pname}-${version}.tar.xz";
-+    sha256 = "10mjjy860aakfd3h1yaj9l1jw816amrpwmyqlx37j21xv0l03x3c";
+-    url = "https://www.freedesktop.org/software/libqmi/${name}.tar.xz";
+-    sha256 = "0i6aw8jyxv84d5x8lj2g9lb8xxf1dyad8n3q0kw164pyig55jd67";
++    url = "https://www.freedesktop.org/software/libqmi/${pname}-${version}.tar.xz";
++    sha256 = "09w20dsgr16bgbqw5ds7r6j2s6ihwyalh9zpbjhcn7cvm0afbwgi";
    };
  
-   outputs = [ "out" "dev" "man" ];
+   outputs = [ "out" "dev" "devdoc" ];
  
--  preConfigure = ''
+-  preBuild = ''
 -    patchShebangs .
 -  '';
 +  configureFlags = [
@@ -46,23 +49,24 @@ index 17632c678c46..021cfbb1bb48 100644
 +  ];
  
 -  nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ glib udev libgudev python ];
+-  buildInputs = [ glib python libgudev libmbim ];
 +  nativeBuildInputs = [
 +    pkgconfig
 +    python3
 +  ];
-+
+ 
+-  configureFlags = ["--enable-mbim-qmux" ];
 +  buildInputs = [
 +    glib
 +    libgudev
-+    systemd
++    libmbim
 +  ];
 +
 +  doCheck = true;
  
    meta = with stdenv.lib; {
--    homepage = http://www.freedesktop.org/software/libmbim/;
-+    homepage = https://www.freedesktop.org/wiki/Software/libmbim/;
-     description = "Library for talking to WWAN modems and devices which speak the Mobile Interface Broadband Model (MBIM) protocol";
+-    homepage = http://www.freedesktop.org/wiki/Software/libqmi/;
++    homepage = https://www.freedesktop.org/wiki/Software/libqmi/;
+     description = "Modem protocol helper library";
      platforms = platforms.linux;
      license = licenses.gpl2;
