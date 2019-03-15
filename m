@@ -1,17 +1,27 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] nixos: Add 'confinement' options to systemd.services
-Date: Fri, 15 Mar 2019 01:25:35 +0000
-Message-ID: <57519.c473124910@nixpkgs.nixlore.dev>
-In-Reply-To: <57519@nixpkgs.nixlore.dev>
-References: <57519@nixpkgs.nixlore.dev>
+Date: Fri, 15 Mar 2019 01:27:56 +0000
+Message-ID: <57519.rc265823366@nixpkgs.nixlore.dev>
+In-Reply-To: <57519.rc265820370@nixpkgs.nixlore.dev>
+References: <57519@nixpkgs.nixlore.dev> <57519.rc265820370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57519#issuecomment-473124910
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57519#discussion_r265823366
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@danbst: I thought about `sandbox` in the first place, but for a full sandbox I think this is not exhaustive enough because it only confines on the file system level. That's why I also went for `chroot` in my original implementation.
+> diff --git a/nixos/modules/security/systemd-confinement.nix b/nixos/modules/security/systemd-confinement.nix
+> @@ -0,0 +1,192 @@
+> [...]
+> +
+> +          <note><para><emphasis role="strong">Only</emphasis> the latter
+> +          (${mkScOption "ExecStart"}) will be used if
+> +          ${mkScOption "RootDirectoryStartOnly"} is enabled.</para></note>
+> +
+> +          <note><para>Also, the store paths listed in <option>path</option> are
+> +          <emphasis role="strong">not</emphasis> included in the closure as
+> +          well as paths from other options except those listed
 
-Nevertheless however, it's not too late, we can still change it :-)
+gotcha. Didn't know `path` is preloaded with toolings.
