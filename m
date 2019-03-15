@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodejs: fix gyp errors when building scuttlebot on Darwin
-Date: Fri, 15 Mar 2019 19:23:50 +0000
-Message-ID: <57632.merged.1552677830@nixpkgs.nixlore.dev>
-In-Reply-To: <57632@nixpkgs.nixlore.dev>
-References: <57632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avidemux: 2.7.1 -> 2.7.2
+Date: Fri, 15 Mar 2019 19:24:41 +0000
+Message-ID: <57707.merged.1552677881@nixpkgs.nixlore.dev>
+In-Reply-To: <57707@nixpkgs.nixlore.dev>
+References: <57707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57632
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57707
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 412a25e74b35d8d010cceab89bdd5d6a0ff18f70.
+Merged into master as 3042cdc26796df9a1f1d21dc041b31893dfc8528.
