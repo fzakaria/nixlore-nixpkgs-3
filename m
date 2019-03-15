@@ -1,27 +1,15 @@
-From: "f--t" <f--t@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] krita: 4.1.7.101 -> 4.1.8
-Date: Fri, 15 Mar 2019 10:35:50 +0000
-Message-ID: <57511.rc265927093@nixpkgs.nixlore.dev>
-In-Reply-To: <57511.rc264844772@nixpkgs.nixlore.dev>
-References: <57511@nixpkgs.nixlore.dev> <57511.rc264844772@nixpkgs.nixlore.dev>
+Date: Fri, 15 Mar 2019 10:41:55 +0000
+Message-ID: <57511.c473238968@nixpkgs.nixlore.dev>
+In-Reply-To: <57511@nixpkgs.nixlore.dev>
+References: <57511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57511#discussion_r265927093
-X-GitHub-Login: f--t
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57511#issuecomment-473238968
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/krita/default.nix b/pkgs/applications/graphics/krita/default.nix
-> @@ -5,39 +5,46 @@
-> [...]
->      qtmultimedia qtx11extras
-> -    python3
->    ] ++ lib.optional (stdenv.hostPlatform.isi686 || stdenv.hostPlatform.isx86_64) vc;
->  
->    NIX_CFLAGS_COMPILE = [ "-I${ilmbase.dev}/include/OpenEXR" ];
->  
-> +  cmakeFlags = [
-> +                 "-DPYQT5_SIP_DIR=${python3Packages.pyqt5}/share/sip/PyQt5"
-
-should be fixed now!
+I think this should fix this, but I'm not sure if this is the right way to go for the python deps and extensions.
