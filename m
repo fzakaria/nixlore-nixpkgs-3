@@ -1,15 +1,29 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trezord: 2.0.25 -> 2.0.26
-Date: Fri, 15 Mar 2019 17:33:08 +0000
-Message-ID: <57698.merged.1552671188@nixpkgs.nixlore.dev>
-In-Reply-To: <57698@nixpkgs.nixlore.dev>
-References: <57698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] modemmanager: 1.7.990 -> 1.10.0
+Date: Fri, 15 Mar 2019 17:33:32 +0000
+Message-ID: <57689.rc266081009@nixpkgs.nixlore.dev>
+In-Reply-To: <57689.patch.005c3cffc15c@nixpkgs.nixlore.dev>
+References: <57689@nixpkgs.nixlore.dev> <57689.patch.005c3cffc15c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57698
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57689#discussion_r266081009
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79bc84416182ba69fe8a5242adf2252033f1fec1.
+> diff --git a/pkgs/development/libraries/libmbim/default.nix b/pkgs/development/libraries/libmbim/default.nix
+> @@ -1,21 +1,32 @@
+> [...]
+> +    libgudev
+> +    systemd
+> +  ];
+> +
+> +  doCheck = true;
+>  
+>    meta = with stdenv.lib; {
+>      homepage = http://www.freedesktop.org/software/libmbim/;
+
+```suggestion
+    homepage = https://www.freedesktop.org/wiki/Software/libmbim/;
+```
