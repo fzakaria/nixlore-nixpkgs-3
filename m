@@ -1,32 +1,37 @@
-From: "deliciouslytyped" <47436522+deliciouslytyped@users.noreply.github.com>
+From: "stephengroat" <stephengroat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Add word `debug(ging)` to breakpointHook description for discoverability
-Date: Fri, 15 Mar 2019 18:34:27 +0000
-Message-ID: <57713.patch.01e34d6b60e1@nixpkgs.nixlore.dev>
-In-Reply-To: <57713@nixpkgs.nixlore.dev>
-References: <57713@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] labelimg: fix build
+Date: Fri, 15 Mar 2019 18:44:55 +0000
+Message-ID: <57714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57713/commits/01e34d6b60e1b34b64398578c7bad72a2ca68132
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57714
+X-GitHub-Login: stephengroat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/stdenv.xml | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+for #56826 see https://hydra.nixos.org/build/90477186/nixlog/2
 
-diff --git a/doc/stdenv.xml b/doc/stdenv.xml
-index 68a3282d7d68..a3990dec052f 100644
---- a/doc/stdenv.xml
-+++ b/doc/stdenv.xml
-@@ -2633,7 +2633,8 @@ addEnvHooks "$hostOffset" myBashFunction
-        happens. It prevents nix from cleaning up the build environment
-        immediately and allows the user to attach to a build environment using
-        the <command>cntr</command> command. Upon build error it will print
--       instructions on how to use <command>cntr</command>. Installing cntr and
-+       instructions on how to use <command>cntr</command>, which can be used
-+       to enter the environment for debugging. Installing cntr and
-        running the command will provide shell access to the build sandbox of
-        failed build. At <filename>/var/lib/cntr</filename> the sandboxed
-        filesystem is mounted. All commands and files of the system are still
+###### Motivation for this change
+
+#56826
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57714
+base-commit: fc32780cdfcdc05d20877d6c7c346f773a6fcb80
