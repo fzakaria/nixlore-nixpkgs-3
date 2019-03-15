@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] modemmanager: 1.7.990 -> 1.10.0
-Date: Fri, 15 Mar 2019 14:26:23 +0000
-Message-ID: <57689.rc266003435@nixpkgs.nixlore.dev>
-In-Reply-To: <57689.patch.cb962e829cc9@nixpkgs.nixlore.dev>
-References: <57689@nixpkgs.nixlore.dev> <57689.patch.cb962e829cc9@nixpkgs.nixlore.dev>
+Date: Fri, 15 Mar 2019 14:33:21 +0000
+Message-ID: <57689.rc266006462@nixpkgs.nixlore.dev>
+In-Reply-To: <57689.rc266003435@nixpkgs.nixlore.dev>
+References: <57689@nixpkgs.nixlore.dev> <57689.rc266003435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57689#discussion_r266003435
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57689#discussion_r266006462
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >    preInstall = ''
 >      mkdir -p $out/etc/systemd/system
 
-Do we still need this?
+No, dropped it
