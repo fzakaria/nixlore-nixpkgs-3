@@ -1,15 +1,17 @@
-From: "langston-barrett" <langston-barrett@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rr: include gdb as a propagated input
-Date: Fri, 15 Mar 2019 00:06:37 +0000
-Message-ID: <57590.c473111119@nixpkgs.nixlore.dev>
-In-Reply-To: <57590@nixpkgs.nixlore.dev>
-References: <57590@nixpkgs.nixlore.dev>
+Subject: Re: davmail crash on startup on master
+Date: Fri, 15 Mar 2019 00:19:22 +0000
+Message-ID: <57673.c473113542@nixpkgs.nixlore.dev>
+In-Reply-To: <57673@nixpkgs.nixlore.dev>
+References: <57673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57590#issuecomment-473111119
-X-GitHub-Login: langston-barrett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57673#issuecomment-473113542
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thoughtpolice Thank you so much for the detailed explanation! I will make the required changes.
+As already mentioned on IRC, I can't reproduce this, it launches just fine for me.
+
+What does `nix-instantiate --eval '<nixpkgs/nixos>' -A pkgs.glibc.name` evaluate to for you? It's "glibc-2.27" for me.
