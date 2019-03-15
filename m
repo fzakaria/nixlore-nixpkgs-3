@@ -1,40 +1,49 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] remarshal: 0.8.0 -> 0.9.1
-Date: Fri, 15 Mar 2019 10:12:40 +0000
-Message-ID: <57688.patch.6d8df017e990@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] python3.pkgs.intake: 0.4.1 -> 0.4.4
+Date: Fri, 15 Mar 2019 10:12:41 +0000
+Message-ID: <57688.patch.9d43e884cf76@nixpkgs.nixlore.dev>
 In-Reply-To: <57688@nixpkgs.nixlore.dev>
 References: <57688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57688/commits/6d8df017e990f987237008482d507f1bf0cd1f64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57688/commits/9d43e884cf767e05ffe85eaf91738490b6e2d582
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/remarshal/default.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/intake/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/tools/remarshal/default.nix b/pkgs/development/tools/remarshal/default.nix
-index 6632d0626339..10bfd0c2f2d0 100644
---- a/pkgs/development/tools/remarshal/default.nix
-+++ b/pkgs/development/tools/remarshal/default.nix
-@@ -2,13 +2,11 @@
+diff --git a/pkgs/development/python-modules/intake/default.nix b/pkgs/development/python-modules/intake/default.nix
+index 4434ea0edc11..2646ee1b9363 100644
+--- a/pkgs/development/python-modules/intake/default.nix
++++ b/pkgs/development/python-modules/intake/default.nix
+@@ -21,12 +21,12 @@
  
- python3Packages.buildPythonApplication rec {
-   pname = "remarshal";
--  version = "0.8.0";
-+  version = "0.9.1";
+ buildPythonPackage rec {
+   pname = "intake";
+-  version = "0.4.1";
++  version = "0.4.4";
+   disabled = isPy27;
  
--  src = fetchFromGitHub {
--    owner  = "dbohdan";
--    repo   = "remarshal";
--    rev    = "v${version}";
--    sha256 = "192r1mfd5yj6kg6fqmkjngdlgn25g5rkvm0p6xaflpvavnhvhnsj";
-+  src = python3Packages.fetchPypi {
-+    inherit pname version;
-+    sha256 = "564ffe9cbde85bd28a9c184b90c764abd2003abd6101a30802262198b5c7fc40";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "f47e53aa764eeadf6adcc667b9817b1ad32496477476da0b982d4fc0744b40ef";
++    sha256 = "3fc1b7c2949c9b4200ecbbfdff17da126981a1d8d95ccb7b7bcca3e3dd849d5e";
    };
  
-   propagatedBuildInputs = with python3Packages; [
+   checkInputs = [ pytest ];
+@@ -47,8 +47,9 @@ buildPythonPackage rec {
+   ];
+ 
+   checkPhase = ''
+-    # single test assumes python for executable name
+-    PATH=$out/bin:$PATH HOME=$(mktemp -d) pytest --ignore=intake/catalog/tests/test_default.py
++    # test_filtered_compressed_cache requires calvert_uk_filter.tar.gz, which is not included in tarball
++    # test_which assumes python for executable name
++    PATH=$out/bin:$PATH HOME=$(mktemp -d) pytest -k "not test_filtered_compressed_cache and not test_which"
+   '';
+ 
+   meta = with lib; {
