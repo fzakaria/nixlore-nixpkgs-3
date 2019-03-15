@@ -1,15 +1,27 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.coc: init at 19.02.2019
-Date: Fri, 15 Mar 2019 20:08:53 +0000
-Message-ID: <56091.c473424889@nixpkgs.nixlore.dev>
-In-Reply-To: <56091@nixpkgs.nixlore.dev>
-References: <56091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mesa: build with meson
+Date: Fri, 15 Mar 2019 21:02:23 +0000
+Message-ID: <56199.rc266145834@nixpkgs.nixlore.dev>
+In-Reply-To: <56199.rc266112048@nixpkgs.nixlore.dev>
+References: <56199@nixpkgs.nixlore.dev> <56199.rc266112048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56091#issuecomment-473424889
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56199#discussion_r266145834
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the silence from my side. I don't really have the time to do this right now, at least not in the next couple of weeks.
+> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+> @@ -36,16 +35,16 @@ let
+> [...]
+>      then ["nouveau"]
+> -    else ["i915" "i965" "nouveau" "radeon" "r200"]);
+> +    else ["i915" "i965" "nouveau" "r200"]);
+>    defaultVulkanDrivers =
+>      optionals stdenv.isLinux (if (stdenv.isAarch32 || stdenv.isAarch64)
+>      then []
+> -    else ["intel"] ++ lib.optional enableRadv "radeon");
+> +    else ["intel"]);
+
+Added.
