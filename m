@@ -1,35 +1,34 @@
-From: "aij" <aij@users.noreply.github.com>
+From: "Ivan Jager" <aij+git@mrph.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yojson: 1.6.0 -> 1.7.0
-Date: Fri, 15 Mar 2019 21:49:17 +0000
-Message-ID: <57726@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yojson: 1.6.0 -> 1.7.0
+Date: Fri, 15 Mar 2019 21:49:18 +0000
+Message-ID: <57726.patch.ee0d25bb952a@nixpkgs.nixlore.dev>
+In-Reply-To: <57726@nixpkgs.nixlore.dev>
+References: <57726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57726/commits/ee0d25bb952a882507a90e501f48d97ff525d747
 X-GitHub-Login: aij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upgrade to be able to fix deprecation warnings introduced in 1.6.0. See https://github.com/ocaml-community/yojson/issues/79
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/ocaml-modules/yojson/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57726
-base-commit: 92f96b51d157576dc5e446e7f820a67042e97eea
+diff --git a/pkgs/development/ocaml-modules/yojson/default.nix b/pkgs/development/ocaml-modules/yojson/default.nix
+index 75810a79e280..c660ca648566 100644
+--- a/pkgs/development/ocaml-modules/yojson/default.nix
++++ b/pkgs/development/ocaml-modules/yojson/default.nix
+@@ -3,9 +3,9 @@ let
+   pname = "yojson";
+   param =
+   if stdenv.lib.versionAtLeast ocaml.version "4.02" then rec {
+-    version = "1.6.0";
++    version = "1.7.0";
+     url = "https://github.com/ocaml-community/yojson/releases/download/${version}/yojson-${version}.tbz";
+-    sha256 = "1h73zkgqs6cl9y7p2l0cgjwyqa1fzcrnzv3k6w7wyq2p1q5m84xh";
++    sha256 = "08llz96if8bcgnaishf18si76cv11zbkni0aldb54k3cn7ipiqvd";
+     buildInputs = [ dune ];
+     extra = { inherit (dune) installPhase; };
+   } else rec {
