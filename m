@@ -1,22 +1,19 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zero Hydra Failures: 19.03 edition
-Date: Fri, 15 Mar 2019 15:37:17 +0000
-Message-ID: <56826.c473334156@nixpkgs.nixlore.dev>
-In-Reply-To: <56826@nixpkgs.nixlore.dev>
-References: <56826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uefitool: init at A55 and 0.27.0
+Date: Fri, 15 Mar 2019 15:59:19 +0000
+Message-ID: <57034.c473342758@nixpkgs.nixlore.dev>
+In-Reply-To: <57034@nixpkgs.nixlore.dev>
+References: <57034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56826#issuecomment-473334156
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57034#issuecomment-473342758
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lheckemann @samueldr instructions above say
+Good question. The old engine has some feature which the new one does not, see [here](https://github.com/LongSoft/UEFITool/issues/67#issuecomment-268906461).
 
-> Create a PR containing the fix against the release-19.03 branch (or staging-19.03 if it causes a mass rebuild) 
+However, I seem to have forgotten to install the relevant binaries to actually make use of those features. The version I pushed now fixes that.
 
-I thought our usual practice was to apply fixes to master first and backport them - at least if it's broken on master as well. Looks like most people still do it that way. 
-Has the recommended workflow changed for this release? If not, I suggest to clarify the instructions.
-
-(Asking this because I just realized I merged a PR that followed the above instruction, and now I have to "forward-port" it to master)
+Edit: This (potentially) replaces #45963
