@@ -1,31 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "f--t" <f--t@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nspr: patch out timestamp-based impurities
-Date: Fri, 15 Mar 2019 09:28:22 +0000
-Message-ID: <57552.rc265904111@nixpkgs.nixlore.dev>
-In-Reply-To: <57552.patch.699e5d50d30c@nixpkgs.nixlore.dev>
-References: <57552@nixpkgs.nixlore.dev> <57552.patch.699e5d50d30c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krita: 4.1.7.101 -> 4.1.8
+Date: Fri, 15 Mar 2019 10:35:50 +0000
+Message-ID: <57511.rc265927093@nixpkgs.nixlore.dev>
+In-Reply-To: <57511.rc264844772@nixpkgs.nixlore.dev>
+References: <57511@nixpkgs.nixlore.dev> <57511.rc264844772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57552#discussion_r265904111
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57511#discussion_r265927093
+X-GitHub-Login: f--t
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/nspr/default.nix b/pkgs/development/libraries/nspr/default.nix
-> @@ -17,6 +17,13 @@ stdenv.mkDerivation {
+> diff --git a/pkgs/applications/graphics/krita/default.nix b/pkgs/applications/graphics/krita/default.nix
+> @@ -5,39 +5,46 @@
 > [...]
->      cd nspr
-> +
-> +    # Avoid timestamp-based impurities
-> +    find . -name Makefile.in -print0 | \
-> +      xargs -0I '{}' \
-> +        sed -i '{}' \
-> +          -e "s/shell date /shell date -d '@0' /" \
-> +          -e "s/^SH_NOW = .*$/SH_NOW = 0/"
+>      qtmultimedia qtx11extras
+> -    python3
+>    ] ++ lib.optional (stdenv.hostPlatform.isi686 || stdenv.hostPlatform.isx86_64) vc;
+>  
+>    NIX_CFLAGS_COMPILE = [ "-I${ilmbase.dev}/include/OpenEXR" ];
+>  
+> +  cmakeFlags = [
+> +                 "-DPYQT5_SIP_DIR=${python3Packages.pyqt5}/share/sip/PyQt5"
 
-This will silently fail when it doesn't apply anymore. 
-
-Could we instead craft a patch that uses [SOURCE_DATE_EPOCH](https://reproducible-builds.org/docs/source-date-epoch/)?
-
-This should probably something upstream would be interested in, too.
+should be fixed now!
