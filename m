@@ -1,15 +1,27 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: support h2c
-Date: Fri, 15 Mar 2019 11:50:43 +0000
-Message-ID: <55192.c473257013@nixpkgs.nixlore.dev>
-In-Reply-To: <55192@nixpkgs.nixlore.dev>
-References: <55192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ethminer: init at 0.18.0-rc.0
+Date: Fri, 15 Mar 2019 13:48:42 +0000
+Message-ID: <55422.rc265987450@nixpkgs.nixlore.dev>
+In-Reply-To: <55422.rc262231964@nixpkgs.nixlore.dev>
+References: <55422@nixpkgs.nixlore.dev> <55422.rc262231964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55192#issuecomment-473257013
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55422#discussion_r265987450
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With this PR error worked no https sites.
+> diff --git a/nixos/modules/services/misc/ethminer.nix b/nixos/modules/services/misc/ethminer.nix
+> @@ -0,0 +1,114 @@
+> [...]
+> +      };
+> +
+> +      environment = {
+> +        LD_LIBRARY_PATH = "${config.boot.kernelPackages.nvidia_x11}/lib";
+> +      };
+> +
+> +      script = ''
+> +        ${pkgs.ethminer}/bin/.ethminer-wrapped \
+
+Oh I see, makes sense
