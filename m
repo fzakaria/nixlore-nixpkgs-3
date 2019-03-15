@@ -1,17 +1,17 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librsvg: 2.44.12 -> 2.44.13
-Date: Fri, 15 Mar 2019 13:36:17 +0000
-Message-ID: <57295.r215035233@nixpkgs.nixlore.dev>
-In-Reply-To: <57295@nixpkgs.nixlore.dev>
-References: <57295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] junkie: init at 2.8.0
+Date: Fri, 15 Mar 2019 13:54:46 +0000
+Message-ID: <57510.c473294731@nixpkgs.nixlore.dev>
+In-Reply-To: <57510@nixpkgs.nixlore.dev>
+References: <57510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57295#pullrequestreview-215035233
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57510#issuecomment-473294731
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Nice :D 
 
-Reviewed-by: dtzWill <dtzWill@users.noreply.github.com>
+Only thing I could complain about now is that the commits should be switched around, adding yourself to maintainers should come first because otherwise the package commit would reference your name which isn't present at that point yet
