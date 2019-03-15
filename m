@@ -1,15 +1,27 @@
-From: "jacereda" <jacereda@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodejs: fix gyp errors when building scuttlebot on Darwin
-Date: Fri, 15 Mar 2019 12:19:51 +0000
-Message-ID: <57632.c473264756@nixpkgs.nixlore.dev>
-In-Reply-To: <57632@nixpkgs.nixlore.dev>
-References: <57632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] modemmanager: 1.7.990 -> 1.10.0
+Date: Fri, 15 Mar 2019 12:27:40 +0000
+Message-ID: <57689.rc265960171@nixpkgs.nixlore.dev>
+In-Reply-To: <57689.patch.fd5c74c25c7c@nixpkgs.nixlore.dev>
+References: <57689@nixpkgs.nixlore.dev> <57689.patch.fd5c74c25c7c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57632#issuecomment-473264756
-X-GitHub-Login: jacereda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57689#discussion_r265960171
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think that should fix it.
+> diff --git a/pkgs/development/libraries/libqmi/default.nix b/pkgs/development/libraries/libqmi/default.nix
+> @@ -1,23 +1,36 @@
+> [...]
+> +    sha256 = "09w20dsgr16bgbqw5ds7r6j2s6ihwyalh9zpbjhcn7cvm0afbwgi";
+>    };
+>  
+>    outputs = [ "out" "dev" "devdoc" ];
+>  
+> -  preBuild = ''
+> +  preConfigure = ''
+>      patchShebangs .
+
+This should be more specific to avoid overpatching (not sure if this is actually a problem) and make reasoning about this cleaner. Also, this is usually done in `postPatch`.
