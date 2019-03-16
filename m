@@ -1,27 +1,27 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] datovka, libisds: init at 4.12.0 and 0.10.8; added maintainer cptMikky
-Date: Sat, 16 Mar 2019 12:23:37 +0000
-Message-ID: <57031.rc266199500@nixpkgs.nixlore.dev>
-In-Reply-To: <57031.rc266186544@nixpkgs.nixlore.dev>
-References: <57031@nixpkgs.nixlore.dev> <57031.rc266186544@nixpkgs.nixlore.dev>
+Date: Sat, 16 Mar 2019 12:33:36 +0000
+Message-ID: <57031.rc266199794@nixpkgs.nixlore.dev>
+In-Reply-To: <57031.patch.c4f703a75d77@nixpkgs.nixlore.dev>
+References: <57031@nixpkgs.nixlore.dev> <57031.patch.c4f703a75d77@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57031#discussion_r266199500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57031#discussion_r266199794
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libisds/default.nix b/pkgs/development/libraries/libisds/default.nix
-> @@ -0,0 +1,26 @@
+> diff --git a/pkgs/applications/networking/datovka/default.nix b/pkgs/applications/networking/datovka/default.nix
+> @@ -0,0 +1,24 @@
 > [...]
-> +    url = "http://xpisar.wz.cz/libisds/dist/${name}.tar.xz";
-> +    sha256 = "1av6i7acqrsl054mm6hbz20qcnbmxmzbax942c31576f00vwcqbq";
+> +    url = "https://secure.nic.cz/files/datove_schranky/${version}/${name}.tar.xz";
+> +    sha256 = "1dcs6yk7dflk1dxxbn5hjgc008bpgiqfcgy0cj0fxnpdn0i7za57";
 > +  };
 > +
 > +  enableParallelBuilding = true;
 > +
-> +  buildInputs = [ expat gpgme libgcrypt ];
-> +  propagatedBuildInputs = [ libxml2 ];
+> +  buildInputs = [ libisds qmake qtbase qtsvg libxml2 ];
+> +  NIX_CFLAGS_COMPILE = [ "-I${libxml2.dev}/include/libxml2/" ];
 
-It should be fine. It is in the `Requires` section of pc file.
+Can you add a comment linking to https://gitlab.labs.nic.cz/datovka/datovka/issues/409?
