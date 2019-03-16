@@ -1,34 +1,22 @@
-From: "linarcx" <linarcx@gmail.com>
+From: "rixed" <rixed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Add linarcx to maintainer-list
-Date: Sat, 16 Mar 2019 17:40:55 +0000
-Message-ID: <57760.patch.f7ad3e8aeedc@nixpkgs.nixlore.dev>
-In-Reply-To: <57760@nixpkgs.nixlore.dev>
-References: <57760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocaml-syslog: init at 1.5
+Date: Sat, 16 Mar 2019 17:41:04 +0000
+Message-ID: <57738.rc266209259@nixpkgs.nixlore.dev>
+In-Reply-To: <57738.rc266186255@nixpkgs.nixlore.dev>
+References: <57738@nixpkgs.nixlore.dev> <57738.rc266186255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57760/commits/f7ad3e8aeedca341d1abc15fee29d06ed3f04443
-X-GitHub-Login: LinArcX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57738#discussion_r266209259
+X-GitHub-Login: rixed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+> diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+> @@ -522,6 +522,8 @@ let
+>  
+>      ocaml_sqlite3 = callPackage ../development/ocaml-modules/sqlite3 { };
+>  
+> +    ocaml_syslog = callPackage ../development/ocaml-modules/syslog { };
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index bcb94ab5d60a..81d6251f7968 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2658,6 +2658,11 @@
-     github = "limeytexan";
-     name = "Michael Brantley";
-   };
-+  linarcx = {
-+    email = "linarcx@gmail.com";
-+    github = "linarcx";
-+    name = "Kaveh Ahangar";
-+  };
-   linc01n = {
-     email = "git@lincoln.hk";
-     github = "linc01n";
+Changed. TBH beside the symbolic name of the packages I have no idea what this ocamlPackages attribute set is used for.
