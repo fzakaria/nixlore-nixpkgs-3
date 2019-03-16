@@ -1,16 +1,16 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "Tom Fitzhenry" <tom@tom-fitzhenry.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Remove libfreetype.so from adoptopenjdk's derivation.
-Date: Sat, 16 Mar 2019 11:43:23 +0000
-Message-ID: <57750@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Remove libfreetype.so from adoptopenjdk's derivation.
+Date: Sat, 16 Mar 2019 11:43:24 +0000
+Message-ID: <57750.patch.6bae07337e03@nixpkgs.nixlore.dev>
+In-Reply-To: <57750@nixpkgs.nixlore.dev>
+References: <57750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57750/commits/6bae07337e038a1b2b874de1ea3f7a121b9d89b8
 X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 This caused some reverse dependencies of adoptopenjdk to depend on
 adoptopenjdk's libfreetype, rather than the NixOS
@@ -19,25 +19,24 @@ libfreetype. For example: https://github.com/NixOS/nixpkgs/issues/57733
 Now the derivation does not contain libfreetype.so . The JRE links to
 nixpkg's freetype:
 
-    $ ldd /nix/store/9iyxm1nkn35xhjgri041r980z4p5ls5g-adoptopenjdk-hotspot-bin-11.0.2/lib/libfontmanager.so | grep -i freetype
-    	libfreetype.so => /nix/store/ycbkq39cngzx19j829qzgdnw3mx3z78g-freetype-2.9.1/lib/libfreetype.so (0x0000795e30702000)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+$ ldd /nix/store/9iyxm1nkn35xhjgri041r980z4p5ls5g-adoptopenjdk-hotspot-bin-11.0.2/lib/libfontmanager.so | grep -i freetype
+	libfreetype.so => /nix/store/ycbkq39cngzx19j829qzgdnw3mx3z78g-freetype-2.9.1/lib/libfreetype.so (0x0000795e30702000)
 ---
+ .../development/compilers/adoptopenjdk-bin/jdk-linux-base.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57750
-base-commit: 0610d30e5b9920787c0b53a271b0cd1fde66aeb2
+diff --git a/pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix b/pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix
+index 6e3fe6c4ebf1..8e8b157aa229 100644
+--- a/pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix
++++ b/pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix
+@@ -72,6 +72,10 @@ let result = stdenv.mkDerivation rec {
+     # Remove some broken manpages.
+     rm -rf $out/man/ja*
+ 
++    # Remove embedded freetype to avoid problems like
++    # https://github.com/NixOS/nixpkgs/issues/57733
++    rm $out/lib/libfreetype.so
++
+     # for backward compatibility
+     ln -s $out $out/jre
+ 
