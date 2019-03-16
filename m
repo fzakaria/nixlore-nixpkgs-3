@@ -1,72 +1,78 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] dleyna-core: fix build with gupnp-1.2
-Date: Sat, 16 Mar 2019 01:53:14 +0000
-Message-ID: <57736.patch.40cd020bd639@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] dleyna-server: fix build with gupnp 1.2
+Date: Sat, 16 Mar 2019 01:53:15 +0000
+Message-ID: <57736.patch.6fce599d1c04@nixpkgs.nixlore.dev>
 In-Reply-To: <57736@nixpkgs.nixlore.dev>
 References: <57736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57736/commits/40cd020bd639c0c109fd30fcbcd2c49671000a9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57736/commits/6fce599d1c0431b7aea41a3baaa7b7916a182e5c
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/dleyna-core/default.nix         | 32 +++++++++++++++----
- 1 file changed, 26 insertions(+), 6 deletions(-)
+ .../libraries/dleyna-server/default.nix       | 42 +++++++++++++++++--
+ 1 file changed, 38 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/dleyna-core/default.nix b/pkgs/development/libraries/dleyna-core/default.nix
-index 787030eed987..9d83812fefb7 100644
---- a/pkgs/development/libraries/dleyna-core/default.nix
-+++ b/pkgs/development/libraries/dleyna-core/default.nix
-@@ -1,10 +1,17 @@
--{ stdenv, autoreconfHook, pkgconfig, fetchFromGitHub, gupnp }:
+diff --git a/pkgs/development/libraries/dleyna-server/default.nix b/pkgs/development/libraries/dleyna-server/default.nix
+index 79b0155c9132..4730d4559503 100644
+--- a/pkgs/development/libraries/dleyna-server/default.nix
++++ b/pkgs/development/libraries/dleyna-server/default.nix
+@@ -1,8 +1,20 @@
+-{ stdenv, autoreconfHook, makeWrapper, pkgconfig, fetchFromGitHub, dleyna-core, dleyna-connector-dbus, gssdp, gupnp, gupnp-av, gupnp-dlna, libsoup }:
 +{ stdenv
 +, fetchFromGitHub
 +, fetchpatch
 +, autoreconfHook
++, makeWrapper
 +, pkgconfig
++, dleyna-core
++, dleyna-connector-dbus
++, gssdp
 +, gupnp
++, gupnp-av
++, gupnp-dlna
++, libsoup
 +}:
  
  stdenv.mkDerivation rec {
-   pname = "dleyna-core";
+   pname = "dleyna-server";
 -  name = "${pname}-${version}";
    version = "0.6.0";
  
-+  setupHook = ./setup-hook.sh;
-+
    src = fetchFromGitHub {
-     owner = "01org";
-     repo = pname;
-@@ -12,12 +19,25 @@ stdenv.mkDerivation rec {
-     sha256 = "1x5vj5zfk95avyg6g3nf6gar250cfrgla2ixj2ifn8pcick2d9vq";
+@@ -12,8 +24,30 @@ stdenv.mkDerivation rec {
+     sha256 = "13a2i6ms27s46yxdvlh2zm7pim7jmr5cylnygzbliz53g3gxxl3j";
    };
  
--  setupHook = ./setup-hook.sh;
+-  nativeBuildInputs = [ autoreconfHook pkgconfig makeWrapper ];
+-  buildInputs = [ dleyna-core dleyna-connector-dbus gssdp gupnp gupnp-av gupnp-dlna libsoup ];
 +  patches = [
-+    ./0001-Search-connectors-in-DLEYNA_CONNECTOR_PATH.patch
-+
 +    # fix build with gupnp 1.2
-+    # https://github.com/intel/dleyna-core/pull/52
++    # https://github.com/intel/dleyna-server/pull/161
 +    (fetchpatch {
-+      url = https://github.com/intel/dleyna-core/commit/41b2e56f67b6fc9c8c256b86957d281644b9b846.patch;
-+      sha256 = "1h758cp65v7qyfpvyqdri7q0gwx85mhdpkb2y8waq735q5q9ib39";
++      url = https://github.com/intel/dleyna-server/commit/96c01c88363d6e5e9b7519bc4e8b5d86cf783e1f.patch;
++      sha256 = "0p8fn331x2whvn6skxqvfzilx0m0yx2q5mm2wh2625l396m3fzmm";
 +    })
 +  ];
- 
--  patches = [ ./0001-Search-connectors-in-DLEYNA_CONNECTOR_PATH.patch ];
++
 +  nativeBuildInputs = [
 +    autoreconfHook
 +    pkgconfig
++    makeWrapper
 +  ];
- 
--  nativeBuildInputs = [ autoreconfHook pkgconfig ];
--  propagatedBuildInputs = [ gupnp ];
-+  propagatedBuildInputs = [
++
++  buildInputs = [
++    dleyna-core
++    dleyna-connector-dbus
++    gssdp
 +    gupnp
++    gupnp-av
++    gupnp-dlna
++    libsoup
 +  ];
  
-   meta = with stdenv.lib; {
-     description = "Library of utility functions that are used by the higher level dLeyna";
+   preFixup = ''
+     wrapProgram "$out/libexec/dleyna-server-service" \
