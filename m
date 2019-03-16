@@ -1,27 +1,35 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "klntsky" <klntsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jcal: init at 0.4.1
-Date: Sat, 16 Mar 2019 18:57:41 +0000
-Message-ID: <57760.rc266211558@nixpkgs.nixlore.dev>
-In-Reply-To: <57760.patch.c3e17e7d764c@nixpkgs.nixlore.dev>
-References: <57760@nixpkgs.nixlore.dev> <57760.patch.c3e17e7d764c@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] retext: init at 7.0.4
+Date: Sat, 16 Mar 2019 19:27:21 +0000
+Message-ID: <57766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57760#discussion_r266211558
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57766
+X-GitHub-Login: klntsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/jcal/default.nix b/pkgs/development/libraries/jcal/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +  name = "jcal";
-> +  version = "0.4.1";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "fzerorubigd";
-> +    repo = "jcal";
-> +    rev = "v${version}";
-> +    sha256 = "1b2nm499wcbpp2xim30b6sazkcg901cfr75qigclschj5rns6s9w";
+###### Motivation for this change
 
-This hash is incorrect now that the release tarball is being used. You probably didn't see this because you already had the old one downloaded under this hash (a bit of a common gotcha with fixed-output derivations). It should be `0m3g3rf0ycv2dsfn9y2472fa3r0yla8pfqk6gq00nrscsc3pp4zf` now, which you can verify by putting in a nonexistent hash :)
+> ReText is a simple but powerful editor for Markdown and reStructuredText markup languages. ReText is written in Python language and works on Linux and other POSIX-compatible platforms.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57766
+base-commit: 106db715f9d7b2c2a87e2142ebefa77d7231214f
