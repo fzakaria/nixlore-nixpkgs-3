@@ -1,27 +1,29 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] datovka, libisds: init at 4.12.0 and 0.10.8; added maintainer cptMikky
-Date: Sat, 16 Mar 2019 02:55:41 +0000
-Message-ID: <57031.rc266186638@nixpkgs.nixlore.dev>
-In-Reply-To: <57031.rc266186544@nixpkgs.nixlore.dev>
-References: <57031@nixpkgs.nixlore.dev> <57031.rc266186544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shadowsocks-rust: init at 1.7.0
+Date: Sat, 16 Mar 2019 08:26:07 +0000
+Message-ID: <56622.rc266194165@nixpkgs.nixlore.dev>
+In-Reply-To: <56622.patch.3039cfcfde63@nixpkgs.nixlore.dev>
+References: <56622@nixpkgs.nixlore.dev> <56622.patch.3039cfcfde63@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57031#discussion_r266186638
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56622#discussion_r266194165
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libisds/default.nix b/pkgs/development/libraries/libisds/default.nix
-> @@ -0,0 +1,26 @@
+> diff --git a/pkgs/tools/networking/shadowsocks-rust/default.nix b/pkgs/tools/networking/shadowsocks-rust/default.nix
+> @@ -0,0 +1,29 @@
 > [...]
-> +    url = "http://xpisar.wz.cz/libisds/dist/${name}.tar.xz";
-> +    sha256 = "1av6i7acqrsl054mm6hbz20qcnbmxmzbax942c31576f00vwcqbq";
-> +  };
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "shaodowsocks-rust";
+> +  version = "1.7.0";
 > +
-> +  enableParallelBuilding = true;
-> +
-> +  buildInputs = [ expat gpgme libgcrypt ];
-> +  propagatedBuildInputs = [ libxml2 ];
+> +  src = fetchFromGitHub {
+> +    rev = "v${version}";
+> +    owner = "shadowsocks";
+> +    repo = "shadowsocks-rust";
 
-If that doesn't work, I expect the proper thing to do is use makeWrapper to make the library available where needed.
+```suggestion
+    repo = pname;
+```
