@@ -1,27 +1,27 @@
-From: "illegalprime" <illegalprime@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Rust Cross Compilation (1.32.0)
-Date: Sat, 16 Mar 2019 15:35:05 +0000
-Message-ID: <56540.rc266205067@nixpkgs.nixlore.dev>
-In-Reply-To: <56540.rc266184344@nixpkgs.nixlore.dev>
-References: <56540@nixpkgs.nixlore.dev> <56540.rc266184344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unit: add service unit and update package
+Date: Sat, 16 Mar 2019 15:57:48 +0000
+Message-ID: <56423.rc266205914@nixpkgs.nixlore.dev>
+In-Reply-To: <56423.rc263996291@nixpkgs.nixlore.dev>
+References: <56423@nixpkgs.nixlore.dev> <56423.rc263996291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56540#discussion_r266205067
-X-GitHub-Login: illegalprime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56423#discussion_r266205914
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
-> @@ -57,27 +52,67 @@ stdenv.mkDerivation {
+> diff --git a/pkgs/servers/http/unit/unit-rootless.patch b/pkgs/servers/http/unit/unit-rootless.patch
+> @@ -0,0 +1,24 @@
 > [...]
-> +    "${setHost}.linker=${ccForHost}"
+> +--- a/src/nxt_process.c
+> ++++ b/src/nxt_process.c
+> +@@ -136,7 +136,7 @@ nxt_process_start(nxt_task_t *task, nxt_process_t *process)
 > +
-> +    "${setBuild}.cxx=${cxxForBuild}"
-> +    "${setHost}.cxx=${cxxForHost}"
-> +  ] ++ optional (!withBundledLLVM) [
-> +    "--enable-llvm-link-shared"
-> +    "${setBuild}.llvm-config=${buildLlvmShared}/bin/llvm-config"
-> +    "${setHost}.llvm-config=${buildLlvmShared}/bin/llvm-config"
+> +     nxt_random_init(&thread->random);
+> +
+> +-    if (init->user_cred != NULL && getuid() == 0) {
+> ++    if (init->user_cred != NULL) {
 
-so when building under ARMv7 rust tries to call `llvm-config` to get the libs to link against. `buildLlvmShared` has an `llvm-config` that can run on the build system but the wrong shared libraries, while `llvm-config` is the opposite (wrong binary, right libs). Not sure why this problem doesn't show up on AArch64.
+@Izorkin You marked this as resolved, but I don't think I see the comment anywhere. Can you point me to it?
