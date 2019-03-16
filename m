@@ -1,41 +1,27 @@
-From: "Timo Kaufmann" <timokau@zoho.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python.pkgs.pyzmq: disable flaky test
-Date: Sat, 16 Mar 2019 18:48:57 +0000
-Message-ID: <57765.patch.d7b486ff4be4@nixpkgs.nixlore.dev>
-In-Reply-To: <57765@nixpkgs.nixlore.dev>
-References: <57765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jcal: init at 0.4.1
+Date: Sat, 16 Mar 2019 18:57:41 +0000
+Message-ID: <57760.rc266211558@nixpkgs.nixlore.dev>
+In-Reply-To: <57760.patch.c3e17e7d764c@nixpkgs.nixlore.dev>
+References: <57760@nixpkgs.nixlore.dev> <57760.patch.c3e17e7d764c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57765/commits/d7b486ff4be4082c91e6f73f818028f9b1cb63b9
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57760#discussion_r266211558
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Recently failed on staging.
+> diff --git a/pkgs/development/libraries/jcal/default.nix b/pkgs/development/libraries/jcal/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  name = "jcal";
+> +  version = "0.4.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "fzerorubigd";
+> +    repo = "jcal";
+> +    rev = "v${version}";
+> +    sha256 = "1b2nm499wcbpp2xim30b6sazkcg901cfr75qigclschj5rns6s9w";
 
-(cherry picked from commit 4f2d842a98ebc4b1d393e6061f30a4e726220b47)
----
- pkgs/development/python-modules/pyzmq/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/pyzmq/default.nix b/pkgs/development/python-modules/pyzmq/default.nix
-index 9de07d3ed089..2298202d53e4 100644
---- a/pkgs/development/python-modules/pyzmq/default.nix
-+++ b/pkgs/development/python-modules/pyzmq/default.nix
-@@ -22,12 +22,14 @@ buildPythonPackage rec {
- 
-   # test_socket.py seems to be hanging
-   # others fail
-+  # for test_monitor: https://github.com/zeromq/pyzmq/issues/1272
-   checkPhase = ''
-     py.test $out/${python.sitePackages}/zmq/ -k "not test_socket \
-       and not test_current \
-       and not test_instance \
-       and not test_callable_check \
-       and not test_on_recv_basic \
--      and not test_on_recv_wake"
-+      and not test_on_recv_wake \
-+      and not test_monitor"
-   '';
- }
+This hash is incorrect now that the release tarball is being used. You probably didn't see this because you already had the old one downloaded under this hash (a bit of a common gotcha with fixed-output derivations). It should be `0m3g3rf0ycv2dsfn9y2472fa3r0yla8pfqk6gq00nrscsc3pp4zf` now, which you can verify by putting in a nonexistent hash :)
