@@ -1,131 +1,62 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "livnev" <livnev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] csvkit: move out of pythonPackages
-Date: Sat, 16 Mar 2019 09:26:14 +0000
-Message-ID: <57745.patch.5e39aa231aac@nixpkgs.nixlore.dev>
-In-Reply-To: <57745@nixpkgs.nixlore.dev>
-References: <57745@nixpkgs.nixlore.dev>
+Subject: Agda doesn't build in master
+Date: Sat, 16 Mar 2019 09:50:43 +0000
+Message-ID: <57746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57745/commits/5e39aa231aac56af03d7f75e10573fdc517a1052
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57746
+X-GitHub-Login: livnev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From https://csvkit.readthedocs.io/en/1.0.3/index.html:
-> csvkit is a suite of *command-line tools* for [...]
----
- .../python-modules/csvkit/default.nix         | 38 -------------------
- pkgs/tools/text/csvkit/default.nix            | 30 +++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- pkgs/top-level/python-packages.nix            |  2 -
- 4 files changed, 32 insertions(+), 40 deletions(-)
- delete mode 100644 pkgs/development/python-modules/csvkit/default.nix
- create mode 100644 pkgs/tools/text/csvkit/default.nix
+## Issue description
 
-diff --git a/pkgs/development/python-modules/csvkit/default.nix b/pkgs/development/python-modules/csvkit/default.nix
-deleted file mode 100644
-index 48f932086cc6..000000000000
---- a/pkgs/development/python-modules/csvkit/default.nix
-+++ /dev/null
-@@ -1,38 +0,0 @@
--{ lib, fetchPypi, buildPythonPackage, isPy3k
--, agate, agate-excel, agate-dbf, agate-sql, six
--, ordereddict, simplejson
--, glibcLocales, nose, mock, unittest2
--}:
--
--buildPythonPackage rec {
--  pname = "csvkit";
--  version = "1.0.3";
--
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "a6c859c1321d4697dc41252877249091681297f093e08d9c1e1828a6d52c260c";
--  };
--
--  propagatedBuildInputs = [
--    agate agate-excel agate-dbf agate-sql six
--  ] ++ lib.optionals (!isPy3k) [
--    ordereddict simplejson
--  ];
--
--  checkInputs = [
--    glibcLocales nose
--  ] ++ lib.optionals (!isPy3k) [
--    mock unittest2
--  ];
--
--  checkPhase = ''
--    LC_ALL="en_US.UTF-8" nosetests -e test_csvsql
--  '';
--
--  meta = with lib; {
--    description = "A library of utilities for working with CSV, the king of tabular file formats";
--    maintainers = with maintainers; [ vrthra ];
--    license = with licenses; [ mit ];
--    homepage = https://github.com/wireservice/csvkit;
--  };
--}
-diff --git a/pkgs/tools/text/csvkit/default.nix b/pkgs/tools/text/csvkit/default.nix
-new file mode 100644
-index 000000000000..1ff9cee241c6
---- /dev/null
-+++ b/pkgs/tools/text/csvkit/default.nix
-@@ -0,0 +1,30 @@
-+{ lib, python3, glibcLocales }:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "csvkit";
-+  version = "1.0.3";
-+
-+  src = python3.pkgs.fetchPypi {
-+    inherit pname version;
-+    sha256 = "a6c859c1321d4697dc41252877249091681297f093e08d9c1e1828a6d52c260c";
-+  };
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    agate agate-excel agate-dbf agate-sql six
-+  ];
-+
-+  checkInputs = with python3.pkgs; [
-+    glibcLocales nose
-+  ];
-+
-+  checkPhase = ''
-+    LC_ALL="en_US.UTF-8" nosetests -e test_csvsql
-+  '';
-+
-+  meta = with lib; {
-+    description = "A suite of command-line tools for converting to and working with CSV";
-+    maintainers = with maintainers; [ vrthra ];
-+    license = licenses.mit;
-+    homepage = https://github.com/wireservice/csvkit;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7fe8f295a48d..8f6c2bfbfa90 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1250,6 +1250,8 @@ in
- 
-   crudini = callPackage ../tools/misc/crudini { };
- 
-+  csvkit = callPackage ../tools/text/csvkit { };
-+
-   cucumber = callPackage ../development/tools/cucumber {};
- 
-   daemontools = callPackage ../tools/admin/daemontools { };
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e2b9c35b5323..90c97e1548e4 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1195,8 +1195,6 @@ in {
- 
-   csscompressor = callPackage ../development/python-modules/csscompressor {};
- 
--  csvkit =  callPackage ../development/python-modules/csvkit { };
--
-   cufflinks = callPackage ../development/python-modules/cufflinks { };
- 
-   cupy = callPackage ../development/python-modules/cupy {
+`haskellPackages.Agda` fails to build in `master`, though it works in `18.09`. Presumably related to the ghc version, so this is an issue related to but not the same as #53396
+
+### Steps to reproduce
+```
+~ » nix-env -f "<nixpkgs>" -iA haskellPackages.Agda                                                                         lev@dellian
+installing 'Agda-2.5.4.2'
+these derivations will be built:
+  /nix/store/14ssivmx384whwr5902vas0pin6d066x-Agda-2.5.4.2.drv
+building '/nix/store/14ssivmx384whwr5902vas0pin6d066x-Agda-2.5.4.2.drv'...
+setupCompilerEnvironmentPhase
+Build with /nix/store/klw6m24v8w3jbwym2w8gvg7p72pn8qlr-ghc-8.6.4.
+unpacking sources
+unpacking source archive /nix/store/7d86sgv4my21v3424l1c7vy6jvm3bid1-Agda-2.5.4.2.tar.gz
+source root is Agda-2.5.4.2
+setting SOURCE_DATE_EPOCH to timestamp 1540830739 of file Agda-2.5.4.2/stack-8.4.4.yaml
+patching sources
+compileBuildDriverPhase
+setupCompileFlags: -package-db=/tmp/nix-build-Agda-2.5.4.2.drv-0/setup-package.conf.d -j4 -threaded
+[1 of 1] Compiling Main             ( Setup.hs, /tmp/nix-build-Agda-2.5.4.2.drv-0/Main.o )
+
+Setup.hs:23:56: error:
+    • Couldn't match type ‘Distribution.System.Platform -> String’
+                     with ‘[Char]’
+      Expected type: String
+        Actual type: Distribution.System.Platform -> String
+    • Probable cause: ‘exeExtension’ is applied to too few arguments
+      In the second argument of ‘(<.>)’, namely ‘exeExtension’
+      In the second argument of ‘(</>)’, namely ‘"agda" <.> exeExtension’
+      In the second argument of ‘(</>)’, namely
+        ‘"agda" </> "agda" <.> exeExtension’
+   |
+23 |       agda   = buildDir info </> "agda" </> "agda" <.> exeExtension
+   |                                                        ^^^^^^^^^^^^
+builder for '/nix/store/14ssivmx384whwr5902vas0pin6d066x-Agda-2.5.4.2.drv' failed with exit code 1
+error: build of '/nix/store/14ssivmx384whwr5902vas0pin6d066x-Agda-2.5.4.2.drv' failed
+```
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.9.0-3-amd64, Debian GNU/Linux, noversion`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.1.3`
+ - channels(lev): `"nixpkgs-19.09pre172680.92ec809473e"`
+ - nixpkgs: `/home/lev/.nix-defexpr/channels/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/57746
