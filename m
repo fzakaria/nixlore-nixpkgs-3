@@ -1,15 +1,19 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] update Haskell package set to GHC 8.6.4 and LTS Haskell 13.13
-Date: Sat, 16 Mar 2019 15:52:43 +0000
-Message-ID: <57749.merged.1552751563@nixpkgs.nixlore.dev>
-In-Reply-To: <57749@nixpkgs.nixlore.dev>
-References: <57749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Remove libfreetype.so from adoptopenjdk's derivation.
+Date: Sat, 16 Mar 2019 15:53:25 +0000
+Message-ID: <57750.c473552331@nixpkgs.nixlore.dev>
+In-Reply-To: <57750@nixpkgs.nixlore.dev>
+References: <57750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57749
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57750#issuecomment-473552331
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.03 as e1cbcd02f2574f6679a2f874bce4a5a427757bc1.
+(i) seems to be the NixOS solution: use NixOS packages where possible.
+
+So I'll leave this PR as it is. This changes the JRE to use NixOS's libfreetype, and hence benefit from libfreetype security updates. This fixes https://github.com/NixOS/nixpkgs/issues/57733 too.
+
+A separate PR can split the JRE's shared libraries to a separate libs package, which will prevent similar issues from re-occurring.
