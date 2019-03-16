@@ -1,32 +1,34 @@
-From: "Cedric Cellier" <rixed@happyleptic.org>
+From: "rixed" <rixed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] junkie: fix src sha256
-Date: Sat, 16 Mar 2019 02:24:50 +0000
-Message-ID: <57737.patch.e1fb3b5d3ed3@nixpkgs.nixlore.dev>
-In-Reply-To: <57737@nixpkgs.nixlore.dev>
-References: <57737@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocaml-syslog: init at 1.5
+Date: Sat, 16 Mar 2019 02:38:19 +0000
+Message-ID: <57738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57737/commits/e1fb3b5d3ed3e67a17df209a82c74d43bb3336fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57738
 X-GitHub-Login: rixed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No idea how ever built. TIL about nix-prefetch-url.
----
- pkgs/tools/networking/junkie/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/junkie/default.nix b/pkgs/tools/networking/junkie/default.nix
-index 68b1b158524a..29fe71c9365a 100644
---- a/pkgs/tools/networking/junkie/default.nix
-+++ b/pkgs/tools/networking/junkie/default.nix
-@@ -8,7 +8,7 @@ stdenv.mkDerivation rec {
-     owner = "rixed";
-     repo = "junkie";
-     rev = "v${version}";
--    sha256 = "c9b57bd6e06d4f90e6a88b775f33fa00f66313ba0f663df70198eddf1d4be298";
-+    sha256 = "0kfdjgch667gfb3qpiadd2dj3fxc7r19nr620gffb1ahca02wq31";
-   };
-   buildInputs = [ libpcap guile openssl ];
-   nativeBuildInputs = [ pkgconfig ];
+Add the ocaml-syslog library (which as the name suggest allow an ocaml program to access UNIX logger).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS (with `nix-env -f $PWD --option sandbox true -i ocaml-syslog`)
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57738
+base-commit: 101901649b83f2bdf103c7a1ac83eb5c7a15e29c
