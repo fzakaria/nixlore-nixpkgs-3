@@ -1,60 +1,60 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] dleyna-server: fix build with gupnp 1.2
-Date: Sat, 16 Mar 2019 01:53:15 +0000
-Message-ID: <57736.patch.6fce599d1c04@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] dleyna-renderer: fix build with gupnp 1.2
+Date: Sat, 16 Mar 2019 01:53:16 +0000
+Message-ID: <57736.patch.5efa59708919@nixpkgs.nixlore.dev>
 In-Reply-To: <57736@nixpkgs.nixlore.dev>
 References: <57736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57736/commits/6fce599d1c0431b7aea41a3baaa7b7916a182e5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57736/commits/5efa597089198426bb58db09f45983a4c313b035
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/dleyna-server/default.nix       | 42 +++++++++++++++++--
+ .../libraries/dleyna-renderer/default.nix     | 42 +++++++++++++++++--
  1 file changed, 38 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/dleyna-server/default.nix b/pkgs/development/libraries/dleyna-server/default.nix
-index 79b0155c9132..4730d4559503 100644
---- a/pkgs/development/libraries/dleyna-server/default.nix
-+++ b/pkgs/development/libraries/dleyna-server/default.nix
+diff --git a/pkgs/development/libraries/dleyna-renderer/default.nix b/pkgs/development/libraries/dleyna-renderer/default.nix
+index 99af28111a76..ad90335d4e94 100644
+--- a/pkgs/development/libraries/dleyna-renderer/default.nix
++++ b/pkgs/development/libraries/dleyna-renderer/default.nix
 @@ -1,8 +1,20 @@
--{ stdenv, autoreconfHook, makeWrapper, pkgconfig, fetchFromGitHub, dleyna-core, dleyna-connector-dbus, gssdp, gupnp, gupnp-av, gupnp-dlna, libsoup }:
+-{ stdenv, autoreconfHook, pkgconfig, fetchFromGitHub, dleyna-connector-dbus, dleyna-core, gssdp, gupnp, gupnp-av, gupnp-dlna, libsoup, makeWrapper }:
 +{ stdenv
++, fetchurl
 +, fetchFromGitHub
-+, fetchpatch
 +, autoreconfHook
-+, makeWrapper
 +, pkgconfig
-+, dleyna-core
 +, dleyna-connector-dbus
++, dleyna-core
 +, gssdp
 +, gupnp
 +, gupnp-av
 +, gupnp-dlna
 +, libsoup
++, makeWrapper
 +}:
  
  stdenv.mkDerivation rec {
-   pname = "dleyna-server";
+   pname = "dleyna-renderer";
 -  name = "${pname}-${version}";
    version = "0.6.0";
  
    src = fetchFromGitHub {
 @@ -12,8 +24,30 @@ stdenv.mkDerivation rec {
-     sha256 = "13a2i6ms27s46yxdvlh2zm7pim7jmr5cylnygzbliz53g3gxxl3j";
+     sha256 = "0jy54aq8hgrvzchrvfzqaj4pcn0cfhafl9bv8a9p6j82yjk4pvpp";
    };
  
 -  nativeBuildInputs = [ autoreconfHook pkgconfig makeWrapper ];
 -  buildInputs = [ dleyna-core dleyna-connector-dbus gssdp gupnp gupnp-av gupnp-dlna libsoup ];
 +  patches = [
 +    # fix build with gupnp 1.2
-+    # https://github.com/intel/dleyna-server/pull/161
-+    (fetchpatch {
-+      url = https://github.com/intel/dleyna-server/commit/96c01c88363d6e5e9b7519bc4e8b5d86cf783e1f.patch;
-+      sha256 = "0p8fn331x2whvn6skxqvfzilx0m0yx2q5mm2wh2625l396m3fzmm";
++    (fetchurl {
++      name = "gupnp-1.2.diff";
++      url = https://git.archlinux.org/svntogit/packages.git/plain/trunk/gupnp-1.2.diff?h=packages/dleyna-renderer&id=30b426a1e0ca5857031ed6296bc192d11bd7c5db;
++      sha256 = "0x5vj5zfk95avyg6g3nf6gar250cfrgla2ixj2ifn8pcick2d9vq";
 +    })
 +  ];
 +
@@ -75,4 +75,4 @@ index 79b0155c9132..4730d4559503 100644
 +  ];
  
    preFixup = ''
-     wrapProgram "$out/libexec/dleyna-server-service" \
+     wrapProgram "$out/libexec/dleyna-renderer-service" \
