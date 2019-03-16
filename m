@@ -1,23 +1,27 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Gnome 3.32
-Date: Sat, 16 Mar 2019 12:13:37 +0000
-Message-ID: <57027.rc266199252@nixpkgs.nixlore.dev>
-In-Reply-To: <57027.rc266194730@nixpkgs.nixlore.dev>
-References: <57027@nixpkgs.nixlore.dev> <57027.rc266194730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] datovka, libisds: init at 4.12.0 and 0.10.8; added maintainer cptMikky
+Date: Sat, 16 Mar 2019 12:23:37 +0000
+Message-ID: <57031.rc266199500@nixpkgs.nixlore.dev>
+In-Reply-To: <57031.rc266186544@nixpkgs.nixlore.dev>
+References: <57031@nixpkgs.nixlore.dev> <57031.rc266186544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57027#discussion_r266199252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57031#discussion_r266199500
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-3/apps/gnome-todo/default.nix b/pkgs/desktops/gnome-3/apps/gnome-todo/default.nix
-> @@ -1,28 +1,67 @@
-> -{ stdenv, fetchurl, meson, ninja, pkgconfig, python3, wrapGAppsHook
-> -, gettext, gnome3, glib, gtk3, libpeas
-> -, gnome-online-accounts, gsettings-desktop-schemas
-> -, evolution-data-server, libxml2, libsoup, libical, librest, json-glib }:
-> +{ stdenv
+> diff --git a/pkgs/development/libraries/libisds/default.nix b/pkgs/development/libraries/libisds/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +    url = "http://xpisar.wz.cz/libisds/dist/${name}.tar.xz";
+> +    sha256 = "1av6i7acqrsl054mm6hbz20qcnbmxmzbax942c31576f00vwcqbq";
+> +  };
+> +
+> +  enableParallelBuilding = true;
+> +
+> +  buildInputs = [ expat gpgme libgcrypt ];
+> +  propagatedBuildInputs = [ libxml2 ];
 
-Since I am already touching the file, I might as well convert it to a git-friendly format as you suggested.
+It should be fine. It is in the `Requires` section of pc file.
