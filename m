@@ -1,15 +1,19 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wf-recorder: init at unstable-2019-03-12
-Date: Sat, 16 Mar 2019 15:41:00 +0000
-Message-ID: <57662.c473549566@nixpkgs.nixlore.dev>
-In-Reply-To: <57662@nixpkgs.nixlore.dev>
-References: <57662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libseccomp: 2.3.3 -> 2.4.0
+Date: Sat, 16 Mar 2019 15:42:44 +0000
+Message-ID: <57669.r215319045@nixpkgs.nixlore.dev>
+In-Reply-To: <57669@nixpkgs.nixlore.dev>
+References: <57669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57662#issuecomment-473549566
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57669#pullrequestreview-215319045
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Approved.
+
+👍
+
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
