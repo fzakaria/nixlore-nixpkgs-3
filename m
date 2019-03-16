@@ -1,92 +1,132 @@
-From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] gupnp-igd: add gupnp-1.2 compatibility
-Date: Sat, 16 Mar 2019 01:53:11 +0000
-Message-ID: <57736.patch.aae398704768@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_06/11]_gnome3.rygel:_0.36.2_=E2=86=92_0.38.0?=
+Date: Sat, 16 Mar 2019 01:53:12 +0000
+Message-ID: <57736.patch.bb434257540c@nixpkgs.nixlore.dev>
 In-Reply-To: <57736@nixpkgs.nixlore.dev>
 References: <57736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57736/commits/aae3987047688411e60970fdf497785d46710a2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57736/commits/bb434257540cbec952c6c97398bf707bed8c7e4f
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://gitlab.gnome.org/GNOME/rygel/blob/rygel-0.38.0/NEWS
 ---
- .../libraries/gupnp-igd/default.nix           | 49 +++++++++++++++++--
- 1 file changed, 44 insertions(+), 5 deletions(-)
+ pkgs/desktops/gnome-3/core/rygel/default.nix | 85 +++++++++++++++-----
+ 1 file changed, 67 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/development/libraries/gupnp-igd/default.nix b/pkgs/development/libraries/gupnp-igd/default.nix
-index 05c8522aebc8..56a274316e89 100644
---- a/pkgs/development/libraries/gupnp-igd/default.nix
-+++ b/pkgs/development/libraries/gupnp-igd/default.nix
-@@ -1,18 +1,51 @@
--{ stdenv, fetchurl, pkgconfig, gettext, gobject-introspection, gtk-doc, docbook_xsl, docbook_xml_dtd_412, glib, gupnp }:
+diff --git a/pkgs/desktops/gnome-3/core/rygel/default.nix b/pkgs/desktops/gnome-3/core/rygel/default.nix
+index 5d60500b3636..09ff43041fd0 100644
+--- a/pkgs/desktops/gnome-3/core/rygel/default.nix
++++ b/pkgs/desktops/gnome-3/core/rygel/default.nix
+@@ -1,41 +1,90 @@
+-{ stdenv, fetchurl, pkgconfig, vala, gettext, libxml2, gobject-introspection, gtk-doc, wrapGAppsHook, glib, gssdp, gupnp, gupnp-av, gupnp-dlna, gst_all_1, libgee, libsoup, gtk3, libmediaart, sqlite, systemd, tracker, shared-mime-info, gnome3 }:
 +{ stdenv
 +, fetchurl
-+, fetchpatch
-+, autoreconfHook
++, meson
++, ninja
 +, pkgconfig
++, vala
 +, gettext
++, libxml2
 +, gobject-introspection
 +, gtk-doc
-+, docbook_xsl
-+, docbook_xml_dtd_412
++, wrapGAppsHook
++, python3
 +, glib
++, gssdp
 +, gupnp
++, gupnp-av
++, gupnp-dlna
++, gst_all_1
++, libgee
++, libsoup
++, gtk3
++, libmediaart
++, sqlite
++, systemd
++, tracker
++, shared-mime-info
 +, gnome3
 +}:
  
- stdenv.mkDerivation rec {
--  name = "gupnp-igd-${version}";
-+  pname = "gupnp-igd";
-   version = "0.2.5";
+-let
++stdenv.mkDerivation rec {
+   pname = "rygel";
+-  version = "0.36.2";
+-in stdenv.mkDerivation rec {
+-  name = "${pname}-${version}";
++  version = "0.38.0";
  
+   # TODO: split out lib
    outputs = [ "out" "dev" "devdoc" ];
  
    src = fetchurl {
--    url = "mirror://gnome/sources/gupnp-igd/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "0i12z6bzfzgcjidhxa2jsvpm4hqpab0s032z13jy2vbifrncfcnk";
 +    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-     sha256 = "081v1vhkbz3wayv49xfiskvrmvnpx93k25am2wnarg5cifiiljlb";
++    sha256 = "03ky18hwcz362lbhqm1zm0ax2a075r69xms5cznchn9p9w8z5axc";
    };
  
--  nativeBuildInputs = [ pkgconfig gettext gobject-introspection gtk-doc docbook_xsl docbook_xml_dtd_412 ];
--  propagatedBuildInputs = [ glib gupnp ];
-+  patches = [
-+    # Add gupnp-1.2 compatibility
-+    (fetchpatch {
-+      url = https://gitlab.gnome.org/GNOME/gupnp-igd/commit/63531558a16ac2334a59f627b2fca5576dcfbb2e.patch;
-+      sha256 = "0s8lkyy9fnnnnkkqwbk6gxb7795bb1kl1swk5ldjnlrzhfcy1ab2";
-+    })
-+  ];
-+
-+  nativeBuildInputs = [
+   nativeBuildInputs = [
+-    pkgconfig vala gettext libxml2 gobject-introspection gtk-doc wrapGAppsHook
++    meson
++    ninja
 +    pkgconfig
-+    autoreconfHook
++    vala
 +    gettext
++    libxml2
 +    gobject-introspection
 +    gtk-doc
-+    docbook_xsl
-+    docbook_xml_dtd_412
-+  ];
++    wrapGAppsHook
++    python3
+   ];
 +
-+  propagatedBuildInputs = [
+   buildInputs = [
+-    glib gssdp gupnp gupnp-av gupnp-dlna libgee libsoup gtk3 libmediaart sqlite systemd tracker shared-mime-info
 +    glib
++    gssdp
 +    gupnp
-+  ];
++    gupnp-av
++    gupnp-dlna
++    libgee
++    libsoup
++    gtk3
++    libmediaart
++    sqlite
++    systemd
++    tracker
++    shared-mime-info
+   ] ++ (with gst_all_1; [
+-    gstreamer gst-plugins-base gst-plugins-good gst-plugins-bad gst-plugins-ugly
++    gstreamer
++    gst-plugins-base
++    gst-plugins-good
++    gst-plugins-bad
++    gst-plugins-ugly
+   ]);
  
-   configureFlags = [
-     "--enable-gtk-doc"
-@@ -20,6 +53,12 @@ stdenv.mkDerivation rec {
+-  configureFlags = [
+-    "--with-systemduserunitdir=$(out)/lib/systemd/user"
+-    "--enable-apidocs"
++  mesonFlags = [
++    "-Dsystemd-user-units-dir=${placeholder "out"}/lib/systemd/user"
++    "-Dapi-docs=true"
+     "--sysconfdir=/etc"
+   ];
  
+-  installFlags = [
+-    "sysconfdir=$(out)/etc"
+-  ];
+-
    doCheck = true;
  
-+  passthru = {
-+    updateScript = gnome3.updateScript {
-+      packageName = pname;
-+    };
-+  };
-+
-   meta = with stdenv.lib; {
-     description = "Library to handle UPnP IGD port mapping";
-     homepage = http://www.gupnp.org/;
+-  enableParallelBuilding = true;
++  postPatch = ''
++    patchShebangs data/xml/process-xml.py
++  '';
+ 
+   passthru = {
+     updateScript = gnome3.updateScript {
