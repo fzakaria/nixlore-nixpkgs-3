@@ -1,35 +1,59 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [19.03] pari: fix off-by-one error
-Date: Sat, 16 Mar 2019 17:36:45 +0000
-Message-ID: <57759@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pari: fix off-by-one error
+Date: Sat, 16 Mar 2019 17:36:46 +0000
+Message-ID: <57759.patch.0f02003324a5@nixpkgs.nixlore.dev>
+In-Reply-To: <57759@nixpkgs.nixlore.dev>
+References: <57759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57759/commits/0f02003324a5e5a3c5c99db55142e59409c1c1e1
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Done by applying upstream patch. Will be included in the next release.
 
-Backport of https://github.com/NixOS/nixpkgs/pull/56905.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Upstream: https://pari.math.u-bordeaux.fr/cgi-bin/bugreport.cgi?bug=2117
+(cherry picked from commit a648b8c7143f444c04a0a35d458996dadcce3dc4)
 ---
+ .../science/math/pari/default.nix             | 22 +++++++++++++++++--
+ 1 file changed, 20 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57759
-base-commit: 617f31e5310cda2d75361a892cd3b7f4962d6fc0
+diff --git a/pkgs/applications/science/math/pari/default.nix b/pkgs/applications/science/math/pari/default.nix
+index 32e4d81acec0..4b99cba96a3c 100644
+--- a/pkgs/applications/science/math/pari/default.nix
++++ b/pkgs/applications/science/math/pari/default.nix
+@@ -1,5 +1,11 @@
+-{ stdenv, fetchurl
+-, gmp, readline, libX11, tex, perl
++{ stdenv
++, fetchurl
++, fetchpatch
++, gmp
++, readline
++, libX11
++, tex
++, perl
+ , withThread ? true, libpthreadstubs
+ }:
+ 
+@@ -15,6 +21,18 @@ stdenv.mkDerivation rec {
+     sha256 = "1jfax92jpydjd02fwl30r6b8kfzqqd6sm4yx94gidyz9lqjb7a94";
+   };
+ 
++  patches = [
++    # Fix a off-by-one bug that can potentially lead to segfaults (accepted upstream)
++    # https://pari.math.u-bordeaux.fr/cgi-bin/bugreport.cgi?bug=2117
++    # https://trac.sagemath.org/ticket/27335
++    (fetchpatch {
++      name = "fix-off-by-one-error.patch";
++      # only relevant parts of https://pari.math.u-bordeaux.fr/cgi-bin/gitweb.cgi?p=pari.git;a=patch;h=aa1ee6e0898d177e6bcf49237d82c804bc410985
++      url = "https://git.sagemath.org/sage.git/plain/build/pkgs/pari/patches/red_montgomery.patch?id=bbea55c96e1f05302b3c7f593cf64492497047c5";
++      sha256 = "0vqkmhgv9splsdswp6zjnkj50z76rc1m6k9iy3cf9dxwqw3h3nr6";
++    })
++  ];
++
+   buildInputs = [
+     gmp
+     readline
