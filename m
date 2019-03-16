@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jcal: init at 0.4.1
-Date: Sat, 16 Mar 2019 21:35:49 +0000
-Message-ID: <57760.merged.1552772149@nixpkgs.nixlore.dev>
-In-Reply-To: <57760@nixpkgs.nixlore.dev>
-References: <57760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.distro: fix build
+Date: Sat, 16 Mar 2019 21:50:58 +0000
+Message-ID: <57634.c473595573@nixpkgs.nixlore.dev>
+In-Reply-To: <57634@nixpkgs.nixlore.dev>
+References: <57634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57760
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57634#issuecomment-473595573
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44b5166f9136bc16adda3d8c83f2b12a2ee78f1b.
+Closing because 871cd756c8a398b1949c527588ae6f0f1a682ccb already landed in master
