@@ -1,22 +1,18 @@
-From: "rixed" <rixed@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocaml-syslog: init at 1.5
-Date: Sat, 16 Mar 2019 02:39:25 +0000
-Message-ID: <57738.rc266186255@nixpkgs.nixlore.dev>
-In-Reply-To: <57738.patch.a2cfe3a07ca4@nixpkgs.nixlore.dev>
-References: <57738@nixpkgs.nixlore.dev> <57738.patch.a2cfe3a07ca4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix SHA256 used by fetchFromGitHub
+Date: Sat, 16 Mar 2019 02:45:27 +0000
+Message-ID: <57737.r215298016@nixpkgs.nixlore.dev>
+In-Reply-To: <57737@nixpkgs.nixlore.dev>
+References: <57737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57738#discussion_r266186255
-X-GitHub-Login: rixed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57737#pullrequestreview-215298016
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-> @@ -522,6 +522,8 @@ let
->  
->      ocaml_sqlite3 = callPackage ../development/ocaml-modules/sqlite3 { };
->  
-> +    ocaml_syslog = callPackage ../development/ocaml-modules/syslog { };
+Changes requested.
 
-I am unsure about this
+Please change the commit message to fit https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md
+for example: "junkie: fix src sha256"
