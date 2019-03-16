@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "rixed" <rixed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] citrix_receiver: remove old versions
-Date: Sat, 16 Mar 2019 01:04:35 +0000
-Message-ID: <57394.c473484244@nixpkgs.nixlore.dev>
-In-Reply-To: <57394@nixpkgs.nixlore.dev>
-References: <57394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] junkie: init at 2.8.0
+Date: Sat, 16 Mar 2019 02:25:53 +0000
+Message-ID: <57510.c473490931@nixpkgs.nixlore.dev>
+In-Reply-To: <57510@nixpkgs.nixlore.dev>
+References: <57510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57394#issuecomment-473484244
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57510#issuecomment-473490931
+X-GitHub-Login: rixed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Infinisil fixed. All previously used attribute names for older citrix versions now break with a proper error message. All currently deprecated attribute names should be removed before 19.09 then.
+OMG. Fixed in https://github.com/NixOS/nixpkgs/pull/57737
+
+I would swear it used to work but now of course I failed to repro it.
