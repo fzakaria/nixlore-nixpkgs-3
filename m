@@ -1,10 +1,12 @@
-From: "stephengroat" <stephengroat@users.noreply.github.com>
+From: "Stephen" <stephengroat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] commandergenius: update and move to gitlab
-Date: Sat, 16 Mar 2019 04:00:21 +0000
-Message-ID: <57740@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] commandergenius: update and move to gitlab
+Date: Sat, 16 Mar 2019 04:00:22 +0000
+Message-ID: <57740.patch.3dea044779e0@nixpkgs.nixlore.dev>
+In-Reply-To: <57740@nixpkgs.nixlore.dev>
+References: <57740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57740/commits/3dea044779e0e064d8c93e2f35acd65d66207171
 X-GitHub-Login: stephengroat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,25 +14,33 @@ Content-Transfer-Encoding: 8bit
 
 update and move to gitlab (repo has moved)
 update fixes build (https://hydra.nixos.org/build/90482453/nixlog/2) for #56826
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/games/commandergenius/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57740
-base-commit: c94f6f22d89668bb0c64db0e77d26f69e27eb395
+diff --git a/pkgs/games/commandergenius/default.nix b/pkgs/games/commandergenius/default.nix
+index 45be0a3085e4..4509f8140ce4 100644
+--- a/pkgs/games/commandergenius/default.nix
++++ b/pkgs/games/commandergenius/default.nix
+@@ -1,16 +1,16 @@
+-{ stdenv, fetchFromGitHub, SDL2, SDL2_image, pkgconfig
++{ stdenv, fetchFromGitLab, SDL2, SDL2_image, pkgconfig
+ , libvorbis, libGL, boost, cmake, zlib, curl, SDL2_mixer, python3
+ }:
+ 
+ stdenv.mkDerivation rec {
+   name = "commandergenius-${version}";
+-  version = "2.2.2";
++  version = "2.3.2";
+ 
+-  src = fetchFromGitHub {
+-    owner = "gerstrong";
++  src = fetchFromGitLab {
++    owner = "Dringgstein";
+     repo = "Commander-Genius";
+     rev = "v${version}";
+-    sha256 = "1mfw25pgr492ayqw3b85mwp20wh6anrr90gdy605nv1yjma62pmj";
++    sha256 = "1a8as56ycbq8csnssd5wqv2jand5c9yskld6prh3dn9gy96jbvgj";
+   };
+ 
+   buildInputs = [ SDL2 SDL2_image SDL2_mixer libGL boost libvorbis zlib curl python3 ];
