@@ -1,15 +1,27 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncpamixer: 1.3 -> 1.3.3
-Date: Sat, 16 Mar 2019 15:11:22 +0000
-Message-ID: <57329.merged.1552749082@nixpkgs.nixlore.dev>
-In-Reply-To: <57329@nixpkgs.nixlore.dev>
-References: <57329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] WIP: firefox/wrapper.nix: make firefox wrapper configurable by the user
+Date: Sat, 16 Mar 2019 15:11:43 +0000
+Message-ID: <57554.rc266204319@nixpkgs.nixlore.dev>
+In-Reply-To: <57554.patch.1f54d083af77@nixpkgs.nixlore.dev>
+References: <57554@nixpkgs.nixlore.dev> <57554.patch.1f54d083af77@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57329
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57554#discussion_r266204319
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3419fe6e5d083f0cf3ee5b5dd07610c3276624d9.
+> diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+> @@ -111,14 +126,55 @@ let
+> [...]
+> +          chmod a+rwx "$out/$f"
+> +        done
+> +
+> +        # fix links and absolute references
+> +        cd "${browser}"
+> +
+> +        find . -type l -print0 | while read -d $'\0' l; do
+> +          target=$(readlink "$l" | ${replace}/bin/replace-literal -es -- "${browser}" "$out")
+
+Should be quoted.
