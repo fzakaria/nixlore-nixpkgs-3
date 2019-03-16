@@ -1,27 +1,27 @@
-From: "illegalprime" <illegalprime@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Rust Cross Compilation (1.32.0)
-Date: Sat, 16 Mar 2019 01:39:22 +0000
-Message-ID: <56540.rc266184344@nixpkgs.nixlore.dev>
-In-Reply-To: <56540.patch.839152809645@nixpkgs.nixlore.dev>
-References: <56540@nixpkgs.nixlore.dev> <56540.patch.839152809645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Trezor luks
+Date: Sat, 16 Mar 2019 04:14:50 +0000
+Message-ID: <56551.rc266188490@nixpkgs.nixlore.dev>
+In-Reply-To: <56551.rc263829054@nixpkgs.nixlore.dev>
+References: <56551@nixpkgs.nixlore.dev> <56551.rc263829054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56540#discussion_r266184344
-X-GitHub-Login: illegalprime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56551#discussion_r266188490
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
-> @@ -57,27 +52,67 @@ stdenv.mkDerivation {
+> diff --git a/pkgs/tools/misc/trezor-cipher-key-value/default.nix b/pkgs/tools/misc/trezor-cipher-key-value/default.nix
+> @@ -0,0 +1,37 @@
 > [...]
-> +    "${setHost}.linker=${ccForHost}"
+> +  '';
 > +
-> +    "${setBuild}.cxx=${cxxForBuild}"
-> +    "${setHost}.cxx=${cxxForHost}"
-> +  ] ++ optional (!withBundledLLVM) [
-> +    "--enable-llvm-link-shared"
-> +    "${setBuild}.llvm-config=${buildLlvmShared}/bin/llvm-config"
-> +    "${setHost}.llvm-config=${buildLlvmShared}/bin/llvm-config"
+> +  goDeps = ./deps.nix;
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Pipeline utlility to encrypt/decrypt values using TREZOR device";
+> +    homepage = https://www.github.com/xaionaro-go/trezorCipherKeyValue;
+> +    #license = licenses.lgpl3;
 
-this might be wrong, need to test
+Unfortunately we have to use the most restrictive license in case the author doesn't provide one, which is `licensens.unfree`. Possibly the author is willing to give it a license if you open an issue in the repo.
