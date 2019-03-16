@@ -1,34 +1,66 @@
-From: "rixed" <rixed@users.noreply.github.com>
+From: "Cedric Cellier" <rixed@happyleptic.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocaml-syslog: init at 1.5
-Date: Sat, 16 Mar 2019 02:38:19 +0000
-Message-ID: <57738@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocaml-syslog: init at 1.5
+Date: Sat, 16 Mar 2019 02:38:20 +0000
+Message-ID: <57738.patch.a2cfe3a07ca4@nixpkgs.nixlore.dev>
+In-Reply-To: <57738@nixpkgs.nixlore.dev>
+References: <57738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57738/commits/a2cfe3a07ca4ce3160db4648875a272ef660900e
 X-GitHub-Login: rixed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add the ocaml-syslog library (which as the name suggest allow an ocaml program to access UNIX logger).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS (with `nix-env -f $PWD --option sandbox true -i ocaml-syslog`)
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../ocaml-modules/syslog/default.nix          | 27 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/syslog/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57738
-base-commit: 101901649b83f2bdf103c7a1ac83eb5c7a15e29c
+diff --git a/pkgs/development/ocaml-modules/syslog/default.nix b/pkgs/development/ocaml-modules/syslog/default.nix
+new file mode 100644
+index 000000000000..e8eabcf43b30
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/syslog/default.nix
+@@ -0,0 +1,27 @@
++{ stdenv, fetchFromGitHub, ocaml, findlib }:
++
++assert stdenv.lib.versionAtLeast (stdenv.lib.getVersion ocaml) "4.03.0";
++
++stdenv.mkDerivation rec {
++  pname = "ocaml${ocaml.version}-syslog";
++  version = "1.5";
++
++  src = fetchFromGitHub {
++    owner = "rixed";
++    repo = "ocaml-syslog";
++    rev = "v${version}";
++    sha256 = "1kqpc55ppzv9n555qgqpda49n7nvkqimzisyjx2a7338r7q4r5bw";
++  };
++
++  buildInputs = [ ocaml findlib ];
++
++  createFindlibDestdir = true;
++
++  meta = with stdenv.lib; {
++    homepage = https://github.com/rixed/ocaml-syslog;
++    description = "Simple wrapper to access the system logger from OCaml";
++    license = licenses.lgpl21Plus;
++    platforms = ocaml.meta.platforms or [];
++    maintainers = [ maintainers.rixed ];
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 76de3197b1dc..46a00b698e34 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -522,6 +522,8 @@ let
+ 
+     ocaml_sqlite3 = callPackage ../development/ocaml-modules/sqlite3 { };
+ 
++    syslog = callPackage ../development/ocaml-modules/syslog { };
++
+     ocaml_text = callPackage ../development/ocaml-modules/ocaml-text { };
+ 
+     ocf = callPackage ../development/ocaml-modules/ocf { };
