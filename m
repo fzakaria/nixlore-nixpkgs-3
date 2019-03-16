@@ -1,46 +1,19 @@
-From: "Stephen" <stephengroat@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] commandergenius: update and move to gitlab
-Date: Sat, 16 Mar 2019 04:00:22 +0000
-Message-ID: <57740.patch.3dea044779e0@nixpkgs.nixlore.dev>
-In-Reply-To: <57740@nixpkgs.nixlore.dev>
-References: <57740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amazon-image.nix: Resolve failure to include resize2fs
+Date: Sat, 16 Mar 2019 04:11:56 +0000
+Message-ID: <57633.r215300448@nixpkgs.nixlore.dev>
+In-Reply-To: <57633@nixpkgs.nixlore.dev>
+References: <57633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57740/commits/3dea044779e0e064d8c93e2f35acd65d66207171
-X-GitHub-Login: stephengroat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57633#pullrequestreview-215300448
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-update and move to gitlab (repo has moved)
-update fixes build (https://hydra.nixos.org/build/90482453/nixlog/2) for #56826
----
- pkgs/games/commandergenius/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Approved.
 
-diff --git a/pkgs/games/commandergenius/default.nix b/pkgs/games/commandergenius/default.nix
-index 45be0a3085e4..4509f8140ce4 100644
---- a/pkgs/games/commandergenius/default.nix
-+++ b/pkgs/games/commandergenius/default.nix
-@@ -1,16 +1,16 @@
--{ stdenv, fetchFromGitHub, SDL2, SDL2_image, pkgconfig
-+{ stdenv, fetchFromGitLab, SDL2, SDL2_image, pkgconfig
- , libvorbis, libGL, boost, cmake, zlib, curl, SDL2_mixer, python3
- }:
- 
- stdenv.mkDerivation rec {
-   name = "commandergenius-${version}";
--  version = "2.2.2";
-+  version = "2.3.2";
- 
--  src = fetchFromGitHub {
--    owner = "gerstrong";
-+  src = fetchFromGitLab {
-+    owner = "Dringgstein";
-     repo = "Commander-Genius";
-     rev = "v${version}";
--    sha256 = "1mfw25pgr492ayqw3b85mwp20wh6anrr90gdy605nv1yjma62pmj";
-+    sha256 = "1a8as56ycbq8csnssd5wqv2jand5c9yskld6prh3dn9gy96jbvgj";
-   };
- 
-   buildInputs = [ SDL2 SDL2_image SDL2_mixer libGL boost libvorbis zlib curl python3 ];
+Looking good, thanks!
+
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>
