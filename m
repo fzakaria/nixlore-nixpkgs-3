@@ -1,24 +1,32 @@
-From: "rixed" <rixed@users.noreply.github.com>
+From: "Cedric Cellier" <rixed@happyleptic.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Fix SHA256 used by fetchFromGitHub
-Date: Sat, 16 Mar 2019 02:24:49 +0000
-Message-ID: <57737@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] junkie: fix src sha256
+Date: Sat, 16 Mar 2019 02:24:50 +0000
+Message-ID: <57737.patch.e1fb3b5d3ed3@nixpkgs.nixlore.dev>
+In-Reply-To: <57737@nixpkgs.nixlore.dev>
+References: <57737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57737/commits/e1fb3b5d3ed3e67a17df209a82c74d43bb3336fe
 X-GitHub-Login: rixed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I broke the build with a sha256 obtained from sha256sum like other noobs before me.
 No idea how ever built. TIL about nix-prefetch-url.
-
-###### Things done
-
-Fixed the build, tested both with and without the fix with `nix-env -f $PWD/default.nix -i junkie`
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/57737
-base-commit: 17a2e7329b5045d20ccb0b7c8a07b5602be3dae1
+ pkgs/tools/networking/junkie/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/networking/junkie/default.nix b/pkgs/tools/networking/junkie/default.nix
+index 68b1b158524a..29fe71c9365a 100644
+--- a/pkgs/tools/networking/junkie/default.nix
++++ b/pkgs/tools/networking/junkie/default.nix
+@@ -8,7 +8,7 @@ stdenv.mkDerivation rec {
+     owner = "rixed";
+     repo = "junkie";
+     rev = "v${version}";
+-    sha256 = "c9b57bd6e06d4f90e6a88b775f33fa00f66313ba0f663df70198eddf1d4be298";
++    sha256 = "0kfdjgch667gfb3qpiadd2dj3fxc7r19nr620gffb1ahca02wq31";
+   };
+   buildInputs = [ libpcap guile openssl ];
+   nativeBuildInputs = [ pkgconfig ];
