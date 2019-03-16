@@ -1,27 +1,37 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jcal: init at 0.4.1
-Date: Sat, 16 Mar 2019 17:46:13 +0000
-Message-ID: <57760.rc266209400@nixpkgs.nixlore.dev>
-In-Reply-To: <57760.patch.c3e17e7d764c@nixpkgs.nixlore.dev>
-References: <57760@nixpkgs.nixlore.dev> <57760.patch.c3e17e7d764c@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] radiotray-ng: 0.2.4 -> 0.2.5
+Date: Sat, 16 Mar 2019 17:46:43 +0000
+Message-ID: <57761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57760#discussion_r266209400
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57761
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/jcal/default.nix b/pkgs/development/libraries/jcal/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +    owner = "fzerorubigd";
-> +    repo = "jcal";
-> +    rev = "e4678bebb7efb7faa4435be3e87fc64da53e942d";
-> +    sha256 = "1b2nm499wcbpp2xim30b6sazkcg901cfr75qigclschj5rns6s9w";
-> +  };
-> +  doCheck = true;
-> +
-> + # url = "https://github.com/fzerorubigd/jcal/";
+patch to use provided gtest/gmock, fix+enable tests
 
-Why this comment block?
+###### Motivation for this change
+
+Update!
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57761
+base-commit: 7669144a27fa523618b47fe322f42a9859e4eef7
