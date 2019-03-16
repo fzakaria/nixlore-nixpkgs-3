@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] Gnome 3.32
-Date: Sat, 16 Mar 2019 21:40:53 +0000
-Message-ID: <57027.rc266216069@nixpkgs.nixlore.dev>
+Date: Sat, 16 Mar 2019 21:57:49 +0000
+Message-ID: <57027.rc266216481@nixpkgs.nixlore.dev>
 In-Reply-To: <57027.rc266214741@nixpkgs.nixlore.dev>
 References: <57027@nixpkgs.nixlore.dev> <57027.rc266214741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57027#discussion_r266216069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57027#discussion_r266216481
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,7 @@ Content-Transfer-Encoding: 8bit
 >  
 >    src = fetchurl {
 
-Possibly, only difference in that archive that I noticed (after glancing) was that it had tests.
+Nah, doesn't look like anyone else bothers
+
+* https://src.fedoraproject.org/rpms/shared-mime-info/blob/master/f/shared-mime-info.spec
+* https://git.archlinux.org/svntogit/packages.git/tree/trunk/PKGBUILD?h=packages/shared-mime-info
