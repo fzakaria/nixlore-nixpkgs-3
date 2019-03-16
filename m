@@ -1,35 +1,96 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_00/11]_gupnp:_1.0.3_=E2=86=92_1.2.0?=
-Date: Sat, 16 Mar 2019 01:53:06 +0000
-Message-ID: <57736@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_01/11]_gssdp:_1.0.2_=E2=86=92_1.2.0?=
+Date: Sat, 16 Mar 2019 01:53:07 +0000
+Message-ID: <57736.patch.232f3b0eb58f@nixpkgs.nixlore.dev>
+In-Reply-To: <57736@nixpkgs.nixlore.dev>
+References: <57736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57736/commits/232f3b0eb58f5271d957392c59f99c99b366ab2d
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Semi-independent part of https://github.com/NixOS/nixpkgs/pull/57027
-
-gupnp-1.2 is incompatible with 1.0 branch, we need to patch the following packages:
-
-- [x] gupnp-igd [MR](https://gitlab.gnome.org/GNOME/gupnp-igd/merge_requests/1)
-- [x] dleyna-core [PR](https://github.com/intel/dleyna-core/pull/52)
-- [x] ~~grilo-plugins~~ did not use gupnp for a [long time](https://bugzilla.gnome.org/show_bug.cgi?id=733253)
-- [x] gupnp-tools [commit](https://gitlab.gnome.org/GNOME/gupnp-tools/commit/41feb3168d3870e0d017c248f20cbe85bc5acde7)
-- [x] dleyna-renderer [arch patch](https://git.archlinux.org/svntogit/packages.git/tree/trunk/gupnp-1.2.diff?h=packages/dleyna-renderer&id=30b426a1e0ca5857031ed6296bc192d11bd7c5db) even though the hack looks horrible
-- [x] dleyna-server [PR](https://github.com/intel/dleyna-server/pull/161)
-- [ ] mate.caja-extensions builds fine without it; @romildo 
-
-Things depending just on gupnp-igd do not need updated as its API did not change.
-
-Other to-dos
-- [ ] gupnp-igd tests are stalling https://git.archlinux.org/svntogit/packages.git/tree/trunk/PKGBUILD?h=packages/gupnp-igd&id=82a89dd605732cdb515443e81a905cc336f7bb1d#n39
-
-cc @hedning @worldofpeace
-
+https://gitlab.gnome.org/GNOME/gssdp/blob/gssdp-1.2.0/NEWS
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/57736
-base-commit: 2633767b6042d9138b9e219d8eec69700f15110a
+ pkgs/development/libraries/gssdp/default.nix | 56 ++++++++++++++++----
+ 1 file changed, 46 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/libraries/gssdp/default.nix b/pkgs/development/libraries/gssdp/default.nix
+index ed1e5b6faabb..ac7391dcaf9e 100644
+--- a/pkgs/development/libraries/gssdp/default.nix
++++ b/pkgs/development/libraries/gssdp/default.nix
+@@ -1,26 +1,62 @@
+-{ stdenv, fetchurl, pkgconfig, gobject-introspection, vala, gtk-doc, docbook_xsl, docbook_xml_dtd_412, libsoup, gtk3, glib }:
++{ stdenv
++, fetchurl
++, meson
++, ninja
++, pkgconfig
++, gobject-introspection
++, vala
++, gtk-doc
++, docbook_xsl
++, docbook_xml_dtd_412
++, libsoup
++, gtk3
++, glib
++, gnome3
++}:
+ 
+ stdenv.mkDerivation rec {
+-  name = "gssdp-${version}";
+-  version = "1.0.2";
++  pname = "gssdp";
++  version = "1.2.0";
+ 
+   outputs = [ "out" "bin" "dev" "devdoc" ];
+ 
+   src = fetchurl {
+-    url = "mirror://gnome/sources/gssdp/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "1p1m2m3ndzr2whipqw4vfb6s6ia0g7rnzzc4pnq8b8g1qw4prqd1";
++    url = "mirror://gnome/sources/gssdp/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
++    sha256 = "1l80znxzzpb2fmsrjf3hygi9gcxx5r405qrk5430nbsjgxafzjr2";
+   };
+ 
+-  nativeBuildInputs = [ pkgconfig gobject-introspection vala gtk-doc docbook_xsl docbook_xml_dtd_412 ];
+-  buildInputs = [ libsoup gtk3 ];
+-  propagatedBuildInputs = [ glib ];
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkgconfig
++    gobject-introspection
++    vala
++    gtk-doc
++    docbook_xsl
++    docbook_xml_dtd_412
++  ];
++
++  buildInputs = [
++    libsoup
++    gtk3
++  ];
+ 
+-  configureFlags = [
+-    "--enable-gtk-doc"
++  propagatedBuildInputs = [
++    glib
++  ];
++
++  mesonFlags = [
++    "-Dgtk_doc=true"
+   ];
+ 
+   doCheck = true;
+ 
++  passthru = {
++    updateScript = gnome3.updateScript {
++      packageName = pname;
++    };
++  };
++
+   meta = with stdenv.lib; {
+     description = "GObject-based API for handling resource discovery and announcement over SSDP";
+     homepage = http://www.gupnp.org/;
