@@ -1,44 +1,34 @@
-From: "talyz" <kim.lindberger@gmail.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] filesystems: Add autoResize assertion
-Date: Sat, 16 Mar 2019 12:24:59 +0000
-Message-ID: <57751.patch.0eb6d0735f59@nixpkgs.nixlore.dev>
-In-Reply-To: <57751@nixpkgs.nixlore.dev>
-References: <57751@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] limesurvey: 2.05_plus_141210 -> 3.17.1+190408, init module
+Date: Sat, 16 Mar 2019 12:27:13 +0000
+Message-ID: <57752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57751/commits/0eb6d0735f599fa84e99b727c93681bcae96c845
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57752
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assert that autoResize is only used when fsType is explicitly set to a
-supported filesystem: if it's set to "auto", the default, the required
-resizing tools won't be copied into the initrd even if the actual
-filesystem is supported.
----
- nixos/modules/tasks/filesystems.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+###### Motivation for this change
+Ultimately to remove usage of mod_php in all nixos modules.
 
-diff --git a/nixos/modules/tasks/filesystems.nix b/nixos/modules/tasks/filesystems.nix
-index 07f8214cea2c..43764bb82f1f 100644
---- a/nixos/modules/tasks/filesystems.nix
-+++ b/nixos/modules/tasks/filesystems.nix
-@@ -209,10 +209,17 @@ in
- 
-     assertions = let
-       ls = sep: concatMapStringsSep sep (x: x.mountPoint);
-+      notAutoResizable = fs: fs.autoResize && !(hasPrefix "ext" fs.fsType || fs.fsType == "f2fs");
-     in [
-       { assertion = ! (fileSystems' ? "cycle");
-         message = "The ‘fileSystems’ option can't be topologically sorted: mountpoint dependency path ${ls " -> " fileSystems'.cycle} loops to ${ls ", " fileSystems'.loops}";
-       }
-+      { assertion = ! (any notAutoResizable fileSystems);
-+        message = let
-+          fs = head (filter notAutoResizable fileSystems);
-+        in
-+          "Mountpoint '${fs.mountPoint}': 'autoResize = true' is not supported for 'fsType = \"${fs.fsType}\"':${if fs.fsType == "auto" then " fsType has to be explicitly set and" else ""} only the ext filesystems and f2fs support it.";
-+      }
-     ];
- 
-     # Export for use in other modules
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57752
+base-commit: 63ff37f27805675cd35dc6fed8d0649d84b85be8
