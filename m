@@ -1,25 +1,19 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP: firefox/wrapper.nix: make firefox wrapper configurable by the user
-Date: Sun, 17 Mar 2019 22:31:53 +0000
-Message-ID: <57554.rc266263158@nixpkgs.nixlore.dev>
-In-Reply-To: <57554.rc266204473@nixpkgs.nixlore.dev>
-References: <57554@nixpkgs.nixlore.dev> <57554.rc266204473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nginx: expose generated config and allow nginx reloads
+Date: Sun, 17 Mar 2019 22:55:05 +0000
+Message-ID: <57429.c473723777@nixpkgs.nixlore.dev>
+In-Reply-To: <57429@nixpkgs.nixlore.dev>
+References: <57429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57554#discussion_r266263158
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57429#issuecomment-473723777
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-> @@ -111,14 +126,55 @@ let
->          cp -R --no-preserve=mode,ownership ${browser}/Applications/${browserName}.app $out/Applications
->          rm -f $out${browser.execdir or "/bin"}/${browserName}
->        '' + ''
-> -        if [ ! -x "${browser}${browser.execdir or "/bin"}/${browserName}" ]
-> +
-> +        # Link the runtime. The executable itself has to be copied,
+BTW it is not exposed in `nix repl`, `configFile` is a private let-binding when making virtual hosts via module system. And `systemctl show` isn't very fun for debugging...
 
-Ok, I will leave this pr open and, if that works out, open a separate pr which does the same thing using patches and environment variables.
-My laptop is busy compiling firefox right now, lets see if its done by tomorrow.
+But I agree this should be default! I just don't want to push this until there is some decision over https://github.com/NixOS/nixpkgs/pull/24476. I can rename option to `enableReload` if this will be chosen as a way to go.
+
+cc @fpletz @Infinisil @fadenb @bobvanderlinden
