@@ -1,37 +1,40 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nginx-sso: 0.16.0 -> 0.16.1
-Date: Sun, 17 Mar 2019 21:40:27 +0000
-Message-ID: <57831@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nginx-sso: 0.16.0 -> 0.16.1
+Date: Sun, 17 Mar 2019 21:40:28 +0000
+Message-ID: <57831.patch.0489e8c56022@nixpkgs.nixlore.dev>
+In-Reply-To: <57831@nixpkgs.nixlore.dev>
+References: <57831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57831/commits/0489e8c56022191edc3694c2b2c32fa0033a4b9d
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/Luzifer/nginx-sso/releases/tag/v0.16.1
-
-@GrahamcOfBorg test nginx-sso
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/nginx-sso/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57831
-base-commit: 1a2c78b420f7af6fa0bbc4d1bb011ca8bbc6de67
+diff --git a/pkgs/servers/nginx-sso/default.nix b/pkgs/servers/nginx-sso/default.nix
+index c4dbbbddffbf..d7c36b0cb416 100644
+--- a/pkgs/servers/nginx-sso/default.nix
++++ b/pkgs/servers/nginx-sso/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   name = "nginx-sso-${version}";
+-  version = "0.16.0";
++  version = "0.16.1";
+   rev = "v${version}";
+ 
+   goPackagePath = "github.com/Luzifer/nginx-sso";
+@@ -11,7 +11,7 @@ buildGoPackage rec {
+     inherit rev;
+     owner = "Luzifer";
+     repo = "nginx-sso";
+-    sha256 = "062ni683x22ss6kj7jmdx0nrhrcgmzsfw24z5l0jj7b4wvpcn02b";
++    sha256 = "100k5dxrwj5xa1yh79qmyv6jampijqjbr4vkn1d9avim352yhnk1";
+   };
+ 
+   postInstall = ''
