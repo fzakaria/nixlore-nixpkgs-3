@@ -1,35 +1,56 @@
-From: "anderslundstedt" <anderslundstedt@users.noreply.github.com>
+From: "Anders Lundstedt" <git@anderslundstedt.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins: init vim-liquid
-Date: Sun, 17 Mar 2019 16:28:51 +0000
-Message-ID: <57810@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugin: init vim-liquid
+Date: Sun, 17 Mar 2019 16:28:52 +0000
+Message-ID: <57810.patch.4fbc3cb2d3a6@nixpkgs.nixlore.dev>
+In-Reply-To: <57810@nixpkgs.nixlore.dev>
+References: <57810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57810/commits/4fbc3cb2d3a617686e7ff83bfdc8fbda2cb8545d
 X-GitHub-Login: anderslundstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Added the vim-liquid plugin by following the instructions at
 
-Add the vim-liquid plugin.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+https://nixos.wiki/wiki/Vim#Adding_new_plugins
 ---
+ pkgs/misc/vim-plugins/generated.nix    | 11 +++++++++++
+ pkgs/misc/vim-plugins/vim-plugin-names |  1 +
+ 2 files changed, 12 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57810
-base-commit: 36cbb7c45e0419251c5b2e22c6b0098c3836a4e7
+diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
+index e1746b675832..0edb1430dfc3 100644
+--- a/pkgs/misc/vim-plugins/generated.nix
++++ b/pkgs/misc/vim-plugins/generated.nix
+@@ -2928,6 +2928,17 @@ let
+     };
+   };
+ 
++  vim-liquid = buildVimPluginFrom2Nix {
++    pname = "vim-liquid";
++    version = "2016-02-11";
++    src = fetchFromGitHub {
++      owner = "tpope";
++      repo = "vim-liquid";
++      rev = "209f77c9550a90b0b88492c93852195c171f6ebd";
++      sha256 = "1ghspgjr6r0csmqacmsmkvrqvfgplx033yb3qwzddby991fpvfaa";
++    };
++  };
++
+   vim-localvimrc = buildVimPluginFrom2Nix {
+     pname = "vim-localvimrc";
+     version = "2018-11-06";
+diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
+index 101ac0a21121..5eee8ab3cd59 100644
+--- a/pkgs/misc/vim-plugins/vim-plugin-names
++++ b/pkgs/misc/vim-plugins/vim-plugin-names
+@@ -302,6 +302,7 @@ tpope/vim-eunuch
+ tpope/vim-fireplace
+ tpope/vim-flagship
+ tpope/vim-fugitive
++tpope/vim-liquid
+ tpope/vim-obsession
+ tpope/vim-pathogen
+ tpope/vim-projectionist
