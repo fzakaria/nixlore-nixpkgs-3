@@ -1,31 +1,15 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miniflux: 2.0.14 -> 2.0.15 using buildGoModule
-Date: Sun, 17 Mar 2019 18:59:58 +0000
-Message-ID: <57813.rc266253836@nixpkgs.nixlore.dev>
-In-Reply-To: <57813.rc266252125@nixpkgs.nixlore.dev>
-References: <57813@nixpkgs.nixlore.dev> <57813.rc266252125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Llvm: mark as big parallel
+Date: Sun, 17 Mar 2019 19:00:55 +0000
+Message-ID: <57790.merged.1552849255@nixpkgs.nixlore.dev>
+In-Reply-To: <57790@nixpkgs.nixlore.dev>
+References: <57790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57813#discussion_r266253836
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57790
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/miniflux/default.nix b/pkgs/servers/miniflux/default.nix
-> @@ -1,28 +1,26 @@
-> [...]
-> -  goDeps = ./deps.nix;
-> +  modSha256 = "1i3xzl6kkpl4v1229rhg61j1952qxzbhav7fb2hv85903rkz51x1";
->  
->    doCheck = true;
->  
->    buildFlagsArray = ''
-> -    -ldflags=-X ${goPackagePath}/version.Version=${version}
-> +    -ldflags=-X miniflux.app/version.Version=${version}
-
-Yep, works fine
-```sh
-result/bin/miniflux --version
-2.0.15
-```
+Merged into staging as 8286ea652f7e65b189d016cbb4c37afad500a867.
