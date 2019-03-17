@@ -1,12 +1,12 @@
 From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libdrm: build with meson
-Date: Sun, 17 Mar 2019 06:40:20 +0000
-Message-ID: <57773.rc266226335@nixpkgs.nixlore.dev>
+Date: Sun, 17 Mar 2019 06:41:50 +0000
+Message-ID: <57773.rc266226412@nixpkgs.nixlore.dev>
 In-Reply-To: <57773.rc266219228@nixpkgs.nixlore.dev>
 References: <57773@nixpkgs.nixlore.dev> <57773.rc266219228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57773#discussion_r266226335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57773#discussion_r266226412
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >        [ "--enable-tegra-experimental-api" "--enable-etnaviv-experimental-api" ]
 > -    ++ stdenv.lib.optional stdenv.isDarwin "-C"
 
-It can be dropped as well, it's asking configure to use the cache ( https://www.gnu.org/software/autoconf/manual/autoconf-2.65/html_node/Cache-Files.html ), presumably to pick up the value put there in `preConfigure` previously.
+Not sure that the `clock_gettime` workaround is still useful (meson or no), may need some testing or investigation on that.
