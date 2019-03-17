@@ -1,75 +1,46 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/13] xorg.mkfontdir: replace with mkfontscale, which now includes mkfontdir
-Date: Sun, 17 Mar 2019 05:43:31 +0000
-Message-ID: <57778.patch.0e44d14dff32@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/13] xorg/tarballs.list: +{xfd,xmore} -mkfontdir
+Date: Sun, 17 Mar 2019 05:43:32 +0000
+Message-ID: <57778.patch.79592e99a6b9@nixpkgs.nixlore.dev>
 In-Reply-To: <57778@nixpkgs.nixlore.dev>
 References: <57778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57778/commits/0e44d14dff3232bc102278f248f5f9a1efab6151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57778/commits/79592e99a6b91655344270895051b576e662e8db
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See:
-https://lists.x.org/archives/xorg-announce/2019-March/002960.html
 ---
- pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl | 8 ++++----
- pkgs/servers/x11/xorg/overrides.nix                  | 6 ++++--
- 2 files changed, 8 insertions(+), 6 deletions(-)
+ pkgs/servers/x11/xorg/tarballs.list | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-index 938b0b7b2f96..0d39cb98b6ee 100755
---- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-+++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-@@ -26,7 +26,7 @@ my %pcMap;
- my %extraAttrs;
- 
- 
--my @missingPCs = ("fontconfig", "libdrm", "libXaw", "zlib", "perl", "python", "mkfontscale", "mkfontdir", "bdftopcf", "libxslt", "openssl", "gperf", "m4");
-+my @missingPCs = ("fontconfig", "libdrm", "libXaw", "zlib", "perl", "python", "mkfontscale", "bdftopcf", "libxslt", "openssl", "gperf", "m4");
- $pcMap{$_} = $_ foreach @missingPCs;
- $pcMap{"freetype2"} = "freetype";
- $pcMap{"libpng12"} = "libpng";
-@@ -157,7 +157,7 @@ while (<>) {
-     }
- 
-     if ($file =~ /AC_PATH_PROG\(MKFONTDIR/) {
--        push @requires, "mkfontdir";
-+        push @requires, "mkfontscale";
-     }
- 
-     if ($file =~ /AM_PATH_PYTHON/) {
-@@ -173,12 +173,12 @@ while (<>) {
-     my $isFont;
- 
-     if ($file =~ /XORG_FONT_BDF_UTILS/) {
--        push @requires, "bdftopcf", "mkfontdir";
-+        push @requires, "bdftopcf", "mkfontscale";
-         $isFont = 1;
-     }
- 
-     if ($file =~ /XORG_FONT_SCALED_UTILS/) {
--        push @requires, "mkfontscale", "mkfontdir";
-+        push @requires, "mkfontscale";
-         $isFont = 1;
-     }
- 
-diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index 886de897db83..f9c8506a25cb 100644
---- a/pkgs/servers/x11/xorg/overrides.nix
-+++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -75,8 +75,10 @@ self: super:
-     inherit tradcpp;
-   });
- 
--  mkfontdir = super.mkfontdir.overrideAttrs (attrs: {
--    preBuild = "substituteInPlace mkfontdir.in --replace @bindir@ ${self.mkfontscale}/bin";
-+  mkfontdir = self.mkfontscale;
-+
-+  mkfontscale = super.mkfontscale.overrideAttrs (attrs: {
-+    preBuild = "substituteInPlace mkfontdir.in --replace @bindir@ ${placeholder "out"}/bin";
-   });
- 
-   libxcb = super.libxcb.overrideAttrs (attrs: {
+diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
+index 60d4b5678561..4f1b65cbc518 100644
+--- a/pkgs/servers/x11/xorg/tarballs.list
++++ b/pkgs/servers/x11/xorg/tarballs.list
+@@ -17,7 +17,6 @@ mirror://xorg/individual/app/fonttosfnt-1.0.5.tar.bz2
+ mirror://xorg/individual/app/iceauth-1.0.8.tar.bz2
+ mirror://xorg/individual/app/ico-1.0.5.tar.bz2
+ mirror://xorg/individual/app/listres-1.0.4.tar.bz2
+-mirror://xorg/individual/app/mkfontdir-1.0.7.tar.bz2
+ mirror://xorg/individual/app/mkfontscale-1.2.0.tar.bz2
+ mirror://xorg/individual/app/oclock-1.0.4.tar.bz2
+ mirror://xorg/individual/app/sessreg-1.1.1.tar.bz2
+@@ -40,6 +39,7 @@ mirror://xorg/individual/app/xdpyinfo-1.3.2.tar.bz2
+ mirror://xorg/individual/app/xdriinfo-1.0.6.tar.bz2
+ mirror://xorg/individual/app/xev-1.2.3.tar.bz2
+ mirror://xorg/individual/app/xeyes-1.1.2.tar.bz2
++mirror://xorg/individual/app/xfd-1.1.3.tar.bz2
+ mirror://xorg/individual/app/xfontsel-1.0.6.tar.bz2
+ mirror://xorg/individual/app/xfs-1.2.0.tar.bz2
+ mirror://xorg/individual/app/xfsinfo-1.0.6.tar.bz2
+@@ -60,6 +60,7 @@ mirror://xorg/individual/app/xlsfonts-1.0.6.tar.bz2
+ mirror://xorg/individual/app/xmag-1.0.6.tar.bz2
+ mirror://xorg/individual/app/xmessage-1.0.5.tar.bz2
+ mirror://xorg/individual/app/xmodmap-1.0.10.tar.bz2
++mirror://xorg/individual/app/xmore-1.0.3.tar.bz2
+ mirror://xorg/individual/app/xpr-1.0.5.tar.bz2
+ mirror://xorg/individual/app/xprop-1.2.4.tar.bz2
+ mirror://xorg/individual/app/xrandr-1.5.0.tar.bz2
