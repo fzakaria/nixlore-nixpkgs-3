@@ -1,50 +1,19 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lsd: 0.13.0 -> 0.14.0
-Date: Sun, 17 Mar 2019 19:23:57 +0000
-Message-ID: <57828.patch.949f81157612@nixpkgs.nixlore.dev>
-In-Reply-To: <57828@nixpkgs.nixlore.dev>
-References: <57828@nixpkgs.nixlore.dev>
+Subject: Re: Vulkan applications no longer work
+Date: Sun, 17 Mar 2019 19:42:56 +0000
+Message-ID: <57770.c473707725@nixpkgs.nixlore.dev>
+In-Reply-To: <57770@nixpkgs.nixlore.dev>
+References: <57770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57828/commits/949f81157612657e53d67505e09e526348c8d338
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57770#issuecomment-473707725
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/lsd/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+@shirona good question.  I think we should make something like a NixOS module that would set up  `/run/opengl-driver/share/vulkan/` with optional drivers? This is currently done by the rather confusingly named https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/hardware/opengl.nix module, which populates it with the drivers from `pkgs.mesa_drivers` for originally opengl but also for vulkan
 
-diff --git a/pkgs/tools/misc/lsd/default.nix b/pkgs/tools/misc/lsd/default.nix
-index 6ecca1631fe5..78dba7e3a6f0 100644
---- a/pkgs/tools/misc/lsd/default.nix
-+++ b/pkgs/tools/misc/lsd/default.nix
-@@ -1,14 +1,14 @@
- { stdenv, fetchFromGitHub, rustPlatform }:
- 
- rustPlatform.buildRustPackage rec {
--  name = "lsd-${version}";
--  version = "0.13.0";
-+  pname = "lsd";
-+  version = "0.14.0";
- 
-   src = fetchFromGitHub {
-     owner = "Peltoche";
-     repo = "lsd";
-     rev = version;
--    sha256 = "0s0pgnhzhkjm78cp12jscpld0m2mslin5yb273wzdvx4wax2s17z";
-+    sha256 = "1k054c4mz0z9knfn7kvvs3305z2g2w44l0cjg4k3cax06ic1grlr";
-   };
- 
-   cargoSha256 = "0pg4wsk2qaljrqklnl5p3iv83314wmybyxsn1prvsjsl4b64mil9";
-@@ -19,6 +19,9 @@ rustPlatform.buildRustPackage rec {
-     install -Dm644 -t $out/share/bash-completion/completions/ target/release/build/lsd-*/out/lsd.bash
-   '';
- 
-+  # Some tests fail, but Travis ensures a proper build
-+  doCheck = false;
-+
-   meta = with stdenv.lib; {
-     homepage = https://github.com/Peltoche/lsd;
-     description = "The next gen ls command";
+I don't think it would hurt to make a separate vulkan NixOS module that can load drivers that are not shipped with `mesa`, which the current `opengl` module doesn't seem to allow.
+
+but we should probably let someone who maintains the graphics stuff from NixOS chime in. Though it is not very clear from that module who is normally responsible for that
