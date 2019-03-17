@@ -1,15 +1,17 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lsd: 0.13.0 -> 0.14.0
-Date: Sun, 17 Mar 2019 19:48:17 +0000
-Message-ID: <57828.merged.1552852097@nixpkgs.nixlore.dev>
-In-Reply-To: <57828@nixpkgs.nixlore.dev>
-References: <57828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.hakyll: bump pandoc dependency to 2.7
+Date: Sun, 17 Mar 2019 19:52:36 +0000
+Message-ID: <57587.c473708531@nixpkgs.nixlore.dev>
+In-Reply-To: <57587@nixpkgs.nixlore.dev>
+References: <57587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57828
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57587#issuecomment-473708531
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a2c78b420f7af6fa0bbc4d1bb011ca8bbc6de67.
+> FYI: `doJailbreak` doesn't work if dependencies are behind flags.
+
+I see, thanks for the explanation!
