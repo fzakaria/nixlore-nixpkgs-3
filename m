@@ -1,19 +1,27 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "Shou" <Shou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.rabbitpy: Fix build
-Date: Sun, 17 Mar 2019 17:52:24 +0000
-Message-ID: <56853.rc266250804@nixpkgs.nixlore.dev>
-In-Reply-To: <56853.rc262314610@nixpkgs.nixlore.dev>
-References: <56853@nixpkgs.nixlore.dev> <56853.rc262314610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkchromecast: init at 0.3.8.1
+Date: Sun, 17 Mar 2019 17:54:44 +0000
+Message-ID: <57033.rc266250883@nixpkgs.nixlore.dev>
+In-Reply-To: <57033.rc264209209@nixpkgs.nixlore.dev>
+References: <57033@nixpkgs.nixlore.dev> <57033.rc264209209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56853#discussion_r266250804
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57033#discussion_r266250883
+X-GitHub-Login: Shou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/rabbitpy/default.nix b/pkgs/development/python-modules/rabbitpy/default.nix
-> @@ -18,6 +18,11 @@ buildPythonPackage rec {
->    buildInputs = [ mock nose ];
+> diff --git a/pkgs/applications/networking/mkchromecast/default.nix b/pkgs/applications/networking/mkchromecast/default.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +    opusTools
+> +    gstreamer
+> +    nodejs
+> +  ] ++ lib.optional alsaSupport [ alsaLib ffmpeg ]
+> +    ++ lib.optional (!alsaSupport) pulseaudio
+> +    ++ lib.optional systemTray py.pyqt5
+> +    ++ lib.optional ffmpegSupport ffmpeg
+> +    ++ lib.optional youtubeSupport youtube-dl;
 
-Did change to the github source.
+I should've solved the conditional part now. Are there packages here that don't belong entirely in the PATH (and which ones)?
