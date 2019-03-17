@@ -1,36 +1,15 @@
-From: "Timo Kaufmann" <timokau@zoho.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.tensorflow: fix python<3.4 build
-Date: Sun, 17 Mar 2019 10:33:17 +0000
-Message-ID: <57785.patch.c42783a89f0a@nixpkgs.nixlore.dev>
-In-Reply-To: <57785@nixpkgs.nixlore.dev>
-References: <57785@nixpkgs.nixlore.dev>
+Subject: Re: ghidra: "Problem launching decompiler"
+Date: Sun, 17 Mar 2019 10:37:01 +0000
+Message-ID: <57769.c473653362@nixpkgs.nixlore.dev>
+In-Reply-To: <57769@nixpkgs.nixlore.dev>
+References: <57769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57785/commits/c42783a89f0a7ad2deec044bef3999ce9891e00e
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57769#issuecomment-473653362
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was already added for the source build, but missing for the binary
-build.
-
-(cherry picked from commit af7455b1c80cf81b98f8a205bf6d16c44518ea55)
----
- pkgs/development/python-modules/tensorflow/bin.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/tensorflow/bin.nix b/pkgs/development/python-modules/tensorflow/bin.nix
-index e1c25d9eca71..03f1e66bf501 100644
---- a/pkgs/development/python-modules/tensorflow/bin.nix
-+++ b/pkgs/development/python-modules/tensorflow/bin.nix
-@@ -55,7 +55,8 @@ in buildPythonPackage rec {
-   in fetchurl dls.${key};
- 
-   propagatedBuildInputs = [  protobuf numpy termcolor grpcio six astor absl-py gast tensorflow-estimator tensorflow-tensorboard keras-applications keras-preprocessing ]
--                 ++ lib.optional (!isPy3k) mock;
-+                 ++ lib.optional (!isPy3k) mock
-+                 ++ lib.optionals (pythonOlder "3.4") [ backports_weakref ];
- 
-   # Upstream has a pip hack that results in bin/tensorboard being in both tensorflow
-   # and the propageted input tensorflow-tensorboard which causes environment collisions.
+CC @ck3d
