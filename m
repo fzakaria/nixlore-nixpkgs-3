@@ -1,25 +1,27 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/34] replace deprecated usage of PermissionsStartOnly (part 2)
-Date: Sun, 17 Mar 2019 12:43:47 +0000
-Message-ID: <56265.rc266237761@nixpkgs.nixlore.dev>
-In-Reply-To: <56265.rc261107545@nixpkgs.nixlore.dev>
-References: <56265@nixpkgs.nixlore.dev> <56265.rc261107545@nixpkgs.nixlore.dev>
+Date: Sun, 17 Mar 2019 12:46:04 +0000
+Message-ID: <56265.rc266237851@nixpkgs.nixlore.dev>
+In-Reply-To: <56265.rc264061609@nixpkgs.nixlore.dev>
+References: <56265@nixpkgs.nixlore.dev> <56265.rc264061609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56265#discussion_r266237761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56265#discussion_r266237851
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/munge.nix b/nixos/modules/services/security/munge.nix
-> @@ -43,25 +43,22 @@ in
+> diff --git a/nixos/modules/services/databases/clickhouse.nix b/nixos/modules/services/databases/clickhouse.nix
+> @@ -36,18 +36,18 @@ with lib;
 >  
->      users.groups.munge = {};
+>      users.groups.clickhouse.gid = config.ids.gids.clickhouse;
 >  
 > +    systemd.tmpfiles.rules = [
-> +      "d /var/lib/munge 0711 munge munge - -"
-> +      "d /run/munge - munge munge - -"
-> +      "e '${cfg.password} 0400 - - - -"
+> +      "d ${stateDir} - clickhouse clickhouse - -"
+> +      "e ${confDir} - clickhouse clickhouse - -"
+> +    ];
 
-@markuskowa ping
+@orivej ping
+
+Does the new commit mentioned look good to you? Sorry about the confusion!
