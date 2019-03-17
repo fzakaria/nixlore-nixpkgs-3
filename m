@@ -1,12 +1,12 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/13] xorg: detect deps on libxkbfile from ${XKBMODULE}
-Date: Sun, 17 Mar 2019 05:43:35 +0000
-Message-ID: <57778.patch.29f4526a5a67@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/13] generate-expr-from-tarballs.pl: more detection, detect gettext usage
+Date: Sun, 17 Mar 2019 05:43:36 +0000
+Message-ID: <57778.patch.9e39ab6753b6@nixpkgs.nixlore.dev>
 In-Reply-To: <57778@nixpkgs.nixlore.dev>
 References: <57778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57778/commits/29f4526a5a67ea6c9a8f3f7b841ce536a4c0a038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57778/commits/9e39ab6753b6b6fafc73ebc8e70967084c507c17
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,76 +14,93 @@ Content-Transfer-Encoding: 8bit
 
 ---
  pkgs/servers/x11/xorg/default.nix                    | 12 ++++++------
- pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl |  1 +
- 2 files changed, 7 insertions(+), 6 deletions(-)
+ pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl |  4 +++-
+ 2 files changed, 9 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index a050b7b80afa..9bf1674b87ca 100644
+index 9bf1674b87ca..40ef6c0d59e3 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -1248,7 +1248,7 @@ lib.makeScope newScope (self: with self; {
+@@ -936,7 +936,7 @@ lib.makeScope newScope (self: with self; {
      meta.platforms = stdenv.lib.platforms.unix;
    }) {};
  
--  oclock = callPackage ({ stdenv, pkgconfig, fetchurl, libX11, libXext, libXmu, libXt }: stdenv.mkDerivation {
-+  oclock = callPackage ({ stdenv, pkgconfig, fetchurl, libxkbfile, libX11, libXext, libXmu, libXt }: stdenv.mkDerivation {
-     name = "oclock-1.0.4";
+-  libXpm = callPackage ({ stdenv, pkgconfig, fetchurl, libX11, libXext, xorgproto, libXt }: stdenv.mkDerivation {
++  libXpm = callPackage ({ stdenv, pkgconfig, fetchurl, libX11, libXext, xorgproto, libXt, gettext }: stdenv.mkDerivation {
+     name = "libXpm-3.5.12";
      builder = ./builder.sh;
      src = fetchurl {
-@@ -1257,7 +1257,7 @@ lib.makeScope newScope (self: with self; {
+@@ -944,7 +944,7 @@ lib.makeScope newScope (self: with self; {
+       sha256 = "1v5xaiw4zlhxspvx76y3hq4wpxv7mpj6parqnwdqvpj8vbinsspx";
      };
      hardeningDisable = [ "bindnow" "relro" ];
-     nativeBuildInputs = [ pkgconfig ];
--    buildInputs = [ libX11 libXext libXmu libXt ];
-+    buildInputs = [ libxkbfile libX11 libXext libXmu libXt ];
+-    nativeBuildInputs = [ pkgconfig ];
++    nativeBuildInputs = [ pkgconfig gettext ];
+     buildInputs = [ libX11 libXext xorgproto libXt ];
      meta.platforms = stdenv.lib.platforms.unix;
    }) {};
- 
 @@ -2340,7 +2340,7 @@ lib.makeScope newScope (self: with self; {
      meta.platforms = stdenv.lib.platforms.unix;
    }) {};
  
--  xfd = callPackage ({ stdenv, pkgconfig, fetchurl, fontconfig, libXaw, libXft, libXmu, xorgproto, libXrender, libXt }: stdenv.mkDerivation {
-+  xfd = callPackage ({ stdenv, pkgconfig, fetchurl, libxkbfile, fontconfig, libXaw, libXft, libXmu, xorgproto, libXrender, libXt }: stdenv.mkDerivation {
+-  xfd = callPackage ({ stdenv, pkgconfig, fetchurl, libxkbfile, fontconfig, libXaw, libXft, libXmu, xorgproto, libXrender, libXt }: stdenv.mkDerivation {
++  xfd = callPackage ({ stdenv, pkgconfig, fetchurl, libxkbfile, fontconfig, libXaw, libXft, libXmu, xorgproto, libXrender, libXt, gettext }: stdenv.mkDerivation {
      name = "xfd-1.1.3";
      builder = ./builder.sh;
      src = fetchurl {
-@@ -2349,7 +2349,7 @@ lib.makeScope newScope (self: with self; {
+@@ -2348,7 +2348,7 @@ lib.makeScope newScope (self: with self; {
+       sha256 = "0n6r1v8sm0z0ycqch035xpm46nv5v4mav3kxh36883l3ln5r6bqr";
      };
      hardeningDisable = [ "bindnow" "relro" ];
-     nativeBuildInputs = [ pkgconfig ];
--    buildInputs = [ fontconfig libXaw libXft libXmu xorgproto libXrender libXt ];
-+    buildInputs = [ libxkbfile fontconfig libXaw libXft libXmu xorgproto libXrender libXt ];
+-    nativeBuildInputs = [ pkgconfig ];
++    nativeBuildInputs = [ pkgconfig gettext ];
+     buildInputs = [ libxkbfile fontconfig libXaw libXft libXmu xorgproto libXrender libXt ];
+     meta.platforms = stdenv.lib.platforms.unix;
+   }) {};
+@@ -2535,7 +2535,7 @@ lib.makeScope newScope (self: with self; {
      meta.platforms = stdenv.lib.platforms.unix;
    }) {};
  
-@@ -2860,7 +2860,7 @@ lib.makeScope newScope (self: with self; {
-     meta.platforms = stdenv.lib.platforms.unix;
-   }) {};
- 
--  xwd = callPackage ({ stdenv, pkgconfig, fetchurl, libX11, xorgproto }: stdenv.mkDerivation {
-+  xwd = callPackage ({ stdenv, pkgconfig, fetchurl, libxkbfile, libX11, xorgproto }: stdenv.mkDerivation {
-     name = "xwd-1.0.7";
+-  xload = callPackage ({ stdenv, pkgconfig, fetchurl, libX11, libXaw, libXmu, xorgproto, libXt }: stdenv.mkDerivation {
++  xload = callPackage ({ stdenv, pkgconfig, fetchurl, libX11, libXaw, libXmu, xorgproto, libXt, gettext }: stdenv.mkDerivation {
+     name = "xload-1.1.3";
      builder = ./builder.sh;
      src = fetchurl {
-@@ -2869,7 +2869,7 @@ lib.makeScope newScope (self: with self; {
+@@ -2543,7 +2543,7 @@ lib.makeScope newScope (self: with self; {
+       sha256 = "01sr6yd6yhyyfgn88l867w6h9dn5ikcynaz5rwji6xqxhw1lhkpk";
      };
      hardeningDisable = [ "bindnow" "relro" ];
-     nativeBuildInputs = [ pkgconfig ];
--    buildInputs = [ libX11 xorgproto ];
-+    buildInputs = [ libxkbfile libX11 xorgproto ];
+-    nativeBuildInputs = [ pkgconfig ];
++    nativeBuildInputs = [ pkgconfig gettext ];
+     buildInputs = [ libX11 libXaw libXmu xorgproto libXt ];
      meta.platforms = stdenv.lib.platforms.unix;
    }) {};
- 
 diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-index 0edffb89ac3e..599a7843c2f4 100755
+index 599a7843c2f4..58083d2701f3 100755
 --- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
 +++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-@@ -40,6 +40,7 @@ $pcMap{"\$PIXMAN"} = "pixman";
- $pcMap{"\$RENDERPROTO"} = "xorgproto";
- $pcMap{"\$DRI3PROTO"} = "xorgproto";
- $pcMap{"\$DRI2PROTO"} = "xorgproto";
-+$pcMap{"\${XKBMODULE}"} = "libxkbfile";
+@@ -26,7 +26,7 @@ my %pcMap;
+ my %extraAttrs;
  
  
- my $downloadCache = "./download-cache";
+-my @missingPCs = ("fontconfig", "libdrm", "libXaw", "zlib", "perl", "python", "mkfontscale", "bdftopcf", "libxslt", "openssl", "gperf", "m4", "libinput", "libevdev", "mtdev", "xorgproto", "cairo" );
++my @missingPCs = ("fontconfig", "libdrm", "libXaw", "zlib", "perl", "python", "mkfontscale", "bdftopcf", "libxslt", "openssl", "gperf", "m4", "libinput", "libevdev", "mtdev", "xorgproto", "cairo", "gettext" );
+ $pcMap{$_} = $_ foreach @missingPCs;
+ $pcMap{"freetype2"} = "freetype";
+ $pcMap{"libpng12"} = "libpng";
+@@ -214,6 +214,7 @@ while (<>) {
+ 
+     #process \@requires, $1 while $file =~ /PKG_CHECK_MODULES\([^,]*,\s*[\[]?([^\)\[]*)/g;
+     process \@requires, $1 while $file =~ /PKG_CHECK_MODULES\([^,]*,([^\)\,]*)/g;
++    process \@requires, $1 while $file =~ /AC_SEARCH_LIBS\([^,]*,([^\)\,]*)/g;
+     process \@requires, $1 while $file =~ /MODULES=\"(.*)\"/g;
+     process \@requires, $1 while $file =~ /REQUIRED_LIBS=\"(.*)\"/g;
+     process \@requires, $1 while $file =~ /REQUIRED_MODULES=\"(.*)\"/g;
+@@ -225,6 +226,7 @@ while (<>) {
+     process \@requires, $1 while $file =~ /ivo_requires=\"(.*)\"/g;
+     process \@requires, $1 while $file =~ /XORG_DRIVER_CHECK_EXT\([^,]*,([^\)]*)\)/g;
+ 
++    push @nativeRequires, "gettext" if $file =~ /USE_GETTEXT/;
+     push @requires, "libxslt" if $pkg =~ /libxcb/;
+     push @requires, "gperf", "m4", "xorgproto" if $pkg =~ /xcbutil/;
+ 
