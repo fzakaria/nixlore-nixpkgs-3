@@ -1,24 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "endgame" <endgame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP: firefox/wrapper.nix: make firefox wrapper configurable by the user
-Date: Sun, 17 Mar 2019 18:36:53 +0000
-Message-ID: <57554.rc266252898@nixpkgs.nixlore.dev>
-In-Reply-To: <57554.rc266204473@nixpkgs.nixlore.dev>
-References: <57554@nixpkgs.nixlore.dev> <57554.rc266204473@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.hakyll does not configure against pandoc-2.7
+Date: Sun, 17 Mar 2019 18:59:29 +0000
+Message-ID: <57479.closed.1552849169@nixpkgs.nixlore.dev>
+In-Reply-To: <57479@nixpkgs.nixlore.dev>
+References: <57479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57554#discussion_r266252898
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57479
+X-GitHub-Login: endgame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-> @@ -111,14 +126,55 @@ let
->          cp -R --no-preserve=mode,ownership ${browser}/Applications/${browserName}.app $out/Applications
->          rm -f $out${browser.execdir or "/bin"}/${browserName}
->        '' + ''
-> -        if [ ! -x "${browser}${browser.execdir or "/bin"}/${browserName}" ]
-> +
-> +        # Link the runtime. The executable itself has to be copied,
-
-Have a look at this: https://github.com/mozilla/gecko/blob/72f5488046d2d4cc8c0470f071db8f504629f95b/browser/components/enterprisepolicies/EnterprisePolicies.js#L362
+Closed.
