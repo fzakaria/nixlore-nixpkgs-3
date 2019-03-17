@@ -1,45 +1,59 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ghc{822,863}Binary: fix to work w/musl again, __strdup -> strdup
-Date: Sun, 17 Mar 2019 10:27:25 +0000
-Message-ID: <57784@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ghc{822,863}Binary: fix to work w/musl again, __strdup -> strdup
+Date: Sun, 17 Mar 2019 10:27:26 +0000
+Message-ID: <57784.patch.9a10434f4d12@nixpkgs.nixlore.dev>
+In-Reply-To: <57784@nixpkgs.nixlore.dev>
+References: <57784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57784/commits/9a10434f4d1265dd93ff7ae78bc8f97418efc7ff
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes https://github.com/NixOS/nixpkgs/issues/57238.
-
-Should be backported to any release branch impacted by the issue.
-Which I think is just 19.03 :).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/ghc/8.2.2-binary.nix | 9 +++++++++
+ pkgs/development/compilers/ghc/8.6.3-binary.nix | 9 +++++++++
+ 2 files changed, 18 insertions(+)
 
-Mostly was trying to fix the binary bootstrap build,
-have not thoroughly tested the resulting compilers
-(particularly the many versions built from these)
-are all functioning reasonably...
-
-I think if this at least fixes `pkgsMusl.ghc` it's a win :).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57784
-base-commit: 83d56298aaa4ae14b758d829b5a0354ec8b5abcf
+diff --git a/pkgs/development/compilers/ghc/8.2.2-binary.nix b/pkgs/development/compilers/ghc/8.2.2-binary.nix
+index 678245d3e437..d9c44cb47e79 100644
+--- a/pkgs/development/compilers/ghc/8.2.2-binary.nix
++++ b/pkgs/development/compilers/ghc/8.2.2-binary.nix
+@@ -107,6 +107,15 @@ stdenv.mkDerivation rec {
+ 
+       sed -i "s|/usr/bin/perl|perl\x00        |" ghc-${version}/ghc/stage2/build/tmp/ghc-stage2
+       sed -i "s|/usr/bin/gcc|gcc\x00        |" ghc-${version}/ghc/stage2/build/tmp/ghc-stage2
++    '' +
++    # We're kludging a glibc bindist into working with non-glibc...
++    # Here we patch up the use of `__strdup` (part of glibc binary ABI)
++    # to instead use `strdup` since musl doesn't provide __strdup
++    # (`__strdup` is defined to be an alias of `strdup` anyway[1]).
++    # [1] http://refspecs.linuxbase.org/LSB_4.0.0/LSB-Core-generic/LSB-Core-generic/baselib---strdup-1.html
++    # Use objcopy magic to make the change:
++    stdenv.lib.optionalString stdenv.hostPlatform.isMusl ''
++      find ./ghc-${version}/rts -name "libHSrts*.a" -exec objcopy --redefine-sym __strdup=strdup {} \;
+     '';
+ 
+   configurePlatforms = [ ];
+diff --git a/pkgs/development/compilers/ghc/8.6.3-binary.nix b/pkgs/development/compilers/ghc/8.6.3-binary.nix
+index cde67183ef49..907eded2094a 100644
+--- a/pkgs/development/compilers/ghc/8.6.3-binary.nix
++++ b/pkgs/development/compilers/ghc/8.6.3-binary.nix
+@@ -99,6 +99,15 @@ stdenv.mkDerivation rec {
+ 
+       sed -i "s|/usr/bin/perl|perl\x00        |" ghc-${version}/ghc/stage2/build/tmp/ghc-stage2
+       sed -i "s|/usr/bin/gcc|gcc\x00        |" ghc-${version}/ghc/stage2/build/tmp/ghc-stage2
++    '' +
++    # We're kludging a glibc bindist into working with non-glibc...
++    # Here we patch up the use of `__strdup` (part of glibc binary ABI)
++    # to instead use `strdup` since musl doesn't provide __strdup
++    # (`__strdup` is defined to be an alias of `strdup` anyway[1]).
++    # [1] http://refspecs.linuxbase.org/LSB_4.0.0/LSB-Core-generic/LSB-Core-generic/baselib---strdup-1.html
++    # Use objcopy magic to make the change:
++    stdenv.lib.optionalString stdenv.hostPlatform.isMusl ''
++      find ./ghc-${version}/rts -name "libHSrts*.a" -exec objcopy --redefine-sym __strdup=strdup {} \;
+     '';
+ 
+   configurePlatforms = [ ];
