@@ -1,15 +1,15 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] postgresql: Move socket dir to /run/postgresql
-Date: Sun, 17 Mar 2019 11:06:31 +0000
-Message-ID: <57677.c473655235@nixpkgs.nixlore.dev>
-In-Reply-To: <57677@nixpkgs.nixlore.dev>
-References: <57677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ruby_{5,6}_x: update, security fixes
+Date: Sun, 17 Mar 2019 11:09:11 +0000
+Message-ID: <57762.c473655399@nixpkgs.nixlore.dev>
+In-Reply-To: <57762@nixpkgs.nixlore.dev>
+References: <57762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57677#issuecomment-473655235
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57762#issuecomment-473655399
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@flokli: Exactly that is the idea. Just checked the PHP source and they rely fully on `libpq` and there is no NIH implementation. So this also covers PHP unless of course someone uses `/tmp` as the hostname in `PDO`/`pg_connect`, but see the changelog entry.
+Backported in 43aa1bcc01d60d9809e5c17d48716b6e4f8863c8.
