@@ -1,12 +1,12 @@
 From: =?utf-8?q?Edward_Tj=C3=B6rnhammar?= <ed@cflags.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] linuxPackages.anbox: init at 2018-09-08
-Date: Sun, 17 Mar 2019 18:56:54 +0000
-Message-ID: <57826.patch.dfa314c38212@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] properties-cpp: init at 0.0.1
+Date: Sun, 17 Mar 2019 18:56:55 +0000
+Message-ID: <57826.patch.07632cbaab66@nixpkgs.nixlore.dev>
 In-Reply-To: <57826@nixpkgs.nixlore.dev>
 References: <57826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57826/commits/dfa314c38212cc462e64761c2c476d984da99e4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57826/commits/07632cbaab66e119f9b9cc605897e5d37373bdaa
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,73 +15,55 @@ Content-Transfer-Encoding: 8bit
 Co-authored-by: Luke Adams <luke.adams@belljar.io>
 Co-authored-by: Volth <volth@webmaster.ms>
 Co-authored-by: Jörg Thalheim <Mic92@users.noreply.github.com>
-Co-authored-by: Edward Tjörnhammar <ed@cflags.cc>
-Co-authored-by: Gabriel Ebner <gebner@gebner.org>
 ---
- pkgs/os-specific/linux/anbox/kmod.nix | 43 +++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix       |  2 ++
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/os-specific/linux/anbox/kmod.nix
+ .../libraries/properties-cpp/default.nix      | 27 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/libraries/properties-cpp/default.nix
 
-diff --git a/pkgs/os-specific/linux/anbox/kmod.nix b/pkgs/os-specific/linux/anbox/kmod.nix
+diff --git a/pkgs/development/libraries/properties-cpp/default.nix b/pkgs/development/libraries/properties-cpp/default.nix
 new file mode 100644
-index 000000000000..8a102996cab6
+index 000000000000..06444e776703
 --- /dev/null
-+++ b/pkgs/os-specific/linux/anbox/kmod.nix
-@@ -0,0 +1,43 @@
-+{ stdenv, lib, kernel, fetchFromGitHub }:
++++ b/pkgs/development/libraries/properties-cpp/default.nix
+@@ -0,0 +1,27 @@
++{ stdenv, lib, fetchurl, cmake, pkgconfig, gtest, doxygen
++, graphviz, lcov, writeText }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "anbox-modules";
-+  version = "2018-09-08-" + kernel.version;
++  pname = "properties-cpp";
++  version = "0.0.1";
 +
-+  src = fetchFromGitHub {
-+    owner = "anbox";
-+    repo = "anbox-modules";
-+    rev = "27fd47e11ef6eef93738f8f3df3e42c88975544e";
-+    sha256 = "1hnf5x5swjcws6mnxmd3byll8l7qsxxj9pgki2k31rbmqqf2sb0x";
++  src = let srcver = version+"+14.10.20140730"; in
++  fetchurl {
++    url = "https://launchpad.net/ubuntu/+archive/primary/+files/${pname}_${srcver}.orig.tar.gz";
++    sha256 = "08vjyv7ibn6jh2ikj5v48kjpr3n6hlkp9qlvdn8r0vpiwzah0m2w";
 +  };
 +
-+  nativeBuildInputs = kernel.moduleBuildDependencies;
++  buildInputs = [ cmake gtest doxygen pkgconfig graphviz lcov ];
 +
-+  KERNEL_SRC="${kernel.dev}/lib/modules/${kernel.modDirVersion}/build";
-+
-+  buildPhase = ''
-+    for d in ashmem binder;do
-+      cd $d
-+      make
-+      cd -
-+    done
-+  '';
-+
-+  installPhase = ''
-+    modDir=$out/lib/modules/${kernel.modDirVersion}/kernel/updates/
-+    mkdir -p $modDir
-+    for d in ashmem binder;do
-+      mv $d/$d*.ko $modDir/.
-+    done
++  patchPhase = ''
++    sed -i "/add_subdirectory(tests)/d" CMakeLists.txt
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "Anbox ashmem and binder drivers.";
-+    homepage = https://github.com/anbox/anbox-modules;
-+    license = licenses.gpl2;
-+    platforms = platforms.linux;
-+    broken = (versionOlder kernel.version "4.4") || (kernel.features.grsecurity);
++    homepage = https://launchpad.net/properties-cpp;
++    description = "A very simple convenience library for handling properties and signals in C++11.";
++    license = licenses.lgpl3;
 +    maintainers = with maintainers; [ edwtjo ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d95ef3723e25..aa6766052ad2 100644
+index aa6766052ad2..7c8f02a0f9a9 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -14762,6 +14762,8 @@ in
+@@ -19012,6 +19012,8 @@ in
+     python = python3;
+   } // (config.profanity or {}));
  
-     amdgpu-pro = callPackage ../os-specific/linux/amdgpu-pro { };
- 
-+    anbox = callPackage ../os-specific/linux/anbox/kmod.nix { };
++  properties-cpp = callPackage ../development/libraries/properties-cpp { };
 +
-     batman_adv = callPackage ../os-specific/linux/batman-adv {};
+   protonmail-bridge = libsForQt511.callPackage ../applications/networking/protonmail-bridge { };
  
-     bcc = callPackage ../os-specific/linux/bcc {
+   psi = callPackage ../applications/networking/instant-messengers/psi { };
