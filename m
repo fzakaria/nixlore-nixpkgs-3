@@ -1,15 +1,17 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulkan applications no longer work
-Date: Sun, 17 Mar 2019 19:13:58 +0000
-Message-ID: <57770.c473705372@nixpkgs.nixlore.dev>
-In-Reply-To: <57770@nixpkgs.nixlore.dev>
-References: <57770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miniflux: 2.0.14 -> 2.0.15 using buildGoModule
+Date: Sun, 17 Mar 2019 19:21:08 +0000
+Message-ID: <57813.r215370545@nixpkgs.nixlore.dev>
+In-Reply-To: <57813@nixpkgs.nixlore.dev>
+References: <57813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57770#issuecomment-473705372
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57813#pullrequestreview-215370545
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/mesa/default.nix seems to have an option to pass the `vulkanDrivers` list which will build up the `icd` path.
+Approved.
+
+Reviewed-by: kalbasit <kalbasit@users.noreply.github.com>
