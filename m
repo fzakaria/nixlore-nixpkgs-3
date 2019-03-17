@@ -1,19 +1,20 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffsend: init at 0.2.36
-Date: Sun, 17 Mar 2019 21:57:22 +0000
-Message-ID: <57776.c473719060@nixpkgs.nixlore.dev>
-In-Reply-To: <57776@nixpkgs.nixlore.dev>
-References: <57776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python36Packages.hpack: fix build
+Date: Sun, 17 Mar 2019 22:13:40 +0000
+Message-ID: <57808.rc266262271@nixpkgs.nixlore.dev>
+In-Reply-To: <57808.rc266251980@nixpkgs.nixlore.dev>
+References: <57808@nixpkgs.nixlore.dev> <57808.rc266251980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57776#issuecomment-473719060
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57808#discussion_r266262271
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->   failed to fetch `https://github.com/rust-lang/crates.io-index`
-> Caused by:
->   [16/-1] unexpected return value from ssl handshake -9808
+> diff --git a/pkgs/development/python-modules/hpack/default.nix b/pkgs/development/python-modules/hpack/default.nix
+> @@ -15,7 +15,7 @@ buildPythonPackage rec {
+>  
+>    buildInputs = [ glibcLocales ];
 
-Is this an indication that with `sandbox` on Darwin we need `cacert` too?
+Is this really still needed for this package?
