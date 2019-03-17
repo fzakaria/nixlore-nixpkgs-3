@@ -1,40 +1,29 @@
-From: "Pierre Bourdon" <delroth@gmail.com>
+From: "illegalprime" <illegalprime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nginx-sso: 0.16.0 -> 0.16.1
-Date: Sun, 17 Mar 2019 21:40:28 +0000
-Message-ID: <57831.patch.0489e8c56022@nixpkgs.nixlore.dev>
-In-Reply-To: <57831@nixpkgs.nixlore.dev>
-References: <57831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autossh: fix for cross compilation
+Date: Sun, 17 Mar 2019 21:41:14 +0000
+Message-ID: <57825.rc266260664@nixpkgs.nixlore.dev>
+In-Reply-To: <57825.rc266258047@nixpkgs.nixlore.dev>
+References: <57825@nixpkgs.nixlore.dev> <57825.rc266258047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57831/commits/0489e8c56022191edc3694c2b2c32fa0033a4b9d
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57825#discussion_r266260664
+X-GitHub-Login: illegalprime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nginx-sso/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/networking/autossh/default.nix b/pkgs/tools/networking/autossh/default.nix
+> @@ -2,14 +2,19 @@
+> [...]
+>    };
+> -  
+> -  buildInputs = [ openssh ];
+> -  
+> +
+> +  preConfigure = ''
+> +    export ac_cv_func_malloc_0_nonnull=yes
+> +    export ac_cv_func_realloc_0_nonnull=yes
 
-diff --git a/pkgs/servers/nginx-sso/default.nix b/pkgs/servers/nginx-sso/default.nix
-index c4dbbbddffbf..d7c36b0cb416 100644
---- a/pkgs/servers/nginx-sso/default.nix
-+++ b/pkgs/servers/nginx-sso/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   name = "nginx-sso-${version}";
--  version = "0.16.0";
-+  version = "0.16.1";
-   rev = "v${version}";
- 
-   goPackagePath = "github.com/Luzifer/nginx-sso";
-@@ -11,7 +11,7 @@ buildGoPackage rec {
-     inherit rev;
-     owner = "Luzifer";
-     repo = "nginx-sso";
--    sha256 = "062ni683x22ss6kj7jmdx0nrhrcgmzsfw24z5l0jj7b4wvpcn02b";
-+    sha256 = "100k5dxrwj5xa1yh79qmyv6jampijqjbr4vkn1d9avim352yhnk1";
-   };
- 
-   postInstall = ''
+this is the clearest documentation I could find on it: https://web.archive.org/web/20120302062736/http://wiki.buici.com:80/xwiki/bin/view/Programing+C+and+C%2B%2B/Autoconf+and+RPL_MALLOC
+do you want me to add a patch to `autossh.c` that defines these?
+last note: I don't believe that autossh depends on this functionality.
