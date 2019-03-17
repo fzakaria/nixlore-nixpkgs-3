@@ -1,61 +1,33 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.arbtt: 0.10.1 -> 2019-01-27, dontCheck
-Date: Sun, 17 Mar 2019 08:41:43 +0000
-Message-ID: <57585.c473635179@nixpkgs.nixlore.dev>
-In-Reply-To: <57585@nixpkgs.nixlore.dev>
-References: <57585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] skim: 0.5.5 -> 0.6.2
+Date: Sun, 17 Mar 2019 08:45:41 +0000
+Message-ID: <57781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57585#issuecomment-473635179
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57781
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You wish is my command. Uploaded as 0.10.2.
+[changelog](https://github.com/lotabout/skim/blob/master/CHANGELOG.md#062-2019-03-19)
 
-Thank you very much. :-) We got the update in e98e4d21fa6744da13cd08fd4ebf585fdcdb19c2. So the only issue that's left is the failing test suite:
+###### Things done
 
-~~~
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Running 1 test suites...
-Test suite test: RUNNING...
-Tests
-  Golden tests
-    dump small:                                                         FAIL
-      arbtt-dump: createProcess: runInteractiveProcess: exec: does not exist (No such file or directory)
-    import small:                                                       FAIL
-      arbtt-import: createProcess: runInteractiveProcess: exec: does not exist (No such file or directory)
-    dump small JSON:                                                    FAIL
-      arbtt-dump: createProcess: runInteractiveProcess: exec: does not exist (No such file or directory)
-    import small JSON:                                                  FAIL
-      arbtt-import: createProcess: runInteractiveProcess: exec: does not exist (No such file or directory)
-    import small JSON (list):                                           FAIL
-      arbtt-import: createProcess: runInteractiveProcess: exec: does not exist (No such file or directory)
-    recover small:                                                      FAIL
-      arbtt-recover: createProcess: runInteractiveProcess: exec: does not exist (No such file or directory)
-    stats small:                                                        FAIL
-      arbtt-stats: createProcess: runInteractiveProcess: exec: does not exist (No such file or directory)
-    stats small csv:                                                    FAIL
-      arbtt-stats: createProcess: runInteractiveProcess: exec: does not exist (No such file or directory)
-    stats small unicode:                                                FAIL
-      arbtt-stats: createProcess: runInteractiveProcess: exec: does not exist (No such file or directory)
-    stats gap handling:                                                 FAIL
-      arbtt-stats: createProcess: runInteractiveProcess: exec: does not exist (No such file or directory)
-    condition binding stats:                                            FAIL
-      arbtt-stats: createProcess: runInteractiveProcess: exec: does not exist (No such file or directory)
-  Regression tests
-    Issue #4:                                                           OK
-    Issue #5:                                                           OK
-    Issue #14:                                                          OK
-  Parser tests
-    Parse condition bindings:                                           OK
-    Trying to bind reserved identifiers:                                OK
-    Reference bound condition identifiers:                              OK
-    Parse condition binding usage in rule:                              OK
-    Reference unbound condition identifier:                             OK
-    Variables are only accessible within the condition assignment body: OK
+---
 
-11 out of 20 tests failed (0.00s)
-Test suite test: FAIL
-~~~
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57781
+base-commit: d338fc15832eb30964cbb322a1d3d0df43809b66
