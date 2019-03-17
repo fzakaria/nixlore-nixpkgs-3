@@ -1,38 +1,66 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Spotify improvements
-Date: Sun, 17 Mar 2019 14:34:37 +0000
-Message-ID: <57798@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] spotify: update ffmpeg version
+Date: Sun, 17 Mar 2019 14:34:38 +0000
+Message-ID: <57798.patch.4be712b9e1c7@nixpkgs.nixlore.dev>
+In-Reply-To: <57798@nixpkgs.nixlore.dev>
+References: <57798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57798/commits/4be712b9e1c70ab24430ec52628b8a5082ad9a69
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Preparing for the next spotify update without actually doing the update. With ffmpeg_2, spotify 1.1 crashes on startup. With ffmpeg_3, it crashes because of alsa related issues:
-
+Needed for spotify 1.1.x. The update itself is blocked on alsa issues:
 https://community.spotify.com/t5/Desktop-Linux/spotify-client-1-1-0-98-78-gb45d2a6b-10-from-Ubuntu-package/td-p/4675676
 https://community.spotify.com/t5/Desktop-Linux/1-0-98-1-1-0-Crash-when-using-ALSA/td-p/4680398
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/spotify/default.nix | 8 ++++----
+ pkgs/top-level/all-packages.nix             | 1 -
+ 2 files changed, 4 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57798
-base-commit: 889e0bf512a0e59aa697fc67b9e81005aebd6a60
+diff --git a/pkgs/applications/audio/spotify/default.nix b/pkgs/applications/audio/spotify/default.nix
+index 6afd8f2dff87..76c10fdef6ce 100644
+--- a/pkgs/applications/audio/spotify/default.nix
++++ b/pkgs/applications/audio/spotify/default.nix
+@@ -1,6 +1,6 @@
+ { fetchurl, stdenv, squashfsTools, xorg, alsaLib, makeWrapper, openssl, freetype
+ , glib, pango, cairo, atk, gdk_pixbuf, gtk2, cups, nspr, nss, libpng
+-, libgcrypt, systemd, fontconfig, dbus, expat, ffmpeg, curl, zlib, gnome3
++, libgcrypt, systemd, fontconfig, dbus, expat, ffmpeg_3, curl, zlib, gnome3
+ , at-spi2-atk
+ }:
+ 
+@@ -26,7 +26,7 @@ let
+     curl
+     dbus
+     expat
+-    ffmpeg
++    ffmpeg_3
+     fontconfig
+     freetype
+     gdk_pixbuf
+@@ -118,8 +118,8 @@ stdenv.mkDerivation {
+       ln -s ${nspr.out}/lib/libnspr4.so $libdir/libnspr4.so
+       ln -s ${nspr.out}/lib/libplc4.so $libdir/libplc4.so
+ 
+-      ln -s ${ffmpeg.out}/lib/libavcodec.so.56 $libdir/libavcodec-ffmpeg.so.56
+-      ln -s ${ffmpeg.out}/lib/libavformat.so.56 $libdir/libavformat-ffmpeg.so.56
++      ln -s ${ffmpeg_3.out}/lib/libavcodec.so* $libdir
++      ln -s ${ffmpeg_3.out}/lib/libavformat.so* $libdir
+ 
+       rpath="$out/share/spotify:$libdir"
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 18755f7db7a6..fef552859b28 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19518,7 +19518,6 @@ in
+   spotify = callPackage ../applications/audio/spotify {
+     libgcrypt = libgcrypt_1_5;
+     libpng = libpng12;
+-    ffmpeg = ffmpeg_2;
+     curl = curl.override {
+       sslSupport = false; gnutlsSupport = true;
+     };
