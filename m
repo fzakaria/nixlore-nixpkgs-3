@@ -1,29 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP: firefox/wrapper.nix: make firefox wrapper configurable by the user
-Date: Sun, 17 Mar 2019 18:11:32 +0000
-Message-ID: <57554.rc266251713@nixpkgs.nixlore.dev>
-In-Reply-To: <57554.rc266204319@nixpkgs.nixlore.dev>
-References: <57554@nixpkgs.nixlore.dev> <57554.rc266204319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.telethon: 1.5.5 -> 1.6.2
+Date: Sun, 17 Mar 2019 18:20:26 +0000
+Message-ID: <57463.c473691516@nixpkgs.nixlore.dev>
+In-Reply-To: <57463@nixpkgs.nixlore.dev>
+References: <57463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57554#discussion_r266251713
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57463#issuecomment-473691516
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-> @@ -111,14 +126,55 @@ let
-> [...]
-> +          chmod a+rwx "$out/$f"
-> +        done
-> +
-> +        # fix links and absolute references
-> +        cd "${browser}"
-> +
-> +        find . -type l -print0 | while read -d $'\0' l; do
-> +          target=$(readlink "$l" | ${replace}/bin/replace-literal -es -- "${browser}" "$out")
-
-Oh nevermind, I didn't think this through.
-
-I'd probably still use `sed` for this just because it is more of a "standard tool" and the regex capability wouldn't hurt here, but this should be fine as-is.
+@nyanloutre Should we apply https://github.com/tulir/mautrix-telegram/commit/7c46bf4b9eb0e92973a16e0e1c1ec71a3e52cacc or wait until 0.5.0 of mautrix-telegram is out?
