@@ -1,37 +1,37 @@
 From: "schmittlauch" <schmittlauch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [nixpkgs-manual] wrapProgram needs clarification about required build input
-Date: Sun, 17 Mar 2019 13:15:43 +0000
-Message-ID: <57792@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [soundkonverter] init at 3.0.1
+Date: Sun, 17 Mar 2019 13:43:10 +0000
+Message-ID: <57793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57793
 X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-The section [3.6. Shell functions](https://nixos.org/nixpkgs/manual/#ssec-stdenv-functions) of the nixpkgs manual says
+initial packaging of the audio converter tool soundkonverter
 
-> The standard environment provides a number of useful functions.
+Like many Qt and KDE applications, this needs to be installed into an environment and needs a run of `kbuildsycoca5` afterwards for plugin discovery.
 
-This reads like all functions were included into stdenv by default and could just be used.
-But when trying to use the `wrapProgram` function in a postInstall script, I get the following error: `/nix/store/k6abmi6ksv6w12mg0kw14i18qpxzsdap-stdenv-linux/setup: line 99: wrapProgram: command not found`
+###### Things done
 
-When looking at other derivations in nixpkgs, it turns out that they have added `makeWrapper` to their nativeBuildInputs.
-
-I want to get confirmation that I didn't miss anything here and would then volunteer to fix the docs.
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.27, NixOS, 18.09.2327.37694c8cc0e (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.3`
- - channels(root): `"nixos-18.09.2327.37694c8cc0e, nixos-unstable-19.09pre172038.5d3fd3674a6"`
- - channels(user): `"home-manager-18.09"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files after installing them into an environment
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/57792
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57793
+base-commit: bc6a7984cb0ba80d5ed05753d19a72f68dc2f258
