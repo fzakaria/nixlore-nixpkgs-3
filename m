@@ -1,35 +1,41 @@
-From: "illegalprime" <illegalprime@users.noreply.github.com>
+From: "Michael Eden" <themichaeleden@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nmap: lua scripting support is optional
-Date: Sun, 17 Mar 2019 18:15:18 +0000
-Message-ID: <57822@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nmap: lua scripting support is optional
+Date: Sun, 17 Mar 2019 18:15:19 +0000
+Message-ID: <57822.patch.e532d292d7c1@nixpkgs.nixlore.dev>
+In-Reply-To: <57822@nixpkgs.nixlore.dev>
+References: <57822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57822/commits/e532d292d7c1a8dc64f54d51c0192a800ca4b457
 X-GitHub-Login: illegalprime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-adds the ability to disable `lua` support in `nmap`, this is useful when `lua` cross-compilation isn't working, and to produce smaller static binaries of `nmap`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/nmap/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57822
-base-commit: 2f6da091cec596f00e574b3a2708c9bdc6c8e82d
+diff --git a/pkgs/tools/security/nmap/default.nix b/pkgs/tools/security/nmap/default.nix
+index 09423a96ef96..bd5930909659 100644
+--- a/pkgs/tools/security/nmap/default.nix
++++ b/pkgs/tools/security/nmap/default.nix
+@@ -5,6 +5,7 @@
+ , withPython ? false # required for the `ndiff` binary
+ , python2Packages ? null
+ , makeWrapper ? null
++, withLua ? true
+ }:
+ 
+ assert withPython -> python2Packages != null;
+@@ -35,7 +36,9 @@ in stdenv.mkDerivation rec {
+         --replace 'ARFLAGS="-o"' 'ARFLAGS="-r"'
+   '';
+ 
+-  configureFlags = [ "--with-liblua=${lua5_3}" ]
++  configureFlags = [
++    (if withLua then "--with-liblua=${lua5_3}" else "--without-liblua")
++  ]
+     ++ optional (!pythonSupport) "--without-ndiff"
+     ++ optional (!graphicalSupport) "--without-zenmap"
+     ;
