@@ -1,27 +1,15 @@
-From: "Shou" <Shou@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkchromecast: init at 0.3.8.1
-Date: Sun, 17 Mar 2019 17:54:44 +0000
-Message-ID: <57033.rc266250883@nixpkgs.nixlore.dev>
-In-Reply-To: <57033.rc264209209@nixpkgs.nixlore.dev>
-References: <57033@nixpkgs.nixlore.dev> <57033.rc264209209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fixed fatal error with libX11 and libGL while building playonlinux
+Date: Sun, 17 Mar 2019 19:03:17 +0000
+Message-ID: <56997.c473704530@nixpkgs.nixlore.dev>
+In-Reply-To: <56997@nixpkgs.nixlore.dev>
+References: <56997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57033#discussion_r266250883
-X-GitHub-Login: Shou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56997#issuecomment-473704530
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mkchromecast/default.nix b/pkgs/applications/networking/mkchromecast/default.nix
-> @@ -0,0 +1,84 @@
-> [...]
-> +    opusTools
-> +    gstreamer
-> +    nodejs
-> +  ] ++ lib.optional alsaSupport [ alsaLib ffmpeg ]
-> +    ++ lib.optional (!alsaSupport) pulseaudio
-> +    ++ lib.optional systemTray py.pyqt5
-> +    ++ lib.optional ffmpegSupport ffmpeg
-> +    ++ lib.optional youtubeSupport youtube-dl;
-
-I should've solved the conditional part now. Are there packages here that don't belong entirely in the PATH (and which ones)?
+The errors about OpenGL at runtime are not new, I wouldn't let them hold up merging this -- at least it gets it to build.
