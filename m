@@ -1,51 +1,37 @@
-From: "Timo Kaufmann" <timokau@zoho.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sage: backport bugfix
-Date: Sun, 17 Mar 2019 14:02:03 +0000
-Message-ID: <57794.patch.96002601a8d4@nixpkgs.nixlore.dev>
-In-Reply-To: <57794@nixpkgs.nixlore.dev>
-References: <57794@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [19.03] sage: backport bugfix
+Date: Sun, 17 Mar 2019 14:02:43 +0000
+Message-ID: <57795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57794/commits/96002601a8d41dc301d7121f40e245a026fcb2f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57795
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/sage/sage-src.nix | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+(cherry picked from commit 96002601a8d41dc301d7121f40e245a026fcb2f8)
 
-diff --git a/pkgs/applications/science/math/sage/sage-src.nix b/pkgs/applications/science/math/sage/sage-src.nix
-index 51a83d70415b..dd51059ff01b 100644
---- a/pkgs/applications/science/math/sage/sage-src.nix
-+++ b/pkgs/applications/science/math/sage/sage-src.nix
-@@ -61,6 +61,19 @@ stdenv.mkDerivation rec {
-     })
-   ];
- 
-+  # Since sage unfortunately does not release bugfix releases, packagers must
-+  # fix those bugs themselves. This is for critical bugfixes, where "critical"
-+  # == "causes (transient) doctest failures / somebody complained".
-+  bugfixPatches = [
-+    # Transient doctest failure in src/sage/modular/abvar/torsion_subgroup.py
-+    # https://trac.sagemath.org/ticket/27477
-+    (fetchpatch {
-+      name = "sig_on_in_matrix_sparce.patch";
-+      url = "https://git.sagemath.org/sage.git/patch?id2=10407524b18659e14e184114b61c043fb816f3c2&id=c9b0cc9d0b8748ab85e568f8f57f316c5e8cbe54";
-+      sha256 = "0wgp7yvn9sm1ynlhcr4l0hzmvr2n28llg4xc01p6k1zz4im64c17";
-+    })
-+  ];
-+
-   # Patches needed because of package updates. We could just pin the versions of
-   # dependencies, but that would lead to rebuilds, confusion and the burdons of
-   # maintaining multiple versions of dependencies. Instead we try to make sage
-@@ -126,7 +139,7 @@ stdenv.mkDerivation rec {
-     ./patches/ignore-pip-deprecation.patch
-   ];
- 
--  patches = nixPatches ++ packageUpgradePatches;
-+  patches = nixPatches ++ bugfixPatches ++ packageUpgradePatches;
- 
-   postPatch = ''
-     # make sure shebangs etc are fixed, but sage-python23 still works
+###### Motivation for this change
+
+Backport https://github.com/NixOS/nixpkgs/pull/57794
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57795
+base-commit: 673a768116a317601e1c0cd4866c5332c979f603
