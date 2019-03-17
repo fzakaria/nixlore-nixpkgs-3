@@ -1,17 +1,35 @@
-From: "terlar" <terlar@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacs: too many subdirs included in load-path
-Date: Sun, 17 Mar 2019 19:03:37 +0000
-Message-ID: <57622.c473704554@nixpkgs.nixlore.dev>
-In-Reply-To: <57622@nixpkgs.nixlore.dev>
-References: <57622@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ngrok-2: 2.2.8 -> 2.3.18
+Date: Sun, 17 Mar 2019 19:03:44 +0000
+Message-ID: <57827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57622#issuecomment-473704554
-X-GitHub-Login: terlar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57827
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, so coming back to this one, seems `realgud` already has a `.nosearch` file in the source tree, however it disappears as it is not part of the MELPA packaging. See: https://github.com/realgud/realgud/blob/master/realgud/.nosearch
+###### Motivation for this change
 
-I will look into if there is some way to persist it. Should it be declared in the MELPA defintion perhaps?
+Get ngrok-2 up to date.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57827
+base-commit: 2f6da091cec596f00e574b3a2708c9bdc6c8e82d
