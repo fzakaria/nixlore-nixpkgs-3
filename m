@@ -1,36 +1,40 @@
-From: =?utf-8?q?Jos=C3=A9_Luis_Lafuente?= <jl@lafuente.me>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clojure: 1.10.411 -> 1.10.442
-Date: Sun, 17 Mar 2019 12:13:01 +0000
-Message-ID: <57788.patch.535053ac9f59@nixpkgs.nixlore.dev>
-In-Reply-To: <57788@nixpkgs.nixlore.dev>
-References: <57788@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/wireguard: add test
+Date: Sun, 17 Mar 2019 12:26:20 +0000
+Message-ID: <57789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57788/commits/535053ac9f59415bf979030b1fbd388fc6603717
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57789
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/clojure/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/interpreters/clojure/default.nix b/pkgs/development/interpreters/clojure/default.nix
-index 6018d92bbcab..4fe1e1820954 100644
---- a/pkgs/development/interpreters/clojure/default.nix
-+++ b/pkgs/development/interpreters/clojure/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "clojure-${version}";
--  version = "1.10.0.411";
-+  version = "1.10.0.442";
- 
-   src = fetchurl {
-     url = "https://download.clojure.org/install/clojure-tools-${version}.tar.gz";
--    sha256 = "00bhn6w9iwhgmyx89lk97q19phpm9vh45m3m1pi7d31gldb6v0zh";
-+    sha256 = "147pkid3pvw60gq8vansid3x6wwfy9pqdbla3wfd5qaxqbcrhclw";
-   };
- 
-   buildInputs = [ makeWrapper ];
+After working on the last wireguard bump (#57534), we figured that it's
+probably a good idea to have a basic test which confirms that a simple
+VPN with wireguard still works.
+
+This test starts two peers with a `wg0` network interface and adds a v4
+and a v6 route that goes through `wg0`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57789
+base-commit: c5c31ef91a3d274e45297a4e799987f2c06402bd
