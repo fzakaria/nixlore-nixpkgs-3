@@ -1,35 +1,35 @@
-From: "Ente" <ducksource@duckpond.ch>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add Enteee
-Date: Sun, 17 Mar 2019 11:16:09 +0000
-Message-ID: <57786.patch.edc0b28d28d6@nixpkgs.nixlore.dev>
-In-Reply-To: <57786@nixpkgs.nixlore.dev>
-References: <57786@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildGoModule: Allow pname attribute
+Date: Sun, 17 Mar 2019 12:01:41 +0000
+Message-ID: <57787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57786/commits/edc0b28d28d63cc539e2d03da5a4a1cb802c6064
-X-GitHub-Login: Enteee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57787
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+###### Motivation for this change
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 854b033f0564..1f2cdda41d16 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2030,6 +2030,12 @@
-       github = "ericnorris";
-       githubId = 1906605;
-   };
-+  Enteee = {
-+    email = "nix@duckpond.ch";
-+    github = "Enteee";
-+    githubid = 5493775;
-+    name = "Ente";
-+  };
-   enzime = {
-     email = "enzime@users.noreply.github.com";
-     github = "enzime";
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @kalbasit @Mic92
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57787
+base-commit: 4c268dcabcb0a7315515fe4007458971024f2aeb
