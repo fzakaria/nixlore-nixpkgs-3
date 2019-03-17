@@ -1,12 +1,12 @@
 From: =?utf-8?q?Edward_Tj=C3=B6rnhammar?= <ed@cflags.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] anbox: init at 2019-03-07
-Date: Sun, 17 Mar 2019 18:56:56 +0000
-Message-ID: <57826.patch.e42b5d93266b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/anbox: init module
+Date: Sun, 17 Mar 2019 18:56:57 +0000
+Message-ID: <57826.patch.0f03f28b7572@nixpkgs.nixlore.dev>
 In-Reply-To: <57826@nixpkgs.nixlore.dev>
 References: <57826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57826/commits/e42b5d93266be2459e07b3631f76e1247acfec48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57826/commits/0f03f28b7572cbaf2b4d8e8a82fda49ad432d97f
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,154 +18,170 @@ Co-authored-by: Jörg Thalheim <Mic92@users.noreply.github.com>
 Co-authored-by: Edward Tjörnhammar <ed@cflags.cc>
 Co-authored-by: Gabriel Ebner <gebner@gebner.org>
 ---
- pkgs/os-specific/linux/anbox/default.nix | 127 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |   2 +
- 2 files changed, 129 insertions(+)
- create mode 100644 pkgs/os-specific/linux/anbox/default.nix
+ nixos/modules/module-list.nix          |   1 +
+ nixos/modules/virtualisation/anbox.nix | 144 +++++++++++++++++++++++++
+ 2 files changed, 145 insertions(+)
+ create mode 100644 nixos/modules/virtualisation/anbox.nix
 
-diff --git a/pkgs/os-specific/linux/anbox/default.nix b/pkgs/os-specific/linux/anbox/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index b2f2c1ac8cbc..c28d495dc982 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -873,6 +873,7 @@
+   ./tasks/trackpoint.nix
+   ./tasks/powertop.nix
+   ./testing/service-runner.nix
++  ./virtualisation/anbox.nix
+   ./virtualisation/container-config.nix
+   ./virtualisation/containers.nix
+   ./virtualisation/docker.nix
+diff --git a/nixos/modules/virtualisation/anbox.nix b/nixos/modules/virtualisation/anbox.nix
 new file mode 100644
-index 000000000000..bd85b6620ba6
+index 000000000000..9cb89e7b2926
 --- /dev/null
-+++ b/pkgs/os-specific/linux/anbox/default.nix
-@@ -0,0 +1,127 @@
-+{ stdenv, lib, fetchFromGitHub, fetchurl
-+, cmake, pkgconfig, dbus, makeWrapper
-+, gtest
-+, boost
-+, libcap
-+, systemd
-+, mesa
-+, libGL
-+, libglvnd
-+, glib
-+, git
-+, SDL2
-+, SDL2_image
-+, properties-cpp
-+, protobuf
-+, protobufc
-+, python
-+, lxc
-+}:
++++ b/nixos/modules/virtualisation/anbox.nix
+@@ -0,0 +1,144 @@
++{ config, lib, pkgs, ... }:
 +
-+stdenv.mkDerivation rec {
-+  pname = "anbox";
-+  version = "2019-03-07";
++with lib;
 +
-+  src = fetchFromGitHub {
-+    owner = pname;
-+    repo = pname;
-+    rev = "d521e282965462e82465045ab95d4ae1c4619685";
-+    sha256 = "1wfx4bsyxvrjl16dq5pqgial8rnnsnxzbak2ap0waddz847czxwz";
++let
++
++  cfg = config.virtualisation.anbox;
++  kernelPackages = config.boot.kernelPackages;
++  addrOpts = v: addr: pref: name: {
++    address = mkOption {
++      default = addr;
++      type = types.str;
++      description = ''
++        IPv${toString v} ${name} address.
++      '';
++    };
++
++    prefixLength = mkOption {
++      default = pref;
++      type = types.addCheck types.int (n: n >= 0 && n <= (if v == 4 then 32 else 128));
++      description = ''
++        Subnet mask of the ${name} address, specified as the number of
++        bits in the prefix (<literal>${if v == 4 then "24" else "64"}</literal>).
++      '';
++    };
 +  };
 +
-+  buildInputs = [
-+    cmake pkgconfig dbus boost libcap gtest systemd mesa glib
-+    SDL2 SDL2_image protobuf protobufc properties-cpp lxc python
-+    makeWrapper libGL
-+  ];
++in
 +
-+  patchPhase = ''
-+    patchShebangs scripts
++{
 +
-+    cat >cmake/FindGMock.cmake <<'EOF'
-+      add_library(gtest INTERFACE)
-+      target_include_directories(gtest INTERFACE ${gtest.dev}/include)
-+      target_link_libraries(gtest INTERFACE ${gtest}/lib/libgtest.so ''${CMAKE_THREAD_LIBS_INIT})
-+      add_dependencies(gtest GMock)
++  options.virtualisation.anbox = {
 +
-+      add_library(gtest_main INTERFACE)
-+      target_include_directories(gtest_main INTERFACE ${gtest.dev}/include)
-+      target_link_libraries(gtest_main INTERFACE ${gtest}/lib/libgtest_main.so gtest)
++    enable = mkEnableOption "Anbox";
 +
-+      add_library(gmock INTERFACE)
-+      target_include_directories(gmock INTERFACE ${gtest.dev}/include)
-+      target_link_libraries(gmock INTERFACE ${gtest}/lib/libgmock.so gtest)
++    image = mkOption {
++      default = pkgs.anbox.image;
++      example = literalExample "pkgs.anbox.image";
++      type = types.package;
++      description = ''
++        Base android image for Anbox.
++      '';
++    };
 +
-+      add_library(gmock_main INTERFACE)
-+      target_include_directories(gmock_main INTERFACE ${gtest.dev}/include)
-+      target_link_libraries(gmock_main INTERFACE ${gtest}/lib/libgmock_main.so gmock gtest_main)
++    extraInit = mkOption {
++      type = types.lines;
++      default = "";
++      description = ''
++        Extra shell commands to be run inside the container image during init.
++      '';
++    };
 +
-+      set(GTEST_LIBRARIES gtest)
-+      set(GTEST_MAIN_LIBRARIES gtest_main)
-+      set(GMOCK_LIBRARIES gmock gmock_main)
-+      set(GTEST_BOTH_LIBRARIES ''${GTEST_LIBRARIES} ''${GTEST_MAIN_LIBRARIES})
-+    EOF
-+  '';
++    ipv4 = {
++      container = addrOpts 4 "192.168.250.2" 24 "Container";
++      gateway = addrOpts 4 "192.168.250.1" 24 "Host";
 +
-+  postInstall = ''
-+    wrapProgram $out/bin/anbox \
-+      --prefix LD_LIBRARY_PATH : ${stdenv.lib.makeLibraryPath [libGL libglvnd]} \
-+      --prefix PATH : ${git}/bin
-+
-+    mkdir -p $out/share/dbus-1/services/
-+    cat <<END > $out/share/dbus-1/services/org.anbox.service
-+    [D-BUS Service]
-+    Name=org.anbox
-+    Exec=$out/libexec/anbox-session-manager
-+    END
-+
-+    mkdir $out/libexec
-+    cat > $out/libexec/anbox-session-manager <<EOF
-+    #!${stdenv.shell}
-+    exec $out/bin/anbox session-manager
-+    EOF
-+    chmod +x $out/libexec/anbox-session-manager
-+
-+    cat > $out/bin/anbox-application-manager <<EOF
-+    #!${stdenv.shell}
-+    ${systemd}/bin/busctl --user call \
-+      org.freedesktop.DBus \
-+      /org/freedesktop/DBus \
-+      org.freedesktop.DBus \
-+      StartServiceByName "su" org.anbox 0
-+
-+    $out/bin/anbox launch --package=org.anbox.appmgr --component=org.anbox.appmgr.AppViewActivity
-+    EOF
-+    chmod +x $out/bin/anbox-application-manager
-+  '';
-+
-+  passthru.image = let
-+    imgroot = "https://build.anbox.io/android-images";
-+    arches = {
-+      armv7l-linux = {
-+        url = imgroot + "/2017/06/12/android_1_armhf.img";
-+        sha256 = "1za4q6vnj8wgphcqpvyq1r8jg6khz7v6b7h6ws1qkd5ljangf1w5";
-+      };
-+      aarch64-linux = {
-+        url = imgroot + "/2017/08/04/android_1_arm64.img";
-+        sha256 = "02yvgpx7n0w0ya64y5c7bdxilaiqj9z3s682l5s54vzfnm5a2bg5";
-+      };
-+      x86_64-linux = {
-+        url = imgroot + "/2018/07/19/android_amd64.img";
-+        sha256 = "1jlcda4q20w30cm9ikm6bjq01p547nigik1dz7m4v0aps4rws13b";
++      dns = mkOption {
++        default = "1.1.1.1";
++        type = types.string;
++        description = ''
++          Container DNS server.
++        '';
 +      };
 +    };
-+  in
-+  fetchurl {
-+    inherit (arches.${stdenv.system}) url sha256;
 +  };
 +
-+  meta = with stdenv.lib; {
-+    homepage = https://anbox.io;
-+    description = "Android in a box.";
-+    license = licenses.gpl2;
-+    maintainers = with maintainers; [ edwtjo ];
-+    platforms = platforms.linux;
++  config = mkIf cfg.enable {
++
++    assertions = singleton {
++      assertion = versionAtLeast (getVersion config.boot.kernelPackages.kernel) "4.18";
++      message = "Anbox needs user namespace support to work properly";
++    };
++
++    environment.systemPackages = with pkgs; [ anbox ];
++
++    boot.kernelModules = [ "ashmem_linux" "binder_linux" ];
++    boot.extraModulePackages = [ kernelPackages.anbox ];
++
++    services.udev.extraRules = ''
++      KERNEL=="ashmem", NAME="%k", MODE="0666"
++      KERNEL=="binder*", NAME="%k", MODE="0666"
++    '';
++
++    virtualisation.lxc.enable = true;
++    networking.bridges.anbox0.interfaces = [];
++    networking.interfaces.anbox0.ipv4.addresses = [ cfg.ipv4.gateway ];
++
++    networking.nat = {
++      enable = true;
++      internalInterfaces = [ "anbox0" ];
++    };
++
++    systemd.services.anbox-container-manager = let
++      anboxloc = "/var/lib/anbox";
++    in {
++      description = "Anbox Container Management Daemon";
++
++      environment.XDG_RUNTIME_DIR="${anboxloc}";
++
++      wantedBy = [ "multi-user.target" ];
++      after = [ "systemd-udev-settle.service" ];
++      preStart = let
++        initsh = let
++          ip = cfg.ipv4.container.address;
++          gw = cfg.ipv4.gateway.address;
++          dns = cfg.ipv4.dns;
++        in
++        pkgs.writeText "nixos-init" (''
++          #!/system/bin/sh
++          setprop nixos.version ${config.system.nixos.version}
++
++          # we don't have radio
++          setprop ro.radio.noril yes
++          stop ril-daemon
++
++          # speed up boot
++          setprop debug.sf.nobootanimation 1
++        '' + cfg.extraInit);
++        initshloc = "${anboxloc}/rootfs-overlay/system/etc/init.goldfish.sh";
++      in ''
++        mkdir -p ${anboxloc}
++        mkdir -p $(dirname ${initshloc})
++        [ -f ${initshloc} ] && rm ${initshloc}
++        cp ${initsh} ${initshloc}
++        chown 100000:100000 ${initshloc}
++        chmod +x ${initshloc}
++      '';
++
++      serviceConfig = {
++        ExecStart = ''
++          ${pkgs.anbox}/bin/anbox container-manager \
++            --data-path=${anboxloc} \
++            --android-image=${cfg.image} \
++            --container-network-address=${cfg.ipv4.container.address} \
++            --container-network-gateway=${cfg.ipv4.gateway.address} \
++            --container-network-dns-servers=${cfg.ipv4.dns} \
++            --use-rootfs-overlay \
++            --privileged
++        '';
++      };
++    };
 +  };
 +
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7c8f02a0f9a9..da769dd17084 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -825,6 +825,8 @@ in
-     inherit (androidenv.androidPkgs_9_0) platform-tools;
-   };
- 
-+  anbox = callPackage ../os-specific/linux/anbox { };
-+
-   androidenv = callPackage ../development/mobile/androidenv {
-     pkgs_i686 = pkgsi686Linux;
-   };
