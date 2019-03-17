@@ -1,22 +1,35 @@
 From: "illegalprime" <illegalprime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmodbus: fix for cross compilation
-Date: Sun, 17 Mar 2019 18:26:48 +0000
-Message-ID: <57824.rc266252465@nixpkgs.nixlore.dev>
-In-Reply-To: <57824.patch.bce7e3b58535@nixpkgs.nixlore.dev>
-References: <57824@nixpkgs.nixlore.dev> <57824.patch.bce7e3b58535@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] autossh: fix for cross compilation
+Date: Sun, 17 Mar 2019 18:30:08 +0000
+Message-ID: <57825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57824#discussion_r266252465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57825
 X-GitHub-Login: illegalprime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libmodbus/default.nix b/pkgs/development/libraries/libmodbus/default.nix
-> @@ -8,6 +8,11 @@ stdenv.mkDerivation rec {
->      sha256 = "0drnil8bzd4n4qb0wv3ilm9zvypxvwmzd65w96d6kfm7x6q65j68";
->    };
->  
-> +  preConfigure = ''
+###### Motivation for this change
 
-should add a comment here
+Fixes for cross compilation in `autossh`, the `preConfigure` phase is to fix a `undefined reference to `rpl_malloc'` error that comes up when cross-compiling.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57825
+base-commit: 2f6da091cec596f00e574b3a2708c9bdc6c8e82d
