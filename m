@@ -1,31 +1,35 @@
-From: "Michael Eden" <themichaeleden@gmail.com>
+From: "illegalprime" <illegalprime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] highlight: use $CXX instead of c++ to build
-Date: Sun, 17 Mar 2019 18:13:42 +0000
-Message-ID: <57821.patch.3947d2e9661a@nixpkgs.nixlore.dev>
-In-Reply-To: <57821@nixpkgs.nixlore.dev>
-References: <57821@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nmap: lua scripting support is optional
+Date: Sun, 17 Mar 2019 18:15:18 +0000
+Message-ID: <57822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57821/commits/3947d2e9661a6051a6cb3c7377b9681e86fc0d5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57822
 X-GitHub-Login: illegalprime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/highlight/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/text/highlight/default.nix b/pkgs/tools/text/highlight/default.nix
-index c2fe3fcd5761..26e09dd7efa3 100644
---- a/pkgs/tools/text/highlight/default.nix
-+++ b/pkgs/tools/text/highlight/default.nix
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   preConfigure = ''
--    makeFlags="PREFIX=$out conf_dir=$out/etc/highlight/"
-+    makeFlags="PREFIX=$out conf_dir=$out/etc/highlight/ CXX=$CXX AR=$AR"
-   '';
- 
-   meta = with stdenv.lib; {
+adds the ability to disable `lua` support in `nmap`, this is useful when `lua` cross-compilation isn't working, and to produce smaller static binaries of `nmap`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57822
+base-commit: 2f6da091cec596f00e574b3a2708c9bdc6c8e82d
