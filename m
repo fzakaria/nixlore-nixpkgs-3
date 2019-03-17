@@ -1,21 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] Gnome 3.32
-Date: Sat, 16 Mar 2019 22:20:39 +0000
-Message-ID: <57027.c473597384@nixpkgs.nixlore.dev>
+Date: Sun, 17 Mar 2019 02:11:58 +0000
+Message-ID: <57027.c473609250@nixpkgs.nixlore.dev>
 In-Reply-To: <57027@nixpkgs.nixlore.dev>
 References: <57027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57027#issuecomment-473597384
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57027#issuecomment-473609250
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ad `dconf`, perhaps “[some flavors of Unix](https://docs.python.org/3.7/library/os.html#os.pipe2)” does not include Darwin. I would not call it a blocker since we eliminated `dconf` from most Mac packages.
+> NetworkManager is no longer installed as D-Bus activatable service
 
-:+1: ,  looks like we were investigating that synchronously 
-
-> If not separately noted, all functions that claim “Availability: Unix” are supported on Mac OS X, which builds on a Unix core.
-
-So it probably isn't then.
+Hmm, does https://gitlab.freedesktop.org/NetworkManager/NetworkManager/commit/90f71c0f99b006df8135cf76ac8a44308f954450 affect us?
