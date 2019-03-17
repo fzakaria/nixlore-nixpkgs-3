@@ -1,15 +1,15 @@
-From: "schmittlauch" <schmittlauch@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [soundkonverter] init at 3.0.1
-Date: Sun, 17 Mar 2019 14:45:36 +0000
-Message-ID: <57793.c473672340@nixpkgs.nixlore.dev>
-In-Reply-To: <57793@nixpkgs.nixlore.dev>
-References: <57793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: update
+Date: Sun, 17 Mar 2019 14:46:49 +0000
+Message-ID: <57796.merged.1552834009@nixpkgs.nixlore.dev>
+In-Reply-To: <57796@nixpkgs.nixlore.dev>
+References: <57796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57793#issuecomment-473672340
-X-GitHub-Login: schmittlauch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57796
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-just noticed an issue with the translation files location, changing status to WIP
+Merged into master as b54478ce2bae0e27766ae7feb2f26241f5db514c.
