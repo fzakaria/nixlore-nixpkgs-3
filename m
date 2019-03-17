@@ -1,33 +1,15 @@
-From: "buffet" <buffet@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: perl in current-system by default
-Date: Sun, 17 Mar 2019 15:50:26 +0000
-Message-ID: <57804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] limesurvey: 2.05_plus_141210 -> 3.17.1+190408, init module
+Date: Sun, 17 Mar 2019 16:01:18 +0000
+Message-ID: <57752.c473679399@nixpkgs.nixlore.dev>
+In-Reply-To: <57752@nixpkgs.nixlore.dev>
+References: <57752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57804
-X-GitHub-Login: buffet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57752#issuecomment-473679399
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-`perl` seems to be installed into the current system by default. I don't really see a reason for this, shouldn't having it in the store be enough?
-
-### Steps to reproduce
-
-Have a NixOS install, don't include `pkgs.perl` in `environment.systemPackages`.
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.105, NixOS, 19.09pre172038.5d3fd3674a6 (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2`
- - channels(root): `"nixos-19.09pre172038.5d3fd3674a6"`
- - channels(buffet): `"home-manager"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/57804
+@GrahamcOfBorg test limesurvey
