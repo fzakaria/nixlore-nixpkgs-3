@@ -1,23 +1,27 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmodbus: fix for cross compilation
-Date: Sun, 17 Mar 2019 20:43:55 +0000
-Message-ID: <57824.rc266258111@nixpkgs.nixlore.dev>
-In-Reply-To: <57824.patch.bce7e3b58535@nixpkgs.nixlore.dev>
-References: <57824@nixpkgs.nixlore.dev> <57824.patch.bce7e3b58535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autossh: fix for cross compilation
+Date: Sun, 17 Mar 2019 20:46:38 +0000
+Message-ID: <57825.rc266258222@nixpkgs.nixlore.dev>
+In-Reply-To: <57825.rc266258047@nixpkgs.nixlore.dev>
+References: <57825@nixpkgs.nixlore.dev> <57825.rc266258047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57824#discussion_r266258111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57825#discussion_r266258222
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libmodbus/default.nix b/pkgs/development/libraries/libmodbus/default.nix
-> @@ -8,6 +8,11 @@ stdenv.mkDerivation rec {
->      sha256 = "0drnil8bzd4n4qb0wv3ilm9zvypxvwmzd65w96d6kfm7x6q65j68";
+> diff --git a/pkgs/tools/networking/autossh/default.nix b/pkgs/tools/networking/autossh/default.nix
+> @@ -2,14 +2,19 @@
+> [...]
 >    };
->  
+> -  
+> -  buildInputs = [ openssh ];
+> -  
+> +
 > +  preConfigure = ''
 > +    export ac_cv_func_malloc_0_nonnull=yes
+> +    export ac_cv_func_realloc_0_nonnull=yes
 
-Same concern as https://github.com/NixOS/nixpkgs/pull/57825#discussion_r266258047
+A safer solution is to just define `rpl_malloc` and `rpl_realloc`.
