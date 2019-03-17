@@ -1,15 +1,17 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] neovim: add standalone module to configure it
-Date: Sun, 17 Mar 2019 10:22:06 +0000
-Message-ID: <55635.c473652432@nixpkgs.nixlore.dev>
-In-Reply-To: <55635@nixpkgs.nixlore.dev>
-References: <55635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Update Vulkan packages
+Date: Sun, 17 Mar 2019 13:37:59 +0000
+Message-ID: <55959.c473666618@nixpkgs.nixlore.dev>
+In-Reply-To: <55959@nixpkgs.nixlore.dev>
+References: <55959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55635#issuecomment-473652432
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55959#issuecomment-473666618
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why do you need a nixos module for that? Couldn't you do the same thing with a base `nvim` and `override`?
+> If we override them within glslang's expression, then downstream packages which need different overrides break
+
+Can you expand on this?
