@@ -1,16 +1,25 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nginx: expose generated config and allow nginx reloads
-Date: Sun, 17 Mar 2019 22:25:21 +0000
-Message-ID: <57429.c473721264@nixpkgs.nixlore.dev>
-In-Reply-To: <57429@nixpkgs.nixlore.dev>
-References: <57429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] WIP: firefox/wrapper.nix: make firefox wrapper configurable by the user
+Date: Sun, 17 Mar 2019 22:31:53 +0000
+Message-ID: <57554.rc266263158@nixpkgs.nixlore.dev>
+In-Reply-To: <57554.rc266204473@nixpkgs.nixlore.dev>
+References: <57554@nixpkgs.nixlore.dev> <57554.rc266204473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57429#issuecomment-473721264
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57554#discussion_r266263158
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't care much about exposing a config file, so my eyes would skip past this option. In a way it's always exposed, through `systemctl show`, for example, or using `nix repl` or probably just `nixos-option`.
-So I think the reloading behavior is more relevant than exposed or not. Perhaps the option should be `enableReload`. Also I'd like the default to be `true`, although that might break someone's [workflow](https://xkcd.com/1172/). Either way, this should be in the changelog.
+> diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+> @@ -111,14 +126,55 @@ let
+>          cp -R --no-preserve=mode,ownership ${browser}/Applications/${browserName}.app $out/Applications
+>          rm -f $out${browser.execdir or "/bin"}/${browserName}
+>        '' + ''
+> -        if [ ! -x "${browser}${browser.execdir or "/bin"}/${browserName}" ]
+> +
+> +        # Link the runtime. The executable itself has to be copied,
+
+Ok, I will leave this pr open and, if that works out, open a separate pr which does the same thing using patches and environment variables.
+My laptop is busy compiling firefox right now, lets see if its done by tomorrow.
