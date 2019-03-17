@@ -1,27 +1,15 @@
-From: "illegalprime" <illegalprime@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autossh: fix for cross compilation
-Date: Sun, 17 Mar 2019 21:41:32 +0000
-Message-ID: <57825.rc266260676@nixpkgs.nixlore.dev>
-In-Reply-To: <57825.rc266258047@nixpkgs.nixlore.dev>
-References: <57825@nixpkgs.nixlore.dev> <57825.rc266258047@nixpkgs.nixlore.dev>
+Subject: Re: Vulkan applications no longer work
+Date: Sun, 17 Mar 2019 21:50:07 +0000
+Message-ID: <57770.c473718494@nixpkgs.nixlore.dev>
+In-Reply-To: <57770@nixpkgs.nixlore.dev>
+References: <57770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57825#discussion_r266260676
-X-GitHub-Login: illegalprime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57770#issuecomment-473718494
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/autossh/default.nix b/pkgs/tools/networking/autossh/default.nix
-> @@ -2,14 +2,19 @@
-> [...]
->    };
-> -  
-> -  buildInputs = [ openssh ];
-> -  
-> +
-> +  preConfigure = ''
-> +    export ac_cv_func_malloc_0_nonnull=yes
-> +    export ac_cv_func_realloc_0_nonnull=yes
-
-oh we can follow the yocto people: https://github.com/olewolf/meta-olewolf/blob/master/recipes-connectivity/autossh/files/01fix-rpl-malloc.patch
+AMDVLK is not really packaged by any other distro yet.  https://repology.org/project/amdvlk/versions  so i'm not very enthusiastic (yet) about including it in NixOS. maybe our safer bet is to figure out what is wrong with `radv` in `mesa`.
