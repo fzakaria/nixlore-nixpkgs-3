@@ -1,20 +1,37 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulkan applications no longer work
-Date: Sun, 17 Mar 2019 15:42:45 +0000
-Message-ID: <57770.c473677687@nixpkgs.nixlore.dev>
-In-Reply-To: <57770@nixpkgs.nixlore.dev>
-References: <57770@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lynx: enable default-colors
+Date: Sun, 17 Mar 2019 15:43:35 +0000
+Message-ID: <57803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57770#issuecomment-473677687
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57803
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`radv`, the vulkan impl that ships with `mesa` might be the culprit.
+###### Motivation for this change
 
-AMD also has their own vulkan implementation called `amdvlk`  for linux which is open source and might be more  stable as AMD maintains it themselves
-https://www.phoronix.com/scan.php?page=article&item=amdvlk-radv-okt18&num=1
+Building with this option allows Lynx to optionally use the default colors of the terminal, when compiled with ncurses or slang. It does not (as far as I know) change any default behavior.
 
-perhaps switching to that fixes the issues?  im not sure how to do so though.  would have to research that a bit
+Since we build with ncurses, I don't think there's any reason not to have this.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57803
+base-commit: 36cbb7c45e0419251c5b2e22c6b0098c3836a4e7
