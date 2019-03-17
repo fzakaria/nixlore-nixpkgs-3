@@ -1,41 +1,87 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: =?utf-8?q?Edward_Tj=C3=B6rnhammar?= <ed@cflags.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] anbox: init at 2019-03-07
-Date: Sun, 17 Mar 2019 18:56:53 +0000
-Message-ID: <57826@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] linuxPackages.anbox: init at 2018-09-08
+Date: Sun, 17 Mar 2019 18:56:54 +0000
+Message-ID: <57826.patch.dfa314c38212@nixpkgs.nixlore.dev>
+In-Reply-To: <57826@nixpkgs.nixlore.dev>
+References: <57826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57826/commits/dfa314c38212cc462e64761c2c476d984da99e4c
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-[Android in a box](https://github.com/anbox/anbox/)
-
-This is an update of @edwtjo's PR #48040.  Now networking works out of the box---I just had to enable NAT, networking works even though `adb shell ip r` doesn't show a default route.
-
-For testing, I'm starting `anbox session-manager` and then `anbox-application-manager`.
-
-cc @edwtjo @Mic92 @jasoncarr0 @peterhoeg
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Co-authored-by: Luke Adams <luke.adams@belljar.io>
+Co-authored-by: Volth <volth@webmaster.ms>
+Co-authored-by: Jörg Thalheim <Mic92@users.noreply.github.com>
+Co-authored-by: Edward Tjörnhammar <ed@cflags.cc>
+Co-authored-by: Gabriel Ebner <gebner@gebner.org>
 ---
+ pkgs/os-specific/linux/anbox/kmod.nix | 43 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  2 ++
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/anbox/kmod.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57826
-base-commit: ff43f0a7b51a21b06086cfc91de1c81512cfa0e1
+diff --git a/pkgs/os-specific/linux/anbox/kmod.nix b/pkgs/os-specific/linux/anbox/kmod.nix
+new file mode 100644
+index 000000000000..8a102996cab6
+--- /dev/null
++++ b/pkgs/os-specific/linux/anbox/kmod.nix
+@@ -0,0 +1,43 @@
++{ stdenv, lib, kernel, fetchFromGitHub }:
++
++stdenv.mkDerivation rec {
++  pname = "anbox-modules";
++  version = "2018-09-08-" + kernel.version;
++
++  src = fetchFromGitHub {
++    owner = "anbox";
++    repo = "anbox-modules";
++    rev = "27fd47e11ef6eef93738f8f3df3e42c88975544e";
++    sha256 = "1hnf5x5swjcws6mnxmd3byll8l7qsxxj9pgki2k31rbmqqf2sb0x";
++  };
++
++  nativeBuildInputs = kernel.moduleBuildDependencies;
++
++  KERNEL_SRC="${kernel.dev}/lib/modules/${kernel.modDirVersion}/build";
++
++  buildPhase = ''
++    for d in ashmem binder;do
++      cd $d
++      make
++      cd -
++    done
++  '';
++
++  installPhase = ''
++    modDir=$out/lib/modules/${kernel.modDirVersion}/kernel/updates/
++    mkdir -p $modDir
++    for d in ashmem binder;do
++      mv $d/$d*.ko $modDir/.
++    done
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Anbox ashmem and binder drivers.";
++    homepage = https://github.com/anbox/anbox-modules;
++    license = licenses.gpl2;
++    platforms = platforms.linux;
++    broken = (versionOlder kernel.version "4.4") || (kernel.features.grsecurity);
++    maintainers = with maintainers; [ edwtjo ];
++  };
++
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d95ef3723e25..aa6766052ad2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14762,6 +14762,8 @@ in
+ 
+     amdgpu-pro = callPackage ../os-specific/linux/amdgpu-pro { };
+ 
++    anbox = callPackage ../os-specific/linux/anbox/kmod.nix { };
++
+     batman_adv = callPackage ../os-specific/linux/batman-adv {};
+ 
+     bcc = callPackage ../os-specific/linux/bcc {
