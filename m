@@ -1,27 +1,18 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdrm: build with meson
-Date: Sun, 17 Mar 2019 00:10:15 +0000
-Message-ID: <57773.rc266219228@nixpkgs.nixlore.dev>
-In-Reply-To: <57773.patch.4c77d471e40a@nixpkgs.nixlore.dev>
-References: <57773@nixpkgs.nixlore.dev> <57773.patch.4c77d471e40a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brakeman: 4.4.0 -> 4.5.0
+Date: Sun, 17 Mar 2019 00:15:16 +0000
+Message-ID: <57756.c473603490@nixpkgs.nixlore.dev>
+In-Reply-To: <57756@nixpkgs.nixlore.dev>
+References: <57756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57773#discussion_r266219228
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57756#issuecomment-473603490
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libdrm/default.nix b/pkgs/development/libraries/libdrm/default.nix
-> @@ -25,13 +28,15 @@ stdenv.mkDerivation rec {
-> [...]
->      "echo : \\\${ac_cv_func_clock_gettime=\'yes\'} > config.cache";
->  
-> -  configureFlags = [ "--enable-install-test-programs" ]
-> +  mesonFlags =
-> +    [ "-Dinstall-test-programs=true" ]
->      ++ stdenv.lib.optionals (stdenv.isAarch32 || stdenv.isAarch64)
->        [ "--enable-tegra-experimental-api" "--enable-etnaviv-experimental-api" ]
-> -    ++ stdenv.lib.optional stdenv.isDarwin "-C"
+Thanks! 
+> Should this be backported to 19.03?
 
-please review this deletion. I'm not sure what it was for, or what it's meson equivalent is.
+I don't it's necessary, it does not contains mayor bugfixes
