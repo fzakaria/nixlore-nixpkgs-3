@@ -1,17 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Llvm: mark as big parallel
-Date: Sun, 17 Mar 2019 16:58:52 +0000
-Message-ID: <57790.r215364969@nixpkgs.nixlore.dev>
-In-Reply-To: <57790@nixpkgs.nixlore.dev>
-References: <57790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildGoModule: backport the new Go infrastructure to release 19.03
+Date: Sun, 17 Mar 2019 17:07:19 +0000
+Message-ID: <57805.c473685135@nixpkgs.nixlore.dev>
+In-Reply-To: <57805@nixpkgs.nixlore.dev>
+References: <57805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57790#pullrequestreview-215364969
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57805#issuecomment-473685135
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
+@lheckemann it's not a breaking change, but instead a new feature. It does make packaging Go modules a lot easier than it currently is. The legacy `buildGoPackage` remains unchanged.
