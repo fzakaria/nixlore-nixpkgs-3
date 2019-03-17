@@ -1,42 +1,35 @@
-From: "Michael Eden" <themichaeleden@gmail.com>
+From: "illegalprime" <illegalprime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libassuan: use config flag to specify libgpg-error prefix
-Date: Sun, 17 Mar 2019 18:04:04 +0000
-Message-ID: <57815.patch.9bc08262c809@nixpkgs.nixlore.dev>
-In-Reply-To: <57815@nixpkgs.nixlore.dev>
-References: <57815@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodejs: cross compile runtime for ARM
+Date: Sun, 17 Mar 2019 18:05:38 +0000
+Message-ID: <57816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57815/commits/9bc08262c809142de12c135130db0b9c01c0923b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57816
 X-GitHub-Login: illegalprime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libassuan/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/libassuan/default.nix b/pkgs/development/libraries/libassuan/default.nix
-index 540aef9edf25..fd2c60a057c9 100644
---- a/pkgs/development/libraries/libassuan/default.nix
-+++ b/pkgs/development/libraries/libassuan/default.nix
-@@ -1,4 +1,4 @@
--{ fetchurl, stdenv, gettext, pth, libgpgerror }:
-+{ fetchurl, stdenv, gettext, pth, libgpgerror, buildPackages }:
- 
- stdenv.mkDerivation rec {
-   name = "libassuan-2.5.2";
-@@ -11,7 +11,12 @@ stdenv.mkDerivation rec {
-   outputs = [ "out" "dev" "info" ];
-   outputBin = "dev"; # libassuan-config
- 
--  buildInputs = [ libgpgerror pth gettext];
-+  depsBuildBuild = [ buildPackages.stdenv.cc ];
-+  buildInputs = [ pth gettext ];
-+
-+  configureFlags = [
-+    "--with-libgpg-error-prefix=${libgpgerror.dev}"
-+  ];
- 
-   doCheck = true;
- 
+add configure flags to cross compile the node.js runtime to ARM
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57816
+base-commit: 872122af438899db825c7f7fbec8879372c7357e
