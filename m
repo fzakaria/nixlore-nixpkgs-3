@@ -1,15 +1,19 @@
-From: "schmittlauch" <schmittlauch@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [soundkonverter] init at 3.0.1
-Date: Sun, 17 Mar 2019 14:55:00 +0000
-Message-ID: <57793.c473673250@nixpkgs.nixlore.dev>
-In-Reply-To: <57793@nixpkgs.nixlore.dev>
-References: <57793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs-all-the-icons-fonts: 3.1.1 -> 3.2.0
+Date: Sun, 17 Mar 2019 14:55:16 +0000
+Message-ID: <57644.c473673274@nixpkgs.nixlore.dev>
+In-Reply-To: <57644@nixpkgs.nixlore.dev>
+References: <57644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57793#issuecomment-473673250
-X-GitHub-Login: schmittlauch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57644#issuecomment-473673274
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 What was your idea about translation filesfor KDE applications again? Right now they're located in `/nix/store/28qq14yn0ywkxs3yyrns5qkfzy6hawm9-soundkonverter/share/locale/de/LC_MESSAGES/soundkonverter.mo`, you mentioned moving them to `$out/bin/` instead, right?
+> Now only the version number is updated but the sha256 remains unchanged. Is this correct?
+
+It happens that only the fonts are installed in this derivation, and it looks like they have not been changed from the prior version. The emacs part is installed by other means.
+
+I would update only to keep the version number up to date.
