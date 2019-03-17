@@ -1,13 +1,13 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] WIP: firefox/wrapper.nix: make firefox wrapper configurable by the user
-Date: Sun, 17 Mar 2019 19:36:54 +0000
-Message-ID: <57554.rc266255281@nixpkgs.nixlore.dev>
+Date: Sun, 17 Mar 2019 19:54:23 +0000
+Message-ID: <57554.rc266256033@nixpkgs.nixlore.dev>
 In-Reply-To: <57554.rc266204473@nixpkgs.nixlore.dev>
 References: <57554@nixpkgs.nixlore.dev> <57554.rc266204473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57554#discussion_r266255281
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57554#discussion_r266256033
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,9 @@ Content-Transfer-Encoding: 8bit
 > +
 > +        # Link the runtime. The executable itself has to be copied,
 
-For the autoconfig part, I guess the `readConfigFile` and `openAndEvaluateJSFile` here are responsible: https://github.com/mozilla/gecko/blob/72f5488046d2d4cc8c0470f071db8f504629f95b/extensions/pref/autoconfig/src/nsReadConfig.cpp#L120
+Yes, but where is XREAppDist actually set?
+[here](https://github.com/mozilla/gecko/blob/72f5488046d2d4cc8c0470f071db8f504629f95b/toolkit/xre/nsXREDirProvider.cpp#L462) ?
+
+That in turn references NS_GRE_DIR, which comes from aGREDir passed to nsXREDirProvider::Initialize.
+
+[here](https://github.com/mozilla/gecko/blob/72f5488046d2d4cc8c0470f071db8f504629f95b/toolkit/xre/nsAppRunner.cpp#L3074) perhaps?
