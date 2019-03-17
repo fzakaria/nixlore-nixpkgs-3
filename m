@@ -1,35 +1,37 @@
-From: "illegalprime" <illegalprime@users.noreply.github.com>
+From: "Michael Eden" <themichaeleden@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mg: use build system pkg-config
-Date: Sun, 17 Mar 2019 18:00:10 +0000
-Message-ID: <57814@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mg: use build system pkg-config
+Date: Sun, 17 Mar 2019 18:00:11 +0000
+Message-ID: <57814.patch.39e0e0754f93@nixpkgs.nixlore.dev>
+In-Reply-To: <57814@nixpkgs.nixlore.dev>
+References: <57814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57814/commits/39e0e0754f9321673a1632bf43bce2f1e75ba92e
 X-GitHub-Login: illegalprime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-fix cross compilation in `mg` by using `pkgconfig` from `buildPackages`
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/mg/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57814
-base-commit: 2f6da091cec596f00e574b3a2708c9bdc6c8e82d
+diff --git a/pkgs/applications/editors/mg/default.nix b/pkgs/applications/editors/mg/default.nix
+index d0367d7c3051..4fb8d51b9692 100644
+--- a/pkgs/applications/editors/mg/default.nix
++++ b/pkgs/applications/editors/mg/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, pkgconfig, libbsd, ncurses }:
++{ stdenv, fetchurl, pkgconfig, libbsd, ncurses, buildPackages }:
+ 
+ stdenv.mkDerivation rec {
+   name = "mg-${version}";
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
+-  makeFlags = [ "PKG_CONFIG=${pkgconfig}/bin/pkg-config" ];
++  makeFlags = [ "PKG_CONFIG=${buildPackages.pkgconfig}/bin/pkg-config" ];
+ 
+   installPhase = ''
+     install -m 555 -Dt $out/bin mg
