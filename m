@@ -1,38 +1,41 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vscode-extensions.{language-haskell,hie-server}: init
-Date: Sun, 17 Mar 2019 20:12:14 +0000
-Message-ID: <57829@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vscode-extensions.justusadam.language-haskell: init at 2.5.0
+Date: Sun, 17 Mar 2019 20:12:15 +0000
+Message-ID: <57829.patch.2864f5a9676f@nixpkgs.nixlore.dev>
+In-Reply-To: <57829@nixpkgs.nixlore.dev>
+References: <57829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57829/commits/2864f5a9676f1b6bcaa7b337d5f229cab4210052
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-These weren't available via Nixpkgs yet for declarative addition to VSCode.
-I'm also packaging these extensions for home-manager, https://github.com/rycee/home-manager/pull/619
-
-I've tried more than once to get something resembling a Haskell IDE, which usually ends with a half-broken setup. I'm happy to make the next Nix user's setup a bit easier.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/vscode-extensions/default.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57829
-base-commit: 1a2c78b420f7af6fa0bbc4d1bb011ca8bbc6de67
+diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
+index 59938b76fe0b..9774ae8771d3 100644
+--- a/pkgs/misc/vscode-extensions/default.nix
++++ b/pkgs/misc/vscode-extensions/default.nix
+@@ -23,6 +23,18 @@ rec {
+     };
+   };
+ 
++  justusadam.language-haskell = buildVscodeMarketplaceExtension {
++    mktplcRef = {
++      name = "language-haskell";
++      publisher = "justusadam";
++      version = "2.5.0"; # see the note above
++      sha256 = "10jqj8qw5x6da9l8zhjbra3xcbrwb4cpwc3ygsy29mam5pd8g6b3";
++    };
++    meta = {
++      license = stdenv.lib.licenses.bsd3;
++    };
++  };
++
+   ms-vscode.cpptools = callPackage ./cpptools {};
+ 
+   ms-python.python = callPackage ./python {};
