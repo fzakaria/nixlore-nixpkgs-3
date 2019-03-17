@@ -1,21 +1,35 @@
-From: "neirenoir" <neirenoir@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulkan applications no longer work
-Date: Sun, 17 Mar 2019 16:18:45 +0000
-Message-ID: <57770.c473680916@nixpkgs.nixlore.dev>
-In-Reply-To: <57770@nixpkgs.nixlore.dev>
-References: <57770@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ruby: rubygems 2.6.6 -> 3.0.3
+Date: Sun, 17 Mar 2019 16:26:10 +0000
+Message-ID: <57809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57770#issuecomment-473680916
-X-GitHub-Login: neirenoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57809
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@arianvp I have found a [thread on Reddit](https://www.reddit.com/r/archlinux/comments/9ckot5/vulkan_how_to_use_amdvlk_instead_of_radv/e5bcczv) where they mention how to do so. Apparently, you can use an environment variable to load a different driver, like:
-```
-export VK_ICD_FILENAMES="/usr/share/vulkan/icd.d/amd_icd64.json"
-```
-Problem is, when going to `/run/opengl-driver/share/vulkan/icd.d`, the only two files there belong to the Intel implementation, and the "Radeon" (probably `radv`) implementation. Opening ` radeon_icd.x86_64.json` shows a short json, which points to the actual driver at `/nix/store/l82ykh9qpal4yr2szpafiklppwrrbxsk-mesa-noglu-18.3.4-drivers/lib/libvulkan_radeon.so`. Opening said directory shows that there are only shared objects for the Intel implementation and the Radeon implementation, so it seems NixOS doesn't ship `amdvlk` at all.
+I think it makes more sense to vendor the patches than pull them from @zimbatm's GitHub.
 
-Given the way Vulkan drivers seem to work, it may be worth trying to just make a package for https://github.com/GPUOpen-Drivers/AMDVLK to make some quick tests. Sadly, from what I am seeing, both Steam and Proton seem to include their own Vulkan drivers, so this may not be the Panacea, but at least it would be the beginning of a patch.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57809
+base-commit: 36cbb7c45e0419251c5b2e22c6b0098c3836a4e7
