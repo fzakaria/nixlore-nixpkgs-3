@@ -1,41 +1,39 @@
-From: "illegalprime" <illegalprime@users.noreply.github.com>
+From: "Michael Eden" <themichaeleden@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [discussion] systems: add armv7 target
-Date: Sun, 17 Mar 2019 18:20:35 +0000
-Message-ID: <57823@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] systems: add armv7 target
+Date: Sun, 17 Mar 2019 18:20:36 +0000
+Message-ID: <57823.patch.8af90b0a8d14@nixpkgs.nixlore.dev>
+In-Reply-To: <57823@nixpkgs.nixlore.dev>
+References: <57823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57823/commits/8af90b0a8d14fa8be4e4b2445c30ac1f28de2c03
 X-GitHub-Login: illegalprime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-recently i've been working on #56540 , to try to cross compile into `armv7l` (beaglebone), but `rust` doesn't explicitly support `armv7l`, it supports `armv7`. So a few things can be done:
-
-1. Add an `armv7` target.
-2. Map `{ family = "arm"; version = "7"; }` architectures to `armv7` within `buildRustCrate` and the rust compiler.
-3. something else?
-
-what do you think is best?
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/systems/parse.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57823
-base-commit: 2f6da091cec596f00e574b3a2708c9bdc6c8e82d
+diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
+index fab50bc0ebd7..82cbe4df4993 100644
+--- a/lib/systems/parse.nix
++++ b/lib/systems/parse.nix
+@@ -76,6 +76,7 @@ rec {
+     armv7r   = { bits = 32; significantByte = littleEndian; family = "arm"; version = "7"; };
+     armv7m   = { bits = 32; significantByte = littleEndian; family = "arm"; version = "7"; };
+     armv7l   = { bits = 32; significantByte = littleEndian; family = "arm"; version = "7"; };
++    armv7    = { bits = 32; significantByte = littleEndian; family = "arm"; version = "7"; };
+     armv8a   = { bits = 32; significantByte = littleEndian; family = "arm"; version = "8"; };
+     armv8r   = { bits = 32; significantByte = littleEndian; family = "arm"; version = "8"; };
+     armv8m   = { bits = 32; significantByte = littleEndian; family = "arm"; version = "8"; };
+@@ -106,7 +107,7 @@ rec {
+ 
+     wasm32   = { bits = 32; significantByte = littleEndian; family = "wasm"; };
+     wasm64   = { bits = 64; significantByte = littleEndian; family = "wasm"; };
+-    
++
+     alpha    = { bits = 64; significantByte = littleEndian; family = "alpha"; };
+ 
+     avr      = { bits = 8; family = "avr"; };
