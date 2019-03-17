@@ -1,15 +1,17 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clojure: 1.10.411 -> 1.10.442
-Date: Sun, 17 Mar 2019 23:13:12 +0000
-Message-ID: <57788.merged.1552864392@nixpkgs.nixlore.dev>
-In-Reply-To: <57788@nixpkgs.nixlore.dev>
-References: <57788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/wireguard: add test
+Date: Sun, 17 Mar 2019 23:23:53 +0000
+Message-ID: <57789.c473726161@nixpkgs.nixlore.dev>
+In-Reply-To: <57789@nixpkgs.nixlore.dev>
+References: <57789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57788
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57789#issuecomment-473726161
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c5c31ef91a3d274e45297a4e799987f2c06402bd.
+@GrahamcOfBorg test wireguard
+
+Now using ULA addresses for v6 as suggested by @WilliButz.
