@@ -1,15 +1,37 @@
 From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: libdrm, mesa: convert to meson, bump to HEAD
-Date: Sun, 17 Mar 2019 00:08:01 +0000
-Message-ID: <57562.c473603155@nixpkgs.nixlore.dev>
-In-Reply-To: <57562@nixpkgs.nixlore.dev>
-References: <57562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libdrm: build with meson
+Date: Sun, 17 Mar 2019 00:09:53 +0000
+Message-ID: <57773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57562#issuecomment-473603155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57773
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Abandoning this due to #56199 and sending as a new PR for staging up with mesa, possibly.
+###### Motivation for this change
+
+I'm testing this jointly with #56199 and assume it might be staged with it?
+
+I'm doing this as the next libdrm release seemed to require it, similar to the next release of mesa.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57773
+base-commit: 24fea40d9216342364700878211d0ae7c371626c
