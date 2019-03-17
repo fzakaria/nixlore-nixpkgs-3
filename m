@@ -1,17 +1,25 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Update Vulkan packages
-Date: Sun, 17 Mar 2019 13:37:59 +0000
-Message-ID: <55959.c473666618@nixpkgs.nixlore.dev>
+Date: Sun, 17 Mar 2019 16:34:46 +0000
+Message-ID: <55959.c473682248@nixpkgs.nixlore.dev>
 In-Reply-To: <55959@nixpkgs.nixlore.dev>
 References: <55959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55959#issuecomment-473666618
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55959#issuecomment-473682248
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If we override them within glslang's expression, then downstream packages which need different overrides break
-
-Can you expand on this?
+If the glslang expression looks like:
+```nix
+{ spirv-headers, ... }:
+let spirv-headers = spirv-headers.overrideAttrs (...);
+...
+```
+then a caller cannot usefully do
+```nix
+glslang.override { spirv-headers = spirv-headers.overrideAttrs (...); }
+```
+because the override will be clobbered inside glslang's expression. Unfortunately, the stable version of spirv-\*, the versions of spirv-\* used by the stable version of glslang itself, and the versions of spirv-\* used with glslang by packages that depend on glslang are all different.
