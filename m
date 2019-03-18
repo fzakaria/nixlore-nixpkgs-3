@@ -1,27 +1,18 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ulauncher: init at 4.4.0.r1
-Date: Mon, 18 Mar 2019 22:36:13 +0000
-Message-ID: <57859.rc266668895@nixpkgs.nixlore.dev>
-In-Reply-To: <57859.rc266535855@nixpkgs.nixlore.dev>
-References: <57859@nixpkgs.nixlore.dev> <57859.rc266535855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] riot-desktop: init at 1.0.4
+Date: Mon, 18 Mar 2019 22:51:31 +0000
+Message-ID: <57838.c474131554@nixpkgs.nixlore.dev>
+In-Reply-To: <57838@nixpkgs.nixlore.dev>
+References: <57838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57859#discussion_r266668895
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57838#issuecomment-474131554
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/ulauncher/default.nix b/pkgs/applications/misc/ulauncher/default.nix
-> @@ -0,0 +1,70 @@
-> +{ stdenv, fetchurl, python27Packages,
-> +  gnome3, gobjectIntrospection, wrapGAppsHook, gtk3, webkitgtk,
-> +  libnotify, keybinder3, libappindicator, intltool, wmctrl }:
-> +
-> +python27Packages.buildPythonApplication rec  {
-> +  pname = "ulauncher";
-> +
-> +  versionNumber = "4.3.2";
+@bachp said:
+> Would it be possible to share more with the `riot-web` package?
 
-Oops, thought that the manual had a restriction for versions not having `A-Z` in them.
-https://nixos.org/nixpkgs/manual/#sec-package-naming
+The `riot-desktop` package is already based on the `riot-web` expression and only builds what's necessary to wrap it. I don't think it can be factorised further.
