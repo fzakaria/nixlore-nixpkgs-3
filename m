@@ -1,41 +1,28 @@
-From: "Daniel Frank" <git@danielfrank.net>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] PuTTY: 0.70 -> 0.71
-Date: Mon, 18 Mar 2019 17:37:36 +0000
-Message-ID: <57865.patch.c6733c5c3e9b@nixpkgs.nixlore.dev>
-In-Reply-To: <57865@nixpkgs.nixlore.dev>
-References: <57865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zsh: enable configure history and custom options
+Date: Mon, 18 Mar 2019 17:37:47 +0000
+Message-ID: <57856.rc266561073@nixpkgs.nixlore.dev>
+In-Reply-To: <57856.patch.53d05fd0ccd5@nixpkgs.nixlore.dev>
+References: <57856@nixpkgs.nixlore.dev> <57856.patch.53d05fd0ccd5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57865/commits/c6733c5c3e9b67992b235a6013dfcf133827d98c
-X-GitHub-Login: tokudan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57856#discussion_r266561073
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9d95c9d78f393eb59ce6ff5908f31a1219c56d6d)
----
- pkgs/applications/networking/remote/putty/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/programs/zsh/zsh.nix b/nixos/modules/programs/zsh/zsh.nix
+> @@ -162,12 +189,11 @@ in
+> [...]
+>          . /etc/zinputrc
+>  
+> -        # history defaults
+> -        SAVEHIST=2000
+> -        HISTSIZE=2000
+> -        HISTFILE=$HOME/.zsh_history
+> +        export SAVEHIST=${toString cfg.histSize}
+> +        export HISTSIZE=${toString cfg.histSize}
 
-diff --git a/pkgs/applications/networking/remote/putty/default.nix b/pkgs/applications/networking/remote/putty/default.nix
-index 13613774b7c2..fdd367f97c03 100644
---- a/pkgs/applications/networking/remote/putty/default.nix
-+++ b/pkgs/applications/networking/remote/putty/default.nix
-@@ -3,7 +3,7 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "0.70";
-+  version = "0.71";
-   name = "putty-${version}";
- 
-   src = fetchurl {
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
-       "https://the.earth.li/~sgtatham/putty/${version}/${name}.tar.gz"
-       "ftp://ftp.wayne.edu/putty/putty-website-mirror/${version}/${name}.tar.gz"
-     ];
--    sha256 = "1gmhwwj1y7b5hgkrkxpf4jddjpk9l5832zq5ibhsiicndsfs92mv";
-+    sha256 = "1f66iss0kqk982azmxbk4xfm2i1csby91vdvly6cr04pz3i1r4rg";
-   };
- 
-   preConfigure = lib.optionalString stdenv.hostPlatform.isUnix ''
+Is it possible that zsh sometimes truncates the history if SAVEHIST is set to a value like 2000, even if the user later sets a larger value for example in `interactiveShellInit` below?
+Because I sometimes miss old entries.
