@@ -1,51 +1,46 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] compcert: fix source
-Date: Mon, 18 Mar 2019 08:50:38 +0000
-Message-ID: <57848.patch.338f5208b397@nixpkgs.nixlore.dev>
-In-Reply-To: <57848@nixpkgs.nixlore.dev>
-References: <57848@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hydra: 2019-02-01 -> 2019-03-18
+Date: Mon, 18 Mar 2019 08:51:21 +0000
+Message-ID: <57849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57848/commits/338f5208b3970040ac51fb0cf6a979957d396bf4
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57849
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/compcert/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/compcert/default.nix b/pkgs/development/compilers/compcert/default.nix
-index de01d7afdf04..4538d3031489 100644
---- a/pkgs/development/compilers/compcert/default.nix
-+++ b/pkgs/development/compilers/compcert/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchurl, fetchpatch, makeWrapper
-+{ stdenv, lib, fetchFromGitHub, fetchpatch, makeWrapper
- , coq, ocamlPackages, coq2html
- , tools ? stdenv.cc
- }:
-@@ -14,9 +14,11 @@ stdenv.mkDerivation rec {
-   name    = "compcert-${version}";
-   version = "3.5";
- 
--  src = fetchurl {
--    url    = "http://compcert.inria.fr/release/${name}.tgz";
--    sha256 = "127s8nwsmpl7ng7h4yy8cci8p6ncsw8i8jq3z0pyhx2siryddq0v";
-+  src = fetchFromGitHub {
-+    owner = "AbsInt";
-+    repo = "CompCert";
-+    rev = "v${version}";
-+    sha256 = "1g8067a5x3vd0l47d04gjvy5yx49nghh55am5d1fbrjirfsnsz8j";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
-@@ -24,7 +26,6 @@ stdenv.mkDerivation rec {
-   enableParallelBuilding = true;
- 
-   patchPhase = ''
--    substituteInPlace ./VERSION --replace 3.4 3.5
-     substituteInPlace ./configure \
-       --replace '{toolprefix}gcc' '{toolprefix}cc'
-   '';
+Yesterday we had a discussion about several Hydra-related problems in the #nixos
+IRC channel[1], as a result a lot of stalled PRs were merged.
+
+I think that we want to use the latest Hydra now as it contains lots of
+new fixes and folks mentioned that they want to use a self-hosted
+Hydra, so they probably use the `nixpkgs` package rather than the
+expressions from `NixOS/hydra`.
+
+Simply moving to 2019-03-18 should be fine for now as Hydra doesn't have
+a release model.
+
+[1] https://logs.nix.samueldr.com/nixos/2019-03-17#2048416;
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57849
+base-commit: ff43f0a7b51a21b06086cfc91de1c81512cfa0e1
