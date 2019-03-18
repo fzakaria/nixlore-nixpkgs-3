@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "aaronjanse" <aaronjanse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ulauncher: init at 4.4.0.r1
-Date: Mon, 18 Mar 2019 16:48:08 +0000
-Message-ID: <57859.rc266538781@nixpkgs.nixlore.dev>
-In-Reply-To: <57859.patch.a9a03c707388@nixpkgs.nixlore.dev>
-References: <57859@nixpkgs.nixlore.dev> <57859.patch.a9a03c707388@nixpkgs.nixlore.dev>
+Date: Mon, 18 Mar 2019 16:48:34 +0000
+Message-ID: <57859.c474001310@nixpkgs.nixlore.dev>
+In-Reply-To: <57859@nixpkgs.nixlore.dev>
+References: <57859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57859#discussion_r266538781
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57859#issuecomment-474001310
+X-GitHub-Login: aaronjanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/ulauncher/default.nix b/pkgs/applications/misc/ulauncher/default.nix
-> @@ -0,0 +1,70 @@
-> [...]
-> +    distutils_extra
-> +    gobjectIntrospection
-> +    gnome3.defaultIconTheme
-> +    pygtk
-> +    intltool
-> +    keybinder3
-> +    libappindicator
-> +    mock
-
-This should probably go to `checkInputs`.
+Oops, almost forgot to ping @worldofpeace
