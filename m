@@ -1,27 +1,16 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ulauncher: init at 4.4.0.r1
-Date: Mon, 18 Mar 2019 16:51:56 +0000
-Message-ID: <57859.rc266540617@nixpkgs.nixlore.dev>
-In-Reply-To: <57859.patch.a9a03c707388@nixpkgs.nixlore.dev>
-References: <57859@nixpkgs.nixlore.dev> <57859.patch.a9a03c707388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zsh: enable configure history and custom options
+Date: Mon, 18 Mar 2019 17:02:14 +0000
+Message-ID: <57856.c474008578@nixpkgs.nixlore.dev>
+In-Reply-To: <57856@nixpkgs.nixlore.dev>
+References: <57856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57859#discussion_r266540617
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57856#issuecomment-474008578
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/ulauncher/default.nix b/pkgs/applications/misc/ulauncher/default.nix
-> @@ -0,0 +1,70 @@
-> [...]
-> +    pyxdg
-> +    websocket_client
-> +    webkitgtk
-> +    wmctrl
-> +    wrapGAppsHook
-> +  ];
-> +
-> +  pythonPath = nativeBuildInputs;
-
-`pythonPath` is unnecessary as well, `buildPythonApplication` already makes the path from `propagatedBuildInputs`.
+Changed config to new variant.
+cc @Mic92 @Infinisil @grahamc
