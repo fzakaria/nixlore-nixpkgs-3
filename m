@@ -1,17 +1,15 @@
-From: "chreekat" <chreekat@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: localectl fails to find x11 keyboard definitions
-Date: Sun, 17 Mar 2019 14:03:59 +0000
-Message-ID: <19629.c473668833@nixpkgs.nixlore.dev>
-In-Reply-To: <19629@nixpkgs.nixlore.dev>
-References: <19629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add config.services.xserver.windowManager.sway
+Date: Mon, 18 Mar 2019 18:08:34 +0000
+Message-ID: <19663.c474036900@nixpkgs.nixlore.dev>
+In-Reply-To: <19663@nixpkgs.nixlore.dev>
+References: <19663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19629#issuecomment-473668833
-X-GitHub-Login: chreekat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19663#issuecomment-474036900
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Or at least patched to say, "Please enable services.xserver.exportConfiguration" rather than the default, useless, "Failed to open keyboard mapping list. No such file or directory"
-
-**edit** I don't think we should actually change this message, fyi.
+This can be closed. It's not longer relevant or up-to-date.
