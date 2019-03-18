@@ -1,27 +1,34 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "mkgvt" <mkgvt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zsh: enable configure history and custom options
-Date: Mon, 18 Mar 2019 17:48:35 +0000
-Message-ID: <57856.rc266565806@nixpkgs.nixlore.dev>
-In-Reply-To: <57856.rc266561073@nixpkgs.nixlore.dev>
-References: <57856@nixpkgs.nixlore.dev> <57856.rc266561073@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] file-rename: removed redundant packaging
+Date: Mon, 18 Mar 2019 17:49:05 +0000
+Message-ID: <57866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57856#discussion_r266565806
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57866
+X-GitHub-Login: mkgvt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/zsh/zsh.nix b/nixos/modules/programs/zsh/zsh.nix
-> @@ -162,12 +189,11 @@ in
-> [...]
->          . /etc/zinputrc
->  
-> -        # history defaults
-> -        SAVEHIST=2000
-> -        HISTSIZE=2000
-> -        HISTFILE=$HOME/.zsh_history
-> +        export SAVEHIST=${toString cfg.histSize}
-> +        export HISTSIZE=${toString cfg.histSize}
+###### Motivation for this change
+The perl implementation of rename (file-rename) was packaged twice. Removing this one eliminates the redundancy.
 
-I don't know how zsh behaves in this case. Zsh has the HIST_EXPIRE_DUPS_FIRST option, which removes duplicates when limit is exceeded. I normally put HISTSIZE=1000000 and HISTFILESIZE=$HISTSIZE in interactiveShellInit, and it was always enough
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57866
+base-commit: 08b277e0da6c4578036a9a27f76dfaf85dd68a08
