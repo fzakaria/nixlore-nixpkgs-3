@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] WIP: update monero to v0.14.0.2
-Date: Mon, 18 Mar 2019 14:59:09 +0000
-Message-ID: <57247.c473946009@nixpkgs.nixlore.dev>
-In-Reply-To: <57247@nixpkgs.nixlore.dev>
-References: <57247@nixpkgs.nixlore.dev>
+Subject: Re: pythonPackages.mysqlclient fails to build
+Date: Mon, 18 Mar 2019 15:03:33 +0000
+Message-ID: <57263.closed.1552921413@nixpkgs.nixlore.dev>
+In-Reply-To: <57263@nixpkgs.nixlore.dev>
+References: <57263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57247#issuecomment-473946009
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57263
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure i follow, sorry. `monero` doesn't depend on qt, is a cli, only `monero-gui` does.
+Closed.
