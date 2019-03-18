@@ -1,15 +1,25 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "jsamsa" <jsamsa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zoneminder: add some of the missing ONVIF dependencies
-Date: Mon, 18 Mar 2019 03:29:05 +0000
-Message-ID: <55870.merged.1552879745@nixpkgs.nixlore.dev>
-In-Reply-To: <55870@nixpkgs.nixlore.dev>
-References: <55870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] update xhyve to tip of master
+Date: Mon, 18 Mar 2019 22:42:23 +0000
+Message-ID: <55856.rc266670356@nixpkgs.nixlore.dev>
+In-Reply-To: <55856.rc262217294@nixpkgs.nixlore.dev>
+References: <55856@nixpkgs.nixlore.dev> <55856.rc262217294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55870
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55856#discussion_r266670356
+X-GitHub-Login: jsamsa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e913308b11bcc32bc33fec86b5039c881eb12757.
+> diff --git a/pkgs/applications/virtualization/xhyve/default.nix b/pkgs/applications/virtualization/xhyve/default.nix
+> @@ -1,15 +1,15 @@
+> -{ stdenv, lib, fetchurl, Hypervisor, vmnet, xpc, libobjc }:
+> +{ stdenv, lib, fetchurl, Hypervisor, vmnet, xpc, libobjc, zlib }:
+>  
+>  stdenv.mkDerivation rec {
+>    name    = "xhyve-${version}";
+> -  version = "1f1dbe305";
+> +  version = "1dd9a5165";
+
+Sure thing. Just amended my commit after running nix-build.
