@@ -1,35 +1,41 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cherry: 1.2 -> 1.3
-Date: Mon, 18 Mar 2019 03:04:55 +0000
-Message-ID: <57841@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cherry: 1.2 -> 1.3
+Date: Mon, 18 Mar 2019 03:04:56 +0000
+Message-ID: <57841.patch.34b255f2f38f@nixpkgs.nixlore.dev>
+In-Reply-To: <57841@nixpkgs.nixlore.dev>
+References: <57841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57841/commits/34b255f2f38fd6180196cb0d74a6427d8d2ccbac
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://github.com/turquoise-hexagon/cherry/releases/tag/1.3
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/data/fonts/cherry/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57841
-base-commit: d4559c372d99a84b6aec5d4b679e1248078bc44a
+diff --git a/pkgs/data/fonts/cherry/default.nix b/pkgs/data/fonts/cherry/default.nix
+index c798c7a8ac0c..6d1c4b10c91a 100644
+--- a/pkgs/data/fonts/cherry/default.nix
++++ b/pkgs/data/fonts/cherry/default.nix
+@@ -1,15 +1,14 @@
+ { stdenv, fetchFromGitHub, bdftopcf }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "${pname}-${version}";
+   pname = "cherry";
+-  version = "1.2";
++  version = "1.3";
+ 
+   src = fetchFromGitHub {
+     owner = "turquoise-hexagon";
+     repo = pname;
+     rev = version;
+-    sha256 = "1sfajzndv78v8hb156876i2rw3zw8xys6qi8zr4yi0isgsqj5yx5";
++    sha256 = "1zaiqspf6y0hpszhihdsvsyw33d3ffdap4dym7w45wfrhdpvpi0p";
+   };
+ 
+   nativeBuildInputs = [ bdftopcf ];
