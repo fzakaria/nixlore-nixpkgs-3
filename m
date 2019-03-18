@@ -1,38 +1,37 @@
-From: "timor" <timor@users.noreply.github.com>
+From: "timor" <timor.dd@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Fix FreeCAD build 19.03
-Date: Mon, 18 Mar 2019 20:45:19 +0000
-Message-ID: <57879@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pythonPackages.pivy: fix build
+Date: Mon, 18 Mar 2019 20:45:20 +0000
+Message-ID: <57879.patch.17369ceae93d@nixpkgs.nixlore.dev>
+In-Reply-To: <57879@nixpkgs.nixlore.dev>
+References: <57879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57879/commits/17369ceae93d98cc85e18f3a88283842fea47c67
 X-GitHub-Login: timor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Some dependencies of FreeCAD have not been building since a recent change to `buildPythonPackage`.  This fixes the python modules necessary for FreeCAD, which should help with
-#56826
-
-This PR is only intended to fix the build for 19.03.  There is another PRs which additionally updates a bunch of dependencies (#57121), that should be pulled in in the long run.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/pivy/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57879
-base-commit: af27dbf1d15de63281434ca068c46a543d4f6eee
+diff --git a/pkgs/development/python-modules/pivy/default.nix b/pkgs/development/python-modules/pivy/default.nix
+index 4619400b6e35..37c999e86b4c 100644
+--- a/pkgs/development/python-modules/pivy/default.nix
++++ b/pkgs/development/python-modules/pivy/default.nix
+@@ -16,8 +16,13 @@ buildPythonPackage rec {
+     sha256 = "18n14ha2d3j3ghg2f2aqnf2mks94nn7ma9ii7vkiwcay93zm82cf";
+   };
+ 
++  nativeBuildInputs = with pkgs; [
++    swig1 coin3d soqt
++  ];
++
+   buildInputs = with pkgs; with xorg; [
+-    swig1 coin3d soqt libGLU_combined
++    coin3d soqt
++    libGLU_combined
+     libXi libXext libSM libICE libX11
+   ];
+ 
