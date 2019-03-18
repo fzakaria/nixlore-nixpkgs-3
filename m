@@ -1,27 +1,16 @@
-From: "Shou" <Shou@users.noreply.github.com>
+From: "kamilchm" <kamilchm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkchromecast: init at 0.3.8.1
-Date: Sun, 17 Mar 2019 22:39:27 +0000
-Message-ID: <57033.rc266263540@nixpkgs.nixlore.dev>
-In-Reply-To: <57033.rc264209209@nixpkgs.nixlore.dev>
-References: <57033@nixpkgs.nixlore.dev> <57033.rc264209209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fix cairocffi build
+Date: Mon, 18 Mar 2019 00:38:29 +0000
+Message-ID: <56839.c473732643@nixpkgs.nixlore.dev>
+In-Reply-To: <56839@nixpkgs.nixlore.dev>
+References: <56839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57033#discussion_r266263540
-X-GitHub-Login: Shou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56839#issuecomment-473732643
+X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mkchromecast/default.nix b/pkgs/applications/networking/mkchromecast/default.nix
-> @@ -0,0 +1,84 @@
-> [...]
-> +    opusTools
-> +    gstreamer
-> +    nodejs
-> +  ] ++ lib.optional alsaSupport [ alsaLib ffmpeg ]
-> +    ++ lib.optional (!alsaSupport) pulseaudio
-> +    ++ lib.optional systemTray py.pyqt5
-> +    ++ lib.optional ffmpegSupport ffmpeg
-> +    ++ lib.optional youtubeSupport youtube-dl;
-
-Also cleaned up by using `lib.strings.makeSearchPathOutput` now
+@avnik is there a way to use it with overridden `withXcffib` like in https://github.com/NixOS/nixpkgs/blob/6004e5dda3da46716cebcff3898fe9c877929b1f/pkgs/applications/window-managers/qtile/default.nix#L3-L6 ?
+I can't make it work after this change.
