@@ -1,41 +1,35 @@
-From: "Daniel Frank" <git@danielfrank.net>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] PuTTY: 0.70 -> 0.71
-Date: Mon, 18 Mar 2019 17:33:13 +0000
-Message-ID: <57863.patch.07b8c657b857@nixpkgs.nixlore.dev>
-In-Reply-To: <57863@nixpkgs.nixlore.dev>
-References: <57863@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] teleport: 2.4.1 -> 3.1.8
+Date: Mon, 18 Mar 2019 17:36:42 +0000
+Message-ID: <57864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57863/commits/07b8c657b8571bf1b68410e89f89c9e108b278b3
-X-GitHub-Login: tokudan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57864
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9d95c9d78f393eb59ce6ff5908f31a1219c56d6d)
----
- pkgs/applications/networking/remote/putty/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+#57860 
 
-diff --git a/pkgs/applications/networking/remote/putty/default.nix b/pkgs/applications/networking/remote/putty/default.nix
-index 13613774b7c2..fdd367f97c03 100644
---- a/pkgs/applications/networking/remote/putty/default.nix
-+++ b/pkgs/applications/networking/remote/putty/default.nix
-@@ -3,7 +3,7 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "0.70";
-+  version = "0.71";
-   name = "putty-${version}";
- 
-   src = fetchurl {
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
-       "https://the.earth.li/~sgtatham/putty/${version}/${name}.tar.gz"
-       "ftp://ftp.wayne.edu/putty/putty-website-mirror/${version}/${name}.tar.gz"
-     ];
--    sha256 = "1gmhwwj1y7b5hgkrkxpf4jddjpk9l5832zq5ibhsiicndsfs92mv";
-+    sha256 = "1f66iss0kqk982azmxbk4xfm2i1csby91vdvly6cr04pz3i1r4rg";
-   };
- 
-   preConfigure = lib.optionalString stdenv.hostPlatform.isUnix ''
+###### Things done
+Updated version and SHA.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57864
+base-commit: 379ff387f493a25bc74b0c8a75a205267dde47bc
