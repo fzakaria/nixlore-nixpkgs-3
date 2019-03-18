@@ -1,33 +1,38 @@
-From: "aaronjanse" <aaronjanse@users.noreply.github.com>
+From: "alex-ameen" <alex-ameen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ulauncher: init at 4.4.0.r1
-Date: Mon, 18 Mar 2019 19:27:06 +0000
-Message-ID: <57859.rc266605015@nixpkgs.nixlore.dev>
-In-Reply-To: <57859.rc266539510@nixpkgs.nixlore.dev>
-References: <57859@nixpkgs.nixlore.dev> <57859.rc266539510@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ecdsatool: init at 0.0.1
+Date: Mon, 18 Mar 2019 19:27:33 +0000
+Message-ID: <57872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57859#discussion_r266605015
-X-GitHub-Login: aaronjanse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57872
+X-GitHub-Login: alex-ameen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/ulauncher/default.nix b/pkgs/applications/misc/ulauncher/default.nix
-> @@ -0,0 +1,70 @@
-> [...]
-> +  doCheck = false;
-> +
-> +  patchPhase = ''
-> +    substituteInPlace setup.py --replace "target_data + 'share/ulauncher/'" "'$out/share/ulauncher/'"
-> +    substituteInPlace ulauncher/config.py --replace "VERSION" "${version}"
-> +  '';
-> +
-> +  postInstall = ''
+Added `ecdsatool`, used for ECC NISTP256 keypairs.
+This tool is distinct from the similarly names `ecdsautils`.
 
-> But you can also use... gappsWrapperArgs
+###### Motivation for this change
 
-Fixed.
+Used to setup `glirc2` and other similar IRC clients.
 
-> I prefer patching the sources
+###### Things done
 
-How do I access `$out` for substitution in a git diff?
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57872
+base-commit: 0f3146eda73d21a1d3dd6b4a4ed593cab4e1650b
