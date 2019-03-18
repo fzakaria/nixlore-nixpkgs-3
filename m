@@ -1,17 +1,15 @@
-From: "kamilchm" <kamilchm@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.pkgs.cairocffi: make withXcffib work again
-Date: Mon, 18 Mar 2019 13:09:48 +0000
-Message-ID: <57855.r215586122@nixpkgs.nixlore.dev>
-In-Reply-To: <57855@nixpkgs.nixlore.dev>
-References: <57855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] colord: 1.4.2 -> 1.4.4
+Date: Mon, 18 Mar 2019 13:25:38 +0000
+Message-ID: <57840.merged.1552915538@nixpkgs.nixlore.dev>
+In-Reply-To: <57840@nixpkgs.nixlore.dev>
+References: <57840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57855#pullrequestreview-215586122
-X-GitHub-Login: kamilchm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57840
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kamilchm <kamilchm@users.noreply.github.com>
+Merged into master as c94f6f22d89668bb0c64db0e77d26f69e27eb395.
