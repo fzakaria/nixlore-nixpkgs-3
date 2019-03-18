@@ -1,16 +1,15 @@
-From: "tokudan" <tokudan@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] PuTTY: 0.70 -> 0.71
-Date: Mon, 18 Mar 2019 17:39:49 +0000
-Message-ID: <57865.c474025108@nixpkgs.nixlore.dev>
-In-Reply-To: <57865@nixpkgs.nixlore.dev>
-References: <57865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] commandergenius: update and move to gitlab
+Date: Mon, 18 Mar 2019 17:43:10 +0000
+Message-ID: <57740.c474026528@nixpkgs.nixlore.dev>
+In-Reply-To: <57740@nixpkgs.nixlore.dev>
+References: <57740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57865#issuecomment-474025108
-X-GitHub-Login: tokudan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57740#issuecomment-474026528
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running the GUI applications fails on my XFCE system (release-18.09) with a SIGSEGV, but I assume that's due to an incompatibility.
-The CLI applications seem to be working.
+@GrahamcOfBorg build commandergenius
