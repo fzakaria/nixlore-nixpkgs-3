@@ -1,36 +1,39 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Sarah Brofeldt" <sbrofeldt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.secretstorage: 3.1.0 -> 3.1.1
-Date: Mon, 18 Mar 2019 15:19:33 +0000
-Message-ID: <57857@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.secretstorage: 3.1.0 -> 3.1.1
+Date: Mon, 18 Mar 2019 15:19:34 +0000
+Message-ID: <57857.patch.763f0ce67e07@nixpkgs.nixlore.dev>
+In-Reply-To: <57857@nixpkgs.nixlore.dev>
+References: <57857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57857/commits/763f0ce67e07abe35def7f19f1909ac114b2d115
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Normal bump
-
-Also fixes a pythonPackages.cryptography incompatibility.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/secretstorage/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57857
-base-commit: 8f115c02a5b1a2cc319c0f9dfe362bda3e58b669
+diff --git a/pkgs/development/python-modules/secretstorage/default.nix b/pkgs/development/python-modules/secretstorage/default.nix
+index bff45c7f2c3c..e2c3e975b9a3 100644
+--- a/pkgs/development/python-modules/secretstorage/default.nix
++++ b/pkgs/development/python-modules/secretstorage/default.nix
+@@ -2,14 +2,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "secretstorage";
+-  version = "3.1.0";
++  version = "3.1.1";
+ 
+   disabled = pythonOlder "3.5";
+ 
+   src = fetchPypi {
+     pname = "SecretStorage";
+     inherit version;
+-    sha256 = "12vxzradibfmznssh7x2zd7qym2hl7wn34fn2yn58pnx6sykrai9";
++    sha256 = "14lznnn916ddn6yrd3w2nr2zq49zc8hw53yjz1k9yhd492p9gir0";
+   };
+ 
+   propagatedBuildInputs = [
