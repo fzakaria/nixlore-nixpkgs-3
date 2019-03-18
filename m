@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] highlight: use $CXX instead of c++ to build
-Date: Mon, 18 Mar 2019 10:06:46 +0000
-Message-ID: <57821.c473846381@nixpkgs.nixlore.dev>
-In-Reply-To: <57821@nixpkgs.nixlore.dev>
-References: <57821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskell builder: don't copy packages from GHCs
+Date: Mon, 18 Mar 2019 10:09:04 +0000
+Message-ID: <57706.c473847158@nixpkgs.nixlore.dev>
+In-Reply-To: <57706@nixpkgs.nixlore.dev>
+References: <57706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57821#issuecomment-473846381
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57706#issuecomment-473847158
+X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@illegalprime could you ask for ofborg access? https://github.com/NixOS/ofborg/pull/331
+I'm not sure I quite followed the workflow process there, but I'd appreciate it if this got into `release-19.03` as well if it hasn't already.
