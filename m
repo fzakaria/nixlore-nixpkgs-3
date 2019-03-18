@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nmap: lua scripting support is optional
-Date: Mon, 18 Mar 2019 08:23:15 +0000
-Message-ID: <57822.c473812905@nixpkgs.nixlore.dev>
-In-Reply-To: <57822@nixpkgs.nixlore.dev>
-References: <57822@nixpkgs.nixlore.dev>
+Subject: Re: [nixpkgs-manual] wrapProgram needs clarification about required build input
+Date: Mon, 18 Mar 2019 08:26:51 +0000
+Message-ID: <57792.c473813929@nixpkgs.nixlore.dev>
+In-Reply-To: <57792@nixpkgs.nixlore.dev>
+References: <57792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57822#issuecomment-473812905
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57792#issuecomment-473813929
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is cross-building lua fixable ? do you have an example/command where it fails ?
+Yup, that looks like a docs bug.
