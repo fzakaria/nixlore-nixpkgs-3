@@ -1,15 +1,29 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages: 4.14 -> 4.19
-Date: Mon, 18 Mar 2019 23:20:28 +0000
-Message-ID: <57641.merged.1552951228@nixpkgs.nixlore.dev>
-In-Reply-To: <57641@nixpkgs.nixlore.dev>
-References: <57641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gtk-wave-cleaner: init at 0.22-01
+Date: Mon, 18 Mar 2019 23:24:23 +0000
+Message-ID: <57870.rc266679751@nixpkgs.nixlore.dev>
+In-Reply-To: <57870.patch.477ce3179001@nixpkgs.nixlore.dev>
+References: <57870@nixpkgs.nixlore.dev> <57870.patch.477ce3179001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57641
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57870#discussion_r266679751
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a395a45aa43df701550a5319a3a2c0b6aac580f.
+> diff --git a/pkgs/applications/audio/gtk-wave-cleaner/default.nix b/pkgs/applications/audio/gtk-wave-cleaner/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  };
+> +  nativeBuildInputs = [ gnumake pkgconfig autoconf automake ];
+> +  preConfigure = "autoreconf -i";
+> +  configureFlags = stdenv.lib.optional pulseSupport "--enable-pa"
+> +                   ++ stdenv.lib.optional (! alsaSupport) "--disable-alsa";
+> +  buildInputs = with stdenv.lib; [ 
+> +    libsndfile gtk2 fftw
+> +  ] ++ optionals pulseSupport [ libpulseaudio pulseaudio pulseaudio.dev ]
+
+```suggestion
+  ] ++ optionals pulseSupport [ pulseaudio ]
+```
