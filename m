@@ -1,27 +1,15 @@
-From: "stephengroat" <stephengroat@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] commandergenius: update and move to gitlab
-Date: Mon, 18 Mar 2019 14:20:38 +0000
-Message-ID: <57740.rc266462215@nixpkgs.nixlore.dev>
-In-Reply-To: <57740.rc266263048@nixpkgs.nixlore.dev>
-References: <57740@nixpkgs.nixlore.dev> <57740.rc266263048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nmap: lua scripting support is optional
+Date: Mon, 18 Mar 2019 14:20:45 +0000
+Message-ID: <57822.c473929518@nixpkgs.nixlore.dev>
+In-Reply-To: <57822@nixpkgs.nixlore.dev>
+References: <57822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57740#discussion_r266462215
-X-GitHub-Login: stephengroat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57822#issuecomment-473929518
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/commandergenius/default.nix b/pkgs/games/commandergenius/default.nix
-> @@ -1,16 +1,14 @@
-> [...]
-> -  src = fetchFromGitHub {
-> -    owner = "gerstrong";
-> -    repo = "Commander-Genius";
-> -    rev = "v${version}";
-> -    sha256 = "1mfw25pgr492ayqw3b85mwp20wh6anrr90gdy605nv1yjma62pmj";
-> +  src = fetchurl {
-> +    url = "https://gitlab.com/Dringgstein/Commander-Genius/-/archive/v${version}/Commander-Genius-v${version}.tar.gz";
-> +    sha256 = "0jk6g72yarbwzga38rl1fzqd0wg2rcwb1xi2rsx1ac53kz2k0522";
-
-done
+Not like I would have had the time to fix it but would have been interesting to get some knowledge on how bad it is. Hopefully someone else needs it and fixes it :D
