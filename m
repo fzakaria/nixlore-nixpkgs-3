@@ -1,31 +1,31 @@
-From: "Taneb" <Taneb@users.noreply.github.com>
+From: "Nathan van Doorn" <nvd1234@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Doc fix: use correct function name in type signature for concatIMapStringsSep
-Date: Mon, 18 Mar 2019 12:15:17 +0000
-Message-ID: <57854@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Doc fix: use correct function name in type signature for concatIMapStringsSep
+Date: Mon, 18 Mar 2019 12:15:18 +0000
+Message-ID: <57854.patch.8bf42f538e56@nixpkgs.nixlore.dev>
+In-Reply-To: <57854@nixpkgs.nixlore.dev>
+References: <57854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57854/commits/8bf42f538e562bf6dac8affeab8b2c9c62a0d839
 X-GitHub-Login: Taneb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/strings.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57854
-base-commit: b16f32acd426d6942e57ab59a999ad22aee5c62a
+diff --git a/lib/strings.nix b/lib/strings.nix
+index 47c881cfbc7c..ae0d74c6721d 100644
+--- a/lib/strings.nix
++++ b/lib/strings.nix
+@@ -90,7 +90,7 @@ rec {
+   /* Same as `concatMapStringsSep`, but the mapping function
+      additionally receives the position of its argument.
+ 
+-     Type: concatMapStringsSep :: string -> (int -> string -> string) -> [string] -> string
++     Type: concatIMapStringsSep :: string -> (int -> string -> string) -> [string] -> string
+ 
+      Example:
+        concatImapStringsSep "-" (pos: x: toString (x / pos)) [ 6 6 6 ]
