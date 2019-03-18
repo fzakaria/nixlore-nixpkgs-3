@@ -1,21 +1,26 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lab: generate and install zsh completion
-Date: Mon, 18 Mar 2019 22:16:04 +0000
-Message-ID: <57842.c474122544@nixpkgs.nixlore.dev>
-In-Reply-To: <57842@nixpkgs.nixlore.dev>
-References: <57842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ulauncher: init at 4.4.0.r1
+Date: Mon, 18 Mar 2019 22:19:30 +0000
+Message-ID: <57859.rc266664663@nixpkgs.nixlore.dev>
+In-Reply-To: <57859.rc266535855@nixpkgs.nixlore.dev>
+References: <57859@nixpkgs.nixlore.dev> <57859.rc266535855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57842#issuecomment-474122544
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57859#discussion_r266664663
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The initial version of buildGoModule had both the $bin and the $out outputs. However, @Mic92 pointed out that all of the buildGoPackage derivations had a useful output ($bin) and a rather empty and useless output $out and he was unable to consolidate both due to all packages (and possibly outside nixpkgs) usage of buildGoPackage. Since buildGoModule was a new infrastructure, we wanted to consolidate the outputs.
+> diff --git a/pkgs/applications/misc/ulauncher/default.nix b/pkgs/applications/misc/ulauncher/default.nix
+> @@ -0,0 +1,70 @@
+> +{ stdenv, fetchurl, python27Packages,
+> +  gnome3, gobjectIntrospection, wrapGAppsHook, gtk3, webkitgtk,
+> +  libnotify, keybinder3, libappindicator, intltool, wmctrl }:
+> +
+> +python27Packages.buildPythonApplication rec  {
+> +  pname = "ulauncher";
+> +
+> +  versionNumber = "4.3.2";
 
-Right, all outputs should provide some sort of use. Think you made the correct decision there.
-
-> https://kalbas.it/2019/03/17/announcing-the-new-golang-infrastructure-buildgomodule/ :)
-
-Nice writeup :+1: Thank you for your contributions to the Golang infrastructure.
+Is it not part of version? I do not think repology cares: https://repology.org/project/ulauncher/versions
