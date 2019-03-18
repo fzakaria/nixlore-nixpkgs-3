@@ -1,15 +1,15 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Trouble building eclipse 3.5.2 in old nixpkgs from 2010 (aside: referencing "expired" binary caches)
-Date: Mon, 18 Mar 2019 02:20:08 +0000
-Message-ID: <57666.c473745960@nixpkgs.nixlore.dev>
-In-Reply-To: <57666@nixpkgs.nixlore.dev>
-References: <57666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: fix darwin sandboxed build
+Date: Mon, 18 Mar 2019 02:38:52 +0000
+Message-ID: <57839.c473748923@nixpkgs.nixlore.dev>
+In-Reply-To: <57839@nixpkgs.nixlore.dev>
+References: <57839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57666#issuecomment-473745960
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57839#issuecomment-473748923
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(In hindsight, I have no idea why I thought sha256 is being deprecated for sha512...is it?)
+Never mind. I'm going to close this since it'll rebuild all the Go packages anyway.
