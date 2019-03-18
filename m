@@ -1,61 +1,38 @@
-From: "Renaud" <c0bw3b@users.noreply.github.com>
+From: "Kaali" <Kaali@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] olive-editor: unstable-2019-03-18 -> 0.0.1
-Date: Mon, 18 Mar 2019 18:14:59 +0000
-Message-ID: <57867.patch.30b46d0f8dc1@nixpkgs.nixlore.dev>
-In-Reply-To: <57867@nixpkgs.nixlore.dev>
-References: <57867@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add CoreAudio to sox on macOS
+Date: Mon, 18 Mar 2019 18:20:57 +0000
+Message-ID: <57868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57867/commits/30b46d0f8dc113c0d564609ccce044ab3205ae89
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57868
+X-GitHub-Login: Kaali
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream tagged a first alpha release
-+ frei0r is now available on Darwin
----
- pkgs/applications/video/olive-editor/default.nix | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+Otherwise no audio devices are available for recording and playback on
+macOS.
 
-diff --git a/pkgs/applications/video/olive-editor/default.nix b/pkgs/applications/video/olive-editor/default.nix
-index 72d13762082f..15db28b05e46 100644
---- a/pkgs/applications/video/olive-editor/default.nix
-+++ b/pkgs/applications/video/olive-editor/default.nix
-@@ -2,16 +2,15 @@
-   qtbase, qtmultimedia, frei0r, opencolorio, hicolor-icon-theme, ffmpeg-full,
-   CoreFoundation  }:
- 
--stdenv.mkDerivation {
-+stdenv.mkDerivation rec {
-   pname = "olive-editor";
--
--  version = "unstable-2019-03-18";
-+  version = "0.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "olive-editor";
-     repo = "olive";
--    rev = "d153e4d7471122987098087a203323003ae8a128";
--    sha256 = "1gxpz6jg6dqjmvqkk0m9g4pz30lklwx51d73gka404a3w1j5wna6";
-+    rev = version;
-+    sha256 = "191nk4c35gys4iypykcidn6h27c3sbjfy117q7h9h1qilz2wm94z";
-   };
- 
-   nativeBuildInputs = [ 
-@@ -22,13 +21,13 @@ stdenv.mkDerivation {
- 
-   buildInputs = [
-     ffmpeg-full
-+    frei0r
-     opencolorio
-     qtbase
-     qtmultimedia
-     qtmultimedia.dev
-     hicolor-icon-theme
--  ] ++ stdenv.lib.optional stdenv.isDarwin CoreFoundation
--    ++ stdenv.lib.optional stdenv.isLinux frei0r;
-+  ] ++ stdenv.lib.optional stdenv.isDarwin CoreFoundation;
- 
-   meta = with stdenv.lib; {
-     description = "Professional open-source NLE video editor";
+###### Motivation for this change
+
+Without CoreAudio sox cannot interface with macOS audio, which means no recording or playback.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57868
+base-commit: 58b3b9c34b30889a217aefb8c7e01b68e716cd54
