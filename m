@@ -1,13 +1,13 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] chromium: enable vaapi/hw-accel
-Date: Mon, 18 Mar 2019 07:27:48 +0000
-Message-ID: <57837.rc266317848@nixpkgs.nixlore.dev>
-In-Reply-To: <57837@nixpkgs.nixlore.dev>
-References: <57837@nixpkgs.nixlore.dev>
+Date: Mon, 18 Mar 2019 07:28:46 +0000
+Message-ID: <57837.rc266318107@nixpkgs.nixlore.dev>
+In-Reply-To: <57837.rc266317848@nixpkgs.nixlore.dev>
+References: <57837@nixpkgs.nixlore.dev> <57837.rc266317848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57837#discussion_r266317848
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57837#discussion_r266318107
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    sha256bin64 = "1qb3mls2ln5pzg83yalvmwzjzzi058w7zxna7l2gzvnbrd9m97w7";
 > +    version = "74.0.3729.6";
 
-Is this version update necessary, to make the rest of the PR work?
+Very unlikely. I can revert and test right now if it's better to not update this for some reason?
