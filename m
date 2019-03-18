@@ -1,15 +1,15 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Update Vulkan packages
-Date: Mon, 18 Mar 2019 00:54:12 +0000
-Message-ID: <55959.c473734214@nixpkgs.nixlore.dev>
-In-Reply-To: <55959@nixpkgs.nixlore.dev>
-References: <55959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zoneminder: add some of the missing ONVIF dependencies
+Date: Mon, 18 Mar 2019 03:29:05 +0000
+Message-ID: <55870.merged.1552879745@nixpkgs.nixlore.dev>
+In-Reply-To: <55870@nixpkgs.nixlore.dev>
+References: <55870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55959#issuecomment-473734214
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55870
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One option would be to pass the necessary overridden dependencies in from all-packages.nix; this would be unconventional, and take up a lot more space in an already-massive file, but it'd allow for a more conventional structure.
+Merged into master as e913308b11bcc32bc33fec86b5039c881eb12757.
