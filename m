@@ -1,37 +1,41 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ulauncher: init at 4.4.0.r1
-Date: Mon, 18 Mar 2019 19:18:05 +0000
-Message-ID: <57859.rc266601745@nixpkgs.nixlore.dev>
-In-Reply-To: <57859.rc266539510@nixpkgs.nixlore.dev>
-References: <57859@nixpkgs.nixlore.dev> <57859.rc266539510@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/datadog-agent: change start command
+Date: Mon, 18 Mar 2019 19:19:55 +0000
+Message-ID: <57871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57859#discussion_r266601745
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57871
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/ulauncher/default.nix b/pkgs/applications/misc/ulauncher/default.nix
-> @@ -0,0 +1,70 @@
-> [...]
-> +  doCheck = false;
-> +
-> +  patchPhase = ''
-> +    substituteInPlace setup.py --replace "target_data + 'share/ulauncher/'" "'$out/share/ulauncher/'"
-> +    substituteInPlace ulauncher/config.py --replace "VERSION" "${version}"
-> +  '';
-> +
-> +  postInstall = ''
-
-I prefer patching the sources:
-
-https://github.com/NixOS/nixpkgs/blob/0f3146eda73d21a1d3dd6b4a4ed593cab4e1650b/pkgs/desktops/gnome-3/core/gnome-shell/default.nix#L58-L61
-
-But you can also use
+###### Motivation for this change
+Command "start" is deprecated
+```
+мар 18 22:18:21 mail.elven.pw systemd[1]: Stopping Datadog agent monitor...
+мар 18 22:18:21 mail.elven.pw systemd[1]: Stopped Datadog agent monitor.
+мар 18 22:18:21 mail.elven.pw systemd[1]: Starting Datadog agent monitor...
+мар 18 22:18:21 mail.elven.pw systemd[1]: Started Datadog agent monitor.
+мар 18 22:18:21 mail.elven.pw sc5hvpws8sykrl453krxba8y8zvxphln-unit-script-datadog-agent-start[6164]: Command "start" is deprecated, Use "run" instead to start the Agent
 
 ```
-gappsWrapperArgs+=(--prefix PATH : "${stdenv.lib.makeBinPath [ wmctrl ]}")
-```
+###### Things done
 
-That will be picked up by `wrapGAppsHook` and will not include everything on the `PATH` (compiler and other stuff).
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57871
+base-commit: 0f3146eda73d21a1d3dd6b4a4ed593cab4e1650b
