@@ -1,35 +1,39 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "Tom Bereknyei" <tom@dds.mil>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] teleport: 2.4.1 -> 3.1.8
-Date: Mon, 18 Mar 2019 17:36:42 +0000
-Message-ID: <57864@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] teleport: 2.4.1 -> 3.1.8
+Date: Mon, 18 Mar 2019 17:36:43 +0000
+Message-ID: <57864.patch.0c60f5626af1@nixpkgs.nixlore.dev>
+In-Reply-To: <57864@nixpkgs.nixlore.dev>
+References: <57864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57864/commits/0c60f5626af11df6bc8bfe66daf820927dd9d90b
 X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#57860 
-
-###### Things done
-Updated version and SHA.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/teleport/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57864
-base-commit: 379ff387f493a25bc74b0c8a75a205267dde47bc
+diff --git a/pkgs/servers/teleport/default.nix b/pkgs/servers/teleport/default.nix
+index 9ba60416119c..8651c157dab9 100644
+--- a/pkgs/servers/teleport/default.nix
++++ b/pkgs/servers/teleport/default.nix
+@@ -3,14 +3,14 @@
+ 
+ buildGoPackage rec {
+   name = "teleport-${version}";
+-  version = "2.4.1";
++  version = "3.1.8";
+ 
+   # This repo has a private submodule "e" which fetchgit cannot handle without failing.
+   src = fetchFromGitHub {
+     owner = "gravitational";
+     repo = "teleport";
+     rev = "v${version}";
+-    sha256 = "09kmlihv4aqc39f9cyv2vm0kqgdf9vmdrgds5krnzqdgy3svyg7y";
++    sha256 = "1jkng8zr5x7z9np2wm9ya1j1zv7bhcv9qsmgmrlfy6y9ld3bq8r2";
+   };
+ 
+   goPackagePath = "github.com/gravitational/teleport";
