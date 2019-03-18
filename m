@@ -1,16 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hydra: 2019-02-01 -> 2019-03-18
-Date: Mon, 18 Mar 2019 08:51:21 +0000
-Message-ID: <57849@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hydra: 2019-02-01 -> 2019-03-18
+Date: Mon, 18 Mar 2019 08:51:22 +0000
+Message-ID: <57849.patch.341aeb8cf3d2@nixpkgs.nixlore.dev>
+In-Reply-To: <57849@nixpkgs.nixlore.dev>
+References: <57849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57849/commits/341aeb8cf3d295342276fdc8e93ff77761b2dcb8
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 Yesterday we had a discussion about several Hydra-related problems in the #nixos
 IRC channel[1], as a result a lot of stalled PRs were merged.
@@ -24,23 +24,30 @@ Simply moving to 2019-03-18 should be fine for now as Hydra doesn't have
 a release model.
 
 [1] https://logs.nix.samueldr.com/nixos/2019-03-17#2048416;
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/misc/hydra/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57849
-base-commit: ff43f0a7b51a21b06086cfc91de1c81512cfa0e1
+diff --git a/pkgs/development/tools/misc/hydra/default.nix b/pkgs/development/tools/misc/hydra/default.nix
+index 67e353868fd6..5b17cc00c31d 100644
+--- a/pkgs/development/tools/misc/hydra/default.nix
++++ b/pkgs/development/tools/misc/hydra/default.nix
+@@ -75,15 +75,15 @@ let
+   };
+ in releaseTools.nixBuild rec {
+   name = "hydra-${version}";
+-  version = "2019-02-01";
++  version = "2019-03-18";
+ 
+   inherit stdenv;
+ 
+   src = fetchFromGitHub {
+     owner = "NixOS";
+     repo = "hydra";
+-    rev = "8b5948f4cf12424c04df67a6eb136c9846fb2cfd";
+-    sha256 = "0ldk3li394vykl9c4v9bs8pir05pmad24s0rx9bzqgz569zfj2iv";
++    rev = "0721f6623ffb5a4b6a77b499af4eee7d6e4dd6a7";
++    sha256 = "0b2g2bnbaqpwxx8p81i4gpl4y16i57z5pnjm90fpd0jxnkij3pcg";
+   };
+ 
+   buildInputs =
