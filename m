@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] Gnome 3.32
-Date: Mon, 18 Mar 2019 21:22:09 +0000
-Message-ID: <57027.rc266647176@nixpkgs.nixlore.dev>
+Date: Mon, 18 Mar 2019 22:13:45 +0000
+Message-ID: <57027.rc266663182@nixpkgs.nixlore.dev>
 In-Reply-To: <57027.rc266478398@nixpkgs.nixlore.dev>
 References: <57027@nixpkgs.nixlore.dev> <57027.rc266478398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57027#discussion_r266647176
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57027#discussion_r266663182
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,7 +18,4 @@ Content-Transfer-Encoding: 8bit
 >  let
 >    pname = "gnome-tweaks";
 
-I'm pretty sure that it would have to be in `buildInputs`, because they're looked up in `$XDG_DATA_DIRS/sounds`. 
-But I don't think gnome-tweaks needs this directly?
-
-If that's so, then maybe it would need to be in `environment.systemPackages`.
+Found the issue https://gitlab.gnome.org/GNOME/gnome-tweaks/issues/170. I wonder why it is not crashing for me even though I do not have the sound theme installed.
