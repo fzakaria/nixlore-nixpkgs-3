@@ -1,13 +1,13 @@
-From: "aaronjanse" <aaronjanse@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ulauncher: init at 4.4.0.r1
-Date: Tue, 19 Mar 2019 03:08:36 +0000
-Message-ID: <57859.rc266716766@nixpkgs.nixlore.dev>
+Date: Tue, 19 Mar 2019 03:12:02 +0000
+Message-ID: <57859.rc266717304@nixpkgs.nixlore.dev>
 In-Reply-To: <57859.rc266535855@nixpkgs.nixlore.dev>
 References: <57859@nixpkgs.nixlore.dev> <57859.rc266535855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57859#discussion_r266716766
-X-GitHub-Login: aaronjanse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57859#discussion_r266717304
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,7 +23,8 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  versionNumber = "4.3.2";
 
-Note that the number after `r` distinguishes different sequential releases.
+> Note that the number after r distinguishes different sequential releases.
 https://github.com/Ulauncher/Ulauncher/releases
 
-Since the manual uses an example with a-z characters (`0.3.1rc2`), should we still ignore the suffix of this package's versions?
+That is an interesting choice, I think we should keep it because of that.
+It's an important part of the identifier.
