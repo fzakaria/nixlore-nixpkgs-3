@@ -1,22 +1,35 @@
-From: "smaret" <smaret@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: mkl: incorrect install_name on Darwin
+Subject: [PATCH 2/2] python.pkgs.pylast: no longer supports python2
 Date: Tue, 19 Mar 2019 21:55:23 +0000
-Message-ID: <57697.c474599957@nixpkgs.nixlore.dev>
-In-Reply-To: <57697@nixpkgs.nixlore.dev>
-References: <57697@nixpkgs.nixlore.dev>
+Message-ID: <57922.patch.a376d3ee0933@nixpkgs.nixlore.dev>
+In-Reply-To: <57922@nixpkgs.nixlore.dev>
+References: <57922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57697#issuecomment-474599957
-X-GitHub-Login: smaret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57922/commits/a376d3ee0933dafe43f9f36884dad48ddb2a41fe
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With the `postInstallPhase` above, `numpy` build phase succeeds, but the check phase fails:
+---
+ pkgs/development/python-modules/pylast/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-```
-/private/var/folders/r2/zwnv7zsd4bd99mqkn4mhqxn800034l/T/nix-build-python3.7-numpy-1.16.1.drv-0/numpy-1.16.1/dist /private/var/folders/r2/zwnv7zsd4bd99mqkn4mhqxn800034l/T/nix-build-python3.7-numpy-1.16.1.drv-0/numpy-1.16.1
-Intel MKL FATAL ERROR: Cannot load libmkl_intel_thread.dylib.
-builder for '/nix/store/kkdqqdgvsjq461yb0vxy2pz004d8h3qc-python3.7-numpy-1.16.1.drv' failed with exit code 2
-error: build of '/nix/store/kkdqqdgvsjq461yb0vxy2pz004d8h3qc-python3.7-numpy-1.16.1.drv' failed
-```
+diff --git a/pkgs/development/python-modules/pylast/default.nix b/pkgs/development/python-modules/pylast/default.nix
+index 0510948e6bae..911275d0e5f3 100644
+--- a/pkgs/development/python-modules/pylast/default.nix
++++ b/pkgs/development/python-modules/pylast/default.nix
+@@ -1,9 +1,11 @@
+-{ stdenv, buildPythonPackage, fetchPypi, certifi, six }:
++{ stdenv, buildPythonPackage, fetchPypi, isPy3k, certifi, six }:
+ 
+ buildPythonPackage rec {
+   pname = "pylast";
+   version = "3.0.0";
+ 
++  disabled = !isPy3k;
++
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "24051c52011ff18bdeaee9df084ecc90da6c627da86f3cdcfec4af2928e9bc56";
