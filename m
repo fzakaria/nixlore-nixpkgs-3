@@ -1,42 +1,30 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libssh2: 1.8.0 -> 1.8.1 (SECURITY)
-Date: Tue, 19 Mar 2019 00:43:34 +0000
-Message-ID: <57884.patch.efee45b05a79@nixpkgs.nixlore.dev>
-In-Reply-To: <57884@nixpkgs.nixlore.dev>
-References: <57884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] riot-desktop: init at 1.0.4
+Date: Tue, 19 Mar 2019 00:50:22 +0000
+Message-ID: <57838.rc266695925@nixpkgs.nixlore.dev>
+In-Reply-To: <57838.rc266681913@nixpkgs.nixlore.dev>
+References: <57838@nixpkgs.nixlore.dev> <57838.rc266681913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57884/commits/efee45b05a792ebe4dd3fc08a79af2ee6bda8c95
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57838#discussion_r266695925
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release announcement:
-https://www.libssh2.org/mail/libssh2-devel-archive-2019-03/0009.shtml
-Security info:
-https://www.libssh2.org/mail/libssh2-devel-archive-2019-03/0010.shtml
----
- pkgs/development/libraries/libssh2/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/networking/instant-messengers/riot/riot-desktop.nix b/pkgs/applications/networking/instant-messengers/riot/riot-desktop.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +    cat > "$out/bin/${executableName}" <<EOF
+> +    #!${stdenv.shell}
+> +    '${electron}/bin/electron' "$out/share/riot/electron" "$@"
+> +    EOF
+> +    chmod +x "$out/bin/${executableName}"
+> +  '';
+> +
+> +  desktopItem = makeDesktopItem {
 
-diff --git a/pkgs/development/libraries/libssh2/default.nix b/pkgs/development/libraries/libssh2/default.nix
-index 0986dee0ca0d..a699ad48a8a4 100644
---- a/pkgs/development/libraries/libssh2/default.nix
-+++ b/pkgs/development/libraries/libssh2/default.nix
-@@ -1,11 +1,12 @@
- { stdenv, fetchurl, openssl, zlib, windows }:
- 
- stdenv.mkDerivation rec {
--  name = "libssh2-1.8.0";
-+  pname = "libssh2";
-+  version = "1.8.1";
- 
-   src = fetchurl {
--    url = "${meta.homepage}/download/${name}.tar.gz";
--    sha256 = "1m3n8spv79qhjq4yi0wgly5s5rc8783jb1pyra9bkx1md0plxwrr";
-+    url = "${meta.homepage}/download/${pname}-${version}.tar.gz";
-+    sha256 = "0ngif3ynk6xqzy5nlfjs7bsmfm81g9f145av0z86kf0vbgrigda0";
-   };
- 
-   outputs = [ "out" "dev" "devdoc" ];
+> electron-builder
+
+I see, can you link how this file would be generated when using that?
+It should be kept in sync if it ever were to change.
