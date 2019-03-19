@@ -1,34 +1,33 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [backport] nixos/tests/predictable-interfaces: fix failure on aarch64
-Date: Tue, 19 Mar 2019 22:57:55 +0000
-Message-ID: <57929@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/predictable-interfaces: fix failure on aarch64
+Date: Tue, 19 Mar 2019 22:57:56 +0000
+Message-ID: <57929.patch.31d6c5cdecc1@nixpkgs.nixlore.dev>
+In-Reply-To: <57929@nixpkgs.nixlore.dev>
+References: <57929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57929/commits/31d6c5cdecc1fee8c87fd8da10a4694f7ad290ce
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Backport fix for #56826 
-
-###### Things done
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via nixosTeste.predictable-interface-names.*
-- [ ] Tested compilation of all pkgs that depend on this change
-- [ ] Tested execution of all binary files
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 027944920960aea066540fe1199f49e804c6c1b6)
 ---
-Explanation: on aarch64 the interfaces is called enp3s0 instead of ens3, for some reason. Since the "predictable" naming scheme may be deterministic but not that predictable, to avoid future failure (new architectures or changes in qemu) I simply check wheter the traditional scheme (eth*) is used.
+ nixos/tests/predictable-interface-names.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57929
-base-commit: 4cdbe8befc3854da4be51cae7eb2b60d40125d39
+diff --git a/nixos/tests/predictable-interface-names.nix b/nixos/tests/predictable-interface-names.nix
+index 8306abb8c42f..85047f66f23c 100644
+--- a/nixos/tests/predictable-interface-names.nix
++++ b/nixos/tests/predictable-interface-names.nix
+@@ -20,8 +20,7 @@ in pkgs.lib.listToAttrs (pkgs.lib.crossLists (predictable: withNetworkd: {
+ 
+     testScript = ''
+       print $machine->succeed("ip link");
+-      $machine->succeed("ip link show ${if predictable then "ens3" else "eth0"}");
+-      $machine->fail("ip link show ${if predictable then "eth0" else "ens3"}");
++      $machine->${if predictable then "fail" else "succeed"}("ip link show eth0 ");
+     '';
+   };
+ }) [[true false] [true false]])
