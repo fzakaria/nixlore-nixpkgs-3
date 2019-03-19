@@ -1,19 +1,22 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mopidy-iris: 3.32.5 -> 3.33.0
-Date: Tue, 19 Mar 2019 22:49:47 +0000
-Message-ID: <57922.c474614620@nixpkgs.nixlore.dev>
-In-Reply-To: <57922@nixpkgs.nixlore.dev>
-References: <57922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gtk-wave-cleaner: init at 0.22-01
+Date: Tue, 19 Mar 2019 22:55:35 +0000
+Message-ID: <57870.c474615906@nixpkgs.nixlore.dev>
+In-Reply-To: <57870@nixpkgs.nixlore.dev>
+References: <57870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57922#issuecomment-474614620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57870#issuecomment-474615906
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Other than that this should be fine
-> 
-> Unless you actually tried running it, I'd like to wait for feedback by a user.
+Hmm I couldn't test this with audio produced with any version of ffmpeg in nixpkgs
+```
+ ffmpeg -f lavfi -i "sine=frequency=1000:duration=5" -ac 2 output.wav
+```
 
-Note an explicit approval wouldn't have been in the format of a comment.
+https://github.com/AlisterH/gwc/issues/5
+
+Guess it could be still useful.
