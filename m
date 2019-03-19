@@ -1,25 +1,37 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffsend: 0.2.36 -> 0.2.37
-Date: Tue, 19 Mar 2019 08:49:07 +0000
-Message-ID: <57894.c474250212@nixpkgs.nixlore.dev>
-In-Reply-To: <57894@nixpkgs.nixlore.dev>
-References: <57894@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python.pkgs.asyncio: remove
+Date: Tue, 19 Mar 2019 08:55:19 +0000
+Message-ID: <57896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57894#issuecomment-474250212
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57896
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Tue, 19 Mar 2019 01:26:52 -0700, Robert Schütz <notifications@github.com> wrote:
-> > fixed-output derivation produced path '/nix/store/ca53b5vsakcih8w4058lqmw6ii9rma49-ffsend-0.2.37-vendor' with sha256 hash '1w81da2n9cbw390mihpn0g3ar4514kmdw2p10ypwz3laninddbv0' instead of the expected hash '04gcsjjn3fnc5q0z6jbyd439x4hylyfl912245wmpjchm0k2k22b'
+###### Motivation for this change
+> This version is only relevant for Python 3.3,
+> which does not include asyncio in its stdlib.
 
-... I don't know why I'm seeing different hashes than others, I'll hold
-off on PR's until I sort it out.  Sorry!
+We don't ship 3.3 anymore.
 
->
-> --
-> You are receiving this because you authored the thread.
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/pull/57894#issuecomment-474243136Non-text part: text/html
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57896
+base-commit: b517554ea648a6411f48ba3e602aa1fa84b87aeb
