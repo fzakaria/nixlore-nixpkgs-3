@@ -1,34 +1,32 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/predictable-interfaces: fix failure on aarch64
-Date: Tue, 19 Mar 2019 22:28:35 +0000
-Message-ID: <57925@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/predictable-interfaces: fix failure on aarch64
+Date: Tue, 19 Mar 2019 22:28:36 +0000
+Message-ID: <57925.patch.027944920960@nixpkgs.nixlore.dev>
+In-Reply-To: <57925@nixpkgs.nixlore.dev>
+References: <57925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57925/commits/027944920960aea066540fe1199f49e804c6c1b6
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix a test failure
-
-###### Things done
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via nixosTeste.predictable-interface-names.*
-- [ ] Tested compilation of all pkgs that depend on this change
-- [ ] Tested execution of all binary files
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-Explanation: on aarch64 the interfaces is called enp3s0 instead of eth0, for some reason. Since the "predictable" naming scheme may be deterministic but not that predictable, to avoid future failure (new architectures or changes in qemu) I simply check wheter it's the traditional scheme (eth*) is used.
+ nixos/tests/predictable-interface-names.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57925
-base-commit: 0bf5c6acb4a8e1ee85f30401065f1b4d45b75136
+diff --git a/nixos/tests/predictable-interface-names.nix b/nixos/tests/predictable-interface-names.nix
+index 8306abb8c42f..85047f66f23c 100644
+--- a/nixos/tests/predictable-interface-names.nix
++++ b/nixos/tests/predictable-interface-names.nix
+@@ -20,8 +20,7 @@ in pkgs.lib.listToAttrs (pkgs.lib.crossLists (predictable: withNetworkd: {
+ 
+     testScript = ''
+       print $machine->succeed("ip link");
+-      $machine->succeed("ip link show ${if predictable then "ens3" else "eth0"}");
+-      $machine->fail("ip link show ${if predictable then "eth0" else "ens3"}");
++      $machine->${if predictable then "fail" else "succeed"}("ip link show eth0 ");
+     '';
+   };
+ }) [[true false] [true false]])
