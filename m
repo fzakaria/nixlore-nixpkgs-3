@@ -1,15 +1,15 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] olive-editor: init at 0.0.1
-Date: Tue, 19 Mar 2019 22:29:58 +0000
-Message-ID: <57867.c474609790@nixpkgs.nixlore.dev>
-In-Reply-To: <57867@nixpkgs.nixlore.dev>
-References: <57867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openshift: remove obsolete comment
+Date: Tue, 19 Mar 2019 22:34:05 +0000
+Message-ID: <57924.closed.1553034845@nixpkgs.nixlore.dev>
+In-Reply-To: <57924@nixpkgs.nixlore.dev>
+References: <57924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57867#issuecomment-474609790
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57924
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you.
+Closed without merging.
