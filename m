@@ -1,33 +1,21 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python.pkgs.mecab-python3: correct meta
-Date: Tue, 19 Mar 2019 14:33:42 +0000
-Message-ID: <57904.patch.deb20c14a215@nixpkgs.nixlore.dev>
-In-Reply-To: <57904@nixpkgs.nixlore.dev>
-References: <57904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] compcert: fix source hash
+Date: Tue, 19 Mar 2019 14:34:03 +0000
+Message-ID: <57848.rc266919050@nixpkgs.nixlore.dev>
+In-Reply-To: <57848.rc266391537@nixpkgs.nixlore.dev>
+References: <57848@nixpkgs.nixlore.dev> <57848.rc266391537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57904/commits/deb20c14a2157600e05bddbb74415c5d6435e999
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57848#discussion_r266919050
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mecab-python3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/compcert/default.nix b/pkgs/development/compilers/compcert/default.nix
+> @@ -16,15 +16,14 @@ stdenv.mkDerivation rec {
+>  
+>    src = fetchurl {
+>      url    = "http://compcert.inria.fr/release/${name}.tgz";
 
-diff --git a/pkgs/development/python-modules/mecab-python3/default.nix b/pkgs/development/python-modules/mecab-python3/default.nix
-index b961d56f8256..c68fb90952e5 100644
---- a/pkgs/development/python-modules/mecab-python3/default.nix
-+++ b/pkgs/development/python-modules/mecab-python3/default.nix
-@@ -23,8 +23,8 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "A python wrapper for mecab: Morphological Analysis engine";
--    homepage =  https://github.com/LuminosoInsight/wordfreq/;
--    license = licenses.bsd0;
-+    homepage =  https://github.com/SamuraiT/mecab-python3;
-+    license = with licenses; [ gpl2 lgpl21 bsd3 ]; # any of the three
-     maintainers = with maintainers; [ ixxie ];
-   };
- }
+@worldofpeace is saying that by using the Git repository tags to fetch rather than the inria.fr server, there will probably be no force pushes to master which would retroactively invalidate hashes. Which I'd agree with, and probably would make it more stable in the future if this repeatedly happens -- but in this case we don't even know what changed, unfortunately (there are no commits to CompCert since the 3.5 tag was posted, which is odd...)
