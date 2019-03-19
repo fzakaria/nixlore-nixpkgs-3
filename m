@@ -1,21 +1,33 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "LinArcX" <LinArcX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] compcert: fix source hash
-Date: Tue, 19 Mar 2019 14:34:03 +0000
-Message-ID: <57848.rc266919050@nixpkgs.nixlore.dev>
-In-Reply-To: <57848.rc266391537@nixpkgs.nixlore.dev>
-References: <57848@nixpkgs.nixlore.dev> <57848.rc266391537@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vazir-fonts: init at 19.2.0
+Date: Tue, 19 Mar 2019 14:34:18 +0000
+Message-ID: <57905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57848#discussion_r266919050
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57905
+X-GitHub-Login: LinArcX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/compcert/default.nix b/pkgs/development/compilers/compcert/default.nix
-> @@ -16,15 +16,14 @@ stdenv.mkDerivation rec {
->  
->    src = fetchurl {
->      url    = "http://compcert.inria.fr/release/${name}.tgz";
+###### Motivation for this change
 
-@worldofpeace is saying that by using the Git repository tags to fetch rather than the inria.fr server, there will probably be no force pushes to master which would retroactively invalidate hashes. Which I'd agree with, and probably would make it more stable in the future if this repeatedly happens -- but in this case we don't even know what changed, unfortunately (there are no commits to CompCert since the 3.5 tag was posted, which is odd...)
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57905
+base-commit: b9045b073de21f431859858e1eb9f32ab48cdd1d
