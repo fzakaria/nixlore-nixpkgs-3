@@ -1,19 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] olive-editor: init at 0.0.1
-Date: Tue, 19 Mar 2019 22:28:21 +0000
-Message-ID: <57867.c474609314@nixpkgs.nixlore.dev>
-In-Reply-To: <57867@nixpkgs.nixlore.dev>
-References: <57867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] top-level: Create `pkgs{Build,Host,Target}{Build,Host,Target}`
+Date: Tue, 19 Mar 2019 22:28:22 +0000
+Message-ID: <57611.rc267123097@nixpkgs.nixlore.dev>
+In-Reply-To: <57611.patch.70d71bbbe46e@nixpkgs.nixlore.dev>
+References: <57611@nixpkgs.nixlore.dev> <57611.patch.70d71bbbe46e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57867#issuecomment-474609314
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57611#discussion_r267123097
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @worldofpeace can you toggle a grahamc build?
+> diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
+> @@ -70,11 +75,32 @@ let
+> [...]
+> +    pkgsBuildTarget = withFallback adjacentPackages.pkgsBuildTarget;
+> +    pkgsHostHost = withFallback adjacentPackages.pkgsHostHost;
+> +    pkgsHostTarget = self // { recurseForDerivations = false; }; # always `self`
+> +    pkgsTargetTarget = withFallback adjacentPackages.pkgsTargetTarget;
+> +
+> +    # Older names for package sets. Use these when only the host platform of the
+> +    # package set matter (i.e. use `buildPackages` where any of `pkgsBuild*`
+> +    # would do, and `targetPackages` when any of `pkgsTarget*` would do.)
 
-Yeah.
-
-@GrahamcOfBorg build olive-editor
+There’s only one pkgsTarget* right?
