@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "timor" <timor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python.pkgs.pyalgotrade: fix build
-Date: Tue, 19 Mar 2019 08:57:04 +0000
-Message-ID: <57724.merged.1552985824@nixpkgs.nixlore.dev>
-In-Reply-To: <57724@nixpkgs.nixlore.dev>
-References: <57724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix FreeCAD build 19.03
+Date: Tue, 19 Mar 2019 09:16:49 +0000
+Message-ID: <57879.c474259207@nixpkgs.nixlore.dev>
+In-Reply-To: <57879@nixpkgs.nixlore.dev>
+References: <57879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57724
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57879#issuecomment-474259207
+X-GitHub-Login: timor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3172140c1933bd8a06a58fd2c29289516dff5680.
+> Fixes should typically go to master first
+
+That certainly was my intention.  Is something missing?
