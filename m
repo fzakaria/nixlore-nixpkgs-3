@@ -1,17 +1,17 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libssh2: 1.8.0 -> 1.8.1 (SECURITY)
-Date: Tue, 19 Mar 2019 00:52:50 +0000
-Message-ID: <57884.c474156275@nixpkgs.nixlore.dev>
-In-Reply-To: <57884@nixpkgs.nixlore.dev>
-References: <57884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update python.section.md
+Date: Tue, 19 Mar 2019 00:55:43 +0000
+Message-ID: <57883.c474156748@nixpkgs.nixlore.dev>
+In-Reply-To: <57883@nixpkgs.nixlore.dev>
+References: <57883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57884#issuecomment-474156275
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57883#issuecomment-474156748
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @NixOS/backports @NixOS/security-notifications @grahamc @fpletz @domenkozar 
+I noticed that other examples take this pattern that you noted is incorrect.
 
-Nix uses libssh2, FWIW.
+Would you mind fixing them also? Just changing the one would make it inconsistent.
