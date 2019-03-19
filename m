@@ -1,28 +1,34 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ngrok-2: Standardize update script
-Date: Tue, 19 Mar 2019 10:06:41 +0000
-Message-ID: <57898@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [backport] nixos/containers: create veths if only IPv6 is configured
+Date: Tue, 19 Mar 2019 10:10:41 +0000
+Message-ID: <57899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57898
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57899
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+Backport of #57897 for 19.03. Needed for #56826 
 
-Ngrok-2 has a new update script, but it doesn't follow the standarized(?) format with `passthru.updateScript`.
+###### Things done
 
-https://github.com/NixOS/nixpkgs/pull/57536#issuecomment-474227809
-
-> It might be possible to use the more standardized(?) update script that some other packages are also using.
-
-## Technical details
-
-Example:
-
-https://github.com/nixos/nixpkgs/blob/136126ceaeb8cc21166a0f76c05aaaeb4ff1755a/pkgs/applications/networking/browsers/firefox-bin/default.nix#L194-L200
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via `nixos.tests.containers-ipv6`
+- [ ] Tested compilation of all pkgs that depend on this change
+- [ ] Tested execution of all binary files
+- [ ] Determined the impact on package closure size
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/57898
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57899
+base-commit: 3574dbb9767a2af89d07aeee79cadbdeb0964f84
