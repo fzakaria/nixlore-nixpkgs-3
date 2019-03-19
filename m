@@ -1,17 +1,29 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] initial ghidra-9.0
-Date: Tue, 19 Mar 2019 10:22:42 +0000
-Message-ID: <56959.c474289837@nixpkgs.nixlore.dev>
-In-Reply-To: <56959@nixpkgs.nixlore.dev>
-References: <56959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkchromecast: init at 0.3.8.1
+Date: Tue, 19 Mar 2019 16:21:26 +0000
+Message-ID: <57033.rc266977529@nixpkgs.nixlore.dev>
+In-Reply-To: <57033.patch.f6da38a42b66@nixpkgs.nixlore.dev>
+References: <57033@nixpkgs.nixlore.dev> <57033.patch.f6da38a42b66@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56959#issuecomment-474289837
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57033#discussion_r266977529
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The ghidraDev plugin works with a sufficiently new eclipse (4.10 I think?), which can be retrieved from a sufficiently new nixpkgs. There is a gdk problem currently causing a lot of segfaults, which is worked around by the unset.
+> diff --git a/pkgs/applications/networking/mkchromecast/default.nix b/pkgs/applications/networking/mkchromecast/default.nix
+> @@ -0,0 +1,87 @@
+> [...]
+> +    rev = version;
+> +    url = "https://github.com/${owner}/${pname}/archive/${version}.tar.gz";
+> +    sha256 = "0baxilfalndip3fx8cj03pjkdywv1v65k41srarcdrzvm8dqca9s";
+> +  };
+> +
+> +  nativeBuildInputs = [ makeWrapper ];
+> +
+> +  propagatedBuildInputs = let py = python3Packages; in [
 
-`unset GDK_PIXBUF_MODULE_FILE; nix-shell -I "nixpkgs=https://github.com/NixOS/nixpkgs-channels/archive/nixos-unstable.tar.gz" -p eclipses.eclipse-java`
+```suggestion
+  propagatedBuildInputs = with python3Packages; [
+```
