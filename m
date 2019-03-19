@@ -1,21 +1,35 @@
-From: "xavierleroy" <xavierleroy@users.noreply.github.com>
+From: "pjones" <pjones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] compcert: fix source hash
-Date: Tue, 19 Mar 2019 18:37:29 +0000
-Message-ID: <57848.c474517379@nixpkgs.nixlore.dev>
-In-Reply-To: <57848@nixpkgs.nixlore.dev>
-References: <57848@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nsq: 0.3.5 -> 1.1.0, add nixos/nsq
+Date: Tue, 19 Mar 2019 19:15:55 +0000
+Message-ID: <57913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57848#issuecomment-474517379
-X-GitHub-Login: xavierleroy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57913
+X-GitHub-Login: pjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I forgot to update a file, so I re-did the release.  The bad release was out for less than 24 hours and hadn't been announced, so I took the liberty of fixing it rather than do another release.  I didn't know you packagers worked so fast :-)
+###### Motivation for this change
 
-Release tarballs can be downloaded from caml.inria.fr or from github.com, but I would use github.com as more reliable overall.
+Upgrade nsq to the latest release and create a NixOS module for it.
 
-Finally, there was no commit to master since 3.5 release, indeed.  Nothing to worry about, just some work that is going on on branches and that will be merged soon.
+###### Things done
 
-Hope this answers all your questions.
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57913
+base-commit: 373488e6f4c3dc3bb51cabcb959e4a70eb5d7b2c
