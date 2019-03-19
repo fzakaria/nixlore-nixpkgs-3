@@ -1,35 +1,36 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python.pkgs.pylast: no longer supports python2
-Date: Tue, 19 Mar 2019 21:55:23 +0000
-Message-ID: <57922.patch.a376d3ee0933@nixpkgs.nixlore.dev>
-In-Reply-To: <57922@nixpkgs.nixlore.dev>
-References: <57922@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grafana: 6.0.1 -> 6.0.2
+Date: Tue, 19 Mar 2019 22:21:12 +0000
+Message-ID: <57923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57922/commits/a376d3ee0933dafe43f9f36884dad48ddb2a41fe
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57923
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pylast/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+###### Motivation for this change
+[Latest release](https://github.com/grafana/grafana/releases/tag/v6.0.2) with some bugfixes.
 
-diff --git a/pkgs/development/python-modules/pylast/default.nix b/pkgs/development/python-modules/pylast/default.nix
-index 0510948e6bae..911275d0e5f3 100644
---- a/pkgs/development/python-modules/pylast/default.nix
-+++ b/pkgs/development/python-modules/pylast/default.nix
-@@ -1,9 +1,11 @@
--{ stdenv, buildPythonPackage, fetchPypi, certifi, six }:
-+{ stdenv, buildPythonPackage, fetchPypi, isPy3k, certifi, six }:
- 
- buildPythonPackage rec {
-   pname = "pylast";
-   version = "3.0.0";
- 
-+  disabled = !isPy3k;
-+
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "24051c52011ff18bdeaee9df084ecc90da6c627da86f3cdcfec4af2928e9bc56";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS (x86_64-linux & aarch64-linux)
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+**needs to be backported to 19.03** :)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57923
+base-commit: 0bf5c6acb4a8e1ee85f30401065f1b4d45b75136
