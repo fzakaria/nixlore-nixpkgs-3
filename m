@@ -1,53 +1,15 @@
-From: =?utf-8?q?V=C3=A4in=C3=B6_J=C3=A4rvel=C3=A4?= <vaino@jarve.la>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] websocat: Fix on macOS
-Date: Tue, 19 Mar 2019 08:26:01 +0000
-Message-ID: <57895.patch.902383326bcc@nixpkgs.nixlore.dev>
-In-Reply-To: <57895@nixpkgs.nixlore.dev>
-References: <57895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffsend: 0.2.36 -> 0.2.37
+Date: Tue, 19 Mar 2019 08:26:41 +0000
+Message-ID: <57894.c474243136@nixpkgs.nixlore.dev>
+In-Reply-To: <57894@nixpkgs.nixlore.dev>
+References: <57894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57895/commits/902383326bccbdd8015de347ec60047302767003
-X-GitHub-Login: Kaali
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57894#issuecomment-474243136
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/websocat/default.nix | 4 +++-
- pkgs/top-level/all-packages.nix      | 4 +++-
- 2 files changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/misc/websocat/default.nix b/pkgs/tools/misc/websocat/default.nix
-index 2e91c5c3b63a..dc0280846854 100644
---- a/pkgs/tools/misc/websocat/default.nix
-+++ b/pkgs/tools/misc/websocat/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, rustPlatform
-+{ stdenv, fetchFromGitHub, rustPlatform, Security
- }:
- 
- rustPlatform.buildRustPackage rec {
-@@ -14,6 +14,8 @@ rustPlatform.buildRustPackage rec {
- 
-   cargoSha256 = "0vkb3jmyb3zg3xiig5vlxhh74m27rvqbkgrwdqzprifn9vcj17ir";
- 
-+  buildInputs = stdenv.lib.optional stdenv.isDarwin Security;
-+
-   meta = with stdenv.lib; {
-     description = "Command-line client for WebSockets (like netcat/socat)";
-     homepage    = https://github.com/vi/websocat;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b22949628d47..d1f088eb219a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22594,7 +22594,9 @@ in
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
- 
--  websocat = callPackage ../tools/misc/websocat { };
-+  websocat = callPackage ../tools/misc/websocat {
-+    inherit (darwin.apple_sdk.frameworks) Security;
-+  };
- 
-   epkowa = callPackage ../misc/drivers/epkowa { };
- 
+> fixed-output derivation produced path '/nix/store/ca53b5vsakcih8w4058lqmw6ii9rma49-ffsend-0.2.37-vendor' with sha256 hash '1w81da2n9cbw390mihpn0g3ar4514kmdw2p10ypwz3laninddbv0' instead of the expected hash '04gcsjjn3fnc5q0z6jbyd439x4hylyfl912245wmpjchm0k2k22b'
