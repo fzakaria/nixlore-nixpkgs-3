@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkchromecast: init at 0.3.8.1
-Date: Tue, 19 Mar 2019 16:31:28 +0000
-Message-ID: <57033.r216269600@nixpkgs.nixlore.dev>
-In-Reply-To: <57033@nixpkgs.nixlore.dev>
-References: <57033@nixpkgs.nixlore.dev>
+Subject: Re: Zero Hydra Failures: 19.03 edition
+Date: Tue, 19 Mar 2019 17:21:39 +0000
+Message-ID: <56826.c474478944@nixpkgs.nixlore.dev>
+In-Reply-To: <56826@nixpkgs.nixlore.dev>
+References: <56826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57033#pullrequestreview-216269600
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56826#issuecomment-474478944
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Report of the day, eval 1510347: https://gist.github.com/srhb/013f412692c2ba675cde590567b717c4
