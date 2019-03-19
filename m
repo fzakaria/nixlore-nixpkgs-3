@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hy: 0.15 -> 0.16
-Date: Tue, 19 Mar 2019 14:22:04 +0000
-Message-ID: <57882.c474392317@nixpkgs.nixlore.dev>
-In-Reply-To: <57882@nixpkgs.nixlore.dev>
-References: <57882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libssh2: 1.8.0 -> 1.8.1 (SECURITY)
+Date: Tue, 19 Mar 2019 14:31:53 +0000
+Message-ID: <57884.merged.1553005913@nixpkgs.nixlore.dev>
+In-Reply-To: <57884@nixpkgs.nixlore.dev>
+References: <57884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57882#issuecomment-474392317
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57884
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd recommend reporting this upstream.
+Merged into master as b9045b073de21f431859858e1eb9f32ab48cdd1d.
