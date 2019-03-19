@@ -1,36 +1,57 @@
-From: "ankhers" <ankhers@users.noreply.github.com>
+From: "Justin Wood" <justin.k.wood@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [WIP] Fix rebar3 release
-Date: Tue, 19 Mar 2019 16:22:31 +0000
-Message-ID: <57909@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Rename checkouts to beamDeps in the rebar3 release derivation
+Date: Tue, 19 Mar 2019 16:22:32 +0000
+Message-ID: <57909.patch.4cfb2c37caa6@nixpkgs.nixlore.dev>
+In-Reply-To: <57909@nixpkgs.nixlore.dev>
+References: <57909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57909/commits/4cfb2c37caa6600e07df985f094634412891caa6
 X-GitHub-Login: ankhers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not quite ready to have this merged yet. I'm just putting this up so that people are able to test my changes. I would appreciate any feedback.
-
-###### Motivation for this change
-I wrote a [rebar32nix](https://github.com/ankhers/rebar32nix) tool (Read: rebar3 to nix) in order to help with building Erlang applications. I needed to make some minor modifications to the builder in order for my tool to work.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Also simplified the dependency handling
 ---
+ pkgs/development/beam-modules/rebar3-release.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57909
-base-commit: 0cbe2fa18cd5c3d788b7045a76984241227f20d0
+diff --git a/pkgs/development/beam-modules/rebar3-release.nix b/pkgs/development/beam-modules/rebar3-release.nix
+index 837d0ccf15cf..613fb124a18c 100644
+--- a/pkgs/development/beam-modules/rebar3-release.nix
++++ b/pkgs/development/beam-modules/rebar3-release.nix
+@@ -3,7 +3,7 @@
+ 
+ { name, version
+ , src
+-, checkouts ? null
++, beamDeps ? []
+ , releaseType
+ , buildInputs ? []
+ , setupHook ? null
+@@ -35,7 +35,7 @@ let
+     inherit version;
+ 
+     buildInputs = buildInputs ++ [ erlang rebar3 openssl ];
+-    propagatedBuildInputs = [checkouts];
++    propagatedBuildInputs = beamDeps;
+ 
+     dontStrip = true;
+ 
+@@ -47,10 +47,11 @@ let
+ 
+     configurePhase = ''
+       runHook preConfigure
+-      ${if checkouts != null then
+-          ''cp --no-preserve=all -R ${checkouts}/_checkouts .''
+-        else
+-          ''''}
++      rm -rf _build
++      mkdir _build
++      for dep in ${toString beamDeps}; do
++          ln -s $dep _build/
++      done
+       runHook postConfigure
+     '';
+ 
