@@ -1,36 +1,36 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Sarah Brofeldt" <sbrofeldt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.elasticsearch-curator: Jailbreak click
-Date: Tue, 19 Mar 2019 17:17:24 +0000
-Message-ID: <57912@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.elasticsearch-curator: Jailbreak click
+Date: Tue, 19 Mar 2019 17:17:25 +0000
+Message-ID: <57912.patch.63f143e5ec01@nixpkgs.nixlore.dev>
+In-Reply-To: <57912@nixpkgs.nixlore.dev>
+References: <57912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57912/commits/63f143e5ec01980411ab39f2982f78c54c8fcdad
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Looks like the click bounds were overly strict. ELK tests now pass, but I've not manually checked that curator still works, so verification would be appreciated.
-
-Needs backport to 19.03. cc ZHF #56826
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/elasticsearch-curator/default.nix       | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57912
-base-commit: 8403965d014b998711df5f870d98739ffd69fcd1
+diff --git a/pkgs/development/python-modules/elasticsearch-curator/default.nix b/pkgs/development/python-modules/elasticsearch-curator/default.nix
+index 66c124d65a78..42fb8dee4886 100644
+--- a/pkgs/development/python-modules/elasticsearch-curator/default.nix
++++ b/pkgs/development/python-modules/elasticsearch-curator/default.nix
+@@ -45,6 +45,13 @@ buildPythonPackage rec {
+     funcsigs
+   ];
+ 
++  postPatch = ''
++    substituteInPlace setup.cfg \
++      --replace 'click>=6.7,<7.0' 'click'
++    substituteInPlace setup.py \
++      --replace 'click>=6.7,<7.0' 'click'
++  '';
++
+   meta = with stdenv.lib; {
+     homepage = https://github.com/elastic/curator;
+     description = "Curate, or manage, your Elasticsearch indices and snapshots";
