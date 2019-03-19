@@ -1,33 +1,37 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests/predictable-interfaces: fix failure on aarch64
-Date: Tue, 19 Mar 2019 22:57:56 +0000
-Message-ID: <57929.patch.31d6c5cdecc1@nixpkgs.nixlore.dev>
-In-Reply-To: <57929@nixpkgs.nixlore.dev>
-References: <57929@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [19.03] firefox 65.0.2 -> 66, 60.5.2esr -> 60.6.0esr, firefox-bin: 65.0.2 -> 66.0
+Date: Tue, 19 Mar 2019 23:04:13 +0000
+Message-ID: <57930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57929/commits/31d6c5cdecc1fee8c87fd8da10a4694f7ad290ce
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57930
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 027944920960aea066540fe1199f49e804c6c1b6)
----
- nixos/tests/predictable-interface-names.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/tests/predictable-interface-names.nix b/nixos/tests/predictable-interface-names.nix
-index 8306abb8c42f..85047f66f23c 100644
---- a/nixos/tests/predictable-interface-names.nix
-+++ b/nixos/tests/predictable-interface-names.nix
-@@ -20,8 +20,7 @@ in pkgs.lib.listToAttrs (pkgs.lib.crossLists (predictable: withNetworkd: {
- 
-     testScript = ''
-       print $machine->succeed("ip link");
--      $machine->succeed("ip link show ${if predictable then "ens3" else "eth0"}");
--      $machine->fail("ip link show ${if predictable then "eth0" else "ens3"}");
-+      $machine->${if predictable then "fail" else "succeed"}("ip link show eth0 ");
-     '';
-   };
- }) [[true false] [true false]])
+Backport of #56689
+
+cc @mweinelt
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57930
+base-commit: 4cdbe8befc3854da4be51cae7eb2b60d40125d39
