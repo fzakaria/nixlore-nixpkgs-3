@@ -1,21 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "alex-ameen" <alex-ameen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] xorg: batch of updates, bump luit
-Date: Tue, 19 Mar 2019 04:54:51 +0000
-Message-ID: <57778.c474198122@nixpkgs.nixlore.dev>
-In-Reply-To: <57778@nixpkgs.nixlore.dev>
-References: <57778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers-list.nix: added "growpotkin"
+Date: Tue, 19 Mar 2019 04:55:15 +0000
+Message-ID: <57875.c474198190@nixpkgs.nixlore.dev>
+In-Reply-To: <57875@nixpkgs.nixlore.dev>
+References: <57875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57778#issuecomment-474198122
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57875#issuecomment-474198190
+X-GitHub-Login: alex-ameen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Started "just" fixing uses of `mkfontdir` package to use `mkfontscale` package instead,
-and one thing led to another.  Some overdue fixups to the generate script, which makes it possible to avoid the problems resulting in reported issues manually fixed previously, such as:
-* #56978
-* #57664 
-(and others, see the bits removed from overrides.nix)
-
-Also, fix various dependencies (mostly font utils) to be nativeBuildInputs since they (only) provide binaries used by the builder.
+Totally understand. I meant to add this to my existing merge request for a packaged I added and plan to maintain.
