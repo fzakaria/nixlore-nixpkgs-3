@@ -1,15 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libguestfs fails install test on unstable
-Date: Tue, 19 Mar 2019 06:28:44 +0000
-Message-ID: <55656.closed.1552976924@nixpkgs.nixlore.dev>
-In-Reply-To: <55656@nixpkgs.nixlore.dev>
-References: <55656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Update Vulkan packages
+Date: Tue, 19 Mar 2019 19:14:09 +0000
+Message-ID: <55959.c474533821@nixpkgs.nixlore.dev>
+In-Reply-To: <55959@nixpkgs.nixlore.dev>
+References: <55959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55656
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55959#issuecomment-474533821
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+The latest commit fixes a regression I discovered that's present in master (and presumably 19.03). It can be easily worked around by depending on `vulkan-headers` directly. Perhaps we should be using `propagatedBuildInputs` for that in the first place?
