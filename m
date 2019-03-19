@@ -1,16 +1,35 @@
-From: "midischwarz12" <midischwarz12@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [Feature Request] Live migration of nixos containers
-Date: Tue, 19 Mar 2019 15:19:00 +0000
-Message-ID: <57907@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.invoke: patch the default bash path
+Date: Tue, 19 Mar 2019 15:37:43 +0000
+Message-ID: <57908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57907
-X-GitHub-Login: midischwarz12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57908
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Something like [CRIU for docker](https://criu.org/Docker) or vMotion for VMware would be nice for nix containers. In summary, this would allow a user to migrate containers to different hosts without interruption. The container would have to be bootstrapped most likely via snapshot and restored on another system.
+###### Motivation for this change
+
+Use a reasonable default bash path :)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/57907
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57908
+base-commit: fcf74c6dc05d5a41bc04e1ce56072321d715ccfb
