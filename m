@@ -1,37 +1,43 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] [19.03] firefox 65.0.2 -> 66, 60.5.2esr -> 60.6.0esr, firefox-bin: 65.0.2 -> 66.0
-Date: Tue, 19 Mar 2019 23:04:13 +0000
-Message-ID: <57930@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] rust-cbindgen: 0.6.7 -> 0.8.0
+Date: Tue, 19 Mar 2019 23:04:14 +0000
+Message-ID: <57930.patch.5a0522418a18@nixpkgs.nixlore.dev>
+In-Reply-To: <57930@nixpkgs.nixlore.dev>
+References: <57930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57930/commits/5a0522418a187d3e755b9feeafbeddb276bcd231
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backport of #56689
-
-cc @mweinelt
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit f10d6564ea1756c734f2fb09449ce4f802bbaee7)
 ---
+ pkgs/development/tools/rust/cbindgen/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57930
-base-commit: 4cdbe8befc3854da4be51cae7eb2b60d40125d39
+diff --git a/pkgs/development/tools/rust/cbindgen/default.nix b/pkgs/development/tools/rust/cbindgen/default.nix
+index 6b14f49716f2..403069d63b7b 100644
+--- a/pkgs/development/tools/rust/cbindgen/default.nix
++++ b/pkgs/development/tools/rust/cbindgen/default.nix
+@@ -2,16 +2,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   name = "rust-cbindgen-${version}";
+-  version = "0.6.7";
++  version = "0.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "eqrion";
+     repo = "cbindgen";
+     rev = "v${version}";
+-    sha256 = "0sgkgvkqrc6l46fvk6d9hsy0xrjpl2ix47f3cv5bi74dv8i4y2b4";
++    sha256 = "07cizbhr02x3rh07xhs10hzzs3lmmpf61g08sa62b98cgadvs9fq";
+   };
+ 
+-  cargoSha256 = "137dqj1sp02dh0dz9psf8i8q57gmz3rfgmwk073k7x5zzkgvj21c";
++  cargoSha256 = "00j5nm491zil6kpjns31qyd6z7iqd77b5qp4h7149s70qjwfq2cb";
+ 
+   buildInputs = stdenv.lib.optional stdenv.isDarwin Security;
+ 
