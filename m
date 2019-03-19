@@ -1,39 +1,37 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "Bob van der Linden" <bobvanderlinden@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] alsa-{oss,tools}: 1.1.6 -> 1.1.8
-Date: Tue, 19 Mar 2019 21:09:26 +0000
-Message-ID: <57918@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] alsa-plugins: 1.1.6 -> 1.1.8
+Date: Tue, 19 Mar 2019 21:09:27 +0000
+Message-ID: <57918.patch.c5c0c8f9fad7@nixpkgs.nixlore.dev>
+In-Reply-To: <57918@nixpkgs.nixlore.dev>
+References: <57918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57918/commits/c5c0c8f9fad73451edcfcab17b3efc87b0a6e0df
 X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`alsa-oss` and `alsa-tools` were outdated. They were probably outdated because the `version` was not a variable that automated updaters could pick up.
-
-This PR also separates version from name and updates the version.
-
-EDIT: In the meantime alsa-oss was updated to 1.1.8. There is no version bump for this package in this PR, but this PR does split name from version.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/alsa-plugins/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57918
-base-commit: 25d29f271e5977fffb5597f80fa5d6719858ac0b
+diff --git a/pkgs/os-specific/linux/alsa-plugins/default.nix b/pkgs/os-specific/linux/alsa-plugins/default.nix
+index 9012f32f31df..47c338de8c02 100644
+--- a/pkgs/os-specific/linux/alsa-plugins/default.nix
++++ b/pkgs/os-specific/linux/alsa-plugins/default.nix
+@@ -1,11 +1,12 @@
+ { stdenv, fetchurl, lib, pkgconfig, alsaLib, libogg, libpulseaudio ? null, libjack2 ? null }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "alsa-plugins-1.1.6";
++  name = "alsa-plugins-${version}";
++  version = "1.1.8";
+ 
+   src = fetchurl {
+     url = "mirror://alsa/plugins/${name}.tar.bz2";
+-    sha256 = "04qcwkisbh0d6lnh0rw1k6n869fbs6zbfq6yvb41rymiwgmk27bg";
++    sha256 = "152r82i6f97gfilfgiax5prxkd4xlcipciv8ha8yrk452qbxyxvz";
+   };
+ 
+   # ToDo: a52, etc.?
