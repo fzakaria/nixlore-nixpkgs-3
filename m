@@ -1,17 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update python.section.md
-Date: Tue, 19 Mar 2019 00:55:43 +0000
-Message-ID: <57883.c474156748@nixpkgs.nixlore.dev>
-In-Reply-To: <57883@nixpkgs.nixlore.dev>
-References: <57883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dune: 1.6.2 -> 1.8.2
+Date: Tue, 19 Mar 2019 02:20:37 +0000
+Message-ID: <57844.merged.1552962037@nixpkgs.nixlore.dev>
+In-Reply-To: <57844@nixpkgs.nixlore.dev>
+References: <57844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57883#issuecomment-474156748
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57844
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed that other examples take this pattern that you noted is incorrect.
-
-Would you mind fixing them also? Just changing the one would make it inconsistent.
+Merged into master as e4c9a026c19933c718559b881d5292fe0e00ab1d.
