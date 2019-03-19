@@ -1,15 +1,18 @@
-From: "stephengroat" <stephengroat@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] websocat: Fix on macOS
-Date: Tue, 19 Mar 2019 20:36:51 +0000
-Message-ID: <57895.c474573713@nixpkgs.nixlore.dev>
-In-Reply-To: <57895@nixpkgs.nixlore.dev>
-References: <57895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gtk-wave-cleaner: init at 0.22-01
+Date: Tue, 19 Mar 2019 20:37:47 +0000
+Message-ID: <57870.c474574255@nixpkgs.nixlore.dev>
+In-Reply-To: <57870@nixpkgs.nixlore.dev>
+References: <57870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57895#issuecomment-474573713
-X-GitHub-Login: stephengroat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57870#issuecomment-474574255
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Kaali https://logs.nix.ci/?attempt_id=d483d8c3-ee8e-4809-9df1-340d9389bd8c&key=nixos%2Fnixpkgs.57895
+> @worldofpeace I believe I have fixed all of those problems, if you see more, please correct me! I'm a new contributor, so showing where I'm wrong is the best possible way to learn.
+
+Totally, though please note I don't believe in mistakes. Only learning opportunities :+1: .
+You've responded well, and I'm now going to test using this application.
