@@ -1,13 +1,13 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Networkmanager: rename service to match upstream
-Date: Tue, 19 Mar 2019 23:37:16 +0000
-Message-ID: <51382.rc267138874@nixpkgs.nixlore.dev>
+Date: Tue, 19 Mar 2019 23:43:03 +0000
+Message-ID: <51382.rc267139951@nixpkgs.nixlore.dev>
 In-Reply-To: <51382.rc267130852@nixpkgs.nixlore.dev>
 References: <51382@nixpkgs.nixlore.dev> <51382.rc267130852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51382#discussion_r267138874
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51382#discussion_r267139951
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,5 @@ Content-Transfer-Encoding: 8bit
 > -    ln -s $out/etc/systemd/system/modem-manager.service \
 > +    ln --relative -s $out/etc/systemd/system/ModemManager.service \
 
-@worldofpeace For context, idea was was the `--relative` would fix https://github.com/NixOS/nixpkgs/issues/41055.
-
-I dropped this patch from the PR, we can follow up on that later.
+Yep, I did similar for that pr trying to fix https://github.com/NixOS/nixpkgs/issues/41055
+Probably out of scope for this too.
