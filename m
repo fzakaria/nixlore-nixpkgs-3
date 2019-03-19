@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mkchromecast: init at 0.3.8.1
-Date: Tue, 19 Mar 2019 16:26:58 +0000
-Message-ID: <57033.rc266980419@nixpkgs.nixlore.dev>
+Date: Tue, 19 Mar 2019 16:27:32 +0000
+Message-ID: <57033.rc266980676@nixpkgs.nixlore.dev>
 In-Reply-To: <57033.patch.f6da38a42b66@nixpkgs.nixlore.dev>
 References: <57033@nixpkgs.nixlore.dev> <57033.patch.f6da38a42b66@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57033#discussion_r266980419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57033#discussion_r266980676
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,14 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/networking/mkchromecast/default.nix b/pkgs/applications/networking/mkchromecast/default.nix
 > @@ -0,0 +1,87 @@
 > [...]
-> +    owner = "muammar";
-> +    repo = pname;
-> +    rev = version;
-> +    url = "https://github.com/${owner}/${pname}/archive/${version}.tar.gz";
-> +    sha256 = "0baxilfalndip3fx8cj03pjkdywv1v65k41srarcdrzvm8dqca9s";
-> +  };
+> +, ffmpegSupport ? true
+> +, youtubeSupport ? true
+> +}:
 > +
-> +  nativeBuildInputs = [ makeWrapper ];
+> +# We define non-python packages here so we can reuse the binding in
+> +# makeSearchPathOutput below.
+> +let packages = [
+> +      vorbis-tools
 
 ```suggestion
+  vorbis-tools
 ```
