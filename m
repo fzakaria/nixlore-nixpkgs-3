@@ -1,15 +1,19 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minicom: wrap required binaries
-Date: Tue, 19 Mar 2019 02:32:13 +0000
-Message-ID: <57845.c474174366@nixpkgs.nixlore.dev>
-In-Reply-To: <57845@nixpkgs.nixlore.dev>
-References: <57845@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] COPYING: include 2019
+Date: Tue, 19 Mar 2019 02:56:07 +0000
+Message-ID: <57886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57845#issuecomment-474174366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57886
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Where does the 2.7.90 version come from?
+###### Motivation for this change
+
+It's a new year!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57886
+base-commit: e4c9a026c19933c718559b881d5292fe0e00ab1d
