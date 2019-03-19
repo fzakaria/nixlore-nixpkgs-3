@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.invoke: patch the default bash path
-Date: Tue, 19 Mar 2019 16:42:22 +0000
-Message-ID: <57908.c474462616@nixpkgs.nixlore.dev>
-In-Reply-To: <57908@nixpkgs.nixlore.dev>
-References: <57908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.priority: fix build
+Date: Tue, 19 Mar 2019 16:45:52 +0000
+Message-ID: <57807.c474464089@nixpkgs.nixlore.dev>
+In-Reply-To: <57807@nixpkgs.nixlore.dev>
+References: <57807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57908#issuecomment-474462616
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57807#issuecomment-474464089
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yeah it wouldn't hurt I guess
+I changed it to `deadline=None`.
