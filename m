@@ -1,20 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python36Packages.hpack: fix build
-Date: Tue, 19 Mar 2019 16:34:40 +0000
-Message-ID: <57808.rc266984128@nixpkgs.nixlore.dev>
-In-Reply-To: <57808.rc266251980@nixpkgs.nixlore.dev>
-References: <57808@nixpkgs.nixlore.dev> <57808.rc266251980@nixpkgs.nixlore.dev>
+Subject: Re: How to build Octave with (QT5) GUI?
+Date: Tue, 19 Mar 2019 16:36:19 +0000
+Message-ID: <57900.c474460147@nixpkgs.nixlore.dev>
+In-Reply-To: <57900@nixpkgs.nixlore.dev>
+References: <57900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57808#discussion_r266984128
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57900#issuecomment-474460147
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/hpack/default.nix b/pkgs/development/python-modules/hpack/default.nix
-> @@ -15,7 +15,7 @@ buildPythonPackage rec {
->  
->    buildInputs = [ glibcLocales ];
-
-It seems it is for python36.
+I’ll try to have a look when I have some time. I’ll let you know what I can achieve.
