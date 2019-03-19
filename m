@@ -1,33 +1,66 @@
-From: "LinArcX" <LinArcX@users.noreply.github.com>
+From: "linarcx" <linarcx@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vazir-fonts: init at 19.2.0
-Date: Tue, 19 Mar 2019 14:34:18 +0000
-Message-ID: <57905@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vazir-fonts: init at 19.2.0
+Date: Tue, 19 Mar 2019 14:34:19 +0000
+Message-ID: <57905.patch.5b98f0d28958@nixpkgs.nixlore.dev>
+In-Reply-To: <57905@nixpkgs.nixlore.dev>
+References: <57905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57905/commits/5b98f0d289583e4c9a880e9d5382a5f63cfefbde
 X-GitHub-Login: LinArcX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/data/fonts/vazir-fonts/default.nix | 27 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100755 pkgs/data/fonts/vazir-fonts/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57905
-base-commit: b9045b073de21f431859858e1eb9f32ab48cdd1d
+diff --git a/pkgs/data/fonts/vazir-fonts/default.nix b/pkgs/data/fonts/vazir-fonts/default.nix
+new file mode 100755
+index 000000000000..408bd9a92644
+--- /dev/null
++++ b/pkgs/data/fonts/vazir-fonts/default.nix
+@@ -0,0 +1,27 @@
++{ stdenv, fetchFromGitHub }:
++
++stdenv.mkDerivation rec {
++  name = "vazir-fonts";
++  version = "19.2.0";
++
++  src = fetchFromGitHub {
++    owner = "rastikerdar";
++    repo = "vazir-font";
++    rev = "v${version}";
++    sha256 = "0p96y4q20nhpv7hxca6rncfcb14iqy2vacv0xl55wkwqkm4wvzgr";
++  };
++
++  installPhase = ''
++    mkdir -p $out/share/fonts/vazir-fonts
++    cp -v $( find . -name '*.ttf') $out/share/fonts/vazir-fonts
++
++  '';
++
++  meta = with stdenv.lib; {
++    homepage = https://github.com/rastikerdar/vazir-font;
++    description = "A Persian (Farsi) Font - قلم (فونت) فارسی وزیر";
++    license = licenses.ofl;
++    platforms = platforms.all;
++    maintainers = [ maintainers.linarcx ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9dff4cd92263..2b75d96fa35d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23055,6 +23055,8 @@ in
+ 
+   vaultenv = haskellPackages.vaultenv;
+ 
++  vazir-fonts = callPackage ../data/fonts/vazir-fonts { };
++
+   vbam = callPackage ../misc/emulators/vbam {
+     ffmpeg = ffmpeg_2;
+   };
