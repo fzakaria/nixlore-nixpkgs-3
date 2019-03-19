@@ -1,15 +1,15 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: isabelle: /jre/bin/java not found
-Date: Thu, 14 Mar 2019 10:59:55 +0000
-Message-ID: <33337.closed.1552561195@nixpkgs.nixlore.dev>
-In-Reply-To: <33337@nixpkgs.nixlore.dev>
-References: <33337@nixpkgs.nixlore.dev>
+Subject: Re: Qt4 deprecation tracking issue
+Date: Tue, 19 Mar 2019 13:09:50 +0000
+Message-ID: <33248.c474358475@nixpkgs.nixlore.dev>
+In-Reply-To: <33248@nixpkgs.nixlore.dev>
+References: <33248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33337
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33248#issuecomment-474358475
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I'm currently trying to build octave with gui (and with qt5) but am failing to do so: https://github.com/NixOS/nixpkgs/issues/57900
