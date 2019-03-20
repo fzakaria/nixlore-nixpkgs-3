@@ -1,15 +1,15 @@
-From: "glasserc" <glasserc@users.noreply.github.com>
+From: "bgamari" <bgamari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildPythonPackage sets LANG unconditionally
-Date: Wed, 20 Mar 2019 21:53:02 +0000
-Message-ID: <57911.closed.1553118782@nixpkgs.nixlore.dev>
-In-Reply-To: <57911@nixpkgs.nixlore.dev>
-References: <57911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitlab: Allow configuration of extra initializers
+Date: Wed, 20 Mar 2019 22:09:05 +0000
+Message-ID: <57578.c475047764@nixpkgs.nixlore.dev>
+In-Reply-To: <57578@nixpkgs.nixlore.dev>
+References: <57578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57911
-X-GitHub-Login: glasserc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57578#issuecomment-475047764
+X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Ping.
