@@ -1,23 +1,35 @@
-From: "bricewge" <bricewge@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tomb: remove gpg symlink
-Date: Wed, 20 Mar 2019 10:52:05 +0000
-Message-ID: <57946.rc267280407@nixpkgs.nixlore.dev>
-In-Reply-To: <57946.rc267264892@nixpkgs.nixlore.dev>
-References: <57946@nixpkgs.nixlore.dev> <57946.rc267264892@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qemu: apply CVE-2019-3812 patch
+Date: Wed, 20 Mar 2019 10:57:22 +0000
+Message-ID: <57951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57946#discussion_r267280407
-X-GitHub-Login: bricewge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57951
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/tomb/default.nix b/pkgs/os-specific/linux/tomb/default.nix
-> @@ -28,8 +28,6 @@ stdenv.mkDerivation rec {
->      install -Dm755 tomb       $out/bin/tomb
->      install -Dm644 doc/tomb.1 $out/share/man/man1/tomb.1
->  
-> -    ln -s ${gnupg}/bin/gpg $out/bin/gpg
+###### Motivation for this change
 
-Hum, I'm not sure...
-If it is then it's already missing [some others](https://github.com/dyne/Tomb/blob/59408b373f14a56d3a8a6dca9fc44e5ddb5f2dad/tomb#L842) like `sudo` and `mkfs`.
+fixes #56369 & #57187
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57951
+base-commit: f2f577cda9a4418c498256e2db8e039a90a3532d
