@@ -1,17 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] fx_cast: init at 0.0.5
-Date: Wed, 20 Mar 2019 10:12:12 +0000
-Message-ID: <57876.c474767080@nixpkgs.nixlore.dev>
-In-Reply-To: <57876@nixpkgs.nixlore.dev>
-References: <57876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] olive-editor: init at 0.0.1
+Date: Wed, 20 Mar 2019 10:12:54 +0000
+Message-ID: <57867.c474767319@nixpkgs.nixlore.dev>
+In-Reply-To: <57867@nixpkgs.nixlore.dev>
+References: <57867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57876#issuecomment-474767080
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57867#issuecomment-474767319
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't have much use for this (no chromecast device) so I'm not the right person for a detailed review.
-
-Why can't we build this from source?
+@worldofpeace Can you cc some trusted users who might review and build this on Darwin? I believe known users can't build it there cause it's not sandbox. (Also, I haven't found a list of trusted users)
