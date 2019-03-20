@@ -1,17 +1,27 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] octave: Try to use build with Qt5
-Date: Wed, 20 Mar 2019 14:35:13 +0000
-Message-ID: <57950.c474858247@nixpkgs.nixlore.dev>
-In-Reply-To: <57950@nixpkgs.nixlore.dev>
-References: <57950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] top-level: Create `pkgs{Build,Host,Target}{Build,Host,Target}`
+Date: Wed, 20 Mar 2019 14:35:24 +0000
+Message-ID: <57611.rc267370805@nixpkgs.nixlore.dev>
+In-Reply-To: <57611.rc267123097@nixpkgs.nixlore.dev>
+References: <57611@nixpkgs.nixlore.dev> <57611.rc267123097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57950#issuecomment-474858247
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57611#discussion_r267370805
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You are my hero! It starts for me, too! Awesome!
+> diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
+> @@ -70,11 +75,32 @@ let
+> [...]
+> +    pkgsBuildTarget = withFallback adjacentPackages.pkgsBuildTarget;
+> +    pkgsHostHost = withFallback adjacentPackages.pkgsHostHost;
+> +    pkgsHostTarget = self // { recurseForDerivations = false; }; # always `self`
+> +    pkgsTargetTarget = withFallback adjacentPackages.pkgsTargetTarget;
+> +
+> +    # Older names for package sets. Use these when only the host platform of the
+> +    # package set matter (i.e. use `buildPackages` where any of `pkgsBuild*`
+> +    # would do, and `targetPackages` when any of `pkgsTarget*` would do.)
 
-Now I guess I have to bring this PR here in shape for inclusion, right?
+Yes. I should make that clear I'm saying would there be more than one it wouldn't matter.
