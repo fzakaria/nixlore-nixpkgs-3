@@ -1,38 +1,40 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Sarah Brofeldt" <sbrofeldt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages.FileSlurp: 9999.25 -> 9999.26
-Date: Wed, 20 Mar 2019 17:23:06 +0000
-Message-ID: <57977@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.FileSlurp: 9999.25 -> 9999.26
+Date: Wed, 20 Mar 2019 17:23:07 +0000
+Message-ID: <57977.patch.da04cbf8bdba@nixpkgs.nixlore.dev>
+In-Reply-To: <57977@nixpkgs.nixlore.dev>
+References: <57977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57977/commits/da04cbf8bdbad1511c504e529316fa64b002130b
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://metacpan.org/source/CAPOEIRAB/File-Slurp-9999.26/Changes
-No longer uses syswrite, so patch is dropped (and expression regenerated from cpan generator)
-Fixes usage with perldevel
-
-Candidate for backport (though this only affects perldevelPackages, I think.) cc #56826
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/perl-packages.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57977
-base-commit: 439936101c401bace20007276ed639ab98420afc
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 044fff3dedbc..f9f2de05cd9d 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -6015,13 +6015,11 @@ let
+     };
+   };
+ 
+-  FileSlurp = buildPerlPackage {
+-    name = "File-Slurp-9999.25";
+-    # WARNING: check on next update if deprecation warning is gone
+-    patches = [ ../development/perl-modules/File-Slurp/silence-deprecation.patch ];
++  FileSlurp = buildPerlPackage rec {
++    name = "File-Slurp-9999.26";
+     src = fetchurl {
+-      url = mirror://cpan/authors/id/C/CA/CAPOEIRAB/File-Slurp-9999.25.tar.gz;
+-      sha256 = "1hg3bhf5m78d77p4174cnldd75ppyrvr5rkc8w289ihvwsx9gsn7";
++      url = "mirror://cpan/authors/id/C/CA/CAPOEIRAB/${name}.tar.gz";
++      sha256 = "1e278d25df46310a8d2cd0aca9b8c2703f1eae838a99a8cb91e96950e88e0930";
+     };
+     meta = {
+       description = "Simple and Efficient Reading/Writing/Modifying of Complete Files";
