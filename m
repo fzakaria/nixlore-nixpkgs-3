@@ -1,37 +1,37 @@
-From: "tnias" <tnias@users.noreply.github.com>
+From: "Philipp Bartsch" <phil@grmr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stagit: 0.6 -> 0.9.1
-Date: Wed, 20 Mar 2019 00:37:39 +0000
-Message-ID: <57932@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stagit: 0.6 -> 0.9.1
+Date: Wed, 20 Mar 2019 00:37:40 +0000
+Message-ID: <57932.patch.2719707bc38f@nixpkgs.nixlore.dev>
+In-Reply-To: <57932@nixpkgs.nixlore.dev>
+References: <57932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57932/commits/2719707bc38f9f4ebf60fa099af5d915d77984f5
 X-GitHub-Login: tnias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-more recent version
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/stagit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-@jb55
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57932
-base-commit: 0bdf2a391df5196e00506309789de41f1c98b698
+diff --git a/pkgs/development/tools/stagit/default.nix b/pkgs/development/tools/stagit/default.nix
+index ad23ed7e9dc4..21068a8b05f6 100644
+--- a/pkgs/development/tools/stagit/default.nix
++++ b/pkgs/development/tools/stagit/default.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "stagit-${version}";
+-  version = "0.6";
++  version = "0.9.1";
+ 
+   src = fetchgit {
+     url = git://git.codemadness.org/stagit;
+     rev = version;
+-    sha256 = "1xwjdqkf5akxa66ak7chd9gna89kgbdzjrpx4ch7f770ycp2s5sr";
++    sha256 = "0gh28spkry9wbmdj0hmvz3680fvbyzab9cifhj1p76f4fz27rnv9";
+   };
+ 
+   makeFlags = "PREFIX=$(out)";
