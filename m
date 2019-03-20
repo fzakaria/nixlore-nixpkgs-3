@@ -1,15 +1,44 @@
-From: "illegalprime" <illegalprime@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [discussion] systems: add armv7 target
-Date: Wed, 20 Mar 2019 14:58:45 +0000
-Message-ID: <57823.closed.1553093925@nixpkgs.nixlore.dev>
-In-Reply-To: <57823@nixpkgs.nixlore.dev>
-References: <57823@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] llvmPackages_8: rc5 -> 8.0.0 release!
+Date: Wed, 20 Mar 2019 15:05:55 +0000
+Message-ID: <57970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57823
-X-GitHub-Login: illegalprime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57970
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+###### Motivation for this change
+
+Released!
+
+http://releases.llvm.org/
+
+https://lists.llvm.org/pipermail/llvm-announce/2019-March/000082.html
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Various llvm/clang users may wish to upgrade,
+but there are many so leaving them as-is for now.
+
+Still building some variants, but will be done in a few...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57970
+base-commit: cb2d160f25421106cebbfa1d4aa5a9c11a8459f8
