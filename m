@@ -1,36 +1,40 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] samba/ldb: fix CVE-2019-3824
-Date: Wed, 20 Mar 2019 13:23:17 +0000
-Message-ID: <57963@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ldb: apply patch for CVE-2019-3824
+Date: Wed, 20 Mar 2019 13:23:18 +0000
+Message-ID: <57963.patch.84c1b2fbd82e@nixpkgs.nixlore.dev>
+In-Reply-To: <57963@nixpkgs.nixlore.dev>
+References: <57963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57963/commits/84c1b2fbd82e478f79dbc31c2eee6c57cedea0da
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Addresses CVE-2019-3824.
-Fixes #57189 for master/unstable.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/ldb/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57963
-base-commit: de0612c46cf17a368e92eaac91fd94affbe36488
+diff --git a/pkgs/development/libraries/ldb/default.nix b/pkgs/development/libraries/ldb/default.nix
+index 5566b1f4f0e2..12f7b176bb7b 100644
+--- a/pkgs/development/libraries/ldb/default.nix
++++ b/pkgs/development/libraries/ldb/default.nix
+@@ -19,6 +19,17 @@ stdenv.mkDerivation rec {
+     cmocka
+   ];
+ 
++  patches = [
++    # CVE-2019-3824
++    # downloading the patch from debian as they have ported the patch from samba to ldb but otherwise is identical to
++    # https://bugzilla.samba.org/attachment.cgi?id=14857
++    (fetchurl {
++      name = "CVE-2019-3824.patch";
++      url = "https://sources.debian.org/data/main/l/ldb/2:1.1.27-1+deb9u1/debian/patches/CVE-2019-3824-master-v4-5-02.patch";
++      sha256 = "1idnqckvjh18rh9sbq90rr4sxfviha9nd1ca9pd6lai0y6r6q4yd";
++    })
++  ];
++
+   preConfigure = ''
+     sed -i 's,#!/usr/bin/env python,#!${python}/bin/python,g' buildtools/bin/waf
+   '';
