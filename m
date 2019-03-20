@@ -1,17 +1,15 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anki: 2.1.9 -> 2.1.11
-Date: Wed, 20 Mar 2019 22:57:27 +0000
-Message-ID: <57852.c475060675@nixpkgs.nixlore.dev>
-In-Reply-To: <57852@nixpkgs.nixlore.dev>
-References: <57852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makeDBusConfig: don't allow substitutions
+Date: Wed, 20 Mar 2019 23:07:52 +0000
+Message-ID: <57806.merged.1553123272@nixpkgs.nixlore.dev>
+In-Reply-To: <57806@nixpkgs.nixlore.dev>
+References: <57806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57852#issuecomment-475060675
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57806
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Profpatsch https://github.com/NixOS/nixpkgs/pull/57852/checks?check_run_id=81454574
-
-Looks fine to me?
+Merged into master as ad0d1ff6fd872aac02a3e495e8d7eff8bc93e8b7.
