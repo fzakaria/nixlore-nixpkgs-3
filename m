@@ -1,15 +1,15 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Update Vulkan packages
-Date: Tue, 19 Mar 2019 19:14:09 +0000
-Message-ID: <55959.c474533821@nixpkgs.nixlore.dev>
-In-Reply-To: <55959@nixpkgs.nixlore.dev>
-References: <55959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.fastparquet: init at 0.2.1
+Date: Wed, 20 Mar 2019 03:22:48 +0000
+Message-ID: <56027.c474669477@nixpkgs.nixlore.dev>
+In-Reply-To: <56027@nixpkgs.nixlore.dev>
+References: <56027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55959#issuecomment-474533821
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56027#issuecomment-474669477
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The latest commit fixes a regression I discovered that's present in master (and presumably 19.03). It can be easily worked around by depending on `vulkan-headers` directly. Perhaps we should be using `propagatedBuildInputs` for that in the first place?
+@GrahamcOfBorg build python2Packages.fastparquet python3Packages.fastparquet
