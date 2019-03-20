@@ -1,34 +1,37 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qemu: apply CVE-2019-3812 patch
-Date: Wed, 20 Mar 2019 10:57:23 +0000
-Message-ID: <57951.patch.c7d7c6fc416f@nixpkgs.nixlore.dev>
-In-Reply-To: <57951@nixpkgs.nixlore.dev>
-References: <57951@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [18.09] qemu: apply CVE-2019-3812 patch
+Date: Wed, 20 Mar 2019 10:59:36 +0000
+Message-ID: <57952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57951/commits/c7d7c6fc416f15264ee5fb0673e4453e2d07aea9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57952
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/qemu/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-index 91a6a4e67066..908e888503e7 100644
---- a/pkgs/applications/virtualization/qemu/default.nix
-+++ b/pkgs/applications/virtualization/qemu/default.nix
-@@ -77,6 +77,11 @@ stdenv.mkDerivation rec {
-     ./no-etc-install.patch
-     ./fix-qemu-ga.patch
-     ./9p-ignore-noatime.patch
-+    (fetchpatch {
-+      name = "CVE-2019-3812.patch";
-+      url = "https://git.qemu.org/?p=qemu.git;a=patch;h=b05b267840515730dbf6753495d5b7bd8b04ad1c";
-+      sha256 = "03a5vc5wvirbyi5r8kb2r4m2w6f1zmh9bqsr2psh4pblwar0nf55";
-+    })
-   ] ++ optional nixosTestRunner ./force-uid0-on-9p.patch
-     ++ optional pulseSupport ./fix-hda-recording.patch
-     ++ optionals stdenv.hostPlatform.isMusl [
+Backport of #57951
+
+closes #56368
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57952
+base-commit: 3aa6408a8c2e6c524a1c1744ce1f9b345869f2db
