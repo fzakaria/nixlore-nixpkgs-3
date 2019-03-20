@@ -1,20 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] top-level: Create `pkgs{Build,Host,Target}{Build,Host,Target}`
-Date: Wed, 20 Mar 2019 19:33:39 +0000
-Message-ID: <57611.rc267511566@nixpkgs.nixlore.dev>
-In-Reply-To: <57611.rc267124899@nixpkgs.nixlore.dev>
-References: <57611@nixpkgs.nixlore.dev> <57611.rc267124899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] switch users of "gnupg1" to plain "gnupg"
+Date: Wed, 20 Mar 2019 19:34:31 +0000
+Message-ID: <57982.c474996128@nixpkgs.nixlore.dev>
+In-Reply-To: <57982@nixpkgs.nixlore.dev>
+References: <57982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57611#discussion_r267511566
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57982#issuecomment-474996128
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/guile/2.0.nix b/pkgs/development/interpreters/guile/2.0.nix
-> @@ -22,7 +22,7 @@
->  
->    depsBuildBuild = [ buildPackages.stdenv.cc ]
+Nice work! I am glad people are handling these. I would consider moving gnupg1 to aliases.nix if possible.
 
-It would have to be `pkgsBuildBuild.targetPackages.stdenv.cc`, so ehh hardly worth it for now.
+Another one that I've wanted to rename is mesa_noglu (should just be mesa).
