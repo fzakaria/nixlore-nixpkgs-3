@@ -1,35 +1,30 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] physfs: 3.0.1 -> 3.0.2
-Date: Wed, 20 Mar 2019 01:23:42 +0000
-Message-ID: <57937@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] physfs: 3.0.1 -> 3.0.2
+Date: Wed, 20 Mar 2019 01:23:43 +0000
+Message-ID: <57937.patch.5072c519d124@nixpkgs.nixlore.dev>
+In-Reply-To: <57937@nixpkgs.nixlore.dev>
+References: <57937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57937/commits/5072c519d124616caa3af9422e51562f304d8c50
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://icculus.org/pipermail/physfs/2019-March/001280.html
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/physfs/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57937
-base-commit: 419fbda8d9c4b0b591e7edf8c32dd4736f12ddee
+diff --git a/pkgs/development/libraries/physfs/default.nix b/pkgs/development/libraries/physfs/default.nix
+index e29af17f35df..6edea7f51419 100644
+--- a/pkgs/development/libraries/physfs/default.nix
++++ b/pkgs/development/libraries/physfs/default.nix
+@@ -37,5 +37,5 @@ let
+ 
+ in {
+   physfs_2 = generic "2.0.3" "0sbbyqzqhyf0g68fcvvv20n3928j0x6ik1njmhn1yigvq2bj11na";
+-  physfs   = generic "3.0.1" "1wgj2zqpnfbnyyi1i7bq5pshcc9n5cvwlpzp8im67nb8662ryyxp";
++  physfs   = generic "3.0.2" "0qzqz4r88gvd8m7sh2z5hvqcr0jfr4wb2f77c19xycyn0rigfk9h";
+ }
