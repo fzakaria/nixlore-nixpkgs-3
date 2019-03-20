@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "illegalprime" <illegalprime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] Rust Cross Compilation (1.32.0)
-Date: Wed, 20 Mar 2019 11:54:01 +0000
-Message-ID: <56540.rc267300998@nixpkgs.nixlore.dev>
-In-Reply-To: <56540.patch.839152809645@nixpkgs.nixlore.dev>
-References: <56540@nixpkgs.nixlore.dev> <56540.patch.839152809645@nixpkgs.nixlore.dev>
+Date: Wed, 20 Mar 2019 14:56:28 +0000
+Message-ID: <56540.rc267382610@nixpkgs.nixlore.dev>
+In-Reply-To: <56540.rc267300998@nixpkgs.nixlore.dev>
+References: <56540@nixpkgs.nixlore.dev> <56540.rc267300998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56540#discussion_r267300998
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56540#discussion_r267382610
+X-GitHub-Login: illegalprime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,12 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +      | sed 's|${buildLlvmShared}|${llvmShared}|g' \
 > +      | sed 's|${buildLlvmShared.lib}|${llvmShared.lib}|g'
 
-Ah. Exactly what I proposed! I think we should make this part of llvm itself.
-As it can be useful in other places.
-
-Btw, you can also make it one sed command by using `;`:
-
-```
-    exec ${buildLlvmShared}/bin/llvm-config "$@" \
-      | sed 's|${buildLlvmShared}|${llvmShared}|g;s|${buildLlvmShared.lib}|${llvmShared.lib}|g'
-```
+would I add something like `wrapLlvmConfig` to the `llvm` directory in `pkgs/development/compilers/llvm` and then add it to `pkgs/top-level/all-packages.nix`? or is there a more conventional way to add a 'global function' rather than a package?
