@@ -1,21 +1,17 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] purescript: fix purescript derivation using easy-purescript-nix
-Date: Wed, 20 Mar 2019 13:54:20 +0000
-Message-ID: <57927.rc267348876@nixpkgs.nixlore.dev>
-In-Reply-To: <57927.rc267338730@nixpkgs.nixlore.dev>
-References: <57927@nixpkgs.nixlore.dev> <57927.rc267338730@nixpkgs.nixlore.dev>
+Date: Wed, 20 Mar 2019 13:57:32 +0000
+Message-ID: <57927.c474840515@nixpkgs.nixlore.dev>
+In-Reply-To: <57927@nixpkgs.nixlore.dev>
+References: <57927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57927#discussion_r267348876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57927#issuecomment-474840515
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/purescript/purescript/default.nix b/pkgs/development/compilers/purescript/purescript/default.nix
-> @@ -0,0 +1,53 @@
-> +{ pkgs ? import <nixpkgs> {} }:
-> +
-> +# from justinwoo/easy-purescript-nix
+OK Looks like we have a [slight backlog in our build queue](https://monitoring.nix.ci/d/000000002/ofborg?refresh=10s&panelId=9&fullscreen&orgId=1) but:
 
-Sure, it won't hurt.
+@GrahamcOfBorg build purescript
