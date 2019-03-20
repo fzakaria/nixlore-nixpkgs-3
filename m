@@ -1,43 +1,33 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libconfig: 1.5 -> 1.7.2, enable tests
-Date: Wed, 20 Mar 2019 00:44:04 +0000
-Message-ID: <57933.patch.3e1079da0e54@nixpkgs.nixlore.dev>
-In-Reply-To: <57933@nixpkgs.nixlore.dev>
-References: <57933@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.fonttools: 3.37.3 -> 3.39.0
+Date: Wed, 20 Mar 2019 00:47:41 +0000
+Message-ID: <57934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57933/commits/3e1079da0e5475397d5d72ae32f529be37550a7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57934
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libconfig/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/libconfig/default.nix b/pkgs/development/libraries/libconfig/default.nix
-index 7c569b2e92d1..cdc225c8bf73 100644
---- a/pkgs/development/libraries/libconfig/default.nix
-+++ b/pkgs/development/libraries/libconfig/default.nix
-@@ -1,14 +1,16 @@
- { stdenv, fetchurl }:
- 
- stdenv.mkDerivation rec {
--  name = "libconfig-${version}";
--  version = "1.5";
-+  pname = "libconfig";
-+  version = "1.7.2";
- 
-   src = fetchurl {
--    url = "http://www.hyperrealm.com/libconfig/${name}.tar.gz";
--    sha256 = "e31daa390d8e4461c8830512fe2e13ba1a3d6a02a2305a02429eec61e68703f6";
-+    url = "https://hyperrealm.github.io/${pname}/dist/${pname}-${version}.tar.gz";
-+    sha256 = "1ngs2qx3cx5cbwinc5mvadly0b5n7s86zsc68c404czzfff7lg3w";
-   };
- 
-+  doCheck = true;
-+
-   meta = with stdenv.lib; {
-     homepage = http://www.hyperrealm.com/libconfig;
-     description = "A simple library for processing structured configuration files";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57934
+base-commit: 0bdf2a391df5196e00506309789de41f1c98b698
