@@ -1,35 +1,36 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] subversion_1_10: 1.10.3 -> 1.10.4
-Date: Wed, 20 Mar 2019 12:38:33 +0000
-Message-ID: <57958@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] subversion_1_10: 1.10.3 -> 1.10.4
+Date: Wed, 20 Mar 2019 12:38:34 +0000
+Message-ID: <57958.patch.a6bb05be4594@nixpkgs.nixlore.dev>
+In-Reply-To: <57958@nixpkgs.nixlore.dev>
+References: <57958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57958/commits/a6bb05be4594bf6e0b7103fba1c7a308ce68b50f
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 bugfix release for CVE-2018-11803 [0].
 
 [0] https://subversion.apache.org/security/CVE-2018-11803-advisory.txt
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/version-management/subversion/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57958
-base-commit: 52c3ee6c4d3fac1ad0a7aff0788abda639d8b3fc
+diff --git a/pkgs/applications/version-management/subversion/default.nix b/pkgs/applications/version-management/subversion/default.nix
+index 64e8e5d2d253..e5940c939561 100644
+--- a/pkgs/applications/version-management/subversion/default.nix
++++ b/pkgs/applications/version-management/subversion/default.nix
+@@ -121,8 +121,8 @@ in {
+   };
+ 
+   subversion_1_10 = common {
+-    version = "1.10.3";
+-    sha256 = "1z6r3n91a4znsh68rl3jisfr7k4faymhbpalmmvsmvsap34al3cz";
++    version = "1.10.4";
++    sha256 = "18c1vdq32nil76w678lxmp73jsbqha3dmzgmfrj76nc0xjmywql2";
+     extraBuildInputs = [ lz4 utf8proc ];
+   };
+ 
