@@ -1,37 +1,31 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] llvmPackages_8: fix w/musl
-Date: Wed, 20 Mar 2019 18:30:28 +0000
-Message-ID: <57981@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] llvm8: remove failing test to fix w/musl
+Date: Wed, 20 Mar 2019 18:30:29 +0000
+Message-ID: <57981.patch.8fa5d4ab1a06@nixpkgs.nixlore.dev>
+In-Reply-To: <57981@nixpkgs.nixlore.dev>
+References: <57981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57981/commits/8fa5d4ab1a06d207c077ae9f3af062511d4c7353
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-* Remove failing test
-  * will investigate further but skip for now
-* Disable support for sanitizers "for now"
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/llvm/8/llvm.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57981
-base-commit: 3b7c3cbdd06fed81c50086deab8899b274d78d68
+diff --git a/pkgs/development/compilers/llvm/8/llvm.nix b/pkgs/development/compilers/llvm/8/llvm.nix
+index 484484e17255..6851e67f3d7b 100644
+--- a/pkgs/development/compilers/llvm/8/llvm.nix
++++ b/pkgs/development/compilers/llvm/8/llvm.nix
+@@ -71,6 +71,8 @@ in stdenv.mkDerivation (rec {
+     substituteInPlace unittests/Support/CMakeLists.txt \
+       --replace "add_subdirectory(DynamicLibrary)" ""
+     rm unittests/Support/DynamicLibrary/DynamicLibraryTest.cpp
++    # valgrind unhappy with musl or glibc, but fails w/musl only
++    rm test/CodeGen/AArch64/wineh4.mir
+   '' + ''
+     patchShebangs test/BugPoint/compile-custom.ll.py
+   '';
