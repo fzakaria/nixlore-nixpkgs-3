@@ -1,15 +1,33 @@
-From: "catern" <catern@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] switch users of "gnupg1" to plain "gnupg"
-Date: Wed, 20 Mar 2019 20:59:42 +0000
-Message-ID: <57982.c475026067@nixpkgs.nixlore.dev>
-In-Reply-To: <57982@nixpkgs.nixlore.dev>
-References: <57982@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] buildbot: 1.8.1 -> 2.1.0
+Date: Wed, 20 Mar 2019 21:09:35 +0000
+Message-ID: <57988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57982#issuecomment-475026067
-X-GitHub-Login: catern
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57988
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(With either transition approach I think it's best to leave gnupg1 as it is for this change - maybe something will come up after this)
+###### Things done
+
+Updates buildbot to the latest version. This drops support for Python 2.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57988
+base-commit: db7be5298809304d55bfc563f2685854baf83aea
