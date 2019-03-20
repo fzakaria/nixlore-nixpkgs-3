@@ -1,15 +1,15 @@
-From: "LinArcX" <LinArcX@users.noreply.github.com>
+From: "jbgi" <jbgi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vazir-fonts: init at 19.2.0
-Date: Tue, 19 Mar 2019 23:11:38 +0000
-Message-ID: <57905.c474619833@nixpkgs.nixlore.dev>
-In-Reply-To: <57905@nixpkgs.nixlore.dev>
-References: <57905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus: fix version 2 errors
+Date: Wed, 20 Mar 2019 00:09:01 +0000
+Message-ID: <57910.c474632521@nixpkgs.nixlore.dev>
+In-Reply-To: <57910@nixpkgs.nixlore.dev>
+References: <57910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57905#issuecomment-474619833
-X-GitHub-Login: LinArcX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57910#issuecomment-474632521
+X-GitHub-Login: jbgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92
+see also: https://github.com/NixOS/nixpkgs/pull/49802
