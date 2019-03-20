@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.telethon: 1.5.5 -> 1.6.2
-Date: Wed, 20 Mar 2019 10:59:37 +0000
-Message-ID: <57463.closed.1553079577@nixpkgs.nixlore.dev>
-In-Reply-To: <57463@nixpkgs.nixlore.dev>
-References: <57463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc/reviewing-contributions: nix-review instead of nox-review
+Date: Wed, 20 Mar 2019 11:29:34 +0000
+Message-ID: <57076.c474791212@nixpkgs.nixlore.dev>
+In-Reply-To: <57076@nixpkgs.nixlore.dev>
+References: <57076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57463
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57076#issuecomment-474791212
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+With the new release `nix-review` now also implements the `wip` subcommand and is as such a drop-in replacement for nox-review. Therefore I replaced nox-review now everywhere.
