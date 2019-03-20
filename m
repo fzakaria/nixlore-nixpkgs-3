@@ -1,15 +1,15 @@
-From: "wizzup" <wizzup@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-env -qaP inconsistency among xxxPackages on top-level
-Date: Sun, 17 Mar 2019 07:07:46 +0000
-Message-ID: <28502.closed.1552806466@nixpkgs.nixlore.dev>
-In-Reply-To: <28502@nixpkgs.nixlore.dev>
-References: <28502@nixpkgs.nixlore.dev>
+Subject: Re: NixOS silently doesn't generate Device sections if videoDriver is not recognized
+Date: Wed, 20 Mar 2019 23:17:07 +0000
+Message-ID: <28235.c475064964@nixpkgs.nixlore.dev>
+In-Reply-To: <28235@nixpkgs.nixlore.dev>
+References: <28235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28502
-X-GitHub-Login: wizzup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28235#issuecomment-475064964
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Couldn't we fix this with a `types.enum` ?
