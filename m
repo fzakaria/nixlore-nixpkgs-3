@@ -1,31 +1,34 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "LinArcX" <LinArcX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lab: generate and install zsh completion
-Date: Wed, 20 Mar 2019 05:36:54 +0000
-Message-ID: <57842.rc267190916@nixpkgs.nixlore.dev>
-In-Reply-To: <57842.patch.68ded8b4ec84@nixpkgs.nixlore.dev>
-References: <57842@nixpkgs.nixlore.dev> <57842.patch.68ded8b4ec84@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ir-standard-fonts: init at d36727d
+Date: Wed, 20 Mar 2019 06:04:48 +0000
+Message-ID: <57943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57842#discussion_r267190916
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57943
+X-GitHub-Login: LinArcX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-and-tools/lab/default.nix b/pkgs/applications/version-management/git-and-tools/lab/default.nix
-> @@ -1,27 +1,31 @@
-> [...]
->      rev = "v${version}";
->      sha256 = "1210cf6ss4ivm2jxq3k3c34vpra02pl91fpmvqbvw5sm53j7xfaf";
->    };
->  
-> -  goDeps = ./deps.nix;
-> +  subPackages = [ "." ];
-> +
-> +  modSha256 = "0bw47dd1b46ywsian2b957a4ipm77ncidipzri9ra39paqlv7abb";
+###### Motivation for this change
+Basic fonts for persian users.
 
-```suggestion
-  modSha256 = "1g72fnkibmdd9i20wgp5fjf556xp2xwan06dmn3f5rkmnicy3ccl";
-```
+###### Things done
 
-as reported by ofborg.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57943
+base-commit: 419fbda8d9c4b0b591e7edf8c32dd4736f12ddee
