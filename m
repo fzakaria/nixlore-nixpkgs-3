@@ -1,28 +1,19 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] purescript: fix purescript derivation using easy-purescript-nix
-Date: Wed, 20 Mar 2019 13:39:56 +0000
-Message-ID: <57927.rc267341473@nixpkgs.nixlore.dev>
-In-Reply-To: <57927.patch.fb39447028a0@nixpkgs.nixlore.dev>
-References: <57927@nixpkgs.nixlore.dev> <57927.patch.fb39447028a0@nixpkgs.nixlore.dev>
+Date: Wed, 20 Mar 2019 13:44:42 +0000
+Message-ID: <57927.r216718881@nixpkgs.nixlore.dev>
+In-Reply-To: <57927@nixpkgs.nixlore.dev>
+References: <57927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57927#discussion_r267341473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57927#pullrequestreview-216718881
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -7137,8 +7137,8 @@ in
->  
->    all-cabal-hashes = callPackage ../data/misc/hackage { };
->  
-> -  # Build with ghc 8.4 due to https://github.com/NixOS/nixpkgs/issues/53597
-> -  purescript = haskell.lib.justStaticExecutables haskell.packages.ghc844.purescript;
-> +  purescript = callPackage ../development/compilers/purescript/purescript { inherit pkgs; };
+Thank you so much! I left quite a bit of `suggested changes`, but really they were almost entirely dropping `pkgs.` off dependencies.
 
-```suggestion
-  purescript = callPackage ../development/compilers/purescript/purescript { };
-```
+The code looks good. The formatting is not quite consistent with the rest of nixpkgs, but it isn't a very long package and the formatting isn't bad. 
 
-will do the trick with the above suggested changes.
+Thank you for the second commit you already made -- inlining the expression, that definitely is important for inclusion as we don't support importing code which we fetched.
