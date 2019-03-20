@@ -1,33 +1,44 @@
-From: "betaboon" <betaboon@users.noreply.github.com>
+From: "betaboon" <betaboon@0x80.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Python language server 0.25.0
-Date: Wed, 20 Mar 2019 22:39:36 +0000
-Message-ID: <57994@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python37Packages.python-jsonrpc-server: 0.0.2 -> 0.1.2
+Date: Wed, 20 Mar 2019 22:39:37 +0000
+Message-ID: <57994.patch.beb60916d95a@nixpkgs.nixlore.dev>
+In-Reply-To: <57994@nixpkgs.nixlore.dev>
+References: <57994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57994/commits/beb60916d95ac90ff5cddc54fc7101f93636175d
 X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/python-jsonrpc-server/default.nix      | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57994
-base-commit: a61b989900a39551d8b6ecc306d023508141b5bc
+diff --git a/pkgs/development/python-modules/python-jsonrpc-server/default.nix b/pkgs/development/python-modules/python-jsonrpc-server/default.nix
+index 0c4d77612b0b..027054920954 100644
+--- a/pkgs/development/python-modules/python-jsonrpc-server/default.nix
++++ b/pkgs/development/python-modules/python-jsonrpc-server/default.nix
+@@ -5,15 +5,19 @@
+ 
+ buildPythonPackage rec {
+   pname = "python-jsonrpc-server";
+-  version = "0.0.2";
++  version = "0.1.2";
+ 
+   src = fetchFromGitHub {
+     owner = "palantir";
+     repo = "python-jsonrpc-server";
+     rev = version;
+-    sha256 = "1xp6xipslw8d1yv05mjmhql07kz04ibci5psjrv6rapqi6jp4bgk";
++    sha256 = "0k55rpywghapk5db8dgp2jj5v5654q6m571s1gcz1mpn2qxkz69l";
+   };
+ 
++  postPatch = ''
++    sed -i 's/version=versioneer.get_version(),/version="${version}",/g' setup.py
++  '';
++
+   checkInputs = [
+     pytest mock pytestcov coverage
+   ];
