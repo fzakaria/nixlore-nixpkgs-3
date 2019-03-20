@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rbvermaa" <rbvermaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] WIP: update monero to v0.14.0.2
-Date: Wed, 20 Mar 2019 03:23:25 +0000
-Message-ID: <57247.c474669592@nixpkgs.nixlore.dev>
-In-Reply-To: <57247@nixpkgs.nixlore.dev>
-References: <57247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentracing-cpp: 1.5.0 -> 1.5.1
+Date: Wed, 20 Mar 2019 08:52:42 +0000
+Message-ID: <57350.merged.1553071962@nixpkgs.nixlore.dev>
+In-Reply-To: <57350@nixpkgs.nixlore.dev>
+References: <57350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57247#issuecomment-474669592
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57350
+X-GitHub-Login: rbvermaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd keep the monerod commit separate as "monero: 0.13.0.4 -> 0.13.0.2" and squash the two monero-gui commits into one "monero-gui: 0.13.0.4 -> 0.14.0.0".
+Merged into master as c254bb6c70d061112d606038906ab7696070a855.
