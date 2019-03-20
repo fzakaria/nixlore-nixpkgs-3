@@ -1,12 +1,12 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] subversionClient: 1.11.0 -> 1.11.1
-Date: Wed, 20 Mar 2019 12:41:11 +0000
-Message-ID: <57959.patch.2c8a98a523ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] subversionClient: 1.10.2 -> 1.10.3
+Date: Wed, 20 Mar 2019 12:41:12 +0000
+Message-ID: <57959.patch.9121e79b6d15@nixpkgs.nixlore.dev>
 In-Reply-To: <57959@nixpkgs.nixlore.dev>
 References: <57959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57959/commits/2c8a98a523ff6539123cb5cf57341fddd0af85e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57959/commits/9121e79b6d15d4bde32a31079721cf920e0e9a65
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +17,23 @@ https://github.com/ryantm/nixpkgs-update tools. This update was made
 based on information from
 https://repology.org/metapackage/subversion-client/versions
 
-(cherry picked from commit cd055b2f5891f9d535017768f93f3a380110b965)
+(cherry picked from commit c5e2470b2ea6145ee13e75a841520bf27659a134)
 ---
  pkgs/applications/version-management/subversion/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/version-management/subversion/default.nix b/pkgs/applications/version-management/subversion/default.nix
-index d176d69fbbe9..66a9d71a3a8a 100644
+index 66a9d71a3a8a..a7f51713994e 100644
 --- a/pkgs/applications/version-management/subversion/default.nix
 +++ b/pkgs/applications/version-management/subversion/default.nix
-@@ -127,8 +127,8 @@ in {
+@@ -121,8 +121,8 @@ in {
    };
  
-   subversion_1_11 = common {
--    version = "1.11.0";
--    sha256 = "0miyz3xsxxp56iczxv6yqd8p06av3vxpb5nasyg2xb3ln1247i47";
-+    version = "1.11.1";
-+    sha256 = "1fv0psjxx5nxb4zmddyrma2bnv1bfff4p8ii6j8fqwjdr982gzcy";
+   subversion_1_10 = common {
+-    version = "1.10.2";
+-    sha256 = "127dysfc31q4dhbbxaznh9kqixy9jd44kgwji2gdwj6rb2lf6dav";
++    version = "1.10.3";
++    sha256 = "1z6r3n91a4znsh68rl3jisfr7k4faymhbpalmmvsmvsap34al3cz";
      extraBuildInputs = [ lz4 utf8proc ];
    };
- }
+ 
