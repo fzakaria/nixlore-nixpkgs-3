@@ -1,22 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tomb: remove gpg symlink
-Date: Wed, 20 Mar 2019 10:10:38 +0000
-Message-ID: <57946.rc267264892@nixpkgs.nixlore.dev>
-In-Reply-To: <57946.patch.9de07305b4ac@nixpkgs.nixlore.dev>
-References: <57946@nixpkgs.nixlore.dev> <57946.patch.9de07305b4ac@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] fx_cast: init at 0.0.5
+Date: Wed, 20 Mar 2019 10:12:12 +0000
+Message-ID: <57876.c474767080@nixpkgs.nixlore.dev>
+In-Reply-To: <57876@nixpkgs.nixlore.dev>
+References: <57876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57946#discussion_r267264892
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57876#issuecomment-474767080
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/tomb/default.nix b/pkgs/os-specific/linux/tomb/default.nix
-> @@ -28,8 +28,6 @@ stdenv.mkDerivation rec {
->      install -Dm755 tomb       $out/bin/tomb
->      install -Dm644 doc/tomb.1 $out/share/man/man1/tomb.1
->  
-> -    ln -s ${gnupg}/bin/gpg $out/bin/gpg
+I don't have much use for this (no chromecast device) so I'm not the right person for a detailed review.
 
-Should gnupg be added to the wrapper below?
+Why can't we build this from source?
