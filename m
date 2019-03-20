@@ -1,24 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd's PermissionsStartOnly is deprecated
-Date: Wed, 20 Mar 2019 00:41:41 +0000
-Message-ID: <53852.c474638894@nixpkgs.nixlore.dev>
-In-Reply-To: <53852@nixpkgs.nixlore.dev>
-References: <53852@nixpkgs.nixlore.dev>
+Subject: Re: purescript failing to build
+Date: Wed, 20 Mar 2019 22:09:27 +0000
+Message-ID: <53597.c475047863@nixpkgs.nixlore.dev>
+In-Reply-To: <53597@nixpkgs.nixlore.dev>
+References: <53597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53852#issuecomment-474638894
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53597#issuecomment-475047863
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From #56265
+> I’d prefer that Nixpkgs find a way to build against the dependencies specified by our stack.yaml rather than whatever happens to be in Nixpkgs.
 
-> Dropping the link to an old comment here here, in case it gets lost again during rebases:
->
-> https://github.com/NixOS/nixpkgs/pull/56265#discussion_r264064056
->
-> TLDR:
-> tmpfiles is a very unlucky name - these directories are really not temporary, and could be used if `StateDirectory`, `RuntimeDirectory` and `ConfigurationDirectory` aren't enough, (or more complex directory layouts inside need to be created or shared across multiple units)
-
-We should use `StateDirectory`, `RuntimeDirectory` and `ConfigurationDirectory` where possible, but sometimes it's not enough (when files are shared between multiple units, symlinks needed to be set up, custom permissions etc.
+@hdgarrood, it makes little sense for Nixpkgs to try and build packages in an environment other than Nixpkgs. It is no doubt possible to create a Nix expression that builds your package in an environment which you defined, but such a build is not going to make it into Nixpkgs itself. That would have to be user-supported build, e.g in the form of an overlay.
