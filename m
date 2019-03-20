@@ -1,15 +1,15 @@
-From: "luzpaz" <luzpaz@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] netcdf,hdf{4,5}: updates
-Date: Tue, 19 Mar 2019 18:47:14 +0000
-Message-ID: <56830.c474521128@nixpkgs.nixlore.dev>
-In-Reply-To: <56830@nixpkgs.nixlore.dev>
-References: <56830@nixpkgs.nixlore.dev>
+Subject: Re: Request for new package: vimpager
+Date: Wed, 20 Mar 2019 04:37:07 +0000
+Message-ID: <56768.c474681644@nixpkgs.nixlore.dev>
+In-Reply-To: <56768@nixpkgs.nixlore.dev>
+References: <56768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56830#issuecomment-474521128
-X-GitHub-Login: luzpaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56768#issuecomment-474681644
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dtzWill Looks like there were some CI test failures
+nvimpager and vimpager are separate and distinct projects. I use both depending on the box. It'd be nice to add both to nixpkgs.
