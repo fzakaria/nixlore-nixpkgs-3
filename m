@@ -1,73 +1,66 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] dune: move into ocamlPackages
-Date: Wed, 20 Mar 2019 11:05:55 +0000
-Message-ID: <57953.patch.418437e4b8a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ocamlPackages.zmq: use buildDunePackage
+Date: Wed, 20 Mar 2019 11:05:56 +0000
+Message-ID: <57953.patch.272b7cd62581@nixpkgs.nixlore.dev>
 In-Reply-To: <57953@nixpkgs.nixlore.dev>
 References: <57953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57953/commits/418437e4b8a05c87dc88dfa98f264d6436c0759a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57953/commits/272b7cd62581b99475300b6116189144230ae338
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/ocaml/dune/default.nix | 6 +++---
- pkgs/top-level/all-packages.nix               | 2 +-
- pkgs/top-level/ocaml-packages.nix             | 2 ++
- 3 files changed, 6 insertions(+), 4 deletions(-)
+ .../development/ocaml-modules/zmq/default.nix | 28 ++++++-------------
+ 1 file changed, 8 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/development/tools/ocaml/dune/default.nix b/pkgs/development/tools/ocaml/dune/default.nix
-index be7a488e96e8..80aeb17bef31 100644
---- a/pkgs/development/tools/ocaml/dune/default.nix
-+++ b/pkgs/development/tools/ocaml/dune/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, ocamlPackages, opaline }:
-+{ stdenv, fetchurl, ocaml, findlib, opaline }:
+diff --git a/pkgs/development/ocaml-modules/zmq/default.nix b/pkgs/development/ocaml-modules/zmq/default.nix
+index bb16ac46f991..2a1864093719 100644
+--- a/pkgs/development/ocaml-modules/zmq/default.nix
++++ b/pkgs/development/ocaml-modules/zmq/default.nix
+@@ -1,15 +1,8 @@
+-{ stdenv, fetchFromGitHub, ocaml, findlib, dune, czmq, stdint }:
++{ lib, fetchFromGitHub, buildDunePackage, czmq, stdint }:
  
- stdenv.mkDerivation rec {
-   name = "dune-${version}";
-@@ -8,7 +8,7 @@ stdenv.mkDerivation rec {
-     sha256 = "1lbgnmzdgb3cp2k2wfhhm5zwlm6dbipab49lh308y2qmh1q6yk6a";
-   };
+-if !stdenv.lib.versionAtLeast ocaml.version "4.03"
+-then throw "zmq is not available for OCaml ${ocaml.version}"
+-else
+-
+-let __dune = dune; in
+-let dune = __dune.override { ocamlPackages = { inherit ocaml findlib; }; };
+-in
+-
+-stdenv.mkDerivation rec {
+-  name = "ocaml${ocaml.version}-zmq-${version}";
++buildDunePackage rec {
++  minimumOCamlVersion = "4.03";
++  pname = "zmq";
+   version = "20180726";
+   src = fetchFromGitHub {
+     owner = "issuu";
+@@ -22,19 +15,14 @@ stdenv.mkDerivation rec {
+     ./ocaml-zmq-issue43.patch
+   ];
  
--  buildInputs = with ocamlPackages; [ ocaml findlib ];
-+  buildInputs = [ ocaml findlib ];
+-  buildInputs = [ ocaml findlib dune czmq ];
++  buildInputs = [ czmq ];
  
-   buildFlags = "release";
+   propagatedBuildInputs = [ stdint ];
  
-@@ -25,6 +25,6 @@ stdenv.mkDerivation rec {
-     description = "A composable build system";
-     maintainers = [ stdenv.lib.maintainers.vbgl ];
-     license = stdenv.lib.licenses.mit;
--    inherit (ocamlPackages.ocaml.meta) platforms;
-+    inherit (ocaml.meta) platforms;
+-  buildPhase = "dune build -p zmq";
+-
+-  inherit (dune) installPhase;
+-
+-  meta = with stdenv.lib; {
++  meta = {
+     description = "ZeroMQ bindings for OCaml";
+-    license     = licenses.mit;
+-    maintainers = with maintainers; [ akavel ];
++    license     = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ akavel ];
+     inherit (src.meta) homepage;
+-    inherit (ocaml.meta) platforms;
    };
  }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 90daabcf890f..369a57ebbfb9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1345,7 +1345,7 @@ in
- 
-   dtrx = callPackage ../tools/compression/dtrx { };
- 
--  dune = callPackage ../development/tools/ocaml/dune { };
-+  inherit (ocamlPackages) dune;
- 
-   duperemove = callPackage ../tools/filesystems/duperemove { };
- 
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 46a00b698e34..526abad52d6b 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -223,6 +223,8 @@ let
- 
-     dtoa = callPackage ../development/ocaml-modules/dtoa { };
- 
-+    dune = callPackage ../development/tools/ocaml/dune { };
-+
-     earley = callPackage ../development/ocaml-modules/earley { };
- 
-     earley_ocaml = callPackage ../development/ocaml-modules/earley_ocaml { };
