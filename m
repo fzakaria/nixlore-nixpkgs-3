@@ -1,21 +1,30 @@
-From: "justinwoo" <justinwoo@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] purescript: fix purescript derivation using easy-purescript-nix
-Date: Wed, 20 Mar 2019 13:46:13 +0000
-Message-ID: <57927.rc267344497@nixpkgs.nixlore.dev>
-In-Reply-To: <57927.rc267338730@nixpkgs.nixlore.dev>
-References: <57927@nixpkgs.nixlore.dev> <57927.rc267338730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] octave: Try to use build with Qt5
+Date: Wed, 20 Mar 2019 13:48:28 +0000
+Message-ID: <57950.c474836718@nixpkgs.nixlore.dev>
+In-Reply-To: <57950@nixpkgs.nixlore.dev>
+References: <57950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57927#discussion_r267344497
-X-GitHub-Login: justinwoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57950#issuecomment-474836718
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/purescript/purescript/default.nix b/pkgs/development/compilers/purescript/purescript/default.nix
-> @@ -0,0 +1,53 @@
-> +{ pkgs ? import <nixpkgs> {} }:
-> +
-> +# from justinwoo/easy-purescript-nix
+@matthiasbeyer I can build octave from your PR.
 
-I plan to maintain my own repo but upstream these changes regularly, so should I just keep this here?
+And, as for many qt5 applications, I need to intsall it properly before I can run it:
+
+```bash
+$ git checkout pr/57950
+$ nix-build -A octaveFull
+[…]
+$ ./result/bin/octave
+[1]    3887 abort      ./result/bin/octave
+$ octave
+command not found: ocatve
+$ nix-env -i ./result
+$ octave --gui
+[octave gui launched here]
+```
