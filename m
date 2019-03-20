@@ -1,17 +1,15 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/46] tree-wide: nixos: /var/run -> /run
-Date: Tue, 19 Mar 2019 23:06:56 +0000
-Message-ID: <51918.c474618728@nixpkgs.nixlore.dev>
-In-Reply-To: <51918@nixpkgs.nixlore.dev>
-References: <51918@nixpkgs.nixlore.dev>
+Subject: Re: NixOS 18.09: Stable nvidia drivers not compatible with RTX 2070
+Date: Wed, 20 Mar 2019 13:13:14 +0000
+Message-ID: <51768.c474822536@nixpkgs.nixlore.dev>
+In-Reply-To: <51768@nixpkgs.nixlore.dev>
+References: <51768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51918#issuecomment-474618728
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51768#issuecomment-474822536
+X-GitHub-Login: matthew-piziak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased this and removed conflicting kubernetes commit, as the kubernetes module is now already using `/run`.
-
-What can I do to move this forward?
+@tdbgamer When I tried to apply those snippets I got `error: attribute 'stable_410' missing`.
