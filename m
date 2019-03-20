@@ -1,23 +1,23 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unifiStable: 5.10.19 -> 5.10.20
-Date: Wed, 20 Mar 2019 22:27:09 +0000
-Message-ID: <57989.rc267571642@nixpkgs.nixlore.dev>
-In-Reply-To: <57989.patch.76a9d62b4a17@nixpkgs.nixlore.dev>
-References: <57989@nixpkgs.nixlore.dev> <57989.patch.76a9d62b4a17@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [19.03] haskellPackages.arbtt: 0.10.1 -> 0.10.2
+Date: Wed, 20 Mar 2019 22:28:21 +0000
+Message-ID: <57874.rc267571952@nixpkgs.nixlore.dev>
+In-Reply-To: <57874.rc267567775@nixpkgs.nixlore.dev>
+References: <57874@nixpkgs.nixlore.dev> <57874.rc267567775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57989#discussion_r267571642
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57874#discussion_r267571952
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/unifi/default.nix b/pkgs/servers/unifi/default.nix
-> @@ -35,7 +35,7 @@ let
->        description = "Controller for Ubiquiti UniFi access points";
->        license = licenses.unfree;
->        platforms = platforms.unix;
-> -      maintainers = with maintainers; [ erictapen ];
-> +      maintainers = with maintainers; [ bachp 0x4A6F ];
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1156,7 +1156,22 @@ self: super: {
+>  
+>    xmonad-extras = doJailbreak super.xmonad-extras;
+>  
+> -  arbtt = doJailbreak super.arbtt;
+> +  arbtt = overrideCabal super.arbtt (drv: {
 
-This should be [ ... maintainers."0x4A6F" ]
+If we ever re-generate it, the new file will contain the update that you're merging here ... so in this case the manual edit is fine. It would not be fine in `master`, though.
