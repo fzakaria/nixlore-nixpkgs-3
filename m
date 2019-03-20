@@ -1,33 +1,32 @@
 From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] unfiStable: 5.10.19 -> 5.10.20
-Date: Wed, 20 Mar 2019 21:11:33 +0000
-Message-ID: <57989.patch.26c76d58c3a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] unifi: replace erictapen as maintainer
+Date: Wed, 20 Mar 2019 21:11:34 +0000
+Message-ID: <57989.patch.76a9d62b4a17@nixpkgs.nixlore.dev>
 In-Reply-To: <57989@nixpkgs.nixlore.dev>
 References: <57989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57989/commits/26c76d58c3a67f96152c67b33ab32a368a5c23d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57989/commits/76a9d62b4a17bbccb8367a4a9ba08958119be9ef
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Replace @erictapen by @0x4A6F as maintainer of the unifi package.
 ---
- pkgs/servers/unifi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/unifi/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/servers/unifi/default.nix b/pkgs/servers/unifi/default.nix
-index 1e9ce4a232b0..e050c4c9fb9d 100644
+index e050c4c9fb9d..33f7783b911a 100644
 --- a/pkgs/servers/unifi/default.nix
 +++ b/pkgs/servers/unifi/default.nix
-@@ -49,8 +49,8 @@ in rec {
+@@ -35,7 +35,7 @@ let
+       description = "Controller for Ubiquiti UniFi access points";
+       license = licenses.unfree;
+       platforms = platforms.unix;
+-      maintainers = with maintainers; [ erictapen ];
++      maintainers = with maintainers; [ "0x4A6F" ];
+     };
    };
  
-   unifiStable = generic {
--    version = "5.10.19";
--    sha256  = "01ylf11z4f86qrw9x0fn1mnxkb8iw0p2kslp7vgxgjp0i3mg3f2q";
-+    version = "5.10.20";
-+    sha256  = "1zfgwvw7biy8ynrd00invkfv7g2szb482h16aag4ws92x0r376v6";
-   };
- 
-   unifiTesting = unifiStable;
