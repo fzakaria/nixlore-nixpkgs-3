@@ -1,17 +1,17 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] switch users of "gnupg1" to plain "gnupg"
-Date: Wed, 20 Mar 2019 19:34:31 +0000
-Message-ID: <57982.c474996128@nixpkgs.nixlore.dev>
-In-Reply-To: <57982@nixpkgs.nixlore.dev>
-References: <57982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_{7,8}.compiler-rt: update crtbegin-and-end.patch
+Date: Wed, 20 Mar 2019 19:41:49 +0000
+Message-ID: <57980.c474998637@nixpkgs.nixlore.dev>
+In-Reply-To: <57980@nixpkgs.nixlore.dev>
+References: <57980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57982#issuecomment-474996128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57980#issuecomment-474998637
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice work! I am glad people are handling these. I would consider moving gnupg1 to aliases.nix if possible.
+Could you try using the upstream patch from here: https://reviews.llvm.org/D28791
 
-Another one that I've wanted to rename is mesa_noglu (should just be mesa).
+The PR was updated to use stdint.h instead of inttypes.h which was the only difference
