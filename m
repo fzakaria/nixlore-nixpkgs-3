@@ -1,37 +1,36 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.fonttools: 3.38.0 -> 3.39.0
-Date: Wed, 20 Mar 2019 00:47:43 +0000
-Message-ID: <57934.patch.e82bf9294224@nixpkgs.nixlore.dev>
-In-Reply-To: <57934@nixpkgs.nixlore.dev>
-References: <57934@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] electron{,-3}: 2019-03 updates
+Date: Wed, 20 Mar 2019 00:49:41 +0000
+Message-ID: <57935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57934/commits/e82bf929422406b9342b5931d515d165c017f282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57935
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/fonttools/fonttools/releases/tag/3.39.0
----
- pkgs/development/python-modules/fonttools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/fonttools/default.nix b/pkgs/development/python-modules/fonttools/default.nix
-index db7801690836..2db42395186b 100644
---- a/pkgs/development/python-modules/fonttools/default.nix
-+++ b/pkgs/development/python-modules/fonttools/default.nix
-@@ -8,11 +8,11 @@
- 
- buildPythonPackage rec {
-   pname = "fonttools";
--  version = "3.38.0";
-+  version = "3.39.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "12ripk3s7skgxr1bs9r8n13r94ym3s8iir7ivfixls9fa4dabmlh";
-+    sha256 = "0hgv83b4nhk2bl33xa41x0xvsl2b138p974ywkglzckp1123a7z2";
-     extension = "zip";
-   };
- 
+(not that monthly is the desired update frequency,
+just happens to have been about that for me :))
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57935
+base-commit: 419fbda8d9c4b0b591e7edf8c32dd4736f12ddee
