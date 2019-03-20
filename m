@@ -1,37 +1,42 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "betaboon" <betaboon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nvidia_x11: 418.43 -> 418.56
-Date: Wed, 20 Mar 2019 22:21:53 +0000
-Message-ID: <57991.patch.928d51a9cbb3@nixpkgs.nixlore.dev>
-In-Reply-To: <57991@nixpkgs.nixlore.dev>
-References: <57991@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] elk: 6.5.1 -> 6.6.2
+Date: Wed, 20 Mar 2019 22:25:09 +0000
+Message-ID: <57992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57991/commits/928d51a9cbb3fee296da23fe297737147eb9bb05
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57992
+X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/nvidia-x11/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
+https://www.elastic.co/guide/en/elasticsearch/reference/6.6/release-notes-6.6.2.html
+https://www.elastic.co/guide/en/logstash/6.6/logstash-6-6-2.html
+https://www.elastic.co/guide/en/kibana/6.6/release-notes-6.6.2.html
+https://www.elastic.co/guide/en/beats/libbeat/6.6/release-notes-6.6.2.html
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index c729a35925fc..13b645c80891 100644
---- a/pkgs/os-specific/linux/nvidia-x11/default.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
-@@ -22,10 +22,10 @@ rec {
-   beta = stable;
- 
-   stable_418 = generic {
--    version = "418.43";
--    sha256_64bit = "0zrjd8wfc8cknfwiyy3llsnn1mympfxxszz7gzakncp3vs1jrghq";
--    settingsSha256 = "1rzxxn7nrhwndl2lgjakxi0rblfkqjyl1n70fl7rcs6g75mi1qsq";
--    persistencedSha256 = "14m4x5r0yc23sg4xx523ccfpxsr6dgm2n3xy9zdibl1cpzz50ikc";
-+    version = "418.56";
-+    sha256_64bit = "1cg7927g5ml1rwgpydlrjzr55gza5dfkqkch29bbarpzd7dh0mf4";
-+    settingsSha256 = "1dai4dh6g3arkgicbjwhfr948i1xc13a7s0xcgalan0pn5zd56z6";
-+    persistencedSha256 = "1r13jjpqg9ri5mw633k01dq2ivblc8nrbsnh7709v1xibaydwnhn";
-   };
- 
-   # Last one supporting x86
+###### Things done
+
+The following tests succeed on my system:
+
+* $ nix-build nixos/tests/elk.nix -A ELK-6
+* $ NIXPKGS_ALLOW_UNFREE=1 nix-build nixos/tests/elk.nix -A ELK-6 --arg enableUnfree true
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57992
+base-commit: a61b989900a39551d8b6ecc306d023508141b5bc
