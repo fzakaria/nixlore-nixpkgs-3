@@ -1,66 +1,33 @@
-From: =?utf-8?q?Dominik_Xaver_H=C3=B6rl?= <hoe.dom@gmx.de>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/redshift: add earlyStartup option
-Date: Wed, 20 Mar 2019 16:30:41 +0000
-Message-ID: <57975.patch.81e39a13f35b@nixpkgs.nixlore.dev>
-In-Reply-To: <57975@nixpkgs.nixlore.dev>
-References: <57975@nixpkgs.nixlore.dev>
+Subject: Re: buildPythonPackage sets LANG unconditionally
+Date: Wed, 20 Mar 2019 16:32:55 +0000
+Message-ID: <57911.c474917206@nixpkgs.nixlore.dev>
+In-Reply-To: <57911@nixpkgs.nixlore.dev>
+References: <57911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57975/commits/81e39a13f35b98d5564a5e7313554128af4aacb1
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57911#issuecomment-474917206
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/x11/redshift.nix | 20 ++++++++++++++++++--
- 1 file changed, 18 insertions(+), 2 deletions(-)
+>At present, this locale does not appear to exist on NixOS (unstable).
 
-diff --git a/nixos/modules/services/x11/redshift.nix b/nixos/modules/services/x11/redshift.nix
-index bc1d40000fb5..c1d2df9a68fb 100644
---- a/nixos/modules/services/x11/redshift.nix
-+++ b/nixos/modules/services/x11/redshift.nix
-@@ -141,6 +141,16 @@ in {
-         <command>redshift</command>.
-       '';
-     };
-+
-+    earlyStartup = mkOption {
-+      type = types.bool;
-+      default = false;
-+      description = ''
-+        Start redshift before the graphical interface is up.
-+        This will automatically set the method to "drm".
-+      '';
-+    };
-+
-   };
- 
-   config = mkIf cfg.enable {
-@@ -159,6 +169,8 @@ in {
- 
-     services.geoclue2.enable = mkIf (cfg.provider == "geoclue2") true;
- 
-+    services.redshift.method = mkIf cfg.earlyStartup "drm";
-+
-     systemd.user.services.redshift = 
-     let
-       allOptions = {
-@@ -180,11 +192,15 @@ in {
-         };
-       configFile = lib.generators.toINI {}
-       ( lib.filterAttrsRecursive (n: v: v != null) allOptions );
-+      target =
-+        if cfg.earlyStartup
-+        then "basic.target"
-+        else "graphical-session.target";
-    in
-     {
-       description = "Redshift colour temperature adjuster";
--      wantedBy = [ "graphical-session.target" ];
--      partOf = [ "graphical-session.target" ];
-+      wantedBy = [ target ];
-+      partOf = [ target ];
-       serviceConfig = {
-         ExecStart = ''
-           ${cfg.package}/bin/redshift \
+Quite sure this is due to https://github.com/NixOS/nixpkgs/issues/57974, and we should fix that.
+
+> When developing Python modules, it's natural to use nix-shell, which (because buildPythonPackage inherits this LANG) changes the locale from the developer's normal one.
+
+`nix-shell` is supposed to create an environment that resembles the `nix-build` environment as much as possible. Therefore, that can indeed change your locale settings.
+
+> Is this necessary for all Python packages or just the interpreter? 
+
+It is needed for a significant amount of Python 3 packages. At first I was hesitant to including this in `buildPythonPackage`, but especially now with Python 3.7 I think it should.
+
+> Why is it sufficient for this to happen at build time and not at runtime too?
+
+By default `stdenv.mkDerivation` exports `C` locale, but as mentioned many packages on Python 3 require a UTF-8 locale. Users typically have a UTF-8 language during run-time already.
+
+> Is it OK for nix-shell to alter the developer's LANG
+
+Yes, it should resemble the build environment. If you only want to use a tool/environment (e.g. using `nix-shell -p`) then use `nix run` instead.
