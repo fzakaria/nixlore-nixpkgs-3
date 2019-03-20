@@ -1,40 +1,41 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nlohmann_json: 3.5.0 -> 3.6.1
-Date: Wed, 20 Mar 2019 14:55:54 +0000
-Message-ID: <57969@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nlohmann_json: 3.5.0 -> 3.6.0
+Date: Wed, 20 Mar 2019 14:55:55 +0000
+Message-ID: <57969.patch.5b30801441ed@nixpkgs.nixlore.dev>
+In-Reply-To: <57969@nixpkgs.nixlore.dev>
+References: <57969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57969/commits/5b30801441ed4294775b071c44d0889d6fe1d672
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://github.com/nlohmann/json/releases/tag/v3.6.0
-
-Note when building, since I was surprised:
-* source tarball is 113MB, 258MB unpacked
-* testing takes a bit, mostly on a single test
-  * if it's the unicode test, then just wait, it's not stuck just thorough :)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/nlohmann_json/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/57969
-base-commit: de0612c46cf17a368e92eaac91fd94affbe36488
+diff --git a/pkgs/development/libraries/nlohmann_json/default.nix b/pkgs/development/libraries/nlohmann_json/default.nix
+index eb737c0757d9..edc766f65e4e 100644
+--- a/pkgs/development/libraries/nlohmann_json/default.nix
++++ b/pkgs/development/libraries/nlohmann_json/default.nix
+@@ -2,14 +2,14 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "nlohmann_json-${version}";
+-  version = "3.5.0";
++  pname = "nlohmann_json";
++  version = "3.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "nlohmann";
+     repo = "json";
+     rev = "v${version}";
+-    sha256 = "1jq522d48bvfrxr4f6jnijwx2dwqfb8w9k636j4kxlg1hka27lji";
++    sha256 = "11dfv31prfiaxxdv8ypnya4a953hqq2k94nbxl0v4qlfbsyipil3";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
