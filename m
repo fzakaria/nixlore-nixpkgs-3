@@ -1,35 +1,39 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qemu: apply CVE-2019-3812 patch
-Date: Wed, 20 Mar 2019 10:59:37 +0000
-Message-ID: <57952.patch.d68f824426e3@nixpkgs.nixlore.dev>
-In-Reply-To: <57952@nixpkgs.nixlore.dev>
-References: <57952@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] dune: move into ocamlPackages
+Date: Wed, 20 Mar 2019 11:05:54 +0000
+Message-ID: <57953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57952/commits/d68f824426e3d0580eb323c8bdfe90f31efc7e6a
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57953
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c7d7c6fc416f15264ee5fb0673e4453e2d07aea9)
----
- pkgs/applications/virtualization/qemu/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-index bbb2a099666b..9dcd5b98dd30 100644
---- a/pkgs/applications/virtualization/qemu/default.nix
-+++ b/pkgs/applications/virtualization/qemu/default.nix
-@@ -73,6 +73,11 @@ stdenv.mkDerivation rec {
-   patches = [
-     ./no-etc-install.patch
-     ./fix-qemu-ga.patch
-+    (fetchpatch {
-+      name = "CVE-2019-3812.patch";
-+      url = "https://git.qemu.org/?p=qemu.git;a=patch;h=b05b267840515730dbf6753495d5b7bd8b04ad1c";
-+      sha256 = "03a5vc5wvirbyi5r8kb2r4m2w6f1zmh9bqsr2psh4pblwar0nf55";
-+    })
-   ] ++ optional nixosTestRunner ./force-uid0-on-9p.patch
-     ++ optional pulseSupport ./fix-hda-recording.patch
-     ++ optionals stdenv.hostPlatform.isMusl [
+Dune is both a program and a library (hence tied to a specific OCaml version).
+
+This seems to be the best known solution for packages using this library at build time.
+
+Ping @Zimmi48
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57953
+base-commit: f2f577cda9a4418c498256e2db8e039a90a3532d
