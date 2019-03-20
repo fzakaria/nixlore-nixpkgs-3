@@ -1,25 +1,36 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libreoffice-6.1.5.2 is broken (fails to open any files)
-Date: Wed, 20 Mar 2019 15:52:37 +0000
-Message-ID: <57957.c474897276@nixpkgs.nixlore.dev>
-In-Reply-To: <57957@nixpkgs.nixlore.dev>
-References: <57957@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] monitoring-plugins: compile missing mysql, ldap, dig, procs, and dbi executables
+Date: Wed, 20 Mar 2019 16:12:22 +0000
+Message-ID: <57973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57957#issuecomment-474897276
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57973
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->As for uploading test case, even converting an empty file with unicode in it to ODT fails:
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/issues/57919
 
-1. Thanks for the test script
+I haven't actually confirmed the new binaries perform as expected, but I did run them all with the `--help` flag and they executed.
 
-2.
->$ touch 'name with цырылиц.txt'
->$ libreoffice --headless --convert-to odt 'name with цырылиц.txt'
+###### Things done
 
-Works for me (and my initial test was by conincidence with a file with a name in Russian)
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-3. Do I understand correctly that a freshly created user with a en_US.UTF-8 locale gets the same problem?
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57973
+base-commit: de0612c46cf17a368e92eaac91fd94affbe36488
