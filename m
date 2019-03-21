@@ -1,34 +1,39 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] pythonPackages: multiple fixes
-Date: Thu, 21 Mar 2019 12:08:16 +0000
-Message-ID: <58035@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] python.pkgs.envs: fix build
+Date: Thu, 21 Mar 2019 12:08:17 +0000
+Message-ID: <58035.patch.76bfc09ff340@nixpkgs.nixlore.dev>
+In-Reply-To: <58035@nixpkgs.nixlore.dev>
+References: <58035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58035/commits/76bfc09ff3403fa23f0837e4f43645fd8c72338e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#56826
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/envs/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58035
-base-commit: 6e982c4c328835d50a2261f95bffb2c21d4652f7
+diff --git a/pkgs/development/python-modules/envs/default.nix b/pkgs/development/python-modules/envs/default.nix
+index e39292049da0..600cb3b0320e 100644
+--- a/pkgs/development/python-modules/envs/default.nix
++++ b/pkgs/development/python-modules/envs/default.nix
+@@ -1,5 +1,6 @@
+ { lib, buildPythonPackage, fetchPypi
+-, click, jinja2, terminaltables }:
++, mock, jinja2, click, terminaltables
++}:
+ 
+ buildPythonPackage rec {
+   pname = "envs";
+@@ -10,7 +11,7 @@ buildPythonPackage rec {
+     sha256 = "ccf5cd85ddb8ed335e39ed8a22e0d23658f5a6d7da430f225e6f750c6f50ae42";
+   };
+ 
+-  checkInputs = [ click jinja2 terminaltables ];
++  checkInputs = [ mock jinja2 click terminaltables ];
+ 
+   meta = with lib; {
+     description = "Easy access to environment variables from Python";
