@@ -1,55 +1,24 @@
-From: "Michael Eden" <themichaeleden@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] polkit: optional introspection and cross compilation fixes
-Date: Thu, 21 Mar 2019 15:05:00 +0000
-Message-ID: <58052.patch.c9e9b2a5a568@nixpkgs.nixlore.dev>
-In-Reply-To: <58052@nixpkgs.nixlore.dev>
-References: <58052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pythonPackages: multiple fixes
+Date: Thu, 21 Mar 2019 15:07:15 +0000
+Message-ID: <58035.rc267803582@nixpkgs.nixlore.dev>
+In-Reply-To: <58035.rc267733517@nixpkgs.nixlore.dev>
+References: <58035@nixpkgs.nixlore.dev> <58035.rc267733517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58052/commits/c9e9b2a5a5683625232c62dbc5250050d9d8bf1e
-X-GitHub-Login: illegalprime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58035#discussion_r267803582
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/polkit/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/development/python-modules/pytest-server-fixtures/default.nix b/pkgs/development/python-modules/pytest-server-fixtures/default.nix
+> @@ -11,8 +11,8 @@ buildPythonPackage rec {
+>      sha256 = "c89f9532f62cf851489082ece1ec692b6ed5b0f88f20823bea25e2a963ebee8f";
+>    };
+>  
+> -  buildInputs = [ pytest ];
+> -  propagatedBuildInputs = [ setuptools-git pytest-shutil pytest-fixture-config psutil requests future ];
+> +  buildInputs = [ pytest_3 ];
 
-diff --git a/pkgs/development/libraries/polkit/default.nix b/pkgs/development/libraries/polkit/default.nix
-index 737a9a5badf2..f47d2713f1a4 100644
---- a/pkgs/development/libraries/polkit/default.nix
-+++ b/pkgs/development/libraries/polkit/default.nix
-@@ -2,6 +2,7 @@
- , intltool, spidermonkey_52 , gobject-introspection, libxslt, docbook_xsl, dbus
- , docbook_xml_dtd_412, gtk-doc, coreutils
- , useSystemd ? stdenv.isLinux, systemd
-+, withGnome ? true
- , doCheck ? stdenv.isLinux
- }:
- 
-@@ -42,11 +43,12 @@ stdenv.mkDerivation rec {
-   outputs = [ "bin" "dev" "out" ]; # small man pages in $bin
- 
-   nativeBuildInputs =
--    [ gtk-doc pkgconfig autoreconfHook intltool gobject-introspection perl ]
-+    [ glib gtk-doc pkgconfig intltool perl ]
-     ++ [ libxslt docbook_xsl docbook_xml_dtd_412 ]; # man pages
-   buildInputs =
--    [ glib expat pam spidermonkey_52 gobject-introspection ]
--    ++ stdenv.lib.optional useSystemd systemd;
-+    [ glib expat pam spidermonkey_52 ]
-+    ++ stdenv.lib.optional useSystemd systemd
-+    ++ stdenv.lib.optional withGnome gobject-introspection;
- 
-   NIX_CFLAGS_COMPILE = " -Wno-deprecated-declarations "; # for polkit 0.114 and glib 2.56
- 
-@@ -73,7 +75,7 @@ stdenv.mkDerivation rec {
-     "--with-systemdsystemunitdir=$(out)/etc/systemd/system"
-     "--with-polkitd-user=polkituser" #TODO? <nixos> config.ids.uids.polkituser
-     "--with-os-type=NixOS" # not recognized but prevents impurities on non-NixOS
--    "--enable-introspection"
-+    (if withGnome then "--enable-introspection" else "--disable-introspection")
-   ] ++ stdenv.lib.optional (!doCheck) "--disable-test";
- 
-   makeFlags = "INTROSPECTION_GIRDIR=$(out)/share/gir-1.0 INTROSPECTION_TYPELIBDIR=$(out)/lib/girepository-1.0";
+I think that's more of a hassle than it's worth because we'd have to vendor the patch.
