@@ -1,24 +1,35 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "illegalprime" <illegalprime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pythonPackages: multiple fixes
-Date: Thu, 21 Mar 2019 15:07:15 +0000
-Message-ID: <58035.rc267803582@nixpkgs.nixlore.dev>
-In-Reply-To: <58035.rc267733517@nixpkgs.nixlore.dev>
-References: <58035@nixpkgs.nixlore.dev> <58035.rc267733517@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libatasmart: add build time cc
+Date: Thu, 21 Mar 2019 15:08:04 +0000
+Message-ID: <58053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58035#discussion_r267803582
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58053
+X-GitHub-Login: illegalprime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytest-server-fixtures/default.nix b/pkgs/development/python-modules/pytest-server-fixtures/default.nix
-> @@ -11,8 +11,8 @@ buildPythonPackage rec {
->      sha256 = "c89f9532f62cf851489082ece1ec692b6ed5b0f88f20823bea25e2a963ebee8f";
->    };
->  
-> -  buildInputs = [ pytest ];
-> -  propagatedBuildInputs = [ setuptools-git pytest-shutil pytest-fixture-config psutil requests future ];
-> +  buildInputs = [ pytest_3 ];
+###### Motivation for this change
 
-I think that's more of a hassle than it's worth because we'd have to vendor the patch.
+this library needs a build-time cc to compile tools during build, with this cross compilation is possible.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58053
+base-commit: 6e982c4c328835d50a2261f95bffb2c21d4652f7
