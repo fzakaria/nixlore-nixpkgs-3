@@ -1,15 +1,35 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libpqxx: 6.3.3 -> 6.4.1
-Date: Thu, 21 Mar 2019 04:48:57 +0000
-Message-ID: <57968.c475112372@nixpkgs.nixlore.dev>
-In-Reply-To: <57968@nixpkgs.nixlore.dev>
-References: <57968@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.pyhepmc: fix build
+Date: Thu, 21 Mar 2019 04:50:13 +0000
+Message-ID: <58003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57968#issuecomment-475112372
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58003
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build hydra
+###### Motivation for this change
+
+Fixes build after 03fb64255618e1c5f85731b36d86a93ff2718185
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58003
+base-commit: cb2d160f25421106cebbfa1d4aa5a9c11a8459f8
