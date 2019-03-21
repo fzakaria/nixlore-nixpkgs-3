@@ -1,33 +1,33 @@
-From: "Michael Eden" <themichaeleden@gmail.com>
+From: "LinArcX" <LinArcX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nss: move CPU_ARCH and OS_TEST to cross comp
-Date: Thu, 21 Mar 2019 17:23:02 +0000
-Message-ID: <58063.patch.6261601b0000@nixpkgs.nixlore.dev>
-In-Reply-To: <58063@nixpkgs.nixlore.dev>
-References: <58063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] la-capitaine-icon-theme: init at 0.6.1
+Date: Thu, 21 Mar 2019 17:35:19 +0000
+Message-ID: <58064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58063/commits/6261601b00001f88ec03cb33f745d000a47f5286
-X-GitHub-Login: illegalprime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58064
+X-GitHub-Login: LinArcX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/nss/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/nss/default.nix b/pkgs/development/libraries/nss/default.nix
-index 5e562dd4145a..e00c62709173 100644
---- a/pkgs/development/libraries/nss/default.nix
-+++ b/pkgs/development/libraries/nss/default.nix
-@@ -59,9 +59,9 @@ in stdenv.mkDerivation rec {
-     "USE_SYSTEM_ZLIB=1"
-     "NSS_USE_SYSTEM_SQLITE=1"
-     "NATIVE_CC=${buildPackages.stdenv.cc}/bin/cc"
-+  ] ++ stdenv.lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) [
-     "OS_TEST=${cpu}"
-     "CPU_ARCH=${cpu}"
--  ] ++ stdenv.lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) [
-     "CROSS_COMPILE=1"
-     "NSS_DISABLE_GTESTS=1" # don't want to build tests when cross-compiling
-   ] ++ stdenv.lib.optional stdenv.is64bit "USE_64=1"
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58064
+base-commit: fd26b05c07d8f44cf484fcf898d7af73c3b13b57
