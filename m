@@ -1,60 +1,38 @@
-From: "Clemens Fruhwirth" <clemens@endorphin.org>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Create texmf-local directory separate from texmf-dist.
-Date: Thu, 21 Mar 2019 11:03:31 +0000
-Message-ID: <58030.patch.5ff723b77e90@nixpkgs.nixlore.dev>
-In-Reply-To: <58030@nixpkgs.nixlore.dev>
-References: <58030@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] elasticsearch-curator: add top-level package using older click
+Date: Thu, 21 Mar 2019 11:13:09 +0000
+Message-ID: <58031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58030/commits/5ff723b77e9059745274e35091a500e7660f531d
-X-GitHub-Login: clefru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58031
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Motivated by https://github.com/NixOS/nixpkgs/issues/58026
----
- pkgs/tools/typesetting/tex/texlive/combine.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+###### Motivation for this change
+closes #58023
 
-diff --git a/pkgs/tools/typesetting/tex/texlive/combine.nix b/pkgs/tools/typesetting/tex/texlive/combine.nix
-index 7a06689c5e66..1a0a9b877bfe 100644
---- a/pkgs/tools/typesetting/tex/texlive/combine.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/combine.nix
-@@ -87,7 +87,8 @@ in buildEnv {
-     export TEXMFSYSVAR="$out/share/texmf-var"
-     export PERL5LIB="$out/share/texmf/scripts/texlive"
-   '' +
--    # patch texmf-{dist,local} -> texmf to be sure
-+    # patch texmf-dist  -> $out/share/texmf
-+    # patch texmf-local -> $out/share/texmf-local
-     # TODO: perhaps do lua actions?
-     # tried inspiration from install-tl, sub do_texmf_cnf
-   ''
-@@ -99,8 +100,7 @@ in buildEnv {
-         rm ./texmfcnf.lua
-         sed \
-           -e 's,texmf-dist,texmf,g' \
--          -e 's,texmf-local,texmf,g' \
--          -e "s,\(TEXMFLOCAL[ ]*=[ ]*\)[^\,]*,\1\"$out/share/texmf\",g" \
-+          -e "s,\(TEXMFLOCAL[ ]*=[ ]*\)[^\,]*,\1\"$out/share/texmf-local\",g" \
-           -e "s,\$SELFAUTOLOC,$out,g" \
-           -e "s,selfautodir:/,$out/share/,g" \
-           -e "s,selfautodir:,$out/share/,g" \
-@@ -116,7 +116,6 @@ in buildEnv {
-       rm ./texmf.cnf
-       sed \
-         -e 's,texmf-dist,texmf,g' \
--        -e 's,texmf-local,texmf,g' \
-         -e "s,\$SELFAUTOLOC,$out,g" \
-         -e "s,\$SELFAUTODIR,$out/share,g" \
-         -e "s,\$SELFAUTOPARENT,$out/share,g" \
-@@ -126,6 +125,8 @@ in buildEnv {
- 
-       patchCnfLua "./texmfcnf.lua"
- 
-+      mkdir $out/share/texmf-local
-+
-       rm updmap.cfg
-     )
-   '' +
+I'm not sure if this warrants a mention in the release notes.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @johanot @srhb @basvandijk
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58031
+base-commit: 9dcc876b37cafe70296d6b138638e878ad505d94
