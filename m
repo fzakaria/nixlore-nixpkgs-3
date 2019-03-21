@@ -1,34 +1,58 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/zsh: move zsh setopt
-Date: Thu, 21 Mar 2019 06:52:37 +0000
-Message-ID: <58012@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/zsh: move zsh setopt
+Date: Thu, 21 Mar 2019 06:52:38 +0000
+Message-ID: <58012.patch.82ad143a5123@nixpkgs.nixlore.dev>
+In-Reply-To: <58012@nixpkgs.nixlore.dev>
+References: <58012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58012/commits/82ad143a5123b754c2f77b729690b86ad35553f4
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-When installing the oh-my-zsh plugin, it additionally sets its setopt parameters. This PR transfers the setopt parameter after the plug-in is loaded so that you can reassign the parameters. For example, delete the parameters that are loaded plugin oh-my-zsh.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/doc/manual/release-notes/rl-1909.xml | 6 ++++++
+ nixos/modules/programs/zsh/zsh.nix         | 4 ++--
+ 2 files changed, 8 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58012
-base-commit: dd2e32a4c98de89b98a9fe01032fd3062c31ac21
+diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
+index 6c958583993a..cf3309a8f4e5 100644
+--- a/nixos/doc/manual/release-notes/rl-1909.xml
++++ b/nixos/doc/manual/release-notes/rl-1909.xml
+@@ -131,6 +131,12 @@
+       and <option>services.limesurvey.virtualHost</option> options.
+     </para>
+    </listitem>
++   <listitem>
++    <para>
++      The setopt declarations will be evaluated at the end of <literal>/etc/zshrc</literal>, so any code in <xref linkend="opt-programs.zsh.interactiveShellInit" />,
++      <xref linkend="opt-programs.zsh.loginShellInit" /> and <xref linkend="opt-programs.zsh.promptInit" /> may break if it relies on those options being set.
++    </para>
++   </listitem>
+   </itemizedlist>
+  </section>
+ 
+diff --git a/nixos/modules/programs/zsh/zsh.nix b/nixos/modules/programs/zsh/zsh.nix
+index bdb37eae23ef..bd1a77680663 100644
+--- a/nixos/modules/programs/zsh/zsh.nix
++++ b/nixos/modules/programs/zsh/zsh.nix
+@@ -194,8 +194,6 @@ in
+         HISTSIZE=${toString cfg.histSize}
+         HISTFILE=${cfg.histFile}
+ 
+-        ${optionalString (cfg.setOptions != []) "setopt ${concatStringsSep " " cfg.setOptions}"}
+-
+         HELPDIR="${pkgs.zsh}/share/zsh/$ZSH_VERSION/help"
+ 
+         # Tell zsh how to find installed completions
+@@ -209,6 +207,8 @@ in
+ 
+         ${cfg.interactiveShellInit}
+ 
++        ${optionalString (cfg.setOptions != []) "setopt ${concatStringsSep " " cfg.setOptions}"}
++
+         ${zshAliases}
+ 
+         ${cfg.promptInit}
