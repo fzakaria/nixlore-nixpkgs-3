@@ -1,15 +1,15 @@
-From: "luzpaz" <luzpaz@users.noreply.github.com>
+From: "gmarmstrong" <gmarmstrong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Please update to vtk 8.2.0
-Date: Thu, 21 Mar 2019 14:25:20 +0000
-Message-ID: <49531.c475250190@nixpkgs.nixlore.dev>
-In-Reply-To: <49531@nixpkgs.nixlore.dev>
-References: <49531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clustergit: init at 2018-04-18
+Date: Thu, 21 Mar 2019 18:11:31 +0000
+Message-ID: <49457.closed.1553191891@nixpkgs.nixlore.dev>
+In-Reply-To: <49457@nixpkgs.nixlore.dev>
+References: <49457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49531#issuecomment-475250190
-X-GitHub-Login: luzpaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49457
+X-GitHub-Login: gmarmstrong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can someone compile a list of packages that use a VTK as a dependency that will be impacted by this version bump ?
+Closed without merging.
