@@ -1,39 +1,77 @@
-From: "johanot" <johanot@users.noreply.github.com>
+From: "Johan Thomsen" <jth@dbc.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.elasticsearch-curator: pass "click" dependency in version 6.7
-Date: Thu, 21 Mar 2019 09:14:53 +0000
-Message-ID: <58023@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.click: allow for build of both versions 6.7 and 7.0
+Date: Thu, 21 Mar 2019 09:14:54 +0000
+Message-ID: <58023.patch.23253cc2918b@nixpkgs.nixlore.dev>
+In-Reply-To: <58023@nixpkgs.nixlore.dev>
+References: <58023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58023/commits/23253cc2918bc46a04dc2639b95dfe55dd3a3cee
 X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Improving the fix from https://github.com/NixOS/nixpkgs/pull/57912 by passing click in version 6.7 to elasticsearch-curator, since according to https://github.com/elastic/curator/pull/1280, it is not compatible with click v7.0.
-
-This should be backported to 19.03 as well.
-
-cc @srhb @dotlambda
-@GrahamcOfBorg build pythonPackages.elasticsearch-curator pythonPackages.click
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/click/default.nix          | 23 +++++++++++--------
+ .../python-modules/click/fix-paths67.patch    | 13 +++++++++++
+ 2 files changed, 27 insertions(+), 9 deletions(-)
+ create mode 100644 pkgs/development/python-modules/click/fix-paths67.patch
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58023
-base-commit: 19aaebe41988eb8f05954f017e743889b924c1f5
+diff --git a/pkgs/development/python-modules/click/default.nix b/pkgs/development/python-modules/click/default.nix
+index 561c47069cb8..d37833a0a22f 100644
+--- a/pkgs/development/python-modules/click/default.nix
++++ b/pkgs/development/python-modules/click/default.nix
+@@ -1,19 +1,24 @@
+-{ stdenv, buildPythonPackage, fetchPypi, substituteAll, locale, pytest }:
++{ stdenv, buildPythonPackage, fetchFromGitHub, substituteAll, locale, pytest, version ? "7.0" }:
+ 
+ buildPythonPackage rec {
+   pname = "click";
+-  version = "7.0";
++  inherit version;
+ 
+-  src = fetchPypi {
+-    pname = "Click";
+-    inherit version;
+-    sha256 = "5b94b49521f6456670fdb30cd82a4eca9412788a93fa6dd6df72c94d5a8ff2d7";
++  src = fetchFromGitHub {
++    owner = "pallets";
++    repo = "click";
++    rev = version;
++    sha256 = if version == "7.0"
++      then "13mpfazsbiwwwma19z473sc92mwrla8rcnhvnb9vsgiyd2pz33g0"  # 7.0
++      else "1mhns6c00gnfjzqka995aah0445jzh56mipmypj3xpmrxl3acpq2"; # 6.7
+   };
+ 
+-  patches = stdenv.lib.optional (stdenv.lib.versionAtLeast version "6.7") (substituteAll {
+-    src = ./fix-paths.patch;
++  patches = [(substituteAll {
++    src = if stdenv.lib.versionAtLeast version "7.0"
++      then ./fix-paths.patch
++      else ./fix-paths67.patch;
+     locale = "${locale}/bin/locale";
+-  });
++  })];
+ 
+   buildInputs = [ pytest ];
+ 
+diff --git a/pkgs/development/python-modules/click/fix-paths67.patch b/pkgs/development/python-modules/click/fix-paths67.patch
+new file mode 100644
+index 000000000000..20bcdefed518
+--- /dev/null
++++ b/pkgs/development/python-modules/click/fix-paths67.patch
+@@ -0,0 +1,13 @@
++diff --git a/click/_unicodefun.py b/click/_unicodefun.py
++index 9e17a38..8595ca3 100644
++--- a/click/_unicodefun.py
+++++ b/click/_unicodefun.py
++@@ -60,7 +60,7 @@ def _verify_python3_env():
++     extra = ''
++     if os.name == 'posix':
++         import subprocess
++-        rv = subprocess.Popen(['locale', '-a'], stdout=subprocess.PIPE,
+++        rv = subprocess.Popen(['@locale@', '-a'], stdout=subprocess.PIPE,
++                               stderr=subprocess.PIPE).communicate()[0]
++         good_locales = set()
++         has_c_utf8 = False
