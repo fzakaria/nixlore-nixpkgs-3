@@ -1,39 +1,86 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] python.pkgs.envs: fix build
-Date: Thu, 21 Mar 2019 12:08:17 +0000
-Message-ID: <58035.patch.76bfc09ff340@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] python.pkgs.python-mapnik: fix build
+Date: Thu, 21 Mar 2019 12:08:18 +0000
+Message-ID: <58035.patch.8519983a3199@nixpkgs.nixlore.dev>
 In-Reply-To: <58035@nixpkgs.nixlore.dev>
 References: <58035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58035/commits/76bfc09ff3403fa23f0837e4f43645fd8c72338e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58035/commits/8519983a319967586f76c807eedd8cda1f0df51f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+fallout of https://github.com/NixOS/nixpkgs/pull/54182
 ---
- pkgs/development/python-modules/envs/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ .../python-modules/python-mapnik/default.nix  | 49 +++++++++++--------
+ 1 file changed, 29 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/development/python-modules/envs/default.nix b/pkgs/development/python-modules/envs/default.nix
-index e39292049da0..600cb3b0320e 100644
---- a/pkgs/development/python-modules/envs/default.nix
-+++ b/pkgs/development/python-modules/envs/default.nix
-@@ -1,5 +1,6 @@
- { lib, buildPythonPackage, fetchPypi
--, click, jinja2, terminaltables }:
-+, mock, jinja2, click, terminaltables
-+}:
+diff --git a/pkgs/development/python-modules/python-mapnik/default.nix b/pkgs/development/python-modules/python-mapnik/default.nix
+index 692bbe4bcd89..02097d75ac87 100644
+--- a/pkgs/development/python-modules/python-mapnik/default.nix
++++ b/pkgs/development/python-modules/python-mapnik/default.nix
+@@ -8,7 +8,16 @@
+ , pycairo
+ }:
  
- buildPythonPackage rec {
-   pname = "envs";
-@@ -10,7 +11,7 @@ buildPythonPackage rec {
-     sha256 = "ccf5cd85ddb8ed335e39ed8a22e0d23658f5a6d7da430f225e6f750c6f50ae42";
-   };
+-buildPythonPackage rec {
++let
++  boost = pkgs.boost.override {
++    enablePython = true;
++    inherit python;
++  };
++  mapnik = pkgs.mapnik.override {
++    inherit python boost;
++  };
++
++in buildPythonPackage rec {
+   pname = "python-mapnik";
+   version = "3.0.16";
  
--  checkInputs = [ click jinja2 terminaltables ];
-+  checkInputs = [ mock jinja2 click terminaltables ];
+@@ -28,25 +37,25 @@ buildPythonPackage rec {
+     export BOOST_THREAD_LIB="boost_thread"
+     export BOOST_SYSTEM_LIB="boost_system"
+   '';
+-  buildInputs = with pkgs; [
+-      (boost.override {
+-        enablePython = true;
+-        inherit python;
+-      })
+-      (mapnik.override {
+-        inherit python;
+-        boost = (boost.override { enablePython = true; inherit python; });
+-      })
+-      cairo
+-      harfbuzz
+-      icu
+-      libjpeg
+-      libpng
+-      libtiff
+-      libwebp
+-      proj
+-      zlib
+-    ];
++
++  nativeBuildInputs = [
++    mapnik # for mapnik_config
++  ];
++
++  buildInputs = [
++    mapnik
++    boost
++  ] ++ (with pkgs; [
++    cairo
++    harfbuzz
++    icu
++    libjpeg
++    libpng
++    libtiff
++    libwebp
++    proj
++    zlib
++  ]);
+   propagatedBuildInputs = [ pillow pycairo ];
  
-   meta = with lib; {
-     description = "Easy access to environment variables from Python";
+   meta = with stdenv.lib; {
