@@ -1,22 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [SECURITY] ghostscript: 2 -dSAFER bypass: CVE-2019-3835 & CVE-2019-3838
-Date: Thu, 21 Mar 2019 23:33:32 +0000
-Message-ID: <58089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] added missing semicolon to documentation
+Date: Thu, 21 Mar 2019 23:56:32 +0000
+Message-ID: <58086.merged.1553212592@nixpkgs.nixlore.dev>
+In-Reply-To: <58086@nixpkgs.nixlore.dev>
+References: <58086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58089
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58086
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-https://www.openwall.com/lists/oss-security/2019/03/21/1
-
-Can't simply apply the upstream commits, unfortunately (AFAICT).
-
-This looks pretty serious!
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/58089
+Merged into master as ed9d1ea63950f11d9bd6faf2d0b81bf67109da33.
