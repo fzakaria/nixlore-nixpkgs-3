@@ -1,15 +1,15 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Should X really be coupled so tightly with xdg?
-Date: Thu, 21 Mar 2019 11:59:04 +0000
-Message-ID: <57999.c475202059@nixpkgs.nixlore.dev>
-In-Reply-To: <57999@nixpkgs.nixlore.dev>
-References: <57999@nixpkgs.nixlore.dev>
+Subject: Re: inkscape segfauls on start
+Date: Thu, 21 Mar 2019 12:07:02 +0000
+Message-ID: <57990.c475204181@nixpkgs.nixlore.dev>
+In-Reply-To: <57990@nixpkgs.nixlore.dev>
+References: <57990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57999#issuecomment-475202059
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57990#issuecomment-475204181
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also discussion in https://github.com/NixOS/nixpkgs/pull/45058 and https://github.com/NixOS/nixpkgs/pull/45920
+Looks like a duplicate of https://github.com/NixOS/nixpkgs/issues/54278. You need to make sure Inkscape uses the same gkd-pixbuf as the impure loaders from your environment.
