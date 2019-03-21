@@ -1,41 +1,33 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wayland: 1.16.0 -> 1.17.0
-Date: Thu, 21 Mar 2019 21:25:46 +0000
-Message-ID: <58077.patch.480293b6f61a@nixpkgs.nixlore.dev>
-In-Reply-To: <58077@nixpkgs.nixlore.dev>
-References: <58077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wpgtk: 5.8.7 -> 6.0.3
+Date: Thu, 21 Mar 2019 21:26:13 +0000
+Message-ID: <58078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58077/commits/480293b6f61aa1783ab42bc45b62391c224fe500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58078
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lists.freedesktop.org/archives/wayland-devel/2019-March/040335.html
-https://lists.freedesktop.org/archives/wayland-devel/2019-March/040291.html
----
- pkgs/development/libraries/wayland/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/wayland/default.nix b/pkgs/development/libraries/wayland/default.nix
-index 8a5a5dc070ed..60d240552d4f 100644
---- a/pkgs/development/libraries/wayland/default.nix
-+++ b/pkgs/development/libraries/wayland/default.nix
-@@ -7,12 +7,12 @@
- assert expat != null;
- 
- stdenv.mkDerivation rec {
--  name = "wayland-${version}";
--  version = "1.16.0";
-+  pname = "wayland";
-+  version = "1.17.0";
- 
-   src = fetchurl {
--    url = "https://wayland.freedesktop.org/releases/${name}.tar.xz";
--    sha256 = "1xajhxad43izq9f7sbww1hlg42nayijy8xnp21kgpk09c6sw4wjf";
-+    url = "https://wayland.freedesktop.org/releases/${pname}-${version}.tar.xz";
-+    sha256 = "194ibzwpdcn6fvk4xngr4bf5axpciwg2bj82fdvz88kfmjw13akj";
-   };
- 
-   separateDebugInfo = true;
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58078
+base-commit: 059349e71dd6c2219e2412f2078a6c3b8b2d8ed1
