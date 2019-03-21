@@ -1,15 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teleport: 2.4.1 -> 3.1.8
-Date: Thu, 21 Mar 2019 22:17:55 +0000
-Message-ID: <57864.c475424415@nixpkgs.nixlore.dev>
-In-Reply-To: <57864@nixpkgs.nixlore.dev>
-References: <57864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnscrypt-proxy2: 2.0.15 -> 2.0.20
+Date: Thu, 21 Mar 2019 22:19:56 +0000
+Message-ID: <57623.c475424884@nixpkgs.nixlore.dev>
+In-Reply-To: <57623@nixpkgs.nixlore.dev>
+References: <57623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57864#issuecomment-475424415
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57623#issuecomment-475424884
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace probably an issue for upstream or a service module. Or do you think it needs to be addressed in this packaging?
+Closing in favor of #57949 :+1:, although I note the pin to 1.10 is still no longer needed but doesn't /hurt/ :).
