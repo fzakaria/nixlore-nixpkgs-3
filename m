@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radare2-cutter: 1.7.2 -> 1.8.0
-Date: Thu, 21 Mar 2019 07:22:48 +0000
-Message-ID: <58013.merged.1553152968@nixpkgs.nixlore.dev>
-In-Reply-To: <58013@nixpkgs.nixlore.dev>
-References: <58013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zsh: move zsh setopt
+Date: Thu, 21 Mar 2019 07:32:44 +0000
+Message-ID: <58012.c475134530@nixpkgs.nixlore.dev>
+In-Reply-To: <58012@nixpkgs.nixlore.dev>
+References: <58012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58012#issuecomment-475134530
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd5036cf9ea20d7a35b485f7c29e4108179b693e.
+I think I have to skip on this one, because I don't know what other consequences moving setopt down could be. I could imagine that some other plugins rely on having setopt set upfront.
