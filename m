@@ -1,36 +1,40 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libassuan: 2.5.2 -> 2.5.3
-Date: Thu, 21 Mar 2019 21:18:35 +0000
-Message-ID: <58074@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libassuan: 2.5.2 -> 2.5.3
+Date: Thu, 21 Mar 2019 21:18:36 +0000
+Message-ID: <58074.patch.55f527f202fc@nixpkgs.nixlore.dev>
+In-Reply-To: <58074@nixpkgs.nixlore.dev>
+References: <58074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58074/commits/55f527f202fc32a2f0e7cdffaf6c6de8de90996f
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://github.com/gpg/libassuan/blob/libassuan-2.5.3/NEWS
 https://dev.gnupg.org/T4361
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libassuan/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58074
-base-commit: 7957a93520d458727c19532c607f6d7176f78207
+diff --git a/pkgs/development/libraries/libassuan/default.nix b/pkgs/development/libraries/libassuan/default.nix
+index 540aef9edf25..3c78b6265bf9 100644
+--- a/pkgs/development/libraries/libassuan/default.nix
++++ b/pkgs/development/libraries/libassuan/default.nix
+@@ -1,11 +1,12 @@
+ { fetchurl, stdenv, gettext, pth, libgpgerror }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "libassuan-2.5.2";
++  pname = "libassuan";
++  version = "2.5.3";
+ 
+   src = fetchurl {
+-    url = "mirror://gnupg/libassuan/${name}.tar.bz2";
+-    sha256 = "1rw8nw6fx6ppxga6m4cqcp898lnlzf7vn3s5c2lzfxg3fzr1nswq";
++    url = "mirror://gnupg/${pname}/${pname}-${version}.tar.bz2";
++    sha256 = "00p7cpvzf0q3qwcgg51r9d0vbab4qga2xi8wpk2fgd36710b1g4i";
+   };
+ 
+   outputs = [ "out" "dev" "info" ];
