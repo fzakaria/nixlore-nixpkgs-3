@@ -1,35 +1,36 @@
-From: "illegalprime" <illegalprime@users.noreply.github.com>
+From: "Michael Eden" <themichaeleden@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libatasmart: add build time cc
-Date: Thu, 21 Mar 2019 15:08:04 +0000
-Message-ID: <58053@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libatasmart: add build time cc
+Date: Thu, 21 Mar 2019 15:08:05 +0000
+Message-ID: <58053.patch.d1f0f10cf1c2@nixpkgs.nixlore.dev>
+In-Reply-To: <58053@nixpkgs.nixlore.dev>
+References: <58053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58053/commits/d1f0f10cf1c2ec1764a3f6c4a31eae109b5aa816
 X-GitHub-Login: illegalprime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-this library needs a build-time cc to compile tools during build, with this cross compilation is possible.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/libatasmart/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58053
-base-commit: 6e982c4c328835d50a2261f95bffb2c21d4652f7
+diff --git a/pkgs/os-specific/linux/libatasmart/default.nix b/pkgs/os-specific/linux/libatasmart/default.nix
+index 3c8c71bdde57..018f8c624350 100644
+--- a/pkgs/os-specific/linux/libatasmart/default.nix
++++ b/pkgs/os-specific/linux/libatasmart/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, pkgconfig, udev }:
++{ stdenv, fetchurl, pkgconfig, udev, buildPackages }:
+ 
+ stdenv.mkDerivation rec {
+   name = "libatasmart-0.19";
+@@ -8,6 +8,7 @@ stdenv.mkDerivation rec {
+     sha256 = "138gvgdwk6h4ljrjsr09pxk1nrki4b155hqdzyr8mlk3bwsfmw31";
+   };
+ 
++  depsBuildBuild = [ buildPackages.stdenv.cc ];
+   nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [ udev ];
+ 
