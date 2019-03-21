@@ -1,23 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unifiStable: 5.10.19 -> 5.10.20
-Date: Thu, 21 Mar 2019 22:21:49 +0000
-Message-ID: <57989.rc267979133@nixpkgs.nixlore.dev>
-In-Reply-To: <57989.rc267571642@nixpkgs.nixlore.dev>
-References: <57989@nixpkgs.nixlore.dev> <57989.rc267571642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydra: 2019-02-01 -> 2019-03-18
+Date: Thu, 21 Mar 2019 22:21:57 +0000
+Message-ID: <57849.merged.1553206917@nixpkgs.nixlore.dev>
+In-Reply-To: <57849@nixpkgs.nixlore.dev>
+References: <57849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57989#discussion_r267979133
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57849
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/unifi/default.nix b/pkgs/servers/unifi/default.nix
-> @@ -35,7 +35,7 @@ let
->        description = "Controller for Ubiquiti UniFi access points";
->        license = licenses.unfree;
->        platforms = platforms.unix;
-> -      maintainers = with maintainers; [ erictapen ];
-> +      maintainers = with maintainers; [ bachp 0x4A6F ];
-
-Fixed
+Merged into master as 06666a550c9337393c6238737c7ebc3115137f5b.
