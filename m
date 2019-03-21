@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] octave: Try to use build with Qt5
-Date: Thu, 21 Mar 2019 19:41:07 +0000
-Message-ID: <57950.c475374756@nixpkgs.nixlore.dev>
-In-Reply-To: <57950@nixpkgs.nixlore.dev>
-References: <57950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lua: std._debug / std.normalize rename + move to automated.
+Date: Thu, 21 Mar 2019 19:48:49 +0000
+Message-ID: <57945.c475377150@nixpkgs.nixlore.dev>
+In-Reply-To: <57945@nixpkgs.nixlore.dev>
+References: <57945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57950#issuecomment-475374756
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57945#issuecomment-475377150
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, eval failure seems related to this PR
+Not sure why it fails, but adding `preInstall = '' mkdir $out '';` seems to work.
+
+FYI. there's a bunch of whitespace in generated-packages.nix
