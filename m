@@ -1,24 +1,33 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Twey" <Twey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pythonPackages: multiple fixes
-Date: Thu, 21 Mar 2019 12:28:52 +0000
-Message-ID: <58035.rc267733517@nixpkgs.nixlore.dev>
-In-Reply-To: <58035.patch.dc884633a4fa@nixpkgs.nixlore.dev>
-References: <58035@nixpkgs.nixlore.dev> <58035.patch.dc884633a4fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] neocomp: init at 2019-03-12
+Date: Thu, 21 Mar 2019 13:15:51 +0000
+Message-ID: <58037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58035#discussion_r267733517
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58037
+X-GitHub-Login: Twey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytest-server-fixtures/default.nix b/pkgs/development/python-modules/pytest-server-fixtures/default.nix
-> @@ -11,8 +11,8 @@ buildPythonPackage rec {
->      sha256 = "c89f9532f62cf851489082ece1ec692b6ed5b0f88f20823bea25e2a963ebee8f";
->    };
->  
-> -  buildInputs = [ pytest ];
-> -  propagatedBuildInputs = [ setuptools-git pytest-shutil pytest-fixture-config psutil requests future ];
-> +  buildInputs = [ pytest_3 ];
+###### Motivation for this change
 
-Maybe just add this as a patch https://github.com/manahl/pytest-plugins/commit/abffd6727ed56fba3b9154a6254d29191d8eba4b ?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58037
+base-commit: 1ad3f34a999a3e12dc3b8d8c74c7925a661395bf
