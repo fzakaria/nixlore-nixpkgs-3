@@ -1,33 +1,39 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wpgtk: 5.8.7 -> 6.0.3
-Date: Thu, 21 Mar 2019 21:26:13 +0000
-Message-ID: <58078@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wpgtk: 5.8.7 -> 6.0.3
+Date: Thu, 21 Mar 2019 21:26:14 +0000
+Message-ID: <58078.patch.b73037089b80@nixpkgs.nixlore.dev>
+In-Reply-To: <58078@nixpkgs.nixlore.dev>
+References: <58078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58078/commits/b73037089b80e54fecf18f6a34a4fd9effd4a0c2
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/X11/wpgtk/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58078
-base-commit: 059349e71dd6c2219e2412f2078a6c3b8b2d8ed1
+diff --git a/pkgs/tools/X11/wpgtk/default.nix b/pkgs/tools/X11/wpgtk/default.nix
+index 59b0b4104cc0..897067774a9f 100644
+--- a/pkgs/tools/X11/wpgtk/default.nix
++++ b/pkgs/tools/X11/wpgtk/default.nix
+@@ -3,13 +3,13 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "wpgtk";
+-  version = "5.8.7";
++  version = "6.0.3";
+ 
+   src = fetchFromGitHub {
+     owner = "deviantfero";
+     repo = "wpgtk";
+-    rev = "${version}";
+-    sha256 = "1pwchmipswk5sld1l5p8mdiicb848glnh7r3s5x9qvijp5s57c5i";
++    rev = version;
++    sha256 = "1ma1d4h751qnxadfn42h29knq0rl1lgzraifx6ypidjph5i5a10l";
+   };
+ 
+   buildInputs = [
