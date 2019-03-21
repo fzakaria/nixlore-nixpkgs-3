@@ -1,38 +1,37 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "taku0" <mxxouy6x3m_github@tatapa.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [backport] thunderbird: 60.5.1 -> 60.6.0
-Date: Thu, 21 Mar 2019 11:56:08 +0000
-Message-ID: <58034@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] thunderbird: 60.5.1 -> 60.5.2
+Date: Thu, 21 Mar 2019 11:56:09 +0000
+Message-ID: <58034.patch.f32e237b5bc6@nixpkgs.nixlore.dev>
+In-Reply-To: <58034@nixpkgs.nixlore.dev>
+References: <58034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58034/commits/f32e237b5bc645ea889061ea8cfa62a4af6f71d5
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-mostly bug fixes:
-
-https://www.thunderbird.net/en-US/thunderbird/60.5.2/releasenotes/
-https://www.thunderbird.net/en-US/thunderbird/60.6.0/releasenotes/
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 202f713153a7619f4da9c40419e659a4b5697875)
 ---
+ .../networking/mailreaders/thunderbird/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58034
-base-commit: b81f43c9c7a0c19c7f2327c6dc0d829be5aaf9a6
+diff --git a/pkgs/applications/networking/mailreaders/thunderbird/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
+index 9906a76ec12d..ae0db67920d1 100644
+--- a/pkgs/applications/networking/mailreaders/thunderbird/default.nix
++++ b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
+@@ -24,11 +24,11 @@ let
+   gcc = if stdenv.cc.isGNU then stdenv.cc.cc else stdenv.cc.cc.gcc;
+ in stdenv.mkDerivation rec {
+   name = "thunderbird-${version}";
+-  version = "60.5.1";
++  version = "60.5.2";
+ 
+   src = fetchurl {
+     url = "mirror://mozilla/thunderbird/releases/${version}/source/thunderbird-${version}.source.tar.xz";
+-    sha512 = "1y8r96rzp1rv6ycn98l2c1bpa26gszhbijhrwk6llw8aq33xhx9dpqpbgfsnrsbn4a5ff14h8m9g82snqysrzb7ldd2i5lbas0pryys";
++    sha512 = "3q7h9jbxz7p7dh2dskmcqikpgd8czbmxknij063w02bh9lyffv6rasszl8pwz21mcylb9zzqjn29xl99g51sjx81555bdr38l8mjg55";
+   };
+ 
+   # from firefox, but without sound libraries
