@@ -1,37 +1,34 @@
-From: "illegalprime" <illegalprime@users.noreply.github.com>
+From: "Michael Eden" <themichaeleden@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sdImage: use findmnt to get root device when resizing
-Date: Thu, 21 Mar 2019 15:38:04 +0000
-Message-ID: <58059@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sdImage: use findmnt to get root device when resizing
+Date: Thu, 21 Mar 2019 15:38:05 +0000
+Message-ID: <58059.patch.bd7bcb55767b@nixpkgs.nixlore.dev>
+In-Reply-To: <58059@nixpkgs.nixlore.dev>
+References: <58059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58059
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58059/commits/bd7bcb55767bf6060b595b40f26b76bbdb76fd80
 X-GitHub-Login: illegalprime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-when testing on an ARM board, `/dev/disks/by-label` wasn't available during this time in the boot process, (maybe I'm doing something wrong, but it did _become available later_ during boot). this uses `findmnt` which seems more robust. it also specifies that the script exits on error (therefore trying again on the next boot) and logs commands to the console for clarity.
-
-I've tested it and `/` is successfully resized on first boot.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/installer/cd-dvd/sd-image.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58059
-base-commit: 6e982c4c328835d50a2261f95bffb2c21d4652f7
+diff --git a/nixos/modules/installer/cd-dvd/sd-image.nix b/nixos/modules/installer/cd-dvd/sd-image.nix
+index 69746a8e9799..6ac7c9489c81 100644
+--- a/nixos/modules/installer/cd-dvd/sd-image.nix
++++ b/nixos/modules/installer/cd-dvd/sd-image.nix
+@@ -144,8 +144,10 @@ in
+     boot.postBootCommands = ''
+       # On the first boot do some maintenance tasks
+       if [ -f /nix-path-registration ]; then
++        set -euo pipefail
++        set -x
+         # Figure out device names for the boot device and root filesystem.
+-        rootPart=$(readlink -f /dev/disk/by-label/NIXOS_SD)
++        rootPart=$(${pkgs.utillinux}/bin/findmnt -n -o SOURCE /)
+         bootDevice=$(lsblk -npo PKNAME $rootPart)
+ 
+         # Resize the root partition and the filesystem to fit the disk
