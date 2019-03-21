@@ -1,17 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/httpd: always test the generated configuration
-Date: Thu, 21 Mar 2019 12:09:57 +0000
-Message-ID: <58033.c475204949@nixpkgs.nixlore.dev>
-In-Reply-To: <58033@nixpkgs.nixlore.dev>
-References: <58033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shades-of-gray-theme: 1.1.5 -> 1.1.6
+Date: Thu, 21 Mar 2019 12:17:40 +0000
+Message-ID: <57985.merged.1553170660@nixpkgs.nixlore.dev>
+In-Reply-To: <57985@nixpkgs.nixlore.dev>
+References: <57985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58033#issuecomment-475204949
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57985
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zimbatm Currently apache is run as the root user so it can read ssl files which are root readable only which poses a problem for this PR (ie. files which won't be accessible when this apachectl command is run). Further to that the apache config file potentially depend on files/folders/users which don't exist yet (for example, your nixops server likely won't have a wwwrun user).
-
-Very unfortunately I don't have any constructive ideas for this PR yet. I would love to see this problem solved, though.
+Merged into master as 427d13b66ab97751a412f2ae9a87a8f5ebd47016.
