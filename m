@@ -1,33 +1,36 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "nyanloutre" <paul@nyanlout.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mautrix-telegram: 0.5.0 -> 0.5.1
-Date: Thu, 21 Mar 2019 13:57:57 +0000
-Message-ID: <58041@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mautrix-telegram: 0.5.0 -> 0.5.1
+Date: Thu, 21 Mar 2019 13:57:58 +0000
+Message-ID: <58041.patch.2f69e363a522@nixpkgs.nixlore.dev>
+In-Reply-To: <58041@nixpkgs.nixlore.dev>
+References: <58041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58041/commits/2f69e363a5225d2b467bbc2018586929015c5568
 X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/mautrix-telegram/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58041
-base-commit: 5b00f65402ff18295a3bbab5bd6f98699a7a5e9f
+diff --git a/pkgs/servers/mautrix-telegram/default.nix b/pkgs/servers/mautrix-telegram/default.nix
+index 07c397b84e22..7c50c9cb27b8 100644
+--- a/pkgs/servers/mautrix-telegram/default.nix
++++ b/pkgs/servers/mautrix-telegram/default.nix
+@@ -4,11 +4,11 @@ with python3.pkgs;
+ 
+ buildPythonPackage rec {
+   pname = "mautrix-telegram";
+-  version = "0.5.0";
++  version = "0.5.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "3d5156f205b94dbac76f7eafb0ca732ba16fa568d4440210f7dd4be5c3252dda";
++    sha256 = "51951845e52c4ca5410e0f4a51d99014dd6df2fcedfca8b7241e045359cbf112";
+   };
+ 
+   propagatedBuildInputs = [
