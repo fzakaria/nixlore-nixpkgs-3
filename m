@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] waybar: init at 0.4.0
-Date: Wed, 20 Mar 2019 23:38:21 +0000
-Message-ID: <54627.c475069150@nixpkgs.nixlore.dev>
-In-Reply-To: <54627@nixpkgs.nixlore.dev>
-References: <54627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grub: Support 32bit EFI on 64bit platforms
+Date: Thu, 21 Mar 2019 15:39:46 +0000
+Message-ID: <54625.merged.1553182786@nixpkgs.nixlore.dev>
+In-Reply-To: <54625@nixpkgs.nixlore.dev>
+References: <54625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54627#issuecomment-475069150
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54625
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your persistence!
+Merged into master as 73be6fba8b7c02e2b7dc22298d2bdbd8ece7bc80.
