@@ -1,119 +1,93 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libunity: 2015-10-02 -> 2019-03-19
-Date: Thu, 21 Mar 2019 14:59:22 +0000
-Message-ID: <58050.patch.dea05e36a119@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dee: 1.2.7 -> 2017-06-16
+Date: Thu, 21 Mar 2019 14:59:23 +0000
+Message-ID: <58050.patch.dafe2bd97791@nixpkgs.nixlore.dev>
 In-Reply-To: <58050@nixpkgs.nixlore.dev>
 References: <58050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58050/commits/dea05e36a119e9325f55e0766589b7b9e48a9b58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58050/commits/dafe2bd977911e9b43fe00257bc4ce7c6be28c2f
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes build with newer vala.
-
-Chose to fetch from ubuntu's git packaging because it
-is easier for me to maintain. This would be the same
-version used in Ubuntu's Disco Dongo.
-
-Changelog: https://git.launchpad.net/ubuntu/+source/libunity/tree/debian/changelog?id=adae0cbb67ee5eb0913e8cd1887e15e72800251f
+Changelog: https://bazaar.launchpad.net/~ci-train-bot/dee/dee-ubuntu-artful-2824/view/head:/debian/changelog
 ---
- .../libraries/libunity/default.nix            | 47 +++++++++++--------
- pkgs/top-level/all-packages.nix               |  4 +-
- 2 files changed, 29 insertions(+), 22 deletions(-)
+ pkgs/development/libraries/dee/default.nix | 54 +++++++++++++++++-----
+ 1 file changed, 42 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/libraries/libunity/default.nix b/pkgs/development/libraries/libunity/default.nix
-index 52f01229c4af..a0ec3b74cc17 100644
---- a/pkgs/development/libraries/libunity/default.nix
-+++ b/pkgs/development/libraries/libunity/default.nix
-@@ -1,27 +1,33 @@
--{ stdenv, fetchurl, pkgconfig, automake, autoconf, libtool
--, glib, vala, dee, gobject-introspection, libdbusmenu
--, gtk3, intltool, gnome-common, python3, icu }:
+diff --git a/pkgs/development/libraries/dee/default.nix b/pkgs/development/libraries/dee/default.nix
+index fb7ec512319e..f0f31ae1ffc4 100644
+--- a/pkgs/development/libraries/dee/default.nix
++++ b/pkgs/development/libraries/dee/default.nix
+@@ -1,27 +1,57 @@
+-{ stdenv, fetchurl, python, pkgconfig
+-, glib, icu, gobject-introspection }:
 +{ stdenv
 +, fetchgit
 +, pkgconfig
 +, glib
-+, vala
-+, dee
++, icu
 +, gobject-introspection
-+, libdbusmenu
-+, gtk3
-+, intltool
++, dbus-glib
++, vala
 +, python3
 +, autoreconfHook
 +}:
  
  stdenv.mkDerivation rec {
-   pname = "libunity";
--  version = "7.1.4";
-+  version = "unstable-2019-03-19";
+-  name = "dee-${version}";
+-  version = "1.2.7";
++  pname = "dee";
++  version = "unstable-2017-06-16";
  
--  name = "${pname}-${version}";
-+  outputs = [ "out" "dev" "py" ];
- 
--  outputs = [ "out" "dev" ];
--
 -  src = fetchurl {
--    url = "https://launchpad.net/ubuntu/+archive/primary/+files/${pname}_${version}+15.10.20151002.orig.tar.gz";
--    sha256 = "1sf98qcjkxfibxk03firnc12dm6il8jzaq5763qam8ydg4li4gij";
+-    url = "https://launchpad.net/dee/1.0/${version}/+download/${name}.tar.gz";
+-    sha256 = "12mzffk0lyd566y46x57jlvb9af152b4dqpasr40zal4wrn37w0v";
++  outputs = [ "out" "dev" "py" ];
++
 +  src = fetchgit {
-+    url = "https://git.launchpad.net/ubuntu/+source/libunity";
-+    rev = "import/7.1.4+19.04.20190319-0ubuntu1";
-+    sha256 = "15b49v88v74q20a5c0lq867qnlz7fx20xifl6j8ha359r0zkfwzj";
++    url = "https://git.launchpad.net/ubuntu/+source/dee";
++    rev = "import/1.2.7+17.10.20170616-4ubuntu1";
++    sha256 = "0q3d9d6ahcyibp6x23g1wvjfcppjh9v614s328yjmx47216z7394";
    };
  
-   nativeBuildInputs = [
--    autoconf
--    automake
--    gnome-common
+-  buildInputs = [ glib gobject-introspection icu ];
+-  nativeBuildInputs = [ python pkgconfig ];
++  patches = [
++    "${src}/debian/patches/gtkdocize.patch"
++    "${src}/debian/patches/strict-prototype.patch"
++    "${src}/debian/patches/icu-pkg-config.patch"
++  ];
++
++  nativeBuildInputs = [
++    pkgconfig
++    vala
 +    autoreconfHook
-     gobject-introspection
-     intltool
--    libtool
-     pkgconfig
-     python3
-     vala
-@@ -32,17 +38,20 @@ stdenv.mkDerivation rec {
-     gtk3
-   ];
- 
--  propagatedBuildInputs = [ dee libdbusmenu ];
-+  propagatedBuildInputs = [
-+    dee
-+    libdbusmenu
++    gobject-introspection
++    python3
 +  ];
  
--  preConfigure = "NOCONFIGURE=1 ./autogen.sh";
-+  preConfigure = ''
-+    intltoolize
-+  '';
+-  NIX_CFLAGS_COMPILE = [ "-Wno-error=misleading-indentation" ]; # gcc-6
++  buildInputs = [
++    glib
++    icu
++    dbus-glib
++  ];
  
-   configureFlags = [
-     "--disable-static"
--    "--with-pygi-overrides-dir=$(out)/${python3.sitePackages}/gi/overrides"
+-  enableParallelBuilding = true;
++  configureFlags = [
++    "--disable-gtk-doc"
 +    "--with-pygi-overrides-dir=${placeholder ''py''}/${python3.sitePackages}/gi/overrides"
-   ];
++  ];
  
--  NIX_LDFLAGS = "-L${icu}/lib";
--
    meta = with stdenv.lib; {
-     description = "A library for instrumenting and integrating with all aspects of the Unity shell";
-     homepage = https://launchpad.net/libunity;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 81a1b4b0f68a..3c2971397fa8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10820,9 +10820,7 @@ in
- 
-   libdbiDrivers = callPackage ../development/libraries/libdbi-drivers { };
- 
--  libunity = callPackage ../development/libraries/libunity {
--    inherit (gnome3) gnome-common;
--  };
-+  libunity = callPackage ../development/libraries/libunity { };
- 
-   libdbusmenu = callPackage ../development/libraries/libdbusmenu { };
-   libdbusmenu-gtk2 = libdbusmenu.override { gtkVersion = "2"; };
+     description = "A library that uses DBus to provide objects allowing you to create Model-View-Controller type programs across DBus";
+     homepage = https://launchpad.net/dee;
+     license = licenses.lgpl3;
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ abbradar ];
++    maintainers = with maintainers; [ abbradar worldofpeace ];
+   };
+ }
