@@ -1,33 +1,24 @@
-From: "Antoine Eiche" <lewo@abesis.fr>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openstackImage: set the / fsType to reenable root FS resizing
-Date: Thu, 21 Mar 2019 09:18:32 +0000
-Message-ID: <58024.patch.f116d046f6e7@nixpkgs.nixlore.dev>
-In-Reply-To: <58024@nixpkgs.nixlore.dev>
-References: <58024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: enable vaapi/hw-accel
+Date: Thu, 21 Mar 2019 09:19:16 +0000
+Message-ID: <57837.c475158422@nixpkgs.nixlore.dev>
+In-Reply-To: <57837@nixpkgs.nixlore.dev>
+References: <57837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58024/commits/f116d046f6e79c5400ebb0bdce5d8f4cf33b1015
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57837#issuecomment-475158422
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since 34234dcb511066dd1e4fe75d80ee89519a8c8001, the reisizefs tool is
-embeded only if the `fsType` starts with `ext`. The default `fsType`
-value is `auto`.
----
- nixos/modules/virtualisation/openstack-config.nix | 1 +
- 1 file changed, 1 insertion(+)
+Thanks for the update, to reduce the scope to just vaapi! I've built your latest version and the `unknown libva` error is gone now. However, the build doesn't seem to play [any h264](https://durian.blender.org/wp-content/content/download.html) videos now.
 
-diff --git a/nixos/modules/virtualisation/openstack-config.nix b/nixos/modules/virtualisation/openstack-config.nix
-index d5e862da0ea4..c2da5d0d2301 100644
---- a/nixos/modules/virtualisation/openstack-config.nix
-+++ b/nixos/modules/virtualisation/openstack-config.nix
-@@ -20,6 +20,7 @@ in
-   config = {
-     fileSystems."/" = {
-       device = "/dev/disk/by-label/nixos";
-+      fsType = "ext4";
-       autoResize = true;
-     };
- 
+If you want to test for yourself, you can install [my build](https://github.com/bendlas/nixpkgs/commit/027b370124dff8745f651f941b4304e2f67bc904):
+```
+curl -L https://bendlas.net/public/chromium-vaapi.nar.xz | xz -d | sudo nix-store --import
+```
+and run it by
+```
+/nix/store/g6804n7m3028ccp175x06m2w6h41iq8i-chromium-73.0.3683.75/bin/chromium --user-data-dir=/tmp/va-chr
+```
