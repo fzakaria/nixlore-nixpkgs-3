@@ -1,15 +1,24 @@
-From: "brainrake" <brainrake@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] musly: init at unstable-2017-04-26
-Date: Thu, 21 Mar 2019 19:27:47 +0000
-Message-ID: <57389.c475370643@nixpkgs.nixlore.dev>
-In-Reply-To: <57389@nixpkgs.nixlore.dev>
-References: <57389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] WIP: firefox/wrapper.nix: make firefox wrapper configurable by the user
+Date: Thu, 21 Mar 2019 20:04:04 +0000
+Message-ID: <57554.rc267934713@nixpkgs.nixlore.dev>
+In-Reply-To: <57554.rc266204473@nixpkgs.nixlore.dev>
+References: <57554@nixpkgs.nixlore.dev> <57554.rc266204473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57389#issuecomment-475370643
-X-GitHub-Login: brainrake
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57554#discussion_r267934713
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built it, ran it. Looks like it works.
+> diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+> @@ -111,14 +126,55 @@ let
+>          cp -R --no-preserve=mode,ownership ${browser}/Applications/${browserName}.app $out/Applications
+>          rm -f $out${browser.execdir or "/bin"}/${browserName}
+>        '' + ''
+> -        if [ ! -x "${browser}${browser.execdir or "/bin"}/${browserName}" ]
+> +
+> +        # Link the runtime. The executable itself has to be copied,
+
+Nice! Is it working?
