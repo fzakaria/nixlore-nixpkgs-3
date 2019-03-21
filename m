@@ -1,37 +1,30 @@
-From: "Simon Lackerbauer" <simon@lackerbauer.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] atlassian-confluence: 6.14.1 -> 6.14.2
-Date: Thu, 21 Mar 2019 11:28:31 +0000
-Message-ID: <58032.patch.5ef5bbcd46aa@nixpkgs.nixlore.dev>
-In-Reply-To: <58032@nixpkgs.nixlore.dev>
-References: <58032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thunderbird, thunderbird-bin: 60.5.2 -> 60.6.0
+Date: Thu, 21 Mar 2019 11:33:18 +0000
+Message-ID: <57996.c475195559@nixpkgs.nixlore.dev>
+In-Reply-To: <57996@nixpkgs.nixlore.dev>
+References: <57996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58032/commits/5ef5bbcd46aab2ba6ea65eff19ef3e9e7037e207
-X-GitHub-Login: ciil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57996#issuecomment-475195559
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CVE-2019-3395, CVE-2019-3396
----
- pkgs/servers/atlassian/confluence.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Probably yes. I haven't checked the changelog but usually it follows the
+Firefox changes.
 
-diff --git a/pkgs/servers/atlassian/confluence.nix b/pkgs/servers/atlassian/confluence.nix
-index 586b51ee346d..f7b39c3cf7c6 100644
---- a/pkgs/servers/atlassian/confluence.nix
-+++ b/pkgs/servers/atlassian/confluence.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "atlassian-confluence-${version}";
--  version = "6.14.1";
-+  version = "6.14.2";
- 
-   src = fetchurl {
-     url = "https://product-downloads.atlassian.com/software/confluence/downloads/${name}.tar.gz";
--    sha256 = "1pmxfikkydfi2m0bx1rgaj1ijhwh84zwwxkpw1f0vryvkl7av2gz";
-+    sha256 = "012lh2838l2n7wkj42isxspxw3ix54467vnzvxbsq8wnf2m367ln";
-   };
- 
-   buildPhase = ''
+On Thu, 21 Mar 2019, 10:40 Jörg Thalheim, <notifications@github.com> wrote:
+
+> I suppose we should backport those as well? cc @andir
+> <https://github.com/andir>
+>
+> —
+> You are receiving this because you were mentioned.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/57996#issuecomment-475164125>, or mute
+> the thread
+> <https://github.com/notifications/unsubscribe-auth/AAm_dIQtkzMmoPWpcBICw8e0hbERzh63ks5vY1N3gaJpZM4cAgDr>
+> .
+>
