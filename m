@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thunderbird, thunderbird-bin: 60.5.2 -> 60.6.0
-Date: Thu, 21 Mar 2019 09:39:55 +0000
-Message-ID: <57996.c475164125@nixpkgs.nixlore.dev>
-In-Reply-To: <57996@nixpkgs.nixlore.dev>
-References: <57996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibcLocales: also build C.UTF-8
+Date: Thu, 21 Mar 2019 09:40:42 +0000
+Message-ID: <58009.merged.1553161242@nixpkgs.nixlore.dev>
+In-Reply-To: <58009@nixpkgs.nixlore.dev>
+References: <58009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57996#issuecomment-475164125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58009
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suppose we should backport those as well? cc @andir
+Merged into staging as 7957a93520d458727c19532c607f6d7176f78207.
