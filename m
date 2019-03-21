@@ -1,40 +1,35 @@
-From: "Michael Eden" <themichaeleden@gmail.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nilfs-utils: force malloc(0) realloc(0) to be valid
-Date: Thu, 21 Mar 2019 15:32:59 +0000
-Message-ID: <58056.patch.4266bffbacdf@nixpkgs.nixlore.dev>
-In-Reply-To: <58056@nixpkgs.nixlore.dev>
-References: <58056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.nord-vim: init at 0.10.0
+Date: Thu, 21 Mar 2019 15:34:25 +0000
+Message-ID: <58057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58056/commits/4266bffbacdfa5e162f7a6ddb9d82231cb248637
-X-GitHub-Login: illegalprime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58057
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/nilfs-utils/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/filesystems/nilfs-utils/default.nix b/pkgs/tools/filesystems/nilfs-utils/default.nix
-index eccd72ceb238..ae7e5f228f1f 100644
---- a/pkgs/tools/filesystems/nilfs-utils/default.nix
-+++ b/pkgs/tools/filesystems/nilfs-utils/default.nix
-@@ -35,7 +35,16 @@ stdenv.mkDerivation rec {
-     })
-   ];
- 
--  configureFlags = [ "--with-libmount" ];
-+  configureFlags = [
-+    "--with-libmount"
-+    # when cross-compiling we assume that the host system will return a valid
-+    # pointer for calls to malloc(0) or realloc(0)
-+    # https://www.uclibc.org/FAQ.html#gnu_malloc
-+    # https://www.gnu.org/software/autoconf/manual/autoconf.html#index-AC_005fFUNC_005fMALLOC-454
-+    # the upstream source should be patched to avoid needing this
-+    "ac_cv_func_malloc_0_nonnull=yes"
-+    "ac_cv_func_realloc_0_nonnull=yes"
-+  ];
- 
-   # FIXME: https://github.com/NixOS/patchelf/pull/98 is in, but stdenv
-   # still doesn't use it
+Add a Vim plugin for the [nord color theme](https://www.nordtheme.com).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58057
+base-commit: 6e982c4c328835d50a2261f95bffb2c21d4652f7
