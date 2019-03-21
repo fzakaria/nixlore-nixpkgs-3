@@ -1,34 +1,31 @@
-From: "corpix" <corpix@users.noreply.github.com>
+From: "Dmitry Moskowski" <me@corpix.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] added missing semicolon to documentation
-Date: Thu, 21 Mar 2019 22:31:52 +0000
-Message-ID: <58086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] added missing semicolon to documentation
+Date: Thu, 21 Mar 2019 22:31:53 +0000
+Message-ID: <58086.patch.7e4ca152a4e0@nixpkgs.nixlore.dev>
+In-Reply-To: <58086@nixpkgs.nixlore.dev>
+References: <58086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58086/commits/7e4ca152a4e024e6c9026ec78cdc98ad4891bbb5
 X-GitHub-Login: corpix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-A friend of mine noticed this while installing nixos, `nixos-rebuild` obviously failing.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/doc/manual/configuration/wireless.xml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58086
-base-commit: 31ba1d6fa685d9e29b1992f9101a03aad791bd43
+diff --git a/nixos/doc/manual/configuration/wireless.xml b/nixos/doc/manual/configuration/wireless.xml
+index dda2193dd93a..96b0a44f840a 100644
+--- a/nixos/doc/manual/configuration/wireless.xml
++++ b/nixos/doc/manual/configuration/wireless.xml
+@@ -23,7 +23,7 @@
+     psk = "abcdefgh";
+   };
+   "free.wifi" = {};
+-}
++};
+ </programlisting>
+   Be aware that keys will be written to the nix store in plaintext! When no
+   networks are set, it will default to using a configuration file at
