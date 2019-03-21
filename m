@@ -1,21 +1,27 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "nand0p" <nand0p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/bazel-remote: init at 57a18163783d3d0cb199ad93bcc788c864ec4140
-Date: Thu, 21 Mar 2019 20:34:40 +0000
-Message-ID: <55188.rc267945833@nixpkgs.nixlore.dev>
-In-Reply-To: <55188.patch.7dc1beaffc02@nixpkgs.nixlore.dev>
-References: <55188@nixpkgs.nixlore.dev> <55188.patch.7dc1beaffc02@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ethminer: init at 0.18.0-rc.0
+Date: Thu, 21 Mar 2019 21:30:53 +0000
+Message-ID: <55422.rc267965028@nixpkgs.nixlore.dev>
+In-Reply-To: <55422.rc262233463@nixpkgs.nixlore.dev>
+References: <55422@nixpkgs.nixlore.dev> <55422.rc262233463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55188#discussion_r267945833
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55422#discussion_r267965028
+X-GitHub-Login: nand0p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/bazel-remote/default.nix b/pkgs/servers/bazel-remote/default.nix
-> @@ -0,0 +1,24 @@
-> +{ stdenv, fetchFromGitHub, buildGoPackage }:
+> diff --git a/nixos/modules/services/misc/ethminer.nix b/nixos/modules/services/misc/ethminer.nix
+> @@ -0,0 +1,114 @@
+> [...]
+> +      path = [ pkgs.cudatoolkit ];
+> +      description = "ethminer ethereum mining service";
+> +      wantedBy = [ "multi-user.target" ];
+> +      after = [ "network.target" ];
 > +
-> +buildGoPackage {
+> +      serviceConfig = {
+> +        DynamicUser = true;
+> +        ExecStartPost = "+${config.boot.kernelPackages.nvidia_x11.bin}/bin/nvidia-smi -pl ${toString cfg.power}";
 
-is this duplicating #55187? Can we please merge back into #54996 but have 3 separate commits? It's difficult to review or test the PRs as it.
+i made this conditional on cuda toolkit being specified `ExecStartPost = optional (cfg.toolkit == "cuda") "+${config.boot.kernelPackages.nvidia_x11.bin}/bin/nvidia-smi -pl ${toString cfg.maxPower}";`
