@@ -1,17 +1,22 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nilfs-utils: force malloc(0) realloc(0) to be valid
-Date: Thu, 21 Mar 2019 19:40:33 +0000
-Message-ID: <58056.c475374581@nixpkgs.nixlore.dev>
-In-Reply-To: <58056@nixpkgs.nixlore.dev>
-References: <58056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] la-capitaine-icon-theme: init at 0.6.1
+Date: Thu, 21 Mar 2019 19:50:59 +0000
+Message-ID: <58064.rc267930028@nixpkgs.nixlore.dev>
+In-Reply-To: <58064.rc267886112@nixpkgs.nixlore.dev>
+References: <58064@nixpkgs.nixlore.dev> <58064.rc267886112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58056#issuecomment-475374581
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58064#discussion_r267930028
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think there should be a comment in the code with this link, and a mention which environments need this fix (I do not ask for making it optional — just for a bit more clarity and context)
+> diff --git a/pkgs/data/icons/la-capitaine-icon-theme/default.nix b/pkgs/data/icons/la-capitaine-icon-theme/default.nix
+> @@ -0,0 +1,30 @@
+> +{ stdenv, fetchFromGitHub }:
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "la-capitaine-icon-theme";
 
-Probably a bash comment
+I'd say where appropriate. For most packages you'll need the value of `pname` throughout the expression.
