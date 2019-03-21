@@ -1,36 +1,15 @@
-From: "taku0" <mxxouy6x3m_github@tatapa.org>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] thunderbird: 60.5.2 -> 60.6.0
-Date: Thu, 21 Mar 2019 00:06:25 +0000
-Message-ID: <57996.patch.3c83eb43a54c@nixpkgs.nixlore.dev>
-In-Reply-To: <57996@nixpkgs.nixlore.dev>
-References: <57996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Go: 1.11.5 -> 1.11.6 and 1.12 -> 1.12.1
+Date: Thu, 21 Mar 2019 00:13:03 +0000
+Message-ID: <57711.c475075522@nixpkgs.nixlore.dev>
+In-Reply-To: <57711@nixpkgs.nixlore.dev>
+References: <57711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57996/commits/3c83eb43a54cf637a13e2f5f3e36cf7608ecec54
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57711#issuecomment-475075522
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/mailreaders/thunderbird/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-index ae0db67920d1..e419b68ad81b 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-@@ -24,11 +24,11 @@ let
-   gcc = if stdenv.cc.isGNU then stdenv.cc.cc else stdenv.cc.cc.gcc;
- in stdenv.mkDerivation rec {
-   name = "thunderbird-${version}";
--  version = "60.5.2";
-+  version = "60.6.0";
- 
-   src = fetchurl {
-     url = "mirror://mozilla/thunderbird/releases/${version}/source/thunderbird-${version}.source.tar.xz";
--    sha512 = "3q7h9jbxz7p7dh2dskmcqikpgd8czbmxknij063w02bh9lyffv6rasszl8pwz21mcylb9zzqjn29xl99g51sjx81555bdr38l8mjg55";
-+    sha512 = "2s8h6z3rkylrclng1cpmj5dvsbhqymrdwvjy3g2s8rq66xca13wkyswdhgh8671d0dw9bmminikk53d2xqg7lqvvd1rdsminwscln4z";
-   };
- 
-   # from firefox, but without sound libraries
+@vcunat there's a merge conflict on staging, I'm not comfortable merging it myself. Please help me get this PR merged. Thanks!
