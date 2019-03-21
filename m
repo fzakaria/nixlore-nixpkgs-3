@@ -1,19 +1,21 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "bricewge" <bricewge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: vault: add ui
-Date: Thu, 21 Mar 2019 12:11:02 +0000
-Message-ID: <42614.c475205260@nixpkgs.nixlore.dev>
+Date: Thu, 21 Mar 2019 13:00:35 +0000
+Message-ID: <42614.c475219094@nixpkgs.nixlore.dev>
 In-Reply-To: <42614@nixpkgs.nixlore.dev>
 References: <42614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42614#issuecomment-475205260
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42614#issuecomment-475219094
+X-GitHub-Login: bricewge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a solution in that PR that works, but we decided not to merge it into nixpkgs  because the yarn dependencies would add too much 'bloat' to nixpkgs. 
+I have read your issues and PRs about JS assets a week or so  ago. Thanks to you I know how to bundle such a package now.
 
-I wonder how we should handle this in the future, as more and more projects seem to bundle a JS web-ui these days, and building those with a fixed set of npm packages in nixpkgs is basically impossible.  
+However I'm quite saddened by the answers on both sides of the aisle. [Upstream don't want](https://github.com/hashicorp/vault/issues/5622#issuecomment-433464768) to vendor in the assets for `vault` despite the fact that the organization that manage it, HashiCorp, does it for a similar project: `counsul`. And here we can't merge your PR because it's too bloated... This situation frustrate me because it looks like we will never get the web-ui for those kind of packages in NixOS when upstream don't want to compromise.
 
-Does the code in #49082 answer your question @bricewge  because in that case we can close this.
+Writing this comment just made me realize that we didn't ask upstream to make available the compiled assets archive for each release, as [Mic92 asked](https://github.com/NixOS/nixpkgs/pull/49082#issuecomment-433599774). Maybe it's the way to go since it won't bloat either of the git repo.
+
+Anyway I don't think this issue should be closed because it's not resolved.
