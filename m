@@ -1,8 +1,8 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] WIP: Sign systemd boot EFI images for secure booting.
-Date: Fri, 22 Mar 2019 21:58:24 +0000
-Message-ID: <53901.closed.1553291904@nixpkgs.nixlore.dev>
+Date: Fri, 22 Mar 2019 21:58:26 +0000
+Message-ID: <53901.reopened.1553291906@nixpkgs.nixlore.dev>
 In-Reply-To: <53901@nixpkgs.nixlore.dev>
 References: <53901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
