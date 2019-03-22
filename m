@@ -1,48 +1,41 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] lollypop: 0.9.923 -> 1.0
-Date: Fri, 22 Mar 2019 04:17:55 +0000
-Message-ID: <58106.patch.6e723189044e@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] pantheon.elementary-code: 3.1.0 -> 3.1.1
+Date: Fri, 22 Mar 2019 04:17:56 +0000
+Message-ID: <58106.patch.5b2d2abd3cf5@nixpkgs.nixlore.dev>
 In-Reply-To: <58106@nixpkgs.nixlore.dev>
 References: <58106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58106/commits/6e723189044e0d836b3212fbc49482cd2a3851c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58106/commits/5b2d2abd3cf53b7081314c0327d6cf627d3f704f
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Large release, regressions expected.
-
-Changes: https://gitlab.gnome.org/World/lollypop/compare/0.9.923...1.0
-
-Release Notes:
-* https://gitlab.gnome.org/World/lollypop/tags/0.9.924
-* https://gitlab.gnome.org/World/lollypop/tags/0.9.925
-* https://gitlab.gnome.org/World/lollypop/tags/1.0
+https://github.com/elementary/code/releases/tag/3.1.1
 ---
- pkgs/applications/audio/lollypop/default.nix | 4 ++--
+ pkgs/desktops/pantheon/apps/elementary-code/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/audio/lollypop/default.nix b/pkgs/applications/audio/lollypop/default.nix
-index 82774b61d4c5..6c4818f869ff 100644
---- a/pkgs/applications/audio/lollypop/default.nix
-+++ b/pkgs/applications/audio/lollypop/default.nix
+diff --git a/pkgs/desktops/pantheon/apps/elementary-code/default.nix b/pkgs/desktops/pantheon/apps/elementary-code/default.nix
+index 7b6ee3230913..438144613c43 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-code/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-code/default.nix
 @@ -5,7 +5,7 @@
  
- python3.pkgs.buildPythonApplication rec  {
-   pname = "lollypop";
--  version = "0.9.923";
-+  version = "1.0";
+ stdenv.mkDerivation rec {
+   pname = "code";
+-  version = "3.1.0";
++  version = "3.1.1";
  
-   format = "other";
-   doCheck = false;
-@@ -14,7 +14,7 @@ python3.pkgs.buildPythonApplication rec  {
-     url = "https://gitlab.gnome.org/World/lollypop";
-     rev = "refs/tags/${version}";
-     fetchSubmodules = true;
--    sha256 = "0jgz36lrhigcsr9vs5sp4ngv8rir3zqicygymjv7d61d6pclkx1z";
-+    sha256 = "00hjxpgmhzhyjjdpm92cbbxwnc17xdhhk8svk5ih3n18yk5655fs";
+   name = "elementary-${pname}-${version}";
+ 
+@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
+     owner = "elementary";
+     repo = pname;
+     rev = version;
+-    sha256 = "04clzms1gw7dr611kr8bhca2dww0x65186al4sjqmln4g12ry1gx";
++    sha256 = "0l469fi5vbcazwfhy320nr8wrzz96jbrqn4hag0kdm16wvf5x1yc";
    };
  
-   nativeBuildInputs = [
+   passthru = {
