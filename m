@@ -1,15 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miniflux: do not send buildGoPackage, it is using buildGoModule now
-Date: Fri, 22 Mar 2019 05:33:16 +0000
-Message-ID: <58110.merged.1553232796@nixpkgs.nixlore.dev>
-In-Reply-To: <58110@nixpkgs.nixlore.dev>
-References: <58110@nixpkgs.nixlore.dev>
+Subject: Re: chromium: possible further enhancements
+Date: Fri, 22 Mar 2019 06:04:38 +0000
+Message-ID: <58109.c475504741@nixpkgs.nixlore.dev>
+In-Reply-To: <58109@nixpkgs.nixlore.dev>
+References: <58109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58110
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58109#issuecomment-475504741
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 1f460d05c12503593611e732e133e4ed0f93b175.
+Looks like HEVC requires using the system ffmpeg (based on https://cs.chromium.org/chromium/src/third_party/ffmpeg/chromium/config/Chromium/linux/x64/config.h?g=0&l=798) and I can't seem to get that to work yet.
