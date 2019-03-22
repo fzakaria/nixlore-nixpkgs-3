@@ -1,33 +1,37 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] go-langserver: don't use old go
-Date: Fri, 22 Mar 2019 19:17:05 +0000
-Message-ID: <58140.patch.16a1601bb449@nixpkgs.nixlore.dev>
-In-Reply-To: <58140@nixpkgs.nixlore.dev>
-References: <58140@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] powertop: patch to fix vertical scrolling
+Date: Fri, 22 Mar 2019 19:17:57 +0000
+Message-ID: <58141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58140/commits/16a1601bb449a490bb287db0638789dfad7ea5db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58141
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+From mailing list (thanks!).
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d18e53a540aa..7ef9421d3377 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15175,9 +15175,7 @@ in
- 
-   gomodifytags = callPackage ../development/tools/gomodifytags { };
- 
--  go-langserver = callPackage ../development/tools/go-langserver {
--    buildGoPackage = buildGo110Package;
--  };
-+  go-langserver = callPackage ../development/tools/go-langserver { };
- 
-   gotests = callPackage ../development/tools/gotests { };
- 
+###### Motivation for this change
+
+Vertical scrolling fix!
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58141
+base-commit: 78c95f561f39f35ab255775e7c445ef526f2fd9c
