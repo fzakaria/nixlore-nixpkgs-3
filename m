@@ -1,87 +1,66 @@
-From: "Aleksey Kladov" <aleksey.kladov@gmail.com>
+From: "Cedric Cellier" <rixed@happyleptic.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] jumpapp: init at 1.0 (#57893)
-Date: Fri, 22 Mar 2019 04:18:02 +0000
-Message-ID: <58106.patch.c5c886f091ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] ocaml-syslog: init at 1.5
+Date: Fri, 22 Mar 2019 04:18:03 +0000
+Message-ID: <58106.patch.913e33897c61@nixpkgs.nixlore.dev>
 In-Reply-To: <58106@nixpkgs.nixlore.dev>
 References: <58106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58106/commits/c5c886f091ec05c66f72e43ce49e84c72ff598f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58106/commits/913e33897c6101de3bc4bfee46fc5f22cb50543b
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix    |  5 +++++
- pkgs/tools/X11/jumpapp/default.nix | 31 ++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix    |  2 ++
- 3 files changed, 38 insertions(+)
- create mode 100644 pkgs/tools/X11/jumpapp/default.nix
+ .../ocaml-modules/syslog/default.nix          | 27 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/syslog/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index e62a4d40867d..8d794dc84fc6 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2880,6 +2880,11 @@
-     github = "mathnerd314";
-     name = "Mathnerd314";
-   };
-+  matklad = {
-+    email = "aleksey.kladov@gmail.com";
-+    github = "matklad";
-+    name = "matklad";
-+  };
-   matthewbauer = {
-     email = "mjbauer95@gmail.com";
-     github = "matthewbauer";
-diff --git a/pkgs/tools/X11/jumpapp/default.nix b/pkgs/tools/X11/jumpapp/default.nix
+diff --git a/pkgs/development/ocaml-modules/syslog/default.nix b/pkgs/development/ocaml-modules/syslog/default.nix
 new file mode 100644
-index 000000000000..5d3810c7d64d
+index 000000000000..e8eabcf43b30
 --- /dev/null
-+++ b/pkgs/tools/X11/jumpapp/default.nix
-@@ -0,0 +1,31 @@
-+{ stdenv, lib, perl, pandoc, fetchFromGitHub, xdotool, wmctrl, xprop, nettools }:
++++ b/pkgs/development/ocaml-modules/syslog/default.nix
+@@ -0,0 +1,27 @@
++{ stdenv, fetchFromGitHub, ocaml, findlib }:
++
++assert stdenv.lib.versionAtLeast (stdenv.lib.getVersion ocaml) "4.03.0";
 +
 +stdenv.mkDerivation rec {
-+  name = "jumpapp-${version}";
-+  version = "1.0";
++  pname = "ocaml${ocaml.version}-syslog";
++  version = "1.5";
 +
 +  src = fetchFromGitHub {
-+    owner = "mkropat";
-+    repo = "jumpapp";
++    owner = "rixed";
++    repo = "ocaml-syslog";
 +    rev = "v${version}";
-+    sha256 = "11ibh51q4vcjkz9fqyw5dy9qrkqxm42hpdccas1s6h2dk9z62kfb";
++    sha256 = "1kqpc55ppzv9n555qgqpda49n7nvkqimzisyjx2a7338r7q4r5bw";
 +  };
 +
-+  makeFlags = [ "PREFIX=$(out)" ];
-+  nativeBuildInputs = [ pandoc perl ];
-+  buildInputs = [ xdotool wmctrl xprop nettools perl ];
-+  postFixup = let
-+    runtimePath = lib.makeBinPath buildInputs;
-+  in
-+  ''
-+    sed -i "2 i export PATH=${runtimePath}:\$PATH" $out/bin/jumpapp
-+    sed -i "2 i export PATH=${perl}/bin:\$PATH" $out/bin/jumpappify-desktop-entry
-+  '';
++  buildInputs = [ ocaml findlib ];
 +
-+  meta = {
-+    homepage = https://github.com/mkropat/jumpapp;
-+    description = "A run-or-raise application switcher for any X11 desktop";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.matklad ];
++  createFindlibDestdir = true;
++
++  meta = with stdenv.lib; {
++    homepage = https://github.com/rixed/ocaml-syslog;
++    description = "Simple wrapper to access the system logger from OCaml";
++    license = licenses.lgpl21Plus;
++    platforms = ocaml.meta.platforms or [];
++    maintainers = [ maintainers.rixed ];
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3be4991756c3..9dff4cd92263 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3652,6 +3652,8 @@ in
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 76de3197b1dc..46a00b698e34 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -522,6 +522,8 @@ let
  
-   jsduck = callPackage ../development/tools/jsduck { };
+     ocaml_sqlite3 = callPackage ../development/ocaml-modules/sqlite3 { };
  
-+  jumpapp = callPackage ../tools/X11/jumpapp {};
++    syslog = callPackage ../development/ocaml-modules/syslog { };
 +
-   jucipp = callPackage ../applications/editors/jucipp { };
+     ocaml_text = callPackage ../development/ocaml-modules/ocaml-text { };
  
-   jupp = callPackage ../applications/editors/jupp { };
+     ocf = callPackage ../development/ocaml-modules/ocf { };
