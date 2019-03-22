@@ -1,50 +1,43 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] pantheon.wingpanel: 2.2.2 -> 2.2.3
-Date: Fri, 22 Mar 2019 04:17:58 +0000
-Message-ID: <58106.patch.201de89641f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] pantheon.contractor: add wrapGAppsHook
+Date: Fri, 22 Mar 2019 04:17:59 +0000
+Message-ID: <58106.patch.d04c4ff1c298@nixpkgs.nixlore.dev>
 In-Reply-To: <58106@nixpkgs.nixlore.dev>
 References: <58106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58106/commits/201de89641f0a2f62021a27187fa412b5915a122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58106/commits/d04c4ff1c29869e414a89dd2d93aa14e1832fb17
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Probably got tossed out somehow.
 ---
- pkgs/desktops/pantheon/desktop/wingpanel/default.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+ pkgs/desktops/pantheon/services/contractor/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/desktop/wingpanel/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel/default.nix
-index c34beab7600d..405e2d934259 100644
---- a/pkgs/desktops/pantheon/desktop/wingpanel/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/wingpanel/default.nix
-@@ -4,13 +4,13 @@
+diff --git a/pkgs/desktops/pantheon/services/contractor/default.nix b/pkgs/desktops/pantheon/services/contractor/default.nix
+index a979b1341954..d7d3cdb03125 100644
+--- a/pkgs/desktops/pantheon/services/contractor/default.nix
++++ b/pkgs/desktops/pantheon/services/contractor/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, pantheon, meson, python3, ninja, pkgconfig, vala, glib, libgee, dbus, glib-networking, gobject-introspection }:
++{ stdenv, fetchFromGitHub, pantheon, meson, python3, ninja, pkgconfig, vala, glib, libgee, dbus, glib-networking, wrapGAppsHook }:
  
  stdenv.mkDerivation rec {
-   pname = "wingpanel";
--  version = "2.2.2";
-+  version = "2.2.3";
+   pname = "contractor";
+@@ -19,12 +19,12 @@ stdenv.mkDerivation rec {
  
-   src = fetchFromGitHub {
-     owner = "elementary";
-     repo = pname;
-     rev = version;
--    sha256 = "1knkqh9q6yp7qf27zi6ki20fq4w0ia2hklvv84ivfmfa0irz0j6r";
-+    sha256 = "1kd1w3mxysg33niryrz5yp6fdayzjpg73ihvq7dlasj8ls5d0qyj";
-   };
- 
-   passthru = {
-@@ -42,11 +42,6 @@ stdenv.mkDerivation rec {
- 
-   patches = [
-     ./indicators.patch
--    # Fix wingpanel potentially overlapping windows: https://github.com/elementary/wingpanel/pull/198
--    (fetchpatch {
--      url = "https://github.com/elementary/wingpanel/commit/fc1b8ea3d6cfc5d6e4034af177eecd4542a59833.patch";
--      sha256 = "0w5z56di5lxwg9vb96f9y4r2q05znwpn814m2w12l3impf5xsdqs";
--    })
+   nativeBuildInputs = [
+     dbus
+-    gobject-introspection
+     meson
+     ninja
+     pkgconfig
+     python3
+     vala
++    wrapGAppsHook
    ];
  
-   postPatch = ''
+   buildInputs = [
