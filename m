@@ -1,41 +1,29 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "pacien" <pacien.trangirard@pacien.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tedicross: init at 0.8.7
-Date: Fri, 22 Mar 2019 00:35:14 +0000
-Message-ID: <58096@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tedicross: init at 0.8.7
+Date: Fri, 22 Mar 2019 00:35:15 +0000
+Message-ID: <58096.patch.df0485060475@nixpkgs.nixlore.dev>
+In-Reply-To: <58096@nixpkgs.nixlore.dev>
+References: <58096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58096/commits/df0485060475146efc76c0fafe32cc0a040dde57
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This PR adds a package and a module for the [TediCross](https://github.com/TediCross/TediCross) Discord-Telegram bridge service.
-
-###### Current upstream blockers
-
-- [x] ~~Command-line parameters to specify path to settings and data directory: https://github.com/TediCross/TediCross/issues/101~~
-- [x] ~~Do not crash when the config file isn't writable: https://github.com/TediCross/TediCross/issues/102~~
-- [x] ~~Proper version release~~
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../development/node-packages/default-v10.nix |    8 +
+ .../node-packages/node-packages-v10.json      |    1 +
+ .../node-packages/node-packages-v10.nix       | 3143 ++++++++---------
+ .../node-packages/node-packages-v8.nix        |  116 +-
+ 4 files changed, 1623 insertions(+), 1645 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58096
-base-commit: 9a8d764486a5fc800d9ef202543f7bb7bb5f8ae7
+[nixlore: this patch is 271292 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/node-packages/default-v10.nix b/pkgs/development/node-packages/default-v10.nix
+diff --git a/pkgs/development/node-packages/node-packages-v10.json b/pkgs/development/node-packages/node-packages-v10.json
+diff --git a/pkgs/development/node-packages/node-packages-v10.nix b/pkgs/development/node-packages/node-packages-v10.nix
+diff --git a/pkgs/development/node-packages/node-packages-v8.nix b/pkgs/development/node-packages/node-packages-v8.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/df0485060475146efc76c0fafe32cc0a040dde57.patch
