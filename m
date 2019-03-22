@@ -1,15 +1,17 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockerTools.buildImage.runAsRoot: preserve layers ordering at image unpacking
-Date: Fri, 22 Mar 2019 17:16:18 +0000
-Message-ID: <57505.c475704768@nixpkgs.nixlore.dev>
-In-Reply-To: <57505@nixpkgs.nixlore.dev>
-References: <57505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scalafmt: 1.5.1 -> 2.0.0-RC5
+Date: Fri, 22 Mar 2019 20:21:53 +0000
+Message-ID: <57535.c475768306@nixpkgs.nixlore.dev>
+In-Reply-To: <57535@nixpkgs.nixlore.dev>
+References: <57535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57505#issuecomment-475704768
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57535#issuecomment-475768306
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported to 19.03 (8002a7f1e41b290d307a1dbec819898c0c522d21)
+`meta.homepage` can be updated to https://scalameta.org/scalafmt/
+
+cc @markus1189
