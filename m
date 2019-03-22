@@ -1,19 +1,22 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [READY] linux_mptcp: 0.94.1 -> 0.94.3
-Date: Fri, 22 Mar 2019 19:42:13 +0000
-Message-ID: <57628.r217943337@nixpkgs.nixlore.dev>
-In-Reply-To: <57628@nixpkgs.nixlore.dev>
-References: <57628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] appimagekit: add some fixes
+Date: Fri, 22 Mar 2019 19:46:24 +0000
+Message-ID: <57591.rc268315720@nixpkgs.nixlore.dev>
+In-Reply-To: <57591.patch.cad4b8574ef2@nixpkgs.nixlore.dev>
+References: <57591@nixpkgs.nixlore.dev> <57591.patch.cad4b8574ef2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57628#pullrequestreview-217943337
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57591#discussion_r268315720
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/package-management/appimagekit/default.nix b/pkgs/tools/package-management/appimagekit/default.nix
+> @@ -1,6 +1,6 @@
+>  { stdenv, fetchFromGitHub
+>  , pkgconfig, cmake, autoconf, automake, libtool
+> -, wget, xxd, desktop-file-utils
+> +, wget, xxd, desktop-file-utils, file
 
-Not in the right place to actually test a kernel, but it builds correctly and the diff looks okay to me.
-
-Reviewed-by: layus <layus@users.noreply.github.com>
+You receive `file` argument, but you never use it. This has no effect on anything.
