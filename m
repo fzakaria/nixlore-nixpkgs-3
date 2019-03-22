@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "mpetruska" <mpetruska@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc/reviewing-contributions: nix-review instead of nox-review
-Date: Fri, 22 Mar 2019 07:05:07 +0000
-Message-ID: <57076.merged.1553238307@nixpkgs.nixlore.dev>
-In-Reply-To: <57076@nixpkgs.nixlore.dev>
-References: <57076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opam: put the whole /nix in OPAM_USER_PATH_RO
+Date: Fri, 22 Mar 2019 10:59:49 +0000
+Message-ID: <57118.c475577142@nixpkgs.nixlore.dev>
+In-Reply-To: <57118@nixpkgs.nixlore.dev>
+References: <57118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57076
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57118#issuecomment-475577142
+X-GitHub-Login: mpetruska
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a81a60294a38256db23316b708562cdf6848fae.
+I'm also interested in making this happen. Can I help in some way to make progress on this PR?
