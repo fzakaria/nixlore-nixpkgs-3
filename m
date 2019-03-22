@@ -1,29 +1,33 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bicon: init at unstable-2018-08-10
-Date: Fri, 22 Mar 2019 19:12:27 +0000
-Message-ID: <58128.rc268305512@nixpkgs.nixlore.dev>
-In-Reply-To: <58128.rc268296828@nixpkgs.nixlore.dev>
-References: <58128@nixpkgs.nixlore.dev> <58128.rc268296828@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lit: 0.7.1 -> 0.8.0
+Date: Fri, 22 Mar 2019 19:13:08 +0000
+Message-ID: <58138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58128#discussion_r268305512
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58138
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/bicon/default.nix b/pkgs/applications/misc/bicon/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  ];
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Jalali calendar is a small and portable free software library to manipulate date and time in Jalali calendar system";
-> +    homepage =  https://github.com/behdad/bicon;
-> +    license = licenses.lgpl21;
-> +    maintainers = [ maintainers.linarcx ];
-> +    platforms = platforms.all;
+###### Motivation for this change
 
-(It is currently transitively unsupported on Darwin by `kbd` being unsupported.)
+###### Things done
 
-`platforms` should most likely be `platforms.linux`. It built on aarch64, I'd say it's highly likely it works as expected.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58138
+base-commit: 78c95f561f39f35ab255775e7c445ef526f2fd9c
