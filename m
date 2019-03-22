@@ -1,22 +1,24 @@
-From: "Twey" <Twey@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neocomp: init at 2019-03-12
-Date: Fri, 22 Mar 2019 16:08:51 +0000
-Message-ID: <58037.rc268237637@nixpkgs.nixlore.dev>
-In-Reply-To: <58037.rc267976033@nixpkgs.nixlore.dev>
-References: <58037@nixpkgs.nixlore.dev> <58037.rc267976033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/httpd: always test the generated configuration
+Date: Fri, 22 Mar 2019 17:10:00 +0000
+Message-ID: <58033.c475702558@nixpkgs.nixlore.dev>
+In-Reply-To: <58033@nixpkgs.nixlore.dev>
+References: <58033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58037#discussion_r268237637
-X-GitHub-Login: Twey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58033#issuecomment-475702558
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -18568,6 +18568,8 @@ in
->  
->    natron = callPackage ../applications/video/natron { };
->  
-> +  NeoComp = callPackage ../applications/window-managers/NeoComp { };
-
-And fixed the OfBorg build.
+@volth 
+```nix
+{
+  nativeBuildInputs = [ httpd ];
+  checkPhase = ''
+    apachectl ...
+  '';
+}
+```
+should work though
