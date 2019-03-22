@@ -1,42 +1,40 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] vscode-extensions.alanz.vscode-hie-server: init at 0.0.25
-Date: Fri, 22 Mar 2019 04:16:32 +0000
-Message-ID: <58106.patch.340e21473f20@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] nginx-sso: 0.16.0 -> 0.16.1
+Date: Fri, 22 Mar 2019 04:16:33 +0000
+Message-ID: <58106.patch.0489e8c56022@nixpkgs.nixlore.dev>
 In-Reply-To: <58106@nixpkgs.nixlore.dev>
 References: <58106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58106/commits/340e21473f20ca32492bf24613d5d3c1cf46df89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58106/commits/0489e8c56022191edc3694c2b2c32fa0033a4b9d
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vscode-extensions/default.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ pkgs/servers/nginx-sso/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index 9774ae8771d3..9117364b8205 100644
---- a/pkgs/misc/vscode-extensions/default.nix
-+++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -11,6 +11,19 @@ in
- # "${mktplcRef.publisher}.${mktplcRef.name}".
- #
- rec {
-+
-+  alanz.vscode-hie-server = buildVscodeMarketplaceExtension {
-+    mktplcRef = {
-+      name = "vscode-hie-server";
-+      publisher = "alanz";
-+      version = "0.0.25"; # see the note above
-+      sha256 = "0m21w03v94qxm0i54ki5slh6rg7610zfxinfpngr0hfpgw2nnxvc";
-+    };
-+    meta = {
-+      license = stdenv.lib.licenses.mit;
-+    };
-+  };
-+
-   bbenoist.Nix = buildVscodeMarketplaceExtension {
-     mktplcRef = {
-         name = "Nix";
+diff --git a/pkgs/servers/nginx-sso/default.nix b/pkgs/servers/nginx-sso/default.nix
+index c4dbbbddffbf..d7c36b0cb416 100644
+--- a/pkgs/servers/nginx-sso/default.nix
++++ b/pkgs/servers/nginx-sso/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   name = "nginx-sso-${version}";
+-  version = "0.16.0";
++  version = "0.16.1";
+   rev = "v${version}";
+ 
+   goPackagePath = "github.com/Luzifer/nginx-sso";
+@@ -11,7 +11,7 @@ buildGoPackage rec {
+     inherit rev;
+     owner = "Luzifer";
+     repo = "nginx-sso";
+-    sha256 = "062ni683x22ss6kj7jmdx0nrhrcgmzsfw24z5l0jj7b4wvpcn02b";
++    sha256 = "100k5dxrwj5xa1yh79qmyv6jampijqjbr4vkn1d9avim352yhnk1";
+   };
+ 
+   postInstall = ''
