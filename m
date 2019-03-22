@@ -1,25 +1,40 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "artemist" <artemist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Ghc863 add haskellCompilerName and doc output
-Date: Fri, 22 Mar 2019 22:57:25 +0000
-Message-ID: <58114.c475808952@nixpkgs.nixlore.dev>
-In-Reply-To: <58114@nixpkgs.nixlore.dev>
-References: <58114@nixpkgs.nixlore.dev>
+Subject: Firefox-bin does not detect language
+Date: Fri, 22 Mar 2019 23:27:16 +0000
+Message-ID: <58153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58114#issuecomment-475808952
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58153
+X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As a haskell beginner i don t know the diference between the binary version and other. Is the differznce documented anywhere ? Feel free to ignore if the request isn't valid.
+## Issue description
+The package `firefox-bin` does not detect the locale for the package to download.
+The source code attempts to use `config.i18n.defaultLocale`, but does not detect it, and
+automatically falls back to `en-US`. There is also no package option to override the locale. 
 
-Le 23 mars 2019 06:31:03 GMT+09:00, Matthew Bauer <notifications@github.com> a écrit :
->Note that this is ghc863Binary not ghc863. I'm under the impression it
->was just used for bootstrapping, although you can probably use it for
->other things as well.
->
->--
->You are receiving this because you authored the thread.
->Reply to this email directly or view it on GitHub:
->https://github.com/NixOS/nixpkgs/pull/58114#issuecomment-475790170
+### Steps to reproduce
+Install `firefox-bin`, either with nix-env as a normal user, or with `environment.systemPackages`, while the locale is set to something other than `en-US`
+
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.0.3, NixOS, 19.09.git.6e982c4 (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2`
+ - channels(root): `"nixos-19.09pre173166.373488e6f4c"`
+ - channels(artemis): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+I made a rather hacky patch to add a locale option to the firefox-bin package (replacing the literal string "en-US", but I would not consider it mergable.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/58153
