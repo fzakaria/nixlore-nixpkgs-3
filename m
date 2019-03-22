@@ -1,43 +1,39 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lastpass-cli: 1.3.1 -> 1.3.2
-Date: Fri, 22 Mar 2019 19:11:08 +0000
-Message-ID: <58137.patch.c87bca6b7c85@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lastpass-cli: touchups, install more completions
+Date: Fri, 22 Mar 2019 19:11:09 +0000
+Message-ID: <58137.patch.27e7d83dc544@nixpkgs.nixlore.dev>
 In-Reply-To: <58137@nixpkgs.nixlore.dev>
 References: <58137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58137/commits/c87bca6b7c85db6adafaf81807c71047a584e172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58137/commits/27e7d83dc5448ac06cb55ff6199a23b63e7f5d2d
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/lastpass/lastpass-cli/releases/tag/v1.3.2
 ---
- pkgs/tools/security/lastpass-cli/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/tools/security/lastpass-cli/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/tools/security/lastpass-cli/default.nix b/pkgs/tools/security/lastpass-cli/default.nix
-index 4db350684bef..51a7d8daa54a 100644
+index 51a7d8daa54a..0415b10b25d8 100644
 --- a/pkgs/tools/security/lastpass-cli/default.nix
 +++ b/pkgs/tools/security/lastpass-cli/default.nix
-@@ -2,15 +2,14 @@
- , bash-completion, openssl, curl, libxml2, libxslt }:
+@@ -20,11 +20,12 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
--  name = "lastpass-cli-${version}";
--
--  version = "1.3.1";
-+  pname = "lastpass-cli";
-+  version = "1.3.2";
+   enableParallelBuilding = true;
  
-   src = fetchFromGitHub {
-     owner = "lastpass";
--    repo = "lastpass-cli";
-+    repo = pname;
-     rev = "v${version}";
--    sha256 = "11drzmfdvb8ydw1dxaz9zz8rk0jjqmfv076vydz05qqvgx59s38h";
-+    sha256 = "12qjqvqzi3pq7hrdpq59bcxqy6yj1mhx145g9rky1jm2ipzpfayq";
-   };
+-  cmakeFlags = [
+-    "-DBASH_COMPLETION_COMPLETIONSDIR=./share/bash-completion/completions"
+-  ];
++  installTargets = [ "install" "install-doc" ];
  
-   nativeBuildInputs = [ asciidoc cmake docbook_xsl pkgconfig ];
+-  installTargets = "install install-doc";
++  postInstall = ''
++    install -Dm644 -T ../contrib/lpass_zsh_completion $out/share/zsh/site-functions/_lpass
++    install -Dm644 -T ../contrib/completions-lpass.fish $out/share/fish/vendor_completions.d/lpass.fish
++  '';
+ 
+   meta = with lib; {
+     description = "Stores, retrieves, generates, and synchronizes passwords securely";
