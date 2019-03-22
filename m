@@ -1,17 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/elastic-apm-server: init
-Date: Fri, 22 Mar 2019 18:42:16 +0000
-Message-ID: <57995.r217900605@nixpkgs.nixlore.dev>
-In-Reply-To: <57995@nixpkgs.nixlore.dev>
-References: <57995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] elasticsearch-curator: add top-level package using older click
+Date: Fri, 22 Mar 2019 18:43:17 +0000
+Message-ID: <58031.c475736778@nixpkgs.nixlore.dev>
+In-Reply-To: <58031@nixpkgs.nixlore.dev>
+References: <58031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57995#pullrequestreview-217900605
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58031#issuecomment-475736778
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Will probably review more after feedback
+Thank you for this, and sorry about the trouble. I'm a bit worried about the downstream builds from this though, is there any way we can avoid it on the default click?
