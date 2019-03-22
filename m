@@ -1,35 +1,39 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitAndTools.lab: 0.15.2 -> 0.15.3
-Date: Fri, 22 Mar 2019 00:16:53 +0000
-Message-ID: <58091@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitAndTools.lab: 0.15.2 -> 0.15.3
+Date: Fri, 22 Mar 2019 00:16:54 +0000
+Message-ID: <58091.patch.2ec9f1f683d1@nixpkgs.nixlore.dev>
+In-Reply-To: <58091@nixpkgs.nixlore.dev>
+References: <58091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58091/commits/2ec9f1f683d1bb7022da63150056546bccc618d8
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://github.com/zaquestion/lab/releases/tag/v0.15.3
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../version-management/git-and-tools/lab/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58091
-base-commit: ed9d1ea63950f11d9bd6faf2d0b81bf67109da33
+diff --git a/pkgs/applications/version-management/git-and-tools/lab/default.nix b/pkgs/applications/version-management/git-and-tools/lab/default.nix
+index 117085fb1da4..d92175db91fe 100644
+--- a/pkgs/applications/version-management/git-and-tools/lab/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/lab/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "lab";
+-  version = "0.15.2";
++  version = "0.15.3";
+ 
+   src = fetchFromGitHub {
+     owner = "zaquestion";
+     repo = "lab";
+     rev = "v${version}";
+-    sha256 = "1210cf6ss4ivm2jxq3k3c34vpra02pl91fpmvqbvw5sm53j7xfaf";
++    sha256 = "00c0ljyvcqrzzcsdb3r37lxd4z2wvwp80ggs8jvp7y32p1b61bsg";
+   };
+ 
+   subPackages = [ "." ];
