@@ -1,31 +1,23 @@
-From: "Sarah Brofeldt" <sbrofeldt@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.hfsevents: Fix eval on Darwin
-Date: Fri, 22 Mar 2019 22:05:28 +0000
-Message-ID: <58149.patch.a28c058c1547@nixpkgs.nixlore.dev>
-In-Reply-To: <58149@nixpkgs.nixlore.dev>
-References: <58149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] PULL_REQUEST_TEMPLATE: Add encouragement to review PRs
+Date: Fri, 22 Mar 2019 22:10:42 +0000
+Message-ID: <58098.rc268354917@nixpkgs.nixlore.dev>
+In-Reply-To: <58098.patch.4e398a325ea0@nixpkgs.nixlore.dev>
+References: <58098@nixpkgs.nixlore.dev> <58098.patch.4e398a325ea0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58149/commits/a28c058c15479a2f1ded882891219cd1a345f973
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58098#discussion_r268354917
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/hackage-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
+> @@ -1,3 +1,9 @@
+> +<!--
+> +
+> +Currently nixpkgs has a lot of new incoming PR's, but not nearly enough people to review this constant stream. Even if you aren't a committer, we would appreciate a review from you, especially for package updates. Just testing the relevant package/service and leaving a comment saying what you tested, how you tested it and whether it worked would be great. See https://github.com/NixOS/nixpkgs/pulls for open PR's. Reviewing PR's isn't mandatory of course, but it would help out the committers immensely and make the average time-to-merge shorter for all of us. Thanks a lot if you do!
 
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 20968e540378..8e96e37879b7 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -111226,7 +111226,7 @@ self: {
-        libraryToolDepends = [ CoreServices ];
-        description = "File/folder watching for OS X";
-        license = stdenv.lib.licenses.bsd3;
--       platforms = stdenv.lib.platforms.none;
-+       platforms = stdenv.lib.platforms.darwin;
-      }) {inherit (pkgs.darwin.apple_sdk.frameworks) Cocoa; 
-          inherit (pkgs.darwin.apple_sdk.frameworks) CoreServices;};
- 
+```suggestion
+Currently nixpkgs has a lot of new incoming PRs, but not nearly enough people to review this constant stream. Even if you aren't a committer, we would appreciate a review from you, especially for package updates. Just testing the relevant package/service and leaving a comment saying what you tested, how you tested it and whether it worked would be great. See https://github.com/NixOS/nixpkgs/pulls for open PRs. Reviewing PRs isn't mandatory of course, but it would help out the committers immensely and make the average time-to-merge shorter for all of us. Thanks a lot if you do!
+```
