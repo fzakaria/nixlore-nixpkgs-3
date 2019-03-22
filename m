@@ -1,35 +1,76 @@
-From: "LinArcX" <LinArcX@users.noreply.github.com>
+From: "linarcx" <linarcx@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bicon: init at unstable-2018-08-10
-Date: Fri, 22 Mar 2019 15:28:52 +0000
-Message-ID: <58128@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bicon: init at unstable-2018-08-10
+Date: Fri, 22 Mar 2019 15:28:53 +0000
+Message-ID: <58128.patch.fd898f66949e@nixpkgs.nixlore.dev>
+In-Reply-To: <58128@nixpkgs.nixlore.dev>
+References: <58128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58128/commits/fd898f66949ead71cc1c934817fa4b7aea3da82a
 X-GitHub-Login: LinArcX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Persian, arabic users sometimes need a console to support RTL very well.
-Bicon gives you that console :)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+bicon: init at unstable-2018-08-10
 ---
+ pkgs/applications/misc/bicon/default.nix | 36 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/applications/misc/bicon/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58128
-base-commit: 0754f1b37116156d940c7c24fe8d176979dfa303
+diff --git a/pkgs/applications/misc/bicon/default.nix b/pkgs/applications/misc/bicon/default.nix
+new file mode 100644
+index 000000000000..22eb3e3d8594
+--- /dev/null
++++ b/pkgs/applications/misc/bicon/default.nix
+@@ -0,0 +1,36 @@
++{ stdenv
++  , fetchFromGitHub
++  , autoreconfHook
++  , pkg-config
++  , perl
++  , fribidi
++  , kbd
++  , xkbutils
++}:
++
++stdenv.mkDerivation rec {
++  pname = "bicon";
++  version = "unstable-2018-09-10";
++
++  src = fetchFromGitHub {
++    owner = "behdad";
++    repo = pname;
++    rev = "38725c062a83ab19c4e4b4bc20eb9535561aa76c";
++    sha256 = "0hdslrci8pq300f3rrjsvl5psfrxdwyxf9g2m5g789sr049dksnq";
++  };
++
++  buildInputs = [ fribidi kbd xkbutils perl ];
++  nativeBuildInputs = [ autoreconfHook pkg-config ];
++
++  preConfigure = ''
++    patchShebangs .
++  '';
++
++  meta = with stdenv.lib; {
++    description = "A bidirectional console";
++    homepage =  https://github.com/behdad/bicon;
++    license = [ licenses.lgpl21 licenses.psfl licenses.bsd0 ];
++    maintainers = [ maintainers.linarcx ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 81a1b4b0f68a..97aa83c972c4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -962,6 +962,8 @@ in
+ 
+   bibtex2html = callPackage ../tools/misc/bibtex2html { };
+ 
++  bicon = callPackage ../applications/misc/bicon { };
++
+   bindfs = callPackage ../tools/filesystems/bindfs { };
+ 
+   bitbucket-cli = python2Packages.bitbucket-cli;
