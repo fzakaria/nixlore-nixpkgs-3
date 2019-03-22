@@ -1,36 +1,33 @@
-From: "luz.paz" <luzpaz@users.noreply.github.com>
+From: "groodt" <groodt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.snakeviz: 1.0.0->2.0.0
-Date: Fri, 22 Mar 2019 20:39:20 +0000
-Message-ID: <58146.patch.f30b32755bae@nixpkgs.nixlore.dev>
-In-Reply-To: <58146@nixpkgs.nixlore.dev>
-References: <58146@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bazel: 0.22.0 -> 0.24.0
+Date: Fri, 22 Mar 2019 20:50:25 +0000
+Message-ID: <58147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58146/commits/f30b32755bae5ddefdfd43e7f7be84137066e939
-X-GitHub-Login: luzpaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58147
+X-GitHub-Login: groodt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/snakeviz/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/snakeviz/default.nix b/pkgs/development/python-modules/snakeviz/default.nix
-index 2b0ff6e443a7..b41633da4d39 100644
---- a/pkgs/development/python-modules/snakeviz/default.nix
-+++ b/pkgs/development/python-modules/snakeviz/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "snakeviz";
--  version = "1.0.0";
-+  version = "2.0.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "5fe23667708a4ed04047abfbf209675a8488ea6ea8c038d7de06d8a083fb3531";
-+    sha256 = "0hvfc7c25cz6p3m3p3klm3njiysp7lkrs9sxm4p40spldl0jlfpa";
-   };
- 
-   # Upstream doesn't run tests from setup.py
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58147
+base-commit: 4d4b67b65e831159430a036f64d323e3cc007701
