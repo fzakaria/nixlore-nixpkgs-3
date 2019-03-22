@@ -1,33 +1,42 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] bonfire: use pytest_3
-Date: Fri, 22 Mar 2019 04:17:18 +0000
-Message-ID: <58106.patch.8f115c02a5b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] rust-cbindgen: 0.6.7 -> 0.8.0
+Date: Fri, 22 Mar 2019 04:17:19 +0000
+Message-ID: <58106.patch.f10d6564ea17@nixpkgs.nixlore.dev>
 In-Reply-To: <58106@nixpkgs.nixlore.dev>
 References: <58106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58106/commits/8f115c02a5b1a2cc319c0f9dfe362bda3e58b669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58106/commits/f10d6564ea1756c734f2fb09449ce4f802bbaee7
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise, tests fail with
-> Failed: [pytest] section in setup.cfg files is no longer supported, change to [tool:pytest] instead.
 ---
- pkgs/tools/misc/bonfire/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/tools/rust/cbindgen/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/misc/bonfire/default.nix b/pkgs/tools/misc/bonfire/default.nix
-index b8e5e3de6506..2bde876c68c1 100644
---- a/pkgs/tools/misc/bonfire/default.nix
-+++ b/pkgs/tools/misc/bonfire/default.nix
-@@ -30,7 +30,7 @@ buildPythonApplication rec {
-       --replace "data_files = *.rst, *.txt" ""
-   '';
+diff --git a/pkgs/development/tools/rust/cbindgen/default.nix b/pkgs/development/tools/rust/cbindgen/default.nix
+index 6b14f49716f2..403069d63b7b 100644
+--- a/pkgs/development/tools/rust/cbindgen/default.nix
++++ b/pkgs/development/tools/rust/cbindgen/default.nix
+@@ -2,16 +2,16 @@
  
--  buildInputs = [ httpretty pytest pytestcov ];
-+  buildInputs = [ httpretty pytest_3 pytestcov ];
+ rustPlatform.buildRustPackage rec {
+   name = "rust-cbindgen-${version}";
+-  version = "0.6.7";
++  version = "0.8.0";
  
-   propagatedBuildInputs = [ arrow click keyring parsedatetime requests six termcolor ];
+   src = fetchFromGitHub {
+     owner = "eqrion";
+     repo = "cbindgen";
+     rev = "v${version}";
+-    sha256 = "0sgkgvkqrc6l46fvk6d9hsy0xrjpl2ix47f3cv5bi74dv8i4y2b4";
++    sha256 = "07cizbhr02x3rh07xhs10hzzs3lmmpf61g08sa62b98cgadvs9fq";
+   };
+ 
+-  cargoSha256 = "137dqj1sp02dh0dz9psf8i8q57gmz3rfgmwk073k7x5zzkgvj21c";
++  cargoSha256 = "00j5nm491zil6kpjns31qyd6z7iqd77b5qp4h7149s70qjwfq2cb";
+ 
+   buildInputs = stdenv.lib.optional stdenv.isDarwin Security;
  
