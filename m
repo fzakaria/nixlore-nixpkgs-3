@@ -1,41 +1,34 @@
-From: "Vincent Demeester" <vincent@sbr.pm>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minishift: 1.32.0 -> 1.33.0
-Date: Fri, 22 Mar 2019 09:14:57 +0000
-Message-ID: <58118.patch.63154c89e3c8@nixpkgs.nixlore.dev>
-In-Reply-To: <58118@nixpkgs.nixlore.dev>
-References: <58118@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [backport] spectral: 2018-09-24 -> 2019-03-03
+Date: Fri, 22 Mar 2019 09:15:33 +0000
+Message-ID: <58119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58118/commits/63154c89e3c887a5bbee87add585378a2a05957c
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58119
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Vincent Demeester <vincent@sbr.pm>
----
- pkgs/applications/networking/cluster/minishift/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+I think after the qt 5.12 update the program stopped working due to the qml path problem.
+This update fixes the issue so it should be backported.
 
-diff --git a/pkgs/applications/networking/cluster/minishift/default.nix b/pkgs/applications/networking/cluster/minishift/default.nix
-index 9515b6ce3d05..a8161ed30771 100644
---- a/pkgs/applications/networking/cluster/minishift/default.nix
-+++ b/pkgs/applications/networking/cluster/minishift/default.nix
-@@ -4,7 +4,7 @@
- }:
- 
- let
--  version = "1.32.0";
-+  version = "1.33.0";
- 
-   # Update these on version bumps according to Makefile
-   centOsIsoVersion = "v1.15.0";
-@@ -18,7 +18,7 @@ in buildGoPackage rec {
-     owner = "minishift";
-     repo = "minishift";
-     rev = "v${version}";
--    sha256 = "06qhcycnr06fw5dmmzwizmknm0j34j43894nl3kxa5mxh8x542pa";
-+    sha256 = "0n3pj410bgjblv27p55piln0vi618mnyzzswcyfc2v73bfnzrydf";
-   };
- 
-   nativeBuildInputs = [ pkgconfig go-bindata makeWrapper ];
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change (none)
+- [x] Tested execution of all binary files
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58119
+base-commit: 2b3c67de903d7d2547c465d6aaafc73f92febadb
