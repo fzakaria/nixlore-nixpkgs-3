@@ -1,35 +1,40 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] b612: 1.003 -> 1.008, new home
-Date: Fri, 22 Mar 2019 06:21:28 +0000
-Message-ID: <58111@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] b612: 1.003 -> 1.008, new home
+Date: Fri, 22 Mar 2019 06:21:29 +0000
+Message-ID: <58111.patch.a93eeaf873ab@nixpkgs.nixlore.dev>
+In-Reply-To: <58111@nixpkgs.nixlore.dev>
+References: <58111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58111/commits/a93eeaf873ab7a33afab8926661e089191f60a2d
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-\o/ fonts
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/data/fonts/b612/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58111
-base-commit: 52dae14f0c763dd48572058f0f0906166da14c31
+diff --git a/pkgs/data/fonts/b612/default.nix b/pkgs/data/fonts/b612/default.nix
+index b7b79f2e2ca1..2f583e2fc4b2 100644
+--- a/pkgs/data/fonts/b612/default.nix
++++ b/pkgs/data/fonts/b612/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchzip, lib }:
+ 
+ let
+-  version = "1.003";
++  version = "1.008";
+   pname = "b612";
+ in
+ 
+ fetchzip rec {
+   name = "${pname}-font-${version}";
+-  url = "http://git.polarsys.org/c/${pname}/${pname}.git/snapshot/${pname}-bd14fde2544566e620eab106eb8d6f2b7fb1347e.zip";
+-  sha256 = "07gadk9b975k69pgw9gj54qx8d5xvxphid7wrmv4cna52jyy4464";
++  url = "https://github.com/polarsys/b612/archive/${version}.zip";
++  sha256 = "0r3lana1q9w3siv8czb3p9rrb5d9svp628yfbvvmnj7qvjrmfsiq";
+   postFetch = ''
+     mkdir -p $out/share/fonts/truetype/${pname}
+     unzip -j $downloadedFile \*.ttf -d $out/share/fonts/truetype/${pname}
