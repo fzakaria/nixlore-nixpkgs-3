@@ -1,46 +1,35 @@
-From: "Stephen" <stephengroat@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] commandergenius: update and move to gitlab (#57740)
-Date: Fri, 22 Mar 2019 04:17:38 +0000
-Message-ID: <58106.patch.84903aa35451@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] drawpile: 2.1.2 -> 2.1.3 (#57858)
+Date: Fri, 22 Mar 2019 04:17:39 +0000
+Message-ID: <58106.patch.1779c61f1b8f@nixpkgs.nixlore.dev>
 In-Reply-To: <58106@nixpkgs.nixlore.dev>
 References: <58106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58106/commits/84903aa35451317999a1c89c10cd84df33b2bc37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58106/commits/1779c61f1b8f6648c636ac497cdf0f0f57ad573e
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-update and move to gitlab (repo has moved)
-update fixes build (https://hydra.nixos.org/build/90482453/nixlog/2) for #56826
 ---
- pkgs/games/commandergenius/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/applications/graphics/drawpile/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/games/commandergenius/default.nix b/pkgs/games/commandergenius/default.nix
-index 45be0a3085e4..4509f8140ce4 100644
---- a/pkgs/games/commandergenius/default.nix
-+++ b/pkgs/games/commandergenius/default.nix
-@@ -1,16 +1,16 @@
--{ stdenv, fetchFromGitHub, SDL2, SDL2_image, pkgconfig
-+{ stdenv, fetchFromGitLab, SDL2, SDL2_image, pkgconfig
- , libvorbis, libGL, boost, cmake, zlib, curl, SDL2_mixer, python3
- }:
+diff --git a/pkgs/applications/graphics/drawpile/default.nix b/pkgs/applications/graphics/drawpile/default.nix
+index 713eb4bfbb12..bc8f2c608693 100644
+--- a/pkgs/applications/graphics/drawpile/default.nix
++++ b/pkgs/applications/graphics/drawpile/default.nix
+@@ -17,10 +17,10 @@
  
  stdenv.mkDerivation rec {
-   name = "commandergenius-${version}";
--  version = "2.2.2";
-+  version = "2.3.2";
- 
--  src = fetchFromGitHub {
--    owner = "gerstrong";
-+  src = fetchFromGitLab {
-+    owner = "Dringgstein";
-     repo = "Commander-Genius";
-     rev = "v${version}";
--    sha256 = "1mfw25pgr492ayqw3b85mwp20wh6anrr90gdy605nv1yjma62pmj";
-+    sha256 = "1a8as56ycbq8csnssd5wqv2jand5c9yskld6prh3dn9gy96jbvgj";
+   name = "drawpile-${version}";
+-  version = "2.1.2";
++  version = "2.1.3";
+   src = fetchurl {
+     url = "https://drawpile.net/files/src/drawpile-${version}.tar.gz";
+-    sha256 = "02kkn317w9xhdqq2b4fq2bvipsnbp9945b6vghx3q2p6mckr9mhi";
++    sha256 = "0fngj5hfinj66xpij2h3ag79mgmqcfrjpwynxdbjr5brch25ldwj";
    };
- 
-   buildInputs = [ SDL2 SDL2_image SDL2_mixer libGL boost libvorbis zlib curl python3 ];
+   nativeBuildInputs = [
+     extra-cmake-modules
