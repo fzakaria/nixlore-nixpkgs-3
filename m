@@ -1,18 +1,15 @@
-From: "Shou" <Shou@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: setAttrByPath should take a set as an argument
-Date: Fri, 22 Mar 2019 18:31:36 +0000
-Message-ID: <58133@nixpkgs.nixlore.dev>
+Subject: Re: modprobe vboxsf breaks boot
+Date: Fri, 22 Mar 2019 18:32:05 +0000
+Message-ID: <58127.c475732937@nixpkgs.nixlore.dev>
+In-Reply-To: <58127@nixpkgs.nixlore.dev>
+References: <58127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58133
-X-GitHub-Login: Shou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58127#issuecomment-475732937
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-`setAttrByPath` currently takes two arguments, the key and the value, and returns a new set where the given key is set to the given value. While `setAttr` takes a set, key, and value, but does not allow for full paths like implied by the name of the function at hand. I think it would fit better into the `attrsets` module by taking a set as an argument as well so `setAttrByPath : Set -> [String] -> a -> Set`. `setAttr` can then be defined in terms of `setAttrByPath`, and we can also add a new function that covers the old behaviour, also defined in terms of `setAttrByPath`.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/58133
+Doesn't that disable the support in the guest? I think disabling `virtualisation.virtualbox.guest.enable` already should prevent loading the module.
