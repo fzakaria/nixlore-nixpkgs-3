@@ -1,15 +1,36 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "betaboon" <betaboon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.coqhammer: init at 1.1
-Date: Fri, 22 Mar 2019 09:41:40 +0000
-Message-ID: <58120.c475554521@nixpkgs.nixlore.dev>
-In-Reply-To: <58120@nixpkgs.nixlore.dev>
-References: <58120@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [WIP] nixos/refind: init
+Date: Fri, 22 Mar 2019 10:22:09 +0000
+Message-ID: <58121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58120#issuecomment-475554521
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58121
+X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build coqPackages.coqhammer coqPackages_8_9.coqhammer
+###### Motivation for this change
+I wanted to use refind instead of systemd-boot.
+
+I have been running this for almost a year now.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58121
+base-commit: 542fb7715bc4117c62a33a57d2c82c087f7cd39d
