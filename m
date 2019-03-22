@@ -1,33 +1,48 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iproute2: 4.20.0 -> 5.0.0
-Date: Fri, 22 Mar 2019 19:10:23 +0000
-Message-ID: <58136@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iproute2: 4.20.0 -> 5.0.0
+Date: Fri, 22 Mar 2019 19:10:24 +0000
+Message-ID: <58136.patch.29fde98ed35c@nixpkgs.nixlore.dev>
+In-Reply-To: <58136@nixpkgs.nixlore.dev>
+References: <58136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58136/commits/29fde98ed35cc5f16d5aafc141674f6c627e4c7c
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/iproute/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58136
-base-commit: 263df7552532fb5075077af579602a6cfba3565d
+diff --git a/pkgs/os-specific/linux/iproute/default.nix b/pkgs/os-specific/linux/iproute/default.nix
+index 4d8591a845c8..87f27a2db074 100644
+--- a/pkgs/os-specific/linux/iproute/default.nix
++++ b/pkgs/os-specific/linux/iproute/default.nix
+@@ -1,12 +1,12 @@
+ { fetchurl, stdenv, flex, bash, bison, db, iptables, pkgconfig, libelf }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "iproute2-${version}";
+-  version = "4.20.0";
++  pname = "iproute2";
++  version = "5.0.0";
+ 
+   src = fetchurl {
+-    url = "mirror://kernel/linux/utils/net/iproute2/${name}.tar.xz";
+-    sha256 = "1a7xyvqjxfnm7rk21amm0xgxa38clg7q7cmc4dmlg27q81mambf8";
++    url = "mirror://kernel/linux/utils/net/${pname}/${pname}-${version}.tar.xz";
++    sha256 = "1fi03lb8dqr8hq633gcqsf6228vsvysxms075j1yyl4nlc17616z";
+   };
+ 
+   preConfigure = ''
+@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+     "SBINDIR=$(out)/sbin"
+     "MANDIR=$(out)/share/man"
+     "BASH_COMPDIR=$(out)/share/bash-completion/completions"
+-    "DOCDIR=$(TMPDIR)/share/doc/${name}" # Don't install docs
++    "DOCDIR=$(TMPDIR)/share/doc/${pname}" # Don't install docs
+     "HDRDIR=$(dev)/include/iproute2"
+   ];
+ 
