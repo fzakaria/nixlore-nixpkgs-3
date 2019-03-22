@@ -1,32 +1,34 @@
-From: "betaboon" <betaboon@0x80.ninja>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/systemd-boot: fix assertion for efiStub
-Date: Fri, 22 Mar 2019 10:22:11 +0000
-Message-ID: <58121.patch.66166496b689@nixpkgs.nixlore.dev>
-In-Reply-To: <58121@nixpkgs.nixlore.dev>
-References: <58121@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libb2: 0.98 -> 0.98.1
+Date: Fri, 22 Mar 2019 10:44:19 +0000
+Message-ID: <58122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58121/commits/66166496b68920bea56d9be1b068bf68550531e9
-X-GitHub-Login: betaboon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58122
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+###### Motivation for this change
+https://mail.python.org/pipermail/borgbackup/2019q1/001294.html
 
-diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
-index 22d459ceb04f..3b83b31c9e54 100644
---- a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
-+++ b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
-@@ -120,8 +120,7 @@ in {
-   config = mkIf cfg.enable {
-     assertions = [
-       {
--        assertion = (config.boot.kernelPackages.kernel.features or { efiBootStub = true; }) ? efiBootStub;
--
-+        assertion = config.boot.kernelPackages.kernel.features.efiBootStub or true;
-         message = "This kernel does not support the EFI boot stub";
-       }
-     ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58122
+base-commit: 11318d1ba2d3a06dcffa9144042c1397eff4ac9e
