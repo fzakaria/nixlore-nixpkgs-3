@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/11]_gupnp:_1.0.3_=E2=86=92_1.2.0?=
-Date: Fri, 22 Mar 2019 12:09:05 +0000
-Message-ID: <57736.c475596953@nixpkgs.nixlore.dev>
-In-Reply-To: <57736@nixpkgs.nixlore.dev>
-References: <57736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] samba/ldb: fix CVE-2019-3824
+Date: Fri, 22 Mar 2019 12:17:07 +0000
+Message-ID: <57963.merged.1553257027@nixpkgs.nixlore.dev>
+In-Reply-To: <57963@nixpkgs.nixlore.dev>
+References: <57963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57736#issuecomment-475596953
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57963
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should not be, this was a regression fixed by the patches listed above.
+Merged into master as 77166e7636a9867a23d9b48d4ac97e5c64758265.
