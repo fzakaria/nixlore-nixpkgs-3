@@ -1,56 +1,31 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Nathan van Doorn" <nvd1234@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] nixos/tests/colord: init
-Date: Fri, 22 Mar 2019 04:17:06 +0000
-Message-ID: <58106.patch.5e7623aefc50@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] Doc fix: use correct function name in type signature for concatIMapStringsSep
+Date: Fri, 22 Mar 2019 04:17:07 +0000
+Message-ID: <58106.patch.8bf42f538e56@nixpkgs.nixlore.dev>
 In-Reply-To: <58106@nixpkgs.nixlore.dev>
 References: <58106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58106/commits/5e7623aefc5035f849aa6515e04210b35190ca40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58106/commits/8bf42f538e562bf6dac8affeab8b2c9c62a0d839
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix |  1 +
- nixos/tests/colord.nix    | 18 ++++++++++++++++++
- 2 files changed, 19 insertions(+)
- create mode 100644 nixos/tests/colord.nix
+ lib/strings.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index de5b8bbb7c06..235d2b1febc6 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -43,6 +43,7 @@ in
-   clickhouse = handleTest ./clickhouse.nix {};
-   cloud-init = handleTest ./cloud-init.nix {};
-   codimd = handleTest ./codimd.nix {};
-+  colord = handleTest ./colord.nix {};
-   containers-bridge = handleTest ./containers-bridge.nix {};
-   containers-extra_veth = handleTest ./containers-extra_veth.nix {};
-   containers-hosts = handleTest ./containers-hosts.nix {};
-diff --git a/nixos/tests/colord.nix b/nixos/tests/colord.nix
-new file mode 100644
-index 000000000000..ce38aaca4bf2
---- /dev/null
-+++ b/nixos/tests/colord.nix
-@@ -0,0 +1,18 @@
-+# run installed tests
-+import ./make-test.nix ({ pkgs, ... }:
-+
-+{
-+  name = "colord";
-+
-+  meta = {
-+    maintainers = pkgs.colord.meta.maintainers;
-+  };
-+
-+  machine = { pkgs, ... }: {
-+    environment.systemPackages = with pkgs; [ gnome-desktop-testing ];
-+  };
-+
-+  testScript = ''
-+    $machine->succeed("gnome-desktop-testing-runner -d '${pkgs.colord.installedTests}/share'");
-+  '';
-+})
+diff --git a/lib/strings.nix b/lib/strings.nix
+index 47c881cfbc7c..ae0d74c6721d 100644
+--- a/lib/strings.nix
++++ b/lib/strings.nix
+@@ -90,7 +90,7 @@ rec {
+   /* Same as `concatMapStringsSep`, but the mapping function
+      additionally receives the position of its argument.
+ 
+-     Type: concatMapStringsSep :: string -> (int -> string -> string) -> [string] -> string
++     Type: concatIMapStringsSep :: string -> (int -> string -> string) -> [string] -> string
+ 
+      Example:
+        concatImapStringsSep "-" (pos: x: toString (x / pos)) [ 6 6 6 ]
