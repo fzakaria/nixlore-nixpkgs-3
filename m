@@ -1,21 +1,15 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazelisk: init at 0.0.3
-Date: Fri, 22 Mar 2019 05:37:36 +0000
-Message-ID: <56867.rc268042235@nixpkgs.nixlore.dev>
-In-Reply-To: <56867.patch.4b006ce90951@nixpkgs.nixlore.dev>
-References: <56867@nixpkgs.nixlore.dev> <56867.patch.4b006ce90951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.indium: init at 3.4.1
+Date: Fri, 22 Mar 2019 07:15:35 +0000
+Message-ID: <56594.merged.1553238935@nixpkgs.nixlore.dev>
+In-Reply-To: <56594@nixpkgs.nixlore.dev>
+References: <56594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56867#discussion_r268042235
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56594
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/bazelisk/default.nix b/pkgs/development/tools/bazelisk/default.nix
-> @@ -0,0 +1,26 @@
-> +{ stdenv, buildGoPackage, fetchFromGitHub }:
-> +
-> +buildGoPackage rec {
-
-Since it has a `go.mod` file you can use `buildGoModule`: https://kalbas.it/2019/03/17/announcing-the-new-golang-infrastructure-buildgomodule/
+Merged into master as b748190c22840c169c99687865307409f19b5662.
