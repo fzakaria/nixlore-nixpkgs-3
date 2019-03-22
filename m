@@ -1,40 +1,39 @@
-From: "Daniel Frank" <git@danielfrank.net>
+From: "Tom Bereknyei" <tom@dds.mil>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] PuTTY: 0.70 -> 0.71
-Date: Fri, 22 Mar 2019 04:17:27 +0000
-Message-ID: <58106.patch.9d95c9d78f39@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] teleport: 2.4.1 -> 3.1.8
+Date: Fri, 22 Mar 2019 04:17:28 +0000
+Message-ID: <58106.patch.0c60f5626af1@nixpkgs.nixlore.dev>
 In-Reply-To: <58106@nixpkgs.nixlore.dev>
 References: <58106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58106/commits/9d95c9d78f393eb59ce6ff5908f31a1219c56d6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58106/commits/0c60f5626af11df6bc8bfe66daf820927dd9d90b
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/remote/putty/default.nix | 4 ++--
+ pkgs/servers/teleport/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/remote/putty/default.nix b/pkgs/applications/networking/remote/putty/default.nix
-index 13613774b7c2..fdd367f97c03 100644
---- a/pkgs/applications/networking/remote/putty/default.nix
-+++ b/pkgs/applications/networking/remote/putty/default.nix
-@@ -3,7 +3,7 @@
- }:
+diff --git a/pkgs/servers/teleport/default.nix b/pkgs/servers/teleport/default.nix
+index 9ba60416119c..8651c157dab9 100644
+--- a/pkgs/servers/teleport/default.nix
++++ b/pkgs/servers/teleport/default.nix
+@@ -3,14 +3,14 @@
  
- stdenv.mkDerivation rec {
--  version = "0.70";
-+  version = "0.71";
-   name = "putty-${version}";
+ buildGoPackage rec {
+   name = "teleport-${version}";
+-  version = "2.4.1";
++  version = "3.1.8";
  
-   src = fetchurl {
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
-       "https://the.earth.li/~sgtatham/putty/${version}/${name}.tar.gz"
-       "ftp://ftp.wayne.edu/putty/putty-website-mirror/${version}/${name}.tar.gz"
-     ];
--    sha256 = "1gmhwwj1y7b5hgkrkxpf4jddjpk9l5832zq5ibhsiicndsfs92mv";
-+    sha256 = "1f66iss0kqk982azmxbk4xfm2i1csby91vdvly6cr04pz3i1r4rg";
+   # This repo has a private submodule "e" which fetchgit cannot handle without failing.
+   src = fetchFromGitHub {
+     owner = "gravitational";
+     repo = "teleport";
+     rev = "v${version}";
+-    sha256 = "09kmlihv4aqc39f9cyv2vm0kqgdf9vmdrgds5krnzqdgy3svyg7y";
++    sha256 = "1jkng8zr5x7z9np2wm9ya1j1zv7bhcv9qsmgmrlfy6y9ld3bq8r2";
    };
  
-   preConfigure = lib.optionalString stdenv.hostPlatform.isUnix ''
+   goPackagePath = "github.com/gravitational/teleport";
