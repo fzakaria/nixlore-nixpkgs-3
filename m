@@ -1,12 +1,12 @@
 From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Go: 1.11.5 -> 1.11.6 and 1.12 -> 1.12.1
-Date: Fri, 22 Mar 2019 05:06:47 +0000
-Message-ID: <57711.c475495534@nixpkgs.nixlore.dev>
+Date: Fri, 22 Mar 2019 05:44:15 +0000
+Message-ID: <57711.c475501344@nixpkgs.nixlore.dev>
 In-Reply-To: <57711@nixpkgs.nixlore.dev>
 References: <57711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57711#issuecomment-475495534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57711#issuecomment-475501344
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
