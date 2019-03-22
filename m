@@ -1,15 +1,17 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postsrsd: 1.4 -> 1.5
-Date: Fri, 15 Mar 2019 19:32:24 +0000
-Message-ID: <54128.merged.1552678344@nixpkgs.nixlore.dev>
-In-Reply-To: <54128@nixpkgs.nixlore.dev>
-References: <54128@nixpkgs.nixlore.dev>
+Subject: Re: Maintainers for jsonrpclib-helix
+Date: Fri, 22 Mar 2019 18:22:01 +0000
+Message-ID: <54249.c475729234@nixpkgs.nixlore.dev>
+In-Reply-To: <54249@nixpkgs.nixlore.dev>
+References: <54249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54128
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54249#issuecomment-475729234
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e3b0d61bcd9b6d4417b840ab8d64ee8624c89bd4.
+Yes that was quite bad. :/
+
+I'm not sure I want responsibility for a package that is so security sensitive either atm.
