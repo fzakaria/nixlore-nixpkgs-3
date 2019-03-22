@@ -1,20 +1,29 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] riot-desktop: init at 1.0.4
-Date: Fri, 22 Mar 2019 18:26:22 +0000
-Message-ID: <57838.r217908629@nixpkgs.nixlore.dev>
-In-Reply-To: <57838@nixpkgs.nixlore.dev>
-References: <57838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/elastic-apm-server: init
+Date: Fri, 22 Mar 2019 18:27:26 +0000
+Message-ID: <57995.rc268290583@nixpkgs.nixlore.dev>
+In-Reply-To: <57995.patch.e52de4e0a929@nixpkgs.nixlore.dev>
+References: <57995@nixpkgs.nixlore.dev> <57995.patch.e52de4e0a929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57838#pullrequestreview-217908629
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57995#discussion_r268290583
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/logging/beats/lib.nix b/nixos/modules/services/logging/beats/lib.nix
+> @@ -0,0 +1,145 @@
+> [...]
+> +        directory ="${cfg.package}/share/kibana";
+> +      };
+> +    };
+> +
+> +    beatConfig = foldl' recursiveUpdate {} [
+> +      (mkCommonBeatConfig cfg)
+> +      (mkBeatConfig cfg)
+> +      cfg.extraConfig
 
-A few nits that we should get.
+Since you're already doing something like that, I really suggest you do this instead: https://github.com/Infinisil/rfcs/blob/nixos-config/rfcs/0000-nixos-config.md#detailed-design, which will have a bunch of advantages
 
-I have installed and launched this successfully btw.
-![Screenshot from 2019-03-22 14 14 36](https://user-images.githubusercontent.com/28888242/54844439-53c54080-4cad-11e9-88a8-fbf0f314815f.png)
+(ping @aanderse)
