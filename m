@@ -1,21 +1,15 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "shmish111" <shmish111@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel-remote: init at 57a18163783d3d0cb199ad93bcc788c864ec4140
-Date: Fri, 22 Mar 2019 06:24:25 +0000
-Message-ID: <55187.rc268048108@nixpkgs.nixlore.dev>
-In-Reply-To: <55187.rc267943937@nixpkgs.nixlore.dev>
-References: <55187@nixpkgs.nixlore.dev> <55187.rc267943937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/bazel-remote: init at 57a18163783d3d0cb199ad93bcc788c864ec4140
+Date: Fri, 22 Mar 2019 09:00:07 +0000
+Message-ID: <55188.c475542178@nixpkgs.nixlore.dev>
+In-Reply-To: <55188@nixpkgs.nixlore.dev>
+References: <55188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55187#discussion_r268048108
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55188#issuecomment-475542178
+X-GitHub-Login: shmish111
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/bazel-remote/default.nix b/pkgs/servers/bazel-remote/default.nix
-> @@ -0,0 +1,24 @@
-> +{ stdenv, fetchFromGitHub, buildGoPackage }:
-> +
-> +buildGoPackage {
-
-Perfect, thank you!
+I think this PR was created by mistake, sorry
