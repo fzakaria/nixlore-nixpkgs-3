@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] elasticsearch-curator: add top-level package using older click
-Date: Fri, 22 Mar 2019 19:07:32 +0000
-Message-ID: <58031.c475744938@nixpkgs.nixlore.dev>
+Date: Fri, 22 Mar 2019 19:08:48 +0000
+Message-ID: <58031.c475745367@nixpkgs.nixlore.dev>
 In-Reply-To: <58031@nixpkgs.nixlore.dev>
 References: <58031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58031#issuecomment-475744938
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58031#issuecomment-475745367
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I'm only talking about the amount of rebuilds, not that I'm scared anything broke from this. nox-review produced quite a list.
+I see. That's usually not that big of a deal for Python packages as they are relatively cheap to build.
