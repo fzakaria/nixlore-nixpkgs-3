@@ -1,24 +1,34 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.snakeviz: 1.0.0 -> 2.0.0
-Date: Fri, 22 Mar 2019 22:25:09 +0000
-Message-ID: <58146.r217997843@nixpkgs.nixlore.dev>
-In-Reply-To: <58146@nixpkgs.nixlore.dev>
-References: <58146@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] anbox: Prevent eval failure on non-existent arches
+Date: Fri, 22 Mar 2019 22:30:33 +0000
+Message-ID: <58150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58146#pullrequestreview-217997843
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58150
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
+Fix tarball generation / eval during i686-linux check
 
-I'm getting
-```
-hash mismatch in fixed-output derivation '/nix/store/dv6f5brjjj2v0nj8zwx5nil5s6k34f9g-snakeviz-2.0.0.tar.gz':
-  wanted: sha256:15y1w7mrh99jjimx9nyzfj10v1hzwrj17izvvwxgkl9dkvss19bm
-  got:    sha256:0hvfc7c25cz6p3m3p3klm3njiysp7lkrs9sxm4p40spldl0jlfpa
-```
+###### Things done
 
-Please also amend the commit message.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58150
+base-commit: 37bc410625f067237d7c67cb8053c1815025f400
