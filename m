@@ -1,32 +1,35 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] spectral: disable darwin support
-Date: Fri, 22 Mar 2019 09:15:35 +0000
-Message-ID: <58119.patch.bb2b48c61095@nixpkgs.nixlore.dev>
-In-Reply-To: <58119@nixpkgs.nixlore.dev>
-References: <58119@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coqPackages.coqhammer: init at 1.1
+Date: Fri, 22 Mar 2019 09:23:25 +0000
+Message-ID: <58120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58119/commits/bb2b48c610951c1cd203d37169dd4db68044a000
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58120
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The build started to fail since the update to 2019-03-03.
----
- .../networking/instant-messengers/spectral/default.nix          | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+CoqHammer is a general-purpose automated reasoning hammer tool for Coq.
 
-diff --git a/pkgs/applications/networking/instant-messengers/spectral/default.nix b/pkgs/applications/networking/instant-messengers/spectral/default.nix
-index aff3cf82dc9b..884bf415a11b 100644
---- a/pkgs/applications/networking/instant-messengers/spectral/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/spectral/default.nix
-@@ -43,7 +43,7 @@ in stdenv.mkDerivation rec {
-     description = "A glossy client for Matrix, written in QtQuick Controls 2 and C++";
-     homepage = https://gitlab.com/b0/spectral;
-     license = licenses.gpl3;
--    platforms = with platforms; linux ++ darwin;
-+    platforms = with platforms; linux;
-     maintainers = with maintainers; [ dtzWill ];
-   };
- }
+Homepage: http://cl-informatik.uibk.ac.at/cek/coqhammer/
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58120
+base-commit: e85525245c89b5440b62ac667b8dd76c464c16e5
