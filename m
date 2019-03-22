@@ -1,18 +1,21 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Gnome 3.32
-Date: Fri, 22 Mar 2019 04:23:15 +0000
-Message-ID: <57027.c475489408@nixpkgs.nixlore.dev>
-In-Reply-To: <57027@nixpkgs.nixlore.dev>
-References: <57027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazelisk: init at 0.0.3
+Date: Fri, 22 Mar 2019 05:37:36 +0000
+Message-ID: <56867.rc268042235@nixpkgs.nixlore.dev>
+In-Reply-To: <56867.patch.4b006ce90951@nixpkgs.nixlore.dev>
+References: <56867@nixpkgs.nixlore.dev> <56867.patch.4b006ce90951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57027#issuecomment-475489408
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56867#discussion_r268042235
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The failure with `vips` being unable to run `glib-gettextize` revealed that the `Makefile.in.in` in glib is missing?
+> diff --git a/pkgs/development/tools/bazelisk/default.nix b/pkgs/development/tools/bazelisk/default.nix
+> @@ -0,0 +1,26 @@
+> +{ stdenv, buildGoPackage, fetchFromGitHub }:
+> +
+> +buildGoPackage rec {
 
-We need to trigger https://gitlab.gnome.org/GNOME/glib/blob/master/meson.build#L1998
-Though they're installing that to the wrong directory since they moved it.
+Since it has a `go.mod` file you can use `buildGoModule`: https://kalbas.it/2019/03/17/announcing-the-new-golang-infrastructure-buildgomodule/
