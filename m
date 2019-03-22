@@ -1,56 +1,46 @@
-From: =?utf-8?q?V=C3=A4in=C3=B6_J=C3=A4rvel=C3=A4?= <vaino@jarve.la>
+From: "Stephen" <stephengroat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] Add CoreAudio to sox on macOS
-Date: Fri, 22 Mar 2019 04:17:37 +0000
-Message-ID: <58106.patch.3cc74c3a7c28@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] commandergenius: update and move to gitlab (#57740)
+Date: Fri, 22 Mar 2019 04:17:38 +0000
+Message-ID: <58106.patch.84903aa35451@nixpkgs.nixlore.dev>
 In-Reply-To: <58106@nixpkgs.nixlore.dev>
 References: <58106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58106/commits/3cc74c3a7c2857f4bd09a08864f662a5794a7069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58106/commits/84903aa35451317999a1c89c10cd84df33b2bc37
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise no audio devices are available for recording and playback on
-macOS.
+update and move to gitlab (repo has moved)
+update fixes build (https://hydra.nixos.org/build/90482453/nixlog/2) for #56826
 ---
- pkgs/applications/misc/audio/sox/default.nix | 5 +++--
- pkgs/top-level/all-packages.nix              | 4 +++-
- 2 files changed, 6 insertions(+), 3 deletions(-)
+ pkgs/games/commandergenius/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/misc/audio/sox/default.nix b/pkgs/applications/misc/audio/sox/default.nix
-index 878e62c68cbf..a598ec1caca1 100644
---- a/pkgs/applications/misc/audio/sox/default.nix
-+++ b/pkgs/applications/misc/audio/sox/default.nix
-@@ -1,4 +1,4 @@
--{ config, lib, stdenv, fetchurl
-+{ config, lib, stdenv, fetchurl, CoreAudio
- , enableAlsa ? true, alsaLib ? null
- , enableLibao ? true, libao ? null
- , enableLame ? config.sox.enableLame or false, lame ? null
-@@ -32,7 +32,8 @@ stdenv.mkDerivation rec {
-     optional enablePNG libpng ++
-     optional enableLibsndfile libsndfile ++
-     optionals enableAMR [ amrnb amrwb ] ++
--    optional enableLibpulseaudio libpulseaudio;
-+    optional enableLibpulseaudio libpulseaudio ++
-+    optional (stdenv.isDarwin) CoreAudio;
+diff --git a/pkgs/games/commandergenius/default.nix b/pkgs/games/commandergenius/default.nix
+index 45be0a3085e4..4509f8140ce4 100644
+--- a/pkgs/games/commandergenius/default.nix
++++ b/pkgs/games/commandergenius/default.nix
+@@ -1,16 +1,16 @@
+-{ stdenv, fetchFromGitHub, SDL2, SDL2_image, pkgconfig
++{ stdenv, fetchFromGitLab, SDL2, SDL2_image, pkgconfig
+ , libvorbis, libGL, boost, cmake, zlib, curl, SDL2_mixer, python3
+ }:
  
-   meta = {
-     description = "Sample Rate Converter for audio";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 523fff75f04f..759986f2ff5c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19517,7 +19517,9 @@ in
+ stdenv.mkDerivation rec {
+   name = "commandergenius-${version}";
+-  version = "2.2.2";
++  version = "2.3.2";
  
-   soulseekqt = libsForQt5.callPackage ../applications/networking/p2p/soulseekqt { };
+-  src = fetchFromGitHub {
+-    owner = "gerstrong";
++  src = fetchFromGitLab {
++    owner = "Dringgstein";
+     repo = "Commander-Genius";
+     rev = "v${version}";
+-    sha256 = "1mfw25pgr492ayqw3b85mwp20wh6anrr90gdy605nv1yjma62pmj";
++    sha256 = "1a8as56ycbq8csnssd5wqv2jand5c9yskld6prh3dn9gy96jbvgj";
+   };
  
--  sox = callPackage ../applications/misc/audio/sox { };
-+  sox = callPackage ../applications/misc/audio/sox {
-+    inherit (darwin.apple_sdk.frameworks) CoreAudio;
-+  };
- 
-   soxr = callPackage ../applications/misc/audio/soxr { };
- 
+   buildInputs = [ SDL2 SDL2_image SDL2_mixer libGL boost libvorbis zlib curl python3 ];
