@@ -1,15 +1,17 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zero Hydra Failures: 19.03 edition
-Date: Fri, 22 Mar 2019 19:05:46 +0000
-Message-ID: <56826.c475744391@nixpkgs.nixlore.dev>
-In-Reply-To: <56826@nixpkgs.nixlore.dev>
-References: <56826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] selinux: 2.7 -> 2.8
+Date: Fri, 22 Mar 2019 22:39:57 +0000
+Message-ID: <56965.c475805507@nixpkgs.nixlore.dev>
+In-Reply-To: <56965@nixpkgs.nixlore.dev>
+References: <56965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56826#issuecomment-475744391
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56965#issuecomment-475805507
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Report for 1510808](https://gist.github.com/srhb/c4ab3176b81424d34531815d24eae04b)
+Ping @Phreedom 
+
+I'm not familiar with SELinux, is there something important we should test before we can merge this?
