@@ -1,15 +1,15 @@
 From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] Merge pull request #57018 from andir/davix
-Date: Fri, 22 Mar 2019 04:17:34 +0000
-Message-ID: <58106.patch.f5c63cbb54fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] Merge branch 'pr-57862'
+Date: Fri, 22 Mar 2019 04:17:35 +0000
+Message-ID: <58106.patch.4b0cc7599ea7@nixpkgs.nixlore.dev>
 In-Reply-To: <58106@nixpkgs.nixlore.dev>
 References: <58106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58106/commits/f5c63cbb54fa64c4889b07e7c7f2ae85ca3d5ce4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58106/commits/4b0cc7599ea73c0069dc9b50793905cb84dd300d
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit f5c63cbb54fa64c4889b07e7c7f2ae85ca3d5ce4 is a merge and has no patch of its own.]
+[nixlore: commit 4b0cc7599ea73c0069dc9b50793905cb84dd300d is a merge and has no patch of its own.]
