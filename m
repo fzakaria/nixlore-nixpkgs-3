@@ -1,40 +1,65 @@
-From: "Pierre Bourdon" <delroth@gmail.com>
+From: =?utf-8?q?Josef_Kemetm=C3=BCller?= <josef.kemetmueller@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] nginx-sso: 0.16.0 -> 0.16.1
-Date: Fri, 22 Mar 2019 04:16:33 +0000
-Message-ID: <58106.patch.0489e8c56022@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] pythonPackages.rabbitpy: Fix build
+Date: Fri, 22 Mar 2019 04:16:34 +0000
+Message-ID: <58106.patch.2016b3749522@nixpkgs.nixlore.dev>
 In-Reply-To: <58106@nixpkgs.nixlore.dev>
 References: <58106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58106/commits/0489e8c56022191edc3694c2b2c32fa0033a4b9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58106/commits/2016b3749522ab2331f0b08b19ed5b9d88ded9fd
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/nginx-sso/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/rabbitpy/default.nix       | 27 +++++++++++++++----
+ 1 file changed, 22 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/servers/nginx-sso/default.nix b/pkgs/servers/nginx-sso/default.nix
-index c4dbbbddffbf..d7c36b0cb416 100644
---- a/pkgs/servers/nginx-sso/default.nix
-+++ b/pkgs/servers/nginx-sso/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/development/python-modules/rabbitpy/default.nix b/pkgs/development/python-modules/rabbitpy/default.nix
+index 9e6b9dc0d673..a45713721312 100644
+--- a/pkgs/development/python-modules/rabbitpy/default.nix
++++ b/pkgs/development/python-modules/rabbitpy/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv
+ , buildPythonPackage
+-, fetchPypi
++, fetchFromGitHub
+ , mock
+ , nose
+ , pamqp
+@@ -10,13 +10,30 @@ buildPythonPackage rec {
+   version = "1.0.0";
+   pname = "rabbitpy";
  
- buildGoPackage rec {
-   name = "nginx-sso-${version}";
--  version = "0.16.0";
-+  version = "0.16.1";
-   rev = "v${version}";
- 
-   goPackagePath = "github.com/Luzifer/nginx-sso";
-@@ -11,7 +11,7 @@ buildGoPackage rec {
-     inherit rev;
-     owner = "Luzifer";
-     repo = "nginx-sso";
--    sha256 = "062ni683x22ss6kj7jmdx0nrhrcgmzsfw24z5l0jj7b4wvpcn02b";
-+    sha256 = "100k5dxrwj5xa1yh79qmyv6jampijqjbr4vkn1d9avim352yhnk1";
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "54d33746d0c6a686417cd354346803945df0740b39fb92842d259387100db126";
++  # No tests in the pypi tarball, so we directly fetch from git
++  src = fetchFromGitHub {
++    owner = "gmr";
++    repo = pname;
++    rev = "${version}";
++    sha256 = "0fd80zlr4p2sh77rxyyfi9l0h2zqi2csgadr0rhnpgpqsy10qck6";
    };
  
-   postInstall = ''
+-  buildInputs = [ mock nose ];
+   propagatedBuildInputs = [ pamqp ];
++  doCheck = true;
++  checkInputs = [ mock nose ];
++
++  checkPhase = ''
++    runHook preCheck
++    rm tests/integration_tests.py # Impure tests requiring network
++    nosetests tests
++    runHook postCheck
++  '';
++
++  postPatch = ''
++    # See: https://github.com/gmr/rabbitpy/issues/118
++    substituteInPlace setup.py \
++      --replace 'pamqp>=1.6.1,<2.0' 'pamqp'
++  '';
+ 
+   meta = with stdenv.lib; {
+     description = "A pure python, thread-safe, minimalistic and pythonic RabbitMQ client library";
