@@ -1,35 +1,97 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] miniflux: do not send buildGoPackage, it is using buildGoModule now
-Date: Fri, 22 Mar 2019 05:23:19 +0000
-Message-ID: <58110@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] miniflux: do not send buildGoPackage, it is using buildGoModule now
+Date: Fri, 22 Mar 2019 05:23:20 +0000
+Message-ID: <58110.patch.fc6c24a70a46@nixpkgs.nixlore.dev>
+In-Reply-To: <58110@nixpkgs.nixlore.dev>
+References: <58110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58110/commits/fc6c24a70a46f34e21f6c009a89b9870a88bc67f
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Staging is currently not evaluating. Miniflux is no longer using buildGoPackage, so it must not be sent buildGoPackage.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/all-packages.nix | 19 ++++++++-----------
+ 1 file changed, 8 insertions(+), 11 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58110
-base-commit: 043255c63929bf06a70912bc995082074e4df8ee
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f9a9699af002..1326f92c3cb8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -937,7 +937,7 @@ in
+   bchunk = callPackage ../tools/cd-dvd/bchunk { };
+ 
+   inherit (callPackages ../misc/logging/beats/6.x.nix {
+-    # XXX: bettercap is failing with Go 1.12. Error is related to cgo, an
++    # XXX: this is failing with Go 1.12. Error is related to cgo, an
+     # update to this package might fix it.
+     buildGoPackage = buildGo111Package;
+   })
+@@ -953,7 +953,7 @@ in
+   packetbeat = packetbeat6;
+ 
+   inherit (callPackages ../misc/logging/beats/5.x.nix {
+-    # XXX: bettercap is failing with Go 1.12. Error is related to cgo, an
++    # XXX: this is failing with Go 1.12. Error is related to cgo, an
+     # update to this package might fix it.
+     buildGoPackage = buildGo111Package;
+   })
+@@ -1742,7 +1742,7 @@ in
+   mongodb-compass = callPackage ../tools/misc/mongodb-compass { };
+ 
+   mongodb-tools = callPackage ../tools/misc/mongodb-tools {
+-    # XXX: bettercap is failing with Go 1.12. Error is related to cgo, an
++    # XXX: this is failing with Go 1.12. Error is related to cgo, an
+     # update to this package might fix it.
+     buildGoPackage = buildGo111Package;
+   };
+@@ -1829,7 +1829,7 @@ in
+   bepasty = callPackage ../tools/misc/bepasty { };
+ 
+   bettercap = callPackage ../tools/security/bettercap {
+-    # XXX: bettercap is failing with Go 1.12. Error is related to cgo, an
++    # XXX: this is failing with Go 1.12. Error is related to cgo, an
+     # update to this package might fix it.
+     buildGoPackage = buildGo111Package;
+   };
+@@ -4319,7 +4319,7 @@ in
+   miredo = callPackage ../tools/networking/miredo { };
+ 
+   mirrorbits = callPackage ../servers/mirrorbits {
+-    # XXX: bettercap is failing with Go 1.12. Error is related to cgo, an
++    # XXX: this is failing with Go 1.12. Error is related to cgo, an
+     # update to this package might fix it.
+     buildGoPackage = buildGo111Package;
+   };
+@@ -12678,7 +12678,7 @@ in
+   };
+ 
+   skydive = callPackage ../tools/networking/skydive {
+-    # XXX: bettercap is failing with Go 1.12. Error is related to cgo, an
++    # XXX: this is failing with Go 1.12. Error is related to cgo, an
+     # update to this package might fix it.
+     buildGoPackage = buildGo111Package;
+   };
+@@ -14002,10 +14002,7 @@ in
+ 
+   mysql_jdbc = callPackage ../servers/sql/mysql/jdbc { };
+ 
+-  miniflux = callPackage ../servers/miniflux {
+-    # XXX: bettercap is failing with Go 1.12.
+-    buildGoPackage = buildGo111Package;
+-  };
++  miniflux = callPackage ../servers/miniflux { };
+ 
+   nagios = callPackage ../servers/monitoring/nagios { };
+ 
+@@ -14471,7 +14468,7 @@ in
+   cifs-utils = callPackage ../os-specific/linux/cifs-utils { };
+ 
+   cockroachdb = callPackage ../servers/sql/cockroachdb {
+-    # XXX: bettercap is failing with Go 1.12. Error is related to cgo, an
++    # XXX: this is failing with Go 1.12. Error is related to cgo, an
+     # update to this package might fix it.
+     buildGoPackage = buildGo111Package;
+   };
