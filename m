@@ -1,15 +1,38 @@
-From: "tadfisher" <tadfisher@users.noreply.github.com>
+From: "marler8997" <marler8997@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androidenv: update packages
-Date: Fri, 22 Mar 2019 20:52:15 +0000
-Message-ID: <58131.c475778624@nixpkgs.nixlore.dev>
-In-Reply-To: <58131@nixpkgs.nixlore.dev>
-References: <58131@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Added the google repo tool
+Date: Fri, 22 Mar 2019 21:03:29 +0000
+Message-ID: <58148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58131#issuecomment-475778624
-X-GitHub-Login: tadfisher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58148
+X-GitHub-Login: marler8997
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually this doesn't build when including system images; `system-images-google_apis_playstore.nix` is somehow using "28" as the key for "Q" images. This is probably in the XSLT, so I'll take a look in there.
+###### Motivation for this change
+
+Add the google repo tool
+
+* https://gerrit.googlesource.com/git-repo/
+* https://source.android.com/setup/develop/repo
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions (Ubuntu 16.04)
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- N/A Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58148
+base-commit: db7be5298809304d55bfc563f2685854baf83aea
