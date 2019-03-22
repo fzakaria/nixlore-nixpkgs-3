@@ -1,15 +1,22 @@
-From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
+From: "Twey" <Twey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smlnjBootstrap: 110.84 -> 110.91
-Date: Fri, 22 Mar 2019 15:52:49 +0000
-Message-ID: <57916.c475674311@nixpkgs.nixlore.dev>
-In-Reply-To: <57916@nixpkgs.nixlore.dev>
-References: <57916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neocomp: init at 2019-03-12
+Date: Fri, 22 Mar 2019 16:08:51 +0000
+Message-ID: <58037.rc268237637@nixpkgs.nixlore.dev>
+In-Reply-To: <58037.rc267976033@nixpkgs.nixlore.dev>
+References: <58037@nixpkgs.nixlore.dev> <58037.rc267976033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57916#issuecomment-475674311
-X-GitHub-Login: vaibhavsagar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58037#discussion_r268237637
+X-GitHub-Login: Twey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jwiegley does this look good?
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -18568,6 +18568,8 @@ in
+>  
+>    natron = callPackage ../applications/video/natron { };
+>  
+> +  NeoComp = callPackage ../applications/window-managers/NeoComp { };
+
+And fixed the OfBorg build.
