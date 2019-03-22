@@ -1,35 +1,31 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildGo112Package: fix the function
-Date: Fri, 22 Mar 2019 03:37:25 +0000
-Message-ID: <58105@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildGo112Package: fix the function
+Date: Fri, 22 Mar 2019 03:37:26 +0000
+Message-ID: <58105.patch.722226f873e9@nixpkgs.nixlore.dev>
+In-Reply-To: <58105@nixpkgs.nixlore.dev>
+References: <58105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58105/commits/722226f873e909d6410ef416d2b05552fcadd5b6
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The function buildGo112Package was pointing to the wrong path.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58105
-base-commit: 5af0780492827a0c9525e255371f9e7df0f3bb1d
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 965477dcf788..f9a9699af002 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13417,7 +13417,7 @@ in
+   buildGo111Package = callPackage ../development/go-packages/generic {
+     go = buildPackages.go_1_11;
+   };
+-  buildGo112Package = callPackage ../development/go-modules/generic {
++  buildGo112Package = callPackage ../development/go-packages/generic {
+     go = buildPackages.go_1_12;
+   };
+ 
