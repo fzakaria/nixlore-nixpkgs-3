@@ -1,27 +1,26 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/elastic-apm-server: init
-Date: Fri, 22 Mar 2019 18:21:43 +0000
-Message-ID: <57995.rc268288450@nixpkgs.nixlore.dev>
-In-Reply-To: <57995.patch.e52de4e0a929@nixpkgs.nixlore.dev>
-References: <57995@nixpkgs.nixlore.dev> <57995.patch.e52de4e0a929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] riot-desktop: init at 1.0.4
+Date: Fri, 22 Mar 2019 18:23:04 +0000
+Message-ID: <57838.rc268288964@nixpkgs.nixlore.dev>
+In-Reply-To: <57838.patch.839c988dd0f7@nixpkgs.nixlore.dev>
+References: <57838@nixpkgs.nixlore.dev> <57838.patch.839c988dd0f7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57995#discussion_r268288450
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57838#discussion_r268288964
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/logging/beats/apm-server.nix b/nixos/modules/services/logging/beats/apm-server.nix
+> diff --git a/pkgs/applications/networking/instant-messengers/riot/riot-desktop.nix b/pkgs/applications/networking/instant-messengers/riot/riot-desktop.nix
 > @@ -0,0 +1,79 @@
-> [...]
-> +
-> +with lib;
+> +{ stdenv, fetchFromGitHub, yarn2nix, makeDesktopItem, electron, riot-web }:
 > +
 > +let
-> +
-> +  beatslib = import ./lib.nix { inherit lib pkgs; };
-> +
-> +  mkApmServerConfig = cfg: {
+> +  executableName = "riot-desktop";
+> +  version = "1.0.4";
+> +  riot-web-src = fetchFromGitHub {
 
-No need to define functions when you only use them for one argument, just define the result directly.
+We have a [riot-web](https://github.com/NixOS/nixpkgs/blob/2d6c19efd64f416239d382cd83d27d1985b7ecb3/pkgs/applications/networking/instant-messengers/riot/riot-web.nix). Confused with why we have that or if it should be consolidated.
+
+At any rate we could use the `${riot-web.src}` attribute.
