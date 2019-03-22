@@ -1,54 +1,133 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Florian Franzen" <Florian.Franzen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] coqPackages.contribs.containers: enable for Coq 8.9
-Date: Fri, 22 Mar 2019 04:17:01 +0000
-Message-ID: <58106.patch.f23e6ec166cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] grub: Support 32bit EFI on 64bit x86 platforms
+Date: Fri, 22 Mar 2019 04:17:02 +0000
+Message-ID: <58106.patch.e51a8402597b@nixpkgs.nixlore.dev>
 In-Reply-To: <58106@nixpkgs.nixlore.dev>
 References: <58106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58106/commits/f23e6ec166cb90b65fc7b2464d82e4490dd056bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58106/commits/e51a8402597b7d3ba505b35451c86c8c7bf63d5e
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/coq-modules/contribs/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ nixos/modules/installer/cd-dvd/iso-image.nix  | 12 ++++---
+ .../modules/system/boot/loader/grub/grub.nix  | 35 ++++++++++++-------
+ 2 files changed, 29 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/development/coq-modules/contribs/default.nix b/pkgs/development/coq-modules/contribs/default.nix
-index 596c1cd07d3d..faf7db09ff9b 100644
---- a/pkgs/development/coq-modules/contribs/default.nix
-+++ b/pkgs/development/coq-modules/contribs/default.nix
-@@ -14,7 +14,9 @@ let mkContrib = repo: revs: param:
+diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
+index 9475da23b1ff..2d41370e8aec 100644
+--- a/nixos/modules/installer/cd-dvd/iso-image.nix
++++ b/nixos/modules/installer/cd-dvd/iso-image.nix
+@@ -165,6 +165,8 @@ let
+     else
+       "# No refind for ${targetArch}"
+   ;
++  
++  grubPkgs = if config.boot.loader.grub.forcei686 then pkgs.pkgsi686Linux else pkgs; 
  
-     buildInputs = with coq.ocamlPackages; [ ocaml camlp5 findlib coq ];
+   grubMenuCfg = ''
+     #
+@@ -241,7 +243,7 @@ let
+     # Modules that may or may not be available per-platform.
+     echo "Adding additional modules:"
+     for mod in efi_uga; do
+-      if [ -f ${pkgs.grub2_efi}/lib/grub/${pkgs.grub2_efi.grubTarget}/$mod.mod ]; then
++      if [ -f ${grubPkgs.grub2_efi}/lib/grub/${grubPkgs.grub2_efi.grubTarget}/$mod.mod ]; then
+         echo " - $mod"
+         MODULES+=" $mod"
+       fi
+@@ -249,9 +251,9 @@ let
  
--    installFlags = "COQLIB=$(out)/lib/coq/${coq.coq-version}/";
-+    installFlags =
-+       stdenv.lib.optional (stdenv.lib.versionAtLeast coq.coq-version "8.9") "-f Makefile.coq"
-+    ++ [ "COQLIB=$(out)/lib/coq/${coq.coq-version}/" ];
+     # Make our own efi program, we can't rely on "grub-install" since it seems to
+     # probe for devices, even with --skip-fs-probe.
+-    ${pkgs.grub2_efi}/bin/grub-mkimage -o $out/EFI/boot/boot${targetArch}.efi -p /EFI/boot -O ${pkgs.grub2_efi.grubTarget} \
++    ${grubPkgs.grub2_efi}/bin/grub-mkimage -o $out/EFI/boot/boot${targetArch}.efi -p /EFI/boot -O ${grubPkgs.grub2_efi.grubTarget} \
+       $MODULES
+-    cp ${pkgs.grub2_efi}/share/grub/unicode.pf2 $out/EFI/boot/
++    cp ${grubPkgs.grub2_efi}/share/grub/unicode.pf2 $out/EFI/boot/
  
-     passthru = {
-       compatibleCoqVersions = v: builtins.elem v revs;
-@@ -196,7 +198,7 @@ let mkContrib = repo: revs: param:
-     sha256 = "1ddwzg12pbzpnz3njin4zhpph92kscrbsn3bzds26yj8fp76zc33";
-   };
+     cat <<EOF > $out/EFI/boot/grub.cfg
  
--  containers = mkContrib "containers" [ "8.6" "8.7" "8.8" ] {
-+  containers = mkContrib "containers" [ "8.6" "8.7" "8.8" "8.9" ] {
-     "8.6" = {
-       version = "8.6.0";
-       rev = "fa1fec7";
-@@ -212,6 +214,11 @@ let mkContrib = repo: revs: param:
-       rev = "52b86bed1671321b25fe4d7495558f9f221b12aa";
-       sha256 = "0hbnrwdgryr52170cfrlbiymr88jsyxilnpr343vnprqq3zk1xz0";
-     };
-+    "8.9" = {
-+      version = "20190222";
-+      rev = "aa33052c1edfc5a65885942a67c2773b5d96f8cc";
-+      sha256 = "0mjgfdr9bzsch0dlk4vq1frkaig14dqh46r54cv0l15flxapg0iw";
-+    };
-   }."${coq.coq-version}";
+@@ -362,7 +364,7 @@ let
  
-   continuations = mkContrib "continuations" [ ] {
+   # Name used by UEFI for architectures.
+   targetArch =
+-    if pkgs.stdenv.isi686 then
++    if pkgs.stdenv.isi686 || config.boot.loader.grub.forcei686 then
+       "ia32"
+     else if pkgs.stdenv.isx86_64 then
+       "x64"
+@@ -506,7 +508,7 @@ in
+     # here and it causes a cyclic dependency.
+     boot.loader.grub.enable = false;
+ 
+-    environment.systemPackages = [ pkgs.grub2 pkgs.grub2_efi ]
++    environment.systemPackages =  [ grubPkgs.grub2 grubPkgs.grub2_efi ]
+       ++ optional canx86BiosBoot pkgs.syslinux
+     ;
+ 
+diff --git a/nixos/modules/system/boot/loader/grub/grub.nix b/nixos/modules/system/boot/loader/grub/grub.nix
+index a1537ad3cedc..d3cf8b29bb46 100644
+--- a/nixos/modules/system/boot/loader/grub/grub.nix
++++ b/nixos/modules/system/boot/loader/grub/grub.nix
+@@ -8,13 +8,17 @@ let
+ 
+   efi = config.boot.loader.efi;
+ 
+-  realGrub = if cfg.version == 1 then pkgs.grub
+-    else if cfg.zfsSupport then pkgs.grub2.override { zfsSupport = true; }
++  grubPkgs = 
++    # Package set of targeted architecture
++    if cfg.forcei686 then pkgs.pkgsi686Linux else pkgs;
++
++  realGrub = if cfg.version == 1 then grubPkgs.grub
++    else if cfg.zfsSupport then grubPkgs.grub2.override { zfsSupport = true; }
+     else if cfg.trustedBoot.enable
+          then if cfg.trustedBoot.isHPLaptop
+-              then pkgs.trustedGrub-for-HP
+-              else pkgs.trustedGrub
+-         else pkgs.grub2;
++              then grubPkgs.trustedGrub-for-HP
++              else grubPkgs.trustedGrub
++         else grubPkgs.grub2;
+ 
+   grub =
+     # Don't include GRUB if we're only generating a GRUB menu (e.g.,
+@@ -58,14 +62,10 @@ let
+         version extraConfig extraPerEntryConfig extraEntries forceInstall useOSProber
+         extraEntriesBeforeNixOS extraPrepareConfig extraInitrd configurationLimit copyKernels
+         default fsIdentifier efiSupport efiInstallAsRemovable gfxmodeEfi gfxmodeBios;
+-      path = (makeBinPath ([
+-        pkgs.coreutils pkgs.gnused pkgs.gnugrep pkgs.findutils pkgs.diffutils pkgs.btrfs-progs
+-        pkgs.utillinux ]
+-        ++ (optional (cfg.efiSupport && (cfg.version == 2)) pkgs.efibootmgr)
+-        ++ (optionals cfg.useOSProber [pkgs.busybox pkgs.os-prober])
+-      )) + ":" + (makeSearchPathOutput "bin" "sbin" [
+-        pkgs.mdadm pkgs.utillinux
+-      ]);
++      path = with pkgs; makeBinPath (
++        [ coreutils gnused gnugrep findutils diffutils btrfs-progs utillinux mdadm ]
++        ++ optional (cfg.efiSupport && (cfg.version == 2)) efibootmgr
++        ++ optionals cfg.useOSProber [ busybox os-prober ]);
+       font = if cfg.font == null then ""
+         else (if lib.last (lib.splitString "." cfg.font) == "pf2"
+              then cfg.font
+@@ -512,6 +512,15 @@ in
+         '';
+       };
+ 
++      forcei686 = mkOption {
++        default = false;
++        type = types.bool;
++        description = ''
++          Whether to force the use of a ia32 boot loader on x64 systems. Required 
++          to install and run NixOS on 64bit x86 systems with 32bit (U)EFI.
++        '';
++      };
++
+       trustedBoot = {
+ 
+         enable = mkOption {
