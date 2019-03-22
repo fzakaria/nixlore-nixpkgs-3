@@ -1,15 +1,20 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdrm: build with meson
-Date: Fri, 22 Mar 2019 01:28:59 +0000
-Message-ID: <57773.c475462318@nixpkgs.nixlore.dev>
-In-Reply-To: <57773@nixpkgs.nixlore.dev>
-References: <57773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teleport: 2.4.1 -> 3.1.8
+Date: Fri, 22 Mar 2019 01:44:07 +0000
+Message-ID: <57864.c475464882@nixpkgs.nixlore.dev>
+In-Reply-To: <57864@nixpkgs.nixlore.dev>
+References: <57864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57773#issuecomment-475462318
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57864#issuecomment-475464882
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've updated this per the requested changes. Note, I don't have Darwin devices, so I can't test anything this affects in Darwin.
+> @worldofpeace probably an issue for upstream or a service module. Or do you think it needs to be addressed in this packaging?
+
+homebrew has done something interesting https://github.com/Homebrew/homebrew-core/blob/master/Formula/teleport.rb
+
+I don't think it resolves that issue completely, so maybe it should be left alone for now.
+And yes service a module would improve this.
