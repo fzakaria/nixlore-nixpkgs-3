@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] network-manager: move para about service rename to 19.09 changelog
-Date: Fri, 22 Mar 2019 18:18:48 +0000
-Message-ID: <57938.merged.1553278728@nixpkgs.nixlore.dev>
-In-Reply-To: <57938@nixpkgs.nixlore.dev>
-References: <57938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] anbox: init at 2019-03-07
+Date: Fri, 22 Mar 2019 18:19:41 +0000
+Message-ID: <57826.c475728304@nixpkgs.nixlore.dev>
+In-Reply-To: <57826@nixpkgs.nixlore.dev>
+References: <57826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57938
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57826#issuecomment-475728304
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 9aa57902cc9bb5c87204cc8b9b9b5a3b7587f64c.
+@Mic92 I would have never found that.  `ip r s t 0` shows indeed that the default route is set up correctly.
