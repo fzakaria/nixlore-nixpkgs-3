@@ -1,38 +1,43 @@
-From: "mkgvt" <mkgvt@users.noreply.github.com>
+From: "Mark Gardner" <mkg@vt.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Pytricia: init
-Date: Fri, 22 Mar 2019 19:46:32 +0000
-Message-ID: <58144@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] Removed redundant packaging of file-rename
+Date: Fri, 22 Mar 2019 19:46:33 +0000
+Message-ID: <58144.patch.f277e061d463@nixpkgs.nixlore.dev>
+In-Reply-To: <58144@nixpkgs.nixlore.dev>
+References: <58144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58144/commits/f277e061d463be0fb9e251e7650f845724dd9699
 X-GitHub-Login: mkgvt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Packaged pytricia library for inclusion in nixpkgs.
-
-###### Things done
-
-Created pkgs/development/python-modules/pytricia/default.nix.
-Added to pkgs/top-level/python-packages.nix.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/rename/default.nix | 18 ------------------
+ 1 file changed, 18 deletions(-)
+ delete mode 100644 pkgs/tools/misc/rename/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58144
-base-commit: 60a09a9dcc41bc92478a52fa6c05a2074b943f8c
+diff --git a/pkgs/tools/misc/rename/default.nix b/pkgs/tools/misc/rename/default.nix
+deleted file mode 100644
+index 89f76bb9b1b1..000000000000
+--- a/pkgs/tools/misc/rename/default.nix
++++ /dev/null
+@@ -1,18 +0,0 @@
+-{ stdenv, fetchFromGitHub, perlPackages }:
+-
+-perlPackages.buildPerlPackage rec {
+-  name = "rename-${version}";
+-  version = "1.9";
+-  outputs = [ "out" ];
+-  src = fetchFromGitHub {
+-    owner = "pstray";
+-    repo = "rename";
+-    rev = "d46f1d0ced25dc5849acb5d5974a3e2e9d97d536";
+-    sha256 = "0qahs1cqfaci2hdf1xncrz4k0z5skkfr43apnm3kybs7za33apzw";
+-  };
+-  meta = with stdenv.lib; {
+-    description = "Rename files according to a Perl rewrite expression";
+-    maintainers = with maintainers; [ mkg ];
+-    license = with licenses; [ gpl1Plus ];
+-  };
+-}
