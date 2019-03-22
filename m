@@ -1,33 +1,25 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] bleachbit: don't run tests, or pretend to do so
-Date: Fri, 22 Mar 2019 22:35:36 +0000
-Message-ID: <58152.patch.5be54d01c867@nixpkgs.nixlore.dev>
-In-Reply-To: <58152@nixpkgs.nixlore.dev>
-References: <58152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Ghc863 add haskellCompilerName and doc output
+Date: Fri, 22 Mar 2019 22:57:25 +0000
+Message-ID: <58114.c475808952@nixpkgs.nixlore.dev>
+In-Reply-To: <58114@nixpkgs.nixlore.dev>
+References: <58114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58152/commits/5be54d01c8671cde6f6caec11d5166b6ed675a6e
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58114#issuecomment-475808952
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/bleachbit/default.nix | 4 ----
- 1 file changed, 4 deletions(-)
+As a haskell beginner i don t know the diference between the binary version and other. Is the differznce documented anywhere ? Feel free to ignore if the request isn't valid.
 
-diff --git a/pkgs/applications/misc/bleachbit/default.nix b/pkgs/applications/misc/bleachbit/default.nix
-index c79a98ef7168..3f13972de9bb 100644
---- a/pkgs/applications/misc/bleachbit/default.nix
-+++ b/pkgs/applications/misc/bleachbit/default.nix
-@@ -22,10 +22,6 @@ pythonPackages.buildPythonApplication rec {
- 
-   installFlags = [ "prefix=${placeholder "out"}" ];
- 
--  doCheck = true;
--
--  checkTarget = "tests";
--
-   propagatedBuildInputs = with pythonPackages; [ pygtk ];
- 
-   meta = {
+Le 23 mars 2019 06:31:03 GMT+09:00, Matthew Bauer <notifications@github.com> a écrit :
+>Note that this is ghc863Binary not ghc863. I'm under the impression it
+>was just used for bootstrapping, although you can probably use it for
+>other things as well.
+>
+>--
+>You are receiving this because you authored the thread.
+>Reply to this email directly or view it on GitHub:
+>https://github.com/NixOS/nixpkgs/pull/58114#issuecomment-475790170
