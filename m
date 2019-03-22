@@ -1,23 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "siers" <siers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ruby: export generic builder
-Date: Thu, 21 Mar 2019 09:26:14 +0000
-Message-ID: <55636.c475160372@nixpkgs.nixlore.dev>
+Date: Fri, 22 Mar 2019 02:18:19 +0000
+Message-ID: <55636.c475470434@nixpkgs.nixlore.dev>
 In-Reply-To: <55636@nixpkgs.nixlore.dev>
 References: <55636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55636#issuecomment-475160372
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55636#issuecomment-475470434
+X-GitHub-Login: siers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I could just move the `versionStr -> rubyVersion` function from `mkRuby` into a function with its own name so you could 'get' it without having to read the implementation. How 'bout that? :P
-
-Sounds good.
-
-> Do those rebuilds qualify this as non-mergable for now?
-
-Not necessarily. I'm hoping whatever's causing them will just disappear
-as we continue to work on the code, but even if they stick around we
-can still merge this.
+@manveru That looks like a list. The object that ought to be created is that weird set that `pkgs/development/interpreters/ruby/ruby-version.nix` creates.
