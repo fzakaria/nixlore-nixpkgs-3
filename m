@@ -1,42 +1,69 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "aszlig" <aszlig@nix.build>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] libssh2: 1.8.0 -> 1.8.1 (SECURITY)
-Date: Fri, 22 Mar 2019 04:17:50 +0000
-Message-ID: <58106.patch.efee45b05a79@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] lastwatch: Remove no longer maintained package
+Date: Fri, 22 Mar 2019 04:17:51 +0000
+Message-ID: <58106.patch.7c3311d152f1@nixpkgs.nixlore.dev>
 In-Reply-To: <58106@nixpkgs.nixlore.dev>
 References: <58106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58106/commits/efee45b05a792ebe4dd3fc08a79af2ee6bda8c95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58106/commits/7c3311d152f156419822068d036f13fb4e323353
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release announcement:
-https://www.libssh2.org/mail/libssh2-devel-archive-2019-03/0009.shtml
-Security info:
-https://www.libssh2.org/mail/libssh2-devel-archive-2019-03/0010.shtml
----
- pkgs/development/libraries/libssh2/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+I no longer use nor do I maintain this package upstream and with the
+current version of pylast moving to Python 3, this package is hereby
+obsolete as I'm not willing to port this to Python 3.
 
-diff --git a/pkgs/development/libraries/libssh2/default.nix b/pkgs/development/libraries/libssh2/default.nix
-index 0986dee0ca0d..a699ad48a8a4 100644
---- a/pkgs/development/libraries/libssh2/default.nix
-+++ b/pkgs/development/libraries/libssh2/default.nix
-@@ -1,11 +1,12 @@
- { stdenv, fetchurl, openssl, zlib, windows }:
+Signed-off-by: aszlig <aszlig@nix.build>
+---
+ pkgs/applications/audio/lastwatch/default.nix | 25 -------------------
+ pkgs/top-level/all-packages.nix               |  2 --
+ 2 files changed, 27 deletions(-)
+ delete mode 100644 pkgs/applications/audio/lastwatch/default.nix
+
+diff --git a/pkgs/applications/audio/lastwatch/default.nix b/pkgs/applications/audio/lastwatch/default.nix
+deleted file mode 100644
+index d2ef7434c4db..000000000000
+--- a/pkgs/applications/audio/lastwatch/default.nix
++++ /dev/null
+@@ -1,25 +0,0 @@
+-{ stdenv, fetchgit, python2Packages }:
+-
+-python2Packages.buildPythonApplication rec {
+-  pname = "lastwatch";
+-  version = "0.4.1";
+-
+-  src = fetchgit {
+-    url = "git://github.com/aszlig/LastWatch.git";
+-    rev = "refs/tags/v${version}";
+-    sha256 = "0nlng3595j5jvnikk8i5hb915zak5zsmfn2306cc4gfcns9xzjwp";
+-  };
+-
+-  propagatedBuildInputs = with python2Packages; [
+-    pyinotify
+-    pylast
+-    mutagen
+-  ];
+-
+-  meta = {
+-    homepage = https://github.com/aszlig/LastWatch;
+-    description = "An inotify-based last.fm audio scrobbler";
+-    license = stdenv.lib.licenses.gpl2;
+-    platforms = stdenv.lib.platforms.linux;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0955226be8d6..026e20dccb6a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18106,8 +18106,6 @@ in
  
- stdenv.mkDerivation rec {
--  name = "libssh2-1.8.0";
-+  pname = "libssh2";
-+  version = "1.8.1";
+   caps = callPackage ../applications/audio/caps { };
  
-   src = fetchurl {
--    url = "${meta.homepage}/download/${name}.tar.gz";
--    sha256 = "1m3n8spv79qhjq4yi0wgly5s5rc8783jb1pyra9bkx1md0plxwrr";
-+    url = "${meta.homepage}/download/${pname}-${version}.tar.gz";
-+    sha256 = "0ngif3ynk6xqzy5nlfjs7bsmfm81g9f145av0z86kf0vbgrigda0";
-   };
+-  lastwatch = callPackage ../applications/audio/lastwatch { };
+-
+   lastfmsubmitd = callPackage ../applications/audio/lastfmsubmitd { };
  
-   outputs = [ "out" "dev" "devdoc" ];
+   lbdb = callPackage ../tools/misc/lbdb { abook = null; gnupg = null; goobook = null; khard = null; mu = null; };
