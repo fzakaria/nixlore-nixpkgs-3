@@ -1,15 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] top-level: Create `pkgs{Build,Host,Target}{Build,Host,Target}`
-Date: Fri, 22 Mar 2019 18:00:56 +0000
-Message-ID: <57611.c475721504@nixpkgs.nixlore.dev>
-In-Reply-To: <57611@nixpkgs.nixlore.dev>
-References: <57611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/elastic-apm-server: init
+Date: Fri, 22 Mar 2019 18:02:40 +0000
+Message-ID: <57995.rc268281577@nixpkgs.nixlore.dev>
+In-Reply-To: <57995.patch.d798941403c4@nixpkgs.nixlore.dev>
+References: <57995@nixpkgs.nixlore.dev> <57995.patch.d798941403c4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57611#issuecomment-475721504
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57995#discussion_r268281577
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @shlevy here is that change the reduces the importance of the sliding window.
+> diff --git a/pkgs/servers/misc/elastic-apm-server/default.nix b/pkgs/servers/misc/elastic-apm-server/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +  version = elk6Version;
+> +
+> +  src = fetchurl {
+> +    url = "https://artifacts.elastic.co/downloads/apm-server/${name}-${plat}-${arch}.tar.gz";
+> +    sha256 = shas."${stdenv.hostPlatform.system}" or (throw "Unknown architecture");
+> +  };
+> +
+> +  buildInputs = [ makeWrapper ];
+
+`makeWrapper` isn't used as far as I can see.
