@@ -1,19 +1,21 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: warn upon setting several boot.kernelPackages
-Date: Fri, 22 Mar 2019 09:10:18 +0000
-Message-ID: <58117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] PULL_REQUEST_TEMPLATE: Add encouragement to review PRs
+Date: Fri, 22 Mar 2019 09:14:50 +0000
+Message-ID: <58098.c475546353@nixpkgs.nixlore.dev>
+In-Reply-To: <58098@nixpkgs.nixlore.dev>
+References: <58098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58117
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58098#issuecomment-475546353
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Argh, GitHub UI is horrible as usual, it doesn't show the actual difference (I added «what you tested»→«what and how you tested»).
 
-Would it be possible to have a warning/failure/merge conf when several boot.kernelPackages are set ? I've been bitten by this a few times :'(
-https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/system/boot/kernel.nix#L37
+For me «what you tested» sounds like «what functionality you tested», but after @worldofpeace comment I understood this can honestly be perceived as «what package you tested» which is indeed of little use.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/58117
+Pastebinning build output might be a good idea to recommend.
+
+Summarising changelog is something where trusting qualification is indeed needed; maybe we could ask for highlighting any parts of changelog that the commenter finds particularly relevant?
