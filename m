@@ -1,48 +1,136 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Jekyll: "jekyll new" does not work
-Date: Fri, 22 Mar 2019 14:49:27 +0000
-Message-ID: <58126@nixpkgs.nixlore.dev>
+Subject: modprobe vboxsf breaks boot
+Date: Fri, 22 Mar 2019 14:56:30 +0000
+Message-ID: <58127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58126
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58127
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
+I am occasionally running NixOS unstable in VirtualBox but after I updated (2018-07-06 → 2019-03-22), it no longer boots:
 
-Jekyll, the static website generator, is broken on current master, current unstable-small and on 18.09. There are two unrelated issues. If you give me a little guidance, then I might be able to compile a pull request. :-)
+```
+Mar 22 14:39:17 nixos stage-1-init: loading module vboxsf...
+Mar 22 14:39:17 nixos kernel: vboxsf: loading out-of-tree module taints kernel.
+Mar 22 14:39:17 nixos kernel: vboxsf: Unknown symbol VBoxGuest_RTMemTmpFree (err -2)
+Mar 22 14:39:17 nixos kernel: vboxsf: Unknown symbol VBoxGuestIDC (err -2)
+Mar 22 14:39:17 nixos kernel: vboxsf: Unknown symbol VBoxGuest_RTSemFastMutexRequest (err -2)
+Mar 22 14:39:17 nixos kernel: vboxsf: Unknown symbol VBoxGuest_RTSemFastMutexRelease (err -2)
+Mar 22 14:39:17 nixos kernel: vboxsf: Unknown symbol VBoxGuest_RTLogRelGetDefaultInstanceEx (err -2)
+Mar 22 14:39:17 nixos kernel: vboxsf: Unknown symbol VBoxGuest_RTStrCopy (err -2)
+Mar 22 14:39:17 nixos kernel: vboxsf: Unknown symbol VBoxGuest_RTErrConvertToErrno (err -2)
+Mar 22 14:39:17 nixos kernel: vboxsf: Unknown symbol VBoxGuest_RTSemFastMutexCreate (err -2)
+Mar 22 14:39:17 nixos kernel: vboxsf: Unknown symbol VBoxGuest_RTSemFastMutexDestroy (err -2)
+Mar 22 14:39:17 nixos kernel: vboxsf: Unknown symbol VBoxGuest_RTAssertShouldPanic (err -2)
+Mar 22 14:39:17 nixos kernel: vboxsf: Unknown symbol VBoxGuest_RTLogLoggerEx (err -2)
+Mar 22 14:39:17 nixos kernel: vboxsf: Unknown symbol VBoxGuest_RTMemTmpAllocTag (err -2)
+Mar 22 14:39:17 nixos kernel: vboxsf: Unknown symbol VBoxGuest_RTAssertMsg1Weak (err -2)
+Mar 22 14:39:17 nixos kernel: vboxsf: Unknown symbol VBoxGuest_RTAssertMsg2Weak (err -2)
+Mar 22 14:39:17 nixos stage-1-init: modprobe: ERROR: could not insert 'vboxsf': Unknown symbol in module, or unknown parameter (see dmesg)
+```
 
-### Steps to reproduce
+## Possible cause
 
-Here is the first problem:
+Recent Alpine ML post suggests it might be a collision with linux-virt:
 
-    $ nix-shell -p jekyll
-    [nix-shell:/tmp]$ jekyll new foo
-    Running bundle install in /tmp/foo...
-    jekyll 3.8.4 | Error:  No such file or directory - ruby
+https://lists.alpinelinux.org/alpine-devel/6417.html
 
-The problem is that `jekyll` calls `ruby`, but `ruby` is not in the PATH. A workaround is to pull `ruby` into the scope of the shell. But then a different issue arises:
+## Configuration
 
-    $ nix-shell -p jekyll -p ruby
-    [nix-shell:/tmp]$ jekyll new foo
-    Running bundle install in /tmp/foo...
-      Bundler: There was an error accessing `/nix/store/6ciijc5zqlj63fk6vf9h677l8z9rwchb-gemfile-and-lockfile/.bundle/config`.
-      Bundler: The underlying system error is Errno::EROFS: Read-only file system @ dir_s_mkdir -
-      Bundler: /nix/store/6ciijc5zqlj63fk6vf9h677l8z9rwchb-gemfile-and-lockfile/.bundle
+```nix
+{ config, pkgs, ...}: {
+  boot.loader.grub.device = "/dev/sda";
 
-This seems to be resurfacement of the bug fixed in [closed issue 18784](https://github.com/NixOS/nixpkgs/issues/18784).
+  services.openssh = {
+    enable = true;
+    permitRootLogin = "no";
+    passwordAuthentication = false;
+  };
+  virtualisation.virtualbox.guest.enable = true;
 
-## Technical details
+  services.xserver.enable = true;
+  services.xserver.layout = "cz";
+  services.xserver.xkbVariant = "qwerty";
+  services.xserver.xkbOptions = "compose:caps";
 
- - system: `"x86_64-linux"`
- - host os: `Linux 5.0.0, NixOS, 19.09pre172038.5d3fd3674a6 (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2`
- - channels(root): `"nixos-19.09pre172038.5d3fd3674a6"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+  # Enable the Desktop Environment.
+  services.xserver.displayManager.gdm = {
+    enable = true;
+    autoLogin = {
+      enable = true;
+      user = "moi";
+    };
+  };
+  services.xserver.desktopManager.gnome3 = {
+    enable = true;
+  };
+
+  environment.gnome3.excludePackages = with pkgs.gnome3; builtins.filter (x: x != nautilus && x != gedit) optionalPackages;
+
+  environment.systemPackages = with pkgs; [
+    firefox
+    gnome3.gnome-tweaks
+    gnome3.gedit
+    sublime3
+    gitAndTools.diff-so-fancy
+    gitAndTools.gitFull
+    gitg
+    gnomeExtensions.dash-to-dock
+    sequeler
+  ];
+
+  fileSystems = {
+    "/" = {
+      label = "nixos";
+    };
+
+    "/home/moi/Documents" = {
+      fsType = "vboxsf";
+      device = "Documents";
+      options = ["rw" "uid=1000"];
+      noCheck = true;
+    };
+  };
+
+  # system.fsPackages = [
+  #  config.boot.kernelPackages.virtualboxGuestAdditions
+  # ];
+
+  users = {
+    extraUsers.moi = {
+      isNormalUser = true;
+      uid = 1000;
+      extraGroups = [ "vboxsf" "wheel" "networkmanager" ];
+      useDefaultShell = true;
+      openssh.authorizedKeys.keys = [
+      ];
+      password = "";
+    };
+  };
+
+  programs = {
+    fish = {
+      enable = true;
+    };
+  };
+
+
+  nixpkgs = {
+    config = {
+      allowUnfree = true;
+    };
+  };
+
+  system.stateVersion = "18.03";
+
+  users.defaultUserShell = pkgs.fish;
+  users.mutableUsers = false;
+}
+```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/58126
+GitHub: https://github.com/NixOS/nixpkgs/issues/58127
