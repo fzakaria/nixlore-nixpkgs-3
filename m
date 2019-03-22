@@ -1,15 +1,15 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.appindicator: 22 -> 23
-Date: Thu, 21 Mar 2019 23:24:50 +0000
-Message-ID: <56683.closed.1553210690@nixpkgs.nixlore.dev>
-In-Reply-To: <56683@nixpkgs.nixlore.dev>
-References: <56683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Gnome 3.32
+Date: Fri, 22 Mar 2019 00:08:29 +0000
+Message-ID: <57027.c475448749@nixpkgs.nixlore.dev>
+In-Reply-To: <57027@nixpkgs.nixlore.dev>
+References: <57027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56683
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57027#issuecomment-475448749
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I could not reproduce the `gtksourceview4` test failure, nor can I find the hydra job.
