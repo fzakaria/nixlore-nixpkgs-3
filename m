@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "henrytill" <henrytill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] errbot: fix broken dependencies
-Date: Sat, 23 Mar 2019 17:26:53 +0000
-Message-ID: <57256.c475888716@nixpkgs.nixlore.dev>
-In-Reply-To: <57256@nixpkgs.nixlore.dev>
-References: <57256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opam: put the whole /nix in OPAM_USER_PATH_RO
+Date: Sat, 23 Mar 2019 18:48:17 +0000
+Message-ID: <57118.r218051064@nixpkgs.nixlore.dev>
+In-Reply-To: <57118@nixpkgs.nixlore.dev>
+References: <57118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57256#issuecomment-475888716
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57118#pullrequestreview-218051064
+X-GitHub-Login: henrytill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backported in 105d99ad9324c040bd4265e1d693d63f0d906260..16516df953b32943f32b22356146cd8bb429831e
+Approved.
+
+👍 LGTM
+
+Reviewed-by: henrytill <henrytill@users.noreply.github.com>
