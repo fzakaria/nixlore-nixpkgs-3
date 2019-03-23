@@ -1,25 +1,20 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP: firefox/wrapper.nix: make firefox wrapper configurable by the user
-Date: Sat, 23 Mar 2019 14:19:51 +0000
-Message-ID: <57554.rc268396257@nixpkgs.nixlore.dev>
-In-Reply-To: <57554.rc266204473@nixpkgs.nixlore.dev>
-References: <57554@nixpkgs.nixlore.dev> <57554.rc266204473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Init: statik, Update: easyjson, quicktemplate, nodePackages: meguca, meguca, hydron
+Date: Sat, 23 Mar 2019 15:04:40 +0000
+Message-ID: <57527.rc268397815@nixpkgs.nixlore.dev>
+In-Reply-To: <57527@nixpkgs.nixlore.dev>
+References: <57527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57554#discussion_r268396257
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57527#discussion_r268397815
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-> @@ -111,14 +126,55 @@ let
->          cp -R --no-preserve=mode,ownership ${browser}/Applications/${browserName}.app $out/Applications
->          rm -f $out${browser.execdir or "/bin"}/${browserName}
->        '' + ''
-> -        if [ ! -x "${browser}${browser.execdir or "/bin"}/${browserName}" ]
-> +
-> +        # Link the runtime. The executable itself has to be copied,
+> diff --git a/pkgs/development/node-packages/node-packages-v10.nix b/pkgs/development/node-packages/node-packages-v10.nix
+> @@ -2119,22 +2119,22 @@ let
+>          sha512 = "tHq6qdbT9U1IRSGf14CL0pUlULksvY9OZ+5eEgl1N7t+OA3tGvNpxJCzuKQlsNgCVwbAs670L1vcVQi8j9HjnA==";
+>        };
 
-I got the policies engine working. AutoConfig appears to be more trouble, because of the lock file + obfuscation value + config file proper thing.
-Also its cpp instead of javascript, so debugging is harder.
+This commit doesn't update `nodePackages.meguca`, it's already 1.1.4 in master.
