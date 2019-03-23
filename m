@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sweethome3d: 6.0 -> 6.1.2
-Date: Sat, 23 Mar 2019 01:14:25 +0000
-Message-ID: <58061.c475826825@nixpkgs.nixlore.dev>
-In-Reply-To: <58061@nixpkgs.nixlore.dev>
-References: <58061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] PULL_REQUEST_TEMPLATE: Add encouragement to review PRs
+Date: Sat, 23 Mar 2019 01:41:33 +0000
+Message-ID: <58098.c475828780@nixpkgs.nixlore.dev>
+In-Reply-To: <58098@nixpkgs.nixlore.dev>
+References: <58098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58061#issuecomment-475826825
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58098#issuecomment-475828780
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was able to compile the application. Unfortunately I couldn't confirm the application was properly running because of an unrelated [issue](https://github.com/NixOS/nixpkgs/issues/57673) I'm having running *any* java program from unstable currently.
+I think we should clarify that we are asking people to contribute a review of *other* peoples PR's.
