@@ -1,36 +1,33 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] setools: fix build
-Date: Sat, 23 Mar 2019 10:55:34 +0000
-Message-ID: <58172@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] setools: fix build
+Date: Sat, 23 Mar 2019 10:55:35 +0000
+Message-ID: <58172.patch.3426aabb1a81@nixpkgs.nixlore.dev>
+In-Reply-To: <58172@nixpkgs.nixlore.dev>
+References: <58172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58172/commits/3426aabb1a81d056d40f706efd0b10e0f133d673
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#56826
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/setools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-cc @xeji @jtojnar
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58172
-base-commit: 70e084073f103e7b3e5177c8f41e134343d8bcf6
+diff --git a/pkgs/os-specific/linux/setools/default.nix b/pkgs/os-specific/linux/setools/default.nix
+index 89375563ae67..039d875060a2 100644
+--- a/pkgs/os-specific/linux/setools/default.nix
++++ b/pkgs/os-specific/linux/setools/default.nix
+@@ -17,8 +17,8 @@ buildPythonApplication rec {
+     sha256 = "0iyj35fff93cprjkzbkg9dn5xz8dg5h2kjx3476fl625nxxskndn";
+   };
+ 
+-  nativeBuildInputs = [ bison flex ];
+-  buildInputs = [ libsepol swig ];
++  nativeBuildInputs = [ bison flex swig ];
++  buildInputs = [ libsepol ];
+   propagatedBuildInputs = [ enum34 libselinux networkx ]
+     ++ optionals withGraphics [ pyqt5 ];
+ 
