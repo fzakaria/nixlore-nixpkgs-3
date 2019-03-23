@@ -1,21 +1,15 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] PULL_REQUEST_TEMPLATE: Add encouragement to review PRs
-Date: Sat, 23 Mar 2019 14:00:43 +0000
-Message-ID: <58098.rc268395682@nixpkgs.nixlore.dev>
-In-Reply-To: <58098.rc268381582@nixpkgs.nixlore.dev>
-References: <58098@nixpkgs.nixlore.dev> <58098.rc268381582@nixpkgs.nixlore.dev>
+Date: Sat, 23 Mar 2019 14:05:17 +0000
+Message-ID: <58098.c475872505@nixpkgs.nixlore.dev>
+In-Reply-To: <58098@nixpkgs.nixlore.dev>
+References: <58098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58098#discussion_r268395682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58098#issuecomment-475872505
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
-> @@ -1,3 +1,9 @@
-> +<!--
-> +
-> +Currently nixpkgs has a lot of new incoming PRs, but not nearly enough people to review this constant stream. Even if you aren't a committer, we would appreciate a review from you, especially for package updates. Just testing the relevant package/service and leaving a comment saying what you tested, how you tested it and whether it worked would be great. See https://github.com/NixOS/nixpkgs/pulls for open PRs. Reviewing PRs isn't mandatory of course, but it would help out the committers immensely and make the average time-to-merge shorter for all of us. Thanks a lot if you do!
-
-Pushed a slight variation of this
+I think more detailed descriptions of how and what to test in each scenario could go into the [Reviewing Contributions](https://nixos.org/nixpkgs/manual/#sec-reviewing-contributions) section instead. Maybe we could link that section as a suggestion but make it clear that it's no requirement (to not discourage people, because that section doesn't look very beginner friendly).
