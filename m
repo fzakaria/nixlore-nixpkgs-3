@@ -1,27 +1,24 @@
-From: "andrew-d" <andrew-d@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] corretto8: init at 8.202.08.2
-Date: Sat, 23 Mar 2019 06:05:22 +0000
-Message-ID: <55156.rc268383743@nixpkgs.nixlore.dev>
-In-Reply-To: <55156.rc268383322@nixpkgs.nixlore.dev>
-References: <55156@nixpkgs.nixlore.dev> <55156.rc268383322@nixpkgs.nixlore.dev>
+Date: Sat, 23 Mar 2019 06:17:08 +0000
+Message-ID: <55156.rc268384010@nixpkgs.nixlore.dev>
+In-Reply-To: <55156.patch.51b8fa8167eb@nixpkgs.nixlore.dev>
+References: <55156@nixpkgs.nixlore.dev> <55156.patch.51b8fa8167eb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55156#discussion_r268383743
-X-GitHub-Login: andrew-d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55156#discussion_r268384010
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/openjdk/corretto.nix b/pkgs/development/compilers/openjdk/corretto.nix
-> @@ -0,0 +1,88 @@
-> [...]
-> +      (fetchpatch {
-> +        url = "http://icedtea.classpath.org/hg/icedtea8/raw-file/cea1a48810dd/patches/pr3597.patch";
-> +        sha256 = "1dy79l5jq8npdx35i9aq9xai5lz9k35db65phkvham69ch4564g7";
-> +      })
-> +
-> +      # Some minor patches to OpenJDK to get everything building; taken from:
-> +      #   https://github.com/corretto/corretto-8/issues/23
-> +      ./corretto.patch
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -7196,6 +7196,11 @@ in
+>          licenseAccepted = config.oraclejdk.accept_license or false;
+>        });
+>  
+> +  corretto8 = callPackage ../development/compilers/openjdk/corretto.nix {
+> +    bootjdk = bootjdk.override { version = "8"; };
+> +    inherit (gnome2) GConf gnome_vfs;
 
-I think I'll keep it; if it was more than 2 lines, I'd fetch it, but as-is I think it's pretty small.
+Eval error here. I guess these used to be captured by `args`
