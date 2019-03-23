@@ -1,15 +1,15 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "zetok" <zetok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cassandra 3.11.3 -> 3.11.4
-Date: Sat, 23 Mar 2019 12:14:10 +0000
-Message-ID: <58025.c475864904@nixpkgs.nixlore.dev>
-In-Reply-To: <58025@nixpkgs.nixlore.dev>
-References: <58025@nixpkgs.nixlore.dev>
+Subject: Re: libreoffice-6.1.5.2 is broken (fails to open any files)
+Date: Sat, 23 Mar 2019 12:33:29 +0000
+Message-ID: <57957.c475866093@nixpkgs.nixlore.dev>
+In-Reply-To: <57957@nixpkgs.nixlore.dev>
+References: <57957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58025#issuecomment-475864904
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57957#issuecomment-475866093
+X-GitHub-Login: zetok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test cassandra
+Yes.
