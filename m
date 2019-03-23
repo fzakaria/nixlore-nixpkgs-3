@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.pkgs.joblib: 0.12.4 -> 0.13.2
-Date: Sat, 23 Mar 2019 10:42:08 +0000
-Message-ID: <57906.c475859171@nixpkgs.nixlore.dev>
-In-Reply-To: <57906@nixpkgs.nixlore.dev>
-References: <57906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] drawpile: add build options and split into multiple top-level attrs
+Date: Sat, 23 Mar 2019 10:44:29 +0000
+Message-ID: <57573.rc268390433@nixpkgs.nixlore.dev>
+In-Reply-To: <57573.rc268323345@nixpkgs.nixlore.dev>
+References: <57573@nixpkgs.nixlore.dev> <57573.rc268323345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57906#issuecomment-475859171
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57573#discussion_r268390433
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamc I think ofborg is broken.
+> diff --git a/pkgs/applications/graphics/drawpile/default.nix b/pkgs/applications/graphics/drawpile/default.nix
+> @@ -25,24 +34,47 @@ stdenv.mkDerivation rec {
+> [...]
+>      cmake
+> -    qtbase qtsvg qtmultimedia qttools
+>      karchive
+> -    # optional deps:
+> -    #   server-specific:
+> -    libsodium # ext-auth support
+> +  ];
+> +  clientDeps = [
+
+Oops, yeah this should be outside of that set, thanks.
