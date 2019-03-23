@@ -1,24 +1,31 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python.pkgs.pplpy: init at 0.8.4
-Date: Sat, 23 Mar 2019 11:15:39 +0000
-Message-ID: <56911.rc268391154@nixpkgs.nixlore.dev>
-In-Reply-To: <56911.rc268391098@nixpkgs.nixlore.dev>
-References: <56911@nixpkgs.nixlore.dev> <56911.rc268391098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.isort: 4.3.4 -> 4.3.15
+Date: Sat, 23 Mar 2019 11:17:11 +0000
+Message-ID: <56884.rc268391215@nixpkgs.nixlore.dev>
+In-Reply-To: <56884.patch.f61ed7f4cdf6@nixpkgs.nixlore.dev>
+References: <56884@nixpkgs.nixlore.dev> <56884.patch.f61ed7f4cdf6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56911#discussion_r268391154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56884#discussion_r268391215
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -1877,6 +1879,18 @@ in {
+> diff --git a/pkgs/development/python-modules/isort/default.nix b/pkgs/development/python-modules/isort/default.nix
+> @@ -2,21 +2,19 @@
+> [...]
 >  
->    gmpy2 = callPackage ../development/python-modules/gmpy2 { };
+>    checkInputs = [ mock pytest ];
 >  
-> +  # alpha release, big refactor, adds cython support
-> +  # see https://github.com/aleaxit/gmpy/issues/146, https://github.com/aleaxit/gmpy/issues/199
-> +  gmpy2_2_1 = (callPackage ../development/python-modules/gmpy2 {}).overridePythonAttrs (oldAttrs: rec {
+>    checkPhase = ''
+> -    py.test test_isort.py -k "not test_long_line_comments \
+> -                          and not test_import_case_produces_inconsistent_results_issue_472 \
+> -                          and not test_no_extra_lines_issue_557"
+> +    TMPDIR=/tmp/ python3 -m pytest
 
-However, I don't see a specific version requirement for gmpy2 in pplpy's setup.py.
+```suggestion
+    TMPDIR=/tmp/ pytest
+```
+or use `${python.interpreter}`.
+Please also add a comment on why TMPDIR is set.
