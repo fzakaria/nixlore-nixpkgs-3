@@ -1,86 +1,94 @@
 From: "Rodney Lorrimar" <dev@rodney.id.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.aioresponses: init at 0.6.0
-Date: Sat, 23 Mar 2019 00:16:23 +0000
-Message-ID: <58154.patch.a162d40806b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.zeep: Enable test suite for Py3k
+Date: Sat, 23 Mar 2019 00:16:24 +0000
+Message-ID: <58154.patch.ab930a4c5b2b@nixpkgs.nixlore.dev>
 In-Reply-To: <58154@nixpkgs.nixlore.dev>
 References: <58154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58154/commits/a162d40806b1a8a7dbb54dadb873a71fb784779f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58154/commits/ab930a4c5b2ba541ef737e6be3335c9868ce150e
 X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aioresponses/default.nix   | 47 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/aioresponses/default.nix
+ .../python-modules/zeep/default.nix           | 24 +++++++------------
+ 1 file changed, 9 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioresponses/default.nix b/pkgs/development/python-modules/aioresponses/default.nix
-new file mode 100644
-index 000000000000..55120ad58038
---- /dev/null
-+++ b/pkgs/development/python-modules/aioresponses/default.nix
-@@ -0,0 +1,47 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, pythonOlder
-+, pbr
+diff --git a/pkgs/development/python-modules/zeep/default.nix b/pkgs/development/python-modules/zeep/default.nix
+index c4d9222e8179..001c1330e196 100644
+--- a/pkgs/development/python-modules/zeep/default.nix
++++ b/pkgs/development/python-modules/zeep/default.nix
+@@ -1,8 +1,6 @@
+ { fetchPypi
+ , lib
+ , buildPythonPackage
+-, python
+-, isPy3k
+ , appdirs
+ , cached-property
+ , defusedxml
+@@ -12,11 +10,13 @@
+ , requests_toolbelt
+ , six
+ # test dependencies
 +, aiohttp
-+, ddt
-+, asynctest
-+, pytest
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "aioresponses";
-+  version = "0.6.0";
-+  disabled = pythonOlder "3.5";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0ii1jiwb8qa2y8cqa1zqn7mjax9l8bpf16k4clv616mxw1l0bvs6";
-+  };
-+
-+  nativeBuildInputs = [
-+    pbr
-+  ];
-+
-+  propagatedBuildInputs = [
++, aioresponses
+ , freezegun
+ , mock
+ , nose
+ , pretend
+-, pytest
++, pytest_3
+ , pytestcov
+ , requests-mock
+ , tornado
+@@ -33,6 +33,7 @@ buildPythonPackage rec {
+   };
+ 
+   propagatedBuildInputs = [
 +    aiohttp
-+  ];
-+
-+  checkInputs = [
-+    asynctest
-+    ddt
-+    pytest
-+  ];
-+
-+  # Skip a test which makes requests to httpbin.org
-+  checkPhase = ''
-+    pytest -k "not test_address_as_instance_of_url_combined_with_pass_through"
-+  '';
-+
-+  meta = {
-+    description = "A helper to mock/fake web requests in python aiohttp package";
-+    homepage = https://github.com/pnuckowski/aioresponses;
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ rvl ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index be51e0673e4c..3bbb88a16a38 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -926,6 +926,8 @@ in {
+     attrs
+     appdirs
+     cached-property
+@@ -44,24 +45,19 @@ buildPythonPackage rec {
+     six
+   ];
  
-   aioprocessing = callPackage ../development/python-modules/aioprocessing { };
+-  # testtools dependency not supported for py3k
+-  doCheck = !isPy3k;
+-
+   checkInputs = [
++    aioresponses
+     tornado
+-  ];
+-
+-  buildInputs = if isPy3k then [] else [
++    pytest_3
+     freezegun
+     mock
+     nose
+     pretend
+-    pytest
+-    pytestcov
+     requests-mock
++    pytestcov
+   ];
  
-+  aioresponses = callPackage ../development/python-modules/aioresponses { };
-+
-   aiorpcx = callPackage ../development/python-modules/aiorpcx { };
+-  patchPhase = ''
++  postPatch = ''
+     # remove overly strict bounds and lint requirements
+     sed -e "s/freezegun==.*'/freezegun'/" \
+         -e "s/pytest-cov==.*'/pytest-cov'/" \
+@@ -81,9 +77,7 @@ buildPythonPackage rec {
+   '';
  
-   aiounifi = callPackage ../development/python-modules/aiounifi { };
+   checkPhase = ''
+-    runHook preCheck
+-    ${python.interpreter} -m pytest tests
+-    runHook postCheck
++    pytest tests
+   '';
+ 
+   meta = with lib; {
