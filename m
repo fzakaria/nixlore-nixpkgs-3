@@ -1,15 +1,15 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libqalculate,qalculate-gtk: 2.9.0 -> 3.0.0
-Date: Sat, 23 Mar 2019 17:50:25 +0000
-Message-ID: <58163.merged.1553363425@nixpkgs.nixlore.dev>
-In-Reply-To: <58163@nixpkgs.nixlore.dev>
-References: <58163@nixpkgs.nixlore.dev>
+Subject: Re: sdl2-config: command not found
+Date: Sat, 23 Mar 2019 17:58:18 +0000
+Message-ID: <58177.c475891115@nixpkgs.nixlore.dev>
+In-Reply-To: <58177@nixpkgs.nixlore.dev>
+References: <58177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58163
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58177#issuecomment-475891115
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44464523477c6f111f9f89794b3b7fcb730ce5c6.
+This should be provided by ```SDL2.dev```.
