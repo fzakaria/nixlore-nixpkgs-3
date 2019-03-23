@@ -1,17 +1,37 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ldc testsuite fails on hydra
-Date: Sat, 23 Mar 2019 13:48:39 +0000
-Message-ID: <58112.c475871203@nixpkgs.nixlore.dev>
-In-Reply-To: <58112@nixpkgs.nixlore.dev>
-References: <58112@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] brillo: init at 1.4.8
+Date: Sat, 23 Mar 2019 13:56:43 +0000
+Message-ID: <58173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58112#issuecomment-475871203
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58173
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm rather certain that it's not directly related to my bump. The `hydra.nixos.org` instance [uses the package and module from `nixos/hydra` directly](https://github.com/NixOS/nixos-org-configurations/blob/f876f4f92a7d9fe6d65f77638c11350f541955e0/delft/hydra.nix#L6-L8).
+###### Motivation for this change
+I wanted to use the brillo tool for backlight control on wayland but i could not find it.
 
-However there's still the possibility of a Hydra bug. I'll run this on my own Hydra later that afternoon.
+###### Things done
+Added brillo to nixpkgs/pkgs/os-specific/linux/brillo and added myself as a maintainer of it.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+I have not tried to add a nix package before so please let me know if I have messed something up.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58173
+base-commit: f7387ad383926b37f40aa3a87e5383b7765e1448
