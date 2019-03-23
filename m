@@ -1,24 +1,23 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] riot-desktop: init at 1.0.4
-Date: Sat, 23 Mar 2019 00:57:52 +0000
-Message-ID: <57838.rc268374693@nixpkgs.nixlore.dev>
-In-Reply-To: <57838.rc268288964@nixpkgs.nixlore.dev>
-References: <57838@nixpkgs.nixlore.dev> <57838.rc268288964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] appimagekit: add some fixes
+Date: Sat, 23 Mar 2019 01:03:26 +0000
+Message-ID: <57591.rc268374967@nixpkgs.nixlore.dev>
+In-Reply-To: <57591.patch.cad4b8574ef2@nixpkgs.nixlore.dev>
+References: <57591@nixpkgs.nixlore.dev> <57591.patch.cad4b8574ef2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57838#discussion_r268374693
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57591#discussion_r268374967
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/riot/riot-desktop.nix b/pkgs/applications/networking/instant-messengers/riot/riot-desktop.nix
-> @@ -0,0 +1,79 @@
-> +{ stdenv, fetchFromGitHub, yarn2nix, makeDesktopItem, electron, riot-web }:
-> +
-> +let
-> +  executableName = "riot-desktop";
-> +  version = "1.0.4";
-> +  riot-web-src = fetchFromGitHub {
+> diff --git a/pkgs/tools/package-management/appimagekit/default.nix b/pkgs/tools/package-management/appimagekit/default.nix
+> @@ -90,6 +94,16 @@ in stdenv.mkDerivation rec {
+>      "-DBUILD_TESTING=${if doCheck then "ON" else "OFF"}"
+>    ];
+>  
+> +  postInstall = ''
+> +    cp "${stdenv.lib.makeBinPath [ squashfsTools ]}/mksquashfs" "$out/lib/appimagekit/"
 
-Sounds reasonable :+1:
+`${squashfsTools}/bin/mksquashfs` would suffice
