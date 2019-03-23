@@ -1,15 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "pedropombeiro" <pedropombeiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: enable vaapi/hw-accel
-Date: Fri, 22 Mar 2019 23:34:33 +0000
-Message-ID: <57837.c475815666@nixpkgs.nixlore.dev>
-In-Reply-To: <57837@nixpkgs.nixlore.dev>
-References: <57837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] appimagekit: add some fixes
+Date: Sat, 23 Mar 2019 00:13:40 +0000
+Message-ID: <57591.rc268371706@nixpkgs.nixlore.dev>
+In-Reply-To: <57591.rc268316199@nixpkgs.nixlore.dev>
+References: <57591@nixpkgs.nixlore.dev> <57591.rc268316199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57837#issuecomment-475815666
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57591#discussion_r268371706
+X-GitHub-Login: pedropombeiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I didn't necessarily expect them to play (as you noticed chromium without the change just downloads), but I also didn't expect them to crash chromium. Strange that you can't reproduce.
+> diff --git a/pkgs/tools/package-management/appimagekit/nix.patch b/pkgs/tools/package-management/appimagekit/nix.patch
+> @@ -172,3 +172,16 @@ index cf5fd5c..4f48dbc 100644
+> [...]
+> +--- a/src/appimagetool.c
+> ++++ b/src/appimagetool.c
+> +@@ -348,7 +345,7 @@ void extract_arch_from_text(gchar *archname, const gchar* sourcename, bool* arch
+> + void guess_arch_of_file(const gchar *archfile, bool* archs) {
+> +     char line[PATH_MAX];
+> +     char command[PATH_MAX];
+> +-    sprintf(command, "/usr/bin/file -L -N -b %s", archfile);
+> ++    sprintf(command, "file -L -N -b %s", archfile);
+
+Good point. The code does require the `file` command to be in the PATH elsewhere, but I solved this by wrapping `appimagetool`.
