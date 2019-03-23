@@ -1,23 +1,17 @@
-From: "pedropombeiro" <pedropombeiro@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] appimagekit: add some fixes
-Date: Sat, 23 Mar 2019 01:06:24 +0000
-Message-ID: <57591.rc268375105@nixpkgs.nixlore.dev>
-In-Reply-To: <57591.rc268374967@nixpkgs.nixlore.dev>
-References: <57591@nixpkgs.nixlore.dev> <57591.rc268374967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] riot-desktop: init at 1.0.4
+Date: Sat, 23 Mar 2019 01:10:57 +0000
+Message-ID: <57838.r218019265@nixpkgs.nixlore.dev>
+In-Reply-To: <57838@nixpkgs.nixlore.dev>
+References: <57838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57591#discussion_r268375105
-X-GitHub-Login: pedropombeiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57838#pullrequestreview-218019265
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/appimagekit/default.nix b/pkgs/tools/package-management/appimagekit/default.nix
-> @@ -90,6 +94,16 @@ in stdenv.mkDerivation rec {
->      "-DBUILD_TESTING=${if doCheck then "ON" else "OFF"}"
->    ];
->  
-> +  postInstall = ''
-> +    cp "${stdenv.lib.makeBinPath [ squashfsTools ]}/mksquashfs" "$out/lib/appimagekit/"
+Approved.
 
-changed
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
