@@ -1,58 +1,55 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] fixup! doc/python: cleanup examples, references
-Date: Sat, 23 Mar 2019 02:53:16 +0000
-Message-ID: <58160.patch.94a409450a17@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] fix Including a derivation using callPackage
+Date: Sat, 23 Mar 2019 02:53:17 +0000
+Message-ID: <58160.patch.0ccfebf9f26f@nixpkgs.nixlore.dev>
 In-Reply-To: <58160@nixpkgs.nixlore.dev>
 References: <58160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58160/commits/94a409450a1773d12b44e0bec40fbd099f9fb883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58160/commits/0ccfebf9f26f87b13e933c67e74cf4895cfa2fdf
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The example didn't use pkgs.
 ---
- doc/languages-frameworks/python.section.md | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ doc/languages-frameworks/python.section.md | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
 diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-index 9cd24d612c5c..25b2b728bdf9 100644
+index 25b2b728bdf9..9d49eb9e17ad 100644
 --- a/doc/languages-frameworks/python.section.md
 +++ b/doc/languages-frameworks/python.section.md
-@@ -278,7 +278,7 @@ The following example shows which arguments are given to `buildPythonPackage` in
- order to build [`datashape`](https://github.com/blaze/datashape).
+@@ -433,7 +433,7 @@ Let's split the package definition from the environment definition.
+ We first create a function that builds `toolz` in `~/path/to/toolz/release.nix`
  
  ```nix
--{ # ...
-+{ lib, buildPythonPackage, fetchPypi, numpy, multipledispatch, dateutil, pytest }:
+-{ lib, pkgs, buildPythonPackage }:
++{ lib, buildPythonPackage }:
  
  buildPythonPackage rec {
-   pname = "datashape";
-@@ -312,7 +312,7 @@ Python bindings to `libxml2` and `libxslt`. These libraries are only required
- when building the bindings and are therefore added as `buildInputs`.
+   pname = "toolz";
+@@ -453,18 +453,17 @@ buildPythonPackage rec {
+ }
+ ```
+ 
+-It takes two arguments, `pkgs` and `buildPythonPackage`.
++It takes an argument `buildPythonPackage`.
+ We now call this function using `callPackage` in the definition of our environment
  
  ```nix
--{ # ...
-+{ lib, pkgs, buildPythonPackage, fetchPypi }:
+ with import <nixpkgs> {};
  
- buildPythonPackage rec {
-   pname = "lxml";
-@@ -345,7 +345,7 @@ find each of them in a different folder, and therefore we have to set `LDFLAGS`
- and `CFLAGS`.
+ ( let
+-    toolz = pkgs.callPackage /path/to/toolz/release.nix {
+-      pkgs = pkgs;
+-      buildPythonPackage = pkgs.python35Packages.buildPythonPackage;
++    toolz = callPackage /path/to/toolz/release.nix {
++      buildPythonPackage = python35Packages.buildPythonPackage;
+     };
+-  in pkgs.python35.withPackages (ps: [ ps.numpy toolz ])
++  in python35.withPackages (ps: [ ps.numpy toolz ])
+ ).env
+ ```
  
- ```nix
--{ # ...
-+{ lib, pkgs, buildPythonPackage, fetchPypi, numpy, scipy }:
- 
- buildPythonPackage rec {
-   pname = "pyFFTW";
-@@ -366,7 +366,7 @@ buildPythonPackage rec {
-   preConfigure = ''
-     export LDFLAGS="-L${pkgs.fftw.dev}/lib -L${pkgs.fftwFloat.out}/lib -L${pkgs.fftwLongDouble.out}/lib"
-     export CFLAGS="-I${pkgs.fftw.dev}/include -I${pkgs.fftwFloat.dev}/include -I${pkgs.fftwLongDouble.dev}/include"
--    '';
-+  '';
- 
-   meta = with lib; {
-     description = "A pythonic wrapper around FFTW, the FFT library, presenting a unified interface for all the supported transforms";
