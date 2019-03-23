@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] riot-desktop: init at 1.0.4
-Date: Sat, 23 Mar 2019 01:14:24 +0000
-Message-ID: <57838.c475826824@nixpkgs.nixlore.dev>
-In-Reply-To: <57838@nixpkgs.nixlore.dev>
-References: <57838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildbot: 1.8.1 -> 2.1.0
+Date: Sat, 23 Mar 2019 01:18:28 +0000
+Message-ID: <57988.c475827157@nixpkgs.nixlore.dev>
+In-Reply-To: <57988@nixpkgs.nixlore.dev>
+References: <57988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57838#issuecomment-475826824
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57988#issuecomment-475827157
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pacien Thanks a lot for your contribution :sparkle:
+@GrahamcOfBorg test buildbot
