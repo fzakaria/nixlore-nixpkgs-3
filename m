@@ -1,27 +1,27 @@
 From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pythonPackages.zeep: Enable test suite for Python 3
-Date: Sat, 23 Mar 2019 22:50:25 +0000
-Message-ID: <58154.rc268412107@nixpkgs.nixlore.dev>
-In-Reply-To: <58154.rc268377822@nixpkgs.nixlore.dev>
-References: <58154@nixpkgs.nixlore.dev> <58154.rc268377822@nixpkgs.nixlore.dev>
+Date: Sat, 23 Mar 2019 22:52:00 +0000
+Message-ID: <58154.rc268412140@nixpkgs.nixlore.dev>
+In-Reply-To: <58154.rc268377886@nixpkgs.nixlore.dev>
+References: <58154@nixpkgs.nixlore.dev> <58154.rc268377886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58154#discussion_r268412107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58154#discussion_r268412140
 X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aioresponses/default.nix b/pkgs/development/python-modules/aioresponses/default.nix
-> @@ -0,0 +1,36 @@
+> diff --git a/pkgs/development/python-modules/zeep/default.nix b/pkgs/development/python-modules/zeep/default.nix
+> @@ -44,21 +45,20 @@ buildPythonPackage rec {
 > [...]
-> +
-> +  # Skip a test which makes requests to httpbin.org
-> +  checkPhase = ''
-> +    ${python.interpreter} -m pytest -k "not test_address_as_instance_of_url_combined_with_pass_through"
-> +  '';
-> +
-> +  meta = {
-> +    description = "Aioresponses is a helper to mock/fake web requests in python aiohttp package.";
+> -    pytest
+> -    pytestcov
+>      requests-mock
+> +    pytest_3
+> +    pytestcov
+>    ];
+>  
+>    patchPhase = ''
 
-Fixed, but it would be better if there were a way to take this data from pypi.
+OK
