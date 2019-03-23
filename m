@@ -1,15 +1,15 @@
-From: "zetok" <zetok@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libreoffice-6.1.5.2 is broken (fails to open any files)
-Date: Sat, 23 Mar 2019 12:33:29 +0000
-Message-ID: <57957.c475866093@nixpkgs.nixlore.dev>
-In-Reply-To: <57957@nixpkgs.nixlore.dev>
-References: <57957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jasper: 2.0.14 -> 2.0.16
+Date: Sat, 23 Mar 2019 13:19:26 +0000
+Message-ID: <57681.c475869155@nixpkgs.nixlore.dev>
+In-Reply-To: <57681@nixpkgs.nixlore.dev>
+References: <57681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57957#issuecomment-475866093
-X-GitHub-Login: zetok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57681#issuecomment-475869155
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes.
+@andir Thanks for your feedback. I'll keep and eye on jasper and mark it as insecure if the list of open vulnerabilities stays that long for the longer term.
