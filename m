@@ -1,27 +1,29 @@
-From: "bricewge" <bricewge@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solarc-gtk-theme: init at 1.0.2
-Date: Sat, 23 Mar 2019 11:09:22 +0000
-Message-ID: <56773.rc268390993@nixpkgs.nixlore.dev>
-In-Reply-To: <56773.rc262008782@nixpkgs.nixlore.dev>
-References: <56773@nixpkgs.nixlore.dev> <56773.rc262008782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pythonPackages.pyhocon: init at 0.3.51
+Date: Sat, 23 Mar 2019 11:10:02 +0000
+Message-ID: <57025.rc268391007@nixpkgs.nixlore.dev>
+In-Reply-To: <57025.patch.bfdf02c060e6@nixpkgs.nixlore.dev>
+References: <57025@nixpkgs.nixlore.dev> <57025.patch.bfdf02c060e6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56773#discussion_r268390993
-X-GitHub-Login: bricewge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57025#discussion_r268391007
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/themes/solarc/default.nix b/pkgs/misc/themes/solarc/default.nix
-> @@ -0,0 +1,31 @@
+> diff --git a/pkgs/development/python-modules/pyhocon/default.nix b/pkgs/development/python-modules/pyhocon/default.nix
+> @@ -0,0 +1,41 @@
 > [...]
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "10l014br012fa583rnj3wqf6g9gmljamcwpw4snqwwg15i0dmkll";
+> +  };
 > +
-> +  buildPhase = ''
-> +    ./autogen.sh --prefix=$out
-> +  '';
+> +  propagatedBuildInputs = [ pyparsing ];
 > +
-> +  meta = with stdenv.lib; {
-> +    description = "Solarized version of the Arc theme";
-> +    homepage = https://github.com//solarc-gtk-theme;
+> +  checkInputs = [ setuptools pytest mock ];
 
-Good catch!
+```suggestion
+  checkInputs = [ pytest mock ];
+```
