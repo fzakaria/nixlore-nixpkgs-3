@@ -1,27 +1,33 @@
-From: "marler8997" <marler8997@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VirtualBox display fails when `VMSVGA` Graphics Controller
-Date: Sat, 23 Mar 2019 06:07:10 +0000
-Message-ID: <58070.c475842959@nixpkgs.nixlore.dev>
-In-Reply-To: <58070@nixpkgs.nixlore.dev>
-References: <58070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libqalculate,qalculate-gtk: 2.9.0 -> 3.0.0
+Date: Sat, 23 Mar 2019 06:09:56 +0000
+Message-ID: <58163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58070#issuecomment-475842959
-X-GitHub-Login: marler8997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58163
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I booted with the `VMSGA` graphics controller and the `VBoxSVGA` controller and captured the kernel log by adding `console=ttyS0` to the kernel command line.  I'm attaching both log files here.
+###### Motivation for this change
 
-Even though the `VMSVGA` continued to boot...the graphics were completely hosed in the "NixOS State 1" part of boot, whch is near the beginning of the log file.
+###### Things done
 
-The most noteworthy lines that could be indicating what is happening are these 2 lines in the `VMSVGA` logfile that don't appear in the `VBoxSVGA` logfile:
-```
-[    0.423014] [drm:vmw_host_log [vmwgfx]] *ERROR* Failed to send log
-[    0.423497] [drm:vmw_host_log [vmwgfx]] *ERROR* Failed to send log
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-As it's related to DRM seems like it's likely reporting an error related to why graphics completely stop working.
-[nixos-serial-VMSVGA.txt](https://github.com/NixOS/nixpkgs/files/2999060/nixos-serial-VMSVGA.txt)
-[nixos-serial-VBoxSvga.txt](https://github.com/NixOS/nixpkgs/files/2999061/nixos-serial-VBoxSvga.txt)
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58163
+base-commit: 96e305b96811a41039a54379b738fdbed2f33bcd
