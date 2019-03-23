@@ -1,41 +1,35 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] qalculate-gtk: 2.9.0 -> 3.0.0
-Date: Sat, 23 Mar 2019 06:09:58 +0000
-Message-ID: <58163.patch.24484b216a0d@nixpkgs.nixlore.dev>
-In-Reply-To: <58163@nixpkgs.nixlore.dev>
-References: <58163@nixpkgs.nixlore.dev>
+Subject: gcc8 can't cross-compile
+Date: Sat, 23 Mar 2019 06:13:32 +0000
+Message-ID: <58164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58163/commits/24484b216a0d38a1176a96541d6b6a6620348475
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58164
+X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-http://qalculate.github.io/news.html
----
- pkgs/applications/science/math/qalculate-gtk/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Issue description
 
-diff --git a/pkgs/applications/science/math/qalculate-gtk/default.nix b/pkgs/applications/science/math/qalculate-gtk/default.nix
-index 5104d1012b2f..61ebed896875 100644
---- a/pkgs/applications/science/math/qalculate-gtk/default.nix
-+++ b/pkgs/applications/science/math/qalculate-gtk/default.nix
-@@ -1,14 +1,14 @@
- { stdenv, fetchFromGitHub, intltool, autoreconfHook, pkgconfig, libqalculate, gtk3, wrapGAppsHook }:
- 
- stdenv.mkDerivation rec {
--  name = "qalculate-gtk-${version}";
--  version = "2.9.0";
-+  pname = "qalculate-gtk";
-+  version = "3.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "qalculate";
-     repo = "qalculate-gtk";
-     rev = "v${version}";
--    sha256 = "0c5s7mz8xwwmzc22yai8vqiww7paafkyi7khp8a2yws78m2nirdx";
-+    sha256 = "00q6y9dgg9wgpgks79snbipn8alfjajlx02a5hm7wl9a20zd0b81";
-   };
- 
-   patchPhase = ''
+gcc's builder expects `EXTRA_TARGET_FLAGS` but the derivation is missing it for some reason. All other gcc versions seem to set it.
+
+
+### Steps to reproduce
+
+    $ nix run nixpkgs.pkgsCross.avr.buildPackages.gcc8
+    /nix/store/p6x3fn92xg59j8azgki13v5h47z0w5js-builder.sh: line 125: EXTRA_TARGET_FLAGS:
+
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.20.12-arch1-1-ryzen, Arch Linux, noversion`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2.1`
+ - channels(root): `"home-manager, nixpkgs-19.09pre170739.1a95a36dbf1"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/58164
