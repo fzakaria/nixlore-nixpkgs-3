@@ -1,55 +1,30 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] fix Including a derivation using callPackage
-Date: Sat, 23 Mar 2019 02:53:17 +0000
-Message-ID: <58160.patch.0ccfebf9f26f@nixpkgs.nixlore.dev>
-In-Reply-To: <58160@nixpkgs.nixlore.dev>
-References: <58160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] doc/python: cleanup examples, references
+Date: Sat, 23 Mar 2019 02:55:09 +0000
+Message-ID: <58160.rc268379535@nixpkgs.nixlore.dev>
+In-Reply-To: <58160.patch.0ccfebf9f26f@nixpkgs.nixlore.dev>
+References: <58160@nixpkgs.nixlore.dev> <58160.patch.0ccfebf9f26f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58160/commits/0ccfebf9f26f87b13e933c67e74cf4895cfa2fdf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58160#discussion_r268379535
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The example didn't use pkgs.
----
- doc/languages-frameworks/python.section.md | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+> @@ -585,11 +582,6 @@ The `buildPythonPackage` mainly does four things:
+>    environment variable and add dependent libraries to script's `sys.path`.
+>  * In the `installCheck` phase, `${python.interpreter} setup.py test` is ran.
+>  
+> -As in Perl, dependencies on other Python packages can be specified in the
 
-diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-index 25b2b728bdf9..9d49eb9e17ad 100644
---- a/doc/languages-frameworks/python.section.md
-+++ b/doc/languages-frameworks/python.section.md
-@@ -433,7 +433,7 @@ Let's split the package definition from the environment definition.
- We first create a function that builds `toolz` in `~/path/to/toolz/release.nix`
- 
- ```nix
--{ lib, pkgs, buildPythonPackage }:
-+{ lib, buildPythonPackage }:
- 
- buildPythonPackage rec {
-   pname = "toolz";
-@@ -453,18 +453,17 @@ buildPythonPackage rec {
- }
- ```
- 
--It takes two arguments, `pkgs` and `buildPythonPackage`.
-+It takes an argument `buildPythonPackage`.
- We now call this function using `callPackage` in the definition of our environment
- 
- ```nix
- with import <nixpkgs> {};
- 
- ( let
--    toolz = pkgs.callPackage /path/to/toolz/release.nix {
--      pkgs = pkgs;
--      buildPythonPackage = pkgs.python35Packages.buildPythonPackage;
-+    toolz = callPackage /path/to/toolz/release.nix {
-+      buildPythonPackage = python35Packages.buildPythonPackage;
-     };
--  in pkgs.python35.withPackages (ps: [ ps.numpy toolz ])
-+  in python35.withPackages (ps: [ ps.numpy toolz ])
- ).env
- ```
- 
+This wasn't the best description, and the reference to perl didn't seem right here.
+
+There's also
+```
+The `stdenv.mkDerivation` function accepts various parameters for describing build inputs (see "Specifying dependencies"). The following are of special
+interest for Python packages
+```
+
+A bit below which is a good explanation with `buildPython*` in mind.
