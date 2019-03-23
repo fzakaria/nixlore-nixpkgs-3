@@ -1,29 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] doc/python: cleanup examples, references
-Date: Sat, 23 Mar 2019 08:16:52 +0000
-Message-ID: <58160.rc268386727@nixpkgs.nixlore.dev>
-In-Reply-To: <58160.patch.0ccfebf9f26f@nixpkgs.nixlore.dev>
-References: <58160@nixpkgs.nixlore.dev> <58160.patch.0ccfebf9f26f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python35 -> 3.5.6 -> 3.5.7
+Date: Sat, 23 Mar 2019 08:17:36 +0000
+Message-ID: <58165.merged.1553329056@nixpkgs.nixlore.dev>
+In-Reply-To: <58165@nixpkgs.nixlore.dev>
+References: <58165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58160#discussion_r268386727
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58165
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-> @@ -349,33 +347,32 @@ and `CFLAGS`.
-> [...]
->  
-> -    preConfigure = ''
-> -      export LDFLAGS="-L${pkgs.fftw.dev}/lib -L${pkgs.fftwFloat.out}/lib -L${pkgs.fftwLongDouble.out}/lib"
-> -      export CFLAGS="-I${pkgs.fftw.dev}/include -I${pkgs.fftwFloat.dev}/include -I${pkgs.fftwLongDouble.dev}/include"
-> +  preConfigure = ''
-> +    export LDFLAGS="-L${pkgs.fftw.dev}/lib -L${pkgs.fftwFloat.out}/lib -L${pkgs.fftwLongDouble.out}/lib"
-> +    export CFLAGS="-I${pkgs.fftw.dev}/include -I${pkgs.fftwFloat.dev}/include -I${pkgs.fftwLongDouble.dev}/include"
->      '';
-
-```suggestion
-  '';
-```
+Merged into master as 2cc644411361fcdde9c9b3b84d1ddd8d87c435af.
