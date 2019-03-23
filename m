@@ -1,15 +1,16 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "suhr" <suhr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Ghc863 add haskellCompilerName and doc output
-Date: Sat, 23 Mar 2019 16:03:12 +0000
-Message-ID: <58114.closed.1553356992@nixpkgs.nixlore.dev>
-In-Reply-To: <58114@nixpkgs.nixlore.dev>
-References: <58114@nixpkgs.nixlore.dev>
+Subject: sdl2-config: command not found
+Date: Sat, 23 Mar 2019 16:07:54 +0000
+Message-ID: <58177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58114
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58177
+X-GitHub-Login: suhr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Some programs are impossible to build without sdl2-config, and there seems to be no sdl2-config in Nixpkgs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/58177
