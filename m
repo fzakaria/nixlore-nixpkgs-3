@@ -1,15 +1,15 @@
-From: "memberbetty" <memberbetty@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PyCharm Python debugger CPython extension fails on NixOS
-Date: Thu, 07 Mar 2019 13:16:14 +0000
-Message-ID: <29807.c470520940@nixpkgs.nixlore.dev>
-In-Reply-To: <29807@nixpkgs.nixlore.dev>
-References: <29807@nixpkgs.nixlore.dev>
+Subject: Re: fetchFromBitbucket: url split in two when there is a space in rev
+Date: Sat, 23 Mar 2019 20:33:30 +0000
+Message-ID: <29733.c475902445@nixpkgs.nixlore.dev>
+In-Reply-To: <29733@nixpkgs.nixlore.dev>
+References: <29733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29807#issuecomment-470520940
-X-GitHub-Login: memberbetty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29733#issuecomment-475902445
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am hitting the same issue. @datakurre, can you open a PR with your change? It would become easier to contact their support if the .so is already on my system.
+(triage) this is still happening as of now, though the precise example from the first post appears to somehow be cached and one needs to change the hash to see the download attempts.
