@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libreoffice-6.1.5.2 is broken (fails to open any files)
-Date: Sat, 23 Mar 2019 18:41:59 +0000
-Message-ID: <57957.c475894442@nixpkgs.nixlore.dev>
-In-Reply-To: <57957@nixpkgs.nixlore.dev>
-References: <57957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grub: Add gfxpayload
+Date: Sat, 23 Mar 2019 19:39:23 +0000
+Message-ID: <58027.r218053044@nixpkgs.nixlore.dev>
+In-Reply-To: <58027@nixpkgs.nixlore.dev>
+References: <58027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57957#issuecomment-475894442
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58027#pullrequestreview-218053044
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And without `-i` as the first argument to `env` it fails, right?
+Approved.
+
+Reviewed-by: matthewbauer <matthewbauer@users.noreply.github.com>
