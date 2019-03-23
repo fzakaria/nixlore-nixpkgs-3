@@ -1,35 +1,34 @@
-From: "pedropombeiro" <pedropombeiro@users.noreply.github.com>
+From: "Pedro Pombeiro" <pombeirp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] conan: fix pluginbase version requirement
-Date: Sat, 23 Mar 2019 18:25:05 +0000
-Message-ID: <58182@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] conan: fix pluginbase version requirement
+Date: Sat, 23 Mar 2019 18:25:06 +0000
+Message-ID: <58182.patch.ca2e283a28ef@nixpkgs.nixlore.dev>
+In-Reply-To: <58182@nixpkgs.nixlore.dev>
+References: <58182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58182/commits/ca2e283a28ef362bb8fc30eb20beb02c440b88f6
 X-GitHub-Login: pedropombeiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The version for pluginbase available in nixpkgs is 1.0.0, but conan [requires < 1.0.0](https://github.com/conan-io/conan/blob/d8b859a04697e5111b65c35d6e73853a53e0ab23/conans/requirements_server.txt#L3). This PR patches that requirement.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/build-managers/conan/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58182
-base-commit: 44464523477c6f111f9f89794b3b7fcb730ce5c6
+diff --git a/pkgs/development/tools/build-managers/conan/default.nix b/pkgs/development/tools/build-managers/conan/default.nix
+index 72d9f631afbc..81b9108930fb 100644
+--- a/pkgs/development/tools/build-managers/conan/default.nix
++++ b/pkgs/development/tools/build-managers/conan/default.nix
+@@ -63,6 +63,11 @@ in newPython.pkgs.buildPythonApplication rec {
+     mkdir -p "$HOME"
+   '';
+ 
++  postPatch = ''
++    substituteInPlace conans/requirements_server.txt \
++      --replace "pluginbase>=0.5, < 1.0" "pluginbase>=0.5"
++  '';
++
+   meta = with lib; {
+     homepage = https://conan.io;
+     description = "Decentralized and portable C/C++ package manager";
