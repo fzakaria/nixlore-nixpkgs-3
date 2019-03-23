@@ -1,15 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] systemd: 239.20190219 -> 241.20190221
-Date: Sat, 23 Mar 2019 08:57:04 +0000
-Message-ID: <56184.c475853085@nixpkgs.nixlore.dev>
-In-Reply-To: <56184@nixpkgs.nixlore.dev>
-References: <56184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/34] replace deprecated usage of PermissionsStartOnly (part 2)
+Date: Sat, 23 Mar 2019 17:01:37 +0000
+Message-ID: <56265.c475886599@nixpkgs.nixlore.dev>
+In-Reply-To: <56265@nixpkgs.nixlore.dev>
+References: <56265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56184#issuecomment-475853085
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56265#issuecomment-475886599
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@qolii please have a look at https://github.com/NixOS/nixpkgs/pull/58168. You should be able to apply that until we merge it.
+for `zeronet`: LGTM, tested after applying the pending fix in #58181 and it works.
