@@ -1,27 +1,15 @@
-From: "4z3" <4z3@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nginx: use nginxfmt and gixy
-Date: Sat, 23 Mar 2019 10:16:56 +0000
-Message-ID: <57979.rc268389733@nixpkgs.nixlore.dev>
-In-Reply-To: <57979.rc268389346@nixpkgs.nixlore.dev>
-References: <57979@nixpkgs.nixlore.dev> <57979.rc268389346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powerdns: 4.1.6 -> 4.1.7
+Date: Sat, 23 Mar 2019 10:23:24 +0000
+Message-ID: <57948.merged.1553336604@nixpkgs.nixlore.dev>
+In-Reply-To: <57948@nixpkgs.nixlore.dev>
+References: <57948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57979#discussion_r268389733
-X-GitHub-Login: 4z3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57948
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-> @@ -44,19 +44,7 @@ let
-> [...]
-> -  '';
-> -
-> -  configFile = pkgs.runCommand "nginx.conf" {} (''
-> -    awk -f ${awkFormat} ${pre-configFile} | sed '/^\s*$/d' > $out
-> -  '');
-> -
-> -  pre-configFile = pkgs.writeText "pre-nginx.conf" ''
-> +  configFile = pkgs.writeNginxConfig "nginx.conf" ''
-
-Thanks!
+Merged into master as 796a8764ab85746f916e2cc8f6a9a5fc6d4d03ac.
