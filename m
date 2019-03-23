@@ -1,33 +1,42 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python35 -> 3.5.6 -> 3.5.7
-Date: Sat, 23 Mar 2019 07:43:53 +0000
-Message-ID: <58165@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python35 -> 3.5.6 -> 3.5.7
+Date: Sat, 23 Mar 2019 07:43:54 +0000
+Message-ID: <58165.patch.eda345271efb@nixpkgs.nixlore.dev>
+In-Reply-To: <58165@nixpkgs.nixlore.dev>
+References: <58165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58165/commits/eda345271efb6d8ea08d897238742d71a1e0c087
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/python/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58165
-base-commit: 37bc410625f067237d7c67cb8053c1815025f400
+diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+index f1461d784be0..ea755b234cfb 100644
+--- a/pkgs/development/interpreters/python/default.nix
++++ b/pkgs/development/interpreters/python/default.nix
+@@ -63,10 +63,10 @@ in {
+     sourceVersion = {
+       major = "3";
+       minor = "5";
+-      patch = "6";
++      patch = "7";
+       suffix = "";
+     };
+-    sha256 = "0pqmf51zy2lzhbaj4yya2py2qr653j9152d0rg3p7wi1yl2dwp7m";
++    sha256 = "1p67pnp2ca5przx2s45r8m55dcn6f5hsm0l4s1zp7mglkf4r4n18";
+     inherit (darwin) CF configd;
+     inherit passthruFun;
+   };
+@@ -153,4 +153,4 @@ in {
+     ncurses = ncurses5;
+   };
+ 
+-})
+\ No newline at end of file
++})
