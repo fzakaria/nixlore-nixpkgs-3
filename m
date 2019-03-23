@@ -1,31 +1,27 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "marler8997" <marler8997@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bleachbit: 2.0 -> 2.2
-Date: Sat, 23 Mar 2019 05:12:02 +0000
-Message-ID: <58152.c475840289@nixpkgs.nixlore.dev>
-In-Reply-To: <58152@nixpkgs.nixlore.dev>
-References: <58152@nixpkgs.nixlore.dev>
+Subject: Re: VirtualBox display fails when `VMSVGA` Graphics Controller
+Date: Sat, 23 Mar 2019 06:07:10 +0000
+Message-ID: <58070.c475842959@nixpkgs.nixlore.dev>
+In-Reply-To: <58070@nixpkgs.nixlore.dev>
+References: <58070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58152#issuecomment-475840289
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58070#issuecomment-475842959
+X-GitHub-Login: marler8997
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Fri, 22 Mar 2019 21:42:55 -0700, worldofpeace <notifications@github.com> wrote:
-> @dtzWill I think my comment on the mailing list appears to be different than what I communicated.
->
-> For example I suggested to remove `wrapPython`not `gettext`. and said
-> "Unneeded as it's done in mk-python-derivation.nix.".
+I booted with the `VMSGA` graphics controller and the `VBoxSVGA` controller and captured the kernel log by adding `console=ttyS0` to the kernel command line.  I'm attaching both log files here.
 
-...
+Even though the `VMSVGA` continued to boot...the graphics were completely hosed in the "NixOS State 1" part of boot, whch is near the beginning of the log file.
 
-Yes you are correct, I completely misread/misunderstood.
+The most noteworthy lines that could be indicating what is happening are these 2 lines in the `VMSVGA` logfile that don't appear in the `VBoxSVGA` logfile:
+```
+[    0.423014] [drm:vmw_host_log [vmwgfx]] *ERROR* Failed to send log
+[    0.423497] [drm:vmw_host_log [vmwgfx]] *ERROR* Failed to send log
+```
 
-Sorry :3.  Pushed commit making the change, good call thanks! :)
-
->
-> --
-> You are receiving this because you were mentioned.
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/pull/58152#issuecomment-475838947Non-text part: text/html
+As it's related to DRM seems like it's likely reporting an error related to why graphics completely stop working.
+[nixos-serial-VMSVGA.txt](https://github.com/NixOS/nixpkgs/files/2999060/nixos-serial-VMSVGA.txt)
+[nixos-serial-VBoxSvga.txt](https://github.com/NixOS/nixpkgs/files/2999061/nixos-serial-VBoxSvga.txt)
