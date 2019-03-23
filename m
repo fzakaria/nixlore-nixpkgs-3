@@ -1,15 +1,15 @@
-From: "zarelit" <zarelit@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] anbox: init at 2019-03-07
-Date: Sat, 23 Mar 2019 11:45:51 +0000
-Message-ID: <57826.c475863025@nixpkgs.nixlore.dev>
-In-Reply-To: <57826@nixpkgs.nixlore.dev>
-References: <57826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cassandra 3.11.3 -> 3.11.4
+Date: Sat, 23 Mar 2019 12:14:10 +0000
+Message-ID: <58025.c475864904@nixpkgs.nixlore.dev>
+In-Reply-To: <58025@nixpkgs.nixlore.dev>
+References: <58025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57826#issuecomment-475863025
-X-GitHub-Login: zarelit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58025#issuecomment-475864904
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:tada:
+@GrahamcOfBorg test cassandra
