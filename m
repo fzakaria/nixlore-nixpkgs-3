@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opam: put the whole /nix in OPAM_USER_PATH_RO
-Date: Sat, 23 Mar 2019 19:58:39 +0000
-Message-ID: <57118.merged.1553371119@nixpkgs.nixlore.dev>
-In-Reply-To: <57118@nixpkgs.nixlore.dev>
-References: <57118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] WIP: update monero to v0.14.0.2
+Date: Sat, 23 Mar 2019 21:30:49 +0000
+Message-ID: <57247.c475906367@nixpkgs.nixlore.dev>
+In-Reply-To: <57247@nixpkgs.nixlore.dev>
+References: <57247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57118
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57247#issuecomment-475906367
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a7a4fc2efe6b9137b8ff334cede779d41c1cfb4b.
+ping
