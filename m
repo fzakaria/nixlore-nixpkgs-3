@@ -1,38 +1,46 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python.pkgs.werkzeug: 0.14.1 -> 0.15.1
-Date: Sat, 23 Mar 2019 16:13:39 +0000
-Message-ID: <58179@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python.pkgs.werkzeug: 0.14.1 -> 0.15.1
+Date: Sat, 23 Mar 2019 16:13:40 +0000
+Message-ID: <58179.patch.81dd0316a87e@nixpkgs.nixlore.dev>
+In-Reply-To: <58179@nixpkgs.nixlore.dev>
+References: <58179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58179/commits/81dd0316a87e945977c19eae8fbe9e9019cd2f88
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 fixes #33093
-
-Does this warrant a backport?
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/werkzeug/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-cc @samdroid-apps @teozkr
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58179
-base-commit: 35a504415f65c514df993dd93fcb3b51f9e9b76a
+diff --git a/pkgs/development/python-modules/werkzeug/default.nix b/pkgs/development/python-modules/werkzeug/default.nix
+index 9496d51bfc1e..19945785eed9 100644
+--- a/pkgs/development/python-modules/werkzeug/default.nix
++++ b/pkgs/development/python-modules/werkzeug/default.nix
+@@ -4,18 +4,18 @@
+ 
+ buildPythonPackage rec {
+   pname = "Werkzeug";
+-  version = "0.14.1";
++  version = "0.15.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "c3fd7a7d41976d9f44db327260e263132466836cef6f91512889ed60ad26557c";
++    sha256 = "ca5c2dcd367d6c0df87185b9082929d255358f5391923269335782b213d52655";
+   };
+ 
+   propagatedBuildInputs = [ itsdangerous ];
+-  checkInputs = [ pytest requests glibcLocales hypothesis ];
++  checkInputs = [ pytest requests hypothesis ];
+ 
+   checkPhase = ''
+-    LC_ALL="en_US.UTF-8" py.test ${stdenv.lib.optionalString stdenv.isDarwin "-k 'not test_get_machine_id'"}
++    pytest ${stdenv.lib.optionalString stdenv.isDarwin "-k 'not test_get_machine_id'"}
+   '';
+ 
+   meta = with stdenv.lib; {
