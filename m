@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "zetok" <zetok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] paulstretch: init at version 2.2-2
-Date: Sat, 23 Mar 2019 22:22:18 +0000
-Message-ID: <57589.c475909754@nixpkgs.nixlore.dev>
-In-Reply-To: <57589@nixpkgs.nixlore.dev>
-References: <57589@nixpkgs.nixlore.dev>
+Subject: Re: libreoffice-6.1.5.2 is broken (fails to open any files)
+Date: Sat, 23 Mar 2019 22:36:38 +0000
+Message-ID: <57957.c475910644@nixpkgs.nixlore.dev>
+In-Reply-To: <57957@nixpkgs.nixlore.dev>
+References: <57957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57589#issuecomment-475909754
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57957#issuecomment-475910644
+X-GitHub-Login: zetok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+Yes.
