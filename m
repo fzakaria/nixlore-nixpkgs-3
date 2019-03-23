@@ -1,15 +1,17 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/34] replace deprecated usage of PermissionsStartOnly (part 2)
-Date: Sat, 23 Mar 2019 17:04:46 +0000
-Message-ID: <56265.c475886871@nixpkgs.nixlore.dev>
-In-Reply-To: <56265@nixpkgs.nixlore.dev>
-References: <56265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sshd: implement support for `Match` groups
+Date: Sat, 23 Mar 2019 23:40:07 +0000
+Message-ID: <56345.c475914240@nixpkgs.nixlore.dev>
+In-Reply-To: <56345@nixpkgs.nixlore.dev>
+References: <56345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56265#issuecomment-475886871
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56345#issuecomment-475914240
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also pinging @Chiiruno, the maintainer of the zeronet module (I am the maintainer of the package). See the previous comment and https://github.com/NixOS/nixpkgs/pull/56265#issuecomment-468125090
+Closing for now, mainly because of Nixos/rfcs#42 (also discussed in [`#nixos-chat`](https://logs.nix.samueldr.com/nixos-chat/2019-03-06#2015881;) some weeks ago).
+
+I'm in favor of that approach and this adds even more complexity to the module system and hence makes the situation even worse. The main goal (making it harder to screw up ssh configs) can be achieved using [sshd's config validation](https://www.cyberciti.biz/tips/checking-openssh-sshd-configuration-syntax-errors.html). I'll look how we can do this for our sshd_config and file a patch soon :)
