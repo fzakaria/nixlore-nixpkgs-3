@@ -1,12 +1,12 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] firefox: 66.0 -> 66.0.1
-Date: Sat, 23 Mar 2019 00:50:10 +0000
-Message-ID: <58156.patch.c12ff07901d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] firefox-esr-60: 60.6.0esr -> 60.6.1esr
+Date: Sat, 23 Mar 2019 00:50:11 +0000
+Message-ID: <58156.patch.d8251d760d58@nixpkgs.nixlore.dev>
 In-Reply-To: <58156@nixpkgs.nixlore.dev>
 References: <58156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58156/commits/c12ff07901d5463eeb853ee841039fff144ecdf5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58156/commits/d8251d760d587ee044f3c8a7031a4bcace9f241f
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,19 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 496ce0fafd7c..268e9429a870 100644
+index 268e9429a870..d6f84acad4a8 100644
 --- a/pkgs/applications/networking/browsers/firefox/packages.nix
 +++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -21,10 +21,10 @@ rec {
-   firefox = common rec {
-     pname = "firefox";
+@@ -71,10 +71,10 @@ rec {
  
--    version = "66.0";
-+    version = "66.0.1";
+   firefox-esr-60 = common rec {
+     pname = "firefox-esr";
+-    version = "60.6.0esr";
++    version = "60.6.1esr";
      src = fetchurl {
        url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--      sha512 = "1izxikivz0jb8kzq4cd040a70s3j83nw324yvvbmi7g808s7s6b8ljia5allbrkqcgrvrx3rq4w09kwffwmwd43jxgc1bfl8af3v8d9";
-+      sha512 = "3nh42a9s8hzs3823mddqdcrhjb2nrphaz9v94mmp4xx4vra18mhsyddszk6xg5mx33wamvlalicws6l9h1d4i4dnnpchh2l6ch8m9kc";
+-      sha512 = "14vymgczx37q3yj8ndxq6wmmachaf08kx6n3wgjd0qqg5xr18abns999f7ng51abnfrribkrpzmn22vc061sm6wldszawwq6w5r2lg4";
++      sha512 = "3nl3cisn1sw3y6dxnv0bm143dpp091h1s9j7g73qfx5s6sfxl832lan177ikm00ay7fsly251vi1xz17wwicch1himsmhjisnd3ws51";
      };
  
      patches = nixpkgsPatches ++ [
