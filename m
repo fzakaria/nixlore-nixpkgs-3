@@ -1,23 +1,50 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] PULL_REQUEST_TEMPLATE: Add encouragement to review PRs
-Date: Sat, 23 Mar 2019 04:17:10 +0000
-Message-ID: <58098.rc268381582@nixpkgs.nixlore.dev>
-In-Reply-To: <58098.patch.4e398a325ea0@nixpkgs.nixlore.dev>
-References: <58098@nixpkgs.nixlore.dev> <58098.patch.4e398a325ea0@nixpkgs.nixlore.dev>
+Subject: Certain applications aren't packaged for Pantheon
+Date: Sat, 23 Mar 2019 04:34:36 +0000
+Message-ID: <58161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58098#discussion_r268381582
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58161
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
-> @@ -1,3 +1,9 @@
-> +<!--
-> +
-> +Currently nixpkgs has a lot of new incoming PRs, but not nearly enough people to review this constant stream. Even if you aren't a committer, we would appreciate a review from you, especially for package updates. Just testing the relevant package/service and leaving a comment saying what you tested, how you tested it and whether it worked would be great. See https://github.com/NixOS/nixpkgs/pulls for open PRs. Reviewing PRs isn't mandatory of course, but it would help out the committers immensely and make the average time-to-merge shorter for all of us. Thanks a lot if you do!
+Thought I'd open this since I've received questions for certain subtle omissions.
 
-```suggestion
-Currently nixpkgs has a lot of new incoming Pull Requests, but not nearly enough people to review this constant stream. Even if you aren't a committer, we would appreciate if you take time to review a few other PRs, especially for simple ones like package updates. Just testing the relevant package/service and leaving a comment saying what you tested, how you tested it and whether it worked would be great. See https://github.com/NixOS/nixpkgs/pulls for open PRs. Reviewing PRs isn't mandatory of course, but it would help out the committers immensely and make the average time-to-merge shorter for all of us. Thanks a lot if you do!
-```
+They remain unpackaged because they're
+
+* Non-functional.
+* Have problematic functionality in NixOS.
+* Unsafe / untested.
+
+Some of these might be tracked in their organization's project [Distro-agnostic Pantheon](https://github.com/orgs/elementary/projects/46)
+
+**Always open an issue upstream :smile:**
+
+### switchboard-plug-locale
+
+**Status:** Haven't tested this one for a while.
+
+* We usually do this in NixOS configurations?
+* elementary/switchboard-plug-locale/issues/76
+ 
+### switchboard-plug-useraccounts
+
+**Status:** We now have https://github.com/NixOS/nixpkgs/commit/9adfe4a6ac8173d3e08348e96733f8dc6d096713.
+
+* We usually do this in NixOS configurations?
+* elementary/switchboard-plug-useraccounts#92
+* elementary/switchboard-plug-useraccounts#91
+* TODO: Hardcode path for passwd: [here](https://github.com/elementary/switchboard-plug-useraccounts/blob/e14b9be05047949764b0cbb8cfea545aadb260d0/src/run-passwd.c#L153)
+* TODO: see if these lightdm config path work: [here](https://github.com/elementary/switchboard-plug-useraccounts/blob/master/cli/GuestSessionToggle.vala#L19-L21)
+* TODO: likely requires the locale plug: [here](https://github.com/elementary/switchboard-plug-useraccounts/blob/8ebc1ee5172af852f1f2a9ac6d64161618d83080/src/Views/UserSettingsView.vala#L173)
+
+### switchboard-plug-parental-controls
+
+**Status:** Last try is https://github.com/NixOS/nixpkgs/pull/140430.
+
+* elementary/switchboard-plug-parental-controls/issues/55
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/58161
