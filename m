@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pythonPackages.zeep: Enable test suite for Python 3
-Date: Sat, 23 Mar 2019 02:00:55 +0000
-Message-ID: <58154.rc268377714@nixpkgs.nixlore.dev>
+Date: Sat, 23 Mar 2019 02:01:55 +0000
+Message-ID: <58154.rc268377822@nixpkgs.nixlore.dev>
 In-Reply-To: <58154.patch.a162d40806b1@nixpkgs.nixlore.dev>
 References: <58154@nixpkgs.nixlore.dev> <58154.patch.a162d40806b1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58154#discussion_r268377714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58154#discussion_r268377822
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,33 +15,17 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/aioresponses/default.nix b/pkgs/development/python-modules/aioresponses/default.nix
 > @@ -0,0 +1,36 @@
 > [...]
-> +  disabled = !(pythonAtLeast "3.5");
 > +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "0ii1jiwb8qa2y8cqa1zqn7mjax9l8bpf16k4clv616mxw1l0bvs6";
-> +  };
+> +  # Skip a test which makes requests to httpbin.org
+> +  checkPhase = ''
+> +    ${python.interpreter} -m pytest -k "not test_address_as_instance_of_url_combined_with_pass_through"
+> +  '';
 > +
-> +  buildInputs = [ pbr aiohttp ddt asynctest pytest_3 ];
+> +  meta = {
+> +    description = "Aioresponses is a helper to mock/fake web requests in python aiohttp package.";
 
 ```suggestion
-  nativeBuildInputs = [ 
-    pbr
-  ];
-  
-  propagatedBuildInputs = [
-    aiohttp
-  ];
-  
-  checkInputs = [
-    asynctest
-    ddt
-    pytest_3
-  ];
+    description = "A helper to mock/fake web requests in python aiohttp package";
 ```
 
-`setup_requires` are usually `nativeBuildInputs` because they're a build-time dep.
-Any dep that's needed for the checkPhase should be a `checkInputs`. 
-They get added to `nativeBuildInputs` when `doCheck = true;` (default in buildPython*)
-
-And we must propagate `aiohttp` because it's needed at runtime.
+> https://nixos.org/nixpkgs/manual/#sec-standard-meta-attributes `description`
