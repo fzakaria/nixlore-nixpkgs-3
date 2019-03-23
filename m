@@ -1,42 +1,122 @@
-From: "catern" <catern@users.noreply.github.com>
+From: "Spencer Baugh" <sbaugh@catern.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] WIP: wrapPython: only inject Python code, don't wrap with makeWrapper
-Date: Sat, 23 Mar 2019 14:51:00 +0000
-Message-ID: <58174@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wrapPython: only inject Python code, don't wrap with makeWrapper
+Date: Sat, 23 Mar 2019 14:51:01 +0000
+Message-ID: <58174.patch.3b6d447ffd04@nixpkgs.nixlore.dev>
+In-Reply-To: <58174@nixpkgs.nixlore.dev>
+References: <58174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58174/commits/3b6d447ffd04c069f0c53058e126e3061661de82
 X-GitHub-Login: catern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This makes Python executables (such as meson) which look at sys.argv[0] to find the currently executing script, work fine without special-casing anything.
-
-See https://github.com/NixOS/nixpkgs/issues/58130
-
-Still to resolve:
-
-- We're unconditionally adding -s to the Python shebang to disable user site reading; we can either merge that option with others, or fall back to using a shell script if there are already options in the shebang.
-- I removed makeWrapper entirely to demonstrate the potential, but we should probably still have makeWrapper be used if makeWrapperArgs is passed
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python/mk-python-derivation.nix           |  4 ----
+ .../interpreters/python/wrap-python.nix       |  6 +++---
+ pkgs/development/interpreters/python/wrap.sh  | 21 +++----------------
+ .../tools/build-managers/meson/default.nix    |  7 -------
+ 4 files changed, 6 insertions(+), 32 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58174
-base-commit: bc36c24998af38ef974d7788e3fdaf256dcdd9ee
+diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
+index b7477c9b7b7d..9574c86ac517 100644
+--- a/pkgs/development/interpreters/python/mk-python-derivation.nix
++++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
+@@ -39,10 +39,6 @@
+ # Raise an error if two packages are installed with the same name
+ , catchConflicts ? true
+ 
+-# Additional arguments to pass to the makeWrapper function, which wraps
+-# generated binaries.
+-, makeWrapperArgs ? []
+-
+ # Skip wrapping of python programs altogether
+ , dontWrapPythonPrograms ? false
+ 
+diff --git a/pkgs/development/interpreters/python/wrap-python.nix b/pkgs/development/interpreters/python/wrap-python.nix
+index 6a19a2152419..979ff0a4b340 100644
+--- a/pkgs/development/interpreters/python/wrap-python.nix
++++ b/pkgs/development/interpreters/python/wrap-python.nix
+@@ -29,14 +29,14 @@ makeSetupHook {
+         '';
+ 
+         # This preamble does two things:
+-        # * Sets argv[0] to the original application's name; otherwise it would be .foo-wrapped.
+-        #   Python doesn't support `exec -a`.
++        # * Adds all required binary directories to PATH
+         # * Adds all required libraries to sys.path via `site.addsitedir`. It also handles *.pth files.
+         preamble = ''
++          import os
+           import sys
+           import site
+           import functools
+-          sys.argv[0] = '"'$(readlink -f "$f")'"'
++          os.environ["PATH"] = ":".join(['"$([ -n "$program_PATH" ] && (echo "'$program_PATH'" | sed "s|:|','|g") || true)"']) + (":" + os.environ["PATH"] if os.environ.get("PATH") else "")
+           functools.reduce(lambda k, p: site.addsitedir(p, k), ['"$([ -n "$program_PYTHONPATH" ] && (echo "'$program_PYTHONPATH'" | sed "s|:|','|g") || true)"'], site._init_pathinfo())
+         '';
+ 
+diff --git a/pkgs/development/interpreters/python/wrap.sh b/pkgs/development/interpreters/python/wrap.sh
+index b2d65422db45..79ffcdf0fd7c 100644
+--- a/pkgs/development/interpreters/python/wrap.sh
++++ b/pkgs/development/interpreters/python/wrap.sh
+@@ -35,10 +35,8 @@ patchPythonScript() {
+     sed -i "$f" -re '@magicalSedExpression@'
+ }
+ 
+-# Transforms any binaries generated by the setup.py script, replacing them
+-# with an executable shell script which will set some environment variables
+-# and then call into the original binary (which has been given a .wrapped
+-# suffix).
++# Transforms any binaries generated by the setup.py script, injecting
++# Python code to set environment variables.
+ wrapPythonProgramsIn() {
+     local dir="$1"
+     local pythonPath="$2"
+@@ -53,7 +51,7 @@ wrapPythonProgramsIn() {
+             # Strip suffix, like "3" or "2.7m" -- we don't have any choice on which
+             # Python to use besides one with this hook anyway.
+             if head -n1 "$f" | grep -q '#!.*/env.*\(python\|pypy\)'; then
+-                sed -i "$f" -e "1 s^.*/env[ ]*\(python\|pypy\)[^ ]*^#!@executable@^"
++                sed -i "$f" -e "1 s^.*/env[ ]*\(python\|pypy\)[^ ]*^#!@executable@ -s^"
+             fi
+ 
+             if head -n1 "$f" | grep -q '#!.*'; then
+@@ -68,19 +66,6 @@ wrapPythonProgramsIn() {
+                 if echo "$f" | grep -qv EGG-INFO/scripts; then
+                     echo "wrapping \`$f'..."
+                     patchPythonScript "$f"
+-                    # wrapProgram creates the executable shell script described
+-                    # above. The script will set PYTHONPATH and PATH variables.!
+-                    # (see pkgs/build-support/setup-hooks/make-wrapper.sh)
+-                    local -a wrap_args=("$f"
+-                                    --prefix PATH ':' "$program_PATH"
+-                                    --set PYTHONNOUSERSITE "true"
+-                                    )
+-
+-                    # Add any additional arguments provided by makeWrapperArgs
+-                    # argument to buildPythonPackage.
+-                    local -a user_args="($makeWrapperArgs)"
+-                    local -a wrapProgramArgs=("${wrap_args[@]}" "${user_args[@]}")
+-                    wrapProgram "${wrapProgramArgs[@]}"
+                 fi
+             fi
+         done
+diff --git a/pkgs/development/tools/build-managers/meson/default.nix b/pkgs/development/tools/build-managers/meson/default.nix
+index 3651884253ad..3c41201b24cc 100644
+--- a/pkgs/development/tools/build-managers/meson/default.nix
++++ b/pkgs/development/tools/build-managers/meson/default.nix
+@@ -10,13 +10,6 @@ python3Packages.buildPythonApplication rec {
+   };
+ 
+   postFixup = ''
+-    pushd $out/bin
+-    # undo shell wrapper as meson tools are called with python
+-    for i in *; do
+-      mv ".$i-wrapped" "$i"
+-    done
+-    popd
+-
+     # Do not propagate Python
+     rm $out/nix-support/propagated-build-inputs
+   '';
