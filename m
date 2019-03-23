@@ -1,30 +1,37 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "kamidon" <kamidon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python.pkgs.pplpy: init at 0.8.4
-Date: Sat, 23 Mar 2019 11:29:34 +0000
-Message-ID: <56911.rc268391561@nixpkgs.nixlore.dev>
-In-Reply-To: <56911.rc268391098@nixpkgs.nixlore.dev>
-References: <56911@nixpkgs.nixlore.dev> <56911.rc268391098@nixpkgs.nixlore.dev>
+Subject: Re: Missing man pages for passExtensions packages?
+Date: Sat, 23 Mar 2019 15:09:24 +0000
+Message-ID: <56850.c475877392@nixpkgs.nixlore.dev>
+In-Reply-To: <56850@nixpkgs.nixlore.dev>
+References: <56850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56911#discussion_r268391561
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56850#issuecomment-475877392
+X-GitHub-Login: kamidon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -1877,6 +1879,18 @@ in {
->  
->    gmpy2 = callPackage ../development/python-modules/gmpy2 { };
->  
-> +  # alpha release, big refactor, adds cython support
-> +  # see https://github.com/aleaxit/gmpy/issues/146, https://github.com/aleaxit/gmpy/issues/199
-> +  gmpy2_2_1 = (callPackage ../development/python-modules/gmpy2 {}).overridePythonAttrs (oldAttrs: rec {
+I tried to look into this a bit. With this in  `environment.systemPackages`:
 
-Their [readme](https://pypi.org/project/pplpy/) specifies
+```
+(pass.withExtensions (ext: [  # Base pass secret mgr + extensions
+        ext.pass-genphrase # generate memorable passphrases
+        ext.pass-import    # import from other password managers
+        ext.pass-update    # helpful password change workflow
+      ]))
+```
 
-> gmpy2: version 2.1.0a4 from sources
+Then `man pass-genphrase` gives `No manual entry for pass-genphrase`. However, if I do:
 
-There is a beta release coming probably soonish (https://github.com/aleaxit/gmpy/issues/199), so maybe upgrading after that makes sense.
+```
+nix run nixpkgs.passExtensions.pass-genphrase
+```
 
-(I meant to ping you in the PR, not domenkozar. Damn autocomplete)
+Then `man pass-genphrase` does show the corresponding manual page.
+
+I then tried adding `passExtensions.pass-genphrase` to my `environment.systemPackages` directly in addition to configuring it as an extension and after switching to the new configuration `man pass-genphrase` also worked.
+
+If my quick attempt to follow the logic in the main `pass` derivation is correct, it uses `buildEnv` to produce a store path that contains all of the files installed by all selected extensions, this is depended on as a `buildInput` so it is available in the main pass derivation, and then that derivation manually links the extensions directory of the `buildEnv` store path into the extensions directory location in the man pass derivation output. 
+
+It makes sense to me that the manual pages and other files of a `buildInput` of a derivation that is in the system environment packages would not themselves be made available in the system environment, so I think the right thing to do here might be for the main pass derivation to also link the man pages of extensions into its own output manual directory, but I have run out of time to try that today.
