@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] WIP: update monero to v0.14.0.2
-Date: Sat, 23 Mar 2019 21:30:49 +0000
-Message-ID: <57247.c475906367@nixpkgs.nixlore.dev>
-In-Reply-To: <57247@nixpkgs.nixlore.dev>
-References: <57247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos dwm: start user installed dwm if available
+Date: Sat, 23 Mar 2019 22:49:35 +0000
+Message-ID: <57434.merged.1553381375@nixpkgs.nixlore.dev>
+In-Reply-To: <57434@nixpkgs.nixlore.dev>
+References: <57434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57247#issuecomment-475906367
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57434
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping
+Merged into master as d71472beaf2f2c6508541ac59e32de744a07d5c4.
