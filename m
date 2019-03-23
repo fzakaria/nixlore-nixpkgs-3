@@ -1,15 +1,15 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "milibopp" <milibopp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jasper: 2.0.14 -> 2.0.16
-Date: Sat, 23 Mar 2019 13:21:41 +0000
-Message-ID: <57681.c475869317@nixpkgs.nixlore.dev>
-In-Reply-To: <57681@nixpkgs.nixlore.dev>
-References: <57681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] adr-tools: init at 3.0.0
+Date: Sat, 23 Mar 2019 13:29:59 +0000
+Message-ID: <57901.c475869919@nixpkgs.nixlore.dev>
+In-Reply-To: <57901@nixpkgs.nixlore.dev>
+References: <57901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57681#issuecomment-475869317
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57901#issuecomment-475869919
+X-GitHub-Login: milibopp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've cherry-picked the commit into staging-{18.09, 19.03}.
+I addressed @nlewo's requests. Also the tests are running now since 47aa0c1, which is good, as it helped me discover missing dependencies for some subcommands.
