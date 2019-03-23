@@ -1,13 +1,13 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "pedropombeiro" <pedropombeiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] appimagekit: add some fixes
-Date: Sat, 23 Mar 2019 01:04:06 +0000
-Message-ID: <57591.rc268375001@nixpkgs.nixlore.dev>
-In-Reply-To: <57591.patch.cad4b8574ef2@nixpkgs.nixlore.dev>
-References: <57591@nixpkgs.nixlore.dev> <57591.patch.cad4b8574ef2@nixpkgs.nixlore.dev>
+Date: Sat, 23 Mar 2019 01:06:12 +0000
+Message-ID: <57591.rc268375094@nixpkgs.nixlore.dev>
+In-Reply-To: <57591.rc268375001@nixpkgs.nixlore.dev>
+References: <57591@nixpkgs.nixlore.dev> <57591.rc268375001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57591#discussion_r268375001
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57591#discussion_r268375094
+X-GitHub-Login: pedropombeiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  postPatch = ''
 > +    substituteInPlace src/appimagetool.c --replace "/usr/bin/file" "${file}/bin/file"
 
-You don't need this if you have wrapper?
+I believe so, since it is pointing to a hardcoded path?
