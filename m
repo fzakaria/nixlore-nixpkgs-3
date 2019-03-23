@@ -1,41 +1,39 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] systemd: update debian patches url to snapshots.debian.org
-Date: Sat, 23 Mar 2019 08:55:35 +0000
-Message-ID: <58168.patch.bb821c65ff14@nixpkgs.nixlore.dev>
-In-Reply-To: <58168@nixpkgs.nixlore.dev>
-References: <58168@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python.pkgs.hypothesis: 3.88.3 -> 4.7.3
+Date: Sat, 23 Mar 2019 08:57:53 +0000
+Message-ID: <58169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58168/commits/bb821c65ff1403d07aaf86a46098ca618c5d1aa5
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58169
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The current approach will fail when enough time has passed. We ideally
-want to be reproducible even in a few years of time. So we should pick
-the sources of patches wisely as otherwise we can not do that.
----
- pkgs/os-specific/linux/systemd/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+###### Motivation for this change
+It looks like in 89f91cf06b64e278d8b019bf4238baabfcbbe13a the hash
+from 4.7.3 was used and the wrong version specified.
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 2f873f34b885..d54972c055be 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -34,10 +34,12 @@ in stdenv.mkDerivation rec {
-       # Upstream's maintenance branches are still too intrusive:
-       # https://github.com/systemd/systemd-stable/tree/v239-stable
-       patches-deb = fetchurl {
--        # When the URL disappears, it typically means that Debian has new patches
--        # (probably security) and updating to new tarball will apply them as well.
-+        # This URL should point to a stable location that does not easily
-+        # disappear.  In the past we were using `mirror://debian` but that
-+        # eventually causes the files to disappear.  While that was a good sign
-+        # for us to update our patch collection it does break reproducibility.
-         name = "systemd-debian-patches.tar.xz";
--        url = mirror://debian/pool/main/s/systemd/systemd_239-12~bpo9+1.debian.tar.xz;
-+        url = http://snapshot.debian.org/archive/debian/20190301T035241Z/pool/main/s/systemd/systemd_239-12%7Ebpo9%2B1.debian.tar.xz;
-         sha256 = "0v9f62gyfiw5icdrdlcvjcipsqrsm49w6n8bqp9nb8s2ih6rsfhg";
-       };
-       # Note that we skip debian-specific patches, i.e. ./debian/patches/debian/*
+fixes #58159 fixes #57222
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @volth @qolii
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58169
+base-commit: 923cfbdbb1daf1a5d6841ed14706a30a81d2d9f6
