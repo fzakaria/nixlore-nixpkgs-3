@@ -1,15 +1,15 @@
-From: "dicarlo2" <dicarlo2@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: darwin: telepresence doesn't build due to fuse dependency
-Date: Sat, 23 Mar 2019 03:26:07 +0000
-Message-ID: <57680.c475835179@nixpkgs.nixlore.dev>
-In-Reply-To: <57680@nixpkgs.nixlore.dev>
-References: <57680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stagit: 0.6 -> 0.9.1
+Date: Sat, 23 Mar 2019 04:29:52 +0000
+Message-ID: <57932.c475838358@nixpkgs.nixlore.dev>
+In-Reply-To: <57932@nixpkgs.nixlore.dev>
+References: <57932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57680#issuecomment-475835179
-X-GitHub-Login: dicarlo2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57932#issuecomment-475838358
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/53863
+@GrahamcOfBorg build stagit
