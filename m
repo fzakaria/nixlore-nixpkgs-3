@@ -1,15 +1,24 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] WIP: wrapPython: only inject Python code, don't wrap with makeWrapper
-Date: Sat, 23 Mar 2019 15:39:35 +0000
-Message-ID: <58174.c475879632@nixpkgs.nixlore.dev>
-In-Reply-To: <58174@nixpkgs.nixlore.dev>
-References: <58174@nixpkgs.nixlore.dev>
+Date: Sat, 23 Mar 2019 15:41:18 +0000
+Message-ID: <58174.rc268398940@nixpkgs.nixlore.dev>
+In-Reply-To: <58174.patch.3b6d447ffd04@nixpkgs.nixlore.dev>
+References: <58174@nixpkgs.nixlore.dev> <58174.patch.3b6d447ffd04@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58174#issuecomment-475879632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58174#discussion_r268398940
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-About PYTHONNOUSERSITE, https://github.com/NixOS/nixpkgs/pull/51641. I suggest making `-s` optional. In case `makeWrapperArgs` is not empty, create a wrapper, otherwise, don't. Maybe in time we can deprecate it. With these changes done we can create a job and test it.
+> diff --git a/pkgs/development/interpreters/python/wrap-python.nix b/pkgs/development/interpreters/python/wrap-python.nix
+> @@ -29,14 +29,14 @@ makeSetupHook {
+>          '';
+>  
+>          # This preamble does two things:
+> -        # * Sets argv[0] to the original application's name; otherwise it would be .foo-wrapped.
+> -        #   Python doesn't support `exec -a`.
+> +        # * Adds all required binary directories to PATH
+
+Append, prepend ?
