@@ -1,30 +1,19 @@
-From: "Alexei Boronine" <alexei@boronine.com>
+From: "qolii" <qolii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] WIP
-Date: Sat, 23 Mar 2019 02:36:04 +0000
-Message-ID: <58158.patch.35012794bc25@nixpkgs.nixlore.dev>
-In-Reply-To: <58158@nixpkgs.nixlore.dev>
-References: <58158@nixpkgs.nixlore.dev>
+Subject: hypothesis: incorrect sha256
+Date: Sat, 23 Mar 2019 02:37:17 +0000
+Message-ID: <58159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58158/commits/35012794bc255a83e3e764751d909a302ca5b495
-X-GitHub-Login: boronine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58159
+X-GitHub-Login: qolii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
+## Issue description
+I find that the committed sha256 for `pythonPackages.hypothesis` source (using `fetchFromGitHub`) of `03l4hp0p7i2k04arnqkav0ygc23ml46dy3cfrlwviasrj7yzk5hc` is incorrect, and results in a build failure on my machine. If I update it to the suggestion (`0pjdw85asspavq0fhl0pfgkg3ndg08fvc158g2cqb6ddymi3i2rz`) it builds and works fine.
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 505401975e2f..d4f86dd02180 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -49,6 +49,7 @@ let
-   */
-   makeFullPerlPath = deps: makePerlPath (stdenv.lib.misc.closePropagation deps);
- 
-+
-   ack = buildPerlPackage rec {
-     name = "ack-2.24";
-     src = fetchurl {
+This sounds like something that Hydra (or someone else) would have seen already, so it is probably important that I am seeing this on (several separate) armv7l machines. Is differing hashes on armv7 a thing??
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/58159
