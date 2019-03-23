@@ -1,38 +1,86 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "Rodney Lorrimar" <dev@rodney.id.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.zeep: Enable test suite for Python 3
-Date: Sat, 23 Mar 2019 00:16:22 +0000
-Message-ID: <58154@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.aioresponses: init at 0.6.0
+Date: Sat, 23 Mar 2019 00:16:23 +0000
+Message-ID: <58154.patch.a162d40806b1@nixpkgs.nixlore.dev>
+In-Reply-To: <58154@nixpkgs.nixlore.dev>
+References: <58154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58154/commits/a162d40806b1a8a7dbb54dadb873a71fb784779f
 X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Using pytest with Python 3 is possible now.
-
-See also #57469.
-
-###### Things done
-
-- Enabled tests for the zeep package.
-- Added the airoresponses package which was a dependency of the test suite.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/58154
-base-commit: d71472beaf2f2c6508541ac59e32de744a07d5c4
+ .../python-modules/aioresponses/default.nix   | 47 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aioresponses/default.nix
+
+diff --git a/pkgs/development/python-modules/aioresponses/default.nix b/pkgs/development/python-modules/aioresponses/default.nix
+new file mode 100644
+index 000000000000..55120ad58038
+--- /dev/null
++++ b/pkgs/development/python-modules/aioresponses/default.nix
+@@ -0,0 +1,47 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pythonOlder
++, pbr
++, aiohttp
++, ddt
++, asynctest
++, pytest
++}:
++
++buildPythonPackage rec {
++  pname = "aioresponses";
++  version = "0.6.0";
++  disabled = pythonOlder "3.5";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0ii1jiwb8qa2y8cqa1zqn7mjax9l8bpf16k4clv616mxw1l0bvs6";
++  };
++
++  nativeBuildInputs = [
++    pbr
++  ];
++
++  propagatedBuildInputs = [
++    aiohttp
++  ];
++
++  checkInputs = [
++    asynctest
++    ddt
++    pytest
++  ];
++
++  # Skip a test which makes requests to httpbin.org
++  checkPhase = ''
++    pytest -k "not test_address_as_instance_of_url_combined_with_pass_through"
++  '';
++
++  meta = {
++    description = "A helper to mock/fake web requests in python aiohttp package";
++    homepage = https://github.com/pnuckowski/aioresponses;
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ rvl ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index be51e0673e4c..3bbb88a16a38 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -926,6 +926,8 @@ in {
+ 
+   aioprocessing = callPackage ../development/python-modules/aioprocessing { };
+ 
++  aioresponses = callPackage ../development/python-modules/aioresponses { };
++
+   aiorpcx = callPackage ../development/python-modules/aiorpcx { };
+ 
+   aiounifi = callPackage ../development/python-modules/aiounifi { };
