@@ -1,28 +1,15 @@
-From: "LinArcX" <LinArcX@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] persepolis: init at 3.1.0
-Date: Sun, 24 Mar 2019 10:30:35 +0000
-Message-ID: <58051.rc268427338@nixpkgs.nixlore.dev>
-In-Reply-To: <58051.rc268415128@nixpkgs.nixlore.dev>
-References: <58051@nixpkgs.nixlore.dev> <58051.rc268415128@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.hfsevents fails to build on darwin
+Date: Sun, 24 Mar 2019 11:11:21 +0000
+Message-ID: <58028.c475948811@nixpkgs.nixlore.dev>
+In-Reply-To: <58028@nixpkgs.nixlore.dev>
+References: <58028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58051#discussion_r268427338
-X-GitHub-Login: LinArcX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58028#issuecomment-475948811
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/persepolis/default.nix b/pkgs/tools/networking/persepolis/default.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +  '';
-> +
-> +  # see: https://github.com/persepolisdm/persepolis/blob/3.1.0/setup.py#L130
-> +  doCheck = false;
-> +
-> +  propagatedBuildInputs = [
-> +    aria
-> +    libnotify
-
-@aanderse Something like this:
-https://gist.github.com/LinArcX/d1d9742806fcc12624eedfcb5866a7d4
+@peti Is a full regen expected on 19.03 as well before release? Right now, the `darwin-tested` job does not eval because of this, but I guess we don't need to manually poke it if it's going to be regenerated. :)
