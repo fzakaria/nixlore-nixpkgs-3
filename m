@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix FreeCAD build 19.03
-Date: Sun, 24 Mar 2019 18:34:19 +0000
-Message-ID: <57879.c475986765@nixpkgs.nixlore.dev>
-In-Reply-To: <57879@nixpkgs.nixlore.dev>
-References: <57879@nixpkgs.nixlore.dev>
+Subject: Re: Impossible to write a derivation for a stack application
+Date: Sun, 24 Mar 2019 18:37:36 +0000
+Message-ID: <57942.c475987052@nixpkgs.nixlore.dev>
+In-Reply-To: <57942@nixpkgs.nixlore.dev>
+References: <57942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57879#issuecomment-475986765
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57942#issuecomment-475987052
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@timor Thanks a lot!
+Reading the docs a bit more closely it technically only mentions that it should be used to create `nix-shell`s but perhaps  we should  revert https://github.com/NixOS/nixpkgs/pull/30072 such that the derivation can't be used with `nix-build` if we don't plan on maintaining that usecase
