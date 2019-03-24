@@ -1,27 +1,15 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] manual: Make sure building doesn't need recursive nix
-Date: Sun, 24 Mar 2019 23:02:36 +0000
-Message-ID: <58223.rc268458252@nixpkgs.nixlore.dev>
-In-Reply-To: <58223.patch.3b27113a7c36@nixpkgs.nixlore.dev>
-References: <58223@nixpkgs.nixlore.dev> <58223.patch.3b27113a7c36@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel: 0.22.0 -> 0.23.2
+Date: Sun, 24 Mar 2019 23:05:05 +0000
+Message-ID: <58116.c476010630@nixpkgs.nixlore.dev>
+In-Reply-To: <58116@nixpkgs.nixlore.dev>
+References: <58116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58223#discussion_r268458252
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58116#issuecomment-476010630
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/Makefile b/doc/Makefile
-> @@ -78,15 +78,14 @@ manual-full.xml: ${MD_TARGETS} .version functions/library/locations.xml function
-> [...]
->  		-E '(import ../lib).version' > .version
->  
-> -function_locations := $(shell nix-build --no-out-link ./lib-function-locations.nix)
-> -
->  functions/library/locations.xml:
-> -	ln -s $(function_locations) ./functions/library/locations.xml
-> +	nix-build --no-out-link ./lib-function-locations.nix \
-> +		--out-link $@
-
-`--no-out-link ... --out-link $@`
+Looks like the same issue as the other PR.
