@@ -1,36 +1,63 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.superbuffer: fix build
-Date: Sun, 24 Mar 2019 09:58:31 +0000
-Message-ID: <58199@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.superbuffer: fix build
+Date: Sun, 24 Mar 2019 09:58:32 +0000
+Message-ID: <58199.patch.32ec718b57ac@nixpkgs.nixlore.dev>
+In-Reply-To: <58199@nixpkgs.nixlore.dev>
+References: <58199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58199/commits/32ec718b57ac9844be9d1131a6a1c9b63da408fb
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I have a package that depends on this.
-
-###### Things done
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-common.nix | 8 ++++++++
+ .../haskell-modules/configuration-hackage2nix.yaml        | 1 -
+ pkgs/development/haskell-modules/hackage-packages.nix     | 1 -
+ 3 files changed, 8 insertions(+), 2 deletions(-)
 
-QuickCheck is used for tests, which passes even on more recent versions, so I removed the constaint.
-Should I regenerate hackage-packages or wait it for it to be automatically generated?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58199
-base-commit: ffe35f3f769eb7e095451dc20294887a26d0f912
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 4bdb11eeed28..bc718a8f5013 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1217,6 +1217,14 @@ self: super: {
+     })];
+   });
+ 
++  # Remove unecessary constraint:
++  # https://github.com/agrafix/superbuffer/pull/2
++  superbuffer = overrideCabal super.superbuffer (drv: {
++    postPatch = ''
++      sed -i 's#QuickCheck < 2.10#QuickCheck < 2.13#' superbuffer.cabal
++    '';
++  });
++
+   # Use latest pandoc despite what LTS says.
+   # Test suite fails in both 2.5 and 2.6: https://github.com/jgm/pandoc/issues/5309.
+   pandoc = doDistribute super.pandoc_2_7_1;
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index 8cd3b979906c..75e5fabb6582 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -8872,7 +8872,6 @@ broken-packages:
+   - sunroof-server
+   - super-user-spark
+   - superbubbles
+-  - superbuffer
+   - supercollider-ht
+   - supercollider-midi
+   - superconstraints
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 20968e540378..001d48f674ff 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -214523,7 +214523,6 @@ self: {
+        description = "Efficiently build a bytestring from smaller chunks";
+        license = stdenv.lib.licenses.bsd3;
+        hydraPlatforms = stdenv.lib.platforms.none;
+-       broken = true;
+      }) {};
+ 
+   "supercollider-ht" = callPackage
