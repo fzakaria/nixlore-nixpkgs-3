@@ -1,41 +1,15 @@
-From: "clefru" <clefru@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: /etc/ethertypes missing
-Date: Sun, 24 Mar 2019 10:04:07 +0000
-Message-ID: <58200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.superbuffer: fix build
+Date: Sun, 24 Mar 2019 10:04:10 +0000
+Message-ID: <58199.r218074263@nixpkgs.nixlore.dev>
+In-Reply-To: <58199@nixpkgs.nixlore.dev>
+References: <58199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58200
-X-GitHub-Login: clefru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58199#pullrequestreview-218074263
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-My libvirt setup invokes ebtables in the context of the clean-traffic filter and fails because /etc/ethertypes is expected by the ebtables binary.
-
-### Steps to reproduce
-Run
-```
-$ ebtables -A foobar -p ipv4 -j RETURN
-Problem with the specified Ethernet protocol 'ipv4', perhaps /etc/ethertypes is missing.
-$ strace -etrace=file !! 2>&1 | tail -5
-strace -etrace=file ebtables -A foobar -p ipv4 -j RETURN 2>&1 | tail -5
-openat(AT_FDCWD, "/nix/store/ndqs999n0zxyc3aivxg0kl73hpmzkvmn-iptables-1.8.2/lib/xtables/libxt_standard.so", O_RDONLY|O_CLOEXEC) = 4
-openat(AT_FDCWD, "/etc/ethertypes", O_RDONLY) = -1 ENOENT (No such file or directory)
-openat(AT_FDCWD, "/etc/ethertypes", O_RDONLY) = -1 ENOENT (No such file or directory)
-Problem with the specified Ethernet protocol 'ipv4', perhaps /etc/ethertypes is missing.
-+++ exited with 255 +++
-```
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.0.2, NixOS, 19.03.git.ef5adfa (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2`
- - channels(root): `""`
- - nixpkgs: `/nix/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/58200
+Changes requested.
