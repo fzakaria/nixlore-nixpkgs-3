@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [19.03] fix containers ipv6
-Date: Sun, 24 Mar 2019 18:48:11 +0000
-Message-ID: <58211.c475987928@nixpkgs.nixlore.dev>
-In-Reply-To: <58211@nixpkgs.nixlore.dev>
-References: <58211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildRustCrate: overridable stdenv, and propagatedBuildInputs
+Date: Sun, 24 Mar 2019 18:49:12 +0000
+Message-ID: <58212.c475988001@nixpkgs.nixlore.dev>
+In-Reply-To: <58212@nixpkgs.nixlore.dev>
+References: <58212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58211#issuecomment-475987928
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58212#issuecomment-475988001
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you.
+@GrahamcOfBorg eval
