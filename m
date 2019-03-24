@@ -1,17 +1,33 @@
-From: "svanderburg" <svanderburg@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androidenv: update packages
-Date: Sun, 24 Mar 2019 21:56:28 +0000
-Message-ID: <58131.c476004423@nixpkgs.nixlore.dev>
-In-Reply-To: <58131@nixpkgs.nixlore.dev>
-References: <58131@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] newsboat: 2.14.1 -> 2.15
+Date: Sun, 24 Mar 2019 21:57:08 +0000
+Message-ID: <58225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58131#issuecomment-476004423
-X-GitHub-Login: svanderburg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58225
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi looks good so far, but I need a bit of time to review this. I need to check whether the testcases still pass and whether the frameworks built on top of it don't break.
+###### Motivation for this change
 
-Moreover, I may still have to set the default `tools` version to `25.x`. 26.x is recommended nowadays, but it has the disadvantage that it does not include any ant-functionality. As a result, it will break the `buildApp {}`  function.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58225
+base-commit: 5699e8edc7243fce3ed2332e76c04c7469f78d4b
