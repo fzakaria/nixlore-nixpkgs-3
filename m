@@ -1,37 +1,46 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <git@JohnEricson.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] manual: Make sure building doesn't need recursive nix
-Date: Sun, 24 Mar 2019 20:08:03 +0000
-Message-ID: <58223@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] manual: Make sure building doesn't need recursive nix
+Date: Sun, 24 Mar 2019 20:08:04 +0000
+Message-ID: <58223.patch.3b27113a7c36@nixpkgs.nixlore.dev>
+In-Reply-To: <58223@nixpkgs.nixlore.dev>
+References: <58223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58223/commits/3b27113a7c361cffebcf111b05f45e1b553cabbf
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 $(shell ...) looks a little sketch like it will be run no matter what.
 And there are problems building the manual on darwin so hopefully this
 fixes them.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ doc/Makefile | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58223
-base-commit: a8d0049b7be81d64f54f47e322750951f1c8fcb4
+diff --git a/doc/Makefile b/doc/Makefile
+index cd6d7eb8d1c8..5badfe4138d4 100644
+--- a/doc/Makefile
++++ b/doc/Makefile
+@@ -78,15 +78,14 @@ manual-full.xml: ${MD_TARGETS} .version functions/library/locations.xml function
+ 	nix-instantiate --eval \
+ 		-E '(import ../lib).version' > .version
+ 
+-function_locations := $(shell nix-build --no-out-link ./lib-function-locations.nix)
+-
+ functions/library/locations.xml:
+-	ln -s $(function_locations) ./functions/library/locations.xml
++	nix-build ./lib-function-locations.nix \
++		--out-link $@
+ 
+-functions/library/generated:
++functions/library/generated: functions/library/locations.xml
+ 	nix-build ./lib-function-docs.nix \
+-		--arg locationsXml $(function_locations)\
+-		--out-link ./functions/library/generated
++		--arg locationsXml $< \
++		--out-link $@
+ 
+ %.section.xml: %.section.md
+ 	pandoc $^ -w docbook+smart \
