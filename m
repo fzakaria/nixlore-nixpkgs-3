@@ -1,31 +1,33 @@
-From: "bricewge" <bricewge@users.noreply.github.com>
+From: "ardumont" <ardumont@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miniflux: add service
-Date: Sun, 24 Mar 2019 14:42:22 +0000
-Message-ID: <56719.rc268437006@nixpkgs.nixlore.dev>
-In-Reply-To: <56719.rc268429559@nixpkgs.nixlore.dev>
-References: <56719@nixpkgs.nixlore.dev> <56719.rc268429559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Minidlna: Allow more configuration options
+Date: Sun, 24 Mar 2019 15:47:28 +0000
+Message-ID: <57036.c475971353@nixpkgs.nixlore.dev>
+In-Reply-To: <57036@nixpkgs.nixlore.dev>
+References: <57036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56719#discussion_r268437006
-X-GitHub-Login: bricewge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57036#issuecomment-475971353
+X-GitHub-Login: ardumont
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/miniflux.nix b/nixos/modules/services/web-apps/miniflux.nix
-> @@ -0,0 +1,97 @@
-> [...]
-> +      wantedBy = [ "multi-user.target" ];
-> +      requires = [ "postgresql.service" ];
-> +      after = [ "network.target" "postgresql.service" ];
-> +
-> +      serviceConfig = {
-> +        ExecStart = "${pkgs.miniflux}/bin/miniflux";
-> +        ExecStartPre = "+${preStart}";
-> +        DymanicUser = true;
+> @ardumont how do you feel about something like this?
+> master...aanderse:minidlna See
+> https://github.com/Infinisil/rfcs/blob/config-option/rfcs/0042-config-option.md
+> by @Infinisil for reference.
 
-Unfortunately Nix doesn't raise an error on misspelled sytemd's directives, but systemd was aware of it:
-```
-$ systemd-analyze verify miniflux.service
-/nix/store/05ykqhpahjz6v34759x4ln212ax87b08-unit-miniflux.service/miniflux.service:17: Unknown lvalue 'DymanicUser' in section 'Service'
-```
+That sounds about right and way more sustainable in the long run indeed.
+
+Thanks for the pointer, I understand the current limitations. I'm not
+sure i understood all the points described in the document referred to
+though (i'd need another pass ;).
+
+In any case, one remark in the current context, the mediaDirs option
+could be dropped altogether.  That'd simplify a lot the derivation
+(well the `let configFile` definition at least).
+
+To demonstrate that this specific option can be repeated, i suppose
+adding 2 media dirs in the literal examples would help.
+
+I imagine you kept it for backward compabibility ;)
