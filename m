@@ -1,27 +1,27 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcaca: make x11 optional, disabled on darwin
-Date: Sun, 24 Mar 2019 20:50:11 +0000
-Message-ID: <57687.rc268452233@nixpkgs.nixlore.dev>
-In-Reply-To: <57687.rc268415987@nixpkgs.nixlore.dev>
-References: <57687@nixpkgs.nixlore.dev> <57687.rc268415987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] persepolis: init at 3.1.0
+Date: Sun, 24 Mar 2019 20:55:48 +0000
+Message-ID: <58051.rc268452464@nixpkgs.nixlore.dev>
+In-Reply-To: <58051.rc268415128@nixpkgs.nixlore.dev>
+References: <58051@nixpkgs.nixlore.dev> <58051.rc268415128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57687#discussion_r268452233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58051#discussion_r268452464
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libcaca/default.nix b/pkgs/development/libraries/libcaca/default.nix
-> @@ -13,8 +15,16 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/tools/networking/persepolis/default.nix b/pkgs/tools/networking/persepolis/default.nix
+> @@ -0,0 +1,69 @@
 > [...]
-> +    (if x11Support then "--enable-x11" else "--disable-x11")
-> +    ];
+> +  '';
 > +
-> +  NIX_CFLAGS_COMPILE = stdenv.lib.optional (!x11Support) "-DX_DISPLAY_MISSING";
+> +  # see: https://github.com/persepolisdm/persepolis/blob/3.1.0/setup.py#L130
+> +  doCheck = false;
 > +
-> +  enableParallelBuilding = true;
-> +
-> +  propagatedBuildInputs = [ ncurses zlib imlib2-nox pkgconfig ]
+> +  propagatedBuildInputs = [
+> +    aria
+> +    libnotify
 
-Awesome thanks!
+Awesome!
