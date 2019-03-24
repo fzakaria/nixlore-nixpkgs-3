@@ -1,27 +1,28 @@
-From: "clefru" <clefru@users.noreply.github.com>
+From: "LinArcX" <LinArcX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: texlive: TEXMFLOCAL should not point to TEXMFDIST
-Date: Sun, 24 Mar 2019 10:20:46 +0000
-Message-ID: <58026.c475945675@nixpkgs.nixlore.dev>
-In-Reply-To: <58026@nixpkgs.nixlore.dev>
-References: <58026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] persepolis: init at 3.1.0
+Date: Sun, 24 Mar 2019 10:30:35 +0000
+Message-ID: <58051.rc268427338@nixpkgs.nixlore.dev>
+In-Reply-To: <58051.rc268415128@nixpkgs.nixlore.dev>
+References: <58051@nixpkgs.nixlore.dev> <58051.rc268415128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58026#issuecomment-475945675
-X-GitHub-Login: clefru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58051#discussion_r268427338
+X-GitHub-Login: LinArcX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@veprbl First of all thank you for taking such a careful look at my code snippet. I really appreciate it!
+> diff --git a/pkgs/tools/networking/persepolis/default.nix b/pkgs/tools/networking/persepolis/default.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +  '';
+> +
+> +  # see: https://github.com/persepolisdm/persepolis/blob/3.1.0/setup.py#L130
+> +  doCheck = false;
+> +
+> +  propagatedBuildInputs = [
+> +    aria
+> +    libnotify
 
-First, yes, I sneak out and later sneak updmap.cfg back in. I do think that there are no adverse side-effects from not deleting updmap.cfg in texlive.combine. I will submit a PR to remove it.
-
-This will minimize my postBuild override to just:
-```
-updmap --sys --syncwithtrees --force #  I am not sure if this is necessary still.
-updmap --sys --enable MinionPro.map --enable MyriadPro.map
-updmap --sys
-```
-That looks much cleaner :)
-
-As there is no real "hooks" functionality in our texlive package derivation, it seems to be a good idea to optimistically merge (by concatenation) separate updmap.cfg snippets. I will file a separate issue to discuss this.
+@aanderse Something like this:
+https://gist.github.com/LinArcX/d1d9742806fcc12624eedfcb5866a7d4
