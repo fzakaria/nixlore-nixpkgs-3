@@ -1,36 +1,31 @@
-From: "Peter Simons" <simons@cryp.to>
+From: "Sarah Brofeldt" <sbrofeldt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] hackage2nix: drop broken entry for hfsevents
-Date: Sun, 24 Mar 2019 19:12:04 +0000
-Message-ID: <58216.patch.daa6f1882b02@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] haskellPackages.hfsevents: Fix darwin eval until next regen
+Date: Sun, 24 Mar 2019 19:12:05 +0000
+Message-ID: <58216.patch.91afd1c862ae@nixpkgs.nixlore.dev>
 In-Reply-To: <58216@nixpkgs.nixlore.dev>
 References: <58216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58216/commits/daa6f1882b02e57df4ba9b02b8822f11fa0962a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58216/commits/91afd1c862aed84c68f89f9a60f1b66ac6220273
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package has its meta.platforms set up correctly already in cabal2nix's
-post-processing code.
-
-Fixes https://github.com/NixOS/nixpkgs/issues/58028.
-
-(cherry picked from commit ce5504bc7492269538a7ba4d3c78a39d43684878)
 ---
- pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/development/haskell-modules/hackage-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index f92b3005e72f..c2cbdc2a3b4e 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -2474,7 +2474,6 @@ unsupported-platforms:
-   gi-ostree:                                    [ x86_64-darwin ]
-   gtk-mac-integration:                          [ i686-linux, x86_64-linux ]
-   hcwiid:                                       [ x86_64-darwin ]
--  hfsevents:                                    [ x86_64-darwin ]
-   HFuse:                                        [ x86_64-darwin ]
-   hommage-ds:                                   [ i686-linux, x86_64-linux, x86_64-darwin ]
-   lio-fs:                                       [ x86_64-darwin ]
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 4b474677fcd7..eaf3a5a66f6f 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -111212,7 +111212,7 @@ self: {
+        libraryToolDepends = [ CoreServices ];
+        description = "File/folder watching for OS X";
+        license = stdenv.lib.licenses.bsd3;
+-       platforms = stdenv.lib.platforms.none;
++       platforms = [ "x86_64-darwin" ];
+      }) {inherit (pkgs.darwin.apple_sdk.frameworks) Cocoa; 
+          inherit (pkgs.darwin.apple_sdk.frameworks) CoreServices;};
+ 
