@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lacaml: init at 11.0.3
-Date: Sun, 24 Mar 2019 18:37:49 +0000
-Message-ID: <57954.merged.1553452669@nixpkgs.nixlore.dev>
-In-Reply-To: <57954@nixpkgs.nixlore.dev>
-References: <57954@nixpkgs.nixlore.dev>
+Subject: Re: Impossible to write a derivation for a stack application
+Date: Sun, 24 Mar 2019 18:38:40 +0000
+Message-ID: <57942.c475987134@nixpkgs.nixlore.dev>
+In-Reply-To: <57942@nixpkgs.nixlore.dev>
+References: <57942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57954
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57942#issuecomment-475987134
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0206adc56602d30cac13c59d085f2be487b97457.
+`buildFromStackProject` is intended to be used in interactive development environments, i.e. in `nix-shell`. It's not intended to be used to build stack packages within Nixpkgs.
