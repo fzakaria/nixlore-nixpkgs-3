@@ -1,27 +1,17 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "svanderburg" <svanderburg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iputils: 20180629 -> 20190324
-Date: Sun, 24 Mar 2019 21:56:21 +0000
-Message-ID: <58224.rc268454967@nixpkgs.nixlore.dev>
-In-Reply-To: <58224.rc268454841@nixpkgs.nixlore.dev>
-References: <58224@nixpkgs.nixlore.dev> <58224.rc268454841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidenv: update packages
+Date: Sun, 24 Mar 2019 21:56:28 +0000
+Message-ID: <58131.c476004423@nixpkgs.nixlore.dev>
+In-Reply-To: <58131@nixpkgs.nixlore.dev>
+References: <58131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58224#discussion_r268454967
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58131#issuecomment-476004423
+X-GitHub-Login: svanderburg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/iputils/default.nix b/pkgs/os-specific/linux/iputils/default.nix
-> @@ -21,62 +19,33 @@ in stdenv.mkDerivation {
-> [...]
-> -    substituteInPlace doc/custom-man.xsl \
-> -      --replace "http://docbook.sourceforge.net/release/xsl/current/manpages/docbook.xsl" "${docbook_xsl}/xml/xsl/docbook/manpages/docbook.xsl"
-> -    for xmlFile in doc/*.xml; do
-> -      substituteInPlace $xmlFile \
-> -        --replace "http://www.oasis-open.org/docbook/xml/4.4/docbookx.dtd" "${docbook_xml_dtd_44}/xml/dtd/docbook/docbookx.dtd"
-> +    for f in doc/{custom-man.xsl,meson.build}; do
-> +      substituteInPlace $f  \
-> +        --replace "http://docbook.sourceforge.net/release/xsl/current/manpages/docbook.xsl" "${docbook5_xsl}/share/xml/docbook-xsl-ns/manpages/docbook.xsl"
+Hi looks good so far, but I need a bit of time to review this. I need to check whether the testcases still pass and whether the frameworks built on top of it don't break.
 
-Okay, good to know.  Very nice!
+Moreover, I may still have to set the default `tools` version to `25.x`. 26.x is recommended nowadays, but it has the disadvantage that it does not include any ant-functionality. As a result, it will break the `buildApp {}`  function.
