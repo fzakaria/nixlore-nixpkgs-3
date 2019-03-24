@@ -1,15 +1,38 @@
-From: "endgame" <endgame@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] muse-sequencer: 3.0.2 -> 3.1pre1
-Date: Sun, 24 Mar 2019 22:39:51 +0000
-Message-ID: <58228.c476008345@nixpkgs.nixlore.dev>
-In-Reply-To: <58228@nixpkgs.nixlore.dev>
-References: <58228@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [WIP] sage: make sage usable as a python library
+Date: Sun, 24 Mar 2019 22:42:22 +0000
+Message-ID: <58230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58228#issuecomment-476008345
-X-GitHub-Login: endgame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58230
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@7c6f434c I never know whether to approve the "obvious" version bumps because I have no way of testing them beyond what ofborg does already.
+###### Motivation for this change
+
+Use a python wrapper instead of a bash wrapper. As a result, you can now
+`import sage` from regular python.
+
+WIP as there is some restructuring (and hopefully simplification) needed.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58230
+base-commit: 5699e8edc7243fce3ed2332e76c04c7469f78d4b
