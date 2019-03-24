@@ -1,27 +1,25 @@
-From: "jacereda" <jacereda@users.noreply.github.com>
+From: "timor" <timor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcaca: make x11 optional, disabled on darwin
-Date: Sun, 24 Mar 2019 15:58:37 +0000
-Message-ID: <57687.rc268440441@nixpkgs.nixlore.dev>
-In-Reply-To: <57687.rc268415987@nixpkgs.nixlore.dev>
-References: <57687@nixpkgs.nixlore.dev> <57687.rc268415987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix FreeCAD build 19.03
+Date: Sun, 24 Mar 2019 16:35:43 +0000
+Message-ID: <57879.rc268441817@nixpkgs.nixlore.dev>
+In-Reply-To: <57879.rc268437167@nixpkgs.nixlore.dev>
+References: <57879@nixpkgs.nixlore.dev> <57879.rc268437167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57687#discussion_r268440441
-X-GitHub-Login: jacereda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57879#discussion_r268441817
+X-GitHub-Login: timor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libcaca/default.nix b/pkgs/development/libraries/libcaca/default.nix
-> @@ -13,8 +15,16 @@ stdenv.mkDerivation rec {
-> [...]
-> +    (if x11Support then "--enable-x11" else "--disable-x11")
-> +    ];
+> diff --git a/pkgs/development/python-modules/pyside/tools.nix b/pkgs/development/python-modules/pyside/tools.nix
+> @@ -13,7 +13,9 @@ buildPythonPackage rec {
+>  
+>    enableParallelBuilding = true;
+>  
+> -  buildInputs = [ cmake pyside qt4 pysideShiboken ];
+> +  nativeBuildInputs = [ cmake ];
 > +
-> +  NIX_CFLAGS_COMPILE = stdenv.lib.optional (!x11Support) "-DX_DISPLAY_MISSING";
-> +
-> +  enableParallelBuilding = true;
-> +
-> +  propagatedBuildInputs = [ ncurses zlib imlib2-nox pkgconfig ]
+> +  buildInputs = [ pyside qt4 pysideShiboken ];
 
-Done.
+I can do that.  Can you refer me to the place in the documentation that explains why this is the correct thing to do.
