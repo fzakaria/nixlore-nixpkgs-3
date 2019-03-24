@@ -1,15 +1,24 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/icingaweb2: Replace most options with toINI
-Date: Sun, 24 Mar 2019 14:34:43 +0000
-Message-ID: <57716.c475965064@nixpkgs.nixlore.dev>
-In-Reply-To: <57716@nixpkgs.nixlore.dev>
-References: <57716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix FreeCAD build 19.03
+Date: Sun, 24 Mar 2019 14:43:22 +0000
+Message-ID: <57879.rc268437074@nixpkgs.nixlore.dev>
+In-Reply-To: <57879.rc268359033@nixpkgs.nixlore.dev>
+References: <57879@nixpkgs.nixlore.dev> <57879.rc268359033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57716#issuecomment-475965064
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57879#discussion_r268437074
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse No - this doesn't work either. Trust me, if it was possible easily, I would have done it. Ini files neither have a way to include other files nor a way to execute arbitrary code. What you recommend is probably something like using `sed` to place the password into the configuration file - perhaps in the `PreStart` of the php-fpm pool. This requires a lot of code, makes the the entire module more unclear, and solves a problem that doesn't even exist when using the non-nix way (`resources = null;`) to specify the resources. I even mentioned the problem with the password in the documentation of the option, so people will be aware about the problem. The only sane solution is adding `passwordFile` support to the upstream icingaweb2, but I don't have time for that.
+> diff --git a/pkgs/development/python-modules/pivy/default.nix b/pkgs/development/python-modules/pivy/default.nix
+> @@ -16,8 +16,12 @@ buildPythonPackage rec {
+>      sha256 = "18n14ha2d3j3ghg2f2aqnf2mks94nn7ma9ii7vkiwcay93zm82cf";
+>    };
+>  
+> +  nativeBuildInputs = with pkgs; [
+> +    swig1 coin3d soqt
+
+My intuition is that both, coin3d and soqt, don't belong into `nativeBuildInputs` but `buildInputs`. If that works, I guess we can leave it as is.
+However, we should eventually bring pivy up to date and maybe try running the tests as in https://github.com/FreeCAD/pivy/blob/0.6.4/.travis.yml#L20.
