@@ -1,15 +1,19 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitlbee: 3.5.1 -> 3.6
-Date: Sun, 24 Mar 2019 16:50:05 +0000
-Message-ID: <58010.merged.1553446205@nixpkgs.nixlore.dev>
-In-Reply-To: <58010@nixpkgs.nixlore.dev>
-References: <58010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/containers: create veths if only IPv6 is configured
+Date: Sun, 24 Mar 2019 17:12:24 +0000
+Message-ID: <57897.r218091949@nixpkgs.nixlore.dev>
+In-Reply-To: <57897@nixpkgs.nixlore.dev>
+References: <57897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58010
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57897#pullrequestreview-218091949
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 994476e13878d4f7cef55d31d0d95f4edfb6e8a8.
+Approved.
+
+Looks good to me. I added the tests to both test sets so we can be sure they will be noticed once they fail (again).
+
+Reviewed-by: andir <andir@users.noreply.github.com>
