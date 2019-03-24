@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lacaml: init at 11.0.3
-Date: Sun, 24 Mar 2019 18:20:24 +0000
-Message-ID: <57954.c475985442@nixpkgs.nixlore.dev>
-In-Reply-To: <57954@nixpkgs.nixlore.dev>
-References: <57954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix FreeCAD build 19.03
+Date: Sun, 24 Mar 2019 18:24:41 +0000
+Message-ID: <57879.r218094736@nixpkgs.nixlore.dev>
+In-Reply-To: <57879@nixpkgs.nixlore.dev>
+References: <57879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57954#issuecomment-475985442
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57879#pullrequestreview-218094736
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build ocamlPackages.lacaml
+Changes requested.
+
+Please correct the commit messages: the attribute is `pythonPackages.pysideTools`.
