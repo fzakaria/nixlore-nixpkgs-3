@@ -1,15 +1,16 @@
-From: "leo60228" <leo60228@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] msbuild: init at 15.8
-Date: Fri, 15 Mar 2019 14:33:22 +0000
-Message-ID: <50842.c473309053@nixpkgs.nixlore.dev>
-In-Reply-To: <50842@nixpkgs.nixlore.dev>
-References: <50842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/redshift: rework to use config file
+Date: Sun, 24 Mar 2019 00:03:32 +0000
+Message-ID: <50979.c475915412@nixpkgs.nixlore.dev>
+In-Reply-To: <50979@nixpkgs.nixlore.dev>
+References: <50979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50842#issuecomment-473309053
-X-GitHub-Login: leo60228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50979#issuecomment-475915412
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I still have it, but I don't have time for it. I'll try and push it later.
+Just noticed this pull request.
+You may be interested in #57975.
