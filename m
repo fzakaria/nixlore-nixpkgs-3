@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] libunity fix build
-Date: Sun, 24 Mar 2019 19:08:47 +0000
-Message-ID: <58050.rc268447771@nixpkgs.nixlore.dev>
+Date: Sun, 24 Mar 2019 19:09:19 +0000
+Message-ID: <58050.rc268447794@nixpkgs.nixlore.dev>
 In-Reply-To: <58050.rc268447562@nixpkgs.nixlore.dev>
 References: <58050@nixpkgs.nixlore.dev> <58050.rc268447562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58050#discussion_r268447771
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58050#discussion_r268447794
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  preConfigure = ''
 > +    intltoolize
 
-Yeah it does. But It doesn't mean I can't do everything to resist that fact :smile:
+:rofl:
