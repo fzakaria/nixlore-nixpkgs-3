@@ -1,17 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcaca: make x11 optional, disabled on darwin
-Date: Sun, 24 Mar 2019 02:18:31 +0000
-Message-ID: <57687.r218063106@nixpkgs.nixlore.dev>
-In-Reply-To: <57687@nixpkgs.nixlore.dev>
-References: <57687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fix: csound-manual by using newer git revision
+Date: Sun, 24 Mar 2019 05:18:05 +0000
+Message-ID: <57663.c475929364@nixpkgs.nixlore.dev>
+In-Reply-To: <57663@nixpkgs.nixlore.dev>
+References: <57663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57687#pullrequestreview-218063106
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57663#issuecomment-475929364
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-I built this on NixOS and ran the cacademo, cacaview, and cacafire binaries successfully :+1:. Just a few minor details to cleanup.
+@GrahamcOfBorg build csound-manual
