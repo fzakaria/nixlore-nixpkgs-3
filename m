@@ -1,15 +1,15 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ili2c: init at 5.0.0
-Date: Sat, 23 Mar 2019 20:54:11 +0000
-Message-ID: <56893.c475903880@nixpkgs.nixlore.dev>
-In-Reply-To: <56893@nixpkgs.nixlore.dev>
-References: <56893@nixpkgs.nixlore.dev>
+Subject: Re: Dynamic libraries are not linked in ghci when using `nix-shell --run cabal new-repl`
+Date: Sun, 24 Mar 2019 10:13:37 +0000
+Message-ID: <56860.c475945198@nixpkgs.nixlore.dev>
+In-Reply-To: <56860@nixpkgs.nixlore.dev>
+References: <56860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56893#issuecomment-475903880
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56860#issuecomment-475945198
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oops. I guess I refactored `rev` after fixing the hash. Will update the branch with a fix.
+The interactive shell environment does not call `cabal configure` for you. It just gives you an environment in which *you* can call `cabal configure`, so arguably the fact that those libraries are not detected automatically is by design.
