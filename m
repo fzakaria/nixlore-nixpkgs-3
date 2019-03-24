@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: no gnome aliases
-Date: Sun, 24 Mar 2019 19:42:32 +0000
-Message-ID: <58214.merged.1553456552@nixpkgs.nixlore.dev>
-In-Reply-To: <58214@nixpkgs.nixlore.dev>
-References: <58214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Firefox configurable
+Date: Sun, 24 Mar 2019 19:49:21 +0000
+Message-ID: <58195.c475993218@nixpkgs.nixlore.dev>
+In-Reply-To: <58195@nixpkgs.nixlore.dev>
+References: <58195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58214
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58195#issuecomment-475993218
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc47b4023c2e99098cbc395434f9fcfe7a8690ea.
+Not sure if negotiating a command-line option with upstream is easier.
