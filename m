@@ -1,34 +1,36 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] haskellPackages.hfsevents: Fix eval on Darwin hackage2nix config and temporarily
-Date: Sun, 24 Mar 2019 19:12:03 +0000
-Message-ID: <58216@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] hackage2nix: drop broken entry for hfsevents
+Date: Sun, 24 Mar 2019 19:12:04 +0000
+Message-ID: <58216.patch.daa6f1882b02@nixpkgs.nixlore.dev>
+In-Reply-To: <58216@nixpkgs.nixlore.dev>
+References: <58216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58216/commits/daa6f1882b02e57df4ba9b02b8822f11fa0962a6
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Backports the fix to hackage2nix config to not mark hfsevents unbuildable on Darwin. Also quickfixes the package set so we can get `darwin-tested` evals rolling again on 19.03
+The package has its meta.platforms set up correctly already in cabal2nix's
+post-processing code.
 
-###### Things done
+Fixes https://github.com/NixOS/nixpkgs/issues/58028.
 
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit ce5504bc7492269538a7ba4d3c78a39d43684878)
 ---
+ pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
+ 1 file changed, 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58216
-base-commit: d987d5daf34f0d2c1415af37ce5e759b6c4110ea
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index f92b3005e72f..c2cbdc2a3b4e 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -2474,7 +2474,6 @@ unsupported-platforms:
+   gi-ostree:                                    [ x86_64-darwin ]
+   gtk-mac-integration:                          [ i686-linux, x86_64-linux ]
+   hcwiid:                                       [ x86_64-darwin ]
+-  hfsevents:                                    [ x86_64-darwin ]
+   HFuse:                                        [ x86_64-darwin ]
+   hommage-ds:                                   [ i686-linux, x86_64-linux, x86_64-darwin ]
+   lio-fs:                                       [ x86_64-darwin ]
