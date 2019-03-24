@@ -1,49 +1,35 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] phpPackages.composer: 1.8.0 -> 1.8.4
-Date: Sun, 24 Mar 2019 10:20:22 +0000
-Message-ID: <58201.patch.afa88c8aa7fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] phpPackages.composer: Add unzip to path
+Date: Sun, 24 Mar 2019 10:20:23 +0000
+Message-ID: <58201.patch.52fa2d4be128@nixpkgs.nixlore.dev>
 In-Reply-To: <58201@nixpkgs.nixlore.dev>
 References: <58201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58201/commits/afa88c8aa7fe524403f17a4b1c571d50d3313ddd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58201/commits/52fa2d4be128fa000b6b37e80c0f69e8818e5543
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelogs:
-https://github.com/composer/composer/releases/tag/1.8.1
-https://github.com/composer/composer/releases/tag/1.8.2
-https://github.com/composer/composer/releases/tag/1.8.3
-https://github.com/composer/composer/releases/tag/1.8.4
+Unzip is used by composer to install dependencies etc. If it's not
+there it defaults to using PHP's built in zip functions. But they are
+slower and composer complains to the user if this happens.
 ---
- pkgs/top-level/php-packages.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/top-level/php-packages.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index 165064414048..bf79adc01795 100644
+index bf79adc01795..ba4ce18f04df 100644
 --- a/pkgs/top-level/php-packages.nix
 +++ b/pkgs/top-level/php-packages.nix
-@@ -253,17 +253,17 @@ let
-   };
- 
-   composer = pkgs.stdenv.mkDerivation rec {
--    name = "composer-${version}";
--    version = "1.8.0";
-+    pname = "composer";
-+    version = "1.8.4";
- 
-     src = pkgs.fetchurl {
-       url = "https://getcomposer.org/download/${version}/composer.phar";
--      sha256 = "19pg9ip2mpyf5cyq34fld7qwl77mshqw3c4nif7sxmpnar6sh089";
-+      sha256 = "12h5vqwhklxvwrplggzjl21n6kb972pwkj9ivmn2vbxyixn848hp";
-     };
- 
-     unpackPhase = ":";
- 
--    buildInputs = [ pkgs.makeWrapper ];
-+    nativeBuildInputs = [ pkgs.makeWrapper ];
- 
-     installPhase = ''
+@@ -269,7 +269,8 @@ let
        mkdir -p $out/bin
+       install -D $src $out/libexec/composer/composer.phar
+       makeWrapper ${php}/bin/php $out/bin/composer \
+-        --add-flags "$out/libexec/composer/composer.phar"
++        --add-flags "$out/libexec/composer/composer.phar" \
++        --prefix PATH : ${pkgs.lib.makeBinPath [ pkgs.unzip ]}
+     '';
+ 
+     meta = with pkgs.lib; {
