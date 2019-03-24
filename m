@@ -1,19 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Minidlna: Allow more configuration options
-Date: Sun, 24 Mar 2019 15:58:36 +0000
-Message-ID: <57036.c475972273@nixpkgs.nixlore.dev>
-In-Reply-To: <57036@nixpkgs.nixlore.dev>
-References: <57036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Gnome 3.32
+Date: Sun, 24 Mar 2019 16:05:07 +0000
+Message-ID: <57027.c475972831@nixpkgs.nixlore.dev>
+In-Reply-To: <57027@nixpkgs.nixlore.dev>
+References: <57027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57036#issuecomment-475972273
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57027#issuecomment-475972831
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I specifically kept mediaDirs because the service won't effectively operate without specifying media directories. Generally speaking any option for which there cannot be a default value and the user *must* specify for the service to run probably deserves a NixOS option with documentation.
+> They install the Makefile.in.in ....
 
-I like to see the new `config` option as something which usually shouldn't be required to get a service up and running in a usable state.
-
-The loglevel was kept for backwards compatibility, though. In a release or two it should probably be removed.
+Hmm, looks like that's the same structure as on nixos-unstable (`share/gettext/its` and `share/glib-2.0/gettext/po`). Looks like a messed up and read `glib_pkgdatadir` as `share/` and changed the `gettext_dir` to the wrong path. Currently checking that `vips` builds when we install `po/Makefile.in.in` and the gettext_dir is correct. I'll do a squash and rebase if it works.
