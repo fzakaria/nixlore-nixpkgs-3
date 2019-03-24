@@ -1,39 +1,35 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ckbcomp: 1.190 -> 1.191
-Date: Sun, 24 Mar 2019 19:20:06 +0000
-Message-ID: <58218.patch.ff5416a6a87b@nixpkgs.nixlore.dev>
-In-Reply-To: <58218@nixpkgs.nixlore.dev>
-References: <58218@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ffmpeg{_4,-full}: 4.1.1 -> 4.1.2
+Date: Sun, 24 Mar 2019 19:22:01 +0000
+Message-ID: <58219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58218/commits/ff5416a6a87bd53681a8410067863d3151f506a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58219
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/X11/ckbcomp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/X11/ckbcomp/default.nix b/pkgs/tools/X11/ckbcomp/default.nix
-index 41f21abd44d6..46f2cb33bb06 100644
---- a/pkgs/tools/X11/ckbcomp/default.nix
-+++ b/pkgs/tools/X11/ckbcomp/default.nix
-@@ -2,14 +2,14 @@
- 
- stdenv.mkDerivation rec {
-   name = "ckbcomp-${version}";
--  version = "1.190";
-+  version = "1.191";
- 
-   src = fetchFromGitLab {
-     domain = "salsa.debian.org";
-     owner = "installer-team";
-     repo = "console-setup";
-     rev = version;
--    sha256 = "0qklm9ww1wap2bs7hp31xkfjyhdrirg2mk4hiv7h6fiqckzmdwvd";
-+    sha256 = "0wplhjadk530fqxhfnizil32rcvkcl5m2r18yskspcib53r4pmim";
-   };
- 
-   buildInputs = [ perl ];
+Tested ffmpeg_4, ffmpeg-full still building deps.. O:)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58219
+base-commit: ac1bd5b1d43670b8a3bc1ae813ac7fc55e779c5d
