@@ -1,17 +1,33 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlive: Retain updmap.cfg
-Date: Sun, 24 Mar 2019 19:29:24 +0000
-Message-ID: <58220.c475991556@nixpkgs.nixlore.dev>
-In-Reply-To: <58220@nixpkgs.nixlore.dev>
-References: <58220@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] DONOTMERGE, test ofborg integration
+Date: Sun, 24 Mar 2019 19:30:45 +0000
+Message-ID: <58221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58220#issuecomment-475991556
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58221
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@clefru Did you investigate what this updmap invocation does
-https://github.com/NixOS/nixpkgs/blob/c3165cba3a995b9c6852082b0cde4445ec91228a/pkgs/tools/typesetting/tex/texlive/combine.nix#L217
-after you apply this?
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58221
+base-commit: d987d5daf34f0d2c1415af37ce5e759b6c4110ea
