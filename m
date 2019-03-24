@@ -1,36 +1,31 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "Bob van der Linden" <bobvanderlinden@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] tree-wide: pkgs: /var/run -> /run
-Date: Sun, 24 Mar 2019 20:05:31 +0000
-Message-ID: <58222@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] rspamd: /var/run -> /run
+Date: Sun, 24 Mar 2019 20:05:32 +0000
+Message-ID: <58222.patch.766ea89722c3@nixpkgs.nixlore.dev>
+In-Reply-To: <58222@nixpkgs.nixlore.dev>
+References: <58222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58222/commits/766ea89722c3497ea6c89a790954b2373e1b8aca
 X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #51800
-In response to https://github.com/NixOS/nixpkgs/pull/51918#issuecomment-475983551 this PR is split off from https://github.com/NixOS/nixpkgs/pull/51918. This PR only includes changes to `pkgs/`.
-
-See #51918
-
-> `/var/run` is deprecated in `tmpfiles.d` and `/run` should be used. Currently this produces a warning every time `nixos-rebuild switch` runs for each service that uses `tmpfiles.d` with an entry for `/var/run`.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/mail/rspamd/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58222
-base-commit: 292a3ad6a3bbb59b3316a3c77074795dd68661f1
+diff --git a/pkgs/servers/mail/rspamd/default.nix b/pkgs/servers/mail/rspamd/default.nix
+index a8c09945fa92..a38b0082dc2f 100644
+--- a/pkgs/servers/mail/rspamd/default.nix
++++ b/pkgs/servers/mail/rspamd/default.nix
+@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
+ 
+   cmakeFlags = [
+     "-DDEBIAN_BUILD=ON"
+-    "-DRUNDIR=/var/run/rspamd"
++    "-DRUNDIR=/run/rspamd"
+     "-DDBDIR=/var/lib/rspamd"
+     "-DLOGDIR=/var/log/rspamd"
+     "-DLOCAL_CONFDIR=/etc/rspamd"
