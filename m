@@ -1,45 +1,25 @@
-From: "Tomas Hlavaty" <tom@logand.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libreoffice: japanese added
-Date: Sun, 24 Mar 2019 07:41:55 +0000
-Message-ID: <58194.patch.fa144d236127@nixpkgs.nixlore.dev>
-In-Reply-To: <58194@nixpkgs.nixlore.dev>
-References: <58194@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Firefox configurable
+Date: Sun, 24 Mar 2019 08:08:15 +0000
+Message-ID: <58195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58194/commits/fa144d236127c67b68799b0afa52127960ddc0b8
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58195
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/libreoffice/default.nix | 2 +-
- pkgs/applications/office/libreoffice/still.nix   | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
-index 9113eedc06cd..e373377da055 100644
---- a/pkgs/applications/office/libreoffice/default.nix
-+++ b/pkgs/applications/office/libreoffice/default.nix
-@@ -13,7 +13,7 @@
- , librevenge, libe-book, libmwaw, glm, glew, gst_all_1
- , gdb, commonsLogging, librdf_rasqal, wrapGAppsHook
- , gnome3, glib, ncurses, epoxy, gpgme
--, langs ? [ "ca" "cs" "de" "en-GB" "en-US" "eo" "es" "fr" "hu" "it" "nl" "pl" "ru" "sl" "zh-CN" ]
-+, langs ? [ "ca" "cs" "de" "en-GB" "en-US" "eo" "es" "fr" "hu" "it" "ja" "nl" "pl" "ru" "sl" "zh-CN" ]
- , withHelp ? true
- , kdeIntegration ? false
- }:
-diff --git a/pkgs/applications/office/libreoffice/still.nix b/pkgs/applications/office/libreoffice/still.nix
-index 1da6160e85bb..1b7d2b0987f8 100644
---- a/pkgs/applications/office/libreoffice/still.nix
-+++ b/pkgs/applications/office/libreoffice/still.nix
-@@ -13,7 +13,7 @@
- , librevenge, libe-book, libmwaw, glm, glew, gst_all_1
- , gdb, commonsLogging, librdf_rasqal, wrapGAppsHook
- , gnome3, glib, ncurses, epoxy, gpgme
--, langs ? [ "ca" "cs" "de" "en-GB" "en-US" "eo" "es" "fr" "hu" "it" "nl" "pl" "ru" "sl" "zh-CN" ]
-+, langs ? [ "ca" "cs" "de" "en-GB" "en-US" "eo" "es" "fr" "hu" "it" "ja" "nl" "pl" "ru" "sl" "zh-CN" ]
- , withHelp ? true
- , kdeIntegration ? false
- }:
+This is the same as #57554, except for the implementation, which differs. This pull request patches the browser to take the configuration directories from environment variables, which can then be set in e.g. the wrapper (the original pr did some symlink trickery).
+
+###### Things done
+
+I tested this with firefox on NixOS, but I did not, and probably cannot test it on darwin.
+~~Also as is, this also patches all the variants of firefox, we may want to limit that to just firefox?
+The tor-browser-bundle in particular already has some code that deals with AutoConfig in its derivation, I am not sure how this fits together.~~ I pushed changes to only patch firefox proper.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58195
+base-commit: 9f889a4da31bdedb9200f37b4875b728be7d9702
