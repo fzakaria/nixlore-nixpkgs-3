@@ -1,16 +1,24 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iputils: 20180629 -> 20190324
-Date: Sun, 24 Mar 2019 22:04:02 +0000
-Message-ID: <58215.c476005112@nixpkgs.nixlore.dev>
-In-Reply-To: <58215@nixpkgs.nixlore.dev>
-References: <58215@nixpkgs.nixlore.dev>
+Subject: Chromium missing desktop actions
+Date: Sun, 24 Mar 2019 22:09:15 +0000
+Message-ID: <58226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58215#issuecomment-476005112
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58226
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/dtzWill/nixpkgs/commit/0d29e98b8981a3a7e9c3b362ba565a4484d7725b
-https://github.com/dtzWill/nixpkgs/commit/edc52397993195f6705dce01c411120d33e53e95
+We are creating chromium desktop file ourselves:
+
+https://github.com/NixOS/nixpkgs/blob/5699e8edc7243fce3ed2332e76c04c7469f78d4b/pkgs/applications/networking/browsers/chromium/default.nix#L45-L68
+
+But we are not adding desktop actions (_Open new anonymous window_, etc.).
+
+Perhaps we should use the upstream file like Arch does:
+
+https://git.archlinux.org/svntogit/packages.git/tree/trunk/PKGBUILD?h=packages/chromium&id=b466f9b266526b4524861bb61df6c7ff63b994b1#n204
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/58226
