@@ -1,27 +1,23 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: update debian patches url to snapshots.debian.org
-Date: Sun, 24 Mar 2019 06:32:44 +0000
-Message-ID: <58168.rc268419990@nixpkgs.nixlore.dev>
-In-Reply-To: <58168.patch.bb821c65ff14@nixpkgs.nixlore.dev>
-References: <58168@nixpkgs.nixlore.dev> <58168.patch.bb821c65ff14@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] PULL_REQUEST_TEMPLATE: Add encouragement to review PRs
+Date: Sun, 24 Mar 2019 06:47:51 +0000
+Message-ID: <58098.c475933198@nixpkgs.nixlore.dev>
+In-Reply-To: <58098@nixpkgs.nixlore.dev>
+References: <58098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58168#discussion_r268419990
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58098#issuecomment-475933198
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-> @@ -34,10 +34,12 @@ in stdenv.mkDerivation rec {
-> [...]
-> -        # (probably security) and updating to new tarball will apply them as well.
-> +        # This URL should point to a stable location that does not easily
-> +        # disappear.  In the past we were using `mirror://debian` but that
-> +        # eventually causes the files to disappear.  While that was a good sign
-> +        # for us to update our patch collection it does break reproducibility.
->          name = "systemd-debian-patches.tar.xz";
-> -        url = mirror://debian/pool/main/s/systemd/systemd_239-12~bpo9+1.debian.tar.xz;
-> +        url = http://snapshot.debian.org/archive/debian/20190301T035241Z/pool/main/s/systemd/systemd_239-12%7Ebpo9%2B1.debian.tar.xz;
+> Actually I'm not so sure anymore about linking that section: Right now it only gets updates every 6 months, the current one still mentions `nox-review` for example. I think we're better off not linking to a potentially always outdated manual, especially for that section, because we alter PR workflows more quickly than only exactly every 6 months.
+> 
+> If we had an always up-to-date render of the master/unstable version of the manual I wouldn't mind linking that at all.
 
-backport: ad02408c7ba240f7a3cd4254b0d8849182c819b5
+I think it makes sense for the nixpkgs manual to always be the version on master.
+That's where new contributions go anyways.
+
+Note I've suggested linking to this as well in this thread
+> I feel like if we could link to https://nixos.org/nixpkgs/manual/#reviewing-contributions-package-updates in the note, and improve that substantially with what we've already coalesced as helpful would give our new reviewers a recipe for success.
