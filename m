@@ -1,31 +1,37 @@
-From: "Bob van der Linden" <bobvanderlinden@gmail.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] asterisk: /var/run -> /run
-Date: Sun, 24 Mar 2019 20:05:41 +0000
-Message-ID: <58222.patch.65710feb5c03@nixpkgs.nixlore.dev>
-In-Reply-To: <58222@nixpkgs.nixlore.dev>
-References: <58222@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] manual: Make sure building doesn't need recursive nix
+Date: Sun, 24 Mar 2019 20:08:03 +0000
+Message-ID: <58223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58222/commits/65710feb5c03b0e999ce32e60f18bc0f77b7978f
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58223
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/asterisk/runtime-vardirs.patch | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/asterisk/runtime-vardirs.patch b/pkgs/servers/asterisk/runtime-vardirs.patch
-index 17959bac9a07..498c62ee4d88 100644
---- a/pkgs/servers/asterisk/runtime-vardirs.patch
-+++ b/pkgs/servers/asterisk/runtime-vardirs.patch
-@@ -5,7 +5,7 @@ diff -rupN asterisk-14.1.2/build_tools/make_defaults_h asterisk-14.1.2-patched/b
-  #!/bin/sh
- +
- +ASTLOGDIR=/var/log/asterisk
--+ASTVARRUNDIR=/var/run/asterisk
-++ASTVARRUNDIR=/run/asterisk
- +ASTVARLIBDIR=/var/lib/asterisk
- +ASTDBDIR=${ASTVARLIBDIR}
- +ASTDATADIR=${ASTVARLIBDIR}
+$(shell ...) looks a little sketch like it will be run no matter what.
+And there are problems building the manual on darwin so hopefully this
+fixes them.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58223
+base-commit: a8d0049b7be81d64f54f47e322750951f1c8fcb4
