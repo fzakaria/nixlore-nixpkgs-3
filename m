@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libunity fix build
-Date: Sun, 24 Mar 2019 19:03:31 +0000
-Message-ID: <58050.rc268447562@nixpkgs.nixlore.dev>
-In-Reply-To: <58050.patch.dea05e36a119@nixpkgs.nixlore.dev>
-References: <58050@nixpkgs.nixlore.dev> <58050.patch.dea05e36a119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Create texmf-local directory separate from texmf-dist.
+Date: Sun, 24 Mar 2019 19:04:23 +0000
+Message-ID: <58030.c475989365@nixpkgs.nixlore.dev>
+In-Reply-To: <58030@nixpkgs.nixlore.dev>
+References: <58030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58050#discussion_r268447562
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58030#issuecomment-475989365
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libunity/default.nix b/pkgs/development/libraries/libunity/default.nix
-> @@ -32,17 +38,20 @@ stdenv.mkDerivation rec {
-> [...]
-> +  propagatedBuildInputs = [
-> +    dee
-> +    libdbusmenu
-> +  ];
->  
-> -  preConfigure = "NOCONFIGURE=1 ./autogen.sh";
-> +  preConfigure = ''
-> +    intltoolize
-
-Why use this? The source code still seems to use `gnome-common`.
+Missed one thing, the commit message should have had "texlive:" prefix.
