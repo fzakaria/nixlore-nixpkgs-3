@@ -1,15 +1,23 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] doc/python: cleanup examples, references
-Date: Sun, 24 Mar 2019 09:44:10 +0000
-Message-ID: <58160.c475943300@nixpkgs.nixlore.dev>
-In-Reply-To: <58160@nixpkgs.nixlore.dev>
-References: <58160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Firefox configurable
+Date: Sun, 24 Mar 2019 09:46:10 +0000
+Message-ID: <58195.r218073551@nixpkgs.nixlore.dev>
+In-Reply-To: <58195@nixpkgs.nixlore.dev>
+References: <58195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58160#issuecomment-475943300
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58195#pullrequestreview-218073551
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In a followup to this (not completely related) would like to build off of https://github.com/NixOS/nixpkgs/commit/4bd168e8663da8714f94a51e2a899f063296dd26 because `Handling dependencies` doesn't reflect this in an introductory way.
+Thank you for working on this! :+1: 
+
+Only had a brief look so far.
+
+I do not like the fact that we can not remove extensions and that (as you wrote) is still a lot in flux regarding that. Is it maybe a bit too early to add the extensions feature?
+
+I really like the fact that we will be able to declare policies (finally). Since it allows users to disable things like DNS over HTTPs per default etc…
+
+Every FireFox release we have to update ~3 branches with at least 2 versions at any time. It would be great if the patches could be upstreamed to reduce the maintenance on them. Very often there is some subtile reformatting/restyling going on that breaks the patches.
