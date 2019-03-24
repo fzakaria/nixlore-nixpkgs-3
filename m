@@ -1,15 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Impossible to write a derivation for a stack application
-Date: Sun, 24 Mar 2019 18:19:01 +0000
-Message-ID: <57942.reopened.1553451541@nixpkgs.nixlore.dev>
-In-Reply-To: <57942@nixpkgs.nixlore.dev>
-References: <57942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lacaml: init at 11.0.3
+Date: Sun, 24 Mar 2019 18:20:24 +0000
+Message-ID: <57954.c475985442@nixpkgs.nixlore.dev>
+In-Reply-To: <57954@nixpkgs.nixlore.dev>
+References: <57954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57942
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57954#issuecomment-475985442
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+@GrahamcOfBorg build ocamlPackages.lacaml
