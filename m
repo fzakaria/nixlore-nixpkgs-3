@@ -1,15 +1,15 @@
 From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdcm: 2.8.8 -> 2.8.9
-Date: Sat, 23 Mar 2019 23:59:37 +0000
-Message-ID: <58092.merged.1553385577@nixpkgs.nixlore.dev>
-In-Reply-To: <58092@nixpkgs.nixlore.dev>
-References: <58092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ricty: 4.1.0 -> 4.1.1
+Date: Sun, 24 Mar 2019 00:02:08 +0000
+Message-ID: <58083.merged.1553385728@nixpkgs.nixlore.dev>
+In-Reply-To: <58083@nixpkgs.nixlore.dev>
+References: <58083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58083
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b63cea52bb71391d854b749c27e78541fe19d21.
+Merged into master as a335e17052fc1636cb1ae0ab1668ae606ca73ca0.
