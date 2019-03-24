@@ -1,26 +1,35 @@
-From: "artemist" <artemist@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox-bin does not detect language
-Date: Sun, 24 Mar 2019 14:27:32 +0000
-Message-ID: <58153.c475964456@nixpkgs.nixlore.dev>
-In-Reply-To: <58153@nixpkgs.nixlore.dev>
-References: <58153@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add dunst service
+Date: Sun, 24 Mar 2019 15:11:33 +0000
+Message-ID: <58209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58153#issuecomment-475964456
-X-GitHub-Login: artemist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58209
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR was a cleaner version of what I implemented, so I'll mark this as closed when it gets merged.
+###### Motivation for this change
 
-Am So, 24. Mär 2019, um 04:55, schrieb Tomas Hlavaty:
+This is a fresh attempt at implementing #19183
 
-> this is related
-> #30962 (comment) <https://github.com/NixOS/nixpkgs/issues/30962#issuecomment-475940106>
+###### Things done
 
-> and this PR #58197 <https://github.com/NixOS/nixpkgs/pull/58197>
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub <https://github.com/NixOS/nixpkgs/issues/58153#issuecomment-475940304>, or mute the thread <https://github.com/notifications/unsubscribe-auth/ABK3jtdkfGgSojmDUdL-1WP_UrJVaeSQks5vZz1wgaJpZM4cEkU2>.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58209
+base-commit: 51816f0d405e8e6310265f2bf09adb811e0f5b76
