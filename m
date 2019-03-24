@@ -1,29 +1,22 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] iputils: 20180629 -> 20190324
-Date: Sun, 24 Mar 2019 21:58:04 +0000
-Message-ID: <58224.rc268455045@nixpkgs.nixlore.dev>
-In-Reply-To: <58224.rc268454803@nixpkgs.nixlore.dev>
-References: <58224@nixpkgs.nixlore.dev> <58224.rc268454803@nixpkgs.nixlore.dev>
+Date: Sun, 24 Mar 2019 21:59:00 +0000
+Message-ID: <58224.rc268455092@nixpkgs.nixlore.dev>
+In-Reply-To: <58224.patch.4ef5c12cf250@nixpkgs.nixlore.dev>
+References: <58224@nixpkgs.nixlore.dev> <58224.patch.4ef5c12cf250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58224#discussion_r268455045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58224#discussion_r268455092
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/iputils/default.nix b/pkgs/os-specific/linux/iputils/default.nix
-> @@ -21,62 +19,33 @@ in stdenv.mkDerivation {
-> [...]
-> +  '' +
-> +    # I don't know what's going on but docbook5 examples don't have `xmlns:db`
-> +    # and I found that dropping the `:db` part fixes manpage generation,
-> +    # especially by removing space/indent issues that were ugly but also
-> +    # managed to adds spaces before the command char ('.') resulting
-> +    # in raw groff commands in the output :/.
-> +  ''
-> +    sed -i 's,xmlns:db,xmlns,' doc/*xml
+> diff --git a/pkgs/os-specific/linux/iputils/timespec.patch b/pkgs/os-specific/linux/iputils/timespec.patch
+> @@ -0,0 +1,32 @@
+> +From b93f74990440a9fdde0238a262839c4f87b4a449 Mon Sep 17 00:00:00 2001
+> +From: Will Dietz <w@wdtz.org>
+> +Date: Sun, 24 Mar 2019 13:40:16 -0500
+> +Subject: [PATCH] tracepath: include fix
 
-And this should be `xsl-ns` as well:
-
-https://github.com/iputils/iputils/blob/991916bf6ee6469285621e47038ee7aeab6ce9e8/doc/custom-html.xsl#L5
+wat?
