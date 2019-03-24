@@ -1,15 +1,45 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Tomas Hlavaty" <tom@logand.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] japanese libreoffice added, tested on nixos x86_64
-Date: Sun, 24 Mar 2019 07:41:54 +0000
-Message-ID: <58194@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libreoffice: japanese added
+Date: Sun, 24 Mar 2019 07:41:55 +0000
+Message-ID: <58194.patch.fa144d236127@nixpkgs.nixlore.dev>
+In-Reply-To: <58194@nixpkgs.nixlore.dev>
+References: <58194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58194/commits/fa144d236127c67b68799b0afa52127960ddc0b8
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/58194
-base-commit: 6158b9ef7c709ab41b538850f7af85ab924b2af5
+ pkgs/applications/office/libreoffice/default.nix | 2 +-
+ pkgs/applications/office/libreoffice/still.nix   | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
+index 9113eedc06cd..e373377da055 100644
+--- a/pkgs/applications/office/libreoffice/default.nix
++++ b/pkgs/applications/office/libreoffice/default.nix
+@@ -13,7 +13,7 @@
+ , librevenge, libe-book, libmwaw, glm, glew, gst_all_1
+ , gdb, commonsLogging, librdf_rasqal, wrapGAppsHook
+ , gnome3, glib, ncurses, epoxy, gpgme
+-, langs ? [ "ca" "cs" "de" "en-GB" "en-US" "eo" "es" "fr" "hu" "it" "nl" "pl" "ru" "sl" "zh-CN" ]
++, langs ? [ "ca" "cs" "de" "en-GB" "en-US" "eo" "es" "fr" "hu" "it" "ja" "nl" "pl" "ru" "sl" "zh-CN" ]
+ , withHelp ? true
+ , kdeIntegration ? false
+ }:
+diff --git a/pkgs/applications/office/libreoffice/still.nix b/pkgs/applications/office/libreoffice/still.nix
+index 1da6160e85bb..1b7d2b0987f8 100644
+--- a/pkgs/applications/office/libreoffice/still.nix
++++ b/pkgs/applications/office/libreoffice/still.nix
+@@ -13,7 +13,7 @@
+ , librevenge, libe-book, libmwaw, glm, glew, gst_all_1
+ , gdb, commonsLogging, librdf_rasqal, wrapGAppsHook
+ , gnome3, glib, ncurses, epoxy, gpgme
+-, langs ? [ "ca" "cs" "de" "en-GB" "en-US" "eo" "es" "fr" "hu" "it" "nl" "pl" "ru" "sl" "zh-CN" ]
++, langs ? [ "ca" "cs" "de" "en-GB" "en-US" "eo" "es" "fr" "hu" "it" "ja" "nl" "pl" "ru" "sl" "zh-CN" ]
+ , withHelp ? true
+ , kdeIntegration ? false
+ }:
