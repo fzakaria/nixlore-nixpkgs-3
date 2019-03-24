@@ -1,35 +1,33 @@
-From: "Elis Hirwing" <elis@hirwing.se>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] phpPackages.composer: Add unzip to path
-Date: Sun, 24 Mar 2019 10:20:23 +0000
-Message-ID: <58201.patch.52fa2d4be128@nixpkgs.nixlore.dev>
-In-Reply-To: <58201@nixpkgs.nixlore.dev>
-References: <58201@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pantheon.elementary-default-settings: 5.0 -> 5.1.0
+Date: Sun, 24 Mar 2019 10:31:30 +0000
+Message-ID: <58202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58201/commits/52fa2d4be128fa000b6b37e80c0f69e8818e5543
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58202
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unzip is used by composer to install dependencies etc. If it's not
-there it defaults to using PHP's built in zip functions. But they are
-slower and composer complains to the user if this happens.
----
- pkgs/top-level/php-packages.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index bf79adc01795..ba4ce18f04df 100644
---- a/pkgs/top-level/php-packages.nix
-+++ b/pkgs/top-level/php-packages.nix
-@@ -269,7 +269,8 @@ let
-       mkdir -p $out/bin
-       install -D $src $out/libexec/composer/composer.phar
-       makeWrapper ${php}/bin/php $out/bin/composer \
--        --add-flags "$out/libexec/composer/composer.phar"
-+        --add-flags "$out/libexec/composer/composer.phar" \
-+        --prefix PATH : ${pkgs.lib.makeBinPath [ pkgs.unzip ]}
-     '';
- 
-     meta = with pkgs.lib; {
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58202
+base-commit: 9437ec584a3bffd396a55c36b3d4ce764472fa72
