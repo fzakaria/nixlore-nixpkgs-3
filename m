@@ -1,15 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iputils: 20180629 -> 20190324
-Date: Mon, 25 Mar 2019 21:57:52 +0000
-Message-ID: <58215.c476393577@nixpkgs.nixlore.dev>
-In-Reply-To: <58215@nixpkgs.nixlore.dev>
-References: <58215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brillo: init at 1.4.8
+Date: Mon, 25 Mar 2019 22:01:33 +0000
+Message-ID: <58173.rc268870552@nixpkgs.nixlore.dev>
+In-Reply-To: <58173.rc268862388@nixpkgs.nixlore.dev>
+References: <58173@nixpkgs.nixlore.dev> <58173.rc268862388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58215#issuecomment-476393577
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58173#discussion_r268870552
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What is the problem with Japanese?
+> diff --git a/pkgs/os-specific/linux/brillo/default.nix b/pkgs/os-specific/linux/brillo/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  };
+> +  makeFlags = [ "PREFIX=" "DESTDIR=$(out)"];
+> +  nativeBuildInputs = [go-md2man which];
+> +  buildFlags = [ "dist" ];
+> +  installTargets = "install-dist";
+> +
+> +  postPatch = ''
+> +    substituteInPlace contrib/90-brillo.rules --replace /bin/ ${coreutils}/bin/
+
+How can you make a patch with the coreutils location in?
