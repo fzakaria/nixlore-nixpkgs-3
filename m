@@ -1,27 +1,26 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jcpetruzza" <jcpetruzza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brillo: init at 1.4.8
-Date: Mon, 25 Mar 2019 21:52:43 +0000
-Message-ID: <58173.rc268867833@nixpkgs.nixlore.dev>
-In-Reply-To: <58173.rc268862388@nixpkgs.nixlore.dev>
-References: <58173@nixpkgs.nixlore.dev> <58173.rc268862388@nixpkgs.nixlore.dev>
+Subject: terraform and terragrunt fail to build on darwin
+Date: Mon, 25 Mar 2019 21:57:28 +0000
+Message-ID: <58297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58173#discussion_r268867833
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58297
+X-GitHub-Login: jcpetruzza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/brillo/default.nix b/pkgs/os-specific/linux/brillo/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +  };
-> +  makeFlags = [ "PREFIX=" "DESTDIR=$(out)"];
-> +  nativeBuildInputs = [go-md2man which];
-> +  buildFlags = [ "dist" ];
-> +  installTargets = "install-dist";
-> +
-> +  postPatch = ''
-> +    substituteInPlace contrib/90-brillo.rules --replace /bin/ ${coreutils}/bin/
+## Issue description
 
-Yeah, we have a ton of `substitute`s that do not do anything in the tree and we should work on eliminating them. There is no hurry, though.
+`terraform` fails on darwin since the the `libvirt` plugin is not supported there. One can workaround this by restricting the set of plugins with `terraform.withPlugins (...)`. However, `terragrunt` uses `terraform.full` and will fail for the same reason. Couldn't workaround this one easily.
+
+### Steps to reproduce
+
+On Darwin: `nix-env -iA nixpkgs.terragrunt`
+
+## Technical details
+
+Seen at work, can paste the output of  `nix-shell -p nix-info --run "nix-info -m"` later if needed.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/58297
