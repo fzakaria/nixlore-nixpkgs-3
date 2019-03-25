@@ -1,38 +1,31 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] libedit: 20181209 -> 20190324
-Date: Mon, 25 Mar 2019 01:17:56 +0000
-Message-ID: <58234.patch.784a506d9427@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] libedit: No need to specify `--enable-widec` anymore
+Date: Mon, 25 Mar 2019 01:17:57 +0000
+Message-ID: <58234.patch.c9551505bc8e@nixpkgs.nixlore.dev>
 In-Reply-To: <58234@nixpkgs.nixlore.dev>
 References: <58234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58234/commits/784a506d94272935859bcc8b1b51e05e57515243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58234/commits/c9551505bc8e77b63051fe260050f9a27e0ee617
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libedit/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/libedit/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
 diff --git a/pkgs/development/libraries/libedit/default.nix b/pkgs/development/libraries/libedit/default.nix
-index 602f5a78ccf2..3e290e639991 100644
+index 3e290e639991..e46a7ec33c4d 100644
 --- a/pkgs/development/libraries/libedit/default.nix
 +++ b/pkgs/development/libraries/libedit/default.nix
-@@ -1,11 +1,12 @@
- { stdenv, fetchurl, ncurses }:
+@@ -18,8 +18,6 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
--  name = "libedit-20181209-3.1";
-+  pname = "libedit";
-+  version = "20190324-3.1";
+   propagatedBuildInputs = [ ncurses ];
  
-   src = fetchurl {
--    url = "https://thrysoee.dk/editline/${name}.tar.gz";
--    sha256 = "0r0hc4lg71xnn0vrrk2g7is42i0k0dra7cbw3fljq3q01c6df498";
-+    url = "https://thrysoee.dk/editline/${pname}-${version}.tar.gz";
-+    sha256 = "1bhvp8xkkgrg89k4ci1k8vjl3nhb6szd4ghy9lp4jrfgq58hz3xc";
-   };
- 
-   outputs = [ "out" "dev" ];
+-  configureFlags = [ "--enable-widec" ];
+-
+   postInstall = ''
+     find $out/lib -type f | grep '\.\(la\|pc\)''$' | xargs sed -i \
+       -e 's,-lncurses[a-z]*,-L${ncurses.out}/lib -lncursesw,g'
