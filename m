@@ -1,13 +1,13 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] Gnome 3.32
-Date: Mon, 25 Mar 2019 18:18:01 +0000
-Message-ID: <57027.rc268786674@nixpkgs.nixlore.dev>
-In-Reply-To: <57027.patch.f95d5f08cf9a@nixpkgs.nixlore.dev>
-References: <57027@nixpkgs.nixlore.dev> <57027.patch.f95d5f08cf9a@nixpkgs.nixlore.dev>
+Date: Mon, 25 Mar 2019 18:26:52 +0000
+Message-ID: <57027.rc268790493@nixpkgs.nixlore.dev>
+In-Reply-To: <57027.rc268786674@nixpkgs.nixlore.dev>
+References: <57027@nixpkgs.nixlore.dev> <57027.rc268786674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57027#discussion_r268786674
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57027#discussion_r268790493
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    # Default auto detection doesn't work
 > +    "-Dgnutls=enabled"
 
-So, we might want `-Dgnutls=disabled` and  `-Dopenssl=enabled`, that should apparently fix the telepathy-idle cpu issue: https://gitlab.gnome.org/GNOME/glib-networking/issues/69
+It is still unstable, though.
