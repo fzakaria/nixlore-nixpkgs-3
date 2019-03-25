@@ -1,19 +1,35 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] root5: fix build
-Date: Mon, 25 Mar 2019 03:57:39 +0000
-Message-ID: <58108.c476046865@nixpkgs.nixlore.dev>
-In-Reply-To: <58108@nixpkgs.nixlore.dev>
-References: <58108@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libreoffice-fresh: 6.2.1.2 -> 6.2.2.2
+Date: Mon, 25 Mar 2019 04:02:41 +0000
+Message-ID: <58236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58108#issuecomment-476046865
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58236
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dtzWill Thanks for the bump, I went with 5.34.36 for `root5` because 5.34.38 was never announced and probably it is not as widely adopted.
+###### Motivation for this change
 
-We have 6.x branch under `root`. It is the one to be used by the most people. I am not aware of any such kind of impurities in 6.x that I fix in this PR. The `root5` is needed for legacy purposes.
+Bump1
 
-*edit:* backported to 19.03: 3ba0f35a0706b62a93885660ccdfd162012a16de a6ee6a53a2333de631bc42a8e4c5488767a4d528
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58236
+base-commit: ce14509f4acdeffded9be0e7546fc8c233666f42
