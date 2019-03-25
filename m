@@ -1,15 +1,19 @@
-From: "qolii" <qolii@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Disable more X libraries for no-x-libs options
-Date: Thu, 21 Mar 2019 20:33:48 +0000
-Message-ID: <50240.c475391464@nixpkgs.nixlore.dev>
-In-Reply-To: <50240@nixpkgs.nixlore.dev>
-References: <50240@nixpkgs.nixlore.dev>
+Subject: Re: Image looks different in Chromium/GNOME Image Viewer and Firefox/Gimp
+Date: Mon, 25 Mar 2019 15:22:31 +0000
+Message-ID: <50297.c476245568@nixpkgs.nixlore.dev>
+In-Reply-To: <50297@nixpkgs.nixlore.dev>
+References: <50297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50240#issuecomment-475391464
-X-GitHub-Login: qolii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50297#issuecomment-476245568
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How is this looking? And are changes in this direction welcome in general?
+On NixOS 18.09.2390.40e716b92a7, it's still differerent. That's not a problem for me.
+
+![Screenshot from 2019-03-25 16-19-14](https://user-images.githubusercontent.com/91113/54931788-fbdf4180-4f19-11e9-9742-6811ae30e93f.png)
+
+I close the issue and retest when 19.03 is released.
