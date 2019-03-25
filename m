@@ -1,36 +1,54 @@
-From: "bgamari" <bgamari@users.noreply.github.com>
+From: "Ben Gamari" <ben@smart-cactus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/gitlab: Package gitlab-rails
-Date: Mon, 25 Mar 2019 19:24:03 +0000
-Message-ID: <58284@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/gitlab: Package gitlab-rails
+Date: Mon, 25 Mar 2019 19:24:04 +0000
+Message-ID: <58284.patch.af909b323842@nixpkgs.nixlore.dev>
+In-Reply-To: <58284@nixpkgs.nixlore.dev>
+References: <58284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58284/commits/af909b323842faa4cd8000b4f70fd7129d9560e8
 X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 This utility (particularly `gitlab-rails console`) is packaged by GitLab
 Omnibus and is used for diagnostics and maintenance operations.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/misc/gitlab.nix | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58284
-base-commit: dc3ed336df6b14a70e248269672459b499d9bdee
+diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+index 17c8c3ce51f4..64473009aa8d 100644
+--- a/nixos/modules/services/misc/gitlab.nix
++++ b/nixos/modules/services/misc/gitlab.nix
+@@ -160,6 +160,20 @@ let
+      '';
+   };
+ 
++  gitlab-rails = pkgs.stdenv.mkDerivation rec {
++    name = "gitlab-rails";
++    buildInputs = [ pkgs.makeWrapper ];
++    dontBuild = true;
++    unpackPhase = ":";
++    installPhase = ''
++      mkdir -p $out/bin
++      makeWrapper ${cfg.packages.gitlab.rubyEnv}/bin/rails $out/bin/gitlab-rails \
++          ${concatStrings (mapAttrsToList (name: value: "--set ${name} '${value}' ") gitlabEnv)} \
++          --set PATH '${lib.makeBinPath [ pkgs.nodejs pkgs.gzip pkgs.git pkgs.gnutar config.services.postgresql.package pkgs.coreutils pkgs.procps ]}:$PATH' \
++          --run 'cd ${cfg.packages.gitlab}/share/gitlab'
++     '';
++  };
++
+   extraGitlabRb = pkgs.writeText "extra-gitlab.rb" cfg.extraGitlabRb;
+ 
+   smtpSettings = pkgs.writeText "gitlab-smtp-settings.rb" ''
+@@ -461,7 +475,7 @@ in {
+ 
+   config = mkIf cfg.enable {
+ 
+-    environment.systemPackages = [ pkgs.git gitlab-rake cfg.packages.gitlab-shell ];
++    environment.systemPackages = [ pkgs.git gitlab-rake gitlab-rails cfg.packages.gitlab-shell ];
+ 
+     # Redis is required for the sidekiq queue runner.
+     services.redis.enable = mkDefault true;
