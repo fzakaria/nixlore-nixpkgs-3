@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brillo: init at 1.4.8
-Date: Mon, 25 Mar 2019 22:03:38 +0000
-Message-ID: <58173.rc268871193@nixpkgs.nixlore.dev>
-In-Reply-To: <58173.rc268862388@nixpkgs.nixlore.dev>
-References: <58173@nixpkgs.nixlore.dev> <58173.rc268862388@nixpkgs.nixlore.dev>
+Subject: Re: nix-info: multi-user? "no" when run as root
+Date: Mon, 25 Mar 2019 22:03:50 +0000
+Message-ID: <58254.c476395212@nixpkgs.nixlore.dev>
+In-Reply-To: <58254@nixpkgs.nixlore.dev>
+References: <58254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58173#discussion_r268871193
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58254#issuecomment-476395212
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/brillo/default.nix b/pkgs/os-specific/linux/brillo/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +  };
-> +  makeFlags = [ "PREFIX=" "DESTDIR=$(out)"];
-> +  nativeBuildInputs = [go-md2man which];
-> +  buildFlags = [ "dist" ];
-> +  installTargets = "install-dist";
-> +
-> +  postPatch = ''
-> +    substituteInPlace contrib/90-brillo.rules --replace /bin/ ${coreutils}/bin/
-
-You create patch containing `@coreutils@` and use `substituteAll` to replace it.
+Hard to say — if you treat that question as «is the build invoked via daemon», the current `nix-info` answer is more likely to be relevant…
