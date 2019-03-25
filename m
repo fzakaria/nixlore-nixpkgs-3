@@ -1,23 +1,27 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: X11 crash at end of nixos-rebuild switch --upgrade
-Date: Mon, 25 Mar 2019 13:23:56 +0000
-Message-ID: <44344.c476194508@nixpkgs.nixlore.dev>
-In-Reply-To: <44344@nixpkgs.nixlore.dev>
-References: <44344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gscrabble: init at unstable-2019-03-11
+Date: Mon, 25 Mar 2019 23:21:05 +0000
+Message-ID: <44505.rc268892236@nixpkgs.nixlore.dev>
+In-Reply-To: <44505.patch.0e893ff3d55e@nixpkgs.nixlore.dev>
+References: <44505@nixpkgs.nixlore.dev> <44505.patch.0e893ff3d55e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44344#issuecomment-476194508
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44505#discussion_r268892236
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem is still reproducible.
+> diff --git a/pkgs/games/gscrabble/default.nix b/pkgs/games/gscrabble/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +  nativeBuildInputs = [ 
+> +    python3
+> +    gobjectIntrospection # populate GI_TYPELIB_PATH
+> +    wrapGAppsHook
+> +   ];
+> +
+> +  propagatedBuildInputs = with python3.pkgs; [
+> +    gtk3
 
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.108, NixOS, 18.09.2390.40e716b92a7 (Jellyfish)`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.3`
- - channels(root): `"nixos-18.09.2390.40e716b92a7, nixos-hardware, nixos-unstable-19.09pre173166.373488e6f4c"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+`gtk3` should not need to be propagated. It is just a regular library that will be picked up by `wrapGAppsHook`. `propagatedBuildInputs` are really only useful if you want something to propagate, or for Python libraries until `buildPythonPackages` gets a better dependency handling.
