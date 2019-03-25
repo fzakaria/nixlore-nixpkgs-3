@@ -1,35 +1,32 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] netperf: remove libsmbios on non-x86
-Date: Mon, 25 Mar 2019 09:50:33 +0000
-Message-ID: <58248@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] netperf: remove libsmbios on non-x86
+Date: Mon, 25 Mar 2019 09:50:34 +0000
+Message-ID: <58248.patch.a94c9ad2de20@nixpkgs.nixlore.dev>
+In-Reply-To: <58248@nixpkgs.nixlore.dev>
+References: <58248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58248/commits/a94c9ad2de2037ba5565aac6cdccb2cd6a7dc27f
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 This fixes building on ARM systems.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS aarch64
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/netperf/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58248
-base-commit: 7c9e225d89c4653119708fcf6565de1d40035489
+diff --git a/pkgs/applications/networking/netperf/default.nix b/pkgs/applications/networking/netperf/default.nix
+index 421a3cfbe3b7..9ce51657031f 100644
+--- a/pkgs/applications/networking/netperf/default.nix
++++ b/pkgs/applications/networking/netperf/default.nix
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+     sha256 = "0wfj9kkhar6jb5639f5wxpwsraxw4v9yzg71rsdidvj5fyncjjq2";
+   };
+ 
+-  buildInputs = [ libsmbios ];
++  buildInputs = stdenv.lib.optional (stdenv.hostPlatform.isx86) libsmbios;
+   nativeBuildInputs = [ autoreconfHook ];
+   autoreconfPhase = ''
+     autoreconf -i -I src/missing/m4
