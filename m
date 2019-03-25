@@ -1,43 +1,36 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] libedit: 20180525 -> 20190324
-Date: Mon, 25 Mar 2019 01:17:54 +0000
-Message-ID: <58234@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libedit: 20180525 -> 20181209
+Date: Mon, 25 Mar 2019 01:17:55 +0000
+Message-ID: <58234.patch.f23c89a25f88@nixpkgs.nixlore.dev>
+In-Reply-To: <58234@nixpkgs.nixlore.dev>
+References: <58234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58234/commits/f23c89a25f8830a20378ae4e9e84aa5afdbe8ea3
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New version.
-
-Since determining what changed isn't easy, I made a repo with the
-releases for comparing more easily.
-
-For example, changes from version we now have to the latest
-(in this PR):
-
-https://github.com/dtzWill/libedit-releases/compare/libedit-20180525-3.1..libedit-20190324-3.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libedit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58234
-base-commit: 263df7552532fb5075077af579602a6cfba3565d
+diff --git a/pkgs/development/libraries/libedit/default.nix b/pkgs/development/libraries/libedit/default.nix
+index c68e171084b9..602f5a78ccf2 100644
+--- a/pkgs/development/libraries/libedit/default.nix
++++ b/pkgs/development/libraries/libedit/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, ncurses }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "libedit-20180525-3.1";
++  name = "libedit-20181209-3.1";
+ 
+   src = fetchurl {
+     url = "https://thrysoee.dk/editline/${name}.tar.gz";
+-    sha256 = "05iicng4kag5hxdc7adbyj1gm3qbmvcc33m9cyx5gys0s67yl6y4";
++    sha256 = "0r0hc4lg71xnn0vrrk2g7is42i0k0dra7cbw3fljq3q01c6df498";
+   };
+ 
+   outputs = [ "out" "dev" ];
