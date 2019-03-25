@@ -1,19 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] persepolis: init at 3.1.0
-Date: Mon, 25 Mar 2019 01:49:33 +0000
-Message-ID: <58051.r218119522@nixpkgs.nixlore.dev>
-In-Reply-To: <58051@nixpkgs.nixlore.dev>
-References: <58051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nlohmann_json: 3.5.0 -> 3.6.1
+Date: Mon, 25 Mar 2019 02:42:28 +0000
+Message-ID: <57969.merged.1553481748@nixpkgs.nixlore.dev>
+In-Reply-To: <57969@nixpkgs.nixlore.dev>
+References: <57969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58051#pullrequestreview-218119522
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57969
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Played around a bit more and it only crashes when I use the window manager to close... so I'll assume that is a window manager issue? LGTM :+1:
-
-Reviewed-by: aanderse <aanderse@users.noreply.github.com>
+Merged into master as 0d796ff3fcf1447ed8525f0ef264983f3c34a879.
