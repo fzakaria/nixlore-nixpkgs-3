@@ -1,19 +1,35 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "neonfuz" <neonfuz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add dunst service
-Date: Mon, 25 Mar 2019 20:45:57 +0000
-Message-ID: <58209.c476370277@nixpkgs.nixlore.dev>
-In-Reply-To: <58209@nixpkgs.nixlore.dev>
-References: <58209@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gogs: fixed buildtime tags bug
+Date: Mon, 25 Mar 2019 20:47:08 +0000
+Message-ID: <58290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58209#issuecomment-476370277
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58290
+X-GitHub-Login: neonfuz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Other changes:
-* Use writeText instead of toFile to allow e.g. rules to reference storepaths properly.
-* Don't add the wrapper to systemPackages by default
+###### Motivation for this change
 
-~~I still have some problem with running scripts from the systemd services context though.~~ that was just me being stupid..
+The way the nix expression was previously written, enabling PAM would disable Sqlite because later -tags override earlier -tags. This change separates out the -tags and the actual array of tags, fixing the bug.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58290
+base-commit: 7be93a4ca75076e4b9b15b0dea9c0c508af0b7ec
