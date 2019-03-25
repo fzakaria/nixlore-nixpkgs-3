@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "thedavidmeister" <thedavidmeister@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liblouis: 3.5.0 -> 3.9.0
-Date: Mon, 25 Mar 2019 23:35:33 +0000
-Message-ID: <58302.c476417518@nixpkgs.nixlore.dev>
-In-Reply-To: <58302@nixpkgs.nixlore.dev>
-References: <58302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] 2019 03 25 monero 14.0.2
+Date: Mon, 25 Mar 2019 23:38:54 +0000
+Message-ID: <58250.c476418188@nixpkgs.nixlore.dev>
+In-Reply-To: <58250@nixpkgs.nixlore.dev>
+References: <58250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58302#issuecomment-476417518
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58250#issuecomment-476418188
+X-GitHub-Login: thedavidmeister
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After https://github.com/NixOS/nixpkgs/pull/57027 is merged, we can add this back to orca.
+@rnhmjoj yeah i'm happy to merge, thanks for the tip
+
+i can't actually merge tho, who has the right permissions?
