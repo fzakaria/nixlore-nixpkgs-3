@@ -1,15 +1,23 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "anton-trunov" <anton-trunov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffsend: 0.2.38 -> 0.2.39
-Date: Mon, 25 Mar 2019 08:51:39 +0000
-Message-ID: <58237.merged.1553503899@nixpkgs.nixlore.dev>
-In-Reply-To: <58237@nixpkgs.nixlore.dev>
-References: <58237@nixpkgs.nixlore.dev>
+Subject: Re: ocaml4.06.1-re2-0.11.0 installation fails on macOS
+Date: Mon, 25 Mar 2019 09:14:30 +0000
+Message-ID: <58178.c476112260@nixpkgs.nixlore.dev>
+In-Reply-To: <58178@nixpkgs.nixlore.dev>
+References: <58178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58237
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58178#issuecomment-476112260
+X-GitHub-Login: anton-trunov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c8fd38a3ee9b7ad7a53eb455d9c672999e73eb23.
+@vbgl It doesn't seem to be an upstream bug, because I can install `0.11` with opam just fine.
+```shell
+$ opam info re2
+
+<><> re2: information on all versions <><><><><><><><><><><><><><><><><><><><><>
+name                   re2
+all-installed-versions v0.11.0
+...
+```
