@@ -1,38 +1,94 @@
-From: "artemist" <artemist@users.noreply.github.com>
+From: "Artemis Tosini" <me@artem.ist>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] jadx: init at 0.9.0
-Date: Mon, 25 Mar 2019 01:02:54 +0000
-Message-ID: <58232@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] jadx: init at 0.9.0
+Date: Mon, 25 Mar 2019 01:02:55 +0000
+Message-ID: <58232.patch.aaf14b7cb487@nixpkgs.nixlore.dev>
+In-Reply-To: <58232@nixpkgs.nixlore.dev>
+References: <58232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58232/commits/aaf14b7cb4877ac7659b6bfa6a6d69a7590c565a
 X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-jadx is a Java decompiler which is more modern than the current jd-gui and supports Android. It's an important part of my, and many other people's ,Android and Java reverse engineering toolkit
-
-###### Things done
-
-Create the new jadx package. If you would like me to replace occurrences of 'jadx-bin' with jadx or vice versa, I can do so.
-
-I made this package the existing binaries and scripts, as there are some rather annoying requirements about specific JARs to load into the classpath and variables to accept for compatibility. Additionally, I could not make a binary package because I had problems getting gradle to cache the compiler plugins necessary for build (using the same format as the jd-gui package). I could do this with an output sha256 on the main derivation and keep gradle in online mode, but that still seems very shady.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/jadx-bin/default.nix | 55 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 +
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/tools/security/jadx-bin/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58232
-base-commit: a8d0049b7be81d64f54f47e322750951f1c8fcb4
+diff --git a/pkgs/tools/security/jadx-bin/default.nix b/pkgs/tools/security/jadx-bin/default.nix
+new file mode 100644
+index 000000000000..d1c325869cdc
+--- /dev/null
++++ b/pkgs/tools/security/jadx-bin/default.nix
+@@ -0,0 +1,55 @@
++{ stdenv, fetchurl, makeWrapper, jre, unzip, makeDesktopItem }:
++
++let
++  version = "0.9.0";
++  name = "jadx-bin-${version}";
++
++
++  desktopItem = launcher: makeDesktopItem {
++    name = "jadx-gui";
++    exec = "${launcher} %F";
++    comment = "Java Decompiler";
++    desktopName = "jadx GUI";
++    genericName = "Java and Android Decompiler";
++    mimeType = "application/x-java-archive;application/x-java";
++    categories = "Development;Debugger;";
++  };
++
++  meta = with stdenv.lib; {
++    description = "Dex to Java decompiler";
++    homepage    = "https://github.com/skylot/jadx";
++    license     = licenses.asl20;
++    platforms   = platforms.unix;
++    maintainers = [ maintainers.artemist ];
++  };
++
++    src = fetchurl {
++      url    = "https://github.com/skylot/jadx/archive/v${version}/jadx-${version}.zip";
++      sha256 = "00yi5gfnz0zxkc4v405w5b8sg0x4xb2q5cai0v1gz2yzd7q9vx6j";
++    };
++
++    nativeBuildInputs = [ unzip makeWrapper ];
++
++    unpackCmd = "unzip -d jadx-${version} $curSrc"; # This would otherwise create multiple directories
++
++  origJadx = stdenv.mkDerivation rec {
++    inherit src name version nativeBuildInputs unpackCmd;
++
++    installPhase = ''
++      mkdir -p $out/bin $out/lib
++      cp lib/*.jar $out/lib
++      cp bin/jadx bin/jadx-gui $out/bin
++    '';
++  };
++
++in stdenv.mkDerivation rec {
++  inherit src name version meta nativeBuildInputs unpackCmd;
++
++  installPhase = ''
++    mkdir -p $out/bin
++    makeWrapper ${origJadx}/bin/jadx-gui $out/bin/jadx-gui \
++      --set JAVA_HOME ${jre.home}
++    makeWrapper ${origJadx}/bin/jadx $out/bin/jadx \
++      --set JAVA_HOME ${jre.home}
++  '';
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6ace5f7c99cb..d72dcfefbf25 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3614,6 +3614,8 @@ in
+ 
+   jade = callPackage ../tools/text/sgml/jade { };
+ 
++  jadx = callPackage ../tools/security/jadx-bin { };
++
+   jazzy = callPackage ../development/tools/jazzy { };
+ 
+   jd = callPackage ../development/tools/jd { };
