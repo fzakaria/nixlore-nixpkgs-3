@@ -1,54 +1,35 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libreoffice-srcs.nix: generate
-Date: Mon, 25 Mar 2019 04:02:43 +0000
-Message-ID: <58236.patch.2ffdcb1089ab@nixpkgs.nixlore.dev>
-In-Reply-To: <58236@nixpkgs.nixlore.dev>
-References: <58236@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ffsend: 0.2.38 -> 0.2.39
+Date: Mon, 25 Mar 2019 04:04:54 +0000
+Message-ID: <58237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58236/commits/2ffdcb1089ab3c575639d8a83da1e55844a0353a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58237
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../office/libreoffice/libreoffice-srcs.nix      | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+https://github.com/timvisee/ffsend/releases/tag/v0.2.39
 
-diff --git a/pkgs/applications/office/libreoffice/libreoffice-srcs.nix b/pkgs/applications/office/libreoffice/libreoffice-srcs.nix
-index e9eeacf63b52..fda975a9031a 100644
---- a/pkgs/applications/office/libreoffice/libreoffice-srcs.nix
-+++ b/pkgs/applications/office/libreoffice/libreoffice-srcs.nix
-@@ -56,11 +56,11 @@
-     md5name = "00b516f4704d4a7cb50a1d97e6e8e15b-bzip2-1.0.6.tar.gz";
-   }
-   {
--    name = "cairo-1.15.12.tar.xz";
--    url = "http://dev-www.libreoffice.org/src/cairo-1.15.12.tar.xz";
--    sha256 = "7623081b94548a47ee6839a7312af34e9322997806948b6eec421a8c6d0594c9";
-+    name = "cairo-1.16.0.tar.xz";
-+    url = "http://dev-www.libreoffice.org/src/cairo-1.16.0.tar.xz";
-+    sha256 = "5e7b29b3f113ef870d1e3ecf8adf21f923396401604bda16d44be45e66052331";
-     md5 = "";
--    md5name = "7623081b94548a47ee6839a7312af34e9322997806948b6eec421a8c6d0594c9-cairo-1.15.12.tar.xz";
-+    md5name = "5e7b29b3f113ef870d1e3ecf8adf21f923396401604bda16d44be45e66052331-cairo-1.16.0.tar.xz";
-   }
-   {
-     name = "libcdr-0.1.5.tar.xz";
-@@ -658,11 +658,11 @@
-     md5name = "cdd6cffdebcd95161a73305ec13fc7a78e9707b46ca9f84fb897cd5626df3824-openldap-2.4.45.tgz";
-   }
-   {
--    name = "openssl-1.0.2p.tar.gz";
--    url = "http://dev-www.libreoffice.org/src/openssl-1.0.2p.tar.gz";
--    sha256 = "50a98e07b1a89eb8f6a99477f262df71c6fa7bef77df4dc83025a2845c827d00";
-+    name = "openssl-1.0.2r.tar.gz";
-+    url = "http://dev-www.libreoffice.org/src/openssl-1.0.2r.tar.gz";
-+    sha256 = "ae51d08bba8a83958e894946f15303ff894d75c2b8bbd44a852b64e3fe11d0d6";
-     md5 = "";
--    md5name = "50a98e07b1a89eb8f6a99477f262df71c6fa7bef77df4dc83025a2845c827d00-openssl-1.0.2p.tar.gz";
-+    md5name = "ae51d08bba8a83958e894946f15303ff894d75c2b8bbd44a852b64e3fe11d0d6-openssl-1.0.2r.tar.gz";
-   }
-   {
-     name = "liborcus-0.14.1.tar.gz";
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58237
+base-commit: ce14509f4acdeffded9be0e7546fc8c233666f42
