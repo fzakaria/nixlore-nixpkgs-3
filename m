@@ -1,51 +1,45 @@
-From: "Max Wittig" <max.wittig@siemens.com>
+From: "nightkr" <nightkr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitlab-runner: 11.8.0 -> 11.9.0
-Date: Mon, 25 Mar 2019 14:23:25 +0000
-Message-ID: <58257.patch.f47bbb6dd63c@nixpkgs.nixlore.dev>
-In-Reply-To: <58257@nixpkgs.nixlore.dev>
-References: <58257@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildRustCrate: Fix `include` filter
+Date: Mon, 25 Mar 2019 14:27:18 +0000
+Message-ID: <58258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58257/commits/f47bbb6dd63ce2efa063846fa81f158e9b7a2758
-X-GitHub-Login: max-wittig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58258
+X-GitHub-Login: nightkr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../continuous-integration/gitlab-runner/default.nix      | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
-index f44e76c0b8e5..aa262fd54952 100644
---- a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
-+++ b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
-@@ -1,16 +1,16 @@
- { lib, buildGoPackage, fetchFromGitLab, fetchurl }:
- 
- let
--  version = "11.8.0";
-+  version = "11.9.0";
-   # Gitlab runner embeds some docker images these are prebuilt for arm and x86_64
-   docker_x86_64 = fetchurl {
-     url = "https://gitlab-runner-downloads.s3.amazonaws.com/v${version}/helper-images/prebuilt-x86_64.tar.xz";
--    sha256 = "1g9r0ny25r4iv7m5jf8fbfak4rhlcz7mm3x7mwwpmiyhnjbwz08s";
-+    sha256 = "1la4pkf8xp5h75dlvb6w7ijczrnci3bmbl77h3y4jicz555jjir3";
-   };
- 
-   docker_arm = fetchurl {
-     url = "https://gitlab-runner-downloads.s3.amazonaws.com/v${version}/helper-images/prebuilt-arm.tar.xz";
--    sha256 = "07xg46dl2d0scb7hqn5gcg3g4icr28z03n3q2rgqckn4782ha2s1";
-+    sha256 = "1axn34aqa17yk2c2vy73fb8ab3nc3021dzj0vk95qificlmj3par";
-   };
- in
- buildGoPackage rec {
-@@ -29,7 +29,7 @@ buildGoPackage rec {
-     owner = "gitlab-org";
-     repo = "gitlab-runner";
-     rev = "v${version}";
--    sha256 = "0jvhlcxlxpam2hr9gh0zcjgl04is3rm0lkm94v4m6wk9yxknx3wp";
-+    sha256 = "1b4r83glx0n3l060k33s397dw5dpajlxb880yzwsb11hvc6cs39h";
-   };
- 
-   patches = [ ./fix-shell-path.patch ];
+buildRustCrate has a handy `include` helper, that only imports those whitelisted
+files and folders to the store.
+
+However, the function's matching logic is broken and includes all files,
+regardless of whether or not they're whitelisted, as long as the whitelist
+contains at least one name (regardless of whether that name exists). This is
+because it doesn't take into account that
+`lib.strings.removePrefix "foo" "bar" == "bar"` (that is, paths that don't match
+the prefix are passed straight through).
+
+I've tested that `include` now does what you'd expect, but not that packages actually used it correctly in the first place.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58258
+base-commit: 072adccff7585b62b9ed74c08fe3cab0b117ed63
