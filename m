@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.dnslib: init at 0.9.9
-Date: Mon, 25 Mar 2019 07:57:59 +0000
-Message-ID: <57101.merged.1553500679@nixpkgs.nixlore.dev>
-In-Reply-To: <57101@nixpkgs.nixlore.dev>
-References: <57101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] citrix_receiver: remove old versions
+Date: Mon, 25 Mar 2019 10:45:16 +0000
+Message-ID: <57394.c476142408@nixpkgs.nixlore.dev>
+In-Reply-To: <57394@nixpkgs.nixlore.dev>
+References: <57394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57101
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57394#issuecomment-476142408
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6beffff7974400bc2c0583d8329485e1cfdcab2d.
+Pinging @obadz. It would be great to have this in the 19.03 release :)
