@@ -1,27 +1,21 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iputils: 20180629 -> 20190324
-Date: Mon, 25 Mar 2019 15:15:49 +0000
-Message-ID: <58215.rc268693657@nixpkgs.nixlore.dev>
-In-Reply-To: <58215.rc268669803@nixpkgs.nixlore.dev>
-References: <58215@nixpkgs.nixlore.dev> <58215.rc268669803@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 64: go-1.12: 2 advisories
+Date: Mon, 25 Mar 2019 15:16:08 +0000
+Message-ID: <58265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58215#discussion_r268693657
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58265
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/iputils/default.nix b/pkgs/os-specific/linux/iputils/default.nix
-> @@ -21,63 +23,33 @@ in stdenv.mkDerivation {
-> [...]
-> -    substituteInPlace doc/custom-man.xsl \
-> -      --replace "http://docbook.sourceforge.net/release/xsl/current/manpages/docbook.xsl" "${docbook_xsl}/xml/xsl/docbook/manpages/docbook.xsl"
-> -    for xmlFile in doc/*.xml; do
-> -      substituteInPlace $xmlFile \
-> -        --replace "http://www.oasis-open.org/docbook/xml/4.4/docbookx.dtd" "${docbook_xml_dtd_44}/xml/dtd/docbook/docbookx.dtd"
-> +    for file in doc/custom-man.xsl doc/meson.build; do
-> +      substituteInPlace $file \
-> +        --replace "http://docbook.sourceforge.net/release/xsl/current/manpages/docbook.xsl" "${docbook_xsl}/xml/xsl/docbook/manpages/docbook.xsl"
+[search](https://search.nix.gsc.io/?q=go&i=fosho&repos=nixos-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=go+in%3Apath&type=Code)
 
-Awesome, I wasn't aware of this - thanks :)
+* [x] [CVE-2018-17075](https://nvd.nist.gov/vuln/detail/CVE-2018-17075) (nixos-unstable)
+* [x] [CVE-2019-9634](https://nvd.nist.gov/vuln/detail/CVE-2019-9634) (nixos-unstable)
+
+Scanned versions: nixos-unstable: 373488e6f4c. May contain false positives.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/58265
