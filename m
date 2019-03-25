@@ -1,8 +1,8 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] evince: enable all backends
-Date: Mon, 25 Mar 2019 18:00:37 +0000
-Message-ID: <58277.closed.1553536837@nixpkgs.nixlore.dev>
+Date: Mon, 25 Mar 2019 18:00:49 +0000
+Message-ID: <58277.reopened.1553536849@nixpkgs.nixlore.dev>
 In-Reply-To: <58277@nixpkgs.nixlore.dev>
 References: <58277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
