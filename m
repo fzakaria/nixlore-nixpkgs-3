@@ -1,27 +1,19 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libcaca: make x11 optional, disabled on darwin
-Date: Mon, 25 Mar 2019 00:32:43 +0000
-Message-ID: <57687.rc268462758@nixpkgs.nixlore.dev>
-In-Reply-To: <57687.rc268452217@nixpkgs.nixlore.dev>
-References: <57687@nixpkgs.nixlore.dev> <57687.rc268452217@nixpkgs.nixlore.dev>
+Date: Mon, 25 Mar 2019 00:33:47 +0000
+Message-ID: <57687.r218112632@nixpkgs.nixlore.dev>
+In-Reply-To: <57687@nixpkgs.nixlore.dev>
+References: <57687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57687#discussion_r268462758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57687#pullrequestreview-218112632
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libcaca/default.nix b/pkgs/development/libraries/libcaca/default.nix
-> @@ -13,8 +15,16 @@ stdenv.mkDerivation rec {
-> [...]
->  
-> -  propagatedBuildInputs = [ ncurses zlib imlib2 pkgconfig libX11 ]
-> -   ++ stdenv.lib.optional stdenv.isDarwin libXext;
-> +  configureFlags = [
-> +    (if x11Support then "--enable-x11" else "--disable-x11")
-> +    ];
-> +
-> +  NIX_CFLAGS_COMPILE = stdenv.lib.optional (!x11Support) "-DX_DISPLAY_MISSING";
+Approved.
 
-Without digging into that much deeper I'm happy with that answer then. Thanks!
+LGTM :+1:
+
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>
