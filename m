@@ -1,15 +1,31 @@
-From: "AMDphreak" <AMDphreak@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to add a user to the sudoers
-Date: Mon, 11 Feb 2019 10:10:27 +0000
-Message-ID: <19283.c462274637@nixpkgs.nixlore.dev>
-In-Reply-To: <19283@nixpkgs.nixlore.dev>
-References: <19283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] dunst service: init [wip, stalled]
+Date: Mon, 25 Mar 2019 20:26:33 +0000
+Message-ID: <19183.rc268835607@nixpkgs.nixlore.dev>
+In-Reply-To: <19183.patch.4ec2309bc762@nixpkgs.nixlore.dev>
+References: <19183@nixpkgs.nixlore.dev> <19183.patch.4ec2309bc762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19283#issuecomment-462274637
-X-GitHub-Login: AMDphreak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19183#discussion_r268835607
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding a "wheel" group in the user declaration failed to create the "wheel" group during `nixos-rebuild build`.
+> diff --git a/nixos/modules/services/desktops/dunst.nix b/nixos/modules/services/desktops/dunst.nix
+> @@ -0,0 +1,457 @@
+> [...]
+> +  };
+> +
+> +
+> +###### implementation
+> +
+> +  config = mkIf cfg.enable {
+> +    environment.systemPackages = [ pkgs.dunst ];
+> +    systemd.user.services.dunst = {
+
+I'm curious, is this systemd service actually used for you? If you are in an X session with a running dunst, and run
+```console
+$ systemctl --user status dunst.service
+```
+does it show as active or inactive? I suspect it will show inactive since this is something I've been having difficulties with in Home Manager.
