@@ -1,35 +1,36 @@
-From: "neonfuz" <neonfuz@users.noreply.github.com>
+From: "Sage Raflik" <neonfuz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gogs: fixed buildtime tags bug
-Date: Mon, 25 Mar 2019 20:47:08 +0000
-Message-ID: <58290@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Fixed gogs bug pertaining to passing tags
+Date: Mon, 25 Mar 2019 20:47:09 +0000
+Message-ID: <58290.patch.a03e461b5fd2@nixpkgs.nixlore.dev>
+In-Reply-To: <58290@nixpkgs.nixlore.dev>
+References: <58290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58290/commits/a03e461b5fd2045e6e7b434bb6d4361b7ad0280e
 X-GitHub-Login: neonfuz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The way the nix expression was previously written, enabling PAM would disable Sqlite because later -tags override earlier -tags. This change separates out the -tags and the actual array of tags, fixing the bug.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/version-management/gogs/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58290
-base-commit: 7be93a4ca75076e4b9b15b0dea9c0c508af0b7ec
+diff --git a/pkgs/applications/version-management/gogs/default.nix b/pkgs/applications/version-management/gogs/default.nix
+index 238540a1c981..0587bc9af767 100644
+--- a/pkgs/applications/version-management/gogs/default.nix
++++ b/pkgs/applications/version-management/gogs/default.nix
+@@ -27,8 +27,11 @@ buildGoPackage rec {
+   nativeBuildInputs = [ makeWrapper ]
+     ++ optional pamSupport pam;
+ 
+-  buildFlags = optional sqliteSupport "-tags sqlite"
+-    ++ optional pamSupport "-tags pam";
++  buildFlags = "-tags";
++
++  buildFlagsArray =
++    (  optional sqliteSupport "sqlite"
++    ++ optional pamSupport "pam");
+ 
+   outputs = [ "bin" "out" "data" ];
+ 
