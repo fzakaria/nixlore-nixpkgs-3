@@ -1,22 +1,34 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] evince: enable all backends
-Date: Mon, 25 Mar 2019 21:48:51 +0000
-Message-ID: <58277.rc268866434@nixpkgs.nixlore.dev>
-In-Reply-To: <58277.rc268859549@nixpkgs.nixlore.dev>
-References: <58277@nixpkgs.nixlore.dev> <58277.rc268859549@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] linux_testing_bcachefs,bcachefs-tools: 2019-04-04
+Date: Mon, 25 Mar 2019 21:48:57 +0000
+Message-ID: <58296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58277#discussion_r268866434
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58296
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-3/core/evince/default.nix b/pkgs/desktops/gnome-3/core/evince/default.nix
-> @@ -66,13 +84,30 @@ stdenv.mkDerivation rec {
->      libsecret
->      librsvg
->      adwaita-icon-theme
-> +    dbus
+Only tested `bcachefs-tools`.
+###### Motivation for this change
 
-`glib` based apps usually rely on its `gdbus` implementation instead of `libdbus`. I would only expect `dbus-1` to be needed for finding the service directory. And apparently it [is](https://gitlab.gnome.org/GNOME/evince/blob/78a97647a293bdb989b8419bb301f87298a89ca8/meson.build#L185). Can we add a comment stating so?
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58296
+base-commit: 2014975789995e8e275e22d02b422c0a632f6d3f
