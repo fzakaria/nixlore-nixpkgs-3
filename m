@@ -1,41 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iputils: 20180629 -> 20190324
-Date: Mon, 25 Mar 2019 11:13:35 +0000
-Message-ID: <58215.rc268590673@nixpkgs.nixlore.dev>
-In-Reply-To: <58215.rc268455017@nixpkgs.nixlore.dev>
-References: <58215@nixpkgs.nixlore.dev> <58215.rc268455017@nixpkgs.nixlore.dev>
+Subject: Re: ocaml4.06.1-re2-0.11.0 installation fails on macOS
+Date: Mon, 25 Mar 2019 11:14:32 +0000
+Message-ID: <58178.c476152219@nixpkgs.nixlore.dev>
+In-Reply-To: <58178@nixpkgs.nixlore.dev>
+References: <58178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58215#discussion_r268590673
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58178#issuecomment-476152219
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/iputils/default.nix b/pkgs/os-specific/linux/iputils/default.nix
-> @@ -21,46 +22,31 @@ in stdenv.mkDerivation {
-> [...]
-> +  nativeBuildInputs = [ meson ninja pkgconfig gettext libxslt.bin ];
->    buildInputs = [ libcap nettle ]
->      ++ optional (!stdenv.hostPlatform.isMusl) libidn2
->      ++ optional withNinfod openssl; # TODO: Build with nettle
->  
-> -  buildFlags = "man all" + optionalString withNinfod " ninfod";
-> -
-> +  # TODO: Use meson (and add systemd)
-
-Yes, it is not required anymore but I initially decided to keep it to avoid installing the following files:
-```
-│ +etc
-│ +etc/systemd
-│ +etc/systemd/system
-│ +etc/systemd/system/ninfod.service
-│ +etc/systemd/system/rarpd@.service
-│ +etc/systemd/system/rdisc@.service
-│ +sbin
-│ +share/locale
-│ +share/locale/ja
-│ +share/locale/ja/LC_MESSAGES
-│ +share/locale/ja/LC_MESSAGES/iputils.mo
-```
-But we should probably stick to the upstream defaults.
+Try using `cc` instead.
