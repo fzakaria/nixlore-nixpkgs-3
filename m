@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "L-as" <L-as@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ctrtool: init at 0.15
-Date: Mon, 25 Mar 2019 01:44:49 +0000
-Message-ID: <56402.r207921032@nixpkgs.nixlore.dev>
-In-Reply-To: <56402@nixpkgs.nixlore.dev>
-References: <56402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Rust Cross Compilation (1.32.0)
+Date: Mon, 25 Mar 2019 08:52:46 +0000
+Message-ID: <56540.c476105469@nixpkgs.nixlore.dev>
+In-Reply-To: <56540@nixpkgs.nixlore.dev>
+References: <56540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56402#pullrequestreview-207921032
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56540#issuecomment-476105469
+X-GitHub-Login: L-as
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Will this allow cross-compiling to Windows targets?
