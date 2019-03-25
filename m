@@ -1,27 +1,25 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "illegalprime" <illegalprime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang: cross compile support
-Date: Mon, 25 Mar 2019 19:11:57 +0000
-Message-ID: <58042.rc268808462@nixpkgs.nixlore.dev>
-In-Reply-To: <58042.rc268059599@nixpkgs.nixlore.dev>
-References: <58042@nixpkgs.nixlore.dev> <58042.rc268059599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmodbus: fix for cross compilation
+Date: Mon, 25 Mar 2019 19:17:15 +0000
+Message-ID: <57824.rc268810344@nixpkgs.nixlore.dev>
+In-Reply-To: <57824.rc268420065@nixpkgs.nixlore.dev>
+References: <57824@nixpkgs.nixlore.dev> <57824.rc268420065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58042#discussion_r268808462
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57824#discussion_r268810344
+X-GitHub-Login: illegalprime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/erlang/generic-builder.nix b/pkgs/development/interpreters/erlang/generic-builder.nix
-> @@ -41,14 +42,24 @@ let
-> [...]
-> -  nativeBuildInputs = [ autoreconfHook makeWrapper perl gnum4 libxslt libxml2 ];
-> +  nativeBuildInputs = [
-> +    buildPackages.autoreconfHook
-> +    buildPackages.makeWrapper
-> +    buildPackages.perl
-> +    buildPackages.gnum4
-> +    buildPackages.libxslt
-> +    buildPackages.libxml2
+> diff --git a/pkgs/development/libraries/libmodbus/default.nix b/pkgs/development/libraries/libmodbus/default.nix
+> @@ -8,6 +8,11 @@ stdenv.mkDerivation rec {
+>      sha256 = "0drnil8bzd4n4qb0wv3ilm9zvypxvwmzd65w96d6kfm7x6q65j68";
+>    };
+>  
+> +  preConfigure = ''
+> +    export ac_cv_func_malloc_0_nonnull=yes
+> +    export ac_cv_func_realloc_0_nonnull=yes
+> +  '';
 
-What is the error?
+yup, you were right!
