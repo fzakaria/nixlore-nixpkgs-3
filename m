@@ -1,35 +1,42 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ponyc: 0.27.0 -> 0.28.0
-Date: Mon, 25 Mar 2019 01:28:29 +0000
-Message-ID: <58235@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ponyc: 0.27.0 -> 0.28.0
+Date: Mon, 25 Mar 2019 01:28:30 +0000
+Message-ID: <58235.patch.ee2beac08488@nixpkgs.nixlore.dev>
+In-Reply-To: <58235@nixpkgs.nixlore.dev>
+References: <58235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58235/commits/ee2beac084882ddb4256e6add534a332be584e58
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://www.ponylang.io/blog/2019/03/0.28.0-released/
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/ponyc/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58235
-base-commit: 60e2d2ce2bd8c36c6e6f5152bea2d78ebab58f8b
+diff --git a/pkgs/development/compilers/ponyc/default.nix b/pkgs/development/compilers/ponyc/default.nix
+index 767eafc456c0..749fbcc2fafb 100644
+--- a/pkgs/development/compilers/ponyc/default.nix
++++ b/pkgs/development/compilers/ponyc/default.nix
+@@ -2,14 +2,14 @@
+   cc ? stdenv.cc, lto ? !stdenv.isDarwin }:
+ 
+ stdenv.mkDerivation ( rec {
+-  name = "ponyc-${version}";
+-  version = "0.27.0";
++  pname = "ponyc";
++  version = "0.28.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ponylang";
+-    repo = "ponyc";
++    repo = pname;
+     rev = version;
+-    sha256 = "11vdfvv9xirfi92y7zza9pqimfx33w74vw7rg5n7l60qqc8y2cla";
++    sha256 = "011qxhiq75j6d37ws4nb6a8bdfw2cvlcsb2fgdkn1hx2xb81h6wc";
+   };
+ 
+   buildInputs = [ llvm makeWrapper which ];
