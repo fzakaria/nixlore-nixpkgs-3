@@ -1,29 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] top-level: Create `pkgs{Build,Host,Target}{Build,Host,Target}`
-Date: Mon, 25 Mar 2019 21:49:32 +0000
-Message-ID: <57611.rc268866644@nixpkgs.nixlore.dev>
-In-Reply-To: <57611.rc268841114@nixpkgs.nixlore.dev>
-References: <57611@nixpkgs.nixlore.dev> <57611.rc268841114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcos-xfce-edition: init at 8d90e10
+Date: Mon, 25 Mar 2019 21:50:09 +0000
+Message-ID: <57917.c476391320@nixpkgs.nixlore.dev>
+In-Reply-To: <57917@nixpkgs.nixlore.dev>
+References: <57917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57611#discussion_r268866644
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57917#issuecomment-476391320
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv.xml b/doc/stdenv.xml
-> @@ -222,9 +222,10 @@ genericBuild
-> [...]
->     But even if one is not cross compiling, the platforms imply whether or not
->     the dependency is needed at run-time or build-time, a concept that makes
-> -   perfect sense outside of cross compilation. For now, the run-time/build-time
-> -   distinction is just a hint for mental clarity, but in the future it perhaps
-> -   could be enforced.
-> +   perfect sense outside of cross compilation. By default, the
-> +   run-time/build-time distinction is just a hint for mental clarity, but with
-> +   <varname>strictDeps</varname> set it is somewhat enforced even in the native
+> https://www.xfce-look.org/p/1279806/
 
-```suggestion
-   <varname>strictDeps</varname> set it is mostly enforced even in the native
-```
+It seems that this link (which is about McOS-MJV-Dark-XFCE-Edition) is not for the theme being packaged.
