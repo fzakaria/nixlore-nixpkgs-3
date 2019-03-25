@@ -1,15 +1,16 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "LinArcX" <LinArcX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.hfsevents fails to build on darwin
-Date: Mon, 25 Mar 2019 13:05:43 +0000
-Message-ID: <58028.c476187377@nixpkgs.nixlore.dev>
-In-Reply-To: <58028@nixpkgs.nixlore.dev>
-References: <58028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] persepolis: init at 3.1.0
+Date: Mon, 25 Mar 2019 14:09:02 +0000
+Message-ID: <58051.c476213267@nixpkgs.nixlore.dev>
+In-Reply-To: <58051@nixpkgs.nixlore.dev>
+References: <58051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58028#issuecomment-476187377
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58051#issuecomment-476213267
+X-GitHub-Login: LinArcX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@srhb, I don't think we'll re-generate `hackage-packages.nix` on the release branch any time soon, so manually submitted changes there are probably the way to go. I might do a complete update at some point in the future, but I can't say for sure. Updating a branch that's supposed to be stable is a lot of work.
+Nice. Also I've tested it in i3. Without any problems. 
+So what is next step? :)
