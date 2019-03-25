@@ -1,78 +1,50 @@
-From: "danbst" <abcz2.uprola@gmail.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgsMusl, pkgsi686Linux, pkgsStatic: fix infinite recursion with overlays
-Date: Mon, 25 Mar 2019 09:17:31 +0000
-Message-ID: <58246.patch.f72903864d5e@nixpkgs.nixlore.dev>
-In-Reply-To: <58246@nixpkgs.nixlore.dev>
-References: <58246@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zbar: 0.10 -> 0.22 (new upstream)
+Date: Mon, 25 Mar 2019 09:26:59 +0000
+Message-ID: <58247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58246/commits/f72903864d5e2be87bb532a516ee8d52c034a9fc
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58247
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Consider example:
+###### Motivation for this change
 
-$ nix-instantiate ./nixos -A system --arg configuration '
-    {
-      boot.isContainer = true;
-      nixpkgs.overlays = [ (self: super: {
-        nix = self.pkgsStatic.nix;
-      }) ];
-    }'
+The original upstream at http://zbar.sourceforge.net/ has not produced a
+new release or a new commit on their repository in about 7 years. Most
+distros (Debian, Gentoo, Arch, ...) have switched already to the more
+maintained fork at https://github.com/mchehab/zbar
 
-When resolving package through overlays, we figure out that
+Update dependencies from qt4 to qt5, reducing "electrum" closure size in
+the process (now only depends on one Qt version).
+```
+$ nix path-info -Sh /nix/store/1vr26j7z8bdg4d5diln6gzpdrfgaxf26-electrum-3.3.4  # old
+/nix/store/1vr26j7z8bdg4d5diln6gzpdrfgaxf26-electrum-3.3.4         1.4G
+$ nix path-info -Sh /nix/store/mngfcgfhak1lg3zflw45b6fxkc3l7pzy-electrum-3.3.4  # new
+/nix/store/mngfcgfhak1lg3zflw45b6fxkc3l7pzy-electrum-3.3.4         1.2G
+```
+Tested with zbarcam-gtk, zbarcam-qt, and electrum's QR code features (generation & scanning).
 
-  nix == self.pkgsStatic.nix
-  =>
-  nix == (import <nixpkgs> { inherit overlays; }).nix
-  =>
-  nix == (import <nixpkgs> { overlays = [(self: super: { nix = self.pkgsStatic.nix; })];}).nix
+FYI @7c6f434c current zbar maintainer (added myself to the list at the same time)
 
-and we enter infinite recursion of nixpkgs evaluations.
+###### Things done
 
-The proper fix should terminate recursion by assigning self fixpoint
-to inner custom package set. But I get infinite recursion somehow, so
-I use `super`. It is less correct modulo deep custom overrides, but behaves
-correctly for simple cases and doesn't OOM evaluator.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Fixes https://github.com/NixOS/nixpkgs/issues/57984
 ---
- pkgs/top-level/stage.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
-index 0ee5c25b0101..357ca5246c93 100644
---- a/pkgs/top-level/stage.nix
-+++ b/pkgs/top-level/stage.nix
-@@ -135,6 +135,9 @@ let
-     # default GNU libc on Linux systems. Non-Linux systems are not
-     # supported.
-     pkgsMusl = if stdenv.hostPlatform.isLinux then nixpkgsFun {
-+      overlays = [ (self': super': {
-+        pkgsMusl = super';
-+      })] ++ overlays;
-       ${if stdenv.hostPlatform == stdenv.buildPlatform
-         then "localSystem" else "crossSystem"} = {
-         parsed = stdenv.hostPlatform.parsed // {
-@@ -151,6 +154,9 @@ let
-     # All packages built for i686 Linux.
-     # Used by wine, firefox with debugging version of Flash, ...
-     pkgsi686Linux = if stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86 then nixpkgsFun {
-+      overlays = [ (self': super': {
-+        pkgsi686Linux = super';
-+      })] ++ overlays;
-       ${if stdenv.hostPlatform == stdenv.buildPlatform
-         then "localSystem" else "crossSystem"} = {
-         parsed = stdenv.hostPlatform.parsed // {
-@@ -176,6 +182,9 @@ let
-     # Fully static packages.
-     # Currently uses Musl on Linux (couldn’t get static glibc to work).
-     pkgsStatic = nixpkgsFun ({
-+      overlays = [ (self': super': {
-+        pkgsStatic = super';
-+      })] ++ overlays;
-       crossOverlays = [ (import ./static.nix) ];
-     } // lib.optionalAttrs stdenv.hostPlatform.isLinux {
-       crossSystem = {
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58247
+base-commit: 7c9e225d89c4653119708fcf6565de1d40035489
