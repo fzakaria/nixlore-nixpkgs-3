@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "carlosdagos" <carlosdagos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Rust Cross Compilation (1.32.0)
-Date: Mon, 25 Mar 2019 18:03:18 +0000
-Message-ID: <56540.c476313795@nixpkgs.nixlore.dev>
-In-Reply-To: <56540@nixpkgs.nixlore.dev>
-References: <56540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] minetime: init at 1.4.12
+Date: Mon, 25 Mar 2019 22:38:07 +0000
+Message-ID: <56259.c476404537@nixpkgs.nixlore.dev>
+In-Reply-To: <56259@nixpkgs.nixlore.dev>
+References: <56259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56540#issuecomment-476313795
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56259#issuecomment-476404537
+X-GitHub-Login: carlosdagos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm very close on https://github.com/NixOS/nixpkgs/pull/57611/files (just need some final review of manual changes). Would you mind waiting a tiny bit longer for that to be done, and then I'll rebase this?
+Thanks for adding this one @dtzWill. Really looking forward to it getting merged :)
