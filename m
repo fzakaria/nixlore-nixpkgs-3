@@ -1,15 +1,15 @@
-From: "qolii" <qolii@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] systemd: 239.20190219 -> 241.20190221
-Date: Sun, 24 Mar 2019 00:32:57 +0000
-Message-ID: <56184.c475916934@nixpkgs.nixlore.dev>
-In-Reply-To: <56184@nixpkgs.nixlore.dev>
-References: <56184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cypress: init at 3.1.5
+Date: Mon, 25 Mar 2019 00:45:38 +0000
+Message-ID: <56387.c476019534@nixpkgs.nixlore.dev>
+In-Reply-To: <56387@nixpkgs.nixlore.dev>
+References: <56387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56184#issuecomment-475916934
-X-GitHub-Login: qolii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56387#issuecomment-476019534
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @andir! If only I'd known about `snapshot.debian.org`. Your change seems like a good idea.
+@acyuta108 Do you have interest in adapting the code from @erosennin as described in the discourse discussion? I think it would be great to get cypress packaged for NixOS.
