@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [19.03] fix containers ipv6
-Date: Mon, 25 Mar 2019 18:24:10 +0000
-Message-ID: <58211.merged.1553538250@nixpkgs.nixlore.dev>
-In-Reply-To: <58211@nixpkgs.nixlore.dev>
-References: <58211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazygit: 0.5 -> 0.7.2
+Date: Mon, 25 Mar 2019 18:29:03 +0000
+Message-ID: <58253.merged.1553538543@nixpkgs.nixlore.dev>
+In-Reply-To: <58253@nixpkgs.nixlore.dev>
+References: <58253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58211
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58253
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.03 as 8916ac01a31d70fbea56abaa5081d70360d36500.
+Merged into master as 9e693a074d0c725f575742d7b2b7318cc7ec6dee.
