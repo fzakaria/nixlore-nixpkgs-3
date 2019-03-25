@@ -1,61 +1,54 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libreoffice-fresh: 6.2.1.2 -> 6.2.2.2
-Date: Mon, 25 Mar 2019 04:02:42 +0000
-Message-ID: <58236.patch.f9da020790ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libreoffice-srcs.nix: generate
+Date: Mon, 25 Mar 2019 04:02:43 +0000
+Message-ID: <58236.patch.2ffdcb1089ab@nixpkgs.nixlore.dev>
 In-Reply-To: <58236@nixpkgs.nixlore.dev>
 References: <58236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58236/commits/f9da020790edcad407f4882bb006214650618f99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58236/commits/2ffdcb1089ab3c575639d8a83da1e55844a0353a
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/libreoffice/default-primary-src.nix | 4 ++--
- pkgs/applications/office/libreoffice/default.nix             | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ .../office/libreoffice/libreoffice-srcs.nix      | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/office/libreoffice/default-primary-src.nix b/pkgs/applications/office/libreoffice/default-primary-src.nix
-index f5fc705eed4c..9c14ffdbbfdd 100644
---- a/pkgs/applications/office/libreoffice/default-primary-src.nix
-+++ b/pkgs/applications/office/libreoffice/default-primary-src.nix
-@@ -3,7 +3,7 @@
- rec {
-   major = "6";
-   minor = "2";
--  patch = "1";
-+  patch = "2";
-   tweak = "2";
- 
-   subdir = "${major}.${minor}.${patch}";
-@@ -12,6 +12,6 @@ rec {
- 
-   src = fetchurl {
-     url = "https://download.documentfoundation.org/libreoffice/src/${subdir}/libreoffice-${version}.tar.xz";
--    sha256 = "0p2r48n27v5ifbj3cb9bs38nb6699awmdqx4shy1c6p28b24y78f";
-+    sha256 = "0s8zwc2bp1zs7hvyhjz0hpb8w97jm0cdb179p56z7svvmald6fmq";
-   };
- }
-diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
-index e373377da055..a7f24fdf1f38 100644
---- a/pkgs/applications/office/libreoffice/default.nix
-+++ b/pkgs/applications/office/libreoffice/default.nix
-@@ -48,14 +48,14 @@ let
- 
-     translations = fetchSrc {
-       name = "translations";
--      sha256 = "180d4rrzb3lq7g2w7x512fn8chfkjg4ld20ikrj6hkg11kj4hbmy";
-+      sha256 = "0i8pmgdm0i6klb06s3nwad9xz4whbvb5mjjqjqvl6fh0flk6zs1p";
-     };
- 
-     # TODO: dictionaries
- 
-     help = fetchSrc {
-       name = "help";
--      sha256 = "06fgd5jkqqbvskyj1ywmsmb4crsj064s8r45nrv0r8j6ydn0hi1l";
-+      sha256 = "14hd6rnq9316p78zharqznps80mxxwz3n80zm15cpj3xg3dr57v1";
-     };
- 
-   };
+diff --git a/pkgs/applications/office/libreoffice/libreoffice-srcs.nix b/pkgs/applications/office/libreoffice/libreoffice-srcs.nix
+index e9eeacf63b52..fda975a9031a 100644
+--- a/pkgs/applications/office/libreoffice/libreoffice-srcs.nix
++++ b/pkgs/applications/office/libreoffice/libreoffice-srcs.nix
+@@ -56,11 +56,11 @@
+     md5name = "00b516f4704d4a7cb50a1d97e6e8e15b-bzip2-1.0.6.tar.gz";
+   }
+   {
+-    name = "cairo-1.15.12.tar.xz";
+-    url = "http://dev-www.libreoffice.org/src/cairo-1.15.12.tar.xz";
+-    sha256 = "7623081b94548a47ee6839a7312af34e9322997806948b6eec421a8c6d0594c9";
++    name = "cairo-1.16.0.tar.xz";
++    url = "http://dev-www.libreoffice.org/src/cairo-1.16.0.tar.xz";
++    sha256 = "5e7b29b3f113ef870d1e3ecf8adf21f923396401604bda16d44be45e66052331";
+     md5 = "";
+-    md5name = "7623081b94548a47ee6839a7312af34e9322997806948b6eec421a8c6d0594c9-cairo-1.15.12.tar.xz";
++    md5name = "5e7b29b3f113ef870d1e3ecf8adf21f923396401604bda16d44be45e66052331-cairo-1.16.0.tar.xz";
+   }
+   {
+     name = "libcdr-0.1.5.tar.xz";
+@@ -658,11 +658,11 @@
+     md5name = "cdd6cffdebcd95161a73305ec13fc7a78e9707b46ca9f84fb897cd5626df3824-openldap-2.4.45.tgz";
+   }
+   {
+-    name = "openssl-1.0.2p.tar.gz";
+-    url = "http://dev-www.libreoffice.org/src/openssl-1.0.2p.tar.gz";
+-    sha256 = "50a98e07b1a89eb8f6a99477f262df71c6fa7bef77df4dc83025a2845c827d00";
++    name = "openssl-1.0.2r.tar.gz";
++    url = "http://dev-www.libreoffice.org/src/openssl-1.0.2r.tar.gz";
++    sha256 = "ae51d08bba8a83958e894946f15303ff894d75c2b8bbd44a852b64e3fe11d0d6";
+     md5 = "";
+-    md5name = "50a98e07b1a89eb8f6a99477f262df71c6fa7bef77df4dc83025a2845c827d00-openssl-1.0.2p.tar.gz";
++    md5name = "ae51d08bba8a83958e894946f15303ff894d75c2b8bbd44a852b64e3fe11d0d6-openssl-1.0.2r.tar.gz";
+   }
+   {
+     name = "liborcus-0.14.1.tar.gz";
