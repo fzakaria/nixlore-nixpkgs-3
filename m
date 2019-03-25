@@ -1,49 +1,27 @@
-From: "Bas van Dijk" <v.dijk.bas@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/13] nixos/doc: add Prometheus stateDir handling to rl-1909.xml
-Date: Mon, 25 Mar 2019 13:46:18 +0000
-Message-ID: <58255.patch.b423b73adc8c@nixpkgs.nixlore.dev>
-In-Reply-To: <58255@nixpkgs.nixlore.dev>
-References: <58255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iputils: 20180629 -> 20190324
+Date: Mon, 25 Mar 2019 13:55:50 +0000
+Message-ID: <58224.rc268651541@nixpkgs.nixlore.dev>
+In-Reply-To: <58224.rc268454803@nixpkgs.nixlore.dev>
+References: <58224@nixpkgs.nixlore.dev> <58224.rc268454803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58255/commits/b423b73adc8cb0d8ea815ad46de20fdb6fc266b5
-X-GitHub-Login: jbgi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58224#discussion_r268651541
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-1909.xml | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/os-specific/linux/iputils/default.nix b/pkgs/os-specific/linux/iputils/default.nix
+> @@ -21,62 +19,33 @@ in stdenv.mkDerivation {
+> [...]
+> +  '' +
+> +    # I don't know what's going on but docbook5 examples don't have `xmlns:db`
+> +    # and I found that dropping the `:db` part fixes manpage generation,
+> +    # especially by removing space/indent issues that were ugly but also
+> +    # managed to adds spaces before the command char ('.') resulting
+> +    # in raw groff commands in the output :/.
+> +  ''
+> +    sed -i 's,xmlns:db,xmlns,' doc/*xml
 
-diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
-index 40203904f479..7fa322bb462c 100644
---- a/nixos/doc/manual/release-notes/rl-1909.xml
-+++ b/nixos/doc/manual/release-notes/rl-1909.xml
-@@ -66,12 +66,22 @@
- 
-   <itemizedlist>
-    <listitem>
-+    <para>
-+      The directory where Prometheus will store its metric data is now
-+      managed by systemd's StateDirectory mechanism. It still defaults
-+      to <literal>/var/lib/prometheus</literal>.
-+    </para>
-+    <para>
-+      Its location can be specified by the new
-+      <option>services.prometheus.stateDir</option> option which
-+      defaults to <literal>prometheus</literal>. Note that this should
-+      be a directory relative to <literal>/var/lib/</literal>.
-+    </para>
-     <para>
-       The option <option>services.prometheus.dataDir</option> has been
--      removed. The directory where Prometheus will store its metric data will
--      now always be set to <literal>/var/lib/prometheus</literal> and to
--      <literal>/var/lib/prometheus2</literal> when using
--      <option>services.prometheus2</option>.
-+      deprecated. You can still set it but it's now required to have
-+      <literal>/var/lib/</literal> as a prefix and you can't set
-+      <option>services.prometheus.stateDir</option> at the same time.
-     </para>
-    </listitem>
-   </itemizedlist>
+The only reason it works with non-namespaced `docbook_xsl` is because there is no namespace used in the document. Docbook 5 documents should use a namespace and when that is fixed, they will need `docbook_xsl_ns`.
