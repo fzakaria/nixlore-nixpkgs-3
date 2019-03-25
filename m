@@ -1,13 +1,13 @@
-From: "illegalprime" <illegalprime@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] erlang: cross compile support
-Date: Mon, 25 Mar 2019 19:06:32 +0000
-Message-ID: <58042.rc268806436@nixpkgs.nixlore.dev>
+Date: Mon, 25 Mar 2019 19:11:57 +0000
+Message-ID: <58042.rc268808462@nixpkgs.nixlore.dev>
 In-Reply-To: <58042.rc268059599@nixpkgs.nixlore.dev>
 References: <58042@nixpkgs.nixlore.dev> <58042.rc268059599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58042#discussion_r268806436
-X-GitHub-Login: illegalprime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58042#discussion_r268808462
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    buildPackages.libxslt
 > +    buildPackages.libxml2
 
-@Mic92 just tried it and it doesn't work if I don't explicitly set `buildPackages`, maybe i'm going about this wrong but it seems to not be able to find `perl` if I remove `buildPackages`.
+What is the error?
