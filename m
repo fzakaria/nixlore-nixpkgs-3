@@ -1,15 +1,34 @@
-From: "marler8997" <marler8997@users.noreply.github.com>
+From: "SomeDer" <SomeDer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Graphics not working during NixOS Install
-Date: Mon, 25 Mar 2019 20:17:16 +0000
-Message-ID: <58275.c476360194@nixpkgs.nixlore.dev>
-In-Reply-To: <58275@nixpkgs.nixlore.dev>
-References: <58275@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] colorls: init at 1.1.1
+Date: Mon, 25 Mar 2019 20:17:30 +0000
+Message-ID: <58289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58275#issuecomment-476360194
-X-GitHub-Login: marler8997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58289
+X-GitHub-Login: SomeDer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Onboard. I don't have an external "discrete GPU" installed on that machine.
+###### Motivation for this change
+I want to use ```colorls``` without downloading it (including ```ruby``` and necessary fonts) manually.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58289
+base-commit: d834a4a4fa50960a5ceb631f7bb0b19d067f6916
