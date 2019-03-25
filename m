@@ -1,61 +1,36 @@
-From: "Dylan Simon" <dylan@dylex.net>
+From: "bgamari" <bgamari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fetchurl: use fetchurlBoot for zlib deps
-Date: Mon, 25 Mar 2019 19:13:04 +0000
-Message-ID: <58283.patch.1c3a4ef287a6@nixpkgs.nixlore.dev>
-In-Reply-To: <58283@nixpkgs.nixlore.dev>
-References: <58283@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/gitlab: Package gitlab-rails
+Date: Mon, 25 Mar 2019 19:24:03 +0000
+Message-ID: <58284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58283/commits/1c3a4ef287a6c59db964e6e4de5fb88c9e1919dd
-X-GitHub-Login: dylex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58284
+X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/curl/default.nix | 1 +
- pkgs/top-level/all-packages.nix        | 5 +++--
- 2 files changed, 4 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
-index b165142d85a4..45ff2947c685 100644
---- a/pkgs/tools/networking/curl/default.nix
-+++ b/pkgs/tools/networking/curl/default.nix
-@@ -94,6 +94,7 @@ stdenv.mkDerivation rec {
- 
-   postInstall = ''
-     moveToOutput bin/curl-config "$dev"
-+  '' + stdenv.lib.optionalString scpSupport ''
-     sed '/^dependency_libs/s|${libssh2.dev}|${libssh2.out}|' -i "$out"/lib/*.la
-   '' + stdenv.lib.optionalString gnutlsSupport ''
-     ln $out/lib/libcurl.so $out/lib/libcurl-gnutls.so
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 980b5c44904e..64e7f4feb64c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -259,6 +259,7 @@ in
-     curl = buildPackages.curl.override rec {
-       # break dependency cycles
-       fetchurl = stdenv.fetchurlBoot;
-+      zlib = buildPackages.zlib.override { fetchurl = stdenv.fetchurlBoot; };
-       pkgconfig = buildPackages.pkgconfig.override { fetchurl = stdenv.fetchurlBoot; };
-       perl = buildPackages.perl.override { fetchurl = stdenv.fetchurlBoot; };
-       openssl = buildPackages.openssl.override {
-@@ -268,7 +269,7 @@ in
-       };
-       libssh2 = buildPackages.libssh2.override {
-         fetchurl = stdenv.fetchurlBoot;
--        inherit openssl;
-+        inherit zlib openssl;
-       };
-       # On darwin, libkrb5 needs bootstrap_cmds which would require
-       # converting many packages to fetchurl_boot to avoid evaluation cycles.
-@@ -280,7 +281,7 @@ in
-       };
-       nghttp2 = buildPackages.nghttp2.override {
-         fetchurl = stdenv.fetchurlBoot;
--        inherit pkgconfig openssl;
-+        inherit zlib pkgconfig openssl;
-         c-ares = buildPackages.c-ares.override { fetchurl = stdenv.fetchurlBoot; };
-         libev = buildPackages.libev.override { fetchurl = stdenv.fetchurlBoot; };
-       };
+This utility (particularly `gitlab-rails console`) is packaged by GitLab
+Omnibus and is used for diagnostics and maintenance operations.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58284
+base-commit: dc3ed336df6b14a70e248269672459b499d9bdee
