@@ -1,12 +1,12 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] brillo: init at 1.4.8
-Date: Mon, 25 Mar 2019 21:50:56 +0000
-Message-ID: <58173.rc268867153@nixpkgs.nixlore.dev>
-In-Reply-To: <58173.rc268861816@nixpkgs.nixlore.dev>
-References: <58173@nixpkgs.nixlore.dev> <58173.rc268861816@nixpkgs.nixlore.dev>
+Date: Mon, 25 Mar 2019 21:52:43 +0000
+Message-ID: <58173.rc268867833@nixpkgs.nixlore.dev>
+In-Reply-To: <58173.rc268862388@nixpkgs.nixlore.dev>
+References: <58173@nixpkgs.nixlore.dev> <58173.rc268862388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58173#discussion_r268867153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58173#discussion_r268867833
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/os-specific/linux/brillo/default.nix b/pkgs/os-specific/linux/brillo/default.nix
 > @@ -0,0 +1,28 @@
 > [...]
-> +  name = "brillo-${version}";
-> +  src = fetchFromGitLab {
-> +    owner= "cameronnemo";
-> +    repo= "brillo";
-> +    rev= "v${version}";
-> +    sha256 = "1syv3iav7bwr84x9frz1qd6qmgp8ldbjs4gl3r94nhllkai9spaq";
 > +  };
 > +  makeFlags = [ "PREFIX=" "DESTDIR=$(out)"];
+> +  nativeBuildInputs = [go-md2man which];
+> +  buildFlags = [ "dist" ];
+> +  installTargets = "install-dist";
+> +
+> +  postPatch = ''
+> +    substituteInPlace contrib/90-brillo.rules --replace /bin/ ${coreutils}/bin/
 
-Variables set in `Makefile` will be still overwritten by those passed to `make`.
+Yeah, we have a ton of `substitute`s that do not do anything in the tree and we should work on eliminating them. There is no hurry, though.
