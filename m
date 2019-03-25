@@ -1,17 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-info: multi-user? "no" when run as root
-Date: Mon, 25 Mar 2019 16:28:08 +0000
-Message-ID: <58254.c476275233@nixpkgs.nixlore.dev>
-In-Reply-To: <58254@nixpkgs.nixlore.dev>
-References: <58254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ponyc: 0.27.0 -> 0.28.0
+Date: Mon, 25 Mar 2019 16:28:18 +0000
+Message-ID: <58235.merged.1553531298@nixpkgs.nixlore.dev>
+In-Reply-To: <58235@nixpkgs.nixlore.dev>
+References: <58235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58254#issuecomment-476275233
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58235
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, for some values of «yes» — requesting a Nix build as root does not go through the daemon.
-
-Maybe it should be a separate answer. Multi-user? `yes`/`no`/`root`
+Merged into master as 5eb3edc8fb71267be2bbf64a951af3d93b8647e5.
