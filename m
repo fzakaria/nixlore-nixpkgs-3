@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iputils: 20180629 -> 20190324
-Date: Mon, 25 Mar 2019 20:55:04 +0000
-Message-ID: <58215.rc268846750@nixpkgs.nixlore.dev>
-In-Reply-To: <58215.patch.b6e50e49216a@nixpkgs.nixlore.dev>
-References: <58215@nixpkgs.nixlore.dev> <58215.patch.b6e50e49216a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nss: cross compile support
+Date: Mon, 25 Mar 2019 21:07:10 +0000
+Message-ID: <58063.c476377715@nixpkgs.nixlore.dev>
+In-Reply-To: <58063@nixpkgs.nixlore.dev>
+References: <58063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58215#discussion_r268846750
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58063#issuecomment-476377715
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/iputils/default.nix b/pkgs/os-specific/linux/iputils/default.nix
-> @@ -21,63 +22,26 @@ in stdenv.mkDerivation {
-> [...]
-> -      substituteInPlace $xmlFile \
-> -        --replace "http://www.oasis-open.org/docbook/xml/4.4/docbookx.dtd" "${docbook_xml_dtd_44}/xml/dtd/docbook/docbookx.dtd"
-> -    done
-> -  '';
-> +  # ninfod cannot be build with nettle yet:
-> +  patches = [ ./build-ninfod-with-openssl.patch ./tracepath-fix-build-with-musl.patch ]
-> +    # Avoid an unnecessary build time dependency on systemd:
-> +    ++ optional withSystemd [ ./use-systemd.patch ];
-
-Is this such an issue really, compared to maintaining a custom patch?
+@GrahamcOfBorg build nss
