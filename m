@@ -1,8 +1,8 @@
 From: "pedropombeiro" <pedropombeiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: qt5.full package not installable on macOS due to dependency on bluez by qtconnectivity
-Date: Mon, 25 Mar 2019 14:13:42 +0000
-Message-ID: <55892.closed.1553523222@nixpkgs.nixlore.dev>
+Date: Mon, 25 Mar 2019 14:59:58 +0000
+Message-ID: <55892.reopened.1553525998@nixpkgs.nixlore.dev>
 In-Reply-To: <55892@nixpkgs.nixlore.dev>
 References: <55892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
