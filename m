@@ -1,24 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Gnome 3.32
-Date: Mon, 25 Mar 2019 18:26:52 +0000
-Message-ID: <57027.rc268790493@nixpkgs.nixlore.dev>
-In-Reply-To: <57027.rc268786674@nixpkgs.nixlore.dev>
-References: <57027@nixpkgs.nixlore.dev> <57027.rc268786674@nixpkgs.nixlore.dev>
+Subject: Re: Dynamic libraries are not linked in ghci when using `nix-shell --run cabal new-repl`
+Date: Mon, 25 Mar 2019 19:44:41 +0000
+Message-ID: <56860.c476349367@nixpkgs.nixlore.dev>
+In-Reply-To: <56860@nixpkgs.nixlore.dev>
+References: <56860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57027#discussion_r268790493
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56860#issuecomment-476349367
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/glib-networking/default.nix b/pkgs/development/libraries/glib-networking/default.nix
-> @@ -28,6 +28,11 @@ stdenv.mkDerivation rec {
->    ];
->    propagatedBuildInputs = [ glib gnutls p11-kit libproxy gsettings-desktop-schemas ];
->  
-> +  mesonFlags = [
-> +    # Default auto detection doesn't work
-> +    "-Dgnutls=enabled"
+@peti Yeah, so `configureFlags` might work better. In any case, we should definitely export at least `configureFlags` to enable stuff like this, even though it won't be perfect.
 
-It is still unstable, though.
+Oh but I guess it's not that easy with multiple packages..
