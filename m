@@ -1,36 +1,55 @@
-From: "Aaron Bull Schaefer" <aaron@elasticdog.com>
+From: "chreekat" <chreekat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ansible_2_5: 2.5.14 -> 2.5.15
-Date: Mon, 25 Mar 2019 19:48:52 +0000
-Message-ID: <58287.patch.2f3b87f3670c@nixpkgs.nixlore.dev>
-In-Reply-To: <58287@nixpkgs.nixlore.dev>
-References: <58287@nixpkgs.nixlore.dev>
+Subject: urxvt generating many collisions
+Date: Mon, 25 Mar 2019 19:50:22 +0000
+Message-ID: <58288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58287/commits/2f3b87f3670c51ab9d60e2b061c98bab1d9f834d
-X-GitHub-Login: elasticdog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58288
+X-GitHub-Login: chreekat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/ansible/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/tools/admin/ansible/default.nix b/pkgs/tools/admin/ansible/default.nix
-index f9cc3fb4ebcb..d3cac0be06ec 100644
---- a/pkgs/tools/admin/ansible/default.nix
-+++ b/pkgs/tools/admin/ansible/default.nix
-@@ -17,11 +17,11 @@
- 
-   ansible_2_5 = with python3Packages; toPythonApplication (ansible.overridePythonAttrs(old: rec {
-     pname = "ansible";
--    version = "2.5.14";
-+    version = "2.5.15";
- 
-     src = fetchurl {
-       url = "https://releases.ansible.com/ansible/${pname}-${version}.tar.gz";
--      sha256 = "0sd04h2k5qv4m48dn76jkjlwlqfdk15hzyagj9i71r8brvmwhnk9";
-+      sha256 = "1w9wfv1s2jq6vkx1hm6n69zwxv2pgjj7nidyg452miwh684jpg7z";
-     };
-   }));
- }
+I see many urxvtd collisions when running nixos-upgrade. Here is a snippet:
+
+```
+collision between `/nix/store/636nczz3s6jy80gq9z43cklf74kdliq7-rxvt-unicode-with-perl-with-unicode3-with-plugins-9.22/bin/urxvtd' and `/nix/store/w2rr543x2drc6m9h55d0s07pmk2mclmd-rxvt-unicode-with-perl-with-unicode3-9.22/bin/urxvtd'
+collision between `/nix/store/636nczz3s6jy80gq9z43cklf74kdliq7-rxvt-unicode-with-perl-with-unicode3-with-plugins-9.22/bin/urxvtc' and `/nix/store/w2rr543x2drc6m9h55d0s07pmk2mclmd-rxvt-unicode-with-perl-with-unicode3-9.22/bin/urxvtc'
+collision between `/nix/store/636nczz3s6jy80gq9z43cklf74kdliq7-rxvt-unicode-with-perl-with-unicode3-with-plugins-9.22/bin/urxvt' and `/nix/store/w2rr543x2drc6m9h55d0s07pmk2mclmd-rxvt-unicode-with-perl-with-unicode3-9.22/bin/urxvt'
+collision between `/nix/store/636nczz3s6jy80gq9z43cklf74kdliq7-rxvt-unicode-with-perl-with-unicode3-with-plugins-9.22/share/applications/rxvt-unicode.desktop' and `/nix/store/w2rr543x2drc6m9h55d0s07pmk2mclmd-rxvt-unicode-with-perl-with-unicode3-9.22/share/applications/rxvt-unicode.desktop'
+collision between `/nix/store/636nczz3s6jy80gq9z43cklf74kdliq7-rxvt-unicode-with-perl-with-unicode3-with-plugins-9.22/share/man/man3/urxvtperl.3.gz' and `/nix/store/w2rr543x2drc6m9h55d0s07pmk2mclmd-rxvt-unicode-with-perl-with-unicode3-9.22/share/man/man3/urxvtperl.3.gz'
+collision between `/nix/store/636nczz3s6jy80gq9z43cklf74kdliq7-rxvt-unicode-with-perl-with-unicode3-with-plugins-9.22/share/man/man1/urxvt-searchable-scrollback.1.gz' and `/nix/store/w2rr543x2drc6m9h55d0s07pmk2mclmd-rxvt-unicode-with-perl-with-unicode3-9.22/share/man/man1/urxvt-searchable-scrollback.1.gz'
+collision between `/nix/store/636nczz3s6jy80gq9z43cklf74kdliq7-rxvt-unicode-with-perl-with-unicode3-with-plugins-9.22/share/man/man1/urxvt-remote-clipboard.1.gz' and `/nix/store/w2rr543x2drc6m9h55d0s07pmk2mclmd-rxvt-unicode-with-perl-with-unicode3-9.22/share/man/man1/urxvt-remote-clipboard.1.gz'
+collision between `/nix/store/636nczz3s6jy80gq9z43cklf74kdliq7-rxvt-unicode-with-perl-with-unicode3-with-plugins-9.22/share/man/man1/urxvt-extensions.1.gz' and `/nix/store/w2rr543x2drc6m9h55d0s07pmk2mclmd-rxvt-unicode-with-perl-with-unicode3-9.22/share/man/man1/urxvt-extensions.1.gz'
+collision between `/nix/store/636nczz3s6jy80gq9z43cklf74kdliq7-rxvt-unicode-with-perl-with-unicode3-with-plugins-9.22/share/man/man1/urxvt-selection-popup.1.gz' and `/nix/store/w2rr543x2drc6m9h55d0s07pmk2mclmd-rxvt-unicode-with-perl-with-unicode3-9.22/share/man/man1/urxvt-selection-popup.1.gz'
+collision between `/nix/store/636nczz3s6jy80gq9z43cklf74kdliq7-rxvt-unicode-with-perl-with-unicode3-with-plugins-9.22/share/man/man1/urxvt-bell-command.1.gz' and `/nix/store/w2rr543x2drc6m9h55d0s07pmk2mclmd-rxvt-unicode-with-perl-with-unicode3-9.22/share/man/man1/urxvt-bell-command.1.gz'
+```
+
+Here's an attempt to make one of those readable:
+
+```patch
+ collision between
++…rxvt-unicode-with-perl-with-unicode3-with-plugins-9.22/bin/urxvtd
+-…rxvt-unicode-with-perl-with-unicode3-9.22/bin/urxvtd
+```
+### Steps to reproduce
+
+I have enabled `services.urxvtd` in [system-common.nix](https://github.com/chreekat/dotfiles/blob/master/nixos/system-common.nix#L199), which is imported into my [configuration.nix](https://github.com/chreekat/dotfiles/blob/master/nixos/configuration-fuzzbomb.nix#L9). I don't mention urxvt anywhere else in my configs.
+
+I regularly see these collisions when I run nixos-rebuild.
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.107, NixOS, 18.09.2375.680f9d7ea90 (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.3`
+ - channels(root): `"nixos-18.09.2375.680f9d7ea90"`
+ - channels(b): `"unstable-19.03pre170194.2a81eceeba6"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/58288
