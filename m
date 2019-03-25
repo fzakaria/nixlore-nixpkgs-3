@@ -1,26 +1,15 @@
-From: "jcpetruzza" <jcpetruzza@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: terraform and terragrunt fail to build on darwin
-Date: Mon, 25 Mar 2019 21:57:28 +0000
-Message-ID: <58297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iputils: 20180629 -> 20190324
+Date: Mon, 25 Mar 2019 21:57:52 +0000
+Message-ID: <58215.c476393577@nixpkgs.nixlore.dev>
+In-Reply-To: <58215@nixpkgs.nixlore.dev>
+References: <58215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58297
-X-GitHub-Login: jcpetruzza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58215#issuecomment-476393577
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-`terraform` fails on darwin since the the `libvirt` plugin is not supported there. One can workaround this by restricting the set of plugins with `terraform.withPlugins (...)`. However, `terragrunt` uses `terraform.full` and will fail for the same reason. Couldn't workaround this one easily.
-
-### Steps to reproduce
-
-On Darwin: `nix-env -iA nixpkgs.terragrunt`
-
-## Technical details
-
-Seen at work, can paste the output of  `nix-shell -p nix-info --run "nix-info -m"` later if needed.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/58297
+What is the problem with Japanese?
