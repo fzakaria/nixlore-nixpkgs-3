@@ -1,33 +1,38 @@
-From: "Philipp Volguine" <phil.volguine@gmail.com>
+From: "artemist" <artemist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.pyramid_beaker: fix building
-Date: Mon, 25 Mar 2019 00:49:15 +0000
-Message-ID: <58231.patch.7819cc0cb9fc@nixpkgs.nixlore.dev>
-In-Reply-To: <58231@nixpkgs.nixlore.dev>
-References: <58231@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] jadx: init at 0.9.0
+Date: Mon, 25 Mar 2019 01:02:54 +0000
+Message-ID: <58232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58231/commits/7819cc0cb9fc9648540844d9da7090347b82d1e1
-X-GitHub-Login: Zer0-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58232
+X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- checkInputs rather than buildInputs
-- it was complaining that py.test was not a valid command
----
- pkgs/development/python-modules/pyramid_beaker/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+jadx is a Java decompiler which is more modern than the current jd-gui and supports Android. It's an important part of my, and many other people's ,Android and Java reverse engineering toolkit
 
-diff --git a/pkgs/development/python-modules/pyramid_beaker/default.nix b/pkgs/development/python-modules/pyramid_beaker/default.nix
-index 299fba098d9d..19b26a30ad71 100644
---- a/pkgs/development/python-modules/pyramid_beaker/default.nix
-+++ b/pkgs/development/python-modules/pyramid_beaker/default.nix
-@@ -14,7 +14,7 @@ buildPythonPackage rec {
-     py.test -k 'not test_includeme' pyramid_beaker/tests.py
-   '';
- 
--  buildInputs = [ pytest ];
-+  checkInputs = [ pytest ];
- 
-   propagatedBuildInputs = [ beaker pyramid ];
- 
+###### Things done
+
+Create the new jadx package. If you would like me to replace occurrences of 'jadx-bin' with jadx or vice versa, I can do so.
+
+I made this package the existing binaries and scripts, as there are some rather annoying requirements about specific JARs to load into the classpath and variables to accept for compatibility. Additionally, I could not make a binary package because I had problems getting gradle to cache the compiler plugins necessary for build (using the same format as the jd-gui package). I could do this with an output sha256 on the main derivation and keep gradle in online mode, but that still seems very shady.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58232
+base-commit: a8d0049b7be81d64f54f47e322750951f1c8fcb4
