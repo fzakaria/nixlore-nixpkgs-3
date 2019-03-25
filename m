@@ -1,15 +1,15 @@
-From: "stites" <stites@users.noreply.github.com>
+From: "seirios" <seirios@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libclang: No easy way to get correct command line arguments as there is for clang.
-Date: Wed, 27 Feb 2019 18:14:11 +0000
-Message-ID: <12453.c467971097@nixpkgs.nixlore.dev>
-In-Reply-To: <12453@nixpkgs.nixlore.dev>
-References: <12453@nixpkgs.nixlore.dev>
+Subject: Re: Emacs does not find my home directory on non-nixos (solution: install nscd)
+Date: Mon, 25 Mar 2019 10:34:44 +0000
+Message-ID: <12335.c476138534@nixpkgs.nixlore.dev>
+In-Reply-To: <12335@nixpkgs.nixlore.dev>
+References: <12335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12453#issuecomment-467971097
-X-GitHub-Login: stites
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12335#issuecomment-476138534
+X-GitHub-Login: seirios
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Followup for anyone who finds this issue and, like me, is in need of getting the libclang path for something like [chromatica.nvim](https://github.com/arakashic/chromatica.nvim) (a vim theme that asynchrounously validates against libclang). `clang-unwrapped` is what you need and libclang itself can be found in `"${clang-unwrapped.lib}/lib"`.
+I had the same issue, with no entry in `/etc/passwd` due to the way credentials are managed. After reading [this](https://emacs.stackexchange.com/questions/34022/error-initialization-user-has-no-home-directory), it seems that doing `emacs --user ""` is effectively a solution. This sets `init-file-user` to an empty string, allowing emacs to expand the correct path, instead of `$HOME/~user` which is obviously wrong.
