@@ -1,36 +1,31 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] khal: 0.10.0 -> 0.10.1
-Date: Tue, 26 Mar 2019 03:43:02 +0000
-Message-ID: <58324.patch.4f62e1bb0c1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] khal: disable tests on aarch64
+Date: Tue, 26 Mar 2019 03:43:03 +0000
+Message-ID: <58324.patch.d4f172c87f7c@nixpkgs.nixlore.dev>
 In-Reply-To: <58324@nixpkgs.nixlore.dev>
 References: <58324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58324/commits/4f62e1bb0c1cf4c4c8372b2aede674ab7471e8b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58324/commits/d4f172c87f7c84f8d321c9b040f3ddf70ff1563d
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/khal/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/khal/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/misc/khal/default.nix b/pkgs/applications/misc/khal/default.nix
-index d44793326c24..bffea916824c 100644
+index bffea916824c..2e32bbd611a1 100644
 --- a/pkgs/applications/misc/khal/default.nix
 +++ b/pkgs/applications/misc/khal/default.nix
-@@ -2,11 +2,11 @@
+@@ -33,7 +33,7 @@ with python3.pkgs; buildPythonApplication rec {
+     install -D misc/__khal $out/share/zsh/site-functions/__khal
+   '';
  
- with python3.pkgs; buildPythonApplication rec {
-   pname = "khal";
--  version = "0.10.0";
-+  version = "0.10.1";
+-  doCheck = true;
++  doCheck = !stdenv.isAarch64;
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1p49f3g25x900vk32spjbr2aipj12kcbhayny2vwhdpkjlv6k396";
-+    sha256 = "1r8bkgjwkh7i8ygvsv51h1cnax50sb183vafg66x5snxf3dgjl6l";
-   };
- 
-   propagatedBuildInputs = [
+   checkPhase = ''
+     py.test
