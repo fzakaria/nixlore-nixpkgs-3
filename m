@@ -1,38 +1,77 @@
-From: "Semptic" <Semptic@users.noreply.github.com>
+From: "Stefan Kuhn" <stefan@kuhn.bayern>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/systemd: Add suspend-then-hibernate
-Date: Tue, 26 Mar 2019 20:49:55 +0000
-Message-ID: <58404@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/systemd: Add suspend-then-hibernate
+Date: Tue, 26 Mar 2019 20:49:56 +0000
+Message-ID: <58404.patch.3cd3c26c201b@nixpkgs.nixlore.dev>
+In-Reply-To: <58404@nixpkgs.nixlore.dev>
+References: <58404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58404/commits/3cd3c26c201b4d413bc11e9552d71a7776f87862
 X-GitHub-Login: Semptic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a duplicate of #53025, but also adds the according settings of sleep.conf.
-
-###### Motivation for this change
-This pr enables nixos to use suspend-then-hibernate.
+This commit enables nixos to use suspend-then-hibernate.
 This adds suspend-then-hibernate systemd service/target and
 also adds the according settings for sleep.conf.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/system/boot/systemd.nix | 26 ++++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58404
-base-commit: b514ec36fa3205685e82e9e8297d376aa9673dcf
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index 18ee2ef1b8f5..c1ccb20887c9 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -108,11 +108,13 @@ let
+       # Hibernate / suspend.
+       "hibernate.target"
+       "suspend.target"
++      "suspend-then-hibernate.target"
+       "sleep.target"
+       "hybrid-sleep.target"
+       "systemd-hibernate.service"
+       "systemd-hybrid-sleep.service"
+       "systemd-suspend.service"
++      "systemd-suspend-then-hibernate.service"
+ 
+       # Reboot stuff.
+       "reboot.target"
+@@ -673,6 +675,28 @@ in
+       '';
+     };
+ 
++    services.sleep.hibernateDelaySec = mkOption {
++      default = 3600;
++      type = types.int;
++      description = ''
++        The amount of time in seconds that will pass before the system is automatically
++        put into hibernate when using 
++        <link xlink:href="https://www.freedesktop.org/software/systemd/man/systemd-suspend-then-hibernate.service.html">
++        systemd-suspend-then-hibernate.service(8)</link>.
++      '';
++    };
++
++    services.sleep.extraConfig = mkOption {
++      default = "";
++      type = types.lines;
++      example = "AllowHybridSleep=no";
++      description = ''
++        Extra config options for systemd-sleep.conf. See
++        <link xlink:href="https://www.freedesktop.org/software/systemd/man/systemd-sleep.conf.html">
++        systemd-sleep.conf(5)</link> for available options.
++      '';
++    };
++
+     systemd.tmpfiles.rules = mkOption {
+       type = types.listOf types.str;
+       default = [];
+@@ -819,6 +843,8 @@ in
+ 
+       "systemd/sleep.conf".text = ''
+         [Sleep]
++        HibernateDelaySec=${toString config.services.sleep.hibernateDelaySec}
++        ${config.services.sleep.extraConfig}
+       '';
+ 
+       "tmpfiles.d/systemd.conf".source = "${systemd}/example/tmpfiles.d/systemd.conf";
