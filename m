@@ -1,27 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] evince: enable all backends
-Date: Tue, 26 Mar 2019 17:25:58 +0000
-Message-ID: <58277.rc269226340@nixpkgs.nixlore.dev>
-In-Reply-To: <58277.rc269085960@nixpkgs.nixlore.dev>
-References: <58277@nixpkgs.nixlore.dev> <58277.rc269085960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qmmp: 1.2.5 -> 1.3.1
+Date: Tue, 26 Mar 2019 17:50:01 +0000
+Message-ID: <58384.r219062856@nixpkgs.nixlore.dev>
+In-Reply-To: <58384@nixpkgs.nixlore.dev>
+References: <58384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58277#discussion_r269226340
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58384#pullrequestreview-219062856
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-3/core/evince/default.nix b/pkgs/desktops/gnome-3/core/evince/default.nix
-> @@ -67,12 +85,29 @@ stdenv.mkDerivation rec {
-> [...]
-> +    "-Dpdf=enabled"
-> +    "-Dps=enabled"
-> +    "-Dtiff=enabled"
-> +    "-Ddvi=enabled"
-> +    "-Dt1lib=enabled"
-> +    "-Dxps=${if supportXPS then "enabled" else "disabled"}"
-> +    "-Dmultimedia=${if supportMultimedia then "enabled" else "disabled"}"
-> +    "-Dgtk_unix_print=enabled"
+Approved.
 
-Perhaps due to less predictability in case some packages propagate others?
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
