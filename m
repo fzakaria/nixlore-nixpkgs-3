@@ -1,15 +1,15 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] PULL_REQUEST_TEMPLATE: Add encouragement to review PRs
-Date: Tue, 26 Mar 2019 16:17:48 +0000
-Message-ID: <58098.c476727322@nixpkgs.nixlore.dev>
-In-Reply-To: <58098@nixpkgs.nixlore.dev>
-References: <58098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] broot: 0.7.2 -> 0.7.4
+Date: Tue, 26 Mar 2019 16:18:05 +0000
+Message-ID: <58300.c476727443@nixpkgs.nixlore.dev>
+In-Reply-To: <58300@nixpkgs.nixlore.dev>
+References: <58300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58098#issuecomment-476727322
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58300#issuecomment-476727443
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This would LGTM after a squash, yes.
+Thanks!
