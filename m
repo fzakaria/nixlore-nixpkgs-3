@@ -1,17 +1,25 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nilfs-utils: force malloc(0) realloc(0) to be valid
-Date: Tue, 26 Mar 2019 05:38:00 +0000
-Message-ID: <58056.c476482693@nixpkgs.nixlore.dev>
-In-Reply-To: <58056@nixpkgs.nixlore.dev>
-References: <58056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nss: cross compile support
+Date: Tue, 26 Mar 2019 06:23:44 +0000
+Message-ID: <58063.c476491633@nixpkgs.nixlore.dev>
+In-Reply-To: <58063@nixpkgs.nixlore.dev>
+References: <58063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58056#issuecomment-476482693
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58063#issuecomment-476491633
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@illegalprime I think the comment is misleading then — it is not a problem of detection (malloc(0) is NULL), it is a problem of drawing wrong inferences (the actual features needed by the code are there)..
+This seems like a regression though. The offending line looks like this:
 
-@matthewbauer I think it is libc-dependent, not cross-compilation-dependent? And apparently for non-glibc libcs we have this functionality is never useful.
+```
+#if defined (__i386__) || defined(__x86_64__)
+#include "i386/_types.h"
+#else
+#error architecture not supported
+#endif
+```
+
+I currently blame `CPU_ARCH` for that. I suppose in that case we should move it back to cross-compiling.
