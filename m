@@ -1,22 +1,15 @@
-From: "groodt" <groodt@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel: 0.22.0 -> 0.24.0
-Date: Tue, 26 Mar 2019 19:09:42 +0000
-Message-ID: <58147.c476804110@nixpkgs.nixlore.dev>
-In-Reply-To: <58147@nixpkgs.nixlore.dev>
-References: <58147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] PULL_REQUEST_TEMPLATE: Add encouragement to review PRs
+Date: Tue, 26 Mar 2019 19:14:18 +0000
+Message-ID: <58098.c476805995@nixpkgs.nixlore.dev>
+In-Reply-To: <58098@nixpkgs.nixlore.dev>
+References: <58098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58147#issuecomment-476804110
-X-GitHub-Login: groodt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58098#issuecomment-476805995
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Profpatsch 
-> Darwin build is timing out.
-
-I see that. What would you suggest now? This is the same as others have seen trying to get a new version of Bazel over the line. How can we get more build output? On my own Mac, I see a lot more output.
-
-Given the local sandbox failure loading Cocoa, I think it's possible that it never built successfully on Darwin with `sandbox = true` or the sandboxing mechanisms have changed recently.
-
-I'll keep digging, but it's looking like this might have to be changed to a linux only pkg if sandboxed Darwin builds are a blocker.
+I pushed that commit to my master branch, so you can see what it looks like when you make a new PR [here](https://github.com/Infinisil/nixpkgs/compare/master...Infinisil:ports). I think these long spaces after and before the comment should go.
