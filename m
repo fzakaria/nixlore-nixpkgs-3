@@ -1,37 +1,74 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yuzu: init at 2019-05-03
-Date: Tue, 26 Mar 2019 00:44:30 +0000
-Message-ID: <58312@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yuzu: init at 2019-05-03
+Date: Tue, 26 Mar 2019 00:44:31 +0000
+Message-ID: <58312.patch.74cdd032c69f@nixpkgs.nixlore.dev>
+In-Reply-To: <58312@nixpkgs.nixlore.dev>
+References: <58312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58312/commits/74cdd032c69f481b3dd3ac40d58cafcbf307834f
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Requested in #58176.
-
-Yuzu doesn't have stable releases yet, so this is based on the current latest git revision.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/emulators/yuzu/default.nix | 35 ++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix      |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/misc/emulators/yuzu/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58312
-base-commit: b72daf71170e4fe6c412843432bce9b97f05a73c
+diff --git a/pkgs/misc/emulators/yuzu/default.nix b/pkgs/misc/emulators/yuzu/default.nix
+new file mode 100644
+index 000000000000..e7e7f05cfaec
+--- /dev/null
++++ b/pkgs/misc/emulators/yuzu/default.nix
+@@ -0,0 +1,35 @@
++{ stdenv, fetchFromGitHub, boost, cmake, git, python2, perl, qtbase, SDL2 }:
++
++stdenv.mkDerivation rec {
++  pname = "yuzu";
++  version = "unstable-2019-05-03";
++
++  src = fetchFromGitHub {
++    owner = "yuzu-emu";
++    repo = "yuzu";
++    fetchSubmodules = true;
++    deepClone = true;  # Yuzu's CMake submodule check uses .git presence.
++    branchName = "master";  # For nicer in-app version numbers.
++    rev = "1f72bb733f743d55ac890c990f0fefea9a0ef290";
++    sha256 = "0lvw1i3601ycc6ipnssq398hcgsaq2an91wic46ppd5qqlck50fi";
++  };
++
++  nativeBuildInputs = [ cmake git perl python2 ];
++  buildInputs = [ boost qtbase SDL2 ];
++
++  cmakeFlags = [
++    # Disable as much vendoring as upstream allows. We still use vendored
++    # libunicorn since the fork used by Yuzu is significantly different.
++    "-DYUZU_USE_BUNDLED_QT=OFF"
++    "-DYUZU_USE_BUNDLED_SDL2=OFF"
++    "-DYUZU_USE_BUNDLED_UNICORN=ON"
++  ];
++
++  meta = with stdenv.lib; {
++    description = "Experimental open-source emulator for the Nintendo Switch";
++    homepage = "https://yuzu-emu.org";
++    license = licenses.gpl2Plus;
++    platforms = [ "x86_64-linux" ];
++    maintainers = with maintainers; [ delroth ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b86fa5c3d087..9f7a2f366056 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6751,6 +6751,8 @@ in
+ 
+   you-get = python3Packages.callPackage ../tools/misc/you-get { };
+ 
++  yuzu = libsForQt5.callPackage ../misc/emulators/yuzu { };
++
+   zbackup = callPackage ../tools/backup/zbackup {};
+ 
+   zbar = callPackage ../tools/graphics/zbar { };
