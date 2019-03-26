@@ -1,54 +1,35 @@
-From: "Ben Gamari" <ben@smart-cactus.org>
+From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] nixos/gitlab: Introduce database pool size option
-Date: Tue, 26 Mar 2019 21:55:45 +0000
-Message-ID: <58410.patch.3a6c2a4baedf@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] gitlab-shell: export GOCACHE in the installPhase
+Date: Tue, 26 Mar 2019 21:55:46 +0000
+Message-ID: <58410.patch.caa3c1724538@nixpkgs.nixlore.dev>
 In-Reply-To: <58410@nixpkgs.nixlore.dev>
 References: <58410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58410/commits/3a6c2a4baedf18b316cafeddfa2e7550b99ee762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58410/commits/caa3c172453891cde7e56bad3a7e729ebad8996e
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As well as a extraDatabaseConfig option.
+TMPDIR, in `GOCACHE = "$TMPDIR";`, will not be intepreted  when it's set
+outside of a phase.
 
-(cherry picked from commit bd5ba09b79eb6012aef0a05dd51acf63ad7b71da)
+(cherry picked from commit 483d823ec4dace48815fa00596b9589142ae2350)
 ---
- nixos/modules/services/misc/gitlab.nix | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+ .../version-management/gitlab/gitlab-shell/default.nix          | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-index 1aa1c7a4b2f4..25a3b581f083 100644
---- a/nixos/modules/services/misc/gitlab.nix
-+++ b/nixos/modules/services/misc/gitlab.nix
-@@ -22,7 +22,8 @@ let
-       password = cfg.databasePassword;
-       username = cfg.databaseUsername;
-       encoding = "utf8";
--    };
-+      pool = cfg.databasePool;
-+    } // cfg.extraDatabaseConfig;
-   };
+diff --git a/pkgs/applications/version-management/gitlab/gitlab-shell/default.nix b/pkgs/applications/version-management/gitlab/gitlab-shell/default.nix
+index 0ee6655ef016..c3199142da3f 100644
+--- a/pkgs/applications/version-management/gitlab/gitlab-shell/default.nix
++++ b/pkgs/applications/version-management/gitlab/gitlab-shell/default.nix
+@@ -16,6 +16,8 @@ stdenv.mkDerivation rec {
+   patches = [ ./remove-hardcoded-locations.patch ];
  
-   gitalyToml = pkgs.writeText "gitaly.toml" ''
-@@ -253,6 +254,18 @@ in {
-         description = "Gitlab database user.";
-       };
- 
-+      databasePool = mkOption {
-+        type = types.int;
-+        default = 5;
-+        description = "Database connection pool size.";
-+      };
+   installPhase = ''
++    export GOCACHE="$TMPDIR/go-cache"
 +
-+      extraDatabaseConfig = mkOption {
-+        type = types.attrs;
-+        default = {};
-+        description = "Extra configuration in config/database.yml.";
-+      };
-+
-       host = mkOption {
-         type = types.str;
-         default = config.networking.hostName;
+     ruby bin/compile
+     mkdir -p $out/
+     cp -R . $out/
