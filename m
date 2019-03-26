@@ -1,27 +1,23 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uefitool: init at A55 and 0.27.0
-Date: Tue, 26 Mar 2019 02:09:52 +0000
-Message-ID: <57034.rc268920142@nixpkgs.nixlore.dev>
-In-Reply-To: <57034.patch.65a2c708e796@nixpkgs.nixlore.dev>
-References: <57034@nixpkgs.nixlore.dev> <57034.patch.65a2c708e796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ili2c: init at 5.0.0
+Date: Tue, 26 Mar 2019 08:37:46 +0000
+Message-ID: <56893.c476524963@nixpkgs.nixlore.dev>
+In-Reply-To: <56893@nixpkgs.nixlore.dev>
+References: <56893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57034#discussion_r268920142
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56893#issuecomment-476524963
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/uefitool/common.nix b/pkgs/tools/system/uefitool/common.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "UEFI firmware image viewer and editor";
-> +    homepage = https://github.com/LongSoft/uefitool;
-> +    license = licenses.bsd2;
-> +    maintainers = with maintainers; [ ajs124 ];
-> +    platforms = platforms.all;
+> https://github.com/NixOS/nixpkgs/pull/56893/checks?check_run_id=84891442
 
-Should just be linux only i think: https://github.com/NixOS/nixpkgs/pull/45963#issuecomment-435219043
+Why does `aarch64-linux` default to the unfree Oracle JDK instead of (like the other NixOS platforms) to the free OpenJDK?
+
+> https://github.com/NixOS/nixpkgs/pull/56893/checks?check_run_id=84891499
+
+And what's going on in the `x86_64-darwin` build? "`BUILD SUCCESSFUL`", but resulting jar file missing? How comes? (Is it looking in the right directory? `/private/tmp/nix-build-ili2c-4.7.11.drv-0/source/build/jar/ili2c.jar` might not be the same location as `/build/source/build/jar/ili2c.jar`, is/should it?)
+
+Can someone more experienced advise, please?
