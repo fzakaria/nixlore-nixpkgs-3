@@ -1,27 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] initial ghidra-9.0
-Date: Tue, 26 Mar 2019 17:42:50 +0000
-Message-ID: <56959.rc269234119@nixpkgs.nixlore.dev>
-In-Reply-To: <56959.patch.2385d153bab7@nixpkgs.nixlore.dev>
-References: <56959@nixpkgs.nixlore.dev> <56959.patch.2385d153bab7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brig: init at 0.3.0
+Date: Tue, 26 Mar 2019 18:42:32 +0000
+Message-ID: <56718.merged.1553625752@nixpkgs.nixlore.dev>
+In-Reply-To: <56718@nixpkgs.nixlore.dev>
+References: <56718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56959#discussion_r269234119
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56718
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/ghidra/default.nix b/pkgs/tools/security/ghidra/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  pkg_path = "$out/lib/ghidra";
-> +
-> +in stdenv.mkDerivation {
-> +
-> +  name = "ghidra-9.0";
-> +
-> +  src = fetchurl {
-> +    url = https://ghidra-sre.org/ghidra_9.0_PUBLIC_20190228.zip;
-
-Yes. See `pkgs/build-support/fetchurl/mirrors.nix`.
+Merged into master as 5c74e42becc2de4ee25d35048ac554ddd27ca8dd.
