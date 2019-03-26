@@ -1,66 +1,45 @@
-From: "Alex Branham" <alex.branham@gmail.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/17] syncthing 1.1.0 -> 1.1.1
-Date: Tue, 26 Mar 2019 05:04:33 +0000
-Message-ID: <58331.patch.aa9eeda343f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/17] nextcloud: use same php package throughout!
+Date: Tue, 26 Mar 2019 05:04:34 +0000
+Message-ID: <58331.patch.57fa6edbf5b6@nixpkgs.nixlore.dev>
 In-Reply-To: <58331@nixpkgs.nixlore.dev>
 References: <58331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58331/commits/aa9eeda343f12bd9666a34b015444a22e3036d71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58331/commits/57fa6edbf5b611cba7f4b69fb38882b0abec9e1b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+`phpPackage` is 7.3 by default, but `pkgs.php` is 7.2,
+so this saves the need for an extra copy of php
+for the purpose of running nextcloud's cron;
+more importantly this fixes problems with extensions
+not loading since they are built against a different php.
 ---
- pkgs/applications/networking/syncthing/default.nix | 4 ++--
- pkgs/applications/networking/syncthing/deps.nix    | 8 ++++----
- 2 files changed, 6 insertions(+), 6 deletions(-)
+ nixos/modules/services/web-apps/nextcloud.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
-index 39144935e9cd..7cdc73419538 100644
---- a/pkgs/applications/networking/syncthing/default.nix
-+++ b/pkgs/applications/networking/syncthing/default.nix
-@@ -3,14 +3,14 @@
- let
-   common = { stname, target, postInstall ? "" }:
-     buildGoPackage rec {
--      version = "1.1.0";
-+      version = "1.1.1";
-       name = "${stname}-${version}";
- 
-       src = fetchFromGitHub {
-         owner  = "syncthing";
-         repo   = "syncthing";
-         rev    = "v${version}";
--        sha256 = "1qmrh3c4p5vxzjqd0zdmvcqffq75gl4qfg0s8qpkgvdc7qrzzi7i";
-+        sha256 = "1nkc4ivc8mg9c1njqlkhb9i5f4c1via1rdqfbhwgkj86s6cnxrg7";
+diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+index eedcccac723c..d0e45e1c12a5 100644
+--- a/nixos/modules/services/web-apps/nextcloud.nix
++++ b/nixos/modules/services/web-apps/nextcloud.nix
+@@ -32,7 +32,7 @@ let
+     cd ${pkgs.nextcloud}
+     exec /run/wrappers/bin/sudo -u nextcloud \
+       NEXTCLOUD_CONFIG_DIR="${cfg.home}/config" \
+-      ${config.services.phpfpm.phpPackage}/bin/php \
++      ${phpPackage}/bin/php \
+       -c ${pkgs.writeText "php.ini" phpOptionsStr}\
+       occ $*
+   '';
+@@ -360,7 +360,7 @@ in {
+           environment.NEXTCLOUD_CONFIG_DIR = "${cfg.home}/config";
+           serviceConfig.Type = "oneshot";
+           serviceConfig.User = "nextcloud";
+-          serviceConfig.ExecStart = "${pkgs.php}/bin/php -f ${pkgs.nextcloud}/cron.php";
++          serviceConfig.ExecStart = "${phpPackage}/bin/php -f ${pkgs.nextcloud}/cron.php";
+         };
        };
  
-       goPackagePath = "github.com/syncthing/syncthing";
-diff --git a/pkgs/applications/networking/syncthing/deps.nix b/pkgs/applications/networking/syncthing/deps.nix
-index 351b4e30d568..4a58a490cc5a 100644
---- a/pkgs/applications/networking/syncthing/deps.nix
-+++ b/pkgs/applications/networking/syncthing/deps.nix
-@@ -392,8 +392,8 @@
-     fetch = {
-       type = "git";
-       url = "https://go.googlesource.com/crypto";
--      rev = "0fcca4842a8d";
--      sha256 = "033ghifvrxmqr54nm8gmgxz7qxlqgw9z7z976kp88yf1rmxm2kjr";
-+      rev = "c2843e01d9a2";
-+      sha256 = "01xgxbj5r79nmisdvpq48zfy8pzaaj90bn6ngd4nf33j9ar1dp8r";
-     };
-   }
-   {
-@@ -419,8 +419,8 @@
-     fetch = {
-       type = "git";
-       url = "https://go.googlesource.com/sys";
--      rev = "4d1cda033e06";
--      sha256 = "1wgaldbnkmh568v8kkgvnmkskaj96fqrbzhx23yji2kh1432q6gh";
-+      rev = "d0b11bdaac8a";
-+      sha256 = "18yfsmw622l7gc5sqriv5qmck6903vvhivpzp8i3xfy3z33dybdl";
-     };
-   }
-   {
