@@ -1,34 +1,32 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/17] qemu: apply CVE-2019-3812 patch
-Date: Tue, 26 Mar 2019 05:04:30 +0000
-Message-ID: <58331.patch.6e37dc9326b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/17] netperf: remove libsmbios on non-x86
+Date: Tue, 26 Mar 2019 05:04:31 +0000
+Message-ID: <58331.patch.b59a85a704d1@nixpkgs.nixlore.dev>
 In-Reply-To: <58331@nixpkgs.nixlore.dev>
 References: <58331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58331/commits/6e37dc9326b2aace030a5920501547ad0c9b0c53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58331/commits/b59a85a704d1fc61fd07e896c7764242dd2efab6
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This fixes building on ARM systems.
 ---
- pkgs/applications/virtualization/qemu/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/applications/networking/netperf/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-index 91a6a4e67066..908e888503e7 100644
---- a/pkgs/applications/virtualization/qemu/default.nix
-+++ b/pkgs/applications/virtualization/qemu/default.nix
-@@ -77,6 +77,11 @@ stdenv.mkDerivation rec {
-     ./no-etc-install.patch
-     ./fix-qemu-ga.patch
-     ./9p-ignore-noatime.patch
-+    (fetchpatch {
-+      name = "CVE-2019-3812.patch";
-+      url = "https://git.qemu.org/?p=qemu.git;a=patch;h=b05b267840515730dbf6753495d5b7bd8b04ad1c";
-+      sha256 = "03a5vc5wvirbyi5r8kb2r4m2w6f1zmh9bqsr2psh4pblwar0nf55";
-+    })
-   ] ++ optional nixosTestRunner ./force-uid0-on-9p.patch
-     ++ optional pulseSupport ./fix-hda-recording.patch
-     ++ optionals stdenv.hostPlatform.isMusl [
+diff --git a/pkgs/applications/networking/netperf/default.nix b/pkgs/applications/networking/netperf/default.nix
+index 421a3cfbe3b7..9ce51657031f 100644
+--- a/pkgs/applications/networking/netperf/default.nix
++++ b/pkgs/applications/networking/netperf/default.nix
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+     sha256 = "0wfj9kkhar6jb5639f5wxpwsraxw4v9yzg71rsdidvj5fyncjjq2";
+   };
+ 
+-  buildInputs = [ libsmbios ];
++  buildInputs = stdenv.lib.optional (stdenv.hostPlatform.isx86) libsmbios;
+   nativeBuildInputs = [ autoreconfHook ];
+   autoreconfPhase = ''
+     autoreconf -i -I src/missing/m4
