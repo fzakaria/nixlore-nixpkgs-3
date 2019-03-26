@@ -1,34 +1,42 @@
-From: "bzizou" <bzizou@users.noreply.github.com>
+From: "Bruno Bzeznik" <Bruno.Bzeznik@imag.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cd-hit: init at 4.8.1
-Date: Tue, 26 Mar 2019 13:04:03 +0000
-Message-ID: <58362@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] perlPackages.TextNSP: init at 1.31
+Date: Tue, 26 Mar 2019 13:04:04 +0000
+Message-ID: <58362.patch.0e6f1831172d@nixpkgs.nixlore.dev>
+In-Reply-To: <58362@nixpkgs.nixlore.dev>
+References: <58362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58362/commits/0e6f1831172d7f9bc9301a627419a5456c0abdf1
 X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Biology tool needed in our computing center (GRICAD)
-
-###### Things done
-
-- [ X Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/perl-packages.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58362
-base-commit: d1990cff8d87c00230752b355e805c3007864ae1
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 044fff3dedbc..1e6d0e77efaa 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -16460,6 +16460,19 @@ let
+     };
+   };
+ 
++  TextNSP = buildPerlPackage rec {
++    name = "Text-NSP-1.31";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/T/TP/TPEDERSE/${name}.tar.gz";
++      sha256 = "a01201beb29636b3e41ecda2a6cf6522fd265416bd6d994fad02f59fb49cf595";
++    };
++    meta = {
++      description = "Extract collocations and Ngrams from text";
++      license = stdenv.lib.licenses.free;
++      maintainers = [ maintainers.bzizou ];
++    };
++  };
++
+   TextvFileasData = buildPerlPackage rec {
+     name = "Text-vFile-asData-0.08";
+     src = fetchurl {
