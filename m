@@ -1,66 +1,40 @@
 From: "Aaron Lindsay" <aerialx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] mspdebug: init at 0.25
-Date: Tue, 26 Mar 2019 04:53:34 +0000
-Message-ID: <58330.patch.bc2c8db7f834@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] fixup! msp430: vendor header package
+Date: Tue, 26 Mar 2019 04:53:35 +0000
+Message-ID: <58330.patch.9785df65dad2@nixpkgs.nixlore.dev>
 In-Reply-To: <58330@nixpkgs.nixlore.dev>
 References: <58330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58330/commits/bc2c8db7f834a07a1b7b619fb0346cdca3fbe9ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58330/commits/9785df65dad2be4d3225619c7b7a41ddf57748ac
 X-GitHub-Login: AerialX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/misc/msp430/mspdebug.nix | 27 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/misc/msp430/mspdebug.nix
+ pkgs/development/misc/msp430/gcc-support.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/misc/msp430/mspdebug.nix b/pkgs/development/misc/msp430/mspdebug.nix
-new file mode 100644
-index 000000000000..a39dd4cfc046
---- /dev/null
-+++ b/pkgs/development/misc/msp430/mspdebug.nix
-@@ -0,0 +1,27 @@
-+{ stdenv, fetchFromGitHub, libusb, readline ? null }:
-+
-+let
-+  version = "0.25";
-+in stdenv.mkDerivation {
-+  name = "mspdebug-${version}";
-+  src = fetchFromGitHub {
-+    owner = "dlbeer";
-+    repo = "mspdebug";
-+    rev = "v${version}";
-+    sha256 = "0prgwb5vx6fd4bj12ss1bbb6axj2kjyriyjxqrzd58s5jyyy8d3c";
-+  };
-+
-+  buildInputs = [ readline libusb ];
-+  makeFlags = [
-+    "PREFIX=$(out)"
-+    "INSTALL=install"
-+  ] ++ (if readline == null then ["WITHOUT_READLINE=1"] else []);
-+
-+  meta = with stdenv.lib; {
-+    description = "A free programmer, debugger, and gdb proxy for MSP430 MCUs";
-+    homepage = https://dlbeer.co.nz/mspdebug/;
-+    license = licenses.gpl2;
-+    platforms = platforms.all;
-+    maintainers = with maintainers; [ aerialx ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 08eb5a91c8a3..82726f8cac1b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8380,6 +8380,8 @@ in
-     newlib = pkgs.newlibCross;
-   };
+diff --git a/pkgs/development/misc/msp430/gcc-support.nix b/pkgs/development/misc/msp430/gcc-support.nix
+index 8e3bfd7a1dc2..297ae41bfe86 100644
+--- a/pkgs/development/misc/msp430/gcc-support.nix
++++ b/pkgs/development/misc/msp430/gcc-support.nix
+@@ -12,7 +12,7 @@ in stdenvNoCC.mkDerivation {
  
-+  mspdebug = callPackage ../development/misc/msp430/mspdebug.nix { };
-+
-   pharo-vms = callPackage ../development/pharo/vm { };
-   pharo = pharo-vms.multi-vm-wrapper;
-   pharo-cog32 = pharo-vms.cog32;
+   buildCommand = ''
+     install -Dm0644 -t $out/lib $src/include/*.ld
+-    install -Dm0644 -t $out/include $src/include/*.h
++    install -Dm0644 -t $out/include $src/include/*.h $src/include/devices.csv
+ 
+     # appease bintoolsWrapper_addLDVars, search path needed for ld scripts
+     touch $out/lib/lib
+@@ -20,7 +20,7 @@ in stdenvNoCC.mkDerivation {
+ 
+   meta = with stdenvNoCC.lib; {
+     description = ''
+-      Development headers and linker scripts for TI MSP430 microcontrollers.
++      Development headers and linker scripts for TI MSP430 microcontrollers
+     '';
+     homepage = https://www.ti.com/tool/msp430-gcc-opensource;
+     license = licenses.bsd3;
