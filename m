@@ -1,37 +1,32 @@
-From: "Jeff Slight" <jslight90@gmail.com>
+From: "Johan Thomsen" <jth@dbc.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] gitlab: add openssh dependency to gitaly
-Date: Tue, 26 Mar 2019 21:55:48 +0000
-Message-ID: <58410.patch.c4042a85abe9@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] nixos/gitlab: added gzip and bzip2 as dependencies for gitaly
+Date: Tue, 26 Mar 2019 21:55:49 +0000
+Message-ID: <58410.patch.8b190da6263e@nixpkgs.nixlore.dev>
 In-Reply-To: <58410@nixpkgs.nixlore.dev>
 References: <58410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58410/commits/c4042a85abe928dd9b39ec97fbda71db60d73b9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58410/commits/8b190da6263e188cb534650e54a5582697ffc0f8
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 059e5e0ba01d720cadd6678230c13a47f438e4ad)
+(cherry picked from commit 292c1ce7ffbade7442eb040c344c088ff57db9f8)
 ---
- nixos/modules/services/misc/gitlab.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ nixos/modules/services/misc/gitlab.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-index 25a3b581f083..095809d4c741 100644
+index 095809d4c741..075fd33977bf 100644
 --- a/nixos/modules/services/misc/gitlab.nix
 +++ b/nixos/modules/services/misc/gitlab.nix
-@@ -511,7 +511,12 @@ in {
-     systemd.services.gitaly = {
-       after = [ "network.target" ];
-       wantedBy = [ "multi-user.target" ];
--      path = with pkgs; [ gitAndTools.git cfg.packages.gitaly.rubyEnv cfg.packages.gitaly.rubyEnv.wrappedRuby ];
-+      path = with pkgs; [
-+        openssh
-+        gitAndTools.git
-+        cfg.packages.gitaly.rubyEnv
-+        cfg.packages.gitaly.rubyEnv.wrappedRuby
-+      ];
+@@ -516,6 +516,8 @@ in {
+         gitAndTools.git
+         cfg.packages.gitaly.rubyEnv
+         cfg.packages.gitaly.rubyEnv.wrappedRuby
++        gzip
++        bzip2
+       ];
        serviceConfig = {
          Type = "simple";
-         User = cfg.user;
