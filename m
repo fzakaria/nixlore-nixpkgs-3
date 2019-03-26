@@ -1,15 +1,15 @@
 From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plex: 1.14.1.5488 -> 1.15.1.791
-Date: Tue, 26 Mar 2019 19:22:35 +0000
-Message-ID: <57928.merged.1553628155@nixpkgs.nixlore.dev>
-In-Reply-To: <57928@nixpkgs.nixlore.dev>
-References: <57928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcaca: make x11 optional, disabled on darwin
+Date: Tue, 26 Mar 2019 19:25:58 +0000
+Message-ID: <57687.c476810566@nixpkgs.nixlore.dev>
+In-Reply-To: <57687@nixpkgs.nixlore.dev>
+References: <57687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57687#issuecomment-476810566
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 018d329dbc1e3c710305a279aabab5bcde5fcde8.
+@GrahamcOfBorg build libcaca
