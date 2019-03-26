@@ -1,27 +1,22 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "memberbetty" <memberbetty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] evince: enable all backends
-Date: Tue, 26 Mar 2019 13:30:33 +0000
-Message-ID: <58277.rc269100944@nixpkgs.nixlore.dev>
-In-Reply-To: <58277.rc269085960@nixpkgs.nixlore.dev>
-References: <58277@nixpkgs.nixlore.dev> <58277.rc269085960@nixpkgs.nixlore.dev>
+Subject: terraform-provider-aws 1.60.0
+Date: Tue, 26 Mar 2019 13:30:37 +0000
+Message-ID: <58364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58277#discussion_r269100944
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58364
+X-GitHub-Login: memberbetty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-3/core/evince/default.nix b/pkgs/desktops/gnome-3/core/evince/default.nix
-> @@ -67,12 +85,29 @@ stdenv.mkDerivation rec {
-> [...]
-> +    "-Dpdf=enabled"
-> +    "-Dps=enabled"
-> +    "-Dtiff=enabled"
-> +    "-Ddvi=enabled"
-> +    "-Dt1lib=enabled"
-> +    "-Dxps=${if supportXPS then "enabled" else "disabled"}"
-> +    "-Dmultimedia=${if supportMultimedia then "enabled" else "disabled"}"
-> +    "-Dgtk_unix_print=enabled"
+## Issue description
+https://www.terraform.io/docs/providers/aws/guides/version-2-upgrade.html#provider-version-configuration requires version `1.60.0`, which is not packaged anywhere in nixpkgs, but is recommended for an upgrade process.
 
-Yes, this looks much nicer.  Why are auto features even disabled by default?
+### Steps to reproduce
+
+## Technical details
+I am reporting this for 18.09, and master in that order of preference.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/58364
