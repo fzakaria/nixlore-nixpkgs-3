@@ -1,18 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imgurbash2: 2.1 -> 3.1
-Date: Tue, 26 Mar 2019 01:17:00 +0000
-Message-ID: <57490.c476436367@nixpkgs.nixlore.dev>
-In-Reply-To: <57490@nixpkgs.nixlore.dev>
-References: <57490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdevelop, kdev-php, kdev-python: 5.3.1 -> 5.3.2
+Date: Tue, 26 Mar 2019 01:26:57 +0000
+Message-ID: <57114.merged.1553563617@nixpkgs.nixlore.dev>
+In-Reply-To: <57114@nixpkgs.nixlore.dev>
+References: <57114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57490#issuecomment-476436367
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57114
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported
-[release-19.03 87221ac9479] imgurbash2: 2.1 -> 3.1
- Date: Tue Mar 12 08:04:40 2019 +0100
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Merged into master as 91f1560e52597e1a7afae9a4d554f53691fd649f.
