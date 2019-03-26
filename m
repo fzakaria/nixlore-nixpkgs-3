@@ -1,43 +1,15 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tzdata: 2018g -> 2019a
-Date: Tue, 26 Mar 2019 10:04:37 +0000
-Message-ID: <58349.patch.10207c23b349@nixpkgs.nixlore.dev>
-In-Reply-To: <58349@nixpkgs.nixlore.dev>
-References: <58349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-runner: 11.8.0 -> 11.9.0
+Date: Tue, 26 Mar 2019 10:07:05 +0000
+Message-ID: <58257.merged.1553594825@nixpkgs.nixlore.dev>
+In-Reply-To: <58257@nixpkgs.nixlore.dev>
+References: <58257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58349/commits/10207c23b3498566a1af3883bfb9865153452fa1
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58257
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 32538ff51f15c2a416949a6f75ef41a505d530f8)
----
- pkgs/data/misc/tzdata/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/data/misc/tzdata/default.nix b/pkgs/data/misc/tzdata/default.nix
-index 59079b28efc2..0d19d8c9dcab 100644
---- a/pkgs/data/misc/tzdata/default.nix
-+++ b/pkgs/data/misc/tzdata/default.nix
-@@ -2,16 +2,16 @@
- 
- stdenv.mkDerivation rec {
-   name = "tzdata-${version}";
--  version = "2018g";
-+  version = "2019a";
- 
-   srcs =
-     [ (fetchurl {
-         url = "https://data.iana.org/time-zones/releases/tzdata${version}.tar.gz";
--        sha256 = "05kayi3w9pvhj6ljx1hvwd0r8mxfzn436fjmwhx53xkj919xxpq2";
-+        sha256 = "0wlpqm4asvi0waaz24xj20iq40gqfypmb4nldjhkfgm09bgnsdlh";
-       })
-       (fetchurl {
-         url = "https://data.iana.org/time-zones/releases/tzcode${version}.tar.gz";
--        sha256 = "09y44fzcdq3c06saa8iqqa0a59cyw6ni3p31ps0j1w3hcpxz8lxa";
-+        sha256 = "1x9z8fpgnhzlsnps0hamb54ymaskjab7ys9m4i4gpk9hpiig2fc7";
-       })
-     ];
- 
+Merged into master as c717fe09aa2abcf4ee7aaebd7554ea9d4a3dbde6.
