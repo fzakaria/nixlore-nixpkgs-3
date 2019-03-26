@@ -1,42 +1,36 @@
-From: "Tom Fitzhenry" <tom@tom-fitzhenry.me.uk>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Remove libfreetype.so from adoptopenjdk's derivation.
-Date: Tue, 26 Mar 2019 22:19:51 +0000
-Message-ID: <58412.patch.c61a7393ae24@nixpkgs.nixlore.dev>
-In-Reply-To: <58412@nixpkgs.nixlore.dev>
-References: <58412@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [19.03] gitlab 11.7.5 -> 11.9.1, backport of more fixes and test improvements
+Date: Tue, 26 Mar 2019 22:19:55 +0000
+Message-ID: <58413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58412/commits/c61a7393ae243634786a7a670337887e7683755a
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58413
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This caused some reverse dependencies of adoptopenjdk to depend on
-adoptopenjdk's libfreetype, rather than the NixOS
-libfreetype. For example: https://github.com/NixOS/nixpkgs/issues/57733
+###### Motivation for this change
+This backports version bumps of gitlab and some recent improvements in the gitlab module and vm tests.
 
-Now the derivation does not contain libfreetype.so . The JRE links to
-nixpkg's freetype:
+cc @bgamari @kalbasit @johanot @jslight90
 
-$ ldd /nix/store/9iyxm1nkn35xhjgri041r980z4p5ls5g-adoptopenjdk-hotspot-bin-11.0.2/lib/libfontmanager.so | grep -i freetype
-	libfreetype.so => /nix/store/ycbkq39cngzx19j829qzgdnw3mx3z78g-freetype-2.9.1/lib/libfreetype.so (0x0000795e30702000)
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- .../development/compilers/adoptopenjdk-bin/jdk-linux-base.nix | 4 ++++
- 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix b/pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix
-index 6e3fe6c4ebf1..8e8b157aa229 100644
---- a/pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix
-+++ b/pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix
-@@ -72,6 +72,10 @@ let result = stdenv.mkDerivation rec {
-     # Remove some broken manpages.
-     rm -rf $out/man/ja*
- 
-+    # Remove embedded freetype to avoid problems like
-+    # https://github.com/NixOS/nixpkgs/issues/57733
-+    rm $out/lib/libfreetype.so
-+
-     # for backward compatibility
-     ln -s $out $out/jre
- 
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58413
+base-commit: 409b46d8369d162eab7b140c0a6fcbe7d8c5ae9a
