@@ -1,35 +1,38 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.re2: fix build on darwin
-Date: Tue, 26 Mar 2019 11:28:23 +0000
-Message-ID: <58359@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.re2: fix build on darwin
+Date: Tue, 26 Mar 2019 11:28:24 +0000
+Message-ID: <58359.patch.394aca4a71a4@nixpkgs.nixlore.dev>
+In-Reply-To: <58359@nixpkgs.nixlore.dev>
+References: <58359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58359/commits/394aca4a71a45a3041cb275aae612641fb30ace0
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes #58178
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/ocaml-modules/janestreet/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58359
-base-commit: b16b1b377bec7d4cb7430953a14b649e5b96813f
+diff --git a/pkgs/development/ocaml-modules/janestreet/default.nix b/pkgs/development/ocaml-modules/janestreet/default.nix
+index 504e83734d88..988b7147fcb4 100644
+--- a/pkgs/development/ocaml-modules/janestreet/default.nix
++++ b/pkgs/development/ocaml-modules/janestreet/default.nix
+@@ -324,10 +324,11 @@ rec {
+     pname = "re2";
+     hash = "0bl65d0nmvr7k1mkkcc4aai86l5qzgn1xxwmszshpwhaz87cqghd";
+     propagatedBuildInputs = [ core_kernel ];
+-    meta = {
+-      description = "OCaml bindings for RE2";
+-      broken = stdenv.isDarwin;
+-    };
++    prePatch = ''
++      substituteInPlace src/re2_c/jbuild --replace 'CXX=g++' 'CXX=c++'
++      substituteInPlace src/jbuild --replace '(cxx_flags ((:standard \ -pedantic) (-I re2_c/libre2)))' '(cxx_flags ((:standard \ -pedantic) (-I re2_c/libre2) (-x c++)))'
++    '';
++    meta.description = "OCaml bindings for RE2";
+   };
+ 
+   core_extended = janePackage {
