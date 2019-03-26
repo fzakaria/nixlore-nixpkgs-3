@@ -1,43 +1,62 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kodi: add Wayland support
-Date: Tue, 26 Mar 2019 19:42:05 +0000
-Message-ID: <58400@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] waylandpp: init at 0.2.5
+Date: Tue, 26 Mar 2019 19:42:06 +0000
+Message-ID: <58400.patch.b5045c610f52@nixpkgs.nixlore.dev>
+In-Reply-To: <58400@nixpkgs.nixlore.dev>
+References: <58400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58400/commits/b5045c610f52d04b874bed12948b0bc12d087b1d
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Kodi has had support (again) for Wayland since v18.0. It would be nice to ship it in NixOS.
-
-I mimicked Firefox for Wayland's attribute path for Kodi with plugins:
-
-- New "plain" Kodi: `kodiPlainWayland`
-- `kodiPlainWayland` gets wrapped with plugins into `kodi-wayland`
-
-I'm open to suggestions / discussion, particularly on 2 things:
-
-- The `libxkbcommon` build dependency is specified as `libxkbcommon.dev`, otherwise `kodiPlainWayland` won't build for me (cmake doesn't find xcbcommon), and I don't know why :-/
-- Some GNU/Linux distributions ship a mix between `kodi` and `kodi-wayland`: the `/bin/kodi` script already selects the right Kodi to launch if in a Wayland or X11 environment. So if we have a derivation which compiles both `kodi` + `kodiPlainWayland`, and "copy" `${kodiPlainWayland}/lib/kodi/kodi-wayland` into `${kodi}/lib/kodi/`, we should have something that is both native to X11 and Wayland!
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/58400
-base-commit: 9507fa32fcc2ba5874f3c499bdd962c6d30858bd
+ .../libraries/waylandpp/default.nix           | 23 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/libraries/waylandpp/default.nix
+
+diff --git a/pkgs/development/libraries/waylandpp/default.nix b/pkgs/development/libraries/waylandpp/default.nix
+new file mode 100644
+index 000000000000..4fd94a29f9cd
+--- /dev/null
++++ b/pkgs/development/libraries/waylandpp/default.nix
+@@ -0,0 +1,23 @@
++{ stdenv, fetchFromGitHub, cmake, pkgconfig, pugixml, wayland, libGL }:
++
++stdenv.mkDerivation rec {
++  pname = "waylandpp";
++  version = "0.2.5";
++
++  src = fetchFromGitHub {
++    owner = "NilsBrause";
++    repo = pname;
++    rev = version;
++    sha256 = "16h57hzd688664qcyznzhjp3hxipdkzgv46x82yhkww24av8b55n";
++  };
++
++  nativeBuildInputs = [ cmake pkgconfig ];
++  buildInputs = [ pugixml wayland libGL ];
++
++  meta = with stdenv.lib; {
++    description = "Wayland C++ binding";
++    homepage = https://github.com/NilsBrause/waylandpp/;
++    license = with licenses; [ bsd2 hpnd ];
++    maintainers = with maintainers; [ minijackson ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0add6a8c7601..8c282ac336ee 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13251,6 +13251,8 @@ in
+ 
+   wayland-protocols = callPackage ../development/libraries/wayland/protocols.nix { };
+ 
++  waylandpp = callPackage ../development/libraries/waylandpp { };
++
+   wcslib = callPackage ../development/libraries/wcslib { };
+ 
+   webkitgtk = callPackage ../development/libraries/webkitgtk {
