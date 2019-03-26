@@ -1,27 +1,23 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exonerate: init at 2.4.0
-Date: Tue, 26 Mar 2019 21:32:02 +0000
-Message-ID: <58377.rc269324452@nixpkgs.nixlore.dev>
-In-Reply-To: <58377.patch.6a8c9bff8fd4@nixpkgs.nixlore.dev>
-References: <58377@nixpkgs.nixlore.dev> <58377.patch.6a8c9bff8fd4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kodi: add Wayland support
+Date: Tue, 26 Mar 2019 21:38:36 +0000
+Message-ID: <58400.rc269326670@nixpkgs.nixlore.dev>
+In-Reply-To: <58400.patch.e1f802dfef27@nixpkgs.nixlore.dev>
+References: <58400@nixpkgs.nixlore.dev> <58400.patch.e1f802dfef27@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58377#discussion_r269324452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58400#discussion_r269326670
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/biology/exonerate/default.nix b/pkgs/applications/science/biology/exonerate/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +  src = fetchurl {
-> +    url = "http://ftp.ebi.ac.uk/pub/software/vertebrategenomics/exonerate/${name}.tar.gz";
-> +    sha256 = "0hj0m9xygiqsdxvbg79wq579kbrx1mdrabi2bzqz2zn9qwfjcjgq";
-> +  };
-> +
-> +  doCheck = true;
-> +
-> +  buildInputs = [ glib pkgconfig ];
+> diff --git a/pkgs/applications/video/kodi/default.nix b/pkgs/applications/video/kodi/default.nix
+> @@ -153,7 +158,7 @@ in stdenv.mkDerivation rec {
+>        which
+>        pkgconfig gnumake
+>        autoconf automake libtool # still needed for some components. Check if that is the case with 18.0
+> -    ];
+> +    ] ++ lib.optional useWayland [ wayland-protocols ];
 
-Programs executed during build should go to `nativeBuildInputs`.
+Does this really belong to `nativeBuildInputs`?
