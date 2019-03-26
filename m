@@ -1,54 +1,43 @@
-From: "Sirio Balmelli" <sirio@b-ad.ch>
+From: "AerialX" <AerialX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Add vim-jdaddy plugin (alternate, faster JSON linting)
-Date: Tue, 26 Mar 2019 04:44:41 +0000
-Message-ID: <58329.patch.16a4799cf0b6@nixpkgs.nixlore.dev>
-In-Reply-To: <58329@nixpkgs.nixlore.dev>
-References: <58329@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] TI MSP430 cross compiling
+Date: Tue, 26 Mar 2019 04:53:29 +0000
+Message-ID: <58330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58329/commits/16a4799cf0b61bd1abaa6c311b0582aa0bbc7c27
-X-GitHub-Login: siriobalmelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58330
+X-GitHub-Login: AerialX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sirio Balmelli <sirio@b-ad.ch>
----
- pkgs/misc/vim-plugins/generated.nix    | 11 +++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 12 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 48ac60190e69..f978716581c1 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -858,6 +858,17 @@ let
-     };
-   };
- 
-+  jdaddy-vim = buildVimPluginFrom2Nix {
-+    pname = "jdaddy-vim";
-+    version = "2014-02-22";
-+    src = fetchFromGitHub {
-+      owner = "vim-scripts";
-+      repo = "jdaddy.vim";
-+      rev = "3e44c2e6d22e2d6fc94863379b5b4f5424537321";
-+      sha256 = "1ch12bffrs3gqqzdj9vh0i2azhc5d06i5vwds4rqcx797lqh7pzb";
-+    };
-+  };
-+
-   jedi-vim = buildVimPluginFrom2Nix {
-     pname = "jedi-vim";
-     version = "2019-04-05";
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 260401f60b30..118d18087e57 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -355,6 +355,7 @@ vim-scripts/Rename
- vim-scripts/ReplaceWithRegister
- vim-scripts/tabmerge
- vim-scripts/taglist.vim
-+vim-scripts/jdaddy.vim
- vim-scripts/wombat256.vim
- vim-scripts/YankRing.vim
- vim-utils/vim-husk
+Enables compiling for MSP430 microcontrollers.
+
+###### Remaining unsure points
+
+- [ ] Is `fetchzip` appropriate here or is `fetchurl` better to use when the archive is likely an archive that won't superficially change?
+- [ ] Should `msp430GccSupport` be included in stdenv or should it just be expected to be added to `buildInputs` of any packages targeting msp430 devices?
+  - For reference, the `msp430GccSupport` package contains headers, symbols, and linker scripts for the registers and memory layout of each of the hundreds of MSP430 SKUs.
+  - Using the `-mmcu=` flag with gcc will pull in the appropriate ldscript and header, so I'm assuming this should be included in gcc, libc, or stdenv in some way.
+- [ ] Is the current approach (symlink wrapper derivation to combine support files with newlib) the correct idiom to use here? Is there some better way to add the support files as additional default cflags/ldflags search paths for stdenv?
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58330
+base-commit: a62033452796e7e0565450cf7733b748b008c8d7
