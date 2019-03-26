@@ -1,42 +1,33 @@
-From: "Jaka Hudoklin" <jaka@gatehub.net>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dockerTools: storePathToLayer use runtimeShell in script
-Date: Tue, 26 Mar 2019 10:08:44 +0000
-Message-ID: <58350.patch.5d429f6822da@nixpkgs.nixlore.dev>
-In-Reply-To: <58350@nixpkgs.nixlore.dev>
-References: <58350@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rippled: 1.2.0 -> 1.2.1
+Date: Tue, 26 Mar 2019 10:13:11 +0000
+Message-ID: <58351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58350/commits/5d429f6822da14592596eafb7c0392277a21aa01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58351
 X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/docker/default.nix            | 2 +-
- pkgs/build-support/docker/store-path-to-layer.sh | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
-index 8d47f1570138..04e393e6af6d 100644
---- a/pkgs/build-support/docker/default.nix
-+++ b/pkgs/build-support/docker/default.nix
-@@ -284,7 +284,7 @@ rec {
-   }:
-     let
-       storePathToLayer = substituteAll
--      { inherit (stdenv) shell;
-+      { shell = runtimeShell;
-         isExecutable = true;
-         src = ./store-path-to-layer.sh;
-       };
-diff --git a/pkgs/build-support/docker/store-path-to-layer.sh b/pkgs/build-support/docker/store-path-to-layer.sh
-index ff814c1f6130..813623dd874c 100755
---- a/pkgs/build-support/docker/store-path-to-layer.sh
-+++ b/pkgs/build-support/docker/store-path-to-layer.sh
-@@ -1,4 +1,4 @@
--#!/bin/sh
-+#! @shell@
- 
- set -eu
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58351
+base-commit: d402472b5442d468b23f13229b2fac5c79f9d4d0
