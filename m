@@ -1,36 +1,43 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pythonPackages.pyarrow: fix build
-Date: Tue, 26 Mar 2019 04:12:39 +0000
-Message-ID: <58326@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pythonPackages.pyarrow: fix build
+Date: Tue, 26 Mar 2019 04:12:40 +0000
+Message-ID: <58326.patch.49e9194b243e@nixpkgs.nixlore.dev>
+In-Reply-To: <58326@nixpkgs.nixlore.dev>
+References: <58326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58326/commits/49e9194b243ea59415f2b6f25a62180b00f2af38
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes pyarrow build.
-cc #56826
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Setting setupPyBuildFlags makes builder add an additional target
+"build_ext" to setup.py arguments in addition to "bdisst_wheel".
+pyarrow's setup.py recently started to try to redo build_ext again which
+broke the build.
 ---
+ pkgs/development/python-modules/pyarrow/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58326
-base-commit: a62033452796e7e0565450cf7733b748b008c8d7
+diff --git a/pkgs/development/python-modules/pyarrow/default.nix b/pkgs/development/python-modules/pyarrow/default.nix
+index 899b18eecbed..d568cea78517 100644
+--- a/pkgs/development/python-modules/pyarrow/default.nix
++++ b/pkgs/development/python-modules/pyarrow/default.nix
+@@ -16,6 +16,7 @@ buildPythonPackage rec {
+   checkInputs = [ hypothesis pandas pytest ];
+ 
+   PYARROW_BUILD_TYPE = "release";
++  PYARROW_WITH_PARQUET = true;
+   PYARROW_CMAKE_OPTIONS = [
+     "-DCMAKE_INSTALL_RPATH=${ARROW_HOME}/lib"
+ 
+@@ -48,8 +49,6 @@ buildPythonPackage rec {
+   ARROW_HOME = _arrow-cpp;
+   PARQUET_HOME = _arrow-cpp;
+ 
+-  setupPyBuildFlags = ["--with-parquet" ];
+-
+   checkPhase = ''
+     mv pyarrow/tests tests
+     rm -rf pyarrow
