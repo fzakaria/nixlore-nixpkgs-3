@@ -1,38 +1,64 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/17] nextcloud: 15.0.5 -> 15.0.6
-Date: Tue, 26 Mar 2019 05:04:35 +0000
-Message-ID: <58331.patch.52981700b54d@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/17] nextcloud-client: 2.5.1 -> 2.5.2
+Date: Tue, 26 Mar 2019 05:04:36 +0000
+Message-ID: <58331.patch.f87cffa13568@nixpkgs.nixlore.dev>
 In-Reply-To: <58331@nixpkgs.nixlore.dev>
 References: <58331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58331/commits/52981700b54d72864f2946fd0975c1e8795d28c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58331/commits/f87cffa135686cfe49d6e73fc744b56862289cb3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(tagged, not on nextcloud.com/changelog ?)
-(admin panel bugged about the update, so should be good :))
+* patches applied already, per comment \o/
+* use libcloudproviders, since we have it
 ---
- pkgs/servers/nextcloud/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/nextcloud-client/default.nix   | 21 ++++---------------
+ 1 file changed, 4 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
-index d0d0480e5eae..3138cc8ee1e3 100644
---- a/pkgs/servers/nextcloud/default.nix
-+++ b/pkgs/servers/nextcloud/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/applications/networking/nextcloud-client/default.nix b/pkgs/applications/networking/nextcloud-client/default.nix
+index a131355963ce..0bf2cfce6e4b 100644
+--- a/pkgs/applications/networking/nextcloud-client/default.nix
++++ b/pkgs/applications/networking/nextcloud-client/default.nix
+@@ -1,35 +1,22 @@
+ { stdenv, fetchgit, cmake, pkgconfig, qtbase, qtwebkit, qtkeychain, qttools, sqlite
+ , inotify-tools, makeWrapper, openssl_1_1, pcre, qtwebengine, libsecret, fetchpatch
++, libcloudproviders
+ }:
  
  stdenv.mkDerivation rec {
-   name = "nextcloud-${version}";
--  version = "15.0.5";
-+  version = "15.0.6";
+   name = "nextcloud-client-${version}";
+-  version = "2.5.1";
++  version = "2.5.2";
  
-   src = fetchurl {
-     url = "https://download.nextcloud.com/server/releases/${name}.tar.bz2";
--    sha256 = "125ra0rdgk17d8s80i54w0s58dqvjgkdpcxbczchqd3sg6dqcqa6";
-+    sha256 = "1k1c0wlrhdpkvwf7iq8yjxd8gqmmj7dyd913rqzrg9jbnvz5jc82";
+   src = fetchgit {
+     url = "git://github.com/nextcloud/desktop.git";
+     rev = "refs/tags/v${version}";
+-    sha256 = "0r6jj3vbmwh7ipv83c8w1b25pbfq3mzrjgcijdw2gwfxwx9pfq7d";
++    sha256 = "1brpxdgyy742dqw6cyyv2257d6ihwiqhbzfk2hb8zjgbi6p9lhsr";
+     fetchSubmodules = true;
    };
  
-   installPhase = ''
+-  # Patches contained in next (>2.5.1) release
+-  patches = [
+-    (fetchpatch {
+-     name = "fix-qt-5.12-build";
+-     url = "https://github.com/nextcloud/desktop/commit/071709ab5e3366e867dd0b0ea931aa7d6f80f528.patch";
+-     sha256 = "14k635jwm8hz6i22lz88jj2db8v5czwa3zg0667i4hwhkqqmy61n";
+-     })
+-     (fetchpatch {
+-       name = "fix-qtwebengine-crash";
+-       url = "https://patch-diff.githubusercontent.com/raw/nextcloud/desktop/pull/959.patch";
+-       sha256 = "00qx976az2rb1gwl1rxapm8gqj42yzqp8k2fasn3h7b30lnxdyr0";
+-     })
+-  ];
+-
+   nativeBuildInputs = [ pkgconfig cmake makeWrapper ];
+ 
+-  buildInputs = [ qtbase qtwebkit qtkeychain qttools qtwebengine sqlite openssl_1_1.out pcre inotify-tools ];
++  buildInputs = [ qtbase qtwebkit qtkeychain qttools qtwebengine sqlite openssl_1_1.out pcre inotify-tools libcloudproviders ];
+ 
+   enableParallelBuilding = true;
+ 
