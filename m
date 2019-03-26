@@ -1,36 +1,17 @@
-From: "gnidorah" <gnidorah@users.noreply.github.com>
+From: "AerialX" <AerialX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qmmp: 1.2.5 -> 1.3.1
-Date: Tue, 26 Mar 2019 17:04:28 +0000
-Message-ID: <58384.patch.c74ee4796466@nixpkgs.nixlore.dev>
-In-Reply-To: <58384@nixpkgs.nixlore.dev>
-References: <58384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] TI MSP430 cross compiling
+Date: Tue, 26 Mar 2019 17:13:09 +0000
+Message-ID: <58330.c476753427@nixpkgs.nixlore.dev>
+In-Reply-To: <58330@nixpkgs.nixlore.dev>
+References: <58330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58384/commits/c74ee479646695dbf0d28a2f5785db076359ec79
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58330#issuecomment-476753427
+X-GitHub-Login: AerialX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/qmmp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+As in do I personally need gcc/binutils in the cache? It'd be nice but if I'm the only one who cares I can always set up my own builds to cachix or something.
 
-diff --git a/pkgs/applications/audio/qmmp/default.nix b/pkgs/applications/audio/qmmp/default.nix
-index c10358eed1e4..eab498b96249 100644
---- a/pkgs/applications/audio/qmmp/default.nix
-+++ b/pkgs/applications/audio/qmmp/default.nix
-@@ -29,11 +29,11 @@
- # handle that.
- 
- stdenv.mkDerivation rec {
--  name = "qmmp-1.2.5";
-+  name = "qmmp-1.3.1";
- 
-   src = fetchurl {
-     url = "http://qmmp.ylsoftware.com/files/${name}.tar.bz2";
--    sha256 = "1xs8kg65088yzdhdkymmknkp1s4adzv095f5jhjvy62s8ymyjvnx";
-+    sha256 = "1dmybzibpr6hpr2iv1wvrjgww842mng2x0rh1mr8gs8j191xvlhw";
-   };
- 
-   buildInputs =
+If "you" as in the world/nixpkgs... These parts are like AVR, the main goal here is just to be able to set up a cross gcc and dev environment - you don't run linux on them and don't expect to run actual packages/binaries either.
