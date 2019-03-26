@@ -1,36 +1,46 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python.pkgs.cartopy: fix build
-Date: Tue, 26 Mar 2019 12:38:03 +0000
-Message-ID: <58361@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python.pkgs.cartopy: fix build
+Date: Tue, 26 Mar 2019 12:38:04 +0000
+Message-ID: <58361.patch.66804c97008b@nixpkgs.nixlore.dev>
+In-Reply-To: <58361@nixpkgs.nixlore.dev>
+References: <58361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58361/commits/66804c97008b42123b1db75bc817490c405d102a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 fallout of https://github.com/NixOS/nixpkgs/pull/54182
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/cartopy/default.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-cc @mredaelli
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58361
-base-commit: ef48aaff73b5e01fa4e3878ca2540ea877d2aa67
+diff --git a/pkgs/development/python-modules/cartopy/default.nix b/pkgs/development/python-modules/cartopy/default.nix
+index 64f649ad28ab..3fc4c3e84ed4 100644
+--- a/pkgs/development/python-modules/cartopy/default.nix
++++ b/pkgs/development/python-modules/cartopy/default.nix
+@@ -25,12 +25,19 @@ buildPythonPackage rec {
+       -k "not test_nightshade_image"
+   '';
+ 
+-  buildInputs = [ cython glibcLocales ];
+-  LC_ALL = "en_US.UTF-8";
++  nativeBuildInputs = [
++    cython
++    geos # for geos-config
++    proj
++  ];
++
++  buildInputs = [
++    geos proj
++  ];
+ 
+   propagatedBuildInputs = [
+     # required
+-    six pyshp shapely geos proj numpy
++    six pyshp shapely numpy
+ 
+     # optional
+     gdal pillow matplotlib pyepsg pykdtree scipy fiona owslib
