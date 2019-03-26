@@ -1,41 +1,29 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] mkvtoolnix: 31.0.0 -> 32.0.0
-Date: Tue, 26 Mar 2019 15:13:50 +0000
-Message-ID: <58371.patch.74b76c16aca0@nixpkgs.nixlore.dev>
-In-Reply-To: <58371@nixpkgs.nixlore.dev>
-References: <58371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] WIP: Add plasma-phone package
+Date: Tue, 26 Mar 2019 15:13:56 +0000
+Message-ID: <58370.rc269156911@nixpkgs.nixlore.dev>
+In-Reply-To: <58370.patch.47b782b42f35@nixpkgs.nixlore.dev>
+References: <58370@nixpkgs.nixlore.dev> <58370.patch.47b782b42f35@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58371/commits/74b76c16aca0cbc4999c95bf5e71a8137c4c0e14
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58370#discussion_r269156911
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/mbunkus/mkvtoolnix/blob/release-32.0.0/NEWS.md
----
- pkgs/applications/video/mkvtoolnix/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/desktops/plasma-5/srcs.nix b/pkgs/desktops/plasma-5/srcs.nix
+> @@ -234,6 +234,14 @@
+> [...]
+>    };
+> +  # TODO: Change to use "${mirror}" once available
+> +  plasma-phone = {
+> +     version = "5.14.5";
+> +     src = fetchurl {
+> +       url = "https://invent.kde.org/kde/plasma-phone-components/-/archive/master/plasma-phone-components-master.tar.gz";
+> +       sha256 = "0jmw0c2pj4dmak1w49r4lwwg3c4zvgn5d3h3ihrzksh23ni7kb3b";
+> +     };
 
-diff --git a/pkgs/applications/video/mkvtoolnix/default.nix b/pkgs/applications/video/mkvtoolnix/default.nix
-index 5b786b255019..28056bf6cb81 100644
---- a/pkgs/applications/video/mkvtoolnix/default.nix
-+++ b/pkgs/applications/video/mkvtoolnix/default.nix
-@@ -11,14 +11,14 @@ assert withGUI -> qtbase != null && qtmultimedia != null;
- with stdenv.lib;
- 
- stdenv.mkDerivation rec {
--  name = "mkvtoolnix-${version}";
--  version = "31.0.0";
-+  pname = "mkvtoolnix";
-+  version = "32.0.0";
- 
-   src = fetchFromGitLab {
-     owner  = "mbunkus";
-     repo   = "mkvtoolnix";
-     rev    = "release-${version}";
--    sha256 = "1fml374ivzzmac0ixhngj4bdxszcaw5yxdmacpn6ia7pdyvpf5lh";
-+    sha256 = "022mmgm0a6qxybjrygisg731sg9m9d8svd0mxr77wfknwa7m09c9";
-   };
- 
-   nativeBuildInputs = [
+(Nothing to do right now, but to be done eventually before merging.)
+
+Their `invent` platform is a GitLab server, `fetchFromGitLab` should be used to fetch their tarballs since revision tarballs, from most repo hosting systems, might eventually change as they are generated, making the sha256 unstable.
