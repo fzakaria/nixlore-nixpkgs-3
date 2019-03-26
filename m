@@ -1,34 +1,76 @@
-From: "thatsmydoing" <thatsmydoing@users.noreply.github.com>
+From: "Thomas Dy" <thatsmydoing@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/prometheus: add tls_config option
-Date: Tue, 26 Mar 2019 06:40:21 +0000
-Message-ID: <58337@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/prometheus: add tls_config option
+Date: Tue, 26 Mar 2019 06:40:22 +0000
+Message-ID: <58337.patch.3123b8a8d78d@nixpkgs.nixlore.dev>
+In-Reply-To: <58337@nixpkgs.nixlore.dev>
+References: <58337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58337/commits/3123b8a8d78d78227a7e463e2142670fef4b2f97
 X-GitHub-Login: thatsmydoing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The option was notably missing and has existed since Prometheus 1.8 and later.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This option is required for monitoring setups with custom TLS settings.
 ---
+ .../monitoring/prometheus/default.nix         | 46 +++++++++++++++++++
+ 1 file changed, 46 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58337
-base-commit: 68efd790b8403795c7e51ac99b6534ad96b6b5a3
+diff --git a/nixos/modules/services/monitoring/prometheus/default.nix b/nixos/modules/services/monitoring/prometheus/default.nix
+index cc703573d8cd..3c24c79954af 100644
+--- a/nixos/modules/services/monitoring/prometheus/default.nix
++++ b/nixos/modules/services/monitoring/prometheus/default.nix
+@@ -179,6 +179,52 @@ let
+           Optional http login credentials for metrics scraping.
+         '';
+       };
++      tls_config = mkOption {
++        type = types.nullOr (types.submodule {
++          options = {
++            ca_file = mkOption {
++              type = types.nullOr types.str;
++              default = null;
++              description = ''
++                CA certificate to validate API server certificate with.
++              '';
++            };
++            cert_file = mkOption {
++              type = types.nullOr types.str;
++              default = null;
++              description = ''
++                Certificate file for client cert authentication to the server.
++              '';
++            };
++            key_file = mkOption {
++              type = types.nullOr types.str;
++              default = null;
++              description = ''
++                Key file for client cert authentication to the server.
++              '';
++            };
++            server_name = mkOption {
++              type = types.nullOr types.str;
++              default = null;
++              description = ''
++                ServerName extension to indicate the name of the server.
++              '';
++            };
++            insecure_skip_verify = mkOption {
++              type = types.bool;
++              default = false;
++              description = ''
++                Disable validation of the server certificate.
++              '';
++            };
++          };
++        });
++        default = null;
++        apply = x: mapNullable _filter x;
++        description = ''
++          Optional TLS configuration for metrics scraping.
++        '';
++      };
+       dns_sd_configs = mkOption {
+         type = types.listOf promTypes.dns_sd_config;
+         default = [];
