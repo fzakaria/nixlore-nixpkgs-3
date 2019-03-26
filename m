@@ -1,15 +1,15 @@
-From: "macalinao" <macalinao@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VirtualBox display fails when `VMSVGA` Graphics Controller
-Date: Tue, 26 Mar 2019 20:32:30 +0000
-Message-ID: <58070.c476838014@nixpkgs.nixlore.dev>
-In-Reply-To: <58070@nixpkgs.nixlore.dev>
-References: <58070@nixpkgs.nixlore.dev>
+Subject: Re: urxvt generating many collisions
+Date: Tue, 26 Mar 2019 20:37:19 +0000
+Message-ID: <58288.c476840176@nixpkgs.nixlore.dev>
+In-Reply-To: <58288@nixpkgs.nixlore.dev>
+References: <58288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58070#issuecomment-476838014
-X-GitHub-Login: macalinao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58288#issuecomment-476840176
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm getting the same issue with a Macbook pro.
+https://github.com/chreekat/dotfiles/blob/518919ff635d74ffe666280de785fa8d707eae88/nixos/system-common.nix#L140 :)
