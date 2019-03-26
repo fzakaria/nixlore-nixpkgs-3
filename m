@@ -1,63 +1,83 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] tdb: 1.3.16 -> 1.4.0
-Date: Tue, 26 Mar 2019 16:07:43 +0000
-Message-ID: <58380.patch.6cfa213c46eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] ldb: 1.3.3 -> 1.6.3
+Date: Tue, 26 Mar 2019 16:07:44 +0000
+Message-ID: <58380.patch.4fec76776abe@nixpkgs.nixlore.dev>
 In-Reply-To: <58380@nixpkgs.nixlore.dev>
 References: <58380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58380/commits/6cfa213c46ebe2e777784da9b0e43fe190c30920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58380/commits/4fec76776abe63a69d195521c545c9fe97137c4a
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/tdb/default.nix | 15 +++++++--------
+ pkgs/development/libraries/ldb/default.nix | 28 +++++++---------------
  pkgs/top-level/all-packages.nix            |  2 +-
- 2 files changed, 8 insertions(+), 9 deletions(-)
+ 2 files changed, 10 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/development/libraries/tdb/default.nix b/pkgs/development/libraries/tdb/default.nix
-index 21f062998b40..4b5303f1debb 100644
---- a/pkgs/development/libraries/tdb/default.nix
-+++ b/pkgs/development/libraries/tdb/default.nix
-@@ -1,19 +1,18 @@
--{ stdenv, fetchurl, python2, pkgconfig, readline, libxslt
-+{ stdenv, fetchurl, python, pkgconfig, which, readline, libxslt
- , docbook_xsl, docbook_xml_dtd_42, buildPackages
+diff --git a/pkgs/development/libraries/ldb/default.nix b/pkgs/development/libraries/ldb/default.nix
+index 12f7b176bb7b..b70c2f00342c 100644
+--- a/pkgs/development/libraries/ldb/default.nix
++++ b/pkgs/development/libraries/ldb/default.nix
+@@ -1,37 +1,27 @@
+-{ stdenv, fetchurl, python, pkgconfig, readline, tdb, talloc, tevent
++{ stdenv, fetchurl, python, pkgconfig, which, readline, tdb, talloc, tevent, lmdb
+ , popt, libxslt, docbook_xsl, docbook_xml_dtd_42, cmocka
  }:
  
  stdenv.mkDerivation rec {
--  name = "tdb-1.3.16";
-+  pname = "tdb";
-+  version = "1.4.0";
+-  name = "ldb-1.3.3";
++  pname = "ldb";
++  version = "1.6.3";
  
    src = fetchurl {
--    url = "mirror://samba/tdb/${name}.tar.gz";
--    sha256 = "1ibcz466xwk1x6xvzlgzd5va4lyrjzm3rnjak29kkwk7cmhw4gva";
+-    url = "mirror://samba/ldb/${name}.tar.gz";
+-    sha256 = "14gsrm7dvyjpbpnc60z75j6fz2p187abm2h353lq95kx2bv70c1b"                                                                                                                                                             ;
 +    url = "mirror://samba/${pname}/${pname}-${version}.tar.gz";
-+    sha256 = "0d9d2f1c83gmmq30bkfs50yb8399mr9xjjzscma4kyq0ajf75861";
++    sha256 = "01livdy3g073bm6xnc8zqnqrxg53sw8q66d1903z62hd6g87whsa"                                                                                                                                                             ;
    };
  
--  nativeBuildInputs = [ pkgconfig python2 ];
--  buildInputs = [
--    readline libxslt docbook_xsl docbook_xml_dtd_42
--  ];
-+  nativeBuildInputs = [ pkgconfig python which docbook_xsl docbook_xml_dtd_42 ];
-+  buildInputs = [ readline libxslt python ];
+   outputs = [ "out" "dev" ];
  
+-  nativeBuildInputs = [ pkgconfig ];
++  nativeBuildInputs = [ pkgconfig which python docbook_xsl docbook_xml_dtd_42 ];
+   buildInputs = [
+-    python readline tdb talloc tevent popt
+-    libxslt docbook_xsl docbook_xml_dtd_42
++    readline tdb talloc tevent popt lmdb
++    libxslt python
+     cmocka
+   ];
+ 
+-  patches = [
+-    # CVE-2019-3824
+-    # downloading the patch from debian as they have ported the patch from samba to ldb but otherwise is identical to
+-    # https://bugzilla.samba.org/attachment.cgi?id=14857
+-    (fetchurl {
+-      name = "CVE-2019-3824.patch";
+-      url = "https://sources.debian.org/data/main/l/ldb/2:1.1.27-1+deb9u1/debian/patches/CVE-2019-3824-master-v4-5-02.patch";
+-      sha256 = "1idnqckvjh18rh9sbq90rr4sxfviha9nd1ca9pd6lai0y6r6q4yd";
+-    })
+-  ];
+-
    preConfigure = ''
-     patchShebangs buildtools/bin/waf
+-    sed -i 's,#!/usr/bin/env python,#!${python}/bin/python,g' buildtools/bin/waf
++    patchShebangs buildtools/bin/waf
+   '';
+ 
+   configureFlags = [
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index afa4c5866582..43d592727980 100644
+index 43d592727980..69b5db2a0b19 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -12924,7 +12924,7 @@ in
-     python = python2;
+@@ -10671,7 +10671,7 @@ in
+   lcms2 = callPackage ../development/libraries/lcms2 { };
+ 
+   ldb = callPackage ../development/libraries/ldb {
+-    python = python2;
++    python = python3;
    };
  
--  tdb = callPackage ../development/libraries/tdb {};
-+  tdb = callPackage ../development/libraries/tdb { python = python3; };
- 
-   tecla = callPackage ../development/libraries/tecla { };
- 
+   lensfun = callPackage ../development/libraries/lensfun {};
