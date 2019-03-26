@@ -1,19 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Gnome 3.32
-Date: Mon, 25 Mar 2019 23:53:59 +0000
-Message-ID: <57027.c476421177@nixpkgs.nixlore.dev>
-In-Reply-To: <57027@nixpkgs.nixlore.dev>
-References: <57027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solarc-gtk-theme: init at 1.0.2
+Date: Tue, 26 Mar 2019 00:45:20 +0000
+Message-ID: <56773.merged.1553561120@nixpkgs.nixlore.dev>
+In-Reply-To: <56773@nixpkgs.nixlore.dev>
+References: <56773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57027#issuecomment-476421177
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56773
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> * [ ]  [`deepin.dd-api`](https://hydra.nixos.org/build/90676346) actually fails the build (this happened last upgrade too)
-
-The package is seriously outdated 3.5.0 vs 3.18.0
-
-cc @romildo
+Merged into master as d1595144a464e5298f75b060f2a52bbd5235f161.
