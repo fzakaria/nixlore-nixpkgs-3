@@ -1,26 +1,39 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yuzu: init at 2019-05-03
-Date: Tue, 26 Mar 2019 04:20:50 +0000
-Message-ID: <58312.rc268938812@nixpkgs.nixlore.dev>
-In-Reply-To: <58312.patch.74cdd032c69f@nixpkgs.nixlore.dev>
-References: <58312@nixpkgs.nixlore.dev> <58312.patch.74cdd032c69f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] all-packages: try `with`ing spliced packages.
+Date: Tue, 26 Mar 2019 04:42:11 +0000
+Message-ID: <58327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58312#discussion_r268938812
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58327
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/emulators/yuzu/default.nix b/pkgs/misc/emulators/yuzu/default.nix
-> @@ -0,0 +1,38 @@
-> +{ stdenv, fetchFromGitHub, boost, cmake, git, python2, perl, qt5 , SDL2 }:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "yuzu";
-> +  version = "2019-03-24";
+###### Motivation for this change
 
-```suggestion
-  version = "unstable-2019-03-24";
-```
-https://nixos.org/nixpkgs/manual/#sec-package-naming
+This is an experiment. On one hand, it should unbreak some cross things,
+on the other, if `inherit` is used for things other than overriding it
+will lead to "doubly spliced" packages, which is an insane mess.
+
+CC @matthewbauer
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58327
+base-commit: a62033452796e7e0565450cf7733b748b008c8d7
