@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] falkon: 3.0.1 -> 3.1.0
-Date: Tue, 26 Mar 2019 07:41:40 +0000
-Message-ID: <58072.merged.1553586100@nixpkgs.nixlore.dev>
-In-Reply-To: <58072@nixpkgs.nixlore.dev>
-References: <58072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsMusl, pkgsi686Linux, pkgsStatic: fix infinite recursion with overlays
+Date: Tue, 26 Mar 2019 08:11:52 +0000
+Message-ID: <58246.c476517343@nixpkgs.nixlore.dev>
+In-Reply-To: <58246@nixpkgs.nixlore.dev>
+References: <58246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58072
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58246#issuecomment-476517343
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a66392d9adf8ffa3b215faf1beff273b68430e5.
+@matthewbauer ok, I'll do it for 19.03, but also have to backport https://github.com/nixos/nixpkgs/commit/83ae1ffed43f5dc54bcfd58655974293d215df6e
