@@ -1,17 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qmmp: 1.2.5 -> 1.3.1
-Date: Tue, 26 Mar 2019 17:50:01 +0000
-Message-ID: <58384.r219062856@nixpkgs.nixlore.dev>
-In-Reply-To: <58384@nixpkgs.nixlore.dev>
-References: <58384@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] turses: fix crash when starting with existing config file
+Date: Tue, 26 Mar 2019 17:50:06 +0000
+Message-ID: <58385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58384#pullrequestreview-219062856
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58385
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Fixes #57460
 
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+(cherry picked from commit 6f525a52d0e4a172397450ff11afa3f47e29442c)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58385
+base-commit: 409b46d8369d162eab7b140c0a6fcbe7d8c5ae9a
