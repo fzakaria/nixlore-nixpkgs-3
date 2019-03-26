@@ -1,23 +1,21 @@
-From: "smaret" <smaret@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkl: fix install_name on Darwin
-Date: Tue, 26 Mar 2019 21:17:18 +0000
-Message-ID: <57947.rc269319393@nixpkgs.nixlore.dev>
-In-Reply-To: <57947.rc269131670@nixpkgs.nixlore.dev>
-References: <57947@nixpkgs.nixlore.dev> <57947.rc269131670@nixpkgs.nixlore.dev>
+Subject: Re: kodiPlain.aarch64-linux failing to build on aarch64 on master and release-18.09
+Date: Tue, 26 Mar 2019 22:05:37 +0000
+Message-ID: <57733.c476871439@nixpkgs.nixlore.dev>
+In-Reply-To: <57733@nixpkgs.nixlore.dev>
+References: <57733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57947#discussion_r269319393
-X-GitHub-Login: smaret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57733#issuecomment-476871439
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/mkl/default.nix b/pkgs/development/libraries/science/math/mkl/default.nix
-> @@ -21,9 +21,9 @@ stdenvNoCC.mkDerivation rec {
->          sha256 = "1bf7i54iqlf7x7fn8kqwmi06g30sxr6nq3ac0r871i6g0p3y47sf";
->        });
->  
-> -  buildInputs = if stdenvNoCC.isDarwin then [ undmg ] else [ rpmextract ];
-> +  buildInputs = if stdenv.isDarwin then [ undmg tbb fixDarwinDylibNames ] else [ rpmextract ];
+https://github.com/NixOS/nixpkgs/pull/57750 has been merged to master, and now kodiPlain.aarch64-linux is building ( https://i.imgur.com/l8v9d7k.png ). Woo!
 
-OK, done.
+```
+-- Found FreeType: /nix/store/ys7dzg01swqh04bw8786s17hr1lw08zf-freetype-2.9.1/lib/libfreetype.so (found version "22.1.16")
+```
+
+Let's get this in 18.09 and 19.03
