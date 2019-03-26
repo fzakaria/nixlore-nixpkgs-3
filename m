@@ -1,39 +1,45 @@
-From: "arcnmx" <arcnmx@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gcc: fix gcc8 for cross-compiled targets
-Date: Tue, 26 Mar 2019 01:18:02 +0000
-Message-ID: <58313.patch.05b0411c57c1@nixpkgs.nixlore.dev>
-In-Reply-To: <58313@nixpkgs.nixlore.dev>
-References: <58313@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ghostscript: add patch for CVE-2019-6116
+Date: Tue, 26 Mar 2019 01:49:09 +0000
+Message-ID: <58314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58313/commits/05b0411c57c1cf3a47f8c9c36aa4e36e90215b7e
-X-GitHub-Login: arcnmx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58314
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds EXTRA_TARGET_FLAGS missing from 412093994b9a4fe0fa7da99d1947effc85d9070b.
+###### Motivation for this change
 
-Fixes #58164
+This is tagged as version 9.26a in the ghostpdl repo, but unfortunately
+there are no tarballs released with that version number so far. We'll
+continue calling this version 9.26 for now for simplicity's sake (and we
+can switch to 9.26a and remove the patch when it's properly released).
+
+Fixes #58262
+Fixes #58089
+
+FYI @viric @dtzWill
+
+This will need backporting to release-18.09 and release-19.03.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/development/compilers/gcc/8/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/compilers/gcc/8/default.nix b/pkgs/development/compilers/gcc/8/default.nix
-index ce3395f0be03..f5572c077f31 100644
---- a/pkgs/development/compilers/gcc/8/default.nix
-+++ b/pkgs/development/compilers/gcc/8/default.nix
-@@ -322,6 +322,13 @@ stdenv.mkDerivation ({
- 
-   LIBRARY_PATH = optionals (targetPlatform == hostPlatform) (makeLibraryPath (optional (zlib != null) zlib));
- 
-+  EXTRA_TARGET_FLAGS = optionals
-+    (targetPlatform != hostPlatform && libcCross != null)
-+    ([
-+      "-idirafter ${getDev libcCross}${libcCross.incdir or "/include"}"
-+    ] ++ optionals (! crossStageStatic) [
-+      "-B${libcCross.out}${libcCross.libdir or "/lib"}"
-+    ]);
- 
-   EXTRA_TARGET_LDFLAGS = optionals
-     (targetPlatform != hostPlatform && libcCross != null)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58314
+base-commit: 08d35056ef20739680a71e2430dea79b59a1a45b
