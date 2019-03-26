@@ -1,51 +1,31 @@
 From: "linarcx" <linarcx@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] samim-fonts: init at 3.1.0
-Date: Tue, 26 Mar 2019 16:52:30 +0000
-Message-ID: <58383.patch.1a1850260295@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] samim-fonts: init at 3.1.0
+Date: Tue, 26 Mar 2019 16:52:31 +0000
+Message-ID: <58383.patch.a47e5834891e@nixpkgs.nixlore.dev>
 In-Reply-To: <58383@nixpkgs.nixlore.dev>
 References: <58383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58383/commits/1a18502602957cdf0f8440012b81412c06e97950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58383/commits/a47e5834891e6f7490b673dca4b426d23e38159a
 X-GitHub-Login: LinArcX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/fonts/samim-fonts/default.nix | 26 +++++++++++++++++++++++++
- 1 file changed, 26 insertions(+)
- create mode 100644 pkgs/data/fonts/samim-fonts/default.nix
+ pkgs/top-level/all-packages.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/data/fonts/samim-fonts/default.nix b/pkgs/data/fonts/samim-fonts/default.nix
-new file mode 100644
-index 000000000000..3cc82624e89d
---- /dev/null
-+++ b/pkgs/data/fonts/samim-fonts/default.nix
-@@ -0,0 +1,26 @@
-+{ stdenv, fetchFromGitHub }:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 81a1b4b0f68a..0850950a91a9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5387,6 +5387,8 @@ in
+ 
+   salut_a_toi = callPackage ../applications/networking/instant-messengers/salut-a-toi {};
+ 
++  samim-fonts = callPackage ../data/fonts/samim-fonts {};
 +
-+stdenv.mkDerivation rec {
-+  name = "samim-font";
-+  version = "3.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "rastikerdar";
-+    repo = name;
-+    rev = "v${version}";
-+    sha256 = "1mp0pgbn9r098ilajwzag7c21shwb13mq61ly9av0mfbpnhkkjqk";
-+  };
-+
-+  installPhase = ''
-+    mkdir -p $out/share/fonts/samim-fonts
-+    cp -v $( find . -name '*.ttf') $out/share/fonts/samim-fonts
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://github.com/rastikerdar/samim-font;
-+    description = "A Persian (Farsi) Font - فونت (قلم) فارسی صمیم";
-+    license = licenses.ofl;
-+    platforms = platforms.all;
-+    maintainers = [ maintainers.linarcx ];
-+  };
-+}
+   saml2aws = callPackage ../tools/security/saml2aws {};
+ 
+   samplicator = callPackage ../tools/networking/samplicator { };
