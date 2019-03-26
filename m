@@ -1,15 +1,36 @@
-From: "anton-trunov" <anton-trunov@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ocaml4.06.1-re2-0.11.0 installation fails on macOS
-Date: Tue, 26 Mar 2019 04:00:47 +0000
-Message-ID: <58178.c476466646@nixpkgs.nixlore.dev>
-In-Reply-To: <58178@nixpkgs.nixlore.dev>
-References: <58178@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] pythonPackages.pyarrow: fix build
+Date: Tue, 26 Mar 2019 04:12:39 +0000
+Message-ID: <58326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58178#issuecomment-476466646
-X-GitHub-Login: anton-trunov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58326
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`cc` wouldn't work because we have some `.cpp` files to build and `cc` does not know (at least on macOS) how to link to C++'s stdlib. But `c++` works when I change [this line](https://github.com/janestreet/re2/blob/42aa3bafd49fc228ae48a58793cfc7e50882712f/src/re2_c/jbuild#L26).
+###### Motivation for this change
+
+Fixes pyarrow build.
+cc #56826
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58326
+base-commit: a62033452796e7e0565450cf7733b748b008c8d7
