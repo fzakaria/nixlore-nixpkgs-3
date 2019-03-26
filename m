@@ -1,41 +1,34 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "bzizou" <bzizou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cmocka: 1.1.1 -> 1.1.3
-Date: Tue, 26 Mar 2019 15:28:08 +0000
-Message-ID: <58376.patch.0db0c895bd47@nixpkgs.nixlore.dev>
-In-Reply-To: <58376@nixpkgs.nixlore.dev>
-References: <58376@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] exonerate: init at 2.4.0
+Date: Tue, 26 Mar 2019 15:30:28 +0000
+Message-ID: <58377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58376/commits/0db0c895bd4749324814ed480d4b5fbda8461016
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58377
+X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1.1.2: https://cmocka.org/archive/cmocka/2018-08/0000003.html
-1.1.3: https://cmocka.org/archive/cmocka/2018-09/0000000.html
----
- pkgs/development/libraries/cmocka/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Tool for biologists using our computing center
 
-diff --git a/pkgs/development/libraries/cmocka/default.nix b/pkgs/development/libraries/cmocka/default.nix
-index 995844524dcf..d38aa7f0f958 100644
---- a/pkgs/development/libraries/cmocka/default.nix
-+++ b/pkgs/development/libraries/cmocka/default.nix
-@@ -1,13 +1,13 @@
- { fetchurl, stdenv, cmake }:
- 
- stdenv.mkDerivation rec {
--  name = "cmocka-${version}";
-+  pname = "cmocka";
-   majorVersion = "1.1";
--  version = "${majorVersion}.1";
-+  version = "${majorVersion}.3";
- 
-   src = fetchurl {
-     url = "https://cmocka.org/files/${majorVersion}/cmocka-${version}.tar.xz";
--    sha256 = "f02ef48a7039aa77191d525c5b1aee3f13286b77a13615d11bc1148753fc0389";
-+    sha256 = "1bxzzafjlwzgldcb07hjnlnqvh88wh21r2kw7z8f704w5bvvrsj3";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58377
+base-commit: 4b5098e79aa29e73aa9059e530ceac65f3a49cb5
