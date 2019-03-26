@@ -1,12 +1,12 @@
 From: "Sirio Balmelli" <sirio@b-ad.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Add vim plugin vim-beancount
-Date: Tue, 26 Mar 2019 04:44:40 +0000
-Message-ID: <58329.patch.edfbf262ba88@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Add vim-jdaddy plugin (alternate, faster JSON linting)
+Date: Tue, 26 Mar 2019 04:44:41 +0000
+Message-ID: <58329.patch.16a4799cf0b6@nixpkgs.nixlore.dev>
 In-Reply-To: <58329@nixpkgs.nixlore.dev>
 References: <58329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58329/commits/edfbf262ba882d8c2a8f79974447f39b71aa60d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58329/commits/16a4799cf0b61bd1abaa6c311b0582aa0bbc7c27
 X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,36 +19,36 @@ Signed-off-by: Sirio Balmelli <sirio@b-ad.ch>
  2 files changed, 12 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 3932a4912426..48ac60190e69 100644
+index 48ac60190e69..f978716581c1 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -2201,6 +2201,17 @@ let
+@@ -858,6 +858,17 @@ let
      };
    };
  
-+  vim-beancount = buildVimPluginFrom2Nix {
-+    pname = "vim-beancount";
-+    version = "2017-10-28";
++  jdaddy-vim = buildVimPluginFrom2Nix {
++    pname = "jdaddy-vim";
++    version = "2014-02-22";
 +    src = fetchFromGitHub {
-+      owner = "nathangrigg";
-+      repo = "vim-beancount";
-+      rev = "8054352c43168ece62094dfc8ec510e347e19e3c";
-+      sha256 = "0fd4fbdmhapdhjr3f9bhd4lqxzpdwwvpf64vyqwahkqn8hrrbc4m";
++      owner = "vim-scripts";
++      repo = "jdaddy.vim";
++      rev = "3e44c2e6d22e2d6fc94863379b5b4f5424537321";
++      sha256 = "1ch12bffrs3gqqzdj9vh0i2azhc5d06i5vwds4rqcx797lqh7pzb";
 +    };
 +  };
 +
-   vim-better-whitespace = buildVimPluginFrom2Nix {
-     pname = "vim-better-whitespace";
-     version = "2019-01-25";
+   jedi-vim = buildVimPluginFrom2Nix {
+     pname = "jedi-vim";
+     version = "2019-04-05";
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index b296cd0a8279..260401f60b30 100644
+index 260401f60b30..118d18087e57 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -203,6 +203,7 @@ motus/pig.vim
- mpickering/hlint-refactor-vim
- natebosch/vim-lsc
- nathanaelkane/vim-indent-guides
-+nathangrigg/vim-beancount
- navicore/vissort.vim
- nbouscal/vim-stylish-haskell
- ncm2/ncm2
+@@ -355,6 +355,7 @@ vim-scripts/Rename
+ vim-scripts/ReplaceWithRegister
+ vim-scripts/tabmerge
+ vim-scripts/taglist.vim
++vim-scripts/jdaddy.vim
+ vim-scripts/wombat256.vim
+ vim-scripts/YankRing.vim
+ vim-utils/vim-husk
