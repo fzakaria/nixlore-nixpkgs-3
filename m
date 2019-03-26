@@ -1,15 +1,20 @@
-From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.isort: 4.3.4 -> 4.3.15
-Date: Tue, 26 Mar 2019 15:17:04 +0000
-Message-ID: <56884.c476697145@nixpkgs.nixlore.dev>
-In-Reply-To: <56884@nixpkgs.nixlore.dev>
-References: <56884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Gnome 3.32
+Date: Tue, 26 Mar 2019 15:19:19 +0000
+Message-ID: <57027.rc269159793@nixpkgs.nixlore.dev>
+In-Reply-To: <57027@nixpkgs.nixlore.dev>
+References: <57027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56884#issuecomment-476697145
-X-GitHub-Login: kwohlfahrt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57027#discussion_r269159793
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yay! Thanks for looking after this PR - isort was incompatible with black before (i.e. they'd revert each other's changes) so it's nice to have this in.
+> diff --git a/pkgs/desktops/gnome-3/misc/gpaste/fix-paths.patch b/pkgs/desktops/gnome-3/misc/gpaste/fix-paths.patch
+> @@ -1,6 +1,6 @@
+>  --- a/src/gnome-shell/extension.js
+
+Build failed like
+https://gist.github.com/worldofpeace/c0387bf735a807820dc972da1e0d22be
