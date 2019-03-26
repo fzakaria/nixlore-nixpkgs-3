@@ -1,34 +1,39 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gitlab: 11.9.0 -> 11.9.1
-Date: Tue, 26 Mar 2019 20:08:21 +0000
-Message-ID: <58401@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gitaly: 1.27.0 -> 1.27.1
+Date: Tue, 26 Mar 2019 20:08:22 +0000
+Message-ID: <58401.patch.e558347243cc@nixpkgs.nixlore.dev>
+In-Reply-To: <58401@nixpkgs.nixlore.dev>
+References: <58401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58401/commits/e558347243cc41bf762b955ed2f6a72ed1bbc3d7
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-GitLab did a patch release earlier today.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../applications/version-management/gitlab/gitaly/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58401
-base-commit: 018d329dbc1e3c710305a279aabab5bcde5fcde8
+diff --git a/pkgs/applications/version-management/gitlab/gitaly/default.nix b/pkgs/applications/version-management/gitlab/gitaly/default.nix
+index 2981f299e924..d84406e23b3d 100644
+--- a/pkgs/applications/version-management/gitlab/gitaly/default.nix
++++ b/pkgs/applications/version-management/gitlab/gitaly/default.nix
+@@ -7,14 +7,14 @@ let
+     gemdir = ./.;
+   };
+ in buildGoPackage rec {
+-  version = "1.27.0";
++  version = "1.27.1";
+   name = "gitaly-${version}";
+ 
+   src = fetchFromGitLab {
+     owner = "gitlab-org";
+     repo = "gitaly";
+     rev = "v${version}";
+-    sha256 = "0m96048nxbgdkly5rz9d21yz8dmgv1kqis98is5kdz5b1wmhz18r";
++    sha256 = "0sr1jjw1rvyxrv6vaqvl138m0x2xgjksjdy92ajslrjxrnjlrjvp";
+   };
+ 
+   goPackagePath = "gitlab.com/gitlab-org/gitaly";
