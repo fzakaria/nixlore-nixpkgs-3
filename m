@@ -1,12 +1,12 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnupg: use config flags to find lib prefix instead of their binary tools
-Date: Tue, 26 Mar 2019 01:59:33 +0000
-Message-ID: <57818.r218662815@nixpkgs.nixlore.dev>
-In-Reply-To: <57818@nixpkgs.nixlore.dev>
-References: <57818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inetutils: cross compile
+Date: Tue, 26 Mar 2019 02:00:21 +0000
+Message-ID: <57819.r218662934@nixpkgs.nixlore.dev>
+In-Reply-To: <57819@nixpkgs.nixlore.dev>
+References: <57819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57818#pullrequestreview-218662815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57819#pullrequestreview-218662934
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
