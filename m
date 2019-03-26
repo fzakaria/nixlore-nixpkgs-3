@@ -1,17 +1,21 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.thinc: Fix build
-Date: Tue, 26 Mar 2019 12:17:20 +0000
-Message-ID: <58095.r218853438@nixpkgs.nixlore.dev>
-In-Reply-To: <58095@nixpkgs.nixlore.dev>
-References: <58095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] evince: enable all backends
+Date: Tue, 26 Mar 2019 12:33:48 +0000
+Message-ID: <58277.r218860640@nixpkgs.nixlore.dev>
+In-Reply-To: <58277@nixpkgs.nixlore.dev>
+References: <58277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58095#pullrequestreview-218853438
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58277#pullrequestreview-218860640
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-@Infinisil The commit message should be this PR's title.
+Looks good, very cooperative change :sparkle: 
+
+Just awaiting @jtojnar comments
+
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
