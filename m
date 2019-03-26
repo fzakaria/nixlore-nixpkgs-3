@@ -1,21 +1,21 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kodiPlain.aarch64-linux failing to build on aarch64 on master and release-18.09
-Date: Tue, 26 Mar 2019 22:05:37 +0000
-Message-ID: <57733.c476871439@nixpkgs.nixlore.dev>
-In-Reply-To: <57733@nixpkgs.nixlore.dev>
-References: <57733@nixpkgs.nixlore.dev>
+Subject: Re: Building ISO takes excessive amounts of time+memory
+Date: Tue, 26 Mar 2019 23:11:16 +0000
+Message-ID: <57984.c476889395@nixpkgs.nixlore.dev>
+In-Reply-To: <57984@nixpkgs.nixlore.dev>
+References: <57984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57733#issuecomment-476871439
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57984#issuecomment-476889395
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/57750 has been merged to master, and now kodiPlain.aarch64-linux is building ( https://i.imgur.com/l8v9d7k.png ). Woo!
-
+Hey @Slabity! The issue is fixed in nixpkgs master and 19.03, but if you need it on 18.09, there is workaround:
 ```
--- Found FreeType: /nix/store/ys7dzg01swqh04bw8786s17hr1lw08zf-freetype-2.9.1/lib/libfreetype.so (found version "22.1.16")
+  nixpkgs.overlays = [
+    (self: super: super.lib.optionalAttrs (super.system != "i686-linux")  
+       { inherit (super.pkgsi686Linux) grub2_efi; })
+  ];
 ```
-
-Let's get this in 18.09 and 19.03
