@@ -1,66 +1,56 @@
-From: "Minijackson" <minijackson@riseup.net>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] waybar: 0.4.0 -> 0.5.0
-Date: Tue, 26 Mar 2019 15:43:59 +0000
-Message-ID: <58378.patch.e3dadb1231b5@nixpkgs.nixlore.dev>
-In-Reply-To: <58378@nixpkgs.nixlore.dev>
-References: <58378@nixpkgs.nixlore.dev>
+Subject: doc missing: How to use releaseTools.debBuild?
+Date: Tue, 26 Mar 2019 15:48:18 +0000
+Message-ID: <58379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58378/commits/e3dadb1231b5a7e2254a2488550ce541c187643f
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58379
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/waybar/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+## Issue description
 
-diff --git a/pkgs/applications/misc/waybar/default.nix b/pkgs/applications/misc/waybar/default.nix
-index dcc77604e6ea..ab1e0b5dda26 100644
---- a/pkgs/applications/misc/waybar/default.nix
-+++ b/pkgs/applications/misc/waybar/default.nix
-@@ -3,17 +3,18 @@
- , traySupport  ? true,  libdbusmenu-gtk3
- , pulseSupport ? false, libpulseaudio
- , nlSupport    ? true,  libnl
-+, udevSupport  ? true,  udev
- , swaySupport  ? true,  sway
- }:
-   stdenv.mkDerivation rec {
-     name = "waybar-${version}";
--    version = "0.4.0";
-+    version = "0.5.0";
- 
-     src = fetchFromGitHub {
-       owner = "Alexays";
-       repo = "Waybar";
-       rev = version;
--      sha256 = "0vkx1b6bgr75wkx89ppxhg4103vl2g0sky22npmfkvbkpgh8dj38";
-+      sha256 = "006pzx4crsqn9vk28g87306xh3jrfwk4ib9cmsxqrxy8v0kl2s4g";
-     };
- 
-     nativeBuildInputs = [
-@@ -25,19 +26,21 @@
-       ++ optional  traySupport  libdbusmenu-gtk3
-       ++ optional  pulseSupport libpulseaudio
-       ++ optional  nlSupport    libnl
-+      ++ optional  udevSupport  udev
-       ++ optional  swaySupport  sway;
- 
-     mesonFlags = [
-       "-Ddbusmenu-gtk=${ if traySupport then "enabled" else "disabled" }"
-       "-Dpulseaudio=${ if pulseSupport then "enabled" else "disabled" }"
-       "-Dlibnl=${ if nlSupport then "enabled" else "disabled" }"
-+      "-Dlibudev=${ if udevSupport then "enabled" else "disabled" }"
-       "-Dout=${placeholder "out"}"
-     ];
- 
-     meta = with stdenv.lib; {
-       description = "Highly customizable Wayland bar for Sway and Wlroots based compositors";
-       license = licenses.mit;
--      maintainers = [ maintainers.FlorianFranzen ];
-+      maintainers = with maintainers; [ FlorianFranzen minijackson ];
-       platforms = platforms.unix;
-     };
-   }
+I'm trying to build a debian package out of a nix package. I have:
+
+```nix
+let
+  pkgs = (import ./default.nix);
+  vm   = pkgs.vmTools.diskImageFuns.debian8x86_64 {};
+  args = {
+    diskImage = vm;
+     src  = pkgs.vim;
+   };
+in
+pkgs.releaseTools.debBuild args
+```
+
+but I get:
+
+`error: value is a function while a set was expected, at /home/user/nixpkgs/vimdeb.nix:11:2`
+
+I feel that documentation is missing on how to properly use that function (also same for `releaseTools.rpmBuild`.
+
+### Steps to reproduce
+
+Save the above expression as `vimdeb.nix` and call it with `nix-build ./vimdeb.nix`
+
+## Technical details
+
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 3.10.0-957.el7.x86_64, CentOS Linux, 7 (Core)`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.2.1`
+ - channels(user): `"nixpkgs-19.09pre173445.796a8764ab8"`
+ - nixpkgs: `/home/user/.nix-defexpr/channels/nixpkgs`
+
+
+---
+
+Also: Can someone help me building direct and transitive dependencies from nixpkgs package expressions as deb or rpm packages?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/58379
