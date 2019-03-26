@@ -1,45 +1,38 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/17] nextcloud: use same php package throughout!
-Date: Tue, 26 Mar 2019 05:04:34 +0000
-Message-ID: <58331.patch.57fa6edbf5b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/17] nextcloud: 15.0.5 -> 15.0.6
+Date: Tue, 26 Mar 2019 05:04:35 +0000
+Message-ID: <58331.patch.52981700b54d@nixpkgs.nixlore.dev>
 In-Reply-To: <58331@nixpkgs.nixlore.dev>
 References: <58331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58331/commits/57fa6edbf5b611cba7f4b69fb38882b0abec9e1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58331/commits/52981700b54d72864f2946fd0975c1e8795d28c8
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`phpPackage` is 7.3 by default, but `pkgs.php` is 7.2,
-so this saves the need for an extra copy of php
-for the purpose of running nextcloud's cron;
-more importantly this fixes problems with extensions
-not loading since they are built against a different php.
+(tagged, not on nextcloud.com/changelog ?)
+(admin panel bugged about the update, so should be good :))
 ---
- nixos/modules/services/web-apps/nextcloud.nix | 4 ++--
+ pkgs/servers/nextcloud/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-index eedcccac723c..d0e45e1c12a5 100644
---- a/nixos/modules/services/web-apps/nextcloud.nix
-+++ b/nixos/modules/services/web-apps/nextcloud.nix
-@@ -32,7 +32,7 @@ let
-     cd ${pkgs.nextcloud}
-     exec /run/wrappers/bin/sudo -u nextcloud \
-       NEXTCLOUD_CONFIG_DIR="${cfg.home}/config" \
--      ${config.services.phpfpm.phpPackage}/bin/php \
-+      ${phpPackage}/bin/php \
-       -c ${pkgs.writeText "php.ini" phpOptionsStr}\
-       occ $*
-   '';
-@@ -360,7 +360,7 @@ in {
-           environment.NEXTCLOUD_CONFIG_DIR = "${cfg.home}/config";
-           serviceConfig.Type = "oneshot";
-           serviceConfig.User = "nextcloud";
--          serviceConfig.ExecStart = "${pkgs.php}/bin/php -f ${pkgs.nextcloud}/cron.php";
-+          serviceConfig.ExecStart = "${phpPackage}/bin/php -f ${pkgs.nextcloud}/cron.php";
-         };
-       };
+diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
+index d0d0480e5eae..3138cc8ee1e3 100644
+--- a/pkgs/servers/nextcloud/default.nix
++++ b/pkgs/servers/nextcloud/default.nix
+@@ -2,11 +2,11 @@
  
+ stdenv.mkDerivation rec {
+   name = "nextcloud-${version}";
+-  version = "15.0.5";
++  version = "15.0.6";
+ 
+   src = fetchurl {
+     url = "https://download.nextcloud.com/server/releases/${name}.tar.bz2";
+-    sha256 = "125ra0rdgk17d8s80i54w0s58dqvjgkdpcxbczchqd3sg6dqcqa6";
++    sha256 = "1k1c0wlrhdpkvwf7iq8yjxd8gqmmj7dyd913rqzrg9jbnvz5jc82";
+   };
+ 
+   installPhase = ''
