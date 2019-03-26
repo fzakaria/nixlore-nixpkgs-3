@@ -1,86 +1,86 @@
 From: "Aaron Lindsay" <aerialx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] systems: support TI MSP430 microcontrollers
-Date: Tue, 26 Mar 2019 04:53:30 +0000
-Message-ID: <58330.patch.1eca945e948f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] msp430: vendor header package
+Date: Tue, 26 Mar 2019 04:53:31 +0000
+Message-ID: <58330.patch.02a1d3b24a94@nixpkgs.nixlore.dev>
 In-Reply-To: <58330@nixpkgs.nixlore.dev>
 References: <58330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58330/commits/1eca945e948f89cf8baf0bfc6f91c303985fefbf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58330/commits/02a1d3b24a94a21844ae545a9eb9ee00b61e0f63
 X-GitHub-Login: AerialX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/systems/examples.nix                        | 5 +++++
- lib/systems/inspect.nix                         | 1 +
- lib/systems/parse.nix                           | 1 +
- pkgs/build-support/bintools-wrapper/default.nix | 1 +
- pkgs/top-level/release-cross.nix                | 1 +
- 5 files changed, 9 insertions(+)
+ maintainers/maintainer-list.nix              |  5 ++++
+ pkgs/development/misc/msp430/gcc-support.nix | 30 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 3 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/misc/msp430/gcc-support.nix
 
-diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
-index ac1633a1a15f..27a32181df88 100644
---- a/lib/systems/examples.nix
-+++ b/lib/systems/examples.nix
-@@ -102,6 +102,11 @@ rec {
-   riscv64 = riscv "64";
-   riscv32 = riscv "32";
- 
-+  msp430 = {
-+    config = "msp430-elf";
-+    libc = "newlib";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index e59cf106a75b..40340ec04fb1 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -147,6 +147,11 @@
+     github = "aepsil0n";
+     name = "Eduard Bopp";
+   };
++  aerialx = {
++    email = "aaron+nixos@aaronlindsay.com";
++    github = "AerialX";
++    name = "Aaron Lindsay";
++  };
+   aespinosa = {
+     email = "allan.espinosa@outlook.com";
+     github = "aespinosa";
+diff --git a/pkgs/development/misc/msp430/gcc-support.nix b/pkgs/development/misc/msp430/gcc-support.nix
+new file mode 100644
+index 000000000000..c24af9920198
+--- /dev/null
++++ b/pkgs/development/misc/msp430/gcc-support.nix
+@@ -0,0 +1,30 @@
++{ stdenvNoCC, fetchzip }:
++
++let
++  mspgccVersion = "6_1_0_0";
++  version = "1.206";
++in stdenvNoCC.mkDerivation {
++  name = "msp430-gcc-support-files-${version}";
++  src = fetchzip {
++    url = "http://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/MSPGCC/${mspgccVersion}/exports/msp430-gcc-support-files-${version}.zip";
++    sha256 = "0h297jms3gkmdcqmfpr3cg6v9wxnms34qbwvwl2fkmrz20vk766q";
 +  };
 +
-   avr = {
-     config = "avr";
++  buildCommand = ''
++    install -Dm0644 -t $out/lib $src/include/*.ld
++    install -Dm0644 -t $out/include $src/include/*.h
++
++    # appease bintoolsWrapper_addLDVars, search path needed for ld scripts
++    touch $out/lib/lib
++  '';
++
++  meta = with stdenvNoCC.lib; {
++    description = ''
++      Development headers and linker scripts for TI MSP430 microcontrollers.
++    '';
++    homepage = https://www.ti.com/tool/msp430-gcc-opensource;
++    license = licenses.bsd3;
++    platforms = platforms.all;
++    maintainers = with maintainers; [ aerialx ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 33464ab30a45..f7fdc29556ca 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8372,6 +8372,8 @@ in
+     binutils-arm-embedded = pkgsCross.arm-embedded.buildPackages.binutils;
    };
-diff --git a/lib/systems/inspect.nix b/lib/systems/inspect.nix
-index 932f8fd1e536..f8d5ca84d7aa 100644
---- a/lib/systems/inspect.nix
-+++ b/lib/systems/inspect.nix
-@@ -20,6 +20,7 @@ rec {
-     isRiscV        = { cpu = { family = "riscv"; }; };
-     isSparc        = { cpu = { family = "sparc"; }; };
-     isWasm         = { cpu = { family = "wasm"; }; };
-+    isMsp430       = { cpu = { family = "msp430"; }; };
-     isAvr          = { cpu = { family = "avr"; }; };
-     isAlpha        = { cpu = { family = "alpha"; }; };
  
-diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
-index fab50bc0ebd7..8cc7d3ae271f 100644
---- a/lib/systems/parse.nix
-+++ b/lib/systems/parse.nix
-@@ -109,6 +109,7 @@ rec {
-     
-     alpha    = { bits = 64; significantByte = littleEndian; family = "alpha"; };
- 
-+    msp430   = { bits = 16; significantByte = littleEndian; family = "msp430"; };
-     avr      = { bits = 8; family = "avr"; };
-   };
- 
-diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
-index 142f5255caad..72327d2bb671 100644
---- a/pkgs/build-support/bintools-wrapper/default.nix
-+++ b/pkgs/build-support/bintools-wrapper/default.nix
-@@ -186,6 +186,7 @@ stdenv.mkDerivation {
-         }.${targetPlatform.parsed.cpu.name}
-       else if targetPlatform.isPower then if targetPlatform.isBigEndian then "ppc" else "lppc"
-       else if targetPlatform.isSparc then "sparc"
-+      else if targetPlatform.isMsp430 then "msp430"
-       else if targetPlatform.isAvr then "avr"
-       else if targetPlatform.isAlpha then "alpha"
-       else throw "unknown emulation for platform: " + targetPlatform.config;
-diff --git a/pkgs/top-level/release-cross.nix b/pkgs/top-level/release-cross.nix
-index b06bb5393bea..f4210fcfc72e 100644
---- a/pkgs/top-level/release-cross.nix
-+++ b/pkgs/top-level/release-cross.nix
-@@ -140,6 +140,7 @@ in
-   android64 = mapTestOnCross lib.systems.examples.aarch64-android-prebuilt (linuxCommon // {
-   });
- 
-+  msp430 = mapTestOnCross lib.systems.examples.msp430 embedded;
-   avr = mapTestOnCross lib.systems.examples.avr embedded;
-   arm-embedded = mapTestOnCross lib.systems.examples.arm-embedded embedded;
-   powerpc-embedded = mapTestOnCross lib.systems.examples.ppc-embedded embedded;
++  msp430GccSupport = callPackage ../development/misc/msp430/gcc-support.nix { };
++
+   pharo-vms = callPackage ../development/pharo/vm { };
+   pharo = pharo-vms.multi-vm-wrapper;
+   pharo-cog32 = pharo-vms.cog32;
