@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "midischwarz12" <midischwarz12@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Collision between system-essential packages
-Date: Tue, 26 Mar 2019 12:34:36 +0000
-Message-ID: <55886.c476605379@nixpkgs.nixlore.dev>
-In-Reply-To: <55886@nixpkgs.nixlore.dev>
-References: <55886@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.purescript fails to build
+Date: Tue, 26 Mar 2019 13:14:00 +0000
+Message-ID: <56025.c476625268@nixpkgs.nixlore.dev>
+In-Reply-To: <56025@nixpkgs.nixlore.dev>
+References: <56025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55886#issuecomment-476605379
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56025#issuecomment-476625268
+X-GitHub-Login: midischwarz12
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping
+@Jumblemuddle Have you tried using an alternative version of ghc (on unstable) such as 8.6.3?
