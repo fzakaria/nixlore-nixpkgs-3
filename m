@@ -1,17 +1,27 @@
-From: "AerialX" <AerialX@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] TI MSP430 cross compiling
-Date: Tue, 26 Mar 2019 17:13:09 +0000
-Message-ID: <58330.c476753427@nixpkgs.nixlore.dev>
-In-Reply-To: <58330@nixpkgs.nixlore.dev>
-References: <58330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] evince: enable all backends
+Date: Tue, 26 Mar 2019 17:25:58 +0000
+Message-ID: <58277.rc269226340@nixpkgs.nixlore.dev>
+In-Reply-To: <58277.rc269085960@nixpkgs.nixlore.dev>
+References: <58277@nixpkgs.nixlore.dev> <58277.rc269085960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58330#issuecomment-476753427
-X-GitHub-Login: AerialX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58277#discussion_r269226340
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As in do I personally need gcc/binutils in the cache? It'd be nice but if I'm the only one who cares I can always set up my own builds to cachix or something.
+> diff --git a/pkgs/desktops/gnome-3/core/evince/default.nix b/pkgs/desktops/gnome-3/core/evince/default.nix
+> @@ -67,12 +85,29 @@ stdenv.mkDerivation rec {
+> [...]
+> +    "-Dpdf=enabled"
+> +    "-Dps=enabled"
+> +    "-Dtiff=enabled"
+> +    "-Ddvi=enabled"
+> +    "-Dt1lib=enabled"
+> +    "-Dxps=${if supportXPS then "enabled" else "disabled"}"
+> +    "-Dmultimedia=${if supportMultimedia then "enabled" else "disabled"}"
+> +    "-Dgtk_unix_print=enabled"
 
-If "you" as in the world/nixpkgs... These parts are like AVR, the main goal here is just to be able to set up a cross gcc and dev environment - you don't run linux on them and don't expect to run actual packages/binaries either.
+Perhaps due to less predictability in case some packages propagate others?
