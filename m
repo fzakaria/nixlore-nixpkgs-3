@@ -1,15 +1,37 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] 2019 03 25 monero 14.0.2
-Date: Tue, 26 Mar 2019 20:58:45 +0000
-Message-ID: <58250.merged.1553633925@nixpkgs.nixlore.dev>
-In-Reply-To: <58250@nixpkgs.nixlore.dev>
-References: <58250@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] avahi: apply patches for CVE-2017-6519 & CVE-2018-1000845
+Date: Tue, 26 Mar 2019 21:03:02 +0000
+Message-ID: <58406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58250
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58406
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 007e94cdb3bdd153a5b1c70cf5237cea2c86946f.
+###### Motivation for this change
+
+This applies patches for the two CVEs CVE-2017-6519 & CVE-2018-1000845
+
+fixes #57137
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58406
+base-commit: 007e94cdb3bdd153a5b1c70cf5237cea2c86946f
