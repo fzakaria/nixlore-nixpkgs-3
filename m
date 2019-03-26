@@ -1,42 +1,35 @@
-From: "Matthieu Coudron" <mattator@gmail.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghc.withPackages: can add user arguments to wrapper
-Date: Tue, 26 Mar 2019 08:46:49 +0000
-Message-ID: <58341.patch.e73540ab7680@nixpkgs.nixlore.dev>
-In-Reply-To: <58341@nixpkgs.nixlore.dev>
-References: <58341@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] drawpile: 2.1.3 -> 2.1.4
+Date: Tue, 26 Mar 2019 09:16:51 +0000
+Message-ID: <58342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58341/commits/e73540ab768099cdd5267fd182d56559beeee84b
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58342
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/with-packages-wrapper.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/haskell-modules/with-packages-wrapper.nix b/pkgs/development/haskell-modules/with-packages-wrapper.nix
-index 49beed8549db..72626c3efdf4 100644
---- a/pkgs/development/haskell-modules/with-packages-wrapper.nix
-+++ b/pkgs/development/haskell-modules/with-packages-wrapper.nix
-@@ -2,6 +2,9 @@
- , withLLVM ? false
- , postBuild ? ""
- , ghcLibdir ? null # only used by ghcjs, when resolving plugins
-+
-+# Wrap ghc executables with the given argument.
-+, makeWrapperArgs ? []
- }:
- 
- assert ghcLibdir != null -> (ghc.isGhcjs or false);
-@@ -74,7 +77,8 @@ symlinkJoin {
-           ${lib.optionalString (ghc.isGhcjs or false)
-             ''--set NODE_PATH "${ghc.socket-io}/lib/node_modules"''
-           } \
--          ${lib.optionalString withLLVM ''--prefix "PATH" ":" "${llvm}"''}
-+          ${lib.optionalString withLLVM ''--prefix "PATH" ":" "${llvm}"''} \
-+          ${stdenv.lib.concatStringsSep " " makeWrapperArgs}
-       fi
-     done
- 
+https://drawpile.net/news/release-2.1.4/
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58342
+base-commit: c10bc73988d520b8a6c3051a58583f2d73c95e99
