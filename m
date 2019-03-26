@@ -1,12 +1,12 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] erlang: cross compile support
-Date: Tue, 26 Mar 2019 04:36:11 +0000
-Message-ID: <58042.rc268940713@nixpkgs.nixlore.dev>
+Date: Tue, 26 Mar 2019 04:43:57 +0000
+Message-ID: <58042.rc268941650@nixpkgs.nixlore.dev>
 In-Reply-To: <58042.rc268059599@nixpkgs.nixlore.dev>
 References: <58042@nixpkgs.nixlore.dev> <58042.rc268059599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58042#discussion_r268940713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58042#discussion_r268941650
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,9 @@ Content-Transfer-Encoding: 8bit
 > +    buildPackages.libxslt
 > +    buildPackages.libxml2
 
-Thanks for investigating! We should definitely get to the bottom of why `libxslt` is different.
+Opened https://github.com/NixOS/nixpkgs/pull/58327 in case that makes a difference. 
+
+> I only know that sometimes overrides in all-packages.nix breaks splicing
+of the correct architecture. 
+
+This PR works around that.
