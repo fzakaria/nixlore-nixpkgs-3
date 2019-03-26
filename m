@@ -1,22 +1,15 @@
-From: "LinArcX" <LinArcX@users.noreply.github.com>
+From: "rembo10" <rembo10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcos-dark-xfce-edition: init at f0ec359
-Date: Tue, 26 Mar 2019 15:13:31 +0000
-Message-ID: <57967.rc269156627@nixpkgs.nixlore.dev>
-In-Reply-To: <57967.rc268873302@nixpkgs.nixlore.dev>
-References: <57967@nixpkgs.nixlore.dev> <57967.rc268873302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plex: 1.14.1.5488 -> 1.15.1.791
+Date: Tue, 26 Mar 2019 15:22:49 +0000
+Message-ID: <57928.c476700027@nixpkgs.nixlore.dev>
+In-Reply-To: <57928@nixpkgs.nixlore.dev>
+References: <57928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57967#discussion_r269156627
-X-GitHub-Login: LinArcX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57928#issuecomment-476700027
+X-GitHub-Login: rembo10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/themes/mcos-dark-xfce-edition/default.nix b/pkgs/data/themes/mcos-dark-xfce-edition/default.nix
-> @@ -0,0 +1,28 @@
-> +{ stdenv, fetchFromGitHub, gtk-engine-murrine }:
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "mcos-dark-xfce-edition";
-
-Done!
+I think there's another release already (1.15.2.793)
