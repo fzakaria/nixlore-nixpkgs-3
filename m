@@ -1,42 +1,73 @@
 From: "Bruno Bzeznik" <Bruno.Bzeznik@imag.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] perlPackages.TextNSP: init at 1.31
-Date: Tue, 26 Mar 2019 13:04:04 +0000
-Message-ID: <58362.patch.0e6f1831172d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cd-hit: init at 4.8.1
+Date: Tue, 26 Mar 2019 13:04:05 +0000
+Message-ID: <58362.patch.9fbf8625f190@nixpkgs.nixlore.dev>
 In-Reply-To: <58362@nixpkgs.nixlore.dev>
 References: <58362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58362/commits/0e6f1831172d7f9bc9301a627419a5456c0abdf1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58362/commits/9fbf8625f19003c2be1addbe0d9f5c4ecbda9a1d
 X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ .../science/biology/cd-hit/default.nix        | 34 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/applications/science/biology/cd-hit/default.nix
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 044fff3dedbc..1e6d0e77efaa 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -16460,6 +16460,19 @@ let
-     };
-   };
- 
-+  TextNSP = buildPerlPackage rec {
-+    name = "Text-NSP-1.31";
-+    src = fetchurl {
-+      url = "mirror://cpan/authors/id/T/TP/TPEDERSE/${name}.tar.gz";
-+      sha256 = "a01201beb29636b3e41ecda2a6cf6522fd265416bd6d994fad02f59fb49cf595";
-+    };
-+    meta = {
-+      description = "Extract collocations and Ngrams from text";
-+      license = stdenv.lib.licenses.free;
-+      maintainers = [ maintainers.bzizou ];
-+    };
+diff --git a/pkgs/applications/science/biology/cd-hit/default.nix b/pkgs/applications/science/biology/cd-hit/default.nix
+new file mode 100644
+index 000000000000..1a41a28a19aa
+--- /dev/null
++++ b/pkgs/applications/science/biology/cd-hit/default.nix
+@@ -0,0 +1,34 @@
++{ stdenv, fetchFromGitHub, makeWrapper, zlib, perl, perlPackages }:
++
++stdenv.mkDerivation rec {
++  version = "4.8.1";
++  pname = "cd-hit";
++
++  src = fetchFromGitHub {
++    owner = "weizhongli";
++    repo = "cdhit";
++    rev = "V${version}";
++    sha256 = "032nva6iiwmw59gjipm1mv0xlcckhxsf45mc2qbnv19lbis0q22i";
 +  };
 +
-   TextvFileasData = buildPerlPackage rec {
-     name = "Text-vFile-asData-0.08";
-     src = fetchurl {
++  propagatedBuildInputs = [ perl perlPackages.TextNSP perlPackages.PerlMagick perlPackages.Storable ];
++
++  nativeBuildInputs = [ zlib makeWrapper ];
++
++  makeFlags = [ "PREFIX=$(out)/bin" ];
++
++  preInstall = "mkdir -p $out/bin";
++
++  postFixup = ''
++    wrapProgram $out/bin/FET.pl --prefix PERL5LIB : $PERL5LIB
++    wrapProgram $out/bin/plot_2d.pl --prefix PERL5LIB : $PERL5LIB
++    wrapProgram $out/bin/clstr_list_sort.pl --prefix PERL5LIB : $PERL5LIB
++  '';
++  meta = with stdenv.lib; {
++    description = "Clustering and comparing protein or nucleotide sequences";
++    homepage = http://weizhongli-lab.org/cd-hit/;
++    license = licenses.gpl2;
++    maintainers = [ maintainers.bzizou ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 33464ab30a45..1bbec7914fb2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21628,6 +21628,8 @@ in
+ 
+   bftools = callPackage ../applications/science/biology/bftools { };
+ 
++  cd-hit = callPackage ../applications/science/biology/cd-hit { };
++
+   cmtk = callPackage ../applications/science/biology/cmtk { };
+ 
+   conglomerate = callPackage ../applications/science/biology/conglomerate { };
