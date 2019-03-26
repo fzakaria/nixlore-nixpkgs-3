@@ -1,43 +1,86 @@
-From: "AerialX" <AerialX@users.noreply.github.com>
+From: "Aaron Lindsay" <aerialx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] TI MSP430 cross compiling
-Date: Tue, 26 Mar 2019 04:53:29 +0000
-Message-ID: <58330@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] systems: support TI MSP430 microcontrollers
+Date: Tue, 26 Mar 2019 04:53:30 +0000
+Message-ID: <58330.patch.1eca945e948f@nixpkgs.nixlore.dev>
+In-Reply-To: <58330@nixpkgs.nixlore.dev>
+References: <58330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58330/commits/1eca945e948f89cf8baf0bfc6f91c303985fefbf
 X-GitHub-Login: AerialX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Enables compiling for MSP430 microcontrollers.
-
-###### Remaining unsure points
-
-- [ ] Is `fetchzip` appropriate here or is `fetchurl` better to use when the archive is likely an archive that won't superficially change?
-- [ ] Should `msp430GccSupport` be included in stdenv or should it just be expected to be added to `buildInputs` of any packages targeting msp430 devices?
-  - For reference, the `msp430GccSupport` package contains headers, symbols, and linker scripts for the registers and memory layout of each of the hundreds of MSP430 SKUs.
-  - Using the `-mmcu=` flag with gcc will pull in the appropriate ldscript and header, so I'm assuming this should be included in gcc, libc, or stdenv in some way.
-- [ ] Is the current approach (symlink wrapper derivation to combine support files with newlib) the correct idiom to use here? Is there some better way to add the support files as additional default cflags/ldflags search paths for stdenv?
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/systems/examples.nix                        | 5 +++++
+ lib/systems/inspect.nix                         | 1 +
+ lib/systems/parse.nix                           | 1 +
+ pkgs/build-support/bintools-wrapper/default.nix | 1 +
+ pkgs/top-level/release-cross.nix                | 1 +
+ 5 files changed, 9 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58330
-base-commit: a62033452796e7e0565450cf7733b748b008c8d7
+diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
+index ac1633a1a15f..27a32181df88 100644
+--- a/lib/systems/examples.nix
++++ b/lib/systems/examples.nix
+@@ -102,6 +102,11 @@ rec {
+   riscv64 = riscv "64";
+   riscv32 = riscv "32";
+ 
++  msp430 = {
++    config = "msp430-elf";
++    libc = "newlib";
++  };
++
+   avr = {
+     config = "avr";
+   };
+diff --git a/lib/systems/inspect.nix b/lib/systems/inspect.nix
+index 932f8fd1e536..f8d5ca84d7aa 100644
+--- a/lib/systems/inspect.nix
++++ b/lib/systems/inspect.nix
+@@ -20,6 +20,7 @@ rec {
+     isRiscV        = { cpu = { family = "riscv"; }; };
+     isSparc        = { cpu = { family = "sparc"; }; };
+     isWasm         = { cpu = { family = "wasm"; }; };
++    isMsp430       = { cpu = { family = "msp430"; }; };
+     isAvr          = { cpu = { family = "avr"; }; };
+     isAlpha        = { cpu = { family = "alpha"; }; };
+ 
+diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
+index fab50bc0ebd7..8cc7d3ae271f 100644
+--- a/lib/systems/parse.nix
++++ b/lib/systems/parse.nix
+@@ -109,6 +109,7 @@ rec {
+     
+     alpha    = { bits = 64; significantByte = littleEndian; family = "alpha"; };
+ 
++    msp430   = { bits = 16; significantByte = littleEndian; family = "msp430"; };
+     avr      = { bits = 8; family = "avr"; };
+   };
+ 
+diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
+index 142f5255caad..72327d2bb671 100644
+--- a/pkgs/build-support/bintools-wrapper/default.nix
++++ b/pkgs/build-support/bintools-wrapper/default.nix
+@@ -186,6 +186,7 @@ stdenv.mkDerivation {
+         }.${targetPlatform.parsed.cpu.name}
+       else if targetPlatform.isPower then if targetPlatform.isBigEndian then "ppc" else "lppc"
+       else if targetPlatform.isSparc then "sparc"
++      else if targetPlatform.isMsp430 then "msp430"
+       else if targetPlatform.isAvr then "avr"
+       else if targetPlatform.isAlpha then "alpha"
+       else throw "unknown emulation for platform: " + targetPlatform.config;
+diff --git a/pkgs/top-level/release-cross.nix b/pkgs/top-level/release-cross.nix
+index b06bb5393bea..f4210fcfc72e 100644
+--- a/pkgs/top-level/release-cross.nix
++++ b/pkgs/top-level/release-cross.nix
+@@ -140,6 +140,7 @@ in
+   android64 = mapTestOnCross lib.systems.examples.aarch64-android-prebuilt (linuxCommon // {
+   });
+ 
++  msp430 = mapTestOnCross lib.systems.examples.msp430 embedded;
+   avr = mapTestOnCross lib.systems.examples.avr embedded;
+   arm-embedded = mapTestOnCross lib.systems.examples.arm-embedded embedded;
+   powerpc-embedded = mapTestOnCross lib.systems.examples.ppc-embedded embedded;
