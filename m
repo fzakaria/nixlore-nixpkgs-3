@@ -1,73 +1,27 @@
-From: "Bruno Bzeznik" <Bruno.Bzeznik@imag.fr>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] itsx: init at 1.1.1
-Date: Tue, 26 Mar 2019 10:54:41 +0000
-Message-ID: <58358.patch.00431493c011@nixpkgs.nixlore.dev>
-In-Reply-To: <58358@nixpkgs.nixlore.dev>
-References: <58358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] evince: enable all backends
+Date: Tue, 26 Mar 2019 11:09:19 +0000
+Message-ID: <58277.rc269048699@nixpkgs.nixlore.dev>
+In-Reply-To: <58277.rc268841380@nixpkgs.nixlore.dev>
+References: <58277@nixpkgs.nixlore.dev> <58277.rc268841380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58358/commits/00431493c011af62e2dc1f393e9327b148facd72
-X-GitHub-Login: bzizou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58277#discussion_r269048699
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/biology/itsx/default.nix          | 34 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/applications/science/biology/itsx/default.nix
+> diff --git a/pkgs/desktops/gnome-3/core/evince/default.nix b/pkgs/desktops/gnome-3/core/evince/default.nix
+> @@ -66,13 +84,30 @@ stdenv.mkDerivation rec {
+> [...]
+> +    ++ stdenv.lib.optionals supportMultimedia (with gst_all_1; [
+> +      gstreamer gst-plugins-base gst-plugins-good gst-plugins-bad gst-plugins-ugly gst-libav ]);
+>  
+> -  configureFlags = [
+> -    "--disable-nautilus" # Do not build nautilus plugin
+> -    "--enable-introspection"
+> -    (if supportXPS then "--enable-xps" else "--disable-xps")
+> +  mesonFlags = [
 
-diff --git a/pkgs/applications/science/biology/itsx/default.nix b/pkgs/applications/science/biology/itsx/default.nix
-new file mode 100644
-index 000000000000..804e71c1bfa7
---- /dev/null
-+++ b/pkgs/applications/science/biology/itsx/default.nix
-@@ -0,0 +1,34 @@
-+{ stdenv, fetchurl, hmmer, perl }:
-+
-+stdenv.mkDerivation rec {
-+  version = "1.1.1";
-+  name = "itsx-${version}";
-+
-+  src = fetchurl {
-+    url = "http://microbiology.se/sw/ITSx_${version}.tar.gz";
-+    sha256 = "0lrmy2n3ax7f208k0k8l3yz0j5cpz05hv4hx1nnxzn0c51z1pc31";
-+  };
-+
-+  buildInputs = [ hmmer perl ];
-+
-+  buildPhase = ''
-+    sed -e "s,profileDB = .*,profileDB = \"$out/share/ITSx_db/HMMs\";," -i ITSx
-+    sed "3 a \$ENV{\'PATH\'}='${hmmer}/bin:'.\"\$ENV{\'PATH\'}\";" -i ITSx
-+    mkdir bin
-+    mv ITSx bin
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $out/share/doc && cp -a bin $out/
-+    cp *pdf $out/share/doc
-+    cp -r ITSx_db $out/share
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Improved software detection and extraction of ITS1 and ITS2 from ribosomal ITS sequences of fungi and other eukaryotes for use in environmental sequencing";
-+    homepage = http://microbiology.se/software/itsx/;
-+    license = licenses.gpl3;
-+    maintainers = [ maintainers.bzizou ];
-+    platforms = [ "x86_64-linux" "i686-linux" ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 33464ab30a45..fddb91de99d2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21649,6 +21649,8 @@ in
-   igv = callPackage ../applications/science/biology/igv { };
- 
-   inormalize = callPackage ../applications/science/biology/inormalize { };
-+  
-+  itsx = callPackage ../applications/science/biology/itsx { };
- 
-   iv = callPackage ../applications/science/biology/iv {
-     neuron-version = neuron.version;
+Added nixos module for evince.
