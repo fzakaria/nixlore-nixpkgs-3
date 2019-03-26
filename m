@@ -1,39 +1,38 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <git@JohnEricson.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] all-packages: try `with`ing spliced packages.
-Date: Tue, 26 Mar 2019 04:42:11 +0000
-Message-ID: <58327@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] all-packages: try `with`ing spliced packages.
+Date: Tue, 26 Mar 2019 04:42:12 +0000
+Message-ID: <58327.patch.b052b741f468@nixpkgs.nixlore.dev>
+In-Reply-To: <58327@nixpkgs.nixlore.dev>
+References: <58327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58327/commits/b052b741f4682e9872fbe9cb9086e11495e80006
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 This is an experiment. On one hand, it should unbreak some cross things,
 on the other, if `inherit` is used for things other than overriding it
 will lead to "doubly spliced" packages, which is an insane mess.
-
-CC @matthewbauer
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/all-packages.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58327
-base-commit: a62033452796e7e0565450cf7733b748b008c8d7
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d283c73ffc75..e4fdc662838e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8,7 +8,11 @@
+ { lib, noSysDirs, config, overlays }:
+ res: pkgs: super:
+ 
+-with pkgs;
++# Using `__splicedPackages` makes simple overriding not mess up cross.
++# We'd really like to get rid of splicing and `__splicedPackages` should
++# remain thought of as an unstable attribute. But this makes the status
++# quo more tolerable.
++with pkgs.__splicedPackages;
+ 
+ let
+   self =
