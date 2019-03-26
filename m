@@ -1,37 +1,54 @@
-From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
+From: "Sirio Balmelli" <sirio@b-ad.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Add vim plugin vim-beancount
-Date: Tue, 26 Mar 2019 04:44:39 +0000
-Message-ID: <58329@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Add vim plugin vim-beancount
+Date: Tue, 26 Mar 2019 04:44:40 +0000
+Message-ID: <58329.patch.edfbf262ba88@nixpkgs.nixlore.dev>
+In-Reply-To: <58329@nixpkgs.nixlore.dev>
+References: <58329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58329/commits/edfbf262ba882d8c2a8f79974447f39b71aa60d2
 X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Sirio Balmelli <sirio@b-ad.ch>
-
-###### Motivation for this change
-
-Needed beancount syntax support; added this to vim-plugins as per usual
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/vim-plugins/generated.nix    | 11 +++++++++++
+ pkgs/misc/vim-plugins/vim-plugin-names |  1 +
+ 2 files changed, 12 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58329
-base-commit: d5b52f3ce01080c0b8f00a98b35c28af39b68561
+diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
+index 3932a4912426..48ac60190e69 100644
+--- a/pkgs/misc/vim-plugins/generated.nix
++++ b/pkgs/misc/vim-plugins/generated.nix
+@@ -2201,6 +2201,17 @@ let
+     };
+   };
+ 
++  vim-beancount = buildVimPluginFrom2Nix {
++    pname = "vim-beancount";
++    version = "2017-10-28";
++    src = fetchFromGitHub {
++      owner = "nathangrigg";
++      repo = "vim-beancount";
++      rev = "8054352c43168ece62094dfc8ec510e347e19e3c";
++      sha256 = "0fd4fbdmhapdhjr3f9bhd4lqxzpdwwvpf64vyqwahkqn8hrrbc4m";
++    };
++  };
++
+   vim-better-whitespace = buildVimPluginFrom2Nix {
+     pname = "vim-better-whitespace";
+     version = "2019-01-25";
+diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
+index b296cd0a8279..260401f60b30 100644
+--- a/pkgs/misc/vim-plugins/vim-plugin-names
++++ b/pkgs/misc/vim-plugins/vim-plugin-names
+@@ -203,6 +203,7 @@ motus/pig.vim
+ mpickering/hlint-refactor-vim
+ natebosch/vim-lsc
+ nathanaelkane/vim-indent-guides
++nathangrigg/vim-beancount
+ navicore/vissort.vim
+ nbouscal/vim-stylish-haskell
+ ncm2/ncm2
