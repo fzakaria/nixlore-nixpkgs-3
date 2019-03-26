@@ -1,27 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nilfs-utils: force malloc(0) realloc(0) to be valid
-Date: Tue, 26 Mar 2019 16:12:14 +0000
-Message-ID: <58056.c476724729@nixpkgs.nixlore.dev>
-In-Reply-To: <58056@nixpkgs.nixlore.dev>
-References: <58056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsMusl, pkgsi686Linux, pkgsStatic: fix infinite recursion with overlays
+Date: Tue, 26 Mar 2019 16:13:32 +0000
+Message-ID: <58246.c476725399@nixpkgs.nixlore.dev>
+In-Reply-To: <58246@nixpkgs.nixlore.dev>
+References: <58246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58056#issuecomment-476724729
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58246#issuecomment-476725399
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can also add musl to the list:
+But does this happen on 19.03? Did it happen before 83ae1ffed43f5dc54bcfd58655974293d215df6e? Maybe that commit was not really a noop and `inherit overlays` is enough there?
 
-```
-$ echo 'void main() { printf("%p\n", malloc(0)); }' | nix-shell -p musl --command 'musl-gcc -o main -xc -'
-$ ./main
-0x2118020
-```
-
-Then most cross-compiling use-cases should be covered.
-
-```
-hostPlatform.libc == "glibc" || hostPlatform.libc == "musl";
-```
+(I was planning to investigate in the next bit of free time, but that's not going to be today, it seems, so sorry for not being constructive.)
