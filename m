@@ -1,17 +1,35 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nilfs-utils: force malloc(0) realloc(0) to be valid
-Date: Tue, 26 Mar 2019 18:50:03 +0000
-Message-ID: <58056.c476796269@nixpkgs.nixlore.dev>
-In-Reply-To: <58056@nixpkgs.nixlore.dev>
-References: <58056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Carnix: 0.9 -> 0.10
+Date: Tue, 26 Mar 2019 18:55:43 +0000
+Message-ID: <58394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58056#issuecomment-476796269
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58394
+X-GitHub-Login: P-E-Meunier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My point about inferences about other features was more about the comment than about exact condition — that it is not because we assume things about `malloc(0)` but because we assume the things code _actually_ cares about to be present.
+###### Motivation for this change
 
-Also, doesn't this also apply to uClibc without cross-compilation?
+Carnix 0.10 can handle even trickier crates such as Sequoia-PGP.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58394
+base-commit: 5c74e42becc2de4ee25d35048ac554ddd27ca8dd
