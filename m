@@ -1,38 +1,27 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.re2: fix build on darwin
-Date: Tue, 26 Mar 2019 11:28:24 +0000
-Message-ID: <58359.patch.394aca4a71a4@nixpkgs.nixlore.dev>
-In-Reply-To: <58359@nixpkgs.nixlore.dev>
-References: <58359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] evince: enable all backends
+Date: Tue, 26 Mar 2019 11:29:36 +0000
+Message-ID: <58277.rc269056103@nixpkgs.nixlore.dev>
+In-Reply-To: <58277.rc268841380@nixpkgs.nixlore.dev>
+References: <58277@nixpkgs.nixlore.dev> <58277.rc268841380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58359/commits/394aca4a71a45a3041cb275aae612641fb30ace0
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58277#discussion_r269056103
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/janestreet/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/desktops/gnome-3/core/evince/default.nix b/pkgs/desktops/gnome-3/core/evince/default.nix
+> @@ -66,13 +84,30 @@ stdenv.mkDerivation rec {
+> [...]
+> +    ++ stdenv.lib.optionals supportMultimedia (with gst_all_1; [
+> +      gstreamer gst-plugins-base gst-plugins-good gst-plugins-bad gst-plugins-ugly gst-libav ]);
+>  
+> -  configureFlags = [
+> -    "--disable-nautilus" # Do not build nautilus plugin
+> -    "--enable-introspection"
+> -    (if supportXPS then "--enable-xps" else "--disable-xps")
+> +  mesonFlags = [
 
-diff --git a/pkgs/development/ocaml-modules/janestreet/default.nix b/pkgs/development/ocaml-modules/janestreet/default.nix
-index 504e83734d88..988b7147fcb4 100644
---- a/pkgs/development/ocaml-modules/janestreet/default.nix
-+++ b/pkgs/development/ocaml-modules/janestreet/default.nix
-@@ -324,10 +324,11 @@ rec {
-     pname = "re2";
-     hash = "0bl65d0nmvr7k1mkkcc4aai86l5qzgn1xxwmszshpwhaz87cqghd";
-     propagatedBuildInputs = [ core_kernel ];
--    meta = {
--      description = "OCaml bindings for RE2";
--      broken = stdenv.isDarwin;
--    };
-+    prePatch = ''
-+      substituteInPlace src/re2_c/jbuild --replace 'CXX=g++' 'CXX=c++'
-+      substituteInPlace src/jbuild --replace '(cxx_flags ((:standard \ -pedantic) (-I re2_c/libre2)))' '(cxx_flags ((:standard \ -pedantic) (-I re2_c/libre2) (-x c++)))'
-+    '';
-+    meta.description = "OCaml bindings for RE2";
-   };
- 
-   core_extended = janePackage {
+Super :sparkle:
