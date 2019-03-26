@@ -1,32 +1,65 @@
-From: "Johan Thomsen" <jth@dbc.dk>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] nixos/gitlab: added gzip and bzip2 as dependencies for gitaly
-Date: Tue, 26 Mar 2019 22:20:00 +0000
-Message-ID: <58413.patch.5831439bf183@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] gitlab: 11.9.0 -> 11.9.1
+Date: Tue, 26 Mar 2019 22:20:01 +0000
+Message-ID: <58413.patch.4a5cac73ee02@nixpkgs.nixlore.dev>
 In-Reply-To: <58413@nixpkgs.nixlore.dev>
 References: <58413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58413/commits/5831439bf183eb549a0c52dc5827378f62fa8885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58413/commits/4a5cac73ee02cab10697b6d09d845de696b649a7
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 292c1ce7ffbade7442eb040c344c088ff57db9f8)
+(cherry picked from commit dcac21bb15f8188f1e7ae87d57207308f86dd5f8)
 ---
- nixos/modules/services/misc/gitlab.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../version-management/gitlab/data.json       | 24 +++++++++----------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
 
-diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-index b8617e48d8e0..baa1c855c116 100644
---- a/nixos/modules/services/misc/gitlab.nix
-+++ b/nixos/modules/services/misc/gitlab.nix
-@@ -515,6 +515,8 @@ in {
-         gitAndTools.git
-         cfg.packages.gitaly.rubyEnv
-         cfg.packages.gitaly.rubyEnv.wrappedRuby
-+        gzip
-+        bzip2
-       ];
-       serviceConfig = {
-         Type = "simple";
+diff --git a/pkgs/applications/version-management/gitlab/data.json b/pkgs/applications/version-management/gitlab/data.json
+index 3a4cc394b622..e15709191bfd 100644
+--- a/pkgs/applications/version-management/gitlab/data.json
++++ b/pkgs/applications/version-management/gitlab/data.json
+@@ -1,29 +1,29 @@
+ {
+   "ce": {
+-    "version": "11.9.0",
+-    "repo_hash": "1dm7syarifhfzy63mnwipmk01h9yxrbzqxlkjzqff4nrx04301lr",
+-    "deb_hash": "0p97ykl8vz47d9y0rgn738p79i4sx64dgj5f2x8r2ylz7ihzzp0k",
+-    "deb_url": "https://packages.gitlab.com/gitlab/gitlab-ce/packages/debian/stretch/gitlab-ce_11.9.0-ce.0_amd64.deb/download.deb",
++    "version": "11.9.1",
++    "repo_hash": "11dx931n79ynw8j6vbjsb832dkkp2s4vzji53km4ib9njn5nja0l",
++    "deb_hash": "133qjxmrn2rl9avi0nwcdbky53vgxbzp4g3vcgwg21xyfr8k8s4n",
++    "deb_url": "https://packages.gitlab.com/gitlab/gitlab-ce/packages/debian/stretch/gitlab-ce_11.9.1-ce.0_amd64.deb/download.deb",
+     "owner": "gitlab-org",
+     "repo": "gitlab-ce",
+-    "rev": "v11.9.0",
++    "rev": "v11.9.1",
+     "passthru": {
+-      "GITALY_SERVER_VERSION": "1.27.0",
++      "GITALY_SERVER_VERSION": "1.27.1",
+       "GITLAB_PAGES_VERSION": "1.5.0",
+       "GITLAB_SHELL_VERSION": "8.7.1",
+       "GITLAB_WORKHORSE_VERSION": "8.3.1"
+     }
+   },
+   "ee": {
+-    "version": "11.9.0",
+-    "repo_hash": "0p4b65b6yqw5xhhz11ww9pn03dm4qws7qhk840r3cgsv23n1jcqv",
+-    "deb_hash": "08k1l0k2n7jrm75l8x4fnb7jwwzzxp31ywriyj7y3pwin9xsmkmc",
+-    "deb_url": "https://packages.gitlab.com/gitlab/gitlab-ee/packages/debian/stretch/gitlab-ee_11.9.0-ee.0_amd64.deb/download.deb",
++    "version": "11.9.1",
++    "repo_hash": "13d6vg505rifgxpks9b7x2zq65b41naj7znkzm5i1kdvklfygqpd",
++    "deb_hash": "1z5i04cxwgcmx55yzhpw0ss1rwaqz1jl6hwpgbyly6prrbl5h59x",
++    "deb_url": "https://packages.gitlab.com/gitlab/gitlab-ee/packages/debian/stretch/gitlab-ee_11.9.1-ee.0_amd64.deb/download.deb",
+     "owner": "gitlab-org",
+     "repo": "gitlab-ee",
+-    "rev": "v11.9.0-ee",
++    "rev": "v11.9.1-ee",
+     "passthru": {
+-      "GITALY_SERVER_VERSION": "1.27.0",
++      "GITALY_SERVER_VERSION": "1.27.1",
+       "GITLAB_PAGES_VERSION": "1.5.0",
+       "GITLAB_SHELL_VERSION": "8.7.1",
+       "GITLAB_WORKHORSE_VERSION": "8.3.1"
