@@ -1,33 +1,38 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "Jaka Hudoklin" <jaka@gatehub.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rippled: 1.2.0 -> 1.2.1
-Date: Tue, 26 Mar 2019 10:13:11 +0000
-Message-ID: <58351@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rippled: 1.2.0 -> 1.2.1
+Date: Tue, 26 Mar 2019 10:13:12 +0000
+Message-ID: <58351.patch.dd9bebd73748@nixpkgs.nixlore.dev>
+In-Reply-To: <58351@nixpkgs.nixlore.dev>
+References: <58351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58351/commits/dd9bebd7374880416490decb8e5c810226c78452
 X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/rippled/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58351
-base-commit: d402472b5442d468b23f13229b2fac5c79f9d4d0
+diff --git a/pkgs/servers/rippled/default.nix b/pkgs/servers/rippled/default.nix
+index 75aced300ed3..3dcb6605a61e 100644
+--- a/pkgs/servers/rippled/default.nix
++++ b/pkgs/servers/rippled/default.nix
+@@ -101,13 +101,13 @@ let
+   };
+ in stdenv.mkDerivation rec {
+   name = "rippled-${version}";
+-  version = "1.2.0";
++  version = "1.2.1";
+ 
+   src = fetchFromGitHub {
+     owner = "ripple";
+     repo = "rippled";
+     rev = version;
+-    sha256 = "1zx8qs32v5ibkwm9nm6m0qh0gcr0vcigr2wbxpd40pqqk73cqb3q";
++    sha256 = "1lm0zzz0hi2sh2f4iqq3scapzdjbxcjgr700fgham9wqgaj2ash5";
+   };
+ 
+   hardeningDisable = ["format"];
