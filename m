@@ -1,41 +1,63 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] cmocka: 1.1.1 -> 1.1.3
-Date: Tue, 26 Mar 2019 16:07:40 +0000
-Message-ID: <58380.patch.69a50f5d6faf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] talloc: 2.1.14 -> 2.2.0
+Date: Tue, 26 Mar 2019 16:07:41 +0000
+Message-ID: <58380.patch.4ce23e7abb37@nixpkgs.nixlore.dev>
 In-Reply-To: <58380@nixpkgs.nixlore.dev>
 References: <58380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58380/commits/69a50f5d6faff32e1bb3eef165d834f921bead92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58380/commits/4ce23e7abb37ed50e16800e7834e2eed6744695b
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1.1.2: https://cmocka.org/archive/cmocka/2018-08/0000003.html
-1.1.3: https://cmocka.org/archive/cmocka/2018-09/0000000.html
 ---
- pkgs/development/libraries/cmocka/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/talloc/default.nix | 13 +++++++------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 8 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/libraries/cmocka/default.nix b/pkgs/development/libraries/cmocka/default.nix
-index 995844524dcf..d38aa7f0f958 100644
---- a/pkgs/development/libraries/cmocka/default.nix
-+++ b/pkgs/development/libraries/cmocka/default.nix
-@@ -1,13 +1,13 @@
- { fetchurl, stdenv, cmake }:
+diff --git a/pkgs/development/libraries/talloc/default.nix b/pkgs/development/libraries/talloc/default.nix
+index 1fbbecf71a6b..e79876b58b68 100644
+--- a/pkgs/development/libraries/talloc/default.nix
++++ b/pkgs/development/libraries/talloc/default.nix
+@@ -1,19 +1,20 @@
+-{ stdenv, fetchurl, python, pkgconfig, readline, libxslt
++{ stdenv, fetchurl, python, pkgconfig, which, readline, libxslt
+ , docbook_xsl, docbook_xml_dtd_42, fixDarwinDylibNames
+ , buildPackages
+ }:
  
  stdenv.mkDerivation rec {
--  name = "cmocka-${version}";
-+  pname = "cmocka";
-   majorVersion = "1.1";
--  version = "${majorVersion}.1";
-+  version = "${majorVersion}.3";
+-  name = "talloc-2.1.14";
++  pname = "talloc";
++  version = "2.2.0";
  
    src = fetchurl {
-     url = "https://cmocka.org/files/${majorVersion}/cmocka-${version}.tar.xz";
--    sha256 = "f02ef48a7039aa77191d525c5b1aee3f13286b77a13615d11bc1148753fc0389";
-+    sha256 = "1bxzzafjlwzgldcb07hjnlnqvh88wh21r2kw7z8f704w5bvvrsj3";
+-    url = "mirror://samba/talloc/${name}.tar.gz";
+-    sha256 = "1kk76dyav41ip7ddbbf04yfydb4jvywzi2ps0z2vla56aqkn11di";
++    url = "mirror://samba/${pname}/${pname}-${version}.tar.gz";
++    sha256 = "1g1fqa37xkjp9lp6lrwxrbfgashcink769ll505zvcwnxx2nlvsw";
    };
  
-   nativeBuildInputs = [ cmake ];
+-  nativeBuildInputs = [ pkgconfig fixDarwinDylibNames python
++  nativeBuildInputs = [ pkgconfig which fixDarwinDylibNames python
+                         docbook_xsl docbook_xml_dtd_42 ];
+-  buildInputs = [ readline libxslt ];
++  buildInputs = [ readline libxslt python ];
+ 
+   prePatch = ''
+     patchShebangs buildtools/bin/waf
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2435513acbe0..97a66189873c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12909,7 +12909,7 @@ in
+   taglib-sharp = callPackage ../development/libraries/taglib-sharp { };
+ 
+   talloc = callPackage ../development/libraries/talloc {
+-    python = buildPackages.python2;
++    python = python3;
+   };
+ 
+   tclap = callPackage ../development/libraries/tclap {};
