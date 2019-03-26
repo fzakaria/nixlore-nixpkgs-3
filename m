@@ -1,31 +1,37 @@
-From: "linarcx" <linarcx@gmail.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] samim-fonts: init at 3.1.0
-Date: Tue, 26 Mar 2019 16:52:31 +0000
-Message-ID: <58383.patch.a47e5834891e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] !fixup
+Date: Tue, 26 Mar 2019 16:52:32 +0000
+Message-ID: <58383.patch.368e39861f32@nixpkgs.nixlore.dev>
 In-Reply-To: <58383@nixpkgs.nixlore.dev>
 References: <58383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58383/commits/a47e5834891e6f7490b673dca4b426d23e38159a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58383/commits/368e39861f326b7711a6330b5e59d5280a6c3511
 X-GitHub-Login: LinArcX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/data/fonts/samim-fonts/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 81a1b4b0f68a..0850950a91a9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5387,6 +5387,8 @@ in
+diff --git a/pkgs/data/fonts/samim-fonts/default.nix b/pkgs/data/fonts/samim-fonts/default.nix
+index 3cc82624e89d..620e2fdcfb9c 100644
+--- a/pkgs/data/fonts/samim-fonts/default.nix
++++ b/pkgs/data/fonts/samim-fonts/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchFromGitHub }:
  
-   salut_a_toi = callPackage ../applications/networking/instant-messengers/salut-a-toi {};
+ stdenv.mkDerivation rec {
+-  name = "samim-font";
++  pname = "samim-fonts";
+   version = "3.1.0";
  
-+  samim-fonts = callPackage ../data/fonts/samim-fonts {};
-+
-   saml2aws = callPackage ../tools/security/saml2aws {};
- 
-   samplicator = callPackage ../tools/networking/samplicator { };
+   src = fetchFromGitHub {
+     owner = "rastikerdar";
+-    repo = name;
++    repo = "samim-font";
+     rev = "v${version}";
+     sha256 = "1mp0pgbn9r098ilajwzag7c21shwb13mq61ly9av0mfbpnhkkjqk";
+   };
