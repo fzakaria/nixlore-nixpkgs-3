@@ -1,15 +1,39 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] masterpdfeditor: 5.2.20 -> 5.3.22
-Date: Tue, 26 Mar 2019 10:16:37 +0000
-Message-ID: <58332.merged.1553595397@nixpkgs.nixlore.dev>
-In-Reply-To: <58332@nixpkgs.nixlore.dev>
-References: <58332@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [18.09] thunderbird: 60.5.1 -> 60.6.0
+Date: Tue, 26 Mar 2019 10:23:18 +0000
+Message-ID: <58352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58332
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58352
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d73f16d6767e99675682f822dac3017bf9af1e83.
+###### Motivation for this change
+
+Backport of the backport #58034  :-)
+
+cc @Mic92 @taku0
+
+I haven't built it yet - lack of (mobile) computation power & no access to private keys..
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58352
+base-commit: 2d656a9729739e8ca5486058a76669d0ea4442df
