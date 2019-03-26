@@ -1,52 +1,35 @@
-From: "cmacrae" <cmacrae@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: security.sudo.extraRules doesn't work correctly
-Date: Tue, 26 Mar 2019 18:12:18 +0000
-Message-ID: <58276.c476780412@nixpkgs.nixlore.dev>
-In-Reply-To: <58276@nixpkgs.nixlore.dev>
-References: <58276@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gpgme: 1.12.0 -> 1.13.0
+Date: Tue, 26 Mar 2019 18:12:25 +0000
+Message-ID: <58388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58276#issuecomment-476780412
-X-GitHub-Login: cmacrae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58388
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Taking a stab at fixing this myself.  
-Looking at the expressions for how `security.sudo.extraRules` is evaluated in `nixos/modules/security/sudo.nix`, you can see here that it's used to generate the `%wheel	ALL=(ALL:ALL)	SETENV: ALL` line.  
+###### Motivation for this change
 
-I believe, if there's a means of ensuring the `%wheel	ALL=(ALL:ALL)	SETENV: ALL` rule results first, before any user defined `extraRules`, this should solve it. But, I'm not sure how/if we can do that :thinking: 
+https://lists.gnupg.org/pipermail/gnupg-announce/2019q1/000437.html
 
-```nix
-    security.sudo.extraRules = [
-      { groups = [ "wheel" ];
-        commands = [ { command = "ALL"; options = (if cfg.wheelNeedsPassword then [ "SETENV" ] else [ "NOPASSWD" "SETENV" ]); } ];
-      }
-    ];
+###### Things done
 
-    security.sudo.configFile =
-      ''
-        # Don't edit this file. Set the NixOS options ‘security.sudo.configFile’
-        # or ‘security.sudo.extraRules’ instead.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-        # Keep SSH_AUTH_SOCK so that pam_ssh_agent_auth.so can do its magic.
-        Defaults env_keep+=SSH_AUTH_SOCK
+---
 
-        # "root" is allowed to do anything.
-        root        ALL=(ALL:ALL) SETENV: ALL
-
-        # extraRules
-        ${concatStringsSep "\n" (
-          lists.flatten (
-            map (
-              rule: if (length rule.commands != 0) then [
-                (map (user: "${toUserString user}	${rule.host}=(${rule.runAs})	${toCommandsString rule.commands}") rule.users)
-                (map (group: "${toGroupString group}	${rule.host}=(${rule.runAs})	${toCommandsString rule.commands}") rule.groups)
-              ] else []
-            ) cfg.extraRules
-          )
-        )}
-
-        ${cfg.extraConfig}
-      '';
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58388
+base-commit: 0ddae82e6a6388466a825000139f9fb986b50418
