@@ -1,10 +1,10 @@
 From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] curl: 7.64.0 -> 7.64.1
-Date: Wed, 27 Mar 2019 13:08:29 +0000
-Message-ID: <58436@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnutls: 3.6.6 -> 3.6.7, security!
+Date: Wed, 27 Mar 2019 13:09:59 +0000
+Message-ID: <58437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58437
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,7 +12,7 @@ Content-Transfer-Encoding: 8bit
 
 ###### Motivation for this change
 
-https://curl.haxx.se/changes.html#7_64_1
+https://lists.gnupg.org/pipermail/gnutls-help/2019-March/004497.html
 
 ###### Things done
 
@@ -31,5 +31,5 @@ https://curl.haxx.se/changes.html#7_64_1
 ---
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/58436
-base-commit: b26b2c1d07f54e7dd20128648831a0535a9c36c7
+GitHub: https://github.com/NixOS/nixpkgs/pull/58437
+base-commit: 03989bea54cb58289a5483f242d5ad2bb1c083c9
