@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/upower: remove package option
-Date: Wed, 27 Mar 2019 19:27:55 +0000
-Message-ID: <58455.c477314383@nixpkgs.nixlore.dev>
-In-Reply-To: <58455@nixpkgs.nixlore.dev>
-References: <58455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dockerTools: align generated layer archives with docker's output
+Date: Wed, 27 Mar 2019 19:54:23 +0000
+Message-ID: <58431.merged.1553716463@nixpkgs.nixlore.dev>
+In-Reply-To: <58431@nixpkgs.nixlore.dev>
+References: <58431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58455#issuecomment-477314383
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58431
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-People can still set their own upower package though. While I dislike having such options when it doesn't make sense, I don't think we can just remove them like that.
+Merged into master as 6af317616e2a771793a58c7eda6822691f3500e6.
