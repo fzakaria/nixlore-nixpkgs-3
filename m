@@ -1,27 +1,36 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/mailcatcher: init module for existing package
-Date: Wed, 27 Mar 2019 13:13:10 +0000
-Message-ID: <58432.rc269552896@nixpkgs.nixlore.dev>
-In-Reply-To: <58432.rc269547753@nixpkgs.nixlore.dev>
-References: <58432@nixpkgs.nixlore.dev> <58432.rc269547753@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] apitrace: 363 -> 572 (2017-04-21 -> 2019-03-26)
+Date: Wed, 27 Mar 2019 13:13:26 +0000
+Message-ID: <58439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58432#discussion_r269552896
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58439
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/mailcatcher.nix b/nixos/modules/services/mail/mailcatcher.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +      serviceConfig = {
-> +        User = "mailcatcher";
-> +        Restart = "always";
-> +        ExecStart = "${pkgs.mailcatcher}/bin/mailcatcher --foreground --no-quit --http-ip ${cfg.http.ip} --http-port ${toString cfg.http.port} --smtp-ip ${cfg.smtp.ip} --smtp-port ${toString cfg.smtp.port}";
-> +      };
-> +    };
-> +
-> +    users.users.mailcatcher = {
+###### Motivation for this change
 
-@Ma27 totally slipped my mind! Thank you for reminding me!
+Bump! :)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+  - the gl* variants anyway
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58439
+base-commit: 1777055209e8a44d39144d256dea9a73c1e6bdc9
