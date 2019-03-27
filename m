@@ -1,16 +1,36 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.pkgs.pybullet: init at 2.4.8
-Date: Wed, 27 Mar 2019 18:26:55 +0000
-Message-ID: <58448.c477292983@nixpkgs.nixlore.dev>
-In-Reply-To: <58448@nixpkgs.nixlore.dev>
-References: <58448@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] brig: Fix build of metrics jobs, cleanup
+Date: Wed, 27 Mar 2019 18:37:37 +0000
+Message-ID: <58454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58448#issuecomment-477292983
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58454
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
-@GrahamcOfBorg build python2.pkgs.pybullet python3.pkgs.pybullet
+###### Motivation for this change
+The use of `callPackages` instead of `callPackage` caused the metrics job to fail with a rather cryptic error, because `override` and `overrideAttrs` were added to the `meta` attr.
+
+Also removed apparently unused `fetchgx` arg.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58454
+base-commit: 315643e12b5c6ee7e7fdbb624b291858dc197500
