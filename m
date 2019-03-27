@@ -1,29 +1,35 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "borisbabic" <borisbabic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] ghc.withPackages: can add user arguments to wrapper
-Date: Wed, 27 Mar 2019 17:02:40 +0000
-Message-ID: <58341.c477256095@nixpkgs.nixlore.dev>
-In-Reply-To: <58341@nixpkgs.nixlore.dev>
-References: <58341@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terminator: fix missing gobject bindings
+Date: Wed, 27 Mar 2019 17:05:45 +0000
+Message-ID: <58447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58341#issuecomment-477256095
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58447
+X-GitHub-Login: borisbabic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am trying to debug a haskell library used by my program. Everytime I change this library, I need to relaunch the nix-shell of my haskell program to get an up to date ghc environment.
-> My idea is to wrap the GHC with an `-i/local/lib/we/debug`. Because the library I debug is also in NIX_GHC_LIBDIR, I wonder if I can prefix NIX_GHC_LIBDIR so that ghc picks the debug version over the one in the environment.
+See: https://github.com/NixOS/nixpkgs/issues/56943
+###### Motivation for this change
+Terminator doesn't work because of #56943. This same fix has been applied elsewhere as well, example: https://github.com/NixOS/nixpkgs/commit/64c8f268df0dcda215b0f57a7150d1b87d2af690
 
-Honestly, I don't think that this makes much sense. First of all, you don't need to wrap `ghc` just to pass some `-i` flag. You can just pass those flags on the command-line or via `stack` or via `cabal`. There's really nothing to be gained by hard-coding the flag into the wrapper script.
+###### Things done
 
-Secondly, passing `-i` is probably not going to work. Instead, you'll have to have to mess with `--hide-package` and `--package-db` and flags like that to make the compiler prefer your library over the one found in the system tree.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Personally, I would simply run `cabal get foo-1.2.3` and add a file `cabal.project` to the top-level of my project that says:
+---
 
-~~~
-packages: .
-          ./foo-1.2.3
-~~~
-
-Now, all commands like `cabal new-build` etc. will automatically prefer the local copy of `foo` in the build over the one that's part of `ghc` and edits you make in that local source tree have an immediate effect. I'm sure `stack` can do the same thing.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58447
+base-commit: c036b3e4c2feafc584d2dd0bb5ef0fe064978073
