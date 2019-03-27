@@ -1,27 +1,35 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/mailcatcher: init module for existing package
-Date: Wed, 27 Mar 2019 13:13:46 +0000
-Message-ID: <58432.rc269553161@nixpkgs.nixlore.dev>
-In-Reply-To: <58432.rc269546487@nixpkgs.nixlore.dev>
-References: <58432@nixpkgs.nixlore.dev> <58432.rc269546487@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oxipng: 2.2.0 -> 2.2.1
+Date: Wed, 27 Mar 2019 13:15:02 +0000
+Message-ID: <58440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58432#discussion_r269553161
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58440
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/mailcatcher.nix b/nixos/modules/services/mail/mailcatcher.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +      smtp.ip = mkOption {
-> +        type = types.str;
-> +        default = "127.0.0.1";
-> +        description = "The ip address of the smtp server.";
-> +      };
-> +
-> +      smtp.port = mkOption {
-> +        type = types.int;
+###### Motivation for this change
 
-Was running on my local system (18.09) which doesn't have this yet, forgot to switch back. Thanks!
+https://github.com/shssoichiro/oxipng/blob/v2.2.1/CHANGELOG.md
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58440
+base-commit: 1777055209e8a44d39144d256dea9a73c1e6bdc9
