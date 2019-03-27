@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: monero has hard forked, daemon no longer syncs
-Date: Tue, 26 Mar 2019 23:15:14 +0000
-Message-ID: <57210.c476890674@nixpkgs.nixlore.dev>
-In-Reply-To: <57210@nixpkgs.nixlore.dev>
-References: <57210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] plasma-5: 5.15.2 -> 5.15.3
+Date: Wed, 27 Mar 2019 08:00:03 +0000
+Message-ID: <57520.c477024279@nixpkgs.nixlore.dev>
+In-Reply-To: <57520@nixpkgs.nixlore.dev>
+References: <57520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57210#issuecomment-476890674
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57520#issuecomment-477024279
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#57921 is next.
+What blocks this?
