@@ -1,13 +1,13 @@
-From: "rixed" <rixed@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lacaml: init at 11.0.3
-Date: Wed, 27 Mar 2019 14:52:18 +0000
-Message-ID: <57954.rc269603678@nixpkgs.nixlore.dev>
-In-Reply-To: <57954.patch.64055759eef0@nixpkgs.nixlore.dev>
-References: <57954@nixpkgs.nixlore.dev> <57954.patch.64055759eef0@nixpkgs.nixlore.dev>
+Date: Wed, 27 Mar 2019 14:54:18 +0000
+Message-ID: <57954.rc269604953@nixpkgs.nixlore.dev>
+In-Reply-To: <57954.rc269603678@nixpkgs.nixlore.dev>
+References: <57954@nixpkgs.nixlore.dev> <57954.rc269603678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57954#discussion_r269603678
-X-GitHub-Login: rixed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57954#discussion_r269604953
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      [ darwin.apple_sdk.frameworks.Accelerate ];
 > +
 
-@vbgl: shouldn't liblapack and blas be listed in propagatedBuildInputs instead?
+Don’t know. Do you have a test case?
