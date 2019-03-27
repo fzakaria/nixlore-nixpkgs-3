@@ -1,35 +1,30 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Add licenses
-Date: Wed, 27 Mar 2019 12:28:49 +0000
-Message-ID: <58434@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] arora: Add license
+Date: Wed, 27 Mar 2019 12:28:50 +0000
+Message-ID: <58434.patch.a8630eec1c03@nixpkgs.nixlore.dev>
+In-Reply-To: <58434@nixpkgs.nixlore.dev>
+References: <58434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58434/commits/a8630eec1c034e0438099473a12a424ffc94ef36
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adds licenses for:
-
-pkgs/applications/networking/browsers/arora/default.nix
-pkgs/development/compilers/aspectj/default.nix
-pkgs/development/interpreters/clisp/default.nix
-pkgs/games/atanks/default.nix
-pkgs/tools/package-management/checkinstall/default.nix
-
-because I was bored.
-
-###### Things done
-
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
+ pkgs/applications/networking/browsers/arora/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-related to #43716
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58434
-base-commit: 283d32da010ea235ce8fb2fcc446682deb4f0b7b
+diff --git a/pkgs/applications/networking/browsers/arora/default.nix b/pkgs/applications/networking/browsers/arora/default.nix
+index f9d5f01be201..32de4871186f 100644
+--- a/pkgs/applications/networking/browsers/arora/default.nix
++++ b/pkgs/applications/networking/browsers/arora/default.nix
+@@ -21,5 +21,6 @@ stdenv.mkDerivation rec {
+     maintainers = [ maintainers.phreedom ];
+     description = "A cross-platform Qt4 Webkit browser";
+     homepage = https://github.com/Arora/arora;
++    license = with licenses; [ gpl2 gpl3 ];
+   };
+ }
