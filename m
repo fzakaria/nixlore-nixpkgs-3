@@ -1,37 +1,37 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnutls: 3.6.6 -> 3.6.7, security!
-Date: Wed, 27 Mar 2019 13:10:00 +0000
-Message-ID: <58437.patch.d3f96af4e34e@nixpkgs.nixlore.dev>
-In-Reply-To: <58437@nixpkgs.nixlore.dev>
-References: <58437@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] microcodeIntel: 20180807a -> 20190312 (from intel github)
+Date: Wed, 27 Mar 2019 13:12:30 +0000
+Message-ID: <58438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58437/commits/d3f96af4e34edeb7c4d5094664d8b345c6b38fac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58438
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lists.gnupg.org/pipermail/gnutls-help/2019-March/004497.html
----
- pkgs/development/libraries/gnutls/3.6.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/gnutls/3.6.nix b/pkgs/development/libraries/gnutls/3.6.nix
-index 513f20fd835a..b05624ee0b28 100644
---- a/pkgs/development/libraries/gnutls/3.6.nix
-+++ b/pkgs/development/libraries/gnutls/3.6.nix
-@@ -1,11 +1,11 @@
- { callPackage, fetchurl, ... } @ args:
- 
- callPackage ./generic.nix (args // rec {
--  version = "3.6.6";
-+  version = "3.6.7";
- 
-   src = fetchurl {
-     url = "mirror://gnupg/gnutls/v3.6/gnutls-${version}.tar.xz";
--    sha256 = "19rcfgsfxb01cyz8jxmmgkjqc7y5s97amajzyknk1i1amywcm6mv";
-+    sha256 = "1ql8l6l5bxks2pgpwb1602zc0j6ivhpy27hdfc49h8xgbanhjd2v";
-   };
- 
-   # Skip some tests:
+https://github.com/intel/Intel-Linux-Processor-Microcode-Data-Files/blob/microcode-20190312/releasenote#L85
+
+Bumps microcode on my laptop, for example.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58438
+base-commit: 3efcc923b3749ba33c8816caa43c21a1062a16b4
