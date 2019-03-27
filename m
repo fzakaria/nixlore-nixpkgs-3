@@ -1,32 +1,33 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] checkinstall: Add license
-Date: Wed, 27 Mar 2019 12:28:53 +0000
-Message-ID: <58434.patch.349921047e9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] clisp: Add license
+Date: Wed, 27 Mar 2019 12:28:54 +0000
+Message-ID: <58434.patch.60752bebcbe1@nixpkgs.nixlore.dev>
 In-Reply-To: <58434@nixpkgs.nixlore.dev>
 References: <58434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58434/commits/349921047e9e598bb2088df0694cc72a20f7b56c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58434/commits/60752bebcbe19a91bb9e6b3a4b8377abc394d564
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Source: http://checkinstall.izto.org/docs/LICENSE
+Source: http://ftp.gnu.org/pub/gnu/clisp/release/latest/clisp-2.49.tar.gz
+File: GNU-GPL
 
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/tools/package-management/checkinstall/default.nix | 1 +
+ pkgs/development/interpreters/clisp/default.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/tools/package-management/checkinstall/default.nix b/pkgs/tools/package-management/checkinstall/default.nix
-index df1bf794062f..6605d9de65ae 100644
---- a/pkgs/tools/package-management/checkinstall/default.nix
-+++ b/pkgs/tools/package-management/checkinstall/default.nix
-@@ -69,5 +69,6 @@ stdenv.mkDerivation {
-     description = "A tool for automatically generating Slackware, RPM or Debian packages when doing `make install'";
-     maintainers = [ stdenv.lib.maintainers.eelco ];
-     platforms = stdenv.lib.platforms.linux;
+diff --git a/pkgs/development/interpreters/clisp/default.nix b/pkgs/development/interpreters/clisp/default.nix
+index f850a9f57b80..5dcfa42c92fc 100644
+--- a/pkgs/development/interpreters/clisp/default.nix
++++ b/pkgs/development/interpreters/clisp/default.nix
+@@ -99,5 +99,6 @@ stdenv.mkDerivation rec {
+     platforms = stdenv.lib.platforms.unix;
+     # problems on Darwin: https://github.com/NixOS/nixpkgs/issues/20062
+     broken = stdenv.hostPlatform.isDarwin || stdenv.hostPlatform.isAarch64;
 +    license = stdenv.lib.licenses.gpl2;
    };
  }
