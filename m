@@ -1,15 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monero: 0.13.0.4 -> 0.14.0.2
-Date: Wed, 27 Mar 2019 09:59:39 +0000
-Message-ID: <58403.c477072173@nixpkgs.nixlore.dev>
-In-Reply-To: <58403@nixpkgs.nixlore.dev>
-References: <58403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.stdint: 0.5.0 -> 0.5.1
+Date: Wed, 27 Mar 2019 10:10:42 +0000
+Message-ID: <58363.rc269485707@nixpkgs.nixlore.dev>
+In-Reply-To: <58363.rc269129626@nixpkgs.nixlore.dev>
+References: <58363@nixpkgs.nixlore.dev> <58363.rc269129626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58403#issuecomment-477072173
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58363#discussion_r269485707
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done in #58250. I will soon backport the update to 19.03 and 18.09
+> diff --git a/pkgs/development/ocaml-modules/zmq/default.nix b/pkgs/development/ocaml-modules/zmq/default.nix
+> @@ -18,9 +18,10 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+> -  patches = [
+> -    ./ocaml-zmq-issue43.patch
+> -  ];
+> +  patches =
+> +    if builtins.compareVersions stdint.version "0.5.1" == -1 then
+> +      [ ./ocaml-zmq-issue43.patch ]
+> +    else [];
+
+The patch file should be removed too.
