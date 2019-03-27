@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.re2: fix build on darwin
-Date: Wed, 27 Mar 2019 16:33:17 +0000
-Message-ID: <58359.c477241701@nixpkgs.nixlore.dev>
-In-Reply-To: <58359@nixpkgs.nixlore.dev>
-References: <58359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dockerTools: align generated layer archives with docker's output
+Date: Wed, 27 Mar 2019 16:38:29 +0000
+Message-ID: <58431.c477244150@nixpkgs.nixlore.dev>
+In-Reply-To: <58431@nixpkgs.nixlore.dev>
+References: <58431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58359#issuecomment-477241701
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58431#issuecomment-477244150
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build ocamlPackages.re2
+@GrahamcOfBorg test docker-tools
