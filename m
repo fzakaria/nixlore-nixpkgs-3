@@ -1,15 +1,15 @@
-From: "anderslundstedt" <anderslundstedt@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins: init vim-liquid
-Date: Wed, 27 Mar 2019 12:14:57 +0000
-Message-ID: <57810.c477124298@nixpkgs.nixlore.dev>
-In-Reply-To: <57810@nixpkgs.nixlore.dev>
-References: <57810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] xorg: batch of updates, bump luit
+Date: Wed, 27 Mar 2019 13:34:38 +0000
+Message-ID: <57778.merged.1553693678@nixpkgs.nixlore.dev>
+In-Reply-To: <57778@nixpkgs.nixlore.dev>
+References: <57778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57810#issuecomment-477124298
-X-GitHub-Login: anderslundstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57778
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there any particular reason that this very simple pull request has not been merged yet?
+Merged into staging as 1aa5dc968f8f964a80436fc35714a52201cd4622.
