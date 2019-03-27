@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Remove yarn2nix, see #20637
-Date: Wed, 27 Mar 2019 16:16:01 +0000
-Message-ID: <58424.merged.1553703361@nixpkgs.nixlore.dev>
-In-Reply-To: <58424@nixpkgs.nixlore.dev>
-References: <58424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.re2: fix build on darwin
+Date: Wed, 27 Mar 2019 16:27:48 +0000
+Message-ID: <58359.c477239043@nixpkgs.nixlore.dev>
+In-Reply-To: <58359@nixpkgs.nixlore.dev>
+References: <58359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58424
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58359#issuecomment-477239043
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8559b0a36a40d8341805240de62ba00b70a0a5c1.
+@GrahamcOfBorg build ocamlPackages.re2
