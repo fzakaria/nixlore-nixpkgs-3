@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yoshimi: 1.5.10.1 -> 1.5.10.2
-Date: Wed, 27 Mar 2019 14:53:40 +0000
-Message-ID: <57517.merged.1553698420@nixpkgs.nixlore.dev>
-In-Reply-To: <57517@nixpkgs.nixlore.dev>
-References: <57517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pynac: 0.7.23 -> 0.7.24
+Date: Wed, 27 Mar 2019 19:33:31 +0000
+Message-ID: <57378.c477316233@nixpkgs.nixlore.dev>
+In-Reply-To: <57378@nixpkgs.nixlore.dev>
+References: <57378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57517
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57378#issuecomment-477316233
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7abf9be865ecad20345766556d604ee0eed734ae.
+Thanks, forgot about this.
