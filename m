@@ -1,31 +1,28 @@
 From: "Sarah Brofeldt" <sbrofeldt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] brig: Fix callPackage
-Date: Wed, 27 Mar 2019 18:37:38 +0000
-Message-ID: <58454.patch.1b597646721b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] brig: Remove unused fetchgx arg
+Date: Wed, 27 Mar 2019 18:37:39 +0000
+Message-ID: <58454.patch.d57fbbe74772@nixpkgs.nixlore.dev>
 In-Reply-To: <58454@nixpkgs.nixlore.dev>
 References: <58454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58454/commits/1b597646721ba1ef09b7e37981fc673d0da79701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58454/commits/d57fbbe74772b9d6ebc5af9e9e3422d512847d95
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 +-
+ pkgs/applications/networking/brig/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b72bc66a376c..286e902d8361 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16489,7 +16489,7 @@ in
+diff --git a/pkgs/applications/networking/brig/default.nix b/pkgs/applications/networking/brig/default.nix
+index 7c6f2d8a570f..b86cb7d3dd92 100644
+--- a/pkgs/applications/networking/brig/default.nix
++++ b/pkgs/applications/networking/brig/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, buildGoPackage, fetchFromGitHub, fetchgx }:
++{ stdenv, buildGoPackage, fetchFromGitHub }:
  
-   notmuch-bower = callPackage ../applications/networking/mailreaders/notmuch-bower { };
- 
--  brig = callPackages ../applications/networking/brig { };
-+  brig = callPackage ../applications/networking/brig { };
- 
-   bristol = callPackage ../applications/audio/bristol { };
- 
+ buildGoPackage rec {
+   name = "brig-${version}";
