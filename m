@@ -1,15 +1,33 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apache-airflow: init at 1.9.0
-Date: Tue, 26 Mar 2019 20:45:18 +0000
-Message-ID: <44028.c476843756@nixpkgs.nixlore.dev>
-In-Reply-To: <44028@nixpkgs.nixlore.dev>
-References: <44028@nixpkgs.nixlore.dev>
+Subject: Re: Add missing licenses
+Date: Wed, 27 Mar 2019 12:29:16 +0000
+Message-ID: <43716.c477129690@nixpkgs.nixlore.dev>
+In-Reply-To: <43716@nixpkgs.nixlore.dev>
+References: <43716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44028#issuecomment-476843756
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43716#issuecomment-477129690
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm pretty much annoyed that all nixos, lib and pkgs are in one repo, as i have nix code that does not have anything to do with nixpkgs or nixos and i still have to use this repo.
+These packages already have a license but are not ticked-off in the initial message, @matthewbauer :
+
+antlr
+antlr3
+antlr3_4
+antlr3_5
+antlr4
+antlr4_7
+apr
+apr-util
+bashmount
+batik
+bazaar
+bazaarTools
+bc
+bchunk
+boringssl
+
+I did not check more.
