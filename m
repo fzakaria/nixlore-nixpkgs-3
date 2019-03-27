@@ -1,12 +1,12 @@
 From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] abseil-cpp: init at 20190322-eab2078b53c9e3d9d240135c09d27e3393acb50a
-Date: Wed, 27 Mar 2019 00:10:03 +0000
-Message-ID: <58417.patch.8da6083b3741@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] or-tools: 6.10 -> 7.0
+Date: Wed, 27 Mar 2019 00:10:04 +0000
+Message-ID: <58417.patch.ae6b9dcb0e9e@nixpkgs.nixlore.dev>
 In-Reply-To: <58417@nixpkgs.nixlore.dev>
 References: <58417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58417/commits/8da6083b374104479be0ba9d4c56e2914400f23e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58417/commits/ae6b9dcb0e9ece499db00ba1ab5062ee4bf13ce8
 X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,51 +14,48 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Anders Kaseorg <andersk@mit.edu>
 ---
- .../libraries/abseil-cpp/default.nix          | 24 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/libraries/abseil-cpp/default.nix
+ .../libraries/science/math/or-tools/default.nix          | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/abseil-cpp/default.nix b/pkgs/development/libraries/abseil-cpp/default.nix
-new file mode 100644
-index 000000000000..4e1da8666227
---- /dev/null
-+++ b/pkgs/development/libraries/abseil-cpp/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, fetchFromGitHub, cmake }:
-+
-+stdenv.mkDerivation rec {
-+  name = "abseil-cpp-${version}";
-+  date = "20190322";
-+  rev = "eab2078b53c9e3d9d240135c09d27e3393acb50a";
-+  version = "${date}-${rev}";
-+
-+  src = fetchFromGitHub {
-+    owner = "abseil";
-+    repo = "abseil-cpp";
-+    rev = "${rev}";
-+    sha256 = "1bpz44hxq5fpkv6jlgphzk7mxjiiah526jgb63ih5pd1hd2cfw1r";
-+  };
-+
-+  nativeBuildInputs = [ cmake ];
-+
-+  meta = with stdenv.lib; {
-+    description = "An open-source collection of C++ code designed to augment the C++ standard library";
-+    homepage = https://abseil.io/;
-+    license = licenses.asl20;
-+    maintainers = [ maintainers.andersk ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 26ad14080701..bc2cc77e7a9c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9381,6 +9381,8 @@ in
+diff --git a/pkgs/development/libraries/science/math/or-tools/default.nix b/pkgs/development/libraries/science/math/or-tools/default.nix
+index 71960c64a98e..ba6827bf6947 100644
+--- a/pkgs/development/libraries/science/math/or-tools/default.nix
++++ b/pkgs/development/libraries/science/math/or-tools/default.nix
+@@ -1,17 +1,17 @@
+-{ stdenv, fetchFromGitHub, cmake, google-gflags, which
++{ stdenv, fetchFromGitHub, cmake, abseil-cpp, google-gflags, which
+ , lsb-release, glog, protobuf, cbc, zlib
+ , ensureNewerSourcesForZipFilesHook, python, swig
+ , pythonProtobuf }:
  
-   aalib = callPackage ../development/libraries/aalib { };
+ stdenv.mkDerivation rec {
+   name = "or-tools-${version}";
+-  version = "v6.10";
++  version = "v7.0";
  
-+  abseil-cpp = callPackage ../development/libraries/abseil-cpp { };
-+
-   accountsservice = callPackage ../development/libraries/accountsservice { };
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = "or-tools";
+     rev = version;
+-    sha256 = "11k3671rpv968dsglc6bgarr9yi8ijaaqm2wq3m0rn4wy8fj7za2";
++    sha256 = "09rs2j3w4ljw9qhhnsjlvfii297njjszwvkbgj1i6kns3wnlr7cp";
+   };
  
-   acl = callPackage ../development/libraries/acl { };
+   # The original build system uses cmake which does things like pull
+@@ -20,6 +20,7 @@ stdenv.mkDerivation rec {
+   # dependencies straight from nixpkgs and use the make build method.
+   configurePhase = ''
+     cat <<EOF > Makefile.local
++    UNIX_ABSL_DIR=${abseil-cpp}
+     UNIX_GFLAGS_DIR=${google-gflags}
+     UNIX_GLOG_DIR=${glog}
+     UNIX_PROTOBUF_DIR=${protobuf}
+@@ -49,7 +50,7 @@ stdenv.mkDerivation rec {
+     python.pkgs.setuptools python.pkgs.wheel
+   ];
+   propagatedBuildInputs = [
+-    google-gflags glog protobuf cbc
++    abseil-cpp google-gflags glog protobuf cbc
+     pythonProtobuf python.pkgs.six
+   ];
+ 
