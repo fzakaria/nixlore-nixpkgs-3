@@ -1,15 +1,15 @@
-From: "javgh" <javgh@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monero: 0.13.0.4 -> 0.14.0.2
-Date: Wed, 27 Mar 2019 10:28:57 +0000
-Message-ID: <58403.closed.1553682537@nixpkgs.nixlore.dev>
-In-Reply-To: <58403@nixpkgs.nixlore.dev>
-References: <58403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adoptopenjdk-bin: Remove libfreetype.so [backport to 19.03]
+Date: Wed, 27 Mar 2019 10:37:08 +0000
+Message-ID: <58412.c477088151@nixpkgs.nixlore.dev>
+In-Reply-To: <58412@nixpkgs.nixlore.dev>
+References: <58412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58403
-X-GitHub-Login: javgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58412#issuecomment-477088151
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@veprbl Thanks for the merge. Apologies for not following contribution guidelines. Will do in future.
