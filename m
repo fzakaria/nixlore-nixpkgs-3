@@ -1,27 +1,15 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] initial ghidra-9.0
-Date: Wed, 27 Mar 2019 19:05:51 +0000
-Message-ID: <56959.rc269724541@nixpkgs.nixlore.dev>
-In-Reply-To: <56959.patch.2385d153bab7@nixpkgs.nixlore.dev>
-References: <56959@nixpkgs.nixlore.dev> <56959.patch.2385d153bab7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-drive-ocamlfuse: 0.7.1 -> 0.7.2
+Date: Wed, 27 Mar 2019 22:15:58 +0000
+Message-ID: <56687.merged.1553724958@nixpkgs.nixlore.dev>
+In-Reply-To: <56687@nixpkgs.nixlore.dev>
+References: <56687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56959#discussion_r269724541
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56687
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/ghidra/default.nix b/pkgs/tools/security/ghidra/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  pkg_path = "$out/lib/ghidra";
-> +
-> +in stdenv.mkDerivation {
-> +
-> +  name = "ghidra-9.0";
-> +
-> +  src = fetchurl {
-> +    url = https://ghidra-sre.org/ghidra_9.0_PUBLIC_20190228.zip;
-
-also https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/fetchurl/default.nix#L43 ?
+Merged into master as 3c9f5ae7e152b03adef037700759fea2e28dd002.
