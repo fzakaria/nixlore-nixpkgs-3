@@ -1,15 +1,29 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/mailcatcher: init module for existing package
-Date: Wed, 27 Mar 2019 12:00:17 +0000
-Message-ID: <58432.c477118866@nixpkgs.nixlore.dev>
-In-Reply-To: <58432@nixpkgs.nixlore.dev>
-References: <58432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python beaker: 1.8.0 -> 1.10.1 fix building on hydra
+Date: Wed, 27 Mar 2019 12:07:34 +0000
+Message-ID: <58231.rc269527866@nixpkgs.nixlore.dev>
+In-Reply-To: <58231.patch.d94b1138592b@nixpkgs.nixlore.dev>
+References: <58231@nixpkgs.nixlore.dev> <58231.patch.d94b1138592b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58432#issuecomment-477118866
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58231#discussion_r269527866
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test mailcatcher
+> diff --git a/pkgs/development/python-modules/beaker/default.nix b/pkgs/development/python-modules/beaker/default.nix
+> @@ -2,42 +2,67 @@
+> [...]
+> +    webtest
+> +    pylibmc
+> +    memcached
+> +    redis
+> +    pymongo
+> +  ];
+> +
+> +  prePatch = (if isPy3k then ''
+
+```suggestion
+  postPatch = lib.optionalString isPy3k ''
+```
