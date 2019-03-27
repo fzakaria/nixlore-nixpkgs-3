@@ -1,16 +1,23 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/security: make duo support secure failure correctly
-Date: Wed, 27 Mar 2019 01:00:11 +0000
-Message-ID: <57836.c476917713@nixpkgs.nixlore.dev>
-In-Reply-To: <57836@nixpkgs.nixlore.dev>
-References: <57836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkl: fix install_name on Darwin
+Date: Wed, 27 Mar 2019 01:12:07 +0000
+Message-ID: <57947.rc269374137@nixpkgs.nixlore.dev>
+In-Reply-To: <57947.rc269131670@nixpkgs.nixlore.dev>
+References: <57947@nixpkgs.nixlore.dev> <57947.rc269131670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57836#issuecomment-476917713
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57947#discussion_r269374137
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported to 19.03 in 02cd5530926f893c1138edd5a8ad12d337c4d330
-Backported to 18.09 in 38e0576c31d52dc16a511a9cbc13c335b806974b
+> diff --git a/pkgs/development/libraries/science/math/mkl/default.nix b/pkgs/development/libraries/science/math/mkl/default.nix
+> @@ -21,9 +21,9 @@ stdenvNoCC.mkDerivation rec {
+>          sha256 = "1bf7i54iqlf7x7fn8kqwmi06g30sxr6nq3ac0r871i6g0p3y47sf";
+>        });
+>  
+> -  buildInputs = if stdenvNoCC.isDarwin then [ undmg ] else [ rpmextract ];
+> +  buildInputs = if stdenv.isDarwin then [ undmg tbb fixDarwinDylibNames ] else [ rpmextract ];
+
+So no need to change `stdenvNoCC` to `stdenv` now?
