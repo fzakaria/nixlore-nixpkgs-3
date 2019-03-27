@@ -1,27 +1,22 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/mailcatcher: init module for existing package
-Date: Wed, 27 Mar 2019 13:00:32 +0000
-Message-ID: <58432.rc269547753@nixpkgs.nixlore.dev>
-In-Reply-To: <58432.patch.395ec8c0d4e1@nixpkgs.nixlore.dev>
-References: <58432@nixpkgs.nixlore.dev> <58432.patch.395ec8c0d4e1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocaml-syslog: fix missing cmxa file
+Date: Wed, 27 Mar 2019 13:02:55 +0000
+Message-ID: <58435.rc269548690@nixpkgs.nixlore.dev>
+In-Reply-To: <58435.patch.b3876e522ebd@nixpkgs.nixlore.dev>
+References: <58435@nixpkgs.nixlore.dev> <58435.patch.b3876e522ebd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58432#discussion_r269547753
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58435#discussion_r269548690
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/mailcatcher.nix b/nixos/modules/services/mail/mailcatcher.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +      serviceConfig = {
-> +        User = "mailcatcher";
-> +        Restart = "always";
-> +        ExecStart = "${pkgs.mailcatcher}/bin/mailcatcher --foreground --no-quit --http-ip ${cfg.http.ip} --http-port ${toString cfg.http.port} --smtp-ip ${cfg.smtp.ip} --smtp-port ${toString cfg.smtp.port}";
-> +      };
-> +    };
-> +
-> +    users.users.mailcatcher = {
+> diff --git a/pkgs/development/ocaml-modules/syslog/default.nix b/pkgs/development/ocaml-modules/syslog/default.nix
+> @@ -15,6 +15,8 @@ stdenv.mkDerivation rec {
+>  
+>    buildInputs = [ ocaml findlib ];
+>  
+> +  buildPhase = "make all opt";
 
-If you don't need a home directory or have any reasons to create a dedicated user, you could use [`systemd's` dynamic user feature](http://0pointer.net/blog/dynamic-users-with-systemd.html).
+Please use `buildFlags` (see https://nixos.org/nixpkgs/manual/#build-phase).
