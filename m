@@ -1,35 +1,34 @@
-From: "borisbabic" <borisbabic@users.noreply.github.com>
+From: "Boris Babic" <boris.ivan.babic@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terminator: fix missing gobject bindings
-Date: Wed, 27 Mar 2019 17:05:45 +0000
-Message-ID: <58447@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terminator: fix missing gobject bindings
+Date: Wed, 27 Mar 2019 17:05:46 +0000
+Message-ID: <58447.patch.34898d58ca80@nixpkgs.nixlore.dev>
+In-Reply-To: <58447@nixpkgs.nixlore.dev>
+References: <58447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58447/commits/34898d58ca8022dce158be8aabc8280064f0279d
 X-GitHub-Login: borisbabic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 See: https://github.com/NixOS/nixpkgs/issues/56943
-###### Motivation for this change
-Terminator doesn't work because of #56943. This same fix has been applied elsewhere as well, example: https://github.com/NixOS/nixpkgs/commit/64c8f268df0dcda215b0f57a7150d1b87d2af690
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/terminator/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58447
-base-commit: c036b3e4c2feafc584d2dd0bb5ef0fe064978073
+diff --git a/pkgs/applications/misc/terminator/default.nix b/pkgs/applications/misc/terminator/default.nix
+index 4a6ad4e5ea38..80dffe6d93f2 100644
+--- a/pkgs/applications/misc/terminator/default.nix
++++ b/pkgs/applications/misc/terminator/default.nix
+@@ -12,7 +12,9 @@ python2.pkgs.buildPythonApplication rec {
+   };
+ 
+   nativeBuildInputs = [ file intltool wrapGAppsHook gobject-introspection ];
+-  buildInputs = [ gtk3 vte libnotify keybinder3 ];
++  buildInputs = [ gtk3 vte libnotify keybinder3
++    gobject-introspection # Temporary fix, see https://github.com/NixOS/nixpkgs/issues/56943
++  ];
+   propagatedBuildInputs = with python2.pkgs; [ pygobject3 psutil pycairo ];
+ 
+   postPatch = ''
