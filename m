@@ -1,23 +1,33 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microcodeIntel: 20180807a -> 20190312 (from intel github)
-Date: Wed, 27 Mar 2019 14:50:16 +0000
-Message-ID: <58438.rc269602577@nixpkgs.nixlore.dev>
-In-Reply-To: <58438.rc269596822@nixpkgs.nixlore.dev>
-References: <58438@nixpkgs.nixlore.dev> <58438.rc269596822@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3.pkgs.cherrypy: 18.1.0 -> 18.1.1
+Date: Wed, 27 Mar 2019 15:01:34 +0000
+Message-ID: <58443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58438#discussion_r269602577
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58443
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/microcode/intel.nix b/pkgs/os-specific/linux/microcode/intel.nix
-> @@ -1,18 +1,19 @@
-> -{ stdenv, fetchurl, libarchive, iucode-tool }:
-> +{ stdenv, fetchFromGitHub, libarchive, iucode-tool }:
->  
->  stdenv.mkDerivation rec {
->    name = "microcode-intel-${version}";
+###### Motivation for this change
 
-Oh, haha d'oh.  Thanks, fixed!
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58443
+base-commit: 9f889a4da31bdedb9200f37b4875b728be7d9702
