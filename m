@@ -1,20 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: peek fails when rendering GIF
-Date: Wed, 27 Mar 2019 14:28:22 +0000
-Message-ID: <58433.c477181022@nixpkgs.nixlore.dev>
-In-Reply-To: <58433@nixpkgs.nixlore.dev>
-References: <58433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ocaml_extlib: 1.7.5 -> 1.7.6
+Date: Wed, 27 Mar 2019 14:29:14 +0000
+Message-ID: <58402.merged.1553696954@nixpkgs.nixlore.dev>
+In-Reply-To: <58402@nixpkgs.nixlore.dev>
+References: <58402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58433#issuecomment-477181022
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58402
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed lots of reports upstream of issues like this.
-I feel like they all could be using a too recent vala version for this application.
-
-So I was able to reproduce this issue, but after compiling with a pinned `vala_0_40` the issue ceased
-![Peek 2019-03-27 10-25](https://user-images.githubusercontent.com/28888242/55083978-d0279d00-507a-11e9-9c6b-0ffa57102c89.gif)
-##### gif I recorded with success
+Merged into master as fe99c0424f962cff60e40220d534b1228bac647d.
