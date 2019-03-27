@@ -1,17 +1,34 @@
-From: "anton-trunov" <anton-trunov@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ocaml4.06.1-re2-0.11.0 installation fails on macOS
-Date: Wed, 27 Mar 2019 15:51:03 +0000
-Message-ID: <58178.c477220827@nixpkgs.nixlore.dev>
-In-Reply-To: <58178@nixpkgs.nixlore.dev>
-References: <58178@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] altcoins.aeon: 0.12.8.0 -> 0.12.9.0
+Date: Wed, 27 Mar 2019 16:06:04 +0000
+Message-ID: <58444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58178#issuecomment-477220827
-X-GitHub-Login: anton-trunov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58444
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I thought `g++` was in the base package. AFAIR, the Nix manual says we get a bunch of standard Unix tools. Probably it's the wrong assumption.
+###### Motivation for this change
+Version bump
 
-Could you point me towards the place where `g++` should be added to the dependencies of `re2`?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58444
+base-commit: 9f889a4da31bdedb9200f37b4875b728be7d9702
