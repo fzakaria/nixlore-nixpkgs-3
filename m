@@ -1,23 +1,17 @@
-From: "bzizou" <bzizou@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cd-hit: init at 4.8.1
-Date: Wed, 27 Mar 2019 09:24:24 +0000
-Message-ID: <58362.rc269467682@nixpkgs.nixlore.dev>
-In-Reply-To: <58362.rc269322070@nixpkgs.nixlore.dev>
-References: <58362@nixpkgs.nixlore.dev> <58362.rc269322070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Remove a bunch of old option renames
+Date: Wed, 27 Mar 2019 09:42:33 +0000
+Message-ID: <58420.r219353640@nixpkgs.nixlore.dev>
+In-Reply-To: <58420@nixpkgs.nixlore.dev>
+References: <58420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58362#discussion_r269467682
-X-GitHub-Login: bzizou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58420#pullrequestreview-219353640
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/biology/cd-hit/default.nix b/pkgs/applications/science/biology/cd-hit/default.nix
-> @@ -0,0 +1,28 @@
-> +{ stdenv, fetchFromGitHub, zlib, perl }:
-> +
-> +stdenv.mkDerivation rec {
-> +  version = "4.8.1";
-> +  name = "cd-hit-${version}";
+Approved.
 
-Thanks!
+Reviewed-by: Mic92 <Mic92@users.noreply.github.com>
