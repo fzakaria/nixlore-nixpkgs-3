@@ -1,37 +1,94 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python.pkgs.pybullet: init at 2.4.8
-Date: Wed, 27 Mar 2019 17:47:13 +0000
-Message-ID: <58448@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python.pkgs.pybullet: init at 2.4.8
+Date: Wed, 27 Mar 2019 17:47:14 +0000
+Message-ID: <58448.patch.77c2dd0c1613@nixpkgs.nixlore.dev>
+In-Reply-To: <58448@nixpkgs.nixlore.dev>
+References: <58448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58448/commits/77c2dd0c161384e51dd66398a8bd7c5dc35f69cd
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Making the openai gym usable without the proprietary mujoco physics engine (this uses bullet instead).
-
-This is the actively developed version from the bullet maintainers, as opposed to the version from the gym maintainers in https://github.com/NixOS/nixpkgs/pull/58451 which has only maintenance support but is still relevant.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pybullet/default.nix       | 34 +++++++++++++++++++
+ .../python-modules/pybullet/static-libs.patch | 13 +++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 3 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pybullet/default.nix
+ create mode 100644 pkgs/development/python-modules/pybullet/static-libs.patch
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58448
-base-commit: f2569b9116c39cc1ef25f9e9a65fbdf07b0e8077
+diff --git a/pkgs/development/python-modules/pybullet/default.nix b/pkgs/development/python-modules/pybullet/default.nix
+new file mode 100644
+index 000000000000..944278ce3c2c
+--- /dev/null
++++ b/pkgs/development/python-modules/pybullet/default.nix
+@@ -0,0 +1,34 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, libGLU_combined
++, xorg
++}:
++
++buildPythonPackage rec {
++  pname = "pybullet";
++  version = "2.4.8";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0b6dkrac5zydxqfrf827xhamsimychrn77dsfnz1kf7c1crlwcw9";
++  };
++
++  buildInputs = [
++    libGLU_combined
++    xorg.libX11
++  ];
++
++  patches = [
++    # make sure X11 and OpenGL can be found at runtime
++    ./static-libs.patch
++  ];
++
++  meta = with lib; {
++    description = "Open-source software for robot simulation, integrated with OpenAI Gym";
++    homepage = https://pybullet.org/;
++    license = licenses.zlib;
++    maintainers = with maintainers; [ timokau ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/development/python-modules/pybullet/static-libs.patch b/pkgs/development/python-modules/pybullet/static-libs.patch
+new file mode 100644
+index 000000000000..08a68b814866
+--- /dev/null
++++ b/pkgs/development/python-modules/pybullet/static-libs.patch
+@@ -0,0 +1,13 @@
++diff --git a/setup.py b/setup.py
++index 98efabdbf..e69e79084 100644
++--- a/setup.py
+++++ b/setup.py
++@@ -563,6 +563,8 @@ print("-----")
++ 
++ extensions = []
++ 
+++libraries += [ "X11", "GL" ] # statically link x11 and opengl
+++
++ pybullet_ext = Extension("pybullet",
++         sources =  sources,
++         libraries = libraries,
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d3463a6a5ed1..fea8ce46ca85 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -615,6 +615,8 @@ in {
+ 
+   pybind11 = callPackage ../development/python-modules/pybind11 { };
+ 
++  pybullet = callPackage ../development/python-modules/pybullet { };
++
+   pycairo = callPackage ../development/python-modules/pycairo {
+     inherit (pkgs) pkgconfig;
+   };
