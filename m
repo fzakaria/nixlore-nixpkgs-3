@@ -1,19 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "anton-trunov" <anton-trunov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3.pkgs.cherrypy: 18.1.0 -> 18.1.1
-Date: Wed, 27 Mar 2019 15:46:39 +0000
-Message-ID: <58443.rc269633211@nixpkgs.nixlore.dev>
-In-Reply-To: <58443.rc269625610@nixpkgs.nixlore.dev>
-References: <58443@nixpkgs.nixlore.dev> <58443.rc269625610@nixpkgs.nixlore.dev>
+Subject: Re: ocaml4.06.1-re2-0.11.0 installation fails on macOS
+Date: Wed, 27 Mar 2019 15:51:03 +0000
+Message-ID: <58178.c477220827@nixpkgs.nixlore.dev>
+In-Reply-To: <58178@nixpkgs.nixlore.dev>
+References: <58178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58443#discussion_r269633211
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58178#issuecomment-477220827
+X-GitHub-Login: anton-trunov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cherrypy/default.nix b/pkgs/development/python-modules/cherrypy/default.nix
-> @@ -1,54 +1,39 @@
->  { lib, buildPythonPackage, fetchPypi, isPy3k
+I thought `g++` was in the base package. AFAIR, the Nix manual says we get a bunch of standard Unix tools. Probably it's the wrong assumption.
 
-I added `disabled = !isPy3k` just to make sure.
+Could you point me towards the place where `g++` should be added to the dependencies of `re2`?
