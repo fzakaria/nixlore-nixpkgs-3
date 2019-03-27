@@ -1,75 +1,29 @@
-From: "linarcx" <linarcx@gmail.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shabnam-fonts: init at v4.0.0
-Date: Wed, 27 Mar 2019 16:55:18 +0000
-Message-ID: <58446.patch.6e025b2cc3d0@nixpkgs.nixlore.dev>
-In-Reply-To: <58446@nixpkgs.nixlore.dev>
-References: <58446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] ghc.withPackages: can add user arguments to wrapper
+Date: Wed, 27 Mar 2019 17:02:40 +0000
+Message-ID: <58341.c477256095@nixpkgs.nixlore.dev>
+In-Reply-To: <58341@nixpkgs.nixlore.dev>
+References: <58341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58446/commits/6e025b2cc3d03bcd0e24b295b08dbd2e9a91c652
-X-GitHub-Login: LinArcX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58341#issuecomment-477256095
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-shabnam-fonts: init at v4.0.0
----
- pkgs/data/fonts/shabnam-fonts/default.nix | 26 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  4 +++-
- 2 files changed, 29 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/data/fonts/shabnam-fonts/default.nix
+> I am trying to debug a haskell library used by my program. Everytime I change this library, I need to relaunch the nix-shell of my haskell program to get an up to date ghc environment.
+> My idea is to wrap the GHC with an `-i/local/lib/we/debug`. Because the library I debug is also in NIX_GHC_LIBDIR, I wonder if I can prefix NIX_GHC_LIBDIR so that ghc picks the debug version over the one in the environment.
 
-diff --git a/pkgs/data/fonts/shabnam-fonts/default.nix b/pkgs/data/fonts/shabnam-fonts/default.nix
-new file mode 100644
-index 000000000000..cf4bd3722299
---- /dev/null
-+++ b/pkgs/data/fonts/shabnam-fonts/default.nix
-@@ -0,0 +1,26 @@
-+{ stdenv, fetchFromGitHub }:
-+
-+stdenv.mkDerivation rec {
-+  name = "shabnam-fonts";
-+  version = "4.0.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "rastikerdar";
-+    repo = "shabnam-font";
-+    rev = "v${version}";
-+    sha256 = "1y4w16if2y12028b9vyc5l5c5bvcglhxacv380ixb8fcc4hfakmb";
-+  };
-+
-+  installPhase = ''
-+    mkdir -p $out/share/fonts/shabnam-fonts
-+    cp -v $( find . -name '*.ttf') $out/share/fonts/shabnam-fonts
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://github.com/rastikerdar/shabnam-font;
-+    description = "A Persian (Farsi) Font - فونت (قلم) فارسی شبنم";
-+    license = licenses.ofl;
-+    platforms = platforms.all;
-+    maintainers = [ maintainers.linarcx ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cb536ba2ee3d..0a297b6f580f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5498,6 +5498,8 @@ in
- 
-   shadowsocks-libev = callPackage ../tools/networking/shadowsocks-libev { };
- 
-+  shabnam-fonts = callPackage ../data/fonts/shabnam-fonts { };
-+
-   shadowsocks-rust = callPackage ../tools/networking/shadowsocks-rust {
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
-@@ -21656,7 +21658,7 @@ in
-   igv = callPackage ../applications/science/biology/igv { };
- 
-   inormalize = callPackage ../applications/science/biology/inormalize { };
--  
-+
-   itsx = callPackage ../applications/science/biology/itsx { };
- 
-   iv = callPackage ../applications/science/biology/iv {
+Honestly, I don't think that this makes much sense. First of all, you don't need to wrap `ghc` just to pass some `-i` flag. You can just pass those flags on the command-line or via `stack` or via `cabal`. There's really nothing to be gained by hard-coding the flag into the wrapper script.
+
+Secondly, passing `-i` is probably not going to work. Instead, you'll have to have to mess with `--hide-package` and `--package-db` and flags like that to make the compiler prefer your library over the one found in the system tree.
+
+Personally, I would simply run `cabal get foo-1.2.3` and add a file `cabal.project` to the top-level of my project that says:
+
+~~~
+packages: .
+          ./foo-1.2.3
+~~~
+
+Now, all commands like `cabal new-build` etc. will automatically prefer the local copy of `foo` in the build over the one that's part of `ghc` and edits you make in that local source tree have an immediate effect. I'm sure `stack` can do the same thing.
