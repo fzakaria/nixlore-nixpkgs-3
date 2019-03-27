@@ -1,35 +1,125 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] or-tools: 6.10 -> 7.0, add Python bindings
-Date: Wed, 27 Mar 2019 00:10:01 +0000
-Message-ID: <58417@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] or-tools: Add Python bindings
+Date: Wed, 27 Mar 2019 00:10:02 +0000
+Message-ID: <58417.patch.08e9273e29ef@nixpkgs.nixlore.dev>
+In-Reply-To: <58417@nixpkgs.nixlore.dev>
+References: <58417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58417/commits/08e9273e29ef087950078c75b068b053d5838141
 X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Package the OR-Tools Python bindings (cherry-picked from #51900), and upgrade OR-Tools from 6.10 to 7.0.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Anders Kaseorg <andersk@mit.edu>
 ---
+ .../science/math/or-tools/default.nix         | 23 +++++++++++++++----
+ .../math/or-tools/gflags-include.patch        | 12 ----------
+ pkgs/top-level/all-packages.nix               |  4 +++-
+ pkgs/top-level/python-packages.nix            |  5 ++++
+ 4 files changed, 27 insertions(+), 17 deletions(-)
+ delete mode 100644 pkgs/development/libraries/science/math/or-tools/gflags-include.patch
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58417
-base-commit: 2dc4153633f2184f5612446b3a2ba7f999cfe5fe
+diff --git a/pkgs/development/libraries/science/math/or-tools/default.nix b/pkgs/development/libraries/science/math/or-tools/default.nix
+index 415e57e5d3cf..71960c64a98e 100644
+--- a/pkgs/development/libraries/science/math/or-tools/default.nix
++++ b/pkgs/development/libraries/science/math/or-tools/default.nix
+@@ -1,5 +1,7 @@
+ { stdenv, fetchFromGitHub, cmake, google-gflags, which
+-, lsb-release, glog, protobuf, cbc, zlib, python3 }:
++, lsb-release, glog, protobuf, cbc, zlib
++, ensureNewerSourcesForZipFilesHook, python, swig
++, pythonProtobuf }:
+ 
+ stdenv.mkDerivation rec {
+   name = "or-tools-${version}";
+@@ -25,23 +27,36 @@ stdenv.mkDerivation rec {
+     EOF
+   '';
+ 
+-  makeFlags = [ "prefix=${placeholder "out"}" ];
+-  buildFlags = [ "cc" ];
++  makeFlags = [
++    "prefix=${placeholder "out"}"
++    "PROTOBUF_PYTHON_DESC=${pythonProtobuf}/${python.sitePackages}/google/protobuf/descriptor_pb2.py"
++  ];
++  buildFlags = [ "cc" "pypi_archive" ];
+ 
+   checkTarget = "test_cc";
+   doCheck = true;
+ 
+   installTargets = [ "install_cc" ];
++  # The upstream install_python target installs to $HOME.
++  postInstall = ''
++    mkdir -p "$python/${python.sitePackages}"
++    (cd temp_python/ortools; PYTHONPATH="$python/${python.sitePackages}:$PYTHONPATH" python setup.py install '--prefix=$python')
++  '';
+ 
+   nativeBuildInputs = [
+-    cmake lsb-release which zlib python3
++    cmake lsb-release swig which zlib python
++    ensureNewerSourcesForZipFilesHook
++    python.pkgs.setuptools python.pkgs.wheel
+   ];
+   propagatedBuildInputs = [
+     google-gflags glog protobuf cbc
++    pythonProtobuf python.pkgs.six
+   ];
+ 
+   enableParallelBuilding = true;
+ 
++  outputs = [ "out" "python" ];
++
+   meta = with stdenv.lib; {
+     homepage = https://github.com/google/or-tools;
+     license = licenses.asl20;
+diff --git a/pkgs/development/libraries/science/math/or-tools/gflags-include.patch b/pkgs/development/libraries/science/math/or-tools/gflags-include.patch
+deleted file mode 100644
+index 08f76180638b..000000000000
+--- a/pkgs/development/libraries/science/math/or-tools/gflags-include.patch
++++ /dev/null
+@@ -1,12 +0,0 @@
+-diff --git a/ortools/data/jobshop_scheduling_parser.cc b/ortools/data/jobshop_scheduling_parser.cc
+-index cb0a360b..c2f055eb 100644
+---- a/ortools/data/jobshop_scheduling_parser.cc
+-+++ b/ortools/data/jobshop_scheduling_parser.cc
+-@@ -14,6 +14,7 @@
+- #include "ortools/data/jobshop_scheduling_parser.h"
+- 
+- #include <cmath>
+-+#include <gflags/gflags.h>
+- 
+- #include "google/protobuf/wrappers.pb.h"
+- #include "ortools/base/filelineiter.h"
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 90daabcf890f..26ad14080701 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21750,7 +21750,9 @@ in
+ 
+   nauty = callPackage ../applications/science/math/nauty {};
+ 
+-  or-tools = callPackage ../development/libraries/science/math/or-tools {};
++  or-tools = callPackage ../development/libraries/science/math/or-tools {
++    pythonProtobuf = pythonPackages.protobuf;
++  };
+ 
+   rubiks = callPackage ../development/libraries/science/math/rubiks { };
+ 
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 770ca8b3d0cb..86d8ac69d1f3 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -551,6 +551,11 @@ in {
+ 
+   ordered-set = callPackage ../development/python-modules/ordered-set { };
+ 
++  ortools = (toPythonModule (pkgs.or-tools.override {
++    inherit (self) python;
++    pythonProtobuf = self.protobuf;
++  })).python;
++
+   osmnx = callPackage ../development/python-modules/osmnx { };
+ 
+   outcome = callPackage ../development/python-modules/outcome {};
