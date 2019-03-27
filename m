@@ -1,17 +1,15 @@
-From: "shazow" <shazow@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vlc: Add chromecast support
-Date: Wed, 27 Mar 2019 02:54:03 +0000
-Message-ID: <58365.c476947110@nixpkgs.nixlore.dev>
-In-Reply-To: <58365@nixpkgs.nixlore.dev>
-References: <58365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick7Big: Revert meta.broken to false
+Date: Wed, 27 Mar 2019 02:56:38 +0000
+Message-ID: <58414.merged.1553655398@nixpkgs.nixlore.dev>
+In-Reply-To: <58414@nixpkgs.nixlore.dev>
+References: <58414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58365#issuecomment-476947110
-X-GitHub-Login: shazow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58414
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yea I did see that. I don't think it's the firewall, as google-chrome chromecasts fine. Even VLC via flatpak manages to connect to the chromecast (but fails to encode due to some other error).
-
-I believe mdns is used to find the chromecast automagically.
+Merged into master as 0a88820fc950a1415ae8b3afbf9d30c05d1160e0.
