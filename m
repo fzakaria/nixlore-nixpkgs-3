@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python2Packages.nevow, tahoe-lafs: fix build
-Date: Wed, 27 Mar 2019 21:25:08 +0000
-Message-ID: <58429.c477353576@nixpkgs.nixlore.dev>
-In-Reply-To: <58429@nixpkgs.nixlore.dev>
-References: <58429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python.pkgs.roboschool: init at 1.0.39
+Date: Wed, 27 Mar 2019 21:26:55 +0000
+Message-ID: <58451.merged.1553722015@nixpkgs.nixlore.dev>
+In-Reply-To: <58451@nixpkgs.nixlore.dev>
+References: <58451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58429#issuecomment-477353576
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58451
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tahoe-lafs: aarch64 failure is unrelated (dependency `openblas`).
+Merged into master as e7a084bdba521984d23bf6a5a18cf451033a995e.
