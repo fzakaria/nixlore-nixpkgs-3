@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3.pkgs.cherrypy: 18.1.0 -> 18.1.1
-Date: Wed, 27 Mar 2019 16:30:00 +0000
-Message-ID: <58443.merged.1553704200@nixpkgs.nixlore.dev>
-In-Reply-To: <58443@nixpkgs.nixlore.dev>
-References: <58443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.re2: fix build on darwin
+Date: Wed, 27 Mar 2019 16:33:17 +0000
+Message-ID: <58359.c477241701@nixpkgs.nixlore.dev>
+In-Reply-To: <58359@nixpkgs.nixlore.dev>
+References: <58359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58443
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58359#issuecomment-477241701
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c036b3e4c2feafc584d2dd0bb5ef0fe064978073.
+@GrahamcOfBorg build ocamlPackages.re2
