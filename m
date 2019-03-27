@@ -1,33 +1,35 @@
-From: "Benjamin Hipple" <bhipple@protonmail.com>
+From: "mogorman" <mogorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos.cron: fix docstring sentence
-Date: Wed, 27 Mar 2019 03:24:01 +0000
-Message-ID: <58421.patch.8b3500c65083@nixpkgs.nixlore.dev>
-In-Reply-To: <58421@nixpkgs.nixlore.dev>
-References: <58421@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chafa: init at 1.0.1
+Date: Wed, 27 Mar 2019 03:47:59 +0000
+Message-ID: <58422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58421/commits/8b3500c65083e187fbbcce4703ac77a7f0714804
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58422
+X-GitHub-Login: mogorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/scheduling/cron.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+I read about cool tool on reddit and thought we needed it packaged. it makes cool unicode approximations of images inside your terminal.
+![koi_terminal](https://user-images.githubusercontent.com/64710/55049191-91b1c400-5021-11e9-87a0-eae4584e930f.png)
 
-diff --git a/nixos/modules/services/scheduling/cron.nix b/nixos/modules/services/scheduling/cron.nix
-index 6f6977b38a1d..3bc31832946b 100644
---- a/nixos/modules/services/scheduling/cron.nix
-+++ b/nixos/modules/services/scheduling/cron.nix
-@@ -64,8 +64,8 @@ in
-           sendmail. See <option>security.wrappers</option>
- 
-           If neither /var/cron/cron.deny nor /var/cron/cron.allow exist only root
--          will is allowed to have its own crontab file. The /var/cron/cron.deny file
--          is created automatically for you. So every user can use a crontab.
-+          is allowed to have its own crontab file. The /var/cron/cron.deny file
-+          is created automatically for you, so every user can use a crontab.
- 
-           Many nixos modules set systemCronJobs, so if you decide to disable vixie cron
-           and enable another cron daemon, you may want it to get its system crontab
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58422
+base-commit: 2806041afc058506ca71a18434fb0bf05cd14ca9
