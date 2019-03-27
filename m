@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] brig: Fix build of metrics jobs, cleanup
-Date: Wed, 27 Mar 2019 19:17:51 +0000
-Message-ID: <58454.merged.1553714271@nixpkgs.nixlore.dev>
-In-Reply-To: <58454@nixpkgs.nixlore.dev>
-References: <58454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/upower: remove package option
+Date: Wed, 27 Mar 2019 19:27:55 +0000
+Message-ID: <58455.c477314383@nixpkgs.nixlore.dev>
+In-Reply-To: <58455@nixpkgs.nixlore.dev>
+References: <58455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58454
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58455#issuecomment-477314383
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 431d8e30383d1dffdbeb7ebb59953998566f954b.
+People can still set their own upower package though. While I dislike having such options when it doesn't make sense, I don't think we can just remove them like that.
