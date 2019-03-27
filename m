@@ -1,28 +1,35 @@
-From: "Sarah Brofeldt" <sbrofeldt@gmail.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] brig: Remove unused fetchgx arg
-Date: Wed, 27 Mar 2019 18:37:39 +0000
-Message-ID: <58454.patch.d57fbbe74772@nixpkgs.nixlore.dev>
-In-Reply-To: <58454@nixpkgs.nixlore.dev>
-References: <58454@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/upower: remove package option
+Date: Wed, 27 Mar 2019 18:39:18 +0000
+Message-ID: <58455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58454/commits/d57fbbe74772b9d6ebc5af9e9e3422d512847d95
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58455
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/brig/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Haven't had another upower package in nixpkgs since 2a2cb8354ec
 
-diff --git a/pkgs/applications/networking/brig/default.nix b/pkgs/applications/networking/brig/default.nix
-index 7c6f2d8a570f..b86cb7d3dd92 100644
---- a/pkgs/applications/networking/brig/default.nix
-+++ b/pkgs/applications/networking/brig/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, buildGoPackage, fetchFromGitHub, fetchgx }:
-+{ stdenv, buildGoPackage, fetchFromGitHub }:
- 
- buildGoPackage rec {
-   name = "brig-${version}";
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58455
+base-commit: 315643e12b5c6ee7e7fdbb624b291858dc197500
