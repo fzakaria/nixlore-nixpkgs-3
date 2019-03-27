@@ -1,29 +1,20 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Firefox configurable
-Date: Wed, 27 Mar 2019 14:23:20 +0000
-Message-ID: <58195.rc269587932@nixpkgs.nixlore.dev>
-In-Reply-To: <58195.rc269387885@nixpkgs.nixlore.dev>
-References: <58195@nixpkgs.nixlore.dev> <58195.rc269387885@nixpkgs.nixlore.dev>
+Subject: Re: peek fails when rendering GIF
+Date: Wed, 27 Mar 2019 14:28:22 +0000
+Message-ID: <58433.c477181022@nixpkgs.nixlore.dev>
+In-Reply-To: <58433@nixpkgs.nixlore.dev>
+References: <58433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58195#discussion_r269587932
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58433#issuecomment-477181022
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-> @@ -81,6 +83,25 @@ let
-> [...]
-> +        // User customization
-> +        ${extraPrefs}
-> +      '';
-> +
-> +      firefox-user-config = runCommand "firefox-user-config" {} ''
-> +        mkdir $out
-> +        cat > "$out/policies.json" < ${policiesJson}
-> +        cat > "$out/mozilla.cfg" < ${mozillaCfg}
+I noticed lots of reports upstream of issues like this.
+I feel like they all could be using a too recent vala version for this application.
 
-For no reason in particular. The two are mostly interchangeable.
-If `cp` is preferred over `cat`, I can change it.
-Depending on your viewpoint `cp` is the more complex tool I guess.
+So I was able to reproduce this issue, but after compiling with a pinned `vala_0_40` the issue ceased
+![Peek 2019-03-27 10-25](https://user-images.githubusercontent.com/28888242/55083978-d0279d00-507a-11e9-9c6b-0ffa57102c89.gif)
+##### gif I recorded with success
