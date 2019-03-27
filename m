@@ -1,31 +1,35 @@
-From: "Uli Baum" <xeji@cat3.de>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tahoe-lafs: fix build
-Date: Wed, 27 Mar 2019 11:00:23 +0000
-Message-ID: <58429.patch.ea5f0983e767@nixpkgs.nixlore.dev>
-In-Reply-To: <58429@nixpkgs.nixlore.dev>
-References: <58429@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [18.09] signal-desktop backport
+Date: Wed, 27 Mar 2019 11:01:24 +0000
+Message-ID: <58430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58429/commits/ea5f0983e767be12ee60a823a663065ea0e43aea
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58430
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/p2p/tahoe-lafs/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/p2p/tahoe-lafs/default.nix b/pkgs/tools/networking/p2p/tahoe-lafs/default.nix
-index 6d4c77d51987..3e9d1f9f5f7e 100644
---- a/pkgs/tools/networking/p2p/tahoe-lafs/default.nix
-+++ b/pkgs/tools/networking/p2p/tahoe-lafs/default.nix
-@@ -59,7 +59,7 @@ pythonPackages.buildPythonApplication rec {
-     service-identity pyyaml magic-wormhole treq
-   ];
- 
--  checkInputs = with pythonPackages; [ hypothesis ];
-+  checkInputs = with pythonPackages; [ hypothesis twisted ];
- 
-   # Install the documentation.
-   postInstall = ''
+Last backport for 18.09 - this build will expire on 2019-05-22.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58430
+base-commit: efc8c2cd556fb1e267971b3691e6559fec4f29fd
