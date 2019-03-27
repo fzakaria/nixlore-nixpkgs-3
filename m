@@ -1,22 +1,35 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocaml-syslog: fix missing cmxa file
-Date: Wed, 27 Mar 2019 13:02:55 +0000
-Message-ID: <58435.rc269548690@nixpkgs.nixlore.dev>
-In-Reply-To: <58435.patch.b3876e522ebd@nixpkgs.nixlore.dev>
-References: <58435@nixpkgs.nixlore.dev> <58435.patch.b3876e522ebd@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] curl: 7.64.0 -> 7.64.1
+Date: Wed, 27 Mar 2019 13:08:29 +0000
+Message-ID: <58436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58435#discussion_r269548690
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58436
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/syslog/default.nix b/pkgs/development/ocaml-modules/syslog/default.nix
-> @@ -15,6 +15,8 @@ stdenv.mkDerivation rec {
->  
->    buildInputs = [ ocaml findlib ];
->  
-> +  buildPhase = "make all opt";
+###### Motivation for this change
 
-Please use `buildFlags` (see https://nixos.org/nixpkgs/manual/#build-phase).
+https://curl.haxx.se/changes.html#7_64_1
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58436
+base-commit: b26b2c1d07f54e7dd20128648831a0535a9c36c7
