@@ -1,15 +1,17 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dockerTools: align generated layer archives with docker's output
-Date: Wed, 27 Mar 2019 19:54:23 +0000
-Message-ID: <58431.merged.1553716463@nixpkgs.nixlore.dev>
-In-Reply-To: <58431@nixpkgs.nixlore.dev>
-References: <58431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/upower: remove package option
+Date: Wed, 27 Mar 2019 20:02:25 +0000
+Message-ID: <58455.c477325792@nixpkgs.nixlore.dev>
+In-Reply-To: <58455@nixpkgs.nixlore.dev>
+References: <58455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58431
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58455#issuecomment-477325792
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6af317616e2a771793a58c7eda6822691f3500e6.
+True, but are you saying if something was justified 5 years ago https://github.com/NixOS/nixpkgs/commit/df95a8cc2f92 and causes rebuilds should have this option?
+
+Or that we're not in our place yet to remove any until there's a consensus?
