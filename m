@@ -1,15 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qt5.qtwebengine: fix on darwin (again)
-Date: Wed, 27 Mar 2019 15:21:48 +0000
-Message-ID: <56440.merged.1553700108@nixpkgs.nixlore.dev>
-In-Reply-To: <56440@nixpkgs.nixlore.dev>
-References: <56440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kde-applications: 18.12.1 -> 18.12.3
+Date: Wed, 27 Mar 2019 15:43:16 +0000
+Message-ID: <56155.c477216908@nixpkgs.nixlore.dev>
+In-Reply-To: <56155@nixpkgs.nixlore.dev>
+References: <56155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56440
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56155#issuecomment-477216908
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f889a4da31bdedb9200f37b4875b728be7d9702.
+I've built all the directly affected applications and ran the NixOS test for good measure yesterday.
+
+Minor version bumps in here are usually fine so this should be ready.
