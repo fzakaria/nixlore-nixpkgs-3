@@ -1,22 +1,19 @@
-From: "DanielFabian" <DanielFabian@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grub: Add gfxpayload
-Date: Wed, 27 Mar 2019 19:06:40 +0000
-Message-ID: <58027.rc269724830@nixpkgs.nixlore.dev>
-In-Reply-To: <58027.rc269174434@nixpkgs.nixlore.dev>
-References: <58027@nixpkgs.nixlore.dev> <58027.rc269174434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRustCrate: use $NIX_BUILD_CORES for each of the crates
+Date: Wed, 27 Mar 2019 19:54:21 +0000
+Message-ID: <57936.c477323100@nixpkgs.nixlore.dev>
+In-Reply-To: <57936@nixpkgs.nixlore.dev>
+References: <57936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58027#discussion_r269724830
-X-GitHub-Login: DanielFabian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57936#issuecomment-477323100
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/grub/install-grub.pl b/nixos/modules/system/boot/loader/grub/install-grub.pl
-> @@ -286,17 +287,20 @@ sub GrubFs {
->      ";
->  
->      if ($font) {
-> +	my $gfxpayloadEfi = $gfxpayload ? $gfxpayload : "keep";
+That is why I am using `$NIX_BUILD_CORES` since that is what we use everywhere else. It comes with the same issues of oversubscribing cores - if that is what the admin configured.
 
-yep, will do, I think this might have been a merge artifact, I'll fix it tonight.
+Having used that on a few projects now it seems to just do what is expected. Us up to `$NIX_BUILD_CORES` cores at a time (per rustc invocation).
+
+My concerns (and thus asking you) were if there was some build breakage that you initially observed that would be a blocker for this.
