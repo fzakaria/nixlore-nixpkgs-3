@@ -1,16 +1,16 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Danie=CC=88l_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.grpcio: fix build on Darwin
-Date: Wed, 27 Mar 2019 19:02:55 +0000
-Message-ID: <58456@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.grpcio: fix build on Darwin
+Date: Wed, 27 Mar 2019 19:02:56 +0000
+Message-ID: <58456.patch.715ec6e88575@nixpkgs.nixlore.dev>
+In-Reply-To: <58456@nixpkgs.nixlore.dev>
+References: <58456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58456/commits/715ec6e88575dcf3aeafda832627c00e83f3eadf
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 Builds on Darwin have started to fail recently. This seems to be caused
 by a check in Makefile that verifies whether the system is able to build
@@ -23,23 +23,40 @@ present.
 
 Affects #56826 since darwin builds of this derivation on nixpkgs-19.03
 fail.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/grpcio/default.nix           | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58456
-base-commit: d984875aff3db0da17b36b1b75dd0c3277732060
+diff --git a/pkgs/development/python-modules/grpcio/default.nix b/pkgs/development/python-modules/grpcio/default.nix
+index 3ecc0b3294fa..9d8814e65313 100644
+--- a/pkgs/development/python-modules/grpcio/default.nix
++++ b/pkgs/development/python-modules/grpcio/default.nix
+@@ -1,17 +1,22 @@
+-{ stdenv, buildPythonPackage, fetchPypi, lib, darwin
+-, six, protobuf, enum34, futures, isPy27, isPy34, pkgconfig }:
++{ stdenv, buildPythonPackage, fetchFromGitHub, lib, darwin
++, six, protobuf, enum34, futures, isPy27, isPy34, pkgconfig
++, cython}:
+ 
+ with stdenv.lib;
+ buildPythonPackage rec {
+   pname = "grpcio";
+   version = "1.18.0";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "abe825aa49e6239d5edf4e222c44170d2c7f6f4b1fd5286b4756a62d8067e112";
++  src = fetchFromGitHub {
++    owner = "grpc";
++    repo = "grpc";
++    rev = "v${version}";
++    fetchSubmodules = true;
++    sha256 = "0cilbhk35gv46mk40jl5f3iqa94x14qyxbavpfq0kh0rld82nx4m";
+   };
+ 
+-  nativeBuildInputs = [ pkgconfig ] ++ optional stdenv.isDarwin darwin.cctools;
++  nativeBuildInputs = [ cython pkgconfig ]
++                    ++ optional stdenv.isDarwin darwin.cctools;
+ 
+   propagatedBuildInputs = [ six protobuf ]
+                         ++ lib.optionals (isPy27 || isPy34) [ enum34 ]
