@@ -1,27 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/colord: don't run as root
-Date: Wed, 27 Mar 2019 21:24:37 +0000
-Message-ID: <58458.rc269776797@nixpkgs.nixlore.dev>
-In-Reply-To: <58458.rc269771897@nixpkgs.nixlore.dev>
-References: <58458@nixpkgs.nixlore.dev> <58458.rc269771897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python2Packages.nevow, tahoe-lafs: fix build
+Date: Wed, 27 Mar 2019 21:25:08 +0000
+Message-ID: <58429.c477353576@nixpkgs.nixlore.dev>
+In-Reply-To: <58429@nixpkgs.nixlore.dev>
+References: <58429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58458#discussion_r269776797
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58429#issuecomment-477353576
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/colord.nix b/nixos/modules/services/x11/colord.nix
-> @@ -18,22 +18,23 @@ in {
-> [...]
-> +    environment.systemPackages = [ pkgs.colord ];
-> +
->      services.dbus.packages = [ pkgs.colord ];
->  
->      services.udev.packages = [ pkgs.colord ];
->  
-> -    environment.systemPackages = [ pkgs.colord ];
-> +    systemd.packages = [ pkgs.colord ];
-
-Hmm I actually never thought about that, I don't think it would work, but I never tried it.
+tahoe-lafs: aarch64 failure is unrelated (dependency `openblas`).
