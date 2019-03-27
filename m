@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] microcodeIntel: 20180807a -> 20190312 (from intel github)
-Date: Wed, 27 Mar 2019 14:39:49 +0000
-Message-ID: <58438.rc269596822@nixpkgs.nixlore.dev>
-In-Reply-To: <58438.patch.ba31c45cbbce@nixpkgs.nixlore.dev>
-References: <58438@nixpkgs.nixlore.dev> <58438.patch.ba31c45cbbce@nixpkgs.nixlore.dev>
+Date: Wed, 27 Mar 2019 14:50:16 +0000
+Message-ID: <58438.rc269602577@nixpkgs.nixlore.dev>
+In-Reply-To: <58438.rc269596822@nixpkgs.nixlore.dev>
+References: <58438@nixpkgs.nixlore.dev> <58438.rc269596822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58438#discussion_r269596822
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58438#discussion_r269602577
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,5 +20,4 @@ Content-Transfer-Encoding: 8bit
 >  stdenv.mkDerivation rec {
 >    name = "microcode-intel-${version}";
 
-```suggestion
-```
+Oh, haha d'oh.  Thanks, fixed!
