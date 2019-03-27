@@ -1,33 +1,36 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "rixed" <rixed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] clisp: Add license
-Date: Wed, 27 Mar 2019 12:28:54 +0000
-Message-ID: <58434.patch.60752bebcbe1@nixpkgs.nixlore.dev>
-In-Reply-To: <58434@nixpkgs.nixlore.dev>
-References: <58434@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocaml-syslog: fix missing cmxa file
+Date: Wed, 27 Mar 2019 12:37:25 +0000
+Message-ID: <58435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58434/commits/60752bebcbe19a91bb9e6b3a4b8377abc394d564
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58435
+X-GitHub-Login: rixed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Source: http://ftp.gnu.org/pub/gnu/clisp/release/latest/clisp-2.49.tar.gz
-File: GNU-GPL
+###### Motivation for this change
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
+Makefile does not produce native library by default.
+Added an explicit "make all opt" as other ocaml libs do.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/development/interpreters/clisp/default.nix | 1 +
- 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/interpreters/clisp/default.nix b/pkgs/development/interpreters/clisp/default.nix
-index f850a9f57b80..5dcfa42c92fc 100644
---- a/pkgs/development/interpreters/clisp/default.nix
-+++ b/pkgs/development/interpreters/clisp/default.nix
-@@ -99,5 +99,6 @@ stdenv.mkDerivation rec {
-     platforms = stdenv.lib.platforms.unix;
-     # problems on Darwin: https://github.com/NixOS/nixpkgs/issues/20062
-     broken = stdenv.hostPlatform.isDarwin || stdenv.hostPlatform.isAarch64;
-+    license = stdenv.lib.licenses.gpl2;
-   };
- }
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58435
+base-commit: 7bdbdd248f82afac27a467f685ed753da646e039
