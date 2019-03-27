@@ -1,35 +1,31 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "Uli Baum" <xeji@cat3.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python2Packages.nevow, tahoe-lafs: fix build
-Date: Wed, 27 Mar 2019 11:00:21 +0000
-Message-ID: <58429@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python2Packages.nevow: fix build
+Date: Wed, 27 Mar 2019 11:00:22 +0000
+Message-ID: <58429.patch.128e6c560e60@nixpkgs.nixlore.dev>
+In-Reply-To: <58429@nixpkgs.nixlore.dev>
+References: <58429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58429/commits/128e6c560e60905ca08ff9d7c339f45f56609c01
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-#56826 - please backport
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/nevow/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58429
-base-commit: 7205c1ee3e602bd854a8ff9f771afe2bdb0eb9c7
+diff --git a/pkgs/development/python-modules/nevow/default.nix b/pkgs/development/python-modules/nevow/default.nix
+index 1adfe13dd13b..fa11ab3fb907 100644
+--- a/pkgs/development/python-modules/nevow/default.nix
++++ b/pkgs/development/python-modules/nevow/default.nix
+@@ -12,6 +12,8 @@ buildPythonPackage rec {
+ 
+   propagatedBuildInputs = [ twisted ];
+ 
++  checkInputs = [ twisted ];
++
+   checkPhase = ''
+     trial formless nevow
+   '';
