@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "anderslundstedt" <anderslundstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monero-gui: fix missing qml imports
-Date: Wed, 27 Mar 2019 10:00:47 +0000
-Message-ID: <57921.c477072629@nixpkgs.nixlore.dev>
-In-Reply-To: <57921@nixpkgs.nixlore.dev>
-References: <57921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: init vim-liquid
+Date: Wed, 27 Mar 2019 12:14:57 +0000
+Message-ID: <57810.c477124298@nixpkgs.nixlore.dev>
+In-Reply-To: <57810@nixpkgs.nixlore.dev>
+References: <57810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57921#issuecomment-477072629
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57810#issuecomment-477124298
+X-GitHub-Login: anderslundstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, done. It now seems to run in a clean environment.
+Is there any particular reason that this very simple pull request has not been merged yet?
