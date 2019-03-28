@@ -1,43 +1,38 @@
-From: "Adam Finn Tulinius" <mail@adamtulinius.dk>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] ipxe: 20180220 -> 20190310 (#57582)
-Date: Thu, 28 Mar 2019 17:58:52 +0000
-Message-ID: <58498.patch.c1f0b9bb3331@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] python.pkgs.click-default-group: use pytest_3
+Date: Thu, 28 Mar 2019 17:58:53 +0000
+Message-ID: <58498.patch.67580252d30f@nixpkgs.nixlore.dev>
 In-Reply-To: <58498@nixpkgs.nixlore.dev>
 References: <58498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58498/commits/c1f0b9bb33312492e58109d3b65bd57e95178f7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58498/commits/67580252d30ff5141f893a5b13d4cf97a037101b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d835df0cbfb595893795b65b39e82a326ec6a553)
+(cherry picked from commit 7b045cd31b6871373dbaa338bbef0180f9f2d70d)
 ---
- pkgs/tools/misc/ipxe/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/click-default-group/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/ipxe/default.nix b/pkgs/tools/misc/ipxe/default.nix
-index d34ccaa4b9e9..f2fac5e3d0f9 100644
---- a/pkgs/tools/misc/ipxe/default.nix
-+++ b/pkgs/tools/misc/ipxe/default.nix
-@@ -3,8 +3,8 @@
- }:
+diff --git a/pkgs/development/python-modules/click-default-group/default.nix b/pkgs/development/python-modules/click-default-group/default.nix
+index 673a570c61f0..daf522fe6534 100644
+--- a/pkgs/development/python-modules/click-default-group/default.nix
++++ b/pkgs/development/python-modules/click-default-group/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, click, pytest }:
++{ lib, buildPythonPackage, fetchFromGitHub, click, pytest_3 }:
  
- let
--  date = "20180220";
--  rev = "47849be3a900c546cf92066849be0806f4e611d9";
-+  date = "20190310";
-+  rev = "b6ffe28a21c53a0946d95751c905d9e0b6c3b630";
- in
+ buildPythonPackage rec {
+   pname = "click-default-group";
+@@ -14,7 +14,7 @@ buildPythonPackage rec {
  
- stdenv.mkDerivation {
-@@ -14,7 +14,7 @@ stdenv.mkDerivation {
+   propagatedBuildInputs = [ click ];
  
-   src = fetchgit {
-     url = git://git.ipxe.org/ipxe.git;
--    sha256 = "1f4pi1dp2zqnrbfnggnzycfvrxv0bqgw73dxbyy3hfy4mhdj6z45";
-+    sha256 = "1s8sy75lpx8zq60wc0i35d8c1wwm1rq3scxpkq31623d097mch59";
-     inherit rev;
-   };
+-  checkInputs = [ pytest ];
++  checkInputs = [ pytest_3 ];
  
+   meta = with lib; {
+     homepage = https://github.com/click-contrib/click-default-group;
