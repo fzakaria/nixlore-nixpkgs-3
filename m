@@ -1,15 +1,23 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] matomo: 3.8.1 -> 3.9.0
-Date: Thu, 28 Mar 2019 21:54:38 +0000
-Message-ID: <58333.merged.1553810078@nixpkgs.nixlore.dev>
-In-Reply-To: <58333@nixpkgs.nixlore.dev>
-References: <58333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] PULL_REQUEST_TEMPLATE: Add encouragement to review PRs
+Date: Thu, 28 Mar 2019 21:55:43 +0000
+Message-ID: <58098.c477785839@nixpkgs.nixlore.dev>
+In-Reply-To: <58098@nixpkgs.nixlore.dev>
+References: <58098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58333
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58098#issuecomment-477785839
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d92872a5e4d4cb9b84a48668fccfd7d37a9f176.
+Can we do the
+```
+<!---
+```
+and
+```
+--->
+```
+on newlines?
