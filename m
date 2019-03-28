@@ -1,46 +1,50 @@
 From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] wafHook: ignore configurePlatforms
-Date: Thu, 28 Mar 2019 21:15:30 +0000
-Message-ID: <58504.patch.1001d0034c5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] wafHook: cross compilation support
+Date: Thu, 28 Mar 2019 21:15:31 +0000
+Message-ID: <58504.patch.3d60a00c6370@nixpkgs.nixlore.dev>
 In-Reply-To: <58504@nixpkgs.nixlore.dev>
 References: <58504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58504/commits/1001d0034c5fb815fffa66bc25d88ad6761a9d00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58504/commits/3d60a00c63705e2e2d6e98e72a42dd1928eac746
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-waf does support --build and --host, but the only effect of these
-options is an error message telling to use --cross-compile instead.
-So we ignore these flags.
+for this to work, wafHook must be in nativeBuildInputs.
 ---
- .../development/tools/build-managers/waf/setup-hook.sh | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ pkgs/development/tools/build-managers/waf/setup-hook.sh | 2 +-
+ pkgs/top-level/all-packages.nix                         | 6 +++++-
+ 2 files changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/tools/build-managers/waf/setup-hook.sh b/pkgs/development/tools/build-managers/waf/setup-hook.sh
-index 01392c9a3423..a837bfd17f29 100644
+index a837bfd17f29..6e9fac0200d1 100644
 --- a/pkgs/development/tools/build-managers/waf/setup-hook.sh
 +++ b/pkgs/development/tools/build-managers/waf/setup-hook.sh
-@@ -13,12 +13,18 @@ wafConfigurePhase() {
-     local flagsArray=();
+@@ -10,7 +10,7 @@ wafConfigurePhase() {
+         configureFlags="${prefixKey:---prefix=}$prefix $configureFlags"
+     fi
+ 
+-    local flagsArray=();
++    local flagsArray=(@crossFlags@);
      for flag in $configureFlags "${configureFlagsArray[@]}";
      do
-+        if [[
-         # waf does not support these flags, but they are "blindly" added by the
-         # pkgsStatic overlay, for example.
--        if [[ $flag != "--enable-static"
-+              $flag != "--enable-static"
-            && $flag != "--disable-static"
-            && $flag != "--enable-shared"
--           && $flag != "--disable-shared" ]];
-+           && $flag != "--disable-shared"
-+        # these flags are added by configurePlatforms but waf just uses them
-+        # to bail out in cross compilation cases
-+           && $flag != --build=* 
-+           && $flag != --host=* 
-+           ]];
-         then
-             flagsArray=("${flagsArray[@]}" "$flag");
-         fi;
+         if [[
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1240d373dbbb..dc44e55ed6f8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6366,7 +6366,11 @@ in
+   waf = callPackage ../development/tools/build-managers/waf { python = python3; };
+   wafHook = makeSetupHook {
+     deps = [ python ];
+-    substitutions = { inherit waf; };
++    substitutions = {
++      inherit waf;
++      crossFlags = lib.optionalString (stdenv.hostPlatform != stdenv.targetPlatform)
++        ''--cross-compile "--cross-execute=${stdenv.targetPlatform.emulator pkgs}"'';
++    };
+   } ../development/tools/build-managers/waf/setup-hook.sh;
+ 
+   wakelan = callPackage ../tools/networking/wakelan { };
