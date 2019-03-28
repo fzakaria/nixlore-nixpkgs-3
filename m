@@ -1,33 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Add missing licenses
-Date: Wed, 27 Mar 2019 12:29:16 +0000
-Message-ID: <43716.c477129690@nixpkgs.nixlore.dev>
+Date: Thu, 28 Mar 2019 13:44:28 +0000
+Message-ID: <43716.c477600656@nixpkgs.nixlore.dev>
 In-Reply-To: <43716@nixpkgs.nixlore.dev>
 References: <43716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43716#issuecomment-477129690
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43716#issuecomment-477600656
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These packages already have a license but are not ticked-off in the initial message, @matthewbauer :
-
-antlr
-antlr3
-antlr3_4
-antlr3_5
-antlr4
-antlr4_7
-apr
-apr-util
-bashmount
-batik
-bazaar
-bazaarTools
-bc
-bchunk
-boringssl
-
-I did not check more.
+@matthiasbeyer The list in the initial issue is outdated. This one should be (somewhat) more up to date: https://gist.github.com/markuskowa/73f7402a113fe01e70b4c045cc5a8f70
