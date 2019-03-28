@@ -1,15 +1,15 @@
-From: "leahneukirchen" <leahneukirchen@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mblaze: 0.5 -> 0.5.1
-Date: Thu, 28 Mar 2019 21:23:28 +0000
-Message-ID: <57315.c477776370@nixpkgs.nixlore.dev>
-In-Reply-To: <57315@nixpkgs.nixlore.dev>
-References: <57315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos: Add 'confinement' options to systemd.services
+Date: Thu, 28 Mar 2019 22:14:25 +0000
+Message-ID: <57519.c477790881@nixpkgs.nixlore.dev>
+In-Reply-To: <57519@nixpkgs.nixlore.dev>
+References: <57519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57315#issuecomment-477776370
-X-GitHub-Login: leahneukirchen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57519#issuecomment-477790881
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Try leahneukirchen/mblaze@53151f4
+I don't fully understand why this doesn't interact well with `DynamicUser`. I make heavy use of it and it would be awesome to use it together with this feature.  Could you elaborate a bit?
