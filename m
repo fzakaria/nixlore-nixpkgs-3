@@ -1,16 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: insecure GnuTLS on darwin
-Date: Thu, 28 Mar 2019 11:28:32 +0000
-Message-ID: <58481@nixpkgs.nixlore.dev>
+Subject: Re: Graphics not working during NixOS Install
+Date: Thu, 28 Mar 2019 11:33:56 +0000
+Message-ID: <58275.c477558157@nixpkgs.nixlore.dev>
+In-Reply-To: <58275@nixpkgs.nixlore.dev>
+References: <58275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58481
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58275#issuecomment-477558157
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Darwin has been using old GnuTLS version due to [some issues](https://github.com/NixOS/nixpkgs/commit/d6454e6a1), but that means it's vulnerable...
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/58481
+@marler8997 Would you be able to boot the problematic machine with a standard Ubuntu Desktop Live image from USB or CD/DVD? Boot it all the way up into live mode and then check the kernel config and dmesg outputs?
