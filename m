@@ -1,15 +1,17 @@
-From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
+From: "leotaku" <leotaku@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add textlint rules and plugins
-Date: Wed, 27 Mar 2019 23:04:57 +0000
-Message-ID: <54443.c477380216@nixpkgs.nixlore.dev>
-In-Reply-To: <54443@nixpkgs.nixlore.dev>
-References: <54443@nixpkgs.nixlore.dev>
+Subject: Re: texdoc crashing
+Date: Thu, 28 Mar 2019 16:48:34 +0000
+Message-ID: <54286.c477679280@nixpkgs.nixlore.dev>
+In-Reply-To: <54286@nixpkgs.nixlore.dev>
+References: <54286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54443#issuecomment-477380216
-X-GitHub-Login: matthew-piziak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54286#issuecomment-477679280
+X-GitHub-Login: leotaku
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If I were doing this myself and guessing, I'd probably just make all the rules _dependencies_ of `textlint` and hope that that'd be enough to get them loaded. That does make it less granular, where rule installation becomes all or nothing. Maybe there's a better way.
+I also experience this issue. I have also tried installing TeXLive (nix-shell) on another machine that did not have any other TeX version installed.
+
+@dotlambda 	would you mind explaining what you mean with "having multiple versions of TeXLive installed"?
