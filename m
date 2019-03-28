@@ -1,55 +1,39 @@
 From: "Cole Mickens" <cole.mickens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] qemu-utils: init
-Date: Thu, 28 Mar 2019 03:44:18 +0000
-Message-ID: <58471.patch.23576f225cd7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cloud-utils: s/qemu/qemu-utils/g
+Date: Thu, 28 Mar 2019 03:44:19 +0000
+Message-ID: <58471.patch.4c0837bffbf3@nixpkgs.nixlore.dev>
 In-Reply-To: <58471@nixpkgs.nixlore.dev>
 References: <58471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58471/commits/23576f225cd76fc4de2d688c8815a75e74e67691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58471/commits/4c0837bffbf33abdfa93466764ef439c3cf41249
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/virtualization/qemu/utils.nix | 16 ++++++++++++++++
- pkgs/top-level/all-packages.nix                 |  2 ++
- 2 files changed, 18 insertions(+)
- create mode 100644 pkgs/applications/virtualization/qemu/utils.nix
+ pkgs/tools/misc/cloud-utils/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/qemu/utils.nix b/pkgs/applications/virtualization/qemu/utils.nix
-new file mode 100644
-index 000000000000..430d71221797
---- /dev/null
-+++ b/pkgs/applications/virtualization/qemu/utils.nix
-@@ -0,0 +1,16 @@
-+{ stdenv, qemu }:
-+
-+stdenv.mkDerivation rec {
-+  name = "qemu-utils-${version}";
-+  version = qemu.version;
-+
-+  buildInputs = [ qemu ];
-+  unpackPhase = "true";
-+
-+  installPhase = ''
-+    mkdir -p "$out/bin"
-+    cp "${qemu}/bin/qemu-img" "$out/bin/qemu-img"
-+    cp "${qemu}/bin/qemu-io"  "$out/bin/qemu-io"
-+    cp "${qemu}/bin/qemu-nbd" "$out/bin/qemu-nbd"
-+  '';
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 28665941d61a..8f34c542ace2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19128,6 +19128,8 @@ in
-     inherit (darwin.stubs) rez setfile;
-   };
+diff --git a/pkgs/tools/misc/cloud-utils/default.nix b/pkgs/tools/misc/cloud-utils/default.nix
+index bda8ebcf3b0e..f11db32fca61 100644
+--- a/pkgs/tools/misc/cloud-utils/default.nix
++++ b/pkgs/tools/misc/cloud-utils/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchurl, makeWrapper
+ , gawk, gnused, utillinux, file
+-, wget, python3, qemu, euca2ools
++, wget, python3, qemu-utils, euca2ools
+ , e2fsprogs, cdrkit }:
  
-+  qemu-utils = callPackage ../applications/virtualization/qemu/utils.nix {};
-+
-   qgis-unwrapped = libsForQt5.callPackage ../applications/gis/qgis/unwrapped.nix {
-       withGrass = false;
-   };
+ stdenv.mkDerivation rec {
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+ 
+   # according to https://packages.ubuntu.com/source/zesty/cloud-utils
+   binDeps = [
+-    wget e2fsprogs file gnused gawk utillinux qemu euca2ools cdrkit
++    wget e2fsprogs file gnused gawk utillinux qemu-utils euca2ools cdrkit
+   ];
+ 
+   postFixup = ''
