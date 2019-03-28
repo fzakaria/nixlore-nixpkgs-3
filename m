@@ -1,15 +1,25 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/70] Update macOS to 10.12
-Date: Thu, 28 Mar 2019 00:59:49 +0000
-Message-ID: <56744.c477402479@nixpkgs.nixlore.dev>
-In-Reply-To: <56744@nixpkgs.nixlore.dev>
-References: <56744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/postgresql: add ensureDatabases & ensureUsers options
+Date: Thu, 28 Mar 2019 01:09:07 +0000
+Message-ID: <56720.rc269826879@nixpkgs.nixlore.dev>
+In-Reply-To: <56720.rc265948647@nixpkgs.nixlore.dev>
+References: <56720@nixpkgs.nixlore.dev> <56720.rc265948647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56744#issuecomment-477402479
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56720#discussion_r269826879
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lnl7 if you could refresh it again that would be great! Hoping to set out some time this weekend to finally get this into staging.
+> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
+> @@ -181,6 +227,10 @@ in
+>          local all all              ident
+>          host  all all 127.0.0.1/32 md5
+>          host  all all ::1/128      md5
+> +
+> +        ${concatMapStrings (user: ''
+> +          local all ${user.name} peer
+> +        '') cfg.ensureUsers}
+
+Thanks!
