@@ -1,12 +1,12 @@
 From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Don't merge: testing pango upgrade on darwin
-Date: Thu, 28 Mar 2019 08:35:20 +0000
-Message-ID: <58474.c477499448@nixpkgs.nixlore.dev>
+Date: Thu, 28 Mar 2019 08:37:42 +0000
+Message-ID: <58474.c477500174@nixpkgs.nixlore.dev>
 In-Reply-To: <58474@nixpkgs.nixlore.dev>
 References: <58474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58474#issuecomment-477499448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58474#issuecomment-477500174
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
