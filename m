@@ -1,32 +1,24 @@
-From: "Ethan Glasser-Camp" <ethan@betacantrips.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] virtualenv: Update patch for 16.2.0 (#57533)
-Date: Thu, 28 Mar 2019 18:06:03 +0000
-Message-ID: <58499.patch.0bf6a85d36e7@nixpkgs.nixlore.dev>
-In-Reply-To: <58499@nixpkgs.nixlore.dev>
-References: <58499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/firewall: deduplicate installed firewall rules
+Date: Thu, 28 Mar 2019 18:22:21 +0000
+Message-ID: <58167.rc270140235@nixpkgs.nixlore.dev>
+In-Reply-To: <58167.rc270106547@nixpkgs.nixlore.dev>
+References: <58167@nixpkgs.nixlore.dev> <58167.rc270106547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58499/commits/0bf6a85d36e7d3577b583b141ea36bd9af2132f7
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58167#discussion_r270140235
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Cherry-picked from 2556b7bfad8341aa25fa4a3f9a2d4e4c8c85f67f)
----
- .../python-modules/virtualenv/virtualenv-change-prefix.patch    | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/modules/services/networking/firewall.nix b/nixos/modules/services/networking/firewall.nix
+> @@ -38,6 +38,10 @@ let
+>  
+>    cfg = config.networking.firewall;
+>  
+> +  uniqueListOf = type: let
+> +    elemType = types.listOf type;
+> +  in elemType // { merge = loc: defs: unique (elemType.merge loc defs); };
 
-diff --git a/pkgs/development/python-modules/virtualenv/virtualenv-change-prefix.patch b/pkgs/development/python-modules/virtualenv/virtualenv-change-prefix.patch
-index 934426bf6ca2..4378e00bb1fc 100644
---- a/pkgs/development/python-modules/virtualenv/virtualenv-change-prefix.patch
-+++ b/pkgs/development/python-modules/virtualenv/virtualenv-change-prefix.patch
-@@ -52,7 +52,7 @@ index bcf3225..3530997 100755
-      site_filename_dst = change_prefix(site_filename, home_dir)
-      site_dir = os.path.dirname(site_filename_dst)
-      writefile(site_filename_dst, SITE_PY)
--+    wrapper_path = join(prefix, "lib", py_version, "site-packages")
-++    wrapper_path = join(prefix, "lib", PY_VERSION, "site-packages")
- +    writefile(
- +        join(site_dir, 'sitecustomize.py',),
- +        "import sys; sys.path.append('%s')" % wrapper_path
+`uniq` ensures that there is only one >location< in the entire configuration that sets the option. It does not enforce unique elements in the list.
