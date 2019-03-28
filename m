@@ -1,15 +1,39 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "johanot" <johanot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/ldap: set proper User= and Group= for nslcd service
-Date: Thu, 28 Mar 2019 10:17:02 +0000
-Message-ID: <58419.c477533433@nixpkgs.nixlore.dev>
-In-Reply-To: <58419@nixpkgs.nixlore.dev>
-References: <58419@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kubernetes: 1.13.4 -> 1.13.5
+Date: Thu, 28 Mar 2019 10:30:52 +0000
+Message-ID: <58477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58419#issuecomment-477533433
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58477
+X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test ldap
+###### Motivation for this change
+Bump kubernetes.
+`nix-build ./nixos/release.nix -A tests.kubernetes.rbac.singlenode -A tests.kubernetes.rbac.multinode -A tests.kubernetes.dns.singlenode -A tests.kubernetes.dns.multinode` runs clean locally.
+
+Backport to 19.03 please.
+
+@GrahamcOfBorg build kubernetes
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58477
+base-commit: 1e41576638f9c90a2f9fbcf1ee6c19d148822dd1
