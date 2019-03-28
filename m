@@ -1,24 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "jcumming" <jcumming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/firewall: deduplicate installed firewall rules
-Date: Thu, 28 Mar 2019 18:22:21 +0000
-Message-ID: <58167.rc270140235@nixpkgs.nixlore.dev>
-In-Reply-To: <58167.rc270106547@nixpkgs.nixlore.dev>
-References: <58167@nixpkgs.nixlore.dev> <58167.rc270106547@nixpkgs.nixlore.dev>
+Subject: Re: iwlwifi firmware fails to load after several suspends to RAM
+Date: Thu, 28 Mar 2019 18:36:18 +0000
+Message-ID: <58482.c477720879@nixpkgs.nixlore.dev>
+In-Reply-To: <58482@nixpkgs.nixlore.dev>
+References: <58482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58167#discussion_r270140235
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58482#issuecomment-477720879
+X-GitHub-Login: jcumming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/firewall.nix b/nixos/modules/services/networking/firewall.nix
-> @@ -38,6 +38,10 @@ let
->  
->    cfg = config.networking.firewall;
->  
-> +  uniqueListOf = type: let
-> +    elemType = types.listOf type;
-> +  in elemType // { merge = loc: defs: unique (elemType.merge loc defs); };
-
-`uniq` ensures that there is only one >location< in the entire configuration that sets the option. It does not enforce unique elements in the list.
+Similar things happen with my Intel 8260 AC card, although not often enough I've looked for upstream bug reports.
