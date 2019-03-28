@@ -1,36 +1,35 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] python3.pkgs.audio-metadata: fix build
-Date: Thu, 28 Mar 2019 17:58:54 +0000
-Message-ID: <58498.patch.c5e98b635309@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] python3.pkgs.google-music: fix build
+Date: Thu, 28 Mar 2019 17:58:55 +0000
+Message-ID: <58498.patch.d2aff5450888@nixpkgs.nixlore.dev>
 In-Reply-To: <58498@nixpkgs.nixlore.dev>
 References: <58498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58498/commits/c5e98b6353095709d3b825c0a55d8a8f680b3fcd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58498/commits/d2aff5450888148ec826f13bcbf2d99fcd65e615
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2f3edc1736a4b0e93f3c612d38aaaac9c4a387ad)
+(cherry picked from commit f06bec0e653452dfee9bf45d6960bd0e5b49402e)
 ---
- pkgs/development/python-modules/audio-metadata/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/python-modules/google-music/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/audio-metadata/default.nix b/pkgs/development/python-modules/audio-metadata/default.nix
-index bbba8deb459a..9a6952c88f08 100644
---- a/pkgs/development/python-modules/audio-metadata/default.nix
-+++ b/pkgs/development/python-modules/audio-metadata/default.nix
-@@ -15,6 +15,12 @@ buildPythonPackage rec {
-     sha256 = "a881f0f3b82752d306ac0a7850ed0e31bad275a399f63097733b4890986084b2";
+diff --git a/pkgs/development/python-modules/google-music/default.nix b/pkgs/development/python-modules/google-music/default.nix
+index b0fe0f8a2544..71aa37d00866 100644
+--- a/pkgs/development/python-modules/google-music/default.nix
++++ b/pkgs/development/python-modules/google-music/default.nix
+@@ -16,6 +16,11 @@ buildPythonPackage rec {
+     sha256 = "13i9nd62wqfg0f5r7ykr15q83397vdpw0js50fy5nbgs33sbf6b7";
    };
  
 +  postPatch = ''
 +    substituteInPlace setup.py \
-+      --replace "bidict>=0.17,<0.18" "bidict" \
-+      --replace "more-itertools>=4.0,<5.0" "more-itertools"
++      --replace "audio-metadata>=0.3,<0.4" "audio-metadata"
 +  '';
 +
    propagatedBuildInputs = [
-     attrs
-     bidict
+     appdirs
+     audio-metadata
