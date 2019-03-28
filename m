@@ -1,38 +1,37 @@
 From: "Patrick Chilton" <chpatrick@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] jetbrains.idea-ultimate: 2018.3.4 -> 2019.1
-Date: Thu, 28 Mar 2019 10:55:37 +0000
-Message-ID: <58478.patch.469abf3dd84f@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] jetbrains.phpstorm: 2018.3.3 -> 2018.3.5
+Date: Thu, 28 Mar 2019 10:55:38 +0000
+Message-ID: <58478.patch.ae80029d52f1@nixpkgs.nixlore.dev>
 In-Reply-To: <58478@nixpkgs.nixlore.dev>
 References: <58478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58478/commits/469abf3dd84fcaa70c99dce78ece7380cb18d076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58478/commits/ae80029d52f123f297ac626edbc02a8212726633
 X-GitHub-Login: chpatrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/jetbrains/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/editors/jetbrains/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-index c84123ac19de..2fa3cbbbff9e 100644
+index 2fa3cbbbff9e..cb08c9d3cadf 100644
 --- a/pkgs/applications/editors/jetbrains/default.nix
 +++ b/pkgs/applications/editors/jetbrains/default.nix
-@@ -302,12 +302,12 @@ in
+@@ -315,12 +315,12 @@ in
  
-   idea-ultimate = buildIdea rec {
-     name = "idea-ultimate-${version}";
--    version = "2018.3.4"; /* updated by script */
-+    version = "2019.1"; /* updated by script */
-     description = "Integrated Development Environment (IDE) by Jetbrains, requires paid license";
+   phpstorm = buildPhpStorm rec {
+     name = "phpstorm-${version}";
+-    version = "2018.3.3"; /* updated by script */
++    version = "2018.3.5"; /* updated by script */
+     description = "Professional IDE for Web and PHP developers";
      license = stdenv.lib.licenses.unfree;
      src = fetchurl {
--      url = "https://download.jetbrains.com/idea/ideaIU-${version}-no-jdk.tar.gz";
--      sha256 = "0s3r3h1zcwkfqhsfb224fgy62fdhnd4gjgk2h6pyhq1frnh3x5bg"; /* updated by script */
-+      url = "https://download.jetbrains.com/idea/ideaIU-${version}.tar.gz";
-+      sha256 = "0d2qb3bmk71mayf0ay7ay4gk6fyniv53iybnhnq5s8bbz0crwv4d"; /* updated by script */
+       url = "https://download.jetbrains.com/webide/PhpStorm-${version}.tar.gz";
+-      sha256 = "0znhw83h46a3haspwcin5xjf3ask8ijxla778p9vdbi9xs0zqx39"; /* updated by script */
++      sha256 = "0j4r25s8x26k2a7f4n6hy8pxdmg0w5wyfxk16bndsqiavhyrvlyq"; /* updated by script */
      };
-     wmClass = "jetbrains-idea";
-     update-channel = "IntelliJ IDEA RELEASE";
+     wmClass = "jetbrains-phpstorm";
+     update-channel = "PhpStorm RELEASE";
