@@ -1,34 +1,38 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] octopus: 8.3 -> 8.4
-Date: Thu, 28 Mar 2019 17:04:49 +0000
-Message-ID: <58494@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libxc: 4.2.3 -> 4.3.4
+Date: Thu, 28 Mar 2019 17:04:50 +0000
+Message-ID: <58494.patch.e52a4ea31737@nixpkgs.nixlore.dev>
+In-Reply-To: <58494@nixpkgs.nixlore.dev>
+References: <58494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58494/commits/e52a4ea31737a3bdf86cba0805b2939534ed8637
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Regular update. libxc, required by octopus,  is updated from 4.2.3 -> 4.3.4.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libxc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58494
-base-commit: dc3ed336df6b14a70e248269672459b499d9bdee
+diff --git a/pkgs/development/libraries/libxc/default.nix b/pkgs/development/libraries/libxc/default.nix
+index 1293b0af8cce..12fd972b8719 100644
+--- a/pkgs/development/libraries/libxc/default.nix
++++ b/pkgs/development/libraries/libxc/default.nix
+@@ -1,13 +1,13 @@
+ { stdenv, fetchurl, gfortran, perl }:
+ 
+ let
+-  version = "4.2.3";
++  version = "4.3.4";
+ 
+ in stdenv.mkDerivation {
+   name = "libxc-${version}";
+   src = fetchurl {
+     url = "http://www.tddft.org/programs/octopus/down.php?file=libxc/${version}/libxc-${version}.tar.gz";
+-    sha256 = "0mj26jga0nj76blf2rp9cmgf0v0yhsp7xrg92zgih7fjlydrxr02";
++    sha256 = "0dw356dfwn2bwjdfwwi4h0kimm69aql2f4yk9f2kk4q7qpfkgvm8";
+   };
+ 
+   buildInputs = [ gfortran ];
