@@ -1,35 +1,30 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cairo: fix cross
-Date: Thu, 28 Mar 2019 22:15:19 +0000
-Message-ID: <58507@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cairo: fix cross
+Date: Thu, 28 Mar 2019 22:15:20 +0000
+Message-ID: <58507.patch.0a12bdbb5011@nixpkgs.nixlore.dev>
+In-Reply-To: <58507@nixpkgs.nixlore.dev>
+References: <58507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58507/commits/0a12bdbb5011fb0f1d22c1ea287d219fdda87194
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I messed up when rebasing https://github.com/NixOS/nixpkgs/pull/58505 on staging.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/cairo/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58507
-base-commit: c977964530ff8cc17a5e15bc457da12b20d08b88
+diff --git a/pkgs/development/libraries/cairo/default.nix b/pkgs/development/libraries/cairo/default.nix
+index a761b8bd3f22..38dfceb2e004 100644
+--- a/pkgs/development/libraries/cairo/default.nix
++++ b/pkgs/development/libraries/cairo/default.nix
+@@ -86,6 +86,7 @@ in stdenv.mkDerivation rec {
+     # `-I' flags to be propagated.
+     sed -i "src/cairo.pc.in" \
+         -es'|^Cflags:\(.*\)$|Cflags: \1 -I${freetype.dev}/include/freetype2 -I${freetype.dev}/include|g'
++    substituteInPlace configure --replace strings $STRINGS
+     '';
+ 
+   enableParallelBuilding = true;
