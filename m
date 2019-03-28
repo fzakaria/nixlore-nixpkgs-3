@@ -1,33 +1,83 @@
-From: "LinArcX" <LinArcX@users.noreply.github.com>
+From: "linarcx" <linarcx@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nika-fonts: init at 1.0.0
-Date: Thu, 28 Mar 2019 17:13:33 +0000
-Message-ID: <58495@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nika-fonts: init at 1.0.0
+Date: Thu, 28 Mar 2019 17:13:34 +0000
+Message-ID: <58495.patch.098b85c920a8@nixpkgs.nixlore.dev>
+In-Reply-To: <58495@nixpkgs.nixlore.dev>
+References: <58495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58495/commits/098b85c920a853e49bbbec8d42bfc75857b53ece
 X-GitHub-Login: LinArcX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/data/fonts/nika-fonts/default.nix | 26 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  6 ++++--
+ 2 files changed, 30 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/data/fonts/nika-fonts/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58495
-base-commit: 403aa2dfed750287b33c85b67cdfb8f8642d2bce
+diff --git a/pkgs/data/fonts/nika-fonts/default.nix b/pkgs/data/fonts/nika-fonts/default.nix
+new file mode 100644
+index 000000000000..ad9f2e7cd755
+--- /dev/null
++++ b/pkgs/data/fonts/nika-fonts/default.nix
+@@ -0,0 +1,26 @@
++{ stdenv, fetchFromGitHub }:
++
++stdenv.mkDerivation rec {
++  name = "nika-fonts";
++  version = "1.0.0";
++
++  src = fetchFromGitHub {
++    owner = "font-store";
++    repo = "NikaFont";
++    rev = "v${version}";
++    sha256 = "16dhk87vmjnywl5wqsl9dzp12ddpfk57w08f7811m3ijqadscdwc";
++  };
++
++  installPhase = ''
++    mkdir -p $out/share/fonts/nika-fonts
++    cp -v $( find . -name '*.ttf') $out/share/fonts/nika-fonts
++  '';
++
++  meta = with stdenv.lib; {
++    homepage = https://github.com/rastikerdar/nika-font;
++    description = "Persian/Arabic Open Source Font";
++    license = licenses.ofl;
++    platforms = platforms.all;
++    maintainers = [ maintainers.linarcx ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 28665941d61a..79f964b4a825 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6552,7 +6552,7 @@ in
+   yaft = callPackage ../applications/misc/yaft { };
+ 
+   yarn = callPackage ../development/tools/yarn  { };
+-  
++
+   yarn2nix = throw "Use upstream https://github.com/moretea/yarn2nix";
+   mkYarnPackage = yarn2nix;
+ 
+@@ -11917,6 +11917,8 @@ in
+     nix = nixUnstable;
+   };
+ 
++  nika-fonts = callPackage ../data/fonts/nika-fonts { };
++
+   nlohmann_json = callPackage ../development/libraries/nlohmann_json { };
+ 
+   nntp-proxy = callPackage ../applications/networking/nntp-proxy { };
+@@ -21658,7 +21660,7 @@ in
+   igv = callPackage ../applications/science/biology/igv { };
+ 
+   inormalize = callPackage ../applications/science/biology/inormalize { };
+-  
++
+   itsx = callPackage ../applications/science/biology/itsx { };
+ 
+   iv = callPackage ../applications/science/biology/iv {
