@@ -1,39 +1,38 @@
-From: "johanot" <johanot@users.noreply.github.com>
+From: "Johan Thomsen" <jth@dbc.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kubernetes: 1.13.4 -> 1.13.5
-Date: Thu, 28 Mar 2019 10:30:52 +0000
-Message-ID: <58477@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kubernetes: 1.13.4 -> 1.13.5
+Date: Thu, 28 Mar 2019 10:30:53 +0000
+Message-ID: <58477.patch.e76f30e5a2cb@nixpkgs.nixlore.dev>
+In-Reply-To: <58477@nixpkgs.nixlore.dev>
+References: <58477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58477/commits/e76f30e5a2cb13ef48185524eaddf761ff12df57
 X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Bump kubernetes.
-`nix-build ./nixos/release.nix -A tests.kubernetes.rbac.singlenode -A tests.kubernetes.rbac.multinode -A tests.kubernetes.dns.singlenode -A tests.kubernetes.dns.multinode` runs clean locally.
-
-Backport to 19.03 please.
-
-@GrahamcOfBorg build kubernetes
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/cluster/kubernetes/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58477
-base-commit: 1e41576638f9c90a2f9fbcf1ee6c19d148822dd1
+diff --git a/pkgs/applications/networking/cluster/kubernetes/default.nix b/pkgs/applications/networking/cluster/kubernetes/default.nix
+index ffae170a1990..ef31898dd0c7 100644
+--- a/pkgs/applications/networking/cluster/kubernetes/default.nix
++++ b/pkgs/applications/networking/cluster/kubernetes/default.nix
+@@ -15,13 +15,13 @@ with lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "kubernetes-${version}";
+-  version = "1.13.4";
++  version = "1.13.5";
+ 
+   src = fetchFromGitHub {
+     owner = "kubernetes";
+     repo = "kubernetes";
+     rev = "v${version}";
+-    sha256 = "1q3dc416fr9nzy64pl7rydahygnird0vpk9yflssw7v9gx84m6x9";
++    sha256 = "06pf4h76zsqs3dsxr57y9sb9sw48nfyw1x2q1725zww61jfz2a6y";
+   };
+ 
+   buildInputs = [ removeReferencesTo makeWrapper which go rsync go-bindata ];
