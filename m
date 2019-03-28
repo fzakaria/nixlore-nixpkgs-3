@@ -1,27 +1,21 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/digital-ocean-image: init
-Date: Thu, 28 Mar 2019 22:23:03 +0000
-Message-ID: <58464.rc270221574@nixpkgs.nixlore.dev>
-In-Reply-To: <58464.patch.1b3f6f5facc5@nixpkgs.nixlore.dev>
-References: <58464@nixpkgs.nixlore.dev> <58464.patch.1b3f6f5facc5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] idrisPackages: Fix linking to gmp library and cc
+Date: Thu, 28 Mar 2019 22:24:52 +0000
+Message-ID: <58319.c477793461@nixpkgs.nixlore.dev>
+In-Reply-To: <58319@nixpkgs.nixlore.dev>
+References: <58319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58464#discussion_r270221574
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58319#issuecomment-477793461
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/digital-ocean-config.nix b/nixos/modules/virtualisation/digital-ocean-config.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +  users.users.nixos = {
-> +    createHome = true;
-> +    hashedPassword = "$6$7g1GlQ/pgXdnVA$TEBczCVy4cuiHp8vpSeTLjottXDHDtwrUodhU9dGbeLtgE/fCeSvX.D27NstKTLJ2KBUignd5Kn8zdjeWRJTm0";
-> +    isNormalUser = true;
-> +    extraGroups = [ "wheel" ];
-> +  };
-> +  security.sudo.enable = true;
-> +  security.sudo.wheelNeedsPassword = false;
+Okay well that's weird. I tried building `idrisPackages.contrib` locally on my mac, which failed with an error that some Idris typeclass wasn't known (`DecEq` specifically). I am running a very outdated macOS and nix version though, so not sure. @GrahamcOfBorg seems to not have had any problems. Let's try a couple more libraries
 
-Not required.
+@GrahamcOfBorg build idrisPackages.effects idrisPackages.glfw idrisPackages.html idrisPackages.http idrisPackages.idrisscript idrisPackages.pipes idrisPackages.webgl idrisPackages.yaml
+
+And also some of the currently failing ones on Darwin:
+
+@GrahamcOfBorg build idrisPackages.bi idrisPackages.config idrisPackages.electron idrisPackages.eternal idrisPackages.ipkgparser idrisPackages.mhd
