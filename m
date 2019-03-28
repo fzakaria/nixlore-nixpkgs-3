@@ -1,27 +1,52 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "sveitser" <sveitser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pipelinedb: init at 1.0.0-13
-Date: Thu, 28 Mar 2019 13:52:10 +0000
-Message-ID: <58441.rc270011271@nixpkgs.nixlore.dev>
-In-Reply-To: <58441.patch.d4d710c1ab00@nixpkgs.nixlore.dev>
-References: <58441@nixpkgs.nixlore.dev> <58441.patch.d4d710c1ab00@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cudnn_cudatoolkit_10: 7.3.1 -> 7.4.2
+Date: Thu, 28 Mar 2019 13:56:14 +0000
+Message-ID: <58484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58441#discussion_r270011271
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58484
+X-GitHub-Login: sveitser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/pipelinedb.nix b/pkgs/servers/sql/postgresql/ext/pipelinedb.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +
-> +  preConfigure = ''
-> +    substituteInPlace Makefile \
-> +      --replace "/usr/lib/libzmq.a" "${zeromq}/lib/libzmq.a"
-> +  '';
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin
+###### Motivation for this change
 
-It seems like you install nothing in $out/bin
+Update cudnn.
+```
+[nix-shell:/etc/nixos/nixpkgs]$ nix-review rev e29e315c5f92aa4d1544f231fc3750da52eb63f8
+$ git fetch --force https://github.com/NixOS/nixpkgs master:refs/nix-review/0
+$ git worktree add /home/lulu/.cache/nix-review/rev-e29e315c5f92aa4d1544f231fc3750da52eb63f8/nixpkgs 6670b4c37d4acfd4c2149fd60356d2d88c3ae4ef
+Preparing worktree (detached HEAD 6670b4c37d4)
+HEAD is now at 6670b4c37d4 Merge pull request #58419 from flokli/ldap-nslcd-startup
+$ nix-env -f /home/lulu/.cache/nix-review/rev-e29e315c5f92aa4d1544f231fc3750da52eb63f8/nixpkgs -qaP --xml --out-path --show-trace
+$ git merge --no-commit e29e315c5f92aa4d1544f231fc3750da52eb63f8
+Updating 6670b4c37d4..e29e315c5f9
+Fast-forward
+ pkgs/development/libraries/science/math/cudnn/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+$ nix-env -f /home/lulu/.cache/nix-review/rev-e29e315c5f92aa4d1544f231fc3750da52eb63f8/nixpkgs -qaP --xml --out-path --show-trace --meta
+$ nix build --no-link --keep-going --max-jobs 32 --option build-use-sandbox true -f /home/lulu/.cache/nix-review/rev-e29e315c5f92aa4d1544f231fc3750da52eb63f8/build.nix
+[6 built, 30 copied (251.6 MiB), 91.7 MiB DL]
+3 package were build:
+cudnn_cudatoolkit_10 python27Packages.tensorflowWithCuda python37Packages.tensorflowWithCuda
+```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58484
+base-commit: 6670b4c37d4acfd4c2149fd60356d2d88c3ae4ef
