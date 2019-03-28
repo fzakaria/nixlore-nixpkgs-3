@@ -1,15 +1,22 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxmlb: 0.1.7 -> 0.1.8
-Date: Thu, 28 Mar 2019 22:13:07 +0000
-Message-ID: <58373.c477790542@nixpkgs.nixlore.dev>
-In-Reply-To: <58373@nixpkgs.nixlore.dev>
-References: <58373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerTools: add nix-prefetch-docker script
+Date: Thu, 28 Mar 2019 22:15:16 +0000
+Message-ID: <58360.c477791081@nixpkgs.nixlore.dev>
+In-Reply-To: <58360@nixpkgs.nixlore.dev>
+References: <58360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58373#issuecomment-477790542
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58360#issuecomment-477791081
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If we could get upstream to accept that, it would be very nice.
+Yeah! Actually I'm working on something quite similar: https://github.com/nmattia/niv/pull/34 ;)
+
+I think we could expose this derivation in `all-packages.nix`. Something such as:
+```
+nix-prefetch-docker = callPackage build-support/docker/nix-prefectch-docker.nix {}
+```
+
+Otherwise I tried it and it's working fine.
