@@ -1,54 +1,34 @@
-From: "Edward Amsden" <edward.amsden@plowtech.net>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] digital-ocean-image: add assertions about setting root password and ssh keys when users.mutableUsers is disabled
-Date: Thu, 28 Mar 2019 00:53:34 +0000
-Message-ID: <58464.patch.1b3f6f5facc5@nixpkgs.nixlore.dev>
-In-Reply-To: <58464@nixpkgs.nixlore.dev>
-References: <58464@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [18.09] monero: 0.13 -> 0.14
+Date: Thu, 28 Mar 2019 01:04:34 +0000
+Message-ID: <58465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58464/commits/1b3f6f5facc5ecaa40aede196be20e8be931bb4a
-X-GitHub-Login: eamsden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58465
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../virtualisation/digital-ocean-config.nix    | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Needed to solve #57210 on stable channels
 
-diff --git a/nixos/modules/virtualisation/digital-ocean-config.nix b/nixos/modules/virtualisation/digital-ocean-config.nix
-index f375286d00cf..df7f6c795ddd 100644
---- a/nixos/modules/virtualisation/digital-ocean-config.nix
-+++ b/nixos/modules/virtualisation/digital-ocean-config.nix
-@@ -29,7 +29,7 @@ with lib;
-     let
-       cfg = config.virtualisation.digitalOcean;
-       hostName = config.networking.hostName;
--    in {
-+    in mkMerge [{
-       fileSystems."/" = {
-         device = "/dev/disk/by-label/nixos";
-         autoResize = true;
-@@ -147,7 +147,21 @@ with lib;
-         };
-       };
- 
--    };
-+    }
-+    /* Give nice error messages if a user tries to turn off mutable users and enable
-+     * root password or SSH key fetching from Digital Ocean
-+     */
-+    (mkIf (! config.users.mutableUsers)
-+     { virtualisation.digitalOcean.setRootPassword = mkDefault false;
-+       virtualisation.digitalOcean.setSshKeys = mkDefault false;
-+       assertions =
-+       [ { assertion = !cfg.setRootPassword;
-+           message = "Cannot set root password from Digital Ocean if users.mutableUsers is disabled.";
-+         }
-+         { assertion = !cfg.setSshKeys;
-+           message = "Cannot set root SSH keys from Digital Ocean if users.mutableUsers is disabled.";
-+         }];})
-+  ];
-   meta.maintainers = with maintainers; [ arianvp eamsden ];
- }
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change
+- [x] Tested execution of all binary files
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58465
+base-commit: dc15b7f8547f88642c5fd36704a5a0471f8f2a55
