@@ -1,35 +1,30 @@
-From: "mnacamura" <mnacamura@users.noreply.github.com>
+From: "Mitsuhiro Nakamura" <m.nacamura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] r-sys: remove obsolete dependency
-Date: Thu, 28 Mar 2019 02:28:41 +0000
-Message-ID: <58467@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] r-sys: remove obsolete dependency
+Date: Thu, 28 Mar 2019 02:28:42 +0000
+Message-ID: <58467.patch.d07c3139ed21@nixpkgs.nixlore.dev>
+In-Reply-To: <58467@nixpkgs.nixlore.dev>
+References: <58467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58467/commits/d07c3139ed213835235d83915953b67531db7842
 X-GitHub-Login: mnacamura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Package sys does not require libapparmor https://github.com/jeroen/sys/commit/4e9d208429608e1682e00c4df08028d11d27cbbf.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/r-modules/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58467
-base-commit: b16b1b377bec7d4cb7430953a14b649e5b96813f
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index d72ad7094d16..60059dad9522 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -424,7 +424,6 @@ let
+     showtext = [ pkgs.pkgconfig ];
+     spate = [ pkgs.pkgconfig ];
+     stringi = [ pkgs.pkgconfig ];
+-    sys = [ pkgs.libapparmor ];
+     sysfonts = [ pkgs.pkgconfig ];
+     tesseract = [ pkgs.pkgconfig ];
+     Cairo = [ pkgs.pkgconfig ];
