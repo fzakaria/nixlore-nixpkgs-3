@@ -1,37 +1,33 @@
-From: "bgamari" <bgamari@users.noreply.github.com>
+From: "Ben Gamari" <ben@smart-cactus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitaly: Run gitaly with procps in scope
-Date: Thu, 28 Mar 2019 14:49:15 +0000
-Message-ID: <58487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/gitaly: Run gitaly with procps in scope
+Date: Thu, 28 Mar 2019 14:49:16 +0000
+Message-ID: <58487.patch.b90f5f03c2d7@nixpkgs.nixlore.dev>
+In-Reply-To: <58487@nixpkgs.nixlore.dev>
+References: <58487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58487/commits/b90f5f03c2d72dd81ebfbc9d5031dbcf93aa11fd
 X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Gitaly uses `ps` to track the RSS of `gitlab-ruby` and kills it when it
 detects excessive memory leakage. See
 https://gitlab.com/gitlab-org/gitaly/issues/1562.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/misc/gitlab.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58487
-base-commit: 88b32b2004db983bdc4004d60c452c660b4f64f4
+diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+index 17c8c3ce51f4..459f6520d9ef 100644
+--- a/nixos/modules/services/misc/gitlab.nix
++++ b/nixos/modules/services/misc/gitlab.nix
+@@ -534,6 +534,7 @@ in {
+       wantedBy = [ "multi-user.target" ];
+       path = with pkgs; [
+         openssh
++        procps  # See https://gitlab.com/gitlab-org/gitaly/issues/1562
+         gitAndTools.git
+         cfg.packages.gitaly.rubyEnv
+         cfg.packages.gitaly.rubyEnv.wrappedRuby
