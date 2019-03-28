@@ -1,30 +1,21 @@
-From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cairo: fix cross
-Date: Thu, 28 Mar 2019 21:30:26 +0000
-Message-ID: <58505.patch.b34254f7292a@nixpkgs.nixlore.dev>
-In-Reply-To: <58505@nixpkgs.nixlore.dev>
-References: <58505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syslinux: change serial bit rate to 115200
+Date: Thu, 28 Mar 2019 21:31:17 +0000
+Message-ID: <58196.c477778815@nixpkgs.nixlore.dev>
+In-Reply-To: <58196@nixpkgs.nixlore.dev>
+References: <58196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58505/commits/b34254f7292adc91c179538ce4a6e8358fd2fbf2
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58196#issuecomment-477778815
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/cairo/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+I mostly saw 9600 (painfully slow) or 115200 baudrates in the wild.
 
-diff --git a/pkgs/development/libraries/cairo/default.nix b/pkgs/development/libraries/cairo/default.nix
-index 845b09053ad4..499dc1f78eff 100644
---- a/pkgs/development/libraries/cairo/default.nix
-+++ b/pkgs/development/libraries/cairo/default.nix
-@@ -83,6 +83,7 @@ in stdenv.mkDerivation rec {
-     # `-I' flags to be propagated.
-     sed -i "src/cairo.pc.in" \
-         -es'|^Cflags:\(.*\)$|Cflags: \1 -I${freetype.dev}/include/freetype2 -I${freetype.dev}/include|g'
-+    substituteInPlace configure --replace strings $STRINGS
-     '';
- 
-   enableParallelBuilding = true;
+As a lot of other distros already use 115200 or switched to it, we should probably, too.
+
+So :+1: for me too :-)
+
+@samueldr do you want to add this to the 19.03 installer, too?
