@@ -1,12 +1,12 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] dbeaver: 5.3.2 -> 5.3.5
-Date: Thu, 28 Mar 2019 17:59:05 +0000
-Message-ID: <58498.patch.f7cd530a6ca1@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] dbeaver: 5.3.5 -> 6.0.0
+Date: Thu, 28 Mar 2019 17:59:06 +0000
+Message-ID: <58498.patch.40d86702f1c0@nixpkgs.nixlore.dev>
 In-Reply-To: <58498@nixpkgs.nixlore.dev>
 References: <58498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58498/commits/f7cd530a6ca10b4a21ced024e2681835f5dec1de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58498/commits/40d86702f1c06046438baa729227fa4cd20bc3e0
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,21 +17,21 @@ https://github.com/ryantm/nixpkgs-update tools. This update was made
 based on information from
 https://repology.org/metapackage/dbeaver-ce/versions
 
-(cherry picked from commit 9b4ce956fb5b21abd523e1008332422955c076c5)
+(cherry picked from commit d7288572aeb00f7b8a929f8c1cef34e69ab1d45f)
 ---
  pkgs/applications/misc/dbeaver/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/misc/dbeaver/default.nix b/pkgs/applications/misc/dbeaver/default.nix
-index de42f2d96571..c3e29d8a3703 100644
+index c3e29d8a3703..51683a0a7208 100644
 --- a/pkgs/applications/misc/dbeaver/default.nix
 +++ b/pkgs/applications/misc/dbeaver/default.nix
 @@ -7,7 +7,7 @@
  
  stdenv.mkDerivation rec {
    name = "dbeaver-ce-${version}";
--  version = "5.3.2";
-+  version = "5.3.5";
+-  version = "5.3.5";
++  version = "6.0.0";
  
    desktopItem = makeDesktopItem {
      name = "dbeaver";
@@ -39,8 +39,8 @@ index de42f2d96571..c3e29d8a3703 100644
  
    src = fetchurl {
      url = "https://dbeaver.io/files/${version}/dbeaver-ce-${version}-linux.gtk.x86_64.tar.gz";
--    sha256 = "05ra1bicah588q5n114vd9jqk9qdjix7b0zv5z83cagksb3n52rc";
-+    sha256 = "0b9a2l8lcw8abilm9a3igbfm52fmix0vzh6kz6kwgmnflp6n9wib";
+-    sha256 = "0b9a2l8lcw8abilm9a3igbfm52fmix0vzh6kz6kwgmnflp6n9wib";
++    sha256 = "1v7zvvphkyw7x5ziysk4gs2rpgc4dr108fn4ja80kijs1jmj5dxr";
    };
  
    installPhase = ''
