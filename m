@@ -1,37 +1,34 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "nyanloutre" <paul@nyanlout.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Update wine{unstable,staging,mono,winetricks}
-Date: Thu, 28 Mar 2019 21:52:43 +0000
-Message-ID: <58506@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] wine-mono: 4.7.5 -> 4.8.0
+Date: Thu, 28 Mar 2019 21:52:44 +0000
+Message-ID: <58506.patch.c06ec8b3ac61@nixpkgs.nixlore.dev>
+In-Reply-To: <58506@nixpkgs.nixlore.dev>
+References: <58506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58506/commits/c06ec8b3ac61cf151f4997e71427eb724619e2b3
 X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-* wine{unstable,staging}: 4.2 -> 4.5
-* wine-mono: 4.7.5 -> 4.8.0
-* winetricks: 20181203 -> 20190310
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/emulators/wine/sources.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58506
-base-commit: 16608459540da27b55f24c09c610cc1438f3b815
+diff --git a/pkgs/misc/emulators/wine/sources.nix b/pkgs/misc/emulators/wine/sources.nix
+index b8a896d86836..1222d00b2d5b 100644
+--- a/pkgs/misc/emulators/wine/sources.nix
++++ b/pkgs/misc/emulators/wine/sources.nix
+@@ -31,9 +31,9 @@ in rec {
+ 
+     ## see http://wiki.winehq.org/Mono
+     mono = fetchurl rec {
+-      version = "4.7.5";
++      version = "4.8.0";
+       url = "http://dl.winehq.org/wine/wine-mono/${version}/wine-mono-${version}.msi";
+-      sha256 = "0gsb03dc97hqdkw8kpl5ky53bygfnpxkgn2ry5bfzvfdfva6hk8m";
++      sha256 = "0y47mfjkb2viraqrvi8qpjn2935sra81h3l4bvaag737s7zmj0c9";
+     };
+   };
+ 
