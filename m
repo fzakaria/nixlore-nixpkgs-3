@@ -1,58 +1,35 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "Stephen" <stephengroat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] google-music-scripts: 3.0.0 -> 4.0.1
-Date: Thu, 28 Mar 2019 17:58:57 +0000
-Message-ID: <58498.patch.fc433ae9ff7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] labelimg: fix build (#57714)
+Date: Thu, 28 Mar 2019 17:58:58 +0000
+Message-ID: <58498.patch.cfeda58f9598@nixpkgs.nixlore.dev>
 In-Reply-To: <58498@nixpkgs.nixlore.dev>
 References: <58498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58498/commits/fc433ae9ff7eb7bd9aa1ba9538ded9038d6ffd0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58498/commits/cfeda58f959851dc767629e22e7070540b7055df
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 12d625f11942d3b227623a6d12db83d69af0d275)
----
- pkgs/tools/audio/google-music-scripts/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+for #56826 see https://hydra.nixos.org/build/90477186/nixlog/2
 
-diff --git a/pkgs/tools/audio/google-music-scripts/default.nix b/pkgs/tools/audio/google-music-scripts/default.nix
-index a718ea557469..ba3437c08cdb 100644
---- a/pkgs/tools/audio/google-music-scripts/default.nix
-+++ b/pkgs/tools/audio/google-music-scripts/default.nix
-@@ -2,21 +2,22 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "google-music-scripts";
--  version = "3.0.0";
-+  version = "4.0.1";
- 
-   src = python3.pkgs.fetchPypi {
-     inherit pname version;
--    sha256 = "12risivi11z3shrgs1kpi7x6lvk113cbp3dnczw9mmqhb4mmwviy";
-+    sha256 = "5b2e9fdde8781a6d226984f0b61add2415a3804123ceeecb20fcc8527de9389d";
-   };
- 
-   propagatedBuildInputs = with python3.pkgs; [
-     appdirs
-     audio-metadata
--    click
--    click-default-group
-     google-music
-+    google-music-proto
-     google-music-utils
--    logzero
-+    #loguru
-+    pendulum
-+    natsort
-     tomlkit
-   ];
- 
-@@ -28,5 +29,6 @@ python3.pkgs.buildPythonApplication rec {
-     description = "A CLI utility for interacting with Google Music";
-     license = licenses.mit;
-     maintainers = with maintainers; [ jakewaksbaum ];
-+    broken = true; # 2019-03-15, missing dependency loguru
-   };
- }
+(cherry picked from commit a14a7d958fb48a13c8a6fcb1fb385cac363ce3d4)
+---
+ .../applications/science/machine-learning/labelimg/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/applications/science/machine-learning/labelimg/default.nix b/pkgs/applications/science/machine-learning/labelimg/default.nix
+index 802a03bd4c7a..340073b016e3 100644
+--- a/pkgs/applications/science/machine-learning/labelimg/default.nix
++++ b/pkgs/applications/science/machine-learning/labelimg/default.nix
+@@ -6,6 +6,9 @@
+       url = "https://github.com/tzutalin/labelImg/archive/v${version}.tar.gz";
+       sha256 = "126kc4r7xm9170kh7snqsfkkc868m5bcnswrv7b4cq9ivlrdwbm4";
+     };
++    nativeBuildInputs = with python2Packages; [
++      pyqt4
++    ];
+     propagatedBuildInputs = with python2Packages; [
+       pyqt4
+       lxml
