@@ -1,17 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ocaml4.06.1-re2-0.11.0 installation fails on macOS
-Date: Thu, 28 Mar 2019 07:55:08 +0000
-Message-ID: <58178.c477487676@nixpkgs.nixlore.dev>
-In-Reply-To: <58178@nixpkgs.nixlore.dev>
-References: <58178@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] Don't merge: testing pango upgrade on darwin
+Date: Thu, 28 Mar 2019 07:55:09 +0000
+Message-ID: <58474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58178#issuecomment-477487676
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58474
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You don’t have to add GCC to the build inputs. It’s an upstream bug in their build system.
+Just need access to a darwin builder to fix pango-1.43.0 for #57027
 
-There is a working fix in the PR I’ve linked above.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58474
+base-commit: b16b1b377bec7d4cb7430953a14b649e5b96813f
