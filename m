@@ -1,33 +1,40 @@
-From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
+From: "Vaibhav Sagar" <vaibhavsagar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] polyml: 5.7.1 -> 5.8
-Date: Thu, 28 Mar 2019 01:52:46 +0000
-Message-ID: <58466@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] polyml: 5.7.1 -> 5.8
+Date: Thu, 28 Mar 2019 01:52:47 +0000
+Message-ID: <58466.patch.cb0f01cf2ef6@nixpkgs.nixlore.dev>
+In-Reply-To: <58466@nixpkgs.nixlore.dev>
+References: <58466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58466/commits/cb0f01cf2ef639055bcf73b09b4ccad37fe9859b
 X-GitHub-Login: vaibhavsagar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/polyml/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58466
-base-commit: 7e8d125e19e2f82af7852f0e9f6091ca56c363da
+diff --git a/pkgs/development/compilers/polyml/default.nix b/pkgs/development/compilers/polyml/default.nix
+index b7feed84c37f..91a3bb45352f 100644
+--- a/pkgs/development/compilers/polyml/default.nix
++++ b/pkgs/development/compilers/polyml/default.nix
+@@ -2,7 +2,7 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "polyml-${version}";
+-  version = "5.7.1";
++  version = "5.8";
+ 
+   prePatch = stdenv.lib.optionalString stdenv.isDarwin ''
+     substituteInPlace configure.ac --replace stdc++ c++
+@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+     owner = "polyml";
+     repo = "polyml";
+     rev = "v${version}";
+-    sha256 = "0j0wv3ijfrjkfngy7dswm4k1dchk3jak9chl5735dl8yrl8mq755";
++    sha256 = "1s7q77bivppxa4vd7gxjj5dbh66qnirfxnkzh1ql69rfx1c057n3";
+   };
+ 
+   meta = with stdenv.lib; {
