@@ -1,44 +1,39 @@
-From: "Michael Raskin" <7c6f434c@mail.ru>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] pythonPackages.pyside: fix build by passing mesa for GL/gl.h
-Date: Thu, 28 Mar 2019 17:59:27 +0000
-Message-ID: <58498.patch.973ba4a2c3c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] bamf: add wrapGAppsHook
+Date: Thu, 28 Mar 2019 17:59:28 +0000
+Message-ID: <58498.patch.9aab141fbad7@nixpkgs.nixlore.dev>
 In-Reply-To: <58498@nixpkgs.nixlore.dev>
 References: <58498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58498/commits/973ba4a2c3c00e58c878c7daba3dc888c5f5aa84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58498/commits/9aab141fbad7997a27661bfa4067844b3364012f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 20b066356a802d6b762bc7f7111ded849b3c8431)
+(cherry picked from commit 0125544e2a0552590c87dca1583768b49ba911c0)
 ---
- pkgs/development/python-modules/pyside/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/bamf/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pyside/default.nix b/pkgs/development/python-modules/pyside/default.nix
-index 1d61854cb674..37ffd8e76e30 100644
---- a/pkgs/development/python-modules/pyside/default.nix
-+++ b/pkgs/development/python-modules/pyside/default.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchurl, cmake, buildPythonPackage, pysideGeneratorrunner, pysideShiboken, qt4 }:
-+{ lib, fetchurl, cmake, buildPythonPackage, pysideGeneratorrunner, pysideShiboken, qt4, mesa }:
+diff --git a/pkgs/development/libraries/bamf/default.nix b/pkgs/development/libraries/bamf/default.nix
+index e741305f9913..9d5063d8f07d 100644
+--- a/pkgs/development/libraries/bamf/default.nix
++++ b/pkgs/development/libraries/bamf/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, autoconf, automake, libtool, gnome3, which, fetchgit, libgtop, libwnck3, glib, vala, pkgconfig
+ , libstartup_notification, gobject-introspection, gtk-doc, docbook_xsl
+-, xorgserver, dbus, python2 }:
++, xorgserver, dbus, python2, wrapGAppsHook }:
  
- # This derivation provides a Python module and should therefore be called via `python-packages.nix`.
- buildPythonPackage rec {
-@@ -15,12 +15,13 @@ buildPythonPackage rec {
+ stdenv.mkDerivation rec {
+   name = "bamf-${version}";
+@@ -31,6 +31,7 @@ stdenv.mkDerivation rec {
+     python2.pkgs.libxml2
+     dbus
+     xorgserver
++    wrapGAppsHook
+   ];
  
-   nativeBuildInputs = [ cmake pysideGeneratorrunner pysideShiboken qt4 ];
- 
-+  buildInputs = [ mesa ];
-+
-   makeFlags = "QT_PLUGIN_PATH=" + pysideShiboken + "/lib/generatorrunner";
- 
-   meta = {
-     description = "LGPL-licensed Python bindings for the Qt cross-platform application and UI framework";
-     license = lib.licenses.lgpl21;
-     homepage = http://www.pyside.org;
--    broken = true;
-   };
- }
+   buildInputs = [
