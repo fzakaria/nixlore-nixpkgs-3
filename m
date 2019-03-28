@@ -1,38 +1,46 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos: make hardware.enableAllFirmware enable *all* firmware
-Date: Thu, 28 Mar 2019 23:03:00 +0000
-Message-ID: <58509@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos: make hardware.enableAllFirmware enable *all* firmware
+Date: Thu, 28 Mar 2019 23:03:01 +0000
+Message-ID: <58509.patch.15229e1a623b@nixpkgs.nixlore.dev>
+In-Reply-To: <58509@nixpkgs.nixlore.dev>
+References: <58509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58509
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58509/commits/15229e1a623ba1eab4fe817f5b217682039f292d
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-otherwise the name is misleading.
-
-###### Things done
-
-* booted a vm with enableAllFirmware = true and nothing obviously wrong was in dmesg
-* checked that enableRedistributableFirmware evaluates without allowUnfree
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/hardware/all-firmware.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58509
-base-commit: 460d5bc0f77b04b94eb81664c2dabcc675ae6645
+diff --git a/nixos/modules/hardware/all-firmware.nix b/nixos/modules/hardware/all-firmware.nix
+index 69cc22aaa34b..c79be810eefd 100644
+--- a/nixos/modules/hardware/all-firmware.nix
++++ b/nixos/modules/hardware/all-firmware.nix
+@@ -38,6 +38,12 @@ in {
+         firmwareLinuxNonfree
+         intel2200BGFirmware
+         rtl8192su-firmware
++        rt5677-firmware
++        rtl8723bs-firmware
++        rtlwifi_new-firmware
++        zd1211fw
++        alsa-firmware
++        openelec-dvb-firmware
+       ] ++ optional (pkgs.stdenv.hostPlatform.isAarch32 || pkgs.stdenv.hostPlatform.isAarch64) raspberrypiWirelessFirmware
+         ++ optionals (versionOlder config.boot.kernelPackages.kernel.version "4.13") [
+         rtl8723bs-firmware
+@@ -54,6 +60,10 @@ in {
+       }];
+       hardware.firmware = with pkgs; [
+         broadcom-bt-firmware
++        b43Firmware_5_1_138
++        b43Firmware_6_30_163_46
++        b43FirmwareCutter
++        facetimehd-firmware
+       ];
+     })
+   ];
