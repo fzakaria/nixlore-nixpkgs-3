@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "schmittlauch" <schmittlauch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monero-gui: fix missing qml imports
-Date: Wed, 27 Mar 2019 20:35:31 +0000
-Message-ID: <57921.c477337045@nixpkgs.nixlore.dev>
-In-Reply-To: <57921@nixpkgs.nixlore.dev>
-References: <57921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [soundkonverter] init at 3.0.1
+Date: Thu, 28 Mar 2019 12:17:30 +0000
+Message-ID: <57793.c477570977@nixpkgs.nixlore.dev>
+In-Reply-To: <57793@nixpkgs.nixlore.dev>
+References: <57793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57921#issuecomment-477337045
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57793#issuecomment-477570977
+X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+as this is not WIP anymore: ping @ttuegel @Mic92
