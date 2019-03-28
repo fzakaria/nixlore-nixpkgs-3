@@ -1,37 +1,32 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Ethan Glasser-Camp" <ethan@betacantrips.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [19.03] virtualenv: Update patch for 16.2.0
-Date: Thu, 28 Mar 2019 18:06:02 +0000
-Message-ID: <58499@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] virtualenv: Update patch for 16.2.0 (#57533)
+Date: Thu, 28 Mar 2019 18:06:03 +0000
+Message-ID: <58499.patch.0bf6a85d36e7@nixpkgs.nixlore.dev>
+In-Reply-To: <58499@nixpkgs.nixlore.dev>
+References: <58499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58499/commits/0bf6a85d36e7d3577b583b141ea36bd9af2132f7
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 (Cherry-picked from 2556b7bfad8341aa25fa4a3f9a2d4e4c8c85f67f)
-
-###### Motivation for this change
-
-I was affected by https://github.com/NixOS/nixpkgs/issues/57008 on 19.03 (23fd1394dc6bef03a2ff010278a24403a97f0647) and backporting the fix by @glasserc from https://github.com/NixOS/nixpkgs/pull/57533 fixed the issue.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/virtualenv/virtualenv-change-prefix.patch    | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58499
-base-commit: 26c8ce0bf8fe43eac1d838fa3b1f199c060d4c4a
+diff --git a/pkgs/development/python-modules/virtualenv/virtualenv-change-prefix.patch b/pkgs/development/python-modules/virtualenv/virtualenv-change-prefix.patch
+index 934426bf6ca2..4378e00bb1fc 100644
+--- a/pkgs/development/python-modules/virtualenv/virtualenv-change-prefix.patch
++++ b/pkgs/development/python-modules/virtualenv/virtualenv-change-prefix.patch
+@@ -52,7 +52,7 @@ index bcf3225..3530997 100755
+      site_filename_dst = change_prefix(site_filename, home_dir)
+      site_dir = os.path.dirname(site_filename_dst)
+      writefile(site_filename_dst, SITE_PY)
+-+    wrapper_path = join(prefix, "lib", py_version, "site-packages")
+++    wrapper_path = join(prefix, "lib", PY_VERSION, "site-packages")
+ +    writefile(
+ +        join(site_dir, 'sitecustomize.py',),
+ +        "import sys; sys.path.append('%s')" % wrapper_path
