@@ -1,35 +1,55 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] python.pkgs.moretools: fix build
-Date: Thu, 28 Mar 2019 17:59:01 +0000
-Message-ID: <58498.patch.be4d31e43187@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] python.pkgs.robotframework-tools: fix build, mark as broken on Python 3
+Date: Thu, 28 Mar 2019 17:59:02 +0000
+Message-ID: <58498.patch.73ddd3e16c9c@nixpkgs.nixlore.dev>
 In-Reply-To: <58498@nixpkgs.nixlore.dev>
 References: <58498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58498/commits/be4d31e43187d4285d82688bf2d0f2299f15b16e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58498/commits/73ddd3e16c9cdd8b55253d86e4fa53c729574a10
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b5ddc8f3775510438042da96cb413ee3cdf36500)
+(cherry picked from commit 790b92739d3f5d0abc20c11063caf1520de77475)
 ---
- pkgs/development/python-modules/moretools/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ .../python-modules/robotframework-tools/default.nix    | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/moretools/default.nix b/pkgs/development/python-modules/moretools/default.nix
-index 9cb56b1f9128..bef182558042 100644
---- a/pkgs/development/python-modules/moretools/default.nix
-+++ b/pkgs/development/python-modules/moretools/default.nix
-@@ -15,8 +15,9 @@ buildPythonPackage rec {
-     py.test test
-   '';
+diff --git a/pkgs/development/python-modules/robotframework-tools/default.nix b/pkgs/development/python-modules/robotframework-tools/default.nix
+index 98bed064b1fc..be8b0b9454d7 100644
+--- a/pkgs/development/python-modules/robotframework-tools/default.nix
++++ b/pkgs/development/python-modules/robotframework-tools/default.nix
+@@ -1,11 +1,12 @@
+ { stdenv
+ , buildPythonPackage
+ , fetchPypi
++, isPy3k
+ , robotframework
+ , moretools
+ , pathpy
+ , six
+-, setuptools
++, zetup
+ }:
  
--  buildInputs = [ six pathpy pytest ];
--  propagatedBuildInputs = [ decorator zetup ];
+ buildPythonPackage rec {
+@@ -17,13 +18,14 @@ buildPythonPackage rec {
+     sha256 = "04gkn1zpf3rsvbqdxrrjqqi8sa0md9gqwh6n5w2m03fdwjg4lc7q";
+   };
+ 
+-  propagatedBuildInputs = [ robotframework moretools pathpy six setuptools ];
 +  nativeBuildInputs = [ zetup ];
-+  checkInputs = [ six pathpy pytest ];
-+  propagatedBuildInputs = [ decorator ];
++
++  propagatedBuildInputs = [ robotframework moretools pathpy six ];
  
    meta = with stdenv.lib; {
-     description = ''
+     description = "Python Tools for Robot Framework and Test Libraries";
+     homepage = https://bitbucket.org/userzimmermann/robotframework-tools;
+     license = licenses.gpl3;
+-    platforms = platforms.linux;
++    broken = isPy3k; # 2019-03-15, missing dependency robotframework-python3
+   };
+-
+ }
