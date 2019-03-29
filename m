@@ -1,31 +1,39 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] [cpan2nix] perlPackages.LWPProtocolHttps: cleanup
-Date: Fri, 29 Mar 2019 04:32:47 +0000
-Message-ID: <58518.patch.a752bba6bf1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] [cpan2nix] perlPackages.FileChangeNotify: 0.29 -> 0.31
+Date: Fri, 29 Mar 2019 04:32:48 +0000
+Message-ID: <58518.patch.15eccf1a1428@nixpkgs.nixlore.dev>
 In-Reply-To: <58518@nixpkgs.nixlore.dev>
 References: <58518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/a752bba6bf1c28150ef4f2dc9dd7f66ff7d441f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/15eccf1a142886836787115d1dc8bc6b97f8d1da
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/perl-packages.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 413d517a661c..a9604c7e6b6f 100644
+index a9604c7e6b6f..3d82ddae0fe2 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -8893,7 +8893,7 @@ let
-       sha256 = "1rxrpwylfw1afah0nk96kgkwjbl2p1a7lwx50iipg8c4rx3cjb2j";
+@@ -5555,12 +5555,12 @@ let
+   };
+ 
+   FileChangeNotify = buildPerlPackage {
+-    name = "File-ChangeNotify-0.29";
++    name = "File-ChangeNotify-0.31";
+     src = fetchurl {
+-      url = mirror://cpan/authors/id/D/DR/DROLSKY/File-ChangeNotify-0.29.tar.gz;
+-      sha256 = "438d4295ef5f854ace61037a11726ef65dc0bf73e296bd12fc7e2108602a444b";
++      url = mirror://cpan/authors/id/D/DR/DROLSKY/File-ChangeNotify-0.31.tar.gz;
++      sha256 = "192bdb1ce76266c6a694a8e962d039e3adeeb829b6ac1e23f5057f2b506392bd";
      };
-     patches = [ ../development/perl-modules/lwp-protocol-https-cert-file.patch ];
--    propagatedBuildInputs = [ IOSocketSSL LWP ];
-+    propagatedBuildInputs = [ IOSocketSSL LWP MozillaCA ];
-     doCheck = false; # tries to connect to https://www.apache.org/.
-     meta = {
-       description = "Provide https support for LWP::UserAgent";
+-    buildInputs = [ TestException TestRequires TestWithoutModule ];
++    buildInputs = [ Test2Suite TestRequires TestWithoutModule ];
+     propagatedBuildInputs = [ ModulePluggable Moo TypeTiny namespaceautoclean ];
+     meta = with stdenv.lib; {
+       description = "Watch for changes to files, cross-platform style";
