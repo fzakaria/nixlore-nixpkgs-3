@@ -1,12 +1,12 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] [cpan2nix] perlPackages.FileBOM: 0.15 -> 0.16
-Date: Fri, 29 Mar 2019 04:32:44 +0000
-Message-ID: <58518.patch.87cc050e69c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] [cpan2nix] perlPackages.MailBox: 3.005 -> 3.006
+Date: Fri, 29 Mar 2019 04:32:45 +0000
+Message-ID: <58518.patch.5c97b75b34c9@nixpkgs.nixlore.dev>
 In-Reply-To: <58518@nixpkgs.nixlore.dev>
 References: <58518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/87cc050e69c7168d36e1338f4c6b726d9285f486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/5c97b75b34c912644bdde067e73d55af4ca64d20
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 7559a6d39282..26ce98c00bbb 100644
+index 26ce98c00bbb..4643673b79e4 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -5592,10 +5592,10 @@ let
+@@ -8977,11 +8977,11 @@ let
    };
  
-   FileBOM = buildPerlModule rec {
--    name = "File-BOM-0.15";
-+    name = "File-BOM-0.16";
+   MailBox = buildPerlPackage rec {
+-    version = "3.005";
++    version = "3.006";
+     name = "Mail-Box-${version}";
      src = fetchurl {
-       url = "mirror://cpan/authors/id/M/MA/MATTLAW/${name}.tar.gz";
--      sha256 = "431c8b39397fd5ad5b1a1100d3647a06e9f94304d46db44ffc0a0e5c5c06a1c1";
-+      sha256 = "97091a72bb1d3a7b5cac1dfb5372962b6f8055729189d0f3fd2c959c8ff374cf";
+       url = "mirror://cpan/authors/id/M/MA/MARKOV/${name}.tar.gz";
+-      sha256 = "103v5jiv5mlckss1yardjvil506sx60f3g2ph2kgx9x6sy1sd93m";
++      sha256 = "1fm17z13jq7ff2f4ynnajdzzdqa4sb0kx5nfy9fvb0nzw49qd502";
      };
-     buildInputs = [ TestException ];
-     propagatedBuildInputs = [ Readonly ];
+ 
+     doCheck = false;
