@@ -1,15 +1,34 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [19.03] virtualenv: Update patch for 16.2.0
-Date: Fri, 29 Mar 2019 06:40:09 +0000
-Message-ID: <58499.merged.1553841609@nixpkgs.nixlore.dev>
-In-Reply-To: <58499@nixpkgs.nixlore.dev>
-References: <58499@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postfix: 3.4.3 -> 3.4.4
+Date: Fri, 29 Mar 2019 06:55:23 +0000
+Message-ID: <58519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58519
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.03 as a0bf1c530f83e073dd40a33aef85fa58874a34a2.
+###### Motivation for this change
+http://www.postfix.org/announcements/postfix-3.4.4.html
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58519
+base-commit: dcf40f7c24eec1160e6433b6644d3e2dd268e417
