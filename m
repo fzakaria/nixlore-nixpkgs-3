@@ -1,32 +1,23 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.jupyterhub: Fix running locally
-Date: Fri, 29 Mar 2019 17:07:33 +0000
-Message-ID: <58542.c478076428@nixpkgs.nixlore.dev>
-In-Reply-To: <58542@nixpkgs.nixlore.dev>
-References: <58542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg: 3.4.5 -> 3.4.6
+Date: Fri, 29 Mar 2019 17:10:18 +0000
+Message-ID: <58549.c478077345@nixpkgs.nixlore.dev>
+In-Reply-To: <58549@nixpkgs.nixlore.dev>
+References: <58549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58542#issuecomment-478076428
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58549#issuecomment-478077345
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jluttine Well this PR fixes it, so if this gets merged you don't have to do anything to get it running.
+Not at all, I've been increasingly curious about that myself.
 
-If you want to get it running without this PR, you can use the following overlay, which looks totally ridiculous, but actually is the "proper" way to override stuff like that:
-```nix
-self: super: {
-  python3 = super.python3.override (old: {
-    packageOverrides = super.lib.composeExtensions (old.packageOverrides or (pself: psuper: {}))
-      (pself: psuper: {
-        jupyterhub = psuper.jupyterhub.overrideAttrs (old: {
-          propagatedBuildInputs = old.propagatedBuildInputs or [] ++ [
-            pself.notebook
-          ];
-        });
-      });
-  });
-}
-
-```
+On Fri, 29 Mar 2019 09:39:47 -0700, Silvan Mosberger <notifications@github.com> wrote:
+> Do you know why we have don't use ffmpeg_4 as the default ffmpeg version?
+>
+> --
+> You are receiving this because you authored the thread.
+> Reply to this email directly or view it on GitHub:
+> https://github.com/NixOS/nixpkgs/pull/58549#issuecomment-478066782Non-text part: text/html
