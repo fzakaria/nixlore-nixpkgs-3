@@ -1,12 +1,12 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] [cpan2nix] perlPackages.LocaleCodes: 3.59 -> 3.60
-Date: Fri, 29 Mar 2019 04:31:58 +0000
-Message-ID: <58518.patch.64f379e97303@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] [cpan2nix] perlPackages.MCE: 1.837 -> 1.838
+Date: Fri, 29 Mar 2019 04:31:59 +0000
+Message-ID: <58518.patch.6ceb51835e5f@nixpkgs.nixlore.dev>
 In-Reply-To: <58518@nixpkgs.nixlore.dev>
 References: <58518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/64f379e97303c964cf512b2a5af3325956bbcdf3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/6ceb51835e5f15ae69c1273652d47ee7cffb4641
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 4e4a60b5f028..414128a90208 100644
+index 414128a90208..060e003aa137 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -8496,10 +8496,10 @@ let
+@@ -8761,10 +8761,10 @@ let
    };
  
-   LocaleCodes = buildPerlPackage {
--    name = "Locale-Codes-3.59";
-+    name = "Locale-Codes-3.60";
-     src = fetchurl {
--      url = mirror://cpan/authors/id/S/SB/SBECK/Locale-Codes-3.59.tar.gz;
--      sha256 = "388dea3d088aa0513f21091e0fe4a9c61ab2c173c83052b3120a52b103592c03";
-+      url = mirror://cpan/authors/id/S/SB/SBECK/Locale-Codes-3.60.tar.gz;
-+      sha256 = "32829bc49d927335de6994f3cfd55c5e693881602564c2aa966fe86740371194";
-     };
-     meta = {
-       description = "A distribution of modules to handle locale codes";
+   MCE = buildPerlPackage rec {
+-     name = "MCE-1.837";
++     name = "MCE-1.838";
+      src = fetchurl {
+-       url = mirror://cpan/authors/id/M/MA/MARIOROY/MCE-1.837.tar.gz;
+-       sha256 = "0si12wv02i8cn2xw6lk0m2apqrd88awcli1yadmvikq5rnfhcypa";
++       url = mirror://cpan/authors/id/M/MA/MARIOROY/MCE-1.838.tar.gz;
++       sha256 = "1xg63kd2la5zh7cvapv1l1wsxjallj4xv5l15bdp8jl3vvffwdhi";
+      };
+      meta = {
+        description = "Many-Core Engine for Perl providing parallel processing capabilities";
