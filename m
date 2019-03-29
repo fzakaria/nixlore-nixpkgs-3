@@ -1,35 +1,39 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] [cpan2nix] perlPackages.Appperlbrew: 0.85 -> 0.86
-Date: Fri, 29 Mar 2019 04:32:53 +0000
-Message-ID: <58518.patch.b4ae1d7a3f0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] [cpan2nix] perlPackages.DateTimeFormatStrptime: 1.75 -> 1.76
+Date: Fri, 29 Mar 2019 04:32:54 +0000
+Message-ID: <58518.patch.a965e44ee372@nixpkgs.nixlore.dev>
 In-Reply-To: <58518@nixpkgs.nixlore.dev>
 References: <58518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/b4ae1d7a3f0af16adf373149cb1b139925cda3ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/a965e44ee372deb49de43281fecdf80bee31c781
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 3e779176fa7a..4ee199121dc1 100644
+index 4ee199121dc1..f49aa01a32c8 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -378,10 +378,10 @@ let
+@@ -3785,13 +3785,13 @@ let
    };
  
-   Appperlbrew = buildPerlModule rec {
--    name = "App-perlbrew-0.85";
-+    name = "App-perlbrew-0.86";
+   DateTimeFormatStrptime = buildPerlPackage rec {
+-    name = "DateTime-Format-Strptime-1.75";
++    name = "DateTime-Format-Strptime-1.76";
      src = fetchurl {
-       url = "mirror://cpan/authors/id/G/GU/GUGOD/${name}.tar.gz";
--      sha256 = "0i3d2csihn5x27lfykwgjpq60ij21s19fzbjsacqq93x46qyim9y";
-+      sha256 = "11qh94am7fghizmjaf5c7w868svjbv9g4ffirykj8qa6q40zdspp";
+       url = "mirror://cpan/authors/id/D/DR/DROLSKY/${name}.tar.gz";
+-      sha256 = "4fcfb2ac4f79d7ff2855a405f39050d2ea691ee098ce54ede8af79c8d6ab3c19";
++      sha256 = "593c26466ed7a3d2cefe9215f1619666c5116bd3a551e0aa74b64a6353fcb50d";
      };
-     buildInputs = [ pkgs.curl FileWhich IOAll ModuleBuildTiny PathClass TestException TestNoWarnings TestOutput TestSpec TestTempDirTiny ];
-     propagatedBuildInputs = [ CPANPerlReleases CaptureTiny DevelPatchPerl locallib ];
+     buildInputs = [ TestFatal TestWarnings ];
+-    propagatedBuildInputs = [ DateTime PackageDeprecationManager ];
++    propagatedBuildInputs = [ DateTime ];
+     meta = {
+       description = "Parse and format strp and strf time patterns";
+       license = stdenv.lib.licenses.artistic2;
