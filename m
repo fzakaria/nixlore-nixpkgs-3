@@ -1,12 +1,12 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] [cpan2nix] perlPackages.MCE: 1.837 -> 1.838
-Date: Fri, 29 Mar 2019 04:31:59 +0000
-Message-ID: <58518.patch.6ceb51835e5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] [cpan2nix] perlPackages.ModuleCoreList: 5.20181218 -> 5.20190220
+Date: Fri, 29 Mar 2019 04:32:00 +0000
+Message-ID: <58518.patch.761cfac1aca8@nixpkgs.nixlore.dev>
 In-Reply-To: <58518@nixpkgs.nixlore.dev>
 References: <58518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/6ceb51835e5f15ae69c1273652d47ee7cffb4641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/761cfac1aca852a4b7ce22f6e54f2ceddf43a749
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 414128a90208..060e003aa137 100644
+index 060e003aa137..1e6650490416 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -8761,10 +8761,10 @@ let
+@@ -9713,10 +9713,10 @@ let
    };
  
-   MCE = buildPerlPackage rec {
--     name = "MCE-1.837";
-+     name = "MCE-1.838";
-      src = fetchurl {
--       url = mirror://cpan/authors/id/M/MA/MARIOROY/MCE-1.837.tar.gz;
--       sha256 = "0si12wv02i8cn2xw6lk0m2apqrd88awcli1yadmvikq5rnfhcypa";
-+       url = mirror://cpan/authors/id/M/MA/MARIOROY/MCE-1.838.tar.gz;
-+       sha256 = "1xg63kd2la5zh7cvapv1l1wsxjallj4xv5l15bdp8jl3vvffwdhi";
-      };
-      meta = {
-        description = "Many-Core Engine for Perl providing parallel processing capabilities";
+   ModuleCoreList = buildPerlPackage {
+-    name = "Module-CoreList-5.20181218";
++    name = "Module-CoreList-5.20190220";
+     src = fetchurl {
+-      url = mirror://cpan/authors/id/B/BI/BINGOS/Module-CoreList-5.20181218.tar.gz;
+-      sha256 = "1rq8i4wsd9k38djv18j6rpyiya7d6z67ac8gwvsp2yqs1hqqvpfi";
++      url = mirror://cpan/authors/id/B/BI/BINGOS/Module-CoreList-5.20190220.tar.gz;
++      sha256 = "0v5yavg3ggal8aj00426wkjw38yrji449lkaaxs0ynwjqhnq01i7";
+     };
+     meta = {
+       homepage = http://dev.perl.org/;
