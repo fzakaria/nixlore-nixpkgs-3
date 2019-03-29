@@ -1,12 +1,12 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] [cpan2nix] perlPackages.Mojolicious: 8.10 -> 8.12
-Date: Fri, 29 Mar 2019 04:32:01 +0000
-Message-ID: <58518.patch.0e2c52dee8dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] [cpan2nix] perlPackages.NetSFTPForeign: 1.89 -> 1.90
+Date: Fri, 29 Mar 2019 04:32:02 +0000
+Message-ID: <58518.patch.378daa7c8e87@nixpkgs.nixlore.dev>
 In-Reply-To: <58518@nixpkgs.nixlore.dev>
 References: <58518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/0e2c52dee8dc219f3b91f0f07d8d5026bfd51db1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/378daa7c8e87cf6ae7eb3a674d8c3beb0d876ec0
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,19 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 1e6650490416..d8c10c744a56 100644
+index d8c10c744a56..0769e20b5ff2 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -9988,10 +9988,10 @@ let
+@@ -11326,10 +11326,10 @@ let
    };
  
-   Mojolicious = buildPerlPackage rec {
--    name = "Mojolicious-8.10";
-+    name = "Mojolicious-8.12";
+   NetSFTPForeign = buildPerlPackage rec {
+-    name = "Net-SFTP-Foreign-1.89";
++    name = "Net-SFTP-Foreign-1.90";
      src = fetchurl {
-       url = "mirror://cpan/authors/id/S/SR/SRI/${name}.tar.gz";
--      sha256 = "0rfzfc2iy42qnxlzv6rndc3vwfm2nlqdipqfmbpjr42wrf4x3g4v";
-+      sha256 = "1sc9bdac4p9ha6xfmi3xj2dzip4bhxxzn5zvzyxqgbyvvr52k2dw";
+       url = "mirror://cpan/authors/id/S/SA/SALVA/${name}.tar.gz";
+-      sha256 = "9bd33e130581c1fc3eb6108eaf9056c1507428cace04a572f7afe816d83b08a7";
++      sha256 = "d1eafb34f669ab6de675058292778ba2e0e42ecafd59abb1128ba31d62a0419d";
      };
-     meta = {
-       homepage = https://mojolicious.org;
+     propagatedBuildInputs = [ pkgs.openssl ];
+     patchPhase = ''
