@@ -1,15 +1,35 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "tilpner" <tilpner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lv2: 1.14.0 -> 1.16.0
-Date: Fri, 29 Mar 2019 19:29:28 +0000
-Message-ID: <57309.c478122153@nixpkgs.nixlore.dev>
-In-Reply-To: <57309@nixpkgs.nixlore.dev>
-References: <57309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] appimage-run improvements
+Date: Fri, 29 Mar 2019 22:16:08 +0000
+Message-ID: <57169.c478165991@nixpkgs.nixlore.dev>
+In-Reply-To: <57169@nixpkgs.nixlore.dev>
+References: <57169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57309#issuecomment-478122153
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57169#issuecomment-478165991
+X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build lv2
+@tm-nihonsuki Yes, it would go wherever you used appimage-run previously.
+
+E.g. instead of 
+
+```nix
+{ pkgs, ... }: {
+  users.users.nihon.packages = with pkgs; [
+    appimage-run
+  ];
+}
+```
+
+you would do
+
+```nix
+{ pkgs, ... }: {
+  users.users.nihon.packages = with pkgs; [
+    (appimage-run.override { extraPkgs = p: with p; [ ... ]; })
+  ];
+}
+```
