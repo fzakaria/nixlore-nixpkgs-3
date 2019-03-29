@@ -1,12 +1,12 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] [cpan2nix] perlPackages.DateTimeTimeZone: 2.21 -> 2.23
-Date: Fri, 29 Mar 2019 04:32:52 +0000
-Message-ID: <58518.patch.05775159a0e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] [cpan2nix] perlPackages.Appperlbrew: 0.85 -> 0.86
+Date: Fri, 29 Mar 2019 04:32:53 +0000
+Message-ID: <58518.patch.b4ae1d7a3f0a@nixpkgs.nixlore.dev>
 In-Reply-To: <58518@nixpkgs.nixlore.dev>
 References: <58518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/05775159a0e85ca6d88a19a890f214e794293b87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/b4ae1d7a3f0af16adf373149cb1b139925cda3ce
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,19 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 7ca356d566c7..3e779176fa7a 100644
+index 3e779176fa7a..4ee199121dc1 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -3852,10 +3852,10 @@ let
+@@ -378,10 +378,10 @@ let
    };
  
-   DateTimeTimeZone = buildPerlPackage rec {
--    name = "DateTime-TimeZone-2.21";
-+    name = "DateTime-TimeZone-2.23";
+   Appperlbrew = buildPerlModule rec {
+-    name = "App-perlbrew-0.85";
++    name = "App-perlbrew-0.86";
      src = fetchurl {
-       url = "mirror://cpan/authors/id/D/DR/DROLSKY/${name}.tar.gz";
--      sha256 = "54d685f79df1033c259502cd9c22b1a9d37b627bf815faecebaa27f8e1079e1e";
-+      sha256 = "6ae40286031853a4319c5b34516f1c09e429d5caa5f782165cc27175c89fe54f";
+       url = "mirror://cpan/authors/id/G/GU/GUGOD/${name}.tar.gz";
+-      sha256 = "0i3d2csihn5x27lfykwgjpq60ij21s19fzbjsacqq93x46qyim9y";
++      sha256 = "11qh94am7fghizmjaf5c7w868svjbv9g4ffirykj8qa6q40zdspp";
      };
-     buildInputs = [ TestFatal TestRequires ];
-     propagatedBuildInputs = [ ClassSingleton ParamsValidationCompiler Specio namespaceautoclean ];
+     buildInputs = [ pkgs.curl FileWhich IOAll ModuleBuildTiny PathClass TestException TestNoWarnings TestOutput TestSpec TestTempDirTiny ];
+     propagatedBuildInputs = [ CPANPerlReleases CaptureTiny DevelPatchPerl locallib ];
