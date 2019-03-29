@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailcatcher: 0.6.5 -> 0.7.1
-Date: Fri, 29 Mar 2019 09:09:22 +0000
-Message-ID: <56575.c477923856@nixpkgs.nixlore.dev>
-In-Reply-To: <56575@nixpkgs.nixlore.dev>
-References: <56575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Gnome 3.32
+Date: Fri, 29 Mar 2019 09:31:37 +0000
+Message-ID: <57027.c477930590@nixpkgs.nixlore.dev>
+In-Reply-To: <57027@nixpkgs.nixlore.dev>
+References: <57027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56575#issuecomment-477923856
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57027#issuecomment-477930590
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zarelit thanks!
+There's a PR for cracklib already :) https://github.com/NixOS/nixpkgs/pull/56805
