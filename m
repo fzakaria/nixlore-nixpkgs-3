@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdislocator: init at 2.52b
-Date: Tue, 26 Mar 2019 18:41:08 +0000
-Message-ID: <55736.c476792634@nixpkgs.nixlore.dev>
-In-Reply-To: <55736@nixpkgs.nixlore.dev>
-References: <55736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inter: 3.1 -> 3.3
+Date: Fri, 29 Mar 2019 00:31:26 +0000
+Message-ID: <55985.c477819974@nixpkgs.nixlore.dev>
+In-Reply-To: <55985@nixpkgs.nixlore.dev>
+References: <55985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55736#issuecomment-476792634
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55985#issuecomment-477819974
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:tada:
+Superseded by https://github.com/NixOS/nixpkgs/pull/57605
