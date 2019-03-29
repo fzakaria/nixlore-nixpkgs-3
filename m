@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "bignaux" <bignaux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gscrabble: init at unstable-2019-03-11
-Date: Fri, 29 Mar 2019 14:05:21 +0000
-Message-ID: <44505.rc270421711@nixpkgs.nixlore.dev>
+Date: Fri, 29 Mar 2019 14:27:42 +0000
+Message-ID: <44505.rc270432336@nixpkgs.nixlore.dev>
 In-Reply-To: <44505.rc270396622@nixpkgs.nixlore.dev>
 References: <44505@nixpkgs.nixlore.dev> <44505.rc270396622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44505#discussion_r270421711
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44505#discussion_r270432336
+X-GitHub-Login: bignaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    python3
 > +    gobjectIntrospection # populate GI_TYPELIB_PATH
 
-Aliases should not be used in packages.
+ok
