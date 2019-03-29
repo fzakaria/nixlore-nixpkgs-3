@@ -1,35 +1,36 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] [cpan2nix] perlPackages.Imager: 1.007 -> 1.010
-Date: Fri, 29 Mar 2019 04:31:56 +0000
-Message-ID: <58518.patch.c1d12dfe7fbb@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] [cpan2nix] perlPackages.JSONPP: 4.00 -> 4.02
+Date: Fri, 29 Mar 2019 04:31:57 +0000
+Message-ID: <58518.patch.57fc8aee83d3@nixpkgs.nixlore.dev>
 In-Reply-To: <58518@nixpkgs.nixlore.dev>
 References: <58518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/c1d12dfe7fbb4a7801c176530e10f50952c30790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/57fc8aee83d36ecc21b25116583c18330744db40
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index bea7a7ee27df..f50e1521cd6e 100644
+index f50e1521cd6e..4e4a60b5f028 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -7437,10 +7437,10 @@ let
+@@ -8049,10 +8049,10 @@ let
    };
  
-   Imager = buildPerlPackage rec {
--    name = "Imager-1.007";
-+    name = "Imager-1.010";
+   JSONPP = buildPerlPackage rec {
+-    name = "JSON-PP-4.00";
++    name = "JSON-PP-4.02";
      src = fetchurl {
-       url = "mirror://cpan/authors/id/T/TO/TONYC/${name}.tar.gz";
--      sha256 = "adc12651e53e9226eb05482bf5f6faf77703af036fb922bc8c3f077f25b98d63";
-+      sha256 = "fc22e3e302f139d74a98d8068ccddfd92166141ddd4ca5c40f102070bcd7a3c7";
+-      url = mirror://cpan/authors/id/I/IS/ISHIGAKI/JSON-PP-4.00.tar.gz;
+-      sha256 = "0g0g6qxcic5p34n51dlpq2s9f23qzlxxqsgprv7x962k894qxx5y";
++      url = mirror://cpan/authors/id/I/IS/ISHIGAKI/JSON-PP-4.02.tar.gz;
++      sha256 = "11wlh4clq0cddiamh1ipps3fh9ly01j4pcdh8f4nw7912bw7pimc";
      };
-     buildInputs = [ pkgs.freetype pkgs.fontconfig pkgs.libjpeg pkgs.libpng ];
-     makeMakerFlags = "--incpath ${pkgs.libjpeg.dev}/include --libpath ${pkgs.libjpeg.out}/lib --incpath ${pkgs.libpng.dev}/include --libpath ${pkgs.libpng.out}/lib";
+     meta = {
+       description = "JSON::XS compatible pure-Perl module";
