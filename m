@@ -1,36 +1,35 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] [cpan2nix] perlPackages.BusinessHours: 0.12 -> 0.13
-Date: Fri, 29 Mar 2019 04:32:13 +0000
-Message-ID: <58518.patch.b1f12db2119e@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] [cpan2nix] perlPackages.ConfigIniFiles: 3.000000 -> 3.000001
+Date: Fri, 29 Mar 2019 04:32:14 +0000
+Message-ID: <58518.patch.15ff43f02938@nixpkgs.nixlore.dev>
 In-Reply-To: <58518@nixpkgs.nixlore.dev>
 References: <58518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/b1f12db2119efa886a01d38cd6767e7fee78ede2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/15ff43f02938e1a0ecc83607bf6693df8fe384c4
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index fddcbbc93300..fbc72bda80bb 100644
+index fbc72bda80bb..83eedf3a5436 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -885,10 +885,10 @@ let
+@@ -2448,10 +2448,10 @@ let
    };
  
-   BusinessHours = buildPerlPackage rec {
--    name = "Business-Hours-0.12";
-+    name = "Business-Hours-0.13";
+   ConfigIniFiles = buildPerlModule rec {
+-    name = "Config-IniFiles-3.000000";
++    name = "Config-IniFiles-3.000001";
      src = fetchurl {
--      url = mirror://cpan/authors/id/R/RU/RUZ/Business-Hours-0.12.tar.gz;
--      sha256 = "15c5g278m1x121blspf4bymxp89vysizr3z6s1g3sbpfdkrn4gyv";
-+      url = mirror://cpan/authors/id/B/BP/BPS/Business-Hours-0.13.tar.gz;
-+      sha256 = "1hiybixagj3i1hsnfr134jgs9wv4azkwq6kijr9zlkxqzczzw1x8";
+       url = "mirror://cpan/authors/id/S/SH/SHLOMIF/${name}.tar.gz";
+-      sha256 = "cd92f6b7f1aa3e03abf6251f1e6129dab8a2b835e8b17c7c4cc3e8305c1c9b29";
++      sha256 = "48ada0a6c6a5b6cbe1bfb261fe56e3bf8492ff9420f7321b6a972924416659ea";
      };
-     propagatedBuildInputs = [ SetIntSpan ];
+     propagatedBuildInputs = [ IOStringy ];
      meta = {
