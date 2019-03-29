@@ -1,36 +1,35 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] [cpan2nix] perlPackages.PackageStash: 0.37 -> 0.38
-Date: Fri, 29 Mar 2019 04:32:43 +0000
-Message-ID: <58518.patch.8bdb006247fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] [cpan2nix] perlPackages.FileBOM: 0.15 -> 0.16
+Date: Fri, 29 Mar 2019 04:32:44 +0000
+Message-ID: <58518.patch.87cc050e69c7@nixpkgs.nixlore.dev>
 In-Reply-To: <58518@nixpkgs.nixlore.dev>
 References: <58518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/8bdb006247fcdcfaf4916ffceae298a9b371812e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/87cc050e69c7168d36e1338f4c6b726d9285f486
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index f1554caa86ec..7559a6d39282 100644
+index 7559a6d39282..26ce98c00bbb 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -11735,10 +11735,10 @@ let
+@@ -5592,10 +5592,10 @@ let
    };
  
-   PackageStash = buildPerlPackage {
--    name = "Package-Stash-0.37";
-+    name = "Package-Stash-0.38";
+   FileBOM = buildPerlModule rec {
+-    name = "File-BOM-0.15";
++    name = "File-BOM-0.16";
      src = fetchurl {
--      url = mirror://cpan/authors/id/D/DO/DOY/Package-Stash-0.37.tar.gz;
--      sha256 = "06ab05388f9130cd377c0e1d3e3bafeed6ef6a1e22104571a9e1d7bfac787b2c";
-+      url = mirror://cpan/authors/id/E/ET/ETHER/Package-Stash-0.38.tar.gz;
-+      sha256 = "c58ee8844df2dda38e3bf66fdf443439aaefaef1a33940edf2055f0afd223a7f";
+       url = "mirror://cpan/authors/id/M/MA/MATTLAW/${name}.tar.gz";
+-      sha256 = "431c8b39397fd5ad5b1a1100d3647a06e9f94304d46db44ffc0a0e5c5c06a1c1";
++      sha256 = "97091a72bb1d3a7b5cac1dfb5372962b6f8055729189d0f3fd2c959c8ff374cf";
      };
-     buildInputs = [ TestFatal TestRequires ];
-     propagatedBuildInputs = [ DistCheckConflicts ModuleImplementation ];
+     buildInputs = [ TestException ];
+     propagatedBuildInputs = [ Readonly ];
