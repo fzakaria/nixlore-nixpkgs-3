@@ -1,15 +1,26 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] octopus: 8.3 -> 8.4
-Date: Fri, 29 Mar 2019 20:28:05 +0000
-Message-ID: <58494.c478139046@nixpkgs.nixlore.dev>
-In-Reply-To: <58494@nixpkgs.nixlore.dev>
-References: <58494@nixpkgs.nixlore.dev>
+Subject: Unable to mount NTFS drive from Nautilus
+Date: Fri, 29 Mar 2019 20:28:58 +0000
+Message-ID: <58554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58494#issuecomment-478139046
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58554
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+When I try to open a NTFS-formatted drive from Nautilus, it fails with:
+
+```
+Error mounting /dev/sdc1 at /run/media/jtojnar/Elements: wrong fs type, bad option, bad superblock on /dev/sdc1, missing codepage or helper program, or other error
+```
+
+I see the following error in journal:
+
+```
+ntfs: (device sdc1): parse_options(): Unrecognized mount option windows_names.
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/58554
