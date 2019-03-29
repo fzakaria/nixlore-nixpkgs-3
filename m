@@ -1,22 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "ghuntley" <ghuntley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vmware: move from services to virtualisation and add support for paravirtual controller
-Date: Tue, 26 Mar 2019 20:28:05 +0000
-Message-ID: <54917.rc269300553@nixpkgs.nixlore.dev>
-In-Reply-To: <54917.rc252295868@nixpkgs.nixlore.dev>
-References: <54917@nixpkgs.nixlore.dev> <54917.rc252295868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dotnet-sdk: 2.1.403 -> 2.1.503 and add dotnet: 2.1.7
+Date: Fri, 29 Mar 2019 08:30:55 +0000
+Message-ID: <55013.c477912876@nixpkgs.nixlore.dev>
+In-Reply-To: <55013@nixpkgs.nixlore.dev>
+References: <55013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54917#discussion_r269300553
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55013#issuecomment-477912876
+X-GitHub-Login: ghuntley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/vmware-guest.nix b/nixos/modules/virtualisation/vmware-guest.nix
-> @@ -25,6 +23,8 @@ in
->        message = "VMWare guest is not currently supported on ${pkgs.stdenv.system}";
->      } ];
->  
-> +    boot.initrd.kernelModules = [ "vmw_pvscsi" ];
-
-I thought there might have been some nixops magic I was missing, so thanks for clarifying!
+Merge conflicts resolved.
