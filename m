@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chafa: init at 1.0.1
-Date: Fri, 29 Mar 2019 15:03:04 +0000
-Message-ID: <58422.c478030887@nixpkgs.nixlore.dev>
-In-Reply-To: <58422@nixpkgs.nixlore.dev>
-References: <58422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmocka: 1.1.3 -> 1.1.5
+Date: Fri, 29 Mar 2019 15:04:25 +0000
+Message-ID: <58521.r220593013@nixpkgs.nixlore.dev>
+In-Reply-To: <58521@nixpkgs.nixlore.dev>
+References: <58521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58422#issuecomment-478030887
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58521#pullrequestreview-220593013
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ahh, as @grahamc explained to me on IRC, the evaluation failure comes from the fact that you're using an alias `docbook_xml_xslt` in your code, but we'd like to not have any aliases in nixpkgs code directly (they are only provided for backwards compatibility), so you just need to replace that with the non-alias `docbook_xsl`
+Approved.
+
+Reviewed-by: rasendubi <rasendubi@users.noreply.github.com>
