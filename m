@@ -1,34 +1,58 @@
-From: "bzizou" <bzizou@users.noreply.github.com>
+From: "Bruno Bzeznik" <Bruno.Bzeznik@imag.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stacks: init at 2.3e
-Date: Fri, 29 Mar 2019 13:25:28 +0000
-Message-ID: <58538@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stacks: init at 2.3e
+Date: Fri, 29 Mar 2019 13:25:29 +0000
+Message-ID: <58538.patch.e7899d2a001d@nixpkgs.nixlore.dev>
+In-Reply-To: <58538@nixpkgs.nixlore.dev>
+References: <58538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58538/commits/e7899d2a001d9b4952d9d3e8a05d826f24d07ea2
 X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Tool used by biologists in our computing center (GRICAD). The package is in production since a few months, so, has been tested with real use cases.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../science/biology/stacks/default.nix        | 19 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 21 insertions(+)
+ create mode 100644 pkgs/applications/science/biology/stacks/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58538
-base-commit: 5babc67452fa7ff0b1f6a0ef3fc506b2e0de9e5f
+diff --git a/pkgs/applications/science/biology/stacks/default.nix b/pkgs/applications/science/biology/stacks/default.nix
+new file mode 100644
+index 000000000000..01b1c0ba81bf
+--- /dev/null
++++ b/pkgs/applications/science/biology/stacks/default.nix
+@@ -0,0 +1,19 @@
++{ stdenv, fetchurl, zlib }:
++    
++stdenv.mkDerivation rec {
++  pname = "stacks";
++  version = "2.3e";
++  src = fetchurl {
++    url = "http://catchenlab.life.illinois.edu/stacks/source/${pname}-${version}.tar.gz";
++    sha256 = "046gmq8nzqy5v70ydqrhib2aiyrlja3cljvd37w4qbd4ryj3jr0w";
++  };
++
++  buildInputs = [ zlib ];
++
++  meta = {
++    description = "Software pipeline for building loci from short-read sequences";
++    homepage = http://catchenlab.life.illinois.edu/stacks/;
++    maintainers = [ stdenv.lib.maintainers.bzizou ];
++    license = stdenv.lib.licenses.gpl3;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 33464ab30a45..0e3c147593c8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21717,6 +21717,8 @@ in
+ 
+   somatic-sniper = callPackage ../applications/science/biology/somatic-sniper { };
+ 
++  stacks = callPackage ../applications/science/biology/stacks { };
++
+   star = callPackage ../applications/science/biology/star { };
+ 
+   strelka = callPackage ../applications/science/biology/strelka { };
