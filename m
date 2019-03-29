@@ -1,36 +1,35 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] [cpan2nix] perlPackages.TestKwalitee: 1.27 -> 1.28
-Date: Fri, 29 Mar 2019 04:32:51 +0000
-Message-ID: <58518.patch.72423e3be14d@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] [cpan2nix] perlPackages.DateTimeTimeZone: 2.21 -> 2.23
+Date: Fri, 29 Mar 2019 04:32:52 +0000
+Message-ID: <58518.patch.05775159a0e8@nixpkgs.nixlore.dev>
 In-Reply-To: <58518@nixpkgs.nixlore.dev>
 References: <58518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/72423e3be14d9f5deb7fd76a2b48199dd02d0e49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/05775159a0e85ca6d88a19a890f214e794293b87
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index a62a795a36d5..7ca356d566c7 100644
+index 7ca356d566c7..3e779176fa7a 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -15215,10 +15215,10 @@ let
+@@ -3852,10 +3852,10 @@ let
    };
  
-   TestKwalitee = buildPerlPackage rec {
--     name = "Test-Kwalitee-1.27";
-+     name = "Test-Kwalitee-1.28";
-      src = fetchurl {
--       url = mirror://cpan/authors/id/E/ET/ETHER/Test-Kwalitee-1.27.tar.gz;
--       sha256 = "095kpj2011jk1mpnb07fs7yi190hmqh85mj662gx0dkpl9ic7a5w";
-+       url = mirror://cpan/authors/id/E/ET/ETHER/Test-Kwalitee-1.28.tar.gz;
-+       sha256 = "18s3c8qfr3kmmyxmsn5la2zgbdsgpnkmscnl68i7fnavfpfnqlxl";
-      };
-      propagatedBuildInputs = [ ModuleCPANTSAnalyse ];
-      buildInputs = [ CPANMetaCheck TestDeep TestWarnings ];
+   DateTimeTimeZone = buildPerlPackage rec {
+-    name = "DateTime-TimeZone-2.21";
++    name = "DateTime-TimeZone-2.23";
+     src = fetchurl {
+       url = "mirror://cpan/authors/id/D/DR/DROLSKY/${name}.tar.gz";
+-      sha256 = "54d685f79df1033c259502cd9c22b1a9d37b627bf815faecebaa27f8e1079e1e";
++      sha256 = "6ae40286031853a4319c5b34516f1c09e429d5caa5f782165cc27175c89fe54f";
+     };
+     buildInputs = [ TestFatal TestRequires ];
+     propagatedBuildInputs = [ ClassSingleton ParamsValidationCompiler Specio namespaceautoclean ];
