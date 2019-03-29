@@ -1,29 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] TI MSP430 cross compiling
-Date: Fri, 29 Mar 2019 13:16:03 +0000
-Message-ID: <58330.rc270402879@nixpkgs.nixlore.dev>
-In-Reply-To: <58330.patch.c17cf32a3724@nixpkgs.nixlore.dev>
-References: <58330@nixpkgs.nixlore.dev> <58330.patch.c17cf32a3724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sumatools: init at 1.0.34
+Date: Fri, 29 Mar 2019 13:16:09 +0000
+Message-ID: <58534.rc270402930@nixpkgs.nixlore.dev>
+In-Reply-To: <58534.patch.90b4796c6079@nixpkgs.nixlore.dev>
+References: <58534@nixpkgs.nixlore.dev> <58534.patch.90b4796c6079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58330#discussion_r270402879
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58534#discussion_r270402930
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -8372,6 +8372,16 @@ in
+> diff --git a/pkgs/applications/science/biology/sumatools/default.nix b/pkgs/applications/science/biology/sumatools/default.nix
+> @@ -0,0 +1,56 @@
 > [...]
->    };
->  
-> +  msp430GccSupport = callPackage ../development/misc/msp430/gcc-support.nix { };
-> +
-> +  msp430Newlib      = callPackage ../development/misc/msp430/newlib.nix { };
-> +  msp430NewlibCross = callPackage ../development/misc/msp430/newlib.nix {
-> +    inherit (pkgs.buildPackages.xorg) lndir;
-> +    newlib = pkgs.newlibCross;
+> +  # Suma library
+> +  sumalibs = stdenv.mkDerivation rec {
+> +      version = "1.0.34";
+> +      name = "sumalibs";
+> +      src = fetchurl {
+> +        url = "https://git.metabarcoding.org/obitools/${name}/repository/sumalib_v${version}/archive.tar.gz";
+> +        sha256 = "07xk5s0ii1nf97ihryzk22012ichd3w16ccv9c5jpar0g92rn0kx";
+> +      };
 
-We really shouldn't use `pkgs.*Cross` in nixpkgs...almost ever. (@matthewbauer I told you this would happen!)
-
-~~See what the others do with the special stdenv instead.~~ oh it's already `stdenvNoCC`, that will be fine.
+You should use `fetchFromGitLab` with a custom `domain` (see https://github.com/NixOS/nixpkgs/blob/bad5d145c28db9005d2fa8056ff41a146c0c6bf1/pkgs/applications/backup/deja-dup/default.nix#L12-L18 for example) instead. The straightforward way to download an archive from gitlab instances has proved problematic in the past (see https://github.com/NixOS/nixpkgs/issues/39200)
