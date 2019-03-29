@@ -1,15 +1,15 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos: Add 'confinement' options to systemd.services
-Date: Fri, 29 Mar 2019 04:14:11 +0000
-Message-ID: <57519.merged.1553832851@nixpkgs.nixlore.dev>
-In-Reply-To: <57519@nixpkgs.nixlore.dev>
-References: <57519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] plasma-5: 5.15.2 -> 5.15.3
+Date: Fri, 29 Mar 2019 08:07:35 +0000
+Message-ID: <57520.c477906942@nixpkgs.nixlore.dev>
+In-Reply-To: <57520@nixpkgs.nixlore.dev>
+References: <57520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57519
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57520#issuecomment-477906942
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ada3239253444a6ac546f1e734988f117b3a289d.
+Nothing, AFAIK! Let's give it a go..
