@@ -1,12 +1,12 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] [cpan2nix] perlPackages.CodeTidyAll: 0.72 -> 0.73
-Date: Fri, 29 Mar 2019 04:32:56 +0000
-Message-ID: <58518.patch.de7ce182d0e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] [cpan2nix] perlPackages.CPAN: 2.22 -> 2.25
+Date: Fri, 29 Mar 2019 04:32:57 +0000
+Message-ID: <58518.patch.ad770da2fae5@nixpkgs.nixlore.dev>
 In-Reply-To: <58518@nixpkgs.nixlore.dev>
 References: <58518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/de7ce182d0e8a669a16ea392a136172aac3fe2f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/ad770da2fae58c2b743ddb0426a6a59a163f223b
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,22 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index d7c96af5f090..a00f3c0dfcd2 100644
+index a00f3c0dfcd2..6e759cda89c5 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -2278,10 +2278,10 @@ let
+@@ -2684,12 +2684,12 @@ let
    };
  
-   CodeTidyAll = buildPerlPackage rec {
--     name = "Code-TidyAll-0.72";
-+     name = "Code-TidyAll-0.73";
-      src = fetchurl {
--       url = mirror://cpan/authors/id/D/DR/DROLSKY/Code-TidyAll-0.72.tar.gz;
--       sha256 = "0py9z3f7ld93a7qibrc917qkwjh7pcl0r9khzg7dlr4rra0xq9fn";
-+       url = mirror://cpan/authors/id/D/DR/DROLSKY/Code-TidyAll-0.73.tar.gz;
-+       sha256 = "1fvw73q5vj5b12y9jj9mmwl0dipdjlvpsw5rzvldr4csicrpiz6q";
-      };
-      propagatedBuildInputs = [ CaptureTiny ConfigINI FileWhich Filepushd IPCRun3 IPCSystemSimple ListCompare ListSomeUtils LogAny Moo ScopeGuard SpecioLibraryPathTiny TextDiff TimeDate TimeDurationParse ];
-      buildInputs = [ TestClass TestClassMost TestDeep TestDifferences TestException TestFatal TestMost TestWarn TestWarnings librelative ];
+   CPAN = buildPerlPackage rec {
+-    name = "CPAN-2.22";
++    name = "CPAN-2.25";
+     src = fetchurl {
+       url = "mirror://cpan/authors/id/A/AN/ANDK/${name}.tar.gz";
+-      sha256 = "c6f2a44cd95ef5989ef0abc83dca38ae645bd5ea09de67461251f2d782989990";
++      sha256 = "b4cbef12b872f34e29c3cdcd511c5ed004c4486939001b60e493dc25956552a9";
+     };
+-    propagatedBuildInputs = [ ArchiveZip CPANChecksums Expect FileHomeDir LWP LogLog4perl ModuleBuild TermReadKey YAML YAMLLibYAML YAMLSyck ];
++    propagatedBuildInputs = [ ArchiveZip CPANChecksums CPANPerlReleases Expect FileHomeDir LWP LogLog4perl ModuleBuild TermReadKey YAML YAMLLibYAML YAMLSyck ];
+     meta = {
+       description = "Query, download and build perl modules from CPAN sites";
+       license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
