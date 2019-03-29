@@ -1,12 +1,12 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] [cpan2nix] perlPackages.FileSlurp: 9999.25 -> 9999.26
-Date: Fri, 29 Mar 2019 04:31:53 +0000
-Message-ID: <58518.patch.bba2eb999347@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] [cpan2nix] perlPackages.FileTemp: 0.2308 -> 0.2309
+Date: Fri, 29 Mar 2019 04:31:54 +0000
+Message-ID: <58518.patch.1eef41609ac2@nixpkgs.nixlore.dev>
 In-Reply-To: <58518@nixpkgs.nixlore.dev>
 References: <58518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/bba2eb9993470886576bdeb125d42cd65a1f31a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/1eef41609ac2e8e020f8db5e3137af64eb2984e9
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,22 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 485cae4714f7..7856e8467597 100644
+index 7856e8467597..98838f792776 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -6000,12 +6000,12 @@ let
+@@ -6052,10 +6052,10 @@ let
    };
  
-   FileSlurp = buildPerlPackage {
--    name = "File-Slurp-9999.25";
-+    name = "File-Slurp-9999.26";
-     # WARNING: check on next update if deprecation warning is gone
-     patches = [ ../development/perl-modules/File-Slurp/silence-deprecation.patch ];
+   FileTemp = buildPerlPackage {
+-    name = "File-Temp-0.2308";
++    name = "File-Temp-0.2309";
      src = fetchurl {
--      url = mirror://cpan/authors/id/C/CA/CAPOEIRAB/File-Slurp-9999.25.tar.gz;
--      sha256 = "1hg3bhf5m78d77p4174cnldd75ppyrvr5rkc8w289ihvwsx9gsn7";
-+      url = mirror://cpan/authors/id/C/CA/CAPOEIRAB/File-Slurp-9999.26.tar.gz;
-+      sha256 = "0c09ivl50sg9j75si6cahfp1wgvhqawakb6h5j6hlca6vwjqs9qy";
+-      url = mirror://cpan/authors/id/E/ET/ETHER/File-Temp-0.2308.tar.gz;
+-      sha256 = "1m6iz26znn85r7pnnwlqsda0x5mm2c8qcz5ickl945dbw8icp88w";
++      url = mirror://cpan/authors/id/E/ET/ETHER/File-Temp-0.2309.tar.gz;
++      sha256 = "0pr3wrxrk93wy7dz9gsb1sgl77icrs8rh2mah6wms5cdi2ll5ch1";
      };
      meta = {
-       description = "Simple and Efficient Reading/Writing/Modifying of Complete Files";
+       description = "return name and handle of a temporary file safely";
