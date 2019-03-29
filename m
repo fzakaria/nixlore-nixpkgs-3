@@ -1,36 +1,35 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] [cpan2nix] perlPackages.ProcProcessTable: 0.55 -> 0.56
-Date: Fri, 29 Mar 2019 04:32:03 +0000
-Message-ID: <58518.patch.e60059809d42@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] [cpan2nix] perlPackages.TAPParserSourceHandlerpgTAP: 3.34 -> 3.35
+Date: Fri, 29 Mar 2019 04:32:04 +0000
+Message-ID: <58518.patch.1abfeed54ca9@nixpkgs.nixlore.dev>
 In-Reply-To: <58518@nixpkgs.nixlore.dev>
 References: <58518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/e60059809d423c9cb076a16664c181229f498eac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/1abfeed54ca951a4e3538b74a6efdfa6c63c62f8
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 0769e20b5ff2..a2cfc1d3660b 100644
+index a2cfc1d3660b..29587be4b564 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -12583,10 +12583,10 @@ let
+@@ -14360,10 +14360,10 @@ let
    };
  
-   ProcProcessTable = buildPerlPackage {
--    name = "Proc-ProcessTable-0.55";
-+    name = "Proc-ProcessTable-0.56";
+   TAPParserSourceHandlerpgTAP = buildPerlModule rec {
+-    name = "TAP-Parser-SourceHandler-pgTAP-3.34";
++    name = "TAP-Parser-SourceHandler-pgTAP-3.35";
      src = fetchurl {
--      url = mirror://cpan/authors/id/J/JW/JWB/Proc-ProcessTable-0.55.tar.gz;
--      sha256 = "3b9660d940a0c016c5e48108fa9dbf9f30492b505aa0a26d22b09554f05714f5";
-+      url = mirror://cpan/authors/id/J/JW/JWB/Proc-ProcessTable-0.56.tar.gz;
-+      sha256 = "99fb8fd11e4e438399dd362d95b5b2073f1f340e9b3a7f04e76b6c7428170660";
+       url = "mirror://cpan/authors/id/D/DW/DWHEELER/${name}.tar.gz";
+-      sha256 = "1q9h5h3m31vfch17djjacnjqvfkyw0b8ndwv1kk8a09bp8sbsh8v";
++      sha256 = "1655337l1cyd7q62007wrk87q2gbbwfq9xjy1wgx3hyflxpkkvl4";
      };
      meta = {
-       description = "Perl extension to access the unix process table";
+       description = "Stream TAP from pgTAP test scripts";
