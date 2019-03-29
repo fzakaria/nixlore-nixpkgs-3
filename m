@@ -1,15 +1,35 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "bignaux" <bignaux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] ghidra: improvements
-Date: Fri, 29 Mar 2019 12:10:02 +0000
-Message-ID: <58453.c477975215@nixpkgs.nixlore.dev>
-In-Reply-To: <58453@nixpkgs.nixlore.dev>
-References: <58453@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] assaultcube: unstable-2017-05-01 -> unstable-2018-05-20
+Date: Fri, 29 Mar 2019 12:17:29 +0000
+Message-ID: <58533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58453#issuecomment-477975215
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58533
+X-GitHub-Login: bignaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found `tig` easier to use then plain git.
+###### Motivation for this change
+
+improve a little the derivation : remove patch and custom script in favor of nixos idioms.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58533
+base-commit: 382333b25e0d6fbac746d91224ed6b805b6407a0
