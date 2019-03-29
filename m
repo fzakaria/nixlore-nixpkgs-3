@@ -1,34 +1,21 @@
-From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libgpuarray: fix build
-Date: Fri, 29 Mar 2019 13:03:40 +0000
-Message-ID: <58536.patch.ad1e7b09c085@nixpkgs.nixlore.dev>
-In-Reply-To: <58536@nixpkgs.nixlore.dev>
-References: <58536@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib: lists: Alias map = builtins.map
+Date: Fri, 29 Mar 2019 13:05:54 +0000
+Message-ID: <58537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58536/commits/ad1e7b09c085cb3a7972d4a59bdca685d25c3ccb
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58537
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-move cmake into nativeBuildInputs
----
- pkgs/development/python-modules/libgpuarray/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Suggested by @Profpatsch (added in trailer in commit message)
 
-diff --git a/pkgs/development/python-modules/libgpuarray/default.nix b/pkgs/development/python-modules/libgpuarray/default.nix
-index ef01fde2daa7..6babc6ae0145 100644
---- a/pkgs/development/python-modules/libgpuarray/default.nix
-+++ b/pkgs/development/python-modules/libgpuarray/default.nix
-@@ -66,8 +66,9 @@ buildPythonPackage rec {
- 
-   enableParallelBuilding = true;
- 
-+  nativeBuildInputs = [ cmake ];
-+
-   buildInputs = [
--    cmake
-     cython
-     nose
-   ];
+###### Motivation for this change
+
+We really should have an alias here for consistency.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58537
+base-commit: bad5d145c28db9005d2fa8056ff41a146c0c6bf1
