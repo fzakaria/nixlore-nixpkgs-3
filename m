@@ -1,15 +1,18 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gandom-fonts: init at v0.6
-Date: Fri, 29 Mar 2019 22:46:21 +0000
-Message-ID: <58493.merged.1553899581@nixpkgs.nixlore.dev>
-In-Reply-To: <58493@nixpkgs.nixlore.dev>
-References: <58493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Firefox configurable
+Date: Fri, 29 Mar 2019 22:50:32 +0000
+Message-ID: <58195.c478172400@nixpkgs.nixlore.dev>
+In-Reply-To: <58195@nixpkgs.nixlore.dev>
+References: <58195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58493
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58195#issuecomment-478172400
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b1d7e93161fd3ab5cf1d867176570d78984c5f5.
+> I would have suggested to upstream these patches before accepting this changes in Nixpkgs. Unfortunately I do not think these patches would be accepted upstream because they are adding the option for a user to work-around the enterprise settings, using environment variables, which are meant to be controlled by the administrator.
+
+I personally don't really understand the issue, since a user can always execute his own private version of firefox, or copy the entire runtime and replace the config file, or rewrite parts of the binary before executing it.
+Either way, do you think that hiding these changes behind a compile time flag might be an option to get the changes upstream?
