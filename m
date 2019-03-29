@@ -1,37 +1,41 @@
-From: "bgamari" <bgamari@users.noreply.github.com>
+From: "Ben Gamari" <ben@smart-cactus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/gitlab: Install and fixup vendorised gitlab-shell
-Date: Fri, 29 Mar 2019 15:53:24 +0000
-Message-ID: <58545@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/gitlab: Install and fixup vendorised gitlab-shell
+Date: Fri, 29 Mar 2019 15:53:25 +0000
+Message-ID: <58545.patch.50a4de732684@nixpkgs.nixlore.dev>
+In-Reply-To: <58545@nixpkgs.nixlore.dev>
+References: <58545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58545/commits/50a4de732684a818e8231ee02d2972af0b690626
 X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 gitaly now ships its own vendorised version of gitlab-shell. Previously
 we failed to install this, resulting in
 https://gitlab.com/gitlab-org/gitlab-ce/issues/59403.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../version-management/gitlab/gitaly/default.nix         | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58545
-base-commit: 106b52bac0cda89da64f91e0b8a6a05d1c21f7e0
+diff --git a/pkgs/applications/version-management/gitlab/gitaly/default.nix b/pkgs/applications/version-management/gitlab/gitaly/default.nix
+index d84406e23b3d..d476e7c9038f 100644
+--- a/pkgs/applications/version-management/gitlab/gitaly/default.nix
++++ b/pkgs/applications/version-management/gitlab/gitaly/default.nix
+@@ -27,7 +27,14 @@ in buildGoPackage rec {
+ 
+   postInstall = ''
+     mkdir -p $ruby
+-    cp -rv $src/ruby/{bin,lib} $ruby
++    cp -rv $src/ruby/{bin,lib,git-hooks,vendor} $ruby
++
++    # gitlab-shell will try to read its config relative to the source
++    # code by default which doesn't work in nixos because it's a
++    # read-only filesystem
++    substituteInPlace $ruby/vendor/gitlab-shell/lib/gitlab_config.rb --replace \
++       "File.join(ROOT_PATH, 'config.yml')" \
++       "'/run/gitlab/shell-config.yml'"
+   '';
+ 
+   outputs = [ "bin" "out" "ruby" ];
