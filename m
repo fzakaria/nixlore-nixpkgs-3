@@ -1,36 +1,35 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] [cpan2nix] perlPackages.EmailAddress: 1.911 -> 1.912
-Date: Fri, 29 Mar 2019 04:31:51 +0000
-Message-ID: <58518.patch.7440531fb20d@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] [cpan2nix] perlPackages.Encode: 2.98 -> 3.00
+Date: Fri, 29 Mar 2019 04:31:52 +0000
+Message-ID: <58518.patch.76a8d8805b4d@nixpkgs.nixlore.dev>
 In-Reply-To: <58518@nixpkgs.nixlore.dev>
 References: <58518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/7440531fb20dd89c65602b70fe6f10183d6e34c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/76a8d8805b4d86d0fe5012c2ab2e441dcd4f6c6d
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 9b0460c6ec20..91257258aa3e 100644
+index 91257258aa3e..485cae4714f7 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -4823,10 +4823,10 @@ let
+@@ -5037,10 +5037,10 @@ let
    };
  
-   EmailAddress = buildPerlPackage {
--    name = "Email-Address-1.911";
-+    name = "Email-Address-1.912";
+   Encode = buildPerlPackage rec {
+-    name = "Encode-2.98";
++    name = "Encode-3.00";
      src = fetchurl {
--      url = mirror://cpan/authors/id/R/RJ/RJBS/Email-Address-1.911.tar.gz;
--      sha256 = "10qfc2va6dhshjgw6xvxk88cd88s44kbxp47xmixx297wv3l69zl";
-+      url = mirror://cpan/authors/id/R/RJ/RJBS/Email-Address-1.912.tar.gz;
-+      sha256 = "1vzr0vx4zsw4zbc9xdffc31wnkc1raqmyfiyws06fbyck197i8qg";
+       url = "mirror://cpan/authors/id/D/DA/DANKOGAI/${name}.tar.gz";
+-      sha256 = "303d396477c94c43c2f83da1a8025d68de76bd7e52c2cc35fbdf5c59b4c2cffa";
++      sha256 = "4b538b47459cf5747b7395ccc8c8c9b3b661cc016c50b8a67e10fe19590fea5e";
      };
      meta = {
-       description = "RFC 2822 Address Parsing";
+       description = "Character encodings in Perl";
