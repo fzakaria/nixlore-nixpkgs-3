@@ -1,36 +1,38 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] [cpan2nix] perlPackages.JSONXS: 4.0 -> 4.01
-Date: Fri, 29 Mar 2019 04:32:30 +0000
-Message-ID: <58518.patch.8b5f07b4cb9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] [cpan2nix] perlPackages.TestDifferences: 0.64 -> 0.66
+Date: Fri, 29 Mar 2019 04:32:31 +0000
+Message-ID: <58518.patch.36d514b5be30@nixpkgs.nixlore.dev>
 In-Reply-To: <58518@nixpkgs.nixlore.dev>
 References: <58518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/8b5f07b4cb9c7da4b67a1a25cee2fc58d310132d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/36d514b5be303be8e2fa70f5a26222e4d387a828
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index f574f65b2178..08e98653c76b 100644
+index 08e98653c76b..f04966af3ab4 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -8087,10 +8087,10 @@ let
+@@ -14991,11 +14991,11 @@ let
+     };
    };
  
-   JSONXS = buildPerlPackage {
--    name = "JSON-XS-4.0";
-+    name = "JSON-XS-4.01";
+-  TestDifferences = buildPerlModule {
+-    name = "Test-Differences-0.64";
++  TestDifferences = buildPerlPackage {
++    name = "Test-Differences-0.66";
      src = fetchurl {
--      url = mirror://cpan/authors/id/M/ML/MLEHMANN/JSON-XS-4.0.tar.gz;
--      sha256 = "0118yrzagwlcfj5yldn3h23zzqs2rx282jlm068nf7fjlvy4m7s7";
-+      url = mirror://cpan/authors/id/M/ML/MLEHMANN/JSON-XS-4.01.tar.gz;
-+      sha256 = "0p1yjwwrq3x1f831jhwxlb76h92px01a316zv65zzmhzkbin446c";
+-      url = mirror://cpan/authors/id/D/DC/DCANTRELL/Test-Differences-0.64.tar.gz;
+-      sha256 = "9f459dd9c2302a0a73e2f5528a0ce7d09d6766f073187ae2c69e603adf2eb276";
++      url = mirror://cpan/authors/id/D/DC/DCANTRELL/Test-Differences-0.66.tar.gz;
++      sha256 = "83633a171e83ff03a0eb1f5a699f05b506a34190bcf8726979bbfd9dc16c223a";
      };
-     propagatedBuildInputs = [ TypesSerialiser ];
-     buildInputs = [ CanaryStability ];
+     propagatedBuildInputs = [ CaptureTiny TextDiff ];
+     meta = {
