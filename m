@@ -1,35 +1,36 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] [cpan2nix] perlPackages.AnyEvent: 7.14 -> 7.15
-Date: Fri, 29 Mar 2019 04:32:12 +0000
-Message-ID: <58518.patch.cc49f52152f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] [cpan2nix] perlPackages.BusinessHours: 0.12 -> 0.13
+Date: Fri, 29 Mar 2019 04:32:13 +0000
+Message-ID: <58518.patch.b1f12db2119e@nixpkgs.nixlore.dev>
 In-Reply-To: <58518@nixpkgs.nixlore.dev>
 References: <58518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/cc49f52152f7a1ce5744cfbecf8d17f90d6cbc26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/b1f12db2119efa886a01d38cd6767e7fee78ede2
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 7792ca6f3d8a..fddcbbc93300 100644
+index fddcbbc93300..fbc72bda80bb 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -181,10 +181,10 @@ let
+@@ -885,10 +885,10 @@ let
    };
  
-   AnyEvent = buildPerlPackage rec {
--    name = "AnyEvent-7.14";
-+    name = "AnyEvent-7.15";
+   BusinessHours = buildPerlPackage rec {
+-    name = "Business-Hours-0.12";
++    name = "Business-Hours-0.13";
      src = fetchurl {
-       url = "mirror://cpan/authors/id/M/ML/MLEHMANN/${name}.tar.gz";
--      sha256 = "539358d225bad34b4a64f5217f8c2a707b15e3a28c74120c9dd2270c7cca7d2a";
-+      sha256 = "111db2335c71f789edaec271126b3810356691eb1214dd3f67b527a88ec9e354";
+-      url = mirror://cpan/authors/id/R/RU/RUZ/Business-Hours-0.12.tar.gz;
+-      sha256 = "15c5g278m1x121blspf4bymxp89vysizr3z6s1g3sbpfdkrn4gyv";
++      url = mirror://cpan/authors/id/B/BP/BPS/Business-Hours-0.13.tar.gz;
++      sha256 = "1hiybixagj3i1hsnfr134jgs9wv4azkwq6kijr9zlkxqzczzw1x8";
      };
-     buildInputs = [ CanaryStability ];
+     propagatedBuildInputs = [ SetIntSpan ];
      meta = {
