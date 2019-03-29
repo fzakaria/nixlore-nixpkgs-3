@@ -1,36 +1,53 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <infinisil@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] steamcmd: Add needed binaries to PATH
-Date: Fri, 29 Mar 2019 20:43:48 +0000
-Message-ID: <58556@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] steamcmd: Add needed binaries to PATH
+Date: Fri, 29 Mar 2019 20:43:49 +0000
+Message-ID: <58556.patch.a7b01d29badf@nixpkgs.nixlore.dev>
+In-Reply-To: <58556@nixpkgs.nixlore.dev>
+References: <58556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58556/commits/a7b01d29badfd0a2d67704d68cecba6c5e8bfabd
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Should fix https://github.com/NixOS/nixpkgs/issues/58479
-
-@pmiddend Can you test whether this fixes your issue?
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/games/steam/steamcmd.nix | 4 ++--
+ pkgs/games/steam/steamcmd.sh  | 3 +++
+ 2 files changed, 5 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58556
-base-commit: 842b14ba98e037ff954eefe7f2bb60b7707735e9
+diff --git a/pkgs/games/steam/steamcmd.nix b/pkgs/games/steam/steamcmd.nix
+index 6a2c7fe01b4f..1ea7f0677877 100644
+--- a/pkgs/games/steam/steamcmd.nix
++++ b/pkgs/games/steam/steamcmd.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, steam-run, bash
++{ stdenv, fetchurl, steam-run, bash, coreutils
+ , steamRoot ? "~/.local/share/Steam"
+ }:
+ 
+@@ -29,8 +29,8 @@ stdenv.mkDerivation rec {
+ 
+     mkdir -p $out/bin
+     substitute ${./steamcmd.sh} $out/bin/steamcmd \
+-      --subst-var shell \
+       --subst-var out \
++      --subst-var-by coreutils ${coreutils} \
+       --subst-var-by steamRoot "${steamRoot}" \
+       --subst-var-by steamRun ${steam-run}
+     chmod 0755 $out/bin/steamcmd
+diff --git a/pkgs/games/steam/steamcmd.sh b/pkgs/games/steam/steamcmd.sh
+index e092a4fedbe9..588badb41a1a 100644
+--- a/pkgs/games/steam/steamcmd.sh
++++ b/pkgs/games/steam/steamcmd.sh
+@@ -3,6 +3,9 @@
+ # Always run steamcmd in the user's Steam root.
+ STEAMROOT=@steamRoot@
+ 
++# Add coreutils to PATH for mkdir, ln and cp used below
++PATH=$PATH${PATH:+:}@coreutils@/bin
++
+ # Create a facsimile Steam root if it doesn't exist.
+ if [ ! -e "$STEAMROOT" ]; then
+   mkdir -p "$STEAMROOT"/{appcache,config,logs,Steamapps/common}
