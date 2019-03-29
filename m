@@ -1,33 +1,35 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] [cpan2nix] perlPackages.GooCanvas2: cleanup
-Date: Fri, 29 Mar 2019 04:32:38 +0000
-Message-ID: <58518.patch.d68e2f07e20f@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] [cpan2nix] perlPackages.Gtk3SimpleList: cleanup
+Date: Fri, 29 Mar 2019 04:32:39 +0000
+Message-ID: <58518.patch.374ee875d6a2@nixpkgs.nixlore.dev>
 In-Reply-To: <58518@nixpkgs.nixlore.dev>
 References: <58518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/d68e2f07e20fa273331d94ceeefb976c4028e07a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/374ee875d6a203dd7467637eaadceda3fa65ddb5
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/perl-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index fb76e383d5a3..2697c2833b1a 100644
+index 2697c2833b1a..abe682ce6162 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -6517,8 +6517,8 @@ let
-       url = "mirror://cpan/authors/id/P/PE/PERLMAX/${name}.tar.gz";
-       sha256 = "0l1vsvyv9hjxhsxrahq4h64axh7qmk50kiz2spa3s1hr7s3qfk72";
+@@ -6712,11 +6712,11 @@ let
+       url = "mirror://cpan/authors/id/T/TV/TVIGNAUD/${name}.tar.gz";
+       sha256 = "09azmc7miyvw7q21rz8cxw16zbd5i1j5hpakxy376f5vmhqqjyhp";
      };
--    buildInputs = [ pkgs.gtk3 GlibObjectIntrospection Glib ];
--    propagatedBuildInputs = [ pkgs.goocanvas2 ];
-+    buildInputs = [ pkgs.gtk3 ];
-+    propagatedBuildInputs = [ pkgs.goocanvas2 Gtk3 ];
+-    buildInputs = [ Gtk3 Glib GlibObjectIntrospection Cairo CairoGObject ];
      meta = {
-       description = "Perl binding for GooCanvas2 widget using Glib::Object::Introspection";
-       license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
+       description = "A simple interface to Gtk3's complex MVC list widget";
+       license = stdenv.lib.licenses.lgpl21Plus;
+     };
++    propagatedBuildInputs = [ Gtk3 ];
+   };
+ 
+   Guard = buildPerlPackage rec {
