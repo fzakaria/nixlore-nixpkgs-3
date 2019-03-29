@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.osmnx: 0.8.1 -> 0.9
-Date: Fri, 29 Mar 2019 19:25:48 +0000
-Message-ID: <57426.merged.1553887548@nixpkgs.nixlore.dev>
-In-Reply-To: <57426@nixpkgs.nixlore.dev>
-References: <57426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lv2: 1.14.0 -> 1.16.0
+Date: Fri, 29 Mar 2019 19:29:28 +0000
+Message-ID: <57309.c478122153@nixpkgs.nixlore.dev>
+In-Reply-To: <57309@nixpkgs.nixlore.dev>
+References: <57309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57426
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57309#issuecomment-478122153
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52a97dcf0036cd5df6653be32cd88c141e842717.
+@GrahamcOfBorg build lv2
