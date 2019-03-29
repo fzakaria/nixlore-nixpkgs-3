@@ -1,12 +1,12 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] [cpan2nix] perlPackages.ArrayFIFO: 0.12 -> 0.13
-Date: Fri, 29 Mar 2019 04:32:58 +0000
-Message-ID: <58518.patch.badedc68fc3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] [cpan2nix] perlPackages.MooseXGetopt: 0.72 -> 0.74
+Date: Fri, 29 Mar 2019 04:32:59 +0000
+Message-ID: <58518.patch.0af45b1e6b4c@nixpkgs.nixlore.dev>
 In-Reply-To: <58518@nixpkgs.nixlore.dev>
 References: <58518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/badedc68fc3c13f73a268d9306d2e7f1b4ca5741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/0af45b1e6b4c2ac2d24d328ef456c7e479cf9103
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,19 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 6e759cda89c5..ec8a6e70b153 100644
+index ec8a6e70b153..2db17941969c 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -487,10 +487,10 @@ let
+@@ -10464,10 +10464,10 @@ let
    };
  
-   ArrayFIFO = buildPerlPackage rec {
--    name = "Array-FIFO-0.12";
-+    name = "Array-FIFO-0.13";
+   MooseXGetopt = buildPerlModule rec {
+-    name = "MooseX-Getopt-0.72";
++    name = "MooseX-Getopt-0.74";
      src = fetchurl {
-       url = "mirror://cpan/authors/id/D/DB/DBURKE/${name}.tar.gz";
--      sha256 = "806a931d5a953255a0416978c39987a75e5cbe592a88d44a7b909f4f86888d5d";
-+      sha256 = "be2aeb5f5a9af1a96f0033508a569ca93ad19ad15dc7c6b998e6d7bc740c66f7";
+       url = "mirror://cpan/authors/id/E/ET/ETHER/${name}.tar.gz";
+-      sha256 = "a378411a061ed239554d2b7f86b2b82bf55f600901243a6ec3fd29557d171b2e";
++      sha256 = "1de0df3b431ebe9f3563bdf4569eacd7e07e865a8397f2a990d0cb57d4cb2c24";
      };
-     buildInputs = [ TestDeep TestSpec TestTrap ];
-     propagatedBuildInputs = [ Moose namespaceautoclean ];
+     buildInputs = [ ModuleBuildTiny MooseXStrictConstructor PathTiny TestDeep TestFatal TestNeeds TestTrap TestWarnings ];
+     propagatedBuildInputs = [ GetoptLongDescriptive MooseXRoleParameterized ];
