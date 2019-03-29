@@ -1,36 +1,39 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] [cpan2nix] perlPackages.EmailAddressList: 0.05 -> 0.06
-Date: Fri, 29 Mar 2019 04:32:28 +0000
-Message-ID: <58518.patch.1d24c8078d9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] [cpan2nix] perlPackages.GlibObjectIntrospection: 0.046 -> 0.047
+Date: Fri, 29 Mar 2019 04:32:29 +0000
+Message-ID: <58518.patch.0a205c31be63@nixpkgs.nixlore.dev>
 In-Reply-To: <58518@nixpkgs.nixlore.dev>
 References: <58518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/1d24c8078d9f1433847cdd5242b3dd5ae3abe8ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/0a205c31be63fbaf0b623d7a37cabdee58352dcf
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 12ba59967f61..3b2b91e1f6b2 100644
+index 3b2b91e1f6b2..f574f65b2178 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -4835,10 +4835,10 @@ let
+@@ -6393,13 +6393,12 @@ let
    };
  
-   EmailAddressList = buildPerlPackage {
--    name = "Email-Address-List-0.05";
-+    name = "Email-Address-List-0.06";
+   GlibObjectIntrospection = buildPerlPackage rec {
+-    name = "Glib-Object-Introspection-0.046";
++    name = "Glib-Object-Introspection-0.047";
      src = fetchurl {
--      url = mirror://cpan/authors/id/A/AL/ALEXMV/Email-Address-List-0.05.tar.gz;
--      sha256 = "705c23fc2163c2347ba0aea998450259f7b10577a368c6d310bd4e98b427a033";
-+      url = mirror://cpan/authors/id/B/BP/BPS/Email-Address-List-0.06.tar.gz;
-+      sha256 = "305b94c778011cee70d9f21514d92e985fa9dccbb84c64798f0c1f0b24eb870e";
+       url = "mirror://cpan/authors/id/X/XA/XAOC/${name}.tar.gz";
+-      sha256 = "1d3gl943p27gd42kxc1i9sp5z55gpgcslz1jvx7cxd6mflhdlck6";
++      sha256 = "1sk32pcv4ik3sniqbjrz8nlw7f2a76l87wx1rwdjypv6h9pjnrnk";
      };
-     buildInputs = [ JSON ];
-     propagatedBuildInputs = [ EmailAddress ];
+-    buildInputs = [ Glib ExtUtilsDepends ExtUtilsPkgConfig ];
+-    propagatedBuildInputs = [ pkgs.gobject-introspection ];
++    propagatedBuildInputs = [ pkgs.gobject-introspection Glib ];
+     meta = {
+       description = "Dynamically create Perl language bindings";
+       license = stdenv.lib.licenses.lgpl2Plus;
