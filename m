@@ -1,36 +1,31 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] [cpan2nix] perlPackages.AlienBuild: 1.49 -> 1.60
-Date: Fri, 29 Mar 2019 04:32:46 +0000
-Message-ID: <58518.patch.c84f39818b0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] [cpan2nix] perlPackages.LWPProtocolHttps: cleanup
+Date: Fri, 29 Mar 2019 04:32:47 +0000
+Message-ID: <58518.patch.a752bba6bf1c@nixpkgs.nixlore.dev>
 In-Reply-To: <58518@nixpkgs.nixlore.dev>
 References: <58518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/c84f39818b0d5e2ccebbdb1761d2647a623a9c20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/a752bba6bf1c28150ef4f2dc9dd7f66ff7d441f5
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 4643673b79e4..413d517a661c 100644
+index 413d517a661c..a9604c7e6b6f 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -109,10 +109,10 @@ let
-   };
- 
-   AlienBuild = buildPerlPackage {
--    name = "Alien-Build-1.49";
-+    name = "Alien-Build-1.60";
-     src = fetchurl {
--      url = mirror://cpan/authors/id/P/PL/PLICEASE/Alien-Build-1.49.tar.gz;
--      sha256 = "1wsg794pbqgywyfqdrwrsjcj5qgas3h72j4w2iph9ir6b93rb11p";
-+      url = mirror://cpan/authors/id/P/PL/PLICEASE/Alien-Build-1.60.tar.gz;
-+      sha256 = "0wzwi5l71sn0wrbjsikjlh2y7yn68m3hal8s9v43rc6w20q3z877";
+@@ -8893,7 +8893,7 @@ let
+       sha256 = "1rxrpwylfw1afah0nk96kgkwjbl2p1a7lwx50iipg8c4rx3cjb2j";
      };
-     propagatedBuildInputs = [ CaptureTiny FFICheckLib FileWhich Filechdir PathTiny ];
-     buildInputs = [ DevelHide PkgConfig Test2Suite ];
+     patches = [ ../development/perl-modules/lwp-protocol-https-cert-file.patch ];
+-    propagatedBuildInputs = [ IOSocketSSL LWP ];
++    propagatedBuildInputs = [ IOSocketSSL LWP MozillaCA ];
+     doCheck = false; # tries to connect to https://www.apache.org/.
+     meta = {
+       description = "Provide https support for LWP::UserAgent";
