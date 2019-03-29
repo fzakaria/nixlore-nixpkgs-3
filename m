@@ -1,12 +1,12 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] [cpan2nix] perlPackages.PlackMiddlewareSession: 0.30 -> 0.32
-Date: Fri, 29 Mar 2019 04:33:04 +0000
-Message-ID: <58518.patch.84b6ae67b6f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] [cpan2nix] perlPackages.CatalystRuntime: 5.90123 -> 5.90124
+Date: Fri, 29 Mar 2019 04:33:05 +0000
+Message-ID: <58518.patch.0ca8c7f2ee21@nixpkgs.nixlore.dev>
 In-Reply-To: <58518@nixpkgs.nixlore.dev>
 References: <58518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/84b6ae67b6f654af52962571b9bd50dea7a8cfb0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/0ca8c7f2ee21cea7a0445f5d70eef5a4fc0909cf
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 5f85a1e14c84..250509954342 100644
+index 250509954342..7bbbb1aef658 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -12415,10 +12415,10 @@ let
+@@ -1300,10 +1300,10 @@ let
    };
  
-   PlackMiddlewareSession = buildPerlModule rec {
--     name = "Plack-Middleware-Session-0.30";
-+     name = "Plack-Middleware-Session-0.32";
-      src = fetchurl {
--       url = mirror://cpan/authors/id/M/MI/MIYAGAWA/Plack-Middleware-Session-0.30.tar.gz;
--       sha256 = "0cwlhfj1644jq8axv4cghsqqjsx2y7hj7g0y5l179fcgmbp2ndzf";
-+       url = mirror://cpan/authors/id/M/MI/MIYAGAWA/Plack-Middleware-Session-0.32.tar.gz;
-+       sha256 = "00jnyclvggb4g7q6489x4x1sxfpxy9xyxrqkg2aqpn05fcqwfznp";
-      };
-      propagatedBuildInputs = [ DigestHMAC DigestSHA1 Plack ];
-      buildInputs = [ HTTPCookies LWP ModuleBuildTiny TestFatal TestRequires TestSharedFork TestTCP ];
+   CatalystRuntime = buildPerlPackage rec {
+-    name = "Catalyst-Runtime-5.90123";
++    name = "Catalyst-Runtime-5.90124";
+     src = fetchurl {
+-      url = mirror://cpan/authors/id/H/HA/HAARG/Catalyst-Runtime-5.90123.tar.gz;
+-      sha256 = "f4484409ee2f7e9dddf148e7509e7a3eaf4df0c22b97a94dddc2171909485f3b";
++      url = mirror://cpan/authors/id/J/JJ/JJNAPIORK/Catalyst-Runtime-5.90124.tar.gz;
++      sha256 = "2a60cbe7c1f6fec25f0e7fd3f66273386d73edb625748cc0d8c4f20e62983e00";
+     };
+     buildInputs = [ TestFatal TypeTiny ];
+     propagatedBuildInputs = [ CGISimple CGIStruct ClassC3AdoptNEXT DataDump HTTPBody ModulePluggable MooseXEmulateClassAccessorFast MooseXGetopt MooseXMethodAttributes MooseXRoleWithOverloading PathClass PerlIOutf8_strict PlackMiddlewareFixMissingBodyInRedirect PlackMiddlewareMethodOverride PlackMiddlewareRemoveRedundantBody PlackMiddlewareReverseProxy PlackTestExternalServer SafeIsa StringRewritePrefix TaskWeaken TextSimpleTable TreeSimpleVisitorFactory URIws ];
