@@ -1,16 +1,35 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clblas is not buildable
-Date: Fri, 29 Mar 2019 12:52:23 +0000
-Message-ID: <58427.c477986528@nixpkgs.nixlore.dev>
-In-Reply-To: <58427@nixpkgs.nixlore.dev>
-References: <58427@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [18.09] firefox: 66.0.1 -> 66.0.2, firefox-bin: 66.0.1 -> 66.0.2
+Date: Fri, 29 Mar 2019 12:56:39 +0000
+Message-ID: <58535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58427#issuecomment-477986528
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58535
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It broke with the update of gmock 1.8.0 -> 1.8.1:
-https://hydra.nixos.org/api/scmdiff?rev1=0a308534615dc3cbb37f3c9400323a9089083343&uri=https%3A%2F%2Fgithub.com%2FNixOS%2Fnixpkgs.git&rev2=a83d61b70864e7b539e129faa8842113b5a55716&branch=&type=git
+###### Motivation for this change
+
+Backport of #58155
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58535
+base-commit: 395a543f3605ea7c17797ad33fda0c251b802978
