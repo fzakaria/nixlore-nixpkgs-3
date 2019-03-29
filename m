@@ -1,46 +1,36 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] [cpan2nix] perlPackages.Clipboard: 0.13 -> 0.19
-Date: Fri, 29 Mar 2019 04:32:42 +0000
-Message-ID: <58518.patch.1d6194f079d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] [cpan2nix] perlPackages.PackageStash: 0.37 -> 0.38
+Date: Fri, 29 Mar 2019 04:32:43 +0000
+Message-ID: <58518.patch.8bdb006247fc@nixpkgs.nixlore.dev>
 In-Reply-To: <58518@nixpkgs.nixlore.dev>
 References: <58518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/1d6194f079d10760eb6c8be1bd89db1be3168e73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/8bdb006247fcdcfaf4916ffceae298a9b371812e
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 2edba4dd9f04..f1554caa86ec 100644
+index f1554caa86ec..7559a6d39282 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -2221,11 +2221,11 @@ let
-     };
+@@ -11735,10 +11735,10 @@ let
    };
  
--  Clipboard = buildPerlPackage {
--    name = "Clipboard-0.13";
-+  Clipboard = buildPerlModule {
-+    name = "Clipboard-0.19";
+   PackageStash = buildPerlPackage {
+-    name = "Package-Stash-0.37";
++    name = "Package-Stash-0.38";
      src = fetchurl {
--      url = mirror://cpan/authors/id/K/KI/KING/Clipboard-0.13.tar.gz;
--      sha256 = "eebf1c9cb2484be850abdae017147967cf47f8ccd99293771517674b0046ec8a";
-+      url = mirror://cpan/authors/id/S/SH/SHLOMIF/Clipboard-0.19.tar.gz;
-+      sha256 = "34b9dccac5d559b2b2769e5e315205c8292be2ff9f6e5333112a2377c69abbb3";
+-      url = mirror://cpan/authors/id/D/DO/DOY/Package-Stash-0.37.tar.gz;
+-      sha256 = "06ab05388f9130cd377c0e1d3e3bafeed6ef6a1e22104571a9e1d7bfac787b2c";
++      url = mirror://cpan/authors/id/E/ET/ETHER/Package-Stash-0.38.tar.gz;
++      sha256 = "c58ee8844df2dda38e3bf66fdf443439aaefaef1a33940edf2055f0afd223a7f";
      };
-     meta = {
-       description = "Clipboard - Copy and Paste with any OS";
-@@ -2237,6 +2237,7 @@ let
-     # Mac-Pasteboard-0.009.readme: 'NOTE that Mac OS X appears to restrict pasteboard access to processes that are logged in interactively.
-     #     Ssh sessions and cron jobs can not create the requisite pasteboard handles, giving coreFoundationUnknownErr (-4960)'
-     doCheck = !stdenv.isDarwin;
-+    propagatedBuildInputs = [ CGI URI ];
-   };
- 
- 
+     buildInputs = [ TestFatal TestRequires ];
+     propagatedBuildInputs = [ DistCheckConflicts ModuleImplementation ];
