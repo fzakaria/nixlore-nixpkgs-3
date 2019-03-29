@@ -1,36 +1,33 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] [cpan2nix] perlPackages.PackageStashXS: 0.28 -> 0.29
-Date: Fri, 29 Mar 2019 04:32:37 +0000
-Message-ID: <58518.patch.ba108ec2d42c@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] [cpan2nix] perlPackages.GooCanvas2: cleanup
+Date: Fri, 29 Mar 2019 04:32:38 +0000
+Message-ID: <58518.patch.d68e2f07e20f@nixpkgs.nixlore.dev>
 In-Reply-To: <58518@nixpkgs.nixlore.dev>
 References: <58518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/ba108ec2d42c77eeed59f05c9646bdd7660f6b92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/d68e2f07e20fa273331d94ceeefb976c4028e07a
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index ee3034f82f73..fb76e383d5a3 100644
+index fb76e383d5a3..2697c2833b1a 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -11748,10 +11748,10 @@ let
-   };
- 
-   PackageStashXS = buildPerlPackage {
--    name = "Package-Stash-XS-0.28";
-+    name = "Package-Stash-XS-0.29";
-     src = fetchurl {
--      url = mirror://cpan/authors/id/D/DO/DOY/Package-Stash-XS-0.28.tar.gz;
--      sha256 = "11nl69n8i56p91pd0ia44ip0vpv2cxwpbfakrv01vvv8az1cbn13";
-+      url = mirror://cpan/authors/id/E/ET/ETHER/Package-Stash-XS-0.29.tar.gz;
-+      sha256 = "1akqk10qxwk798qppajqbczwmhy4cs9g0lg961m3vq218slnnryk";
+@@ -6517,8 +6517,8 @@ let
+       url = "mirror://cpan/authors/id/P/PE/PERLMAX/${name}.tar.gz";
+       sha256 = "0l1vsvyv9hjxhsxrahq4h64axh7qmk50kiz2spa3s1hr7s3qfk72";
      };
-     buildInputs = [ TestFatal TestRequires ];
+-    buildInputs = [ pkgs.gtk3 GlibObjectIntrospection Glib ];
+-    propagatedBuildInputs = [ pkgs.goocanvas2 ];
++    buildInputs = [ pkgs.gtk3 ];
++    propagatedBuildInputs = [ pkgs.goocanvas2 Gtk3 ];
      meta = {
+       description = "Perl binding for GooCanvas2 widget using Glib::Object::Introspection";
+       license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
