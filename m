@@ -1,38 +1,35 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qownnotes: 19.3.0 -> 19.3.4
-Date: Fri, 29 Mar 2019 23:04:10 +0000
-Message-ID: <58561.patch.9a5cd6cdfb05@nixpkgs.nixlore.dev>
-In-Reply-To: <58561@nixpkgs.nixlore.dev>
-References: <58561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ttyplot: 1.1 -> 1.2
+Date: Fri, 29 Mar 2019 23:04:57 +0000
+Message-ID: <58562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58561/commits/9a5cd6cdfb05460bccd1d9f320ef4f9dbd727990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58562
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/qownnotes/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/office/qownnotes/default.nix b/pkgs/applications/office/qownnotes/default.nix
-index f28c49ce4dd7..7c72c03edca1 100644
---- a/pkgs/applications/office/qownnotes/default.nix
-+++ b/pkgs/applications/office/qownnotes/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "qownnotes";
--  version = "19.3.0";
-+  version = "19.3.4";
- 
-   src = fetchurl {
-     url = "https://download.tuxfamily.org/${pname}/src/${pname}-${version}.tar.xz";
-     # Can grab official version like so:
-     # $ curl https://download.tuxfamily.org/qownnotes/src/qownnotes-19.1.8.tar.xz.sha256
--    sha256 = "09265d9xgqmdw3fbf94fj2irgq2dp2jhkfd2kq33axfzgpm85bdz";
-+    sha256 = "4e2d25acf596ed3a759b298e39f6f8bea001c0625e143616bf97560913d7f86f";
-   };
- 
-   nativeBuildInputs = [ qmake qttools ];
+bump! :)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58562
+base-commit: 158bc85918af0493274432accbc73f22d2b98de6
