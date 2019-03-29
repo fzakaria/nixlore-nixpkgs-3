@@ -1,15 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] patchelf: fix golang support
-Date: Fri, 29 Mar 2019 00:02:31 +0000
-Message-ID: <57656.c477814582@nixpkgs.nixlore.dev>
-In-Reply-To: <57656@nixpkgs.nixlore.dev>
-References: <57656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRustCrate: use $NIX_BUILD_CORES for each of the crates
+Date: Fri, 29 Mar 2019 00:36:13 +0000
+Message-ID: <57936.c477820899@nixpkgs.nixlore.dev>
+In-Reply-To: <57936@nixpkgs.nixlore.dev>
+References: <57936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57656#issuecomment-477814582
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57936#issuecomment-477820899
+X-GitHub-Login: P-E-Meunier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That being said, I don't think we should necessarily switch to latest for release branches, that may make use of a fix for golang. So if you think a backport would be acceptable in release branches, please tell me so, I will then propose separate PRs.
+Ok, this is more clever and subtle than how I usually use Nix. So, indeed setting the variable to `$NIX_BUILD_CORES` seems the only reasonable thing to do, I agree 100%.
