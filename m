@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "bignaux" <bignaux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot change system date
-Date: Fri, 29 Mar 2019 23:12:54 +0000
-Message-ID: <58555.c478176533@nixpkgs.nixlore.dev>
-In-Reply-To: <58555@nixpkgs.nixlore.dev>
-References: <58555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poedit: 1.5.7 -> 2.2.1
+Date: Fri, 29 Mar 2019 23:27:56 +0000
+Message-ID: <58367.c478178882@nixpkgs.nixlore.dev>
+In-Reply-To: <58367@nixpkgs.nixlore.dev>
+References: <58367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58555#issuecomment-478176533
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58367#issuecomment-478178882
+X-GitHub-Login: bignaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Heh, now I'm not sure what I expected, because it doesn't make sense to set the date from a NixOS config. I guess for a permanent solution you'll just have to disable that service.
+Not really, need cdl2 (an old framework https://github.com/CLD2Owners/cld2/ )  and cpptest from microsoft, to get such a poedit "pro" ( https://poedit.net/purchase ) that is not cheap and not testable for me. Really i don't care about this warning, i've used it on gscrabble, that's worked at least better than our 2013 build. Perfect is the enemy of good .
