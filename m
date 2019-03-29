@@ -1,15 +1,15 @@
-From: "feijoas" <feijoas@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flat-remix-icon-theme: init at 20191018
-Date: Fri, 29 Mar 2019 19:20:04 +0000
-Message-ID: <57659.c478119439@nixpkgs.nixlore.dev>
-In-Reply-To: <57659@nixpkgs.nixlore.dev>
-References: <57659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpptest: 1.1.2 -> 2.0.0
+Date: Fri, 29 Mar 2019 19:23:49 +0000
+Message-ID: <58021.merged.1553887429@nixpkgs.nixlore.dev>
+In-Reply-To: <58021@nixpkgs.nixlore.dev>
+References: <58021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57659#issuecomment-478119439
-X-GitHub-Login: feijoas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58021
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changed the order of commits.
+Merged into master as a8552f46e89f729eaa3a12ddd46ce0f962ab4e01.
