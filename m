@@ -1,17 +1,17 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] postgresql: Move socket dir to /run/postgresql
-Date: Fri, 29 Mar 2019 18:59:59 +0000
-Message-ID: <57677.c478113312@nixpkgs.nixlore.dev>
-In-Reply-To: <57677@nixpkgs.nixlore.dev>
-References: <57677@nixpkgs.nixlore.dev>
+Subject: Re: libreoffice-6.1.5.2 is broken (fails to open any files)
+Date: Fri, 29 Mar 2019 19:02:17 +0000
+Message-ID: <57957.c478114074@nixpkgs.nixlore.dev>
+In-Reply-To: <57957@nixpkgs.nixlore.dev>
+References: <57957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57677#issuecomment-478113312
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57957#issuecomment-478114074
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just see it as regression - previously it was possible to do `pg_ctl -D ... start` and `psql`, but now you have specify socket directory both for server and client. It was useful...
+Well, I think the `env -i …` invocation I provided is the optimal environment for test.
 
-Probably the best approach would be to patch postgres server to create socket in `unix_socket_dir`, and if it is not set, then create in `/run/user/$(id -u)`, and if it doesn't exist, then use `/run/postgresql`. And implement same search logic for `psql` - first search in host argument/PGHOST, and if not specified, then in `/run/user/$(id -u)`, if not found then search in `/run/postgresql`. This would still require Nix to allow `/run` directory and require setup hook for postgresql, to make things flawless.
+I am a bit lost: if you use that kind of `env` , with and without `-i`, from your normal user and from a fresh one — how GUI behaves? Your table seems to be just about `$LANG` without `$LOCALE_ARCHIVE`, and I think Nix-packaged `glibc` more or less requires the latter variable.
