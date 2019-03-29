@@ -1,31 +1,41 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] [cpan2nix] perlPackages.MaxMindDBReaderXS: cleanup
-Date: Fri, 29 Mar 2019 04:33:01 +0000
-Message-ID: <58518.patch.27fdc8a45888@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] [cpan2nix] perlPackages.AppSqitch: 0.9998 -> 0.9999
+Date: Fri, 29 Mar 2019 04:33:02 +0000
+Message-ID: <58518.patch.85a0f1406a0b@nixpkgs.nixlore.dev>
 In-Reply-To: <58518@nixpkgs.nixlore.dev>
 References: <58518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/27fdc8a45888be61194bc4590ac2bd28161f8369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/85a0f1406a0b98f1fa5932ee55313056e2e6e6b0
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/perl-packages.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 029c2c55bd4e..b1e46facef6c 100644
+index b1e46facef6c..0ba27c9eb62e 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -9386,7 +9386,7 @@ let
-       url = mirror://cpan/authors/id/M/MA/MAXMIND/MaxMind-DB-Reader-XS-1.000007.tar.gz;
-       sha256 = "1wg1x1pqamapfhn6rbffqipncgs15k99q34agdamv76i6782ny8r";
+@@ -413,14 +413,14 @@ let
+   };
+ 
+   AppSqitch = buildPerlModule rec {
+-    version = "0.9998";
++    version = "0.9999";
+     name = "App-Sqitch-${version}";
+     src = fetchurl {
+       url = "mirror://cpan/authors/id/D/DW/DWHEELER/${name}.tar.gz";
+-      sha256 = "5539f15c0e26ad3595e658e2c21481b0748cc89f6dca0a6ded1fdc62f88c8a5a";
++      sha256 = "f5bfa80206738ab8a70358a3b0557661c7459e11ec07dece23ecafa1f34372b3";
      };
--    propagatedBuildInputs = [ MathInt128 MaxMindDBReader pkgs.libmaxminddb ];
-+    propagatedBuildInputs = [ pkgs.libmaxminddb MathInt128 MaxMindDBReader ];
-     buildInputs = [ NetWorks PathClass TestFatal TestNumberDelta TestRequires ];
+-    buildInputs = [ CaptureTiny TestDeep TestDir TestException TestFile TestFileContents TestMockModule TestNoWarnings ];
+-    propagatedBuildInputs = [ Clone ConfigGitLike DBI DateTime EncodeLocale FileHomeDir HashMerge IOPager IPCRun3 IPCSystemSimple ListMoreUtils PathClass PerlIOutf8_strict StringFormatter StringShellQuote TemplateTiny Throwable TypeTiny URIdb libintl_perl ];
++    buildInputs = [ CaptureTiny IOPager TestDeep TestDir TestException TestFile TestFileContents TestMockModule TestNoWarnings TestWarn ];
++    propagatedBuildInputs = [ Clone ConfigGitLike DBI DateTime EncodeLocale FileHomeDir HashMerge IPCRun3 IPCSystemSimple ListMoreUtils PathClass PerlIOutf8_strict StringFormatter StringShellQuote TemplateTiny Throwable TypeTiny URIdb libintl_perl ];
+     doCheck = false;  # Can't find home directory.
      meta = {
-       description = "Fast XS implementation of MaxMind DB reader";
+       homepage = https://sqitch.org/;
