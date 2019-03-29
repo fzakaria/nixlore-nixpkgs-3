@@ -1,15 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Remove a bunch of old option renames
-Date: Fri, 29 Mar 2019 23:48:26 +0000
-Message-ID: <58420.merged.1553903306@nixpkgs.nixlore.dev>
-In-Reply-To: <58420@nixpkgs.nixlore.dev>
-References: <58420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] weston: 5.0.0 -> 6.0.0
+Date: Fri, 29 Mar 2019 23:49:13 +0000
+Message-ID: <58522.rc270601581@nixpkgs.nixlore.dev>
+In-Reply-To: <58522.patch.976b37d11086@nixpkgs.nixlore.dev>
+References: <58522@nixpkgs.nixlore.dev> <58522.patch.976b37d11086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58420
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58522#discussion_r270601581
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a6abf97e0535bdbb8d26fa1666a3db1c0b269a00.
+> diff --git a/pkgs/applications/window-managers/weston/default.nix b/pkgs/applications/window-managers/weston/default.nix
+> @@ -1,42 +1,47 @@
+> [...]
+> -    ++ stdenv.lib.optional (vaapi != null) "--enable-vaapi-recorder"
+> +  mesonFlags= [
+> +    "-Dbackend-x11=true"
+> +    "-Dbackend-drm=true"
+> +    "-Dbackend-wayland=true"
+> +    "-Dbackend-headless=true"
+> +    "-Dbackend-fbdev=true"
+> +    "-Dbackend-rdp=${if freerdp == null then "true" else "false"}"
+
+This seems to be accidentally swapped.
