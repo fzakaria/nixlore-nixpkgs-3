@@ -1,12 +1,12 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] [cpan2nix] perlPackages.JSON: 4.00 -> 4.02
-Date: Fri, 29 Mar 2019 04:31:43 +0000
-Message-ID: <58518.patch.28f801d1024d@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] [cpan2nix] perlPackages.AppFatPacker: 0.010007 -> 0.010008
+Date: Fri, 29 Mar 2019 04:31:44 +0000
+Message-ID: <58518.patch.50fc74db26fc@nixpkgs.nixlore.dev>
 In-Reply-To: <58518@nixpkgs.nixlore.dev>
 References: <58518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/28f801d1024d3adfd0bc7986a8c579ba0b78d91d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/50fc74db26fc1372ec3c215764a097112c4f7500
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 681650b70004..39b6e7aa0cf6 100644
+index 39b6e7aa0cf6..30cdd8c5e793 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -8007,10 +8007,10 @@ let
+@@ -353,10 +353,10 @@ let
    };
  
-   JSON = buildPerlPackage {
--    name = "JSON-4.00";
-+    name = "JSON-4.02";
-     src = fetchurl {
--      url = mirror://cpan/authors/id/I/IS/ISHIGAKI/JSON-4.00.tar.gz;
--      sha256 = "0s0h3a1y74851fgvrhq3qv8kw1z1ccwzz1ghn6vh91l7fl81znn4";
-+      url = mirror://cpan/authors/id/I/IS/ISHIGAKI/JSON-4.02.tar.gz;
-+      sha256 = "0z32x2lijij28c9fhmzgxc41i9nw24fyvd2a8ajs5zw9b9sqhjj4";
-     };
-     # Do not abort cross-compilation on failure to load native JSON module into host perl
-     preConfigure = stdenv.lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
+   AppFatPacker = buildPerlPackage rec {
+-     name = "App-FatPacker-0.010007";
++     name = "App-FatPacker-0.010008";
+      src = fetchurl {
+-       url = mirror://cpan/authors/id/M/MS/MSTROUT/App-FatPacker-0.010007.tar.gz;
+-       sha256 = "1g9nff9fdg7dvja0ix2yv32w5xcj963ybcf7x22j61g6r81845fi";
++       url = mirror://cpan/authors/id/M/MS/MSTROUT/App-FatPacker-0.010008.tar.gz;
++       sha256 = "1kzcbpsf1p7ww45d9fl2w0nfn5jj5pz0r0c649c1lrj5r1nv778j";
+      };
+      meta = {
+        description = "pack your dependencies onto your script file";
