@@ -1,36 +1,35 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] [cpan2nix] perlPackages.Inline: 0.80 -> 0.81
-Date: Fri, 29 Mar 2019 04:32:26 +0000
-Message-ID: <58518.patch.65caf9eebc88@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] [cpan2nix] perlPackages.DevelPatchPerl: 1.52 -> 1.56
+Date: Fri, 29 Mar 2019 04:32:27 +0000
+Message-ID: <58518.patch.d6f32f9b6bca@nixpkgs.nixlore.dev>
 In-Reply-To: <58518@nixpkgs.nixlore.dev>
 References: <58518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/65caf9eebc88a476627f0ff08f9bd7fea8ff0205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/d6f32f9b6bcab47ab4079368d7c8dd217e5ef933
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index f7d458c2deef..dd7266eca96b 100644
+index dd7266eca96b..12ba59967f61 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -7904,10 +7904,10 @@ let
+@@ -3950,10 +3950,10 @@ let
    };
  
-   Inline = buildPerlPackage rec {
--    name = "Inline-0.80";
-+    name = "Inline-0.81";
+   DevelPatchPerl = buildPerlPackage rec {
+-    name = "Devel-PatchPerl-1.52";
++    name = "Devel-PatchPerl-1.56";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/I/IN/INGY/${name}.tar.gz";
--      sha256 = "7e2bd984b1ebd43e336b937896463f2c6cb682c956cbd2c311a464363d2ccef6";
-+      url = mirror://cpan/authors/id/T/TI/TINITA/Inline-0.81.tar.gz;
-+      sha256 = "1f973868dcca56a3a99b25d253fa18bf2d53670f8bbfa498261267647707b1e3";
+       url = "mirror://cpan/authors/id/B/BI/BINGOS/${name}.tar.gz";
+-      sha256 = "0iynq3sgxyidr8d6x0gb1yk5nvzr7xmyslk2bs8hkp9sbxpznsaf";
++      sha256 = "1b97a6b82qh1dsv13rgxyiv4lffp360crgc9wiq3pyj0zr13nfc2";
      };
-     buildInputs = [ TestWarn ];
+     propagatedBuildInputs = [ Filepushd ModulePluggable ];
      meta = {
