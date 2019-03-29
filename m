@@ -1,45 +1,41 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] inter,inter-ui: keep font name the same for attributes, split off
-Date: Fri, 29 Mar 2019 07:30:37 +0000
-Message-ID: <58520@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] Revert "inter(-ui): 3.3 -> 3.4"
+Date: Fri, 29 Mar 2019 07:30:38 +0000
+Message-ID: <58520.patch.dfeaf5e3165e@nixpkgs.nixlore.dev>
+In-Reply-To: <58520@nixpkgs.nixlore.dev>
+References: <58520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58520/commits/dfeaf5e3165ef1dee2af34f2f2fc45b68ee524ee
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Feedback please! This is one solution to the problem,
-but since it's a small amount of work wanted an actual PR
-and so if we like it it's easy to proceed.
-
-###### Motivation for this change
-
-https://github.com/NixOS/nixpkgs/pull/57605#issuecomment-477874093
-
-From upstream repository activity, it appears they're working
-to be included in google fonts?
-However I'm not sure it's worth "waiting" on that,
-and it's nice to have the font you wnt directly sometimes
-instead of the big bundle :).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This reverts commit 4d7a9732336aeffa2772d2840598eb3e8ef599cf.
 ---
+ pkgs/data/fonts/inter-ui/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58520
-base-commit: b58387e913210b3beb29263c0adfb9a1ec5325ea
+diff --git a/pkgs/data/fonts/inter-ui/default.nix b/pkgs/data/fonts/inter-ui/default.nix
+index c7bcebcf5b25..81d392982eec 100644
+--- a/pkgs/data/fonts/inter-ui/default.nix
++++ b/pkgs/data/fonts/inter-ui/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchzip }:
+ 
+ let
+-  version = "3.4";
++  version = "3.3";
+ in fetchzip {
+   name = "inter-${version}";
+ 
+@@ -12,7 +12,7 @@ in fetchzip {
+     unzip -j $downloadedFile \*.otf -d $out/share/fonts/opentype
+   '';
+ 
+-  sha256 = "1dl4zc1a5dl9xkg094zmzy6bk7gms8vhsiln58ix7sffzcf3pri8";
++  sha256 = "17fv33ryvbla4f4mfgw7m7gjlwyjlni90a8gpb7jws1qzn0vgazg";
+ 
+   meta = with stdenv.lib; {
+     homepage = https://rsms.me/inter/;
