@@ -1,12 +1,12 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] [cpan2nix] perlPackages.TextTemplate: 1.53 -> 1.55
-Date: Fri, 29 Mar 2019 04:32:34 +0000
-Message-ID: <58518.patch.681473719fb5@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] [cpan2nix] perlPackages.PodMarkdownGithub: 0.03 -> 0.04
+Date: Fri, 29 Mar 2019 04:32:35 +0000
+Message-ID: <58518.patch.42c686d1bd2c@nixpkgs.nixlore.dev>
 In-Reply-To: <58518@nixpkgs.nixlore.dev>
 References: <58518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/681473719fb5ef2fe3b15335284a7e6fb843b404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/42c686d1bd2c48915c56f309958187cb72f3861f
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index d187e64814a9..b9b835c4363d 100644
+index b9b835c4363d..2ae3f273e5b8 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -16350,10 +16350,10 @@ let
+@@ -12937,10 +12937,10 @@ let
    };
  
-   TextTemplate = buildPerlPackage {
--    name = "Text-Template-1.53";
-+    name = "Text-Template-1.55";
-     src = fetchurl {
--      url = mirror://cpan/authors/id/M/MS/MSCHOUT/Text-Template-1.53.tar.gz;
--      sha256 = "ae221cbba2b27967a12bda3f531547e897eb38ae0a92c084607fd5a6a8085bc4";
-+      url = mirror://cpan/authors/id/M/MS/MSCHOUT/Text-Template-1.55.tar.gz;
-+      sha256 = "a4948be945250c17f9f0aaee56cc79b3195dcebcb75215b55d6ed1ca2b02f18b";
-     };
-     buildInputs = [ TestMoreUTF8 TestWarnings ];
-   };
+   PodMarkdownGithub = buildPerlPackage rec {
+-     name = "Pod-Markdown-Github-0.03";
++     name = "Pod-Markdown-Github-0.04";
+      src = fetchurl {
+-       url = mirror://cpan/authors/id/M/MI/MINIMAL/Pod-Markdown-Github-0.03.tar.gz;
+-       sha256 = "0y555pb78j0lz24kdgiwkmk1vcv4lg3a3mvnw9vm2qqnkp7p0nag";
++       url = mirror://cpan/authors/id/M/MI/MINIMAL/Pod-Markdown-Github-0.04.tar.gz;
++       sha256 = "04y67c50hpf1vb9cwsza3fbj4rshdqa47vi3zcj4kkjckh02yzmk";
+      };
+      propagatedBuildInputs = [ PodMarkdown ];
+      buildInputs = [ TestDifferences ];
