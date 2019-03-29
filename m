@@ -1,35 +1,56 @@
-From: "herrwiese" <herrwiese@users.noreply.github.com>
+From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nextcloud: Cherry-pick nginx recommendations to 19.03
-Date: Fri, 29 Mar 2019 13:41:39 +0000
-Message-ID: <58539@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nextcloud: fix escapings and ocm-provider
+Date: Fri, 29 Mar 2019 13:41:40 +0000
+Message-ID: <58539.patch.df8fa2c415df@nixpkgs.nixlore.dev>
+In-Reply-To: <58539@nixpkgs.nixlore.dev>
+References: <58539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58539/commits/df8fa2c415dfe0f104d1acd4d533ab0666452692
 X-GitHub-Login: herrwiese
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This is already present in master, but didn't find its way into 19.03 release yet, which is kind of annoying as it keeps Nextcloud issueing a warning in Settings->Administration Overview, 'Your web server is not properly set up to resolve "/ocm-provider".'
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 415b92765351aa44a698c866c2eb5a3dd60c036c)
 ---
+ nixos/modules/services/web-apps/nextcloud.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58539
-base-commit: 72ad1ebda9e00d43897898c20e4d2ce66066c611
+diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+index 498e3fdb23af..5ad241ace5c8 100644
+--- a/nixos/modules/services/web-apps/nextcloud.nix
++++ b/nixos/modules/services/web-apps/nextcloud.nix
+@@ -427,19 +427,19 @@ in {
+                 priority = 210;
+                 extraConfig = "return 301 $scheme://$host/remote.php/dav;";
+               };
+-              "~ ^/(?:build|tests|config|lib|3rdparty|templates|data)/" = {
++              "~ ^\\/(?:build|tests|config|lib|3rdparty|templates|data)\\/" = {
+                 priority = 300;
+                 extraConfig = "deny all;";
+               };
+-              "~ ^/(?:\\.|autotest|occ|issue|indie|db_|console)" = {
++              "~ ^\\/(?:\\.|autotest|occ|issue|indie|db_|console)" = {
+                 priority = 300;
+                 extraConfig = "deny all;";
+               };
+-              "~ ^/(?:index|remote|public|cron|core/ajax/update|status|ocs/v[12]|updater/.+|ocs-provider/.+)\\.php(?:$|/)" = {
++              "~ ^\\/(?:index|remote|public|cron|core/ajax\\/update|status|ocs\\/v[12]|updater\\/.+|ocs-provider\\/.+|ocm-provider\\/.+)\\.php(?:$|\\/)" = {
+                 priority = 500;
+                 extraConfig = ''
+                   include ${config.services.nginx.package}/conf/fastcgi.conf;
+-                  fastcgi_split_path_info ^(.+\.php)(/.*)$;
++                  fastcgi_split_path_info ^(.+\.php)(\\/.*)$;
+                   fastcgi_param PATH_INFO $fastcgi_path_info;
+                   fastcgi_param HTTPS ${if cfg.https then "on" else "off"};
+                   fastcgi_param modHeadersAvailable true;
+@@ -450,7 +450,7 @@ in {
+                   fastcgi_read_timeout 120s;
+                 '';
+               };
+-              "~ ^/(?:updater|ocs-provider|ocm-provider)(?:$|\/)".extraConfig = ''
++              "~ ^\\/(?:updater|ocs-provider|ocm-provider)(?:$|\\/)".extraConfig = ''
+                 try_files $uri/ =404;
+                 index index.php;
+               '';
