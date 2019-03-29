@@ -1,12 +1,12 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] [cpan2nix] perlPackages.FileWhich: 1.22 -> 1.23
-Date: Fri, 29 Mar 2019 04:31:55 +0000
-Message-ID: <58518.patch.78784634858b@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] [cpan2nix] perlPackages.Imager: 1.007 -> 1.010
+Date: Fri, 29 Mar 2019 04:31:56 +0000
+Message-ID: <58518.patch.c1d12dfe7fbb@nixpkgs.nixlore.dev>
 In-Reply-To: <58518@nixpkgs.nixlore.dev>
 References: <58518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/78784634858bf031c3a08878b7b05b2044fef4e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/c1d12dfe7fbb4a7801c176530e10f50952c30790
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,19 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 98838f792776..bea7a7ee27df 100644
+index bea7a7ee27df..f50e1521cd6e 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -6105,10 +6105,10 @@ let
+@@ -7437,10 +7437,10 @@ let
    };
  
-   FileWhich = buildPerlPackage rec {
--    name = "File-Which-1.22";
-+    name = "File-Which-1.23";
+   Imager = buildPerlPackage rec {
+-    name = "Imager-1.007";
++    name = "Imager-1.010";
      src = fetchurl {
-       url = "mirror://cpan/authors/id/P/PL/PLICEASE/${name}.tar.gz";
--      sha256 = "e8a8ffcf96868c6879e82645db4ff9ef00c2d8a286fed21971e7280f52cf0dd4";
-+      sha256 = "b79dc2244b2d97b6f27167fc3b7799ef61a179040f3abd76ce1e0a3b0bc4e078";
+       url = "mirror://cpan/authors/id/T/TO/TONYC/${name}.tar.gz";
+-      sha256 = "adc12651e53e9226eb05482bf5f6faf77703af036fb922bc8c3f077f25b98d63";
++      sha256 = "fc22e3e302f139d74a98d8068ccddfd92166141ddd4ca5c40f102070bcd7a3c7";
      };
-     meta = {
-       homepage = http://perl.wdlabs.com/File-Which;
+     buildInputs = [ pkgs.freetype pkgs.fontconfig pkgs.libjpeg pkgs.libpng ];
+     makeMakerFlags = "--incpath ${pkgs.libjpeg.dev}/include --libpath ${pkgs.libjpeg.out}/lib --incpath ${pkgs.libpng.dev}/include --libpath ${pkgs.libpng.out}/lib";
