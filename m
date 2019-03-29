@@ -1,36 +1,37 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] [cpan2nix] perlPackages.TestWWWMechanizeCatalyst: 0.60 -> 0.62
-Date: Fri, 29 Mar 2019 04:33:06 +0000
-Message-ID: <58518.patch.fff3cb9d7267@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] perlPackages.Clipboard: fix build
+Date: Fri, 29 Mar 2019 04:33:07 +0000
+Message-ID: <58518.patch.ae3622df60fd@nixpkgs.nixlore.dev>
 In-Reply-To: <58518@nixpkgs.nixlore.dev>
 References: <58518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/fff3cb9d7267266f42c164a36fd42f804b4a81d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/ae3622df60fd37b383bd8f7d69b7b664b612800b
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 7bbbb1aef658..54d1d3352a5e 100644
+index 54d1d3352a5e..e409895e8dad 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -15951,10 +15951,10 @@ let
+@@ -2231,13 +2231,12 @@ let
+       description = "Clipboard - Copy and Paste with any OS";
+       license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
+     };
+-    propagatedBuildInputs = stdenv.lib.optional stdenv.isDarwin MacPasteboard;
++    propagatedBuildInputs = [ CGI URI ] ++ stdenv.lib.optional stdenv.isDarwin MacPasteboard;
+     # Disable test on darwin because MacPasteboard fails when not logged in interactively.
+     # Mac OS error -4960 (coreFoundationUnknownErr): The unknown error at lib/Clipboard/MacPasteboard.pm line 3.
+     # Mac-Pasteboard-0.009.readme: 'NOTE that Mac OS X appears to restrict pasteboard access to processes that are logged in interactively.
+     #     Ssh sessions and cron jobs can not create the requisite pasteboard handles, giving coreFoundationUnknownErr (-4960)'
+     doCheck = !stdenv.isDarwin;
+-    propagatedBuildInputs = [ CGI URI ];
    };
  
-   TestWWWMechanizeCatalyst = buildPerlPackage rec {
--    name = "Test-WWW-Mechanize-Catalyst-0.60";
-+    name = "Test-WWW-Mechanize-Catalyst-0.62";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/J/JJ/JJNAPIORK/${name}.tar.gz";
--      sha256 = "0nhhfrrai3ndziz873vpa1j0vljjnib4wqafd6yyvkf58ad7v0lv";
-+      url = mirror://cpan/authors/id/M/MS/MSTROUT/Test-WWW-Mechanize-Catalyst-0.62.tar.gz;
-+      sha256 = "1cdc2q16vs6fb335pzaislz2rx1ph9acaxyp7v5hv9xbwwddwfqq";
-     };
-     doCheck = false; # listens on an external port
-     propagatedBuildInputs = [ CatalystRuntime WWWMechanize ];
+ 
