@@ -1,42 +1,37 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] inter: 3.3 -> 3.5
-Date: Fri, 29 Mar 2019 07:30:41 +0000
-Message-ID: <58520.patch.0741927c3a97@nixpkgs.nixlore.dev>
-In-Reply-To: <58520@nixpkgs.nixlore.dev>
-References: <58520@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cmocka: 1.1.3 -> 1.1.5
+Date: Fri, 29 Mar 2019 07:31:14 +0000
+Message-ID: <58521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58520/commits/0741927c3a9714de27f84c56700cac95c8640465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58521
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/rsms/inter/releases/tag/v3.5
-https://github.com/rsms/inter/releases/tag/v3.4
----
- pkgs/data/fonts/inter/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/data/fonts/inter/default.nix b/pkgs/data/fonts/inter/default.nix
-index 81d392982eec..8973eae1464a 100644
---- a/pkgs/data/fonts/inter/default.nix
-+++ b/pkgs/data/fonts/inter/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchzip }:
- 
- let
--  version = "3.3";
-+  version = "3.5";
- in fetchzip {
-   name = "inter-${version}";
- 
-@@ -12,7 +12,7 @@ in fetchzip {
-     unzip -j $downloadedFile \*.otf -d $out/share/fonts/opentype
-   '';
- 
--  sha256 = "17fv33ryvbla4f4mfgw7m7gjlwyjlni90a8gpb7jws1qzn0vgazg";
-+  sha256 = "0zqixzzbb3n1j4jvpjm0hlxc32j53hgq4j078gihjkhgvjhsklf2";
- 
-   meta = with stdenv.lib; {
-     homepage = https://rsms.me/inter/;
+https://gitlab.com/cmocka/cmocka/tags/cmocka-1.1.5
+slightly more descriptive note about the release
+on https://cmocka.org but not easy to link.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58521
+base-commit: dcf40f7c24eec1160e6433b6644d3e2dd268e417
