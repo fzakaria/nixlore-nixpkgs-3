@@ -1,23 +1,33 @@
 From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [SECURITY] ghostscript: 2 -dSAFER bypass: CVE-2019-3835 & CVE-2019-3838
-Date: Fri, 29 Mar 2019 07:38:14 +0000
-Message-ID: <58089.c477899534@nixpkgs.nixlore.dev>
-In-Reply-To: <58089@nixpkgs.nixlore.dev>
-References: <58089@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trilium: 0.30.4 -> 0.30.6
+Date: Fri, 29 Mar 2019 07:44:28 +0000
+Message-ID: <58523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58089#issuecomment-477899534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58523
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!! :sparkle:
+###### Motivation for this change
 
-On Thu, 28 Mar 2019 15:29:42 -0700, Florian Klink <notifications@github.com> wrote:
-> Closed #58089 via #58314.
->
-> --
-> You are receiving this because you authored the thread.
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/issues/58089#event-2237770520Non-text part: text/html
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58523
+base-commit: dcf40f7c24eec1160e6433b6644d3e2dd268e417
