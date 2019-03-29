@@ -1,35 +1,38 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ttyplot: 1.1 -> 1.2
-Date: Fri, 29 Mar 2019 23:04:57 +0000
-Message-ID: <58562@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ttyplot: 1.1 -> 1.2
+Date: Fri, 29 Mar 2019 23:04:58 +0000
+Message-ID: <58562.patch.53cad684039f@nixpkgs.nixlore.dev>
+In-Reply-To: <58562@nixpkgs.nixlore.dev>
+References: <58562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58562/commits/53cad684039f84bc3bd200273a87772814ac874b
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-bump! :)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/ttyplot/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58562
-base-commit: 158bc85918af0493274432accbc73f22d2b98de6
+diff --git a/pkgs/tools/misc/ttyplot/default.nix b/pkgs/tools/misc/ttyplot/default.nix
+index d82c7dda96a4..53a0e0a2992b 100644
+--- a/pkgs/tools/misc/ttyplot/default.nix
++++ b/pkgs/tools/misc/ttyplot/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "ttyplot-${version}";
+-  version = "1.1";
++  version = "1.2";
+ 
+   src = fetchFromGitHub {
+     owner = "tenox7";
+     repo = "ttyplot";
+     rev = version;
+-    sha256 = "0icv40fmf8z3a00csjh4c4svq3y6s6j70jgxjd6zqlxyks9wj7mr";
++    sha256 = "1xaqzm71w2n0q532wpa3w818mvjvch3h34m2aq7pldkyk09frjxh";
+   };
+ 
+   buildInputs = [ ncurses ];
