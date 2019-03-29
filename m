@@ -1,35 +1,36 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] [cpan2nix] perlPackages.TermReadLineGnu: 1.35 -> 1.36
-Date: Fri, 29 Mar 2019 04:32:06 +0000
-Message-ID: <58518.patch.bcfb54c75483@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] [cpan2nix] perlPackages.TestPortabilityFiles: 0.09 -> 0.10
+Date: Fri, 29 Mar 2019 04:32:07 +0000
+Message-ID: <58518.patch.a4353d73450c@nixpkgs.nixlore.dev>
 In-Reply-To: <58518@nixpkgs.nixlore.dev>
 References: <58518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/bcfb54c75483d51ecfff83e15d74adddc88a2165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/a4353d73450c6ba886cafbbcf7dbecf6226cdcb1
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index dcc2eab5c43f..0d21536529b2 100644
+index 0d21536529b2..1b62a476c501 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -14602,10 +14602,10 @@ let
+@@ -15515,10 +15515,10 @@ let
    };
  
-   TermReadLineGnu = buildPerlPackage rec {
--    name = "Term-ReadLine-Gnu-1.35";
-+    name = "Term-ReadLine-Gnu-1.36";
+   TestPortabilityFiles = buildPerlPackage {
+-    name = "Test-Portability-Files-0.09";
++    name = "Test-Portability-Files-0.10";
      src = fetchurl {
-       url = "mirror://cpan/authors/id/H/HA/HAYASHI/${name}.tar.gz";
--      sha256 = "575d32d4ab67cd656f314e8d0ee3d45d2491078f3b2421e520c4273e92eb9125";
-+      sha256 = "9a08f7a4013c9b865541c10dbba1210779eb9128b961250b746d26702bab6925";
+-      url = mirror://cpan/authors/id/A/AB/ABRAXXA/Test-Portability-Files-0.09.tar.gz;
+-      sha256 = "16d31fa941af1a79faec0192e09880cb19225cde649c03d2e3ceda9b455a621c";
++      url = mirror://cpan/authors/id/A/AB/ABRAXXA/Test-Portability-Files-0.10.tar.gz;
++      sha256 = "08e4b432492dc1b44b55d5db57952eb76379c7f434ee8f16aca64d491f401a16";
      };
-     buildInputs = [ pkgs.readline pkgs.ncurses ];
-     NIX_CFLAGS_LINK = "-lreadline -lncursesw";
+     meta = {
+       description = "Check file names portability";
