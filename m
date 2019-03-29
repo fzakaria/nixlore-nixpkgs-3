@@ -1,39 +1,39 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] [cpan2nix] perlPackages.DateTimeFormatStrptime: 1.75 -> 1.76
-Date: Fri, 29 Mar 2019 04:32:54 +0000
-Message-ID: <58518.patch.a965e44ee372@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] [cpan2nix] perlPackages.DateTimeFormatBuilder: 0.81 -> 0.82
+Date: Fri, 29 Mar 2019 04:32:55 +0000
+Message-ID: <58518.patch.3b8855b84085@nixpkgs.nixlore.dev>
 In-Reply-To: <58518@nixpkgs.nixlore.dev>
 References: <58518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/a965e44ee372deb49de43281fecdf80bee31c781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/3b8855b840850c33ffd6a6a856bba0afa6a9a45c
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 4ee199121dc1..f49aa01a32c8 100644
+index f49aa01a32c8..d7c96af5f090 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -3785,13 +3785,13 @@ let
+@@ -3652,12 +3652,12 @@ let
    };
  
-   DateTimeFormatStrptime = buildPerlPackage rec {
--    name = "DateTime-Format-Strptime-1.75";
-+    name = "DateTime-Format-Strptime-1.76";
+   DateTimeFormatBuilder = buildPerlPackage {
+-    name = "DateTime-Format-Builder-0.81";
++    name = "DateTime-Format-Builder-0.82";
      src = fetchurl {
-       url = "mirror://cpan/authors/id/D/DR/DROLSKY/${name}.tar.gz";
--      sha256 = "4fcfb2ac4f79d7ff2855a405f39050d2ea691ee098ce54ede8af79c8d6ab3c19";
-+      sha256 = "593c26466ed7a3d2cefe9215f1619666c5116bd3a551e0aa74b64a6353fcb50d";
+-      url = mirror://cpan/authors/id/D/DR/DROLSKY/DateTime-Format-Builder-0.81.tar.gz;
+-      sha256 = "7cd58a8cb53bf698407cc992f89e4d49bf3dc55baf4f3f00f1def63a0fff33ef";
++      url = mirror://cpan/authors/id/D/DR/DROLSKY/DateTime-Format-Builder-0.82.tar.gz;
++      sha256 = "383faeb22b992c77ca65a5257992dd2f6db91a7db73ea4601c512e1c6c2e1ca3";
      };
-     buildInputs = [ TestFatal TestWarnings ];
--    propagatedBuildInputs = [ DateTime PackageDeprecationManager ];
-+    propagatedBuildInputs = [ DateTime ];
+-    propagatedBuildInputs = [ ClassFactoryUtil DateTimeFormatStrptime ParamsValidate ];
++    propagatedBuildInputs = [ DateTimeFormatStrptime ParamsValidate ];
      meta = {
-       description = "Parse and format strp and strf time patterns";
+       description = "Create DateTime parser classes and objects";
        license = stdenv.lib.licenses.artistic2;
