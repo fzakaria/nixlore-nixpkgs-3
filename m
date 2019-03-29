@@ -1,36 +1,35 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] [cpan2nix] perlPackages.TextCSV: 1.97 -> 1.99
-Date: Fri, 29 Mar 2019 04:32:09 +0000
-Message-ID: <58518.patch.a3135460cc82@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] [cpan2nix] perlPackages.TextCSV_XS: 1.37 -> 1.38
+Date: Fri, 29 Mar 2019 04:32:10 +0000
+Message-ID: <58518.patch.03fabb94fee4@nixpkgs.nixlore.dev>
 In-Reply-To: <58518@nixpkgs.nixlore.dev>
 References: <58518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/a3135460cc82ff64835a3c6fee731af11acff292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/03fabb94fee4ea09590b4aafcb4d42d288b2b72e
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index b485af3279ac..cec53c47adb4 100644
+index cec53c47adb4..c75dd0c74795 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -16061,10 +16061,10 @@ let
+@@ -16086,10 +16086,10 @@ let
    };
  
-   TextCSV = buildPerlPackage rec {
--    name = "Text-CSV-1.97";
-+    name = "Text-CSV-1.99";
+   TextCSV_XS = buildPerlPackage rec {
+-    name = "Text-CSV_XS-1.37";
++    name = "Text-CSV_XS-1.38";
      src = fetchurl {
--      url = mirror://cpan/authors/id/I/IS/ISHIGAKI/Text-CSV-1.97.tar.gz;
--      sha256 = "cc350462efa8d39d5c8a1da5f205bc31620cd52d9865a769c8e3ed1b41640fd5";
-+      url = mirror://cpan/authors/id/I/IS/ISHIGAKI/Text-CSV-1.99.tar.gz;
-+      sha256 = "e74ec039b12cc51d346bf1d814af7db8a05cb0a98340e7547a21646da8668cd2";
+       url = "mirror://cpan/authors/id/H/HM/HMBRAND/${name}.tgz";
+-      sha256 = "20e16da9c38b0938f308c01d954f49d2c6922bac0d2d979bf2ad483fe7476ba2";
++      sha256 = "d6317ae0ed0658e00037ecedaa3da2ff8565c86b0516ef8a93322b959de313dd";
      };
      meta = {
-       description = "Comma-separated values manipulator (using XS or PurePerl)";
+       description = "Comma-Separated Values manipulation routines";
