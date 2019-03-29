@@ -1,31 +1,36 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dotnetPackages.FsLexYaccRuntime: init at 6.1.0
-Date: Fri, 29 Mar 2019 21:51:41 +0000
-Message-ID: <58559@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dotnetPackages.FsLexYaccRuntime: init at 6.1.0
+Date: Fri, 29 Mar 2019 21:51:42 +0000
+Message-ID: <58559.patch.c07a329361de@nixpkgs.nixlore.dev>
+In-Reply-To: <58559@nixpkgs.nixlore.dev>
+References: <58559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58559/commits/c07a329361de2345ece60bb24bbe4ea4181d22be
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/dotnet-packages.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58559
-base-commit: cbeea5918da835e36b3dafa9870c6ab42a6978c2
+diff --git a/pkgs/top-level/dotnet-packages.nix b/pkgs/top-level/dotnet-packages.nix
+index bcfef9bdad88..b8aa2cb9bb99 100644
+--- a/pkgs/top-level/dotnet-packages.nix
++++ b/pkgs/top-level/dotnet-packages.nix
+@@ -108,6 +108,13 @@ let self = dotnetPackages // overrides; dotnetPackages = with self; {
+     outputFiles = [ "*" ];
+   };
+ 
++  FsLexYaccRuntime = fetchNuGet {
++    baseName = "FsLexYacc.Runtime";
++    version = "6.1.0";
++    sha256 = "18vrx4lxsn4hkfishg4abv0d4q21dsph0bm4mdq5z8afaypp5cr7";
++    outputFiles = [ "lib/net40/*" ];
++  };
++
+   FsPickler = fetchNuGet {
+     baseName = "FsPickler";
+     version = "1.2.9";
