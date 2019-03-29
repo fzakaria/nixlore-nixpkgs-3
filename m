@@ -1,35 +1,38 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] [cpan2nix] perlPackages.Encode: 2.98 -> 3.00
-Date: Fri, 29 Mar 2019 04:31:52 +0000
-Message-ID: <58518.patch.76a8d8805b4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] [cpan2nix] perlPackages.FileSlurp: 9999.25 -> 9999.26
+Date: Fri, 29 Mar 2019 04:31:53 +0000
+Message-ID: <58518.patch.bba2eb999347@nixpkgs.nixlore.dev>
 In-Reply-To: <58518@nixpkgs.nixlore.dev>
 References: <58518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/76a8d8805b4d86d0fe5012c2ab2e441dcd4f6c6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/bba2eb9993470886576bdeb125d42cd65a1f31a9
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 91257258aa3e..485cae4714f7 100644
+index 485cae4714f7..7856e8467597 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -5037,10 +5037,10 @@ let
+@@ -6000,12 +6000,12 @@ let
    };
  
-   Encode = buildPerlPackage rec {
--    name = "Encode-2.98";
-+    name = "Encode-3.00";
+   FileSlurp = buildPerlPackage {
+-    name = "File-Slurp-9999.25";
++    name = "File-Slurp-9999.26";
+     # WARNING: check on next update if deprecation warning is gone
+     patches = [ ../development/perl-modules/File-Slurp/silence-deprecation.patch ];
      src = fetchurl {
-       url = "mirror://cpan/authors/id/D/DA/DANKOGAI/${name}.tar.gz";
--      sha256 = "303d396477c94c43c2f83da1a8025d68de76bd7e52c2cc35fbdf5c59b4c2cffa";
-+      sha256 = "4b538b47459cf5747b7395ccc8c8c9b3b661cc016c50b8a67e10fe19590fea5e";
+-      url = mirror://cpan/authors/id/C/CA/CAPOEIRAB/File-Slurp-9999.25.tar.gz;
+-      sha256 = "1hg3bhf5m78d77p4174cnldd75ppyrvr5rkc8w289ihvwsx9gsn7";
++      url = mirror://cpan/authors/id/C/CA/CAPOEIRAB/File-Slurp-9999.26.tar.gz;
++      sha256 = "0c09ivl50sg9j75si6cahfp1wgvhqawakb6h5j6hlca6vwjqs9qy";
      };
      meta = {
-       description = "Character encodings in Perl";
+       description = "Simple and Efficient Reading/Writing/Modifying of Complete Files";
