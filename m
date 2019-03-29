@@ -1,35 +1,36 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] [cpan2nix] perlPackages.CpanelJSONXS: 4.08 -> 4.09
-Date: Fri, 29 Mar 2019 04:31:48 +0000
-Message-ID: <58518.patch.8a5005b8314a@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] [cpan2nix] perlPackages.DataUUID: 1.221 -> 1.224
+Date: Fri, 29 Mar 2019 04:31:49 +0000
+Message-ID: <58518.patch.eacc22452fe2@nixpkgs.nixlore.dev>
 In-Reply-To: <58518@nixpkgs.nixlore.dev>
 References: <58518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/8a5005b8314ab79505589d8cc77f87f582a81d27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/eacc22452fe2ad21ade95f74e53d6dc16585c6e1
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 2a6d23887de7..5035d65f630e 100644
+index 5035d65f630e..23fe158b4fa2 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -2695,10 +2695,10 @@ let
+@@ -3480,10 +3480,10 @@ let
    };
  
-   CpanelJSONXS = buildPerlPackage rec {
--    name = "Cpanel-JSON-XS-4.08";
-+    name = "Cpanel-JSON-XS-4.09";
+   DataUUID = buildPerlPackage rec {
+-    name = "Data-UUID-1.221";
++    name = "Data-UUID-1.224";
      src = fetchurl {
-       url = "mirror://cpan/authors/id/R/RU/RURBAN/${name}.tar.gz";
--      sha256 = "2bc1475b698b5a419bb55127b07732794b495e2a6e0f4ed39bdcbd39a64e7c2d";
-+      sha256 = "99c0155e554222b0cb24b032ced9a4f7bdfd2b3c98d07657ac020fbe5c3495a3";
+-      url = mirror://cpan/authors/id/R/RJ/RJBS/Data-UUID-1.221.tar.gz;
+-      sha256 = "0rw60wib0mj5z0v909mplh750y40hzyzf4z0b6h4ajxplyiv5irw";
++      url = mirror://cpan/authors/id/R/RJ/RJBS/Data-UUID-1.224.tar.gz;
++      sha256 = "0z7l3fc710v830n1krgrp7wzfispi5s0h10cyk65xvxv09sw2n69";
      };
-     meta = {
-       description = "CPanel fork of JSON::XS, fast and correct serializing";
+   };
+ 
