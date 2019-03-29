@@ -1,36 +1,43 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] firefox: 66.0.1 -> 66.0.2
-Date: Fri, 29 Mar 2019 12:56:41 +0000
-Message-ID: <58535.patch.673179ddc37a@nixpkgs.nixlore.dev>
-In-Reply-To: <58535@nixpkgs.nixlore.dev>
-References: <58535@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] clblas: turn of gtest, fix build
+Date: Fri, 29 Mar 2019 13:03:38 +0000
+Message-ID: <58536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58535/commits/673179ddc37a0e436b0b87cd1719990286066903
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58536
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c8186ad7b30c0fed797396e4bff87dfc8a585b96)
----
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+clblas does not work anymore with gmock 1.8.1.
+Turning off the test suite does not seem to be the best solution but fixes the build.
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index d6f84acad4a8..b0e3e9a051ad 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -21,10 +21,10 @@ rec {
-   firefox = common rec {
-     pname = "firefox";
- 
--    version = "66.0.1";
-+    version = "66.0.2";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--      sha512 = "3nh42a9s8hzs3823mddqdcrhjb2nrphaz9v94mmp4xx4vra18mhsyddszk6xg5mx33wamvlalicws6l9h1d4i4dnnpchh2l6ch8m9kc";
-+      sha512 = "1dzqzigrwb7q75zlyd74ncic3b39yvziccpgbzh7881lzshj7x6f2r6ssj8ssdkh8lm2ckhjzbn6pf44vlh8ciql9bxb8g8sjpg6ii2";
-     };
- 
-     patches = nixpkgsPatches ++ [
+See https://github.com/NixOS/nixpkgs/issues/58427
+
+Should be back ported to 19.03 (https://github.com/NixOS/nixpkgs/issues/56826)
+
+CC @artuuge
+###### Things done
+
+* Remove gtest from derivation
+* fix libgpuarray build, which depends on clblas
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58536
+base-commit: bad5d145c28db9005d2fa8056ff41a146c0c6bf1
