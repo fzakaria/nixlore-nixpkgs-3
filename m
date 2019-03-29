@@ -1,37 +1,40 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitAndTools.hub: 2.11.0 -> 2.11.1
-Date: Fri, 29 Mar 2019 15:52:33 +0000
-Message-ID: <58544@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitAndTools.hub: 2.11.0 -> 2.11.1
+Date: Fri, 29 Mar 2019 15:52:34 +0000
+Message-ID: <58544.patch.b10d09901bd3@nixpkgs.nixlore.dev>
+In-Reply-To: <58544@nixpkgs.nixlore.dev>
+References: <58544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58544/commits/b10d09901bd3f703aca72c9ce63a08a9367a2c91
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/github/hub/releases/tag/v2.11.1
-
-Hopefully this settles down soon ^_^.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../version-management/git-and-tools/hub/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58544
-base-commit: 106b52bac0cda89da64f91e0b8a6a05d1c21f7e0
+diff --git a/pkgs/applications/version-management/git-and-tools/hub/default.nix b/pkgs/applications/version-management/git-and-tools/hub/default.nix
+index de21501b314c..e6e136e290d8 100644
+--- a/pkgs/applications/version-management/git-and-tools/hub/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/hub/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   pname = "hub";
+-  version = "2.11.0";
++  version = "2.11.1";
+ 
+   goPackagePath = "github.com/github/hub";
+ 
+@@ -13,7 +13,7 @@ buildGoPackage rec {
+     owner = "github";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0qgn3yy5qgcvf1kghrh4ks56smykv6gyni463frkjylhylz2jayz";
++    sha256 = "1gq3m4w4j63n3i43pyq2niwacd8cjypaj27yjabb582x63a431xy";
+   };
+ 
+   nativeBuildInputs = [ groff utillinux ];
