@@ -1,36 +1,36 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] [cpan2nix] perlPackages.ModuleScanDeps: 1.26 -> 1.27
-Date: Fri, 29 Mar 2019 04:32:18 +0000
-Message-ID: <58518.patch.2335b0446906@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] [cpan2nix] perlPackages.TypeTiny: 1.004002 -> 1.004004
+Date: Fri, 29 Mar 2019 04:32:19 +0000
+Message-ID: <58518.patch.a2da7c51656c@nixpkgs.nixlore.dev>
 In-Reply-To: <58518@nixpkgs.nixlore.dev>
 References: <58518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/2335b0446906e5f120903a334fd07ff0275d1a6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/a2da7c51656c50cb79e9c7f65062c7ba78fc1c02
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index dac2e214c5a7..91b405a8a437 100644
+index 91b405a8a437..81a36424952c 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -9912,11 +9912,11 @@ let
-     };
+@@ -16799,10 +16799,10 @@ let
    };
  
--  ModuleScanDeps = let version = "1.26"; in buildPerlPackage {
-+  ModuleScanDeps = let version = "1.27"; in buildPerlPackage {
-     name = "Module-ScanDeps-${version}";
+   TypeTiny = buildPerlPackage {
+-    name = "Type-Tiny-1.004002";
++    name = "Type-Tiny-1.004004";
      src = fetchurl {
-       url = "mirror://cpan/authors/id/R/RS/RSCHUPP/Module-ScanDeps-${version}.tar.gz";
--      sha256 = "1awin0lfliskrw86mhks6qszxrwbwhr66fc79cv00598mrjzn223";
-+      sha256 = "0j6r9r99x5p0i6fv06i44wpsvjxj32amjkiqf6pmqpj80jff2k7f";
+-      url = mirror://cpan/authors/id/T/TO/TOBYINK/Type-Tiny-1.004002.tar.gz;
+-      sha256 = "e52c7e9593052aed157a15d473b5c25a1dbb3454bf3cd6913df94cc9bb2be707";
++      url = mirror://cpan/authors/id/T/TO/TOBYINK/Type-Tiny-1.004004.tar.gz;
++      sha256 = "081281ea004cdd89003d938aa52c1398e24411dd8f7163b14d0977a13f7062be";
      };
-     buildInputs = [ TestRequires ];
+     propagatedBuildInputs = [ ExporterTiny ];
      meta = {
