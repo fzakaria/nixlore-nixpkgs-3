@@ -1,23 +1,34 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "luispedro" <luispedro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stacks: init at 2.3e
-Date: Fri, 29 Mar 2019 13:59:36 +0000
-Message-ID: <58538.rc270419271@nixpkgs.nixlore.dev>
-In-Reply-To: <58538.patch.e7899d2a001d@nixpkgs.nixlore.dev>
-References: <58538@nixpkgs.nixlore.dev> <58538.patch.e7899d2a001d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] megahit: init at 1.1.4
+Date: Fri, 29 Mar 2019 14:20:30 +0000
+Message-ID: <58541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58538#discussion_r270419271
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58541
+X-GitHub-Login: luispedro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/biology/stacks/default.nix b/pkgs/applications/science/biology/stacks/default.nix
-> @@ -0,0 +1,19 @@
-> +{ stdenv, fetchurl, zlib }:
-> +    
-> +stdenv.mkDerivation rec {
-> +  name = "stacks-${version}";
-> +  version = "2.2";
+This is widely used in bioinformatics for assembling genomes &
+metagenomes
 
-Is there a particular reason that you use 2.2 and not the latest version 2.3e?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+Tested main programme, the rest are used internally
+
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58541
+base-commit: 4d4b67b65e831159430a036f64d323e3cc007701
