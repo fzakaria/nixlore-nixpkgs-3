@@ -1,31 +1,23 @@
-From: "zetok" <zetok@users.noreply.github.com>
+From: "feijoas" <feijoas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libreoffice-6.1.5.2 is broken (fails to open any files)
-Date: Fri, 29 Mar 2019 17:54:56 +0000
-Message-ID: <57957.c478092220@nixpkgs.nixlore.dev>
-In-Reply-To: <57957@nixpkgs.nixlore.dev>
-References: <57957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flat-remix-icon-theme: init at 20191018
+Date: Fri, 29 Mar 2019 18:00:33 +0000
+Message-ID: <57659.rc270519300@nixpkgs.nixlore.dev>
+In-Reply-To: <57659.rc270126621@nixpkgs.nixlore.dev>
+References: <57659@nixpkgs.nixlore.dev> <57659.rc270126621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57957#issuecomment-478092220
-X-GitHub-Login: zetok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57659#discussion_r270519300
+X-GitHub-Login: feijoas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And I've just tried to unset all env vars except the ones that are absolutely needed with:
+> diff --git a/pkgs/data/icons/flat-remix-icon-theme/default.nix b/pkgs/data/icons/flat-remix-icon-theme/default.nix
+> @@ -0,0 +1,36 @@
+> +{ stdenv, fetchFromGitHub, gtk3 }:
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "${package-name}-${version}";
+> +  package-name = "flat-remix-icon-theme";
 
-```sh
-for ev in $(env | sed -E 's/([a-zA-Z0-9_]*)=.*/\1/')
-do
-    if [ $ev != "HOME" ] && [ $ev != "PATH" ] && [ $ev != "DISPLAY" ]
-    then
-        unset $ev
-        echo
-        echo "Unset: '$ev'"
-        echo
-        libreoffice
-    fi
-done
-```
-
-And LO with my user still fails to open the file via GUI.
+I made the changes. Thanks
