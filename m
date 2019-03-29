@@ -1,15 +1,15 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "tm-nihonsuki" <tm-nihonsuki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: backport hunspell 1.7.0 support from upstream
-Date: Fri, 29 Mar 2019 14:32:07 +0000
-Message-ID: <57237.merged.1553869927@nixpkgs.nixlore.dev>
-In-Reply-To: <57237@nixpkgs.nixlore.dev>
-References: <57237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] appimage-run improvements
+Date: Fri, 29 Mar 2019 18:50:22 +0000
+Message-ID: <57169.c478110298@nixpkgs.nixlore.dev>
+In-Reply-To: <57169@nixpkgs.nixlore.dev>
+References: <57169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57237
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57169#issuecomment-478110298
+X-GitHub-Login: tm-nihonsuki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 60ec578e6a1ecc0af9e66837d9af975f4c40dedc.
+@tilpner for the newbie's sake, would that `override` go in configuration.nix?
