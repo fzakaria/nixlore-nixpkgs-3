@@ -1,15 +1,15 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] mpd: 0.20.13 -> 0.21.16
-Date: Fri, 29 Mar 2019 11:38:39 +0000
-Message-ID: <57608.c477967404@nixpkgs.nixlore.dev>
-In-Reply-To: <57608@nixpkgs.nixlore.dev>
-References: <57608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iso-image: make reproducible by not relying on mcopy's readdir
+Date: Fri, 29 Mar 2019 12:02:56 +0000
+Message-ID: <57559.merged.1553860976@nixpkgs.nixlore.dev>
+In-Reply-To: <57559@nixpkgs.nixlore.dev>
+References: <57559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57608#issuecomment-477967404
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57559
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-maintainer cc: @astsmtl @fuuzetsu @ehmry @fpletz
+Merged into master as bb32e322a5aa81203eb3494081539eea8a70adcb.
