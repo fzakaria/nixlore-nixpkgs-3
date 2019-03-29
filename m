@@ -1,35 +1,36 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] [cpan2nix] perlPackages.XMLLibXML: 2.0132 -> 2.0134
-Date: Fri, 29 Mar 2019 04:32:32 +0000
-Message-ID: <58518.patch.ba9776f5cb34@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] [cpan2nix] perlPackages.CairoGObject: cleanup
+Date: Fri, 29 Mar 2019 04:32:33 +0000
+Message-ID: <58518.patch.964c3ef99845@nixpkgs.nixlore.dev>
 In-Reply-To: <58518@nixpkgs.nixlore.dev>
 References: <58518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/ba9776f5cb3490259b95bb7271b2d75e181a9fd0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/964c3ef99845b027460f27810e2249abbcce811b
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/perl-packages.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index f04966af3ab4..ecd4523743e0 100644
+index ecd4523743e0..d187e64814a9 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -17394,10 +17394,10 @@ let
+@@ -1029,11 +1029,12 @@ let
+       url = "mirror://cpan/authors/id/X/XA/XAOC/${name}.tar.gz";
+       sha256 = "1m896j0xdfhldsx8abf10cc16ll1fm9wbav42dpzal9fh07d9f9v";
+     };
+-    buildInputs = [ pkgs.cairo Cairo Glib ExtUtilsDepends ExtUtilsPkgConfig ];
++    buildInputs = [ pkgs.cairo ];
+     meta = {
+       description = "Integrate Cairo into the Glib type system";
+       license = stdenv.lib.licenses.lgpl21Plus;
+     };
++    propagatedBuildInputs = [ Cairo Glib ];
    };
  
-   XMLLibXML = buildPerlPackage rec {
--    name = "XML-LibXML-2.0132";
-+    name = "XML-LibXML-2.0134";
-     src = fetchurl {
-       url = "mirror://cpan/authors/id/S/SH/SHLOMIF/${name}.tar.gz";
--      sha256 = "0xnl281hb590i287fxpl947f1s4zl9dnvc4ajvsqi89w23im453j";
-+      sha256 = "1ks69xymv6zkj7hvaymjvb78ch81abri7kg4zrwxhdfsqb8a9g7h";
-     };
-     SKIP_SAX_INSTALL = 1;
-     buildInputs = [ pkgs.libxml2 ];
+   cam_pdf = buildPerlModule rec {
