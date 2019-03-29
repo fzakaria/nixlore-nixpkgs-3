@@ -1,39 +1,36 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] [cpan2nix] perlPackages.GlibObjectIntrospection: 0.046 -> 0.047
-Date: Fri, 29 Mar 2019 04:32:29 +0000
-Message-ID: <58518.patch.0a205c31be63@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] [cpan2nix] perlPackages.JSONXS: 4.0 -> 4.01
+Date: Fri, 29 Mar 2019 04:32:30 +0000
+Message-ID: <58518.patch.8b5f07b4cb9c@nixpkgs.nixlore.dev>
 In-Reply-To: <58518@nixpkgs.nixlore.dev>
 References: <58518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/0a205c31be63fbaf0b623d7a37cabdee58352dcf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/8b5f07b4cb9c7da4b67a1a25cee2fc58d310132d
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 3b2b91e1f6b2..f574f65b2178 100644
+index f574f65b2178..08e98653c76b 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -6393,13 +6393,12 @@ let
+@@ -8087,10 +8087,10 @@ let
    };
  
-   GlibObjectIntrospection = buildPerlPackage rec {
--    name = "Glib-Object-Introspection-0.046";
-+    name = "Glib-Object-Introspection-0.047";
+   JSONXS = buildPerlPackage {
+-    name = "JSON-XS-4.0";
++    name = "JSON-XS-4.01";
      src = fetchurl {
-       url = "mirror://cpan/authors/id/X/XA/XAOC/${name}.tar.gz";
--      sha256 = "1d3gl943p27gd42kxc1i9sp5z55gpgcslz1jvx7cxd6mflhdlck6";
-+      sha256 = "1sk32pcv4ik3sniqbjrz8nlw7f2a76l87wx1rwdjypv6h9pjnrnk";
+-      url = mirror://cpan/authors/id/M/ML/MLEHMANN/JSON-XS-4.0.tar.gz;
+-      sha256 = "0118yrzagwlcfj5yldn3h23zzqs2rx282jlm068nf7fjlvy4m7s7";
++      url = mirror://cpan/authors/id/M/ML/MLEHMANN/JSON-XS-4.01.tar.gz;
++      sha256 = "0p1yjwwrq3x1f831jhwxlb76h92px01a316zv65zzmhzkbin446c";
      };
--    buildInputs = [ Glib ExtUtilsDepends ExtUtilsPkgConfig ];
--    propagatedBuildInputs = [ pkgs.gobject-introspection ];
-+    propagatedBuildInputs = [ pkgs.gobject-introspection Glib ];
-     meta = {
-       description = "Dynamically create Perl language bindings";
-       license = stdenv.lib.licenses.lgpl2Plus;
+     propagatedBuildInputs = [ TypesSerialiser ];
+     buildInputs = [ CanaryStability ];
