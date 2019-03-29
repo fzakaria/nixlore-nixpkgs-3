@@ -1,12 +1,12 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] [cpan2nix] perlPackages.CompressRawBzip2: 2.081 -> 2.084
-Date: Fri, 29 Mar 2019 04:31:47 +0000
-Message-ID: <58518.patch.a3de09c0cde4@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] [cpan2nix] perlPackages.CpanelJSONXS: 4.08 -> 4.09
+Date: Fri, 29 Mar 2019 04:31:48 +0000
+Message-ID: <58518.patch.8a5005b8314a@nixpkgs.nixlore.dev>
 In-Reply-To: <58518@nixpkgs.nixlore.dev>
 References: <58518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/a3de09c0cde47d289c33a481365357a8f4df56b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/8a5005b8314ab79505589d8cc77f87f582a81d27
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,19 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 6aac978a1872..2a6d23887de7 100644
+index 2a6d23887de7..5035d65f630e 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -2327,10 +2327,10 @@ let
+@@ -2695,10 +2695,10 @@ let
    };
  
-   CompressRawBzip2 = buildPerlPackage rec {
--    name = "Compress-Raw-Bzip2-2.081";
-+    name = "Compress-Raw-Bzip2-2.084";
+   CpanelJSONXS = buildPerlPackage rec {
+-    name = "Cpanel-JSON-XS-4.08";
++    name = "Cpanel-JSON-XS-4.09";
      src = fetchurl {
-       url = "mirror://cpan/authors/id/P/PM/PMQS/${name}.tar.gz";
--      sha256 = "081mpkjy688lg48997fqh3d7ja12vazmz02fw84495civg4vb4l6";
-+      sha256 = "0kwjrsl519bv48b7698a9anj6l0n3z1vrd1a7im2r1pbffxxw5kx";
+       url = "mirror://cpan/authors/id/R/RU/RURBAN/${name}.tar.gz";
+-      sha256 = "2bc1475b698b5a419bb55127b07732794b495e2a6e0f4ed39bdcbd39a64e7c2d";
++      sha256 = "99c0155e554222b0cb24b032ced9a4f7bdfd2b3c98d07657ac020fbe5c3495a3";
      };
- 
-     # Don't build a private copy of bzip2.
+     meta = {
+       description = "CPanel fork of JSON::XS, fast and correct serializing";
