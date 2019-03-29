@@ -1,15 +1,15 @@
-From: "illegalprime" <illegalprime@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: perl's TermReadKey fails to cross compile to armv7
-Date: Fri, 29 Mar 2019 03:54:32 +0000
-Message-ID: <54510.closed.1553831672@nixpkgs.nixlore.dev>
-In-Reply-To: <54510@nixpkgs.nixlore.dev>
-References: <54510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add textlint rules and plugins
+Date: Fri, 29 Mar 2019 10:39:15 +0000
+Message-ID: <54443.c477951490@nixpkgs.nixlore.dev>
+In-Reply-To: <54443@nixpkgs.nixlore.dev>
+References: <54443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54510
-X-GitHub-Login: illegalprime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54443#issuecomment-477951490
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@astro  do you know if there was a way to extend the npm modules search path via environment variables?
