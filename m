@@ -1,38 +1,35 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] [cpan2nix] perlPackages.TestDifferences: 0.64 -> 0.66
-Date: Fri, 29 Mar 2019 04:32:31 +0000
-Message-ID: <58518.patch.36d514b5be30@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] [cpan2nix] perlPackages.XMLLibXML: 2.0132 -> 2.0134
+Date: Fri, 29 Mar 2019 04:32:32 +0000
+Message-ID: <58518.patch.ba9776f5cb34@nixpkgs.nixlore.dev>
 In-Reply-To: <58518@nixpkgs.nixlore.dev>
 References: <58518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/36d514b5be303be8e2fa70f5a26222e4d387a828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58518/commits/ba9776f5cb3490259b95bb7271b2d75e181a9fd0
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/top-level/perl-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 08e98653c76b..f04966af3ab4 100644
+index f04966af3ab4..ecd4523743e0 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -14991,11 +14991,11 @@ let
-     };
+@@ -17394,10 +17394,10 @@ let
    };
  
--  TestDifferences = buildPerlModule {
--    name = "Test-Differences-0.64";
-+  TestDifferences = buildPerlPackage {
-+    name = "Test-Differences-0.66";
+   XMLLibXML = buildPerlPackage rec {
+-    name = "XML-LibXML-2.0132";
++    name = "XML-LibXML-2.0134";
      src = fetchurl {
--      url = mirror://cpan/authors/id/D/DC/DCANTRELL/Test-Differences-0.64.tar.gz;
--      sha256 = "9f459dd9c2302a0a73e2f5528a0ce7d09d6766f073187ae2c69e603adf2eb276";
-+      url = mirror://cpan/authors/id/D/DC/DCANTRELL/Test-Differences-0.66.tar.gz;
-+      sha256 = "83633a171e83ff03a0eb1f5a699f05b506a34190bcf8726979bbfd9dc16c223a";
+       url = "mirror://cpan/authors/id/S/SH/SHLOMIF/${name}.tar.gz";
+-      sha256 = "0xnl281hb590i287fxpl947f1s4zl9dnvc4ajvsqi89w23im453j";
++      sha256 = "1ks69xymv6zkj7hvaymjvb78ch81abri7kg4zrwxhdfsqb8a9g7h";
      };
-     propagatedBuildInputs = [ CaptureTiny TextDiff ];
-     meta = {
+     SKIP_SAX_INSTALL = 1;
+     buildInputs = [ pkgs.libxml2 ];
