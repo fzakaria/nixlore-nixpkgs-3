@@ -1,15 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "mboes" <mboes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Haskell optional separate bin output
-Date: Sat, 30 Mar 2019 12:42:34 +0000
-Message-ID: <58525.c478242358@nixpkgs.nixlore.dev>
-In-Reply-To: <58525@nixpkgs.nixlore.dev>
-References: <58525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel: 0.22.0 -> 0.24.0
+Date: Sat, 30 Mar 2019 12:56:06 +0000
+Message-ID: <58147.r220820073@nixpkgs.nixlore.dev>
+In-Reply-To: <58147@nixpkgs.nixlore.dev>
+References: <58147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58525#issuecomment-478242358
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58147#pullrequestreview-220820073
+X-GitHub-Login: mboes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Very funny.
+Approved.
+
+Reviewed-by: mboes <mboes@users.noreply.github.com>
