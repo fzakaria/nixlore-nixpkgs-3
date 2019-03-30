@@ -1,39 +1,34 @@
-From: "Elis Hirwing" <elis@hirwing.se>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] phpPackages.phpcbf: 3.4.0 -> 3.4.1
-Date: Sat, 30 Mar 2019 10:12:26 +0000
-Message-ID: <58574.patch.876a88849011@nixpkgs.nixlore.dev>
-In-Reply-To: <58574@nixpkgs.nixlore.dev>
-References: <58574@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] phpPackages.phpstan: 0.11.3 -> 0.11.5
+Date: Sat, 30 Mar 2019 10:15:16 +0000
+Message-ID: <58575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58574/commits/876a88849011fdcb8c0fe739b72ff5f729e3c492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58575
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/squizlabs/PHP_CodeSniffer/releases/tag/3.4.1
----
- pkgs/top-level/php-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Changelog: https://github.com/phpstan/phpstan/releases/tag/0.11.5
 
-diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index ea7c375ab872..cdf0ec116d85 100644
---- a/pkgs/top-level/php-packages.nix
-+++ b/pkgs/top-level/php-packages.nix
-@@ -396,12 +396,12 @@ let
-   };
- 
-   phpcbf = pkgs.stdenv.mkDerivation rec {
--    name = "phpcbf-${version}";
--    version = "3.4.0";
-+    pname = "phpcbf";
-+    version = "3.4.1";
- 
-     src = pkgs.fetchurl {
-       url = "https://github.com/squizlabs/PHP_CodeSniffer/releases/download/${version}/phpcbf.phar";
--      sha256 = "0iscs4hg1msk8198pmkdmbxn1g53gbq3i5qgszs0bi6hz3ng9ag9";
-+      sha256 = "052fsgzc39mfjy34mv1ip2qdghypsy218wfp8vh3a593pzkmzdcv";
-     };
- 
-     phases = [ "installPhase" ];
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58575
+base-commit: e5ac41f4d97f635825dc97f9102f333082a230f9
