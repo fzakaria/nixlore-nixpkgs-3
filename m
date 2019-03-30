@@ -1,13 +1,13 @@
-From: "sjau" <sjau@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zfs_unstable: 0.8.0-rc3 -> 2019-03-29
-Date: Sat, 30 Mar 2019 05:25:04 +0000
-Message-ID: <58553.rc270613905@nixpkgs.nixlore.dev>
+Date: Sat, 30 Mar 2019 05:44:57 +0000
+Message-ID: <58553.rc270614205@nixpkgs.nixlore.dev>
 In-Reply-To: <58553.rc270604049@nixpkgs.nixlore.dev>
 References: <58553@nixpkgs.nixlore.dev> <58553.rc270604049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58553#discussion_r270613905
-X-GitHub-Login: sjau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58553#discussion_r270614205
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 >      extraPatches = [
 > -      # in case this gets out of date, just send Mic92 a pull request!
 
-> Please do that instead of deleting the comment.
-
-This just got deleted by accident.
+@grahamc sounds good to me. Do you have some contacts in that direction?
