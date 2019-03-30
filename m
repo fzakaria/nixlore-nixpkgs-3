@@ -1,17 +1,35 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "elohmeier" <elohmeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel: 0.22.0 doesn't build in Darwin sandbox
-Date: Sat, 30 Mar 2019 10:23:13 +0000
-Message-ID: <58557.c478231689@nixpkgs.nixlore.dev>
-In-Reply-To: <58557@nixpkgs.nixlore.dev>
-References: <58557@nixpkgs.nixlore.dev>
+Subject: Gitea: SQLite support broken
+Date: Sat, 30 Mar 2019 10:23:45 +0000
+Message-ID: <58576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58557#issuecomment-478231689
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58576
+X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build bazel
+## Issue description
+SQLite support was broken in Gitea by the latest change to the buildFlags.
 
-Not sure why this commit would do anything what so ever, but if you think it will help you to debug something... I'll trigger it for you.
+https://github.com/NixOS/nixpkgs/blob/5bc72b87b1a82eccad03c9146a8ce86eeaa9153d/pkgs/applications/version-management/gitea/default.nix#L38
+
+I'm currently using `buildFlags = "-tags sqlite"` to fix the issue.
+
+### Steps to reproduce
+Run Gitea with a configured Sqlite database.
+
+
+## Technical details
+
+ - system: `"x86_64-linux"`                                                               
+ - host os: `Linux 4.14.103, NixOS, 18.09.2436.395a543f360 (Jellyfish)`                   
+ - multi-user?: `yes`                                                                     
+ - sandbox: `yes`                                                                         
+ - version: `nix-env (Nix) 2.1.3`                                                         
+ - channels(root): `"nixos-18.09.2436.395a543f360, nixos-unstable-19.09pre173349.07b42ccf2de"`                                                                                      
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/58576
