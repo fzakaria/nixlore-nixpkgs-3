@@ -1,17 +1,39 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/rename: drop system.nixos.{stateVersion, defaultChannel}
-Date: Sat, 30 Mar 2019 22:57:52 +0000
-Message-ID: <58596.r220840524@nixpkgs.nixlore.dev>
-In-Reply-To: <58596@nixpkgs.nixlore.dev>
-References: <58596@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] riot-desktop: use own yarn2nix
+Date: Sat, 30 Mar 2019 23:01:01 +0000
+Message-ID: <58597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58596#pullrequestreview-220840524
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58597
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Reviewed-by: flokli <flokli@users.noreply.github.com>
+Use our own copy of `yarn2nix` as that package is being removed (#58424).
+
+github ref: closes #58593
+
+CC: @worldofpeace
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58597
+base-commit: 084c8644ff946e555f31c888addd454887ebf248
