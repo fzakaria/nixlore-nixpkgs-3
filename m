@@ -1,17 +1,17 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] postgresql: Move socket dir to /run/postgresql
-Date: Fri, 29 Mar 2019 21:39:20 +0000
-Message-ID: <57677.c478158076@nixpkgs.nixlore.dev>
-In-Reply-To: <57677@nixpkgs.nixlore.dev>
-References: <57677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.FileSlurp: 9999.25 -> 9999.26
+Date: Sat, 30 Mar 2019 14:55:46 +0000
+Message-ID: <57977.c478253286@nixpkgs.nixlore.dev>
+In-Reply-To: <57977@nixpkgs.nixlore.dev>
+References: <57977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57677#issuecomment-478158076
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57977#issuecomment-478253286
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added a discussion topic here https://www.postgresql.org/message-id/CANZg%2Byd2OdqxM%3DHwnrkT-QecNMqLKNp%2BbGO_2SirJGznGK6h_w%40mail.gmail.com
+We do not have the equivalent upgrade in staging-19.03. @volth can you provide guidance in the better way to handle updating File-Slurp for 19.03? Thank you!
 
-Meanwhile, we just have to mention in release notes that `pg_ctl` should use custom socket dir (XDG_RUNTIME_DIR for users, /tmp for nix build environment) both for client and server.
+(Is it as simple as to wait staging merges in master, and then backport those specific upgrades to staging-19.03 once merged?)
