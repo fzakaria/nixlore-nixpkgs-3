@@ -1,31 +1,35 @@
-From: "pacien" <pacien.trangirard@pacien.net>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/cgit: mention filters in configText example
-Date: Sat, 30 Mar 2019 00:39:36 +0000
-Message-ID: <58565.patch.58536d57e146@nixpkgs.nixlore.dev>
-In-Reply-To: <58565@nixpkgs.nixlore.dev>
-References: <58565@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] blur-effect: init at 1.1.3
+Date: Sat, 30 Mar 2019 00:52:37 +0000
+Message-ID: <58566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58565/commits/58536d57e14675029d2110a5f9055ee5dc91e2e1
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58566
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-servers/lighttpd/cgit.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/web-servers/lighttpd/cgit.nix b/nixos/modules/services/web-servers/lighttpd/cgit.nix
-index e6a054c296dc..4ec4a5a3359e 100644
---- a/nixos/modules/services/web-servers/lighttpd/cgit.nix
-+++ b/nixos/modules/services/web-servers/lighttpd/cgit.nix
-@@ -44,6 +44,8 @@ in
-       example = ''
-         cache-size=1000
-         scan-path=/srv/git
-+        source-filter=''${pkgs.cgit}/lib/cgit/filters/syntax-highlighting.py
-+        about-filter=''${pkgs.cgit}/lib/cgit/filters/about-formatting.sh
-       '';
-       type = types.lines;
-       description = ''
+https://github.com/sonald/blur-effect
+
+> off-screen image blurring utility using OpenGL ES 3.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58566
+base-commit: 005fb92d32c9d5b636846ce30ae01aab81454161
