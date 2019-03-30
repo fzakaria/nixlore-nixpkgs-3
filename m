@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Rust Cross Compilation (1.32.0)
-Date: Fri, 29 Mar 2019 17:25:07 +0000
-Message-ID: <56540.c478082339@nixpkgs.nixlore.dev>
-In-Reply-To: <56540@nixpkgs.nixlore.dev>
-References: <56540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mautrix-whatsapp: 2019-02-11 -> 2019-02-24
+Date: Sat, 30 Mar 2019 17:12:36 +0000
+Message-ID: <56344.c478266338@nixpkgs.nixlore.dev>
+In-Reply-To: <56344@nixpkgs.nixlore.dev>
+References: <56344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56540#issuecomment-478082339
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56344#issuecomment-478266338
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Ericson2314/nixpkgs/commits/rust-cross-2 has the beginnings of a `buildRustCrate`, but that can be merged later.
+The change itself seems fine. I'll do some testing with it later that evening :)
