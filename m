@@ -1,17 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Run check phase by default
-Date: Fri, 29 Mar 2019 11:14:18 +0000
-Message-ID: <33599.c477961252@nixpkgs.nixlore.dev>
-In-Reply-To: <33599@nixpkgs.nixlore.dev>
-References: <33599@nixpkgs.nixlore.dev>
+Subject: Re: apache solr: CVE-2017-12629 & CVE-2017-3163
+Date: Sat, 30 Mar 2019 21:54:31 +0000
+Message-ID: <33876.closed.1553982871@nixpkgs.nixlore.dev>
+In-Reply-To: <33876@nixpkgs.nixlore.dev>
+References: <33876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33599#issuecomment-477961252
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33876
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> like @Profpatsch's `withTests` (not yet merged),
-
-I hear you
+Closed.
