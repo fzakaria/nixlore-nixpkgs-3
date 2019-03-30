@@ -1,15 +1,17 @@
-From: "tm-nihonsuki" <tm-nihonsuki@users.noreply.github.com>
+From: "tilpner" <tilpner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] appimage-run improvements
-Date: Sat, 30 Mar 2019 11:38:15 +0000
-Message-ID: <57169.c478237721@nixpkgs.nixlore.dev>
+Date: Sat, 30 Mar 2019 11:56:18 +0000
+Message-ID: <57169.c478238871@nixpkgs.nixlore.dev>
 In-Reply-To: <57169@nixpkgs.nixlore.dev>
 References: <57169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57169#issuecomment-478237721
-X-GitHub-Login: tm-nihonsuki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57169#issuecomment-478238871
+X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, I can only run from the downloaded image with appimage-run.  If I try to run the linked AppRun in the squashfs, I get a 'No such...' error.  What have I overlooked?
+I haven't linked to anything about AppRun, I'm not sure what you mean.
+
+The whole point of appimage-run is getting around the "No such file" error, you can't just execute the extracted files from a normal shell.
