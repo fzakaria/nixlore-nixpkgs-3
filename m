@@ -1,28 +1,29 @@
-From: "strager" <strager@users.noreply.github.com>
+From: "sjau" <sjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iterm2: fix build
-Date: Sat, 30 Mar 2019 04:52:27 +0000
-Message-ID: <58517.c478207307@nixpkgs.nixlore.dev>
-In-Reply-To: <58517@nixpkgs.nixlore.dev>
-References: <58517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs_unstable: 0.8.0-rc3 -> 2019-03-29
+Date: Sat, 30 Mar 2019 05:25:04 +0000
+Message-ID: <58553.rc270613905@nixpkgs.nixlore.dev>
+In-Reply-To: <58553.rc270604049@nixpkgs.nixlore.dev>
+References: <58553@nixpkgs.nixlore.dev> <58553.rc270604049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58517#issuecomment-478207307
-X-GitHub-Login: strager
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58553#discussion_r270613905
+X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could this build be fixed on hydra/ofborg (which don't have xcode) by making it use `xcbuild`?
+> diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
+> @@ -182,16 +182,16 @@ in {
+> [...]
+> +    rev = "1b939560be5c51deecf875af9dada9d094633bf7";
+>  
+> -    sha256 = "0wmkis0q2gbj7sgx3ipxngbgzjcf7ay353v3mglf2ay50q4da5i7";
+> +    sha256 = "18isg2i8ig6rp1r4ylhz1n5shksrhkzf0mpadhai71v0y21599n0";
+>      isUnstable = true;
+>  
+>      extraPatches = [
+> -      # in case this gets out of date, just send Mic92 a pull request!
 
-Good question! I didn't know Nixpkgs had support for this.
+> Please do that instead of deleting the comment.
 
-It looks like building with xcbuild requires using Foundation headers for macOS 10.10 [1]. iTerm 2 fails to build with these headers because iTerm 2 depends on some features in Foundation introduced in macOS 10.11 or 10.12:
-```
-In file included from /Users/strager/tmp/Projects/iTerm2/image_decoder/image_decoder.m:11:
-/Users/strager/tmp/Projects/iTerm2/image_decoder/iTermSerializableImage.h:15:22: error: type arguments cannot be applied to non-parameterized class 'NSMutableArray'
-@property(nonatomic) NSMutableArray<NSNumber *> *delays;
-                     ^             ~~~~~~~~~~~~
-```
-I started building with xcbuild atop #56744. (It'll probably take an entire day to build the whole world on my poor MacBook...) I think my PR should not be blocked on that PR though.
-
-[1] https://github.com/NixOS/nixpkgs/blob/aaae785f90393d108707b2f49214ed3f721fece3/pkgs/os-specific/darwin/apple-sdk/default.nix#L14
+This just got deleted by accident.
