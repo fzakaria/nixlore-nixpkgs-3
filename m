@@ -1,68 +1,37 @@
-From: "Elis Hirwing" <elis@hirwing.se>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] paps: init at 0.7.0
-Date: Sat, 30 Mar 2019 12:46:16 +0000
-Message-ID: <58579.patch.a34f698919e8@nixpkgs.nixlore.dev>
-In-Reply-To: <58579@nixpkgs.nixlore.dev>
-References: <58579@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vimpager: Init at 2.06 and master
+Date: Sat, 30 Mar 2019 12:56:25 +0000
+Message-ID: <58580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58579/commits/a34f698919e87743f311dd928b8008cca8b0632b
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58580
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/paps/default.nix | 29 +++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix  |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/tools/misc/paps/default.nix
+Adding a package vimpager-latest because the last release was 2015.
 
-diff --git a/pkgs/tools/misc/paps/default.nix b/pkgs/tools/misc/paps/default.nix
-new file mode 100644
-index 000000000000..521bebf47a3b
---- /dev/null
-+++ b/pkgs/tools/misc/paps/default.nix
-@@ -0,0 +1,29 @@
-+{ stdenv, fetchFromGitHub
-+, autoconf, automake, pkgconfig, pango }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "paps";
-+  version = "0.7.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "dov";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "1f0qcawak76zk2xypipb6sy4bd8mixlrjby851x216a7f6z8fd4y";
-+  };
-+
-+  nativeBuildInputs = [ autoconf automake pkgconfig ];
-+  buildInputs = [ pango ];
-+
-+  preConfigure = ''
-+    ./autogen.sh
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Pango to PostScript converter";
-+    homepage = https://github.com/dov/paps;
-+    license = licenses.lgpl2;
-+    maintainers = with maintainers; [ etu ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1f1d17766019..6573bb3e3bd5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15968,6 +15968,8 @@ in
- 
-   papis = callPackage ../tools/misc/papis { };
- 
-+  paps = callPackage ../tools/misc/paps { };
-+
-   pecita = callPackage ../data/fonts/pecita {};
- 
-   paratype-pt-mono = callPackage ../data/fonts/paratype-pt/mono.nix {};
+###### Motivation for this change
+
+Closes #56768
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58580
+base-commit: d64080fd29b37b2b388364cff1e459798a6f3ce0
