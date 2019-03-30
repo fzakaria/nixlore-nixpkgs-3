@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dlib: improve AVX configuration
-Date: Sat, 30 Mar 2019 18:37:05 +0000
-Message-ID: <56786.c478275592@nixpkgs.nixlore.dev>
-In-Reply-To: <56786@nixpkgs.nixlore.dev>
-References: <56786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] PyPy: 7.0.0
+Date: Sat, 30 Mar 2019 19:24:31 +0000
+Message-ID: <56817.c478280930@nixpkgs.nixlore.dev>
+In-Reply-To: <56817@nixpkgs.nixlore.dev>
+References: <56817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56786#issuecomment-478275592
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56817#issuecomment-478280930
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To ensure that nobody faces this problem on 19.03, I backported this as 6f55b0461fe92f5098882af60b97a66b64f6a98f and f32f452cdb32256311f7935ed49893041af61840.
+You also have https://github.com/NixOS/nixpkgs/pull/55182 open btw
