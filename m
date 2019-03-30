@@ -1,15 +1,21 @@
-From: "bene1618" <bene1618@users.noreply.github.com>
+From: "groodt" <groodt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] Add background option to dhcpcd
-Date: Sat, 30 Mar 2019 06:27:14 +0000
-Message-ID: <58526.c478212858@nixpkgs.nixlore.dev>
-In-Reply-To: <58526@nixpkgs.nixlore.dev>
-References: <58526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel: 0.22.0 -> 0.24.0
+Date: Sat, 30 Mar 2019 07:06:35 +0000
+Message-ID: <58147.c478215167@nixpkgs.nixlore.dev>
+In-Reply-To: <58147@nixpkgs.nixlore.dev>
+References: <58147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58526#issuecomment-478212858
-X-GitHub-Login: bene1618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58147#issuecomment-478215167
+X-GitHub-Login: groodt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not really an expert, but ArchLinux starts dhcpcd with the -b flag by default: Here is the ArchLinux [dhcpcd.service](https://git.archlinux.org/svntogit/packages.git/tree/trunk/dhcpcd.service?h=packages/dhcpcd) file. Additionally, I kept the standard behaviour - I only added the option of forking to the background, which actually might be helpful in many cases.
+> `javac` is linked to Cocoa so I guess we need to use `install_name_tool` or build the jdk from source:
+
+Yes. That seems like it should be done as part of the jdk nixpkg. I guess there is a reason that it's not been done.
+
+I guess another alternative would be to use the official binary distributions of Bazel (at least for Darwin). I see that Ant, Gradle, Maven and SBT are all using binary distributions. As a result, they don't execute `javac` inside the sandbox.
+
+I guess building from source is the Nix preference, but there are official binary Linux, Darwin and Windows builds of Bazel available.
