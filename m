@@ -1,40 +1,35 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vale: 1.3.2 -> 1.4.0
-Date: Sat, 30 Mar 2019 04:13:02 +0000
-Message-ID: <58568.patch.85fae046effb@nixpkgs.nixlore.dev>
-In-Reply-To: <58568@nixpkgs.nixlore.dev>
-References: <58568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] electron{,_3}: minor updates
+Date: Sat, 30 Mar 2019 04:14:06 +0000
+Message-ID: <58569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58568/commits/85fae046effb4518bdf220d152917a95bc72560a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58569
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/vale/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/text/vale/default.nix b/pkgs/tools/text/vale/default.nix
-index cb1780a6903c..7c21e621ea6d 100644
---- a/pkgs/tools/text/vale/default.nix
-+++ b/pkgs/tools/text/vale/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   name = "vale-${version}";
--  version = "1.3.2";
-+  version = "1.4.0";
- 
-   goPackagePath = "github.com/errata-ai/vale";
- 
-@@ -12,7 +12,7 @@ buildGoPackage rec {
-     owner  = "errata-ai";
-     repo   = "vale";
-     rev    = "v${version}";
--    sha256 = "0jpklca4m6wpndy6spj30s6ssb5y9ysyncxj7i6fg2g0m4dzzh8w";
-+    sha256 = "05vrnmw7kpgxf2989jvmkwj9c3mv3zkr4z5rpmsplnhvgsnidg4g";
-   };
- 
-   meta = with stdenv.lib; {
+Happened to notice, might as well ;).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58569
+base-commit: aaae785f90393d108707b2f49214ed3f721fece3
