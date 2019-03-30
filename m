@@ -1,15 +1,15 @@
-From: "angerman" <angerman@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cross Compiling Haskell to Windows
-Date: Sun, 17 Mar 2019 00:26:42 +0000
-Message-ID: <36200.c473604044@nixpkgs.nixlore.dev>
-In-Reply-To: <36200@nixpkgs.nixlore.dev>
-References: <36200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] azure-cli: 0.10.17 -> 2.0.27
+Date: Sat, 30 Mar 2019 20:22:03 +0000
+Message-ID: <36528.c478286376@nixpkgs.nixlore.dev>
+In-Reply-To: <36528@nixpkgs.nixlore.dev>
+References: <36528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36200#issuecomment-473604044
-X-GitHub-Login: angerman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36528#issuecomment-478286376
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One more note: I do trust the ncg more than the llvm backend. The ncg is the default backend for almost every ghc build you come across.
+Has the situation gotten any better? `azure-cli` is at 2.0.61 by now…
