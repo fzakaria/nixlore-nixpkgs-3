@@ -1,15 +1,27 @@
 From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmw: 0.44 -> 0.45
-Date: Sat, 30 Mar 2019 01:59:35 +0000
-Message-ID: <58486.merged.1553911175@nixpkgs.nixlore.dev>
-In-Reply-To: <58486@nixpkgs.nixlore.dev>
-References: <58486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] behdad-fonts: init at v0.0.3
+Date: Sat, 30 Mar 2019 02:13:06 +0000
+Message-ID: <58497.rc270609406@nixpkgs.nixlore.dev>
+In-Reply-To: <58497.patch.e1a6b53e2964@nixpkgs.nixlore.dev>
+References: <58497@nixpkgs.nixlore.dev> <58497.patch.e1a6b53e2964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58497#discussion_r270609406
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a6bc6e35d61fa6b971fd0186303dfb2311954bf.
+> diff --git a/pkgs/data/fonts/behdad-fonts/default.nix b/pkgs/data/fonts/behdad-fonts/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  installPhase = ''
+> +    mkdir -p $out/share/fonts/behdad-fonts
+> +    cp -v $( find . -name '*.ttf') $out/share/fonts/behdad-fonts
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage = https://github.com/font-store/BehdadFont;
+> +    description = "A Persian/Arabic Open Source Font - بهداد: فونت فارسی با مجوز آزاد";
+
+I think we should stick with ASCII here.
