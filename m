@@ -1,15 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "jappeace" <jappeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel: 0.22.0 -> 0.24.0
-Date: Sat, 30 Mar 2019 10:31:10 +0000
-Message-ID: <58147.c478232281@nixpkgs.nixlore.dev>
-In-Reply-To: <58147@nixpkgs.nixlore.dev>
-References: <58147@nixpkgs.nixlore.dev>
+Subject: Re: Cannot change system date
+Date: Sat, 30 Mar 2019 10:34:35 +0000
+Message-ID: <58555.c478232653@nixpkgs.nixlore.dev>
+In-Reply-To: <58555@nixpkgs.nixlore.dev>
+References: <58555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58147#issuecomment-478232281
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58555#issuecomment-478232653
+X-GitHub-Login: jappeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build bazel
+Thanks @symphorien that'll work for my use case.
