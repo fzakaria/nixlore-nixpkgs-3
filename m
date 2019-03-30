@@ -1,15 +1,17 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paps: init at 0.7.0
-Date: Sat, 30 Mar 2019 16:22:17 +0000
-Message-ID: <58579.merged.1553962937@nixpkgs.nixlore.dev>
-In-Reply-To: <58579@nixpkgs.nixlore.dev>
-References: <58579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea: Fix sqlite support and baked-in tags
+Date: Sat, 30 Mar 2019 16:43:13 +0000
+Message-ID: <58584.r220827938@nixpkgs.nixlore.dev>
+In-Reply-To: <58584@nixpkgs.nixlore.dev>
+References: <58584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58579
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58584#pullrequestreview-220827938
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13477c7f3ba3e01a4b0808a15344a52817c290b0.
+Approved.
+
+Reviewed-by: etu <etu@users.noreply.github.com>
