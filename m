@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] Add background option to dhcpcd
-Date: Sat, 30 Mar 2019 23:55:39 +0000
-Message-ID: <58526.c478299481@nixpkgs.nixlore.dev>
-In-Reply-To: <58526@nixpkgs.nixlore.dev>
-References: <58526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gradle: 5.0 -> 5.3.1
+Date: Sat, 30 Mar 2019 23:59:39 +0000
+Message-ID: <58528.c478299623@nixpkgs.nixlore.dev>
+In-Reply-To: <58528@nixpkgs.nixlore.dev>
+References: <58528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58526#issuecomment-478299481
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58528#issuecomment-478299623
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is a relevant discussion at #50930
+Do we have to keep 6 different gradle versions in nixpkgks? It should be possible to remove some old versions.
