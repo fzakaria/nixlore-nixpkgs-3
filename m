@@ -1,50 +1,36 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openblas: fix aarch64 build
-Date: Sat, 30 Mar 2019 16:56:56 +0000
-Message-ID: <58589@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openblas: fix aarch64 build
+Date: Sat, 30 Mar 2019 16:56:57 +0000
+Message-ID: <58589.patch.fa28a838f3f4@nixpkgs.nixlore.dev>
+In-Reply-To: <58589@nixpkgs.nixlore.dev>
+References: <58589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58589/commits/fa28a838f3f462068e71a8e5d523a55e4024efe2
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes https://github.com/NixOS/nixpkgs/issues/56949
-
-Attempt to fix the openblas breakage on aarch64
-https://github.com/NixOS/nixpkgs/pull/56216
-
-If we are not cross compiling then openblas expects:
-* on x86_64 `NO_BINARY_MODE=`
-* on aarch64 `NO_BINARY_MODE=0`
-
-using the `toString` to translate the value for `NO_BINARY_MODE` is wrong here
-since `mkMakeFlagValue` is supposed to translate bools to string in the right way.
-
-Needs backport to 19.03
-
-CC @dtzWill
-
-See also: ZHF 19.03, https://github.com/NixOS/nixpkgs/issues/56826
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../libraries/science/math/openblas/default.nix            | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58589
-base-commit: 4d4b67b65e831159430a036f64d323e3cc007701
+diff --git a/pkgs/development/libraries/science/math/openblas/default.nix b/pkgs/development/libraries/science/math/openblas/default.nix
+index 2ae3bd2b9c83..5d0f6794d176 100644
+--- a/pkgs/development/libraries/science/math/openblas/default.nix
++++ b/pkgs/development/libraries/science/math/openblas/default.nix
+@@ -127,7 +127,12 @@ stdenv.mkDerivation rec {
+     CROSS = stdenv.hostPlatform != stdenv.buildPlatform;
+     HOSTCC = "cc";
+     # Makefile.system only checks defined status
+-    NO_BINARY_MODE = toString (stdenv.hostPlatform != stdenv.buildPlatform);
++    # This seems to be a bug in the openblas Makefile:
++    # on x86_64 it expects NO_BINARY_MODE=
++    # but on aarch64 it expects NO_BINARY_MODE=0
++    NO_BINARY_MODE = if stdenv.isx86_64
++        then toString (stdenv.hostPlatform != stdenv.buildPlatform)
++        else stdenv.hostPlatform != stdenv.buildPlatform;
+   });
+ 
+   doCheck = true;
