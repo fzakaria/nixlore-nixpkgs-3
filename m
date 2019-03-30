@@ -1,15 +1,15 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "qrilka" <qrilka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi 3 Support
-Date: Mon, 18 Mar 2019 06:35:42 +0000
-Message-ID: <22014.c473787326@nixpkgs.nixlore.dev>
-In-Reply-To: <22014@nixpkgs.nixlore.dev>
-References: <22014@nixpkgs.nixlore.dev>
+Subject: Re: nix-shell --pure: non-POSIX locales do not work (by default)
+Date: Sat, 30 Mar 2019 21:28:51 +0000
+Message-ID: <21820.c478290824@nixpkgs.nixlore.dev>
+In-Reply-To: <21820@nixpkgs.nixlore.dev>
+References: <21820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22014#issuecomment-473787326
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21820#issuecomment-478290824
+X-GitHub-Login: qrilka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@samueldir ahh nice. I also was at the point that the symbols are missing and added a patch to solve this :D After that I realised that the upstream kernel does not contain the stuff in dtb that I need. So, I switched to the rpi kernel. This one contains the symbols and the other stuff that is required. The overlay is still not loaded by the bootloader. So, I currently switched to use dtmerge to merge the overlay and the kernel dtb and putting the resulting dtb into the boot partition.
+Stumbled upon this seeing bad UTF-8 handling by `mc` installed with `home-manager`, fixed with setting `$LOCALE_ARCHIVE_2_11` like in https://gist.github.com/peti/2c818d6cb49b0b0f2fd7c300f8386bc3
