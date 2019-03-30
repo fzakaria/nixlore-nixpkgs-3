@@ -1,15 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spleen: init at 1.0.4
-Date: Sat, 30 Mar 2019 22:03:43 +0000
-Message-ID: <58570.merged.1553983423@nixpkgs.nixlore.dev>
-In-Reply-To: <58570@nixpkgs.nixlore.dev>
-References: <58570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stupidterm: 2018-09-25 -> 2019-03-26
+Date: Sat, 30 Mar 2019 22:04:14 +0000
+Message-ID: <58572.merged.1553983454@nixpkgs.nixlore.dev>
+In-Reply-To: <58572@nixpkgs.nixlore.dev>
+References: <58572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58570
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58572
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1bd16f11a5432fa89da8a7ac0db0859a213c1e82.
+Merged into master as d55a6f26969428f15afe250a726f3af203d554d8.
