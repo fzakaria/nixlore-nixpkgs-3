@@ -1,55 +1,35 @@
-From: "loewenheim" <loewenheim@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vdirsyncer fails to sync
-Date: Fri, 29 Mar 2019 23:50:42 +0000
-Message-ID: <58563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xcur2png: init at 0.7.1
+Date: Sat, 30 Mar 2019 00:32:26 +0000
+Message-ID: <58564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58563
-X-GitHub-Login: loewenheim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58564
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-`vdirsyncer sync` fails with the vdirsyncer version from nixos-unstable. it works if I install vdirsyncer with pip.
+###### Motivation for this change
 
-```
-$ vdirsyncer -vdebug sync 
-debug: Using 1 maximal workers.
-debug: Fetching value for password.fetch with command strategy.
-Syncing contacts/32
-error: Unknown error occurred for contacts/32: Server did not return etag.
-error: Use `-vdebug` to see the full traceback.
-debug:   File "/nix/store/y9qgx26b2w2lzqhqb7sd9cb6cz8dj7pa-vdirsyncer-unstable-2018-08-05/lib/python3.7/site-packages/vdirsyncer/cli/tasks.py", line 69, in sync_collection
-debug:     partial_sync=pair.partial_sync
-debug:   File "/nix/store/y9qgx26b2w2lzqhqb7sd9cb6cz8dj7pa-vdirsyncer-unstable-2018-08-05/lib/python3.7/site-packages/vdirsyncer/sync/__init__.py", line 143, in sync
-debug:     b_nonempty = b_info.prepare_new_status()
-debug:   File "/nix/store/y9qgx26b2w2lzqhqb7sd9cb6cz8dj7pa-vdirsyncer-unstable-2018-08-05/lib/python3.7/site-packages/vdirsyncer/sync/__init__.py", line 60, in prepare_new_status
-debug:     if prefetch else ()):
-debug:   File "/nix/store/y9qgx26b2w2lzqhqb7sd9cb6cz8dj7pa-vdirsyncer-unstable-2018-08-05/lib/python3.7/site-packages/vdirsyncer/storage/base.py", line 149, in get_multi
-debug:     item, etag = self.get(href)
-debug:   File "/nix/store/y9qgx26b2w2lzqhqb7sd9cb6cz8dj7pa-vdirsyncer-unstable-2018-08-05/lib/python3.7/site-packages/vdirsyncer/storage/_rust.py", line 42, in get
-debug:     native.check_error(e)
-debug:   File "/nix/store/y9qgx26b2w2lzqhqb7sd9cb6cz8dj7pa-vdirsyncer-unstable-2018-08-05/lib/python3.7/site-packages/vdirsyncer/native.py", line 35, in check_error
-debug:     errors.check_exception(e[0])
-debug:   File "/nix/store/4xg6a6pqm9v3b1vfmjncqy0w18iqfrhj-python3.7-shippai-0.3.2/lib/python3.7/site-packages/shippai/__init__.py", line 150, in check_exception
-debug:     raise exc
-error: 1 out of 2 tasks failed.
-```
+https://github.com/eworm-de/xcur2png
 
-## Technical details
+> xcur2png is a program which let you take PNG image from X cursor, and generate config-file which is reusable by xcursorgen. To put it simply, it is converter from X cursor to PNG image.
 
-Output of `nix-shell -p nix-info --run "nix-info -m"`:
-```
-- system: `"x86_64-linux"`
- - host os: `Linux 4.19.30, NixOS, 19.09pre173349.07b42ccf2de (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2`
- - channels(root): `"nixos-19.09pre173349.07b42ccf2de"`
- - channels(****): `"home-manager"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/58563
+GitHub: https://github.com/NixOS/nixpkgs/pull/58564
+base-commit: f1d7b51730903bf55f51113fe1e6db5e165ccfcc
