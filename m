@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs-11_x: 11.11.0 -> 11.13.0
-Date: Sat, 30 Mar 2019 12:26:16 +0000
-Message-ID: <58514.c478241117@nixpkgs.nixlore.dev>
-In-Reply-To: <58514@nixpkgs.nixlore.dev>
-References: <58514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Haskell optional separate bin output
+Date: Sat, 30 Mar 2019 12:42:34 +0000
+Message-ID: <58525.c478242358@nixpkgs.nixlore.dev>
+In-Reply-To: <58525@nixpkgs.nixlore.dev>
+References: <58525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58514#issuecomment-478241117
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58525#issuecomment-478242358
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@marsam thanks!
+Very funny.
