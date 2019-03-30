@@ -1,15 +1,17 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] srt: 1.3.1 -> 1.3.2
-Date: Sat, 30 Mar 2019 00:37:25 +0000
-Message-ID: <57485.merged.1553906245@nixpkgs.nixlore.dev>
-In-Reply-To: <57485@nixpkgs.nixlore.dev>
-References: <57485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] appimage-run improvements
+Date: Sat, 30 Mar 2019 09:44:13 +0000
+Message-ID: <57169.c478227561@nixpkgs.nixlore.dev>
+In-Reply-To: <57169@nixpkgs.nixlore.dev>
+References: <57169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57485
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57169#issuecomment-478227561
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 75514175920e1613c8eaf8026b367b48f8b77027.
+> If that list is canonical, is it not the responsibility of the packager to make sure that all other libraries are part of the package? If so, perhaps I should nudge the chaps at Synfig...
+
+Yes, they should have included `libtool`. They probably didn't notice because it is a dependency of `pulseaudio` and therefore practically any system will have it anyway.
