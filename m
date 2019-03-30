@@ -1,87 +1,50 @@
-From: "Andrey Petrov" <andrey.petrov@shazow.net>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vlc: add chromecastSupport option
-Date: Sat, 30 Mar 2019 16:50:27 +0000
-Message-ID: <58588.patch.c37aa79639cb@nixpkgs.nixlore.dev>
-In-Reply-To: <58588@nixpkgs.nixlore.dev>
-References: <58588@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openblas: fix aarch64 build
+Date: Sat, 30 Mar 2019 16:56:56 +0000
+Message-ID: <58589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58588/commits/c37aa79639cbcbe7bc5942da11aae2109b8714b1
-X-GitHub-Login: shazow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58589
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enables Chromecast support by default in VLC.
+###### Motivation for this change
+Fixes https://github.com/NixOS/nixpkgs/issues/56949
 
-Fixes #58365.
+Attempt to fix the openblas breakage on aarch64
+https://github.com/NixOS/nixpkgs/pull/56216
 
-Includes release note.
+If we are not cross compiling then openblas expects:
+* on x86_64 `NO_BINARY_MODE=`
+* on aarch64 `NO_BINARY_MODE=0`
+
+using the `toString` to translate the value for `NO_BINARY_MODE` is wrong here
+since `mkMakeFlagValue` is supposed to translate bools to string in the right way.
+
+Needs backport to 19.03
+
+CC @dtzWill
+
+See also: ZHF 19.03, https://github.com/NixOS/nixpkgs/issues/56826
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- nixos/doc/manual/release-notes/rl-1909.xml | 10 ++++++++++
- pkgs/applications/video/vlc/default.nix    | 15 +++++++++++++--
- 2 files changed, 23 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
-index 97a381020139..2cfaec49c02e 100644
---- a/nixos/doc/manual/release-notes/rl-1909.xml
-+++ b/nixos/doc/manual/release-notes/rl-1909.xml
-@@ -99,6 +99,16 @@
-      and fix all the bugs it uncovers.
-     </para>
-    </listitem>
-+   <listitem>
-+    <para>
-+     The <literal>vlc</literal> package gained support for Chromecast
-+     streaming, enabled by default. TCP port 8010 must be open for it to work,
-+     so something like <literal>networking.firewall.allowedTCPPorts = [ 8010
-+     ];</literal> may be required in your configuration. Also consider enabling
-+     <link xlink:href="https://nixos.wiki/wiki/Accelerated_Video_Playback">
-+     Accelerated Video Playback</link> for better transcoding performance.
-+    </para>
-+   </listitem>
-   </itemizedlist>
-  </section>
- </section>
-diff --git a/pkgs/applications/video/vlc/default.nix b/pkgs/applications/video/vlc/default.nix
-index cd3999e38c09..7f1233a4e04e 100644
---- a/pkgs/applications/video/vlc/default.nix
-+++ b/pkgs/applications/video/vlc/default.nix
-@@ -13,8 +13,13 @@
- , jackSupport ? false
- , fetchpatch
- , removeReferencesTo
-+, chromecastSupport ? true, protobuf, libmicrodns
- }:
- 
-+# chromecastSupport requires TCP port 8010 to be open for it to work.
-+# If your firewall is enabled, make sure to have something like:
-+#   networking.firewall.allowedTCPPorts = [ 8010 ];
-+
- with stdenv.lib;
- 
- assert (withQt5 -> qtbase != null && qtsvg != null && qtx11extras != null);
-@@ -42,7 +47,8 @@ stdenv.mkDerivation rec {
-     fluidsynth wayland wayland-protocols
-   ] ++ optional (!stdenv.hostPlatform.isAarch64) live555
-     ++ optionals withQt5    [ qtbase qtsvg qtx11extras ]
--    ++ optional jackSupport libjack2;
-+    ++ optional jackSupport libjack2
-+    ++ optionals chromecastSupport [ protobuf libmicrodns ];
- 
-   nativeBuildInputs = [ autoreconfHook perl pkgconfig removeReferencesTo ];
- 
-@@ -76,7 +82,12 @@ stdenv.mkDerivation rec {
-   # "--enable-foo" flags here
-   configureFlags = [
-     "--with-kde-solid=$out/share/apps/solid/actions"
--  ] ++ optional onlyLibVLC "--disable-vlc";
-+  ] ++ optional onlyLibVLC "--disable-vlc"
-+    ++ optionals chromecastSupport [
-+    "--enable-sout"
-+    "--enable-chromecast"
-+    "--enable-microdns"
-+  ];
- 
-   # Remove runtime dependencies on libraries
-   postConfigure = ''
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58589
+base-commit: 4d4b67b65e831159430a036f64d323e3cc007701
