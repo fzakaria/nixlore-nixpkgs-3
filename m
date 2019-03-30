@@ -1,15 +1,15 @@
 From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] airsonic: 10.1.2 -> 10.2.1
-Date: Sat, 30 Mar 2019 23:42:39 +0000
-Message-ID: <57702.merged.1553989359@nixpkgs.nixlore.dev>
-In-Reply-To: <57702@nixpkgs.nixlore.dev>
-References: <57702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bacula: 9.4.1 -> 9.4.2
+Date: Sat, 30 Mar 2019 23:46:15 +0000
+Message-ID: <58007.merged.1553989575@nixpkgs.nixlore.dev>
+In-Reply-To: <58007@nixpkgs.nixlore.dev>
+References: <58007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58007
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b6c40f16dadf8c74ea87cfbb9552de123133bf24.
+Merged into master as 69ca4df22f8699e54518bdf1bc36e83047d6a6e6.
