@@ -1,15 +1,15 @@
-From: "jokogr" <jokogr@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/83] [WIP] Update wxGTK and use GTK3 version
-Date: Sun, 10 Mar 2019 11:15:52 +0000
-Message-ID: <38858.c471278580@nixpkgs.nixlore.dev>
-In-Reply-To: <38858@nixpkgs.nixlore.dev>
-References: <38858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] murmur service: log to journald by default
+Date: Sat, 30 Mar 2019 20:11:49 +0000
+Message-ID: <38775.c478285695@nixpkgs.nixlore.dev>
+In-Reply-To: <38775@nixpkgs.nixlore.dev>
+References: <38775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38858#issuecomment-471278580
-X-GitHub-Login: jokogr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38775#issuecomment-478285695
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@abbradar are you still working on this?
+@abbradar poke ;)
