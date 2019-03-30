@@ -1,15 +1,17 @@
-From: "ZoomRmc" <ZoomRmc@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/systemd-initrd: key sharing for encryption services
-Date: Thu, 14 Mar 2019 09:07:38 +0000
-Message-ID: <32279.c472763477@nixpkgs.nixlore.dev>
-In-Reply-To: <32279@nixpkgs.nixlore.dev>
-References: <32279@nixpkgs.nixlore.dev>
+Subject: Re: Bring back multiple output for binaries
+Date: Sat, 30 Mar 2019 10:49:31 +0000
+Message-ID: <32082.c478234134@nixpkgs.nixlore.dev>
+In-Reply-To: <32082@nixpkgs.nixlore.dev>
+References: <32082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32279#issuecomment-472763477
-X-GitHub-Login: ZoomRmc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32082#issuecomment-478234134
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumped into this issue while installing a new system from custom-built image. Systemd v239. Tried with lz4 compression and reformatted without, both times getting the same error.
+https://github.com/NixOS/nixpkgs/pull/58525 has landed and I've backported it to 18.09 and 19.03.
+
+I think enabling this by default is big effort, but it's great that this feature is now available as a better way to `justStaticExecutable`. Maybe that should be now removed or do the bin splitting?
