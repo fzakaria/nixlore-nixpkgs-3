@@ -1,17 +1,15 @@
-From: "groodt" <groodt@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel: 0.22.0 doesn't build in Darwin sandbox
-Date: Sat, 30 Mar 2019 11:07:38 +0000
-Message-ID: <58557.c478235626@nixpkgs.nixlore.dev>
-In-Reply-To: <58557@nixpkgs.nixlore.dev>
-References: <58557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [19.03] gitea: 1.7.1 -> 1.7.5
+Date: Sat, 30 Mar 2019 11:18:19 +0000
+Message-ID: <58578.c478236418@nixpkgs.nixlore.dev>
+In-Reply-To: <58578@nixpkgs.nixlore.dev>
+References: <58578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58557#issuecomment-478235626
-X-GitHub-Login: groodt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58578#issuecomment-478236418
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just fyi @LnL7 
-
-If you are looking for a build where a Darwin sandbox error results in a Timeout with Ofborg.
+@GrahamcOfBorg build nixostTests.gitea
