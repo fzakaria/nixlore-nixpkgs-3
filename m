@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.jupyterhub: Fix running locally
-Date: Sun, 31 Mar 2019 15:40:28 +0000
-Message-ID: <58542.c478352465@nixpkgs.nixlore.dev>
-In-Reply-To: <58542@nixpkgs.nixlore.dev>
-References: <58542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] khal: 0.9.10 -> 0.10.0
+Date: Sun, 31 Mar 2019 16:38:22 +0000
+Message-ID: <58324.c478357256@nixpkgs.nixlore.dev>
+In-Reply-To: <58324@nixpkgs.nixlore.dev>
+References: <58324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58542#issuecomment-478352465
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58324#issuecomment-478357256
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported to 19.03 in a05b0cf8b4e2e3ecdf3f007ebcb7d8003809ad16
+Upstream already fixed the issue with `type = discover` calendars in the [0.10.1 release](https://github.com/pimutils/khal/releases/tag/v0.10.1) yesterday.
+
+@dtzWill Could you update the version to 0.10.1 and disable the tests again (maybe only for aarch64?)?
