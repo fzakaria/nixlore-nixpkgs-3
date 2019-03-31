@@ -1,16 +1,17 @@
-From: "clefru" <clefru@users.noreply.github.com>
+From: "dereks" <dereks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: texlive.combine: use your own packages
-Date: Sun, 24 Mar 2019 10:18:30 +0000
-Message-ID: <17748.c475945528@nixpkgs.nixlore.dev>
-In-Reply-To: <17748@nixpkgs.nixlore.dev>
-References: <17748@nixpkgs.nixlore.dev>
+Subject: Re: Running pkexec without a graphical agent fails even with falling back onto pkttyagent - polkit-agent-helper-1: error response to PolicyKit daemon: GDBus.Error:org.freedesktop.PolicyKit1.Error.Failed: No session for cookie
+Date: Sun, 31 Mar 2019 19:32:40 +0000
+Message-ID: <18012.c478372996@nixpkgs.nixlore.dev>
+In-Reply-To: <18012@nixpkgs.nixlore.dev>
+References: <18012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17748#issuecomment-475945528
-X-GitHub-Login: clefru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18012#issuecomment-478372996
+X-GitHub-Login: dereks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I published a packaging of [MinionPro in my overlay](https://github.com/clefru/nur-packages/blob/master/pkgs/minionpro/default.nix
-). [Here](https://gist.github.com/clefru/9ed1186bf0b76d27e0ad20cbd9966b87) is how I use this with texlive.combine. The postBuild part is specific to minion pro. Hope that helps.
+@EstalillaJ Hit me up next time you're near Seattle / Lynnwood. I owe you a beer.
+
+In my case, it was an Ubuntu 18.04 VPS, after I borked a file under /etc/sudoers.d/. (Nothing to do with NixOS.)
