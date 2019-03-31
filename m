@@ -1,15 +1,26 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel: 0.22.0 -> 0.23.2
-Date: Sun, 31 Mar 2019 03:14:46 +0000
-Message-ID: <58116.c478308153@nixpkgs.nixlore.dev>
-In-Reply-To: <58116@nixpkgs.nixlore.dev>
-References: <58116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnutls: enable latest version on Darwin
+Date: Sun, 31 Mar 2019 03:20:03 +0000
+Message-ID: <58513.rc270648554@nixpkgs.nixlore.dev>
+In-Reply-To: <58513.rc270647896@nixpkgs.nixlore.dev>
+References: <58513@nixpkgs.nixlore.dev> <58513.rc270647896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58116#issuecomment-478308153
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58513#discussion_r270648554
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This probably would have been fine on hydra, see https://github.com/NixOS/nixpkgs/pull/58147 on why it was failing on ofborg.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -10273,13 +10273,9 @@ in
+>                then callPackage ../development/libraries/gnu-efi { }
+>              else null;
+>  
+> -  gnutls = callPackage
+> -    (if stdenv.isDarwin
+> -      # Avoid > 3.5.10 due to frameworks for now; see discussion on:
+> -      # https://github.com/NixOS/nixpkgs/commit/d6454e6a1
+> -      then ../development/libraries/gnutls/3.5.10.nix
+
+good catch. Fixed, thanks!
