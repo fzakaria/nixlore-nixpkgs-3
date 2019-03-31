@@ -1,46 +1,27 @@
-From: "Minijackson" <minijackson@riseup.net>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qsynth: 0.5.2 -> 0.5.4
-Date: Sun, 31 Mar 2019 18:36:06 +0000
-Message-ID: <58629.patch.61be43475123@nixpkgs.nixlore.dev>
-In-Reply-To: <58629@nixpkgs.nixlore.dev>
-References: <58629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] semver-tool: init at 2.1.0
+Date: Sun, 31 Mar 2019 18:54:18 +0000
+Message-ID: <58581.rc270679588@nixpkgs.nixlore.dev>
+In-Reply-To: <58581.rc270646588@nixpkgs.nixlore.dev>
+References: <58581@nixpkgs.nixlore.dev> <58581.rc270646588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58629/commits/61be43475123edc5470d4d0e75bf94f9d3db9166
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58581#discussion_r270679588
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/qsynth/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/development/tools/misc/semver-tool/default.nix b/pkgs/development/tools/misc/semver-tool/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "fsaintjacques";
+> +    repo = "semver-tool";
+> +    rev = version;
+> +    sha256 = "0lpwsa86qb5w6vbnsn892nb3qpxxx9ifxch8pw3ahzx2dqhdgnrr";
+> +  };
+> +
+> +  buildPhase = "true"; # otherwise we try to 'make' which fails.
 
-diff --git a/pkgs/applications/audio/qsynth/default.nix b/pkgs/applications/audio/qsynth/default.nix
-index 26adc6394349..422fa61afaca 100644
---- a/pkgs/applications/audio/qsynth/default.nix
-+++ b/pkgs/applications/audio/qsynth/default.nix
-@@ -2,17 +2,17 @@
- 
- stdenv.mkDerivation  rec {
-   name = "qsynth-${version}";
--  version = "0.5.2";
-+  version = "0.5.4";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/qsynth/${name}.tar.gz";
--    sha256 = "1rfkaxq1pyc4hv3l0i6wicianbcbm1wp53kh9i5d4jsljgisd1dv";
-+    sha256 = "0kpq5fxr96wnii18ax780w1ivq8ksk892ac0bprn92iz0asfysrd";
-   };
- 
--  # cmake is looking for qsynth.desktop.in and fails if it doesn't find it
--  # seems like a bug and can presumable go in the next version after 0.5.2
--  postPatch = ''
--    mv src/qsynth.desktop src/qsynth.desktop.in
-+  # cmake is looking for qsynth.desktop in the build directory instead of the
-+  # src directory and fails at the install phase if it doesn't find it
-+  preInstall = ''
-+    mv ../src/qsynth.desktop src/qsynth.desktop
-   '';
- 
-   nativeBuildInputs = [ cmake pkgconfig ];
+`dontBuild = true;`. Typical nixers. Why not `build = false;`?
