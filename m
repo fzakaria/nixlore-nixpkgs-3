@@ -1,94 +1,91 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/34] deepin.deepin-wm: 1.9.34 -> 1.9.37
-Date: Sun, 31 Mar 2019 20:05:29 +0000
-Message-ID: <58634.patch.4846803904b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/34] deepin.deepin-desktop-base: 2018.10.29 -> 2019.03.29
+Date: Sun, 31 Mar 2019 20:05:30 +0000
+Message-ID: <58634.patch.8b09ef4390e6@nixpkgs.nixlore.dev>
 In-Reply-To: <58634@nixpkgs.nixlore.dev>
 References: <58634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58634/commits/4846803904b83d87b9c0d3191220ccb38b6c4f9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58634/commits/8b09ef4390e65dca89a747026c1bb99948451c92
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/deepin/deepin-wm/default.nix | 38 +++++++++++++---------
- 1 file changed, 22 insertions(+), 16 deletions(-)
+ .../deepin/deepin-desktop-base/default.nix    | 40 +++++++++++++------
+ 1 file changed, 27 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/desktops/deepin/deepin-wm/default.nix b/pkgs/desktops/deepin/deepin-wm/default.nix
-index ea2f06aae607..d1ae0557aaa7 100644
---- a/pkgs/desktops/deepin/deepin-wm/default.nix
-+++ b/pkgs/desktops/deepin/deepin-wm/default.nix
-@@ -1,49 +1,55 @@
- { stdenv, fetchFromGitHub, pkgconfig, intltool, libtool, vala, gnome3,
--  bamf, clutter-gtk, pantheon, libcanberra-gtk3, libwnck3,
--  deepin-mutter, deepin-wallpapers, deepin-desktop-schemas,
--  hicolor-icon-theme, deepin }:
-+  bamf, clutter-gtk, pantheon, libgee, libcanberra-gtk3, libwnck3,
-+  deepin-menu, deepin-mutter, deepin-wallpapers,
-+  deepin-desktop-schemas, wrapGAppsHook, deepin }:
- 
+diff --git a/pkgs/desktops/deepin/deepin-desktop-base/default.nix b/pkgs/desktops/deepin/deepin-desktop-base/default.nix
+index 80a368c5be99..b5e75c217b1e 100644
+--- a/pkgs/desktops/deepin/deepin-desktop-base/default.nix
++++ b/pkgs/desktops/deepin/deepin-desktop-base/default.nix
+@@ -3,34 +3,40 @@
  stdenv.mkDerivation rec {
    name = "${pname}-${version}";
-   pname = "deepin-wm";
--  version = "1.9.34";
-+  version = "1.9.37";
+   pname = "deepin-desktop-base";
+-  version = "2018.10.29";
++  version = "2019.03.29";
  
    src = fetchFromGitHub {
      owner = "linuxdeepin";
      repo = pname;
      rev = version;
--    sha256 = "13hydcalifdc6723k8l4pk905y9sxic5x1fqww0fyx7j6b3hm13f";
-+    sha256 = "1xd2x0kyav2cxnk0bybl7lrmak1r2468slxz5a6anrdriw9l10gi";
+-    sha256 = "0l2zb7rpag2q36lqsgvirhjgmj7w243nsi1rywkypf2xm7g2v235";
++    sha256 = "1d016h95nsn5yay9f4c13hixfxj0q01hpxwj2x84i6qpx63dxdwq";
    };
  
-   nativeBuildInputs = [
-     pkgconfig
-     intltool
-     libtool
--    gnome3.gnome-common
-     vala
-+    gnome3.gnome-common
-+    wrapGAppsHook
-+    deepin.setupHook
-   ];
- 
-   buildInputs = [
--    gnome3.gnome-desktop
--    gnome3.libgee
-     bamf
-     clutter-gtk
--    pantheon.granite
--    libcanberra-gtk3
--    libwnck3
-+    deepin-desktop-schemas
-+    deepin-menu
-     deepin-mutter
-     deepin-wallpapers
--    deepin-desktop-schemas
--    hicolor-icon-theme
-+    gnome3.gnome-desktop
-+    libcanberra-gtk3
-+    libgee
-+    libwnck3
-+    pantheon.granite
-   ];
- 
-   postPatch = ''
--    sed -i src/Background/BackgroundSource.vala \
--      -e 's;/usr/share/backgrounds/default_background.jpg;${deepin-wallpapers}/share/backgrounds/deepin/desktop.jpg;'
-+    searchHardCodedPaths
-+    fixPath ${deepin-wallpapers} /usr/share/backgrounds src/Background/BackgroundSource.vala
-+    # fix background path
-+    sed -i 's|default_background.jpg|deepin/desktop.jpg|' src/Background/BackgroundSource.vala
-   '';
- 
-+  NIX_CFLAGS_COMPILE = "-DWNCK_I_KNOW_THIS_IS_UNSTABLE";
++  nativeBuildInputs = [ deepin.setupHook ];
 +
-   preConfigure = ''
--    ./autogen.sh
-+    NOCONFIGURE=1 ./autogen.sh
-   '';
+   buildInputs = [ deepin-wallpapers ];
  
-   enableParallelBuilding = true;
++  # TODO: Fedora recommended dependencies:
++  #   deepin-wallpapers
++  #   plymouth-theme-deepin
++
+   postPatch = ''
+-    sed -i Makefile -e "s:/usr:$out:" -e "s:/etc:$out/etc:"
+-  '';
++    searchHardCodedPaths
+ 
+-  postInstall = ''
+-    # Remove Deepin distro's lsb-release
+-    rm $out/etc/lsb-release
++    fixPath $out /etc Makefile
++    fixPath $out /usr Makefile
+ 
++    # Remove Deepin distro's lsb-release
+     # Don't override systemd timeouts
+-    rm -r $out/etc/systemd
+-
+     # Remove apt-specific templates
+-    rm -r $out/share/python-apt
+-
+-    # Remove empty backgrounds directory
+-    rm -r $out/share/backgrounds
++    echo ----------------------------------------------------------------
++    echo grep --color=always -E 'lsb-release|systemd|python-apt|backgrounds' Makefile
++    grep --color=always -E 'lsb-release|systemd|python-apt|backgrounds' Makefile
++    echo ----------------------------------------------------------------
++    sed -i -E '/lsb-release|systemd|python-apt|backgrounds/d' Makefile
++  '';
+ 
++  postInstall = ''
+     # Make a symlink for deepin-version
+     ln -s ../lib/deepin/desktop-version $out/etc/deepin-version
+   '';
+@@ -39,6 +45,14 @@ stdenv.mkDerivation rec {
+ 
+   meta = with stdenv.lib; {
+     description = "Base assets and definitions for Deepin Desktop Environment";
++    # TODO: revise
++    longDescription = ''
++      This package provides some components for Deepin desktop environment.
++      - deepin logo
++      - deepin desktop version
++      - login screen background image
++      - language information
++    '';
+     homepage = https://github.com/linuxdeepin/deepin-desktop-base;
+     license = licenses.gpl3;
+     platforms = platforms.linux;
