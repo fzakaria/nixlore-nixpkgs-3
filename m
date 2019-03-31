@@ -1,23 +1,21 @@
-From: "florianjacob" <florianjacob@users.noreply.github.com>
+From: "groodt" <groodt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_mysql.initialDatabases.=E2=80=A6.schema_is_not_of_type_`nul?= =?utf-8?q?l_or_path`?=
-Date: Sun, 31 Mar 2019 11:26:28 +0000
-Message-ID: <58582.c478333151@nixpkgs.nixlore.dev>
-In-Reply-To: <58582@nixpkgs.nixlore.dev>
-References: <58582@nixpkgs.nixlore.dev>
+Subject: Re: bazel: 0.22.0 doesn't build in Darwin sandbox
+Date: Sun, 31 Mar 2019 11:27:51 +0000
+Message-ID: <58558.c478333232@nixpkgs.nixlore.dev>
+In-Reply-To: <58558@nixpkgs.nixlore.dev>
+References: <58558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58582#issuecomment-478333151
-X-GitHub-Login: florianjacob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58558#issuecomment-478333232
+X-GitHub-Login: groodt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@schneefux what's your intention with `schema = "";`? If you want to create an empty database, the intention is to use `schema = null;`. As this is the default, the idea is indeed to use
-```
-initialDatabases = [
-    { name = "nextcloud"; }
-  ];
-```
-but as there is a default value now, the previous check “is that attribute defined” broke.
+> Oh, I didn't realise you got it working for 0.24.0.
 
-The `schema = "";` previously worked because the creation script silently falls through if the schema file does not exist, which is bad. I'll create a PR to document this, and to fix the bug.
+I did. That's why I closed this issue. It was my misunderstanding of Hydra vs Ofborg, but also I feel like you (or somebody else), must have changed something back in Ofborg, because now Sandbox builds of bazel for Darwin are working. I'm not sure how or why, unless you enabled those `extra-sandbox-paths = /System/Library/Frameworks /System/Library/PrivateFrameworks /usr/lib`
+
+You can try kick-off https://github.com/NixOS/nixpkgs/pull/58557 and see what happens. Take a look at the Check for Darwin: https://github.com/NixOS/nixpkgs/pull/58557/checks?check_run_id=88804307
+
+It's a "timeout", but it should have been a clear sandbox failure.
