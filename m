@@ -1,20 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Palemoon 28.3.0 (from binary tarball)
-Date: Sun, 31 Mar 2019 03:14:22 +0000
-Message-ID: <52728.c478308136@nixpkgs.nixlore.dev>
-In-Reply-To: <52728@nixpkgs.nixlore.dev>
-References: <52728@nixpkgs.nixlore.dev>
+Subject: Re: Declarative cups configuration
+Date: Sun, 31 Mar 2019 14:22:32 +0000
+Message-ID: <52776.c478346331@nixpkgs.nixlore.dev>
+In-Reply-To: <52776@nixpkgs.nixlore.dev>
+References: <52776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52728#issuecomment-478308136
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52776#issuecomment-478346331
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@develCuy I've noticed that you've been updating this but you haven't made the requested changes.
+Hi, I just stumbled over this issue by accident and realized I'm using something similar in my machines own printing config. So I'm thinking it might help you if I'd share this code with you.
 
-These binaries won't work because they aren't patched.
-We cannot expect a binary package like that in nixpkgs.
+[printing.nix.txt](https://github.com/NixOS/nixpkgs/files/3026683/printing.nix.txt)
 
-Please see my comment at https://github.com/NixOS/nixpkgs/pull/52728#issuecomment-450586510 or ask in #nixos on freenode if you need further guidance.
+Sorry for just dumping this file here. I've been planning to clean it up and suggest my module via a pull-request on its own, but I haven't found the time to do so yet. Still, I hope my module contains some usable ideas towards declarative printer config (e.g. set options, and check that each declared printer has its backend and ppd file installed).
