@@ -1,31 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/34] deepin updates
-Date: Sun, 31 Mar 2019 21:34:42 +0000
-Message-ID: <58634.rc270685907@nixpkgs.nixlore.dev>
-In-Reply-To: <58634.patch.0215ee052502@nixpkgs.nixlore.dev>
-References: <58634@nixpkgs.nixlore.dev> <58634.patch.0215ee052502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] WIP: openjdk: 11.0.2 -> 12
+Date: Sun, 31 Mar 2019 21:35:11 +0000
+Message-ID: <58602.rc270685928@nixpkgs.nixlore.dev>
+In-Reply-To: <58602.patch.effc0c8860a3@nixpkgs.nixlore.dev>
+References: <58602@nixpkgs.nixlore.dev> <58602.patch.effc0c8860a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58634#discussion_r270685907
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58602#discussion_r270685928
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/deepin/deepin-desktop-schemas/default.nix b/pkgs/desktops/deepin/deepin-desktop-schemas/default.nix
-> @@ -1,21 +1,22 @@
+> diff --git a/pkgs/development/compilers/openjdk/default.nix b/pkgs/development/compilers/openjdk/default.nix
+> @@ -0,0 +1,168 @@
 > [...]
-> -    sha256 = "10x0rh9z925yzyp8h0vgmg4313smvran06lvr12c3931qkmkzwgq";
-> +    sha256 = "0bamjcpmsl8xhw3ksgl11wv5xwcdhrkl1namikfzc4an03sk1rdq";
->    };
->  
->    nativeBuildInputs = [
-> -    python
-> +    python3
-> +    gnome3.glib.dev
+> +      done
+> +    '';
+> +
+> +    meta = with stdenv.lib; {
+> +      homepage = http://openjdk.java.net/;
+> +      license = licenses.gpl2;
+> +      description = "The open-source Java Development Kit";
+> +      maintainers = with maintainers; [ edwtjo ];
 
-```suggestion
-    glib.dev
-```
-
-And wherever applicable.
+@edwtjo Are you still maintaining the Java packages?
