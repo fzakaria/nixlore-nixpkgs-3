@@ -1,34 +1,39 @@
-From: "jabranham" <jabranham@users.noreply.github.com>
+From: "Alex Branham" <alex.branham@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ledger: 3.1.2 -> 3.1.3
-Date: Sun, 31 Mar 2019 16:44:19 +0000
-Message-ID: <58626@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ledger: 3.1.2 -> 3.1.3
+Date: Sun, 31 Mar 2019 16:44:20 +0000
+Message-ID: <58626.patch.641ef35b6ae1@nixpkgs.nixlore.dev>
+In-Reply-To: <58626@nixpkgs.nixlore.dev>
+References: <58626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58626/commits/641ef35b6ae15c94429d2dcd6ec074ac8038ef1e
 X-GitHub-Login: jabranham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upstream release
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/office/ledger/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58626
-base-commit: 1fcad304a0f36e68eae6e8f93f11051e8b1a9f62
+diff --git a/pkgs/applications/office/ledger/default.nix b/pkgs/applications/office/ledger/default.nix
+index 643d9ed894fd..276134efd73d 100644
+--- a/pkgs/applications/office/ledger/default.nix
++++ b/pkgs/applications/office/ledger/default.nix
+@@ -3,13 +3,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "ledger-${version}";
+-  version = "3.1.2";
++  version = "3.1.3";
+ 
+   src = fetchFromGitHub {
+     owner  = "ledger";
+     repo   = "ledger";
+-    rev    = version;
+-    sha256 = "0hwnipj2m9p95hhyv6kyq54m27g14r58gnsy2my883kxhpcyb2vc";
++    rev    = "v${version}";
++    sha256 = "0bfnrqrd6wqgsngfpqi30xh6yy86pwl25iwzrqy44q31r0zl4mm3";
+   };
+ 
+   buildInputs = [
