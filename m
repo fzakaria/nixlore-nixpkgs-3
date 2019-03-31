@@ -1,35 +1,44 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] josm: fix support for kendzi3d plugin
-Date: Sun, 31 Mar 2019 14:20:12 +0000
-Message-ID: <58617@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] josm: fix support for kendzi3d plugin
+Date: Sun, 31 Mar 2019 14:20:13 +0000
+Message-ID: <58617.patch.1c4e204861a9@nixpkgs.nixlore.dev>
+In-Reply-To: <58617@nixpkgs.nixlore.dev>
+References: <58617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58617/commits/1c4e204861a932128869fde1fcf1220c63f4a85b
 X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-JOSM supports installing plugins from its own preferences. Apparently, we don't handle this on nixpkgs side but let JOSM handle those plugins. Kendzi3D plugin requires `libXxf86vm` to be on the library path. This fixes that. Not sure if this is the correct way to fix this.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/josm/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58617
-base-commit: c637aeff19b57b620a27029188060c76c6022dc1
+diff --git a/pkgs/applications/misc/josm/default.nix b/pkgs/applications/misc/josm/default.nix
+index 7304ad7141a9..c0052262d30b 100644
+--- a/pkgs/applications/misc/josm/default.nix
++++ b/pkgs/applications/misc/josm/default.nix
+@@ -1,4 +1,4 @@
+-{ fetchurl, stdenv, makeDesktopItem, makeWrapper, unzip, jdk11 }:
++{ fetchurl, stdenv, makeDesktopItem, makeWrapper, unzip, jdk11, libXxf86vm }:
+ 
+ stdenv.mkDerivation rec {
+   name = "josm-${version}";
+@@ -21,12 +21,14 @@ stdenv.mkDerivation rec {
+     categories = "Education;Geoscience;Maps;";
+   };
+ 
++  # Add libXxf86vm to path because it is needed by at least Kendzi3D plugin
+   buildCommand = ''
+     mkdir -p $out/bin $out/share/java
+     cp -v $src $out/share/java/josm.jar
+ 
+     makeWrapper ${jdk11}/bin/java $out/bin/josm \
+-      --add-flags "-jar $out/share/java/josm.jar"
++      --add-flags "-jar $out/share/java/josm.jar" \
++      --prefix LD_LIBRARY_PATH ":" '${libXxf86vm}/lib'
+ 
+     mkdir -p $out/share/applications
+     cp $desktopItem/share/applications"/"* $out/share/applications
