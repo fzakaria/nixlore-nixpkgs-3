@@ -1,34 +1,40 @@
-From: "bricewge" <bricewge@users.noreply.github.com>
+From: "Brice Waegeneire" <brice.wge@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] brig: 0.3.0 -> 0.4.1
-Date: Sun, 31 Mar 2019 10:52:09 +0000
-Message-ID: <58612@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] brig: 0.3.0 -> 0.4.1
+Date: Sun, 31 Mar 2019 10:52:10 +0000
+Message-ID: <58612.patch.bbabe2f65a74@nixpkgs.nixlore.dev>
+In-Reply-To: <58612@nixpkgs.nixlore.dev>
+References: <58612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58612/commits/bbabe2f65a74e55d1937604b1e8040d8b63d8fed
 X-GitHub-Login: bricewge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update brig to 0.4.1
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/brig/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58612
-base-commit: c637aeff19b57b620a27029188060c76c6022dc1
+diff --git a/pkgs/applications/networking/brig/default.nix b/pkgs/applications/networking/brig/default.nix
+index b86cb7d3dd92..8b7bc0bb899a 100644
+--- a/pkgs/applications/networking/brig/default.nix
++++ b/pkgs/applications/networking/brig/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   name = "brig-${version}";
+-  version = "0.3.0";
++  version = "0.4.1";
+   rev = "v${version}";
+ 
+   goPackagePath = "github.com/sahib/brig";
+@@ -12,7 +12,7 @@ buildGoPackage rec {
+     owner = "sahib";
+     repo = "brig";
+     inherit rev;
+-    sha256 = "01hpb6cvq8cw21ka74jllggkv5pavc0sbl1207x32gzxslw3gsvy";
++    sha256 = "0gi39jmnzqrgj146yw8lcmgmvzx7ii1dgw4iqig7kx8c0jiqi600";
+   };
+ 
+   meta = with stdenv.lib; {
