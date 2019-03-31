@@ -1,64 +1,57 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/34] deepin.deepin-metacity: 3.22.22 -> 3.22.24
-Date: Sun, 31 Mar 2019 20:05:32 +0000
-Message-ID: <58634.patch.091b13a8cae8@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/34] deepin.go-gir-generator: 1.1.0 -> 2.0.0
+Date: Sun, 31 Mar 2019 20:05:33 +0000
+Message-ID: <58634.patch.0d065db91bca@nixpkgs.nixlore.dev>
 In-Reply-To: <58634@nixpkgs.nixlore.dev>
 References: <58634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58634/commits/091b13a8cae8db76192d5bab60fe61ac2f04828c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58634/commits/0d065db91bcaf52f0cd535af8103732f350d49b2
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/deepin/deepin-metacity/default.nix | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+ pkgs/desktops/deepin/go-gir-generator/default.nix | 14 +++-----------
+ 1 file changed, 3 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/desktops/deepin/deepin-metacity/default.nix b/pkgs/desktops/deepin/deepin-metacity/default.nix
-index 28d68883d4b8..fdf2c240e2c8 100644
---- a/pkgs/desktops/deepin/deepin-metacity/default.nix
-+++ b/pkgs/desktops/deepin/deepin-metacity/default.nix
-@@ -1,25 +1,26 @@
--{ stdenv, fetchFromGitHub, pkgconfig, intltool, libtool, gnome3, gtk3, libgtop, bamf,
--  json-glib, libcanberra-gtk3, libxkbcommon, libstartup_notification,
--  deepin-wallpapers, deepin-desktop-schemas, deepin }:
-+{ stdenv, fetchFromGitHub, pkgconfig, intltool, libtool, gnome3, glib,
-+  gtk3, libgtop, bamf, json-glib, libcanberra-gtk3, libxkbcommon,
-+  libstartup_notification, deepin-wallpapers, deepin-desktop-schemas,
-+  deepin }:
- 
+diff --git a/pkgs/desktops/deepin/go-gir-generator/default.nix b/pkgs/desktops/deepin/go-gir-generator/default.nix
+index bd979b31784f..03c906585e3d 100644
+--- a/pkgs/desktops/deepin/go-gir-generator/default.nix
++++ b/pkgs/desktops/deepin/go-gir-generator/default.nix
+@@ -4,23 +4,15 @@
  stdenv.mkDerivation rec {
    name = "${pname}-${version}";
-   pname = "deepin-metacity";
--  version = "3.22.22";
-+  version = "3.22.24";
+   pname = "go-gir-generator";
+-  version = "1.1.0";
++  version = "2.0.0";
  
    src = fetchFromGitHub {
      owner = "linuxdeepin";
      repo = pname;
      rev = version;
--    sha256 = "0gr10dv8vphla6z7zqiyyg3n3ag4rrlz43c4kr7fd5xwx2bfvp3d";
-+    sha256 = "1im0wz1zlxiag4kpp5d4hv0aa0ybr4bizarr3903hrqv0lp46hyx";
+-    sha256 = "0grp4ffy3vmlknzmymnxq1spwshff2ylqsw82pj4y2v2fcvnqfvb";
++    sha256 = "0d93qzp3dlia5d1yxw0rwca76qk3jyamj9xzmk13vzig8zw0jx16";
    };
  
+-  patches = [
+-    # fix: dde-api build error with gobject-introspection 1.58+
+-    (fetchurl {
+-      url = https://github.com/linuxdeepin/go-gir-generator/commit/a7ab229201e28d1be727f5021b3588fa4a1acf5f.patch;
+-      sha256 = "13ywalwkjg8wwvd0pvmc2rv1h38airyvimdn9jfb5wis9xm48401";
+-    })
+-  ];
+-
    nativeBuildInputs = [
      pkgconfig
-     intltool
-     libtool
-+    glib.dev
-     gnome3.gnome-common
--    gnome3.glib.dev
-   ];
- 
-   buildInputs = [
-@@ -41,7 +42,7 @@ stdenv.mkDerivation rec {
-       -e 's;/usr/share/backgrounds/default_background.jpg;${deepin-wallpapers}/share/backgrounds/deepin/desktop.jpg;'
+     go
+@@ -36,7 +28,7 @@ stdenv.mkDerivation rec {
    '';
  
--  NIX_CFLAGS_COMPILE = "-I${gnome3.glib.dev}/include/gio-unix-2.0";
-+  NIX_CFLAGS_COMPILE = "-I${glib.dev}/include/gio-unix-2.0";
- 
-   configureFlags = [ "--disable-themes-documentation" ];
+   makeFlags = [
+-    "PREFIX=$(out)"
++    "PREFIX=${placeholder ''out''}"
+     "GOCACHE=$(TMPDIR)/go-cache"
+   ];
  
