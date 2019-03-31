@@ -1,17 +1,22 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "groodt" <groodt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs_unstable: 0.8.0-rc3 -> 2019-03-29
-Date: Sun, 31 Mar 2019 00:25:59 +0000
-Message-ID: <58553.c478300929@nixpkgs.nixlore.dev>
-In-Reply-To: <58553@nixpkgs.nixlore.dev>
-References: <58553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gradle: 5.0 -> 5.3.1
+Date: Sun, 31 Mar 2019 01:05:24 +0000
+Message-ID: <58528.c478302487@nixpkgs.nixlore.dev>
+In-Reply-To: <58528@nixpkgs.nixlore.dev>
+References: <58528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58553#issuecomment-478300929
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58528#issuecomment-478302487
+X-GitHub-Login: groodt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was interested. The trim patch was merged to master, was it not? Could we not just point to master instead of hosting patches?
+@xeji It's a good question and a good point. I've taken a quick look and this is what I've done:
 
-@grahamc I do like being on a release candidate, but once 0.8 is released, zfsUnstable will have nowhere to point but master, right? It is a little odd to me that zfsUnstable currently points to a version that's over two months old; I think monthly updates would be considered normal for the unstable moniker.
+* I've bumped the "bugfix" versions of `gradle_4_10` and `gradle_3_5`
+* Instead of introducing `gradle_5_0`, I've bumped `gradle_latest` all the way from 5.0 to 5.3.1
+* I've identified which nixpkgs are consuming the named gradle versions. Only `gradle_2_14` and `gradle_4_10` are unused by nixpkgs.
+* `gradle_2_5` is consumed by packages called `jd-gui` and `mxisd`. If these are updated, then I feel that it might be appropriate to remove both `gradle_2_5` and `gradle_2_14`.
+
+Thoughts?
