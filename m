@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] semver-tool: init at 2.1.0
-Date: Sun, 31 Mar 2019 19:01:35 +0000
-Message-ID: <58581.rc270679851@nixpkgs.nixlore.dev>
+Date: Sun, 31 Mar 2019 19:04:16 +0000
+Message-ID: <58581.rc270679955@nixpkgs.nixlore.dev>
 In-Reply-To: <58581.rc270646623@nixpkgs.nixlore.dev>
 References: <58581@nixpkgs.nixlore.dev> <58581.rc270646623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58581#discussion_r270679851
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58581#discussion_r270679955
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,15 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  installPhase = ''
 
-Ahh, that should have been a link to a review comment to use
-
-```
-runHook preInstall
-```
-
-and
-```
-runHook postInstall
-```
-
-At the beginnings and ends of the `installPhase`.
+I guess because I cherry-picked another commit, didn't I? Fixed with fixup commit.
