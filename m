@@ -1,35 +1,21 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/rename: drop system.nixos.{stateVersion, defaultChannel}
-Date: Sun, 31 Mar 2019 00:15:28 +0000
-Message-ID: <58599.patch.8764be96540b@nixpkgs.nixlore.dev>
-In-Reply-To: <58599@nixpkgs.nixlore.dev>
-References: <58599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] riot-desktop: use own yarn2nix
+Date: Sun, 31 Mar 2019 00:22:49 +0000
+Message-ID: <58597.c478300804@nixpkgs.nixlore.dev>
+In-Reply-To: <58597@nixpkgs.nixlore.dev>
+References: <58597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58599/commits/8764be96540b383a07bca9670a28ad8e03a55770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58597#issuecomment-478300804
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Comment said to remove these before 18.09 was released :(
----
- nixos/modules/rename.nix | 5 -----
- 1 file changed, 5 deletions(-)
+Thanks @pacien for following up so quickly.
 
-diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
-index 1e6557e1f0e0..18649e57e9d1 100644
---- a/nixos/modules/rename.nix
-+++ b/nixos/modules/rename.nix
-@@ -4,11 +4,6 @@ with lib;
- 
- {
-   imports = [
--    # !!! These were renamed the other way, but got reverted later.
--    # !!! Drop these before 18.09 is released.
--    (mkRenamedOptionModule [ "system" "nixos" "stateVersion" ] [ "system" "stateVersion" ])
--    (mkRenamedOptionModule [ "system" "nixos" "defaultChannel" ] [ "system" "defaultChannel" ])
--
-     (mkRenamedOptionModule [ "environment" "x11Packages" ] [ "environment" "systemPackages" ])
-     (mkRenamedOptionModule [ "environment" "enableBashCompletion" ] [ "programs" "bash" "enableCompletion" ])
-     (mkRenamedOptionModule [ "environment" "nix" ] [ "nix" "package" ])
+> Wouldn't it be the same?
+>
+>From https://github.com/Profpatsch/yarn2nix#using-the-generated-nix-files-to-build-a-project:
+
+Yeah that sounds identical to what's done here. Though I'm not familiar with these tools, so my opinion won't be influential.
