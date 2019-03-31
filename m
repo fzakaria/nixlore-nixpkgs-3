@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "bricewge" <bricewge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] behdad-fonts: init at v0.0.3
-Date: Sun, 31 Mar 2019 16:44:02 +0000
-Message-ID: <58497.merged.1554050642@nixpkgs.nixlore.dev>
-In-Reply-To: <58497@nixpkgs.nixlore.dev>
-References: <58497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/deluge: add autFile, config and port options
+Date: Sun, 31 Mar 2019 16:46:33 +0000
+Message-ID: <58552.c478357942@nixpkgs.nixlore.dev>
+In-Reply-To: <58552@nixpkgs.nixlore.dev>
+References: <58552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58497
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58552#issuecomment-478357942
+X-GitHub-Login: bricewge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1fcad304a0f36e68eae6e8f93f11051e8b1a9f62.
+I modify the PR to add `services.deluge.declarative` as you asked, I took inspiration from your commit 58c89ec26a5d3c34e34bcb9f23db9fc62d7cf98a. Is there anything else missing for it to  be merged?
