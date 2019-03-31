@@ -1,25 +1,35 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] WIP: openjdk: 11.0.2 -> 12
-Date: Sun, 31 Mar 2019 14:07:13 +0000
-Message-ID: <58602.c478345057@nixpkgs.nixlore.dev>
-In-Reply-To: <58602@nixpkgs.nixlore.dev>
-References: <58602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] josm: fix support for kendzi3d plugin
+Date: Sun, 31 Mar 2019 14:20:12 +0000
+Message-ID: <58617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58602#issuecomment-478345057
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58617
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It does remove 11 and move all packages that used 11 forward to 12, yeah.  I think this is where we ought to be heading ...
+###### Motivation for this change
 
-Oracle has been pretty clear in their communications that the recommended path is to move onto each new 6-month release as quickly as possible.  I view the LTS releases as targeted at risk-averse corporate users, who've got the time to invest in big migration projects every 3-4 years (for each LTS release).  I don't think nixpkgs is either that risk-averse or able to make those periodic large investments.  :)
+JOSM supports installing plugins from its own preferences. Apparently, we don't handle this on nixpkgs side but let JOSM handle those plugins. Kendzi3D plugin requires `libXxf86vm` to be on the library path. This fixes that. Not sure if this is the correct way to fix this.
 
-I think the goal ought to be that `pkgs.jdk` & `pkgs.openjdk` refer to the latest release, and that most other packages in nixpgks that use Java should refer to these.  (I've started down that route, but it's tedious and I didn't want it to block getting 12 out there.)
+###### Things done
 
-This way everything by default stays on latest.  We can keep the newest LTS (and, sadly, probably 8 as well) around for those who need it, but our goal should be everything in nixpkgs uses the latest.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-That said, those are longer term goals; if it's simpler for now to just add 12 alongside 11, and not move any of the dependencies forward in this PR, I'm happy to do that and tackle the rest in separate PRs.
+---
 
-Thanks for the reviews!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58617
+base-commit: c637aeff19b57b620a27029188060c76c6022dc1
