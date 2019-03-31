@@ -1,91 +1,39 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] typora: 0.9.64 -> 0.9.68
-Date: Sun, 31 Mar 2019 01:46:39 +0000
-Message-ID: <58601.patch.f54b4963cfec@nixpkgs.nixlore.dev>
-In-Reply-To: <58601@nixpkgs.nixlore.dev>
-References: <58601@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] WIP: openjdk: 11.0.2 -> 12
+Date: Sun, 31 Mar 2019 01:47:21 +0000
+Message-ID: <58602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58601/commits/f54b4963cfece19d461c07952fdb27985a8efe12
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58602
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Make the wrapping happen in postFixup
-or else the wrapper is incomplete.
-That was noted in #56533
+###### Things done
 
-Closes https://github.com/NixOS/nixpkgs/pull/56533
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/applications/editors/typora/default.nix | 34 +++++++++++++-------
- 1 file changed, 23 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/applications/editors/typora/default.nix b/pkgs/applications/editors/typora/default.nix
-index ebd7c77f678c..deb4974a9b14 100644
---- a/pkgs/applications/editors/typora/default.nix
-+++ b/pkgs/applications/editors/typora/default.nix
-@@ -1,32 +1,44 @@
--{ stdenv, fetchurl, makeWrapper, electron_3, dpkg, gtk3, glib, gnome3, wrapGAppsHook }:
-+{ stdenv, fetchurl, makeWrapper, electron_3, dpkg, gtk3, glib, gsettings-desktop-schemas, wrapGAppsHook }:
- 
- stdenv.mkDerivation rec {
-   pname = "typora";
--  version = "0.9.64";
-+  version = "0.9.68";
- 
-   src = fetchurl {
-     url = "https://www.typora.io/linux/typora_${version}_amd64.deb";
--    sha256 = "0dffydc11ys2i38gdy8080ph1xlbbzhcdcc06hyfv0dr0nf58a09";
-+    sha256 = "09hkmnh9avzb7nc8i67vhbv6nc1v90kk88aq01mpmyibpdqp03zp";
-   };
- 
--  nativeBuildInputs = [ dpkg makeWrapper wrapGAppsHook ];
-+  nativeBuildInputs = [
-+    dpkg
-+    makeWrapper
-+    wrapGAppsHook
-+  ];
- 
--  buildInputs = [ gtk3 glib gnome3.gsettings-desktop-schemas ];
-+  buildInputs = [
-+    glib
-+    gsettings-desktop-schemas
-+    gtk3
-+  ];
- 
-   unpackPhase = "dpkg-deb -x $src .";
- 
-   dontWrapGApps = true;
- 
-   installPhase = ''
--    mkdir -p $out/bin $out/share/typora
-+    runHook preInstall
-+
-+    mkdir -p $out/bin $out/share
-     {
-       cd usr
--      mv share/typora/resources/app/* $out/share/typora
--      mv share/applications $out/share
--      mv share/icons $out/share
--      mv share/doc $out/share
-+      mv share/typora/resources/app $out/share/typora
-+      mv share/{applications,icons,doc} $out/share/
-     }
- 
-+    runHook postInstall
-+  '';
-+
-+  postFixup = ''
-     makeWrapper ${electron_3}/bin/electron $out/bin/typora \
-       --add-flags $out/share/typora \
-       "''${gappsWrapperArgs[@]}" \
-@@ -37,7 +49,7 @@ stdenv.mkDerivation rec {
-     description = "A minimal Markdown reading & writing app";
-     homepage = https://typora.io;
-     license = licenses.unfree;
--    maintainers = with maintainers; [ jensbin ];
-+    maintainers = with maintainers; [ jensbin worldofpeace ];
-     inherit (electron_3.meta) platforms;
-   };
- }
+I still want to run with this for a day or two at work before declaring it okay, but it builds and basically runs.  :)
+
+I don't have a darwin machine so I'll need someone to test that build for me.
+
+We'll probably also want to offload the JDK 11 bootstrap to tarballs.nixos.org.
+
+cc @NeQuissimus @thoughtpolice @MP2E
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58602
+base-commit: 967b8422d7ae9b29a54ccb07490490d4df017322
