@@ -1,48 +1,44 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/34] deepin.dde-calendar: fix use of patchShebangs
-Date: Sun, 31 Mar 2019 20:05:41 +0000
-Message-ID: <58634.patch.a1bf3961272d@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/34] deepin.dpa-ext-gnomekeyring: fix use of patchShebangs
+Date: Sun, 31 Mar 2019 20:05:42 +0000
+Message-ID: <58634.patch.644f8af0cda8@nixpkgs.nixlore.dev>
 In-Reply-To: <58634@nixpkgs.nixlore.dev>
 References: <58634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58634/commits/a1bf3961272dc541c9a0cf77160a788c805601e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58634/commits/644f8af0cda8cecf4d5c7f486fcf7c668da01e38
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/deepin/dde-calendar/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/desktops/deepin/dpa-ext-gnomekeyring/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/deepin/dde-calendar/default.nix b/pkgs/desktops/deepin/dde-calendar/default.nix
-index 631471527f3a..0ef0da5c70b7 100644
---- a/pkgs/desktops/deepin/dde-calendar/default.nix
-+++ b/pkgs/desktops/deepin/dde-calendar/default.nix
-@@ -19,6 +19,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/desktops/deepin/dpa-ext-gnomekeyring/default.nix b/pkgs/desktops/deepin/dpa-ext-gnomekeyring/default.nix
+index c9af2930500d..4baa2262cd6e 100644
+--- a/pkgs/desktops/deepin/dpa-ext-gnomekeyring/default.nix
++++ b/pkgs/desktops/deepin/dpa-ext-gnomekeyring/default.nix
+@@ -17,6 +17,7 @@ stdenv.mkDerivation rec {
+     pkgconfig
      qmake
      qttools
-     deepin-gettext-tools
 +    deepin.setupHook
    ];
  
    buildInputs = [
-@@ -27,11 +28,14 @@ stdenv.mkDerivation rec {
+@@ -25,10 +26,9 @@ stdenv.mkDerivation rec {
    ];
  
    postPatch = ''
 -    patchShebangs .
+-
+-    sed -i dpa-ext-gnomekeyring.pro gnomekeyringextention.cpp \
+-      -e "s,/usr,$out,"
 +    searchHardCodedPaths
 +    patchShebangs translate_generation.sh
-+    patchShebangs translate_desktop.sh
-+
-+    fixPath $out /usr com.deepin.Calendar.service
-+
-     sed -i translate_desktop.sh \
-       -e "s,/usr/bin/deepin-desktop-ts-convert,deepin-desktop-ts-convert,"
--    sed -i com.deepin.Calendar.service \
--      -e "s,/usr,$out,"
++    fixPath $out /usr dpa-ext-gnomekeyring.pro gnomekeyringextention.cpp
    '';
  
    passthru.updateScript = deepin.updateScript { inherit name; };
