@@ -1,22 +1,34 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vlc: Add chromecast support; libmicrodns: Init at 0.0.10
-Date: Sun, 31 Mar 2019 02:51:55 +0000
-Message-ID: <58588.rc270648125@nixpkgs.nixlore.dev>
-In-Reply-To: <58588.rc270636385@nixpkgs.nixlore.dev>
-References: <58588@nixpkgs.nixlore.dev> <58588.rc270636385@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgresqlPackages.postgis: 2.5.1 -> 2.5.2
+Date: Sun, 31 Mar 2019 03:00:12 +0000
+Message-ID: <58605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58588#discussion_r270648125
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58605
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -5391,4 +5391,9 @@
->      github = "minijackson";
->      name = "Rémi Nicole";
->    };
-> +  shazow = {
+###### Motivation for this change
+Changelog: https://svn.osgeo.org/postgis/tags/2.5.2/ChangeLog
 
-I think the ordering of the maintainer list is not related to this PR, so I recommend not worrying about it. I'm worried the reordering will cause a bunch of merge conflicts in new PRs too.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58605
+base-commit: 4d4b67b65e831159430a036f64d323e3cc007701
