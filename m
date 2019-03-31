@@ -1,35 +1,35 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [19.03] nixos/rename: drop system.nixos.{stateVersion, defaultChannel}
-Date: Sun, 31 Mar 2019 00:15:27 +0000
-Message-ID: <58599@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/rename: drop system.nixos.{stateVersion, defaultChannel}
+Date: Sun, 31 Mar 2019 00:15:28 +0000
+Message-ID: <58599.patch.8764be96540b@nixpkgs.nixlore.dev>
+In-Reply-To: <58599@nixpkgs.nixlore.dev>
+References: <58599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58599/commits/8764be96540b383a07bca9670a28ad8e03a55770
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Comment said to remove these before 18.09 was released :(
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/rename.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58599
-base-commit: d6994e4b9754b79075891bb315f5282db679f121
+diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
+index 1e6557e1f0e0..18649e57e9d1 100644
+--- a/nixos/modules/rename.nix
++++ b/nixos/modules/rename.nix
+@@ -4,11 +4,6 @@ with lib;
+ 
+ {
+   imports = [
+-    # !!! These were renamed the other way, but got reverted later.
+-    # !!! Drop these before 18.09 is released.
+-    (mkRenamedOptionModule [ "system" "nixos" "stateVersion" ] [ "system" "stateVersion" ])
+-    (mkRenamedOptionModule [ "system" "nixos" "defaultChannel" ] [ "system" "defaultChannel" ])
+-
+     (mkRenamedOptionModule [ "environment" "x11Packages" ] [ "environment" "systemPackages" ])
+     (mkRenamedOptionModule [ "environment" "enableBashCompletion" ] [ "programs" "bash" "enableCompletion" ])
+     (mkRenamedOptionModule [ "environment" "nix" ] [ "nix" "package" ])
