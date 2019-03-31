@@ -1,12 +1,12 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] [cpan2nix] perlPackages.ExtUtilsMakeMakerCPANfile: 0.08 -> 0.09
-Date: Sun, 31 Mar 2019 12:04:57 +0000
-Message-ID: <58613.patch.ae12897a39c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] [cpan2nix] perlPackages.GD: 2.69 -> 2.71
+Date: Sun, 31 Mar 2019 12:04:58 +0000
+Message-ID: <58613.patch.a166cacaabd4@nixpkgs.nixlore.dev>
 In-Reply-To: <58613@nixpkgs.nixlore.dev>
 References: <58613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58613/commits/ae12897a39c17fd0fbcb5dbd78dca5b17634d0d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58613/commits/a166cacaabd4e6c9dd07f030faff32f0d90f49f2
 X-GitHub-Login: Yungzia33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 28b8c0190ac6..30b39bcaf4e3 100644
+index 30b39bcaf4e3..d0101fd8c3fe 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -5404,10 +5404,10 @@ let
+@@ -6228,10 +6228,10 @@ let
    };
  
-   ExtUtilsMakeMakerCPANfile = buildPerlPackage rec {
--     name = "ExtUtils-MakeMaker-CPANfile-0.08";
-+     name = "ExtUtils-MakeMaker-CPANfile-0.09";
-      src = fetchurl {
--       url = mirror://cpan/authors/id/I/IS/ISHIGAKI/ExtUtils-MakeMaker-CPANfile-0.08.tar.gz;
--       sha256 = "0yg2z4six807lraqh8ncsq6l62vj7zi0a38ha9nvmhd6lbipmsql";
-+       url = mirror://cpan/authors/id/I/IS/ISHIGAKI/ExtUtils-MakeMaker-CPANfile-0.09.tar.gz;
-+       sha256 = "0xg2z100vjhcndwaz9m3mmi90rb8h5pggpvlj1b0i8dhsh3pc1rc";
-      };
-      propagatedBuildInputs = [ ModuleCPANfile ];
-      meta = {
+   GD = buildPerlPackage rec {
+-    name = "GD-2.69";
++    name = "GD-2.71";
+     src = fetchurl {
+-      url = mirror://cpan/authors/id/R/RU/RURBAN/GD-2.69.tar.gz;
+-      sha256 = "0palmq7l42fibqxhrabnjm7di4q8kciq9323902d717x3i4jvc6x";
++      url = mirror://cpan/authors/id/R/RU/RURBAN/GD-2.71.tar.gz;
++      sha256 = "1ivskdb4nwy7ky37369hwkfxp11fkp6ri5k7qlf2dmra7f3y86s5";
+     };
+ 
+     buildInputs = [ pkgs.gd pkgs.libjpeg pkgs.zlib pkgs.freetype pkgs.libpng pkgs.fontconfig pkgs.xorg.libXpm ExtUtilsPkgConfig TestFork ];
