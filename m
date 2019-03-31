@@ -1,57 +1,31 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/34] deepin.dde-qt-dbus-factory: 1.0.5 -> 1.1.1
-Date: Sun, 31 Mar 2019 20:05:35 +0000
-Message-ID: <58634.patch.9485d5ee5604@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/34] deepin.dbus-factory: use ${placeholder ''out''} instead of $(out)
+Date: Sun, 31 Mar 2019 20:05:36 +0000
+Message-ID: <58634.patch.7f396b799dfa@nixpkgs.nixlore.dev>
 In-Reply-To: <58634@nixpkgs.nixlore.dev>
 References: <58634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58634/commits/9485d5ee560430b5615186f909855b4c10efe687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58634/commits/7f396b799dfa31948b6ec6b6d1ec7b410d989e4f
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../deepin/dde-qt-dbus-factory/default.nix        | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+ pkgs/desktops/deepin/dbus-factory/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/desktops/deepin/dde-qt-dbus-factory/default.nix b/pkgs/desktops/deepin/dde-qt-dbus-factory/default.nix
-index f28d8f77b3c3..1d9c13c17bbc 100644
---- a/pkgs/desktops/deepin/dde-qt-dbus-factory/default.nix
-+++ b/pkgs/desktops/deepin/dde-qt-dbus-factory/default.nix
-@@ -1,25 +1,28 @@
--{ stdenv, fetchFromGitHub, pkgconfig, qmake, python, deepin }:
-+{ stdenv, fetchFromGitHub, pkgconfig, qmake, python3, deepin }:
- 
- stdenv.mkDerivation rec {
-   name = "${pname}-${version}";
-   pname = "dde-qt-dbus-factory";
--  version = "1.0.5";
-+  version = "1.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "linuxdeepin";
-     repo = pname;
-     rev = version;
--    sha256 = "0cz55hsbhy1ab1mndv0sp6xnqrhz2y66w7pcxy8v9k87ii32czf8";
-+    sha256 = "1b2i5m6fzkga72hbl85v2rng3qq53di39p7jj2f119wmlfbyp2vg";
-   };
- 
-   nativeBuildInputs = [
-     qmake
--    python
-+    python3
-+    deepin.setupHook
+diff --git a/pkgs/desktops/deepin/dbus-factory/default.nix b/pkgs/desktops/deepin/dbus-factory/default.nix
+index 3c99c40ee807..ee0c81d7d39e 100644
+--- a/pkgs/desktops/deepin/dbus-factory/default.nix
++++ b/pkgs/desktops/deepin/dbus-factory/default.nix
+@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
+     go-dbus-generator
    ];
  
-   postPatch = ''
--    sed -i libdframeworkdbus/{DFrameworkdbusConfig.in,libdframeworkdbus.pro} \
--      -e "s,/usr,$out,"
-+    searchHardCodedPaths
-+    fixPath $out /usr \
-+      libdframeworkdbus/DFrameworkdbusConfig.in \
-+      libdframeworkdbus/libdframeworkdbus.pro
-   '';
+-  makeFlags = [ "GOPATH=$(out)/share/go" ];
++  makeFlags = [ "GOPATH=${placeholder ''out''}/share/go" ];
  
-   enableParallelBuilding = true;
+   postPatch = ''
+     sed -i -e 's:/share/gocode:/share/go:' Makefile
