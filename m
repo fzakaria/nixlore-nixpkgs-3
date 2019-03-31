@@ -1,41 +1,25 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flow: 0.95.1 -> 0.96.0
-Date: Sun, 31 Mar 2019 13:14:08 +0000
-Message-ID: <58616.patch.b4f65f950656@nixpkgs.nixlore.dev>
-In-Reply-To: <58616@nixpkgs.nixlore.dev>
-References: <58616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] WIP: openjdk: 11.0.2 -> 12
+Date: Sun, 31 Mar 2019 14:07:13 +0000
+Message-ID: <58602.c478345057@nixpkgs.nixlore.dev>
+In-Reply-To: <58602@nixpkgs.nixlore.dev>
+References: <58602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58616/commits/b4f65f95065609f2f5dfaa6dd9541b5f5a3770b0
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58602#issuecomment-478345057
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/facebook/flow/releases/tag/v0.96.0
----
- pkgs/development/tools/analysis/flow/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+It does remove 11 and move all packages that used 11 forward to 12, yeah.  I think this is where we ought to be heading ...
 
-diff --git a/pkgs/development/tools/analysis/flow/default.nix b/pkgs/development/tools/analysis/flow/default.nix
-index f5317519d76b..9759bb532c8d 100644
---- a/pkgs/development/tools/analysis/flow/default.nix
-+++ b/pkgs/development/tools/analysis/flow/default.nix
-@@ -1,14 +1,14 @@
- { stdenv, fetchFromGitHub, ocamlPackages, cf-private, CoreServices }:
- 
- stdenv.mkDerivation rec {
--  version = "0.95.1";
--  name = "flow-${version}";
-+  pname = "flow";
-+  version = "0.96.0";
- 
-   src = fetchFromGitHub {
-     owner  = "facebook";
-     repo   = "flow";
-     rev    = "refs/tags/v${version}";
--    sha256 = "0sxmk8qg61j6wdylkw53di65152mynv4agji865h23ay66nyi3lw";
-+    sha256 = "04al9jnaxgh8la6s2pzzpzm6pyfc5c6g7pc8cwz4xcngbsw60cpn";
-   };
- 
-   installPhase = ''
+Oracle has been pretty clear in their communications that the recommended path is to move onto each new 6-month release as quickly as possible.  I view the LTS releases as targeted at risk-averse corporate users, who've got the time to invest in big migration projects every 3-4 years (for each LTS release).  I don't think nixpkgs is either that risk-averse or able to make those periodic large investments.  :)
+
+I think the goal ought to be that `pkgs.jdk` & `pkgs.openjdk` refer to the latest release, and that most other packages in nixpgks that use Java should refer to these.  (I've started down that route, but it's tedious and I didn't want it to block getting 12 out there.)
+
+This way everything by default stays on latest.  We can keep the newest LTS (and, sadly, probably 8 as well) around for those who need it, but our goal should be everything in nixpkgs uses the latest.
+
+That said, those are longer term goals; if it's simpler for now to just add 12 alongside 11, and not move any of the dependencies forward in this PR, I'm happy to do that and tackle the rest in separate PRs.
+
+Thanks for the reviews!
