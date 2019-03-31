@@ -1,15 +1,26 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] josm: fix support for kendzi3d plugin
-Date: Sun, 31 Mar 2019 22:37:29 +0000
-Message-ID: <58617.closed.1554071849@nixpkgs.nixlore.dev>
-In-Reply-To: <58617@nixpkgs.nixlore.dev>
-References: <58617@nixpkgs.nixlore.dev>
+Subject: Re: mkShell needs more documentation in the manual
+Date: Sun, 31 Mar 2019 22:37:31 +0000
+Message-ID: <58624.c478391991@nixpkgs.nixlore.dev>
+In-Reply-To: <58624@nixpkgs.nixlore.dev>
+References: <58624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58617
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58624#issuecomment-478391991
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Only thing I see that really could be more helpful is explaining these parameters
+```
+  inputsFrom ? [],
+  buildInputs ? [],
+  nativeBuildInputs ? [],
+  propagatedBuildInputs ? [],
+  propagatedNativeBuildInputs ? [],
+```
+
+All of which are the same for `stdenv.mkDerivation` except `inputsFrom` which should have a more detailed description.
+
+And maybe get a link to https://nixos.org/nix/manual/#sec-nix-shell somewhere in there.
