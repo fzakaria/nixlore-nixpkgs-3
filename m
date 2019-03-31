@@ -1,19 +1,27 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] WIP: openjdk: 11.0.2 -> 12
-Date: Sun, 31 Mar 2019 21:29:11 +0000
-Message-ID: <58602.c478386735@nixpkgs.nixlore.dev>
-In-Reply-To: <58602@nixpkgs.nixlore.dev>
-References: <58602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/34] deepin updates
+Date: Sun, 31 Mar 2019 21:29:24 +0000
+Message-ID: <58634.rc270685695@nixpkgs.nixlore.dev>
+In-Reply-To: <58634.patch.ad75a1f1f722@nixpkgs.nixlore.dev>
+References: <58634@nixpkgs.nixlore.dev> <58634.patch.ad75a1f1f722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58602#issuecomment-478386735
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58634#discussion_r270685695
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As a Java developer that writes code for risk-averse corporate users I appreciate the availability of Java 11. I'm still mainly using Java 8 😀
+> diff --git a/pkgs/desktops/deepin/deepin-icon-theme/default.nix b/pkgs/desktops/deepin/deepin-icon-theme/default.nix
+> @@ -1,28 +1,35 @@
+> [...]
+> -
+>      # keep icon-theme.cache
+>      sed -i -e 's|\(-rm -f .*/icon-theme.cache\)|# \1|g' Makefile
+>    '';
+> +  
+> +  buildTargets = "all hicolor-links";
+> +  installTargets = "install-icons install-cursors";
+> +  installFlags = [ "PREFIX=$(out)" ];
 
-I'm ok with the "default packages" (like `jdk` and `openjdk`) to point to the latest version like 12.
-
-@jerith666 Thanks for working on these Java improvements!
+You should (when you can) use `placeholder ''out''` for this.
