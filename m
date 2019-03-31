@@ -1,19 +1,28 @@
-From: "fenugrec" <fenugrec@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freediag: init at unstable-2019-02-18
-Date: Sun, 31 Mar 2019 00:45:32 +0000
-Message-ID: <58594.c478301691@nixpkgs.nixlore.dev>
-In-Reply-To: <58594@nixpkgs.nixlore.dev>
-References: <58594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] semver-tool: init at 2.1.0
+Date: Sun, 31 Mar 2019 01:12:34 +0000
+Message-ID: <58581.rc270646588@nixpkgs.nixlore.dev>
+In-Reply-To: <58581.patch.98c22f2d03a6@nixpkgs.nixlore.dev>
+References: <58581@nixpkgs.nixlore.dev> <58581.patch.98c22f2d03a6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58594#issuecomment-478301691
-X-GitHub-Login: fenugrec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58581#discussion_r270646588
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah yeah, I have a new release "soon"... seriously just need to test it on my test ECUs before I package the release P)
+> diff --git a/pkgs/development/tools/misc/semver-tool/default.nix b/pkgs/development/tools/misc/semver-tool/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "fsaintjacques";
+> +    repo = "semver-tool";
+> +    rev = version;
+> +    sha256 = "0lpwsa86qb5w6vbnsn892nb3qpxxx9ifxch8pw3ahzx2dqhdgnrr";
+> +  };
+> +
+> +  buildPhase = "true"; # otherwise we try to 'make' which fails.
 
-Last changes probably shouldn't affect your distro packaging though.
-
-[EDIT] P.S. you can probably safely drop the BUILDGUI option and thus the fltk dependency, I haven't ever heard of anyone actually using the gui succesfully in the 10 years I've been involved in freediag !
+This is supposed to have the effect to disable the `buildPhase`?
+If so, you should be able to use `dontBuild = true;`.
