@@ -1,37 +1,60 @@
-From: "teh" <teh@users.noreply.github.com>
+From: "Tom Hunger" <tehunger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pyre: 0.0.20 -> 0.0.22
-Date: Sun, 31 Mar 2019 14:29:19 +0000
-Message-ID: <58618@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.xxhash: init at 1.3.0
+Date: Sun, 31 Mar 2019 14:29:20 +0000
+Message-ID: <58618.patch.efc0fc165fe1@nixpkgs.nixlore.dev>
+In-Reply-To: <58618@nixpkgs.nixlore.dev>
+References: <58618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58618/commits/efc0fc165fe14db12abef2cc1c1c63ec466f704a
 X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update pyre
-
-###### Things done
-
-NB - I only checked the pyre build. It's possible (likely?) that the base64 update will break other ocaml dependencies. I'll report back when `nix-review` finished on my laptop.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/xxhash/default.nix         | 21 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/development/python-modules/xxhash/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58618
-base-commit: 4fec8ff1c44ef34eb3ccf41f351373774f9cf6c1
+diff --git a/pkgs/development/python-modules/xxhash/default.nix b/pkgs/development/python-modules/xxhash/default.nix
+new file mode 100644
+index 000000000000..da9ec8dc2d97
+--- /dev/null
++++ b/pkgs/development/python-modules/xxhash/default.nix
+@@ -0,0 +1,21 @@
++{ stdenv
++, buildPythonPackage
++, fetchPypi
++}:
++
++buildPythonPackage rec {
++  version = "1.3.0";
++  pname = "xxhash";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1rhrqrlq4n3vgqd1fv1dcc5ga5dzy9qbd40p8rsqqhh5klxg48gy";
++  };
++
++  meta = with stdenv.lib; {
++    homepage = https://github.com/ifduyue/python-xxhash;
++    description = "Python Binding for xxHash https://pypi.org/project/xxhash/";
++    license = licenses.bsd2;
++    maintainers = [ maintainers.teh ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index db13fbf1eee7..26205eaec429 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4422,6 +4422,8 @@ in {
+ 
+   xlwt = callPackage ../development/python-modules/xlwt { };
+ 
++  xxhash = callPackage ../development/python-modules/xxhash { };
++
+   youtube-dl = callPackage ../tools/misc/youtube-dl {};
+ 
+   youtube-dl-light = callPackage ../tools/misc/youtube-dl {
