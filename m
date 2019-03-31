@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protonvpn-cli: init at 1.1.2
-Date: Sat, 30 Mar 2019 22:16:38 +0000
-Message-ID: <52277.merged.1553984198@nixpkgs.nixlore.dev>
-In-Reply-To: <52277@nixpkgs.nixlore.dev>
-References: <52277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/36] [WIP] deepin: updates, new packages and fixes
+Date: Sun, 31 Mar 2019 20:25:07 +0000
+Message-ID: <52403.c478378914@nixpkgs.nixlore.dev>
+In-Reply-To: <52403@nixpkgs.nixlore.dev>
+References: <52403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52277
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52403#issuecomment-478378914
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b23257efd5ebfc0195cdaa26c7e1996f785272f.
+Closing in favor of https://github.com/NixOS/nixpkgs/pull/58634.
