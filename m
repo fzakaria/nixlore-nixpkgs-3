@@ -1,59 +1,38 @@
-From: "Amar1729" <amar.paul16@gmail.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hivex: add perl to wrapper and libiconv dependency
-Date: Sun, 31 Mar 2019 22:49:40 +0000
-Message-ID: <58638.patch.3dbeaad7e41b@nixpkgs.nixlore.dev>
-In-Reply-To: <58638@nixpkgs.nixlore.dev>
-References: <58638@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] browserpass: 2.0.22 -> 3.0.1
+Date: Sun, 31 Mar 2019 23:01:13 +0000
+Message-ID: <58639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58638/commits/3dbeaad7e41b647f649a82873e15785c6a757c0d
-X-GitHub-Login: Amar1729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58639
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/hivex/default.nix | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+###### Motivation for this change
+This is a *incompatible* release, but I made this backwards compatible by including both the old and the new version in the package. People should already be able to update to this version, making the new version sit idly until the browser extension automatically updates in the following weeks, at which point the new version kicks in and the old one won't be needed anymore. Then we can remove v2 from the code.
 
-diff --git a/pkgs/development/libraries/hivex/default.nix b/pkgs/development/libraries/hivex/default.nix
-index 7a42ff94fc0f..37f01372005c 100644
---- a/pkgs/development/libraries/hivex/default.nix
-+++ b/pkgs/development/libraries/hivex/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchurl, pkgconfig, autoreconfHook, makeWrapper
--, perlPackages, libxml2 }:
-+, perlPackages, libxml2, libiconv }:
- 
- stdenv.mkDerivation rec {
-   name = "hivex-${version}";
-@@ -15,12 +15,17 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ pkgconfig ];
-   buildInputs = [
-     autoreconfHook makeWrapper libxml2
--  ] ++ (with perlPackages; [ perl IOStringy ]);
-+  ]
-+  ++ (with perlPackages; [ perl IOStringy ])
-+  ++ stdenv.lib.optionals stdenv.isDarwin [ libiconv ];
- 
-   postInstall = ''
--    for bin in $out/bin/*; do
--      wrapProgram "$bin" --prefix "PATH" : "$out/bin"
--    done
-+    wrapProgram $out/bin/hivexregedit \
-+        --set PERL5LIB "$out/${perlPackages.perl.libPrefix}" \
-+        --prefix "PATH" : "$out/bin"
-+
-+    wrapProgram $out/bin/hivexml \
-+        --prefix "PATH" : "$out/bin"
-   '';
- 
-   meta = with stdenv.lib; {
-@@ -28,6 +33,6 @@ stdenv.mkDerivation rec {
-     license = licenses.lgpl2;
-     homepage = https://github.com/libguestfs/hivex;
-     maintainers = with maintainers; [offline];
--    platforms = platforms.linux;
-+    platforms = platforms.linux ++ platforms.darwin;
-   };
- }
+As a consequence, this should be merged asap and backported to at least 19.03, such that the update gets to the channels before the browser extension auto-updates, otherwise it will break for everybody.
+
+See https://github.com/browserpass/browserpass-native/issues/31 as well
+
+Something that needs to be updated yet is the [home-manager module](https://github.com/rycee/home-manager/blob/master/modules/programs/browserpass.nix), ping @dermetfan
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size: 301MB -> 304MB
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58639
+base-commit: 005fb92d32c9d5b636846ce30ae01aab81454161
