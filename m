@@ -1,31 +1,48 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/34] deepin.go-dbus-generator: use ${placeholder ''out''} instead of $(out)
-Date: Sun, 31 Mar 2019 20:05:40 +0000
-Message-ID: <58634.patch.b08aff199937@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/34] deepin.dde-calendar: fix use of patchShebangs
+Date: Sun, 31 Mar 2019 20:05:41 +0000
+Message-ID: <58634.patch.a1bf3961272d@nixpkgs.nixlore.dev>
 In-Reply-To: <58634@nixpkgs.nixlore.dev>
 References: <58634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58634/commits/b08aff19993798e4edac0d6a4996716bf5c10292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58634/commits/a1bf3961272dc541c9a0cf77160a788c805601e1
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/deepin/go-dbus-generator/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/desktops/deepin/dde-calendar/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/desktops/deepin/go-dbus-generator/default.nix b/pkgs/desktops/deepin/go-dbus-generator/default.nix
-index 1e3da129a612..92cf3960c736 100644
---- a/pkgs/desktops/deepin/go-dbus-generator/default.nix
-+++ b/pkgs/desktops/deepin/go-dbus-generator/default.nix
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/desktops/deepin/dde-calendar/default.nix b/pkgs/desktops/deepin/dde-calendar/default.nix
+index 631471527f3a..0ef0da5c70b7 100644
+--- a/pkgs/desktops/deepin/dde-calendar/default.nix
++++ b/pkgs/desktops/deepin/dde-calendar/default.nix
+@@ -19,6 +19,7 @@ stdenv.mkDerivation rec {
+     qmake
+     qttools
+     deepin-gettext-tools
++    deepin.setupHook
    ];
  
-   makeFlags = [
--    "PREFIX=$(out)"
-+    "PREFIX=${placeholder ''out''}"
-     "GOCACHE=$(TMPDIR)/go-cache"
+   buildInputs = [
+@@ -27,11 +28,14 @@ stdenv.mkDerivation rec {
    ];
  
+   postPatch = ''
+-    patchShebangs .
++    searchHardCodedPaths
++    patchShebangs translate_generation.sh
++    patchShebangs translate_desktop.sh
++
++    fixPath $out /usr com.deepin.Calendar.service
++
+     sed -i translate_desktop.sh \
+       -e "s,/usr/bin/deepin-desktop-ts-convert,deepin-desktop-ts-convert,"
+-    sed -i com.deepin.Calendar.service \
+-      -e "s,/usr,$out,"
+   '';
+ 
+   passthru.updateScript = deepin.updateScript { inherit name; };
