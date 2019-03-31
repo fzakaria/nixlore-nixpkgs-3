@@ -1,17 +1,34 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "FlexW" <FlexW@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] WIP: openjdk: 11.0.2 -> 12
-Date: Sun, 31 Mar 2019 21:35:19 +0000
-Message-ID: <58602.r220884870@nixpkgs.nixlore.dev>
-In-Reply-To: <58602@nixpkgs.nixlore.dev>
-References: <58602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cask: init at 0.8.4
+Date: Sun, 31 Mar 2019 21:40:52 +0000
+Message-ID: <58635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58602#pullrequestreview-220884870
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58635
+X-GitHub-Login: FlexW
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+This adds the version cask as packaged by Arch Linux AUR.
 
-Reviewed-by: rycee <rycee@users.noreply.github.com>
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58635
+base-commit: 3463e6ad1793516edd7acecba70116c2d59571a2
