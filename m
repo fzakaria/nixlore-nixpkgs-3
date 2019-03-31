@@ -1,61 +1,63 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] libykclient: init at 2019-03-18
-Date: Sun, 31 Mar 2019 01:56:37 +0000
-Message-ID: <58603.patch.09702822d6c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] yubico-pam: init at 2019-03-19
+Date: Sun, 31 Mar 2019 01:56:38 +0000
+Message-ID: <58603.patch.faedd9d5277d@nixpkgs.nixlore.dev>
 In-Reply-To: <58603@nixpkgs.nixlore.dev>
 References: <58603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58603/commits/09702822d6c7c682f9eae767a2c7136f636ed20d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58603/commits/faedd9d5277d602a255edee4c76fa097f20ced5d
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libykclient/default.nix         | 22 +++++++++++++++++++
+ .../libraries/yubico-pam/default.nix          | 24 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/libraries/libykclient/default.nix
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/libraries/yubico-pam/default.nix
 
-diff --git a/pkgs/development/libraries/libykclient/default.nix b/pkgs/development/libraries/libykclient/default.nix
+diff --git a/pkgs/development/libraries/yubico-pam/default.nix b/pkgs/development/libraries/yubico-pam/default.nix
 new file mode 100644
-index 000000000000..9aa189586f05
+index 000000000000..5d7d0e664c64
 --- /dev/null
-+++ b/pkgs/development/libraries/libykclient/default.nix
-@@ -0,0 +1,22 @@
-+{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, help2man, curl }:
++++ b/pkgs/development/libraries/yubico-pam/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig
++, asciidoc, libxslt, docbook_xsl
++, pam, yubikey-personalization, libyubikey, libykclient }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "libykclient";
-+  version = "unstable-2019-03-18";
++  pname = "yubico-pam";
++  version = "unstable-2019-03-19";
 +  src = fetchFromGitHub {
 +    owner = "Yubico";
-+    repo = "yubico-c-client";
-+    rev = "ad9eda6aac4c3f81784607c30b971f4a050b5c2e";
-+    sha256 = "01b19jgv2lypih6lhw9yjjsfl8q1ahl955vhr2ai8ccshh0050yj";
++    repo = pname;
++    rev = "1c6fa66825e77b3ad8df46513d0125bed9bde704";
++    sha256 = "1g41wdwa1wbp391w1crbis4hwz60m3y06rd6j59m003zx40sk9s4";
 +  };
 +
-+  nativeBuildInputs = [ autoreconfHook pkgconfig help2man ];
-+  buildInputs = [ curl ];
++  nativeBuildInputs = [ autoreconfHook pkgconfig asciidoc libxslt docbook_xsl ];
++  buildInputs = [ pam yubikey-personalization libyubikey libykclient ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Yubikey C client library";
-+    homepage = https://developers.yubico.com/yubico-c-client;
++    description = "Yubico PAM module";
++    homepage = https://developers.yubico.com/yubico-pam;
 +    license = licenses.bsd2;
 +    maintainers = with maintainers; [ dtzWill ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a9bef3a3c8fa..b6e72faa5896 100644
+index b6e72faa5896..4b60bc90da64 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -11731,6 +11731,8 @@ in
-       };
-   });
+@@ -13318,6 +13318,8 @@ in
  
-+  libykclient = callPackage ../development/libraries/libykclient { };
+   yubioath-desktop = libsForQt5.callPackage ../applications/misc/yubioath-desktop { };
+ 
++  yubico-pam = callPackage ../development/libraries/yubico-pam { };
 +
-   libykneomgr = callPackage ../development/libraries/libykneomgr { };
+   yubico-piv-tool = callPackage ../tools/misc/yubico-piv-tool { };
  
-   libytnef = callPackage ../development/libraries/libytnef { };
+   yubikey-manager = callPackage ../tools/misc/yubikey-manager { };
