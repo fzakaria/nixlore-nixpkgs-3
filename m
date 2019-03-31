@@ -1,27 +1,35 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "apeyroux" <apeyroux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] semver-tool: init at 2.1.0
-Date: Sun, 31 Mar 2019 19:04:16 +0000
-Message-ID: <58581.rc270679955@nixpkgs.nixlore.dev>
-In-Reply-To: <58581.rc270646623@nixpkgs.nixlore.dev>
-References: <58581@nixpkgs.nixlore.dev> <58581.rc270646623@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.jsbeautifier: 1.8.9 -> 1.9.1
+Date: Sun, 31 Mar 2019 19:10:30 +0000
+Message-ID: <58632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58581#discussion_r270679955
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58632
+X-GitHub-Login: apeyroux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/semver-tool/default.nix b/pkgs/development/tools/misc/semver-tool/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +    repo = "semver-tool";
-> +    rev = version;
-> +    sha256 = "0lpwsa86qb5w6vbnsn892nb3qpxxx9ifxch8pw3ahzx2dqhdgnrr";
-> +  };
-> +
-> +  buildPhase = "true"; # otherwise we try to 'make' which fails.
-> +
-> +  installPhase = ''
+###### Motivation for this change
 
-I guess because I cherry-picked another commit, didn't I? Fixed with fixup commit.
+Up and "fix" #58608. I use doCheck = false; because there is a bug in the jsb test suite (cf #58608). It will have to be reactivated when the bug is fixed. I took the opportunity to upgrade.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58632
+base-commit: c794bdaf0e8d1effd5795f51dc5e9571b3cff014
