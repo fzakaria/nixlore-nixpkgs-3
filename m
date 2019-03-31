@@ -1,22 +1,40 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blur-effect: init at 1.1.3
-Date: Sun, 31 Mar 2019 09:53:17 +0000
-Message-ID: <58566.rc270658591@nixpkgs.nixlore.dev>
-In-Reply-To: <58566.patch.56488c92572e@nixpkgs.nixlore.dev>
-References: <58566@nixpkgs.nixlore.dev> <58566.patch.56488c92572e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gnutls: respect NIX_SSL_CERT_FILE, remove 3.5.10 on darwin
+Date: Sun, 31 Mar 2019 10:16:35 +0000
+Message-ID: <58611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58566#discussion_r270658591
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58611
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/blur-effect/default.nix b/pkgs/tools/graphics/blur-effect/default.nix
-> @@ -0,0 +1,33 @@
-> +{ stdenv, fetchFromGitHub, pkgconfig, cmake, gdk_pixbuf, libGL, mesa }:
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "${pname}-${version}";
+###### Motivation for this change
 
-This is not needed if `pname` and `version` are set.
+Nix packages are expected to honor NIX_SSL_CERT_FILE and this removes the
+dependency on the framework while bootstrapping the stdenv.
+
+Fixes #58481
+
+/cc @vcunat
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58611
+base-commit: 105bfc3ad3f014b4569c25d7a23da0d6412a72a5
