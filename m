@@ -1,53 +1,35 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bazel: 0.22.0 doesn't build in Darwin sandbox
-Date: Sun, 31 Mar 2019 12:09:17 +0000
-Message-ID: <58558.c478336069@nixpkgs.nixlore.dev>
-In-Reply-To: <58558@nixpkgs.nixlore.dev>
-References: <58558@nixpkgs.nixlore.dev>
+Subject: swift: cannot import Foundation
+Date: Sun, 31 Mar 2019 12:36:50 +0000
+Message-ID: <58614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58558#issuecomment-478336069
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58614
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The timeout was caused by something that got blocked by the sandbox, I didn't change anything on the build machine. I can reproduce the timeout locally with https://github.com/NixOS/nixpkgs/commit/bd1eb2654ad551e9f60f6beed5459c646f513a29. Not sure what changed, but it got stuck in `gettimeofday()` loop for some reason.
+## Issue description
 
-```
-$ nix-build -A bazel
-configuring
-fixing libtool script ./third_party/protobuf/3.6.1/ltmain.sh
-fixing libtool script ./third_party/protobuf/3.6.1/third_party/googletest/googlemock/build-aux/ltmain.sh
-fixing libtool script ./third_party/protobuf/3.6.1/third_party/googletest/googletest/build-aux/ltmain.sh
-no configure script, doing nothing
-preBuildPhase
-building
-...
-```
+`import Foundation` in a REPL of Swift 4.2.3 results in `error: could not build C module 'CoreFoundation'`. It worked with Swift 4.1 in NixOS 18.09.
 
-```
-$ log stream | grep 'sandboxd'
--bash-3.2$ sudo log stream | grep 'sandbox'
-sandboxd: [com.apple.sandbox.reporting.violation] SandboxViolation: javac(54391) deny mach-lookup com.apple.system.notification_center
-sandboxd: [com.apple.sandbox.reporting.violation] SandboxViolation: javac(54391) deny file-read-data /dev/autofs_nowait
-sandboxd: [com.apple.sandbox.reporting.violation] SandboxViolation: javac(54391) deny mach-lookup com.apple.system.opendirectoryd.membership
-sandboxd: [com.apple.sandbox.reporting.violation] SandboxViolation: javac(54391) deny mach-lookup com.apple.bsd.dirhelper
-```
+### Steps to reproduce
 
-```
-$ ps aux | grep java
-nixbld1         54391   0.0  0.3  5963812  27648   ??  S     4:17PM   0:00.06 /nix/store/9qyzw01bnla43457iwp6l9r6fbp7gk4y-zulu1.8.0_121-8.20.0.5/bin/javac -version
+https://gist.github.com/taku0/b1e7bf8c10da6b780ad0812442591b47
 
-$ dtruss -p 54391
-dtrace: system integrity protection is on, some features will not be available
-SYSCALL(args)            = return
-gettimeofday(0x7000091D7AF8, 0x0, 0x0)           = 0 0
-psynch_cvwait(0x7FA343D12968, 0x100000100, 0x0)          = -1 Err#316
-gettimeofday(0x7000091D7AF8, 0x0, 0x0)           = 0 0
-psynch_cvwait(0x7FA343D12968, 0x100000100, 0x0)          = -1 Err#316
-gettimeofday(0x7000091D7AF8, 0x0, 0x0)           = 0 0
-psynch_cvwait(0x7FA343D12968, 0x100000100, 0x0)          = -1 Err#316
-gettimeofday(0x7000091D7AF8, 0x0, 0x0)           = 0 0
-...
-```
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.109, NixOS, 18.09.2436.395a543f360 (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.3`
+ - channels(root): `"nixos-18.09.2436.395a543f360"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/58614
