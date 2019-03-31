@@ -1,15 +1,28 @@
-From: "mboes" <mboes@users.noreply.github.com>
+From: "LinArcX" <LinArcX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel: 0.22.0 -> 0.24.0
-Date: Sun, 31 Mar 2019 12:26:51 +0000
-Message-ID: <58147.c478337330@nixpkgs.nixlore.dev>
-In-Reply-To: <58147@nixpkgs.nixlore.dev>
-References: <58147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] behdad-fonts: init at v0.0.3
+Date: Sun, 31 Mar 2019 13:12:29 +0000
+Message-ID: <58497.rc270665940@nixpkgs.nixlore.dev>
+In-Reply-To: <58497.rc270609406@nixpkgs.nixlore.dev>
+References: <58497@nixpkgs.nixlore.dev> <58497.rc270609406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58147#issuecomment-478337330
-X-GitHub-Login: mboes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58497#discussion_r270665940
+X-GitHub-Login: LinArcX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@profpatsch As far as I'm concerned we can merge.
+> diff --git a/pkgs/data/fonts/behdad-fonts/default.nix b/pkgs/data/fonts/behdad-fonts/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  installPhase = ''
+> +    mkdir -p $out/share/fonts/behdad-fonts
+> +    cp -v $( find . -name '*.ttf') $out/share/fonts/behdad-fonts
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage = https://github.com/font-store/BehdadFont;
+> +    description = "A Persian/Arabic Open Source Font - بهداد: فونت فارسی با مجوز آزاد";
+
+Why?
+Is there any technical issue with it?
