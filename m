@@ -1,42 +1,27 @@
-From: "Alexandre Peyroux" <alex@px.io>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.jsbeautifier: 1.8.9 -> 1.9.1
-Date: Sun, 31 Mar 2019 19:10:32 +0000
-Message-ID: <58632.patch.72c24b18e97f@nixpkgs.nixlore.dev>
-In-Reply-To: <58632@nixpkgs.nixlore.dev>
-References: <58632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] semver-tool: init at 2.1.0
+Date: Sun, 31 Mar 2019 19:11:38 +0000
+Message-ID: <58581.rc270680213@nixpkgs.nixlore.dev>
+In-Reply-To: <58581.rc270646623@nixpkgs.nixlore.dev>
+References: <58581@nixpkgs.nixlore.dev> <58581.rc270646623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58632/commits/72c24b18e97fff21557478ee4ad5ab6b9c50fc99
-X-GitHub-Login: apeyroux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58581#discussion_r270680213
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/jsbeautifier/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/development/tools/misc/semver-tool/default.nix b/pkgs/development/tools/misc/semver-tool/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    repo = "semver-tool";
+> +    rev = version;
+> +    sha256 = "0lpwsa86qb5w6vbnsn892nb3qpxxx9ifxch8pw3ahzx2dqhdgnrr";
+> +  };
+> +
+> +  buildPhase = "true"; # otherwise we try to 'make' which fails.
+> +
+> +  installPhase = ''
 
-diff --git a/pkgs/development/python-modules/jsbeautifier/default.nix b/pkgs/development/python-modules/jsbeautifier/default.nix
-index fea40e9c9e39..2ca26ad65e8c 100644
---- a/pkgs/development/python-modules/jsbeautifier/default.nix
-+++ b/pkgs/development/python-modules/jsbeautifier/default.nix
-@@ -2,15 +2,14 @@
- 
- buildPythonApplication rec {
-   pname = "jsbeautifier";
--  version = "1.8.9";
-+  version = "1.9.1";
- 
--  propagatedBuildInputs = [ six ];
--
--  buildInputs = [ EditorConfig pytest ];
-+  propagatedBuildInputs = [ six EditorConfig ];
-+  checkInputs = [ pytest ];
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "7d02baa9b0459bf9c5407c1b99ad5566de04a3b664b18a58ac64f52832034204";
-+    sha256 = "0q8ld072dkccssagjxyvc9633fb6ynflvz70924phgp3zxmim960";
-   };
- 
-   patches = [
+Yep that is what happened https://github.com/NixOS/nixpkgs/pull/51004/commits/240e5c3c1f54f5f84a759298e390b1a51eaad72c
