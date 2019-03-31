@@ -1,35 +1,44 @@
-From: "apeyroux" <apeyroux@users.noreply.github.com>
+From: "Alexandre Peyroux" <alex@px.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.jsbeautifier: 1.8.9 -> 1.9.1
-Date: Sun, 31 Mar 2019 19:10:30 +0000
-Message-ID: <58632@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.jsbeautifier: fix build (#58608)
+Date: Sun, 31 Mar 2019 19:10:31 +0000
+Message-ID: <58632.patch.946807c888cc@nixpkgs.nixlore.dev>
+In-Reply-To: <58632@nixpkgs.nixlore.dev>
+References: <58632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58632/commits/946807c888cc5bf9cd13832ae705a3db7113a0e1
 X-GitHub-Login: apeyroux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Up and "fix" #58608. I use doCheck = false; because there is a bug in the jsb test suite (cf #58608). It will have to be reactivated when the bug is fixed. I took the opportunity to upgrade.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/jsbeautifier/default.nix           | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58632
-base-commit: c794bdaf0e8d1effd5795f51dc5e9571b3cff014
+diff --git a/pkgs/development/python-modules/jsbeautifier/default.nix b/pkgs/development/python-modules/jsbeautifier/default.nix
+index 9b2d3a5b832e..fea40e9c9e39 100644
+--- a/pkgs/development/python-modules/jsbeautifier/default.nix
++++ b/pkgs/development/python-modules/jsbeautifier/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, fetchPypi, buildPythonApplication, EditorConfig, pytest, six }:
++{ lib, fetchPypi, buildPythonApplication, EditorConfig, fetchpatch, pytest, six }:
+ 
+ buildPythonApplication rec {
+   pname = "jsbeautifier";
+@@ -13,6 +13,15 @@ buildPythonApplication rec {
+     sha256 = "7d02baa9b0459bf9c5407c1b99ad5566de04a3b664b18a58ac64f52832034204";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/beautify-web/js-beautify/commit/78e35a11cbb805fc044241d6465800ee2bd57ebc.patch";
++      sha256 = "1ah7nshk96yljy37i20v4fga834dix9cdbhkdc3flfm4904n4523";
++    })
++  ];
++
++  patchFlags = [ "-p2" ];
++
+   meta = with lib; {
+     homepage    = "http://jsbeautifier.org";
+     description = "JavaScript unobfuscator and beautifier.";
