@@ -1,15 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miniflux: add service
-Date: Sun, 31 Mar 2019 21:02:58 +0000
-Message-ID: <56719.c478383582@nixpkgs.nixlore.dev>
-In-Reply-To: <56719@nixpkgs.nixlore.dev>
-References: <56719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Gnome 3.32
+Date: Sun, 31 Mar 2019 23:11:38 +0000
+Message-ID: <57027.rc270690133@nixpkgs.nixlore.dev>
+In-Reply-To: <57027.patch.24657133c121@nixpkgs.nixlore.dev>
+References: <57027@nixpkgs.nixlore.dev> <57027.patch.24657133c121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56719#issuecomment-478383582
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57027#discussion_r270690133
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bricewge would https://github.com/NixOS/nixpkgs/pull/57677 help (as you don't need to access postgresql through the socket in `/tmp`), or declaring databases and users through what's suggested in https://github.com/NixOS/nixpkgs/pull/56720 ?
+> diff --git a/pkgs/desktops/gnome-3/core/mutter/default.nix b/pkgs/desktops/gnome-3/core/mutter/default.nix
+> @@ -1,56 +1,59 @@
+> [...]
+> +  '';
+> +
+> +  postInstall = ''
+> +    ${glib.dev}/bin/glib-compile-schemas "$out/share/glib-2.0/schemas"
+> +  '';
+> +
+>    preFixup = ''
+>      wrapProgram "$out/bin/mutter" \
+
+Why aren't we using `wrapGAppsHook`?
