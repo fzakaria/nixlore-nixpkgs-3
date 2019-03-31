@@ -1,92 +1,145 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/34] deepin: add setup hook with helper functions
-Date: Sun, 31 Mar 2019 20:05:11 +0000
-Message-ID: <58634.patch.0a971b5a0405@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/34] Revert "deepin: remove obseleted dde-polkit-agent and dpa-ext-gnomekeyring"
+Date: Sun, 31 Mar 2019 20:05:12 +0000
+Message-ID: <58634.patch.49c492773ac5@nixpkgs.nixlore.dev>
 In-Reply-To: <58634@nixpkgs.nixlore.dev>
 References: <58634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58634/commits/0a971b5a040540cd56789be3dc9143c1ade46935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58634/commits/49c492773ac5ddf09b2b97a5fe9bf0e4e3e099ab
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/deepin/default.nix   |  2 ++
- pkgs/desktops/deepin/setup-hook.sh | 53 ++++++++++++++++++++++++++++++
- 2 files changed, 55 insertions(+)
- create mode 100755 pkgs/desktops/deepin/setup-hook.sh
+ .../deepin/dde-polkit-agent/default.nix       | 48 +++++++++++++++++++
+ pkgs/desktops/deepin/default.nix              |  2 +
+ .../deepin/dpa-ext-gnomekeyring/default.nix   | 43 +++++++++++++++++
+ 3 files changed, 93 insertions(+)
+ create mode 100644 pkgs/desktops/deepin/dde-polkit-agent/default.nix
+ create mode 100644 pkgs/desktops/deepin/dpa-ext-gnomekeyring/default.nix
 
+diff --git a/pkgs/desktops/deepin/dde-polkit-agent/default.nix b/pkgs/desktops/deepin/dde-polkit-agent/default.nix
+new file mode 100644
+index 000000000000..e5d1df6d53b5
+--- /dev/null
++++ b/pkgs/desktops/deepin/dde-polkit-agent/default.nix
+@@ -0,0 +1,48 @@
++{ stdenv, fetchFromGitHub, pkgconfig, qmake, qttools, polkit-qt,
++  dtkcore, dtkwidget, dde-qt-dbus-factory, deepin }:
++
++stdenv.mkDerivation rec {
++  name = "${pname}-${version}";
++  pname = "dde-polkit-agent";
++  version = "0.2.1";
++
++  src = fetchFromGitHub {
++    owner = "linuxdeepin";
++    repo = pname;
++    rev = version;
++    sha256 = "1n3hys5hhhd99ycpx4im6ihy53vl9c28z7ls7smn117h3ca4c8wc";
++  };
++
++  nativeBuildInputs = [
++    pkgconfig
++    qmake
++    qttools
++  ];
++
++  buildInputs = [
++    dde-qt-dbus-factory
++    dtkcore
++    dtkwidget
++    polkit-qt
++  ];
++
++  postPatch = ''
++    patchShebangs .
++
++    sed -i dde-polkit-agent.pro polkit-dde-authentication-agent-1.desktop \
++      -e "s,/usr,$out,"
++
++    sed -i pluginmanager.cpp \
++      -e "s,/usr/lib/polkit-1-dde/plugins,/run/current-system/sw/lib/polkit-1-dde/plugins,"
++  '';
++
++  passthru.updateScript = deepin.updateScript { inherit name; };
++
++  meta = with stdenv.lib; {
++    description = "PolicyKit agent for Deepin Desktop Environment";
++    homepage = https://github.com/linuxdeepin/dde-polkit-agent;
++    license = licenses.gpl3;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ romildo ];
++  };
++}
 diff --git a/pkgs/desktops/deepin/default.nix b/pkgs/desktops/deepin/default.nix
-index 4c0e44f6b726..68c1302a6beb 100644
+index 68c1302a6beb..2d9351d567e7 100644
 --- a/pkgs/desktops/deepin/default.nix
 +++ b/pkgs/desktops/deepin/default.nix
-@@ -2,6 +2,8 @@
- 
- let
-   packages = self: with self; {
-+    setupHook = ./setup-hook.sh;
-+
-     updateScript = callPackage ./update.nix { };
- 
-     dbus-factory = callPackage ./dbus-factory { };
-diff --git a/pkgs/desktops/deepin/setup-hook.sh b/pkgs/desktops/deepin/setup-hook.sh
-new file mode 100755
-index 000000000000..15fe5be1538d
+@@ -16,6 +16,7 @@ let
+       # XXX: the build is finding references to Go when compiled with go v1.12
+       go = go_1_11;
+     };
++    dde-polkit-agent = callPackage ./dde-polkit-agent { };
+     dde-qt-dbus-factory = callPackage ./dde-qt-dbus-factory { };
+     dde-session-ui = callPackage ./dde-session-ui { };
+     deepin-desktop-base = callPackage ./deepin-desktop-base { };
+@@ -36,6 +37,7 @@ let
+     };
+     deepin-wallpapers = callPackage ./deepin-wallpapers { };
+     deepin-wm = callPackage ./deepin-wm { };
++    dpa-ext-gnomekeyring = callPackage ./dpa-ext-gnomekeyring { };
+     dtkcore = callPackage ./dtkcore { };
+     dtkwm = callPackage ./dtkwm { };
+     dtkwidget = callPackage ./dtkwidget { };
+diff --git a/pkgs/desktops/deepin/dpa-ext-gnomekeyring/default.nix b/pkgs/desktops/deepin/dpa-ext-gnomekeyring/default.nix
+new file mode 100644
+index 000000000000..c9af2930500d
 --- /dev/null
-+++ b/pkgs/desktops/deepin/setup-hook.sh
-@@ -0,0 +1,53 @@
-+# Helper functions for deepin packaging
++++ b/pkgs/desktops/deepin/dpa-ext-gnomekeyring/default.nix
+@@ -0,0 +1,43 @@
++{ stdenv, fetchFromGitHub, pkgconfig, qmake, qttools, gnome3,
++  dde-polkit-agent, deepin }:
 +
-+searchHardCodedPaths() {
-+    # looks for ocurrences of hard coded paths in given (current)
-+    # directory and command invocations for the purpose of debugging a
-+    # derivation
++stdenv.mkDerivation rec {
++  name = "${pname}-${version}";
++  pname = "dpa-ext-gnomekeyring";
++  version = "0.1.0";
 +
-+    local dir=$1
++  src = fetchFromGitHub {
++    owner = "linuxdeepin";
++    repo = pname;
++    rev = version;
++    sha256 = "168j42nwyw7vcgwc0fha2pjpwwlgir70fq1hns4ia1dkdqa1nhzw";
++  };
 +
-+    echo ----------- looking for command invocations
-+    grep --color=always -r -E '\<(ExecStart|Exec|startDetached|execute|exec\.(Command|LookPath))\>' $dir || true
++  nativeBuildInputs = [
++    pkgconfig
++    qmake
++    qttools
++  ];
 +
-+    echo ----------- looking for hard coded paths
-+    grep --color=always -r -E '/(usr|bin|sbin|etc|var|opt)\>' $dir || true
++  buildInputs = [
++    dde-polkit-agent
++    gnome3.libgnome-keyring
++  ];
 +
-+    echo ----------- done
-+}
++  postPatch = ''
++    patchShebangs .
 +
-+fixPath() {
-+    # Usage:
-+    #
-+    #   fixPath <parent dir> <path> <files>
-+    #
-+    # replaces occurences of <path> by <parent_dir><path> in <files>
-+    # removing /usr from the start of <path> if present
++    sed -i dpa-ext-gnomekeyring.pro gnomekeyringextention.cpp \
++      -e "s,/usr,$out,"
++  '';
 +
-+    local parentdir=$1
-+    local path=$2
-+    local newpath=$parentdir$(echo $path | sed "s,^/usr,,")
-+    local files=("${@:3}")
-+    echo ======= grep --color=always "${path}" "${files[@]}"
-+    grep --color=always "${path}" "${files[@]}"
-+    echo +++++++ sed -i -e "s,$path,$newpath,g" "${files[@]}"
-+    sed -i -e "s,$path,$newpath,g" "${files[@]}"
-+}
++  passthru.updateScript = deepin.updateScript { inherit name; };
 +
-+searchForUnresolvedDLL() {
-+    # Usage:
-+    #
-+    #   searchForUnresolvedDLL <dir>
-+    #
-+    # looks in <dir> for executables with unresolved dynamic library paths
-+
-+    local dir="$1"
-+    echo ======= Looking for executables with unresolved dynamic library dependencies
-+    echo $dir
-+    for f in $(find -L "$dir" -type f -executable); do
-+      if (ldd $f | grep -q "not found"); then
-+        echo $f
-+        ldd $f | grep --color=always "not found"
-+      fi
-+    done
++  meta = with stdenv.lib; {
++    description = "GNOME keyring extension for dde-polkit-agent";
++    homepage = https://github.com/linuxdeepin/dpa-ext-gnomekeyring;
++    license = licenses.gpl3;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ romildo ];
++  };
 +}
