@@ -1,15 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blur-effect: init at 1.1.3
-Date: Mon, 01 Apr 2019 01:54:33 +0000
-Message-ID: <58566.merged.1554083673@nixpkgs.nixlore.dev>
-In-Reply-To: <58566@nixpkgs.nixlore.dev>
-References: <58566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/34] deepin updates
+Date: Mon, 01 Apr 2019 02:00:29 +0000
+Message-ID: <58634.c478410564@nixpkgs.nixlore.dev>
+In-Reply-To: <58634@nixpkgs.nixlore.dev>
+References: <58634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58566
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58634#issuecomment-478410564
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f1d7b51730903bf55f51113fe1e6db5e165ccfcc.
+> Also wanted to ask why [6bcee56](https://github.com/NixOS/nixpkgs/commit/6bcee56cd1299e479871092062b372f6f4864b55) is reverted?
+
+At that time those packages stopped compiling and it looked like (wrongly) that they would not be needed anymore. They are still needed for forthcoming packages like dde-file-manager and startdde, though.
