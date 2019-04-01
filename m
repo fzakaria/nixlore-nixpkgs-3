@@ -1,38 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libinput: 1.12.6 -> 1.13.1
-Date: Mon, 01 Apr 2019 20:17:19 +0000
-Message-ID: <58708.patch.e33145305ab6@nixpkgs.nixlore.dev>
-In-Reply-To: <58708@nixpkgs.nixlore.dev>
-References: <58708@nixpkgs.nixlore.dev>
+Subject: insecure nokogiri and sanitize gem versions
+Date: Mon, 01 Apr 2019 20:18:52 +0000
+Message-ID: <58709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58708/commits/e33145305ab6e50a308cc63fa679808885a7bc40
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58709
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lists.freedesktop.org/archives/wayland-devel/2019-March/040363.html
-https://lists.freedesktop.org/archives/wayland-devel/2019-April/040403.html
----
- pkgs/development/libraries/libinput/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/development/libraries/libinput/default.nix b/pkgs/development/libraries/libinput/default.nix
-index 24a708f82770..0682bc326306 100644
---- a/pkgs/development/libraries/libinput/default.nix
-+++ b/pkgs/development/libraries/libinput/default.nix
-@@ -27,11 +27,11 @@ in
- with stdenv.lib;
- stdenv.mkDerivation rec {
-   name = "libinput-${version}";
--  version = "1.12.6";
-+  version = "1.13.1";
- 
-   src = fetchurl {
-     url = "https://www.freedesktop.org/software/libinput/${name}.tar.xz";
--    sha256 = "0pgla0mc6mvyr1ljy10mcqvfz8i5z6yp7dbx2bcd70y67wx05d0j";
-+    sha256 = "1as190kl5mnlpqab4qvkxnm4h8vz5cf22r0ai4cb2azfg3a8gm71";
-   };
- 
-   outputs = [ "bin" "out" "dev" ];
+Some of our packages use vulnerable versions of nokogiri and sanitize.
+
+CCing maintainters.
+
+ - [x] html-proofer by @primeos (nokogiri)
+ - [ ] mikutter by @midchildan  (nokogiri)
+ - [x] gollum by @jgillich and @primeos  (nokogiri, sanitize)
+ - [ ] pt by @ebzzry (nokogiri)
+
+Patches for this should probably go to master, 19.03, and 18.09 depending on when they land. Some of them have not been updated / touched in quite a long time -- so maybe a thing to do is mark them vulnerable and then eventually remove them.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/58709
