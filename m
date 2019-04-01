@@ -1,17 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] treewide: Deprecate platform aliases
-Date: Sat, 30 Mar 2019 20:57:33 +0000
-Message-ID: <45717.c478288758@nixpkgs.nixlore.dev>
+Date: Mon, 01 Apr 2019 18:11:32 +0000
+Message-ID: <45717.c478685802@nixpkgs.nixlore.dev>
 In-Reply-To: <45717@nixpkgs.nixlore.dev>
 References: <45717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45717#issuecomment-478288758
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45717#issuecomment-478685802
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess this won't make it into 18.09 or 19.03 ;-)
-
-I updated the PR title. I think we should come to a consensus about deprecations. Could somebody revive [RFC 0033](https://github.com/NixOS/rfcs/pull/33)?
+Yes this is blocked on that RFC, which I do mean to get back to. (I am technically coauthor but haven't done anything yet!! :astonished:).
