@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gnome3.aisleriot: 3.22.7 -> 3.22.8
-Date: Mon, 01 Apr 2019 20:45:32 +0000
-Message-ID: <57700.merged.1554151532@nixpkgs.nixlore.dev>
+Date: Mon, 01 Apr 2019 20:54:15 +0000
+Message-ID: <57700.c478743873@nixpkgs.nixlore.dev>
 In-Reply-To: <57700@nixpkgs.nixlore.dev>
 References: <57700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57700
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57700#issuecomment-478743873
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a04742cc056159a378a311dcb0d1e2c4431276e.
+That's going to conflict with https://github.com/NixOS/nixpkgs/pull/57027/commits/3d95d68e32f1551ee7ed1e0d3d432271f48f448a in #57027
