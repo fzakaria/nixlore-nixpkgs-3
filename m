@@ -1,15 +1,27 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iso-image: make reproducible by not relying on mcopy's readdir
-Date: Mon, 01 Apr 2019 16:21:54 +0000
-Message-ID: <57559.c478647530@nixpkgs.nixlore.dev>
-In-Reply-To: <57559@nixpkgs.nixlore.dev>
-References: <57559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkl: fix install_name on Darwin
+Date: Mon, 01 Apr 2019 17:19:27 +0000
+Message-ID: <57947.rc270969183@nixpkgs.nixlore.dev>
+In-Reply-To: <57947.rc270669174@nixpkgs.nixlore.dev>
+References: <57947@nixpkgs.nixlore.dev> <57947.rc270669174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57559#issuecomment-478647530
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57947#discussion_r270969183
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like this did break master as reported in #58691. I've reverted for now and re-opened as WIP in https://github.com/NixOS/nixpkgs/pull/58694
+> diff --git a/pkgs/development/libraries/science/math/mkl/default.nix b/pkgs/development/libraries/science/math/mkl/default.nix
+> @@ -51,18 +60,15 @@ stdenvNoCC.mkDerivation rec {
+> [...]
+> -  # Since these are unmodified binaries from Intel, they do not depend on stdenv
+> -  # and we can make them fixed-output derivations for cache efficiency.
+> -  outputHashAlgo = "sha256";
+> -  outputHashMode = "recursive";
+> -  outputHash = if stdenvNoCC.isDarwin
+> -    then "00d49ls9vcjan1ngq2wx2q4p6lnm05zwh67hsmj7bnq43ykrfibw"
+> -    else "1amagcaan0hk3x9v7gg03gkw02n066v4kmjb32yyzsy5rfrivb1a";
+> -
+
+Perhaps it should be possible to keep most of the things in a fixed-output derivation on macOS as well if we move rpmextract/undmg into the `postFetch` of the `fetchurl`. Then the derivation could symlink most of the files and patch necessary libraries.
