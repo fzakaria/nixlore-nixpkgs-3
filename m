@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Gnome 3.32
-Date: Mon, 01 Apr 2019 07:33:16 +0000
-Message-ID: <57027.c478468270@nixpkgs.nixlore.dev>
-In-Reply-To: <57027@nixpkgs.nixlore.dev>
-References: <57027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plex: rewrite to use FHS userenv
+Date: Mon, 01 Apr 2019 14:35:16 +0000
+Message-ID: <56565.c478605180@nixpkgs.nixlore.dev>
+In-Reply-To: <56565@nixpkgs.nixlore.dev>
+References: <56565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57027#issuecomment-478468270
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56565#issuecomment-478605180
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gnome-maps 3.32.1 is out, FWIW :). 994fc20babc68841706fdab4e539f2caa1f6a800 does the version+hash bump but might be simpler to update yourself, whatever works :).
+@andrew-d The issue still exists. Even after the rebase plex refuses to start with the same error. I think #56347 is not fixed.
