@@ -1,17 +1,18 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "tex" <tex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Link to libraries through absolute paths?
-Date: Tue, 05 Mar 2019 13:54:19 +0000
-Message-ID: <24844.c469687614@nixpkgs.nixlore.dev>
-In-Reply-To: <24844@nixpkgs.nixlore.dev>
-References: <24844@nixpkgs.nixlore.dev>
+Subject: Re: MinGW-W64 cross-compilation bug roundup
+Date: Mon, 01 Apr 2019 12:16:38 +0000
+Message-ID: <24984.c478555234@nixpkgs.nixlore.dev>
+In-Reply-To: <24984@nixpkgs.nixlore.dev>
+References: <24984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24844#issuecomment-469687614
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24984#issuecomment-478555234
+X-GitHub-Login: tex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reminds me of [prelinking](https://linux.die.net/man/8/prelink), but the problem with that is that each library needs to be assigned a fixed address space and the order of inserting packages in the store determines the location, so it's not stateless.
+Hi, I am trying to cross compile my package which uses std c++11 features like std::mutex which seems to be supported with mingw w64 with posix threading model.
+With current master nixpkgs cross compilation fails on `error: 'mutex' in namespace 'std' does not name a type`...
 
-On macOS the linker also prelinks but the link information is stored separately from the binaries and is auto-updated. I wonder if it would be hard to make our own linker that does that.
+Any idea what needs to be done to get mingw w64 with posix threading model with nixpkgs?
