@@ -1,27 +1,36 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/34] deepin updates
-Date: Mon, 01 Apr 2019 15:00:58 +0000
-Message-ID: <58634.rc270910769@nixpkgs.nixlore.dev>
-In-Reply-To: <58634.rc270685695@nixpkgs.nixlore.dev>
-References: <58634@nixpkgs.nixlore.dev> <58634.rc270685695@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] renderdoc: use default python3
+Date: Mon, 01 Apr 2019 15:01:01 +0000
+Message-ID: <58687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58634#discussion_r270910769
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58687
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/deepin/deepin-icon-theme/default.nix b/pkgs/desktops/deepin/deepin-icon-theme/default.nix
-> @@ -1,28 +1,35 @@
-> [...]
-> -
->      # keep icon-theme.cache
->      sed -i -e 's|\(-rm -f .*/icon-theme.cache\)|# \1|g' Makefile
->    '';
-> +  
-> +  buildTargets = "all hicolor-links";
-> +  installTargets = "install-icons install-cursors";
-> +  installFlags = [ "PREFIX=$(out)" ];
+###### Motivation for this change
+reduce system closure size
 
-Done.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @jansol @Ralith
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58687
+base-commit: 03389563a26622be31a5c5c3943324d51bdc35b7
