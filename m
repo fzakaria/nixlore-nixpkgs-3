@@ -1,15 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python beaker: 1.8.0 -> 1.10.1 fix building on hydra
-Date: Mon, 01 Apr 2019 16:13:46 +0000
-Message-ID: <58231.c478644637@nixpkgs.nixlore.dev>
+Date: Mon, 01 Apr 2019 16:14:19 +0000
+Message-ID: <58231.c478644840@nixpkgs.nixlore.dev>
 In-Reply-To: <58231@nixpkgs.nixlore.dev>
 References: <58231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58231#issuecomment-478644637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58231#issuecomment-478644840
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python2pkgs.pyramid_beaker python3.pkgs.pyramid_beaker
+@GrahamcOfBorg build python2.pkgs.pyramid_beaker python3.pkgs.pyramid_beaker
