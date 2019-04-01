@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Locales broken on FHSUserEnv
-Date: Mon, 01 Apr 2019 14:34:21 +0000
-Message-ID: <56347.c478604820@nixpkgs.nixlore.dev>
-In-Reply-To: <56347@nixpkgs.nixlore.dev>
-References: <56347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Rust Cross Compilation (1.32.0)
+Date: Mon, 01 Apr 2019 23:18:14 +0000
+Message-ID: <56540.merged.1554160694@nixpkgs.nixlore.dev>
+In-Reply-To: <56540@nixpkgs.nixlore.dev>
+References: <56540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56347#issuecomment-478604820
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56540
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jluttine @Mic92 Can you please reopen, as I don't think this is fixed.
+Merged into staging as b621207afef224d9a99ffce95770e62f9f0c2dbb.
