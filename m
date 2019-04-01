@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradle: 5.0 -> 5.3.1
-Date: Mon, 01 Apr 2019 18:59:18 +0000
-Message-ID: <58528.merged.1554145158@nixpkgs.nixlore.dev>
-In-Reply-To: <58528@nixpkgs.nixlore.dev>
-References: <58528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python beaker: 1.8.0 -> 1.10.1 fix building on hydra
+Date: Mon, 01 Apr 2019 19:38:33 +0000
+Message-ID: <58231.c478716685@nixpkgs.nixlore.dev>
+In-Reply-To: <58231@nixpkgs.nixlore.dev>
+References: <58231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58528
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58231#issuecomment-478716685
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92e5745383a894286a62498cae45fa1b32563d97.
+The test failure on Darwin can also be observed here: https://logs.nix.ci/?key=nixos/nixpkgs.58231&attempt_id=e1c58d4b-d361-451e-aeaf-06c6be4ac12e.
