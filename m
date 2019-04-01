@@ -1,58 +1,18 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-tests uefiUsb and uefiCdrom broken on master
-Date: Mon, 01 Apr 2019 15:36:43 +0000
-Message-ID: <58691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] browserpass: 2.0.22 -> 3.0.1
+Date: Mon, 01 Apr 2019 15:37:32 +0000
+Message-ID: <58639.c478630655@nixpkgs.nixlore.dev>
+In-Reply-To: <58639@nixpkgs.nixlore.dev>
+References: <58639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58691
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58639#issuecomment-478630655
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+This needs to be backported, because as explained above, browserpass would just start to fail once the browser extension auto-updates. This is a preliminary fix if you will.
 
-Bisect suggest that #57559 is the cause, so I guess something is probably up with the setup of the EFI specifics. cc @Ekleog 
-
-https://hydra.nixos.org/build/91515608
-https://hydra.nixos.org/build/91515885
-
-log:
-```
-running the VM test script
-machine: starting vm
-machine: QEMU running (pid 593)
-machine: waiting for unit ‘multi-user.target’
-machine: running command: systemctl --no-pager show "multi-user.target"
-machine: waiting for the VM to finish booting
-machine# qemu-system-x86_64: warning: hub 0 is not connected to host network
-machine# .PXE-E18: Server response timeout.
-machine# UEFI Interactive Shell v2.2
-machine# EDK II
-machine# UEFI v2.60 (EDK II, 0x00010000)
-machine# Mapping table
-machine#       FS0: Alias(s):CD1c1:;BLK4:
-machine#           PciRoot(0x0)/Pci(0x1,0x1)/Ata(0x0)/CDROM(0x1)
-machine#      BLK2: Alias(s):
-machine#           PciRoot(0x0)/Pci(0x1,0x1)/Ata(0x0)
-machine#      BLK3: Alias(s):
-machine#           PciRoot(0x0)/Pci(0x1,0x1)/Ata(0x0)/CDROM(0x0)
-machine#      BLK0: Alias(s):
-machine#           PciRoot(0x0)/Pci(0x1,0x0)/Floppy(0x0)
-machine#      BLK1: Alias(s):
-machine#           PciRoot(0x0)/Pci(0x1,0x0)/Floppy(0x1)
-machine#      BLK5: Alias(s):
-machine#           PciRoot(0x0)/Pci(0x1,0x1)/Ata(0x0)/HD(2,MBR,0xC8E0E6EE,0x2244,0xA800)
-machine# Press ESC in 5 seconds to skip startup.nsh or any other key to continue.Press ESC in 4 seconds to skip startup.nsh or any other key to continue.Press ESC in 3 seconds to skip startup.nsh or any other key to continue.Press ESC in 2 seconds to skip startup.nsh or any other key to continue.Press ESC in 1 seconds to skip startup.nsh or any other key to continue.
-(600.00 seconds)
-building of '/nix/store/91a4db50p5rsjyd2na68p5qkd70sibin-vm-test-run-boot-uefi-cdrom' timed out after 7200 seconds of silence
-```
-
-### Steps to reproduce
-
-```
-❯ nix-build nixos/release.nix -A tests.boot.uefiUsb
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/58691
+Backported to 19.03 in 7e889fe8c81c45faf8c7964cd89eafb1f2cd6ec4 (and parent)
+Backported to 18.09 in b7910443a7340574b09fbc7dc949bc67808093c4 (and parent)
