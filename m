@@ -1,34 +1,30 @@
-From: "cpages" <cpages@users.noreply.github.com>
+From: =?utf-8?q?Carles_Pag=C3=A8s?= <page@ruiec.cat>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] calligra: mark broken
-Date: Mon, 01 Apr 2019 23:15:32 +0000
-Message-ID: <58719@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] calligra: fix build
+Date: Mon, 01 Apr 2019 23:15:33 +0000
+Message-ID: <58719.patch.396dcdf89bed@nixpkgs.nixlore.dev>
+In-Reply-To: <58719@nixpkgs.nixlore.dev>
+References: <58719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58719/commits/396dcdf89bedca26acee1b97e31d41134b745f8a
 X-GitHub-Login: cpages
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Calligra fails to build on master (and 19.03). I fixed the build but it stills fails to start with 'calligra.lib.migration: kde home not found'. I guess some wrapping is needed. @Phreedom @ebzzry @zraexy I'll merge this if you don't oppose, as maintainers.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/all-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58719
-base-commit: 6cafad4f49a0499d26a9e5d943c8f304ac8514ec
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ff3ab12e6884..60699fbdd415 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16606,6 +16606,7 @@ in
+   calligra = libsForQt5.callPackage ../applications/office/calligra {
+     inherit (kdeApplications) akonadi-calendar akonadi-contacts;
+     openjpeg = openjpeg_1;
++    poppler = poppler_0_61;
+   };
+ 
+   perkeep = callPackage ../applications/misc/perkeep { };
