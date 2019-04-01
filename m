@@ -1,38 +1,50 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [19.03] gnome3.geary: make geary-attach executable
-Date: Mon, 01 Apr 2019 00:22:11 +0000
-Message-ID: <58642@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gnome3.geary: 0.13.1 -> 0.13.2
+Date: Mon, 01 Apr 2019 00:22:12 +0000
+Message-ID: <58642.patch.940bb927e344@nixpkgs.nixlore.dev>
+In-Reply-To: <58642@nixpkgs.nixlore.dev>
+References: <58642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58642/commits/940bb927e344312d4649ce27a3b7e3bb6459e75b
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Or else it doesn't get wrapped or get its shebang fixed up all pretty.
-
-Fix is only for 19.03 because #57027 (it's already fixed there too)
-
-Also has https://github.com/NixOS/nixpkgs/commit/940bb927e344312d4649ce27a3b7e3bb6459e75b because it should be safe and I might as well.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit deb8936aba69847cd0c14253b64a4a2fa90b32ac)
 ---
+ pkgs/desktops/gnome-3/misc/geary/default.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58642
-base-commit: de621d4939d7c9b0bb85ab9d563c9ee759a60eb5
+diff --git a/pkgs/desktops/gnome-3/misc/geary/default.nix b/pkgs/desktops/gnome-3/misc/geary/default.nix
+index c522fbec57b0..154ebb04a4b3 100644
+--- a/pkgs/desktops/gnome-3/misc/geary/default.nix
++++ b/pkgs/desktops/gnome-3/misc/geary/default.nix
+@@ -6,11 +6,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "geary";
+-  version = "0.13.1";
++  version = "0.13.2";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0h9pf2mdskq7mylib1m9hw86nwfmdzyngjl7ywangqipm1k5svjx";
++    sha256 = "1fp3zzgpkm1l4d0g5194wnriz2spxa9kgrgy98kvvffl7ac860kk";
+   };
+ 
+   patches = [
+@@ -20,12 +20,6 @@ stdenv.mkDerivation rec {
+       url = https://gitlab.gnome.org/GNOME/geary/commit/d2f1b1076aa942d140e83fdf03b66621c11229f5.patch;
+       sha256 = "1dsj4ybnibpi572w9hafm0w90jbjv7wzdl6j8d4c2qg5h7knlvfk";
+     })
+-    # Fixes tests on Aarch64
+-    # https://gitlab.gnome.org/GNOME/geary/issues/259
+-    (fetchpatch {
+-      url = https://gitlab.gnome.org/GNOME/geary/commit/9c3fdbfb5c792daeb9c3924f798fa83a15096d8a.patch;
+-      sha256 = "1ihjxnaj0g6gx264kd8cbhs88yp37vwmmcd3lvmz44agf7qcv2ri";
+-    })
+   ];
+ 
+   nativeBuildInputs = [
