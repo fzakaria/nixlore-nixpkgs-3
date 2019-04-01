@@ -1,21 +1,19 @@
-From: "macalinao" <macalinao@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cypress: init at 3.2.0
-Date: Mon, 01 Apr 2019 00:02:05 +0000
-Message-ID: <58423.c478398094@nixpkgs.nixlore.dev>
-In-Reply-To: <58423@nixpkgs.nixlore.dev>
-References: <58423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Firefox configurable
+Date: Mon, 01 Apr 2019 00:16:59 +0000
+Message-ID: <58195.c478399364@nixpkgs.nixlore.dev>
+In-Reply-To: <58195@nixpkgs.nixlore.dev>
+References: <58195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58423#issuecomment-478398094
-X-GitHub-Login: macalinao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58195#issuecomment-478399364
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @acyuta108 , thanks for making this package. I'm getting the following error:
+So, what's the better way out of the two? I'm a bit confused as to why there are two PR's that seemingly do the same.
 
-```
-EACCES: permission denied, open '/home/igm/.config/Cypress/cy/production/browsers/chrome/interactive/CypressExtension/background.js'
-```
+Edit: Ah you mention that in the description of this PR, already forgot :)
 
-It looks like it's `chmod`ded to 0700, and it belongs to my user. Any ideas? Thanks!
+So, I personally prefer this way, it seems less hacky.
