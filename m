@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mktexpk tries to write to HOME
-Date: Mon, 01 Apr 2019 20:59:38 +0000
-Message-ID: <58697.c478745673@nixpkgs.nixlore.dev>
-In-Reply-To: <58697@nixpkgs.nixlore.dev>
-References: <58697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libheif: 1.3.2 -> 1.4.0
+Date: Mon, 01 Apr 2019 21:04:27 +0000
+Message-ID: <58700.c478747355@nixpkgs.nixlore.dev>
+In-Reply-To: <58700@nixpkgs.nixlore.dev>
+References: <58700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58697#issuecomment-478745673
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58700#issuecomment-478747355
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IIRC these were typically a symptom of some TeX packages missing in your environment.  I don't know if these regenerations serve as some kind of fallback or what.  I never got to understand most TeX Live internals.
+This update was already [merged into staging](https://github.com/NixOS/nixpkgs/pull/57280) since it causes lots of rebuilds.
+
+BTW: The sha256 was incorrect (you can use `nix-prefetch-url -A libheif.src` the next time to get the correct one).
