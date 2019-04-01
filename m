@@ -1,38 +1,50 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] salt: 2018.3 -> 2019.2, pepper: 0.5.5 -> 0.7.5
-Date: Mon, 01 Apr 2019 07:29:58 +0000
-Message-ID: <58657@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pepper: 0.5.5 -> 0.7.5
+Date: Mon, 01 Apr 2019 07:29:59 +0000
+Message-ID: <58657.patch.8b185aa31bf2@nixpkgs.nixlore.dev>
+In-Reply-To: <58657@nixpkgs.nixlore.dev>
+References: <58657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58657/commits/8b185aa31bf2c5fc762039ab68c1b6294de567c7
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix build of dependency `pytest-rerunfailures` as well :).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/admin/salt/pepper/default.nix | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
-Poked at the utilities but beyond displaying version and help
-information haven't checked functionality/behavior.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58657
-base-commit: 9d32a1c9d2bf2a16d58f2fde49f27b3edb719353
+diff --git a/pkgs/tools/admin/salt/pepper/default.nix b/pkgs/tools/admin/salt/pepper/default.nix
+index 24e59a355532..2b3011e6b4ee 100644
+--- a/pkgs/tools/admin/salt/pepper/default.nix
++++ b/pkgs/tools/admin/salt/pepper/default.nix
+@@ -1,17 +1,20 @@
+ { lib
+-, fetchurl
+ , python2Packages
++, salt
+ }:
+ 
+ python2Packages.buildPythonApplication rec {
+-  name = "salt-pepper-${version}";
+-  version = "0.5.5";
+-  src = fetchurl {
+-    url = "https://github.com/saltstack/pepper/releases/download/${version}/${name}.tar.gz";
+-    sha256 = "1wj1k64ly6af6qsmiizlx32jxh23a37smd9wb57l5zl0x8sfqq1n";
++  pname = "salt-pepper";
++  version = "0.7.5";
++  src = python2Packages.fetchPypi {
++    inherit pname version;
++    sha256 = "1wh6yidwdk8jvjpr5g3azhqgsk24c5rlzmw6l86dmi0mpvmxm94w";
+   };
+ 
+-  doCheck = false; # no tests available
++  buildInputs = with python2Packages; [ setuptools setuptools_scm salt ];
++  checkInputs = with python2Packages; [
++    pytest mock pyzmq pytest-rerunfailures pytestcov cherrypy tornado_4
++  ];
+ 
+   meta = with lib; {
+     description = "A CLI front-end to a running salt-api system";
