@@ -1,27 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "andrew-d" <andrew-d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Gnome 3.32
-Date: Sun, 31 Mar 2019 23:11:38 +0000
-Message-ID: <57027.rc270690133@nixpkgs.nixlore.dev>
-In-Reply-To: <57027.patch.24657133c121@nixpkgs.nixlore.dev>
-References: <57027@nixpkgs.nixlore.dev> <57027.patch.24657133c121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plex: rewrite to use FHS userenv
+Date: Mon, 01 Apr 2019 06:27:40 +0000
+Message-ID: <56565.c478451951@nixpkgs.nixlore.dev>
+In-Reply-To: <56565@nixpkgs.nixlore.dev>
+References: <56565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57027#discussion_r270690133
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56565#issuecomment-478451951
+X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-3/core/mutter/default.nix b/pkgs/desktops/gnome-3/core/mutter/default.nix
-> @@ -1,56 +1,59 @@
-> [...]
-> +  '';
-> +
-> +  postInstall = ''
-> +    ${glib.dev}/bin/glib-compile-schemas "$out/share/glib-2.0/schemas"
-> +  '';
-> +
->    preFixup = ''
->      wrapProgram "$out/bin/mutter" \
-
-Why aren't we using `wrapGAppsHook`?
+@bachp - Could you pleas try again? I just rebased against master, and #56347 is closed now; I'm running it on 18.09 successfully, but haven't tried against a recent `master`/`staging` build.
