@@ -1,15 +1,15 @@
-From: "billksun" <billksun@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omnisharp-roslyn: init at 1.32.8
-Date: Mon, 01 Apr 2019 17:06:44 +0000
-Message-ID: <57205.c478663178@nixpkgs.nixlore.dev>
-In-Reply-To: <57205@nixpkgs.nixlore.dev>
-References: <57205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.chameleon: 3.5 -> 3.6
+Date: Mon, 01 Apr 2019 20:48:40 +0000
+Message-ID: <57391.merged.1554151720@nixpkgs.nixlore.dev>
+In-Reply-To: <57391@nixpkgs.nixlore.dev>
+References: <57391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57205#issuecomment-478663178
-X-GitHub-Login: billksun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57391
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would this resolve #44999 when specifying to use the Nix package installation?
+Merged into master as 158c560fc24850722c2a486e4e0e9ba82075365e.
