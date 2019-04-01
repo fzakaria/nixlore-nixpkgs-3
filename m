@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "vandenoever" <vandenoever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SSL certificate issues on unstable/19.09
-Date: Mon, 01 Apr 2019 12:12:41 +0000
-Message-ID: <57467.closed.1554120761@nixpkgs.nixlore.dev>
-In-Reply-To: <57467@nixpkgs.nixlore.dev>
-References: <57467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] plasma-5: 5.15.2 -> 5.15.3
+Date: Mon, 01 Apr 2019 12:33:14 +0000
+Message-ID: <57520.c478560327@nixpkgs.nixlore.dev>
+In-Reply-To: <57520@nixpkgs.nixlore.dev>
+References: <57520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57467
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57520#issuecomment-478560327
+X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+How long generally before a change in staging goes into master?
