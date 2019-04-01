@@ -1,54 +1,49 @@
 From: "Ihar Hrachyshka" <ihar@redhat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] patchelf: fixed tests for musl
-Date: Mon, 01 Apr 2019 21:25:32 +0000
-Message-ID: <58715.patch.0611b32e9250@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] Adjust patchelfUnstable to patchelf derivation layout
+Date: Mon, 01 Apr 2019 21:25:33 +0000
+Message-ID: <58715.patch.59bed0a7b324@nixpkgs.nixlore.dev>
 In-Reply-To: <58715@nixpkgs.nixlore.dev>
 References: <58715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58715/commits/0611b32e9250fd47c0fb8ef59645381d4c9a6f2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58715/commits/59bed0a7b3248b8cf5a174097508fdf35988a4ef
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The recipe is copied from patchelfUnstable.
 ---
- .../development/tools/misc/patchelf/default.nix | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+ pkgs/development/tools/misc/patchelf/unstable.nix | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/patchelf/default.nix b/pkgs/development/tools/misc/patchelf/default.nix
-index 355d39798229..db8bb4f42435 100644
---- a/pkgs/development/tools/misc/patchelf/default.nix
-+++ b/pkgs/development/tools/misc/patchelf/default.nix
-@@ -1,16 +1,27 @@
--{ stdenv, fetchurl }:
-+{ stdenv, fetchurl, autoreconfHook }:
+diff --git a/pkgs/development/tools/misc/patchelf/unstable.nix b/pkgs/development/tools/misc/patchelf/unstable.nix
+index 401380b83015..f5ff1c74bcc9 100644
+--- a/pkgs/development/tools/misc/patchelf/unstable.nix
++++ b/pkgs/development/tools/misc/patchelf/unstable.nix
+@@ -13,10 +13,6 @@ stdenv.mkDerivation rec {
+   postPatch = stdenv.lib.optionalString stdenv.hostPlatform.isMusl ''
+     substituteInPlace tests/Makefile.am \
+       --replace "set-rpath-library.sh" ""
+-  '' +
+-  # extend version identifier to more informative than "0.10".
+-  ''
+-    echo -n ${version} > version
+   '';
  
- stdenv.mkDerivation rec {
--  name = "patchelf-0.10";
-+  name = "patchelf-${version}";
-+  version = "0.10";
- 
-   src = fetchurl {
-     url = "https://nixos.org/releases/patchelf/${name}/${name}.tar.bz2";
-     sha256 = "1wzwvnlyf853hw9zgqq5522bvf8gqadk8icgqa41a5n7593csw7n";
-   };
- 
-+  # Drop test that fails on musl (?)
-+  postPatch = stdenv.lib.optionalString stdenv.hostPlatform.isMusl ''
-+    substituteInPlace tests/Makefile.am \
-+      --replace "set-rpath-library.sh" ""
-+  '';
-+
    setupHook = [ ./setup-hook.sh ];
+@@ -26,11 +22,11 @@ stdenv.mkDerivation rec {
  
--  doCheck = false; # fails 8 out of 24 tests, problems when loading libc.so.6
-+  nativeBuildInputs = [ autoreconfHook ];
-+  buildInputs = [ ];
-+
-+  # if not Musl, fails 8 out of 25 tests, problems when loading libc.so.6
-+  doCheck = stdenv.hostPlatform.isMusl;
+   doCheck = !stdenv.isDarwin;
  
-   meta = with stdenv.lib; {
+-  meta = {
++  meta = with stdenv.lib; {
      homepage = https://nixos.org/patchelf.html;
+-    license = "GPL";
++    license = licenses.gpl3;
+     description = "A small utility to modify the dynamic linker and RPATH of ELF executables";
+-    maintainers = [ stdenv.lib.maintainers.eelco ];
+-    platforms = stdenv.lib.platforms.all;
++    maintainers = [ maintainers.eelco ];
++    platforms = platforms.all;
+   };
+ }
