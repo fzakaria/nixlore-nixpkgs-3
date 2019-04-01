@@ -1,19 +1,15 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkl: 2019.0.117 -> 2019.3.199
-Date: Mon, 01 Apr 2019 18:42:37 +0000
-Message-ID: <58689.r221281006@nixpkgs.nixlore.dev>
-In-Reply-To: <58689@nixpkgs.nixlore.dev>
-References: <58689@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libheif: 1.3.2 -> 1.4.0
+Date: Mon, 01 Apr 2019 18:47:11 +0000
+Message-ID: <58700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58689#pullrequestreview-221281006
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58700
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM as far as the linux side of things goes.
-
-Reviewed-by: bhipple <bhipple@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58700
+base-commit: e3b87b04b798735bc6412e1bd7b5d79d7766d4d6
