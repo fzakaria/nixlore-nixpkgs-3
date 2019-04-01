@@ -1,33 +1,44 @@
-From: "smaret" <smaret@users.noreply.github.com>
+From: =?utf-8?q?S=C3=A9bastien_Maret?= <sebastien.maret@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gildas: update to 20190401_a
-Date: Mon, 01 Apr 2019 13:18:43 +0000
-Message-ID: <58676@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gildas: 20190301_b -> 20190401_a
+Date: Mon, 01 Apr 2019 13:18:44 +0000
+Message-ID: <58676.patch.806a3fa2e646@nixpkgs.nixlore.dev>
+In-Reply-To: <58676@nixpkgs.nixlore.dev>
+References: <58676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58676/commits/806a3fa2e64632ae2b78fda8d719bfdc80845a43
 X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update gildas to the latest upstream version.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/58676
-base-commit: 2e2ab461b76ec2c586ab126acc53f53bce49cb94
+ pkgs/applications/science/astronomy/gildas/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/science/astronomy/gildas/default.nix b/pkgs/applications/science/astronomy/gildas/default.nix
+index 8c970440de50..3fe48ab26a27 100644
+--- a/pkgs/applications/science/astronomy/gildas/default.nix
++++ b/pkgs/applications/science/astronomy/gildas/default.nix
+@@ -7,16 +7,16 @@ let
+ in
+ 
+ stdenv.mkDerivation rec {
+-  srcVersion = "mar19b";
+-  version = "20190301_b";
++  srcVersion = "apr19a";
++  version = "20190401_a";
+   name = "gildas-${version}";
+ 
+   src = fetchurl {
+     # For each new release, the upstream developers of Gildas move the
+     # source code of the previous release to a different directory
+-    urls = [ "http://www.iram.fr/~gildas/dist/gildas-src-${srcVersion}.tar.gz"
+-      "http://www.iram.fr/~gildas/dist/archive/gildas/gildas-src-${srcVersion}.tar.gz" ];
+-    sha256 = "c3722863e7f3043e2d6e675557421c2eb0978fd21148386440d0139664d19f99";
++    urls = [ "http://www.iram.fr/~gildas/dist/gildas-src-${srcVersion}.tar.xz"
++      "http://www.iram.fr/~gildas/dist/archive/gildas/gildas-src-${srcVersion}.tar.xz" ];
++    sha256 = "0yb8dv41qsr5w2yci62phk6mrxbjlfxl4nnj7zndlyym2i5ni89c";
+   };
+ 
+   enableParallelBuilding = true;
