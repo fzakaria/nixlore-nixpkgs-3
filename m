@@ -1,65 +1,71 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python.pkgs.importlib-metadata: 0.6 -> 0.8
-Date: Mon, 01 Apr 2019 15:33:00 +0000
-Message-ID: <58690.patch.6e4594f2ce72@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] flexget: 2.17.20 -> 2.20.17
+Date: Mon, 01 Apr 2019 15:33:01 +0000
+Message-ID: <58690.patch.389dfb628be0@nixpkgs.nixlore.dev>
 In-Reply-To: <58690@nixpkgs.nixlore.dev>
 References: <58690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58690/commits/6e4594f2ce72781132d740198e1cba37513f5058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58690/commits/389dfb628be0bef0e03155a55517d89905424317
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../importlib-metadata/default.nix              | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+ pkgs/applications/networking/flexget/default.nix | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/importlib-metadata/default.nix b/pkgs/development/python-modules/importlib-metadata/default.nix
-index 55c835e75cce..046cfbad26b6 100644
---- a/pkgs/development/python-modules/importlib-metadata/default.nix
-+++ b/pkgs/development/python-modules/importlib-metadata/default.nix
-@@ -1,29 +1,36 @@
- { lib
- , buildPythonPackage
- , fetchPypi
-+, setuptools_scm
-+, zipp
- , pathlib2
- , contextlib2
-+, configparser
- , isPy3k
- , importlib-resources
-+, packaging
- }:
+diff --git a/pkgs/applications/networking/flexget/default.nix b/pkgs/applications/networking/flexget/default.nix
+index b8af1541809a..9afc61c3c0c4 100644
+--- a/pkgs/applications/networking/flexget/default.nix
++++ b/pkgs/applications/networking/flexget/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, python36 }:
++{ lib, python3 }:
  
- buildPythonPackage rec {
-   pname = "importlib-metadata";
--  version = "0.6";
-+  version = "0.8";
+ # Flexget have been a trouble maker in the past,
+ # if you see flexget breaking when updating packages, don't worry.
+@@ -6,7 +6,7 @@
+ # -- Mic92
+ 
+ let
+-  python' = python36.override { inherit packageOverrides; };
++  python' = python3.override { inherit packageOverrides; };
+ 
+   packageOverrides = self: super: {
+     guessit = super.guessit.overridePythonAttrs (old: rec {
+@@ -24,16 +24,14 @@ with python'.pkgs;
+ 
+ buildPythonApplication rec {
+   pname = "FlexGet";
+-  version = "2.17.20";
++  version = "2.20.17";
  
    src = fetchPypi {
-     pname = "importlib_metadata";
-     inherit version;
--    sha256 = "36b02c84f9001adf65209fefdf951be8e9014a95eab9938c0779ad5670359b1c";
-+    sha256 = "b50191ead8c70adfa12495fba19ce6d75f2e0275c14c5a7beb653d6799b512bd";
+     inherit pname version;
+-    sha256 = "a09ef9482ed54f7e96eb8b4d08c59687c5c43a3341c9d2675383693e6c3681c3";
++    sha256 = "ed021d8d5c10555dad8dc1cb93c012e17b541fc25fc122b7ca76bb7e53fe82b3";
    };
  
--  propagatedBuildInputs = [] ++ lib.optionals (!isPy3k) [ pathlib2 contextlib2 ];
-+  nativeBuildInputs = [ setuptools_scm ];
- 
--  checkInputs = [ importlib-resources ];
-+  propagatedBuildInputs = [ zipp ]
-+    ++ lib.optionals (!isPy3k) [ pathlib2 contextlib2 configparser ];
-+
-+  checkInputs = [ importlib-resources packaging ];
- 
-   meta = with lib; {
-     description = "Read metadata from Python packages";
-     homepage = https://importlib-metadata.readthedocs.io/;
-     license = licenses.asl20;
-   };
--}
-\ No newline at end of file
-+}
+   postPatch = ''
+-    # build for the correct python version
+-    substituteInPlace setup.cfg --replace $'[bdist_wheel]\npython-tag = py27' ""
+     # remove dependency constraints
+     sed 's/==\([0-9]\.\?\)\+//' -i requirements.txt
+   '';
+@@ -47,12 +45,13 @@ buildPythonApplication rec {
+     beautifulsoup4 html5lib
+     PyRSS2Gen pynzb rpyc jinja2
+     requests dateutil jsonschema
+-    pathpy guessit APScheduler
++    pathpy guessit rebulk APScheduler
+     terminaltables colorclass
+     cherrypy flask flask-restful
+     flask-restplus flask-compress
+     flask_login flask-cors
+     pyparsing zxcvbn-python future
++    progressbar
+     # Optional requirements
+     deluge-client
+     # Plugins
