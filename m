@@ -1,36 +1,41 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] inter(-ui): 3.3 -> 3.4
-Date: Mon, 01 Apr 2019 02:57:52 +0000
-Message-ID: <58645@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] inter(-ui): 3.3 -> 3.4
+Date: Mon, 01 Apr 2019 02:57:53 +0000
+Message-ID: <58645.patch.4d7a9732336a@nixpkgs.nixlore.dev>
+In-Reply-To: <58645@nixpkgs.nixlore.dev>
+References: <58645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58645/commits/4d7a9732336aeffa2772d2840598eb3e8ef599cf
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://github.com/rsms/inter/releases/tag/v3.4
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-  - (well, the fonts :))
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/data/fonts/inter-ui/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58645
-base-commit: f1d7b51730903bf55f51113fe1e6db5e165ccfcc
+diff --git a/pkgs/data/fonts/inter-ui/default.nix b/pkgs/data/fonts/inter-ui/default.nix
+index 81d392982eec..c7bcebcf5b25 100644
+--- a/pkgs/data/fonts/inter-ui/default.nix
++++ b/pkgs/data/fonts/inter-ui/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchzip }:
+ 
+ let
+-  version = "3.3";
++  version = "3.4";
+ in fetchzip {
+   name = "inter-${version}";
+ 
+@@ -12,7 +12,7 @@ in fetchzip {
+     unzip -j $downloadedFile \*.otf -d $out/share/fonts/opentype
+   '';
+ 
+-  sha256 = "17fv33ryvbla4f4mfgw7m7gjlwyjlni90a8gpb7jws1qzn0vgazg";
++  sha256 = "1dl4zc1a5dl9xkg094zmzy6bk7gms8vhsiln58ix7sffzcf3pri8";
+ 
+   meta = with stdenv.lib; {
+     homepage = https://rsms.me/inter/;
