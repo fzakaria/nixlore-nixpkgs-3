@@ -1,15 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python beaker: 1.8.0 -> 1.10.1 fix building on hydra
-Date: Mon, 01 Apr 2019 19:38:33 +0000
-Message-ID: <58231.c478716685@nixpkgs.nixlore.dev>
+Date: Mon, 01 Apr 2019 19:39:15 +0000
+Message-ID: <58231.c478716962@nixpkgs.nixlore.dev>
 In-Reply-To: <58231@nixpkgs.nixlore.dev>
 References: <58231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58231#issuecomment-478716685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58231#issuecomment-478716962
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test failure on Darwin can also be observed here: https://logs.nix.ci/?key=nixos/nixpkgs.58231&attempt_id=e1c58d4b-d361-451e-aeaf-06c6be4ac12e.
+@Zer0- Would you mind disabling the specific test on Darwin?
