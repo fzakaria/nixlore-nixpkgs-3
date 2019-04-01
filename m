@@ -1,40 +1,37 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] acpilight: use default python3
-Date: Mon, 01 Apr 2019 14:26:10 +0000
-Message-ID: <58684@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] acpilight: use default python3
+Date: Mon, 01 Apr 2019 14:26:11 +0000
+Message-ID: <58684.patch.2d8405b739d7@nixpkgs.nixlore.dev>
+In-Reply-To: <58684@nixpkgs.nixlore.dev>
+References: <58684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58684/commits/2d8405b739d75617a5689b0ee6b8bc3d59b5da0e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Reduce system closure size.
-
-In https://github.com/NixOS/nixpkgs/pull/56220, I can't find a mention of a reason to explicitly use Python 3.6.
-
-I did not test this package as I don't use it!
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/acpilight/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-cc @SeTSeR @etu
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58684
-base-commit: 03389563a26622be31a5c5c3943324d51bdc35b7
+diff --git a/pkgs/misc/acpilight/default.nix b/pkgs/misc/acpilight/default.nix
+index 20efe6342859..e36e41885008 100644
+--- a/pkgs/misc/acpilight/default.nix
++++ b/pkgs/misc/acpilight/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchgit, python36, udev, coreutils }:
++{ stdenv, fetchgit, python3, udev, coreutils }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "acpilight";
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+     sha256 = "0kykrl71fb146vaq8207c3qp03h2djkn8hn6psryykk8gdzkv3xd";
+   };
+ 
+-  pyenv = python36.withPackages (pythonPackages: with pythonPackages; [
++  pyenv = python3.withPackages (pythonPackages: with pythonPackages; [
+     ConfigArgParse
+   ]);
+ 
