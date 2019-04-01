@@ -1,39 +1,33 @@
 From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/34] deepin updates
-Date: Mon, 01 Apr 2019 14:49:42 +0000
-Message-ID: <58634.rc270904948@nixpkgs.nixlore.dev>
-In-Reply-To: <58634.rc270686409@nixpkgs.nixlore.dev>
-References: <58634@nixpkgs.nixlore.dev> <58634.rc270686409@nixpkgs.nixlore.dev>
+Date: Mon, 01 Apr 2019 14:58:59 +0000
+Message-ID: <58634.rc270909798@nixpkgs.nixlore.dev>
+In-Reply-To: <58634.rc270686223@nixpkgs.nixlore.dev>
+References: <58634@nixpkgs.nixlore.dev> <58634.rc270686223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58634#discussion_r270904948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58634#discussion_r270909798
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/deepin/deepin-desktop-schemas/default.nix b/pkgs/desktops/deepin/deepin-desktop-schemas/default.nix
-> @@ -27,13 +28,36 @@ stdenv.mkDerivation rec {
->    ];
->  
->    postPatch = ''
-> +    searchHardCodedPaths
-> +    patchShebangs .
+> diff --git a/pkgs/desktops/deepin/dde-daemon/default.nix b/pkgs/desktops/deepin/dde-daemon/default.nix
+> @@ -78,6 +94,9 @@ buildGoPackage rec {
+>    installPhase = ''
+>      make install PREFIX="$out" -C go/src/${goPackagePath}
+>      remove-references-to -t ${go} $out/lib/deepin-daemon/*
+> +    wrapProgram $out/lib/deepin-daemon/dde-session-daemon \
 
-Let me see if I understand: `patchShebangs` should be used only with files that are used for building the package. If the file is installed, it should not be patched this way because it will bring a dependency that may be available only on the build platform. _So in this case, how should it be patched?_
-
-`patchShebans .` is doing the following:
+Using `makeWrapper` as you suggested is not working. It gives an error. After adding `wrapGAppsHook` to `nativeBuildInputs` and adding the following to the `installPhase`
 ```
-patching script interpreter paths in .
-./misc/icons/install_to_hicolor.py: interpreter directive changed from "/usr/bin/python3" to "/nix/store/gbwx5sc4w0i0ipnmsa0nsk88svs983vl-python3-3.7.2/bin/python3"
-./misc/etc/acpi/powerbtn.sh: interpreter directive changed from "/bin/sh" to "/nix/store/cinw572b38aln37glr0zb8lxwrgaffl4-bash-4.4-p23/bin/sh"
-./misc/etc/grub.d/35_deepin_gfxmode: interpreter directive changed from "/bin/sh" to "/nix/store/cinw572b38aln37glr0zb8lxwrgaffl4-bash-4.4-p23/bin/sh"
-./misc/scripts/dde-system-daemon-power-refresh.sh: interpreter directive changed from "/bin/sh" to "/nix/store/cinw572b38aln37glr0zb8lxwrgaffl4-bash-4.4-p23/bin/sh"
-./debian/rules: interpreter directive changed from "/usr/bin/make -f" to "/nix/store/8n7v99ii7cg694pz0cfch422zvkdqfv4-gnumake-4.2.1/bin/make -f"
-./debian/reconfigure-dde-daemon: interpreter directive changed from "/bin/sh" to "/nix/store/cinw572b38aln37glr0zb8lxwrgaffl4-bash-4.4-p23/bin/sh"
-./network/examples/python/main.py: interpreter directive changed from "/usr/bin/env python3" to "/nix/store/gbwx5sc4w0i0ipnmsa0nsk88svs983vl-python3-3.7.2/bin/python3"
-./network/examples/python/gen_dbus_code.sh: interpreter directive changed from "/bin/bash" to "/nix/store/cinw572b38aln37glr0zb8lxwrgaffl4-bash-4.4-p23/bin/bash"
-./network/examples/set_wired_static_ip.sh: interpreter directive changed from " /bin/bash" to "/nix/store/cinw572b38aln37glr0zb8lxwrgaffl4-bash-4.4-p23/bin/bash"
-./network/nm_generator/gen_nm_consts.py: interpreter directive changed from "/usr/bin/env python3" to "/nix/store/gbwx5sc4w0i0ipnmsa0nsk88svs983vl-python3-3.7.2/bin/python3"
+    echo makeWrapper $out/lib/deepin-daemon/dde-session-daemon "''${gappsWrapperArgs[@]}"
+    makeWrapper $out/lib/deepin-daemon/dde-session-daemon "''${gappsWrapperArgs[@]}"
 ```
-From those it seems that only `35_deepin_gfxmode` is being installed. What should be done with it?
+I am getting the following message:
+```
+makeWrapper /nix/store/d77bb9n4bk46h10dk8xz7xbyj49s5f7l-dde-daemon-3.24.1/lib/deepin-daemon/dde-session-daemon --prefix GIO_EXTRA_MODULES : /nix/store/6png1cvn0jvrzkhjrxi4nvbjsff8y8af-dconf-0.30.1-lib/lib/gio/modules --prefix GIO_EXTRA_MODULES : /nix/store/6png1cvn0jvrzkhjrxi4nvbjsff8y8af-dconf-0.30.1-lib/lib/gio/modules
+dirname: unrecognized option '--prefix'
+Try 'dirname --help' for more information.
+mkdir: cannot create directory '': No such file or directory
+```
