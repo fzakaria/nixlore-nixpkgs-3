@@ -1,34 +1,64 @@
-From: "lihop" <lihop@users.noreply.github.com>
+From: "Leroy Hopson" <git@leroy.geek.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zzuf: init at 0.15
-Date: Mon, 01 Apr 2019 09:17:20 +0000
-Message-ID: <58665@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zzuf: init at 0.15
+Date: Mon, 01 Apr 2019 09:17:21 +0000
+Message-ID: <58665.patch.9848c2b66754@nixpkgs.nixlore.dev>
+In-Reply-To: <58665@nixpkgs.nixlore.dev>
+References: <58665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58665/commits/9848c2b667546aef782fec4b124ef1feb8df2b44
 X-GitHub-Login: lihop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Missing from nixpkgs.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/zzuf/default.nix | 25 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix      |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/tools/security/zzuf/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58665
-base-commit: a2561fa76ff85b61f59186472ca9217867599803
+diff --git a/pkgs/tools/security/zzuf/default.nix b/pkgs/tools/security/zzuf/default.nix
+new file mode 100644
+index 000000000000..dc2cfe81746a
+--- /dev/null
++++ b/pkgs/tools/security/zzuf/default.nix
+@@ -0,0 +1,25 @@
++{ stdenv, fetchFromGitHub, autoconf, automake, libtool, pkgconfig }:
++
++stdenv.mkDerivation rec {
++  pname = "zzuf";
++  version = "0.15";
++
++  src = fetchFromGitHub {
++    owner = "samhocevar";
++    repo = "zzuf";
++    rev = "v${version}";
++    sha256 = "0li1s11xf32dafxq1jbnc8c63313hy9ry09dja2rymk9mza4x2n9";
++  };
++
++  buildInputs = [ autoconf automake libtool pkgconfig ];
++
++  preConfigure = "./bootstrap";
++
++  meta = with stdenv.lib; {
++    description = "Transparent application input fuzzer.";
++    homepage = http://caca.zoy.org/wiki/zzuf;
++    license = licenses.wtfpl;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ lihop ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3791afc59099..10fab46a808f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2511,6 +2511,8 @@ in
+ 
+   zabbix-cli = callPackage ../tools/misc/zabbix-cli { };
+ 
++  zzuf = callPackage ../tools/security/zzuf { };
++
+   ### DEVELOPMENT / EMSCRIPTEN
+ 
+   buildEmscriptenPackage = callPackage ../development/em-modules/generic { };
