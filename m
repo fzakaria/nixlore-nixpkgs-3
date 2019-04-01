@@ -1,51 +1,38 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] gnome3.mutter328: use wrapGAppsHook
-Date: Sun, 31 Mar 2019 23:52:28 +0000
-Message-ID: <58641.patch.7fe664cab25d@nixpkgs.nixlore.dev>
-In-Reply-To: <58641@nixpkgs.nixlore.dev>
-References: <58641@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [19.03] gnome3.geary: make geary-attach executable
+Date: Mon, 01 Apr 2019 00:22:11 +0000
+Message-ID: <58642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58641/commits/7fe664cab25d4ea75e79ebc37d633de3b79a1c00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58642
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/core/mutter/3.28.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+###### Motivation for this change
+Or else it doesn't get wrapped or get its shebang fixed up all pretty.
 
-diff --git a/pkgs/desktops/gnome-3/core/mutter/3.28.nix b/pkgs/desktops/gnome-3/core/mutter/3.28.nix
-index 6ce131c3907e..30d082e07e29 100644
---- a/pkgs/desktops/gnome-3/core/mutter/3.28.nix
-+++ b/pkgs/desktops/gnome-3/core/mutter/3.28.nix
-@@ -1,6 +1,6 @@
- { fetchFromGitLab, stdenv, substituteAll, pkgconfig, gnome3, intltool, gobject-introspection, upower, cairo
- , glib, gtk3, pango, cogl, clutter, libstartup_notification, zenity, libcanberra-gtk3
--, gsettings-desktop-schemas, gnome-desktop
-+, gsettings-desktop-schemas, gnome-desktop, wrapGAppsHook
- , libtool, makeWrapper, xkeyboard_config, libxkbfile, libxkbcommon, libXtst, libinput
- , geocode-glib, libgudev, libwacom, xwayland, autoreconfHook }:
- 
-@@ -41,7 +41,7 @@ stdenv.mkDerivation rec {
-     libXtst
-   ];
- 
--  nativeBuildInputs = [ autoreconfHook pkgconfig intltool libtool makeWrapper ];
-+  nativeBuildInputs = [ autoreconfHook pkgconfig intltool libtool wrapGAppsHook ];
- 
-   buildInputs = [
-     glib gobject-introspection gtk3 gsettings-desktop-schemas upower
-@@ -51,11 +51,6 @@ stdenv.mkDerivation rec {
-     libxkbcommon
-   ];
- 
--  preFixup = ''
--    wrapProgram "$out/bin/mutter" \
--      --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH"
--  '';
--
-   enableParallelBuilding = true;
- 
-   meta = with stdenv.lib; {
+Fix is only for 19.03 because #57027 (it's already fixed there too)
+
+Also has https://github.com/NixOS/nixpkgs/commit/940bb927e344312d4649ce27a3b7e3bb6459e75b because it should be safe and I might as well.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58642
+base-commit: de621d4939d7c9b0bb85ab9d563c9ee759a60eb5
