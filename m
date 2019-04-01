@@ -1,15 +1,23 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluez-alsa: 1.3.1 -> 1.4.0
-Date: Mon, 01 Apr 2019 11:15:40 +0000
-Message-ID: <58011.merged.1554117340@nixpkgs.nixlore.dev>
-In-Reply-To: <58011@nixpkgs.nixlore.dev>
-References: <58011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] programs.gnupg: Support setting the gnupg program
+Date: Mon, 01 Apr 2019 15:38:55 +0000
+Message-ID: <57782.rc270929693@nixpkgs.nixlore.dev>
+In-Reply-To: <57782.patch.c0deb007fcf1@nixpkgs.nixlore.dev>
+References: <57782@nixpkgs.nixlore.dev> <57782.patch.c0deb007fcf1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58011
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57782#discussion_r270929693
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 96b6a8fb0eb22eaec9e15b7a2e34fb70ea2ef09a.
+> diff --git a/nixos/modules/programs/gnupg.nix b/nixos/modules/programs/gnupg.nix
+> @@ -11,6 +11,14 @@ in
+>  {
+>  
+>    options.programs.gnupg = {
+> +    package = mkOption {
+> +      type = types.path;
+
+Type should be `types.package`
