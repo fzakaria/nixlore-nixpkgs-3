@@ -1,37 +1,27 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "shazow" <shazow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postfix: 3.3.3 -> 3.3.4
-Date: Mon, 01 Apr 2019 13:44:55 +0000
-Message-ID: <58680.patch.cfcffc8d59fe@nixpkgs.nixlore.dev>
-In-Reply-To: <58680@nixpkgs.nixlore.dev>
-References: <58680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vlc: Add chromecast support; libmicrodns: Init at 0.0.10
+Date: Mon, 01 Apr 2019 13:45:33 +0000
+Message-ID: <58588.rc270873824@nixpkgs.nixlore.dev>
+In-Reply-To: <58588.rc270806881@nixpkgs.nixlore.dev>
+References: <58588@nixpkgs.nixlore.dev> <58588.rc270806881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58680/commits/cfcffc8d59fe08e03488cfeb8fa14d7d2381409a
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58588#discussion_r270873824
+X-GitHub-Login: shazow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-http://www.postfix.org/announcements/postfix-3.4.5.html
----
- pkgs/servers/mail/postfix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/video/vlc/default.nix b/pkgs/applications/video/vlc/default.nix
+> @@ -13,8 +13,13 @@
+> [...]
+>  , fetchpatch
+>  , removeReferencesTo
+> +, chromecastSupport ? true, protobuf, libmicrodns
+>  }:
+>  
+> +# chromecastSupport requires TCP port 8010 to be open for it to work.
+> +# If your firewall is enabled, make sure to have something like:
+> +#   networking.firewall.allowedTCPPorts = [ 8010 ]
 
-diff --git a/pkgs/servers/mail/postfix/default.nix b/pkgs/servers/mail/postfix/default.nix
-index 30ddcc30c890..55680e4c8ecf 100644
---- a/pkgs/servers/mail/postfix/default.nix
-+++ b/pkgs/servers/mail/postfix/default.nix
-@@ -25,11 +25,11 @@ in stdenv.mkDerivation rec {
- 
-   name = "postfix-${version}";
- 
--  version = "3.3.3";
-+  version = "3.3.4";
- 
-   src = fetchurl {
-     url = "ftp://ftp.cs.uu.nl/mirror/postfix/postfix-release/official/${name}.tar.gz";
--    sha256 = "0ni82fl2vi84llvq60fd714cqbnmk2vzcb0r8iwfw03m0djsnh47";
-+    sha256 = "1lwvr65cnzfq5iw8c05vpcsx0ssx1crhc0m30cryimyhhaxihy44";
-   };
- 
-   nativeBuildInputs = [ makeWrapper m4 ];
+Squashed into the commit, thanks!
