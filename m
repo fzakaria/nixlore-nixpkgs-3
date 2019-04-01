@@ -1,41 +1,46 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sstp: 1.0.11 -> 1.0.12
-Date: Mon, 01 Apr 2019 19:55:48 +0000
-Message-ID: <58705@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sstp: 1.0.11 -> 1.0.12
+Date: Mon, 01 Apr 2019 19:55:49 +0000
+Message-ID: <58705.patch.b850e9f64b91@nixpkgs.nixlore.dev>
+In-Reply-To: <58705@nixpkgs.nixlore.dev>
+References: <58705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58705/commits/b850e9f64b91a54b2153b94e3a366e7edfc07db3
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Noticed update, couldn't get it working with the server I was hoping to
-connect to (before or after this bump) but sending
-for consideration anyway :).
-
-I packaged networkmanager-sstp as well, but since I couldn't get things
-working am less confident there-- it seems even less maintained than
-the networkmanager-pptp we dropped a while back :3.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/sstp/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58705
-base-commit: 2b23f3030539c3b490bdb4780ea572f1e1e1982a
+diff --git a/pkgs/tools/networking/sstp/default.nix b/pkgs/tools/networking/sstp/default.nix
+index e8db3a071843..7bbc872c98e1 100644
+--- a/pkgs/tools/networking/sstp/default.nix
++++ b/pkgs/tools/networking/sstp/default.nix
+@@ -1,12 +1,12 @@
+-{ stdenv, fetchurl, ppp, libevent, openssl }:
++{ stdenv, fetchurl, pkgconfig, ppp, libevent, openssl }:
+ 
+ stdenv.mkDerivation rec {
+   name = "sstp-client-${version}";
+-  version = "1.0.11";
++  version = "1.0.12";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/sstp-client/sstp-client/${version}/sstp-client-${version}.tar.gz";
+-    sha256 = "087vp3n7nv001fsgbmkjpgl3a2vhbix22cflrqi5bv9h8181p18v";
++    sha256 = "1zv7rx6wh9rhbyg9pg6759by8hc6n4162zrrw0y812cnaw3b8zj8";
+   };
+ 
+   patchPhase =
+@@ -21,6 +21,7 @@ stdenv.mkDerivation rec {
+     "--with-pppd-plugin-dir=$(out)/lib/pppd"
+   ];
+ 
++  nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [ libevent openssl ppp ];
+ 
+   meta = {
