@@ -1,42 +1,36 @@
-From: "(cdep)illabout" <cdep.illabout@gmail.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] Add option to disable library-for-ghci in the generic haskell builder.
-Date: Tue, 02 Apr 2019 06:43:49 +0000
-Message-ID: <58743.patch.b58ecf32c793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] haskell-generic-builder: Add option to disable library-for-ghci
+Date: Tue, 02 Apr 2019 06:47:42 +0000
+Message-ID: <58743.c478866824@nixpkgs.nixlore.dev>
 In-Reply-To: <58743@nixpkgs.nixlore.dev>
 References: <58743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58743/commits/b58ecf32c7936564deb68472ad6057b9a313e640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58743#issuecomment-478866824
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/generic-builder.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+I'd like to give a little bit more of the information I've found out about this when digging into it.
 
-diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-index 083dee9cf94a..a8d530516a5e 100644
---- a/pkgs/development/haskell-modules/generic-builder.nix
-+++ b/pkgs/development/haskell-modules/generic-builder.nix
-@@ -81,6 +81,10 @@ in
-   # built. Will delay failures, if any, to compile time.
-   allowInconsistentDependencies ? false
- , maxBuildCores ? 4 # GHC usually suffers beyond -j4. https://ghc.haskell.org/trac/ghc/ticket/9221
-+, # Build a pre-linked .o file for this Haskell library.  This can make it
-+  # slightly faster to load this library into GHCi, but takes extra disk space
-+  # and compile time.
-+  enableLibraryForGhci ? true
- } @ args:
- 
- assert editedCabalFile != null -> revision != null;
-@@ -169,7 +173,7 @@ let
-     (optionalString (isGhcjs || versionOlder "7" ghc.version) (enableFeature doCheck "tests"))
-     (enableFeature doBenchmark "benchmarks")
-     "--enable-library-vanilla"  # TODO: Should this be configurable?
--    "--enable-library-for-ghci" # TODO: Should this be configurable?
-+    (enableFeature enableLibraryForGhci "library-for-ghci")
-   ] ++ optionals (enableDeadCodeElimination && (stdenv.lib.versionOlder "8.0.1" ghc.version)) [
-      "--ghc-option=-split-sections"
-   ] ++ optionals dontStrip [
+## GHC
+
+The [GHC documentation](https://downloads.haskell.org/~ghc/8.6.4/docs/html/users_guide/packages.html#building-a-package-from-haskell-source) says the following about `library-for-ghci` and these `.o` files (paraphrased):
+
+- To load a package foo, GHCi can load its `libHSfoo.a` library directly.
+- However, it can also load a package in the form of a single pre-linked `HSfoo.o` file
+- Loading the .o file is slightly quicker, but compiling it and keeping it around takes time and disk space.
+- `.o` file is built by Cabal automatically; use `--disable-library-for-ghci` to disable it.
+
+## Cabal
+
+The cabal documentation seems to say that `--enable-library-for-ghci` is enabled by default:
+
+https://github.com/haskell/cabal/blob/a21ae5e3c1590a14e36eed2aff534233eda1d589/Cabal/doc/nix-local-build.rst#L1513-L1528
+
+However, the actual logic in cabal for deciding whether to pass this flag or not seems somewhat complicated.  I haven't done a deep dive into the cabal codebase, but from playing around with `cabal-install` it, it appears that `cabal new-build` passes `--disable-library-for-ghci` on the command line by default.
+
+## Stack
+
+As far as I can tell, `stack` also doesn't build the `HSfoo.o` file.
