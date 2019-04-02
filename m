@@ -1,20 +1,35 @@
 From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openmpi: 4.0.0 -> 4.0.1
-Date: Tue, 02 Apr 2019 13:41:22 +0000
-Message-ID: <58757.c479000655@nixpkgs.nixlore.dev>
-In-Reply-To: <58757@nixpkgs.nixlore.dev>
-References: <58757@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.mpi4py: 3.0.0 -> 3.0.1
+Date: Tue, 02 Apr 2019 13:42:23 +0000
+Message-ID: <58792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58757#issuecomment-479000655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58792
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~`mpi4py` fails again due to outdated symbols.~~
-`openmpi` now fails on darwin:
-```
-server/pmix_server_ops.c:3432:19: error: use of undeclared identifier 'CLOCK_MONOTONIC'
-    clock_gettime(CLOCK_MONOTONIC, &tp);
-```
+###### Motivation for this change
+regular update
+
+###### Things done
+* Removed upstream patches
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58792
+base-commit: 4538f9ee3f52d17c103705a9ee87a31a4ae31984
