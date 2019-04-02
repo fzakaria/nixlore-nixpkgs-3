@@ -1,27 +1,17 @@
 From: "tesq0" <tesq0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] omnisharp-roslyn: init at 1.32.8
-Date: Tue, 02 Apr 2019 09:55:26 +0000
-Message-ID: <57205.rc271221220@nixpkgs.nixlore.dev>
-In-Reply-To: <57205.rc268384055@nixpkgs.nixlore.dev>
-References: <57205@nixpkgs.nixlore.dev> <57205.rc268384055@nixpkgs.nixlore.dev>
+Date: Tue, 02 Apr 2019 10:38:13 +0000
+Message-ID: <57205.c478940413@nixpkgs.nixlore.dev>
+In-Reply-To: <57205@nixpkgs.nixlore.dev>
+References: <57205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57205#discussion_r271221220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57205#issuecomment-478940413
 X-GitHub-Login: tesq0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/omnisharp-roslyn/default.nix b/pkgs/development/tools/omnisharp-roslyn/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  outputs = [ "out" ];
-> +
-> +  src = fetchurl {
-> +    url = "https://github.com/OmniSharp/omnisharp-roslyn/releases/download/v${version}/omnisharp-mono.tar.gz";
-> +    sha256 = "0k2a4awmzb7ppll2skyzaa94n3hxqm35ffibl0sygldk3symzwgp";
-> +  };
-> +
-> +  buildInputs = [ makeWrapper ];
-
-yep
+@sib-null Yes, it would. 
+You would need to add this to your settings.json in vscode:
+`"omnisharp.path": "full/path/to/omnisharp"` (like "/home/someuser/.nix-profile/bin/omnisharp")
