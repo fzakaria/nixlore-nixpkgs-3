@@ -1,37 +1,54 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages.DBDOracle: init at 1.76
-Date: Tue, 02 Apr 2019 02:04:33 +0000
-Message-ID: <58726@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.DBDOracle: init at 1.76
+Date: Tue, 02 Apr 2019 02:04:34 +0000
+Message-ID: <58726.patch.73d45ab1b061@nixpkgs.nixlore.dev>
+In-Reply-To: <58726@nixpkgs.nixlore.dev>
+References: <58726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58726/commits/73d45ab1b0618c273e0d9212ad9568f42247ea14
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Missing from nixpkgs :disappointed:
-
-I ran a perl script which used this code to successfully connect to an Oracle database :+1:
-PS. I'd really love a backport to 19.03 after it has been released.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../perl-modules/DBD-Oracle/default.nix           | 15 +++++++++++++++
+ pkgs/top-level/perl-packages.nix                  |  2 ++
+ 2 files changed, 17 insertions(+)
+ create mode 100644 pkgs/development/perl-modules/DBD-Oracle/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58726
-base-commit: 6cafad4f49a0499d26a9e5d943c8f304ac8514ec
+diff --git a/pkgs/development/perl-modules/DBD-Oracle/default.nix b/pkgs/development/perl-modules/DBD-Oracle/default.nix
+new file mode 100644
+index 000000000000..9db926bf94da
+--- /dev/null
++++ b/pkgs/development/perl-modules/DBD-Oracle/default.nix
+@@ -0,0 +1,15 @@
++{ fetchurl, buildPerlPackage, DBI, TestNoWarnings, oracle-instantclient }:
++
++buildPerlPackage rec {
++  name = "DBD-Oracle-1.76";
++
++  src = fetchurl {
++    url = "mirror://cpan/authors/id/Z/ZA/ZARQUON/${name}.tar.gz";
++    sha256 = "b6db7f43c6252179274cfe99c1950b93e248f8f0fe35b07e50388c85d814d5f3";
++  };
++
++  ORACLE_HOME = "${oracle-instantclient}/lib";
++
++  buildInputs = [ TestNoWarnings oracle-instantclient ] ;
++  propagatedBuildInputs = [ DBI ];
++}
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 044fff3dedbc..dcfb63f9e32c 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -4030,6 +4030,8 @@ let
+ 
+   DBDmysql = callPackage ../development/perl-modules/DBD-mysql { };
+ 
++  DBDOracle = callPackage ../development/perl-modules/DBD-Oracle { };
++
+   DBDPg = callPackage ../development/perl-modules/DBD-Pg { };
+ 
+   DBDsybase = callPackage ../development/perl-modules/DBD-sybase { };
