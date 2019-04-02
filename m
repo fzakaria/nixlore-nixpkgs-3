@@ -1,27 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sshd: validate ssh configs during build
-Date: Tue, 02 Apr 2019 12:19:06 +0000
-Message-ID: <58718.rc271272445@nixpkgs.nixlore.dev>
-In-Reply-To: <58718.rc271171815@nixpkgs.nixlore.dev>
-References: <58718@nixpkgs.nixlore.dev> <58718.rc271171815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/davmail: set logging default to warn, instead of debug
+Date: Tue, 02 Apr 2019 12:21:47 +0000
+Message-ID: <58778.rc271273587@nixpkgs.nixlore.dev>
+In-Reply-To: <58778.patch.01cec5155fdf@nixpkgs.nixlore.dev>
+References: <58778@nixpkgs.nixlore.dev> <58778.patch.01cec5155fdf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58718#discussion_r271272445
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58778#discussion_r271273587
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
-> @@ -4,6 +4,15 @@ with lib;
+> diff --git a/nixos/modules/services/mail/davmail.nix b/nixos/modules/services/mail/davmail.nix
+> @@ -58,18 +58,26 @@ in
 > [...]
-> 
-> +  sshconf = pkgs.runCommand "sshd.conf-validated" { } ''
-> +    cat >$out <<EOL
-> +    ${cfg.extraConfig}
-> +    EOL
-> +
-> +    ${cfgc.package}/bin/ssh-keygen -f mock-hostkey -N ""
-> +    ${cfgc.package}/bin/sshd -t -f $out -h mock-hostkey
+> -        url = cfg.url;
+> -        caldavPort = 1080;
+> -        imapPort = 1143;
+> -        ldapPort = 1389;
+> -        popPort = 1110;
+> -        smtpPort = 1025;
+> +      services.davmail.config = mapAttrs (name: mkDefault) {
+> +        davmail = {
 
-That's indeed a good point! How about adding a another option `services.openssh.validationPackage` that defaults to `cfg.package`, but can be modified when cross-building? Another option would be to simply allow turning the validation off I guess.
+You need to have `mkDefault` one each individual setting. How it is now, the `mkDefault` will only be on `davmail` and `log4j`, meaning if you assign `services.davmail.config.davmail.*`, it will clear all these defaults.
