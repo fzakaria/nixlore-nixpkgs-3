@@ -1,41 +1,32 @@
-From: "jirkadanek" <jirkadanek@users.noreply.github.com>
+From: "Jiri Danek" <jdanek@redhat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mono: 5.16.0.220 -> 5.18.1.0
-Date: Tue, 02 Apr 2019 14:02:43 +0000
-Message-ID: <58797@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mono: 5.16.0.220 -> 5.18.1.0
+Date: Tue, 02 Apr 2019 14:02:44 +0000
+Message-ID: <58797.patch.f46f60ac9b9f@nixpkgs.nixlore.dev>
+In-Reply-To: <58797@nixpkgs.nixlore.dev>
+References: <58797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58797/commits/f46f60ac9b9f1073234de3cc8dc3cb041f55afa6
 X-GitHub-Login: jirkadanek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Mono 5.18 supports .NET 4.7.2, which has feature I want.
-
-###### Note
-
-I am unable to build my .NET 4.7.2 projects using the mono-bundled xbuild because it is too old. We would need to package msbuild, like in https://github.com/NixOS/nixpkgs/pull/43680. I use a workaround of downloading recent msbuild myself, as described in comment on the linked PR.
-
-I use this only for development. I do not use this mono as dependency for other nixpkgs.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/mono/5.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58797
-base-commit: 3da8111bee9d8d7c087fa000d8e754f6bc3a4089
+diff --git a/pkgs/development/compilers/mono/5.nix b/pkgs/development/compilers/mono/5.nix
+index 2b987b08364c..e7a421382515 100644
+--- a/pkgs/development/compilers/mono/5.nix
++++ b/pkgs/development/compilers/mono/5.nix
+@@ -2,7 +2,7 @@
+ 
+ callPackage ./generic.nix (rec {
+   inherit Foundation libobjc;
+-  version = "5.16.0.220";
+-  sha256 = "1qwdmxssplfdb5rq86f1j8lskvr9dfk5c8hqz9ic09ml69r8c87l";
++  version = "5.18.1.0";
++  sha256 = "1w540f6r84shih0vrxa4h7q1ix1vx6zg0g10vcn95alg9ysqyam9";
+   enableParallelBuilding = false;
+ })
