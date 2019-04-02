@@ -1,15 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dovecot_pigeonhole: 0.5.4 -> 0.5.5
-Date: Tue, 02 Apr 2019 08:16:27 +0000
-Message-ID: <58511.merged.1554192987@nixpkgs.nixlore.dev>
-In-Reply-To: <58511@nixpkgs.nixlore.dev>
-References: <58511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python beaker: 1.8.0 -> 1.10.1 fix building on hydra
+Date: Tue, 02 Apr 2019 08:26:25 +0000
+Message-ID: <58231.c478896026@nixpkgs.nixlore.dev>
+In-Reply-To: <58231@nixpkgs.nixlore.dev>
+References: <58231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58231#issuecomment-478896026
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 640416bf718dde9ba20ca9ab3d565a76b80ff2da.
+@GrahamcOfBorg build python2.pkgs.pyramid_beaker python3.pkgs.pyramid_beaker
