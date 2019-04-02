@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eclib: 20180815 -> 20190226
-Date: Tue, 02 Apr 2019 14:18:47 +0000
-Message-ID: <56635.closed.1554214727@nixpkgs.nixlore.dev>
-In-Reply-To: <56635@nixpkgs.nixlore.dev>
-References: <56635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Luarocks update
+Date: Tue, 02 Apr 2019 15:41:08 +0000
+Message-ID: <57010.c479058026@nixpkgs.nixlore.dev>
+In-Reply-To: <57010@nixpkgs.nixlore.dev>
+References: <57010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56635
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57010#issuecomment-479058026
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I am on holiday with possibly 0 connectivity the next 2 days so woudl appreciate if someone could cherry-pick them. That should be enough ?
