@@ -1,203 +1,77 @@
-From: "magenbluten" <magenbluten@codemonkey.cc>
+From: "zetavg" <zetavg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rocksdb: 5.11.3 -> 6.1.2
-Date: Tue, 02 Apr 2019 18:45:46 +0000
-Message-ID: <58834.patch.e3690077c515@nixpkgs.nixlore.dev>
-In-Reply-To: <58834@nixpkgs.nixlore.dev>
-References: <58834@nixpkgs.nixlore.dev>
+Subject: [buildRubyGem] [Proposal] Install just one copy for the same gem with different dependencies
+Date: Tue, 02 Apr 2019 18:46:30 +0000
+Message-ID: <58835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58834/commits/e3690077c5151c9072cccc27b5946810688906dd
-X-GitHub-Login: magenbluten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58835
+X-GitHub-Login: zetavg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- mark osquery as broken
-- mark ceph as broken
+For example, if we have a project which depends on `pry-0.12.2`, gems in the Nix Store may end up like this:
 
-both osquery and ceph packages are outdated. furthermore, ceph has its
-own inline rocksdb source tree which isn't use in the current nixpkg.
-this needs to be fixed.
+![](https://user-images.githubusercontent.com/3784687/55427213-17e97f80-55b9-11e9-9b53-19778bee29c4.jpeg)
+
+And if there's another project also depends on `pry-0.12.2`, but for some reason the `coderay` dependency gem of `pry 0.12.2` is resolved to a different version, we will end up having two copies of the same `pry-0.12.2`, one depends on `coderay-1.1.2` and another on `coderay-1.1.0`:
+
+![](https://user-images.githubusercontent.com/3784687/55427299-410a1000-55b9-11e9-93dd-5b37e260c64c.jpeg)
+
+The two `pry-0.12.2`s have no difference of the gem (`./lib`), having n copies in the nix store may be a waste of space, especially for development environments that has a lot of different ruby projects, and some gems having native dependencies which needs time to compile and consumes lots of space. This is also a drawback comparing to Bundler, which will just install one copy of the gem.
+
+Diff of two ruby2.5.3-pry-0.12.2, difference is only in binstubs and nix-support
+```diff
+$ diff --recursive /nix/store/na21bnxq4ynbv50j1q5fr5myq3q519bk-ruby2.5.3-pry-0.12.2 /nix/store/9z645czx7zwswx68lp5gfm6k4h3rbj37-ruby2.5.3-pry-0.12.2
+diff --recursive /nix/store/na21bnxq4ynbv50j1q5fr5myq3q519bk-ruby2.5.3-pry-0.12.2/bin/pry /nix/store/9z645czx7zwswx68lp5gfm6k4h3rbj37-ruby2.5.3-pry-0.12.2/bin/pry
+14c14
+<     ["/nix/store/na21bnxq4ynbv50j1q5fr5myq3q519bk-ruby2.5.3-pry-0.12.2/lib/ruby/gems/2.5.0", "/nix/store/w35mxdvsphcn0yvhjxjsyrqd9agj8p1m-ruby2.5.3-coderay-1.1.2/lib/ruby/gems/2.5.0", "/nix/store/3sdki0d156b4kmd56g3bvfw56qp6x0xj-ruby2.5.3-method_source-0.9.2/lib/ruby/gems/2.5.0", "/nix/store/92ypjl979zimr8jvwachqdjg1n7bcvir-ruby-2.5.3/lib/ruby/gems/2.5.0", "/nix/store/w35mxdvsphcn0yvhjxjsyrqd9agj8p1m-ruby2.5.3-coderay-1.1.2/lib/ruby/gems/2.5.0", "/nix/store/3sdki0d156b4kmd56g3bvfw56qp6x0xj-ruby2.5.3-method_source-0.9.2/lib/ruby/gems/2.5.0", "/nix/store/92ypjl979zimr8jvwachqdjg1n7bcvir-ruby-2.5.3/lib/ruby/gems/2.5.0", "/nix/store/w35mxdvsphcn0yvhjxjsyrqd9agj8p1m-ruby2.5.3-coderay-1.1.2/lib/ruby/gems/2.5.0", "/nix/store/3sdki0d156b4kmd56g3bvfw56qp6x0xj-ruby2.5.3-method_source-0.9.2/lib/ruby/gems/2.5.0"]
 ---
- .../libraries/rocksdb/0001-findzlib.patch     | 13 +++
- .../development/libraries/rocksdb/default.nix | 99 ++++++-------------
- pkgs/tools/filesystems/ceph/generic.nix       |  1 +
- pkgs/tools/system/osquery/default.nix         |  1 +
- pkgs/top-level/all-packages.nix               |  2 +-
- 5 files changed, 44 insertions(+), 72 deletions(-)
- create mode 100644 pkgs/development/libraries/rocksdb/0001-findzlib.patch
+>     ["/nix/store/9z645czx7zwswx68lp5gfm6k4h3rbj37-ruby2.5.3-pry-0.12.2/lib/ruby/gems/2.5.0", "/nix/store/7vyalsbj32fsxzc5i17wk7c8zwq2vv13-ruby2.5.3-coderay-1.1.0/lib/ruby/gems/2.5.0", "/nix/store/3sdki0d156b4kmd56g3bvfw56qp6x0xj-ruby2.5.3-method_source-0.9.2/lib/ruby/gems/2.5.0", "/nix/store/92ypjl979zimr8jvwachqdjg1n7bcvir-ruby-2.5.3/lib/ruby/gems/2.5.0", "/nix/store/7vyalsbj32fsxzc5i17wk7c8zwq2vv13-ruby2.5.3-coderay-1.1.0/lib/ruby/gems/2.5.0", "/nix/store/3sdki0d156b4kmd56g3bvfw56qp6x0xj-ruby2.5.3-method_source-0.9.2/lib/ruby/gems/2.5.0", "/nix/store/92ypjl979zimr8jvwachqdjg1n7bcvir-ruby-2.5.3/lib/ruby/gems/2.5.0", "/nix/store/7vyalsbj32fsxzc5i17wk7c8zwq2vv13-ruby2.5.3-coderay-1.1.0/lib/ruby/gems/2.5.0", "/nix/store/3sdki0d156b4kmd56g3bvfw56qp6x0xj-ruby2.5.3-method_source-0.9.2/lib/ruby/gems/2.5.0"]
+diff --recursive /nix/store/na21bnxq4ynbv50j1q5fr5myq3q519bk-ruby2.5.3-pry-0.12.2/nix-support/gem-meta/install-path /nix/store/9z645czx7zwswx68lp5gfm6k4h3rbj37-ruby2.5.3-pry-0.12.2/nix-support/gem-meta/install-path
+1c1
+< /nix/store/na21bnxq4ynbv50j1q5fr5myq3q519bk-ruby2.5.3-pry-0.12.2/lib/ruby/gems/2.5.0/gems/pry-0.12.2
+\ No newline at end of file
+---
+> /nix/store/9z645czx7zwswx68lp5gfm6k4h3rbj37-ruby2.5.3-pry-0.12.2/lib/ruby/gems/2.5.0/gems/pry-0.12.2
+\ No newline at end of file
+diff --recursive /nix/store/na21bnxq4ynbv50j1q5fr5myq3q519bk-ruby2.5.3-pry-0.12.2/nix-support/propagated-build-inputs /nix/store/9z645czx7zwswx68lp5gfm6k4h3rbj37-ruby2.5.3-pry-0.12.2/nix-support/propagated-build-inputs
+1c1
+< /nix/store/w35mxdvsphcn0yvhjxjsyrqd9agj8p1m-ruby2.5.3-coderay-1.1.2 /nix/store/3sdki0d156b4kmd56g3bvfw56qp6x0xj-ruby2.5.3-method_source-0.9.2
+\ No newline at end of file
+---
+> /nix/store/7vyalsbj32fsxzc5i17wk7c8zwq2vv13-ruby2.5.3-coderay-1.1.0 /nix/store/3sdki0d156b4kmd56g3bvfw56qp6x0xj-ruby2.5.3-method_source-0.9.2
+\ No newline at end of file
+diff --recursive /nix/store/na21bnxq4ynbv50j1q5fr5myq3q519bk-ruby2.5.3-pry-0.12.2/nix-support/propagated-user-env-packages /nix/store/9z645czx7zwswx68lp5gfm6k4h3rbj37-ruby2.5.3-pry-0.12.2/nix-support/propagated-user-env-packages
+1c1
+< /nix/store/w35mxdvsphcn0yvhjxjsyrqd9agj8p1m-ruby2.5.3-coderay-1.1.2 /nix/store/3sdki0d156b4kmd56g3bvfw56qp6x0xj-ruby2.5.3-method_source-0.9.2
+\ No newline at end of file
+---
+> /nix/store/7vyalsbj32fsxzc5i17wk7c8zwq2vv13-ruby2.5.3-coderay-1.1.0 /nix/store/3sdki0d156b4kmd56g3bvfw56qp6x0xj-ruby2.5.3-method_source-0.9.2
+\ No newline at end of file
+diff --recursive /nix/store/na21bnxq4ynbv50j1q5fr5myq3q519bk-ruby2.5.3-pry-0.12.2/nix-support/setup-hook /nix/store/9z645czx7zwswx68lp5gfm6k4h3rbj37-ruby2.5.3-pry-0.12.2/nix-support/setup-hook
+1,2c1,2
+< addToSearchPath GEM_PATH /nix/store/na21bnxq4ynbv50j1q5fr5myq3q519bk-ruby2.5.3-pry-0.12.2/lib/ruby/gems/2.5.0
+< addToSearchPath RUBYLIB /nix/store/na21bnxq4ynbv50j1q5fr5myq3q519bk-ruby2.5.3-pry-0.12.2/lib/ruby/gems/2.5.0/gems/pry-0.12.2/lib
+---
+> addToSearchPath GEM_PATH /nix/store/9z645czx7zwswx68lp5gfm6k4h3rbj37-ruby2.5.3-pry-0.12.2/lib/ruby/gems/2.5.0
+> addToSearchPath RUBYLIB /nix/store/9z645czx7zwswx68lp5gfm6k4h3rbj37-ruby2.5.3-pry-0.12.2/lib/ruby/gems/2.5.0/gems/pry-0.12.2/lib
+```
+My suggestion is to create wrappers derivations, which does not actually contains the content of a gem, but provides the dependency data, to deal with the same gem but with different dependencies. So we can have only one actual copy of a specific gem in the Nix Store, rather then n copies:
 
-diff --git a/pkgs/development/libraries/rocksdb/0001-findzlib.patch b/pkgs/development/libraries/rocksdb/0001-findzlib.patch
-new file mode 100644
-index 000000000000..eb532620773e
---- /dev/null
-+++ b/pkgs/development/libraries/rocksdb/0001-findzlib.patch
-@@ -0,0 +1,13 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 132d3b0..37fec63 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -92,7 +92,7 @@ else()
-+   endif()
-+ 
-+   if(WITH_ZLIB)
-+-    find_package(zlib REQUIRED)
-++	  find_package(ZLIB REQUIRED)
-+     add_definitions(-DZLIB)
-+     if(ZLIB_INCLUDE_DIRS)
-+       # CMake 3
-diff --git a/pkgs/development/libraries/rocksdb/default.nix b/pkgs/development/libraries/rocksdb/default.nix
-index 4e51051dfe0a..bd6441eeb0ee 100644
---- a/pkgs/development/libraries/rocksdb/default.nix
-+++ b/pkgs/development/libraries/rocksdb/default.nix
-@@ -1,86 +1,43 @@
--{ stdenv
--, fetchFromGitHub
--, fixDarwinDylibNames
--, which, perl
-+{ stdenv, fetchFromGitHub, lib, bzip2, cmake, gflags, lz4, snappy, zlib, zstd, enableLite ? false }:
- 
--# Optional Arguments
--, snappy ? null, google-gflags ? null, zlib ? null, bzip2 ? null, lz4 ? null
--
--# Malloc implementation
--, jemalloc ? null, gperftools ? null
--
--, enableLite ? false
--}:
--
--let
--  malloc = if jemalloc != null then jemalloc else gperftools;
--  tools = [ "sst_dump" "ldb" "rocksdb_dump" "rocksdb_undump" "blob_dump" ];
--in
- stdenv.mkDerivation rec {
--  name = "rocksdb-${version}";
--  version = "5.11.3";
--
--  outputs = [ "dev" "out" "static" "bin" ];
-+  pname = "rocksdb";
-+  version = "6.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "facebook";
--    repo = "rocksdb";
-+    repo = pname;
-     rev = "v${version}";
--    sha256 = "15x2r7aib1xinwcchl32wghs8g96k4q5xgv6z97mxgp35475x01p";
-+    sha256 = "0gy2zjga3r8k9pbn2b0b5fzv4m0h2ip3zmyja1i7fli9n56civ3y";
-   };
- 
--  nativeBuildInputs = [ which perl ];
--  buildInputs = [ snappy google-gflags zlib bzip2 lz4 malloc fixDarwinDylibNames ];
--
--  postPatch = ''
--    # Hack to fix typos
--    sed -i 's,#inlcude,#include,g' build_tools/build_detect_platform
--  '';
--
--  # Environment vars used for building certain configurations
--  PORTABLE = "1";
--  USE_SSE = "1";
--  CMAKE_CXX_FLAGS = "-std=gnu++11";
--  JEMALLOC_LIB = stdenv.lib.optionalString (malloc == jemalloc) "-ljemalloc";
--
--  LIBNAME = "librocksdb${stdenv.lib.optionalString enableLite "_lite"}";
--  ${if enableLite then "CXXFLAGS" else null} = "-DROCKSDB_LITE=1";
--
--  buildAndInstallFlags = [
--    "USE_RTTI=1"
--    "DEBUG_LEVEL=0"
--    "DISABLE_WARNING_AS_ERROR=1"
--  ];
--
--  buildFlags = buildAndInstallFlags ++ [
--    "shared_lib"
--    "static_lib"
--  ] ++ tools ;
--
--  installFlags = buildAndInstallFlags ++ [
--    "INSTALL_PATH=\${out}"
--    "install-shared"
--    "install-static"
-+  nativeBuildInputs = [ cmake ];
-+  buildInputs = [ bzip2 gflags lz4 snappy zlib zstd ];
-+
-+  patches = [ ./0001-findzlib.patch ];
-+
-+  cmakeFlags = [
-+    "-DPORTABLE=1"
-+    "-DWITH_JEMALLOC=0"
-+    "-DWITH_JNI=0"
-+    "-DWITH_TESTS=0"
-+    "-DWITH_TOOLS=0"
-+    "-DWITH_BZ2=1"
-+    "-DWITH_LZ4=1"
-+    "-DWITH_SNAPPY=1"
-+    "-DWITH_ZLIB=1"
-+    "-DWITH_ZSTD=1"
-+    (lib.optional
-+        (stdenv.hostPlatform.system == "i686-linux"
-+         || stdenv.hostPlatform.system == "x86_64-linux")
-+        "-DFORCE_SSE42=1")
-+    (lib.optional enableLite "-DROCKSDB_LITE=1")
-   ];
- 
--  postInstall = ''
--    # Might eventually remove this when we are confident in the build process
--    echo "BUILD CONFIGURATION FOR SANITY CHECKING"
--    cat make_config.mk
--    mkdir -pv $static/lib/
--    mv -vi $out/lib/${LIBNAME}.a $static/lib/
--
--    install -d ''${!outputBin}/bin
--    install -D ${stdenv.lib.concatStringsSep " " tools} ''${!outputBin}/bin
--  '';
--
--  enableParallelBuilding = true;
--
-   meta = with stdenv.lib; {
-     homepage = https://rocksdb.org;
-     description = "A library that provides an embeddable, persistent key-value store for fast storage";
--    license = licenses.bsd3;
--    platforms = platforms.x86_64;
--    maintainers = with maintainers; [ adev ];
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ adev magenbluten ];
-   };
- }
-diff --git a/pkgs/tools/filesystems/ceph/generic.nix b/pkgs/tools/filesystems/ceph/generic.nix
-index cb17a10cb738..6ecc65149c49 100644
---- a/pkgs/tools/filesystems/ceph/generic.nix
-+++ b/pkgs/tools/filesystems/ceph/generic.nix
-@@ -167,6 +167,7 @@ stdenv.mkDerivation {
-     license = licenses.lgpl21;
-     maintainers = with maintainers; [ adev ak ];
-     platforms = platforms.unix;
-+    broken = true;
-   };
- 
-   passthru.version = version;
-diff --git a/pkgs/tools/system/osquery/default.nix b/pkgs/tools/system/osquery/default.nix
-index 36d28098b0be..80341e88dd06 100644
---- a/pkgs/tools/system/osquery/default.nix
-+++ b/pkgs/tools/system/osquery/default.nix
-@@ -144,5 +144,6 @@ stdenv.mkDerivation rec {
-     license = licenses.bsd3;
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ cstrahan ma27 ];
-+    broken = true;
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 09a2f6c391db..54a14bf8e0ed 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13035,7 +13035,7 @@ in
- 
-   rlog = callPackage ../development/libraries/rlog { };
- 
--  rocksdb = callPackage ../development/libraries/rocksdb { jemalloc = jemalloc450; };
-+  rocksdb = callPackage ../development/libraries/rocksdb { };
- 
-   rocksdb_lite = rocksdb.override { enableLite = true; };
- 
+![](https://user-images.githubusercontent.com/3784687/55427744-41ef7180-55ba-11e9-83d3-7a4f49d2ef4b.jpeg)
+
+The content of a gem wrapper may look like this:
+```
+$ ls -al /nix/store/m1dnknhj84f8caq9j5knhhvra0j4yd6j-rubyx.x.x-gem-x.x.x
+...
+dr-xr-xr-x    ... root wheel     ... Jan  1  1970 bin
+dr-xr-xr-x    ... root wheel     ... Jan  1  1970 lib -> /nix/store/92ypjl979zimr8jvwachqdjg1n7bcvir-rubyx.x.x-gem-x.x.x
+dr-xr-xr-x    ... root wheel     ... Jan  1  1970 nix-support
+```
+Here's my override on `buildRubyGem` to implement this: https://github.com/zetavg/nix-packages/blob/master/pkgs/development/ruby/gem/default.nix
+
+How do you think about this solution? If it sounds good, I can reorganize the code and make it into a PR :)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/58835
