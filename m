@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnuradio-limesdr: 1.0.0-RC -> 2.0.0
-Date: Tue, 02 Apr 2019 19:25:53 +0000
-Message-ID: <58758.merged.1554233153@nixpkgs.nixlore.dev>
-In-Reply-To: <58758@nixpkgs.nixlore.dev>
-References: <58758@nixpkgs.nixlore.dev>
+Subject: Re: Meson overrides compiler, ignoring stdenv
+Date: Tue, 02 Apr 2019 19:31:21 +0000
+Message-ID: <58831.c479161876@nixpkgs.nixlore.dev>
+In-Reply-To: <58831@nixpkgs.nixlore.dev>
+References: <58831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58758
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58831#issuecomment-479161876
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e23f1a227aadb2d779f84a65c8b5d9b02eac4527.
+Can't we drop it now? CC and CXX should be set by stdenv right? I also have a commit to work on cross meson: https://github.com/matthewbauer/nixpkgs/commit/ea4ec78855e41ceceb7612f8af803eb7d1a6aeda but have not had to time to open a pr for it.
