@@ -1,27 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pyogg: 0.6.6a1 -> 0.6.9a1
-Date: Tue, 02 Apr 2019 07:49:33 +0000
-Message-ID: <58746.rc271171307@nixpkgs.nixlore.dev>
-In-Reply-To: <58746.rc271166630@nixpkgs.nixlore.dev>
-References: <58746@nixpkgs.nixlore.dev> <58746.rc271166630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sshd: validate ssh configs during build
+Date: Tue, 02 Apr 2019 07:50:59 +0000
+Message-ID: <58718.rc271171815@nixpkgs.nixlore.dev>
+In-Reply-To: <58718.patch.00a52224997a@nixpkgs.nixlore.dev>
+References: <58718@nixpkgs.nixlore.dev> <58718.patch.00a52224997a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58746#discussion_r271171307
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58718#discussion_r271171815
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyogg/default.nix b/pkgs/development/python-modules/pyogg/default.nix
-> @@ -15,19 +15,19 @@ buildPythonPackage rec {
+> diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
+> @@ -4,6 +4,15 @@ with lib;
 > [...]
-> -        'libogg = ExternalLibrary.load("ogg")' "libogg = ctypes.CDLL('${libogg}/lib/libogg${stdenv.hostPlatform.extensions.sharedLibrary}')"
-> +        'libogg = ExternalLibrary.load("ogg", tests = [lambda lib: hasattr(lib, "oggpack_writeinit")])' "libogg = ctypes.CDLL('${libogg}/lib/libogg${stdenv.hostPlatform.extensions.sharedLibrary}')"
->        substituteInPlace pyogg/opus.py --replace \
-> -        'libopus = ExternalLibrary.load("opus")' "libopus = ctypes.CDLL('${libopus}/lib/libopus${stdenv.hostPlatform.extensions.sharedLibrary}')"
-> +        'libopus = ExternalLibrary.load("opus", tests = [lambda lib: hasattr(lib, "opus_encoder_get_size")])' "libopus = ctypes.CDLL('${libopus}/lib/libopus${stdenv.hostPlatform.extensions.sharedLibrary}')"
->        substituteInPlace pyogg/opus.py --replace \
-> -        'libopusfile = ExternalLibrary.load("opusfile")' "libopusfile = ctypes.CDLL('${opusfile}/lib/libopusfile${stdenv.hostPlatform.extensions.sharedLibrary}')"
-> +        'libopusfile = ExternalLibrary.load("opusfile", tests = [lambda lib: hasattr(lib, "opus_head_parse")])' "libopusfile = ctypes.CDLL('${opusfile}/lib/libopusfile${stdenv.hostPlatform.extensions.sharedLibrary}')"
+> 
+> +  sshconf = pkgs.runCommand "sshd.conf-validated" { } ''
+> +    cat >$out <<EOL
+> +    ${cfg.extraConfig}
+> +    EOL
+> +
+> +    ${cfgc.package}/bin/ssh-keygen -f mock-hostkey -N ""
+> +    ${cfgc.package}/bin/sshd -t -f $out -h mock-hostkey
 
-Yes, it would be. These can be substituted using `substituteAll`. One advantage of the patch is that the build breaks when it no longer applies.
+There are probably other modules doing the same but it just occurred to me that this will sadly not work if you cross-compile a NixOS system as these commands are to be executed at build time. Not sure if we are even able to get the correct binaries for the build platform given that the openssh package to use at runtime is configurable as a NixOS option.
