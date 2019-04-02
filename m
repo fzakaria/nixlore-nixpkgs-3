@@ -1,37 +1,40 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/fhsUserenv: make all locales available
-Date: Tue, 02 Apr 2019 20:48:50 +0000
-Message-ID: <58847@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/fhsUserenv: make all locales available
+Date: Tue, 02 Apr 2019 20:48:51 +0000
+Message-ID: <58847.patch.977d1d841323@nixpkgs.nixlore.dev>
+In-Reply-To: <58847@nixpkgs.nixlore.dev>
+References: <58847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58847/commits/977d1d8413230bac31bb2b7ebb72ee30a3ca9d46
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Make locales others than `C.UTF-8` available in `fhsUserenv`. For details see: #56347
-
-This PR, toghether with https://github.com/NixOS/nixpkgs/commit/467f0f9f3ace58ef8ee01c75aaeadf6927012190 is required to sucessfully merge https://github.com/NixOS/nixpkgs/pull/56565
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/build-fhs-userenv/env.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58847
-base-commit: e23f1a227aadb2d779f84a65c8b5d9b02eac4527
+diff --git a/pkgs/build-support/build-fhs-userenv/env.nix b/pkgs/build-support/build-fhs-userenv/env.nix
+index c0f741b62886..be83c9da2108 100644
+--- a/pkgs/build-support/build-fhs-userenv/env.nix
++++ b/pkgs/build-support/build-fhs-userenv/env.nix
+@@ -36,12 +36,14 @@ let
+ 
+   # base packages of the chroot
+   # these match the host's architecture, glibc_multi is used for multilib
+-  # builds.
++  # builds. glibcLocales must be before glibc or glibc_multi as otherwiese
++  # the wrong LOCALE_ARCHIVE will be used where only C.UTF-8 is available.
+   basePkgs = with pkgs;
+-    [ (if isMultiBuild then glibc_multi else glibc)
++    [ glibcLocales
++      (if isMultiBuild then glibc_multi else glibc)
+       (toString gcc.cc.lib) bashInteractive coreutils less shadow su
+       gawk diffutils findutils gnused gnugrep
+-      gnutar gzip bzip2 xz glibcLocales
++      gnutar gzip bzip2 xz
+     ];
+   baseMultiPkgs = with pkgsi686Linux;
+     [ (toString gcc.cc.lib)
