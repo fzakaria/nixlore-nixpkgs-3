@@ -1,69 +1,37 @@
-From: "Malo Bourgon" <mbourgon@gmail.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] vimPlugins.deoplete-fish: init at 2018-09-15
-Date: Tue, 02 Apr 2019 20:31:47 +0000
-Message-ID: <58846.patch.1b972aa8de3c@nixpkgs.nixlore.dev>
-In-Reply-To: <58846@nixpkgs.nixlore.dev>
-References: <58846@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/fhsUserenv: make all locales available
+Date: Tue, 02 Apr 2019 20:48:50 +0000
+Message-ID: <58847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58846/commits/1b972aa8de3c8c79d3589e7fb79b1dee385a1253
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58847
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/generated.nix    | 11 +++++++++++
- pkgs/misc/vim-plugins/overrides.nix    |  4 ++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 3 files changed, 16 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index e56cf139bb6c..d097f6ea0114 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -435,6 +435,17 @@ let
-     };
-   };
- 
-+  deoplete-fish = buildVimPluginFrom2Nix {
-+    pname = "deoplete-fish";
-+    version = "2018-09-15";
-+    src = fetchFromGitHub {
-+      owner = "ponko2";
-+      repo = "deoplete-fish";
-+      rev = "9b9a686186e6484163b34eb6e620b83be355e82c";
-+      sha256 = "1v7ay0isrgcz0hgyggdqvmrldz0in26prj7p9l8ygkyrjq2w6b8a";
-+    };
-+  };
-+
-   deoplete-go = buildVimPluginFrom2Nix {
-     pname = "deoplete-go";
-     version = "2019-03-02";
-diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
-index 4a4ef14f67c5..68ec903e613e 100644
---- a/pkgs/misc/vim-plugins/overrides.nix
-+++ b/pkgs/misc/vim-plugins/overrides.nix
-@@ -140,6 +140,10 @@ self: super: {
-     '';
-   });
- 
-+  deoplete-fish = super.deoplete-fish.overrideAttrs(old: {
-+    dependencies = with super; [ deoplete-nvim vim-fish ];
-+  });
-+
-   deoplete-go = super.deoplete-go.overrideAttrs(old: {
-     buildInputs = [ python3 ];
-     buildPhase = ''
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 22c009696813..a23ce78bd458 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -234,6 +234,7 @@ peder2tm/sved
- peterhoeg/vim-qml
- phanviet/vim-monokai-pro
- plasticboy/vim-markdown
-+ponko2/deoplete-fish
- posva/vim-vue
- powerman/vim-plugin-AnsiEsc
- PProvost/vim-ps1
+Make locales others than `C.UTF-8` available in `fhsUserenv`. For details see: #56347
+
+This PR, toghether with https://github.com/NixOS/nixpkgs/commit/467f0f9f3ace58ef8ee01c75aaeadf6927012190 is required to sucessfully merge https://github.com/NixOS/nixpkgs/pull/56565
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58847
+base-commit: e23f1a227aadb2d779f84a65c8b5d9b02eac4527
