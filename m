@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.DBDOracle: init at 1.76
-Date: Tue, 02 Apr 2019 21:03:52 +0000
-Message-ID: <58726.c479201432@nixpkgs.nixlore.dev>
-In-Reply-To: <58726@nixpkgs.nixlore.dev>
-References: <58726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graylog: 3.0.0 -> 3.0.1
+Date: Tue, 02 Apr 2019 21:03:54 +0000
+Message-ID: <58811.c479201440@nixpkgs.nixlore.dev>
+In-Reply-To: <58811@nixpkgs.nixlore.dev>
+References: <58811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58726#issuecomment-479201432
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58811#issuecomment-479201440
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xeji depends on the Oracle instantclient package so no go for the bot.
+@GrahamcOfBorg build graylog
