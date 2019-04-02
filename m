@@ -1,58 +1,41 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] [WIP] Recursive debian packages
-Date: Tue, 02 Apr 2019 11:33:06 +0000
-Message-ID: <58777@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] build-support/vm: centos7-x86_64: Update to 7.6.1810
+Date: Tue, 02 Apr 2019 11:33:07 +0000
+Message-ID: <58777.patch.706fce64f5f8@nixpkgs.nixlore.dev>
+In-Reply-To: <58777@nixpkgs.nixlore.dev>
+References: <58777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58777/commits/706fce64f5f822e5641f27c08e3cbdb6ad9abf5c
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Motivation
-
-We (as in "my employer and I") need to package software for debianoids (and RPM, but we're only looking into debian here).
-I am therefore exploring the possibilities nix/nixpkgs gives us for building different versions for different customers with different patches and so on and so forth. Everything that is easy with nixpkgs (like custom compileflags, etc etc).
-
-But, we need to ship .deb/.rpm packages. That is obviously not that easy with nixpkgs. There is support for building debian packages, which is `releaseTools.debBuild` - which only "kinda" works, as it leaves `/nix` artifacts in the resulting .deb - but that is a different topic.
-
-So what am I doing here is: I try to build a whole dependency tree (all transitive dependencies) of a package as debian packages.
-
-### Prerequisites
-
-I want to work with _only_ nixpkgs and nix, no other tooling required
-
-### Expected outcome
-
-I can build a nixpkgs package and I get all required dependencies as `.deb`.
-That means that I build `multitail` and get `ncurses.deb` and `multitail.deb` or I build `octaveFull` and I get `<long list of .deb files here>`.
-
-### Current status
-
-My functions can generate the attribute sets for the builder function (`releaseTools.debBuild`) pretty well... it works ~95% of the time.
-
-Unfortunately, I can not do the full job:
-```
-$ nix repl # in nixpkgs clone
-:l ./default.nix
-pkgs.buildRecDebpkg.debPackageFor pkgs.multitail "multitail-deb"
-error: cannot coerce a set to a string, at /home/user/nixpkgs/pkgs/build-support/release/debian-build.nix:34:5
-```
-And I *just do not get where this error comes from*.
-
-### My request
-
-So if some can have a look at my patches, I would welcome
-
-1. Feedback on the general approach
-1. Pointers on how to improve the approach or whether it is completely insane/bogus or whether there's a better way to do this
-1. Pointers on where my error comes from and what to do about it
-
-## Note
-
-This is *WIP* and should not be considered for inclusion.
-
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/58777
-base-commit: 076d8ec67acac0dd2f77d15f2a0287fe481c4fe8
+ pkgs/build-support/vm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
+index de6a5e3b62f9..ac19c07c956d 100644
+--- a/pkgs/build-support/vm/default.nix
++++ b/pkgs/build-support/vm/default.nix
+@@ -803,7 +803,7 @@ rec {
+ 
+     # Note: no i386 release for 7.x
+     centos7x86_64 =
+-      let version = "7.4.1708";
++      let version = "7.6.1810";
+       in rec {
+         name = "centos-${version}-x86_64";
+         fullName = "CentOS ${version} (x86_64)";
+@@ -812,7 +812,7 @@ rec {
+         urlPrefix = "http://mirror.centos.org/centos-7/${version}/os/x86_64";
+         packagesList = fetchurl rec {
+           url = "${urlPrefix}/repodata/${sha256}-primary.xml.gz";
+-          sha256 = "b686d3a0f337323e656d9387b9a76ce6808b26255fc3a138b1a87d3b1cb95ed5";
++          sha256 = "25cd2c29e5adb2b6f8a5b091237dd9f760e97815b37f2557f2cd1c12a5f294f0";
+         };
+         archs = ["noarch" "x86_64"];
+         packages = commonCentOSPackages ++ [ "procps-ng" ];
