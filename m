@@ -1,17 +1,15 @@
-From: "jacobvosmaer" <jacobvosmaer@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitlab: Install and fixup vendorised gitlab-shell
-Date: Tue, 02 Apr 2019 12:43:48 +0000
-Message-ID: <58545.c478978118@nixpkgs.nixlore.dev>
-In-Reply-To: <58545@nixpkgs.nixlore.dev>
-References: <58545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: make hardware.enableAllFirmware enable *all* firmware
+Date: Tue, 02 Apr 2019 14:14:44 +0000
+Message-ID: <58509.c479015988@nixpkgs.nixlore.dev>
+In-Reply-To: <58509@nixpkgs.nixlore.dev>
+References: <58509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58545#issuecomment-478978118
-X-GitHub-Login: jacobvosmaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58509#issuecomment-479015988
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(speaking as Gitaly maintainer) if you want to avoid problems like this in the future, perhaps consider removing `ruby/spec` and then copy everything else?
-
-See for instance how omnibus-gitlab currently does it: https://gitlab.com/gitlab-org/omnibus-gitlab/blob/c29b0b3b920d352bddfccf1589983eaeedd9dfb6/config/software/gitaly.rb#L52
+Sounds good. Maybe it would be a good idea to put all firmware under `pkgs.firmware.*`, such that we can include all attributes of it directly, instead of having to list each one of them here. This would also make it future-proof, when new firmware is added.
