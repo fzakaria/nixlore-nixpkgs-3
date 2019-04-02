@@ -1,12 +1,12 @@
 From: "Malo Bourgon" <mbourgon@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] vimPlugins.NeoSolarized: init at 2018-05-07
-Date: Tue, 02 Apr 2019 20:31:45 +0000
-Message-ID: <58846.patch.8e3eccccbabb@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] vimPlugins.vim-choosewin: init at 2018-06-11
+Date: Tue, 02 Apr 2019 20:31:46 +0000
+Message-ID: <58846.patch.2aa505b5d985@nixpkgs.nixlore.dev>
 In-Reply-To: <58846@nixpkgs.nixlore.dev>
 References: <58846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58846/commits/8e3eccccbabbe228db55214d05932a3e7756cfe5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58846/commits/2aa505b5d9853c0ce5a1e59a392e5b5645fd399d
 X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,36 +18,36 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 12 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index b48d2d451fc0..bd4505d82769 100644
+index bd4505d82769..e56cf139bb6c 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -1200,6 +1200,17 @@ let
+@@ -2278,6 +2278,17 @@ let
      };
    };
  
-+  NeoSolarized = buildVimPluginFrom2Nix {
-+    pname = "NeoSolarized";
-+    version = "2018-05-07";
++  vim-choosewin = buildVimPluginFrom2Nix {
++    pname = "vim-choosewin";
++    version = "2018-06-11";
 +    src = fetchFromGitHub {
-+      owner = "icymind";
-+      repo = "NeoSolarized";
-+      rev = "1af4bf6835f0fbf156c6391dc228cae6ea967053";
-+      sha256 = "1l98yh3438anq33a094p5qrnhcm60nr28crs0v4nfah7lfdy5mc2";
++      owner = "t9md";
++      repo = "vim-choosewin";
++      rev = "4ac141a9bb7188ebbbff90bb0a0bccd52eaa83f8";
++      sha256 = "08glj4fk4jlcdqbyd77dwy3rbn3vc0fqz077fwvkxym47hfg9rqk";
 +    };
 +  };
 +
-   neoterm = buildVimPluginFrom2Nix {
-     pname = "neoterm";
-     version = "2019-03-11";
+   vim-closetag = buildVimPluginFrom2Nix {
+     pname = "vim-closetag";
+     version = "2019-02-14";
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index a969700a30c8..a0bf8e8e0cfd 100644
+index a0bf8e8e0cfd..22c009696813 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -94,6 +94,7 @@ HerringtonDarkholme/yats.vim
- honza/vim-snippets
- hsanson/vim-android
- ianks/vim-tsx
-+icymind/NeoSolarized
- idris-hackers/idris-vim
- inkarkat/vim-SyntaxRange
- int3/vim-extradite
+@@ -288,6 +288,7 @@ sjl/splice.vim
+ sk1418/last256
+ slashmili/alchemist.vim
+ sonph/onehalf
++t9md/vim-choosewin
+ t9md/vim-smalls
+ takac/vim-hardtime
+ ternjs/tern_for_vim
