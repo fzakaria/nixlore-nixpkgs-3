@@ -1,17 +1,15 @@
-From: "luzpaz" <luzpaz@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcl: 1.8.1 -> 1.9.1
-Date: Tue, 02 Apr 2019 21:37:48 +0000
-Message-ID: <58825.c479214609@nixpkgs.nixlore.dev>
-In-Reply-To: <58825@nixpkgs.nixlore.dev>
-References: <58825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pytest-rerunfailures: 6.0 -> 7.0
+Date: Tue, 02 Apr 2019 21:41:02 +0000
+Message-ID: <58710.merged.1554241262@nixpkgs.nixlore.dev>
+In-Reply-To: <58710@nixpkgs.nixlore.dev>
+References: <58710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58825#issuecomment-479214609
-X-GitHub-Login: luzpaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58710
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> fix hash mismatch
-
-Please fix this, not able to at this time.
+Merged into master as 6fa01d5be04e82e3719f85ad6993a42b4cc97c82.
