@@ -1,17 +1,15 @@
-From: "woffs" <woffs@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oysttyer: 2.9.1 -> 2.10.0
-Date: Tue, 02 Apr 2019 10:58:19 +0000
-Message-ID: <58739.r221586073@nixpkgs.nixlore.dev>
-In-Reply-To: <58739@nixpkgs.nixlore.dev>
-References: <58739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [18.09] Security backports for html-proofer and gollum
+Date: Tue, 02 Apr 2019 11:10:47 +0000
+Message-ID: <58770.c478949964@nixpkgs.nixlore.dev>
+In-Reply-To: <58770@nixpkgs.nixlore.dev>
+References: <58770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58739#pullrequestreview-221586073
-X-GitHub-Login: woffs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58770#issuecomment-478949964
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: woffs <woffs@users.noreply.github.com>
+I've tested this inside a VM and everything was fine. I'll merge it without the tests as the evaluation is already broken anyway (https://gist.github.com/GrahamcOfBorg/80c332fa27b774e7fc7f5f16512a0796, https://github.com/NixOS/nixpkgs/commit/d22d43ac196caad10537d3139fef9daca45e784a#r32999972).
