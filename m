@@ -1,17 +1,17 @@
-From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add config.services.xserver.windowManager.sway
-Date: Wed, 20 Mar 2019 19:54:33 +0000
-Message-ID: <19663.c475002988@nixpkgs.nixlore.dev>
-In-Reply-To: <19663@nixpkgs.nixlore.dev>
-References: <19663@nixpkgs.nixlore.dev>
+Subject: Re: GNOME keyboard shortcuts settings incomplete
+Date: Tue, 02 Apr 2019 11:13:23 +0000
+Message-ID: <19590.c478950634@nixpkgs.nixlore.dev>
+In-Reply-To: <19590@nixpkgs.nixlore.dev>
+References: <19590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19663#issuecomment-475002988
-X-GitHub-Login: matthew-piziak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19590#issuecomment-478950634
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, and there's no way to use one set of drivers for sway and one for everything else right? Probably a silly question but I really don't know. Prooobably not going to give up the graphics card performance in exchange for this window manager.
+The mutter keybindings are not available in control center in NixOS when `services.xserver.desktopManager.gnome3.enable = true`. Explicitly adding mutter to `environment.systemPackages` fixes it.
 
-Thanks for answering my questions!
+Should mutter perhaps be added to `gnome3.corePackages`?
