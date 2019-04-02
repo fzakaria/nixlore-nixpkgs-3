@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ivan: 055 -> 056
-Date: Tue, 02 Apr 2019 20:41:54 +0000
-Message-ID: <56065.c479192258@nixpkgs.nixlore.dev>
-In-Reply-To: <56065@nixpkgs.nixlore.dev>
-References: <56065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Initial WebAssembly/WASI cross-compilation support
+Date: Tue, 02 Apr 2019 21:33:34 +0000
+Message-ID: <56555.c479212960@nixpkgs.nixlore.dev>
+In-Reply-To: <56555@nixpkgs.nixlore.dev>
+References: <56555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56065#issuecomment-479192258
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56555#issuecomment-479212960
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:alien: :+1:
+This should probably switch to https://github.com/CraneStation/wasi-sysroot for `libc`. WASI is likely to become pretty standard, unlike both the jfbastien and the WebGHC ones.
