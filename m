@@ -1,34 +1,40 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnuradio-limesdr: 1.0.0-RC -> 2.0.0
-Date: Tue, 02 Apr 2019 09:30:08 +0000
-Message-ID: <58758@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnuradio-limesdr: 1.0.0-RC -> 2.0.0
+Date: Tue, 02 Apr 2019 09:30:09 +0000
+Message-ID: <58758.patch.464a865a4e26@nixpkgs.nixlore.dev>
+In-Reply-To: <58758@nixpkgs.nixlore.dev>
+References: <58758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58758/commits/464a865a4e2637728b97c7240ad558c2710dab46
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update from pre-release to full release.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/radio/gnuradio/limesdr.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58758
-base-commit: 2e501366033740c3ad1c5ca298d88add13a9f8a6
+diff --git a/pkgs/applications/radio/gnuradio/limesdr.nix b/pkgs/applications/radio/gnuradio/limesdr.nix
+index 45e416a6c941..839cac32dd6d 100644
+--- a/pkgs/applications/radio/gnuradio/limesdr.nix
++++ b/pkgs/applications/radio/gnuradio/limesdr.nix
+@@ -5,7 +5,7 @@
+ assert pythonSupport -> python != null && swig != null;
+ 
+ let
+-  version = "1.0.0-RC";
++  version = "2.0.0";
+ 
+ in stdenv.mkDerivation rec {
+   name = "gnuradio-limesdr-${version}";
+@@ -14,7 +14,7 @@ in stdenv.mkDerivation rec {
+     owner = "myriadrf";
+     repo = "gr-limesdr";
+     rev = "v${version}";
+-    sha256 = "0b34mg9nfar2gcir98004ixrxmxi8p3p2hrvvi1razd869x2a0lf";
++    sha256 = "0ldqvfwl0gil89l9s31fjf9d7ki0dk572i8vna336igfaz348ypq";
+   };
+ 
+   nativeBuildInputs = [
