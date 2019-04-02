@@ -1,30 +1,34 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] Add pathes to link, which apparently does not help at all
-Date: Tue, 02 Apr 2019 11:33:14 +0000
-Message-ID: <58777.patch.64d77242a46d@nixpkgs.nixlore.dev>
-In-Reply-To: <58777@nixpkgs.nixlore.dev>
-References: <58777@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/davmail: set logging default to warn, instead of debug
+Date: Tue, 02 Apr 2019 11:40:10 +0000
+Message-ID: <58778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58777/commits/64d77242a46d6abb2248ae838e877dafb34b25fc
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58778
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/build-debian/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
+Logs should never default to debug on a production system.
 
-diff --git a/pkgs/build-support/build-debian/default.nix b/pkgs/build-support/build-debian/default.nix
-index aef49b8ce308..44a069b59927 100644
---- a/pkgs/build-support/build-debian/default.nix
-+++ b/pkgs/build-support/build-debian/default.nix
-@@ -50,6 +50,7 @@ let
-   debPackageFor = pkg: name: pkgs.buildEnv {
-     inherit name;
-     paths = makeDeb pkg;
-+    pathsToLink = [ "/bin" ];
-   };
- in
- {
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58778
+base-commit: 0ad1a77ad6d226e4e123c76798cdd295f9991acf
