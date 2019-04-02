@@ -1,45 +1,35 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "magenbluten" <magenbluten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python.pkgs.ldappool: fix build
-Date: Tue, 02 Apr 2019 18:37:24 +0000
-Message-ID: <58833.patch.836621f33b5d@nixpkgs.nixlore.dev>
-In-Reply-To: <58833@nixpkgs.nixlore.dev>
-References: <58833@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rocksdb: 5.11.3 -> 6.1.2
+Date: Tue, 02 Apr 2019 18:45:44 +0000
+Message-ID: <58834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58833/commits/836621f33b5d2895eac72f59f172ca508ef6b1ef
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58834
+X-GitHub-Login: magenbluten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ldappool/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/ldappool/default.nix b/pkgs/development/python-modules/ldappool/default.nix
-index 460d743b1eda..3ad0ae3b7232 100644
---- a/pkgs/development/python-modules/ldappool/default.nix
-+++ b/pkgs/development/python-modules/ldappool/default.nix
-@@ -1,5 +1,5 @@
- { lib, buildPythonPackage, fetchPypi
--, pbr, ldap, fixtures, testresources, testtools }:
-+, pbr, ldap, prettytable, fixtures, testresources, testtools }:
- 
- buildPythonPackage rec {
-   name = "ldappool-${version}";
-@@ -11,9 +11,14 @@ buildPythonPackage rec {
-     sha256 = "d9c9ec29be3f3e64164be84fe080a3087108836f307a12ec62f7d18988293df3";
-   };
- 
-+  postPatch = ''
-+    # Tests run without most of the dependencies
-+    echo "" > test-requirements.txt
-+  '';
-+
-   nativeBuildInputs = [ pbr ];
- 
--  propagatedBuildInputs = [ ldap ];
-+  propagatedBuildInputs = [ ldap prettytable ];
- 
-   checkInputs = [ fixtures testresources testtools ];
- 
+rocksdb was out of date. also removed stuff that seemed broken.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58834
+base-commit: 90483f702bab9e0b78f024401d81c3feb251fe05
