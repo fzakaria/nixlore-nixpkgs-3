@@ -1,15 +1,30 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtermkey: 0.20 -> 0.22
-Date: Wed, 03 Apr 2019 14:27:21 +0000
-Message-ID: <58308.c479513271@nixpkgs.nixlore.dev>
-In-Reply-To: <58308@nixpkgs.nixlore.dev>
-References: <58308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nahid-fonts:init at v0.3.0
+Date: Wed, 03 Apr 2019 14:40:03 +0000
+Message-ID: <58488.rc271776708@nixpkgs.nixlore.dev>
+In-Reply-To: <58488.rc270607479@nixpkgs.nixlore.dev>
+References: <58488@nixpkgs.nixlore.dev> <58488.rc270607479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58308#issuecomment-479513271
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58488#discussion_r271776708
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This causes neovim segfaults on start. Probably related to https://github.com/neovim/neovim/issues/9630. Reverting for now.
+> diff --git a/pkgs/data/fonts/nahid-fonts/default.nix b/pkgs/data/fonts/nahid-fonts/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  name = "nahid-fonts";
+> +  version = "0.3.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "rastikerdar";
+> +    repo = "nahid-font";
+> +    rev = "v${version}";
+
+`pname` is
+`"nahid-fonts"`
+but `repo` is
+`"nahid-font"`
