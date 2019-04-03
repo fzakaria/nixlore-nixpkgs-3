@@ -1,15 +1,19 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "aij" <aij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: curl doesn't work in nix-shell because of $SSL_CERT_FILE=/no-cert-file.crt default
-Date: Wed, 13 Mar 2019 02:19:19 +0000
-Message-ID: <13744.closed.1552443559@nixpkgs.nixlore.dev>
-In-Reply-To: <13744@nixpkgs.nixlore.dev>
-References: <13744@nixpkgs.nixlore.dev>
+Subject: Re: (ZSH?) JAVA_HOME isn't set correctly when installed to the system profile
+Date: Wed, 03 Apr 2019 20:12:10 +0000
+Message-ID: <13653.c479640962@nixpkgs.nixlore.dev>
+In-Reply-To: <13653@nixpkgs.nixlore.dev>
+References: <13653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13744
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13653#issuecomment-479640962
+X-GitHub-Login: aij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+On NixOS
+
+    programs.java.enable = true;
+
+now sets up `JAVA_HOME` system-wide.
