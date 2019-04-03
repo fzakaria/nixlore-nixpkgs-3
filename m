@@ -1,22 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Gnome 3.32
-Date: Tue, 02 Apr 2019 22:02:01 +0000
-Message-ID: <57027.rc271513094@nixpkgs.nixlore.dev>
-In-Reply-To: <57027.rc271507513@nixpkgs.nixlore.dev>
-References: <57027@nixpkgs.nixlore.dev> <57027.rc271507513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] arpack: 3.6.3 -> 3.7.0
+Date: Wed, 03 Apr 2019 09:39:26 +0000
+Message-ID: <56891.c479416382@nixpkgs.nixlore.dev>
+In-Reply-To: <56891@nixpkgs.nixlore.dev>
+References: <56891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57027#discussion_r271513094
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56891#issuecomment-479416382
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-3/extensions/taskwhisperer/default.nix b/pkgs/desktops/gnome-3/extensions/taskwhisperer/default.nix
-> @@ -37,6 +37,7 @@ stdenv.mkDerivation rec {
->    meta = with stdenv.lib; {
->      description = "GNOME Shell TaskWarrior GUI";
->      license = licenses.gpl3Plus;
-> +    broken = true; # Likely broken https://github.com/cinatic/taskwhisperer/issues/60
-
-Nice, I'll resync the patch also.
+rebased onto master
