@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "cmacrae" <cmacrae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nzbget: cfg.configFile/cfg.dataDir owned by cfg.user/cfg.group
-Date: Wed, 03 Apr 2019 20:07:28 +0000
-Message-ID: <58928.rc271910913@nixpkgs.nixlore.dev>
+Date: Wed, 03 Apr 2019 20:14:04 +0000
+Message-ID: <58928.rc271913221@nixpkgs.nixlore.dev>
 In-Reply-To: <58928.rc271864756@nixpkgs.nixlore.dev>
 References: <58928@nixpkgs.nixlore.dev> <58928.rc271864756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58928#discussion_r271910913
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58928#discussion_r271913221
+X-GitHub-Login: cmacrae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +          echo "${cfg.dataDir} directory not found. Creating it."
 > +          install -d -o ${cfg.user} -g ${cfg.group} ${cfg.dataDir}
 
-I guess the name `tmpfiles` is a bit misleading. It can be used for non-temporary files as well, which is in fact the main use of it in NixOS. Because this approach is declarative, it is preferred in NixOS.
+Ah okay, great. Thanks for the suggestion, I'll take a look!
