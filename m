@@ -1,17 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "teh" <teh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sourcetrail: 2018.3.55 -> 2019.1.11
-Date: Wed, 03 Apr 2019 19:29:06 +0000
-Message-ID: <58887.r222408371@nixpkgs.nixlore.dev>
-In-Reply-To: <58887@nixpkgs.nixlore.dev>
-References: <58887@nixpkgs.nixlore.dev>
+Subject: Re: PyTorch with CUDA broken "AssertionError: Torch not compiled with CUDA enabled"
+Date: Wed, 03 Apr 2019 19:29:29 +0000
+Message-ID: <58934.c479627009@nixpkgs.nixlore.dev>
+In-Reply-To: <58934@nixpkgs.nixlore.dev>
+References: <58934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58887#pullrequestreview-222408371
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58934#issuecomment-479627009
+X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>
+I'm not using CUDA so haven't tested that path. Does this work for you? https://github.com/NixOS/nixpkgs/pull/57438/files If yes might be worth getting that PR cleaned up and merged.
