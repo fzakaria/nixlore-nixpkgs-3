@@ -1,15 +1,20 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "C37H40O9" <C37H40O9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/roundcube: more options
-Date: Tue, 02 Apr 2019 20:05:52 +0000
-Message-ID: <55706.c479176681@nixpkgs.nixlore.dev>
-In-Reply-To: <55706@nixpkgs.nixlore.dev>
-References: <55706@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.purescript fails to build
+Date: Wed, 03 Apr 2019 18:27:14 +0000
+Message-ID: <56025.c479605724@nixpkgs.nixlore.dev>
+In-Reply-To: <56025@nixpkgs.nixlore.dev>
+References: <56025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55706#issuecomment-479176681
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56025#issuecomment-479605724
+X-GitHub-Login: C37H40O9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah and I've just seen that you force-pushed after my comment. IIRC I didn't get a notification for this (not sure how GitHub handles this), so feel free to ping the reviewer the next time (or at least leave a comment under the review when fixing stuff).
+Have the same issue, build fails with the message:
+```
+Setup: Encountered missing dependencies:
+base >=4.2 && <4.11
+```
+Installed base version - 4.11.1
