@@ -1,15 +1,15 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.nvchecker: 1.3 -> 1.4.3
-Date: Wed, 03 Apr 2019 04:17:37 +0000
-Message-ID: <58812.merged.1554265057@nixpkgs.nixlore.dev>
-In-Reply-To: <58812@nixpkgs.nixlore.dev>
-References: <58812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] speedtest-cli: 2.0.2 -> 2.1.1
+Date: Wed, 03 Apr 2019 04:22:12 +0000
+Message-ID: <58888.c479333496@nixpkgs.nixlore.dev>
+In-Reply-To: <58888@nixpkgs.nixlore.dev>
+References: <58888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58888#issuecomment-479333496
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd19f33888866a3c9efb62067c4cf62265b15b48.
+Ran a speed test. Checked the changelog.
