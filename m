@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sysprof: 3.30.2 -> 3.32.0
-Date: Wed, 03 Apr 2019 05:39:43 +0000
-Message-ID: <58895.closed.1554269983@nixpkgs.nixlore.dev>
-In-Reply-To: <58895@nixpkgs.nixlore.dev>
-References: <58895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncplay: 1.6.2 -> 1.6.3
+Date: Wed, 03 Apr 2019 05:54:54 +0000
+Message-ID: <58893.c479350361@nixpkgs.nixlore.dev>
+In-Reply-To: <58893@nixpkgs.nixlore.dev>
+References: <58893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58895
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58893#issuecomment-479350361
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Built this locally, tested the executables and it works :)
