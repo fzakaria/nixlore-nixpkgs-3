@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pyogg: 0.6.6a1 -> 0.6.9a1
-Date: Wed, 03 Apr 2019 12:14:53 +0000
-Message-ID: <58746.merged.1554293693@nixpkgs.nixlore.dev>
-In-Reply-To: <58746@nixpkgs.nixlore.dev>
-References: <58746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.twilio: 6.24.0 -> 6.26.0
+Date: Wed, 03 Apr 2019 12:21:35 +0000
+Message-ID: <58849.merged.1554294095@nixpkgs.nixlore.dev>
+In-Reply-To: <58849@nixpkgs.nixlore.dev>
+References: <58849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58746
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58849
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2424a7cb951f1e60ab27717dac4cdb3e5ff7eb95.
+Merged into master as 7a91369508f1d03c343e4a31f73149d84892c6bf.
