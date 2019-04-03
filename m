@@ -1,15 +1,29 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "tadeokondrak" <tadeokondrak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: make hardware.enableAllFirmware enable *all* firmware
-Date: Tue, 02 Apr 2019 19:45:46 +0000
-Message-ID: <58509.c479168268@nixpkgs.nixlore.dev>
-In-Reply-To: <58509@nixpkgs.nixlore.dev>
-References: <58509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Update wine{unstable,staging,mono,winetricks}
+Date: Wed, 03 Apr 2019 01:50:02 +0000
+Message-ID: <58506.rc271554730@nixpkgs.nixlore.dev>
+In-Reply-To: <58506.patch.b4850a93717a@nixpkgs.nixlore.dev>
+References: <58506@nixpkgs.nixlore.dev> <58506.patch.b4850a93717a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58509#issuecomment-479168268
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58506#discussion_r271554730
+X-GitHub-Login: tadeokondrak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This may be a good thing. Introducing a scope like this would make overrides trickier, though. In any case, this probably belongs to another PR.
+> diff --git a/pkgs/misc/emulators/wine/sources.nix b/pkgs/misc/emulators/wine/sources.nix
+> @@ -31,33 +31,33 @@ in rec {
+> [...]
+> +      sha256 = "0y47mfjkb2viraqrvi8qpjn2935sra81h3l4bvaag737s7zmj0c9";
+>      };
+>    };
+>  
+>    unstable = fetchurl rec {
+>      # NOTE: Don't forget to change the SHA256 for staging as well.
+> -    version = "4.2";
+> +    version = "4.4";
+
+```suggestion
+    version = "4.5";
+```
