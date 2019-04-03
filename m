@@ -1,49 +1,35 @@
-From: "cmacrae" <calum0macrae@gmail.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/nzbget: cfg.dataDir should be owned by cfg.user/cfg.group
-Date: Wed, 03 Apr 2019 09:34:09 +0000
-Message-ID: <58916.patch.7649f2ac7fed@nixpkgs.nixlore.dev>
-In-Reply-To: <58916@nixpkgs.nixlore.dev>
-References: <58916@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grafana: 6.0.2 -> 6.1.0
+Date: Wed, 03 Apr 2019 09:37:18 +0000
+Message-ID: <58917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58916/commits/7649f2ac7fed8bb9493a225815c20fbf012577df
-X-GitHub-Login: cmacrae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58917
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These changes ensure, via the preStart script, that the dataDir is
-present and owned by the user & group that nzbget has been configured
-to run with.
+###### Motivation for this change
+Latest [minor release](https://github.com/grafana/grafana/releases/tag/v6.1.0) (includes changes introduced in [6.1.0-beta1](https://github.com/grafana/grafana/releases/tag/v6.1.0-beta1)) with two new major features, some minor improvements and bug fixes.
 
-Without this, the service fails during the startup script and data is
-unable to be written to the directory, if the directory isn't owned by
-the user under which the service is running.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS (tested on x86_64-linux and aarch64-linux)
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- nixos/modules/services/misc/nzbget.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+**needs to be backported to 19.03**
 
-diff --git a/nixos/modules/services/misc/nzbget.nix b/nixos/modules/services/misc/nzbget.nix
-index 1c5d354032b2..2b885baf3b82 100644
---- a/nixos/modules/services/misc/nzbget.nix
-+++ b/nixos/modules/services/misc/nzbget.nix
-@@ -20,7 +20,7 @@ in {
-       dataDir = mkOption {
-         type = types.str;
-         default = "/var/lib/nzbget";
--        description = "The directory where NZBGet stores its configuration files.";
-+        description = "The directory where NZBGet stores its configuration files. (If this doesn't exist, it will be created.)";
-       };
- 
-       openFirewall = mkOption {
-@@ -61,6 +61,10 @@ in {
-         p7zip
-       ];
-       preStart = ''
-+        if [ ! -d ${cfg.dataDir} ]; then
-+          echo "${cfg.dataDir} directory not found. Creating it."
-+          install -d -o ${cfg.user} -g ${cfg.group} ${cfg.dataDir}
-+        fi
-         cfgtemplate=${cfg.package}/share/nzbget/nzbget.conf
-         if [ ! -f ${cfg.configFile} ]; then
-           echo "${cfg.configFile} not found. Copying default config $cfgtemplate to ${cfg.configFile}"
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58917
+base-commit: 7fe4543108cc4f3e16064823656b77066901c7a7
