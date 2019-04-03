@@ -1,34 +1,38 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.pyls-black: 0.3.0 -> 0.4.4
-Date: Wed, 03 Apr 2019 14:08:42 +0000
-Message-ID: <58937@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.pyls-black: 0.3.0 -> 0.4.4
+Date: Wed, 03 Apr 2019 14:08:43 +0000
+Message-ID: <58937.patch.01c27f115a66@nixpkgs.nixlore.dev>
+In-Reply-To: <58937@nixpkgs.nixlore.dev>
+References: <58937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58937/commits/01c27f115a66b0feba9531f66edb748aeba58c1c
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-update. https://github.com/NixOS/nixpkgs/pull/58771 broke the build of the old version
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/pyls-black/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58937
-base-commit: 30c081eb599596d6633d8618f4f69e3ae698416d
+diff --git a/pkgs/development/python-modules/pyls-black/default.nix b/pkgs/development/python-modules/pyls-black/default.nix
+index 10c34dd8353c..bd27de6eba77 100644
+--- a/pkgs/development/python-modules/pyls-black/default.nix
++++ b/pkgs/development/python-modules/pyls-black/default.nix
+@@ -4,13 +4,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "pyls-black";
+-  version = "0.3.0";
++  version = "0.4.4";
+ 
+   src = fetchFromGitHub {
+     owner = "rupert";
+     repo = "pyls-black";
+     rev = "v${version}";
+-    sha256 = "1pagbafb9r9glzy7nbvrq19msjy4wqahrvmc0wll0a0r4msqpi1d";
++    sha256 = "1ynynay9g6yma39szbzf15ypq3c72fg1i0kjmq1dwxarj68i2gf9";
+   };
+ 
+   disabled = !isPy3k;
