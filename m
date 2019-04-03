@@ -2,14 +2,14 @@ From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sysprof: 3.30.2 -> 3.32.0
 Date: Wed, 03 Apr 2019 05:39:43 +0000
-Message-ID: <58895.c479347430@nixpkgs.nixlore.dev>
+Message-ID: <58895.closed.1554269983@nixpkgs.nixlore.dev>
 In-Reply-To: <58895@nixpkgs.nixlore.dev>
 References: <58895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58895#issuecomment-479347430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58895
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-part of #57027
+Closed without merging.
