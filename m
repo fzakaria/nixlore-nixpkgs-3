@@ -1,18 +1,50 @@
-From: "cmacrae" <cmacrae@users.noreply.github.com>
+From: "ikervagyok" <ikervagyok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nzbget: cfg.configFile should be owned by cfg.user/cfg.group
-Date: Wed, 03 Apr 2019 10:30:55 +0000
-Message-ID: <58916.c479432850@nixpkgs.nixlore.dev>
-In-Reply-To: <58916@nixpkgs.nixlore.dev>
-References: <58916@nixpkgs.nixlore.dev>
+Subject: every firefox build gets its own profile by default (FF67+)
+Date: Wed, 03 Apr 2019 10:33:41 +0000
+Message-ID: <58923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58916#issuecomment-479432850
-X-GitHub-Login: cmacrae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58923
+X-GitHub-Login: ikervagyok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, further tests also reveal that the `dataDir` needs to be owned by the user/group as well.  
-I'd worked around this by setting that user's `home` to match.  
+## Issue description
+Every new firefox update/rebuild generates its own (new) profile. This is annoying, as we rebuild firefox whenever any of its dependencies changes. See: https://blog.nightly.mozilla.org/2019/01/14/moving-to-a-profile-per-install-architecture/
 
-I'll look at implementing a fix as part of this PR, as they're both closely coupled.
+### Workaround:
+Start with the profile manager `firefox -P` or with a custom profile `firefox --profile <PROFILE_PATH>`
+
+### Steps to reproduce
+
+configuration.nix
+```
+...
+  environment.systemPackages = [
+    pkgs.firefox-beta-bin
+    ...
+  ];
+...
+```
+```
+$ cd /nixpkgs
+$ git pull upstream master
+$ nixos-rebuild -I nixpkgs=/nixpkgs switch
+$ firefox
+```
+## Technical details
+```
+nix-shell -I nixpkgs=/nixpkgs -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.0.5, NixOS, 19.09.git.5811d27 (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2`
+ - channels(root): `"nixos-19.03pre165037.eebd1a92637"`
+ - channels(bali): `"nixos-18.03-18.03.133389.b551f89e256"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/58923
