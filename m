@@ -1,27 +1,24 @@
-From: "Lucus16" <Lucus16@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add latexrun package
-Date: Wed, 03 Apr 2019 17:40:06 +0000
-Message-ID: <58939.rc271855725@nixpkgs.nixlore.dev>
-In-Reply-To: <58939.rc271822539@nixpkgs.nixlore.dev>
-References: <58939@nixpkgs.nixlore.dev> <58939.rc271822539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nzbget: cfg.configFile/cfg.dataDir owned by cfg.user/cfg.group
+Date: Wed, 03 Apr 2019 18:02:35 +0000
+Message-ID: <58928.rc271864756@nixpkgs.nixlore.dev>
+In-Reply-To: <58928.patch.809b026e9595@nixpkgs.nixlore.dev>
+References: <58928@nixpkgs.nixlore.dev> <58928.patch.809b026e9595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58939#discussion_r271855725
-X-GitHub-Login: Lucus16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58928#discussion_r271864756
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/latexrun/default.nix b/pkgs/tools/typesetting/tex/latexrun/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  buildPhase = "";
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    cp latexrun $out/bin/latexrun
-> +    chmod +x $out/bin/latexrun
-> +  '';
-> +
-> +  meta = with stdenvNoCC.lib; {
+> diff --git a/nixos/modules/services/misc/nzbget.nix b/nixos/modules/services/misc/nzbget.nix
+> @@ -61,10 +61,14 @@ in {
+>          p7zip
+>        ];
+>        preStart = ''
+> +        if [ ! -d ${cfg.dataDir} ]; then
+> +          echo "${cfg.dataDir} directory not found. Creating it."
+> +          install -d -o ${cfg.user} -g ${cfg.group} ${cfg.dataDir}
 
-I think this package should work on all platforms, we'll see what borg says.
+Use `systemd.tmpfiles` instead for doing this.
