@@ -1,87 +1,34 @@
-From: "Bruno Bzeznik" <Bruno.Bzeznik@imag.fr>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] charliecloud: init at 0.9.8
-Date: Wed, 03 Apr 2019 13:44:00 +0000
-Message-ID: <58936.patch.8a298f8d5a10@nixpkgs.nixlore.dev>
-In-Reply-To: <58936@nixpkgs.nixlore.dev>
-References: <58936@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.pyls-black: 0.3.0 -> 0.4.4
+Date: Wed, 03 Apr 2019 14:08:42 +0000
+Message-ID: <58937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58936/commits/8a298f8d5a108da6d17a80a46d855de3ae744857
-X-GitHub-Login: bzizou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58937
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../virtualization/charliecloud/default.nix   | 48 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/applications/virtualization/charliecloud/default.nix
+###### Motivation for this change
+update. https://github.com/NixOS/nixpkgs/pull/58771 broke the build of the old version
 
-diff --git a/pkgs/applications/virtualization/charliecloud/default.nix b/pkgs/applications/virtualization/charliecloud/default.nix
-new file mode 100644
-index 000000000000..c55eb342e069
---- /dev/null
-+++ b/pkgs/applications/virtualization/charliecloud/default.nix
-@@ -0,0 +1,48 @@
-+{ stdenv, fetchFromGitHub, python }:
-+
-+stdenv.mkDerivation rec {
-+
-+  version = "0.9.8";
-+  pname = "charliecloud";
-+
-+  src = fetchFromGitHub {
-+    owner = "hpc";
-+    repo = "charliecloud";
-+    rev = "v${version}";
-+    sha256 = "1w1wy4sj9zqfysrpf04shhppcf5ap4rp7i3ja81sv2fm27k4m9nl";
-+  };
-+
-+  buildInputs = [ python ];
-+
-+  preConfigure = ''
-+    substituteInPlace Makefile --replace '/bin/bash' '${stdenv.shell}'
-+    patchShebangs test/
-+  '';
-+
-+  makeFlags = [
-+    "PREFIX=$(out)"
-+    "LIBEXEC_DIR=lib/charliecloud"
-+  ];
-+
-+  postInstall = ''
-+    mkdir -p $out/share/charliecloud
-+    mv $out/lib/charliecloud/examples $out/share/charliecloud
-+    mv $out/lib/charliecloud/test $out/share/charliecloud
-+  '';
-+
-+  meta = {
-+    description = "User-defined software stacks (UDSS) for high-performance computing (HPC) centers";
-+    longDescription = ''
-+      Charliecloud uses Linux user namespaces to run containers with no
-+      privileged operations or daemons and minimal configuration changes on
-+      center resources. This simple approach avoids most security risks
-+      while maintaining access to the performance and functionality already
-+      on offer.
-+    '';
-+    homepage = https://hpc.github.io/charliecloud;
-+    license = stdenv.lib.licenses.asl20;
-+    maintainers = [ stdenv.lib.maintainers.bzizou ];
-+    platforms = stdenv.lib.platforms.linux;
-+  };
-+
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 33464ab30a45..791826be2b0a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1175,6 +1175,8 @@ in
- 
-   cfdyndns = callPackage ../applications/networking/dyndns/cfdyndns { };
- 
-+  charliecloud = callPackage ../applications/virtualization/charliecloud { };
-+
-   chelf = callPackage ../tools/misc/chelf { };
- 
-   cht-sh = callPackage ../tools/misc/cht.sh { };
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58937
+base-commit: 30c081eb599596d6633d8618f4f69e3ae698416d
