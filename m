@@ -1,30 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nahid-fonts:init at v0.3.0
-Date: Wed, 03 Apr 2019 14:40:03 +0000
-Message-ID: <58488.rc271776708@nixpkgs.nixlore.dev>
-In-Reply-To: <58488.rc270607479@nixpkgs.nixlore.dev>
-References: <58488@nixpkgs.nixlore.dev> <58488.rc270607479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel: 0.22.0 -> 0.24.0
+Date: Wed, 03 Apr 2019 16:25:07 +0000
+Message-ID: <58147.c479561716@nixpkgs.nixlore.dev>
+In-Reply-To: <58147@nixpkgs.nixlore.dev>
+References: <58147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58488#discussion_r271776708
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58147#issuecomment-479561716
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/nahid-fonts/default.nix b/pkgs/data/fonts/nahid-fonts/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +stdenv.mkDerivation rec {
-> +  name = "nahid-fonts";
-> +  version = "0.3.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "rastikerdar";
-> +    repo = "nahid-font";
-> +    rev = "v${version}";
-
-`pname` is
-`"nahid-fonts"`
-but `repo` is
-`"nahid-font"`
+Should this be backported to 19.03 as well?
