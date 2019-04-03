@@ -1,33 +1,41 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages.CGIMinimal: init at 1.29
-Date: Wed, 03 Apr 2019 13:30:47 +0000
-Message-ID: <58935@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.CGIMinimal: init at 1.29
+Date: Wed, 03 Apr 2019 13:30:48 +0000
+Message-ID: <58935.patch.26db6d87d805@nixpkgs.nixlore.dev>
+In-Reply-To: <58935@nixpkgs.nixlore.dev>
+References: <58935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58935/commits/26db6d87d805b21acaf5a1d15909afbe4a2753ad
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/perl-packages.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58935
-base-commit: 9c1c989f3bbc9eb4c866b3bed31759c9d2bc02f5
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index dcfb63f9e32c..598197888b61 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -1752,6 +1752,18 @@ let
+     propagatedBuildInputs = [ CGI ];
+   };
+ 
++  CGIMinimal = buildPerlPackage rec {
++    name = "CGI-Minimal-1.29";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/S/SN/SNOWHARE/${name}.tar.gz";
++      sha256 = "36c785ffacf5cdee4f1a7219ca1848b7e1700bdd71cd9116e1f00545ec88475d";
++    };
++    meta = {
++      description = "A lightweight CGI form processing package";
++      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
++    };
++  };
++
+   CGIPSGI = buildPerlPackage {
+     name = "CGI-PSGI-0.15";
+     src = fetchurl {
