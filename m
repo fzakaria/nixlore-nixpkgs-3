@@ -1,34 +1,43 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coyim: 0.3.7_1 -> 0.3.11
-Date: Wed, 03 Apr 2019 21:42:14 +0000
-Message-ID: <58948@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coyim: 0.3.7_1 -> 0.3.11
+Date: Wed, 03 Apr 2019 21:42:15 +0000
+Message-ID: <58948.patch.723922094a1c@nixpkgs.nixlore.dev>
+In-Reply-To: <58948@nixpkgs.nixlore.dev>
+References: <58948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58948/commits/723922094a1cabf75cc91f0f6710e733ef358e9d
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upstream update(s).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../networking/instant-messengers/coyim/default.nix    | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58948
-base-commit: 8775cea7ed5ab61125c8077af0860d013eddc0b3
+diff --git a/pkgs/applications/networking/instant-messengers/coyim/default.nix b/pkgs/applications/networking/instant-messengers/coyim/default.nix
+index 86fb3d7de2c1..e2e94db089da 100644
+--- a/pkgs/applications/networking/instant-messengers/coyim/default.nix
++++ b/pkgs/applications/networking/instant-messengers/coyim/default.nix
+@@ -3,15 +3,15 @@
+ 
+ buildGoPackage rec {
+   name = "coyim-${version}";
+-  version = "0.3.7_1";
++  version = "0.3.11";
+ 
+-  goPackagePath = "github.com/twstrike/coyim";
++  goPackagePath = "github.com/coyim/coyim";
+ 
+   src = fetchFromGitHub {
+-    owner = "twstrike";
++    owner = "coyim";
+     repo = "coyim";
+-    rev = "df2c52fe865d38fa27e8a7af1d87612e8c048805";
+-    sha256 = "1sna1n9dz1crws6cb1yjhy2kznbngjlbiw2diycshvbfigf7y7xl";
++    rev = "v${version}";
++    sha256 = "1g8nf56j17rdhhj7pv3ha1rb2mfc0mdvyzl35pgcki08w7iw08j3";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig wrapGAppsHook glib cairo gdk_pixbuf gtk3 gnome3.adwaita-icon-theme ];
