@@ -1,15 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Lucus16" <Lucus16@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vte: 0.54.3 -> 0.56.0
-Date: Wed, 03 Apr 2019 17:28:44 +0000
-Message-ID: <58915.closed.1554312524@nixpkgs.nixlore.dev>
-In-Reply-To: <58915@nixpkgs.nixlore.dev>
-References: <58915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add latexrun package
+Date: Wed, 03 Apr 2019 17:40:06 +0000
+Message-ID: <58939.rc271855725@nixpkgs.nixlore.dev>
+In-Reply-To: <58939.rc271822539@nixpkgs.nixlore.dev>
+References: <58939@nixpkgs.nixlore.dev> <58939.rc271822539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58915
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58939#discussion_r271855725
+X-GitHub-Login: Lucus16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/tools/typesetting/tex/latexrun/default.nix b/pkgs/tools/typesetting/tex/latexrun/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  buildPhase = "";
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    cp latexrun $out/bin/latexrun
+> +    chmod +x $out/bin/latexrun
+> +  '';
+> +
+> +  meta = with stdenvNoCC.lib; {
+
+I think this package should work on all platforms, we'll see what borg says.
