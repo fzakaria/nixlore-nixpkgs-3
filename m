@@ -1,11 +1,11 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "marzipankaiser" <marzipankaiser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ghc8.6.4: use targetPackages for getting libffi
+Subject: [PATCH 0/3] grisbi: 1.0.4 -> 1.2.1
 Date: Wed, 03 Apr 2019 21:13:35 +0000
-Message-ID: <58945@nixpkgs.nixlore.dev>
+Message-ID: <58946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58945
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58946
+X-GitHub-Login: marzipankaiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,18 +16,19 @@ Content-Transfer-Encoding: 8bit
 
 - [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
 - Built on platform(s)
-   - [ ] NixOS
+   - [x] NixOS
    - [ ] macOS
    - [ ] other Linux distributions
 - [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
 - [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
 - [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
+cc @layus
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/58945
+GitHub: https://github.com/NixOS/nixpkgs/pull/58946
 base-commit: 8775cea7ed5ab61125c8077af0860d013eddc0b3
