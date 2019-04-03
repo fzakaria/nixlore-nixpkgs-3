@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miniflux: add service
-Date: Wed, 03 Apr 2019 12:55:25 +0000
-Message-ID: <56719.r222182490@nixpkgs.nixlore.dev>
-In-Reply-To: <56719@nixpkgs.nixlore.dev>
-References: <56719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] arpack: 3.6.3 -> 3.7.0
+Date: Wed, 03 Apr 2019 13:47:43 +0000
+Message-ID: <56891.merged.1554299263@nixpkgs.nixlore.dev>
+In-Reply-To: <56891@nixpkgs.nixlore.dev>
+References: <56891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56719#pullrequestreview-222182490
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56891
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 30c081eb599596d6633d8618f4f69e3ae698416d.
