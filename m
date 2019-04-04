@@ -1,21 +1,35 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Remove nodejs-6_x which is about to enter EOL
-Date: Thu, 04 Apr 2019 17:45:16 +0000
-Message-ID: <58976.c479996244@nixpkgs.nixlore.dev>
-In-Reply-To: <58976@nixpkgs.nixlore.dev>
-References: <58976@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tilingnome: init at 2019-01-18
+Date: Thu, 04 Apr 2019 17:48:19 +0000
+Message-ID: <58980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58976#issuecomment-479996244
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58980
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had to repair a few packages:
-- `bitwarden-cli`
-- `airfield`
-- `base16-builder`
+###### Motivation for this change
 
-Still broken:
-- `codimd` (cc @WilliButz)
+What if Gnome had a tiling window manager? This is that thing.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58980
+base-commit: 4b6a9628c903753a1a8581dd6aec43f170c42410
