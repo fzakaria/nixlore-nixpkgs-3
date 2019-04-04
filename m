@@ -1,15 +1,39 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "eri451" <eri451@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.awkward: 0.8.7 -> 0.8.14, enable more tests
-Date: Thu, 04 Apr 2019 17:39:01 +0000
-Message-ID: <58969.c479994034@nixpkgs.nixlore.dev>
-In-Reply-To: <58969@nixpkgs.nixlore.dev>
-References: <58969@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] torcs: anonscm.debian.org has moved
+Date: Thu, 04 Apr 2019 17:43:09 +0000
+Message-ID: <58978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58969#issuecomment-479994034
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58978
+X-GitHub-Login: eri451
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure of pyarrow on darwin was fixed in #58326, I just rebuilt this PR using nix-review and it all works. Not sure what goes on with ofborg.
+
+###### Motivation for this change
+
+the patch links where somewhat broken
+my guess it is due to the move to a gitlab at salsa.debian.org
+
+###### Things done
+
+changed patch urls to non access required download links
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58978
+base-commit: 10c53e25dfe854dbe06ecac0f263e97896a27388
