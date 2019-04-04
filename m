@@ -1,29 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tilingnome: init at 2019-01-18
-Date: Thu, 04 Apr 2019 20:36:01 +0000
-Message-ID: <58980.rc272357354@nixpkgs.nixlore.dev>
-In-Reply-To: <58980.rc272356325@nixpkgs.nixlore.dev>
-References: <58980@nixpkgs.nixlore.dev> <58980.rc272356325@nixpkgs.nixlore.dev>
+Date: Thu, 04 Apr 2019 20:36:11 +0000
+Message-ID: <58980.c480053856@nixpkgs.nixlore.dev>
+In-Reply-To: <58980@nixpkgs.nixlore.dev>
+References: <58980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58980#discussion_r272357354
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58980#issuecomment-480053856
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-3/extensions/tilingnome/default.nix b/pkgs/desktops/gnome-3/extensions/tilingnome/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  uuid = "tilingnome@rliang.github.com";
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Tiling window management for GNOME Shell";
-> +    license = licenses.gpl2;
-> +    maintainers = with maintainers; [ benley ];
-> +    homepage = https://github.com/rliang/gnome-shell-extension-tilingnome;
-> +    platforms = platforms.all;
+> Slight problem with this is that it doesn't support gnome-shell 3.32 https://github.com/rliang/gnome-shell-extension-tilingnome/blob/master/metadata.json#L5
+> 
+> That'll be on master any day now. Lots of changes so it might be broken.
 
->  I figured this one is just javascript so platforms don't matter much
-
-That's true, but I guess it should be matched up to where it can be deployed.
+Hmm, that's awkward.  Tilingnome does seem to be pretty actively maintained, so I do expect it will be updated for gnome 3.32 relatively quickly.
