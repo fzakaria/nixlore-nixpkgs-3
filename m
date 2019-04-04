@@ -1,17 +1,22 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apacheHttpd: 2.4.35 -> 2.4.39
-Date: Thu, 04 Apr 2019 15:01:15 +0000
-Message-ID: <58967.r222820551@nixpkgs.nixlore.dev>
-In-Reply-To: <58967@nixpkgs.nixlore.dev>
-References: <58967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] crumbs: init at version 0.0.3
+Date: Thu, 04 Apr 2019 15:04:33 +0000
+Message-ID: <58960.rc272225499@nixpkgs.nixlore.dev>
+In-Reply-To: <58960.patch.be04b0d977fd@nixpkgs.nixlore.dev>
+References: <58960@nixpkgs.nixlore.dev> <58960.patch.be04b0d977fd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58967#pullrequestreview-222820551
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58960#discussion_r272225499
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/misc/crumbs/default.nix b/pkgs/applications/misc/crumbs/default.nix
+> @@ -0,0 +1,34 @@
+> +{ stdenv, fetchFromGitHub, automake, autoconf, gzip, ruby, bash }:
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "crumbs";
 
-The commit message misrepresents what the change is doing. It's updating from 2.4.35 to 2.4.39, really.
+please use `pname` instead of `name`.
