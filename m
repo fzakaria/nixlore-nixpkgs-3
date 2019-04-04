@@ -1,15 +1,15 @@
-From: "cpages" <cpages@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] calligra: mark broken
-Date: Thu, 04 Apr 2019 20:09:41 +0000
-Message-ID: <58719.merged.1554408581@nixpkgs.nixlore.dev>
-In-Reply-To: <58719@nixpkgs.nixlore.dev>
-References: <58719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.ipdb: 0.8.1 -> 0.12
+Date: Thu, 04 Apr 2019 20:23:33 +0000
+Message-ID: <58965.c480049720@nixpkgs.nixlore.dev>
+In-Reply-To: <58965@nixpkgs.nixlore.dev>
+References: <58965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58719
-X-GitHub-Login: cpages
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58965#issuecomment-480049720
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bfeff262577c79bc6bbe114319cf3e3cbd9dcbaa.
+I will make this change later today.
