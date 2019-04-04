@@ -1,12 +1,12 @@
 From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] crumbs: init at version 0.0.3
-Date: Thu, 04 Apr 2019 15:04:33 +0000
-Message-ID: <58960.rc272225499@nixpkgs.nixlore.dev>
+Date: Thu, 04 Apr 2019 15:04:56 +0000
+Message-ID: <58960.rc272225661@nixpkgs.nixlore.dev>
 In-Reply-To: <58960.patch.be04b0d977fd@nixpkgs.nixlore.dev>
 References: <58960@nixpkgs.nixlore.dev> <58960.patch.be04b0d977fd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58960#discussion_r272225499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58960#discussion_r272225661
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,5 +18,7 @@ Content-Transfer-Encoding: 8bit
 > +
 > +stdenv.mkDerivation rec {
 > +  name = "crumbs";
+> +  version = "0.0.2";
+> +  isExecutable = true;
 
-please use `pname` instead of `name`.
+I think this is haskell specific, so unneeded here.
