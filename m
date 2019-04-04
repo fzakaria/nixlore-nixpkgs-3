@@ -1,12 +1,12 @@
 From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] migrate: init at 3.7.2
-Date: Thu, 04 Apr 2019 16:09:03 +0000
-Message-ID: <58931.rc272255449@nixpkgs.nixlore.dev>
+Date: Thu, 04 Apr 2019 16:09:06 +0000
+Message-ID: <58931.rc272255470@nixpkgs.nixlore.dev>
 In-Reply-To: <58931.patch.0b03f44c2f1e@nixpkgs.nixlore.dev>
 References: <58931@nixpkgs.nixlore.dev> <58931.patch.0b03f44c2f1e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58931#discussion_r272255449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58931#discussion_r272255470
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,7 +15,6 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/science/biology/migrate/default.nix b/pkgs/applications/science/biology/migrate/default.nix
 > @@ -0,0 +1,25 @@
 > [...]
-> +  pname = "migrate";
 > +
 > +  src = fetchurl {
 > +    url = "https://peterbeerli.com/migrate-html5/download_version3/${pname}-${version}.src.tar.gz";
@@ -23,5 +22,6 @@ Content-Transfer-Encoding: 8bit
 > +  };
 > +
 > +  buildInputs = [ zlib glibc openmpi ];
+> +  nativeBuildInputs = [ gcc ];
 
-adding glibc in buildInputs is probably unnecessary. In my experience it even break things sometimes.
+This is unnecessary on linux at least. If this program cannot be compiled with clang, use gccStdenv instead of stdenv.
