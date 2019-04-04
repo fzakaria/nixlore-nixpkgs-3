@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/icingaweb2: Replace most options with toINI
-Date: Thu, 04 Apr 2019 19:23:47 +0000
-Message-ID: <57716.c480030286@nixpkgs.nixlore.dev>
-In-Reply-To: <57716@nixpkgs.nixlore.dev>
-References: <57716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nginx: use nginxfmt and gixy
+Date: Thu, 04 Apr 2019 19:23:58 +0000
+Message-ID: <57979.merged.1554405838@nixpkgs.nixlore.dev>
+In-Reply-To: <57979@nixpkgs.nixlore.dev>
+References: <57979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57716#issuecomment-480030286
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57979
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported in 8569d309914310a35fba1c1a87aa74217bb993eb :)
+Merged into master as 6dd7483ce1b5100248668f4eee1c40724ba9d69d.
