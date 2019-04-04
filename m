@@ -1,37 +1,50 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.awkward: 0.8.7 -> 0.8.14, enable more tests
-Date: Thu, 04 Apr 2019 15:54:11 +0000
-Message-ID: <58969@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.awkward: 0.8.7 -> 0.8.14, enable more tests
+Date: Thu, 04 Apr 2019 15:54:12 +0000
+Message-ID: <58969.patch.671c673a9094@nixpkgs.nixlore.dev>
+In-Reply-To: <58969@nixpkgs.nixlore.dev>
+References: <58969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58969/commits/671c673a90945a7c29a7a2fd56394b50d656ac8e
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-1. The library is being actively developed, updated version may be desirable.
-2. Some arrow tests were skipped because of missing dependencies. There is still a missing test dependency of `uproot-methods`, but adding it will cause a circular dependency. It is possible to break that cycle, but the test in question is not significant enough to introduce this extra complexity IMO.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-cc @costrouc
+ pkgs/development/python-modules/awkward/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58969
-base-commit: b306b4cf1a9709dd8e671af6ebf75151e359e54f
+diff --git a/pkgs/development/python-modules/awkward/default.nix b/pkgs/development/python-modules/awkward/default.nix
+index 8906b72dcca0..60b21322b870 100644
+--- a/pkgs/development/python-modules/awkward/default.nix
++++ b/pkgs/development/python-modules/awkward/default.nix
+@@ -2,6 +2,8 @@
+ , buildPythonPackage
+ , fetchPypi
+ , numpy
++, pandas
++, pyarrow
+ , pytestrunner
+ , pytest
+ , h5py
+@@ -9,15 +11,15 @@
+ 
+ buildPythonPackage rec {
+   pname = "awkward";
+-  version = "0.8.7";
++  version = "0.8.14";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0a53c484za2l4yy1i05qhkylvygg8fnh4j1v3n35x2dsi929awdp";
++    sha256 = "1mf8ddxn7bdlhic5xcd8nvskp3cmyv8vk2hz52hb7faixsgvgj18";
+   };
+ 
+   nativeBuildInputs = [ pytestrunner ];
+-  checkInputs = [ pytest h5py ];
++  checkInputs = [ pandas pyarrow pytest h5py ];
+   propagatedBuildInputs = [ numpy ];
+ 
+   checkPhase = ''
