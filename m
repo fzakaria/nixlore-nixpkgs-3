@@ -1,12 +1,12 @@
 From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tomb: remove gpg symlink
-Date: Thu, 04 Apr 2019 02:49:43 +0000
-Message-ID: <57946.rc272000944@nixpkgs.nixlore.dev>
-In-Reply-To: <57946.patch.9de07305b4ac@nixpkgs.nixlore.dev>
-References: <57946@nixpkgs.nixlore.dev> <57946.patch.9de07305b4ac@nixpkgs.nixlore.dev>
+Date: Thu, 04 Apr 2019 02:50:48 +0000
+Message-ID: <57946.rc272001079@nixpkgs.nixlore.dev>
+In-Reply-To: <57946.rc272000944@nixpkgs.nixlore.dev>
+References: <57946@nixpkgs.nixlore.dev> <57946.rc272000944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57946#discussion_r272000944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57946#discussion_r272001079
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -      --prefix PATH : $out/bin:${lib.makeBinPath [ cryptsetup gettext pinentry ]}
 > +      --prefix PATH : $out/bin:${lib.makeBinPath [ sudo cryptsetup gettext gnupg pinentry utillinux e2fsprogs ]}
 
-```sudo``` here is not going to work as explained by @Mic92. On NixOS the path to sudo is ```/run/wrappers/bin/sudo``` so you have to tag that on manually instead of using ```makeBinPath```.
+Come to think if it, ```/run/wrappers/bin``` should already be in everybody's path, so you can just leave that out.
