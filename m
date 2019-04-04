@@ -1,36 +1,46 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.ipdb: 0.8.1 -> 0.12
-Date: Thu, 04 Apr 2019 13:35:22 +0000
-Message-ID: <58965@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.ipdb: 0.8.1 -> 0.12
+Date: Thu, 04 Apr 2019 13:35:23 +0000
+Message-ID: <58965.patch.cf87477e54b6@nixpkgs.nixlore.dev>
+In-Reply-To: <58965@nixpkgs.nixlore.dev>
+References: <58965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58965/commits/cf87477e54b62cb389c6e44a4410100c35141fe0
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-In response to https://github.com/NixOS/nixpkgs/commit/2750333f9d11d734926c4ace755140721f8fbb59#r33018563
-upgrading ipdb version.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/ipdb/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58965
-base-commit: 308407969504f0bfe7c9f50c23eb8a77f690c9bc
+diff --git a/pkgs/development/python-modules/ipdb/default.nix b/pkgs/development/python-modules/ipdb/default.nix
+index 3203963b29da..f31b9013d94b 100644
+--- a/pkgs/development/python-modules/ipdb/default.nix
++++ b/pkgs/development/python-modules/ipdb/default.nix
+@@ -7,17 +7,20 @@
+ 
+ buildPythonPackage rec {
+   pname = "ipdb";
+-  version = "0.8.1";
++  version = "0.12";
+   disabled = isPyPy;  # setupterm: could not find terminfo database
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    extension = "zip";
+-    sha256 = "1763d1564113f5eb89df77879a8d3213273c4d7ff93dcb37a3070cdf0c34fd7c";
++    sha256 = "dce2112557edfe759742ca2d0fee35c59c97b0cc7a05398b791079d78f1519ce";
+   };
+ 
+   propagatedBuildInputs = [ ipython ];
+ 
++  preCheck = ''
++    export HOME=$(mktemp -d)
++  '';
++
+   meta = with stdenv.lib; {
+     homepage = https://github.com/gotcha/ipdb;
+     description = "IPython-enabled pdb";
