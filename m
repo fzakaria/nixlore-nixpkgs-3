@@ -1,39 +1,55 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nauty: disable cpu feature detection
-Date: Thu, 04 Apr 2019 12:55:19 +0000
-Message-ID: <58961@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nauty: small refactoring
+Date: Thu, 04 Apr 2019 12:55:20 +0000
+Message-ID: <58961.patch.5880c449dde5@nixpkgs.nixlore.dev>
+In-Reply-To: <58961@nixpkgs.nixlore.dev>
+References: <58961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58961/commits/5880c449dde5eafe8d8412694312e11d34f73912
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Nautys feature sniffing introduces bugs on older machines (like the `hydra` build machine on hydra). `popcnt` seems particularly problematic, I don't know how common it is for `clz` to be missing.
-
-See https://groups.google.com/forum/#!msg/sage-packaging/Pe4SRDNYlhA/5_k9dZAoBAAJ.
-
-Thanks @samueldr for hunting this issue down. CC @7c6f434c
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/science/math/nauty/default.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58961
-base-commit: 3eecb297bcb4f07e5a22d47758eca8155dade44a
+diff --git a/pkgs/applications/science/math/nauty/default.nix b/pkgs/applications/science/math/nauty/default.nix
+index 5b431f419261..b16ea82a7af3 100644
+--- a/pkgs/applications/science/math/nauty/default.nix
++++ b/pkgs/applications/science/math/nauty/default.nix
+@@ -1,4 +1,7 @@
+-{stdenv, fetchurl}:
++{ stdenv
++, lib
++, fetchurl
++}:
+ stdenv.mkDerivation rec {
+   name = "nauty-${version}";
+   version = "26r11";
+@@ -14,18 +17,18 @@ stdenv.mkDerivation rec {
+     find . -type f -perm -111 \! -name '*.*' \! -name configure -exec cp '{}' "$out/bin" \;
+     cp [Rr][Ee][Aa][Dd]* COPYRIGHT This* [Cc]hange* "$out/share/doc/nauty"
+ 
+-    cp *.h $dev/include/nauty
++    cp *.h "$dev/include/nauty"
+     for i in *.a; do
+       cp "$i" "$dev/lib/lib$i";
+     done
+   '';
+   checkTarget = "checks";
+-  meta = {
++  meta = with lib; {
+     inherit version;
+     description = ''Programs for computing automorphism groups of graphs and digraphs'';
+-    license = stdenv.lib.licenses.asl20;
+-    maintainers = [stdenv.lib.maintainers.raskin];
+-    platforms = stdenv.lib.platforms.linux;
++    license = licenses.asl20;
++    maintainers = with maintainers; [ raskin ];
++    platforms = platforms.linux;
+     homepage = http://pallini.di.uniroma1.it/;
+   };
+ }
