@@ -1,12 +1,12 @@
 From: "tadeokondrak" <tadeokondrak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tilingnome: init at 2019-01-18
-Date: Thu, 04 Apr 2019 18:17:22 +0000
-Message-ID: <58980.rc272305759@nixpkgs.nixlore.dev>
-In-Reply-To: <58980.rc272302161@nixpkgs.nixlore.dev>
-References: <58980@nixpkgs.nixlore.dev> <58980.rc272302161@nixpkgs.nixlore.dev>
+Date: Thu, 04 Apr 2019 18:18:39 +0000
+Message-ID: <58980.rc272306263@nixpkgs.nixlore.dev>
+In-Reply-To: <58980.rc272301320@nixpkgs.nixlore.dev>
+References: <58980@nixpkgs.nixlore.dev> <58980.rc272301320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58980#discussion_r272305759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58980#discussion_r272306263
 X-GitHub-Login: tadeokondrak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,6 +18,5 @@ Content-Transfer-Encoding: 8bit
 > +
 > +stdenv.mkDerivation rec {
 > +  name = "gnome-shell-extension-tilingnome-${version}";
-> +  version = "2019-01-18";
 
-> If a package is not a release but a commit from a repository, then the version part of the name must be the date of that (fetched) commit. The date must be in "YYYY-MM-DD" format. Also append "unstable" to the name - e.g., "pkgname-unstable-2014-09-23".
+`name = "name-${version}"` isn't needed anymore, but the manuals might not have been updated.
