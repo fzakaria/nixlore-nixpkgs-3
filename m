@@ -1,40 +1,32 @@
-From: "Bruno Bigras" <bigras.bruno@gmail.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dnscrypt-proxy2: 2.0.21 -> 2.0.22
-Date: Thu, 04 Apr 2019 20:59:09 +0000
-Message-ID: <58985.patch.f248a79896f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Update pkgs/tools/networking/dnscrypt-proxy/2.x/default.nix
+Date: Thu, 04 Apr 2019 20:59:10 +0000
+Message-ID: <58985.patch.4e3b2654ec93@nixpkgs.nixlore.dev>
 In-Reply-To: <58985@nixpkgs.nixlore.dev>
 References: <58985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58985/commits/f248a79896f439b07bddc1f5dbfc8adac23003a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58985/commits/4e3b2654ec937b637b00dd2cd6d070b15c3089d9
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-Authored-By: bbigras <bigras.bruno@gmail.com>
 ---
- pkgs/tools/networking/dnscrypt-proxy/2.x/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/dnscrypt-proxy/2.x/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/networking/dnscrypt-proxy/2.x/default.nix b/pkgs/tools/networking/dnscrypt-proxy/2.x/default.nix
-index a7b564be868e..781b3783cefe 100644
+index 781b3783cefe..7cedd0f23b41 100644
 --- a/pkgs/tools/networking/dnscrypt-proxy/2.x/default.nix
 +++ b/pkgs/tools/networking/dnscrypt-proxy/2.x/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   name = "dnscrypt-proxy2-${version}";
--  version = "2.0.21";
-+  version = "2.0.22";
- 
-   goPackagePath = "github.com/jedisct1/dnscrypt-proxy";
- 
-@@ -10,7 +10,7 @@ buildGoPackage rec {
+@@ -9,7 +9,7 @@ buildGoPackage rec {
+   src = fetchFromGitHub {
      owner = "jedisct1";
      repo = "dnscrypt-proxy";
-     rev = "${version}";
--    sha256 = "00sz5gn4l56rp4xcvxfpq6c64inpgzbwpqy1yc5sima6ijrayi9g";
-+    sha256 = "0rmiyqxbbc3gjnfvyggf2lckckliiijq528993gv0n875r7ahkix";
+-    rev = "${version}";
++    rev = version;
+     sha256 = "0rmiyqxbbc3gjnfvyggf2lckckliiijq528993gv0n875r7ahkix";
    };
  
-   meta = with stdenv.lib; {
