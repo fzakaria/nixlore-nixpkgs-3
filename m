@@ -1,19 +1,34 @@
-From: "Thesola10" <Thesola10@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] crumbs: init at version 0.0.3
-Date: Thu, 04 Apr 2019 16:06:56 +0000
-Message-ID: <58960.rc272254555@nixpkgs.nixlore.dev>
-In-Reply-To: <58960.rc272252981@nixpkgs.nixlore.dev>
-References: <58960@nixpkgs.nixlore.dev> <58960.rc272252981@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] curseradio: init at 0.2
+Date: Thu, 04 Apr 2019 16:07:05 +0000
+Message-ID: <58970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58960#discussion_r272254555
-X-GitHub-Login: Thesola10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58970
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/crumbs/default.nix b/pkgs/applications/misc/crumbs/default.nix
-> @@ -0,0 +1,27 @@
-> +{ stdenv, fetchFromGitHub, automake, autoconf, gzip, ruby, bash }:
+###### Motivation for this change
+Wanting curseradio in the repo
 
-I didn't know about that tool, thanks
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58970
+base-commit: 014196b7dbcbccc1b4771b87d013d7b2f39bada2
