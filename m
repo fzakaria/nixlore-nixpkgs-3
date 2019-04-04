@@ -1,15 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mikutter: 3.5.14 -> 3.8.6
-Date: Thu, 04 Apr 2019 15:06:42 +0000
-Message-ID: <58966.c479936571@nixpkgs.nixlore.dev>
-In-Reply-To: <58966@nixpkgs.nixlore.dev>
-References: <58966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] crumbs: init at version 0.0.3
+Date: Thu, 04 Apr 2019 15:11:39 +0000
+Message-ID: <58960.rc272228902@nixpkgs.nixlore.dev>
+In-Reply-To: <58960.patch.be04b0d977fd@nixpkgs.nixlore.dev>
+References: <58960@nixpkgs.nixlore.dev> <58960.patch.be04b0d977fd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58966#issuecomment-479936571
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58960#discussion_r272228902
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that we are marking mikutter as broken in https://github.com/NixOS/nixpkgs/pull/57027
+> diff --git a/pkgs/applications/misc/crumbs/default.nix b/pkgs/applications/misc/crumbs/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  '';
+> +
+> +  buildInputs =
+> +    [ automake
+> +      autoconf
+> +      gzip
+> +      ruby
+> +      bash
+
+this is already included in stdenv.
