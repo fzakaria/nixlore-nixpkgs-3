@@ -1,17 +1,17 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "tg-x" <tg-x@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: invalid instruction in libmpir
-Date: Thu, 04 Apr 2019 09:45:05 +0000
-Message-ID: <58950.c479828364@nixpkgs.nixlore.dev>
+Date: Thu, 04 Apr 2019 09:50:02 +0000
+Message-ID: <58950.c479830021@nixpkgs.nixlore.dev>
 In-Reply-To: <58950@nixpkgs.nixlore.dev>
 References: <58950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58950#issuecomment-479828364
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58950#issuecomment-479830021
+X-GitHub-Login: tg-x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tg-x the most straightforward way is to work from a local nixpkgs checkout. Then modify the file `pkgs/development/libraries/mpir/default.nix` in some way (for example by adding a `FORCE_REBUILD=1;` line). That will force nix to rebuild it.
+after some digging around found `nix-build --check` which is not even documented in the man page, but does not seem to work either: https://github.com/NixOS/nix/issues/493
 
-You can then either only build mpir using (in the root of your nixpkgs checkout) `nix build -f. mpir` or rebuild your system configuration with `nixos-rebuild -I nixpkgs=. switch`.
+yes, that's what I ended up doing, modifying the pkg in a local checkout
