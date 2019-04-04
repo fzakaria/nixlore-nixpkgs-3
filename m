@@ -1,37 +1,40 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "Bruno Bigras" <bigras.bruno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dnscrypt-proxy2: 2.0.21 -> 2.0.22
-Date: Thu, 04 Apr 2019 20:59:08 +0000
-Message-ID: <58985@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dnscrypt-proxy2: 2.0.21 -> 2.0.22
+Date: Thu, 04 Apr 2019 20:59:09 +0000
+Message-ID: <58985.patch.f248a79896f4@nixpkgs.nixlore.dev>
+In-Reply-To: <58985@nixpkgs.nixlore.dev>
+References: <58985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58985/commits/f248a79896f439b07bddc1f5dbfc8adac23003a7
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-> The previous version had issues with the .org TLD when used in conjunction with dnsmasq.
-
-https://github.com/jedisct1/dnscrypt-proxy/releases/tag/2.0.22
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/dnscrypt-proxy/2.x/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/58985
-base-commit: ba01392d91665e28e648981f14e742fa173a1e90
+diff --git a/pkgs/tools/networking/dnscrypt-proxy/2.x/default.nix b/pkgs/tools/networking/dnscrypt-proxy/2.x/default.nix
+index a7b564be868e..781b3783cefe 100644
+--- a/pkgs/tools/networking/dnscrypt-proxy/2.x/default.nix
++++ b/pkgs/tools/networking/dnscrypt-proxy/2.x/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   name = "dnscrypt-proxy2-${version}";
+-  version = "2.0.21";
++  version = "2.0.22";
+ 
+   goPackagePath = "github.com/jedisct1/dnscrypt-proxy";
+ 
+@@ -10,7 +10,7 @@ buildGoPackage rec {
+     owner = "jedisct1";
+     repo = "dnscrypt-proxy";
+     rev = "${version}";
+-    sha256 = "00sz5gn4l56rp4xcvxfpq6c64inpgzbwpqy1yc5sima6ijrayi9g";
++    sha256 = "0rmiyqxbbc3gjnfvyggf2lckckliiijq528993gv0n875r7ahkix";
+   };
+ 
+   meta = with stdenv.lib; {
