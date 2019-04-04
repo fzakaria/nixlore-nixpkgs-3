@@ -1,13 +1,13 @@
-From: "DanielFabian" <DanielFabian@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] grub: Add gfxpayload
-Date: Thu, 04 Apr 2019 23:00:03 +0000
-Message-ID: <58027.rc272397807@nixpkgs.nixlore.dev>
+Date: Thu, 04 Apr 2019 23:05:05 +0000
+Message-ID: <58027.rc272398760@nixpkgs.nixlore.dev>
 In-Reply-To: <58027.rc272395440@nixpkgs.nixlore.dev>
 References: <58027@nixpkgs.nixlore.dev> <58027.rc272395440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58027#discussion_r272397807
-X-GitHub-Login: DanielFabian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58027#discussion_r272398760
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +	    my $gfxpayloadEfi = $gfxpayload ? $gfxpayload : "keep";
 > +	    my $gfxpayloadBios = $gfxpayload ? $gfxpayload : "text";
 
-Ok, so the only way I see it being possible, is to have two top-level properties `gfxpayloadEfi` and `gfxpayloadBios` on grub, defaulting to `text` and `keep`, respectively. How about that.
+Yes, two nixos options, like it's currently done for `gfxmodeEfi` and `gfxmodeBios`; I presume they would be named `gfxpayloadEfi` and `gfxpayloadBios`.
