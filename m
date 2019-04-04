@@ -1,15 +1,17 @@
 From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coyim: 0.3.7_1 -> 0.3.11
-Date: Thu, 04 Apr 2019 20:43:39 +0000
-Message-ID: <58948.merged.1554410619@nixpkgs.nixlore.dev>
-In-Reply-To: <58948@nixpkgs.nixlore.dev>
-References: <58948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] grisbi: 1.0.4 -> 1.2.1
+Date: Thu, 04 Apr 2019 20:46:32 +0000
+Message-ID: <58946.r222993822@nixpkgs.nixlore.dev>
+In-Reply-To: <58946@nixpkgs.nixlore.dev>
+References: <58946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58946#pullrequestreview-222993822
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70afa35cd593de27e54c5d2585b43bad5a9e4d71.
+Approved.
+
+Reviewed-by: xeji <xeji@users.noreply.github.com>
