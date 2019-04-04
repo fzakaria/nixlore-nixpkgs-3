@@ -1,27 +1,27 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "lihop" <lihop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] migrate: init at 3.7.2
-Date: Thu, 04 Apr 2019 16:09:06 +0000
-Message-ID: <58931.rc272255470@nixpkgs.nixlore.dev>
-In-Reply-To: <58931.patch.0b03f44c2f1e@nixpkgs.nixlore.dev>
-References: <58931@nixpkgs.nixlore.dev> <58931.patch.0b03f44c2f1e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edb: init at 1.3.0
+Date: Thu, 04 Apr 2019 16:13:51 +0000
+Message-ID: <58962.rc272257398@nixpkgs.nixlore.dev>
+In-Reply-To: <58962.rc272241865@nixpkgs.nixlore.dev>
+References: <58962@nixpkgs.nixlore.dev> <58962.rc272241865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58931#discussion_r272255470
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58962#discussion_r272257398
+X-GitHub-Login: lihop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/biology/migrate/default.nix b/pkgs/applications/science/biology/migrate/default.nix
-> @@ -0,0 +1,25 @@
+> diff --git a/pkgs/development/tools/misc/edb/default.nix b/pkgs/development/tools/misc/edb/default.nix
+> @@ -0,0 +1,38 @@
 > [...]
+> +  version = "2019-04-04";
 > +
-> +  src = fetchurl {
-> +    url = "https://peterbeerli.com/migrate-html5/download_version3/${pname}-${version}.src.tar.gz";
-> +    sha256 = "0mb8b0jrjb83bp2f6if2gdwz5f0nbysc1vchn5bfa4jhxfgscr53";
-> +  };
-> +
-> +  buildInputs = [ zlib glibc openmpi ];
-> +  nativeBuildInputs = [ gcc ];
+> +  src = fetchFromGitHub {
+> +    owner = "eteran";
+> +    repo = "edb-debugger";
+> +    rev = "77e5ebf497ff489827fe1b4b5861a77688aa3729";
+> +    fetchSubmodules = true;
+> +    sha256 = "1pfz65q5p1cpr2jz8mwpdhyckk7rx21inha4a65ykpim745n18c5";
 
-This is unnecessary on linux at least. If this program cannot be compiled with clang, use gccStdenv instead of stdenv.
+Ok. I will have a go at packaging qhexview as a separate derivation.
