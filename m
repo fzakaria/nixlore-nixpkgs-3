@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel: 0.22.0 -> 0.24.0
-Date: Thu, 04 Apr 2019 09:45:58 +0000
-Message-ID: <58147.c479828706@nixpkgs.nixlore.dev>
-In-Reply-To: <58147@nixpkgs.nixlore.dev>
-References: <58147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffsend: 0.2.39 -> 0.2.42
+Date: Thu, 04 Apr 2019 13:43:32 +0000
+Message-ID: <58328.c479902440@nixpkgs.nixlore.dev>
+In-Reply-To: <58328@nixpkgs.nixlore.dev>
+References: <58328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58147#issuecomment-479828706
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58328#issuecomment-479902440
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nah, it’s a major, incompatible update, so we shouldn’t backport it.
+lgtm, [0.2.43](https://github.com/timvisee/ffsend/releases/tag/v0.2.43) was released a few days ago. would you mind updating it?
