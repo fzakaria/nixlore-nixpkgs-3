@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "gallexme" <gallexme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LLVM-based cross compilation
-Date: Wed, 03 Apr 2019 19:34:15 +0000
-Message-ID: <36867.c479628539@nixpkgs.nixlore.dev>
-In-Reply-To: <36867@nixpkgs.nixlore.dev>
-References: <36867@nixpkgs.nixlore.dev>
+Subject: Re: package request: flutter
+Date: Thu, 04 Apr 2019 15:49:41 +0000
+Message-ID: <36759.c479954392@nixpkgs.nixlore.dev>
+In-Reply-To: <36759@nixpkgs.nixlore.dev>
+References: <36759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36867#issuecomment-479628539
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36759#issuecomment-479954392
+X-GitHub-Login: gallexme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ericson2314 Can this be closed?
+any updates?
