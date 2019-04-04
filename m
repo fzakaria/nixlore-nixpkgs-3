@@ -1,19 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] home-assistant: 0.90.2 -> 0.91.1
-Date: Thu, 04 Apr 2019 08:07:47 +0000
-Message-ID: <58954.c479795041@nixpkgs.nixlore.dev>
-In-Reply-To: <58954@nixpkgs.nixlore.dev>
-References: <58954@nixpkgs.nixlore.dev>
+Subject: Re: vdirsyncer fails to sync
+Date: Thu, 04 Apr 2019 08:24:26 +0000
+Message-ID: <58563.c479800639@nixpkgs.nixlore.dev>
+In-Reply-To: <58563@nixpkgs.nixlore.dev>
+References: <58563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58954#issuecomment-479795041
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58563#issuecomment-479800639
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'd like to keep both ways of computing the components used from the config around in case someone uses an older Home Assistant version.
-
-:+1: 
-
-I'm going to give this a go on the weekend - would love to be able to drop ZoneMinder.
+Which `vdirsyncer` do you get via `pip`?  Is it the old 0.16 branch or the new 0.17 one (which was mostly rewritten in rust)?  We have the latest git version of 0.17 in nixpkgs.  Unfortunately, [vdirsyncer is currently looking for a maintainer](https://github.com/pimutils/vdirsyncer/issues/790) so it might be some time before this bug is fixed.
