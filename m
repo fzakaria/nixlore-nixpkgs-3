@@ -1,20 +1,19 @@
-From: "C37H40O9" <C37H40O9@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: haskellPackages.purescript fails to build
-Date: Wed, 03 Apr 2019 18:27:14 +0000
-Message-ID: <56025.c479605724@nixpkgs.nixlore.dev>
+Date: Thu, 04 Apr 2019 13:34:01 +0000
+Message-ID: <56025.c479898838@nixpkgs.nixlore.dev>
 In-Reply-To: <56025@nixpkgs.nixlore.dev>
 References: <56025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56025#issuecomment-479605724
-X-GitHub-Login: C37H40O9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56025#issuecomment-479898838
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have the same issue, build fails with the message:
-```
-Setup: Encountered missing dependencies:
-base >=4.2 && <4.11
-```
-Installed base version - 4.11.1
+The recommended way to install purescript is through `nix-env -i purescript` (see https://github.com/NixOS/nixpkgs/pull/57927). 
+
+Relaxing the dependency bounds for building `haskellPackages.purescript` would have to be reported on upstream.
+
+Closing this, but please to ping me if you encounter any further issue
