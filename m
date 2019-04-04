@@ -1,19 +1,20 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffsend: 0.2.39 -> 0.2.42
-Date: Thu, 04 Apr 2019 19:06:17 +0000
-Message-ID: <58328.c480024535@nixpkgs.nixlore.dev>
-In-Reply-To: <58328@nixpkgs.nixlore.dev>
-References: <58328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] PULL_REQUEST_TEMPLATE: Add encouragement to review PRs
+Date: Thu, 04 Apr 2019 19:40:59 +0000
+Message-ID: <58098.c480035865@nixpkgs.nixlore.dev>
+In-Reply-To: <58098@nixpkgs.nixlore.dev>
+References: <58098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58328#issuecomment-480024535
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58098#issuecomment-480035865
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 0.2.43 contains nothing of interest to us [...]
+> @worldofpeace Is it alright like this or do you think we need those newlines?
 
-Sure, no problem. Btw feel free to ping me if any PR gets stuck :)
+This change has looked good for a while. How much can newlines help with right :smile:
+##### Though it would make it look less flowy' because its grouped between something.
 
-Built and tested locally on Darwin and NixOS
+So I think we should be good to merge :+1:
