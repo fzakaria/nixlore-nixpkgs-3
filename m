@@ -1,15 +1,37 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apacheHttpd: 2.4.35 -> 2.4.39
-Date: Thu, 04 Apr 2019 15:42:58 +0000
-Message-ID: <58967.merged.1554392578@nixpkgs.nixlore.dev>
-In-Reply-To: <58967@nixpkgs.nixlore.dev>
-References: <58967@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.awkward: 0.8.7 -> 0.8.14, enable more tests
+Date: Thu, 04 Apr 2019 15:54:11 +0000
+Message-ID: <58969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58967
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58969
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-18.09 as 58efb6980fb02764153bc0b70f6e02b8890931f1.
+###### Motivation for this change
+
+1. The library is being actively developed, updated version may be desirable.
+2. Some arrow tests were skipped because of missing dependencies. There is still a missing test dependency of `uproot-methods`, but adding it will cause a circular dependency. It is possible to break that cycle, but the test in question is not significant enough to introduce this extra complexity IMO.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+cc @costrouc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58969
+base-commit: b306b4cf1a9709dd8e671af6ebf75151e359e54f
