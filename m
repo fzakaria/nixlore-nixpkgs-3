@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apacheHttpd: 2.4.35 -> 2.4.39
-Date: Thu, 04 Apr 2019 14:49:32 +0000
-Message-ID: <58967.c479929242@nixpkgs.nixlore.dev>
-In-Reply-To: <58967@nixpkgs.nixlore.dev>
-References: <58967@nixpkgs.nixlore.dev>
+Subject: Re: Node 6 is due to go EOL on 2019-04-30
+Date: Thu, 04 Apr 2019 14:55:03 +0000
+Message-ID: <58953.c479931610@nixpkgs.nixlore.dev>
+In-Reply-To: <58953@nixpkgs.nixlore.dev>
+References: <58953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58967#issuecomment-479929242
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58953#issuecomment-479931610
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test upnp wordpress
+I consider this a blocker for 19.03. We cannot ship an unsupported version of nodejs.
+
+cc @cko @gilligan @cillianderoiste
