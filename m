@@ -1,21 +1,15 @@
-From: "duckfullstop" <duckfullstop@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/kubernetes: Module refactor
-Date: Thu, 04 Apr 2019 15:20:45 +0000
-Message-ID: <45670.c479942397@nixpkgs.nixlore.dev>
-In-Reply-To: <45670@nixpkgs.nixlore.dev>
-References: <45670@nixpkgs.nixlore.dev>
+Subject: Re: Cannot build pytorch
+Date: Thu, 04 Apr 2019 22:43:09 +0000
+Message-ID: <46032.c480089462@nixpkgs.nixlore.dev>
+In-Reply-To: <46032@nixpkgs.nixlore.dev>
+References: <46032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45670#issuecomment-479942397
-X-GitHub-Login: duckfullstop
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46032#issuecomment-480089462
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would it be possible to implement a better way of configuring kube-addon-manager without having to create kubeconfig ourselves if not using easyCert?
-
-I'm talking about [pki.nix#238](https://github.com/NixOS/nixpkgs/pull/45670/files#diff-8d468cb36655335308a8eb4c3999b59aR238) (unmodified in master) - from what I can see, unless easyCert is in control of certificates, I have no choice but to call `services.kubernetes.lib.mkKubeConfig` myself with my own certificate paths.
-
-Maybe bring kubeconfig generation into the configuration inside `services.kubernetes.addonManager.*`, ala the other modules? (i.e `services.kubernetes.addonManager.keyFile`, etc.)
-
-I could be missing something obvious here, so I'm fine with being proved blind!
+(triage) So there have been quite a few comments. My glance-over reading of it is that basically there is no longer an issue, and that there might have been a need for documentation but with cuda 10 there won't be this need any longer. Am I understanding correctly? If so, I think this could be closed.
