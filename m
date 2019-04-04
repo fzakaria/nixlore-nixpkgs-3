@@ -1,15 +1,21 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scrcpy: 1.5 -> 1.8
-Date: Thu, 04 Apr 2019 21:19:42 +0000
-Message-ID: <58490.merged.1554412782@nixpkgs.nixlore.dev>
-In-Reply-To: <58490@nixpkgs.nixlore.dev>
-References: <58490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solr: init at 8.0.0
+Date: Thu, 04 Apr 2019 23:16:31 +0000
+Message-ID: <58512.rc272400981@nixpkgs.nixlore.dev>
+In-Reply-To: <58512.rc272299756@nixpkgs.nixlore.dev>
+References: <58512@nixpkgs.nixlore.dev> <58512.rc272299756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58490
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58512#discussion_r272400981
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7bff7389c4c141f175412ef9b47c652d8d645a03.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -5620,6 +5620,7 @@ in
+>    };
+>  
+>    solr = callPackage ../servers/search/solr { };
+
+Good point, thanks for mentioning!
