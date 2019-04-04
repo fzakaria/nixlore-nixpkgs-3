@@ -1,39 +1,55 @@
 From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] openmpi: make build reproducible
-Date: Thu, 04 Apr 2019 13:29:59 +0000
-Message-ID: <58964.patch.8cf3752a2477@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] openmpi: use absolute paths compiler wrapper
+Date: Thu, 04 Apr 2019 13:30:00 +0000
+Message-ID: <58964.patch.e23e1169fff8@nixpkgs.nixlore.dev>
 In-Reply-To: <58964@nixpkgs.nixlore.dev>
 References: <58964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58964/commits/8cf3752a24779945798172ff93d984493f5542fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58964/commits/e23e1169fff81399654e431fc873529535216600
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fix:
-* build and configure time stamps
-* build and configure user
+The MPI compiler wrappers should point to the
+compilers used at build time per default.
 ---
- pkgs/development/libraries/openmpi/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ .../development/libraries/openmpi/default.nix | 19 ++++++++++++++++++-
+ 1 file changed, 18 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/openmpi/default.nix b/pkgs/development/libraries/openmpi/default.nix
-index cd60e0edca1c..00daaed6d35e 100644
+index 00daaed6d35e..6c6dd9e9f282 100644
 --- a/pkgs/development/libraries/openmpi/default.nix
 +++ b/pkgs/development/libraries/openmpi/default.nix
-@@ -29,6 +29,13 @@ in stdenv.mkDerivation rec {
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, fetchpatch, gfortran, perl, libnl
+-, rdma-core, zlib, numactl, libevent, hwloc
++, rdma-core, zlib, numactl, libevent, hwloc, pkgsTargetTarget
  
-   postPatch = ''
-     patchShebangs ./
+ # Enable the Sun Grid Engine bindings
+ , enableSGE ? false
+@@ -56,6 +56,23 @@ in stdenv.mkDerivation rec {
+     rm -f $out/lib/*.la
+    '';
+ 
++  postFixup = ''
++    # default compilers should be indentical to the
++    # compilers at build time
 +
-+    # Ensure build is reproducible
-+    ts=`date -d @$SOURCE_DATE_EPOCH`
-+    sed -i 's/OPAL_CONFIGURE_USER=.*/OPAL_CONFIGURE_USER="nixbld"/' configure
-+    sed -i 's/OPAL_CONFIGURE_HOST=.*/OPAL_CONFIGURE_HOST="localhost"/' configure
-+    sed -i "s/OPAL_CONFIGURE_DATE=.*/OPAL_CONFIGURE_DATE=\"$ts\"/" configure
-+    find -name "Makefile.in" -exec sed -i "s/\`date\`/$ts/" \{} \;
-   '';
++    sed -i 's:compiler=.*:compiler=${pkgsTargetTarget.stdenv.cc}/bin/${pkgsTargetTarget.stdenv.cc.targetPrefix}cc:' \
++      $out/share/openmpi/mpicc-wrapper-data.txt
++
++    sed -i 's:compiler=.*:compiler=${pkgsTargetTarget.stdenv.cc}/bin/${pkgsTargetTarget.stdenv.cc.targetPrefix}cc:' \
++       $out/share/openmpi/ortecc-wrapper-data.txt
++
++    sed -i 's:compiler=.*:compiler=${pkgsTargetTarget.stdenv.cc}/bin/${pkgsTargetTarget.stdenv.cc.targetPrefix}c++:' \
++       $out/share/openmpi/mpic++-wrapper-data.txt
++
++    sed -i 's:compiler=.*:compiler=${pkgsTargetTarget.gfortran}/bin/${pkgsTargetTarget.gfortran.targetPrefix}gfortran:'  \
++       $out/share/openmpi/mpifort-wrapper-data.txt
++  '';
++
+   doCheck = true;
  
-   buildInputs = with stdenv; [ gfortran zlib ]
+   meta = with stdenv.lib; {
