@@ -1,15 +1,15 @@
-From: "ctheune" <ctheune@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gettext: apply patch for CVE 2018-18751
-Date: Fri, 05 Apr 2019 09:45:05 +0000
-Message-ID: <58997.c480215114@nixpkgs.nixlore.dev>
-In-Reply-To: <58997@nixpkgs.nixlore.dev>
-References: <58997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nauty: disable cpu feature detection
+Date: Fri, 05 Apr 2019 09:46:40 +0000
+Message-ID: <58961.c480215600@nixpkgs.nixlore.dev>
+In-Reply-To: <58961@nixpkgs.nixlore.dev>
+References: <58961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58997#issuecomment-480215114
-X-GitHub-Login: ctheune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58961#issuecomment-480215600
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, so fetchPatch worked on MacOS but not Linux. I was able to reproduce the issue on NixOS and it was fixed after switching to fetchUrl. PR is up to date.
+Wikipedia says that all AMD CPUs from the latest decade (2007 for first supporting CPUs) seems to support both `popcnt` and `clz`/`lzcnt`; Intel has started supporting `clz`/`lzcnt` only in 2013.
