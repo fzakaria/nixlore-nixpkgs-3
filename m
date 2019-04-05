@@ -1,39 +1,35 @@
-From: "Andreas Wiese" <aw-github@meterriblecrew.net>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] gogs: 0.11.53 -> 0.11.86 (#56838)
-Date: Fri, 05 Apr 2019 08:58:00 +0000
-Message-ID: <58999.patch.95fed28ac372@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] python.pkgs.bpython: correct Exec in bpython.desktop
+Date: Fri, 05 Apr 2019 08:58:01 +0000
+Message-ID: <58999.patch.ed8c74e857ee@nixpkgs.nixlore.dev>
 In-Reply-To: <58999@nixpkgs.nixlore.dev>
 References: <58999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58999/commits/95fed28ac372c61eb83c87ad97c24b0f957827bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58999/commits/ed8c74e857ee41cf114d8763a1d56adc20e6b90a
 X-GitHub-Login: ctheune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This release especially addresses CVE-2018-20303.
+(cherry picked from commit b0a9ac798a3304d54398222f77b0f24561af6908)
 ---
- pkgs/applications/version-management/gogs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/bpython/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/applications/version-management/gogs/default.nix b/pkgs/applications/version-management/gogs/default.nix
-index 25f7be37e1ee..0b63a8f21985 100644
---- a/pkgs/applications/version-management/gogs/default.nix
-+++ b/pkgs/applications/version-management/gogs/default.nix
-@@ -7,13 +7,13 @@ with stdenv.lib;
+diff --git a/pkgs/development/python-modules/bpython/default.nix b/pkgs/development/python-modules/bpython/default.nix
+index ad80e5647a48..c1d9a1a8f82f 100644
+--- a/pkgs/development/python-modules/bpython/default.nix
++++ b/pkgs/development/python-modules/bpython/default.nix
+@@ -11,6 +11,11 @@ buildPythonPackage rec {
  
- buildGoPackage rec {
-   name = "gogs-${version}";
--  version = "0.11.53";
-+  version = "0.11.86";
+   propagatedBuildInputs = [ curtsies greenlet pygments requests urwid ];
  
-   src = fetchFromGitHub {
-     owner = "gogs";
-     repo = "gogs";
-     rev = "v${version}";
--    sha256 = "1icm4bawyic4ivzyspqc6qjv882gil8j923zrbylw3i4ifhlcdhd";
-+    sha256 = "0l8mwy0cyy3cdxqinf8ydb35kf7c8pj09xrhpr7rr7lldnvczabw";
-   };
++  postInstall = ''
++    substituteInPlace "$out/share/applications/bpython.desktop" \
++      --replace "Exec=/usr/bin/bpython" "Exec=$out/bin/bpython"
++  '';
++
+   checkInputs = [ mock ];
  
-   patches = [ ./static-root-path.patch ];
+   # tests fail: https://github.com/bpython/bpython/issues/712
