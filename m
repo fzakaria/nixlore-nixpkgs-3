@@ -1,41 +1,50 @@
-From: "Will Dietz" <github@wdtz.org>
+From: "Roman Volosatovs" <rvolosatovs@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] Merge #56494: file: 5.34 -> 5.36 (staging-18.09)
-Date: Fri, 05 Apr 2019 08:57:35 +0000
-Message-ID: <58999.patch.2325b5fed2e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] kbfs: 2.10.1 -> 2.11.0
+Date: Fri, 05 Apr 2019 08:57:36 +0000
+Message-ID: <58999.patch.697aed9d3bf1@nixpkgs.nixlore.dev>
 In-Reply-To: <58999@nixpkgs.nixlore.dev>
 References: <58999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58999/commits/2325b5fed2e472d9acc43468a37c83e32c5531f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58999/commits/697aed9d3bf1356665fb69ea0f7a3432884d789e
 X-GitHub-Login: ctheune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 63e68e5bb92baba6454d0cf7e966cdfaa22889c9)
-Minimal changes, .36 fixes some CVEs.
+(cherry picked from commit a3a07429191533f578a4340e166b0fe6da2dc53a)
 ---
- pkgs/tools/misc/file/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/security/kbfs/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/misc/file/default.nix b/pkgs/tools/misc/file/default.nix
-index 1e8c902a0508..66fd18ef4a99 100644
---- a/pkgs/tools/misc/file/default.nix
-+++ b/pkgs/tools/misc/file/default.nix
-@@ -2,14 +2,14 @@
+diff --git a/pkgs/tools/security/kbfs/default.nix b/pkgs/tools/security/kbfs/default.nix
+index e8824bd73fcd..7c96085d37f6 100644
+--- a/pkgs/tools/security/kbfs/default.nix
++++ b/pkgs/tools/security/kbfs/default.nix
+@@ -2,7 +2,7 @@
  
- stdenv.mkDerivation rec {
-   name = "file-${version}";
--  version = "5.34";
-+  version = "5.36";
+ buildGoPackage rec {
+   name = "kbfs-${version}";
+-  version = "2.10.1";
++  version = "2.11.0";
  
-   src = fetchurl {
-     urls = [
-       "ftp://ftp.astron.com/pub/file/${name}.tar.gz"
-       "https://distfiles.macports.org/file/${name}.tar.gz"
-     ];
--    sha256 = "02mj4g34l13facacsc0ff8rchbh93ccqw7hns45yqgx8pzdm0npi";
-+    sha256 = "0ya330cdkvfi2d28h8gvhghj4gnhysmifmryysl0a97xq2884q7v";
+   goPackagePath = "github.com/keybase/kbfs";
+   subPackages = [ "kbfsfuse" "kbfsgit/git-remote-keybase" ];
+@@ -13,7 +13,7 @@ buildGoPackage rec {
+     owner = "keybase";
+     repo = "kbfs";
+     rev = "v${version}";
+-    sha256 = "0c03jm4pxqh4cfg1d7c833hdl8l57f1sbfqxwdq16y5s2cac1yss";
++    sha256 = "1qlns7vpyj3ivm7d3vvlmx3iksl7hpcg87yh30f3n64c8jk0xc83";
    };
  
-   nativeBuildInputs = stdenv.lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) file;
+   buildFlags = [ "-tags production" ];
+@@ -22,7 +22,7 @@ buildGoPackage rec {
+     homepage = https://www.keybase.io;
+     description = "The Keybase FS FUSE driver";
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ bennofs np ];
++    maintainers = with maintainers; [ rvolosatovs bennofs np ];
+     license = licenses.bsd3;
+   };
+ }
