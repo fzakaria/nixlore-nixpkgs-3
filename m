@@ -1,35 +1,38 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] papirus-icon-theme: 20190302 -> 20190331
-Date: Fri, 05 Apr 2019 20:33:01 +0000
-Message-ID: <59030@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] papirus-icon-theme: 20190302 -> 20190331
+Date: Fri, 05 Apr 2019 20:33:02 +0000
+Message-ID: <59030.patch.260eb9616e01@nixpkgs.nixlore.dev>
+In-Reply-To: <59030@nixpkgs.nixlore.dev>
+References: <59030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59030/commits/260eb9616e010ec9e56e58908aa23bdbaf63707d
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/PapirusDevelopmentTeam/papirus-icon-theme/releases/tag/20190331
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/data/icons/papirus-icon-theme/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59030
-base-commit: 1e722e19a117d065a59e0f3d7cf539ec9ac7500a
+diff --git a/pkgs/data/icons/papirus-icon-theme/default.nix b/pkgs/data/icons/papirus-icon-theme/default.nix
+index ac0f578a1c7e..60653c75bea8 100644
+--- a/pkgs/data/icons/papirus-icon-theme/default.nix
++++ b/pkgs/data/icons/papirus-icon-theme/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "papirus-icon-theme-${version}";
+-  version = "20190302";
++  version = "20190331";
+ 
+   src = fetchFromGitHub {
+     owner = "PapirusDevelopmentTeam";
+     repo = "papirus-icon-theme";
+     rev = version;
+-    sha256 = "10dhjwcb9jr7nr29jxl5nj09fzlj4w25hzssw1hgm4hbp72v4z05";
++    sha256 = "0kprnax26qwnxjcd0rrgdbj00835byaamkabjxi2z8lh0k47ap85";
+   };
+ 
+   nativeBuildInputs = [ gtk3 ];
