@@ -1,24 +1,31 @@
-From: "michaelpj" <michaelpj@users.noreply.github.com>
+From: "zookatron" <zookatron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Chili sddm theme
-Date: Fri, 05 Apr 2019 16:07:24 +0000
-Message-ID: <59016.rc272652436@nixpkgs.nixlore.dev>
-In-Reply-To: <59016.rc272651791@nixpkgs.nixlore.dev>
-References: <59016@nixpkgs.nixlore.dev> <59016.rc272651791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sublime-merge: init at 1107
+Date: Fri, 05 Apr 2019 16:07:44 +0000
+Message-ID: <58994.rc272652538@nixpkgs.nixlore.dev>
+In-Reply-To: <58994.rc272449097@nixpkgs.nixlore.dev>
+References: <58994@nixpkgs.nixlore.dev> <58994.rc272449097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59016#discussion_r272652436
-X-GitHub-Login: michaelpj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58994#discussion_r272652538
+X-GitHub-Login: zookatron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/themes/sddm/chili/default.nix b/pkgs/misc/themes/sddm/chili/default.nix
-> @@ -0,0 +1,36 @@
-> +{ stdenv, fetchFromGitHub, qtbase, qtquickcontrols, qtgraphicaleffects }:
+> diff --git a/pkgs/applications/version-management/sublime-merge/common.nix b/pkgs/applications/version-management/sublime-merge/common.nix
+> @@ -0,0 +1,107 @@
+> [...]
 > +
-> +/*
-> +  This derivation installs the chili theme. Use
-> +    `services.xserverdisplayManager.sddm.theme = "chili";`
-> +  to enable the theme.
+> +  installPhase = ''
+> +    mkdir -p "$out/bin"
+> +    makeWrapper "$sublime_merge/sublime_merge" "$out/bin/sublime_merge";
+> +    ln -s "$out/bin/sublime_merge" "$out/bin/smerge";
+> +    mkdir -p "$out/share/applications"
+> +    substitute "$sublime_merge/sublime_merge.desktop" "$out/share/applications/sublime_merge.desktop" --replace "$sublime_merge/sublime_merge" "$out/bin/sublime_merge"
+> +    for iconSize in $(ls "$sublime_merge/Icon"); do
 
-TBH it would probably be better to teach the sddm module a `themePackages` option rather than relying on installing it system-wide, but that's another kettle of fish.
+Thanks for the feedback, I've fixed this.
+
+Can you help me understand why it is good to avoid using ls? Doesn't it have reliable behavior, especially in a consistent environment like stdenv?
+
+By the way I ended up using `$(basename $directory)` instead of `''${directory##*/}` because I am more familiar with it. Could you point me to some documentation where I can learn more about the `##*/` shell construct? I'm having trouble finding anything that describes how that works.
