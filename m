@@ -1,34 +1,35 @@
-From: "Ivan Kozik" <ivan@ludios.org>
+From: "ctheune" <ctheune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] chromium: fix sha256 for 72.0.3626.121
-Date: Fri, 05 Apr 2019 08:58:19 +0000
-Message-ID: <58999.patch.7e34b17aef18@nixpkgs.nixlore.dev>
-In-Reply-To: <58999@nixpkgs.nixlore.dev>
-References: <58999@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gettext: apply patch for CVE 2018-18751 (backport 18.09)
+Date: Fri, 05 Apr 2019 09:01:38 +0000
+Message-ID: <59000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58999/commits/7e34b17aef1836f82767050cd4fdabd4f0b53a84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59000
 X-GitHub-Login: ctheune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The sha256 was previously unchanged from 72.0.3626.119
+Re-include an older automake (1.15) because that's explicitly depended upon.
 
-(cherry picked from commit 2129c6ec057af413e5b3682be84a0b5ec3750fa6)
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- .../applications/networking/browsers/chromium/upstream-info.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index 804702b08d54..322f75d9e789 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -11,7 +11,7 @@
-     version = "74.0.3717.0";
-   };
-   stable = {
--    sha256 = "0ylig933xzn6c0018nxq95xhl0wkxcm95fdiy2c7s4a4h3hkr5dk";
-+    sha256 = "07xwmlvmzfga61nrimqmzl7s29jb4kc94nkzwwlb7sh6nr55a7jc";
-     sha256bin64 = "1jdj2jp4jvzi5a24dm56ls5kx6xpiiv98yx4si9z19lm5srrji8j";
-     version = "72.0.3626.121";
-   };
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59000
+base-commit: 4aebf787b8dbe8eb844df89d067826d7f0362447
