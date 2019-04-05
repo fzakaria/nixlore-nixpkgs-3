@@ -1,36 +1,39 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "Andreas Wiese" <aw-github@meterriblecrew.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] ghc843: dont add -liconv to flags
-Date: Fri, 05 Apr 2019 08:57:59 +0000
-Message-ID: <58999.patch.3e02e7f49bf1@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] gogs: 0.11.53 -> 0.11.86 (#56838)
+Date: Fri, 05 Apr 2019 08:58:00 +0000
+Message-ID: <58999.patch.95fed28ac372@nixpkgs.nixlore.dev>
 In-Reply-To: <58999@nixpkgs.nixlore.dev>
 References: <58999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58999/commits/3e02e7f49bf1213a3f283e362f7c727fd07b964b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58999/commits/95fed28ac372c61eb83c87ad97c24b0f957827bf
 X-GitHub-Login: ctheune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don’t add -liconv to LDFLAGS automatically so that GHC will add it
-itself.
-
-This was previously done in other compilers but this one is missing it.
+This release especially addresses CVE-2018-20303.
 ---
- pkgs/development/compilers/ghc/8.4.3.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/applications/version-management/gogs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/ghc/8.4.3.nix b/pkgs/development/compilers/ghc/8.4.3.nix
-index e43f9a57d0a4..66ad196758bb 100644
---- a/pkgs/development/compilers/ghc/8.4.3.nix
-+++ b/pkgs/development/compilers/ghc/8.4.3.nix
-@@ -182,6 +182,9 @@ stdenv.mkDerivation (rec {
-   # Make sure we never relax`$PATH` and hooks support for compatability.
-   strictDeps = true;
+diff --git a/pkgs/applications/version-management/gogs/default.nix b/pkgs/applications/version-management/gogs/default.nix
+index 25f7be37e1ee..0b63a8f21985 100644
+--- a/pkgs/applications/version-management/gogs/default.nix
++++ b/pkgs/applications/version-management/gogs/default.nix
+@@ -7,13 +7,13 @@ with stdenv.lib;
  
-+  # Don’t add -liconv to LDFLAGS automatically so that GHC will add it itself.
-+  dontAddExtraLibs = true;
-+
-   nativeBuildInputs = [
-     perl autoconf automake m4 python3
-     ghc bootPkgs.alex bootPkgs.happy bootPkgs.hscolour
+ buildGoPackage rec {
+   name = "gogs-${version}";
+-  version = "0.11.53";
++  version = "0.11.86";
+ 
+   src = fetchFromGitHub {
+     owner = "gogs";
+     repo = "gogs";
+     rev = "v${version}";
+-    sha256 = "1icm4bawyic4ivzyspqc6qjv882gil8j923zrbylw3i4ifhlcdhd";
++    sha256 = "0l8mwy0cyy3cdxqinf8ydb35kf7c8pj09xrhpr7rr7lldnvczabw";
+   };
+ 
+   patches = [ ./static-root-path.patch ];
