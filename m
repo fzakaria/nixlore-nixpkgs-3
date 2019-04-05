@@ -1,27 +1,26 @@
-From: "loewenheim" <loewenheim@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vdirsyncerStable: init at 0.16.7
-Date: Fri, 05 Apr 2019 18:47:05 +0000
-Message-ID: <59010.rc272704274@nixpkgs.nixlore.dev>
-In-Reply-To: <59010.rc272614256@nixpkgs.nixlore.dev>
-References: <59010@nixpkgs.nixlore.dev> <59010.rc272614256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpv: patch libarchive locale handling
+Date: Fri, 05 Apr 2019 19:06:13 +0000
+Message-ID: <58993.rc272710043@nixpkgs.nixlore.dev>
+In-Reply-To: <58993.patch.5f5dc7ee69c1@nixpkgs.nixlore.dev>
+References: <58993@nixpkgs.nixlore.dev> <58993.patch.5f5dc7ee69c1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59010#discussion_r272704274
-X-GitHub-Login: loewenheim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58993#discussion_r272710043
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/vdirsyncer/stable.nix b/pkgs/tools/misc/vdirsyncer/stable.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +  '';
-> +
-> +  meta = with lib; {
-> +    homepage = https://github.com/pimutils/vdirsyncer;
-> +    description = "Synchronize calendars and contacts";
-> +    platforms = platforms.all;
-> +    license = licenses.mit;
-> +  };
+> diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
+> @@ -105,6 +105,22 @@ in stdenv.mkDerivation rec {
+>      sha256 = "138921kx8g6qprim558xin09xximjhsj9ss8b71ifg2m6kclym8m";
+>    };
+>  
+> +  # Upstream currently relies on the system having a "C.UTF-8" locale for
+> +  # libarchive, which NixOS does not have. This causes issues with at least
+> +  # playback from zip files. There is currently a pull request open (6348) that
 
-In that case, should I just add myself to the maintainer list?
+```suggestion
+  # playback from zip files. There is currently a pull request open (6438) that
+```
