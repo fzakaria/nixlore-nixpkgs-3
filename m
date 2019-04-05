@@ -1,101 +1,95 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/31] deepin.deepin-mutter: 3.20.35 -> 3.20.38
-Date: Fri, 05 Apr 2019 00:40:35 +0000
-Message-ID: <58988.patch.e87f02a5a85b@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/31] deepin.deepin-wm: 1.9.34 -> 1.9.37
+Date: Fri, 05 Apr 2019 00:40:36 +0000
+Message-ID: <58988.patch.932a90fd4c08@nixpkgs.nixlore.dev>
 In-Reply-To: <58988@nixpkgs.nixlore.dev>
 References: <58988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58988/commits/e87f02a5a85bbbba956888a8b5017b40579c0bc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58988/commits/932a90fd4c08d269f0ce238d59a6f9421db5bd70
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8c80fca3e7a3d043f465c9b82b1db4bdac354529)
+(cherry picked from commit 4846803904b83d87b9c0d3191220ccb38b6c4f9f)
 ---
- .../desktops/deepin/deepin-mutter/default.nix | 41 +++++++++++--------
- 1 file changed, 25 insertions(+), 16 deletions(-)
+ pkgs/desktops/deepin/deepin-wm/default.nix | 38 +++++++++++++---------
+ 1 file changed, 22 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/desktops/deepin/deepin-mutter/default.nix b/pkgs/desktops/deepin/deepin-mutter/default.nix
-index be845d3c6bac..fc26440a3ef1 100644
---- a/pkgs/desktops/deepin/deepin-mutter/default.nix
-+++ b/pkgs/desktops/deepin/deepin-mutter/default.nix
-@@ -1,17 +1,19 @@
--{ stdenv, fetchFromGitHub, pkgconfig, intltool, libtool, gnome3, xorg,
--  libcanberra-gtk3, upower, xkeyboard_config, libxkbcommon,
--  libstartup_notification, libinput, cogl, clutter, systemd, deepin }:
-+{ stdenv, fetchFromGitHub, pkgconfig, intltool, libtool, gnome3, gtk3,
-+  xorg, libcanberra-gtk3, upower, xkeyboard_config, libxkbcommon,
-+  libstartup_notification, libinput, libgudev, cogl, clutter, systemd,
-+  gsettings-desktop-schemas, deepin-desktop-schemas, wrapGAppsHook,
-+  deepin }:
+diff --git a/pkgs/desktops/deepin/deepin-wm/default.nix b/pkgs/desktops/deepin/deepin-wm/default.nix
+index ea2f06aae607..d1ae0557aaa7 100644
+--- a/pkgs/desktops/deepin/deepin-wm/default.nix
++++ b/pkgs/desktops/deepin/deepin-wm/default.nix
+@@ -1,49 +1,55 @@
+ { stdenv, fetchFromGitHub, pkgconfig, intltool, libtool, vala, gnome3,
+-  bamf, clutter-gtk, pantheon, libcanberra-gtk3, libwnck3,
+-  deepin-mutter, deepin-wallpapers, deepin-desktop-schemas,
+-  hicolor-icon-theme, deepin }:
++  bamf, clutter-gtk, pantheon, libgee, libcanberra-gtk3, libwnck3,
++  deepin-menu, deepin-mutter, deepin-wallpapers,
++  deepin-desktop-schemas, wrapGAppsHook, deepin }:
  
  stdenv.mkDerivation rec {
    name = "${pname}-${version}";
-   pname = "deepin-mutter";
--  version = "3.20.35";
-+  version = "3.20.38";
+   pname = "deepin-wm";
+-  version = "1.9.34";
++  version = "1.9.37";
  
    src = fetchFromGitHub {
      owner = "linuxdeepin";
      repo = pname;
      rev = version;
--    sha256 = "0mwk06kgw8qp8rg1j6px1zlya4x5rr9llax0qks59j56b3m9yim7";
-+    sha256 = "1aq7606sgn2c6n8wfgxdryw3lprc4va0zjc0r65798w5656fdi31";
+-    sha256 = "13hydcalifdc6723k8l4pk905y9sxic5x1fqww0fyx7j6b3hm13f";
++    sha256 = "1xd2x0kyav2cxnk0bybl7lrmak1r2468slxz5a6anrdriw9l10gi";
    };
  
    nativeBuildInputs = [
-@@ -19,27 +21,32 @@ stdenv.mkDerivation rec {
+     pkgconfig
      intltool
      libtool
-     gnome3.gnome-common
+-    gnome3.gnome-common
+     vala
++    gnome3.gnome-common
 +    wrapGAppsHook
 +    deepin.setupHook
    ];
  
    buildInputs = [
--    gnome3.gtk
-+    clutter
-+    cogl
+-    gnome3.gnome-desktop
+-    gnome3.libgee
+     bamf
+     clutter-gtk
+-    pantheon.granite
+-    libcanberra-gtk3
+-    libwnck3
 +    deepin-desktop-schemas
-     gnome3.gnome-desktop
--    gnome3.gsettings-desktop-schemas
--    gnome3.libgudev
-     gnome3.zenity
--    upower
--    xorg.libxkbfile
--    libxkbcommon
-+    gsettings-desktop-schemas
-+    gtk3
-     libcanberra-gtk3
--    libstartup_notification
-+    libgudev
-     libinput
--    xkeyboard_config
--    cogl
--    clutter
-+    libstartup_notification
-+    libxkbcommon
-     systemd
-+    upower
-+    xkeyboard_config
-+    xorg.libxkbfile
++    deepin-menu
+     deepin-mutter
+     deepin-wallpapers
+-    deepin-desktop-schemas
+-    hicolor-icon-theme
++    gnome3.gnome-desktop
++    libcanberra-gtk3
++    libgee
++    libwnck3
++    pantheon.granite
    ];
  
--  enableParallelBuilding = true;
-+  postPatch = ''
+   postPatch = ''
+-    sed -i src/Background/BackgroundSource.vala \
+-      -e 's;/usr/share/backgrounds/default_background.jpg;${deepin-wallpapers}/share/backgrounds/deepin/desktop.jpg;'
 +    searchHardCodedPaths
-+  '';
- 
-   configureFlags = [
-     "--enable-native-backend"
-@@ -50,6 +57,8 @@ stdenv.mkDerivation rec {
-     NOCONFIGURE=1 ./autogen.sh
++    fixPath ${deepin-wallpapers} /usr/share/backgrounds src/Background/BackgroundSource.vala
++    # fix background path
++    sed -i 's|default_background.jpg|deepin/desktop.jpg|' src/Background/BackgroundSource.vala
    '';
  
-+  enableParallelBuilding = true;
++  NIX_CFLAGS_COMPILE = "-DWNCK_I_KNOW_THIS_IS_UNSTABLE";
 +
-   passthru.updateScript = deepin.updateScript { inherit name; };
+   preConfigure = ''
+-    ./autogen.sh
++    NOCONFIGURE=1 ./autogen.sh
+   '';
  
-   meta = with stdenv.lib; {
+   enableParallelBuilding = true;
