@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnetPackages.FsLexYaccRuntime: init at 6.1.0
-Date: Fri, 05 Apr 2019 18:05:50 +0000
-Message-ID: <58559.merged.1554487550@nixpkgs.nixlore.dev>
-In-Reply-To: <58559@nixpkgs.nixlore.dev>
-References: <58559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gettext: apply patch for CVE 2018-18751
+Date: Fri, 05 Apr 2019 18:11:15 +0000
+Message-ID: <58997.merged.1554487875@nixpkgs.nixlore.dev>
+In-Reply-To: <58997@nixpkgs.nixlore.dev>
+References: <58997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58559
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58997
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 014196b7dbcbccc1b4771b87d013d7b2f39bada2.
+Merged into staging-next as f93e17647527410a75af8d920ab2fafc43b59e3e.
