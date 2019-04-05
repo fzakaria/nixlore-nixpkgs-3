@@ -1,35 +1,32 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Meson: don't set CC and CXX
-Date: Fri, 05 Apr 2019 21:17:09 +0000
-Message-ID: <59041@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_meson:_don=E2=80=99t_set_CC_and_CXX_in_meson_build?=
+Date: Fri, 05 Apr 2019 21:17:10 +0000
+Message-ID: <59041.patch.e7360f0fd088@nixpkgs.nixlore.dev>
+In-Reply-To: <59041@nixpkgs.nixlore.dev>
+References: <59041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59041/commits/e7360f0fd08800705d0aab3c0c68e857d01f778b
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 These are set by the stdenv. Maybe fixes #58831.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/build-managers/meson/setup-hook.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59041
-base-commit: 95ce16a7c41b7457872bd44efececd238878cc79
+diff --git a/pkgs/development/tools/build-managers/meson/setup-hook.sh b/pkgs/development/tools/build-managers/meson/setup-hook.sh
+index 06375c1528e0..7fbf424e71f2 100644
+--- a/pkgs/development/tools/build-managers/meson/setup-hook.sh
++++ b/pkgs/development/tools/build-managers/meson/setup-hook.sh
+@@ -24,7 +24,7 @@ mesonConfigurePhase() {
+ 
+     echo "meson flags: $mesonFlags ${mesonFlagsArray[@]}"
+ 
+-    CC=@cc@/bin/cc CXX=@cc@/bin/c++ meson build $mesonFlags "${mesonFlagsArray[@]}"
++    meson build $mesonFlags "${mesonFlagsArray[@]}"
+     cd build
+ 
+     if ! [[ -v enableParallelBuilding ]]; then
