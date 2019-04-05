@@ -1,16 +1,24 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "bb010g" <bb010g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.pylast: 3.0.0 -> 3.1.0
-Date: Fri, 05 Apr 2019 20:33:11 +0000
-Message-ID: <58826.c480413153@nixpkgs.nixlore.dev>
-In-Reply-To: <58826@nixpkgs.nixlore.dev>
-References: <58826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpv: patch libarchive locale handling
+Date: Fri, 05 Apr 2019 20:34:11 +0000
+Message-ID: <58993.rc272735130@nixpkgs.nixlore.dev>
+In-Reply-To: <58993.rc272710043@nixpkgs.nixlore.dev>
+References: <58993@nixpkgs.nixlore.dev> <58993.rc272710043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58826#issuecomment-480413153
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58993#discussion_r272735130
+X-GitHub-Login: bb010g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the link to the compare changes in the changelog was wrong
-https://github.com/pylast/pylast/compare/3.0.0...3.1.0
+> diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
+> @@ -105,6 +105,22 @@ in stdenv.mkDerivation rec {
+>      sha256 = "138921kx8g6qprim558xin09xximjhsj9ss8b71ifg2m6kclym8m";
+>    };
+>  
+> +  # Upstream currently relies on the system having a "C.UTF-8" locale for
+> +  # libarchive, which NixOS does not have. This causes issues with at least
+> +  # playback from zip files. There is currently a pull request open (6348) that
+
+derp
