@@ -1,39 +1,38 @@
-From: "Taneb" <Taneb@users.noreply.github.com>
+From: "Nathan van Doorn" <nathan@myrtlesoftware.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gramps: fix build
-Date: Fri, 05 Apr 2019 09:30:56 +0000
-Message-ID: <59001@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gramps: fix build
+Date: Fri, 05 Apr 2019 09:30:57 +0000
+Message-ID: <59001.patch.e1caae0a724d@nixpkgs.nixlore.dev>
+In-Reply-To: <59001@nixpkgs.nixlore.dev>
+References: <59001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59001/commits/e1caae0a724d6757872df14516bb678b964528d0
 X-GitHub-Login: Taneb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This was failing on `master` and `19.03`
-
-Connected to https://github.com/NixOS/nixpkgs/issues/56826
-
-See https://hydra.nixos.org/build/91520126
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/gramps/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59001
-base-commit: 9fa17c5957a2bf161b659f5c6cd7b160e1826e06
+diff --git a/pkgs/applications/misc/gramps/default.nix b/pkgs/applications/misc/gramps/default.nix
+index db18ff73412c..e9026ded4702 100644
+--- a/pkgs/applications/misc/gramps/default.nix
++++ b/pkgs/applications/misc/gramps/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchFromGitHub, gtk3, pythonPackages, intltool, gnome3,
+-  pango, gobject-introspection, wrapGAppsHook,
++  pango, gobject-introspection, wrapGAppsHook, gettext,
+ # Optional packages:
+  enableOSM ? true, osm-gps-map,
+  enableGraphviz ? true, graphviz,
+@@ -12,7 +12,7 @@ in buildPythonApplication rec {
+   version = "5.0.1";
+   name = "gramps-${version}";
+ 
+-  nativeBuildInputs = [ wrapGAppsHook ];
++  nativeBuildInputs = [ wrapGAppsHook gettext ];
+   buildInputs = [ intltool gtk3 gobject-introspection pango gnome3.gexiv2 ] 
+     # Map support
+     ++ stdenv.lib.optional enableOSM osm-gps-map
