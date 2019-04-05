@@ -1,23 +1,25 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "tadeokondrak" <tadeokondrak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sublime-merge: init at 1107
-Date: Fri, 05 Apr 2019 05:38:19 +0000
-Message-ID: <58994.r223098039@nixpkgs.nixlore.dev>
-In-Reply-To: <58994@nixpkgs.nixlore.dev>
-References: <58994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasm-pack: init at 0.8.1
+Date: Fri, 05 Apr 2019 05:39:03 +0000
+Message-ID: <58644.rc272449688@nixpkgs.nixlore.dev>
+In-Reply-To: <58644.patch.419b7c6bbd0a@nixpkgs.nixlore.dev>
+References: <58644@nixpkgs.nixlore.dev> <58644.patch.419b7c6bbd0a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58994#pullrequestreview-223098039
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58644#discussion_r272449688
+X-GitHub-Login: tadeokondrak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/tools/wasm-pack/default.nix b/pkgs/development/tools/wasm-pack/default.nix
+> @@ -0,0 +1,29 @@
+> +{ stdenv, fetchFromGitHub, rustPlatform, pkgconfig, openssl }:
+> +
+> +rustPlatform.buildRustPackage rec {
+> +  name = "wasm-pack-${version}";
+> +  version = "v0.8.0";
 
-Looks good, left a few comments.
-
-Also you should add yourself to the maintainers list in a separate commit like
+```suggestion
+  version = "0.8.0";
 ```
-maintainers: add zookatron
-```
-and before the package init
