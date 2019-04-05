@@ -1,27 +1,27 @@
-From: "zookatron" <zookatron@users.noreply.github.com>
+From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sublime-merge: init at 1107
-Date: Fri, 05 Apr 2019 16:03:06 +0000
-Message-ID: <58994.rc272650927@nixpkgs.nixlore.dev>
-In-Reply-To: <58994.rc272446991@nixpkgs.nixlore.dev>
-References: <58994@nixpkgs.nixlore.dev> <58994.rc272446991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Chili sddm theme
+Date: Fri, 05 Apr 2019 16:04:08 +0000
+Message-ID: <59016.rc272651301@nixpkgs.nixlore.dev>
+In-Reply-To: <59016@nixpkgs.nixlore.dev>
+References: <59016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58994#discussion_r272650927
-X-GitHub-Login: zookatron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59016#discussion_r272651301
+X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/sublime-merge/common.nix b/pkgs/applications/version-management/sublime-merge/common.nix
-> @@ -0,0 +1,107 @@
+> diff --git a/pkgs/misc/themes/sddm/chili/default.nix b/pkgs/misc/themes/sddm/chili/default.nix
+> @@ -0,0 +1,36 @@
 > [...]
-> +      wrapProgram $out/sublime_merge \
-> +        --set LD_PRELOAD "${libredirect}/lib/libredirect.so" \
-> +        --set NIX_REDIRECTS ${builtins.concatStringsSep ":" redirects} \
-> +        "''${gappsWrapperArgs[@]}"
-> +    '';
+> +  src = fetchFromGitHub {
+> +    owner = "MarianArlt";
+> +    repo = "sddm-chili";
+> +    rev = "${version}";
+> +    sha256 = "036fxsa7m8ymmp3p40z671z163y6fcsa9a641lrxdrw225ssq5f3";
 > +  };
-> +in stdenv.mkDerivation {
-> +  name = "sublime-merge-${buildVersion}";
+> +
+> +  buildInputs = [ qtbase qtquickcontrols qtgraphicaleffects ];
 
-Hi @tadeokondrak, thanks for the feedback. I was having trouble finding documentation on exactly when to use `pname` vs `name`. Am I correct in understanding that you should use `pname` when you have a separate `version` attribute and `name` when the version is part of the name?
+These don't actually seem to do anything - afaict there is no build for this derivation?
