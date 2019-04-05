@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "bb010g" <bb010g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mpv: patch libarchive locale handling
-Date: Fri, 05 Apr 2019 04:38:28 +0000
-Message-ID: <58993.rc272442275@nixpkgs.nixlore.dev>
-In-Reply-To: <58993.patch.5f5dc7ee69c1@nixpkgs.nixlore.dev>
-References: <58993@nixpkgs.nixlore.dev> <58993.patch.5f5dc7ee69c1@nixpkgs.nixlore.dev>
+Date: Fri, 05 Apr 2019 04:42:32 +0000
+Message-ID: <58993.rc272442776@nixpkgs.nixlore.dev>
+In-Reply-To: <58993.rc272442275@nixpkgs.nixlore.dev>
+References: <58993@nixpkgs.nixlore.dev> <58993.rc272442275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58993#discussion_r272442275
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58993#discussion_r272442776
+X-GitHub-Login: bb010g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,8 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  patches = optional archiveSupport (fetchpatch {
 > +    url = "https://patch-diff.githubusercontent.com/raw/mpv-player/mpv/pull/6438.patch";
 
-```suggestion
-    url = "https://github.com/mpv-player/mpv/commit/4b2f25822a70d82afe48aeb9e2c68ccd7aa8c86c.patch";
-```
-
-Pretty sure PR diffs aren't stable until they're merged.
+Fair enough; I was basing this off of other `patch-diff` usages found while grepping around for fetchpatch / GitHub commit diffs before submitting this and thought it might have become preferred.
