@@ -1,15 +1,15 @@
-From: "Shou" <Shou@users.noreply.github.com>
+From: "tadeokondrak" <tadeokondrak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Adding the sed replacement sd, written in rust
-Date: Tue, 02 Apr 2019 21:46:45 +0000
-Message-ID: <54761.c479218084@nixpkgs.nixlore.dev>
-In-Reply-To: <54761@nixpkgs.nixlore.dev>
-References: <54761@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: lldb-vscode
+Date: Fri, 05 Apr 2019 05:14:58 +0000
+Message-ID: <54563.c480150881@nixpkgs.nixlore.dev>
+In-Reply-To: <54563@nixpkgs.nixlore.dev>
+References: <54563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54761#issuecomment-479218084
-X-GitHub-Login: Shou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54563#issuecomment-480150881
+X-GitHub-Login: tadeokondrak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder if `pkgs/tools/text` would be a better place? That's where `ripgrep`, `gnused`, `the_silver_searcher` is.
+added!
