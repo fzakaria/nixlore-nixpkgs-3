@@ -1,15 +1,27 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "feijoas" <feijoas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] herwig: 7.1.4 -> 7.1.5
-Date: Fri, 05 Apr 2019 16:09:56 +0000
-Message-ID: <58992.merged.1554480596@nixpkgs.nixlore.dev>
-In-Reply-To: <58992@nixpkgs.nixlore.dev>
-References: <58992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Chili sddm theme
+Date: Fri, 05 Apr 2019 16:15:36 +0000
+Message-ID: <59016.rc272655274@nixpkgs.nixlore.dev>
+In-Reply-To: <59016.rc272651301@nixpkgs.nixlore.dev>
+References: <59016@nixpkgs.nixlore.dev> <59016.rc272651301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58992
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59016#discussion_r272655274
+X-GitHub-Login: feijoas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 058f9fa78a261cbaf193d570e21c0216ef44193a.
+> diff --git a/pkgs/misc/themes/sddm/chili/default.nix b/pkgs/misc/themes/sddm/chili/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "MarianArlt";
+> +    repo = "sddm-chili";
+> +    rev = "${version}";
+> +    sha256 = "036fxsa7m8ymmp3p40z671z163y6fcsa9a641lrxdrw225ssq5f3";
+> +  };
+> +
+> +  buildInputs = [ qtbase qtquickcontrols qtgraphicaleffects ];
+
+Yes, just an unzip. What is the recommended phase to add the qt deps?
