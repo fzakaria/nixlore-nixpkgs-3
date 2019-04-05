@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.purescript fails to build
-Date: Thu, 04 Apr 2019 13:34:01 +0000
-Message-ID: <56025.closed.1554384841@nixpkgs.nixlore.dev>
-In-Reply-To: <56025@nixpkgs.nixlore.dev>
-References: <56025@nixpkgs.nixlore.dev>
+Subject: Re: ethereum parity is too old to sync
+Date: Fri, 05 Apr 2019 12:03:37 +0000
+Message-ID: <55984.c480250736@nixpkgs.nixlore.dev>
+In-Reply-To: <55984@nixpkgs.nixlore.dev>
+References: <55984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56025
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55984#issuecomment-480250736
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@thedavidmeister the version has been updated in the upcoming [19.03 release](https://github.com/NixOS/nixpkgs/tree/release-19.03/pkgs/applications/altcoins/parity).
+
+I think this can be closed?
