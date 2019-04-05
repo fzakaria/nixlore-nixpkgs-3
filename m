@@ -1,18 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] Gnome 3.32
-Date: Fri, 05 Apr 2019 10:05:57 +0000
-Message-ID: <57027.c480220878@nixpkgs.nixlore.dev>
+Date: Fri, 05 Apr 2019 10:07:05 +0000
+Message-ID: <57027.c480221202@nixpkgs.nixlore.dev>
 In-Reply-To: <57027@nixpkgs.nixlore.dev>
 References: <57027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57027#issuecomment-480220878
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57027#issuecomment-480221202
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> * most of the deepin stuff is due to this
-> * [ ]  [`deepin.dd-api`](https://hydra.nixos.org/build/90676346) actually fails the build (this happened last upgrade too)
-
-This should build now.
+@romildo Can you point to a commit that fixed this?
