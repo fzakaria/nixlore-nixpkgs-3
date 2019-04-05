@@ -1,60 +1,39 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/31] deepin.go-gir-generator: 1.1.0 -> 2.0.0
-Date: Fri, 05 Apr 2019 00:40:40 +0000
-Message-ID: <58988.patch.524cf2e1a88c@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/31] deepin.dtkwidget: 2.0.9.15 -> 2.0.10
+Date: Fri, 05 Apr 2019 00:40:41 +0000
+Message-ID: <58988.patch.370c51f409c3@nixpkgs.nixlore.dev>
 In-Reply-To: <58988@nixpkgs.nixlore.dev>
 References: <58988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58988/commits/524cf2e1a88c5b42a6a09331093d478a7a610d9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58988/commits/370c51f409c31dc4d31d9243b6c5410c9a04297b
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0d065db91bcaf52f0cd535af8103732f350d49b2)
+(cherry picked from commit 52b8a8591b2d36b1981ec71e440060a90ddbe13c)
 ---
- .../desktops/deepin/go-gir-generator/default.nix | 16 ++++------------
- 1 file changed, 4 insertions(+), 12 deletions(-)
+ pkgs/desktops/deepin/dtkwidget/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/deepin/go-gir-generator/default.nix b/pkgs/desktops/deepin/go-gir-generator/default.nix
-index d33837b21c31..03c906585e3d 100644
---- a/pkgs/desktops/deepin/go-gir-generator/default.nix
-+++ b/pkgs/desktops/deepin/go-gir-generator/default.nix
-@@ -4,23 +4,15 @@
+diff --git a/pkgs/desktops/deepin/dtkwidget/default.nix b/pkgs/desktops/deepin/dtkwidget/default.nix
+index b61f31e40ee9..b55a5fbc9fe9 100644
+--- a/pkgs/desktops/deepin/dtkwidget/default.nix
++++ b/pkgs/desktops/deepin/dtkwidget/default.nix
+@@ -5,13 +5,13 @@
  stdenv.mkDerivation rec {
    name = "${pname}-${version}";
-   pname = "go-gir-generator";
--  version = "1.1.0";
-+  version = "2.0.0";
+   pname = "dtkwidget";
+-  version = "2.0.9.10";
++  version = "2.0.10";
  
    src = fetchFromGitHub {
      owner = "linuxdeepin";
      repo = pname;
      rev = version;
--    sha256 = "0grp4ffy3vmlknzmymnxq1spwshff2ylqsw82pj4y2v2fcvnqfvb";
-+    sha256 = "0d93qzp3dlia5d1yxw0rwca76qk3jyamj9xzmk13vzig8zw0jx16";
+-    sha256 = "0757dzy82bfv97b1gzkwa9zx3jzfbap20v3r1h7lkfcfw95410iw";
++    sha256 = "11a7yirfkcj3rq7va9av4m1pr22mq1yx1j9k18xrqv36n0rlbrr6";
    };
  
--  patches = [
--    # fix: dde-api build error with gobject-introspection 1.58+
--    (fetchurl {
--      url = https://github.com/linuxdeepin/go-gir-generator/commit/a7ab229201e28d1be727f5021b3588fa4a1acf5f.patch;
--      sha256 = "13ywalwkjg8wwvd0pvmc2rv1h38airyvimdn9jfb5wis9xm48401";
--    })
--  ];
--
    nativeBuildInputs = [
-     pkgconfig
-     go
-@@ -36,8 +28,8 @@ stdenv.mkDerivation rec {
-   '';
- 
-   makeFlags = [
--    "PREFIX=$(out)"
--    "GOCACHE=off"
-+    "PREFIX=${placeholder ''out''}"
-+    "GOCACHE=$(TMPDIR)/go-cache"
-   ];
- 
-   passthru.updateScript = deepin.updateScript { inherit name; };
