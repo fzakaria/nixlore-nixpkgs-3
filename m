@@ -1,37 +1,43 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "Emmanuel Rosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] Merge #52833: netatalk: 3.1.11 -> 3.1.12 (security)
-Date: Fri, 05 Apr 2019 08:57:11 +0000
-Message-ID: <58999.patch.76811bf69c73@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] luakit: add HTTPS support (#52865)
+Date: Fri, 05 Apr 2019 08:57:12 +0000
+Message-ID: <58999.patch.235487585ede@nixpkgs.nixlore.dev>
 In-Reply-To: <58999@nixpkgs.nixlore.dev>
 References: <58999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58999/commits/76811bf69c73e835d4e9da33fcaec99bbd0b037c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58999/commits/235487585edef271b191ac242be05f4d56f0be0c
 X-GitHub-Login: ctheune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0cf158006bb5cf0cfe9f92b39e184820788b01f7)
+Co-Authored-By: emmanuelrosa <emmanuelrosa@users.noreply.github.com>
+(cherry picked from commit 421dd51ffd1112085012383c070599a0499e9844)
+Fixes #56266.  I briefly re-tested that on 18.09.
 ---
- pkgs/tools/filesystems/netatalk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/browsers/luakit/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/filesystems/netatalk/default.nix b/pkgs/tools/filesystems/netatalk/default.nix
-index 797ce40a561f..42889714e924 100644
---- a/pkgs/tools/filesystems/netatalk/default.nix
-+++ b/pkgs/tools/filesystems/netatalk/default.nix
-@@ -4,11 +4,11 @@
- }:
+diff --git a/pkgs/applications/networking/browsers/luakit/default.nix b/pkgs/applications/networking/browsers/luakit/default.nix
+index 7142ba6140b4..f55d129df21f 100644
+--- a/pkgs/applications/networking/browsers/luakit/default.nix
++++ b/pkgs/applications/networking/browsers/luakit/default.nix
+@@ -1,6 +1,6 @@
+ {stdenv, fetchFromGitHub, pkgconfig, wrapGAppsHook, makeWrapper
+ ,help2man, lua5, luafilesystem, luajit, sqlite
+-,webkitgtk, gtk3, gst_all_1}:
++,webkitgtk, gtk3, gst_all_1, glib-networking}:
  
- stdenv.mkDerivation rec{
--  name = "netatalk-3.1.11";
-+  name = "netatalk-3.1.12";
+ let
+   lualibs = [luafilesystem];
+@@ -27,7 +27,8 @@ in stdenv.mkDerivation rec {
+     gst_all_1.gstreamer gst_all_1.gst-plugins-base
+     gst_all_1.gst-plugins-good gst_all_1.gst-plugins-bad gst_all_1.gst-plugins-ugly
+     gst_all_1.gst-libav
+-                ];
++    glib-networking # TLS support
++  ];
  
-   src = fetchurl {
-     url = "mirror://sourceforge/netatalk/netatalk/${name}.tar.bz2";
--    sha256 = "3434472ba96d3bbe3b024274438daad83b784ced720f7662a4c1d0a1078799a6";
-+    sha256 = "1ld5mnz88ixic21m6f0xcgf8v6qm08j6xabh1dzfj6x47lxghq0m";
-   };
- 
-   patches = [
+   postPatch =
+     #Kind of ugly seds here. There must be a better solution.
