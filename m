@@ -1,49 +1,80 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "Bernard Fortz" <bernard.fortz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] gitlab-ee: 11.7.4 -> 11.7.5
-Date: Fri, 05 Apr 2019 08:56:50 +0000
-Message-ID: <58999.patch.185ab27b8a2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] autojump: creates links required by oh-my-zsh for autojump.
+Date: Fri, 05 Apr 2019 08:56:51 +0000
+Message-ID: <58999.patch.1e9c1445763e@nixpkgs.nixlore.dev>
 In-Reply-To: <58999@nixpkgs.nixlore.dev>
 References: <58999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58999/commits/185ab27b8a2ff2c7188bc29d056e46b25dd56218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58999/commits/1e9c1445763ec30fd7f1b1d5d125b93e663a7760
 X-GitHub-Login: ctheune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f4a7c16bd90017c525958236705ca5154c2bbc8b)
----
- .../applications/version-management/gitlab/data.json | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+The autojump plugin in oh-my-zsh assumes autojump.zsh resides in
+/run/current-system/sw/share/autojump/ but these links are not created
+by default.
 
-diff --git a/pkgs/applications/version-management/gitlab/data.json b/pkgs/applications/version-management/gitlab/data.json
-index 503a7357547b..3298bc167517 100644
---- a/pkgs/applications/version-management/gitlab/data.json
-+++ b/pkgs/applications/version-management/gitlab/data.json
-@@ -15,18 +15,18 @@
-     }
-   },
-   "ee": {
--    "version": "11.7.4",
--    "repo_hash": "0riqww094ylbbwb9mhjpsqhrdpxlcf6rc5p796p7x7f46p31mcjb",
--    "deb_hash": "02hnhhyrm4a3lgwnl399byka2dr5q3pjirki447373270ca93h5i",
--    "deb_url": "https://packages.gitlab.com/gitlab/gitlab-ee/packages/debian/stretch/gitlab-ee_11.7.4-ee.0_amd64.deb/download.deb",
-+    "version": "11.7.5",
-+    "repo_hash": "05dzvqrdgxbzsrf9rbis5m3iic04midx2arxgg3g4f78qfjxzylm",
-+    "deb_hash": "1nfd68vzy3zc6a3xn5lhr83kqv9d7aaxvzv4ca9awcz4va5b33kc",
-+    "deb_url": "https://packages.gitlab.com/gitlab/gitlab-ee/packages/debian/stretch/gitlab-ee_11.7.5-ee.0_amd64.deb/download.deb",
-     "owner": "gitlab-org",
-     "repo": "gitlab-ee",
--    "rev": "v11.7.4-ee",
-+    "rev": "v11.7.5-ee",
-     "passthru": {
-       "GITALY_SERVER_VERSION": "1.12.2",
-       "GITLAB_PAGES_VERSION": "1.3.1",
-       "GITLAB_SHELL_VERSION": "8.4.4",
--      "GITLAB_WORKHORSE_VERSION": "8.0.1"
-+      "GITLAB_WORKHORSE_VERSION": "8.0.2"
-     }
-   }
- }
-\ No newline at end of file
+The new programs.autojump.enable option forces the creation of these
+links.
+
+(cherry picked from commit 0d749e58f7f2c6d5190920906cd8b5b5f4a8f9f4)
+Signed-off-by: Domen Kožar <domen@dev.si>
+---
+ nixos/modules/module-list.nix       |  1 +
+ nixos/modules/programs/autojump.nix | 33 +++++++++++++++++++++++++++++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 nixos/modules/programs/autojump.nix
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index cb5e566239a0..58f93d01e903 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -78,6 +78,7 @@
+   ./misc/version.nix
+   ./programs/adb.nix
+   ./programs/atop.nix
++  ./programs/autojump.nix
+   ./programs/bash/bash.nix
+   ./programs/bcc.nix
+   ./programs/blcr.nix
+diff --git a/nixos/modules/programs/autojump.nix b/nixos/modules/programs/autojump.nix
+new file mode 100644
+index 000000000000..229ac212e403
+--- /dev/null
++++ b/nixos/modules/programs/autojump.nix
+@@ -0,0 +1,33 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
++
++let
++
++  cfg = config.programs.autojump;
++
++in
++
++{
++
++  ###### interface
++
++  options = {
++    programs.autojump = {
++
++      enable = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Whether to enable autojump.
++        '';
++      };
++    };
++  }; 
++
++  ###### implementation
++
++  config = mkIf cfg.enable {
++    environment.pathsToLink = [ "/share/autojump" ];
++  };
++}
