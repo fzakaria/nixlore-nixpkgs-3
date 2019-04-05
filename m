@@ -1,38 +1,33 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zsh-autosuggestions: 0.5.0 -> 0.5.1
-Date: Fri, 05 Apr 2019 20:48:10 +0000
-Message-ID: <59037.patch.cceecc9bdcee@nixpkgs.nixlore.dev>
-In-Reply-To: <59037@nixpkgs.nixlore.dev>
-References: <59037@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] deepin.dde-network-utils: init at 0.1.2
+Date: Fri, 05 Apr 2019 21:01:33 +0000
+Message-ID: <59038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59037/commits/cceecc9bdceeea1b17be7b7fc3f88899ef05663b
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59038
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/zsh/zsh-autosuggestions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/shells/zsh/zsh-autosuggestions/default.nix b/pkgs/shells/zsh/zsh-autosuggestions/default.nix
-index cc7cf8fbb5e7..c9eec01d0b78 100644
---- a/pkgs/shells/zsh/zsh-autosuggestions/default.nix
-+++ b/pkgs/shells/zsh/zsh-autosuggestions/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "zsh-autosuggestions-${version}";
--  version = "0.5.0";
-+  version = "0.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "zsh-users";
-     repo = "zsh-autosuggestions";
-     rev = "v${version}";
--    sha256 = "19qkg4b2flvnp2l0cbkl4qbrnl8d3lym2mmh1mx9nmjd7b81r3pf";
-+    sha256 = "0l5n4bjalz2nmbf50j56aq82r2lc784l21n3k5fx2khxckdb89p2";
-   };
- 
-   buildInputs = [ zsh ];
+Add `dde-network-utils` to nixpkgs.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59038
+base-commit: ca494bf6c3881124ced632f7b4072e8d1cee0bd3
