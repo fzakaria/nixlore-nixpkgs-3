@@ -1,29 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sublime-merge: init at 1107
-Date: Fri, 05 Apr 2019 05:04:40 +0000
-Message-ID: <58994.rc272445268@nixpkgs.nixlore.dev>
-In-Reply-To: <58994.patch.148119b9a663@nixpkgs.nixlore.dev>
-References: <58994@nixpkgs.nixlore.dev> <58994.patch.148119b9a663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lldb: install vscode plugin; vscode-extensions: add it
+Date: Fri, 05 Apr 2019 05:11:46 +0000
+Message-ID: <58958.merged.1554441106@nixpkgs.nixlore.dev>
+In-Reply-To: <58958@nixpkgs.nixlore.dev>
+References: <58958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58994#discussion_r272445268
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58958
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/sublime-merge/common.nix b/pkgs/applications/version-management/sublime-merge/common.nix
-> @@ -0,0 +1,107 @@
-> [...]
-> +  nativeBuildInputs = [ makeWrapper ];
-> +
-> +  installPhase = ''
-> +    mkdir -p "$out/bin"
-> +    makeWrapper "$sublime_merge/sublime_merge" "$out/bin/sublime_merge";
-> +    ln -s "$out/bin/sublime_merge" "$out/bin/smerge";
-> +    mkdir -p "$out/share/applications"
-> +    substitute "$sublime_merge/sublime_merge.desktop" "$out/share/applications/sublime_merge.desktop" --replace "$sublime_merge/sublime_merge" "$out/bin/sublime_merge"
-
-```suggestion
-    substitute "$sublime_merge/sublime_merge.desktop" "$out/share/applications/sublime_merge.desktop" --replace "/opt/sublime_merge/sublime_merge" "$out/bin/sublime_merge"
-```
+Merged into master as 4585f6d11befd1641832869cb2128dc2eb68efb9.
