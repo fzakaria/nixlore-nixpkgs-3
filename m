@@ -1,44 +1,31 @@
 From: "AesaKamar" <aesa.kamar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] scalafmt: 1.5.1 -> 2.0.0-RC5
-Date: Fri, 05 Apr 2019 02:54:22 +0000
-Message-ID: <58991.patch.c16366d5b9f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Update the website link
+Date: Fri, 05 Apr 2019 02:54:23 +0000
+Message-ID: <58991.patch.e4ef1239dc93@nixpkgs.nixlore.dev>
 In-Reply-To: <58991@nixpkgs.nixlore.dev>
 References: <58991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58991/commits/c16366d5b9f635f8c1a4e273caee0e558b832cd1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58991/commits/e4ef1239dc932c35662b9c1ed34e0b48689f9160
 X-GitHub-Login: AesaKamar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/scalafmt/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/scalafmt/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/tools/scalafmt/default.nix b/pkgs/development/tools/scalafmt/default.nix
-index 40ed7f44d8c3..0181f9317b74 100644
+index 0181f9317b74..db3a2af8f5b5 100644
 --- a/pkgs/development/tools/scalafmt/default.nix
 +++ b/pkgs/development/tools/scalafmt/default.nix
-@@ -2,18 +2,18 @@
+@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
  
- let
-   baseName = "scalafmt";
--  version = "1.5.1";
-+  version = "2.0.0-RC5";
-   deps = stdenv.mkDerivation {
-     name = "${baseName}-deps-${version}";
-     buildCommand = ''
-       export COURSIER_CACHE=$(pwd)
--      ${coursier}/bin/coursier fetch com.geirsson:scalafmt-cli_2.12:${version} > deps
-+      ${coursier}/bin/coursier fetch org.scalameta:scalafmt-cli_2.12:${version} > deps
-       mkdir -p $out/share/java
-       cp $(< deps) $out/share/java/
-     '';
-     outputHashMode = "recursive";
-     outputHashAlgo = "sha256";
--    outputHash     = "15xfys9wdlx3rrqb2ab6qcfngkf6sa8v8q8shh10kk8jrc30g6dk";
-+    outputHash     = "0y2nja4dj3l7f7m9dxr8xwda8vv27dwj090gfsa78a20vq1d3xxw";
+   meta = with stdenv.lib; {
+     description = "Opinionated code formatter for Scala";
+-    homepage = http://scalafmt.org;
++    homepage = http://scalameta.org/scalafmt;
+     license = licenses.asl20;
+     maintainers = [ maintainers.markus1189 ];
    };
- in
- stdenv.mkDerivation rec {
