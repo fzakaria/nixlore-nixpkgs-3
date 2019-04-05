@@ -1,22 +1,19 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] evince: enable all backends
-Date: Fri, 05 Apr 2019 13:04:41 +0000
-Message-ID: <58277.rc272578700@nixpkgs.nixlore.dev>
-In-Reply-To: <58277.rc272568034@nixpkgs.nixlore.dev>
-References: <58277@nixpkgs.nixlore.dev> <58277.rc272568034@nixpkgs.nixlore.dev>
+Date: Fri, 05 Apr 2019 19:33:31 +0000
+Message-ID: <58277.r223444963@nixpkgs.nixlore.dev>
+In-Reply-To: <58277@nixpkgs.nixlore.dev>
+References: <58277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58277#discussion_r272578700
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58277#pullrequestreview-223444963
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-3/core/evince/default.nix b/pkgs/desktops/gnome-3/core/evince/default.nix
-> @@ -20,34 +21,52 @@
->  , libarchive
->  , libsecret
->  , wrapGAppsHook
-> +, gtk-doc
+Approved.
 
-Oops, totally forgot that.
+Looks good, builds and executes locally.
+
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
