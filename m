@@ -1,15 +1,29 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] scalafmt: 1.5.1 -> 2.0.0-RC5
-Date: Fri, 05 Apr 2019 04:46:45 +0000
-Message-ID: <58991.merged.1554439605@nixpkgs.nixlore.dev>
-In-Reply-To: <58991@nixpkgs.nixlore.dev>
-References: <58991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sublime-merge: init at 1107
+Date: Fri, 05 Apr 2019 04:54:35 +0000
+Message-ID: <58994.rc272444216@nixpkgs.nixlore.dev>
+In-Reply-To: <58994.patch.148119b9a663@nixpkgs.nixlore.dev>
+References: <58994@nixpkgs.nixlore.dev> <58994.patch.148119b9a663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58991
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58994#discussion_r272444216
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c37dde61208259f740a83d02fd886dbc972499c.
+> diff --git a/pkgs/applications/version-management/sublime-merge/common.nix b/pkgs/applications/version-management/sublime-merge/common.nix
+> @@ -0,0 +1,107 @@
+> [...]
+> +, pkexecPath ? "/run/wrappers/bin/pkexec", gksuSupport ? false, gksu
+> +, writeScript, common-updater-scripts, curl, gnugrep
+> +}:
+> +
+> +assert gksuSupport -> gksu != null;
+> +
+> +let
+> +  libPath = stdenv.lib.makeLibraryPath [xorg.libX11 glib gtk3 cairo pango];
+
+```suggestion
+  libPath = stdenv.lib.makeLibraryPath [ xorg.libX11 glib gtk3 cairo pango ];
+```
