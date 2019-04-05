@@ -1,21 +1,33 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "ctheune" <ctheune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gettext: apply patch for CVE 2018-18751
-Date: Fri, 05 Apr 2019 08:52:28 +0000
-Message-ID: <58997.rc272497766@nixpkgs.nixlore.dev>
-In-Reply-To: <58997.r223160825@nixpkgs.nixlore.dev>
-References: <58997@nixpkgs.nixlore.dev> <58997.r223160825@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] Gettext security update 18.09
+Date: Fri, 05 Apr 2019 08:56:39 +0000
+Message-ID: <58999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58997#discussion_r272497766
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58999
+X-GitHub-Login: ctheune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gettext/CVE-2018-18751.patch b/pkgs/development/libraries/gettext/CVE-2018-18751.patch
-> @@ -0,0 +1,132 @@
-> +From dce3a16e5e9368245735e29bf498dcd5e3e474a4 Mon Sep 17 00:00:00 2001
+###### Motivation for this change
 
-Instead of embedding the patch in the repo we usually try to keep the repository size lower and fetch it from a remote.
+###### Things done
 
-The raw patch URI for this one seems to be `https://git.savannah.gnu.org/gitweb/?p=gettext.git;a=patch;h=dce3a16e5e9368245735e29bf498dcd5e3e474a4` and should just work with `fetchurl` / `fetchpatch`. (`fetchpatch` probably doesn't work since `gettext` is used somewhere in the stdenv bootstrapping where there is no `fetchpatch` yet IIRC)
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/58999
+base-commit: 2bf0116d34650d4a9607cfd376e60f2be7b238f6
