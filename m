@@ -1,15 +1,27 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs-10_x: 10.15.0 -> 10.15.1
-Date: Sat, 30 Mar 2019 09:50:04 +0000
-Message-ID: <55502.closed.1553939404@nixpkgs.nixlore.dev>
-In-Reply-To: <55502@nixpkgs.nixlore.dev>
-References: <55502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ethminer: init at 0.18.0-rc.0
+Date: Fri, 05 Apr 2019 21:52:49 +0000
+Message-ID: <55422.rc272754915@nixpkgs.nixlore.dev>
+In-Reply-To: <55422.patch.3325773754f8@nixpkgs.nixlore.dev>
+References: <55422@nixpkgs.nixlore.dev> <55422.patch.3325773754f8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55502
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55422#discussion_r272754915
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/nixos/modules/services/misc/ethminer.nix b/nixos/modules/services/misc/ethminer.nix
+> @@ -0,0 +1,114 @@
+> [...]
+> +
+> +      script = ''
+> +        ${pkgs.ethminer}/bin/.ethminer-wrapped \
+> +          --farm-recheck ${toString cfg.recheckInterval} \
+> +          --report-hashrate \
+> +          --${cfg.toolkit} \
+> +          --api-port ${toString cfg.apiPort} \
+> +          --pool stratum1+tcp://${cfg.wallet}@${cfg.pool}:${toString cfg.stratumPort}/${cfg.rig}/${cfg.registerMail}
+
+A `lib.escapeShellArg` should be used here to properly escape special characters
