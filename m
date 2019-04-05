@@ -1,20 +1,27 @@
-From: "bb010g" <bb010g@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpv: patch libarchive locale handling
-Date: Fri, 05 Apr 2019 04:55:30 +0000
-Message-ID: <58993.rc272444298@nixpkgs.nixlore.dev>
-In-Reply-To: <58993.rc272443282@nixpkgs.nixlore.dev>
-References: <58993@nixpkgs.nixlore.dev> <58993.rc272443282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sublime-merge: init at 1107
+Date: Fri, 05 Apr 2019 05:04:15 +0000
+Message-ID: <58994.rc272445216@nixpkgs.nixlore.dev>
+In-Reply-To: <58994.patch.148119b9a663@nixpkgs.nixlore.dev>
+References: <58994@nixpkgs.nixlore.dev> <58994.patch.148119b9a663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58993#discussion_r272444298
-X-GitHub-Login: bb010g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58994#discussion_r272445216
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
-> @@ -105,6 +105,11 @@ in stdenv.mkDerivation rec {
->      sha256 = "138921kx8g6qprim558xin09xximjhsj9ss8b71ifg2m6kclym8m";
->    };
+> diff --git a/pkgs/applications/version-management/sublime-merge/common.nix b/pkgs/applications/version-management/sublime-merge/common.nix
+> @@ -0,0 +1,107 @@
+> [...]
+> +      runHook postBuild
+> +    '';
+> +
+> +    installPhase = ''
+> +      runHook preInstall
+> +
+> +      # Correct sublime_merge.desktop to exec 'sublime_merge' instead of /opt/sublime_merge
+> +      substituteInPlace "sublime_merge.desktop" --replace "/opt/sublime_merge/sublime_merge" "$out/sublime_merge"
 
-Done.
+Why fix this here and then again below?
