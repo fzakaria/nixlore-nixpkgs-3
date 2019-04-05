@@ -1,15 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: amdgpu-pro no longer works on unstable
-Date: Fri, 05 Apr 2019 19:44:17 +0000
-Message-ID: <33619.c480399574@nixpkgs.nixlore.dev>
+Date: Fri, 05 Apr 2019 21:03:21 +0000
+Message-ID: <33619.c480421389@nixpkgs.nixlore.dev>
 In-Reply-To: <33619@nixpkgs.nixlore.dev>
 References: <33619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33619#issuecomment-480399574
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33619#issuecomment-480421389
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On unstable the default kernel is relatively new (4.19), and our current amdgpu-pro won't build against that.  It doesn't build even against 4.14 for me, but it does with 4.9.  I suppose it will be never-ending fight, as apparently AMD can't/won't keep pace and it's a bit under-maintained on NixOS side, too.
+  I  think it is honestly better to just drop `amdgpu-pro` support.  The open source amd drivers are co-maintained by AMD and are well-supported.
+
+Afaik the only difference between the `-pro` driver and the upstream `amdgpu` drm + `mesa` is that it uses a propietory shader compiler.  Given that   AMD is actively working on using `LLVM` for that instead  in their https://github.com/GPUOpen-Drivers/AMDVLK and  https://github.com/RadeonOpenCompute/ROCm projects,it seems like `-pro` seems to have less and less benefits.
+
+I've been planning to package https://github.com/RadeonOpenCompute/ROCm for a while now, such that we can use `OpenCL` on AMD cards.  That would solve the final `-pro` usecase.  I could open a new issue for that to track that.
+
+
+On the other hand; it doesn't hurt to keep the package in nixpkgs, as long as we document somewhere that it's only supported for the LTS kernels which AMD advertises.
