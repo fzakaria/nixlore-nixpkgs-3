@@ -1,56 +1,37 @@
-From: "Andrew Dunham" <andrew@du.nham.ca>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] samba: 4.7.10 -> 4.7.12
-Date: Fri, 05 Apr 2019 08:57:10 +0000
-Message-ID: <58999.patch.3a244e8e3878@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] Merge #52833: netatalk: 3.1.11 -> 3.1.12 (security)
+Date: Fri, 05 Apr 2019 08:57:11 +0000
+Message-ID: <58999.patch.76811bf69c73@nixpkgs.nixlore.dev>
 In-Reply-To: <58999@nixpkgs.nixlore.dev>
 References: <58999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58999/commits/3a244e8e38780bf90164bc6eb71a360085018463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58999/commits/76811bf69c73e835d4e9da33fcaec99bbd0b037c
 X-GitHub-Login: ctheune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version 4.7.12 is a security release.
-
-This fixes a couple of security related issues:
- - https://www.samba.org/samba/security/CVE-2018-14629.html
- - https://www.samba.org/samba/security/CVE-2018-16841.html
- - https://www.samba.org/samba/security/CVE-2018-16851.html
- - https://www.samba.org/samba/security/CVE-2018-16853.html
-
-(cherry picked from commit 2acd0004c17338530766cbe584364b62fd50005a)
+(cherry picked from commit 0cf158006bb5cf0cfe9f92b39e184820788b01f7)
 ---
- pkgs/servers/samba/4.x.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/tools/filesystems/netatalk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
-index 032d2cb0855b..8a6512e82bc2 100644
---- a/pkgs/servers/samba/4.x.nix
-+++ b/pkgs/servers/samba/4.x.nix
-@@ -22,11 +22,11 @@ with lib;
+diff --git a/pkgs/tools/filesystems/netatalk/default.nix b/pkgs/tools/filesystems/netatalk/default.nix
+index 797ce40a561f..42889714e924 100644
+--- a/pkgs/tools/filesystems/netatalk/default.nix
++++ b/pkgs/tools/filesystems/netatalk/default.nix
+@@ -4,11 +4,11 @@
+ }:
  
- stdenv.mkDerivation rec {
-   name = "samba-${version}";
--  version = "4.7.10";
-+  version = "4.7.12";
+ stdenv.mkDerivation rec{
+-  name = "netatalk-3.1.11";
++  name = "netatalk-3.1.12";
  
    src = fetchurl {
-     url = "mirror://samba/pub/samba/stable/${name}.tar.gz";
--    sha256 = "0w5y6a7kiw5ap7hd84yglzk7cjax6lxlszd0wz1sxnmqx4a6hn9l";
-+    sha256 = "0jmg39xigrh48j39r4f1390kmr1p3xbfxzfabln4b0r9qdmki70f";
+     url = "mirror://sourceforge/netatalk/netatalk/${name}.tar.bz2";
+-    sha256 = "3434472ba96d3bbe3b024274438daad83b784ced720f7662a4c1d0a1078799a6";
++    sha256 = "1ld5mnz88ixic21m6f0xcgf8v6qm08j6xabh1dzfj6x47lxghq0m";
    };
  
-   outputs = [ "out" "dev" "man" ];
-@@ -75,7 +75,9 @@ stdenv.mkDerivation rec {
-       "--sysconfdir=/etc"
-       "--localstatedir=/var"
-     ]
--    ++ optional (!enableDomainController) "--without-ad-dc"
-+    ++ [(if enableDomainController
-+         then "--with-experimental-mit-ad-dc"
-+         else "--without-ad-dc")]
-     ++ optionals (!enableLDAP) [ "--without-ldap" "--without-ads" ]
-     ++ optional (!enableAcl) "--without-acl-support"
-     ++ optional (!enablePam) "--without-pam";
+   patches = [
