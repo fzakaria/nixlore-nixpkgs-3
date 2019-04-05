@@ -1,15 +1,15 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tilingnome: init at 2019-01-18
-Date: Fri, 05 Apr 2019 17:28:23 +0000
-Message-ID: <58980.c480357348@nixpkgs.nixlore.dev>
-In-Reply-To: <58980@nixpkgs.nixlore.dev>
-References: <58980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python37Packages.ldap: 3.1.0 -> 3.2.0
+Date: Fri, 05 Apr 2019 17:29:19 +0000
+Message-ID: <58833.merged.1554485359@nixpkgs.nixlore.dev>
+In-Reply-To: <58833@nixpkgs.nixlore.dev>
+References: <58833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58980#issuecomment-480357348
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58833
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does this look good now?
+Merged into master as 24406568e6264c197ed3d5b53475fc29c3a495e8.
