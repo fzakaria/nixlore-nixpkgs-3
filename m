@@ -1,15 +1,15 @@
-From: "jbgi" <jbgi@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add Prometheus 2 service in parallel with 1.x version
-Date: Mon, 25 Mar 2019 13:59:51 +0000
-Message-ID: <49802.c476209652@nixpkgs.nixlore.dev>
-In-Reply-To: <49802@nixpkgs.nixlore.dev>
-References: <49802@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud module: changing config doesn't propagate to the module
+Date: Fri, 05 Apr 2019 07:50:56 +0000
+Message-ID: <49783.c480182036@nixpkgs.nixlore.dev>
+In-Reply-To: <49783@nixpkgs.nixlore.dev>
+References: <49783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49802#issuecomment-476209652
-X-GitHub-Login: jbgi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49783#issuecomment-480182036
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added some more commits in https://github.com/NixOS/nixpkgs/pull/58255 to address the points raised.
+In the light of this issue, what's the correct way to upgrade nextcloud to a new major version? Do I just pull a newer `nixpkgs`, upgrade my system and hope that the systemd job will do the right thing?
