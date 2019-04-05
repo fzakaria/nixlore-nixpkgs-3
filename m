@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python37Packages.shouldbe: 0.1.0 -> 0.1.2
-Date: Fri, 05 Apr 2019 09:07:57 +0000
-Message-ID: <58842.c480204410@nixpkgs.nixlore.dev>
-In-Reply-To: <58842@nixpkgs.nixlore.dev>
-References: <58842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] R: Workaround to make `which` a run-time dependency
+Date: Fri, 05 Apr 2019 09:08:04 +0000
+Message-ID: <58989.r223168997@nixpkgs.nixlore.dev>
+In-Reply-To: <58989@nixpkgs.nixlore.dev>
+References: <58989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58842#issuecomment-480204410
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58989#pullrequestreview-223168997
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python2.pkgs.shouldbe python3.pkgs.shouldbe
+Changes requested.
+
+Please try adding `WHICH=${which}/bin/which` into `configureFlagsArray` to make `R` bake the full path into its binary. That would be a much better solution.
