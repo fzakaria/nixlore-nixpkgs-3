@@ -1,15 +1,24 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curseradio: init at 0.2
-Date: Fri, 05 Apr 2019 20:06:43 +0000
-Message-ID: <58970.c480405848@nixpkgs.nixlore.dev>
-In-Reply-To: <58970@nixpkgs.nixlore.dev>
-References: <58970@nixpkgs.nixlore.dev>
+Subject: Package VSCodium
+Date: Fri, 05 Apr 2019 20:07:08 +0000
+Message-ID: <59028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58970#issuecomment-480405848
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59028
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for reviewing it! ;)
+## Issue description
+Package VSCodium. https://github.com/VSCodium/vscodium
+
+Multiple reasons:
+1. OSS is good. Building from source seems ideologically good.
+
+2. The VSCode binary releases from Microsoft have unfavorable licensing terms: https://github.com/VSCodium/vscodium#why
+
+3. Potentially makes it easier to test unreleased features, and/or do things like used patched versions of Chromium for Wayland, etc.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/59028
