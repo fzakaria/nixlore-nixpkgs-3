@@ -1,15 +1,22 @@
-From: "mmlb" <mmlb@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netperf: remove libsmbios on non-x86
-Date: Fri, 05 Apr 2019 12:40:06 +0000
-Message-ID: <58248.c480260660@nixpkgs.nixlore.dev>
-In-Reply-To: <58248@nixpkgs.nixlore.dev>
-References: <58248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] evince: enable all backends
+Date: Fri, 05 Apr 2019 13:04:15 +0000
+Message-ID: <58277.rc272578550@nixpkgs.nixlore.dev>
+In-Reply-To: <58277.rc272567602@nixpkgs.nixlore.dev>
+References: <58277@nixpkgs.nixlore.dev> <58277.rc272567602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58248#issuecomment-480260660
-X-GitHub-Login: mmlb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58277#discussion_r272578550
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lgtm, but I don't have commit privileges to get this merged... wonder who needs pinging
+> diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
+> @@ -126,6 +126,7 @@ in {
+>      services.dleyna-renderer.enable = mkDefault true;
+>      services.dleyna-server.enable = mkDefault true;
+>      services.gnome3.at-spi2-core.enable = true;
+> +    services.gnome3.evince.enable = true;
+
+Done.
