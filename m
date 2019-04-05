@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Termite: allow users to disable client-side decorations
-Date: Sat, 02 Mar 2019 02:29:35 +0000
-Message-ID: <31906.closed.1551493775@nixpkgs.nixlore.dev>
-In-Reply-To: <31906@nixpkgs.nixlore.dev>
-References: <31906@nixpkgs.nixlore.dev>
+Subject: Re: pidgin: Audio/Voice does not work
+Date: Fri, 05 Apr 2019 10:14:21 +0000
+Message-ID: <32015.c480223207@nixpkgs.nixlore.dev>
+In-Reply-To: <32015@nixpkgs.nixlore.dev>
+References: <32015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31906
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32015#issuecomment-480223207
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@d4g @vcunat  I think i have a fix at https://github.com/NixOS/nixpkgs/pull/59003
