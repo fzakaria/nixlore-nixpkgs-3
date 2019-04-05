@@ -1,15 +1,15 @@
-From: "ctheune" <ctheune@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gettext: apply patch for CVE 2018-18751
-Date: Fri, 05 Apr 2019 09:03:20 +0000
-Message-ID: <58997.c480203119@nixpkgs.nixlore.dev>
-In-Reply-To: <58997@nixpkgs.nixlore.dev>
-References: <58997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python37Packages.shouldbe: 0.1.0 -> 0.1.2
+Date: Fri, 05 Apr 2019 09:07:57 +0000
+Message-ID: <58842.c480204410@nixpkgs.nixlore.dev>
+In-Reply-To: <58842@nixpkgs.nixlore.dev>
+References: <58842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58997#issuecomment-480203119
-X-GitHub-Login: ctheune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58842#issuecomment-480204410
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, I targeted the staging branch for the backport. That's  #59000
+@GrahamcOfBorg build python2.pkgs.shouldbe python3.pkgs.shouldbe
