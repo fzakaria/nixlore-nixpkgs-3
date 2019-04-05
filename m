@@ -1,35 +1,37 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] openssl: 1.0.2q -> 1.0.2r
-Date: Fri, 05 Apr 2019 08:57:24 +0000
-Message-ID: <58999.patch.8c2447fdee1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] pythonPackages.sqlalchemy_migrate: 0.11.0 -> 0.12.0
+Date: Fri, 05 Apr 2019 08:57:25 +0000
+Message-ID: <58999.patch.6e2ba9174e9b@nixpkgs.nixlore.dev>
 In-Reply-To: <58999@nixpkgs.nixlore.dev>
 References: <58999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58999/commits/8c2447fdee1af9310367b1ad7b63aed6217d3445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58999/commits/6e2ba9174e9bd5748cde91214a9489ef937bc3ca
 X-GitHub-Login: ctheune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9c94d7483681cf00bcffa15a6f47845d2be09b68)
-Security fix; from PR #56414.
+(cherry picked from commit 52307dff2572788e79391d766158a5cda52e87cb)
 ---
- pkgs/development/libraries/openssl/default.nix | 4 ++--
+ .../development/python-modules/sqlalchemy-migrate/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index ffd62170d49b..12ebf504aed7 100644
---- a/pkgs/development/libraries/openssl/default.nix
-+++ b/pkgs/development/libraries/openssl/default.nix
-@@ -115,8 +115,8 @@ let
- in {
+diff --git a/pkgs/development/python-modules/sqlalchemy-migrate/default.nix b/pkgs/development/python-modules/sqlalchemy-migrate/default.nix
+index 8a5609c1cd9f..15966ae15bb8 100644
+--- a/pkgs/development/python-modules/sqlalchemy-migrate/default.nix
++++ b/pkgs/development/python-modules/sqlalchemy-migrate/default.nix
+@@ -5,11 +5,11 @@
+ }:
+ buildPythonPackage rec {
+   pname = "sqlalchemy-migrate";
+-  version = "0.11.0";
++  version = "0.12.0";
  
-   openssl_1_0_2 = common {
--    version = "1.0.2q";
--    sha256 = "115nisqy7kazbg6br2wrcra9nphyph1l4dgp563b9cf2rv5wyi2p";
-+    version = "1.0.2r";
-+    sha256 = "1mnh27zf6r1bhm5d9fxqq9slv2gz0d9z2ij9i679b0wapa5x0ldf";
-     patches = [
-       ./1.0.2/nix-ssl-cert-file.patch
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0ld2bihp9kmf57ykgzrfgxs4j9kxlw79sgdj9sfn47snw3izb2p6";
++    sha256 = "1bngmbcry97kwhrxwm0d74zg9qg7gmiws6rd78xshyfgpcqdmylc";
+   };
  
+   checkInputs = [ unittest2 scripttest pytz mock testtools testrepository ];
