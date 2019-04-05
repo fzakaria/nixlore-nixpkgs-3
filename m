@@ -1,17 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepin.dde-network-utils: init at 0.1.2
-Date: Fri, 05 Apr 2019 22:53:16 +0000
-Message-ID: <59038.c480446289@nixpkgs.nixlore.dev>
-In-Reply-To: <59038@nixpkgs.nixlore.dev>
-References: <59038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add latexrun package
+Date: Fri, 05 Apr 2019 23:00:17 +0000
+Message-ID: <58939.merged.1554505217@nixpkgs.nixlore.dev>
+In-Reply-To: <58939@nixpkgs.nixlore.dev>
+References: <58939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59038#issuecomment-480446289
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58939
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do we want to call the package `dde-network-utils` or `deepin-network-utils`?
-
-Noticed that there's this inconsistency across distros, where it's called `deepin-network-utils` more frequently.
+Merged into master as 21d1b195c885f5bcef49f2d0485246ed8979f0a8.
