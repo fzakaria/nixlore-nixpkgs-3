@@ -1,17 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud module: changing config doesn't propagate to the module
-Date: Fri, 05 Apr 2019 15:02:56 +0000
-Message-ID: <49783.c480309261@nixpkgs.nixlore.dev>
-In-Reply-To: <49783@nixpkgs.nixlore.dev>
-References: <49783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vips: 8.7.0 -> 8.7.1
+Date: Sat, 06 Apr 2019 10:33:28 +0000
+Message-ID: <49923.r223536748@nixpkgs.nixlore.dev>
+In-Reply-To: <49923@nixpkgs.nixlore.dev>
+References: <49923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49783#issuecomment-480309261
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49923#pullrequestreview-223536748
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `nextcloud-setup` service runs an `occ upgrade` that should apply all changes like database migrations needed for the new Nextcloud version (beware, downgrades aren't possible).
+Changes requested.
 
-As long as you let Nextcloud do its job, you shouldn't get that much issues. IMHO the actual problem here is the configuration of the software within Nix(OS).
+Update photoflow as well
