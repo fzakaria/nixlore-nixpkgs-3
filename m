@@ -1,47 +1,35 @@
-From: "Michael Fellinger" <michael.fellinger@xing.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gem-config: add opus-ruby
-Date: Sat, 06 Apr 2019 20:00:11 +0000
-Message-ID: <59084.patch.d9dcebcf63e0@nixpkgs.nixlore.dev>
-In-Reply-To: <59084@nixpkgs.nixlore.dev>
-References: <59084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python.pkgs.cypari2: 2.0.3 -> 2.1.0
+Date: Sat, 06 Apr 2019 20:07:33 +0000
+Message-ID: <59085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59084/commits/d9dcebcf63e00749ae54281a009978d36c359788
-X-GitHub-Login: manveru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59085
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ruby-modules/gem-config/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
-index 7b7dab1481e7..7dc0b7b88e97 100644
---- a/pkgs/development/ruby-modules/gem-config/default.nix
-+++ b/pkgs/development/ruby-modules/gem-config/default.nix
-@@ -23,7 +23,7 @@
- , cmake, libssh2, openssl, mysql, darwin, git, perl, pcre, gecode_3, curl
- , msgpack, qt59, libsodium, snappy, libossp_uuid, lxc, libpcap, xorg, gtk2, buildRubyGem
- , cairo, re2, rake, gobject-introspection, gdk_pixbuf, zeromq, czmq, graphicsmagick, libcxx
--, file, libvirt, glib, vips, taglib
-+, file, libvirt, glib, vips, taglib, libopus
- , libselinux ? null, libsepol ? null
- }@args:
- 
-@@ -275,6 +275,15 @@ in
-     ] ++ lib.optional stdenv.isDarwin "--with-iconv-dir=${libiconv}";
-   };
- 
-+  opus-ruby = attrs: {
-+    dontBuild = false;
-+    postPatch = ''
-+      substituteInPlace lib/opus-ruby.rb \
-+        --replace "ffi_lib 'opus'" \
-+                  "ffi_lib '${libopus}/lib/libopus${stdenv.hostPlatform.extensions.sharedLibrary}'"
-+    '';
-+  };
-+
-   ovirt-engine-sdk = attrs: {
-     buildInputs = [ curl libxml2 ];
-   };
+Tests still running locally, just giving ofBorg a head start.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59085
+base-commit: 566d4d934a6d557e5695667156032c752bee78f4
