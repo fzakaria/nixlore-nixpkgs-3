@@ -1,15 +1,15 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unrar: 5.7.3 -> 5.7.4
-Date: Sat, 06 Apr 2019 09:26:05 +0000
-Message-ID: <59029.merged.1554542765@nixpkgs.nixlore.dev>
-In-Reply-To: <59029@nixpkgs.nixlore.dev>
-References: <59029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin.dde-network-utils: init at 0.1.2
+Date: Sat, 06 Apr 2019 09:27:39 +0000
+Message-ID: <59038.c480489417@nixpkgs.nixlore.dev>
+In-Reply-To: <59038@nixpkgs.nixlore.dev>
+References: <59038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59029
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59038#issuecomment-480489417
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bad4288b6399a46368df8245d7bc427ab017d5f9.
+Patching with `substituteAll` seems more robust anyway.
