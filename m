@@ -1,23 +1,15 @@
-From: "DanielFabian" <DanielFabian@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grub: Add gfxpayload
-Date: Fri, 05 Apr 2019 22:07:25 +0000
-Message-ID: <58027.rc272757662@nixpkgs.nixlore.dev>
-In-Reply-To: <58027.rc272395440@nixpkgs.nixlore.dev>
-References: <58027@nixpkgs.nixlore.dev> <58027.rc272395440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libassuan: use config flag to specify libgpg-error prefix
+Date: Sat, 06 Apr 2019 03:38:11 +0000
+Message-ID: <57815.c480470902@nixpkgs.nixlore.dev>
+In-Reply-To: <57815@nixpkgs.nixlore.dev>
+References: <57815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58027#discussion_r272757662
-X-GitHub-Login: DanielFabian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57815#issuecomment-480470902
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/grub/install-grub.pl b/nixos/modules/system/boot/loader/grub/install-grub.pl
-> @@ -286,17 +287,20 @@ sub GrubFs {
->      ";
->  
->      if ($font) {
-> +	    my $gfxpayloadEfi = $gfxpayload ? $gfxpayload : "keep";
-> +	    my $gfxpayloadBios = $gfxpayload ? $gfxpayload : "text";
-
-tested on both EFI and BIOS. Looking good.
+Fixes a cross-build issue I was also hitting. Thanks!
