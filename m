@@ -1,56 +1,37 @@
-From: "ners" <ners@gmx.ch>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] omp: 19.5.1 -> 19.6.1
-Date: Mon, 14 Dec 2026 09:51:48 +0000
-Message-ID: <602256.patch.e95126cd27d3@nixpkgs.nixlore.dev>
-In-Reply-To: <602256@nixpkgs.nixlore.dev>
-References: <602256@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/httpd: replace ssmtp with system-sendmail
+Date: Sat, 06 Apr 2019 10:41:12 +0000
+Message-ID: <59056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602256/commits/e95126cd27d355ffa49b51b98b5189813204dff6
-X-GitHub-Login: ners
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59056
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/om/omp/package.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+###### Motivation for this change
+Currently mod_php won't work with postfix.
 
-diff --git a/pkgs/by-name/om/omp/package.nix b/pkgs/by-name/om/omp/package.nix
-index 683f64867976..5a3e77ff8f22 100644
---- a/pkgs/by-name/om/omp/package.nix
-+++ b/pkgs/by-name/om/omp/package.nix
-@@ -31,7 +31,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "omp";
--  version = "19.5.1";
-+  version = "19.6.1";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -40,12 +40,12 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "can1357";
-     repo = "oh-my-pi";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-EIqEQER7HAUi4mpBvoUUlnqxxy1TnQ20adB76kC5CwI=";
-+    hash = "sha256-3WdVUYFe8QqFrCyjb9dN/yGjFq0yy/g2bV/VapfSib0=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) src;
--    hash = "sha256-eD35KVa4glv3mLJieO30ZRQCC3EXgPPvuSL0huUhTas=";
-+    hash = "sha256-evErL6Wt9dUruRStKxqUq6WfMKpyvzRXwZtNw7SaEEk=";
-   };
- 
-   postPatch = ''
-@@ -65,7 +65,8 @@ stdenv.mkDerivation (finalAttrs: {
-       --replace-fail 'rust-version = "1.101"' 'rust-version = "1.99"'
- 
-     substituteInPlace crates/shell/src/bash/vm/proc.rs \
--      --replace-fail 'pub const fn has_work(&self)' 'pub fn has_work(&self)'
-+      --replace-fail 'pub const fn has_work(&self)' 'pub fn has_work(&self)' \
-+      --replace-fail 'pub const fn has_code(&self)' 'pub fn has_code(&self)'
- 
-     substituteInPlace crates/natives/src/desktop/macos/session.rs \
-       --replace-fail \
+cc @Ekleog as the maintainer of system-sendmail
+
+###### Things done
+Tested using php mail function in mod_php using both networking.defaultMailServer and services.postfix.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59056
+base-commit: f3099279f0c294f8e18f295abe735df31a6a906c
