@@ -1,16 +1,27 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "IreneKnapp" <IreneKnapp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP: firefox/wrapper.nix: make firefox wrapper configurable by the user
-Date: Fri, 05 Apr 2019 22:08:00 +0000
-Message-ID: <57554.c480437450@nixpkgs.nixlore.dev>
-In-Reply-To: <57554@nixpkgs.nixlore.dev>
-References: <57554@nixpkgs.nixlore.dev>
+Subject: Re: llvm-7.0.1 fails tests on armv7
+Date: Sat, 06 Apr 2019 04:34:41 +0000
+Message-ID: <57472.c480473451@nixpkgs.nixlore.dev>
+In-Reply-To: <57472@nixpkgs.nixlore.dev>
+References: <57472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57554#issuecomment-480437450
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57472#issuecomment-480473451
+X-GitHub-Login: IreneKnapp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So maybe if we could change firefox-unwrapped to not wrap the binary (e.g. move that code to the actual wrapper), this could be simplified a lot.
-I don't know how to do that in detail though.
+If you're in the situation I was in, and are unable to rebuild your ARMv7 system because it has inexplicably decided it needs llvm 7.0.1 as part of that build when it didn't used to, you can add something along the lines of the following to your configuration.nix:
+
+```
+nixpkgs.overlays = [
+  (self: super: {
+    mesa_noglu = super.mesa_noglu.override {
+      llvmPackages = self.llvmPackages_6;
+    };
+  })
+];
+```
+
+You will have to adapt it for whichever package is pulling in the unbuildable LLVM, which you can discover by looking at the list of unbuildable packages that nixos-rebuild spits out at the end and finding the one immediately after LLVM. You can verify that it's the right one by checking all-packages.nix in the repo and seeing that its callPackage parameters specify llvmPackages_7.
