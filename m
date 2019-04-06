@@ -1,65 +1,37 @@
-From: "Matthieu Coudron" <mattator@gmail.com>
+From: "marius851000" <marius851000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] add myself as maintainer
-Date: Sat, 06 Apr 2019 14:22:47 +0000
-Message-ID: <59070.patch.9cb25a99f158@nixpkgs.nixlore.dev>
-In-Reply-To: <59070@nixpkgs.nixlore.dev>
-References: <59070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] azimuth: init at 1.0.2
+Date: Sat, 06 Apr 2019 14:30:17 +0000
+Message-ID: <59071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59070/commits/9cb25a99f158e778e70d9d9795ed3b1dcf92f2c8
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59071
+X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/papis/default.nix            | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+###### Motivation for this change
+Wanted to play this game, so I packaged it.
 
-diff --git a/pkgs/development/python-modules/papis/default.nix b/pkgs/development/python-modules/papis/default.nix
-index 891b5a2a53c4..d9be946900cb 100644
---- a/pkgs/development/python-modules/papis/default.nix
-+++ b/pkgs/development/python-modules/papis/default.nix
-@@ -1,8 +1,13 @@
--{ lib, fetchFromGitHub, fetchpatch
--, python3, xdg_utils
-+{ lib, buildPythonPackage, fetchFromGitHub, fetchpatch, xdg_utils
-+, requests, filetype, pyparsing, configparser, arxiv2bib
-+, pyyaml, chardet, beautifulsoup4, colorama, bibtexparser
-+, pylibgen, click, python-slugify, habanero, isbnlib
-+, prompt_toolkit, pygments
-+#, optional, dependencies
-+, jinja2, whoosh, pytest
- }:
- 
--python3.pkgs.buildPythonPackage rec {
-+buildPythonPackage rec {
-   pname = "papis";
-   version = "0.8.2";
- 
-@@ -14,7 +19,7 @@ python3.pkgs.buildPythonPackage rec {
-     sha256 = "0sa4hpgjvqkjcmp9bjr27b5m5jg4pfspdc8nf1ny80sr0kzn72hb";
-   };
- 
--  propagatedBuildInputs = with python3.pkgs; [
-+  propagatedBuildInputs = [
-     requests filetype pyparsing configparser arxiv2bib
-     pyyaml chardet beautifulsoup4 colorama bibtexparser
-     pylibgen click python-slugify habanero isbnlib
-@@ -23,7 +28,7 @@ python3.pkgs.buildPythonPackage rec {
-     jinja2 whoosh
-   ];
- 
--  checkInputs = (with python3.pkgs; [
-+  checkInputs = ([
-     pytest
-   ]) ++ [
-     xdg_utils
-@@ -39,6 +44,6 @@ python3.pkgs.buildPythonPackage rec {
-     description = "Powerful command-line document and bibliography manager";
-     homepage = http://papis.readthedocs.io/en/latest/;
-     license = lib.licenses.gpl3;
--    maintainers = [ lib.maintainers.nico202 ];
-+    maintainers = with lib.maintainers; [ nico202 teto ];
-   };
- }
+###### Things done
+I have played the game some hour without problem.
+I have also quickly check the other binary.
+The 3 tools have been renamed with "azimuth-" before their name to prevent conflict
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59071
+base-commit: 535c38dd7330a152cf56407602f8a2305f374bb8
