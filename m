@@ -1,15 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meters.lv2: 0.8.1 -> 0.9.10
-Date: Sat, 06 Apr 2019 19:48:15 +0000
-Message-ID: <58952.c480532499@nixpkgs.nixlore.dev>
-In-Reply-To: <58952@nixpkgs.nixlore.dev>
-References: <58952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meld: 3.20.0 -> 3.20.1
+Date: Sat, 06 Apr 2019 19:59:11 +0000
+Message-ID: <58722.c480533236@nixpkgs.nixlore.dev>
+In-Reply-To: <58722@nixpkgs.nixlore.dev>
+References: <58722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58952#issuecomment-480532499
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58722#issuecomment-480533236
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cillianderoiste Same here: could you put it in 19.03 as well?
+Reverted in 566d4d934a6d557e5695667156032c752bee78f4
