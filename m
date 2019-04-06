@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-sam-cli: 0.5.0 > 0.10.0
-Date: Wed, 03 Apr 2019 21:41:47 +0000
-Message-ID: <53099.c479669533@nixpkgs.nixlore.dev>
-In-Reply-To: <53099@nixpkgs.nixlore.dev>
-References: <53099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vim: 8.1.0578 -> 8.1.0675
+Date: Sat, 06 Apr 2019 10:41:32 +0000
+Message-ID: <53172.r223536936@nixpkgs.nixlore.dev>
+In-Reply-To: <53172@nixpkgs.nixlore.dev>
+References: <53172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53099#issuecomment-479669533
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53172#pullrequestreview-223536936
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jnsaff Any chance you're gonna add the required packages to this PR?
+Changes requested.
+
+Fix darwin build (cc @NixOS/darwin-maintainers)
