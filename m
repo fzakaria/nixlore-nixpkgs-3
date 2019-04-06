@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_mptcp: 0.94.3 -> 0.94.4
-Date: Sat, 06 Apr 2019 10:23:06 +0000
-Message-ID: <59045.c480492920@nixpkgs.nixlore.dev>
-In-Reply-To: <59045@nixpkgs.nixlore.dev>
-References: <59045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] papirus-icon-theme: 20190302 -> 20190331
+Date: Sat, 06 Apr 2019 10:24:16 +0000
+Message-ID: <59030.r223536508@nixpkgs.nixlore.dev>
+In-Reply-To: <59030@nixpkgs.nixlore.dev>
+References: <59030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59045#issuecomment-480492920
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59030#pullrequestreview-223536508
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it's still compiling on my remote builder :/ was hoping to user the faster CI to check it compiles at least.
+Changes requested.
+
+ofBorg hash issue
