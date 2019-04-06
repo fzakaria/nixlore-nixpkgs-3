@@ -1,48 +1,37 @@
-From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
+From: "divi255" <divi255@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/printing: fix CUPS `SetEnv` directive placement
-Date: Sat, 06 Apr 2019 15:33:13 +0000
-Message-ID: <59076.patch.631c71da8373@nixpkgs.nixlore.dev>
-In-Reply-To: <59076@nixpkgs.nixlore.dev>
-References: <59076@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libow: init at 3.2p1
+Date: Sat, 06 Apr 2019 15:34:11 +0000
+Message-ID: <59077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59076/commits/631c71da83739bb7e5360370afa14afa75846ffe
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59077
+X-GitHub-Login: divi255
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With CUPS v2.3b5, the configuration directive `SetEnv`
-moved from `cupsd.conf` to `cups-files.conf`.  See also
-https://github.com/apple/cups/commit/d47f6aec436e0e9df6554436e391471097686ecc .
+###### Motivation for this change
 
-We have to follow up as `SetEnv` is now ignored in `cupsd.conf`.
-Without this, executables called by cups
-can't find other executables they depend on,
-like `gs` or `perl`.
+libow 1-wire file system library (owfs) package
+
+includes libraries and headers only
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- nixos/modules/services/printing/cupsd.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/printing/cupsd.nix b/nixos/modules/services/printing/cupsd.nix
-index 854c76cc0a16..72db9115fef6 100644
---- a/nixos/modules/services/printing/cupsd.nix
-+++ b/nixos/modules/services/printing/cupsd.nix
-@@ -60,6 +60,8 @@ let
- 
-     TempDir ${cfg.tempDir}
- 
-+    SetEnv PATH /var/lib/cups/path/lib/cups/filter:/var/lib/cups/path/bin
-+
-     # User and group used to run external programs, including
-     # those that actually send the job to the printer.  Note that
-     # Udev sets the group of printer devices to `lp', so we want
-@@ -76,8 +78,6 @@ let
-     '') cfg.listenAddresses}
-     Listen /var/run/cups/cups.sock
- 
--    SetEnv PATH /var/lib/cups/path/lib/cups/filter:/var/lib/cups/path/bin
--
-     DefaultShared ${if cfg.defaultShared then "Yes" else "No"}
- 
-     Browsing ${if cfg.browsing then "Yes" else "No"}
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59077
+base-commit: 38ae3fe584e4ffcc99fe1d8cc607646e984d72c4
