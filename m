@@ -1,35 +1,35 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] php7{1,2,3}: bump for "security release"
-Date: Sat, 06 Apr 2019 15:57:43 +0000
-Message-ID: <59079@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] php71: 7.1.27 -> 7.1.28
+Date: Sat, 06 Apr 2019 15:57:44 +0000
+Message-ID: <59079.patch.b8446dcc57e0@nixpkgs.nixlore.dev>
+In-Reply-To: <59079@nixpkgs.nixlore.dev>
+References: <59079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59079/commits/b8446dcc57e0fb4d2eae3becd9c51ad77bcba0de
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-See linked announcements.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+security release:
+https://www.php.net/archive/2019.php#id2019-04-04-3
 ---
+ pkgs/development/interpreters/php/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59079
-base-commit: 9d5d5b243d0eea7acbb1fbcd22381cc4a88880f6
+diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
+index 274e24a0e1e1..f93e976ad526 100644
+--- a/pkgs/development/interpreters/php/default.nix
++++ b/pkgs/development/interpreters/php/default.nix
+@@ -258,8 +258,8 @@ let
+ 
+ in {
+   php71 = generic {
+-    version = "7.1.27";
+-    sha256 = "0jzcyilvdy05w30vz5ln46lqm9hi36h5bibiwhl1b4a1179yrmys";
++    version = "7.1.28";
++    sha256 = "1jal5kr3h9krgb4x46l7wg9czfiigax6vni6cagfdi8zzqrqg7kk";
+ 
+     # https://bugs.php.net/bug.php?id=76826
+     extraPatches = optional stdenv.isDarwin ./php71-darwin-isfinite.patch;
