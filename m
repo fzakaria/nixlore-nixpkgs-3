@@ -1,15 +1,15 @@
-From: "gotcha" <gotcha@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.ipdb: 0.8.1 -> 0.12
-Date: Sat, 06 Apr 2019 20:27:31 +0000
-Message-ID: <58965.c480535106@nixpkgs.nixlore.dev>
-In-Reply-To: <58965@nixpkgs.nixlore.dev>
-References: <58965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/fhsUserenv: make all locales available
+Date: Sat, 06 Apr 2019 21:08:39 +0000
+Message-ID: <58847.c480537765@nixpkgs.nixlore.dev>
+In-Reply-To: <58847@nixpkgs.nixlore.dev>
+References: <58847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58965#issuecomment-480535106
-X-GitHub-Login: gotcha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58847#issuecomment-480537765
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@costrouc Thanks for the pull request.
+@Mic92 could you please have a look as you merge the other glibcLocale fixes?
