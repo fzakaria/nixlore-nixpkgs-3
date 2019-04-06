@@ -1,17 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] packr: init at 2.1.0
-Date: Sat, 06 Apr 2019 15:56:45 +0000
-Message-ID: <59054.r223545951@nixpkgs.nixlore.dev>
-In-Reply-To: <59054@nixpkgs.nixlore.dev>
-References: <59054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ibus: 1.5.17 -> 1.5.20
+Date: Sat, 06 Apr 2019 17:11:40 +0000
+Message-ID: <59009.c480520889@nixpkgs.nixlore.dev>
+In-Reply-To: <59009@nixpkgs.nixlore.dev>
+References: <59009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59054#pullrequestreview-223545951
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59009#issuecomment-480520889
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-I'll test it out locally by EOD.
+We should be able to remove `gsettings-schema-convert`.
