@@ -1,35 +1,38 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] php73: 7.3.3 -> 7.3.4
-Date: Sat, 06 Apr 2019 15:57:46 +0000
-Message-ID: <59079.patch.d1a539fef14a@nixpkgs.nixlore.dev>
-In-Reply-To: <59079@nixpkgs.nixlore.dev>
-References: <59079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openjpeg: 2.3.0 -> 2.3.1
+Date: Sat, 06 Apr 2019 16:08:10 +0000
+Message-ID: <59080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59079/commits/d1a539fef14a25c63a357601f7655350a5358e3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59080
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-security release, see:
-https://www.php.net/archive/2019.php#id2019-04-04-1
----
- pkgs/development/interpreters/php/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+bug fixes, security fixes*
 
-diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-index 871a1c8cc116..0b6611f16054 100644
---- a/pkgs/development/interpreters/php/default.nix
-+++ b/pkgs/development/interpreters/php/default.nix
-@@ -274,8 +274,8 @@ in {
-   };
- 
-   php73 = generic {
--    version = "7.3.3";
--    sha256 = "1riw0a1mzc5ymaj02rni57l5pyfkxl0ygf1l39q7ksnz7aa9x5k1";
-+    version = "7.3.4";
-+    sha256 = "0y1bl4nwpr0z11wsdizrs3nvkx1xs3xzy7mn8gj4jdn82a13sb1f";
- 
-     # https://bugs.php.net/bug.php?id=76826
-     extraPatches = optional stdenv.isDarwin ./php73-darwin-isfinite.patch;
+I /think/ we had patches for the mentioned CVE's,
+but another pair of eyes is appreciated.
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59080
+base-commit: 99a2cefddeb6c6adad29ad0365f8ff025c46796a
