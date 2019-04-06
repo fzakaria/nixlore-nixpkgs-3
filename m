@@ -1,37 +1,34 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/httpd: replace ssmtp with system-sendmail
-Date: Sat, 06 Apr 2019 10:41:12 +0000
-Message-ID: <59056@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/httpd: replace ssmtp with system-sendmail
+Date: Sat, 06 Apr 2019 10:41:13 +0000
+Message-ID: <59056.patch.9c9a6f380e16@nixpkgs.nixlore.dev>
+In-Reply-To: <59056@nixpkgs.nixlore.dev>
+References: <59056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59056/commits/9c9a6f380e16d8c8b6c6c1c3af5af72b5e99e2c9
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Currently mod_php won't work with postfix.
-
-cc @Ekleog as the maintainer of system-sendmail
-
-###### Things done
-Tested using php mail function in mod_php using both networking.defaultMailServer and services.postfix.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/web-servers/apache-httpd/default.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59056
-base-commit: f3099279f0c294f8e18f295abe735df31a6a906c
+diff --git a/nixos/modules/services/web-servers/apache-httpd/default.nix b/nixos/modules/services/web-servers/apache-httpd/default.nix
+index 1eac5be2f8d3..8f00f81b078c 100644
+--- a/nixos/modules/services/web-servers/apache-httpd/default.nix
++++ b/nixos/modules/services/web-servers/apache-httpd/default.nix
+@@ -705,10 +705,7 @@ in
+ 
+         path =
+           [ httpd pkgs.coreutils pkgs.gnugrep ]
+-          ++ # Needed for PHP's mail() function.  !!! Probably the
+-             # ssmtp module should export the path to sendmail in
+-             # some way.
+-             optional config.networking.defaultMailServer.directDelivery pkgs.ssmtp
++          ++ optional enablePHP pkgs.system-sendmail # Needed for PHP's mail() function.
+           ++ concatMap (svc: svc.extraServerPath) allSubservices;
+ 
+         environment =
