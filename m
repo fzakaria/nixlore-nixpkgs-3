@@ -1,37 +1,83 @@
-From: "dhl" <dhl@users.noreply.github.com>
+From: "David Leung" <david@davidslab.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.serverlessrepo: init at 0.1.8
-Date: Sat, 06 Apr 2019 14:37:58 +0000
-Message-ID: <59072@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.serverlessrepo: init at 0.1.8
+Date: Sat, 06 Apr 2019 14:37:59 +0000
+Message-ID: <59072.patch.0d1ec03d1a3e@nixpkgs.nixlore.dev>
+In-Reply-To: <59072@nixpkgs.nixlore.dev>
+References: <59072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59072/commits/0d1ec03d1a3e70a546183e53795398ecfdbfd881
 X-GitHub-Login: dhl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A Python library with convenience helpers for working with the AWS Serverless Application Repository.
-
-Packaging this in order to update `aws-sam-cli` to the latest version.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+A Python library with convenience helpers for working with the AWS Serverless
+Application Repository.
 ---
+ .../python-modules/serverlessrepo/default.nix | 42 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/serverlessrepo/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59072
-base-commit: 24ae4ae604726c139da56c3bab69a4aa3dacf37d
+diff --git a/pkgs/development/python-modules/serverlessrepo/default.nix b/pkgs/development/python-modules/serverlessrepo/default.nix
+new file mode 100644
+index 000000000000..d70abe1f95fd
+--- /dev/null
++++ b/pkgs/development/python-modules/serverlessrepo/default.nix
+@@ -0,0 +1,42 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pytest
++, boto3
++, six
++, pyyaml
++, mock
++}:
++
++buildPythonPackage rec {
++  pname = "serverlessrepo";
++  version = "0.1.8";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "533389d41a51450e50cc01405ab766550170149c08e1c85b3a1559b0fab4cb25";
++  };
++
++  propagatedBuildInputs = [
++    six
++    boto3
++    pyyaml
++  ];
++
++  checkInputs = [ pytest mock ];
++
++  checkPhase = ''
++    pytest tests/unit
++  '';
++
++  meta = with lib; {
++    homepage = https://github.com/awslabs/aws-serverlessrepo-python;
++    description = "Helpers for working with the AWS Serverless Application Repository";
++    longDescription = ''
++      A Python library with convenience helpers for working with the
++      AWS Serverless Application Repository.
++    '';
++    license = lib.licenses.asl20;
++    maintainers = with maintainers; [ dhkl ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1cabba8ea42f..7fa9e7b2c8ca 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4201,6 +4201,8 @@ in {
+ 
+   setuptools_scm = callPackage ../development/python-modules/setuptools_scm { };
+ 
++  serverlessrepo = callPackage ../development/python-modules/serverlessrepo { };
++
+   shippai = callPackage ../development/python-modules/shippai {};
+ 
+   simanneal = callPackage ../development/python-modules/simanneal { };
