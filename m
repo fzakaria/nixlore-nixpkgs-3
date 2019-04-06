@@ -1,35 +1,35 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] php72: 7.2.16 -> 7.2.17
-Date: Sat, 06 Apr 2019 15:57:45 +0000
-Message-ID: <59079.patch.76394e36ec36@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] php73: 7.3.3 -> 7.3.4
+Date: Sat, 06 Apr 2019 15:57:46 +0000
+Message-ID: <59079.patch.d1a539fef14a@nixpkgs.nixlore.dev>
 In-Reply-To: <59079@nixpkgs.nixlore.dev>
 References: <59079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59079/commits/76394e36ec367b8d75cb1b4352687e3692ab2854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59079/commits/d1a539fef14a25c63a357601f7655350a5358e3a
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-security release, see announcement:
-https://www.php.net/archive/2019.php#id2019-04-04-2
+security release, see:
+https://www.php.net/archive/2019.php#id2019-04-04-1
 ---
  pkgs/development/interpreters/php/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-index f93e976ad526..871a1c8cc116 100644
+index 871a1c8cc116..0b6611f16054 100644
 --- a/pkgs/development/interpreters/php/default.nix
 +++ b/pkgs/development/interpreters/php/default.nix
-@@ -266,8 +266,8 @@ in {
+@@ -274,8 +274,8 @@ in {
    };
  
-   php72 = generic {
--    version = "7.2.16";
--    sha256 = "0f3zkv803banqdrhj5ixfg973fnrsvn4hcij2k6r91nmac0d22ic";
-+    version = "7.2.17";
-+    sha256 = "0xag1735q92kj8p09gyydxknisgz7h56pksr44qwnykddymi3a4i";
+   php73 = generic {
+-    version = "7.3.3";
+-    sha256 = "1riw0a1mzc5ymaj02rni57l5pyfkxl0ygf1l39q7ksnz7aa9x5k1";
++    version = "7.3.4";
++    sha256 = "0y1bl4nwpr0z11wsdizrs3nvkx1xs3xzy7mn8gj4jdn82a13sb1f";
  
      # https://bugs.php.net/bug.php?id=76826
-     extraPatches = optional stdenv.isDarwin ./php72-darwin-isfinite.patch;
+     extraPatches = optional stdenv.isDarwin ./php73-darwin-isfinite.patch;
