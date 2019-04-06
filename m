@@ -1,35 +1,39 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] firefox: aarch64 fixes
-Date: Sat, 06 Apr 2019 17:35:37 +0000
-Message-ID: <59082@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] firefox: re-enable webrtc on aarch64 (64+); fix comment
+Date: Sat, 06 Apr 2019 17:35:38 +0000
+Message-ID: <59082.patch.5a8ddeea734d@nixpkgs.nixlore.dev>
+In-Reply-To: <59082@nixpkgs.nixlore.dev>
+References: <59082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59082/commits/5a8ddeea734d502de2edbe76c7fff61ebc1e52c0
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This blindly takes the patches applied by Arch linux arm. It builds and runs, but I did see some rust panics in the build log. The patches are minor and the package doesn't currently build, so it won't make the situation any worse, and we can see what happens when hydra builds it.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/browsers/firefox/common.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59082
-base-commit: 714d9130bc03f58a11879696efadb18c7869b96f
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index 15de1a763d90..670cbb34260b 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -30,11 +30,13 @@
+ , privacySupport ? isTorBrowserLike || isIceCatLike
+ 
+ # WARNING: NEVER set any of the options below to `true` by default.
+-# Set to `privacySupport` or `false`.
++# Set to `!privacySupport` or `false`.
+ 
+-# webrtcSupport breaks the aarch64 build on version >= 60.
++# webrtcSupport breaks the aarch64 build on version >= 60, fixed in 63.
+ # https://bugzilla.mozilla.org/show_bug.cgi?id=1434589
+-, webrtcSupport ? (if lib.versionAtLeast ffversion "60" && stdenv.isAarch64 then false else !privacySupport)
++, webrtcSupport ? !privacySupport && (!stdenv.isAarch64 || !(
++    lib.versionAtLeast ffversion "60" && lib.versionOlder ffversion "63"
++  ))
+ , geolocationSupport ? !privacySupport
+ , googleAPISupport ? geolocationSupport
+ , crashreporterSupport ? false
