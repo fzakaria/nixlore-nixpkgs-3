@@ -1,33 +1,37 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nilfs-utils: fix cross-compilation issue caused by AC_FUNC_MALLOC
-Date: Sat, 06 Apr 2019 13:58:15 +0000
-Message-ID: <59069@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nilfs-utils: fix cross-compilation issue caused by AC_FUNC_MALLOC
+Date: Sat, 06 Apr 2019 13:58:16 +0000
+Message-ID: <59069.patch.c9c0e7c1b0ad@nixpkgs.nixlore.dev>
+In-Reply-To: <59069@nixpkgs.nixlore.dev>
+References: <59069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59069/commits/c9c0e7c1b0ad3bc7c74a241f01eea6cf02eeb92b
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/filesystems/nilfs-utils/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59069
-base-commit: 4a985a67c51f04741e2445fcd8b0b8c1ccb778eb
+diff --git a/pkgs/tools/filesystems/nilfs-utils/default.nix b/pkgs/tools/filesystems/nilfs-utils/default.nix
+index eccd72ceb238..ea321200fb98 100644
+--- a/pkgs/tools/filesystems/nilfs-utils/default.nix
++++ b/pkgs/tools/filesystems/nilfs-utils/default.nix
+@@ -35,7 +35,13 @@ stdenv.mkDerivation rec {
+     })
+   ];
+ 
+-  configureFlags = [ "--with-libmount" ];
++  configureFlags = [
++    "--with-libmount"
++  ] ++ stdenv.lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
++    # AC_FUNC_MALLOC is broken on cross builds.
++    "ac_cv_func_malloc_0_nonnull=yes"
++    "ac_cv_func_realloc_0_nonnull=yes"
++  ];
+ 
+   # FIXME: https://github.com/NixOS/patchelf/pull/98 is in, but stdenv
+   # still doesn't use it
