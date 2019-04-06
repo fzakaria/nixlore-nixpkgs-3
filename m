@@ -1,34 +1,33 @@
-From: "divisor" <div@altertech.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainer: disserman
-Date: Sat, 06 Apr 2019 15:34:13 +0000
-Message-ID: <59077.patch.f0157c2364a1@nixpkgs.nixlore.dev>
-In-Reply-To: <59077@nixpkgs.nixlore.dev>
-References: <59077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nextcloud: fix use of mismatched php versions, updates
+Date: Sat, 06 Apr 2019 15:36:42 +0000
+Message-ID: <59078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59077/commits/f0157c2364a173ffd913fc4328f2d31762622678
-X-GitHub-Login: divi255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59078
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+###### Motivation for this change
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 039da8cbff80..cc7cb07c5fae 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1229,6 +1229,11 @@
-     github = "disassembler";
-     name = "Samuel Leathers";
-   };
-+  disserman = {
-+    email = "disserman@gmail.com";
-+    github = "divi255";
-+    name = "Sergei S.";
-+  };
-   dizfer = {
-     email = "david@izquierdofernandez.com";
-     github = "dizfer";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59078
+base-commit: 9d5d5b243d0eea7acbb1fbcd22381cc4a88880f6
