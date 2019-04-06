@@ -1,33 +1,34 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] arrow-cpp: 0.12.0 -> 0.13.0
-Date: Sat, 06 Apr 2019 03:17:49 +0000
-Message-ID: <59046@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] snappy: fix include path in generated cmake target
+Date: Sat, 06 Apr 2019 03:17:50 +0000
+Message-ID: <59046.patch.a79fa1af4897@nixpkgs.nixlore.dev>
+In-Reply-To: <59046@nixpkgs.nixlore.dev>
+References: <59046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59046/commits/a79fa1af4897d088783e705c1f4bb50ef232faf1
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/snappy/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59046
-base-commit: 917a7fa1cb2b5fdd028cc4b2955e7bb0eec5075a
+diff --git a/pkgs/development/libraries/snappy/default.nix b/pkgs/development/libraries/snappy/default.nix
+index 32c93b192ef0..36077d71126a 100644
+--- a/pkgs/development/libraries/snappy/default.nix
++++ b/pkgs/development/libraries/snappy/default.nix
+@@ -19,6 +19,11 @@ stdenv.mkDerivation rec {
+ 
+   cmakeFlags = [ "-DBUILD_SHARED_LIBS=ON" "-DCMAKE_SKIP_BUILD_RPATH=OFF" ];
+ 
++  postInstall = ''
++    substituteInPlace "$out"/lib/cmake/Snappy/SnappyTargets.cmake \
++      --replace 'INTERFACE_INCLUDE_DIRECTORIES "''${_IMPORT_PREFIX}/include"' 'INTERFACE_INCLUDE_DIRECTORIES "'$dev'"'
++  '';
++
+   checkTarget = "test";
+ 
+   doCheck = true;
