@@ -1,16 +1,23 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] redmine: 3.4.9 -> 3.4.10, redmine_4: 4.0.2 -> 4.0.3
-Date: Sat, 06 Apr 2019 12:26:08 +0000
-Message-ID: <59059.c480500059@nixpkgs.nixlore.dev>
-In-Reply-To: <59059@nixpkgs.nixlore.dev>
-References: <59059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/httpd: replace ssmtp with system-sendmail
+Date: Sat, 06 Apr 2019 12:39:45 +0000
+Message-ID: <59056.r223539882@nixpkgs.nixlore.dev>
+In-Reply-To: <59056@nixpkgs.nixlore.dev>
+References: <59056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59059#issuecomment-480500059
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59056#pullrequestreview-223539882
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test redmine.redmine_3 
-@GrahamcOfBorg test redmine.redmine_4
+Approved.
+
+Looks good to me!
+
+cc @globin @etu as maintainers for PHP if you know whether there would be issues with a `sendmail` in path that always fail.
+
+Context: currently if `directDelivery` isn't set then there is no `sendmail` in path. Following this change, even if `directDelivery` is set, there will be a `sendmail` in path, but it will fail unless there is a `sendmail` globally installed.
+
+Reviewed-by: Ekleog <Ekleog@users.noreply.github.com>
