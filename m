@@ -1,17 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vo-amrwbenc: Fix an incorrect license.
-Date: Sat, 06 Apr 2019 11:27:12 +0000
-Message-ID: <58643.r223538012@nixpkgs.nixlore.dev>
-In-Reply-To: <58643@nixpkgs.nixlore.dev>
-References: <58643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sysbench: 1.0.16 -> 1.0.17
+Date: Sat, 06 Apr 2019 11:43:17 +0000
+Message-ID: <58896.merged.1554550997@nixpkgs.nixlore.dev>
+In-Reply-To: <58896@nixpkgs.nixlore.dev>
+References: <58896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58643#pullrequestreview-223538012
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58896
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: aanderse <aanderse@users.noreply.github.com>
+Merged into master as 9e9e73b1164e21e50a5c523a6c240a53822da8ff.
