@@ -1,30 +1,35 @@
-From: "Timo Kaufmann" <timokau@zoho.com>
+From: "bricewge" <bricewge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gmrender-resurrect: mark as broken
-Date: Sun, 07 Apr 2019 14:01:13 +0000
-Message-ID: <59114.patch.efcea2493d85@nixpkgs.nixlore.dev>
-In-Reply-To: <59114@nixpkgs.nixlore.dev>
-References: <59114@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dropbox-cli: replace python by python3
+Date: Sun, 07 Apr 2019 14:06:53 +0000
+Message-ID: <59115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59114/commits/efcea2493d856f73f0952b8505601fedc2ba297f
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59115
+X-GitHub-Login: bricewge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/gmrender-resurrect/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+fix #59110
 
-diff --git a/pkgs/tools/networking/gmrender-resurrect/default.nix b/pkgs/tools/networking/gmrender-resurrect/default.nix
-index 6926f1522c71..6fdcfaa70db0 100644
---- a/pkgs/tools/networking/gmrender-resurrect/default.nix
-+++ b/pkgs/tools/networking/gmrender-resurrect/default.nix
-@@ -31,6 +31,7 @@ stdenv.mkDerivation {
-     homepage = https://github.com/hzeller/gmrender-resurrect;
-     license = licenses.gpl2;
-     platforms = platforms.linux;
-+    broken = true;
-     maintainers = [ maintainers.koral ];
-   };
- }
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59115
+base-commit: aa9a4d781b01d39c136109d289769e65baa0c826
