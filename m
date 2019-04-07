@@ -1,40 +1,41 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] libassuan: 2.5.2 -> 2.5.3
-Date: Sun, 07 Apr 2019 06:34:43 +0000
-Message-ID: <59098.patch.55f527f202fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] wayland: 1.16.0 -> 1.17.0
+Date: Sun, 07 Apr 2019 06:34:44 +0000
+Message-ID: <59098.patch.480293b6f61a@nixpkgs.nixlore.dev>
 In-Reply-To: <59098@nixpkgs.nixlore.dev>
 References: <59098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59098/commits/55f527f202fc32a2f0e7cdffaf6c6de8de90996f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59098/commits/480293b6f61aa1783ab42bc45b62391c224fe500
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/gpg/libassuan/blob/libassuan-2.5.3/NEWS
-https://dev.gnupg.org/T4361
+https://lists.freedesktop.org/archives/wayland-devel/2019-March/040335.html
+https://lists.freedesktop.org/archives/wayland-devel/2019-March/040291.html
 ---
- pkgs/development/libraries/libassuan/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/wayland/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/libassuan/default.nix b/pkgs/development/libraries/libassuan/default.nix
-index 540aef9edf25..3c78b6265bf9 100644
---- a/pkgs/development/libraries/libassuan/default.nix
-+++ b/pkgs/development/libraries/libassuan/default.nix
-@@ -1,11 +1,12 @@
- { fetchurl, stdenv, gettext, pth, libgpgerror }:
+diff --git a/pkgs/development/libraries/wayland/default.nix b/pkgs/development/libraries/wayland/default.nix
+index 8a5a5dc070ed..60d240552d4f 100644
+--- a/pkgs/development/libraries/wayland/default.nix
++++ b/pkgs/development/libraries/wayland/default.nix
+@@ -7,12 +7,12 @@
+ assert expat != null;
  
  stdenv.mkDerivation rec {
--  name = "libassuan-2.5.2";
-+  pname = "libassuan";
-+  version = "2.5.3";
+-  name = "wayland-${version}";
+-  version = "1.16.0";
++  pname = "wayland";
++  version = "1.17.0";
  
    src = fetchurl {
--    url = "mirror://gnupg/libassuan/${name}.tar.bz2";
--    sha256 = "1rw8nw6fx6ppxga6m4cqcp898lnlzf7vn3s5c2lzfxg3fzr1nswq";
-+    url = "mirror://gnupg/${pname}/${pname}-${version}.tar.bz2";
-+    sha256 = "00p7cpvzf0q3qwcgg51r9d0vbab4qga2xi8wpk2fgd36710b1g4i";
+-    url = "https://wayland.freedesktop.org/releases/${name}.tar.xz";
+-    sha256 = "1xajhxad43izq9f7sbww1hlg42nayijy8xnp21kgpk09c6sw4wjf";
++    url = "https://wayland.freedesktop.org/releases/${pname}-${version}.tar.xz";
++    sha256 = "194ibzwpdcn6fvk4xngr4bf5axpciwg2bj82fdvz88kfmjw13akj";
    };
  
-   outputs = [ "out" "dev" "info" ];
+   separateDebugInfo = true;
