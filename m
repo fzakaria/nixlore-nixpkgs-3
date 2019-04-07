@@ -1,17 +1,39 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: 2019.04.01 -> 2019.04.07
+Subject: [PATCH 062/100] librsvg: 2.44.12 -> 2.45.5
 Date: Sun, 07 Apr 2019 06:35:42 +0000
-Message-ID: <59095.c480563573@nixpkgs.nixlore.dev>
-In-Reply-To: <59095@nixpkgs.nixlore.dev>
-References: <59095@nixpkgs.nixlore.dev>
+Message-ID: <59098.patch.43f21c58eafd@nixpkgs.nixlore.dev>
+In-Reply-To: <59098@nixpkgs.nixlore.dev>
+References: <59098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59095#issuecomment-480563573
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59098/commits/43f21c58eafd62d20138f9a6a8286f54d3db8d0b
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Change backported in:
-* 19.03 https://github.com/NixOS/nixpkgs/commit/a3bb58547b82e10ae6bc2d48178aea29996608aa
-* 18.09 https://github.com/NixOS/nixpkgs/commit/f9576d0cce20084dfe1a4dcb9544ee912a1988d3
+---
+ pkgs/development/libraries/librsvg/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/librsvg/default.nix b/pkgs/development/libraries/librsvg/default.nix
+index c575cee752f7..21eeb1848d93 100644
+--- a/pkgs/development/libraries/librsvg/default.nix
++++ b/pkgs/development/libraries/librsvg/default.nix
+@@ -5,14 +5,14 @@
+ 
+ let
+   pname = "librsvg";
+-  version = "2.44.12";
++  version = "2.45.5";
+ in
+ stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "1h3qnqhr0l7pd2bxg69ki6ckl4srdwgr471dpp4jq9i4784hp0v6";
++    sha256 = "001phhq3dd9i6mkbjnmw468vjlqvs1330nwdzldy1rcgc3f74230";
+   };
+ 
+   outputs = [ "out" "dev" "installedTests" ];
