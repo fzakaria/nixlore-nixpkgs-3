@@ -1,44 +1,35 @@
-From: "Mathieu Boespflug" <m@tweag.io>
+From: "jabranham" <jabranham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] google-cloud-sdk: 222.0.0 -> 241.0.0
-Date: Sun, 07 Apr 2019 19:00:15 +0000
-Message-ID: <59129.patch.a6fbe836558a@nixpkgs.nixlore.dev>
-In-Reply-To: <59129@nixpkgs.nixlore.dev>
-References: <59129@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mu: 1.0 -> 1.2
+Date: Sun, 07 Apr 2019 19:23:24 +0000
+Message-ID: <59130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59129/commits/a6fbe836558afebcf70222ee976774549820dea6
-X-GitHub-Login: mboes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59130
+X-GitHub-Login: jabranham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/google-cloud-sdk/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Upstream release
 
-diff --git a/pkgs/tools/admin/google-cloud-sdk/default.nix b/pkgs/tools/admin/google-cloud-sdk/default.nix
-index aa8cc12ece85..3abd189d0f97 100644
---- a/pkgs/tools/admin/google-cloud-sdk/default.nix
-+++ b/pkgs/tools/admin/google-cloud-sdk/default.nix
-@@ -19,18 +19,18 @@ let
-   sources = name: system: {
-     x86_64-darwin = {
-       url = "${baseUrl}/${name}-darwin-x86_64.tar.gz";
--      sha256 = "03ymvfhk8azyvdm6j4pbqx2fsh178kw81yqwkycbhmm6mnyc8yv1";
-+      sha256 = "1w94c1p8vnp3kf802zpr3i0932f5b5irnfqmxj2p44gfyfmkym1j";
-     };
- 
-     x86_64-linux = {
-       url = "${baseUrl}/${name}-linux-x86_64.tar.gz";
--      sha256 = "1pw4w3v81mp8alm6vxq10242xxwv8rfs59bjxrmy0pfkjgsr4x4v";
-+      sha256 = "0pps7csf8d3rxqgd0bv06ga6cgkqhlbsys0k0sy1ipl3i6h5hmpf";
-     };
-   }.${system};
- 
- in stdenv.mkDerivation rec {
-   name = "google-cloud-sdk-${version}";
--  version = "222.0.0";
-+  version = "241.0.0";
- 
-   src = fetchurl (sources name stdenv.hostPlatform.system);
- 
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59130
+base-commit: 185187f9936cabd9324e143e0507cef9a01de3d4
