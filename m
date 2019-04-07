@@ -1,36 +1,30 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] transcribe: mark as broken
-Date: Sun, 07 Apr 2019 14:53:10 +0000
-Message-ID: <59117@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] transcribe: mark as broken
+Date: Sun, 07 Apr 2019 14:53:11 +0000
+Message-ID: <59117.patch.10a5aa8c9b3e@nixpkgs.nixlore.dev>
+In-Reply-To: <59117@nixpkgs.nixlore.dev>
+References: <59117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59117/commits/10a5aa8c9b3ef17f13d3cb2d305489858b7de261
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-Apparently a mismatching hash. CC @michalrus
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+hash mismatch
 ---
+ pkgs/applications/audio/transcribe/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59117
-base-commit: 940679a41bb8a9d1a3811e2a50ad16db2cd7ea0b
+diff --git a/pkgs/applications/audio/transcribe/default.nix b/pkgs/applications/audio/transcribe/default.nix
+index 9a76f2d15c73..29021e870afc 100644
+--- a/pkgs/applications/audio/transcribe/default.nix
++++ b/pkgs/applications/audio/transcribe/default.nix
+@@ -68,5 +68,6 @@ stdenv.mkDerivation rec {
+     license = licenses.unfree;
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ michalrus ];
++    broken = true;
+   };
+ }
