@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mbedtls: 2.15.1 -> 2.16.0
-Date: Sun, 07 Apr 2019 15:41:32 +0000
-Message-ID: <53278.c480601390@nixpkgs.nixlore.dev>
-In-Reply-To: <53278@nixpkgs.nixlore.dev>
-References: <53278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fuse: allow user configuration of fuse.conf
+Date: Sun, 07 Apr 2019 20:51:15 +0000
+Message-ID: <53074.c480628584@nixpkgs.nixlore.dev>
+In-Reply-To: <53074@nixpkgs.nixlore.dev>
+References: <53074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53278#issuecomment-480601390
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53074#issuecomment-480628584
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **Nix community**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1
+@furrycatherder thanks for this PR it would do the job but unfortunately I have to close it in favor of #59043. The advantage of the approach in #59043 is that it does not require a rebuild of `fuse3` when changing the defaults. And since a lot of packages depend on `fuse3` it could take very long to rebuild one's system.
