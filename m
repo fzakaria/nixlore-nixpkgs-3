@@ -1,29 +1,19 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pythonPackages.chevron: init at 0.13.1
-Date: Sun, 07 Apr 2019 04:28:54 +0000
-Message-ID: <59088.rc272817257@nixpkgs.nixlore.dev>
-In-Reply-To: <59088.patch.7033cf04ddda@nixpkgs.nixlore.dev>
-References: <59088@nixpkgs.nixlore.dev> <59088.patch.7033cf04ddda@nixpkgs.nixlore.dev>
+Date: Sun, 07 Apr 2019 04:30:01 +0000
+Message-ID: <59088.r223564821@nixpkgs.nixlore.dev>
+In-Reply-To: <59088@nixpkgs.nixlore.dev>
+References: <59088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59088#discussion_r272817257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59088#pullrequestreview-223564821
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/chevron/default.nix b/pkgs/development/python-modules/chevron/default.nix
-> @@ -0,0 +1,21 @@
-> [...]
-> +, fetchPypi
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "chevron";
-> +  version = "0.13.1";
-> +
-> +  src = fetchPypi {
+Changes requested.
 
-No tests distributed on `pypi`.
+Just the usual packaging nitpicks.
 
-Can you use `fetchFromGitHub` to get an archive with tests and enable them?
+Mainly tests need to be enabled somehow, see comments below.
