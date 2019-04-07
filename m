@@ -1,18 +1,17 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openshot-qt: 2.4.3 -> 2.4.4
-Date: Sun, 07 Apr 2019 21:48:43 +0000
-Message-ID: <58734.r223603027@nixpkgs.nixlore.dev>
-In-Reply-To: <58734@nixpkgs.nixlore.dev>
-References: <58734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Remove nodejs-6_x which is about to enter EOL
+Date: Sun, 07 Apr 2019 21:50:17 +0000
+Message-ID: <58976.c480632883@nixpkgs.nixlore.dev>
+In-Reply-To: <58976@nixpkgs.nixlore.dev>
+References: <58976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58734#pullrequestreview-223603027
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58976#issuecomment-480632883
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Just checking, @gilligan / @adisbladis that with #59118 now open, everything is fine?
 
-Startup fails with "Wrong version of libopenshot detected".
-Requires libopenshot 0.2.3 (we have 0.2.2), so this needs a bump as well.
+This PR can be merged? The other one looks ready to me.
