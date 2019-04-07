@@ -1,15 +1,15 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma-workspace: fix patch
-Date: Sun, 07 Apr 2019 14:47:41 +0000
-Message-ID: <59112.c480596766@nixpkgs.nixlore.dev>
-In-Reply-To: <59112@nixpkgs.nixlore.dev>
-References: <59112@nixpkgs.nixlore.dev>
+Subject: Re: buildFHSUserEnv dns broken when hosts resolv.conf is a symlink
+Date: Sun, 07 Apr 2019 14:50:07 +0000
+Message-ID: <59086.c480596936@nixpkgs.nixlore.dev>
+In-Reply-To: <59086@nixpkgs.nixlore.dev>
+References: <59086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59112#issuecomment-480596766
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59086#issuecomment-480596936
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat: `patch` didn't throw an error and failed silently while `git apply` immediately returned an error
+The code [here](https://github.com/NixOS/nixpkgs/blob/5e5e57c5728722450091160b2b0dbf53a311b230/pkgs/build-support/build-fhs-userenv/env.nix#L87) assumes that all files referenced are _not_ symlinks. Its not trivial to fix however, because the paths the links refer to don't exist at the time the etcPkg derivation is build, so it can't just look up the real paths.
