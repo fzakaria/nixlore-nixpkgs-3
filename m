@@ -1,16 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] codimd: build with nodejs-8_x
-Date: Sun, 07 Apr 2019 15:01:07 +0000
-Message-ID: <59118@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] codimd: build with nodejs-8_x
+Date: Sun, 07 Apr 2019 15:01:08 +0000
+Message-ID: <59118.patch.5feec424de6b@nixpkgs.nixlore.dev>
+In-Reply-To: <59118@nixpkgs.nixlore.dev>
+References: <59118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59118/commits/5feec424de6bb9596880a778bb608f0cb5d1c570
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 This diff regenerates the package sets for `codimd` and `codemirror`
 using NodeJS 8 to get rid of the deprecated[1] `nodejs-6_x`.
@@ -40,23 +40,31 @@ NodeJS 6 dependency.
     https://github.com/npm/security-holder
 [3] https://github.com/bramp/js-sequence-diagrams/issues/212
 [4] https://github.com/svanderburg/node2nix/issues/134
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../web-apps/codimd/CodeMirror/default.nix    |    4 +-
+ .../web-apps/codimd/CodeMirror/generate.sh    |    2 +-
+ .../codimd/CodeMirror/node-packages.nix       |  214 +-
+ .../web-apps/codimd/CodeMirror/node.nix       |    2 +-
+ pkgs/servers/web-apps/codimd/default.nix      |   76 +-
+ pkgs/servers/web-apps/codimd/deps.json        |    1 -
+ pkgs/servers/web-apps/codimd/generate.sh      |    2 +-
+ .../codimd/js-sequence-diagrams/default.nix   |   31 +
+ .../servers/web-apps/codimd/node-packages.nix | 5108 ++++++++++-------
+ pkgs/servers/web-apps/codimd/node.nix         |    2 +-
+ 10 files changed, 3104 insertions(+), 2338 deletions(-)
+ create mode 100644 pkgs/servers/web-apps/codimd/js-sequence-diagrams/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59118
-base-commit: e1f55599cc8c88a622cc64a86544d56526c90000
+[nixlore: this patch is 378895 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/servers/web-apps/codimd/CodeMirror/default.nix b/pkgs/servers/web-apps/codimd/CodeMirror/default.nix
+diff --git a/pkgs/servers/web-apps/codimd/CodeMirror/generate.sh b/pkgs/servers/web-apps/codimd/CodeMirror/generate.sh
+diff --git a/pkgs/servers/web-apps/codimd/CodeMirror/node-packages.nix b/pkgs/servers/web-apps/codimd/CodeMirror/node-packages.nix
+diff --git a/pkgs/servers/web-apps/codimd/CodeMirror/node.nix b/pkgs/servers/web-apps/codimd/CodeMirror/node.nix
+diff --git a/pkgs/servers/web-apps/codimd/default.nix b/pkgs/servers/web-apps/codimd/default.nix
+diff --git a/pkgs/servers/web-apps/codimd/deps.json b/pkgs/servers/web-apps/codimd/deps.json
+diff --git a/pkgs/servers/web-apps/codimd/generate.sh b/pkgs/servers/web-apps/codimd/generate.sh
+diff --git a/pkgs/servers/web-apps/codimd/js-sequence-diagrams/default.nix b/pkgs/servers/web-apps/codimd/js-sequence-diagrams/default.nix
+diff --git a/pkgs/servers/web-apps/codimd/node-packages.nix b/pkgs/servers/web-apps/codimd/node-packages.nix
+diff --git a/pkgs/servers/web-apps/codimd/node.nix b/pkgs/servers/web-apps/codimd/node.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/5feec424de6bb9596880a778bb608f0cb5d1c570.patch
