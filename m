@@ -1,33 +1,36 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "Pascal Wittmann" <mail@pascal-wittmann.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] entr: 4.1 -> 4.2
-Date: Sun, 07 Apr 2019 16:54:07 +0000
-Message-ID: <59123@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] entr: 4.1 -> 4.2
+Date: Sun, 07 Apr 2019 16:54:08 +0000
+Message-ID: <59123.patch.5e8634e4f42d@nixpkgs.nixlore.dev>
+In-Reply-To: <59123@nixpkgs.nixlore.dev>
+References: <59123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59123/commits/5e8634e4f42d0fbea7a74b0f47360633164c17d3
 X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/entr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59123
-base-commit: 0e267ab72e239257e33e60fdc8dae2b37c1e7224
+diff --git a/pkgs/tools/misc/entr/default.nix b/pkgs/tools/misc/entr/default.nix
+index 9301ce12a055..19bcd77923b9 100644
+--- a/pkgs/tools/misc/entr/default.nix
++++ b/pkgs/tools/misc/entr/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "entr-${version}";
+-  version = "4.1";
++  version = "4.2";
+ 
+   src = fetchurl {
+     url = "http://entrproject.org/code/${name}.tar.gz";
+-    sha256 = "0y7gvyf0iykpf3gfw09m21hy51m6qn4cpkbrm4nnn7pwrwycj0y5";
++    sha256 = "0w2xkf77jikcjh15fp9g7661ss30pz3jbnh261vqpaqavwah4c17";
+   };
+ 
+   postPatch = ''
