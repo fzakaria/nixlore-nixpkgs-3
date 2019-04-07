@@ -1,15 +1,22 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codimd: build with nodejs-8_x
-Date: Sun, 07 Apr 2019 21:56:24 +0000
-Message-ID: <59118.merged.1554674184@nixpkgs.nixlore.dev>
-In-Reply-To: <59118@nixpkgs.nixlore.dev>
-References: <59118@nixpkgs.nixlore.dev>
+Subject: Update deadbeef to 1.8.0
+Date: Sun, 07 Apr 2019 22:06:26 +0000
+Message-ID: <59135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59118
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59135
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e0205c119ff923cd1042be48e520a8e2c7457bf8.
+> It's been almost 3 years since the previous release, but the new one is finally here! It was a lot of effort to make it happen.
+
+http://deadbeef.sourceforge.net/posts/deadbeef_1.8.0_is_out.html  
+https://github.com/DeaDBeeF-Player/deadbeef  
+https://github.com/NixOS/nixpkgs/blob/release-19.03/pkgs/applications/audio/deadbeef/default.nix
+
+Related to #52617
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/59135
