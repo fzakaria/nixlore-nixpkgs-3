@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 64: openssl-1.1.0i: 1 advisory
-Date: Sun, 07 Apr 2019 12:33:44 +0000
-Message-ID: <58267.c480586319@nixpkgs.nixlore.dev>
-In-Reply-To: <58267@nixpkgs.nixlore.dev>
-References: <58267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ltc-tools: 0.6.4 -> 0.7.0
+Date: Sun, 07 Apr 2019 13:59:16 +0000
+Message-ID: <58323.merged.1554645556@nixpkgs.nixlore.dev>
+In-Reply-To: <58323@nixpkgs.nixlore.dev>
+References: <58323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58267#issuecomment-480586319
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58323
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This comment applies: https://github.com/NixOS/nixpkgs/issues/58269#issuecomment-480586223
+Merged into master as 898538c932ff36061979d98cd3e0e5ebd55acde7.
