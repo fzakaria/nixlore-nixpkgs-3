@@ -1,21 +1,15 @@
 From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opera: 56.0.3051.99 -> 58.0.3135.127
-Date: Sun, 07 Apr 2019 21:34:01 +0000
-Message-ID: <58735.r223602456@nixpkgs.nixlore.dev>
-In-Reply-To: <58735@nixpkgs.nixlore.dev>
-References: <58735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcapfix: 1.1.3 -> 1.1.4
+Date: Sun, 07 Apr 2019 21:34:54 +0000
+Message-ID: <58744.merged.1554672894@nixpkgs.nixlore.dev>
+In-Reply-To: <58744@nixpkgs.nixlore.dev>
+References: <58744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58735#pullrequestreview-223602456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58744
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds locally but fails to start up:
-```
-$ opera
-opera: error while loading shared libraries: libatspi.so.0: can
-such file or directory
-```
-looks like a missing dependency
+Merged into master as 38ea62c7afbdc2b0963ee1ee94d825459cb20e3c.
