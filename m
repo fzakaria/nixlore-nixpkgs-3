@@ -1,17 +1,19 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cudatoolkit not able to build on recent versions of release-19.03 and master
-Date: Sun, 07 Apr 2019 04:52:42 +0000
-Message-ID: <57939.c480559240@nixpkgs.nixlore.dev>
-In-Reply-To: <57939@nixpkgs.nixlore.dev>
-References: <57939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [18.09] subversion_1_10: 1.10.2 -> 1.10.4, subersion_1_11: 1.11.0 -> 1.11.1
+Date: Sun, 07 Apr 2019 08:51:44 +0000
+Message-ID: <57959.r223572370@nixpkgs.nixlore.dev>
+In-Reply-To: <57959@nixpkgs.nixlore.dev>
+References: <57959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57939#issuecomment-480559240
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57959#pullrequestreview-223572370
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bendlas #58113 disables checks for cudatoolkit.  This gets cudatoolkit building successfully, but it appears that there are still some programs bundled with cudatoolkit that don't work when building on systems other than NixOS (like `cuda-gdb` as discussed above).
+Approved.
 
-This issue could be closed, since cudatoolkit is now able to be built and installed on non-NixOS systems, but this issue could also be re-purposed for figuring out how to fix `cuda-gdb` on non-NixOS system (since I've included some debugging information above).
+I can't see why wait.  Announcement: https://subversion.apache.org/#news-20190118
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
