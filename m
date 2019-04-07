@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.pkgs.beaker: 1.8.0 -> 1.10.0
-Date: Tue, 02 Apr 2019 08:35:46 +0000
-Message-ID: <50537.closed.1554194146@nixpkgs.nixlore.dev>
-In-Reply-To: <50537@nixpkgs.nixlore.dev>
-References: <50537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] elfutils: 0.174 -> 0.175, clean a bit, fix and enable tests and hardening
+Date: Sun, 07 Apr 2019 19:25:43 +0000
+Message-ID: <50456.c480621489@nixpkgs.nixlore.dev>
+In-Reply-To: <50456@nixpkgs.nixlore.dev>
+References: <50456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50537
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50456#issuecomment-480621489
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@dtzWill Any reason for not merging?
