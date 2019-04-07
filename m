@@ -1,61 +1,38 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "mnacamura" <mnacamura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sl: add missing man pages
-Date: Sun, 07 Apr 2019 12:18:28 +0000
-Message-ID: <59109.patch.9588e74f5acd@nixpkgs.nixlore.dev>
-In-Reply-To: <59109@nixpkgs.nixlore.dev>
-References: <59109@nixpkgs.nixlore.dev>
+Subject: dropbox-cli: shebang is not modified by patchShebangs
+Date: Sun, 07 Apr 2019 12:19:45 +0000
+Message-ID: <59110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59109/commits/9588e74f5acdfb57e915cf32c1baece4f2646180
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59110
+X-GitHub-Login: mnacamura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/sl/default.nix | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+## Issue description
 
-diff --git a/pkgs/tools/misc/sl/default.nix b/pkgs/tools/misc/sl/default.nix
-index 4299073d96ba..641a0c3e3652 100644
---- a/pkgs/tools/misc/sl/default.nix
-+++ b/pkgs/tools/misc/sl/default.nix
-@@ -7,29 +7,30 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "eyJhb";
-     repo = "sl";
--    rev = "${version}";
-+    rev = version;
-     sha256 = "029lv6vw39c7gj8bkfyqs8q4g32174vbmghhhgfk8wrhnxq60qn7";
-   };
- 
-   buildInputs = [ ncurses ];
- 
--  buildFlags = [ "CC=cc" ];
--
-   installPhase = ''
--    mkdir -p $out/bin $out/share/man/man1
--    cp sl $out/bin
--    cp sl.1 $outputMan
-+    runHook preInstall
-+
-+    install -Dm755 -t $out/bin sl
-+    install -Dm644 -t $out/share/man/man1 sl.1{,.ja}
-+
-+    runHook postInstall
-   '';
- 
-   meta = with stdenv.lib; {
-+    description = "Steam Locomotive runs across your terminal when you type 'sl'";
-     homepage = http://www.tkl.iis.u-tokyo.ac.jp/~toyoda/index_e.html;
-     license = rec {
-       shortName = "Toyoda Masashi's free software license";
-       fullName = shortName;
-       url = https://github.com/eyJhb/sl/blob/master/LICENSE;
-     };
--    maintainers = [ maintainers.eyjhb ];
--    description = "Steam Locomotive runs across your terminal when you type 'sl'";
-+    maintainers = with maintainers; [ eyjhb ];
-     platforms = platforms.unix;
-   };
- }
+`dropbox-cli`'s script looks not modified by patchShebangs.
+
+### Steps to reproduce
+```sh
+> nix build -f '<nixpkgs>' dropbox-cli
+> head -n1 result/bin/dropbox
+#!/usr/bin/env python3
+```
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.0.3, NixOS, 19.09pre174415.d956f2279b8 (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2`
+ - channels(root): `"nixos-19.09pre174415.d956f2279b8"`
+ - channels(mnacamura): `"nixpkgs-19.09pre173720.d73f16d6767"`
+ - nixpkgs: `/home/mnacamura/repos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/59110
