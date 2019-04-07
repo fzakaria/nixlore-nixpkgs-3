@@ -1,15 +1,33 @@
-From: "ilikeavocadoes" <ilikeavocadoes@users.noreply.github.com>
+From: "Gerschtli" <Gerschtli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3blocks: 1.4 -> unstable-2019-02-07
-Date: Sun, 07 Apr 2019 14:22:51 +0000
-Message-ID: <59099.c480594765@nixpkgs.nixlore.dev>
-In-Reply-To: <59099@nixpkgs.nixlore.dev>
-References: <59099@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] teamspeak_server: 3.6.1 -> 3.7.1
+Date: Sun, 07 Apr 2019 14:31:01 +0000
+Message-ID: <59116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59099#issuecomment-480594765
-X-GitHub-Login: ilikeavocadoes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59116
+X-GitHub-Login: Gerschtli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I updated the version field to `unstable-2019-02-07`. If there are no other suggestions for improvements, this is ready to merge.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59116
+base-commit: 8cf2baa4080001331aaa94886c9f9f5c6f1a48c2
