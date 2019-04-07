@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codimd: build with nodejs-8_x
-Date: Sun, 07 Apr 2019 21:48:54 +0000
-Message-ID: <59118.c480632778@nixpkgs.nixlore.dev>
-In-Reply-To: <59118@nixpkgs.nixlore.dev>
-References: <59118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nilfs-utils: fix cross-compilation issue caused by AC_FUNC_MALLOC
+Date: Sun, 07 Apr 2019 21:53:53 +0000
+Message-ID: <59069.merged.1554674033@nixpkgs.nixlore.dev>
+In-Reply-To: <59069@nixpkgs.nixlore.dev>
+References: <59069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59118#issuecomment-480632778
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59069
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test codimd
+Merged into master as 6eb0e1a2a978e587b1f68f90791ba5997f14c781.
