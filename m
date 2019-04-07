@@ -1,15 +1,15 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptol: fix, rework cryptol 2.6.0 builds
-Date: Sun, 07 Apr 2019 05:45:23 +0000
-Message-ID: <58943.merged.1554615923@nixpkgs.nixlore.dev>
-In-Reply-To: <58943@nixpkgs.nixlore.dev>
-References: <58943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipenv: Ignore Python site-packages
+Date: Sun, 07 Apr 2019 06:28:52 +0000
+Message-ID: <59050.c480563250@nixpkgs.nixlore.dev>
+In-Reply-To: <59050@nixpkgs.nixlore.dev>
+References: <59050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58943
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59050#issuecomment-480563250
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 12db6c18f94624fd39ffac96caa92c28b45c5923.
+cc maintainer @berdario
