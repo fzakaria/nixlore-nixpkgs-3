@@ -1,27 +1,35 @@
-From: "christianbundy" <christianbundy@users.noreply.github.com>
+From: "aneeshusa" <aneeshusa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] add patchwork
-Date: Sun, 07 Apr 2019 22:29:37 +0000
-Message-ID: <59111.rc272854936@nixpkgs.nixlore.dev>
-In-Reply-To: <59111.rc272838444@nixpkgs.nixlore.dev>
-References: <59111@nixpkgs.nixlore.dev> <59111.rc272838444@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/sshd: Remove obsolete Protocol options
+Date: Sun, 07 Apr 2019 22:30:32 +0000
+Message-ID: <59136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59111#discussion_r272854936
-X-GitHub-Login: christianbundy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59136
+X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/social/patchwork/default.nix b/pkgs/applications/social/patchwork/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +
-> +  src = fetchurl {
-> +    url = "https://github.com/ssbc/patchwork/releases/download/v${version}/Patchwork-${version}-linux-x86_64.AppImage";
-> +    sha256 = "1d2rq6l2mbi6bqv8321ps5bi9n8aqriwv7agc2zvgylm0cxyc4cq";
-> +  };
-> +
-> +  nativeBuildInputs = [ wrapGAppsHook ];
-> +  buildInputs = [ appimage-run gtk3 gsettings-desktop-schemas gobject-introspection ];
+###### Motivation for this change
 
-It looks like an error, but `git-ssb` is optional and the error is only being output for debugging. I'll prioritize fixing that debug output so that it's more obvious.
+OpenSSH removed server side support for the v.1 Protocol
+in version 7.4: https://www.openssh.com/txt/release-7.4,
+making this option a no-op.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59136
+base-commit: cb93ae7eb388390199e583b65f7cb254514ee92b
