@@ -1,24 +1,15 @@
-From: "tadeokondrak" <tadeokondrak@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deepin.deepin-turbo: init at 0.0.2
-Date: Sun, 07 Apr 2019 17:52:33 +0000
-Message-ID: <59122.rc272844609@nixpkgs.nixlore.dev>
-In-Reply-To: <59122.patch.907142c8f094@nixpkgs.nixlore.dev>
-References: <59122@nixpkgs.nixlore.dev> <59122.patch.907142c8f094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nomachine-client: 6.5.6 -> 6.6.8
+Date: Sun, 07 Apr 2019 17:53:17 +0000
+Message-ID: <59121.merged.1554659597@nixpkgs.nixlore.dev>
+In-Reply-To: <59121@nixpkgs.nixlore.dev>
+References: <59121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59122#discussion_r272844609
-X-GitHub-Login: tadeokondrak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59121
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/deepin/deepin-turbo/default.nix b/pkgs/desktops/deepin/deepin-turbo/default.nix
-> @@ -0,0 +1,44 @@
-> +{ stdenv, fetchFromGitHub, cmake, pkgconfig, qtbase, deepin }:
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "${pname}-${version}";
-
-```suggestion
-```
-This isn't needed anymore.
+Merged into master as f84e71533398b28c6d6d4dfeb56139531be669bc.
