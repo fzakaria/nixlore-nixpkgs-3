@@ -1,12 +1,12 @@
 From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.rjsmin: 1.0.12 -> 1.1.0
+Subject: Re: [PATCH 0/1] python37Packages.scp: 0.13.0 -> 0.13.2
 Date: Sun, 07 Apr 2019 13:14:23 +0000
-Message-ID: <58840.closed.1554642863@nixpkgs.nixlore.dev>
-In-Reply-To: <58840@nixpkgs.nixlore.dev>
-References: <58840@nixpkgs.nixlore.dev>
+Message-ID: <58843.closed.1554642863@nixpkgs.nixlore.dev>
+In-Reply-To: <58843@nixpkgs.nixlore.dev>
+References: <58843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58843
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
