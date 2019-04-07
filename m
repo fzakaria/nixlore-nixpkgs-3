@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "laMudri" <laMudri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [18.09] qemu: apply CVE-2019-3812 patch
-Date: Sun, 07 Apr 2019 12:09:36 +0000
-Message-ID: <57952.merged.1554638976@nixpkgs.nixlore.dev>
-In-Reply-To: <57952@nixpkgs.nixlore.dev>
-References: <57952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ibus-table: revert 1.9.21 -> 1.9.20
+Date: Sun, 07 Apr 2019 15:46:32 +0000
+Message-ID: <57732.c480601956@nixpkgs.nixlore.dev>
+In-Reply-To: <57732@nixpkgs.nixlore.dev>
+References: <57732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57952
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57732#issuecomment-480601956
+X-GitHub-Login: laMudri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-18.09 as d68f824426e3d0580eb323c8bdfe90f31efc7e6a.
+I've now cleaned this up and tested again.
