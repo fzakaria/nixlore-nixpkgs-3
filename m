@@ -1,17 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "willtim" <willtim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNOME Files: can't show audio/video informations
-Date: Fri, 05 Apr 2019 12:10:22 +0000
-Message-ID: <53631.c480252460@nixpkgs.nixlore.dev>
-In-Reply-To: <53631@nixpkgs.nixlore.dev>
-References: <53631@nixpkgs.nixlore.dev>
+Subject: Re: Migrate mixxx to Qt5 in version 2.1.6 or 2.2
+Date: Sun, 07 Apr 2019 11:55:23 +0000
+Message-ID: <53643.c480583577@nixpkgs.nixlore.dev>
+In-Reply-To: <53643@nixpkgs.nixlore.dev>
+References: <53643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53631#issuecomment-480252460
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53643#issuecomment-480583577
+X-GitHub-Login: willtim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GNOME 3.32 (#57027) moved the panel from Totem to Nautilus so now we are adding the plugins to `buildInputs`. Unfortunately, this bloats Nautilus even for people who do not need this.
-
-Also we are only adding base for now. We will probably need to add more codecs for this to be useful.
+I did have a go at this and got it to compile and run successfully, but I have not had time for extensive testing. I will raise a PR though.
