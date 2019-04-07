@@ -1,15 +1,17 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes: 1.13.5 -> 1.14.0
-Date: Sun, 07 Apr 2019 15:43:37 +0000
-Message-ID: <59119.c480601622@nixpkgs.nixlore.dev>
-In-Reply-To: <59119@nixpkgs.nixlore.dev>
-References: <59119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linux: kernel: Add linux-ck for 4.14, 4.19 and 5.0
+Date: Sun, 07 Apr 2019 15:44:30 +0000
+Message-ID: <59105.c480601711@nixpkgs.nixlore.dev>
+In-Reply-To: <59105@nixpkgs.nixlore.dev>
+References: <59105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59119#issuecomment-480601622
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59105#issuecomment-480601711
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have not yet been able to run the NixOS tests, because many of the dependencies it depends on are in `staging` and don't have a cached version yet. I don't have the compute power to compute `gnupg` and `openldap` from scratch.
+I honestly don't know. That's what the patches are called.
+
+I assume that's the first and lastname of the author.
