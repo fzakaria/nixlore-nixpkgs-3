@@ -1,27 +1,31 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bookworm: unstabled-2018-11-19 -> 1.1.1
-Date: Sun, 07 Apr 2019 23:38:17 +0000
-Message-ID: <59139.rc272857672@nixpkgs.nixlore.dev>
-In-Reply-To: <59139.patch.0c81d37b69d3@nixpkgs.nixlore.dev>
-References: <59139@nixpkgs.nixlore.dev> <59139.patch.0c81d37b69d3@nixpkgs.nixlore.dev>
+Date: Sun, 07 Apr 2019 23:41:05 +0000
+Message-ID: <59139.c480643029@nixpkgs.nixlore.dev>
+In-Reply-To: <59139@nixpkgs.nixlore.dev>
+References: <59139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59139#discussion_r272857672
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59139#issuecomment-480643029
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/bookworm/default.nix b/pkgs/applications/office/bookworm/default.nix
-> @@ -1,22 +1,25 @@
-> [...]
->    };
->  
->    nativeBuildInputs = [
->      bash
->      gobject-introspection
->      libxml2
-> -    meson
-> +    cmake
+Now using cmake, sorry. There's no more meson.build file around either.
 
-Now using meson?
+On April 8, 2019 1:38:18 AM GMT+02:00, worldofpeace <notifications@github.com> wrote:
+>worldofpeace commented on this pull request.
+>
+>
+>
+>>    };
+>
+>   nativeBuildInputs = [
+>     bash
+>     gobject-introspection
+>     libxml2
+>-    meson
+>+    cmake
+>
+>Now using meson?
