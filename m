@@ -1,17 +1,15 @@
-From: "bricewge" <bricewge@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: add patchbay (secure scuttlebutt)
-Date: Sun, 07 Apr 2019 14:45:34 +0000
-Message-ID: <59100.c480596599@nixpkgs.nixlore.dev>
-In-Reply-To: <59100@nixpkgs.nixlore.dev>
-References: <59100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma-workspace: fix patch
+Date: Sun, 07 Apr 2019 14:47:41 +0000
+Message-ID: <59112.c480596766@nixpkgs.nixlore.dev>
+In-Reply-To: <59112@nixpkgs.nixlore.dev>
+References: <59112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59100#issuecomment-480596599
-X-GitHub-Login: bricewge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59112#issuecomment-480596766
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If v2 is enough for you  `patchwork-classic` is already available since #42151.
-
-Their is also a previous PR #53156 to add them both.
+@vcunat: `patch` didn't throw an error and failed silently while `git apply` immediately returned an error
