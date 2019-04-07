@@ -1,37 +1,77 @@
-From: "thedavidmeister" <thedavidmeister@users.noreply.github.com>
+From: "David Meister" <thedavidmeister@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] add patchwork
-Date: Sun, 07 Apr 2019 12:23:41 +0000
-Message-ID: <59111@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] add patchwork
+Date: Sun, 07 Apr 2019 12:23:42 +0000
+Message-ID: <59111.patch.2ba1ae6d35e3@nixpkgs.nixlore.dev>
+In-Reply-To: <59111@nixpkgs.nixlore.dev>
+References: <59111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59111/commits/2ba1ae6d35e31db1ed9255009559268f2d266b63
 X-GitHub-Login: thedavidmeister
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes #59100
-
-###### Motivation for this change
-
-Adds patchwork, official client for secure scuttlebutt.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../applications/social/patchwork/default.nix | 38 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/applications/social/patchwork/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59111
-base-commit: 1dd5eeb0c76165e2c5bda33be7795ffa070e40e5
+diff --git a/pkgs/applications/social/patchwork/default.nix b/pkgs/applications/social/patchwork/default.nix
+new file mode 100644
+index 000000000000..45585b75db45
+--- /dev/null
++++ b/pkgs/applications/social/patchwork/default.nix
+@@ -0,0 +1,38 @@
++{ stdenv, appimage-run, fetchurl, runtimeShell, gsettings-desktop-schemas, gtk3, gobject-introspection, wrapGAppsHook }:
++
++let
++  version = "3.11.6";
++in
++
++stdenv.mkDerivation rec {
++  name = "patchwork-${version}";
++
++  src = fetchurl {
++    url = "https://github.com/ssbc/patchwork/releases/download/v${version}/Patchwork-${version}-linux-x86_64.AppImage";
++    sha256 = "1d2rq6l2mbi6bqv8321ps5bi9n8aqriwv7agc2zvgylm0cxyc4cq";
++  };
++
++  nativeBuildInputs = [ wrapGAppsHook ];
++  buildInputs = [ appimage-run gtk3 gsettings-desktop-schemas gobject-introspection ];
++
++  unpackPhase = ":";
++
++  installPhase = ''
++    mkdir -p $out/{bin,share}
++    cp $src $out/share/patchwork.AppImage
++    echo "#!${runtimeShell}" > $out/bin/patchwork
++    echo "${appimage-run}/bin/appimage-run $out/share/patchwork.AppImage" >> $out/bin/patchwork
++    chmod +x $out/bin/patchwork $out/share/patchwork.AppImage
++  '';
++
++  meta = with stdenv.lib; {
++    description = "A decentralized messaging and sharing app built on top of Secure Scuttlebutt (SSB).";
++    longDescription = ''
++      sea-slang for gossip - a scuttlebutt is basically a watercooler on a ship.
++    '';
++    homepage = https://www.scuttlebutt.nz/;
++    license = licenses.agpl3;
++    maintainers = with maintainers; [ thedavidmeister ];
++    platforms = [ "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 35eb3777ab9d..38a77ae40b67 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12613,6 +12613,8 @@ in
+ 
+   lvtk = callPackage ../development/libraries/audio/lvtk { };
+ 
++  patchwork = callPackage ../applications/social/patchwork { };
++
+   qradiolink = callPackage ../applications/radio/qradiolink { };
+ 
+   qrupdate = callPackage ../development/libraries/qrupdate { };
