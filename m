@@ -1,17 +1,17 @@
-From: "manveru" <manveru@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ruby-modules/gem: fix path to git checkout
-Date: Sun, 07 Apr 2019 21:28:26 +0000
-Message-ID: <58940.r223602248@nixpkgs.nixlore.dev>
+Date: Sun, 07 Apr 2019 21:29:13 +0000
+Message-ID: <58940.c480631380@nixpkgs.nixlore.dev>
 In-Reply-To: <58940@nixpkgs.nixlore.dev>
 References: <58940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58940#pullrequestreview-223602248
-X-GitHub-Login: manveru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58940#issuecomment-480631380
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **Nix community**. There might be relevant details there:
 
-Reviewed-by: manveru <manveru@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/8
