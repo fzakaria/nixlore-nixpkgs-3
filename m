@@ -1,22 +1,33 @@
-From: "luzpaz" <luzpaz@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update deadbeef to 1.8.0
-Date: Sun, 07 Apr 2019 22:06:26 +0000
-Message-ID: <59135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linux: kernel: Add linux-ck for 4.14, 4.19 and 5.0
+Date: Sun, 07 Apr 2019 22:11:10 +0000
+Message-ID: <59105.rc272854336@nixpkgs.nixlore.dev>
+In-Reply-To: <59105@nixpkgs.nixlore.dev>
+References: <59105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59135
-X-GitHub-Login: luzpaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59105#discussion_r272854336
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It's been almost 3 years since the previous release, but the new one is finally here! It was a lot of effort to make it happen.
+> diff --git a/pkgs/os-specific/linux/kernel/patches.nix b/pkgs/os-specific/linux/kernel/patches.nix
+> @@ -57,4 +57,31 @@ rec {
+> [...]
+> +      url    = http://ck.kolivas.org/patches/4.0/4.19/4.19-ck1/patch-4.19-ck1.xz;
+> +      sha256 = "77863d16a08e1b3c726b6c965f1bb7c672bd7317776810121062b73f9ea26780";
+> +    };
+> +  };
+> +
+> +  ck_5_0 = rec {
+> +    name = "patch-5.0-ck1.xz";
+> +    patch = fetchpatch {
 
-http://deadbeef.sourceforge.net/posts/deadbeef_1.8.0_is_out.html  
-https://github.com/DeaDBeeF-Player/deadbeef  
-https://github.com/NixOS/nixpkgs/blob/release-19.03/pkgs/applications/audio/deadbeef/default.nix
-
-Related to #52617
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/59135
+```
+error: Normalized patch '/build/76863d16a08e1b3c726b6c965f1bb7c672bd7317776810121062b13f9ea26780' is empty (while the fetched file was not)!
+Did you maybe fetch a HTML representation of a patch instead of a raw patch?
+Fetched file was:
+...<BINARY>
+```
+Can't apply because  it's still an archive.
