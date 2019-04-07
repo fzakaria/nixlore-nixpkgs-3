@@ -1,37 +1,39 @@
 From: "David Meister" <thedavidmeister@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] fmt
-Date: Sun, 07 Apr 2019 12:23:49 +0000
-Message-ID: <59111.patch.5af350b6f8af@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] use pname for patchwork
+Date: Sun, 07 Apr 2019 12:23:50 +0000
+Message-ID: <59111.patch.47e69dc55f6b@nixpkgs.nixlore.dev>
 In-Reply-To: <59111@nixpkgs.nixlore.dev>
 References: <59111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59111/commits/5af350b6f8af54fd8b60a83abcb13e0dd8ecf426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59111/commits/47e69dc55f6b4af400ce021c1fa77a968f187605
 X-GitHub-Login: thedavidmeister
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/networking/ssb/patchwork/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ pkgs/applications/networking/ssb/patchwork/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/applications/networking/ssb/patchwork/default.nix b/pkgs/applications/networking/ssb/patchwork/default.nix
-index 41ed1946b181..8783c25f8bd5 100644
+index 8783c25f8bd5..f19bed3948b1 100644
 --- a/pkgs/applications/networking/ssb/patchwork/default.nix
 +++ b/pkgs/applications/networking/ssb/patchwork/default.nix
-@@ -1,4 +1,13 @@
--{ stdenv, appimage-run, fetchurl, runtimeShell, gsettings-desktop-schemas, gtk3, gobject-introspection, wrapGAppsHook }:
-+{
-+ stdenv,
-+ appimage-run,
-+ fetchurl,
-+ runtimeShell,
-+ gsettings-desktop-schemas,
-+ gtk3,
-+ gobject-introspection,
-+ wrapGAppsHook,
-+}:
+@@ -9,14 +9,11 @@
+  wrapGAppsHook,
+ }:
  
- let
+-let
++stdenv.mkDerivation rec {
    # latest version that runs without errors
+   # https://github.com/ssbc/patchwork/issues/972
+   version = "3.11.4";
+-in
+-
+-stdenv.mkDerivation rec {
+-  name = "patchwork-${version}";
++  pname = "patchwork";
+ 
+   src = fetchurl {
+     url = "https://github.com/ssbc/patchwork/releases/download/v${version}/Patchwork-${version}-linux-x86_64.AppImage";
