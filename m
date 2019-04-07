@@ -1,35 +1,82 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] deepin.deepin-turbo: init at 0.0.2
-Date: Sun, 07 Apr 2019 16:25:39 +0000
-Message-ID: <59122@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] deepin.deepin-turbo: init at 0.0.2
+Date: Sun, 07 Apr 2019 16:25:40 +0000
+Message-ID: <59122.patch.907142c8f094@nixpkgs.nixlore.dev>
+In-Reply-To: <59122@nixpkgs.nixlore.dev>
+References: <59122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59122/commits/907142c8f094e325f58d6aa5082cd37503187916
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add [deepin-turbo](https://github.com/linuxdeepin/deepin-turbo) (a daemon that helps to launch applications faster).
-
-Tracking deepin packaging: https://github.com/NixOS/nixpkgs/issues/59023
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/59122
-base-commit: d2326cc24a6cd1b03913116cadb729a4de0c29ea
+ pkgs/desktops/deepin/deepin-turbo/default.nix | 44 +++++++++++++++++++
+ pkgs/desktops/deepin/default.nix              |  1 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/desktops/deepin/deepin-turbo/default.nix
+
+diff --git a/pkgs/desktops/deepin/deepin-turbo/default.nix b/pkgs/desktops/deepin/deepin-turbo/default.nix
+new file mode 100644
+index 000000000000..6a343f816b94
+--- /dev/null
++++ b/pkgs/desktops/deepin/deepin-turbo/default.nix
+@@ -0,0 +1,44 @@
++{ stdenv, fetchFromGitHub, cmake, pkgconfig, qtbase, deepin }:
++
++stdenv.mkDerivation rec {
++  name = "${pname}-${version}";
++  pname = "deepin-turbo";
++  version = "0.0.2";
++
++  src = fetchFromGitHub {
++    owner = "linuxdeepin";
++    repo = pname;
++    rev = version;
++    sha256 = "13vbj18pclv7c25pb1y5x6dd7wmcgisa40mb13qyixnzpq2ssjg5";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    pkgconfig
++    deepin.setupHook
++  ];
++
++  buildInputs = [
++    qtbase
++  ];
++
++  postPatch = ''
++    searchHardCodedPaths  # for debugging
++    fixPath $out /usr/lib/systemd src/booster-dtkwidget/CMakeLists.txt
++    fixPath $out /usr/lib/deepin-turbo src/booster-dtkwidget/deepin-turbo-booster-dtkwidget.service
++  '';
++
++  postFixup = ''
++    searchHardCodedPaths $out  # for debugging
++  '';
++
++  passthru.updateScript = deepin.updateScript { inherit name; };
++
++  meta = with stdenv.lib; {
++    description = "A daemon that helps to launch applications faster";
++    homepage = https://github.com/linuxdeepin/deepin-turbo;
++    license = licenses.gpl3;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ romildo ];
++  };
++}
+diff --git a/pkgs/desktops/deepin/default.nix b/pkgs/desktops/deepin/default.nix
+index d864fd77389e..1cad28c25145 100644
+--- a/pkgs/desktops/deepin/default.nix
++++ b/pkgs/desktops/deepin/default.nix
+@@ -34,6 +34,7 @@ let
+     deepin-terminal = callPackage ./deepin-terminal {
+       wnck = pkgs.libwnck3;
+     };
++    deepin-turbo = callPackage ./deepin-turbo { };
+     deepin-wallpapers = callPackage ./deepin-wallpapers { };
+     deepin-wm = callPackage ./deepin-wm { };
+     dpa-ext-gnomekeyring = callPackage ./dpa-ext-gnomekeyring { };
