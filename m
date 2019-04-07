@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "SchrodingerZhu" <SchrodingerZhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] mandoc: 1.14.4 -> 1.14.5
-Date: Sun, 07 Apr 2019 10:51:06 +0000
-Message-ID: <58331.closed.1554634266@nixpkgs.nixlore.dev>
-In-Reply-To: <58331@nixpkgs.nixlore.dev>
-References: <58331@nixpkgs.nixlore.dev>
+Subject: Re: building error with fish and bumblebee
+Date: Sun, 07 Apr 2019 12:09:49 +0000
+Message-ID: <58240.c480584757@nixpkgs.nixlore.dev>
+In-Reply-To: <58240@nixpkgs.nixlore.dev>
+References: <58240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58331
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58240#issuecomment-480584757
+X-GitHub-Login: SchrodingerZhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Is there any method to overcome this failure. It has blocked me from upgrading for a long long time.
