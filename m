@@ -1,17 +1,27 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.aws-lambda-builders: init at 0.2.1
-Date: Sun, 07 Apr 2019 04:23:57 +0000
-Message-ID: <59089.r223564812@nixpkgs.nixlore.dev>
-In-Reply-To: <59089@nixpkgs.nixlore.dev>
-References: <59089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.chevron: init at 0.13.1
+Date: Sun, 07 Apr 2019 04:24:21 +0000
+Message-ID: <59088.rc272817179@nixpkgs.nixlore.dev>
+In-Reply-To: <59088.patch.7033cf04ddda@nixpkgs.nixlore.dev>
+References: <59088@nixpkgs.nixlore.dev> <59088.patch.7033cf04ddda@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59089#pullrequestreview-223564812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59088#discussion_r272817179
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/chevron/default.nix b/pkgs/development/python-modules/chevron/default.nix
+> @@ -0,0 +1,21 @@
+> [...]
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "f95054a8b303268ebf3efd6bdfc8c1b428d3fc92327913b4e236d062ec61c989";
+> +  };
+> +
+> +    meta = with lib; {
+> +    homepage = https://github.com/awslabs/aws-serverlessrepo-python;
 
-See the comments above.
+homepage isn't correct here
