@@ -1,15 +1,36 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildFHSUserEnv dns broken when hosts resolv.conf is a symlink
-Date: Sun, 07 Apr 2019 14:50:07 +0000
-Message-ID: <59086.c480596936@nixpkgs.nixlore.dev>
-In-Reply-To: <59086@nixpkgs.nixlore.dev>
-References: <59086@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] transcribe: mark as broken
+Date: Sun, 07 Apr 2019 14:53:10 +0000
+Message-ID: <59117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59086#issuecomment-480596936
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59117
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The code [here](https://github.com/NixOS/nixpkgs/blob/5e5e57c5728722450091160b2b0dbf53a311b230/pkgs/build-support/build-fhs-userenv/env.nix#L87) assumes that all files referenced are _not_ symlinks. Its not trivial to fix however, because the paths the links refer to don't exist at the time the etcPkg derivation is build, so it can't just look up the real paths.
+
+###### Motivation for this change
+
+Apparently a mismatching hash. CC @michalrus
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59117
+base-commit: 940679a41bb8a9d1a3811e2a50ad16db2cd7ea0b
