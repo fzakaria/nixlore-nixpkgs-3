@@ -1,97 +1,55 @@
-From: "Wael Nasreddine" <wael.nasreddine@gmail.com>
+From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] miniflux: do not send buildGoPackage, it is using buildGoModule now (#58110)
-Date: Sun, 07 Apr 2019 06:34:47 +0000
-Message-ID: <59098.patch.1f460d05c125@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] go_1_11: 1.11.5 -> 1.11.6
+Date: Sun, 07 Apr 2019 06:34:48 +0000
+Message-ID: <59098.patch.2d9d054bcef0@nixpkgs.nixlore.dev>
 In-Reply-To: <59098@nixpkgs.nixlore.dev>
 References: <59098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59098/commits/1f460d05c12503593611e732e133e4ed0f93b175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59098/commits/2d9d054bcef0ef60ecefa100acb149530ecbe570
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 19 ++++++++-----------
- 1 file changed, 8 insertions(+), 11 deletions(-)
+ pkgs/development/compilers/go/1.11.nix | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f9a9699af002..1326f92c3cb8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -937,7 +937,7 @@ in
-   bchunk = callPackage ../tools/cd-dvd/bchunk { };
+diff --git a/pkgs/development/compilers/go/1.11.nix b/pkgs/development/compilers/go/1.11.nix
+index db3731c2fcaa..e65ad265a8b7 100644
+--- a/pkgs/development/compilers/go/1.11.nix
++++ b/pkgs/development/compilers/go/1.11.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, tzdata, iana-etc, go_bootstrap, runCommand, writeScriptBin
++{ stdenv, fetchurl, tzdata, iana-etc, go_bootstrap, runCommand, writeScriptBin
+ , perl, which, pkgconfig, patch, procps, pcre, cacert, llvm, Security, Foundation
+ , mailcap, runtimeShell
+ , buildPackages, targetPackages }:
+@@ -29,13 +29,11 @@ in
  
-   inherit (callPackages ../misc/logging/beats/6.x.nix {
--    # XXX: bettercap is failing with Go 1.12. Error is related to cgo, an
-+    # XXX: this is failing with Go 1.12. Error is related to cgo, an
-     # update to this package might fix it.
-     buildGoPackage = buildGo111Package;
-   })
-@@ -953,7 +953,7 @@ in
-   packetbeat = packetbeat6;
+ stdenv.mkDerivation rec {
+   name = "go-${version}";
+-  version = "1.11.5";
++  version = "1.11.6";
  
-   inherit (callPackages ../misc/logging/beats/5.x.nix {
--    # XXX: bettercap is failing with Go 1.12. Error is related to cgo, an
-+    # XXX: this is failing with Go 1.12. Error is related to cgo, an
-     # update to this package might fix it.
-     buildGoPackage = buildGo111Package;
-   })
-@@ -1742,7 +1742,7 @@ in
-   mongodb-compass = callPackage ../tools/misc/mongodb-compass { };
- 
-   mongodb-tools = callPackage ../tools/misc/mongodb-tools {
--    # XXX: bettercap is failing with Go 1.12. Error is related to cgo, an
-+    # XXX: this is failing with Go 1.12. Error is related to cgo, an
-     # update to this package might fix it.
-     buildGoPackage = buildGo111Package;
-   };
-@@ -1829,7 +1829,7 @@ in
-   bepasty = callPackage ../tools/misc/bepasty { };
- 
-   bettercap = callPackage ../tools/security/bettercap {
--    # XXX: bettercap is failing with Go 1.12. Error is related to cgo, an
-+    # XXX: this is failing with Go 1.12. Error is related to cgo, an
-     # update to this package might fix it.
-     buildGoPackage = buildGo111Package;
-   };
-@@ -4319,7 +4319,7 @@ in
-   miredo = callPackage ../tools/networking/miredo { };
- 
-   mirrorbits = callPackage ../servers/mirrorbits {
--    # XXX: bettercap is failing with Go 1.12. Error is related to cgo, an
-+    # XXX: this is failing with Go 1.12. Error is related to cgo, an
-     # update to this package might fix it.
-     buildGoPackage = buildGo111Package;
-   };
-@@ -12678,7 +12678,7 @@ in
+-  src = fetchFromGitHub {
+-    owner = "golang";
+-    repo = "go";
+-    rev = "go${version}";
+-    sha256 = "0d45057rc0bngq0nja847cagxji42qmlywr68f0dkg51im8nyr9y";
++  src = fetchurl {
++    url = "https://dl.google.com/go/go${version}.src.tar.gz";
++    sha256 = "0cz1sdhxf9283p1p4jxb020pym0ncd0qlfh36r3hkv6bbm1a2vd9";
    };
  
-   skydive = callPackage ../tools/networking/skydive {
--    # XXX: bettercap is failing with Go 1.12. Error is related to cgo, an
-+    # XXX: this is failing with Go 1.12. Error is related to cgo, an
-     # update to this package might fix it.
-     buildGoPackage = buildGo111Package;
-   };
-@@ -14002,10 +14002,7 @@ in
+   # perl is used for testing go vet
+@@ -125,7 +123,7 @@ stdenv.mkDerivation rec {
  
-   mysql_jdbc = callPackage ../servers/sql/mysql/jdbc { };
- 
--  miniflux = callPackage ../servers/miniflux {
--    # XXX: bettercap is failing with Go 1.12.
--    buildGoPackage = buildGo111Package;
--  };
-+  miniflux = callPackage ../servers/miniflux { };
- 
-   nagios = callPackage ../servers/monitoring/nagios { };
- 
-@@ -14471,7 +14468,7 @@ in
-   cifs-utils = callPackage ../os-specific/linux/cifs-utils { };
- 
-   cockroachdb = callPackage ../servers/sql/cockroachdb {
--    # XXX: bettercap is failing with Go 1.12. Error is related to cgo, an
-+    # XXX: this is failing with Go 1.12. Error is related to cgo, an
-     # update to this package might fix it.
-     buildGoPackage = buildGo111Package;
-   };
+   patches = [
+     ./remove-tools-1.11.patch
+-    ./ssl-cert-file-1.9.patch
++    ./ssl-cert-file-1.12.1.patch
+     ./remove-test-pie.patch
+     ./creds-test.patch
+     ./go-1.9-skip-flaky-19608.patch
