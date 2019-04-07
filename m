@@ -1,17 +1,22 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sshd: Remove obsolete Protocol options
-Date: Sun, 07 Apr 2019 23:44:15 +0000
-Message-ID: <59136.c480643251@nixpkgs.nixlore.dev>
-In-Reply-To: <59136@nixpkgs.nixlore.dev>
-References: <59136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bookworm: unstabled-2018-11-19 -> 1.1.1
+Date: Sun, 07 Apr 2019 23:44:25 +0000
+Message-ID: <59139.c480643265@nixpkgs.nixlore.dev>
+In-Reply-To: <59139@nixpkgs.nixlore.dev>
+References: <59139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59136#issuecomment-480643251
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59139#issuecomment-480643265
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Question somewhat related to this PR: does someone take responsibility for keeping up to date with the latest security standards for this module? What is considered best practice for kexAlgorithms, etc... is an ever moving target. From the git history it looks like this module is updated whenever someone notices an issue, as opposed to someone keeping on top of it.
+This on an unstable revision because we needed https://github.com/babluboy/bookworm/commit/07fbf07ccf9591f69267b5783581b26ca27ff313 and I wanted the meson build
 
-I'll also mention the Qualys scanner we utilize at work scanned a bunch of the NixOS 18.09 severs and had no issues with ssh configuration, so currently we are up to date with industry recommendations... but I'd like to make sure we stay that way.
+See:
+* https://github.com/NixOS/nixpkgs/pull/50742
+* #49560
+* https://github.com/babluboy/bookworm/pull/220
+
+Why downgrade?
