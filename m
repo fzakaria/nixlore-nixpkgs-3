@@ -1,19 +1,15 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codimd: build with nodejs-8_x
-Date: Sun, 07 Apr 2019 16:03:19 +0000
-Message-ID: <59118.r223589756@nixpkgs.nixlore.dev>
-In-Reply-To: <59118@nixpkgs.nixlore.dev>
-References: <59118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mixxx: 2.1.5 -> 2.2.0 (#53643) - QT5 version
+Date: Sun, 07 Apr 2019 16:05:04 +0000
+Message-ID: <59108.c480604162@nixpkgs.nixlore.dev>
+In-Reply-To: <59108@nixpkgs.nixlore.dev>
+References: <59108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59118#pullrequestreview-223589756
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59108#issuecomment-480604162
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@vcunat Tested it successfully, everything seems to work fine. @Ma27 thank's for your work on this :+1:
-
-Reviewed-by: WilliButz <WilliButz@users.noreply.github.com>
+I can build it locally on `x86_64`. However, some pulseaudio bug crashes the virtual box, where I execute mixxx. @willtim could you successfully run it?
