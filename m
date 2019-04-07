@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "dhl" <dhl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/42] Add package updates
-Date: Sun, 07 Apr 2019 13:14:21 +0000
-Message-ID: <59107.merged.1554642861@nixpkgs.nixlore.dev>
-In-Reply-To: <59107@nixpkgs.nixlore.dev>
-References: <59107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.chevron: init at 0.13.1
+Date: Sun, 07 Apr 2019 13:14:55 +0000
+Message-ID: <59088.c480589504@nixpkgs.nixlore.dev>
+In-Reply-To: <59088@nixpkgs.nixlore.dev>
+References: <59088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59107
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59088#issuecomment-480589504
+X-GitHub-Login: dhl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b2011766ed8c20647d5c40d8c6bad74c9373aa0a.
+@worldofpeace I've split the commit into a maintainers and a package commit.
