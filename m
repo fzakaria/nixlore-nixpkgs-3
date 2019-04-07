@@ -1,15 +1,17 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "CrazedProgrammer" <CrazedProgrammer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.zerorpc: init at 0.6.1
-Date: Sun, 07 Apr 2019 10:30:08 +0000
-Message-ID: <59102.c480577998@nixpkgs.nixlore.dev>
-In-Reply-To: <59102@nixpkgs.nixlore.dev>
-References: <59102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3blocks: 1.4 -> unstable-2019-02-07
+Date: Sun, 07 Apr 2019 10:30:56 +0000
+Message-ID: <59099.c480578056@nixpkgs.nixlore.dev>
+In-Reply-To: <59099@nixpkgs.nixlore.dev>
+References: <59099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59102#issuecomment-480577998
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59099#issuecomment-480578056
+X-GitHub-Login: CrazedProgrammer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python3.pkgs.zerorpc python2.pkgs.zerorpc
+The standard way to do it would be `version = "unstable-YYYY-MM-DD";`, and the commit message `i3blocks: 1.4 -> unstable-YYYY-MM-DD`, with the date referring to the date that the commit was made.
+
+I'm not sure if it's valuable to keep the 1.4 version in nixpkgs. Now that I see it, the package also lacks a maintainer.
