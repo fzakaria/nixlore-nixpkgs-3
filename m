@@ -1,12 +1,12 @@
 From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.flask_marshmallow: 0.9.0 -> 0.10.0
+Subject: Re: [PATCH 0/1] python37Packages.fints: 2.0.1 -> 2.1.1
 Date: Sun, 07 Apr 2019 13:14:24 +0000
-Message-ID: <58781.closed.1554642864@nixpkgs.nixlore.dev>
-In-Reply-To: <58781@nixpkgs.nixlore.dev>
-References: <58781@nixpkgs.nixlore.dev>
+Message-ID: <58782.closed.1554642864@nixpkgs.nixlore.dev>
+In-Reply-To: <58782@nixpkgs.nixlore.dev>
+References: <58782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58782
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
