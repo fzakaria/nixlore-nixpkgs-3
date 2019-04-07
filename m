@@ -1,36 +1,64 @@
-From: "aneeshusa" <aneeshusa@users.noreply.github.com>
+From: "Aneesh Agrawal" <aneeshusa@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pybcrypt: remove old and insecure package
-Date: Sun, 07 Apr 2019 22:34:38 +0000
-Message-ID: <59137@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pybcrypt: remove old and insecure package
+Date: Sun, 07 Apr 2019 22:34:39 +0000
+Message-ID: <59137.patch.a345852ca5db@nixpkgs.nixlore.dev>
+In-Reply-To: <59137@nixpkgs.nixlore.dev>
+References: <59137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59137/commits/a345852ca5dbb9cee00e2a948882146a7ff5b8d9
 X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 pybcrypt has had open vulnerabilities for years
 and is unlikely to ever be updated;
 there are no users in nixpkgs.
 Other alternatives such as the `bcrypt` python module are available.
-
-###### Things done
-
-- [N/A] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [N/A] NixOS
-   - [N/A] macOS
-   - [N/A] other Linux distributions
-- [N/A] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [N/A] Tested execution of all binary files (usually in `./result/bin/`)
-- [N/A] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/59137
-base-commit: cb93ae7eb388390199e583b65f7cb254514ee92b
+ .../python-modules/pybcrypt/default.nix       | 21 -------------------
+ pkgs/top-level/python-packages.nix            |  2 --
+ 2 files changed, 23 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/pybcrypt/default.nix
+
+diff --git a/pkgs/development/python-modules/pybcrypt/default.nix b/pkgs/development/python-modules/pybcrypt/default.nix
+deleted file mode 100644
+index 3f9f3b69a78a..000000000000
+--- a/pkgs/development/python-modules/pybcrypt/default.nix
++++ /dev/null
+@@ -1,21 +0,0 @@
+-{ stdenv
+-, buildPythonPackage
+-, fetchPypi
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "pybcrypt";
+-  version = "0.4";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "5fa13bce551468350d66c4883694850570f3da28d6866bb638ba44fe5eabda78";
+-  };
+-
+-  meta = with stdenv.lib; {
+-    description = "bcrypt password hashing and key derivation";
+-    homepage = https://code.google.com/p/py-bcrypt2;
+-    license = licenses.bsd0;
+-  };
+-
+-}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1cabba8ea42f..97cf4bb74a09 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3740,8 +3740,6 @@ in {
+ 
+   pyblock = callPackage ../development/python-modules/pyblock { };
+ 
+-  pybcrypt = callPackage ../development/python-modules/pybcrypt { };
+-
+   pyblosxom = callPackage ../development/python-modules/pyblosxom { };
+ 
+   pycapnp = callPackage ../development/python-modules/pycapnp { };
