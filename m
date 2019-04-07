@@ -1,15 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxquota: 4.04 -> 4.05
-Date: Sun, 07 Apr 2019 23:37:08 +0000
-Message-ID: <58862.merged.1554680228@nixpkgs.nixlore.dev>
-In-Reply-To: <58862@nixpkgs.nixlore.dev>
-References: <58862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Remove nodejs-6_x which is about to enter EOL
+Date: Sun, 07 Apr 2019 23:38:12 +0000
+Message-ID: <58976.c480642815@nixpkgs.nixlore.dev>
+In-Reply-To: <58976@nixpkgs.nixlore.dev>
+References: <58976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58862
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58976#issuecomment-480642815
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0cc6d0b39014a39ebb45ec6c2563c7581d0ecd01.
+Shouldn't we remove `remarkjs`, marked broken since 2016-06-11? I think we should.
+
+I guess this can be done as a follow-up PR anyway.
