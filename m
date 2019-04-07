@@ -1,27 +1,15 @@
-From: "thedavidmeister" <thedavidmeister@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: add patchbay (secure scuttlebutt)
-Date: Sun, 07 Apr 2019 08:14:18 +0000
-Message-ID: <59100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] phpPackages.apcu{,_bc}: minor updates
+Date: Sun, 07 Apr 2019 09:33:13 +0000
+Message-ID: <59075.c480574360@nixpkgs.nixlore.dev>
+In-Reply-To: <59075@nixpkgs.nixlore.dev>
+References: <59075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59100
-X-GitHub-Login: thedavidmeister
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59075#issuecomment-480574360
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-i'd like to use secure scuttlebutt client patchbay and/or patchwork
-
-### Steps to reproduce
-
-
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/59100
+@GrahamcOfBorg build phpPackages.apcu phpPackages.apcu_bc
