@@ -1,19 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mandoc: 1.14.4 -> 1.14.5
-Date: Sun, 07 Apr 2019 11:25:58 +0000
-Message-ID: <59103.r223578074@nixpkgs.nixlore.dev>
-In-Reply-To: <59103@nixpkgs.nixlore.dev>
-References: <59103@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cdb: fix platforms
+Date: Sun, 07 Apr 2019 11:25:59 +0000
+Message-ID: <59106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59103#pullrequestreview-223578074
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59106
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+`unix` is a list.
 
-Simple package update. Approved.
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59106
+base-commit: 69d0465e50531b1c1ea81911f619acec1252c4d3
