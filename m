@@ -1,38 +1,33 @@
-From: "maxkrieger" <maxkrieger@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: LaTeX cards in Anki render blank
-Date: Sun, 07 Apr 2019 03:26:26 +0000
-Message-ID: <59091@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] deepin.qcef: init at 1.1.4.6
+Date: Sun, 07 Apr 2019 03:32:37 +0000
+Message-ID: <59092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59091
-X-GitHub-Login: maxkrieger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59092
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-LaTeX cards in Anki render as empty 1x1 images. Using `nixpkgs.anki` and `nixpkgs.texlive.combined.scheme-full` (though the `nixos` channel versions have the same issue).
+###### Motivation for this change
 
-### Steps to reproduce
+Add [qcef](https://github.com/linuxdeepin/qcef) (Qt5 binding of Chromium Embedded Framework) to nixpkgs. It is a dependency for the forthcoming deepin-manual package.
 
-* Install `nixpkgs.texlive.combined.scheme-full`
+###### Things done
 
-* Install `nixpkgs.anki`
-
-* Make a card with LaTeX content e,g `[latex]Hello[/latex]`.
-
-* Observe the rendered card does not render the LaTeX
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.107, NixOS, 18.09.2367.15f08994517 (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.3`
- - channels(max): `"nixpkgs-19.09pre173147.03050e9749e"`
- - channels(root): `"nixos-hardware, nixos-18.09.2367.15f08994517, unstable-19.03pre166740.422b6bd489a"`
- - nixpkgs: `/home/max/.nix-defexpr/channels/nixpkgs`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/59091
+GitHub: https://github.com/NixOS/nixpkgs/pull/59092
+base-commit: 536c72a62b76714aa80a1fb48580d7cb5155962c
