@@ -1,17 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Remove nodejs-6_x which is about to enter EOL
-Date: Sun, 07 Apr 2019 21:50:17 +0000
-Message-ID: <58976.c480632883@nixpkgs.nixlore.dev>
-In-Reply-To: <58976@nixpkgs.nixlore.dev>
-References: <58976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby-modules/gem: fix path to git checkout
+Date: Sun, 07 Apr 2019 21:53:37 +0000
+Message-ID: <58940.merged.1554674017@nixpkgs.nixlore.dev>
+In-Reply-To: <58940@nixpkgs.nixlore.dev>
+References: <58940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58976#issuecomment-480632883
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58940
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just checking, @gilligan / @adisbladis that with #59118 now open, everything is fine?
-
-This PR can be merged? The other one looks ready to me.
+Merged into master as 488ecd6636b8518d94d3f926ed9a1a735e2a4365.
