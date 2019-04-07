@@ -1,36 +1,40 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] gnome3.gnome-backgrounds: 3.30.0 -> 3.32.0
-Date: Sun, 07 Apr 2019 06:36:01 +0000
-Message-ID: <59098.patch.21a5dbf2a480@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] gnome3.gnome-bluetooth: 3.28.2 -> 3.32.1
+Date: Sun, 07 Apr 2019 06:36:02 +0000
+Message-ID: <59098.patch.a0293afece98@nixpkgs.nixlore.dev>
 In-Reply-To: <59098@nixpkgs.nixlore.dev>
 References: <59098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59098/commits/21a5dbf2a480f98675c0c8a1df46c00b3f81bd40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59098/commits/a0293afece98a6bf97ba86c054fc612be940f306
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://gitlab.gnome.org/GNOME/gnome-bluetooth/blob/GNOMEBT_V_3_32_1/NEWS
 ---
- pkgs/desktops/gnome-3/core/gnome-backgrounds/default.nix | 4 ++--
+ pkgs/desktops/gnome-3/core/gnome-bluetooth/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/gnome-backgrounds/default.nix b/pkgs/desktops/gnome-3/core/gnome-backgrounds/default.nix
-index a938a59f7a01..1e332502db5d 100644
---- a/pkgs/desktops/gnome-3/core/gnome-backgrounds/default.nix
-+++ b/pkgs/desktops/gnome-3/core/gnome-backgrounds/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/desktops/gnome-3/core/gnome-bluetooth/default.nix b/pkgs/desktops/gnome-3/core/gnome-bluetooth/default.nix
+index e09d0b4e6f93..ebea09224060 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-bluetooth/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-bluetooth/default.nix
+@@ -6,14 +6,14 @@ let
+   pname = "gnome-bluetooth";
+ in stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
+-  version = "3.28.2";
++  version = "3.32.1";
  
- stdenv.mkDerivation rec {
-   name = "gnome-backgrounds-${version}";
--  version = "3.30.0";
-+  version = "3.32.0";
+   # TODO: split out "lib"
+   outputs = [ "out" "dev" "devdoc" "man" ];
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-backgrounds/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "1179jrl16bp9gqabqhw7nnfp8qzf5y1vf9fi45bni6rfmwm3mrpc";
-+    sha256 = "1s5krdmd3md44p1fgr2lqm5ifxb8s1vzx6hm11sb4cgzr4dw6lrz";
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "0ch7lll5n8v7m26y6y485gnrik19ml42rsh1drgcxydm6fn62j8z";
++    sha256 = "1am1gf0nzwg6x1s8ly13j0xnjzgrfj06j0dp52x4zy9s67ywlhb4";
    };
  
-   passthru = {
+   nativeBuildInputs = [
