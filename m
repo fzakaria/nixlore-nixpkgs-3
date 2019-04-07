@@ -1,30 +1,37 @@
 From: "David Meister" <thedavidmeister@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] fix fatal in maintainer-list.nix
-Date: Sun, 07 Apr 2019 12:23:48 +0000
-Message-ID: <59111.patch.1cfb4e29fba8@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] fmt
+Date: Sun, 07 Apr 2019 12:23:49 +0000
+Message-ID: <59111.patch.5af350b6f8af@nixpkgs.nixlore.dev>
 In-Reply-To: <59111@nixpkgs.nixlore.dev>
 References: <59111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59111/commits/1cfb4e29fba8805d0b178150bc9e859d456c8bab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59111/commits/5af350b6f8af54fd8b60a83abcb13e0dd8ecf426
 X-GitHub-Login: thedavidmeister
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 1 +
- 1 file changed, 1 insertion(+)
+ .../applications/networking/ssb/patchwork/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 70fa2dc99a01..9227a8187068 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -4882,6 +4882,7 @@
-     email = "thedavidmeister@gmail.com";
-     github = "thedavidmeister";
-     name = "David Meister";
-+  };
-   thesola10 = {
-     email = "thesola10@bobile.fr";
-     github = "thesola10";
+diff --git a/pkgs/applications/networking/ssb/patchwork/default.nix b/pkgs/applications/networking/ssb/patchwork/default.nix
+index 41ed1946b181..8783c25f8bd5 100644
+--- a/pkgs/applications/networking/ssb/patchwork/default.nix
++++ b/pkgs/applications/networking/ssb/patchwork/default.nix
+@@ -1,4 +1,13 @@
+-{ stdenv, appimage-run, fetchurl, runtimeShell, gsettings-desktop-schemas, gtk3, gobject-introspection, wrapGAppsHook }:
++{
++ stdenv,
++ appimage-run,
++ fetchurl,
++ runtimeShell,
++ gsettings-desktop-schemas,
++ gtk3,
++ gobject-introspection,
++ wrapGAppsHook,
++}:
+ 
+ let
+   # latest version that runs without errors
