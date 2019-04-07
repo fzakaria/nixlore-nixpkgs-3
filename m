@@ -1,29 +1,35 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.aws-lambda-builders: init at 0.2.1
-Date: Sun, 07 Apr 2019 05:49:46 +0000
-Message-ID: <59089.rc272818767@nixpkgs.nixlore.dev>
-In-Reply-To: <59089.rc272817162@nixpkgs.nixlore.dev>
-References: <59089@nixpkgs.nixlore.dev> <59089.rc272817162@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vips: 8.7.0 -> 8.7.4
+Date: Sun, 07 Apr 2019 05:51:59 +0000
+Message-ID: <59094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59089#discussion_r272818767
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59094
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aws-lambda-builders/default.nix b/pkgs/development/python-modules/aws-lambda-builders/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +, six
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "aws-lambda-builders";
-> +  version = "0.2.1";
-> +
-> +  src = fetchPypi {
+###### Motivation for this change
 
-The build cannot write files outside of the build prefix.
+https://github.com/libvips/libvips/blob/v8.7.4/ChangeLog
 
-Can you paste the errors in a gist?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59094
+base-commit: 12db6c18f94624fd39ffac96caa92c28b45c5923
