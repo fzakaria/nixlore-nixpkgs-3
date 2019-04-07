@@ -1,15 +1,15 @@
 From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alsaOss: 1.1.6 -> 1.1.8
-Date: Sun, 07 Apr 2019 14:03:00 +0000
-Message-ID: <58619.merged.1554645780@nixpkgs.nixlore.dev>
-In-Reply-To: <58619@nixpkgs.nixlore.dev>
-References: <58619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vitetris: 0.57.2 -> 0.58.0
+Date: Sun, 07 Apr 2019 14:12:52 +0000
+Message-ID: <58914.merged.1554646372@nixpkgs.nixlore.dev>
+In-Reply-To: <58914@nixpkgs.nixlore.dev>
+References: <58914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58914
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4465cc7eb591fbbd3a24cab2aaf26f6819a416e.
+Merged into master as 03399da0fe47c7d167a7209c90ba1e689135d459.
