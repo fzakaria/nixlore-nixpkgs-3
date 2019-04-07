@@ -1,36 +1,45 @@
-From: "Pascal Wittmann" <mail@pascal-wittmann.de>
+From: "netixx" <netixx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] entr: 4.1 -> 4.2
-Date: Sun, 07 Apr 2019 16:54:08 +0000
-Message-ID: <59123.patch.5e8634e4f42d@nixpkgs.nixlore.dev>
-In-Reply-To: <59123@nixpkgs.nixlore.dev>
-References: <59123@nixpkgs.nixlore.dev>
+Subject: services.influxdb service requires java ?
+Date: Sun, 07 Apr 2019 16:58:01 +0000
+Message-ID: <59124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59123/commits/5e8634e4f42d0fbea7a74b0f47360633164c17d3
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59124
+X-GitHub-Login: netixx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/entr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
+Using `services.influxdb.enable = true` causes `jdk` to be installed, requiring options for java licence and unfree packages.
 
-diff --git a/pkgs/tools/misc/entr/default.nix b/pkgs/tools/misc/entr/default.nix
-index 9301ce12a055..19bcd77923b9 100644
---- a/pkgs/tools/misc/entr/default.nix
-+++ b/pkgs/tools/misc/entr/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "entr-${version}";
--  version = "4.1";
-+  version = "4.2";
- 
-   src = fetchurl {
-     url = "http://entrproject.org/code/${name}.tar.gz";
--    sha256 = "0y7gvyf0iykpf3gfw09m21hy51m6qn4cpkbrm4nnn7pwrwycj0y5";
-+    sha256 = "0w2xkf77jikcjh15fp9g7661ss30pz3jbnh261vqpaqavwah4c17";
-   };
- 
-   postPatch = ''
+### Steps to reproduce
+
+Configure influxdb in configuration.nix
+
+```nix
+services.influxdb.enable = true
+```
+
+
+## Technical details
+```
+# nixos-rebuild switch          
+building Nix...
+building the system configuration...
+error: You must accept the Oracle Binary Code License Agreement for Java SE at
+https://www.oracle.com/technetwork/java/javase/terms/license/index.html
+by setting nixpkgs config option 'oraclejdk.accept_license = true;'
+
+(use '--show-trace' to show detailed location information)
+```
+ - system: `"aarch64-linux"`
+ - host os: `Linux 4.19.34, NixOS, 18.09.2478.f9576d0cce2 (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.3`
+ - channels(root): `"nixos-18.09.2478.f9576d0cce2"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/59124
