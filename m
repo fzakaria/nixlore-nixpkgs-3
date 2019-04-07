@@ -1,15 +1,15 @@
-From: "gbaz" <gbaz@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: compilation with stack fails because argument list to hsc2hs is too long
-Date: Sun, 07 Apr 2019 16:11:48 +0000
-Message-ID: <49206.c480605005@nixpkgs.nixlore.dev>
-In-Reply-To: <49206@nixpkgs.nixlore.dev>
-References: <49206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dydisnix: init at unstable
+Date: Sun, 07 Apr 2019 19:30:16 +0000
+Message-ID: <49366.c480621823@nixpkgs.nixlore.dev>
+In-Reply-To: <49366@nixpkgs.nixlore.dev>
+References: <49366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49206#issuecomment-480605005
-X-GitHub-Login: gbaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49366#issuecomment-480621823
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-building with an hsc2hs from the branch of that PR indeed fixes this issue, but it then just opens the way for the next iteration of the problem, which is that the cc-wrapper itself runs into problems, as discussed in https://github.com/NixOS/nixpkgs/issues/41340
+(triage) @svanderburg Do you prefer this PR merged, not merged, merged with `meta.broken = true;` or some fourth option? IMO all options would make sense, so we only need someone to decide -- here it'd make sense for this someone to be you, I think.
