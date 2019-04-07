@@ -1,12 +1,12 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.rope: 0.12.0 -> 0.14.0
-Date: Sun, 07 Apr 2019 11:38:40 +0000
-Message-ID: <58839.r223578621@nixpkgs.nixlore.dev>
-In-Reply-To: <58839@nixpkgs.nixlore.dev>
-References: <58839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.rjsmin: 1.0.12 -> 1.1.0
+Date: Sun, 07 Apr 2019 11:38:46 +0000
+Message-ID: <58840.r223578626@nixpkgs.nixlore.dev>
+In-Reply-To: <58840@nixpkgs.nixlore.dev>
+References: <58840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58839#pullrequestreview-223578621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58840#pullrequestreview-223578626
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
