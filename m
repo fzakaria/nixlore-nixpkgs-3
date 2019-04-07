@@ -1,43 +1,15 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ocamlPackages.uri_1_9: add an attribute for version 1.9
-Date: Sun, 07 Apr 2019 20:15:46 +0000
-Message-ID: <59131.patch.5e93a2f2d91b@nixpkgs.nixlore.dev>
-In-Reply-To: <59131@nixpkgs.nixlore.dev>
-References: <59131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nextcloud: fix use of mismatched php versions, updates
+Date: Sun, 07 Apr 2019 20:31:42 +0000
+Message-ID: <59078.c480626742@nixpkgs.nixlore.dev>
+In-Reply-To: <59078@nixpkgs.nixlore.dev>
+References: <59078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59131/commits/5e93a2f2d91b9ff6e0df282cad808ea63fecf63d
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59078#issuecomment-480626742
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/ocaml-packages.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index d36bb5696173..c0089186275f 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -67,8 +67,7 @@ let
-           };
-         };
-       };
--      uri = uri.override {
--        legacy = true;
-+      uri = uri_1_9.override {
-         inherit (janeStreet_0_9_0) ppx_sexp_conv sexplib;
-       };
-     };
-@@ -756,6 +755,10 @@ let
-       then callPackage ../development/ocaml-modules/uri { }
-       else callPackage ../development/ocaml-modules/uri/legacy.nix { };
- 
-+    uri_1_9 = callPackage ../development/ocaml-modules/uri {
-+      legacy = true;
-+    };
-+
-     uri_p4 = callPackage ../development/ocaml-modules/uri/legacy.nix {
-       legacyVersion = true;
-     };
+Since the issue seems to exist on `release-19.03` as well I'd suggest that we backport this. Unless anybody is faster than me, I'd do this later that night or tomorrow (currently I'm on a train with fairly poor wifi, so I can't test/backport right now).
