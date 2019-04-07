@@ -1,68 +1,41 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] xorg.mkfontscale: 1.2.0 -> 1.2.1
-Date: Sun, 07 Apr 2019 06:34:41 +0000
-Message-ID: <59098.patch.c489789f61b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] libgpgerror: 1.34 -> 1.36
+Date: Sun, 07 Apr 2019 06:34:42 +0000
+Message-ID: <59098.patch.4696ddf4b5d0@nixpkgs.nixlore.dev>
 In-Reply-To: <59098@nixpkgs.nixlore.dev>
 References: <59098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59098/commits/c489789f61b4ace99778ac5e9d1113d9a7552148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59098/commits/4696ddf4b5d02b675375954b38627304409f6f6f
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lists.x.org/archives/xorg-announce/2019-March/002988.html
+https://github.com/gpg/libgpg-error/blob/libgpg-error-1.36/NEWS
+(1.35 news included, minor)
 ---
- pkgs/servers/x11/xorg/default.nix   | 6 +++---
- pkgs/servers/x11/xorg/overrides.nix | 4 ----
- pkgs/servers/x11/xorg/tarballs.list | 2 +-
- 3 files changed, 4 insertions(+), 8 deletions(-)
+ pkgs/development/libraries/libgpg-error/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 2658e4009cdd..bdb7f2f57384 100644
---- a/pkgs/servers/x11/xorg/default.nix
-+++ b/pkgs/servers/x11/xorg/default.nix
-@@ -1236,11 +1236,11 @@ lib.makeScope newScope (self: with self; {
-   }) {};
+diff --git a/pkgs/development/libraries/libgpg-error/default.nix b/pkgs/development/libraries/libgpg-error/default.nix
+index 5038547f5b87..dc221156f461 100644
+--- a/pkgs/development/libraries/libgpg-error/default.nix
++++ b/pkgs/development/libraries/libgpg-error/default.nix
+@@ -16,12 +16,12 @@
+     outputBin = "out";
+   };
+ in stdenv.mkDerivation (rec {
+-  name = "libgpg-error-${version}";
+-  version = "1.34";
++  pname = "libgpg-error";
++  version = "1.36";
  
-   mkfontscale = callPackage ({ stdenv, pkgconfig, fetchurl, libfontenc, freetype, xorgproto, zlib }: stdenv.mkDerivation {
--    name = "mkfontscale-1.2.0";
-+    name = "mkfontscale-1.2.1";
-     builder = ./builder.sh;
-     src = fetchurl {
--      url = mirror://xorg/individual/app/mkfontscale-1.2.0.tar.bz2;
--      sha256 = "1gn423m0v1w98df7ni74zrj2rkhsapnqfzr8139l638kkyz7far8";
-+      url = mirror://xorg/individual/app/mkfontscale-1.2.1.tar.bz2;
-+      sha256 = "1ixsnsm2mn0zy9ksdid0lj6irnhvasfik9mz8bbrs5sajzmra16a";
-     };
-     hardeningDisable = [ "bindnow" "relro" ];
-     nativeBuildInputs = [ pkgconfig ];
-diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index 58b7c7f3e6dc..d0d4c339af47 100644
---- a/pkgs/servers/x11/xorg/overrides.nix
-+++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -73,10 +73,6 @@ self: super:
+   src = fetchurl {
+-    url = "mirror://gnupg/libgpg-error/${name}.tar.bz2";
+-    sha256 = "10cc76y7zi6wsdmpy1abf3i0q17bj59q5ysy8cpnpf3ixsfpk006";
++    url = "mirror://gnupg/${pname}/${pname}-${version}.tar.bz2";
++    sha256 = "0z696dmhfxm2n6pmr8b857wwljq9h633yi99bhbn7h88f91rigds";
+   };
  
-   mkfontdir = self.mkfontscale;
- 
--  mkfontscale = super.mkfontscale.overrideAttrs (attrs: {
--    preBuild = "substituteInPlace mkfontdir.in --replace @bindir@ ${placeholder "out"}/bin";
--  });
--
-   libxcb = super.libxcb.overrideAttrs (attrs: {
-     configureFlags = [ "--enable-xkb" "--enable-xinput" ];
-     outputs = [ "out" "dev" "man" "doc" ];
-diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index 8608f8011202..5a5d87cd8045 100644
---- a/pkgs/servers/x11/xorg/tarballs.list
-+++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -17,7 +17,7 @@ mirror://xorg/individual/app/fonttosfnt-1.0.5.tar.bz2
- mirror://xorg/individual/app/iceauth-1.0.8.tar.bz2
- mirror://xorg/individual/app/ico-1.0.5.tar.bz2
- mirror://xorg/individual/app/listres-1.0.4.tar.bz2
--mirror://xorg/individual/app/mkfontscale-1.2.0.tar.bz2
-+mirror://xorg/individual/app/mkfontscale-1.2.1.tar.bz2
- mirror://xorg/individual/app/oclock-1.0.4.tar.bz2
- mirror://xorg/individual/app/sessreg-1.1.1.tar.bz2
- mirror://xorg/individual/app/setxkbmap-1.3.1.tar.bz2
+   postPatch = ''
