@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: 7.64.0 -> 7.64.1
-Date: Sun, 07 Apr 2019 20:13:40 +0000
-Message-ID: <58659.merged.1554668020@nixpkgs.nixlore.dev>
-In-Reply-To: <58659@nixpkgs.nixlore.dev>
-References: <58659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron: 4.1.3 -> 4.1.4
+Date: Sun, 07 Apr 2019 20:35:42 +0000
+Message-ID: <59039.merged.1554669342@nixpkgs.nixlore.dev>
+In-Reply-To: <59039@nixpkgs.nixlore.dev>
+References: <59039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58659
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59039
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 9cb107d3dbe6e2a519bc03e57eaf99ed25776de5.
+Merged into master as 48ecd88beeeb90160fc0cb9d979fe7078805c27d.
