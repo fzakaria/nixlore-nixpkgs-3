@@ -1,17 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Gnome 3.32
-Date: Sat, 06 Apr 2019 21:55:38 +0000
-Message-ID: <57027.c480540982@nixpkgs.nixlore.dev>
-In-Reply-To: <57027@nixpkgs.nixlore.dev>
-References: <57027@nixpkgs.nixlore.dev>
+Subject: Re: Zero Hydra Failures: 19.03 edition
+Date: Sun, 07 Apr 2019 01:28:31 +0000
+Message-ID: <56826.c480550846@nixpkgs.nixlore.dev>
+In-Reply-To: <56826@nixpkgs.nixlore.dev>
+References: <56826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57027#issuecomment-480540982
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56826#issuecomment-480550846
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Weird, Arch uses the same version without any patches: https://www.archlinux.org/packages/extra/x86_64/gitg/
-
-:smile: They'll find out when they rebuild it
+[Report for 1512681](https://gist.github.com/srhb/43c0b2b2daa2d9b7379c4407912f4060)
