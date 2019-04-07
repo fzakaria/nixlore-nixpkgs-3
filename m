@@ -1,21 +1,24 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "tadeokondrak" <tadeokondrak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LaTeX cards in Anki render blank
-Date: Sun, 07 Apr 2019 17:39:49 +0000
-Message-ID: <59091.c480613234@nixpkgs.nixlore.dev>
-In-Reply-To: <59091@nixpkgs.nixlore.dev>
-References: <59091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deepin.deepin-turbo: init at 0.0.2
+Date: Sun, 07 Apr 2019 17:52:33 +0000
+Message-ID: <59122.rc272844609@nixpkgs.nixlore.dev>
+In-Reply-To: <59122.patch.907142c8f094@nixpkgs.nixlore.dev>
+References: <59122@nixpkgs.nixlore.dev> <59122.patch.907142c8f094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59091#issuecomment-480613234
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59122#discussion_r272844609
+X-GitHub-Login: tadeokondrak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The problem seems to lie in the behavior of `dvipng`. Try running `dvipng` on a hello world example. It can't find the `cmr12` fonts on the system.
+> diff --git a/pkgs/desktops/deepin/deepin-turbo/default.nix b/pkgs/desktops/deepin/deepin-turbo/default.nix
+> @@ -0,0 +1,44 @@
+> +{ stdenv, fetchFromGitHub, cmake, pkgconfig, qtbase, deepin }:
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "${pname}-${version}";
 
-Could you provide steps to reproduce?
-
-> I tried running `sudo updmap -user`
-
-updmap should not work out of the box because we don't provide a configuration file for it (#58220). Also "updmap -user" is an antipattern in latex configuration. User maps will take precedence over system ones and will need manual regeneration on texlive updates.
+```suggestion
+```
+This isn't needed anymore.
