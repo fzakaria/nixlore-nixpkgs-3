@@ -1,52 +1,35 @@
-From: "talyz" <kim.lindberger@gmail.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nomachine-client: 6.5.6 -> 6.6.8
-Date: Sun, 07 Apr 2019 16:15:20 +0000
-Message-ID: <59121.patch.9d1e509ecd28@nixpkgs.nixlore.dev>
-In-Reply-To: <59121@nixpkgs.nixlore.dev>
-References: <59121@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] deepin.deepin-turbo: init at 0.0.2
+Date: Sun, 07 Apr 2019 16:25:39 +0000
+Message-ID: <59122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59121/commits/9d1e509ecd287e6c9141fed0025b228876ba1dcc
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59122
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/nomachine-client/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/admin/nomachine-client/default.nix b/pkgs/tools/admin/nomachine-client/default.nix
-index 62fa8219f5ad..f73104422c1b 100644
---- a/pkgs/tools/admin/nomachine-client/default.nix
-+++ b/pkgs/tools/admin/nomachine-client/default.nix
-@@ -1,10 +1,10 @@
- { stdenv, lib, file, fetchurl, makeWrapper,
-   autoPatchelfHook, jsoncpp, libpulseaudio }:
- let
--  versionMajor = "6.5";
--  versionMinor = "6";
--  versionBuild_x86_64 = "9";
--  versionBuild_i686 = "8";
-+  versionMajor = "6.6";
-+  versionMinor = "8";
-+  versionBuild_x86_64 = "5";
-+  versionBuild_i686 = "5";
- in
-   stdenv.mkDerivation rec {
-     pname = "nomachine-client";
-@@ -14,12 +14,12 @@ in
-       if stdenv.hostPlatform.system == "x86_64-linux" then
-         fetchurl {
-           url = "https://download.nomachine.com/download/${versionMajor}/Linux/nomachine_${version}_${versionBuild_x86_64}_x86_64.tar.gz";
--          sha256 = "07lg5yadxpl5qfvvh067b3kxd8hm3xv95ralm2pyjl4lw6aql46p";
-+          sha256 = "0hsx1nd9m1l35pj4jri88jib1hgf2wh1f42s650y2br2h6bhaixs";
-         }
-       else if stdenv.hostPlatform.system == "i686-linux" then
-         fetchurl {
-           url = "https://download.nomachine.com/download/${versionMajor}/Linux/nomachine_${version}_${versionBuild_i686}_i686.tar.gz";
--          sha256 = "1a23isw09vicazkrypq0kxbb8qy2i4vxiarrgz5xmasjhiy5999a";
-+          sha256 = "1hrp8s17pcqkb4jcnayx81qmm7c1njjp69fkpyqgcnv9vshias1b";
-         }
-       else
-         throw "NoMachine client is not supported on ${stdenv.hostPlatform.system}";
+Add [deepin-turbo](https://github.com/linuxdeepin/deepin-turbo) (a daemon that helps to launch applications faster).
+
+Tracking deepin packaging: https://github.com/NixOS/nixpkgs/issues/59023
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59122
+base-commit: d2326cc24a6cd1b03913116cadb729a4de0c29ea
