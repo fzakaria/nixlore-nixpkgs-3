@@ -1,36 +1,35 @@
-From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
+From: "ilikeavocadoes" <ilikeavocadoes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] simple-scan: 3.30.2 -> 3.32.0
-Date: Sun, 07 Apr 2019 06:36:20 +0000
-Message-ID: <59098.patch.b571bb26bca4@nixpkgs.nixlore.dev>
-In-Reply-To: <59098@nixpkgs.nixlore.dev>
-References: <59098@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] i3blocks: 1.4 -> unstable-2019-02-07
+Date: Sun, 07 Apr 2019 07:43:09 +0000
+Message-ID: <59099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59098/commits/b571bb26bca4ff643fbda63a7b3433308ce7e29b
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59099
+X-GitHub-Login: ilikeavocadoes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/core/simple-scan/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/desktops/gnome-3/core/simple-scan/default.nix b/pkgs/desktops/gnome-3/core/simple-scan/default.nix
-index 742819e0ba17..ad4012e57f0f 100644
---- a/pkgs/desktops/gnome-3/core/simple-scan/default.nix
-+++ b/pkgs/desktops/gnome-3/core/simple-scan/default.nix
-@@ -4,11 +4,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "simple-scan-${version}";
--  version = "3.30.2";
-+  version = "3.32.0";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/simple-scan/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "0dknvdjlnxrp9nxd3yr8wyjc4kv94nwglss8pr6rfvl4hnlly53i";
-+    sha256 = "1b1nspiwzgxan2b11n96ax0c2q93dz17m67z1krdsrzdkyhh4hnh";
-   };
- 
-   buildInputs = [
+Updated i3blocks. The maintainer has stopped publishing releases (last one was 4 years ago), but develops the project actively. Since I'm updating to a commit in the master branch of the project, rather than  a new version number, what should I put as the commit message and version for the package?
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59099
+base-commit: 40e1f60ad01e5bc6fadd4108a840e28787fef9a2
