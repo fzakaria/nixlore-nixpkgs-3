@@ -1,15 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "falsifian" <falsifian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes: 1.13.5 -> 1.14.0
-Date: Sun, 07 Apr 2019 15:48:32 +0000
-Message-ID: <59119.c480602215@nixpkgs.nixlore.dev>
-In-Reply-To: <59119@nixpkgs.nixlore.dev>
-References: <59119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ppp: add eap-tls patch
+Date: Sun, 07 Apr 2019 15:50:34 +0000
+Message-ID: <59064.merged.1554652234@nixpkgs.nixlore.dev>
+In-Reply-To: <59064@nixpkgs.nixlore.dev>
+References: <59064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59119#issuecomment-480602215
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59064
+X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test kubernetes.dns kubernetes.rbac
+Merged into master as d2326cc24a6cd1b03913116cadb729a4de0c29ea.
