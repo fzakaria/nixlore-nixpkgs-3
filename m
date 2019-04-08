@@ -1,25 +1,18 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rhc: remove
-Date: Mon, 08 Apr 2019 12:06:33 +0000
-Message-ID: <59143.c480804185@nixpkgs.nixlore.dev>
-In-Reply-To: <59143@nixpkgs.nixlore.dev>
-References: <59143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Prometheus small refactor
+Date: Mon, 08 Apr 2019 12:13:07 +0000
+Message-ID: <59176.c480806018@nixpkgs.nixlore.dev>
+In-Reply-To: <59176@nixpkgs.nixlore.dev>
+References: <59176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59143#issuecomment-480804185
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59176#issuecomment-480806018
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With `NIXPKGS_ALLOW_BROKEN=1` it still builds for me (I get a lot of deprecations warnings with Ruby 2.5 though), so I suggest that we keep the attribute in `all-packages.nix` for now:
+Would be nice to include this into this PR instead: https://github.com/NixOS/nixpkgs/pull/58255.
 
-``` nix
-{
-  # ...
-  rhc = throw ''
-    `rhc` has been removed as it's marked as broken since 2018-02 and 
-    officially abandoned by upstream.
-  '';
-}
-```
+
+There are already 4 PRs open just for this module currently. Would be nice To consolidate them all , merge one, and close the others before they start diverging
