@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libwpg: 0.3.2 -> 0.3.3
-Date: Mon, 08 Apr 2019 13:21:43 +0000
-Message-ID: <58316.c480829044@nixpkgs.nixlore.dev>
-In-Reply-To: <58316@nixpkgs.nixlore.dev>
-References: <58316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Add Prometheus 2 service in parallel with 1.x version (continuation)
+Date: Mon, 08 Apr 2019 13:28:31 +0000
+Message-ID: <58255.c480831503@nixpkgs.nixlore.dev>
+In-Reply-To: <58255@nixpkgs.nixlore.dev>
+References: <58255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58316#issuecomment-480829044
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58255#issuecomment-480831503
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **Nix community**. There might be relevant details there:
+@jbgi I just pushed a commit which registers the `prometheus2` test. So now we should be able to instruct:
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/12
+@GrahamcOfBorg test prometheus prometheus2
