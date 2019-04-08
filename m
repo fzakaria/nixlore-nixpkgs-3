@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] connman: 1.36 -> 1.37
-Date: Mon, 08 Apr 2019 13:20:51 +0000
-Message-ID: <58656.c480828769@nixpkgs.nixlore.dev>
-In-Reply-To: <58656@nixpkgs.nixlore.dev>
-References: <58656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] folly: 2019.01.28.00 -> 2019.03.18.00
+Date: Mon, 08 Apr 2019 13:38:00 +0000
+Message-ID: <58673.r223847886@nixpkgs.nixlore.dev>
+In-Reply-To: <58673@nixpkgs.nixlore.dev>
+References: <58673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58656#issuecomment-480828769
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58673#pullrequestreview-223847886
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **Nix community**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/12
+Builds, no reverse-dependencies. Don't see many tests in package, but everything looks okay.
+
+Reviewed-by: tomberek <tomberek@users.noreply.github.com>
