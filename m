@@ -1,25 +1,42 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Emacs packages update: 2019-04-08
-Date: Mon, 08 Apr 2019 23:05:12 +0000
-Message-ID: <59153.c481039419@nixpkgs.nixlore.dev>
-In-Reply-To: <59153@nixpkgs.nixlore.dev>
-References: <59153@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] codimd: js-sequence-diagrams: use git source rather than the NPM tarball
+Date: Mon, 08 Apr 2019 23:07:51 +0000
+Message-ID: <59194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59153#issuecomment-481039419
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59194
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How exactly it failed for you?
+###### Motivation for this change
 
-don't remember exactly, it's been some time. something about unstable vs stable and melpa neglecting their Makefile in favor of a Dockerfile
+It seems as NPM just removed the tarballs of the unpublished package,
+hence `codimd` isn't buildable. The sources for the package are
+available on github[1] and fix the build.
 
-> It took quite some time to run though.
+For further information about the `js-sequence-diagrams` workarounds,
+please refer to 5feec424de6bb9596880a778bb608f0cb5d1c570.
 
-That's mainly because the updater re-runs the elpa builder for producing `archive.json` and `recipes.json`. Also, indexing the recipes takes a bit ..
+[1] https://github.com/Moeditor/js-sequence-diagrams
 
-> The update is potentially non-backward-compatible
+###### Things done
 
-we should probably still backport melpa (non - stable) .. when using that, the expectation of stability takes a back-seat to the expectation of recency.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59194
+base-commit: 68f7f25706225aef65bcac95dc28c51ccd116941
