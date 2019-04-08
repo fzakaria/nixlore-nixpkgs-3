@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teamviewer: 14.1.3399 -> 14.2.2558
-Date: Mon, 08 Apr 2019 08:07:16 +0000
-Message-ID: <58899.merged.1554710836@nixpkgs.nixlore.dev>
-In-Reply-To: <58899@nixpkgs.nixlore.dev>
-References: <58899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/pantheon: enable lightdm gtk greeter
+Date: Mon, 08 Apr 2019 09:06:42 +0000
+Message-ID: <58858.c480748805@nixpkgs.nixlore.dev>
+In-Reply-To: <58858@nixpkgs.nixlore.dev>
+References: <58858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58899
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58858#issuecomment-480748805
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5553fcf950398e6e272a295b0b0ea2e7de3c31d8.
+Looks like the test succeeds here. Locally things still function properly.
+
+So I think I just need feedback on the `warnings` and perhaps the release note itself.
