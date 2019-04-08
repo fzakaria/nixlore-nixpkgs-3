@@ -1,19 +1,24 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs-modes: replace melpa-generated with json format + updater in emacs lisp
-Date: Mon, 08 Apr 2019 22:44:45 +0000
-Message-ID: <59189.c481035117@nixpkgs.nixlore.dev>
-In-Reply-To: <59189@nixpkgs.nixlore.dev>
-References: <59189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Emacs packages update: 2019-04-08
+Date: Mon, 08 Apr 2019 22:51:04 +0000
+Message-ID: <59153.c481036464@nixpkgs.nixlore.dev>
+In-Reply-To: <59153@nixpkgs.nixlore.dev>
+References: <59153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59189#issuecomment-481035117
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59153#issuecomment-481036464
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It would be good to collect some performance stats
+Herwig Hochleitner <notifications@github.com> writes:
 
-I can get some, later. Right now I'm in the middle of a couple of rebuilds and don't wan't to GC. The PR should be in a perfectly usable state, if you want to take a look.
+> Thanks!
+>
+> How did you get it to generate? I've failed doing so in my last attempt.
 
-Subjectively, `nix-instantiate` performance seemed decent.
+I just followed the instructions in emacs2nix repo. It took quite some
+time to run though.
+
+How exactly it failed for you?
