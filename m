@@ -1,36 +1,70 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/3]_deadbeefPlugins.mpris2:_1.11_=E2=86=92_1.12?=
-Date: Mon, 08 Apr 2019 19:41:17 +0000
-Message-ID: <59187.patch.b2a933aa7770@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] deadbeefPlugins.opus: drop
+Date: Mon, 08 Apr 2019 19:41:18 +0000
+Message-ID: <59187.patch.8fa29da48acd@nixpkgs.nixlore.dev>
 In-Reply-To: <59187@nixpkgs.nixlore.dev>
 References: <59187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59187/commits/b2a933aa777017d1769c493a415df106b66e7fd7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59187/commits/8fa29da48acd8ed81d3e2ceff5f5f907da138168
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+opus support is now built into deadbeef
 ---
- pkgs/applications/audio/deadbeef/plugins/mpris2.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../audio/deadbeef/plugins/opus.nix           | 31 -------------------
+ pkgs/top-level/all-packages.nix               |  1 -
+ 2 files changed, 32 deletions(-)
+ delete mode 100644 pkgs/applications/audio/deadbeef/plugins/opus.nix
 
-diff --git a/pkgs/applications/audio/deadbeef/plugins/mpris2.nix b/pkgs/applications/audio/deadbeef/plugins/mpris2.nix
-index 4e2e75953f35..4d5367087c10 100644
---- a/pkgs/applications/audio/deadbeef/plugins/mpris2.nix
-+++ b/pkgs/applications/audio/deadbeef/plugins/mpris2.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "deadbeef-mpris2-plugin-${version}";
--  version = "1.11";
-+  version = "1.12";
- 
-   src = fetchurl {
-     url = "https://github.com/Serranya/deadbeef-mpris2-plugin/releases/download/v${version}/${name}.tar.xz";
--    sha256 = "1j631z34rwxf6wdjpsf8c2f1saq6qas1qmkgsg63m6zzpwqyizw0";
-+    sha256 = "0s3y4ka4qf38cypc0xspy79q0g5y1kqx6ldad7yr6a45nw6j95jh";
+diff --git a/pkgs/applications/audio/deadbeef/plugins/opus.nix b/pkgs/applications/audio/deadbeef/plugins/opus.nix
+deleted file mode 100644
+index 55db00c15bf6..000000000000
+--- a/pkgs/applications/audio/deadbeef/plugins/opus.nix
++++ /dev/null
+@@ -1,31 +0,0 @@
+-{ stdenv, fetchFromBitbucket, opusfile, libopus, libogg, openssl, deadbeef }:
+-
+-stdenv.mkDerivation rec {
+-  name = "deadbeef-opus-plugin-${version}";
+-  version = "0.8";
+-
+-  src = fetchFromBitbucket {
+-    owner = "Lithopsian";
+-    repo = "deadbeef-opus";
+-    rev = "v${version}";
+-    sha256 = "057rgsw4563gs63k05s7zsdc0n4djxwlbyqabf7c88f23z35ryyi";
+-  };
+-
+-  makeFlags = [
+-    "PREFIX=$(out)"
+-  ];
+-
+-  NIX_CFLAGS_COMPILE = [
+-    "-I${opusfile}/include/opus"
+-  ];
+-
+-  buildInputs = [ deadbeef opusfile libopus libogg openssl ];
+-
+-  meta = with stdenv.lib; {
+-    description = "Ogg Opus decoder plugin for the DeaDBeeF music player";
+-    homepage = https://bitbucket.org/Lithopsian/deadbeef-opus;
+-    license = licenses.gpl2; # There are three files, each licensed under different license: zlib, gpl2Plus and lgpl2
+-    maintainers = [ maintainers.jtojnar ];
+-    platforms = platforms.linux;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bc6801b563a5..de87d54e6afb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16879,7 +16879,6 @@ in
+     headerbar-gtk3 = callPackage ../applications/audio/deadbeef/plugins/headerbar-gtk3.nix { };
+     infobar = callPackage ../applications/audio/deadbeef/plugins/infobar.nix { };
+     mpris2 = callPackage ../applications/audio/deadbeef/plugins/mpris2.nix { };
+-    opus = callPackage ../applications/audio/deadbeef/plugins/opus.nix { };
    };
  
-   nativeBuildInputs = [ pkgconfig ];
+   deadbeef-with-plugins = callPackage ../applications/audio/deadbeef/wrapper.nix {
