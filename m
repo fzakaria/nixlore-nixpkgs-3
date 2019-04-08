@@ -1,16 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] codimd: js-sequence-diagrams: use git source rather than the NPM tarball
-Date: Mon, 08 Apr 2019 23:07:51 +0000
-Message-ID: <59194@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] codimd: js-sequence-diagrams: use git source rather than the NPM tarball
+Date: Mon, 08 Apr 2019 23:07:52 +0000
+Message-ID: <59194.patch.c68bc1821395@nixpkgs.nixlore.dev>
+In-Reply-To: <59194@nixpkgs.nixlore.dev>
+References: <59194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59194/commits/c68bc182139571de9d9ce1f9136c727544e298bf
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 It seems as NPM just removed the tarballs of the unpublished package,
 hence `codimd` isn't buildable. The sources for the package are
@@ -20,23 +20,26 @@ For further information about the `js-sequence-diagrams` workarounds,
 please refer to 5feec424de6bb9596880a778bb608f0cb5d1c570.
 
 [1] https://github.com/Moeditor/js-sequence-diagrams
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../web-apps/codimd/js-sequence-diagrams/default.nix      | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59194
-base-commit: 68f7f25706225aef65bcac95dc28c51ccd116941
+diff --git a/pkgs/servers/web-apps/codimd/js-sequence-diagrams/default.nix b/pkgs/servers/web-apps/codimd/js-sequence-diagrams/default.nix
+index ea2ef17db5f3..04dc2d6054a3 100644
+--- a/pkgs/servers/web-apps/codimd/js-sequence-diagrams/default.nix
++++ b/pkgs/servers/web-apps/codimd/js-sequence-diagrams/default.nix
+@@ -11,9 +11,11 @@ in
+     name = "js-sequence-diagrams";
+     packageName = "js-sequence-diagrams";
+     version = "1000000.0.6";
+-    src = pkgs.fetchurl {
+-      url = "https://registry.npmjs.org/js-sequence-diagrams/-/js-sequence-diagrams-1000000.0.6.tgz";
+-      sha1 = "e95db01420479c5ccbc12046af1da42fde649e5c";
++    src = pkgs.fetchFromGitHub {
++      owner = "Moeditor";
++      repo = "js-sequence-diagrams";
++      rev = "4d46bc6229a3f93c9bcad561cab4924034f5456d";
++      sha256 = "09ri5cx5yq87p3nla06gs0xb2gifmsy0xhs0s5524xr4ya6pnivv";
+     };
+     dependencies = [ ];
+     dontNpmInstall = true;
