@@ -1,27 +1,20 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Emacs packages update: 2019-04-08
-Date: Mon, 08 Apr 2019 09:32:30 +0000
-Message-ID: <59153.rc272958787@nixpkgs.nixlore.dev>
-In-Reply-To: <59153.patch.3eafca2f9fde@nixpkgs.nixlore.dev>
-References: <59153@nixpkgs.nixlore.dev> <59153.patch.3eafca2f9fde@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 65: glibc-2.27: 1 advisory
+Date: Mon, 08 Apr 2019 09:32:44 +0000
+Message-ID: <59155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59153#discussion_r272958787
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59155
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs-modes/melpa-packages.nix b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
-> @@ -133,11 +133,7 @@ self:
-> [...]
->  
->        magit =
-> -        (super.magit.override {
-> -          # version of magit-popup needs to match magit
-> -          # https://github.com/magit/magit/issues/3286
-> -          inherit (self.melpaPackages) magit-popup;
-> -        }).overrideAttrs (attrs: {
-> +        super.magit.overrideAttrs (attrs: {
+[search](https://search.nix.gsc.io/?q=glibc&i=fosho&repos=nixos-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=glibc+in%3Apath&type=Code)
 
-magit no longer uses magit-popup
+* [ ] [CVE-2017-18269](https://nvd.nist.gov/vuln/detail/CVE-2017-18269) (nixos-unstable, nixos-19.03, nixos-18.09)
+
+Scanned versions: nixos-unstable: 373488e6f4c; nixos-19.03: ff9c3f0f26d; nixos-18.09: 40e716b92a7. May contain false positives.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/59155
