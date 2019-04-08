@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audit: 2.8.4 -> 2.8.5
-Date: Mon, 08 Apr 2019 13:06:51 +0000
-Message-ID: <58005.c480823759@nixpkgs.nixlore.dev>
-In-Reply-To: <58005@nixpkgs.nixlore.dev>
-References: <58005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ir-standard-fonts: init at d36727d
+Date: Mon, 08 Apr 2019 13:30:12 +0000
+Message-ID: <57943.merged.1554730212@nixpkgs.nixlore.dev>
+In-Reply-To: <57943@nixpkgs.nixlore.dev>
+References: <57943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58005#issuecomment-480823759
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57943
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **Nix community**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/12
+Merged into master as ae3be1a41a3a79c6b22b35d0f92f53adf35ee0c5.
