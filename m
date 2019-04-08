@@ -1,17 +1,15 @@
 From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mutt: 1.11.2 -> 1.11.4
-Date: Mon, 08 Apr 2019 18:22:03 +0000
-Message-ID: <55243.r224011044@nixpkgs.nixlore.dev>
+Date: Mon, 08 Apr 2019 18:22:19 +0000
+Message-ID: <55243.c480947656@nixpkgs.nixlore.dev>
 In-Reply-To: <55243@nixpkgs.nixlore.dev>
 References: <55243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55243#pullrequestreview-224011044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55243#issuecomment-480947656
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: timokau <timokau@users.noreply.github.com>
+Great, lgtm now :) Thanks!
