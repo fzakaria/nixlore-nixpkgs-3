@@ -1,48 +1,43 @@
-From: "Bas van Dijk" <v.dijk.bas@gmail.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] prometheus: rename the generic function to buildPrometheus
-Date: Mon, 08 Apr 2019 12:04:11 +0000
-Message-ID: <59175.patch.b6fdd1a0fcd2@nixpkgs.nixlore.dev>
-In-Reply-To: <59175@nixpkgs.nixlore.dev>
-References: <59175@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Prometheus small refactor
+Date: Mon, 08 Apr 2019 12:06:28 +0000
+Message-ID: <59176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59175/commits/b6fdd1a0fcd2cadb0c84e793d00c798d62168f05
-X-GitHub-Login: jbgi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59176
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since the `generic` function is now exported it should have a less
-generic name, pun intended.
----
- pkgs/servers/monitoring/prometheus/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/monitoring/prometheus/default.nix b/pkgs/servers/monitoring/prometheus/default.nix
-index b2e6ffc59963..b9acb142cfff 100644
---- a/pkgs/servers/monitoring/prometheus/default.nix
-+++ b/pkgs/servers/monitoring/prometheus/default.nix
-@@ -3,7 +3,7 @@
- let
-   goPackagePath = "github.com/prometheus/prometheus";
- in rec {
--  generic = { version, sha256, doCheck ? true, ... }@attrs:
-+  buildPrometheus = { version, sha256, doCheck ? true, ... }@attrs:
-     let attrs' = builtins.removeAttrs attrs ["version" "sha256"]; in
-       buildGoPackage ({
-         name = "prometheus-${version}";
-@@ -42,12 +42,12 @@ in rec {
-         };
-     } // attrs');
- 
--  prometheus_1 = generic {
-+  prometheus_1 = buildPrometheus {
-     version = "1.8.2";
-     sha256 = "088flpg3qgnj9afl9vbaa19v2s1d21yxy38nrlv5m7cxwy2pi5pv";
-   };
- 
--  prometheus_2 = generic {
-+  prometheus_2 = buildPrometheus {
-     version = "2.6.0";
-     sha256 = "1d9zwzs280pw9zspqwp7xx3ji04lfg2v9l5qhrfy3y633ghcmpxz";
-   };
+This PR:
+
+* Uses ExecStart to start prometheus directly instead of indirectly using a shell script.
+
+* Gets rid of the empty arguments to prometheus.
+
+###### Things done
+
+The following executes successfully on my machine:
+
+`nix-build nixos/release.nix -A tests.prometheus.x86_64-linux`
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59176
+base-commit: 6b682c001da2bf685f9462d3c137cafcdedc87b8
