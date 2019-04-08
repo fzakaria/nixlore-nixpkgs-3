@@ -1,18 +1,17 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Remove nodejs-6_x which is about to enter EOL
-Date: Sun, 07 Apr 2019 23:58:56 +0000
-Message-ID: <58976.c480644241@nixpkgs.nixlore.dev>
-In-Reply-To: <58976@nixpkgs.nixlore.dev>
-References: <58976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vo-amrwbenc: Fix an incorrect license.
+Date: Mon, 08 Apr 2019 00:16:21 +0000
+Message-ID: <58643.c480646019@nixpkgs.nixlore.dev>
+In-Reply-To: <58643@nixpkgs.nixlore.dev>
+References: <58643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58976#issuecomment-480644241
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58643#issuecomment-480646019
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported
-[release-19.03 763e65fe78f] Remove nodejs-6_x which is about to enter EOL
- Date: Thu Apr 4 19:10:06 2019 +0200
- 23 files changed, 3520 insertions(+), 720 deletions(-)
+This pull request has been mentioned on **Nix community**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/13
