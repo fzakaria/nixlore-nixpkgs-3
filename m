@@ -1,38 +1,37 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jabranham" <jabranham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/pantheon: use glib-networking module
-Date: Mon, 08 Apr 2019 19:13:17 +0000
-Message-ID: <59185.patch.7802b18958d4@nixpkgs.nixlore.dev>
-In-Reply-To: <59185@nixpkgs.nixlore.dev>
-References: <59185@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] R: update CRAN and Bioconductor package sets
+Date: Mon, 08 Apr 2019 19:15:36 +0000
+Message-ID: <59186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59185/commits/7802b18958d4da91ffde32895c2c52f13d2d29cd
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59186
+X-GitHub-Login: jabranham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/x11/desktop-managers/pantheon.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/x11/desktop-managers/pantheon.nix b/nixos/modules/services/x11/desktop-managers/pantheon.nix
-index a27e75532be9..e1eeb32aa1a0 100644
---- a/nixos/modules/services/x11/desktop-managers/pantheon.nix
-+++ b/nixos/modules/services/x11/desktop-managers/pantheon.nix
-@@ -126,6 +126,7 @@ in
-     services.gnome3.evolution-data-server.enable = true;
-     services.gnome3.file-roller.enable = mkDefault true;
-     # TODO: gnome-keyring's xdg autostarts will still be in the environment (from elementary-session-settings) if disabled forcefully
-+    services.gnome3.glib-networking.enable = true;
-     services.gnome3.gnome-keyring.enable = true;
-     services.gnome3.gnome-settings-daemon.enable = true;
-     services.gnome3.gnome-settings-daemon.package = pkgs.pantheon.elementary-settings-daemon;
-@@ -153,7 +154,6 @@ in
- 
-     environment.variables.GIO_EXTRA_MODULES = [
-       "${lib.getLib pkgs.gnome3.dconf}/lib/gio/modules"
--      "${pkgs.gnome3.glib-networking.out}/lib/gio/modules"
-       "${pkgs.gnome3.gvfs}/lib/gio/modules"
-     ];
- 
+###### Motivation for this change
+Update CRAN/Bioconductor package sets
+
+###### Things done
+
+Ran `nix-build test-evaluation.nix --dry-run`
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59186
+base-commit: 67c5d04fee100d660c33f7ae8e931b597edb916e
