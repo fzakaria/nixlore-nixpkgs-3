@@ -1,71 +1,68 @@
 From: "Daniel Schaefer" <git@danielschaefer.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/18] nixos/cassandra: Fix test by listening on IP
-Date: Mon, 08 Apr 2019 12:47:41 +0000
-Message-ID: <59179.patch.6778ee186299@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/18] cassandra: Properly wrap all binaries
+Date: Mon, 08 Apr 2019 12:47:42 +0000
+Message-ID: <59179.patch.d8ad5ad2a241@nixpkgs.nixlore.dev>
 In-Reply-To: <59179@nixpkgs.nixlore.dev>
 References: <59179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59179/commits/6778ee186299ab56f141785a88abfb76f6814147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59179/commits/d8ad5ad2a241049e49a527c1b24bf7f738ffb30c
 X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like you can't have a node as its own seed when it's listening on
-an interface instead of an IP. At least the way it was done in the
-test doesn't work and I can't figure out any other way than to just
-listen on the IP address instead.
+Would previously overwrite the binary with the wrapper and thus wrap
+itself (resulting in an infinite recursion on execution) for the
+binaries in /bin.t
 ---
- nixos/tests/cassandra.nix | 20 +++++++++-----------
- 1 file changed, 9 insertions(+), 11 deletions(-)
+ pkgs/servers/nosql/cassandra/generic.nix | 21 ++++++++++++++-------
+ 1 file changed, 14 insertions(+), 7 deletions(-)
 
-diff --git a/nixos/tests/cassandra.nix b/nixos/tests/cassandra.nix
-index 60d0c6d76068..40d6b238dc02 100644
---- a/nixos/tests/cassandra.nix
-+++ b/nixos/tests/cassandra.nix
-@@ -2,25 +2,23 @@ import ./make-test.nix ({ pkgs, ...}:
- let
-   # Change this to test a different version of Cassandra:
-   testPackage = pkgs.cassandra;
--  cassandraCfg = 
-+  cassandraCfg = hostname:
-     { enable = true;
--      listenAddress = null;
--      listenInterface = "eth1";
--      rpcAddress = null;
--      rpcInterface = "eth1";
-+      listenAddress = hostname;
-+      rpcAddress = hostname;
-       extraConfig =
-         { start_native_transport = true;
-           seed_provider =
-             [{ class_name = "org.apache.cassandra.locator.SimpleSeedProvider";
--               parameters = [ { seeds = "cass0"; } ];
-+               parameters = [ { seeds = "192.168.1.1"; } ];
-             }];
-         };
-       package = testPackage;
-     };
--  nodeCfg = extra: {pkgs, config, ...}:
-+  nodeCfg = hostname: extra: {pkgs, config, ...}:
-     { environment.systemPackages = [ testPackage ];
-       networking.firewall.enable = false;
--      services.cassandra = cassandraCfg // extra;
-+      services.cassandra = cassandraCfg hostname // extra;
-       virtualisation.memorySize = 1024;
-     };
- in
-@@ -28,9 +26,9 @@ in
-   name = "cassandra-ci";
- 
-   nodes = {
--    cass0 = nodeCfg {};
--    cass1 = nodeCfg {};
--    cass2 = nodeCfg { jvmOpts = [ "-Dcassandra.replace_address=cass1" ]; };
-+    cass0 = nodeCfg "192.168.1.1" {};
-+    cass1 = nodeCfg "192.168.1.2" {};
-+    cass2 = nodeCfg "192.168.1.3" { jvmOpts = [ "-Dcassandra.replace_address=cass1" ]; };
+diff --git a/pkgs/servers/nosql/cassandra/generic.nix b/pkgs/servers/nosql/cassandra/generic.nix
+index eaa85e69bec0..05f572c8caaa 100644
+--- a/pkgs/servers/nosql/cassandra/generic.nix
++++ b/pkgs/servers/nosql/cassandra/generic.nix
+@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+     url = "mirror://apache/cassandra/${version}/apache-${name}-bin.tar.gz";
    };
  
-   testScript = ''
+-  nativeBuildInputs = [ makeWrapper ];
++  nativeBuildInputs = [ makeWrapper coreutils ];
+ 
+   installPhase = ''
+     mkdir $out
+@@ -51,8 +51,17 @@ stdenv.mkDerivation rec {
+                bin/sstablescrub \
+                bin/sstableupgrade \
+                bin/sstableutil \
+-               bin/sstableverify \
+-               tools/bin/cassandra-stress \
++               bin/sstableverify; do
++      # Check if file exists because some don't exist across all versions
++      if [ -f $out/$cmd ]; then
++        wrapProgram $out/bin/$(basename "$cmd") \
++          --suffix-each LD_LIBRARY_PATH : ${libPath} \
++          --prefix PATH : ${binPath} \
++          --set JAVA_HOME ${jre}
++      fi
++    done
++
++    for cmd in tools/bin/cassandra-stress \
+                tools/bin/cassandra-stressd \
+                tools/bin/sstabledump \
+                tools/bin/sstableexpiredblockers \
+@@ -62,11 +71,9 @@ stdenv.mkDerivation rec {
+                tools/bin/sstablerepairedset \
+                tools/bin/sstablesplit \
+                tools/bin/token-generator; do
+-
+-      # check if file exists because some bin tools don't exist across all
+-      # cassandra versions
++      # Check if file exists because some don't exist across all versions
+       if [ -f $out/$cmd ]; then
+-        makeWrapper $out/$cmd $out/bin/$(${coreutils}/bin/basename "$cmd") \
++        makeWrapper $out/$cmd $out/bin/$(basename "$cmd") \
+           --suffix-each LD_LIBRARY_PATH : ${libPath} \
+           --prefix PATH : ${binPath} \
+           --set JAVA_HOME ${jre}
