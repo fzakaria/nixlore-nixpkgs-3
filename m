@@ -1,15 +1,21 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 65: mupdf-1.14.0: 3 advisories
-Date: Mon, 08 Apr 2019 09:40:00 +0000
-Message-ID: <59167.c480760224@nixpkgs.nixlore.dev>
-In-Reply-To: <59167@nixpkgs.nixlore.dev>
-References: <59167@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 65: postgresql-9.6.11: 2 advisories
+Date: Mon, 08 Apr 2019 09:40:41 +0000
+Message-ID: <59168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59167#issuecomment-480760224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59168
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also #57163, #53572, and #54807
+[search](https://search.nix.gsc.io/?q=postgresql&i=fosho&repos=nixos-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=postgresql+in%3Apath&type=Code)
+
+* [ ] [CVE-2018-1058](https://nvd.nist.gov/vuln/detail/CVE-2018-1058) (nixos-unstable, nixos-18.09)
+* [ ] [CVE-2019-9193](https://nvd.nist.gov/vuln/detail/CVE-2019-9193) (nixos-unstable, nixos-18.09)
+
+Scanned versions: nixos-unstable: 373488e6f4c; nixos-18.09: 40e716b92a7. May contain false positives.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/59168
