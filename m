@@ -1,20 +1,34 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "betaboon" <betaboon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 65: graphviz-2.40.1: 1 advisory
-Date: Mon, 08 Apr 2019 09:35:08 +0000
-Message-ID: <59158@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cura: support plugins, add octoprint-plugin
+Date: Mon, 08 Apr 2019 09:35:34 +0000
+Message-ID: <59159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59158
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59159
+X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=graphviz&i=fosho&repos=nixos-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=graphviz+in%3Apath&type=Code)
+###### Motivation for this change
+I wanted to be able to install plugins.
 
-* [ ] [CVE-2019-9904](https://nvd.nist.gov/vuln/detail/CVE-2019-9904) (nixos-unstable, nixos-19.03, nixos-18.09)
+###### Things done
 
-Scanned versions: nixos-unstable: 373488e6f4c; nixos-19.03: ff9c3f0f26d; nixos-18.09: 40e716b92a7. May contain false positives.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/59158
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59159
+base-commit: b6e10d79e96487b412ae8a8db5d1bff1b2b58646
