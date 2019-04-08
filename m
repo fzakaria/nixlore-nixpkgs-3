@@ -1,15 +1,15 @@
-From: "anpryl" <anpryl@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] golangci-lint: 1.9.2 -> 1.16.0
-Date: Mon, 08 Apr 2019 06:41:08 +0000
-Message-ID: <58336.c480703766@nixpkgs.nixlore.dev>
-In-Reply-To: <58336@nixpkgs.nixlore.dev>
-References: <58336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shabnam-fonts: init at v4.0.0
+Date: Mon, 08 Apr 2019 13:19:42 +0000
+Message-ID: <58446.merged.1554729582@nixpkgs.nixlore.dev>
+In-Reply-To: <58446@nixpkgs.nixlore.dev>
+References: <58446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58336#issuecomment-480703766
-X-GitHub-Login: anpryl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58446
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, don't merge this please, I will update PR soon
+Merged into master as 185187f9936cabd9324e143e0507cef9a01de3d4.
