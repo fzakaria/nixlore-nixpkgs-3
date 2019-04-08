@@ -1,15 +1,15 @@
-From: "jbgi" <jbgi@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Expose prometheus generic builder.
-Date: Mon, 08 Apr 2019 14:47:07 +0000
-Message-ID: <59175.c480863324@nixpkgs.nixlore.dev>
-In-Reply-To: <59175@nixpkgs.nixlore.dev>
-References: <59175@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_gimp:_2.10.8_=E2=86=92_2.10.10?=
+Date: Mon, 08 Apr 2019 14:54:41 +0000
+Message-ID: <59180.c480866603@nixpkgs.nixlore.dev>
+In-Reply-To: <59180@nixpkgs.nixlore.dev>
+References: <59180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59175#issuecomment-480863324
-X-GitHub-Login: jbgi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59180#issuecomment-480866603
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@basvandijk thanks, for some reasons the checks did not pass on my machine when I tried to build 2.8.1, which was the original reason for this PR...
+`gegl_0_4` regressed on Darwin, compare https://github.com/NixOS/nixpkgs/pull/50116#issuecomment-437556482
