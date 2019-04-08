@@ -1,15 +1,15 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add Prometheus 2 service in parallel with 1.x version
-Date: Mon, 08 Apr 2019 14:14:30 +0000
-Message-ID: <49802.closed.1554732870@nixpkgs.nixlore.dev>
-In-Reply-To: <49802@nixpkgs.nixlore.dev>
-References: <49802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vips: 8.7.0 -> 8.7.1
+Date: Mon, 08 Apr 2019 19:41:16 +0000
+Message-ID: <49923.c480977866@nixpkgs.nixlore.dev>
+In-Reply-To: <49923@nixpkgs.nixlore.dev>
+References: <49923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49802
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49923#issuecomment-480977866
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+superseded, newer version in master
