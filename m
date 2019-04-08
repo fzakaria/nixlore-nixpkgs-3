@@ -1,15 +1,21 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "aneeshusa" <aneeshusa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vo-amrwbenc: Fix an incorrect license.
-Date: Mon, 08 Apr 2019 00:22:11 +0000
-Message-ID: <58643.merged.1554682931@nixpkgs.nixlore.dev>
-In-Reply-To: <58643@nixpkgs.nixlore.dev>
-References: <58643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.cleanSourceFilter: Filter all .git, not just directories
+Date: Mon, 08 Apr 2019 03:23:25 +0000
+Message-ID: <58815.rc272875426@nixpkgs.nixlore.dev>
+In-Reply-To: <58815.patch.eb09fd5a88a0@nixpkgs.nixlore.dev>
+References: <58815@nixpkgs.nixlore.dev> <58815.patch.eb09fd5a88a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58643
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58815#discussion_r272875426
+X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 12bb60fc18e0b4d1a45f4953ec0b8be034508c2f.
+> diff --git a/lib/sources.nix b/lib/sources.nix
+> @@ -13,7 +13,7 @@ rec {
+>    # directories, as well as backup files (*~).
+>    cleanSourceFilter = name: type: let baseName = baseNameOf (toString name); in ! (
+>      # Filter out Subversion and CVS directories.
+
+nit: Mind also generalizing this comment?
