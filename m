@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "hlolli" <hlolli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LLVM-based cross compilation
-Date: Fri, 05 Apr 2019 21:54:04 +0000
-Message-ID: <36867.closed.1554501244@nixpkgs.nixlore.dev>
-In-Reply-To: <36867@nixpkgs.nixlore.dev>
-References: <36867@nixpkgs.nixlore.dev>
+Subject: Re: hostname disappears after starting DHCP
+Date: Mon, 08 Apr 2019 14:41:36 +0000
+Message-ID: <36878.c480860892@nixpkgs.nixlore.dev>
+In-Reply-To: <36878@nixpkgs.nixlore.dev>
+References: <36878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36867
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36878#issuecomment-480860892
+X-GitHub-Login: hlolli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+So I realized when changing hostname, Xorg needs to authenticate it via login. So a reboot after changing `hostname` is needed for Xorg to authorize the new hostname.
