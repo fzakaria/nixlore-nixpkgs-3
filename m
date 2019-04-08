@@ -1,15 +1,15 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.ipdb: 0.8.1 -> 0.12
-Date: Mon, 08 Apr 2019 13:51:04 +0000
-Message-ID: <58965.c480840173@nixpkgs.nixlore.dev>
-In-Reply-To: <58965@nixpkgs.nixlore.dev>
-References: <58965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] connman: 1.36 -> 1.37
+Date: Mon, 08 Apr 2019 14:03:39 +0000
+Message-ID: <58656.merged.1554732219@nixpkgs.nixlore.dev>
+In-Reply-To: <58656@nixpkgs.nixlore.dev>
+References: <58656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58965#issuecomment-480840173
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58656
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes made. Ready for merge
+Merged into master as 663030731e86aec87b8f7100a84e697898c7027a.
