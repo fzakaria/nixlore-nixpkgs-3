@@ -1,15 +1,15 @@
 From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snd: 18.8 -> 19.2
-Date: Mon, 08 Apr 2019 21:25:06 +0000
-Message-ID: <58883.merged.1554758706@nixpkgs.nixlore.dev>
-In-Reply-To: <58883@nixpkgs.nixlore.dev>
-References: <58883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.unittest-xml-reporting: 2.2.1 -> 2.4.0
+Date: Mon, 08 Apr 2019 21:28:58 +0000
+Message-ID: <58851.c481015290@nixpkgs.nixlore.dev>
+In-Reply-To: <58851@nixpkgs.nixlore.dev>
+References: <58851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58851#issuecomment-481015290
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 666214a5a6b418f57ecc53189dac8ced68a2c6f6.
+nix-review shows no issues.
