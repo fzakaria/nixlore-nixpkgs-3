@@ -1,43 +1,39 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "Bas van Dijk" <v.dijk.bas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Prometheus small refactor
-Date: Mon, 08 Apr 2019 12:06:28 +0000
-Message-ID: <59176@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/prometheus: use ExecStart instead of a shell script
+Date: Mon, 08 Apr 2019 12:06:29 +0000
+Message-ID: <59176.patch.5b8078805a7f@nixpkgs.nixlore.dev>
+In-Reply-To: <59176@nixpkgs.nixlore.dev>
+References: <59176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59176/commits/5b8078805a7f89716ae8eaa22cc3760f8afe765e
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This PR:
-
-* Uses ExecStart to start prometheus directly instead of indirectly using a shell script.
-
-* Gets rid of the empty arguments to prometheus.
-
-###### Things done
-
-The following executes successfully on my machine:
-
-`nix-build nixos/release.nix -A tests.prometheus.x86_64-linux`
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This uses fewer lines of code and one less process.
 ---
+ nixos/modules/services/monitoring/prometheus/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59176
-base-commit: 6b682c001da2bf685f9462d3c137cafcdedc87b8
+diff --git a/nixos/modules/services/monitoring/prometheus/default.nix b/nixos/modules/services/monitoring/prometheus/default.nix
+index cc703573d8cd..8015ef9a93a0 100644
+--- a/nixos/modules/services/monitoring/prometheus/default.nix
++++ b/nixos/modules/services/monitoring/prometheus/default.nix
+@@ -511,12 +511,10 @@ in {
+     systemd.services.prometheus = {
+       wantedBy = [ "multi-user.target" ];
+       after    = [ "network.target" ];
+-      script = ''
+-        #!/bin/sh
+-        exec ${cfg.package}/bin/prometheus \
+-          ${concatStringsSep " \\\n  " cmdlineArgs}
+-      '';
+       serviceConfig = {
++        ExecStart = "${cfg.package}/bin/prometheus" +
++          optionalString (length cmdlineArgs != 0) (" \\\n  " +
++            concatStringsSep " \\\n  " cmdlineArgs);
+         User = promUser;
+         Restart  = "always";
+         WorkingDirectory = cfg.dataDir;
