@@ -1,34 +1,30 @@
-From: "adrianparvino" <adrianparvino@users.noreply.github.com>
+From: "Adrian Parvin D. Ouano" <adrianparvino@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pinentry: remove GTK3 dependency
-Date: Mon, 08 Apr 2019 20:49:41 +0000
-Message-ID: <59190@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pinentry: remove GTK3 dependency
+Date: Mon, 08 Apr 2019 20:49:42 +0000
+Message-ID: <59190.patch.ebeb1dc49dbf@nixpkgs.nixlore.dev>
+In-Reply-To: <59190@nixpkgs.nixlore.dev>
+References: <59190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59190/commits/ebeb1dc49dbf1e34bed9a67ed4ba4e0e297a8653
 X-GitHub-Login: adrianparvino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-GTK3 dependency adds 100 MB to the closure of pinentry_ncurses.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/all-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59190
-base-commit: fa2630f9067a8a4858c2c2e6ac4bd750f52ec903
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c28fbb048b3c..94359cb415fe 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4963,6 +4963,7 @@ in
+ 
+   pinentry = callPackage ../tools/security/pinentry {
+     libcap = if stdenv.isDarwin then null else libcap;
++    gcr = null;
+   };
+ 
+   pinentry_ncurses = res.pinentry.override {
