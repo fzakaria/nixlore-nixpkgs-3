@@ -1,95 +1,94 @@
 From: "Daniel Schaefer" <git@danielschaefer.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/18] nixos/cassandra: Allow setting JMX credentials
-Date: Mon, 08 Apr 2019 12:47:44 +0000
-Message-ID: <59179.patch.35531f40164f@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/18] nixos/cassandra: Use ipAddress and capital letters
+Date: Mon, 08 Apr 2019 12:47:45 +0000
+Message-ID: <59179.patch.4c880fd7426c@nixpkgs.nixlore.dev>
 In-Reply-To: <59179@nixpkgs.nixlore.dev>
 References: <59179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59179/commits/35531f40164fe5876a484a7f213fb029fd2f927d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59179/commits/4c880fd7426cafbc5091561d20062511e5eb967f
 X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If we have the ability to enable remote JMX we should also support
-setting credentials for that because they become required if you turn it
-on.
 ---
- .../modules/services/databases/cassandra.nix  | 38 ++++++++++++++++++-
- 1 file changed, 37 insertions(+), 1 deletion(-)
+ nixos/tests/cassandra.nix | 26 +++++++++++++++-----------
+ 1 file changed, 15 insertions(+), 11 deletions(-)
 
-diff --git a/nixos/modules/services/databases/cassandra.nix b/nixos/modules/services/databases/cassandra.nix
-index 3c5a47682686..c15ac37be120 100644
---- a/nixos/modules/services/databases/cassandra.nix
-+++ b/nixos/modules/services/databases/cassandra.nix
-@@ -44,10 +44,25 @@ let
-         ln -s "$cassandraLogbackConfig" "$out/logback.xml"
- 
-         cp "$cassandraEnvPkg" "$out/cassandra-env.sh"
+diff --git a/nixos/tests/cassandra.nix b/nixos/tests/cassandra.nix
+index 40d6b238dc02..208e94c64c96 100644
+--- a/nixos/tests/cassandra.nix
++++ b/nixos/tests/cassandra.nix
+@@ -2,10 +2,11 @@ import ./make-test.nix ({ pkgs, ...}:
+ let
+   # Change this to test a different version of Cassandra:
+   testPackage = pkgs.cassandra;
+-  cassandraCfg = hostname:
 +
-         # Delete default JMX Port, otherwise we can't set it using env variable
-         sed -i '/JMX_PORT="7199"/d' "$out/cassandra-env.sh"
-+
-+        # Delete default password file
-+        sed -i '/-Dcom.sun.management.jmxremote.password.file=\/etc\/cassandra\/jmxremote.password/d' "$out/cassandra-env.sh"
-       '';
++  cassandraCfg = ipAddress:
+     { enable = true;
+-      listenAddress = hostname;
+-      rpcAddress = hostname;
++      listenAddress = ipAddress;
++      rpcAddress = ipAddress;
+       extraConfig =
+         { start_native_transport = true;
+           seed_provider =
+@@ -15,10 +16,10 @@ let
+         };
+       package = testPackage;
      };
-+  jmxPasswordFile = builtins.foldl'
-+     (left: right: left + right) ""
-+     (map (role: "${role.username} ${role.password}") cfg.jmxRoles);
-+  fullJvmOptions = cfg.jvmOpts
-+    ++ lib.optionals (cfg.jmxRoles != []) [
-+      "-Dcom.sun.management.jmxremote.authenticate=true"
-+      "-Dcom.sun.management.jmxremote.password.file=${pkgs.writeText "jmxremote.password" jmxPasswordFile}"
-+    ]
-+    ++ lib.optionals cfg.remoteJmx [
-+      "-Djava.rmi.server.hostname=${cfg.rpcAddress}"
-+    ];
- in {
-   options.services.cassandra = {
-     enable = mkEnableOption ''
-@@ -322,6 +337,24 @@ in {
-         Firewall it if needed.
-       '';
+-  nodeCfg = hostname: extra: {pkgs, config, ...}:
++  nodeCfg = ipAddress: extra: {pkgs, config, ...}:
+     { environment.systemPackages = [ testPackage ];
+       networking.firewall.enable = false;
+-      services.cassandra = cassandraCfg hostname // extra;
++      services.cassandra = cassandraCfg ipAddress // extra;
+       virtualisation.memorySize = 1024;
      };
-+    jmxRoles = mkOption {
-+      default = [];
-+      description = ''
-+        Roles that are allowed to access the JMX (e.g. nodetool)
-+      '';
-+      type = types.listOf (types.submodule {
-+        options = {
-+          username = mkOption {
-+            type = types.string;
-+            description = "Username for JMX";
-+          };
-+          password = mkOption {
-+            type = types.string;
-+            description = "Password for JMX";
-+          };
-+        };
-+      });
-+    };
+ in
+@@ -32,26 +33,29 @@ in
    };
  
-   config = mkIf cfg.enable {
-@@ -335,6 +368,9 @@ in {
-         { assertion = (cfg.maxHeapSize == null) == (cfg.heapNewSize == null);
-           message = "If you set either of maxHeapSize or heapNewSize you have to set both";
-         }
-+        { assertion = cfg.remoteJmx -> (cfg.jmxRoles != {});
-+          message = "If you want JMX available remotely you need to set a password.";
-+        }
-       ];
-     users = mkIf (cfg.user == defaultUser) {
-       extraUsers."${defaultUser}" =
-@@ -352,7 +388,7 @@ in {
-         after = [ "network.target" ];
-         environment =
-           { CASSANDRA_CONF = "${cassandraEtc}";
--            JVM_OPTS = builtins.concatStringsSep " " cfg.jvmOpts;
-+            JVM_OPTS = builtins.concatStringsSep " " fullJvmOptions;
-             MAX_HEAP_SIZE = toString cfg.maxHeapSize;
-             HEAP_NEWSIZE = toString cfg.heapNewSize;
-             MALLOC_ARENA_MAX = toString cfg.mallocArenaMax;
+   testScript = ''
+-    subtest "timers exist", sub {
++    # Check configuration
++    subtest "Timers exist", sub {
+       $cass0->succeed("systemctl list-timers | grep cassandra-full-repair.timer");
+       $cass0->succeed("systemctl list-timers | grep cassandra-incremental-repair.timer");
+     };
+-    subtest "can connect via cqlsh", sub {
++    subtest "Can connect via cqlsh", sub {
+       $cass0->waitForUnit("cassandra.service");
+       $cass0->waitUntilSucceeds("nc -z cass0 9042");
+       $cass0->succeed("echo 'show version;' | cqlsh cass0");
+     };
+-    subtest "nodetool is operational", sub {
++    subtest "Nodetool is operational", sub {
+       $cass0->waitForUnit("cassandra.service");
+       $cass0->waitUntilSucceeds("nc -z localhost 7199");
+       $cass0->succeed("nodetool status --resolve-ip | egrep '^UN[[:space:]]+cass0'");
+     };
+-    subtest "bring up cluster", sub {
++
++    # Check cluster interaction
++    subtest "Bring up cluster", sub {
+       $cass1->waitForUnit("cassandra.service");
+       $cass1->waitUntilSucceeds("nodetool status | egrep -c '^UN' | grep 2");
+       $cass0->succeed("nodetool status --resolve-ip | egrep '^UN[[:space:]]+cass1'");
+     };
+-    subtest "break and fix node", sub {
++    subtest "Break and fix node", sub {
+       $cass1->block;
+       $cass0->waitUntilSucceeds("nodetool status --resolve-ip | egrep -c '^DN[[:space:]]+cass1'");
+       $cass0->succeed("nodetool status | egrep -c '^UN'  | grep 1");
+@@ -59,7 +63,7 @@ in
+       $cass1->waitUntilSucceeds("nodetool status | egrep -c '^UN'  | grep 2");
+       $cass0->succeed("nodetool status | egrep -c '^UN'  | grep 2");
+     };
+-    subtest "replace crashed node", sub {
++    subtest "Replace crashed node", sub {
+       $cass1->crash;
+       $cass2->waitForUnit("cassandra.service");
+       $cass0->waitUntilFails("nodetool status --resolve-ip | egrep '^UN[[:space:]]+cass1'");
