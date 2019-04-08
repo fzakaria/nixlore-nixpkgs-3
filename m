@@ -1,63 +1,35 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linux: kernel: Add linux-ck for 4.14, 4.19 and 5.0
-Date: Mon, 08 Apr 2019 08:29:14 +0000
-Message-ID: <59105.c480736202@nixpkgs.nixlore.dev>
-In-Reply-To: <59105@nixpkgs.nixlore.dev>
-References: <59105@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vulnix: 1.8.0 -> 1.8.1
+Date: Mon, 08 Apr 2019 08:39:13 +0000
+Message-ID: <59149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59105#issuecomment-480736202
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59149
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thing I did to unpack the patch:
+###### Motivation for this change
 
-```diff
-diff --git a/pkgs/os-specific/linux/kernel/patches.nix b/pkgs/os-specific/linux/kernel/patches.nix
-index 1dacfe87486..ed557c12fd9 100644
---- a/pkgs/os-specific/linux/kernel/patches.nix
-+++ b/pkgs/os-specific/linux/kernel/patches.nix
-@@ -1,4 +1,4 @@
--{ fetchpatch, fetchurl }:
-+{ stdenv, fetchpatch, fetchurl }:
- 
- rec {
-   bridge_stp_helper =
-@@ -89,13 +89,22 @@ rec {
-     { fn = "0016-Add-ck1-version.patch";                                      h = "1k1dd3bxm3vf6afzbgw64ddmsng0w4w9l0yg6kb3fz82l22cwpc8"; }
-   ];
- 
--  ck_4_19 = rec {
--    name = "patch-4.19-ck1";
--    patch = fetchurl {
--      inherit name;
--      url    = http://ck.kolivas.org/patches/4.0/4.19/4.19-ck1/patch-4.19-ck1.xz;
--      sha256 = "77863d16a08e1b3c726b6c965f1bb7c672bd7317776810121062b73f9ea26780";
-+  ck_4_19 = let
-+    unpackedPatch = stdenv.mkDerivation rec {
-+      name = "4.19-ck1";
-+
-+      src = fetchurl {
-+        url    = http://ck.kolivas.org/patches/4.0/4.19/4.19-ck1/patch-4.19-ck1.xz;
-+        sha256 = "77863d16a08e1b3c726b6c965f1bb7c672bd7317776810121062b73f9ea26780";
-+      };
-+
-+      unpackPhase = "true";
-+      installPhase = ''
-+        unxz -c $src > $out
-+      '';
-     };
-+  in rec {
-+    patch = unpackedPatch;
-   };
- 
-   ck_5_0 = rec {
+Minor change to ensure compatibility with PyYAML 5.x. See also #57688
 
-```
+###### Things done
 
-Maybe do something in `postFetch` for `fetchurl` instead of that. 
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions (Ubuntu)
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size -> negligible
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Or perhaps we can just get a compare patch from github
-* https://github.com/ckolivas/linux/compare/84df9525b0c27f3ebc2ebb1864fa62a97fdedb7d..da178919d63ecfec2738877abae02cd2ce8aa29c.patch
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59149
+base-commit: 5553fcf950398e6e272a295b0b0ea2e7de3c31d8
