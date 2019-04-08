@@ -1,27 +1,27 @@
-From: "Alex Branham" <alex.branham@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] R: update CRAN and Bioconductor package sets
-Date: Mon, 08 Apr 2019 19:15:37 +0000
-Message-ID: <59186.patch.ec4f7f2504e1@nixpkgs.nixlore.dev>
-In-Reply-To: <59186@nixpkgs.nixlore.dev>
-References: <59186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/glib-networking: init
+Date: Mon, 08 Apr 2019 19:25:57 +0000
+Message-ID: <59185.rc273202318@nixpkgs.nixlore.dev>
+In-Reply-To: <59185.patch.b0e9f85f4750@nixpkgs.nixlore.dev>
+References: <59185@nixpkgs.nixlore.dev> <59185.patch.b0e9f85f4750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59186/commits/ec4f7f2504e12a1ea00e1edaa79e65ef4e1424f7
-X-GitHub-Login: jabranham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59185#discussion_r273202318
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/bioc-packages.nix |  108 +-
- pkgs/development/r-modules/cran-packages.nix | 1875 ++++++++++--------
- pkgs/development/r-modules/default.nix       |    2 -
- 3 files changed, 1081 insertions(+), 904 deletions(-)
+> diff --git a/nixos/modules/services/desktops/gnome3/glib-networking.nix b/nixos/modules/services/desktops/gnome3/glib-networking.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +
+> +  };
+> +
+> +  ###### implementation
+> +
+> +  config = mkIf config.services.gnome3.glib-networking.enable {
+> +
+> +    environment.systemPackages = [ pkgs.gnome3.glib-networking ];
 
-[nixlore: this patch is 1173415 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/r-modules/bioc-packages.nix b/pkgs/development/r-modules/bioc-packages.nix
-diff --git a/pkgs/development/r-modules/cran-packages.nix b/pkgs/development/r-modules/cran-packages.nix
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/ec4f7f2504e12a1ea00e1edaa79e65ef4e1424f7.patch
+Why is this necessary?
