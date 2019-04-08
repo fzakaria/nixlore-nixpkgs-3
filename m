@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana: 6.1.1 -> 6.1.2
-Date: Mon, 08 Apr 2019 18:05:17 +0000
-Message-ID: <59183.merged.1554746717@nixpkgs.nixlore.dev>
-In-Reply-To: <59183@nixpkgs.nixlore.dev>
-References: <59183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] macdylibbundler: init
+Date: Mon, 08 Apr 2019 18:08:08 +0000
+Message-ID: <59173.c480942256@nixpkgs.nixlore.dev>
+In-Reply-To: <59173@nixpkgs.nixlore.dev>
+References: <59173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59183
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59173#issuecomment-480942256
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14eb2745aaddb65832beed9164e90ed31d07948b.
+darwin.cctools contains otool. I think it makes sense to wrap it. We can definitely get it to work on linux.
