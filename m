@@ -1,15 +1,15 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polyml: 5.7.1 -> 5.8
-Date: Mon, 08 Apr 2019 04:24:13 +0000
-Message-ID: <58753.c480678557@nixpkgs.nixlore.dev>
-In-Reply-To: <58753@nixpkgs.nixlore.dev>
-References: <58753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] salt: 2018.3.2 -> 2019.2.0
+Date: Mon, 08 Apr 2019 04:59:59 +0000
+Message-ID: <58876.merged.1554699599@nixpkgs.nixlore.dev>
+In-Reply-To: <58876@nixpkgs.nixlore.dev>
+References: <58876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58753#issuecomment-480678557
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58876
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's been a minute since I've done much ML programming, so I'm not sure how much help I'll be.
+Merged into master as ab4a188981fd88343f61327d7569728563c96866.
