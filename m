@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.unittest-xml-reporting: 2.2.1 -> 2.4.0
-Date: Mon, 08 Apr 2019 21:29:10 +0000
-Message-ID: <58851.merged.1554758950@nixpkgs.nixlore.dev>
-In-Reply-To: <58851@nixpkgs.nixlore.dev>
-References: <58851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Meson: don't set CC and CXX
+Date: Mon, 08 Apr 2019 21:30:17 +0000
+Message-ID: <59041.c481015704@nixpkgs.nixlore.dev>
+In-Reply-To: <59041@nixpkgs.nixlore.dev>
+References: <59041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58851
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59041#issuecomment-481015704
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1bb27308de875a6a5e4e8988f422174632700009.
+And hopefully meson fixes their behavior to match autoconf soon :)
