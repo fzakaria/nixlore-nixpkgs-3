@@ -1,15 +1,16 @@
-From: "dingxiangfei2009" <dingxiangfei2009@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchgitPrivate does not construct reproducible derivation
-Date: Sat, 06 Apr 2019 16:55:38 +0000
-Message-ID: <45694.closed.1554569738@nixpkgs.nixlore.dev>
-In-Reply-To: <45694@nixpkgs.nixlore.dev>
-References: <45694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] re2c: 1.0.3 -> 1.1
+Date: Mon, 08 Apr 2019 19:44:19 +0000
+Message-ID: <45800.c480978760@nixpkgs.nixlore.dev>
+In-Reply-To: <45800@nixpkgs.nixlore.dev>
+References: <45800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45694
-X-GitHub-Login: dingxiangfei2009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45800#issuecomment-480978760
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+ninja was bumped in the meantime, so let's try this again
+@GrahamcOfBorg build ninja
