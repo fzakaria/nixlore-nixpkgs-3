@@ -1,15 +1,15 @@
-From: "DanielFabian" <DanielFabian@users.noreply.github.com>
+From: "contrun" <contrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grub: Add gfxpayload
-Date: Mon, 08 Apr 2019 10:36:59 +0000
-Message-ID: <58027.c480778455@nixpkgs.nixlore.dev>
-In-Reply-To: <58027@nixpkgs.nixlore.dev>
-References: <58027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cassandra 3.11.3 -> 3.11.4
+Date: Mon, 08 Apr 2019 10:53:00 +0000
+Message-ID: <58025.c480783211@nixpkgs.nixlore.dev>
+In-Reply-To: <58025@nixpkgs.nixlore.dev>
+References: <58025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58027#issuecomment-480778455
-X-GitHub-Login: DanielFabian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58025#issuecomment-480783211
+X-GitHub-Login: contrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The last force-push does the squash. I made it so, that the previous version and this one have binary identical content and differ only in history. So a new round of testing shouldn't be needed.
+@aanderse Looks like the only file in the nixos/tests directory contains cassandra is nixos/tests/cassandra.nix. I tried to search cassandra with `git grep cassandra $(git rev-list --all -- nixos/tests/) -- nixos/tests/ | awk -F: '{print $2}' | sort | uniq`.
