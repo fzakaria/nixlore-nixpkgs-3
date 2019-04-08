@@ -1,50 +1,50 @@
 From: "Daniel Schaefer" <git@danielschaefer.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/18] nixos/cassandra: Enable CQL server by default
-Date: Mon, 08 Apr 2019 12:47:37 +0000
-Message-ID: <59179.patch.a2aa01be0c45@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/18] nixos/cassandra: Allow setting of seed addresses
+Date: Mon, 08 Apr 2019 12:47:38 +0000
+Message-ID: <59179.patch.746b82bd4a62@nixpkgs.nixlore.dev>
 In-Reply-To: <59179@nixpkgs.nixlore.dev>
 References: <59179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59179/commits/a2aa01be0c4536985701984c8db2bd75c3a25934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59179/commits/746b82bd4a6226f40b89d97856576fcaa117cb5c
 X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #50954
+Allow for more intuitive specifying of seed node addresses with Nix
+syntax.
 ---
- nixos/modules/services/databases/cassandra.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ nixos/modules/services/databases/cassandra.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/databases/cassandra.nix b/nixos/modules/services/databases/cassandra.nix
-index 688938868020..af0c29405c8f 100644
+index af0c29405c8f..ee6c092f0a45 100644
 --- a/nixos/modules/services/databases/cassandra.nix
 +++ b/nixos/modules/services/databases/cassandra.nix
-@@ -8,6 +8,7 @@ let
-   cassandraConfig = flip recursiveUpdate cfg.extraConfig
-     ({ commitlog_sync = "batch";
-        commitlog_sync_batch_window_in_ms = 2;
-+       start_native_transport = cfg.allowClients;
-        partitioner = "org.apache.cassandra.dht.Murmur3Partitioner";
+@@ -13,7 +13,7 @@ let
         endpoint_snitch = "SimpleSnitch";
         seed_provider =
-@@ -162,6 +163,18 @@ in {
+          [{ class_name = "org.apache.cassandra.locator.SimpleSeedProvider";
+-            parameters = [ { seeds = "127.0.0.1"; } ];
++            parameters = [ { seeds = concatStringsSep "," cfg.seedAddresses; } ];
+          }];
+        data_file_directories = [ "${cfg.homeDir}/data" ];
+        commitlog_directory = "${cfg.homeDir}/commitlog";
+@@ -163,6 +163,16 @@ in {
          XML logback configuration for cassandra
        '';
      };
-+    allowClients = mkOption {
-+      type = types.bool;
-+      default = true;
++    seedAddresses = mkOption {
++      type = types.listOf types.str;
++      default = [ "127.0.0.1" ];
 +      description = ''
-+        Enables or disables the native transport server (CQL binary protocol).
-+        This server uses the same address as the <literal>rpcAddress</literal>,
-+        but the port it uses is not <literal>rpc_port</literal> but
-+        <literal>native_transport_port</literal>. See the official Cassandra
-+        docs for more information on these variables and set them using
-+        <literal>extraConfig</literal>.
++        The addresses of hosts designated as contact points in the cluster. A
++        joining node contacts one of the nodes in the seeds list to learn the
++        topology of the ring.
++        Set to 127.0.0.1 for a single node cluster.
 +      '';
 +    };
-     extraConfig = mkOption {
-       type = types.attrs;
-       default = {};
+     allowClients = mkOption {
+       type = types.bool;
+       default = true;
