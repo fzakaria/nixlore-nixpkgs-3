@@ -1,15 +1,28 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "ardumont" <ardumont@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wireshark: 2.6.6 -> 3.0.1 [RDY]
-Date: Mon, 08 Apr 2019 03:01:46 +0000
-Message-ID: <56776.c480666957@nixpkgs.nixlore.dev>
-In-Reply-To: <56776@nixpkgs.nixlore.dev>
-References: <56776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Minidlna: Allow more configuration options
+Date: Mon, 08 Apr 2019 09:01:34 +0000
+Message-ID: <57036.rc272946593@nixpkgs.nixlore.dev>
+In-Reply-To: <57036.rc272852772@nixpkgs.nixlore.dev>
+References: <57036@nixpkgs.nixlore.dev> <57036.rc272852772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56776#issuecomment-480666957
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57036#discussion_r272946593
+X-GitHub-Login: ardumont
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LnL7 could you ping the darwin-maintainers team please ? It seems like I don't have the rights :(
+> diff --git a/nixos/modules/services/networking/minidlna.nix b/nixos/modules/services/networking/minidlna.nix
+> @@ -36,6 +36,36 @@ in
+> [...]
+> +      type = types.str;
+> +      default = ".";
+> +      example = "B";
+> +      description =
+> +        ''
+> +            Use a different container as the root of the directory tree presented
+> +            to clients. The possible values are:
+> +            ,* "." - standard container
+
+No idea, i pasted as is from minidlna's documentation.
+Will simplify this.
