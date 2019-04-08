@@ -1,71 +1,95 @@
 From: "Daniel Schaefer" <git@danielschaefer.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/18] nixos/cassandra: Test jmxRoles
-Date: Mon, 08 Apr 2019 12:47:50 +0000
-Message-ID: <59179.patch.7d646f260566@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/18] nixos/cassandra: Add option for password file path
+Date: Mon, 08 Apr 2019 12:47:51 +0000
+Message-ID: <59179.patch.9ecd58478595@nixpkgs.nixlore.dev>
 In-Reply-To: <59179@nixpkgs.nixlore.dev>
 References: <59179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59179/commits/7d646f260566361606b256b608fdf57e9d8a4564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59179/commits/9ecd58478595dab0270c20309e0b0399711b3a0f
 X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+If you're on a multi user system you don't want to have the password in
+the nix-store. With the new jmxRolesFile option you can specify your own
+protected file instead.
 ---
- nixos/tests/cassandra.nix | 21 ++++++++++++++++++---
- 1 file changed, 18 insertions(+), 3 deletions(-)
+ .../modules/services/databases/cassandra.nix  | 30 +++++++++++++++----
+ 1 file changed, 25 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/tests/cassandra.nix b/nixos/tests/cassandra.nix
-index a14cec5ab19a..c67239931e10 100644
---- a/nixos/tests/cassandra.nix
-+++ b/nixos/tests/cassandra.nix
-@@ -4,6 +4,11 @@ let
-   testPackage = pkgs.cassandra;
-   clusterName = "NixOS Automated-Test Cluster";
- 
-+  jmxRoles = [{ username = "me"; password = "password"; }];
-+  jmxAuthArgs = "-u ${(builtins.elemAt jmxRoles 0).username} -pw ${(builtins.elemAt jmxRoles 0).password}";
-+  clusterName = "NixOS Test Cluster";
+diff --git a/nixos/modules/services/databases/cassandra.nix b/nixos/modules/services/databases/cassandra.nix
+index c15ac37be120..d6071b6ee675 100644
+--- a/nixos/modules/services/databases/cassandra.nix
++++ b/nixos/modules/services/databases/cassandra.nix
+@@ -19,7 +19,7 @@ let
+        data_file_directories = [ "${cfg.homeDir}/data" ];
+        commitlog_directory = "${cfg.homeDir}/commitlog";
+        saved_caches_directory = "${cfg.homeDir}/saved_caches";
+-     } // (if builtins.compareVersions cfg.package.version "3" >= 0
++     } // (if lib.versionAtLeast cfg.package.version "3"
+              then { hints_directory = "${cfg.homeDir}/hints"; }
+              else {})
+     );
+@@ -52,13 +52,13 @@ let
+         sed -i '/-Dcom.sun.management.jmxremote.password.file=\/etc\/cassandra\/jmxremote.password/d' "$out/cassandra-env.sh"
+       '';
+     };
+-  jmxPasswordFile = builtins.foldl'
++  defaultJmxRolesFile = builtins.foldl'
+      (left: right: left + right) ""
+      (map (role: "${role.username} ${role.password}") cfg.jmxRoles);
+   fullJvmOptions = cfg.jvmOpts
+     ++ lib.optionals (cfg.jmxRoles != []) [
+       "-Dcom.sun.management.jmxremote.authenticate=true"
+-      "-Dcom.sun.management.jmxremote.password.file=${pkgs.writeText "jmxremote.password" jmxPasswordFile}"
++      "-Dcom.sun.management.jmxremote.password.file=${cfg.jmxRolesFile}"
+     ]
+     ++ lib.optionals cfg.remoteJmx [
+       "-Djava.rmi.server.hostname=${cfg.rpcAddress}"
+@@ -341,6 +341,10 @@ in {
+       default = [];
+       description = ''
+         Roles that are allowed to access the JMX (e.g. nodetool)
++        BEWARE: The passwords will be stored world readable in the nix-store.
 +
-+  # Would usually be assigned to 512M
-   numMaxHeapSize = "400";
-   getHeapLimitCommand = ''
-     nodetool info | grep "^Heap Memory" | awk \'{print $NF}\'
-@@ -40,7 +45,7 @@ in
- 
-   nodes = {
-     cass0 = nodeCfg "192.168.1.1" {};
--    cass1 = nodeCfg "192.168.1.2" {};
-+    cass1 = nodeCfg "192.168.1.2" { remoteJmx = true; inherit jmxRoles; };
-     cass2 = nodeCfg "192.168.1.3" { jvmOpts = [ "-Dcassandra.replace_address=cass1" ]; };
++        Doesn't work in versions older than 3.11 because they don't like that
++        it's world readable.
+       '';
+       type = types.listOf (types.submodule {
+         options = {
+@@ -355,6 +359,19 @@ in {
+         };
+       });
+     };
++    jmxRolesFile = mkOption {
++      type = types.nullOr types.path;
++      default = if (lib.versionAtLeast cfg.package.version "3.11")
++                then pkgs.writeText "jmx-roles-file" defaultJmxRolesFile
++                else null;
++      example = "/var/lib/cassandra/jmx.password";
++      description = ''
++        Specify your own jmx roles file.
++
++        Make sure the permissions forbid "others" from reading the file if
++        you're using Cassandra below version 3.11.
++      '';
++    };
    };
  
-@@ -74,15 +79,25 @@ in
-     # Check cluster interaction
-     subtest "Bring up cluster", sub {
-       $cass1->waitForUnit("cassandra.service");
--      $cass1->waitUntilSucceeds("nodetool status | egrep -c '^UN' | grep 2");
-+      $cass1->waitUntilSucceeds("nodetool ${jmxAuthArgs} status | egrep -c '^UN' | grep 2");
-       $cass0->succeed("nodetool status --resolve-ip | egrep '^UN[[:space:]]+cass1'");
-     };
-+    subtest "Remote authenticated jmx", sub {
-+      # Doesn't work if not enabled
-+      $cass0->waitUntilSucceeds("nc -z localhost 7199");
-+      $cass1->fail("nc -z 192.168.1.1 7199");
-+      $cass1->fail("nodetool -h 192.168.1.1 status");
-+
-+      # Works if enabled
-+      $cass1->waitUntilSucceeds("nc -z localhost 7199");
-+      $cass0->succeed("nodetool -h 192.168.1.2 ${jmxAuthArgs} status");
-+    };
-     subtest "Break and fix node", sub {
-       $cass1->block;
-       $cass0->waitUntilSucceeds("nodetool status --resolve-ip | egrep -c '^DN[[:space:]]+cass1'");
-       $cass0->succeed("nodetool status | egrep -c '^UN'  | grep 1");
-       $cass1->unblock;
--      $cass1->waitUntilSucceeds("nodetool status | egrep -c '^UN'  | grep 2");
-+      $cass1->waitUntilSucceeds("nodetool ${jmxAuthArgs} status | egrep -c '^UN'  | grep 2");
-       $cass0->succeed("nodetool status | egrep -c '^UN'  | grep 2");
-     };
-     subtest "Replace crashed node", sub {
+   config = mkIf cfg.enable {
+@@ -368,8 +385,11 @@ in {
+         { assertion = (cfg.maxHeapSize == null) == (cfg.heapNewSize == null);
+           message = "If you set either of maxHeapSize or heapNewSize you have to set both";
+         }
+-        { assertion = cfg.remoteJmx -> (cfg.jmxRoles != {});
+-          message = "If you want JMX available remotely you need to set a password.";
++        { assertion = cfg.remoteJmx -> cfg.jmxRolesFile != null;
++          message = ''
++            If you want JMX available remotely you need to set a password using
++            `jmxRoles` or `jmxRolesFile` if using Cassandra older than v3.11.
++          '';
+         }
+       ];
+     users = mkIf (cfg.user == defaultUser) {
