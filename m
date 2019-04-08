@@ -1,17 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cassandra 3.11.3 -> 3.11.4
-Date: Mon, 08 Apr 2019 11:29:09 +0000
-Message-ID: <58025.c480793433@nixpkgs.nixlore.dev>
-In-Reply-To: <58025@nixpkgs.nixlore.dev>
-References: <58025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nginx: use nginxfmt and gixy
+Date: Mon, 08 Apr 2019 12:02:34 +0000
+Message-ID: <57979.c480802920@nixpkgs.nixlore.dev>
+In-Reply-To: <57979@nixpkgs.nixlore.dev>
+References: <57979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58025#issuecomment-480793433
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57979#issuecomment-480802920
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been running the test from the master branch locally for ~10 minutes now and no success.
-
-@cransom as the listed maintainer of the cassandra package do you have any information which could help us?
+Error work this code 
+```
+location /example { allow 192.168.0.0/16; deny all; }
+```
+result
+```
+  location /example {
+    allow 192.168.0.0/16;
+    deny all;
+  }
+  ;
+```
+character is added `;`
