@@ -1,8 +1,8 @@
 From: "smatting" <smatting@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: PyTorch with CUDA broken "AssertionError: Torch not compiled with CUDA enabled"
-Date: Mon, 08 Apr 2019 12:28:29 +0000
-Message-ID: <58934.closed.1554726509@nixpkgs.nixlore.dev>
+Date: Mon, 08 Apr 2019 12:29:24 +0000
+Message-ID: <58934.reopened.1554726564@nixpkgs.nixlore.dev>
 In-Reply-To: <58934@nixpkgs.nixlore.dev>
 References: <58934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
