@@ -1,37 +1,58 @@
 From: "Daniel Schaefer" <git@danielschaefer.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/18] nixos/cassandra: Set test VM IPs statically
-Date: Mon, 08 Apr 2019 12:47:48 +0000
-Message-ID: <59179.patch.2368345052ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/18] nixos/cassandra: Test maxHeapSize
+Date: Mon, 08 Apr 2019 12:47:49 +0000
+Message-ID: <59179.patch.3162f4538863@nixpkgs.nixlore.dev>
 In-Reply-To: <59179@nixpkgs.nixlore.dev>
 References: <59179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59179/commits/2368345052adcf0076628ff7a732cc99c017a2c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59179/commits/3162f45388638d04faac82a5d8c2dcf3076a84bc
 X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/cassandra.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ nixos/tests/cassandra.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
 diff --git a/nixos/tests/cassandra.nix b/nixos/tests/cassandra.nix
-index 6779a0172dbd..eab757b80a54 100644
+index eab757b80a54..a14cec5ab19a 100644
 --- a/nixos/tests/cassandra.nix
 +++ b/nixos/tests/cassandra.nix
-@@ -14,7 +14,13 @@ let
+@@ -4,6 +4,14 @@ let
+   testPackage = pkgs.cassandra;
+   clusterName = "NixOS Automated-Test Cluster";
+ 
++  numMaxHeapSize = "400";
++  getHeapLimitCommand = ''
++    nodetool info | grep "^Heap Memory" | awk \'{print $NF}\'
++  '';
++  checkHeapLimitCommand = ''
++    [ 1 -eq "$(echo "$(${getHeapLimitCommand}) < ${numMaxHeapSize}" | ${pkgs.bc}/bin/bc)" ]
++  '';
++
+   cassandraCfg = ipAddress:
+     { enable = true;
+       inherit clusterName;
+@@ -11,6 +19,8 @@ let
+       rpcAddress = ipAddress;
+       seedAddresses = [ "192.168.1.1" ];
+       package = testPackage;
++      maxHeapSize = "${numMaxHeapSize}M";
++      heapNewSize = "100M";
      };
    nodeCfg = ipAddress: extra: {pkgs, config, ...}:
      { environment.systemPackages = [ testPackage ];
--      networking.firewall.enable = false;
-+      networking = {
-+        firewall.allowedTCPPorts = [ 7000 7199 9042 ];
-+        useDHCP = false;
-+        interfaces.eth1.ipv4.addresses = pkgs.lib.mkOverride 0 [
-+          { address = ipAddress; prefixLength = 24; }
-+        ];
-+      };
-       services.cassandra = cassandraCfg ipAddress // extra;
-       virtualisation.memorySize = 1024;
+@@ -55,6 +65,11 @@ in
+       $cass0->waitUntilSucceeds("nc -z localhost 7199");
+       $cass0->waitUntilSucceeds("nodetool describecluster | grep 'Name: ${clusterName}'");
      };
++    subtest "Heap limit set correctly", sub {
++      # Nodetool takes a while until it can display info
++      $cass0->waitUntilSucceeds('nodetool info');
++      $cass0->succeed('${checkHeapLimitCommand}');
++    };
+ 
+     # Check cluster interaction
+     subtest "Bring up cluster", sub {
