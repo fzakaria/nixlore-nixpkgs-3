@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: initrd ipv6 support broken in 19.03
-Date: Mon, 08 Apr 2019 19:52:55 +0000
-Message-ID: <56822.closed.1554753175@nixpkgs.nixlore.dev>
-In-Reply-To: <56822@nixpkgs.nixlore.dev>
-References: <56822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-sdk-cpp: 1.7.53 -> 1.7.56
+Date: Mon, 08 Apr 2019 20:44:22 +0000
+Message-ID: <56595.merged.1554756262@nixpkgs.nixlore.dev>
+In-Reply-To: <56595@nixpkgs.nixlore.dev>
+References: <56595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56822
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56595
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as e0d8d72a9f750f6000b1928d7ca6744598394b9b.
