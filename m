@@ -1,15 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] doc/python: cleanup examples, references
-Date: Mon, 08 Apr 2019 15:59:00 +0000
-Message-ID: <58160.r223938375@nixpkgs.nixlore.dev>
-In-Reply-To: <58160@nixpkgs.nixlore.dev>
-References: <58160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liblo: 0.29 -> 0.30
+Date: Mon, 08 Apr 2019 16:29:23 +0000
+Message-ID: <58299.r223954377@nixpkgs.nixlore.dev>
+In-Reply-To: <58299@nixpkgs.nixlore.dev>
+References: <58299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58160#pullrequestreview-223938375
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58299#pullrequestreview-223954377
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looks OK
+Approved.
+
+Binaries work together (tested on Ubuntu) and reverse dependencies build, no issues seen.
+
+Reviewed-by: tomberek <tomberek@users.noreply.github.com>
