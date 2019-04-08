@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libuv: 1.26.0 -> 1.27.0
-Date: Mon, 08 Apr 2019 21:56:40 +0000
-Message-ID: <58311.c481023347@nixpkgs.nixlore.dev>
-In-Reply-To: <58311@nixpkgs.nixlore.dev>
-References: <58311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Static proot, wafHook cross compilation
+Date: Mon, 08 Apr 2019 22:11:24 +0000
+Message-ID: <58504.c481027349@nixpkgs.nixlore.dev>
+In-Reply-To: <58504@nixpkgs.nixlore.dev>
+References: <58504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58311#issuecomment-481023347
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58504#issuecomment-481027349
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I make that 6583 rebuilds on linux.
+@matthewbauer Any reason not to merge this? I assume people who would have objections would have raised in the 11 days since your r+ :)
