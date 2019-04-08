@@ -1,38 +1,44 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.cntk: mark as broken with python 3.7
-Date: Mon, 08 Apr 2019 12:40:31 +0000
-Message-ID: <59178@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.cntk: mark as broken (python37)
+Date: Mon, 08 Apr 2019 12:40:32 +0000
+Message-ID: <59178.patch.b972beeb07b4@nixpkgs.nixlore.dev>
+In-Reply-To: <59178@nixpkgs.nixlore.dev>
+References: <59178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59178/commits/b972beeb07b45377af3416ec62e3bb95e3be9ee5
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The CNTK python module seems to be broken since November 2018 (does not recognize swig).
-Mark it as broken.
-
-Needs back port to 19.03 (https://github.com/NixOS/nixpkgs/issues/56826)
-
-CC @costrouc @abbradar
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/cntk/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59178
-base-commit: 325fa0d51b242f2c923e19bffe624d87ac429b22
+diff --git a/pkgs/development/python-modules/cntk/default.nix b/pkgs/development/python-modules/cntk/default.nix
+index 2bcb7165ca1c..a9184d7d08f0 100644
+--- a/pkgs/development/python-modules/cntk/default.nix
++++ b/pkgs/development/python-modules/cntk/default.nix
+@@ -10,7 +10,7 @@
+ }:
+ 
+ buildPythonPackage rec {
+-  inherit (pkgs.cntk) name version src meta;
++  inherit (pkgs.cntk) name version src;
+ 
+   buildInputs = [ pkgs.cntk pkgs.swig pkgs.openmpi ];
+   propagatedBuildInputs = [ numpy scipy enum34 protobuf pip ];
+@@ -35,4 +35,12 @@ buildPythonPackage rec {
+     cd $NIX_BUILD_TOP
+     ${python.interpreter} -c "import cntk"
+   '';
++
++  meta = {
++    inherit (pkgs.cntk.meta) homepage description license maintainers;
++    # broken in CNTK 2.4 starting with python-3.7
++    # ("ImportError: cannot import name 'GenericMeta' from 'typing'")
++    broken = stdenv.lib.versionAtLeast python.version "3.7";
++
++  };
+ }
