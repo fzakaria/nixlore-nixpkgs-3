@@ -1,15 +1,17 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i2pd: 2.23.0 -> 2.24.0
-Date: Tue, 09 Apr 2019 19:17:43 +0000
-Message-ID: <58696.merged.1554837463@nixpkgs.nixlore.dev>
-In-Reply-To: <58696@nixpkgs.nixlore.dev>
-References: <58696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hdf5: 1.10.4 -> 1.10.5
+Date: Tue, 09 Apr 2019 20:12:36 +0000
+Message-ID: <58803.c481416618@nixpkgs.nixlore.dev>
+In-Reply-To: <58803@nixpkgs.nixlore.dev>
+References: <58803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58696
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58803#issuecomment-481416618
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 36bb2e3beb675af028a48968fb5eeee48e231174.
+This pull request has been mentioned on **Nix community**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/15
