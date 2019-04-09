@@ -1,39 +1,15 @@
-From: "Tuomas Tynkkynen" <tuomas@tuxera.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] binutils-wrapper: Try to avoid adding unnecessary -L flags
-Date: Tue, 09 Apr 2019 15:37:02 +0000
-Message-ID: <59216.patch.81f0d3c3707a@nixpkgs.nixlore.dev>
-In-Reply-To: <59216@nixpkgs.nixlore.dev>
-References: <59216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes: 1.13.5 -> 1.14.0
+Date: Tue, 09 Apr 2019 16:00:48 +0000
+Message-ID: <59119.c481314431@nixpkgs.nixlore.dev>
+In-Reply-To: <59119@nixpkgs.nixlore.dev>
+References: <59119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59216/commits/81f0d3c3707aa879307f790d5ac2780434a572d2
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59119#issuecomment-481314431
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f3758258b8895508475caf83e92bfb236a27ceb9)
-Signed-off-by: Domen Kožar <domen@dev.si>
----
- pkgs/build-support/bintools-wrapper/setup-hook.sh | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/build-support/bintools-wrapper/setup-hook.sh b/pkgs/build-support/bintools-wrapper/setup-hook.sh
-index 48a00b0b9b07..da57c90ee20f 100644
---- a/pkgs/build-support/bintools-wrapper/setup-hook.sh
-+++ b/pkgs/build-support/bintools-wrapper/setup-hook.sh
-@@ -24,7 +24,13 @@ bintoolsWrapper_addLDVars () {
-     fi
- 
-     if [[ -d "$1/lib" ]]; then
--        export NIX_${role}LDFLAGS+=" -L$1/lib"
-+        # Don't add the /lib directory if it actually doesn't contain any libraries. For instance,
-+        # Python and Haskell packages often only have directories like $out/lib/ghc-8.4.3/ or
-+        # $out/lib/python3.6/, so having them in LDFLAGS just makes the linker search unnecessary
-+        # directories and bloats the size of the environment variable space.
-+        if [[ -n "$(echo $1/lib/lib*)" ]]; then
-+            export NIX_${role}LDFLAGS+=" -L$1/lib"
-+        fi
-     fi
- }
- 
+@GrahamcOfBorg build kubernetes
