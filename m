@@ -1,15 +1,17 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mbedtls: 2.15.1 -> 2.16.0
-Date: Mon, 08 Apr 2019 22:34:00 +0000
-Message-ID: <53278.merged.1554762840@nixpkgs.nixlore.dev>
-In-Reply-To: <53278@nixpkgs.nixlore.dev>
-References: <53278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v4l-utils: 1.16.2 -> 1.16.5
+Date: Tue, 09 Apr 2019 20:12:37 +0000
+Message-ID: <53460.c481416622@nixpkgs.nixlore.dev>
+In-Reply-To: <53460@nixpkgs.nixlore.dev>
+References: <53460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53278
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53460#issuecomment-481416622
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 436b9251566e74e6dd7801e50a31fecf7d6d412c.
+This pull request has been mentioned on **Nix community**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/15
