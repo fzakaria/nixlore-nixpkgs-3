@@ -1,21 +1,18 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "willtim" <willtim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 65: postgresql-9.6.12: 2 advisories
-Date: Tue, 09 Apr 2019 09:59:51 +0000
-Message-ID: <59169.c481186366@nixpkgs.nixlore.dev>
-In-Reply-To: <59169@nixpkgs.nixlore.dev>
-References: <59169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mixxx: 2.1.5 -> 2.2.0 (#53643) - QT5 version
+Date: Tue, 09 Apr 2019 10:10:22 +0000
+Message-ID: <59108.c481189772@nixpkgs.nixlore.dev>
+In-Reply-To: <59108@nixpkgs.nixlore.dev>
+References: <59108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59169#issuecomment-481186366
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59108#issuecomment-481189772
+X-GitHub-Login: willtim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
+> I can build it locally on `x86_64`. However, some pulseaudio bug crashes the virtual box, where I execute mixxx. @willtim could you successfully run it?
 
-Postgresql published a news about CVE-2019-9193 stating that this is “Not a Security Vulnerability”: https://www.postgresql.org/about/news/1935/
-
-Also, CVE-2018-1058 seems to have been addressed some versions ago (since 9.6.8): https://www.postgresql.org/about/news/1834/
-
-Looks like this issue could be closed if you agree with me (same for #59168).
+I can successfully run it yes, but QT5 does have a lot of dynamic runtime dependencies and I cannot be 100% confident that it will still run without some any other QT5 app in my environment (!)
+The porting to QT5 was fairly mechanical and straightforward though.
