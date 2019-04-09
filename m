@@ -1,15 +1,17 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brackets: add missing dependencies.
-Date: Tue, 09 Apr 2019 02:45:49 +0000
-Message-ID: <59195.c481080233@nixpkgs.nixlore.dev>
-In-Reply-To: <59195@nixpkgs.nixlore.dev>
-References: <59195@nixpkgs.nixlore.dev>
+Subject: brackets needs update
+Date: Tue, 09 Apr 2019 02:48:52 +0000
+Message-ID: <59196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59195#issuecomment-481080233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59196
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backported in https://github.com/NixOS/nixpkgs/commit/095bc4f00d340a2c235cd1f6569d4337e70ce689
+## brackets is out of date
+Current version of brackets in nixpkgs is `1.9` while the latest release is [1.13](https://github.com/adobe/brackets/releases/tag/release-1.13) as of Jun 18, 2018.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/59196
