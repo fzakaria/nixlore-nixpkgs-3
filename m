@@ -1,27 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] nixos/mautrix-whatsapp: init module Matrix<->WhatsApp Bridge
-Date: Tue, 09 Apr 2019 20:01:51 +0000
-Message-ID: <59211.rc273676282@nixpkgs.nixlore.dev>
-In-Reply-To: <59211.r224623657@nixpkgs.nixlore.dev>
-References: <59211@nixpkgs.nixlore.dev> <59211.r224623657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Dlang update (ldc: 1.14.0 -> 1.15.0, dmd: 2.084.1 -> 2.085.1, dtools: 2.084.1 -> 2.085.1, dub: 1.13.0 -> 1.14.0)
+Date: Tue, 09 Apr 2019 20:01:54 +0000
+Message-ID: <59197.c481413043@nixpkgs.nixlore.dev>
+In-Reply-To: <59197@nixpkgs.nixlore.dev>
+References: <59197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59211#discussion_r273676282
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59197#issuecomment-481413043
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/mautrix-whatsapp.nix b/nixos/modules/services/misc/mautrix-whatsapp.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +      after = [ "network.target" ];
-> +      wantedBy = [ "multi-user.target" ];
-> +
-> +      serviceConfig = {
-> +        Type = "simple";
-> +        User = "mautrix-whatsapp";
-> +        WorkingDirectory = /var/lib/mautrix-whatsapp;
-> +        ExecStart = "${pkg.mautrix-whatsapp}/bin/mautrix-whatsapp -c ${pkgs.writeText "mwa-config.yaml" cfg.config}";
-
-Doesn't `mautrix-whatsapp` need the `registration.yaml` as well?
+Let's be optimistic, try again and also build on darwin
+@GrahamcOfBorg build ldc dmd dtools dub
