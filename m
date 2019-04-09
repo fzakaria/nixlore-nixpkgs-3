@@ -1,21 +1,19 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glusterfs: 3.12.12 -> 4.0.0
-Date: Tue, 09 Apr 2019 17:57:25 +0000
-Message-ID: <49743.c481364249@nixpkgs.nixlore.dev>
-In-Reply-To: <49743@nixpkgs.nixlore.dev>
-References: <49743@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud module: changing config doesn't propagate to the module
+Date: Tue, 09 Apr 2019 18:18:50 +0000
+Message-ID: <49783.c481371903@nixpkgs.nixlore.dev>
+In-Reply-To: <49783@nixpkgs.nixlore.dev>
+References: <49783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49743#issuecomment-481364249
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49783#issuecomment-481371903
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@azazel75 Sure, which parts do you want to know about?
+Since upstream mixes state and config it's questionable whether their configuration format is somehow supposed to be backwards-compatible (as it's only supposed to be used internally by Nextcloud). Hence I'm afraid that this will make i.e. upgrades even harder in case of configuration changes, so :-1: from me.
 
-What I was saying in my post is: GlusterFS does not only include some C programs. The servers included will also invoke other utilities, sometimes across multiple machines, with `bash` and `python`. They only do that when you use certain features. There are/were paths hardcoded in those external-tool invocations that don't work on NixOS.
+As the issues are documented in the manual now, folks are warned and I think that this is a better option in contrast to adding more complexity to `nextcloud-setup.service`.
 
-For the PR I made, I tried to test as many Gluster features as possible (e.g. geo-replication) to see if I hit any such hardcoded paths. With new Gluster releases, they may have added more features (and thus such paths), which ideally should also be tested.
-
-Hope that helps; don't hesitate to ask more.
+I suggest we either close this for the reasons @flokli already stated or wait for an appropriate upstream fix.
