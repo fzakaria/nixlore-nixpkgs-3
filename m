@@ -1,27 +1,34 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "couchemar" <couchemar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xtris: init at 1.15
-Date: Tue, 09 Apr 2019 09:25:23 +0000
-Message-ID: <59192.rc273401350@nixpkgs.nixlore.dev>
-In-Reply-To: <59192.patch.beb419bbc060@nixpkgs.nixlore.dev>
-References: <59192@nixpkgs.nixlore.dev> <59192.patch.beb419bbc060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.nltk: 3.2.5 -> 3.4
+Date: Tue, 09 Apr 2019 09:25:32 +0000
+Message-ID: <59204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59192#discussion_r273401350
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59204
+X-GitHub-Login: couchemar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/xtris/default.nix b/pkgs/games/xtris/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +      s:mkdir:mkdir -p:g
-> +      s:^CFLAGS:#CFLAGS:
-> +    ' Makefile
-> +  '';
-> +  buildInputs = [ xorg.libX11 ];
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "xtris is a multi-player version of the classical game of Tetris, for the X Window system";
+###### Motivation for this change
+Update to the most recent version. 
 
-`description` shouldn't contain the program name. Ie. `A multi-player version of the classical game of Tetris, for the X Window system`. See https://nixos.org/nixpkgs/manual/#sec-standard-meta-attributes.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59204
+base-commit: 917a7fa1cb2b5fdd028cc4b2955e7bb0eec5075a
