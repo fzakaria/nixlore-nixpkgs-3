@@ -1,15 +1,15 @@
-From: "jbgi" <jbgi@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Add Prometheus 2 service in parallel with 1.x version (continuation)
-Date: Tue, 09 Apr 2019 08:43:56 +0000
-Message-ID: <58255.c481160092@nixpkgs.nixlore.dev>
-In-Reply-To: <58255@nixpkgs.nixlore.dev>
-References: <58255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] polyml: 5.7.1 -> 5.8
+Date: Tue, 09 Apr 2019 09:31:32 +0000
+Message-ID: <58466.merged.1554802292@nixpkgs.nixlore.dev>
+In-Reply-To: <58466@nixpkgs.nixlore.dev>
+References: <58466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58255#issuecomment-481160092
-X-GitHub-Login: jbgi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58466
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@basvandijk thanks! backporting this PR would be great indeed. Just a minor nitpick about `isNull` being deprecated.
+Merged into master as e80a667a667497192775ca6a0c6d16b95402adf1.
