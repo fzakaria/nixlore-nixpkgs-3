@@ -1,35 +1,35 @@
-From: "exarkun" <exarkun@users.noreply.github.com>
+From: "Jean-Paul Calderone" <exarkun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] tahoe-lafs: clean up inputs
-Date: Tue, 09 Apr 2019 19:29:48 +0000
-Message-ID: <59231@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] fix build on aarch64
+Date: Tue, 09 Apr 2019 19:29:49 +0000
+Message-ID: <59231.patch.03192d6ae2dc@nixpkgs.nixlore.dev>
+In-Reply-To: <59231@nixpkgs.nixlore.dev>
+References: <59231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59231/commits/03192d6ae2dc0cc829bca80ca7bb392ee14a7cff
 X-GitHub-Login: exarkun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+numpy has not been a dependency since 2012.
+apart from being unnecessary, numpy depends on openblas which fails to build on aarch64.
 
-make tahoe-lafs build on aarch64
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+wheel seems to be a dependency.  without it "error: invalid command 'bdist_wheel'"
 ---
+ pkgs/tools/networking/p2p/tahoe-lafs/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59231
-base-commit: 36bb2e3beb675af028a48968fb5eeee48e231174
+diff --git a/pkgs/tools/networking/p2p/tahoe-lafs/default.nix b/pkgs/tools/networking/p2p/tahoe-lafs/default.nix
+index 3e9d1f9f5f7e..f42a443d6eb1 100644
+--- a/pkgs/tools/networking/p2p/tahoe-lafs/default.nix
++++ b/pkgs/tools/networking/p2p/tahoe-lafs/default.nix
+@@ -50,7 +50,7 @@ pythonPackages.buildPythonApplication rec {
+ 
+   nativeBuildInputs = with pythonPackages; [ sphinx texinfo ];
+ 
+-  buildInputs = with pythonPackages; [ unzip numpy mock ];
++  buildInputs = with pythonPackages; [ unzip mock wheel ];
+ 
+   # The `backup' command requires `sqlite3'.
+   propagatedBuildInputs = with pythonPackages; [
