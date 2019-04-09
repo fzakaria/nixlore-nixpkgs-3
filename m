@@ -1,35 +1,51 @@
-From: "Vskilet" <Vskilet@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] nixos/mautrix-whatsapp: init module Matrix<->WhatsApp Bridge
-Date: Tue, 09 Apr 2019 13:34:31 +0000
-Message-ID: <59211@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python3Packages.sanic-resting: 0.8.2 -> 22.3.0
+Date: Tue, 09 Apr 2019 13:34:32 +0000
+Message-ID: <59211.patch.4ef9f0387370@nixpkgs.nixlore.dev>
+In-Reply-To: <59211@nixpkgs.nixlore.dev>
+References: <59211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59211/commits/4ef9f03873708e9af0c66a1050f12c8729d65b9c
 X-GitHub-Login: Vskilet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add a service to use Matrix<->WhatsApp bridge.
-I have some questions that I let here : https://discourse.nixos.org/t/add-path-from-the-nix-store-to-service-configuration-during-build/2629
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 1fda6386408a945d4cd55376d793c704c9053de3)
 ---
+ .../development/python-modules/sanic-testing/default.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59211
-base-commit: e728029b3070c170a87273ccc873b18e492fcc93
+diff --git a/pkgs/development/python-modules/sanic-testing/default.nix b/pkgs/development/python-modules/sanic-testing/default.nix
+index 3fb60ebaa9e5..173e2b91ff79 100644
+--- a/pkgs/development/python-modules/sanic-testing/default.nix
++++ b/pkgs/development/python-modules/sanic-testing/default.nix
+@@ -9,13 +9,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "sanic-testing";
+-  version = "0.8.2";
++  version = "22.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "sanic-org";
+     repo = "sanic-testing";
+     rev = "v${version}";
+-    sha256 = "17fbb78gvic5s9nlcgwj817fq1f9j9d1d7z6n2ahhinmvyzl9gc8";
++    sha256 = "sha256-ZsLQA8rP4RrbVSUy5n0WZs903fnF7jtFqrIe5JVuRIg=";
+   };
+ 
+   outputs = [
+@@ -23,11 +23,6 @@ buildPythonPackage rec {
+     "testsout"
+   ];
+ 
+-  postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace "httpx>=0.18,<0.22" "httpx"
+-  '';
+-
+   propagatedBuildInputs = [
+     httpx
+     sanic
