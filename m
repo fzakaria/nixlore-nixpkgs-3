@@ -1,55 +1,96 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
+From: "Luna Nova" <git@lunnova.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] lxqt.lxqt-session: 1.1.0 -> 1.1.1
-Date: Tue, 09 Apr 2019 13:35:34 +0000
-Message-ID: <59211.patch.894508e63b89@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] vkdisplayinfo: init at 0.1
+Date: Tue, 09 Apr 2019 13:35:35 +0000
+Message-ID: <59211.patch.75a28d908bc0@nixpkgs.nixlore.dev>
 In-Reply-To: <59211@nixpkgs.nixlore.dev>
 References: <59211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59211/commits/894508e63b89e8979984104436a1e4156790fc8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59211/commits/75a28d908bc02f6cd180d7eb628dde052bc690af
 X-GitHub-Login: Vskilet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1c884fb5bd1ceae9e73220a8edb92c968142e223)
----
- pkgs/desktops/lxqt/lxqt-session/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+https://github.com/ChristophHaag/vkdisplayinfo
 
-diff --git a/pkgs/desktops/lxqt/lxqt-session/default.nix b/pkgs/desktops/lxqt/lxqt-session/default.nix
-index 7cd30e09f5e3..ebab3bbee615 100644
---- a/pkgs/desktops/lxqt/lxqt-session/default.nix
-+++ b/pkgs/desktops/lxqt/lxqt-session/default.nix
-@@ -11,6 +11,7 @@
- , kwindowsystem
- , liblxqt
- , libqtxdg
-+, qtxdg-tools
- , procps
- , xorg
- , xdg-user-dirs
-@@ -19,13 +20,13 @@
- 
- mkDerivation rec {
-   pname = "lxqt-session";
--  version = "1.1.0";
-+  version = "1.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "lxqt";
-     repo = pname;
-     rev = version;
--    sha256 = "urm4Ehd26fmssJwu/V9Uu/lZ0J8yDOtAA0DIihTPxng=";
-+    sha256 = "NOwuHz5SiygE/9cLrYPz24L5v8BE6Hwqp6uKD5SnOBU=";
+Apply suggestions from @SuperSandro2000's code review
+
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
+
+Don't use pipefail
+
+(cherry picked from commit 108dea5cdacd5f8fb221f051c06f7078aa8a3b49)
+---
+ pkgs/tools/graphics/vkdisplayinfo/default.nix | 48 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/tools/graphics/vkdisplayinfo/default.nix
+
+diff --git a/pkgs/tools/graphics/vkdisplayinfo/default.nix b/pkgs/tools/graphics/vkdisplayinfo/default.nix
+new file mode 100644
+index 000000000000..a48c4d1154fe
+--- /dev/null
++++ b/pkgs/tools/graphics/vkdisplayinfo/default.nix
+@@ -0,0 +1,48 @@
++{ lib
++, stdenv
++, meson
++, ninja
++, vulkan-loader
++, vulkan-headers
++, fetchFromGitHub
++}:
++stdenv.mkDerivation rec {
++  pname = "vkdisplayinfo";
++  version = "0.1";
++
++  src = fetchFromGitHub {
++    owner = "ChristophHaag";
++    repo = "vkdisplayinfo";
++    rev = version;
++    hash = "sha256-n6U7T5aOYTpgWE2WGPBPHtQKzitf9PxAoXJNWyz4rYw=";
++  };
++
++  postInstall = ''
++    install vkdisplayinfo -Dm755 -t $out/bin
++  '';
++
++  doInstallCheck = true;
++  installCheckPhase = ''
++    runHook preInstallCheck
++    ($out/bin/vkdisplayinfo 2>&1 || true) | grep -q vkdisplayinfo
++    runHook postInstallCheck
++  '';
++
++  nativeBuildInputs = [
++    meson
++    ninja
++  ];
++
++  buildInputs = [
++    vulkan-loader
++    vulkan-headers
++  ];
++
++  meta = with lib; {
++    description = "Print displays and modes enumerated with the Vulkan function vkGetPhysicalDeviceDisplayPropertiesKHR";
++    homepage = "https://github.com/ChristophHaag/vkdisplayinfo";
++    platforms = platforms.linux;
++    license = licenses.boost;
++    maintainers = [ maintainers.LunNova ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5668f65fab1f..53a0d69aab2d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20955,6 +20955,8 @@ with pkgs;
+     hdf5 = hdf5.override { usev110Api = true; };
    };
  
-   nativeBuildInputs = [
-@@ -42,6 +43,7 @@ mkDerivation rec {
-     kwindowsystem
-     liblxqt
-     libqtxdg
-+    qtxdg-tools
-     procps
-     xorg.libpthreadstubs
-     xorg.libXdmcp
++  vkdisplayinfo = callPackage ../tools/graphics/vkdisplayinfo { };
++
+   vlock = callPackage ../misc/screensavers/vlock { };
+ 
+   vmime = callPackage ../development/libraries/vmime { };
