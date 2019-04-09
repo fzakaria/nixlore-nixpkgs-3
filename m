@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "suhr" <suhr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_mptcp: 0.94.3 -> 0.94.4
-Date: Tue, 09 Apr 2019 03:12:21 +0000
-Message-ID: <59045.c481084869@nixpkgs.nixlore.dev>
-In-Reply-To: <59045@nixpkgs.nixlore.dev>
-References: <59045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tox-node: init at 0.0.7
+Date: Tue, 09 Apr 2019 05:51:10 +0000
+Message-ID: <59055.c481111784@nixpkgs.nixlore.dev>
+In-Reply-To: <59055@nixpkgs.nixlore.dev>
+References: <59055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59045#issuecomment-481084869
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59055#issuecomment-481111784
+X-GitHub-Login: suhr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@timokau ok I tested it. Worked fine (the amount of changes is pretty small compared to the previous release so that was to be expected).
+r?
