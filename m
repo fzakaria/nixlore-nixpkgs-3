@@ -1,96 +1,55 @@
-From: "Luna Nova" <git@lunnova.dev>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] vkdisplayinfo: init at 0.1
-Date: Tue, 09 Apr 2019 13:35:35 +0000
-Message-ID: <59211.patch.75a28d908bc0@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] qutebrowser: 2.5.0 -> 2.5.1
+Date: Tue, 09 Apr 2019 13:35:36 +0000
+Message-ID: <59211.patch.b4d2bc6726c5@nixpkgs.nixlore.dev>
 In-Reply-To: <59211@nixpkgs.nixlore.dev>
 References: <59211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59211/commits/75a28d908bc02f6cd180d7eb628dde052bc690af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59211/commits/b4d2bc6726c588a016c253d17d7fa089128d6272
 X-GitHub-Login: Vskilet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ChristophHaag/vkdisplayinfo
-
-Apply suggestions from @SuperSandro2000's code review
-
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
-
-Don't use pipefail
-
-(cherry picked from commit 108dea5cdacd5f8fb221f051c06f7078aa8a3b49)
+https://github.com/qutebrowser/qutebrowser/releases/tag/v2.5.1
+(cherry picked from commit 2be2461a98380707dcd3858f927f4fa090b84682)
 ---
- pkgs/tools/graphics/vkdisplayinfo/default.nix | 48 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/tools/graphics/vkdisplayinfo/default.nix
+ .../networking/browsers/qutebrowser/default.nix       | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/tools/graphics/vkdisplayinfo/default.nix b/pkgs/tools/graphics/vkdisplayinfo/default.nix
-new file mode 100644
-index 000000000000..a48c4d1154fe
---- /dev/null
-+++ b/pkgs/tools/graphics/vkdisplayinfo/default.nix
-@@ -0,0 +1,48 @@
-+{ lib
-+, stdenv
-+, meson
-+, ninja
-+, vulkan-loader
-+, vulkan-headers
-+, fetchFromGitHub
-+}:
-+stdenv.mkDerivation rec {
-+  pname = "vkdisplayinfo";
-+  version = "0.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "ChristophHaag";
-+    repo = "vkdisplayinfo";
-+    rev = version;
-+    hash = "sha256-n6U7T5aOYTpgWE2WGPBPHtQKzitf9PxAoXJNWyz4rYw=";
-+  };
-+
-+  postInstall = ''
-+    install vkdisplayinfo -Dm755 -t $out/bin
-+  '';
-+
-+  doInstallCheck = true;
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+    ($out/bin/vkdisplayinfo 2>&1 || true) | grep -q vkdisplayinfo
-+    runHook postInstallCheck
-+  '';
-+
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+  ];
-+
-+  buildInputs = [
-+    vulkan-loader
-+    vulkan-headers
-+  ];
-+
-+  meta = with lib; {
-+    description = "Print displays and modes enumerated with the Vulkan function vkGetPhysicalDeviceDisplayPropertiesKHR";
-+    homepage = "https://github.com/ChristophHaag/vkdisplayinfo";
-+    platforms = platforms.linux;
-+    license = licenses.boost;
-+    maintainers = [ maintainers.LunNova ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5668f65fab1f..53a0d69aab2d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20955,6 +20955,8 @@ with pkgs;
-     hdf5 = hdf5.override { usev110Api = true; };
+diff --git a/pkgs/applications/networking/browsers/qutebrowser/default.nix b/pkgs/applications/networking/browsers/qutebrowser/default.nix
+index 2e96266fd737..8cfe2033e780 100644
+--- a/pkgs/applications/networking/browsers/qutebrowser/default.nix
++++ b/pkgs/applications/networking/browsers/qutebrowser/default.nix
+@@ -14,12 +14,11 @@ assert withMediaPlayback -> gst_all_1 != null;
+ let
+   python3Packages = python3.pkgs;
+   pdfjs = let
+-    version = "2.8.335";
++    version = "2.14.305";
+   in
+   fetchzip rec {
+-    name = "pdfjs-${version}";
+-    url = "https://github.com/mozilla/pdf.js/releases/download/v${version}/${name}-dist.zip";
+-    sha256 = "1zschfpxnhdinn9nasl5in4s62ad0h1g369cglamjgxx36x27zly";
++    url = "https://github.com/mozilla/pdf.js/releases/download/v${version}/pdfjs-${version}-dist.zip";
++    hash = "sha256-E7t+0AUndrgi4zfJth0w28RmWLqLyXMUCnueNf/gNi4=";
+     stripRoot = false;
    };
  
-+  vkdisplayinfo = callPackage ../tools/graphics/vkdisplayinfo { };
-+
-   vlock = callPackage ../misc/screensavers/vlock { };
+@@ -33,12 +32,12 @@ let
  
-   vmime = callPackage ../development/libraries/vmime { };
+ in mkDerivationWith python3Packages.buildPythonApplication rec {
+   pname = "qutebrowser";
+-  version = "2.5.0";
++  version = "2.5.1";
+ 
+   # the release tarballs are different from the git checkout!
+   src = fetchurl {
+     url = "https://github.com/qutebrowser/qutebrowser/releases/download/v${version}/${pname}-${version}.tar.gz";
+-    sha256 = "1zai8ivc9cqax2idspwvyp24dkis0x6sv29fia8ja3sp62i45171";
++    hash = "sha256-5ohYhqhM0WamumM3lKWKTGfYccJxiBJ+XdvFJ2127bw=";
+   };
+ 
+   # Needs tox
