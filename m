@@ -1,46 +1,40 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] python3Packages.sanic: disable some tests again
-Date: Tue, 09 Apr 2019 13:34:49 +0000
-Message-ID: <59211.patch.6477b12bae84@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] linux: 4.14.280 -> 4.14.281
+Date: Tue, 09 Apr 2019 13:34:50 +0000
+Message-ID: <59211.patch.3fa5c1831f6d@nixpkgs.nixlore.dev>
 In-Reply-To: <59211@nixpkgs.nixlore.dev>
 References: <59211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59211/commits/6477b12bae841313fb3a2bbb603cf20cdb2ba175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59211/commits/3fa5c1831f6db80dd090514bc3a793759d07b227
 X-GitHub-Login: Vskilet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently those tests still need to be disabled.
-
-(cherry picked from commit b79448d4ee77c85d3b090cc2f2870c5bf2362fa0)
+(cherry picked from commit f2e1f34e4c258e6a41768113252fea6a35d8d30f)
 ---
- pkgs/development/python-modules/sanic/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/os-specific/linux/kernel/linux-4.14.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sanic/default.nix b/pkgs/development/python-modules/sanic/default.nix
-index 2158b96daa40..e69579c93589 100644
---- a/pkgs/development/python-modules/sanic/default.nix
-+++ b/pkgs/development/python-modules/sanic/default.nix
-@@ -87,6 +87,11 @@ buildPythonPackage rec {
-     # Fails to parse cmdline arguments
-     "test_dev"
-     "test_auto_reload"
-+    "test_host_port_ipv6_loopback"
-+    "test_num_workers"
-+    "test_debug"
-+    "test_access_logs"
-+    "test_noisy_exceptions"
-     # OSError: foo
-     "test_bad_headers"
-     "test_create_server_trigger_events"
-@@ -100,6 +105,8 @@ buildPythonPackage rec {
-     "test_keep_alive_connection_context"
-     # Racy tests
-     "test_keep_alive_client_timeout"
-+    "test_keep_alive_server_timeout"
-+    "test_zero_downtime"
-   ];
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.14.nix b/pkgs/os-specific/linux/kernel/linux-4.14.nix
+index 4c4d7c932450..bfed578429ef 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.14.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.14.nix
+@@ -3,7 +3,7 @@
+ with lib;
  
-   disabledTestPaths = [
+ buildLinux (args // rec {
+-  version = "4.14.280";
++  version = "4.14.281";
+ 
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
+@@ -13,6 +13,6 @@ buildLinux (args // rec {
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
+-    sha256 = "01jr0f7mq919s7xxvv8sc1mg6isc1ggij33l2s0n6jvykm23ghrr";
++    sha256 = "0pivb1m2cwqnlm8bhd4ccnlq9pwp2r5lmn77gp91k6vbjv3gkqis";
+   };
+ } // (args.argsOverride or {}))
