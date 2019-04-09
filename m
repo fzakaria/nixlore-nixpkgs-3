@@ -1,19 +1,32 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs-modes: replace melpa-generated with json format + updater in emacs lisp
-Date: Tue, 09 Apr 2019 22:50:57 +0000
-Message-ID: <59189.c481468935@nixpkgs.nixlore.dev>
-In-Reply-To: <59189@nixpkgs.nixlore.dev>
-References: <59189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Emacs packages update: 2019-04-08
+Date: Tue, 09 Apr 2019 23:07:38 +0000
+Message-ID: <59153.rc273738049@nixpkgs.nixlore.dev>
+In-Reply-To: <59153.rc272958787@nixpkgs.nixlore.dev>
+References: <59153@nixpkgs.nixlore.dev> <59153.rc272958787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59189#issuecomment-481468935
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59153#discussion_r273738049
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> While both of the results from this PR are faster it's imho a negligible difference.
+> diff --git a/pkgs/applications/editors/emacs-modes/melpa-packages.nix b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
+> @@ -133,11 +133,7 @@ self:
+> [...]
+>  
+>        magit =
+> -        (super.magit.override {
+> -          # version of magit-popup needs to match magit
+> -          # https://github.com/magit/magit/issues/3286
+> -          inherit (self.melpaPackages) magit-popup;
+> -        }).overrideAttrs (attrs: {
+> +        super.magit.overrideAttrs (attrs: {
 
-Ha, seems like nix has a fast JSON reader built in ;-)
+Could you clarify?
 
-Any significant difference in performance would surprise me, since the computed nix expressions remained pretty much the same.
+1. There is no magit in elpaPackages.
+2. The one in melpaStablePackages still has this work-around applied.
+3. The one in melpaPackages is running fine for me. (If I revert this diff, I get an evaluation error.)
+I left a comment above—magit no longer uses magit-popup, so it must not be passed in here.
