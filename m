@@ -1,12 +1,12 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] nixos/mautrix-whatsapp: init module Matrix<->WhatsApp Bridge
-Date: Tue, 09 Apr 2019 20:00:34 +0000
-Message-ID: <59211.rc273675877@nixpkgs.nixlore.dev>
+Date: Tue, 09 Apr 2019 20:01:51 +0000
+Message-ID: <59211.rc273676282@nixpkgs.nixlore.dev>
 In-Reply-To: <59211.r224623657@nixpkgs.nixlore.dev>
 References: <59211@nixpkgs.nixlore.dev> <59211.r224623657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59211#discussion_r273675877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59211#discussion_r273676282
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,7 +15,6 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/misc/mautrix-whatsapp.nix b/nixos/modules/services/misc/mautrix-whatsapp.nix
 > @@ -0,0 +1,48 @@
 > [...]
-> +      description = "Mautrix-WhatsApp Service - A WhatsApp bridge for Matrix";
 > +      after = [ "network.target" ];
 > +      wantedBy = [ "multi-user.target" ];
 > +
@@ -23,5 +22,6 @@ Content-Transfer-Encoding: 8bit
 > +        Type = "simple";
 > +        User = "mautrix-whatsapp";
 > +        WorkingDirectory = /var/lib/mautrix-whatsapp;
+> +        ExecStart = "${pkg.mautrix-whatsapp}/bin/mautrix-whatsapp -c ${pkgs.writeText "mwa-config.yaml" cfg.config}";
 
-Shouldn't this be a string?
+Doesn't `mautrix-whatsapp` need the `registration.yaml` as well?
