@@ -1,15 +1,15 @@
-From: "dhl" <dhl@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasm-pack: init at 0.8.1
-Date: Tue, 09 Apr 2019 02:16:10 +0000
-Message-ID: <58644.c481074829@nixpkgs.nixlore.dev>
-In-Reply-To: <58644@nixpkgs.nixlore.dev>
-References: <58644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_mptcp: 0.94.3 -> 0.94.4
+Date: Tue, 09 Apr 2019 03:12:21 +0000
+Message-ID: <59045.c481084869@nixpkgs.nixlore.dev>
+In-Reply-To: <59045@nixpkgs.nixlore.dev>
+References: <59045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58644#issuecomment-481074829
-X-GitHub-Login: dhl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59045#issuecomment-481084869
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased master and squashed all changes into one commit.
+@timokau ok I tested it. Worked fine (the amount of changes is pretty small compared to the previous release so that was to be expected).
