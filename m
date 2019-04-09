@@ -1,15 +1,18 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flashplayer: 32.0.0.156 -> 32.0.0.171
-Date: Tue, 09 Apr 2019 20:05:27 +0000
-Message-ID: <59210.merged.1554840327@nixpkgs.nixlore.dev>
-In-Reply-To: <59210@nixpkgs.nixlore.dev>
-References: <59210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.cntk: mark as broken with python 3.7
+Date: Tue, 09 Apr 2019 20:06:53 +0000
+Message-ID: <59178.c481414716@nixpkgs.nixlore.dev>
+In-Reply-To: <59178@nixpkgs.nixlore.dev>
+References: <59178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59210
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59178#issuecomment-481414716
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 68106faf5402308b4a789c0d5fbf4a017742a338.
+I restricted the broken attribute to python 3.7
+
+@GrahamcOfBorg build python27Packages.cntk
+@GrahamcOfBorg build python36Packages.cntk
