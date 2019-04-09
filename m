@@ -1,37 +1,29 @@
-From: "Nathaniel Hill" <nata@goguna.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] now-cli: 14.0.3 -> 15.0.3
-Date: Tue, 09 Apr 2019 17:50:09 +0000
-Message-ID: <59221.patch.86986acabd3f@nixpkgs.nixlore.dev>
-In-Reply-To: <59221@nixpkgs.nixlore.dev>
-References: <59221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Emacs packages update: 2019-04-08
+Date: Tue, 09 Apr 2019 17:52:47 +0000
+Message-ID: <59153.rc273626839@nixpkgs.nixlore.dev>
+In-Reply-To: <59153.rc272958787@nixpkgs.nixlore.dev>
+References: <59153@nixpkgs.nixlore.dev> <59153.rc272958787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59221/commits/86986acabd3f549176ec14db3ef4ce6bd74bcadd
-X-GitHub-Login: NathanielHill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59153#discussion_r273626839
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/now-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/emacs-modes/melpa-packages.nix b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
+> @@ -133,11 +133,7 @@ self:
+> [...]
+>  
+>        magit =
+> -        (super.magit.override {
+> -          # version of magit-popup needs to match magit
+> -          # https://github.com/magit/magit/issues/3286
+> -          inherit (self.melpaPackages) magit-popup;
+> -        }).overrideAttrs (attrs: {
+> +        super.magit.overrideAttrs (attrs: {
 
-diff --git a/pkgs/development/web/now-cli/default.nix b/pkgs/development/web/now-cli/default.nix
-index 0358f7b8b76e..ab2ff35cd51a 100644
---- a/pkgs/development/web/now-cli/default.nix
-+++ b/pkgs/development/web/now-cli/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, lib, fetchurl }:
- stdenv.mkDerivation rec {
-   name = "now-cli-${version}";
--  version = "14.0.3";
-+  version = "15.0.3";
- 
-   # TODO: switch to building from source, if possible
-   src = fetchurl {
-     url = "https://github.com/zeit/now-cli/releases/download/${version}/now-linux.gz";
--    sha256 = "0nnwaj3iik8anx7xd5mzbrgq5g5ng8gqmhxyyfgkmawsg34bk6nj";
-+    sha256 = "db9e0ca18513bc407c59945deaa64006acf03dd6007879f0594a38b56153a7c2";
-   };
- 
-   sourceRoot = ".";
+after the update, magit from elpa would no longer start, complaining, that it didn't find magit-popup. It went back to normal, after I manually installed magit-popup
+
+magit from elpaPackages seemed to have a similar proplem: starting, but being broken, also complaining about absence of magit-popup ...
