@@ -1,40 +1,39 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] linux/hardened/patches/5.4: 5.4.195-hardened1 -> 5.4.196-hardened1
-Date: Tue, 09 Apr 2019 13:35:02 +0000
-Message-ID: <59211.patch.0102a7172716@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] vorta: 0.8.4 -> 0.8.6
+Date: Tue, 09 Apr 2019 13:35:03 +0000
+Message-ID: <59211.patch.357ab17bb7e4@nixpkgs.nixlore.dev>
 In-Reply-To: <59211@nixpkgs.nixlore.dev>
 References: <59211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59211/commits/0102a7172716859eea0a5cfcd243eaacfe75f729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59211/commits/357ab17bb7e4f8d23684a346d91f40b3f8ffa4b2
 X-GitHub-Login: Vskilet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 75f4c627752abc98bc2e25f9e754856ff864e021)
+(cherry picked from commit a64bf222306eef963fe971d8d979ebd2f1e6fdf9)
 ---
- pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/applications/backup/vorta/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index 395b4c5c03d7..b6485a32851c 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -52,11 +52,11 @@
-     "5.4": {
-         "patch": {
-             "extra": "-hardened1",
--            "name": "linux-hardened-5.4.195-hardened1.patch",
--            "sha256": "1q7a211jw22nl1yz3k3cv6g4h7csir0wwyypzij54xbg3k7by0p9",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.4.195-hardened1/linux-hardened-5.4.195-hardened1.patch"
-+            "name": "linux-hardened-5.4.196-hardened1.patch",
-+            "sha256": "11q9sadncbz84yhsai7xdbrgmcbghj0hc1lqc45767v1f3snmpyi",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.4.196-hardened1/linux-hardened-5.4.196-hardened1.patch"
-         },
--        "sha256": "078380qhds2jwfmrchna6p27wpfb74pvnj4xiyc5k38gysfmnbzj",
--        "version": "5.4.195"
-+        "sha256": "1x5irgki792f21hm5146xary0260cl9r475kvw8vm9w32vyx18ig",
-+        "version": "5.4.196"
-     }
- }
+diff --git a/pkgs/applications/backup/vorta/default.nix b/pkgs/applications/backup/vorta/default.nix
+index 8e551f3db034..235827eb8335 100644
+--- a/pkgs/applications/backup/vorta/default.nix
++++ b/pkgs/applications/backup/vorta/default.nix
+@@ -8,13 +8,13 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "vorta";
+-  version = "0.8.4";
++  version = "0.8.6";
+ 
+   src = fetchFromGitHub {
+     owner = "borgbase";
+     repo = "vorta";
+     rev = "refs/tags/v${version}";
+-    sha256 = "sha256-eS/+7s9KgGCEhA6NgIzPlGM1daP+Ir2d1mmqse4YbIE=";
++    sha256 = "sha256-J/Cl+et4AS44PPG2SmOHosKVw0XtOyNL0qJk68OHwQc=";
+   };
+ 
+   nativeBuildInputs = [ wrapQtAppsHook ];
