@@ -1,49 +1,18 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] flightgear: 2018.2.2 -> 2018.3.1
-Date: Tue, 09 Apr 2019 22:03:59 +0000
-Message-ID: <59236.patch.56219a599b65@nixpkgs.nixlore.dev>
-In-Reply-To: <59236@nixpkgs.nixlore.dev>
-References: <59236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs-modes: replace melpa-generated with json format + updater in emacs lisp
+Date: Tue, 09 Apr 2019 22:08:17 +0000
+Message-ID: <59189.c481458525@nixpkgs.nixlore.dev>
+In-Reply-To: <59189@nixpkgs.nixlore.dev>
+References: <59189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59236/commits/56219a599b6578c4f53bedbc8472116129818d76
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59189#issuecomment-481458525
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/flightgear/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+This is awesome work! Thanks! 
+I'm all for simplifying generation of melpa packages. As it is now it's not easy to use `emacs2nix` successfully.
 
-diff --git a/pkgs/games/flightgear/default.nix b/pkgs/games/flightgear/default.nix
-index b70dec62388c..728709a12f62 100644
---- a/pkgs/games/flightgear/default.nix
-+++ b/pkgs/games/flightgear/default.nix
-@@ -6,14 +6,14 @@
- }:
- 
- let
--  version = "2018.2.2";
--  shortVersion = "2018.2";
-+  version = "2018.3.1";
-+  shortVersion = "2018.3";
-   data = stdenv.mkDerivation rec {
-     name = "flightgear-base-${version}";
- 
-     src = fetchurl {
-       url = "mirror://sourceforge/flightgear/release-${shortVersion}/FlightGear-${version}-data.tar.bz2";
--      sha256 = "c89b94e4cf3cb7eda728daf6cca6dd051f7a47863776c99fd2f3fe0054400ac4";
-+      sha256 = "1h69ifj84l4k0f497ybk51xj3bprzw4xvwrwzzj708zhkjk78fmh";
-     };
- 
-     phases = [ "installPhase" ];
-@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/flightgear/release-${shortVersion}/${name}.tar.bz2";
--    sha256 = "61f809ef0a3f6908d156f0c483ed5313d31b5a6ac74761955d0b266751718147";
-+    sha256 = "0h56npn00b6fd38cf5cha82nnglxmhd12b7h2rn3gjymwhviyjix";
-   };
- 
-   # Of all the files in the source and data archives, there doesn't seem to be
+I'd like to get an opinion on this from @ttuegel before feeling comfortable about moving away from emacs2nix.
