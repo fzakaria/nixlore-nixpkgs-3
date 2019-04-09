@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Static proot, wafHook cross compilation
-Date: Tue, 09 Apr 2019 14:50:37 +0000
-Message-ID: <58504.c481285102@nixpkgs.nixlore.dev>
-In-Reply-To: <58504@nixpkgs.nixlore.dev>
-References: <58504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] polyml: 5.7.1 -> 5.8
+Date: Tue, 09 Apr 2019 15:06:17 +0000
+Message-ID: <58466.c481291740@nixpkgs.nixlore.dev>
+In-Reply-To: <58466@nixpkgs.nixlore.dev>
+References: <58466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58504#issuecomment-481285102
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58466#issuecomment-481291740
+X-GitHub-Login: vaibhavsagar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes. I think it should be `wafConfigureFlags`, `wafBuildFlags` and `wafInstallFlags` for each phase. Since `wafHook` is relatively new and it is not a part of any released nixpkgs yet, I think it's okay to break some backward compatibility to make things right.
+Thanks!
