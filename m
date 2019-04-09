@@ -1,15 +1,15 @@
-From: "adrianparvino" <adrianparvino@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pinentry: remove GTK3 dependency
-Date: Tue, 09 Apr 2019 17:15:25 +0000
-Message-ID: <59190.c481341547@nixpkgs.nixlore.dev>
-In-Reply-To: <59190@nixpkgs.nixlore.dev>
-References: <59190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.django_2_1: 2.1.7 -> 2.1.8
+Date: Tue, 09 Apr 2019 17:18:08 +0000
+Message-ID: <59213.c481342520@nixpkgs.nixlore.dev>
+In-Reply-To: <59213@nixpkgs.nixlore.dev>
+References: <59213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59190#issuecomment-481341547
-X-GitHub-Login: adrianparvino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59213#issuecomment-481342520
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar I've updated it.
+@GrahamcOfBorg build python37Packages.django_2_1
