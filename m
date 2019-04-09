@@ -1,15 +1,15 @@
 From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Update my packages
-Date: Tue, 09 Apr 2019 11:47:32 +0000
-Message-ID: <59127.merged.1554810452@nixpkgs.nixlore.dev>
-In-Reply-To: <59127@nixpkgs.nixlore.dev>
-References: <59127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jackett: 0.10.846 -> 0.11.170
+Date: Tue, 09 Apr 2019 11:49:31 +0000
+Message-ID: <59150.c481218479@nixpkgs.nixlore.dev>
+In-Reply-To: <59150@nixpkgs.nixlore.dev>
+References: <59150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59150#issuecomment-481218479
 X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14105fd257cf17d0240185014bc1c13b174dc83d.
+If you cannot use it due to the configuration change than it makes sense to backport it.
