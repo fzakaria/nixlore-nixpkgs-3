@@ -1,18 +1,15 @@
-From: "bbarker" <bbarker@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pythonPackages.libxslt: need Python3 support
-Date: Tue, 09 Apr 2019 13:57:29 +0000
-Message-ID: <59214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] macdylibbundler: init
+Date: Tue, 09 Apr 2019 14:06:43 +0000
+Message-ID: <59173.merged.1554818803@nixpkgs.nixlore.dev>
+In-Reply-To: <59173@nixpkgs.nixlore.dev>
+References: <59173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59214
-X-GitHub-Login: bbarker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59173
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-I suspect the situation is very similar to #48490 (for libxml2, often used together with libxslt).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/59214
+Merged into master as 610f73f3f736379b21bfb3b8164cd1c0c798255b.
