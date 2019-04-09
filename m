@@ -1,19 +1,23 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nextcloud module: changing config doesn't propagate to the module
-Date: Tue, 09 Apr 2019 18:18:50 +0000
-Message-ID: <49783.c481371903@nixpkgs.nixlore.dev>
+Date: Tue, 09 Apr 2019 19:21:09 +0000
+Message-ID: <49783.c481399601@nixpkgs.nixlore.dev>
 In-Reply-To: <49783@nixpkgs.nixlore.dev>
 References: <49783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49783#issuecomment-481371903
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49783#issuecomment-481399601
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since upstream mixes state and config it's questionable whether their configuration format is somehow supposed to be backwards-compatible (as it's only supposed to be used internally by Nextcloud). Hence I'm afraid that this will make i.e. upgrades even harder in case of configuration changes, so :-1: from me.
+I really don't feel good having stuff in `configuration.nix` that's actually a disguised command line… :/
 
-As the issues are documented in the manual now, folks are warned and I think that this is a better option in contrast to adding more complexity to `nextcloud-setup.service`.
+Something that would sound nicer to me would be an `setup-nextcloud` executable that the user would have to manually run, and a bare-bones `nextcloud` module that does not handle setup or configuration and just makes sure that the systemd unit is setup.
 
-I suggest we either close this for the reasons @flokli already stated or wait for an appropriate upstream fix.
+At least the error is obvious (enabling the module without having run the executable would fail), all module options actually mean something, and the impure operation is made explicit.
+
+Either that or, similar to `services.postgresql.initialScript`, rename all the options so it's explicit that they're used only for initial configuration.
+
+Would one of these solutions make sense to you?
