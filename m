@@ -1,15 +1,19 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 65: flatpak-1.2.3: 1 advisory
-Date: Tue, 09 Apr 2019 18:40:29 +0000
-Message-ID: <59152.closed.1554835229@nixpkgs.nixlore.dev>
-In-Reply-To: <59152@nixpkgs.nixlore.dev>
-References: <59152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper: make machine configuration configurable
+Date: Tue, 09 Apr 2019 18:42:34 +0000
+Message-ID: <59225.r224587438@nixpkgs.nixlore.dev>
+In-Reply-To: <59225@nixpkgs.nixlore.dev>
+References: <59225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59152
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59225#pullrequestreview-224587438
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+This is a really great change! Just add those arm `arch` entries, and let's ship!
+
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
