@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] containerd: 1.2.5 -> 1.2.6
-Date: Tue, 09 Apr 2019 19:02:13 +0000
-Message-ID: <59223.c481393207@nixpkgs.nixlore.dev>
-In-Reply-To: <59223@nixpkgs.nixlore.dev>
-References: <59223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [18.09] containerd: 1.1.2 -> 1.1.7
+Date: Tue, 09 Apr 2019 19:21:51 +0000
+Message-ID: <59224.c481399811@nixpkgs.nixlore.dev>
+In-Reply-To: <59224@nixpkgs.nixlore.dev>
+References: <59224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59223#issuecomment-481393207
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59224#issuecomment-481399811
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test docker
+@xeji like this ? :angel:
