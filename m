@@ -1,15 +1,27 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] containerd: 1.2.5 -> 1.2.6
-Date: Tue, 09 Apr 2019 19:59:52 +0000
-Message-ID: <59223.c481412293@nixpkgs.nixlore.dev>
-In-Reply-To: <59223@nixpkgs.nixlore.dev>
-References: <59223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] nixos/mautrix-whatsapp: init module Matrix<->WhatsApp Bridge
+Date: Tue, 09 Apr 2019 20:00:34 +0000
+Message-ID: <59211.rc273675877@nixpkgs.nixlore.dev>
+In-Reply-To: <59211.r224623657@nixpkgs.nixlore.dev>
+References: <59211@nixpkgs.nixlore.dev> <59211.r224623657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59223#issuecomment-481412293
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59211#discussion_r273675877
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backported to 19.03 in 5c52b25283a
+> diff --git a/nixos/modules/services/misc/mautrix-whatsapp.nix b/nixos/modules/services/misc/mautrix-whatsapp.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +      description = "Mautrix-WhatsApp Service - A WhatsApp bridge for Matrix";
+> +      after = [ "network.target" ];
+> +      wantedBy = [ "multi-user.target" ];
+> +
+> +      serviceConfig = {
+> +        Type = "simple";
+> +        User = "mautrix-whatsapp";
+> +        WorkingDirectory = /var/lib/mautrix-whatsapp;
+
+Shouldn't this be a string?
