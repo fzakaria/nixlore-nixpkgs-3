@@ -1,38 +1,49 @@
 From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] simgear: 2018.2.2 -> 2018.3.1
-Date: Tue, 09 Apr 2019 22:03:58 +0000
-Message-ID: <59236.patch.d99925aad9cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] flightgear: 2018.2.2 -> 2018.3.1
+Date: Tue, 09 Apr 2019 22:03:59 +0000
+Message-ID: <59236.patch.56219a599b65@nixpkgs.nixlore.dev>
 In-Reply-To: <59236@nixpkgs.nixlore.dev>
 References: <59236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59236/commits/d99925aad9cc8a3a38f50061416bc606e0e024fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59236/commits/56219a599b6578c4f53bedbc8472116129818d76
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/simgear/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/games/flightgear/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/simgear/default.nix b/pkgs/development/libraries/simgear/default.nix
-index 927715535b5f..11612eeb2884 100644
---- a/pkgs/development/libraries/simgear/default.nix
-+++ b/pkgs/development/libraries/simgear/default.nix
-@@ -6,12 +6,12 @@
+diff --git a/pkgs/games/flightgear/default.nix b/pkgs/games/flightgear/default.nix
+index b70dec62388c..728709a12f62 100644
+--- a/pkgs/games/flightgear/default.nix
++++ b/pkgs/games/flightgear/default.nix
+@@ -6,14 +6,14 @@
+ }:
  
- stdenv.mkDerivation rec {
-   name = "simgear-${version}";
+ let
 -  version = "2018.2.2";
 -  shortVersion = "2018.2";
 +  version = "2018.3.1";
 +  shortVersion = "2018.3";
+   data = stdenv.mkDerivation rec {
+     name = "flightgear-base-${version}";
+ 
+     src = fetchurl {
+       url = "mirror://sourceforge/flightgear/release-${shortVersion}/FlightGear-${version}-data.tar.bz2";
+-      sha256 = "c89b94e4cf3cb7eda728daf6cca6dd051f7a47863776c99fd2f3fe0054400ac4";
++      sha256 = "1h69ifj84l4k0f497ybk51xj3bprzw4xvwrwzzj708zhkjk78fmh";
+     };
+ 
+     phases = [ "installPhase" ];
+@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
  
    src = fetchurl {
      url = "mirror://sourceforge/flightgear/release-${shortVersion}/${name}.tar.bz2";
--    sha256 = "f61576bc36aae36f350154749df1cee396763604c06b8a71c4b50452d9151ce5";
-+    sha256 = "0sm0v8v1sw5xzkzhf0gzh6fwx93hd62h5lm9s9hgci40x7480i99";
+-    sha256 = "61f809ef0a3f6908d156f0c483ed5313d31b5a6ac74761955d0b266751718147";
++    sha256 = "0h56npn00b6fd38cf5cha82nnglxmhd12b7h2rn3gjymwhviyjix";
    };
  
-   buildInputs = [ plib freeglut xorgproto libX11 libXext libXi
+   # Of all the files in the source and data archives, there doesn't seem to be
