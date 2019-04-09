@@ -1,34 +1,38 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] flightgear & simgear: 2018.2.2 -> 2018.3.1
-Date: Tue, 09 Apr 2019 22:03:57 +0000
-Message-ID: <59236@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] simgear: 2018.2.2 -> 2018.3.1
+Date: Tue, 09 Apr 2019 22:03:58 +0000
+Message-ID: <59236.patch.d99925aad9cc@nixpkgs.nixlore.dev>
+In-Reply-To: <59236@nixpkgs.nixlore.dev>
+References: <59236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59236/commits/d99925aad9cc8a3a38f50061416bc606e0e024fe
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/pull/52020
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/simgear/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59236
-base-commit: 11a6d01db6685344d1ef6d1363e2437be3a60614
+diff --git a/pkgs/development/libraries/simgear/default.nix b/pkgs/development/libraries/simgear/default.nix
+index 927715535b5f..11612eeb2884 100644
+--- a/pkgs/development/libraries/simgear/default.nix
++++ b/pkgs/development/libraries/simgear/default.nix
+@@ -6,12 +6,12 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "simgear-${version}";
+-  version = "2018.2.2";
+-  shortVersion = "2018.2";
++  version = "2018.3.1";
++  shortVersion = "2018.3";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/flightgear/release-${shortVersion}/${name}.tar.bz2";
+-    sha256 = "f61576bc36aae36f350154749df1cee396763604c06b8a71c4b50452d9151ce5";
++    sha256 = "0sm0v8v1sw5xzkzhf0gzh6fwx93hd62h5lm9s9hgci40x7480i99";
+   };
+ 
+   buildInputs = [ plib freeglut xorgproto libX11 libXext libXi
