@@ -1,57 +1,32 @@
-From: "nix-review" <nix-review@example.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <rschuetz17@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.nltk: 3.2.5 -> 3.4
-Date: Tue, 09 Apr 2019 09:25:33 +0000
-Message-ID: <59204.patch.f6ff477485ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Update pkgs/development/python-modules/nltk/default.nix
+Date: Tue, 09 Apr 2019 09:25:34 +0000
+Message-ID: <59204.patch.6dee8a1dee39@nixpkgs.nixlore.dev>
 In-Reply-To: <59204@nixpkgs.nixlore.dev>
 References: <59204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59204/commits/f6ff477485ef669c6ff93af506d626f40242d962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59204/commits/6dee8a1dee39ef4f1f1c45a607bfa786b4836fb2
 X-GitHub-Login: couchemar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add optional dependency "singledispatch" for python 2.7.
-Remove "disabled" attribute from derivation.
+Co-Authored-By: couchemar <couchemar@yandex.ru>
 ---
- .../python-modules/nltk/default.nix           | 22 +++++++++++++------
- 1 file changed, 15 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/nltk/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/nltk/default.nix b/pkgs/development/python-modules/nltk/default.nix
-index 56edc44bce71..61fd8076f921 100644
+index 61fd8076f921..9ae4f00b495b 100644
 --- a/pkgs/development/python-modules/nltk/default.nix
 +++ b/pkgs/development/python-modules/nltk/default.nix
-@@ -1,17 +1,25 @@
--{ fetchurl, buildPythonPackage, lib, six, pythonAtLeast, pythonOlder }:
-+{ fetchPypi, buildPythonPackage, lib, six, singledispatch, isPy3k, fetchpatch }:
- 
- buildPythonPackage rec {
--  version = "3.2.5";
-+  version = "3.4";
-   pname = "nltk";
- 
--  src = fetchurl {
--    url = "mirror://pypi/n/nltk/nltk-${version}.tar.gz";
--    sha256 = "2661f9971d983db314bbebd51ba770811a362c6597fd0f303bb1d3beadcb4834";
-+  src = fetchPypi {
-+    inherit pname version;
-+    extension = "zip";
-+    sha256 = "286f6797204ffdb52525a1d21ec0a221ec68b8e3fa4f2d25f412ac8e63c70e8d";
-   };
- 
--  propagatedBuildInputs = [ six ];
-+  propagatedBuildInputs = [ six ] ++ lib.optional (!isPy3k) singledispatch;
- 
--  disabled = pythonOlder "2.7" || pythonOlder "3.4" && (pythonAtLeast "3.0");
-+  # TODO: remove patch during update to new version
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/nltk/nltk/commit/3966111cbf2f35fb86082b2f12acd90d75e9b8bb.patch";
-+      includes = [ "setup.py" ];
-+      sha256 = "1sxafnvf6nzv6d996xc1rys06x62s36swgpfqhsyh6l1lj7y38jw";
-+    })
-+  ];
- 
-   # Tests require some data, the downloading of which is impure. It would
-   # probably make sense to make the data another derivation, but then feeding
+@@ -15,7 +15,7 @@ buildPythonPackage rec {
+   # TODO: remove patch during update to new version
+   patches = [
+     (fetchpatch {
+-      url = "https://github.com/nltk/nltk/commit/3966111cbf2f35fb86082b2f12acd90d75e9b8bb.patch";
++      url = https://github.com/nltk/nltk/commit/3966111cbf2f35fb86082b2f12acd90d75e9b8bb.patch;
+       includes = [ "setup.py" ];
+       sha256 = "1sxafnvf6nzv6d996xc1rys06x62s36swgpfqhsyh6l1lj7y38jw";
+     })
