@@ -1,40 +1,61 @@
 From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] yosys: 2019.02.22 -> 2019.04.08
-Date: Tue, 09 Apr 2019 22:42:48 +0000
-Message-ID: <59237.patch.517a24dd82b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nextpnr: 2019.02.20 -> 2019.04.02
+Date: Tue, 09 Apr 2019 22:42:49 +0000
+Message-ID: <59237.patch.4ba141152717@nixpkgs.nixlore.dev>
 In-Reply-To: <59237@nixpkgs.nixlore.dev>
 References: <59237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59237/commits/517a24dd82b4251c1a0674af26fb85806ae59dc3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59237/commits/4ba141152717d7f667f7928a78244a30784efd49
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/yosys/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/nextpnr/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/compilers/yosys/default.nix b/pkgs/development/compilers/yosys/default.nix
-index 7167a967c1c9..eacb46e8ae87 100644
---- a/pkgs/development/compilers/yosys/default.nix
-+++ b/pkgs/development/compilers/yosys/default.nix
-@@ -8,14 +8,14 @@ with builtins;
+diff --git a/pkgs/development/compilers/nextpnr/default.nix b/pkgs/development/compilers/nextpnr/default.nix
+index ef07b01a750b..5f0bb45933be 100644
+--- a/pkgs/development/compilers/nextpnr/default.nix
++++ b/pkgs/development/compilers/nextpnr/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchFromGitHub, cmake, makeWrapper
+-, boost, python3
++, boost, python3, eigen
+ , icestorm, trellis
  
+ # TODO(thoughtpolice) Currently the GUI build seems broken at runtime on my
+@@ -27,18 +27,18 @@ let
+ in
  stdenv.mkDerivation rec {
-   name = "yosys-${version}";
--  version = "2019.02.22";
-+  version = "2019.04.08";
+   name = "nextpnr-${version}";
+-  version = "2019.02.20";
++  version = "2019.04.02";
  
-   srcs = [
-     (fetchFromGitHub {
-       owner  = "yosyshq";
-       repo   = "yosys";
--      rev    = "c521f4632f1c82b48a5538c832980668044e8fd9";
--      sha256 = "18pg1ry5qhhx8c49n2gqwlf55sd9bfsfk3khfyh1a1vjh1qpfgdf";
-+      rev    = "0deaccbaae436bc94ad5b2913fa39a9368c09ace";
-+      sha256 = "13kil8z1f35lr9436njn2y60458wnjxldz0bsjcr9mpx8if0zp84";
-       name   = "yosys";
-     })
+   src = fetchFromGitHub {
+     owner  = "yosyshq";
+     repo   = "nextpnr";
+-    rev    = "e8d3aaaf34895a073e4023192d97fc936d090990";
+-    sha256 = "0ijqpjnn7x16crd6cmd4nmgay320flizmjb7bbvg9hv464z3p4x7";
++    rev    = "6adf37e3c1d4301e087d89c9e9c37563fe8d78df";
++    sha256 = "0qqb2yd2s39hahh5qigvllgyzj7rp3r1k9jp2n9z2jrfpiaz68c6";
+   };
+ 
+   nativeBuildInputs = [ cmake makeWrapper ];
+   buildInputs
+-     = [ boostPython python3 ]
++     = [ boostPython python3 eigen ]
+     ++ (stdenv.lib.optional enableGui qtbase);
+ 
+   enableParallelBuilding = true;
+@@ -58,7 +58,7 @@ stdenv.mkDerivation rec {
+   postInstall = stdenv.lib.optionalString enableGui ''
+     for x in generic ice40 ecp5; do
+       wrapProgram $out/bin/nextpnr-$x \
+-        --prefix QT_PLUGIN_PATH : ${qtbase}/lib/qt-${qtbase.qtCompatVersion}/plugins
++        --prefix QT_PLUGIN_PATH : "${qtbase}/${qtbase.qtPluginPrefix}"
+     done
+   '';
  
