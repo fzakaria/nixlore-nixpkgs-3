@@ -1,17 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xtris: init at 1.15
-Date: Tue, 09 Apr 2019 08:53:28 +0000
-Message-ID: <59192.r224271689@nixpkgs.nixlore.dev>
-In-Reply-To: <59192@nixpkgs.nixlore.dev>
-References: <59192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rhc: remove
+Date: Tue, 09 Apr 2019 08:55:57 +0000
+Message-ID: <59143.r224273045@nixpkgs.nixlore.dev>
+In-Reply-To: <59143@nixpkgs.nixlore.dev>
+References: <59143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59192#pullrequestreview-224271689
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59143#pullrequestreview-224273045
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
