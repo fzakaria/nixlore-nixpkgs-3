@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goa: 1.4.0 -> 1.4.1
-Date: Mon, 08 Apr 2019 22:32:56 +0000
-Message-ID: <57966.merged.1554762776@nixpkgs.nixlore.dev>
-In-Reply-To: <57966@nixpkgs.nixlore.dev>
-References: <57966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solc: 0.5.4 -> 0.5.6
+Date: Tue, 09 Apr 2019 00:18:11 +0000
+Message-ID: <57972.c481053986@nixpkgs.nixlore.dev>
+In-Reply-To: <57972@nixpkgs.nixlore.dev>
+References: <57972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57966
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57972#issuecomment-481053986
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40cd13ae571953c8437b6d6f8988535c3799e113.
+@xwvvvvwx Looks like this change has already made it into master. Thank you.
