@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pidgin: fix gst plugin path for audio/video
-Date: Tue, 09 Apr 2019 18:27:50 +0000
-Message-ID: <59003.merged.1554834470@nixpkgs.nixlore.dev>
-In-Reply-To: <59003@nixpkgs.nixlore.dev>
-References: <59003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnutls: respect NIX_SSL_CERT_FILE, remove 3.5.10 on darwin
+Date: Tue, 09 Apr 2019 18:28:34 +0000
+Message-ID: <58611.c481375222@nixpkgs.nixlore.dev>
+In-Reply-To: <58611@nixpkgs.nixlore.dev>
+References: <58611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58611#issuecomment-481375222
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0dd9a8f658f87e0c11e3406a7276967b5d2fda32.
+@LnL7: what's your thought on this?  Any arguments against using the other approach?  (not marked as WIP)
