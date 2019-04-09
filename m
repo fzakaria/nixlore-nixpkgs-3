@@ -1,17 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codimd: js-sequence-diagrams: use git source rather than the NPM tarball
-Date: Tue, 09 Apr 2019 12:31:34 +0000
-Message-ID: <59194.r224370995@nixpkgs.nixlore.dev>
-In-Reply-To: <59194@nixpkgs.nixlore.dev>
-References: <59194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.nltk: 3.2.5 -> 3.4
+Date: Tue, 09 Apr 2019 12:41:59 +0000
+Message-ID: <59204.r224376086@nixpkgs.nixlore.dev>
+In-Reply-To: <59204@nixpkgs.nixlore.dev>
+References: <59204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59194#pullrequestreview-224370995
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59204#pullrequestreview-224376086
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: marsam <marsam@users.noreply.github.com>
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
