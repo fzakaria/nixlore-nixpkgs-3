@@ -1,40 +1,40 @@
 From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] trellis: 2019.02.21 -> 2019.04.02
-Date: Tue, 09 Apr 2019 22:42:47 +0000
-Message-ID: <59237.patch.bcaec4c2f618@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] yosys: 2019.02.22 -> 2019.04.08
+Date: Tue, 09 Apr 2019 22:42:48 +0000
+Message-ID: <59237.patch.517a24dd82b4@nixpkgs.nixlore.dev>
 In-Reply-To: <59237@nixpkgs.nixlore.dev>
 References: <59237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59237/commits/bcaec4c2f61888b12d9fde2e933f7dca31e03534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59237/commits/517a24dd82b4251c1a0674af26fb85806ae59dc3
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/trellis/default.nix | 6 +++---
+ pkgs/development/compilers/yosys/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/trellis/default.nix b/pkgs/development/tools/trellis/default.nix
-index eeef99991db8..d8fc3770e347 100644
---- a/pkgs/development/tools/trellis/default.nix
-+++ b/pkgs/development/tools/trellis/default.nix
-@@ -8,14 +8,14 @@ let
- in
+diff --git a/pkgs/development/compilers/yosys/default.nix b/pkgs/development/compilers/yosys/default.nix
+index 7167a967c1c9..eacb46e8ae87 100644
+--- a/pkgs/development/compilers/yosys/default.nix
++++ b/pkgs/development/compilers/yosys/default.nix
+@@ -8,14 +8,14 @@ with builtins;
+ 
  stdenv.mkDerivation rec {
-   name = "trellis-${version}";
--  version = "2019.02.21";
-+  version = "2019.04.02";
+   name = "yosys-${version}";
+-  version = "2019.02.22";
++  version = "2019.04.08";
  
    srcs = [
      (fetchFromGitHub {
-        owner  = "symbiflow";
-        repo   = "prjtrellis";
--       rev    = "90910577671cdd950e56df6cb29d848dadea9467";
--       sha256 = "0j5gnkqfkp8k01wmzsplg713dmw1zvg04hsy33bzbyxaqviybdip";
-+       rev    = "7848ab8db85194cb822bc27af5b50a6fe2db55c6";
-+       sha256 = "1c9085idsnpw279ddshh58yv920vpcnymzznzj2n5z5vcnkbrr3v";
-        name   = "trellis";
-      })
-     (fetchFromGitHub {
+       owner  = "yosyshq";
+       repo   = "yosys";
+-      rev    = "c521f4632f1c82b48a5538c832980668044e8fd9";
+-      sha256 = "18pg1ry5qhhx8c49n2gqwlf55sd9bfsfk3khfyh1a1vjh1qpfgdf";
++      rev    = "0deaccbaae436bc94ad5b2913fa39a9368c09ace";
++      sha256 = "13kil8z1f35lr9436njn2y60458wnjxldz0bsjcr9mpx8if0zp84";
+       name   = "yosys";
+     })
+ 
