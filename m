@@ -2,14 +2,14 @@ From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Vulnerability roundup 65: postgresql-9.6.12: 2 advisories
 Date: Tue, 09 Apr 2019 11:43:30 +0000
-Message-ID: <59169.c481216876@nixpkgs.nixlore.dev>
+Message-ID: <59169.closed.1554810210@nixpkgs.nixlore.dev>
 In-Reply-To: <59169@nixpkgs.nixlore.dev>
 References: <59169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59169#issuecomment-481216876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59169
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-agreed
+Closed.
