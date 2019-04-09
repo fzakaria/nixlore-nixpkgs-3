@@ -1,15 +1,35 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elk: 6.5.1 -> 6.7.1
-Date: Tue, 09 Apr 2019 10:37:55 +0000
-Message-ID: <59206.c481198357@nixpkgs.nixlore.dev>
-In-Reply-To: <59206@nixpkgs.nixlore.dev>
-References: <59206@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] SVGTikz: Init at 0.2
+Date: Tue, 09 Apr 2019 10:49:00 +0000
+Message-ID: <59207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59206#issuecomment-481198357
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59207
+X-GitHub-Login: P-E-Meunier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test elk
+###### Motivation for this change
+
+SVGTIkz is a rewrite-it-in-Rust™ of svg2tikz. The goal is to support more features of SVG, make it faster, make it more customisable via "filters", and possibly cache graphics.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59207
+base-commit: 283d32da010ea235ce8fb2fcc446682deb4f0b7b
