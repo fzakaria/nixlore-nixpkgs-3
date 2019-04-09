@@ -1,29 +1,67 @@
-From: "exarkun" <exarkun@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] tahoe-lafs: clean up inputs
-Date: Tue, 09 Apr 2019 23:36:14 +0000
-Message-ID: <59231.rc273743654@nixpkgs.nixlore.dev>
-In-Reply-To: <59231.rc273707218@nixpkgs.nixlore.dev>
-References: <59231@nixpkgs.nixlore.dev> <59231.rc273707218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs-modes: replace melpa-generated with json format + updater in emacs lisp
+Date: Tue, 09 Apr 2019 23:46:10 +0000
+Message-ID: <59189.c481480447@nixpkgs.nixlore.dev>
+In-Reply-To: <59189@nixpkgs.nixlore.dev>
+References: <59189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59231#discussion_r273743654
-X-GitHub-Login: exarkun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59189#issuecomment-481480447
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/p2p/tahoe-lafs/default.nix b/pkgs/tools/networking/p2p/tahoe-lafs/default.nix
-> @@ -50,7 +50,7 @@ pythonPackages.buildPythonApplication rec {
->  
->    nativeBuildInputs = with pythonPackages; [ sphinx texinfo ];
->  
-> -  buildInputs = with pythonPackages; [ unzip numpy mock ];
-> +  buildInputs = with pythonPackages; [ unzip mock wheel ];
+Here is a test script for timing nix-instantiate:
 
-> wheel seems to only be used in misc/coding_tools/graph-deps.py, which looks like a script to graph dependencies while developing on tahoe-lafs itself - I guess we don't need it either, at least I could run the tests without it, didn't try to run it myself :-)
+```sh
+#!/bin/sh -ex
 
-I found that the build fails without the wheel dependency.  I don't claim to understand why.  I guess some part of the nix python toolchain is trying to build a wheel.  Maybe only on aarch64?  I put part of the error message into the commit message.  I can reproduce it completely if that would be helpful.
+instantiate () {
+    echo -n "Instantiated count "
+    nix-instantiate -E "
+      with import ./. { config = { allowBroken = true; }; };
+      emacsPackagesNg.melpaPackages
+    " 2>/dev/null | wc -l
+}
 
-> The provisioning/reliability pages were removed from the main client's web interface, and moved into a standalone web-based tool. Use the > run.py script in misc/operations_helpers/provisioning/ to access them.
+(
+    cd master
+    echo "============================
+          On master"
+    nix-store --option keep-derivations false --gc 2>/dev/null
+    time instantiate
+)
 
-Bleh, I looked all over for a numpy dependency but I guess not really _all_ over...  I've never used this tool or heard of anyone using this tool.  I don't see any evidence in default.nix that anything in misc is included in the output.  So ... I think it doesn't matter?  But I don't have a working install at the moment to verify against.
+
+(
+    cd emacs-updater-elisp
+    echo "============================
+          On emacs-updater-elisp"
+    nix-store --option keep-derivations false --gc 2>/dev/null
+    time instantiate
+)
+```
+
+the output on my machine is
+
+```
+============================================
+          On master
+12224 store paths deleted, 51.57 MiB freed
+Instantiated count 4060
+
+real    0m16.480s
+user    0m4.346s
+sys     0m0.331s
+============================================
+          On emacs-updater-elisp
+12042 store paths deleted, 51.11 MiB freed
+Instantiated count 4118
+
+real    0m17.428s
+user    0m4.518s
+sys     0m0.363s
+```
+So it seems, we are a little bit slower, but times on my machine fluctuate heavily (15-25 seconds)
+Differences in package count are due to this updater emitting broken packages as well.
