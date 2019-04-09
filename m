@@ -1,39 +1,40 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] trellis, yosys, nextpnr: update
-Date: Tue, 09 Apr 2019 22:42:46 +0000
-Message-ID: <59237@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] trellis: 2019.02.21 -> 2019.04.02
+Date: Tue, 09 Apr 2019 22:42:47 +0000
+Message-ID: <59237.patch.bcaec4c2f618@nixpkgs.nixlore.dev>
+In-Reply-To: <59237@nixpkgs.nixlore.dev>
+References: <59237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59237/commits/bcaec4c2f61888b12d9fde2e933f7dca31e03534
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Updates trellis, yosys and nextpnr to their latest commits. This fixes some bugs with the ECP5 and adds new features such as LPF frequency constraints and the HeAP placer.
-
-I also enabled the nextpnr GUI by default, as it works fine for me if I run it with nixGL (like any Nix package that uses OpenGL).
-
-###### Things done
-
-Tested building and running a VexRiscv based design on an ECP5 85k-5G.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/trellis/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59237
-base-commit: 0a80d3dc822185a4d7063566f6a8bb40b5ef2913
+diff --git a/pkgs/development/tools/trellis/default.nix b/pkgs/development/tools/trellis/default.nix
+index eeef99991db8..d8fc3770e347 100644
+--- a/pkgs/development/tools/trellis/default.nix
++++ b/pkgs/development/tools/trellis/default.nix
+@@ -8,14 +8,14 @@ let
+ in
+ stdenv.mkDerivation rec {
+   name = "trellis-${version}";
+-  version = "2019.02.21";
++  version = "2019.04.02";
+ 
+   srcs = [
+     (fetchFromGitHub {
+        owner  = "symbiflow";
+        repo   = "prjtrellis";
+-       rev    = "90910577671cdd950e56df6cb29d848dadea9467";
+-       sha256 = "0j5gnkqfkp8k01wmzsplg713dmw1zvg04hsy33bzbyxaqviybdip";
++       rev    = "7848ab8db85194cb822bc27af5b50a6fe2db55c6";
++       sha256 = "1c9085idsnpw279ddshh58yv920vpcnymzznzj2n5z5vcnkbrr3v";
+        name   = "trellis";
+      })
+     (fetchFromGitHub {
