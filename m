@@ -1,37 +1,39 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Tuomas Tynkkynen" <tuomas@tuxera.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [18.03] binutils-wrapper: Try to avoid adding unnecessary -L flags
-Date: Tue, 09 Apr 2019 15:37:01 +0000
-Message-ID: <59216@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] binutils-wrapper: Try to avoid adding unnecessary -L flags
+Date: Tue, 09 Apr 2019 15:37:02 +0000
+Message-ID: <59216.patch.81f0d3c3707a@nixpkgs.nixlore.dev>
+In-Reply-To: <59216@nixpkgs.nixlore.dev>
+References: <59216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59216/commits/81f0d3c3707aa879307f790d5ac2780434a572d2
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should have backported this to 18.03 but it got lost in the merges. This should fix most cases of the Argument list too long bug.
-
 (cherry picked from commit f3758258b8895508475caf83e92bfb236a27ceb9)
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Domen Kožar <domen@dev.si>
 ---
+ pkgs/build-support/bintools-wrapper/setup-hook.sh | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59216
-base-commit: 003af0c6d300ac515658b25a9210d3689ecce554
+diff --git a/pkgs/build-support/bintools-wrapper/setup-hook.sh b/pkgs/build-support/bintools-wrapper/setup-hook.sh
+index 48a00b0b9b07..da57c90ee20f 100644
+--- a/pkgs/build-support/bintools-wrapper/setup-hook.sh
++++ b/pkgs/build-support/bintools-wrapper/setup-hook.sh
+@@ -24,7 +24,13 @@ bintoolsWrapper_addLDVars () {
+     fi
+ 
+     if [[ -d "$1/lib" ]]; then
+-        export NIX_${role}LDFLAGS+=" -L$1/lib"
++        # Don't add the /lib directory if it actually doesn't contain any libraries. For instance,
++        # Python and Haskell packages often only have directories like $out/lib/ghc-8.4.3/ or
++        # $out/lib/python3.6/, so having them in LDFLAGS just makes the linker search unnecessary
++        # directories and bloats the size of the environment variable space.
++        if [[ -n "$(echo $1/lib/lib*)" ]]; then
++            export NIX_${role}LDFLAGS+=" -L$1/lib"
++        fi
+     fi
+ }
+ 
