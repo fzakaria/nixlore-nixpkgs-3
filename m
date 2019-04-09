@@ -1,37 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] gnome.gnome-calculator: 42.0 -> 42.1
-Date: Tue, 09 Apr 2019 13:35:42 +0000
-Message-ID: <59211.patch.a883bac3080b@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] packer: 1.8.0 -> 1.8.1
+Date: Tue, 09 Apr 2019 13:35:43 +0000
+Message-ID: <59211.patch.b1426df89394@nixpkgs.nixlore.dev>
 In-Reply-To: <59211@nixpkgs.nixlore.dev>
 References: <59211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59211/commits/a883bac3080ba6a2949ce3a3ff36f9f7dc05b165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59211/commits/b1426df89394f2380f29be6ef936dd7faa1e9331
 X-GitHub-Login: Vskilet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cdcf234ef3c259999a6ff8a34e618e9b6ce2e309)
+ChangeLog: https://github.com/hashicorp/packer/blob/v1.8.1/CHANGELOG.md#181-may-27-2022
+(cherry picked from commit 125e0b9f5cbc7a120911a1b6c155394e624ebb01)
 ---
- pkgs/desktops/gnome/core/gnome-calculator/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/packer/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/gnome-calculator/default.nix b/pkgs/desktops/gnome/core/gnome-calculator/default.nix
-index 889155f19a6d..351673d532e3 100644
---- a/pkgs/desktops/gnome/core/gnome-calculator/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-calculator/default.nix
-@@ -25,11 +25,11 @@
+diff --git a/pkgs/development/tools/packer/default.nix b/pkgs/development/tools/packer/default.nix
+index d42bb9e2860a..0d901f14863e 100644
+--- a/pkgs/development/tools/packer/default.nix
++++ b/pkgs/development/tools/packer/default.nix
+@@ -7,16 +7,16 @@
  
- stdenv.mkDerivation rec {
-   pname = "gnome-calculator";
--  version = "42.0";
-+  version = "42.1";
+ buildGoModule rec {
+   pname = "packer";
+-  version = "1.8.0";
++  version = "1.8.1";
  
-   src = fetchurl {
-     url = "mirror://gnome/sources/gnome-calculator/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "pTWhTr6ljmkaS1oIUlau0GCiw/BzhKw6PQGDIzKifko=";
-+    sha256 = "700k5Cpl3IYOYgbztHC30jPCripNSWXYhZqp6oo5Ws0=";
+   src = fetchFromGitHub {
+     owner = "hashicorp";
+     repo = "packer";
+     rev = "v${version}";
+-    sha256 = "sha256-rvOfDMALzZx8LfChgB3nC4GCTlSET43SkhW1EkA59zo=";
++    sha256 = "sha256-NqXmeBQrDnCGruJTZjAryxCmEdm1CZMPhW6JhZB0log=";
    };
  
-   nativeBuildInputs = [
+-  vendorSha256 = "sha256-ZQ+7F49VnpPtxWlZVBez2mpVCx8gIPEDKBD5qM9NcMo=";
++  vendorSha256 = "sha256-Wit5DWTjVrxLLWpfOo/6JrSxqeZvC4Vjv+cW19wNHyw=";
+ 
+   subPackages = [ "." ];
+ 
