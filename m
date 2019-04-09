@@ -1,37 +1,38 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pam: 1.3.0 -> 1.3.1
-Date: Tue, 09 Apr 2019 10:19:02 +0000
-Message-ID: <59205@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pam: 1.3.0 -> 1.3.1
+Date: Tue, 09 Apr 2019 10:19:03 +0000
+Message-ID: <59205.patch.59628182f9ac@nixpkgs.nixlore.dev>
+In-Reply-To: <59205@nixpkgs.nixlore.dev>
+References: <59205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59205/commits/59628182f9ac874370395e5dc6ce19fd38e21924
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Closes #55617
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
+ pkgs/os-specific/linux/pam/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-I did **NOT** test compile this with the alpine patches for musl libc. Tell me how to and I will!
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59205
-base-commit: bae32a9f5cd558c38a15feec4e08900b832b0eb3
+diff --git a/pkgs/os-specific/linux/pam/default.nix b/pkgs/os-specific/linux/pam/default.nix
+index 9db581ad527d..5a5da4dfc719 100644
+--- a/pkgs/os-specific/linux/pam/default.nix
++++ b/pkgs/os-specific/linux/pam/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "linux-pam-${version}";
+-  version = "1.3.0";
++  version = "1.3.1";
+ 
+   src = fetchurl {
+-    url = "http://www.linux-pam.org/library/Linux-PAM-${version}.tar.bz2";
+-    sha256 = "1fyi04d5nsh8ivd0rn2y0z83ylgc0licz7kifbb6xxi2ylgfs6i4";
++    url    = "https://github.com/linux-pam/linux-pam/releases/download/v1.3.1/Linux-PAM-${version}.tar.xz";
++    sha256 = "1nyh9kdi3knhxcbv5v4snya0g3gff0m671lnvqcbygw3rm77mx7g";
+   };
+ 
+   patches = stdenv.lib.optionals (stdenv.hostPlatform.libc == "musl") [
