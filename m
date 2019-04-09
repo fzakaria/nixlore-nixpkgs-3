@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rspamd: 1.8.3 -> 1.9.0
-Date: Tue, 09 Apr 2019 20:32:51 +0000
-Message-ID: <58873.c481423968@nixpkgs.nixlore.dev>
-In-Reply-To: <58873@nixpkgs.nixlore.dev>
-References: <58873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocserv: 0.12.2 -> 0.12.3
+Date: Tue, 09 Apr 2019 20:45:24 +0000
+Message-ID: <58730.merged.1554842724@nixpkgs.nixlore.dev>
+In-Reply-To: <58730@nixpkgs.nixlore.dev>
+References: <58730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58873#issuecomment-481423968
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58730
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test rspamd
+Merged into master as 72a198fc60fec786eb9573217287081ac8b1c1f7.
