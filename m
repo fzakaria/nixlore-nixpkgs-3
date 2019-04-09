@@ -1,42 +1,35 @@
-From: "Yurii Rashkovskii" <yrashk@gmail.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] powershell: 6.1.2 -> 6.2.0
-Date: Tue, 09 Apr 2019 07:35:20 +0000
-Message-ID: <59200.patch.9cc80bc041d8@nixpkgs.nixlore.dev>
-In-Reply-To: <59200@nixpkgs.nixlore.dev>
-References: <59200@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] brook: init at 20190401
+Date: Tue, 09 Apr 2019 08:20:08 +0000
+Message-ID: <59201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59200/commits/9cc80bc041d8bdd7df83a831b3cc9d58b51e47cf
-X-GitHub-Login: yrashk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59201
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/powershell/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Brook is a cross-platform(Linux/MacOS/Windows/Android/iOS) proxy/vpn software
 
-diff --git a/pkgs/shells/powershell/default.nix b/pkgs/shells/powershell/default.nix
-index f40a67f7e52d..4c4733bc9cd8 100644
---- a/pkgs/shells/powershell/default.nix
-+++ b/pkgs/shells/powershell/default.nix
-@@ -4,8 +4,8 @@
- let platformString = if stdenv.isDarwin then "osx"
-                      else if stdenv.isLinux then "linux"
-                      else throw "unsupported platform";
--    platformSha = if stdenv.isDarwin then "1zm5q25ny2x6wvdqfrc380467zq0nbrzh2rzldwdkdpkb6wbvpj8"
--                     else if stdenv.isLinux then "021ag632jcn7f1vpddann04xifgsq3wrx93hzbvq7cngg8y16r3y"
-+    platformSha = if stdenv.isDarwin then "1jcrrgybcyq9kwyqxshsfm5fy3sa77h3795xx3rvrs8k434nl1yb"
-+                     else if stdenv.isLinux then "1hlis827wmnjcy4h8va50093pmnqdhkbnbimmkymzmcvmkbmi9nx"
-                      else throw "unsupported platform";
-     platformLdLibraryPath = if stdenv.isDarwin then "DYLD_FALLBACK_LIBRARY_PATH"
-                      else if stdenv.isLinux then "LD_LIBRARY_PATH"
-@@ -15,7 +15,7 @@ let platformString = if stdenv.isDarwin then "osx"
- in
- stdenv.mkDerivation rec {
-   name = "powershell-${version}";
--  version = "6.1.2";
-+  version = "6.2.0";
- 
-   src = fetchzip {
-     url = "https://github.com/PowerShell/PowerShell/releases/download/v${version}/powershell-${version}-${platformString}-x64.tar.gz";
+[https://github.com/txthinking/brook](https://github.com/txthinking/brook)
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59201
+base-commit: da3ad842c2fe568d64493d1596579b1bd57b63cc
