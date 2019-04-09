@@ -1,49 +1,46 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] python310Packages.uvicorn: 0.17.5 -> 0.17.6
-Date: Tue, 09 Apr 2019 13:34:48 +0000
-Message-ID: <59211.patch.b00c255692b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] python3Packages.sanic: disable some tests again
+Date: Tue, 09 Apr 2019 13:34:49 +0000
+Message-ID: <59211.patch.6477b12bae84@nixpkgs.nixlore.dev>
 In-Reply-To: <59211@nixpkgs.nixlore.dev>
 References: <59211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59211/commits/b00c255692b875cd65e9d67ad4a32e6d0caf3114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59211/commits/6477b12bae841313fb3a2bbb603cf20cdb2ba175
 X-GitHub-Login: Vskilet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/encode/uvicorn/releases/tag/0.17.6
-(cherry picked from commit 58667dbd536b3c7f439a3929e42e57c141789781)
----
- pkgs/development/python-modules/uvicorn/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Apparently those tests still need to be disabled.
 
-diff --git a/pkgs/development/python-modules/uvicorn/default.nix b/pkgs/development/python-modules/uvicorn/default.nix
-index a3238d4c5484..2ed3bec5a73b 100644
---- a/pkgs/development/python-modules/uvicorn/default.nix
-+++ b/pkgs/development/python-modules/uvicorn/default.nix
-@@ -19,14 +19,14 @@
+(cherry picked from commit b79448d4ee77c85d3b090cc2f2870c5bf2362fa0)
+---
+ pkgs/development/python-modules/sanic/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/python-modules/sanic/default.nix b/pkgs/development/python-modules/sanic/default.nix
+index 2158b96daa40..e69579c93589 100644
+--- a/pkgs/development/python-modules/sanic/default.nix
++++ b/pkgs/development/python-modules/sanic/default.nix
+@@ -87,6 +87,11 @@ buildPythonPackage rec {
+     # Fails to parse cmdline arguments
+     "test_dev"
+     "test_auto_reload"
++    "test_host_port_ipv6_loopback"
++    "test_num_workers"
++    "test_debug"
++    "test_access_logs"
++    "test_noisy_exceptions"
+     # OSError: foo
+     "test_bad_headers"
+     "test_create_server_trigger_events"
+@@ -100,6 +105,8 @@ buildPythonPackage rec {
+     "test_keep_alive_connection_context"
+     # Racy tests
+     "test_keep_alive_client_timeout"
++    "test_keep_alive_server_timeout"
++    "test_zero_downtime"
+   ];
  
- buildPythonPackage rec {
-   pname = "uvicorn";
--  version = "0.17.5";
-+  version = "0.17.6";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "encode";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-66wPVnBLy2HK4p0m/b/DRxy12sk8AsVFZoFVcWRkL4s=";
-+    hash = "sha256-iJlAU7zZl9X3FcQlJoJ7KlETZOx6WsE9FcpCK4Cm/Fo=";
-   };
- 
-   outputs = [
-@@ -68,6 +68,7 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     homepage = "https://www.uvicorn.org/";
-+    changelog = "https://github.com/encode/uvicorn/blob/${src.rev}/CHANGELOG.md";
-     description = "The lightning-fast ASGI server";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ wd15 ];
+   disabledTestPaths = [
