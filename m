@@ -1,50 +1,52 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] flightgear: 2018.2.2 -> 2018.3.1
-Date: Wed, 10 Apr 2019 09:29:39 +0000
-Message-ID: <59259.patch.f2bbdf68a583@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] pythonPackages.sqlparse: 0.2.4 -> 0.3.0
+Date: Wed, 10 Apr 2019 09:29:40 +0000
+Message-ID: <59259.patch.6aea525e082d@nixpkgs.nixlore.dev>
 In-Reply-To: <59259@nixpkgs.nixlore.dev>
 References: <59259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59259/commits/f2bbdf68a583698d01638f2cbae5f62ca07144a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59259/commits/6aea525e082dbcb0823842a01e648f0a351c6c28
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 56219a599b6578c4f53bedbc8472116129818d76)
+(cherry picked from commit 0606941fa5f988a9423e779b6201eefcf1be5fa8)
 ---
- pkgs/games/flightgear/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/sqlparse/default.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/games/flightgear/default.nix b/pkgs/games/flightgear/default.nix
-index b70dec62388c..728709a12f62 100644
---- a/pkgs/games/flightgear/default.nix
-+++ b/pkgs/games/flightgear/default.nix
-@@ -6,14 +6,14 @@
+diff --git a/pkgs/development/python-modules/sqlparse/default.nix b/pkgs/development/python-modules/sqlparse/default.nix
+index 5858779b86ba..4fe22701b45e 100644
+--- a/pkgs/development/python-modules/sqlparse/default.nix
++++ b/pkgs/development/python-modules/sqlparse/default.nix
+@@ -2,16 +2,15 @@
+ , buildPythonPackage
+ , fetchPypi
+ , pytest
+-, isPy3k
  }:
  
- let
--  version = "2018.2.2";
--  shortVersion = "2018.2";
-+  version = "2018.3.1";
-+  shortVersion = "2018.3";
-   data = stdenv.mkDerivation rec {
-     name = "flightgear-base-${version}";
+ buildPythonPackage rec {
+   pname = "sqlparse";
+-  version = "0.2.4";
++  version = "0.3.0";
  
-     src = fetchurl {
-       url = "mirror://sourceforge/flightgear/release-${shortVersion}/FlightGear-${version}-data.tar.bz2";
--      sha256 = "c89b94e4cf3cb7eda728daf6cca6dd051f7a47863776c99fd2f3fe0054400ac4";
-+      sha256 = "1h69ifj84l4k0f497ybk51xj3bprzw4xvwrwzzj708zhkjk78fmh";
-     };
- 
-     phases = [ "installPhase" ];
-@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/flightgear/release-${shortVersion}/${name}.tar.bz2";
--    sha256 = "61f809ef0a3f6908d156f0c483ed5313d31b5a6ac74761955d0b266751718147";
-+    sha256 = "0h56npn00b6fd38cf5cha82nnglxmhd12b7h2rn3gjymwhviyjix";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "ce028444cfab83be538752a2ffdb56bc417b7784ff35bb9a3062413717807dec";
++    sha256 = "7c3dca29c022744e95b547e867cee89f4fce4373f3549ccd8797d8eb52cdb873";
    };
  
-   # Of all the files in the source and data archives, there doesn't seem to be
+   checkInputs = [ pytest ];
+@@ -19,9 +18,6 @@ buildPythonPackage rec {
+     py.test
+   '';
+ 
+-  # Package supports 3.x, but tests are clearly 2.x only.
+-  doCheck = !isPy3k;
+-
+   meta = with stdenv.lib; {
+     description = "Non-validating SQL parser for Python";
+     longDescription = ''
