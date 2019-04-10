@@ -1,15 +1,17 @@
-From: "zarelit" <zarelit@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enable initrd modules required by cryptsetup --kernel-crypto
-Date: Thu, 28 Mar 2019 21:49:12 +0000
-Message-ID: <42163.c477783985@nixpkgs.nixlore.dev>
-In-Reply-To: <42163@nixpkgs.nixlore.dev>
-References: <42163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Mutable users vs authorizedKeysFiles
+Date: Wed, 10 Apr 2019 01:21:17 +0000
+Message-ID: <42526.r224723234@nixpkgs.nixlore.dev>
+In-Reply-To: <42526@nixpkgs.nixlore.dev>
+References: <42526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42163#issuecomment-477783985
-X-GitHub-Login: zarelit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42526#pullrequestreview-224723234
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `disable-kernel-crypto` option also breaks the feature of `cryptsetup benchmark` that can be used when installing nixos to reason about the speed of disk encryption
+Changes requested.
+
+This may be surprising, so it can use a bit of documentation under mutableUsers. Otherwise it's a good idea.
