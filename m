@@ -1,15 +1,35 @@
 From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] quaternion-git: init at 0.0.9.4-rc3
-Date: Wed, 10 Apr 2019 13:39:10 +0000
-Message-ID: <59256.c481694808@nixpkgs.nixlore.dev>
-In-Reply-To: <59256@nixpkgs.nixlore.dev>
-References: <59256@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nmapsi4: 0.5.0-alpha1 -> 0.4.80-20180430
+Date: Wed, 10 Apr 2019 13:40:54 +0000
+Message-ID: <59266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59256#issuecomment-481694808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59266
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build quaternion quaternion-git
+###### Motivation for this change
+
+0.5.0-alpha1 was released years ago but that actual latest test version (stable doesn't work with qt5) makes things work with recent qt5 as well as replaces qtwebkit with qtwebengine, so we definitely want that.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59266
+base-commit: 180aa21259b666c6b7850aee00c5871c89c0d939
