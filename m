@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libow: init at 3.2p1
-Date: Wed, 10 Apr 2019 14:08:35 +0000
-Message-ID: <59077.c481706589@nixpkgs.nixlore.dev>
-In-Reply-To: <59077@nixpkgs.nixlore.dev>
-References: <59077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.papis: provide as a library too
+Date: Wed, 10 Apr 2019 14:08:55 +0000
+Message-ID: <59070.r224994012@nixpkgs.nixlore.dev>
+In-Reply-To: <59070@nixpkgs.nixlore.dev>
+References: <59070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59077#issuecomment-481706589
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59070#pullrequestreview-224994012
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **Nix community**. There might be relevant details there:
+Changes requested.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/12
+You need to add each Python dependency as an argument and you should specify `disabled = !isPy3k`.
