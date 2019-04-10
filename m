@@ -1,19 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dep2nix: 0.0.2 -> 2019-01-20
-Date: Wed, 10 Apr 2019 14:58:02 +0000
-Message-ID: <58623.r225028016@nixpkgs.nixlore.dev>
-In-Reply-To: <58623@nixpkgs.nixlore.dev>
-References: <58623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libinput: 1.12.6 -> 1.13.1
+Date: Wed, 10 Apr 2019 15:03:33 +0000
+Message-ID: <58708.c481729037@nixpkgs.nixlore.dev>
+In-Reply-To: <58708@nixpkgs.nixlore.dev>
+References: <58708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58623#pullrequestreview-225028016
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58708#issuecomment-481729037
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Looks like this happened yesterday https://lists.freedesktop.org/archives/wayland-devel/2019-April/040403.html
 
-LGTM
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Innocuous since it's just CI stuff and more quirks
