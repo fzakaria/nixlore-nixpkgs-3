@@ -1,42 +1,43 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Merge simple updates
-Date: Wed, 10 Apr 2019 09:29:34 +0000
-Message-ID: <59259@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] ethabi: 4.1.0 -> 7.0.0
+Date: Wed, 10 Apr 2019 09:29:35 +0000
+Message-ID: <59259.patch.ab15dc06216a@nixpkgs.nixlore.dev>
+In-Reply-To: <59259@nixpkgs.nixlore.dev>
+References: <59259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59259/commits/ab15dc06216a9b25626644bb4ed002d0e535611e
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merges multiple PRs into one. I reviewed all of them. All of them are simple updates (as in "hash and sha update", modulo one "doCheck = false" removal).
-
-###### Motivation for this change
-
-* Closes #59236
-* Closes #59233
-* Closes #59220
-* Closes #59218
-* Closes #59248
-* Closes #59221
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 6e42e2e1a2b6419ee4de3d7ba0657ea37dde1be3)
 ---
+ pkgs/applications/altcoins/ethabi.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59259
-base-commit: cd2a342249ac0301b7f4b22db41b70d88985b1f3
+diff --git a/pkgs/applications/altcoins/ethabi.nix b/pkgs/applications/altcoins/ethabi.nix
+index d0bc700eb70f..10cf19ccb39e 100644
+--- a/pkgs/applications/altcoins/ethabi.nix
++++ b/pkgs/applications/altcoins/ethabi.nix
+@@ -4,16 +4,16 @@ with rustPlatform;
+ 
+ buildRustPackage rec {
+   name = "ethabi-${version}";
+-  version = "4.1.0";
++  version = "7.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "paritytech";
+     repo = "ethabi";
+     rev = "v${version}";
+-    sha256 = "0kxflixmgycdh7sv73zf2mrkbcfzzw7f5sjbsjks9crc9cvjqi6p";
++    sha256 = "1gqd3vwsvv1wvi659qcdywgmh41swblpwmmxb033k8irw581dwq4";
+   };
+ 
+-  cargoSha256 = "18rigpsmfiv6im2sspnxadgqrlfdp9dd75ji8s56ksc9g7hrc3wz";
++  cargoSha256 = "0ckj5s5fr7xdqpnn4m9zwa1w71g6wwqqvax6f4xkijxdcx83n6c2";
+ 
+   cargoBuildFlags = ["--features cli"];
+ 
