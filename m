@@ -1,17 +1,17 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cocoapods-beta: init at 1.7.0.beta.3
-Date: Wed, 10 Apr 2019 20:17:53 +0000
-Message-ID: <59252.c481845891@nixpkgs.nixlore.dev>
-In-Reply-To: <59252@nixpkgs.nixlore.dev>
-References: <59252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jazzy: 0.9.5 -> 0.9.6
+Date: Wed, 10 Apr 2019 20:19:27 +0000
+Message-ID: <59145.c481846405@nixpkgs.nixlore.dev>
+In-Reply-To: <59145@nixpkgs.nixlore.dev>
+References: <59145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59252#issuecomment-481845891
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59145#issuecomment-481846405
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer Are you talking about the subject, or the body? I'm not aware of guidelines around the commit message body, and the subject should follow guidelines.
+This pull request has been mentioned on **Nix community**. There might be relevant details there:
 
-I know our guidelines say to use the package name, not the attribute name, but I went back and checked the commit that introduced `nodejs_11_x` (because that's the same scenario, where the package already exists but we're introducing a different attribute for a new version) and it did what I did here, which is use the attribute name with the `init` style.
+https://discourse.nixos.org/t/rubygem-conflicts-with-ruby-packages/2636/5
