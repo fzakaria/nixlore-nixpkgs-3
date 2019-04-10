@@ -1,44 +1,36 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "Bob van der Linden" <bobvanderlinden@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] mkchromecast: init at 5872a246
-Date: Wed, 10 Apr 2019 21:31:33 +0000
-Message-ID: <59280@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] pychromecast: 3.0.0 -> 3.2.0
+Date: Wed, 10 Apr 2019 21:31:34 +0000
+Message-ID: <59280.patch.b70eebbd2632@nixpkgs.nixlore.dev>
+In-Reply-To: <59280@nixpkgs.nixlore.dev>
+References: <59280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59280/commits/b70eebbd2632916a8632326d31fc1dcddb2f33ca
 X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This adds the mkchromecast package. i have tested this using:
-```
-nix-build -A pkgs.mkchromecast .
-result/bin/mkchromecast --port 8080 --video --screencast --resolution 720p
-```
-And it would show my screen on my TV after a few moments.
-
-The upgrade of pychromecast was not needed strictly speaking, but it seemed appropriate to enable all functionality of mkchromecast.
-
-There wasn't a recent release, but that's something that hopefully will come (https://github.com/muammar/mkchromecast/issues/244).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/pychromecast/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59280
-base-commit: 38ae3fe584e4ffcc99fe1d8cc607646e984d72c4
+diff --git a/pkgs/development/python-modules/pychromecast/default.nix b/pkgs/development/python-modules/pychromecast/default.nix
+index 1283fe9340e5..7d0f7da5d96c 100644
+--- a/pkgs/development/python-modules/pychromecast/default.nix
++++ b/pkgs/development/python-modules/pychromecast/default.nix
+@@ -2,11 +2,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "PyChromecast";
+-  version = "3.0.0";
++  version = "3.2.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "15zaka9zjyx5lb78f0qs6w8g1rgz94gjgrgxm6iwih0a2l0pv5h9";
++    sha256 = "0jksh7rb4880kni8iw3hb5q9dm5gi40zmx4r2fwydnpfhadhq5af";
+   };
+ 
+   disabled = !isPy3k;
