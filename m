@@ -1,19 +1,27 @@
-From: "manveru" <manveru@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tahoe-lafs: 1.13.0 -> unstable-2019-04-08
-Date: Wed, 10 Apr 2019 13:54:49 +0000
-Message-ID: <59258.c481700904@nixpkgs.nixlore.dev>
-In-Reply-To: <59258@nixpkgs.nixlore.dev>
-References: <59258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django_2_2: init at 2.2
+Date: Wed, 10 Apr 2019 13:55:09 +0000
+Message-ID: <59212.rc273972374@nixpkgs.nixlore.dev>
+In-Reply-To: <59212.patch.d2de73f42cec@nixpkgs.nixlore.dev>
+References: <59212@nixpkgs.nixlore.dev> <59212.patch.d2de73f42cec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59258#issuecomment-481700904
-X-GitHub-Login: manveru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59212#discussion_r273972374
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda so, this was mostly for @MostAwesomeDude to take a look at, not a final PR. Still thanks for all the feedback, will try to address it when I get a bit more time.
+> diff --git a/pkgs/development/python-modules/django/2_2.nix b/pkgs/development/python-modules/django/2_2.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +      extension = stdenv.hostPlatform.extensions.sharedLibrary;
+> +    })
+> +  ];
+> +
+> +  # patch only $out/bin to avoid problems with starter templates (see #3134)
+> +  postFixup = ''
+> +    wrapPythonProgramsIn $out/bin "$out $pythonPath"
+> +  '';
 
-I asked them about a new release when I reported excessive memory and CPU usage. They don't know yet when it'll happen, so I thought we can just as well get this updated for now.
-
-Maybe we should make a separate package for it?
+I don't think this does what the comment says it does. Instead, it wraps a second time creating e.g. `..django-admin-wrapped-wrapped`.
