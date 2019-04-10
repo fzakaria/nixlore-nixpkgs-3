@@ -1,22 +1,27 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libow: init at 3.2p1
-Date: Wed, 10 Apr 2019 14:00:25 +0000
-Message-ID: <59077.r224989522@nixpkgs.nixlore.dev>
-In-Reply-To: <59077@nixpkgs.nixlore.dev>
-References: <59077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Emacs packages update: 2019-04-08
+Date: Wed, 10 Apr 2019 14:00:30 +0000
+Message-ID: <59153.rc273975479@nixpkgs.nixlore.dev>
+In-Reply-To: <59153.rc272958787@nixpkgs.nixlore.dev>
+References: <59153@nixpkgs.nixlore.dev> <59153.rc272958787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59077#pullrequestreview-224989522
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59153#discussion_r273975479
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/editors/emacs-modes/melpa-packages.nix b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
+> @@ -133,11 +133,7 @@ self:
+> [...]
+>  
+>        magit =
+> -        (super.magit.override {
+> -          # version of magit-popup needs to match magit
+> -          # https://github.com/magit/magit/issues/3286
+> -          inherit (self.melpaPackages) magit-popup;
+> -        }).overrideAttrs (attrs: {
+> +        super.magit.overrideAttrs (attrs: {
 
-builds, links, on non-NixOS, no reverse-dependencies
-New maintainer.
-Previously approved by @matthiasbeyer 
-LGTM
-
-Reviewed-by: tomberek <tomberek@users.noreply.github.com>
+@rasendubi I found out: it's `magithub`, that still needs `magit-popup`
