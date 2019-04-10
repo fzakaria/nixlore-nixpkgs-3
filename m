@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "anderspapitto" <anderspapitto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cocoapods-beta: init at 1.7.0.beta.3
-Date: Wed, 10 Apr 2019 20:19:27 +0000
-Message-ID: <59252.c481846410@nixpkgs.nixlore.dev>
-In-Reply-To: <59252@nixpkgs.nixlore.dev>
-References: <59252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crawl: 0.22.1 -> 0.23.2
+Date: Wed, 10 Apr 2019 20:22:07 +0000
+Message-ID: <59275.closed.1554927727@nixpkgs.nixlore.dev>
+In-Reply-To: <59275@nixpkgs.nixlore.dev>
+References: <59275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59252#issuecomment-481846410
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59275
+X-GitHub-Login: anderspapitto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **Nix community**. There might be relevant details there:
-
-https://discourse.nixos.org/t/rubygem-conflicts-with-ruby-packages/2636/5
+Closed without merging.
