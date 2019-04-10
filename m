@@ -1,20 +1,15 @@
-From: "Qubasa" <Qubasa@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nextcloud acme bot doesn't work
-Date: Wed, 10 Apr 2019 22:44:22 +0000
-Message-ID: <59288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codimd: js-sequence-diagrams: use git source rather than the NPM tarball
+Date: Wed, 10 Apr 2019 22:47:33 +0000
+Message-ID: <59194.c481895401@nixpkgs.nixlore.dev>
+In-Reply-To: <59194@nixpkgs.nixlore.dev>
+References: <59194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59288
-X-GitHub-Login: Qubasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59194#issuecomment-481895401
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-The acme bot doesn't work with the nextcloud service . The reason is the nginx rule defined here:
-https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/web-apps/nextcloud.nix#L434
-It denys access to all folders prefixed with a dot. And it is a rule that has a higher binding value even if it comes after the other rules because of the ~ ^ at the beginning of the rule.
-You could fix the rule in nextcloud or make the default rule of the acme bot get prefixed with ~ ^ which I think is better.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/59288
+This doesn't seem to be possible right now as `node2nix` generates mismatching hashes when using the git source of `codimd/js-sequence-diagrams` (https://github.com/svanderburg/node2nix/issues/139)
