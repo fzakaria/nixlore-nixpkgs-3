@@ -1,21 +1,15 @@
-From: "Enteee" <Enteee@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Change virtualization-options for nixos-rebuild build-vm
-Date: Wed, 10 Apr 2019 07:32:54 +0000
-Message-ID: <59219.c481571469@nixpkgs.nixlore.dev>
-In-Reply-To: <59219@nixpkgs.nixlore.dev>
-References: <59219@nixpkgs.nixlore.dev>
+Subject: Re: Clang 8 fails to build on MacOS Mojave
+Date: Wed, 10 Apr 2019 07:42:48 +0000
+Message-ID: <59241.c481575180@nixpkgs.nixlore.dev>
+In-Reply-To: <59241@nixpkgs.nixlore.dev>
+References: <59241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59219#issuecomment-481571469
-X-GitHub-Login: Enteee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59241#issuecomment-481575180
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My current work-around for this issue is defining a system environment variable `QEMU_OPTS`.
-```
-environment.variables = {
-    QEMU_OPTS = "-m 4096 -smp 4 -enable-kvm";
-};
-```
-Nevertheless I would still like to use the `virtualization.*` options.
+Looks like that linked `apple-sdk` package is the macOS 10.10 SDK? That's rather old, it should be updated to a more recent SDK. That said, it looks like there's XPC APIs dating back to macOS 10.7, so maybe header paths changed?
