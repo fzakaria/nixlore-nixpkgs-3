@@ -1,34 +1,70 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hpl: init at 2.3
-Date: Wed, 10 Apr 2019 21:39:00 +0000
-Message-ID: <59281@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hpl: init at 2.3
+Date: Wed, 10 Apr 2019 21:39:01 +0000
+Message-ID: <59281.patch.f0c51d18ac2d@nixpkgs.nixlore.dev>
+In-Reply-To: <59281@nixpkgs.nixlore.dev>
+References: <59281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59281/commits/f0c51d18ac2d5cdc81feb003a8c48098c5ae58fd
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add the linpack benchmark package (linear algebra benchmark for distributed parallel computers)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/hpl/default.nix | 31 +++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/tools/misc/hpl/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59281
-base-commit: 1a926b82a84cba0853f10310cade65b043769653
+diff --git a/pkgs/tools/misc/hpl/default.nix b/pkgs/tools/misc/hpl/default.nix
+new file mode 100644
+index 000000000000..d9aaefb46d94
+--- /dev/null
++++ b/pkgs/tools/misc/hpl/default.nix
+@@ -0,0 +1,31 @@
++{ stdenv, fetchurl, openblasCompat, mpi } :
++
++stdenv.mkDerivation rec {
++  name = "hpl-${version}";
++  version = "2.3";
++
++  src = fetchurl {
++    url = "http://www.netlib.org/benchmark/hpl/${name}.tar.gz";
++    sha256 = "0c18c7fzlqxifz1bf3izil0bczv3a7nsv0dn6winy3ik49yw3i9j";
++  };
++
++  enableParallelBuilding = true;
++
++  postInstall = ''
++    # only contains the static lib
++    rm -r $out/lib
++
++    install -D testing/ptest/HPL.dat $out/share/hpl/HPL.dat
++  '';
++
++  buildInputs = [ openblasCompat mpi ];
++
++  meta = with stdenv.lib; {
++    description = "Portable Implementation of the Linpack Benchmark for Distributed-Memory Computers";
++    homepage = http://www.netlib.org/benchmark/hpl/;
++    platforms = platforms.unix;
++    license = licenses.bsdOriginal;
++    maintainers = [ maintainers.markuskowa ];
++  };
++}
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d66a2c778d66..ad6fe6569c06 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17872,6 +17872,8 @@ in
+ 
+   howl = callPackage ../applications/editors/howl { };
+ 
++  hpl = callPackage ../tools/misc/hpl { mpi = openmpi; };
++
+   ht = callPackage ../applications/editors/ht { };
+ 
+   hubstaff = callPackage ../applications/misc/hubstaff { };
