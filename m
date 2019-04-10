@@ -1,24 +1,26 @@
-From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] SVGTikz: Init at 0.2
-Date: Wed, 10 Apr 2019 15:34:52 +0000
-Message-ID: <59207.rc274025392@nixpkgs.nixlore.dev>
-In-Reply-To: <59207.rc274013158@nixpkgs.nixlore.dev>
-References: <59207@nixpkgs.nixlore.dev> <59207.rc274013158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prometheus/alertmanager: use DynamicUser instead of nobody
+Date: Wed, 10 Apr 2019 15:36:18 +0000
+Message-ID: <59270.rc274025988@nixpkgs.nixlore.dev>
+In-Reply-To: <59270.patch.cd4486ecc3a4@nixpkgs.nixlore.dev>
+References: <59270@nixpkgs.nixlore.dev> <59270.patch.cd4486ecc3a4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59207#discussion_r274025392
-X-GitHub-Login: P-E-Meunier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59270#discussion_r274025988
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -8237,6 +8237,8 @@ in
->  
->    svg2tikz = python27Packages.svg2tikz;
->  
-> +  svg-tikz = (callPackage ../tools/typesetting/svg2tikz {}).svg_tikz {};
+> diff --git a/nixos/modules/services/monitoring/prometheus/alertmanager.nix b/nixos/modules/services/monitoring/prometheus/alertmanager.nix
+> @@ -152,10 +136,8 @@ in {
+>          wantedBy = [ "multi-user.target" ];
+>          after    = [ "network.target" ];
+>          serviceConfig = {
+> -          User = cfg.user;
+> -          Group = cfg.group;
+>            Restart  = "always";
+> -          PrivateTmp = true;
+> +          DynamicUser = true;
 
-Oh right, sorry about that.
-
-Thanks Git.
+We should be able to keep PrivateTmp here I think
