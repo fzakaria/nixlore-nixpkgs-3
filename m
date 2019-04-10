@@ -1,22 +1,19 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] deepin.deepin-screenshot: init at 4.1.8
-Date: Wed, 10 Apr 2019 03:19:07 +0000
-Message-ID: <59242.r224743896@nixpkgs.nixlore.dev>
+Date: Wed, 10 Apr 2019 03:24:26 +0000
+Message-ID: <59242.c481518554@nixpkgs.nixlore.dev>
 In-Reply-To: <59242@nixpkgs.nixlore.dev>
 References: <59242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59242#pullrequestreview-224743896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59242#issuecomment-481518554
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's `/usr/bin/deepin-screenshot` in the dbus service and I think we should hardcode
-everything in the `.desktop` file because it wants to use `deepin-turbo-invoker`.
+Also appears to fallback to `xdg-open` if it can't find the path to the `dde-file-manager`
+* https://github.com/linuxdeepin/deepin-screenshot/blob/9f1df8504065bc1eaee8a4199d5372837c655000/src/mainwindow.cpp#L1012
 
-```
-Exec=deepin-turbo-invoker --type=dtkwidget deepin-screenshot --icon
-```
-
-##### Note: the desktop file has multiple actions
+I'm thinking about patching away it trying to use `dde-file-manager` completely.
+I feel the behavior of `xdg-open` just makes more sense.
