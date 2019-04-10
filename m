@@ -1,35 +1,81 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nmapsi4: 0.5.0-alpha1 -> 0.4.80-20180430
-Date: Wed, 10 Apr 2019 13:40:54 +0000
-Message-ID: <59266@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nmapsi4: 0.5.0-alpha1 -> 0.4.80-20180430
+Date: Wed, 10 Apr 2019 13:40:55 +0000
+Message-ID: <59266.patch.687609adcae3@nixpkgs.nixlore.dev>
+In-Reply-To: <59266@nixpkgs.nixlore.dev>
+References: <59266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59266/commits/687609adcae37be1574f533c5909c0ef0442bd1d
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-0.5.0-alpha1 was released years ago but that actual latest test version (stable doesn't work with qt5) makes things work with recent qt5 as well as replaces qtwebkit with qtwebengine, so we definitely want that.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/nmap/qt.nix | 29 +++++++++++++++--------------
+ 1 file changed, 15 insertions(+), 14 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59266
-base-commit: 180aa21259b666c6b7850aee00c5871c89c0d939
+diff --git a/pkgs/tools/security/nmap/qt.nix b/pkgs/tools/security/nmap/qt.nix
+index c15d9bf25283..c0b7a72d18e0 100644
+--- a/pkgs/tools/security/nmap/qt.nix
++++ b/pkgs/tools/security/nmap/qt.nix
+@@ -1,33 +1,35 @@
+-{ stdenv, fetchurl, cmake, pkgconfig, makeWrapper
++{ stdenv, fetchFromGitHub, cmake, pkgconfig, makeWrapper
+ , dnsutils, nmap
+-, qtbase, qtscript, qtwebkit }:
++, qtbase, qtscript, qtwebengine }:
+ 
+ stdenv.mkDerivation rec {
+   name = "nmapsi4-${version}";
+-  version = "0.5-alpha1";
++  version = "0.4.80-20180430";
+ 
+-  src = fetchurl {
+-    url = "mirror://sourceforge/nmapsi/${name}.tar.xz";
+-    sha256 = "18v9a3l2nmij3gb4flscigxr5c44nphkjfmk07qpyy73fy61mzrs";
++  src = fetchFromGitHub {
++    owner = "nmapsi4";
++    repo = "nmapsi4";
++    rev = "d7f18e4c1e38dcf9c29cb4496fe14f9ff172861a";
++    sha256 = "10wqyrjzmad1g7lqa65rymbkna028xbp4xcpj442skw8gyrs3994";
+   };
+ 
+   nativeBuildInputs = [ cmake makeWrapper pkgconfig ];
+ 
+-  buildInputs = [ qtbase qtscript qtwebkit ];
++  buildInputs = [ qtbase qtscript qtwebengine ];
+ 
+   enableParallelBuilding = true;
+ 
+   postPatch = ''
++    substituteInPlace src/platform/digmanager.cpp \
++      --replace '"dig"' '"${dnsutils}/bin/dig"'
++    substituteInPlace src/platform/discover.cpp \
++        --replace '"nping"' '"${nmap}/bin/nping"'
+     for f in \
+-      src/platform/digmanager.cpp \
+-      src/platform/discover.cpp \
+       src/platform/monitor/monitor.cpp \
+       src/platform/nsemanager.cpp ; do
+ 
+       substituteInPlace $f \
+-        --replace '"dig"'   '"${dnsutils}/bin/dig"'\
+-        --replace '"nmap"'  '"${nmap}/bin/nmap"' \
+-        --replace '"nping"' '"${nmap}/bin/nping"'
++        --replace '"nmap"'  '"${nmap}/bin/nmap"'
+     done
+   '';
+ 
+@@ -45,9 +47,8 @@ stdenv.mkDerivation rec {
+ 
+   meta = with stdenv.lib; {
+     description = "Qt frontend for nmap";
+-    homepage    = https://www.nmapsi4.org/;
+     license     = licenses.gpl2;
+-    platforms   = platforms.all;
+     maintainers = with maintainers; [ peterhoeg ];
++    inherit (src.meta) homepage;
+   };
+ }
