@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pg_cron: 1.1.2 -> 1.1.3
-Date: Wed, 10 Apr 2019 04:23:13 +0000
-Message-ID: <58604.closed.1554870193@nixpkgs.nixlore.dev>
-In-Reply-To: <58604@nixpkgs.nixlore.dev>
-References: <58604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pyre: 0.0.20 -> 0.0.22
+Date: Wed, 10 Apr 2019 05:43:37 +0000
+Message-ID: <58618.merged.1554875017@nixpkgs.nixlore.dev>
+In-Reply-To: <58618@nixpkgs.nixlore.dev>
+References: <58618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58604
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58618
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as d1d0ab9e3618b6417246d55069a4625d218715f1.
