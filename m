@@ -1,17 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linux: kernel: Add linux-ck for 4.14, 4.19 and 5.0
-Date: Wed, 10 Apr 2019 13:17:24 +0000
-Message-ID: <59105.c481686567@nixpkgs.nixlore.dev>
-In-Reply-To: <59105@nixpkgs.nixlore.dev>
-References: <59105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] alertmanager: 0.15.3 -> 0.16.2
+Date: Wed, 10 Apr 2019 13:20:41 +0000
+Message-ID: <59264.c481687737@nixpkgs.nixlore.dev>
+In-Reply-To: <59264@nixpkgs.nixlore.dev>
+References: <59264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59105#issuecomment-481686567
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59264#issuecomment-481687737
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here we go with another approach.
+The `prometheus` test contains a test for `alertmanager` so:
 
-Tell me if this looks good for you and I'll rebase and remove the unnecessary commits.
+@GrahamcOfBorg test prometheus
