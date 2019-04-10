@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Merge simple updates
-Date: Wed, 10 Apr 2019 09:49:21 +0000
-Message-ID: <59259.c481622165@nixpkgs.nixlore.dev>
-In-Reply-To: <59259@nixpkgs.nixlore.dev>
-References: <59259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-xbuild: init at 0.5.7
+Date: Wed, 10 Apr 2019 09:51:31 +0000
+Message-ID: <59228.c481622880@nixpkgs.nixlore.dev>
+In-Reply-To: <59228@nixpkgs.nixlore.dev>
+References: <59228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59259#issuecomment-481622165
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59228#issuecomment-481622880
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer maybe you'd be interested in https://discourse.nixos.org/t/prs-already-reviewed/2617 :)
+@GrahamcOfBorg build cargo-xbuild
