@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: home-assistant no longer automatically includes proper dependencies
-Date: Wed, 10 Apr 2019 15:02:22 +0000
-Message-ID: <59251.closed.1554908542@nixpkgs.nixlore.dev>
-In-Reply-To: <59251@nixpkgs.nixlore.dev>
-References: <59251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "spotify: 1.0.96.181.gf6bc1b6b-12 -> 1.1.0.237.g378f6f25-11"
+Date: Wed, 10 Apr 2019 15:02:31 +0000
+Message-ID: <59269.r225031177@nixpkgs.nixlore.dev>
+In-Reply-To: <59269@nixpkgs.nixlore.dev>
+References: <59269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59251
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59269#pullrequestreview-225031177
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+From the diff, this looks good to me. Cannot test though.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
