@@ -1,15 +1,17 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluentd: 1.2.3 -> 1.4.2
-Date: Wed, 10 Apr 2019 10:18:54 +0000
-Message-ID: <59234.c481631840@nixpkgs.nixlore.dev>
-In-Reply-To: <59234@nixpkgs.nixlore.dev>
-References: <59234@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python37: get it to build again on darwin
+Date: Wed, 10 Apr 2019 10:21:20 +0000
+Message-ID: <59260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59234#issuecomment-481631840
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59260
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alyssais thanks for pointing me to `gem-config`. I added an override for `thrift` and I can confirm `fluentd` now builds on both `x86_64-linux` and `x86_64-darwin`. I'll merge if ofborg agrees.
+Address https://github.com/NixOS/nixpkgs/issues/56826#issuecomment-481630412 with a workaround.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59260
+base-commit: 55f4df0b3a354f9f9cee2d38f742a3fe69f06ed5
