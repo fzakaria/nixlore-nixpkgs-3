@@ -1,67 +1,31 @@
 From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs-modes: replace melpa-generated with json format + updater in emacs lisp
-Date: Tue, 09 Apr 2019 23:46:10 +0000
-Message-ID: <59189.c481480447@nixpkgs.nixlore.dev>
-In-Reply-To: <59189@nixpkgs.nixlore.dev>
-References: <59189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Emacs packages update: 2019-04-08
+Date: Wed, 10 Apr 2019 00:07:17 +0000
+Message-ID: <59153.rc273749239@nixpkgs.nixlore.dev>
+In-Reply-To: <59153.rc272958787@nixpkgs.nixlore.dev>
+References: <59153@nixpkgs.nixlore.dev> <59153.rc272958787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59189#issuecomment-481480447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59153#discussion_r273749239
 X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here is a test script for timing nix-instantiate:
+> diff --git a/pkgs/applications/editors/emacs-modes/melpa-packages.nix b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
+> @@ -133,11 +133,7 @@ self:
+> [...]
+>  
+>        magit =
+> -        (super.magit.override {
+> -          # version of magit-popup needs to match magit
+> -          # https://github.com/magit/magit/issues/3286
+> -          inherit (self.melpaPackages) magit-popup;
+> -        }).overrideAttrs (attrs: {
+> +        super.magit.overrideAttrs (attrs: {
 
-```sh
-#!/bin/sh -ex
+Regular emacsPackages then, sorry.
 
-instantiate () {
-    echo -n "Instantiated count "
-    nix-instantiate -E "
-      with import ./. { config = { allowBroken = true; }; };
-      emacsPackagesNg.melpaPackages
-    " 2>/dev/null | wc -l
-}
+Here is a [before](https://github.com/bendlas/nixos-config/blob/e8b9d435bda3d95110df14f93498a2c9c92ba47f/emacs.nix) and [after](https://github.com/bendlas/nixos-config/blob/e2032ec30b6e23300837c3ace04882f53f80a3dd/emacs.nix) of my emacs config.
 
-(
-    cd master
-    echo "============================
-          On master"
-    nix-store --option keep-derivations false --gc 2>/dev/null
-    time instantiate
-)
-
-
-(
-    cd emacs-updater-elisp
-    echo "============================
-          On emacs-updater-elisp"
-    nix-store --option keep-derivations false --gc 2>/dev/null
-    time instantiate
-)
-```
-
-the output on my machine is
-
-```
-============================================
-          On master
-12224 store paths deleted, 51.57 MiB freed
-Instantiated count 4060
-
-real    0m16.480s
-user    0m4.346s
-sys     0m0.331s
-============================================
-          On emacs-updater-elisp
-12042 store paths deleted, 51.11 MiB freed
-Instantiated count 4118
-
-real    0m17.428s
-user    0m4.518s
-sys     0m0.363s
-```
-So it seems, we are a little bit slower, but times on my machine fluctuate heavily (15-25 seconds)
-Differences in package count are due to this updater emitting broken packages as well.
+Without `magit-popup`, it fails. I'm on `magit-20190405.1004`
