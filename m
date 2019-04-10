@@ -1,15 +1,34 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deepin.udisks2-qt5: init at 0.0.1
-Date: Wed, 10 Apr 2019 04:08:13 +0000
-Message-ID: <59247.c481525409@nixpkgs.nixlore.dev>
-In-Reply-To: <59247@nixpkgs.nixlore.dev>
-References: <59247@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.sqlparse: 0.2.4 -> 0.3.0
+Date: Wed, 10 Apr 2019 04:11:25 +0000
+Message-ID: <59248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59247#issuecomment-481525409
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59248
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is a dependency for `dde-file-manager`.
+###### Motivation for this change
+Changelog: https://github.com/andialbrecht/sqlparse/blob/master/CHANGELOG
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59248
+base-commit: 25f7291302f915db12981066d47a186a48e708f0
