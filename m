@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.cntk: mark as broken with python 3.7
-Date: Wed, 10 Apr 2019 08:38:45 +0000
-Message-ID: <59178.c481596336@nixpkgs.nixlore.dev>
-In-Reply-To: <59178@nixpkgs.nixlore.dev>
-References: <59178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluentd: 1.2.3 -> 1.4.2
+Date: Wed, 10 Apr 2019 08:43:07 +0000
+Message-ID: <59234.c481598170@nixpkgs.nixlore.dev>
+In-Reply-To: <59234@nixpkgs.nixlore.dev>
+References: <59234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59178#issuecomment-481596336
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59234#issuecomment-481598170
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the fixes!
+@alyssais you seem to have contributed a lot in this area. Do you have an idea how to fix this?
