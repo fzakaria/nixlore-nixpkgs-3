@@ -1,15 +1,27 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 64: flatpak-1.2.3: 1 advisory
-Date: Tue, 09 Apr 2019 18:40:27 +0000
-Message-ID: <58261.closed.1554835227@nixpkgs.nixlore.dev>
-In-Reply-To: <58261@nixpkgs.nixlore.dev>
-References: <58261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aragorn: init at 1.2.38
+Date: Wed, 10 Apr 2019 03:14:40 +0000
+Message-ID: <58354.rc273776013@nixpkgs.nixlore.dev>
+In-Reply-To: <58354.patch.87a49e4152aa@nixpkgs.nixlore.dev>
+References: <58354@nixpkgs.nixlore.dev> <58354.patch.87a49e4152aa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58261
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58354#discussion_r273776013
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/applications/science/biology/aragorn/default.nix b/pkgs/applications/science/biology/aragorn/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  pname = "aragorn";
+> +
+> +  src = fetchurl {
+> +    url = "http://mbio-serv2.mbioekol.lu.se/ARAGORN/Downloads/${pname}${version}.tgz";
+> +    sha256 = "09i1rg716smlbnixfm7q1ml2mfpaa2fpn3hwjg625ysmfwwy712b";
+> +  };
+> +
+> +  buildInputs = [ gcc ];
+
+This isn't required.
