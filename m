@@ -1,15 +1,35 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] now-cli: 14.0.3 -> 15.0.3
-Date: Wed, 10 Apr 2019 12:41:51 +0000
-Message-ID: <59221.merged.1554900111@nixpkgs.nixlore.dev>
-In-Reply-To: <59221@nixpkgs.nixlore.dev>
-References: <59221@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dune: 1.8.2 -> 1.9.0
+Date: Wed, 10 Apr 2019 12:42:59 +0000
+Message-ID: <59263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59221
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59263
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 180aa21259b666c6b7850aee00c5871c89c0d939.
+###### Motivation for this change
+
+Package update. Personal motivation: Dune 1.9.0 introduces Coq support.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59263
+base-commit: 180aa21259b666c6b7850aee00c5871c89c0d939
