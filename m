@@ -1,15 +1,34 @@
-From: "andrew-d" <andrew-d@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-vault: 4.3.0 -> 4.5.1
-Date: Wed, 10 Apr 2019 17:57:32 +0000
-Message-ID: <59254.c481796934@nixpkgs.nixlore.dev>
-In-Reply-To: <59254@nixpkgs.nixlore.dev>
-References: <59254@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] snakemake: 5.2.2 -> 5.4.4
+Date: Wed, 10 Apr 2019 18:19:49 +0000
+Message-ID: <59273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59254#issuecomment-481796934
-X-GitHub-Login: andrew-d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59273
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zimbatm - Thank you very much!
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+cc @renatoGarcia @Helkafen
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59273
+base-commit: d5cc30b721ea10bd01db69f465e505effba245ad
