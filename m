@@ -1,34 +1,51 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.sqlparse: 0.2.4 -> 0.3.0
-Date: Wed, 10 Apr 2019 04:11:25 +0000
-Message-ID: <59248@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.sqlparse: 0.2.4 -> 0.3.0
+Date: Wed, 10 Apr 2019 04:11:26 +0000
+Message-ID: <59248.patch.3a7f81020205@nixpkgs.nixlore.dev>
+In-Reply-To: <59248@nixpkgs.nixlore.dev>
+References: <59248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59248/commits/3a7f810202051026e991d63d540e9098e6dc763f
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Changelog: https://github.com/andialbrecht/sqlparse/blob/master/CHANGELOG
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/sqlparse/default.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59248
-base-commit: 25f7291302f915db12981066d47a186a48e708f0
+diff --git a/pkgs/development/python-modules/sqlparse/default.nix b/pkgs/development/python-modules/sqlparse/default.nix
+index 5858779b86ba..4fe22701b45e 100644
+--- a/pkgs/development/python-modules/sqlparse/default.nix
++++ b/pkgs/development/python-modules/sqlparse/default.nix
+@@ -2,16 +2,15 @@
+ , buildPythonPackage
+ , fetchPypi
+ , pytest
+-, isPy3k
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "sqlparse";
+-  version = "0.2.4";
++  version = "0.3.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "ce028444cfab83be538752a2ffdb56bc417b7784ff35bb9a3062413717807dec";
++    sha256 = "7c3dca29c022744e95b547e867cee89f4fce4373f3549ccd8797d8eb52cdb873";
+   };
+ 
+   checkInputs = [ pytest ];
+@@ -19,9 +18,6 @@ buildPythonPackage rec {
+     py.test
+   '';
+ 
+-  # Package supports 3.x, but tests are clearly 2.x only.
+-  doCheck = !isPy3k;
+-
+   meta = with stdenv.lib; {
+     description = "Non-validating SQL parser for Python";
+     longDescription = ''
