@@ -1,27 +1,23 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Emacs packages update: 2019-04-08
-Date: Wed, 10 Apr 2019 14:00:30 +0000
-Message-ID: <59153.rc273975479@nixpkgs.nixlore.dev>
-In-Reply-To: <59153.rc272958787@nixpkgs.nixlore.dev>
-References: <59153@nixpkgs.nixlore.dev> <59153.rc272958787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] tahoe-lafs: clean up inputs
+Date: Wed, 10 Apr 2019 14:00:55 +0000
+Message-ID: <59231.rc273975746@nixpkgs.nixlore.dev>
+In-Reply-To: <59231.rc273707218@nixpkgs.nixlore.dev>
+References: <59231@nixpkgs.nixlore.dev> <59231.rc273707218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59153#discussion_r273975479
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59231#discussion_r273975746
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs-modes/melpa-packages.nix b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
-> @@ -133,11 +133,7 @@ self:
-> [...]
+> diff --git a/pkgs/tools/networking/p2p/tahoe-lafs/default.nix b/pkgs/tools/networking/p2p/tahoe-lafs/default.nix
+> @@ -50,7 +50,7 @@ pythonPackages.buildPythonApplication rec {
 >  
->        magit =
-> -        (super.magit.override {
-> -          # version of magit-popup needs to match magit
-> -          # https://github.com/magit/magit/issues/3286
-> -          inherit (self.melpaPackages) magit-popup;
-> -        }).overrideAttrs (attrs: {
-> +        super.magit.overrideAttrs (attrs: {
+>    nativeBuildInputs = with pythonPackages; [ sphinx texinfo ];
+>  
+> -  buildInputs = with pythonPackages; [ unzip numpy mock ];
+> +  buildInputs = with pythonPackages; [ unzip mock wheel ];
 
-@rasendubi I found out: it's `magithub`, that still needs `magit-popup`
+These three dependencies should be moved to `nativeBuildInputs`, `propagatedBuildInputs`, or `checkInputs`. See e.g. https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#buildpythonpackage-parameters.
