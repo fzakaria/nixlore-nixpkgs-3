@@ -1,10 +1,12 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] netbsd.mkDerivation: fix darwin build
-Date: Wed, 10 Apr 2019 20:58:37 +0000
-Message-ID: <59278@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] netbsd.mkDerivation: fix darwin build
+Date: Wed, 10 Apr 2019 20:58:38 +0000
+Message-ID: <59278.patch.1548084c3b9a@nixpkgs.nixlore.dev>
+In-Reply-To: <59278@nixpkgs.nixlore.dev>
+References: <59278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59278/commits/1548084c3b9aad93987253e9c5aa253a4cb35476
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,26 +15,20 @@ Content-Transfer-Encoding: 8bit
 Fixes build of netbsd.make on darwin
 
 Fixes: aab8c7ba437d ('netbsd: add cross target')
-Resolves: #59141
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/bsd/netbsd/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59278
-base-commit: 38ae3fe584e4ffcc99fe1d8cc607646e984d72c4
+diff --git a/pkgs/os-specific/bsd/netbsd/default.nix b/pkgs/os-specific/bsd/netbsd/default.nix
+index 46bac37f4e82..7f8a623b20d0 100644
+--- a/pkgs/os-specific/bsd/netbsd/default.nix
++++ b/pkgs/os-specific/bsd/netbsd/default.nix
+@@ -51,7 +51,7 @@ let
+ 
+     AR = "${stdenv'.cc.targetPrefix or ""}ar";
+     CC = "${stdenv'.cc.targetPrefix or ""}cc";
+-    CPP = if (stdenv'.cc.isClang or false) then "clang-cpp" else "cpp";
++    CPP = "${stdenv'.cc.targetPrefix or ""}cpp";
+     CXX = "${stdenv'.cc.targetPrefix or ""}c++";
+     LD = "${stdenv'.cc.targetPrefix or ""}ld";
+     STRIP = "${stdenv'.cc.targetPrefix or ""}strip";
