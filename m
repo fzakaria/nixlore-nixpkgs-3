@@ -1,19 +1,28 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "spotify: 1.0.96.181.gf6bc1b6b-12 -> 1.1.0.237.g378f6f25-11"
-Date: Wed, 10 Apr 2019 15:02:31 +0000
-Message-ID: <59269.r225031177@nixpkgs.nixlore.dev>
-In-Reply-To: <59269@nixpkgs.nixlore.dev>
-References: <59269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brook: init at 20190401
+Date: Wed, 10 Apr 2019 15:06:36 +0000
+Message-ID: <59201.rc274010702@nixpkgs.nixlore.dev>
+In-Reply-To: <59201.rc274002986@nixpkgs.nixlore.dev>
+References: <59201@nixpkgs.nixlore.dev> <59201.rc274002986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59269#pullrequestreview-225031177
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59201#discussion_r274010702
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/networking/brook/default.nix b/pkgs/tools/networking/brook/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +
+> +  goDeps = ./deps.nix;
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage = https://github.com/txthinking/brook;
+> +    description = "A cross-platform Proxy/VPN software";
+> +    license = with licenses; [ gpl3 ];
+> +    platforms = with platforms; [ linux ];
 
-From the diff, this looks good to me. Cannot test though.
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Thanks for the review!
+I am sorry for writing `platforms = with platforms; [ linux ];`.
