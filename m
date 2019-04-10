@@ -1,37 +1,32 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] repology: fix homepage for a few packages - nothing else
-Date: Wed, 10 Apr 2019 13:34:05 +0000
-Message-ID: <59265@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] puddletag: fix homepage
+Date: Wed, 10 Apr 2019 13:34:06 +0000
+Message-ID: <59265.patch.64283f8add21@nixpkgs.nixlore.dev>
+In-Reply-To: <59265@nixpkgs.nixlore.dev>
+References: <59265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59265/commits/64283f8add21ee06086fd650cfa3b081b4ab8353
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-repology was showing a few errors for packages I maintain - think of it as spring cleaning.
-
-No other changes.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/puddletag/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59265
-base-commit: 08d9cf7ad46dde32cc1dbe9b95d7ed43ef3a2faf
+diff --git a/pkgs/applications/audio/puddletag/default.nix b/pkgs/applications/audio/puddletag/default.nix
+index 915d7fcbd98b..3a6cd298557f 100644
+--- a/pkgs/applications/audio/puddletag/default.nix
++++ b/pkgs/applications/audio/puddletag/default.nix
+@@ -28,8 +28,8 @@ python2Packages.buildPythonApplication rec {
+   dontStrip = true;  # we are not generating any binaries
+ 
+   meta = with stdenv.lib; {
+-    homepage    = https://puddletag.net;
+     description = "An audio tag editor similar to the Windows program, Mp3tag";
++    homepage    = https://docs.puddletag.net;
+     license     = licenses.gpl3;
+     maintainers = with maintainers; [ peterhoeg ];
+     platforms   = platforms.linux;
