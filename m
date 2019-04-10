@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VirtualBox cannot access OpenGL with Nvidia Drivers as Normal User
-Date: Tue, 09 Apr 2019 20:51:31 +0000
-Message-ID: <22760.c481430736@nixpkgs.nixlore.dev>
-In-Reply-To: <22760@nixpkgs.nixlore.dev>
-References: <22760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] freeipa: init at 4.4.3
+Date: Wed, 10 Apr 2019 10:44:50 +0000
+Message-ID: <22789.c481639545@nixpkgs.nixlore.dev>
+In-Reply-To: <22789@nixpkgs.nixlore.dev>
+References: <22789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22760#issuecomment-481430736
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22789#issuecomment-481639545
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@abbradar @vcunat from my understanding, mesa in nixpkgs should support GLVND by now - however, 3d acceleration still seems to be broken, regardless of whether hardening is enabled or not. Any ideas?
+I, too, am interested here. Anything I can assist with?
