@@ -1,32 +1,36 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "Lily Ballard" <lily@sb.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cocoapods-beta: init at 1.7.0.beta.3
-Date: Wed, 10 Apr 2019 05:17:08 +0000
-Message-ID: <59252@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Make gemdir optional for bundlerApp
+Date: Wed, 10 Apr 2019 05:17:09 +0000
+Message-ID: <59252.patch.8e9796cae268@nixpkgs.nixlore.dev>
+In-Reply-To: <59252@nixpkgs.nixlore.dev>
+References: <59252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59252/commits/8e9796cae268eb66a64dd875f5ab2c254034a18c
 X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-cocoapods-beta is an alternative attribute for the cocoapods package that provides the latest beta instead of the stable version.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Like `bundlerEnv`, the `gemdir` parameter to `bundlerApp` can be omitted
+if all 3 of `gemfile`, `lockfile`, and `gemset` are provided.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/59252
-base-commit: d26027792812fbfad4d0f451b5f47fdabf7fdeb9
+ pkgs/development/ruby-modules/bundler-app/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/ruby-modules/bundler-app/default.nix b/pkgs/development/ruby-modules/bundler-app/default.nix
+index d0ad56538b94..a269e7195644 100644
+--- a/pkgs/development/ruby-modules/bundler-app/default.nix
++++ b/pkgs/development/ruby-modules/bundler-app/default.nix
+@@ -12,8 +12,9 @@
+ {
+   # use the name of the name in question; its version will be picked up from the gemset
+   pname
+-  # gemdir is the location of the Gemfile{,.lock} and gemset.nix; usually ./.
+-, gemdir
++  # Gemdir is the location of the Gemfile{,.lock} and gemset.nix; usually ./.
++  # This is required unless gemfile, lockfile, and gemset are all provided
++, gemdir ? null
+   # Exes is the list of executables provided by the gems in the Gemfile
+ , exes ? []
+   # Scripts are ruby programs depend on gems in the Gemfile (e.g. scripts/rails)
