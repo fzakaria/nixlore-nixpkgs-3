@@ -1,12 +1,12 @@
 From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Emacs packages update: 2019-04-08
-Date: Wed, 10 Apr 2019 00:07:17 +0000
-Message-ID: <59153.rc273749239@nixpkgs.nixlore.dev>
+Date: Wed, 10 Apr 2019 00:28:03 +0000
+Message-ID: <59153.rc273752447@nixpkgs.nixlore.dev>
 In-Reply-To: <59153.rc272958787@nixpkgs.nixlore.dev>
 References: <59153@nixpkgs.nixlore.dev> <59153.rc272958787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59153#discussion_r273749239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59153#discussion_r273752447
 X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,13 @@ Content-Transfer-Encoding: 8bit
 > -        }).overrideAttrs (attrs: {
 > +        super.magit.overrideAttrs (attrs: {
 
-Regular emacsPackages then, sorry.
+Hm, can't reproduce it with a clean config
+```
+#!/bin/sh
 
-Here is a [before](https://github.com/bendlas/nixos-config/blob/e8b9d435bda3d95110df14f93498a2c9c92ba47f/emacs.nix) and [after](https://github.com/bendlas/nixos-config/blob/e2032ec30b6e23300837c3ace04882f53f80a3dd/emacs.nix) of my emacs config.
-
-Without `magit-popup`, it fails. I'm on `magit-20190405.1004`
+nix-shell --pure -p git "
+  with import ./. { config = { }; };
+  emacsWithPackages (epkgs: [ epkgs.magit ])
+" --run "HOME=/tmp emacs"
+```
+so it's probably fine. I'll check back, if it's something we can fix ...
