@@ -1,23 +1,17 @@
-From: "iwinux" <iwinux@users.noreply.github.com>
+From: "tbenst" <tbenst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim-remote: use buildPythonApplication
-Date: Wed, 10 Apr 2019 03:03:08 +0000
-Message-ID: <54717.c481514992@nixpkgs.nixlore.dev>
-In-Reply-To: <54717@nixpkgs.nixlore.dev>
-References: <54717@nixpkgs.nixlore.dev>
+Subject: Re: Julia 1.0 fails to build
+Date: Wed, 10 Apr 2019 17:28:21 +0000
+Message-ID: <54634.c481785619@nixpkgs.nixlore.dev>
+In-Reply-To: <54634@nixpkgs.nixlore.dev>
+References: <54634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54717#issuecomment-481514992
-X-GitHub-Login: iwinux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/54634#issuecomment-481785619
+X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 use case: a script that communicates with neovim via the `nvr` module.
+I'm having the same issue trying to build Arpack.jl*. Tried to fix by adding arpack to my FHS but no luck: https://gist.github.com/tbenst/8ad52ef739f7785380374582ab83f715. After a couple days of trying to get standard Julia packages working, I'm starting to think that Julia is allergic to NixOS :(
 
-My current workaround in overlays:
-
-```
-  neovim-remote-module = python3Packages.buildPythonPackage {
-    inherit (neovim-remote) pname version src propagatedBuildInputs meta;
-  };
-```
+* by build, I mean using julia_11 to enter a Julia console, type ‘]’ to enter Pkg shell, then ‘build Arpack’
