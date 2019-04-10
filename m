@@ -1,15 +1,21 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brook: init at 20190401
-Date: Wed, 10 Apr 2019 14:06:30 +0000
-Message-ID: <59201.c481705715@nixpkgs.nixlore.dev>
-In-Reply-To: <59201@nixpkgs.nixlore.dev>
-References: <59201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.papis: provide as a library too
+Date: Wed, 10 Apr 2019 14:07:25 +0000
+Message-ID: <59070.rc273979140@nixpkgs.nixlore.dev>
+In-Reply-To: <59070.patch.9cb25a99f158@nixpkgs.nixlore.dev>
+References: <59070@nixpkgs.nixlore.dev> <59070.patch.9cb25a99f158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59201#issuecomment-481705715
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59070#discussion_r273979140
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build fails on MacOS (although upstream says it's supported). Please either fix the darwin build (unfortunately I cannot help with that, don't have a Mac) or set  `platforms = platforms.linux;` until someone else does.
+> diff --git a/pkgs/development/python-modules/papis/default.nix b/pkgs/development/python-modules/papis/default.nix
+> @@ -2,7 +2,7 @@
+>  , python3, xdg_utils
+
+```suggestion
+, xdg_utils
+```
