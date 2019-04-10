@@ -1,15 +1,42 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flightgear & simgear: 2018.2.2 -> 2018.3.1
-Date: Wed, 10 Apr 2019 09:29:02 +0000
-Message-ID: <59236.merged.1554888542@nixpkgs.nixlore.dev>
-In-Reply-To: <59236@nixpkgs.nixlore.dev>
-References: <59236@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] Merge simple updates
+Date: Wed, 10 Apr 2019 09:29:34 +0000
+Message-ID: <59259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59236
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59259
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd2a342249ac0301b7f4b22db41b70d88985b1f3.
+Merges multiple PRs into one. I reviewed all of them. All of them are simple updates (as in "hash and sha update", modulo one "doCheck = false" removal).
+
+###### Motivation for this change
+
+* Closes #59236
+* Closes #59233
+* Closes #59220
+* Closes #59218
+* Closes #59248
+* Closes #59221
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59259
+base-commit: cd2a342249ac0301b7f4b22db41b70d88985b1f3
