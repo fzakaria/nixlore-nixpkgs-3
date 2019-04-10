@@ -1,32 +1,24 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "lightbulbjim" <lightbulbjim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Clang 8 fails to build on MacOS Mojave
-Date: Wed, 10 Apr 2019 21:39:39 +0000
-Message-ID: <59241.c481877559@nixpkgs.nixlore.dev>
-In-Reply-To: <59241@nixpkgs.nixlore.dev>
-References: <59241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crawl: 0.22.1 -> 0.23.2
+Date: Wed, 10 Apr 2019 21:45:38 +0000
+Message-ID: <59246.rc274177298@nixpkgs.nixlore.dev>
+In-Reply-To: <59246.rc273936444@nixpkgs.nixlore.dev>
+References: <59246@nixpkgs.nixlore.dev> <59246.rc273936444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59241#issuecomment-481877559
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59246#discussion_r274177298
+X-GitHub-Login: lightbulbjim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting, I wonder why it's not available in nixpkgs?
+> diff --git a/pkgs/games/crawl/default.nix b/pkgs/games/crawl/default.nix
+> @@ -1,17 +1,17 @@
+> -{ stdenv, lib, fetchFromGitHub, which, sqlite, lua5_1, perl, zlib, pkgconfig, ncurses
+> +{ stdenv, lib, fetchFromGitHub, which, sqlite, lua5_1, perl, python37, zlib, pkgconfig, ncurses, curl
 
-As for the error I get, it looks like `xray_fdr_logging.h` is trying to use a type that hasn't been defined yet, and then `xray_fdr_logging.cc` has a block that looks like
-```
-#if __MACH__
-#include <mach/clock.h>
-#include <mach/mach.h>
-enum clockid_t {
-    CLOCK_MONOTONIC = REALTIME_CLOCK,
-    CLOCK_REALTIME = REALTIME_CLOCK
-};
+I went with python37 to be a bit more explicit, but happy to use python3 if it's more idiomatic. Updated.
 
-int clock_gettime(clockid_t clock_id, struct timespec *ts) {
-    …
-}
-#endif
-```
-Given that this is defined in the `.cc` for `#if __MACH__` that suggests this expected to be defined already on non-Darwin platforms, and therefore not expected to be defined on Darwin, meaning `xray_fdr_logging.h` should fail to compile always. Which means I have no idea why you're not getting this same error.
+Oops, curl wasn't supposed to be in there. That was from some earlier testing. Removed.
+
+Thanks!
