@@ -1,25 +1,35 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepin.dde-dock: init at 4.9.8
-Date: Wed, 10 Apr 2019 04:06:42 +0000
-Message-ID: <59244.c481525150@nixpkgs.nixlore.dev>
-In-Reply-To: <59244@nixpkgs.nixlore.dev>
-References: <59244@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] deepin.udisks2-qt5: init at 0.0.1
+Date: Wed, 10 Apr 2019 04:07:42 +0000
+Message-ID: <59247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59244#issuecomment-481525150
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59247
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So at a glance there is a plugins system that wants to load them from a directory
-```
-/usr/lib/dde-dock/plugins/
-```
+###### Motivation for this change
 
-I think two most popular things to do in nixpkgs for this kind of thing are
-1. have it load from directory `/run/current-system/sw/lib/dde-dock/plugins`
-2. load a directory from the value of an environment variable
-    I've used this one in practice
+Add [udisks2-qt5](https://github.com/linuxdeepin/udisks2-qt5), UDisks2 D-Bus interfaces binding for Qt5.
 
-And possibly some others that I haven't thought of.
+About packaging deepin for NixOS: https://github.com/NixOS/nixpkgs/issues/59023
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59247
+base-commit: 2b377504e784d5b5ea27d99fb8c2fb8a108bec6a
