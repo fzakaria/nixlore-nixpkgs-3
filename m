@@ -1,93 +1,44 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] linux_beagleboard: remove
-Date: Wed, 10 Apr 2019 00:32:35 +0000
-Message-ID: <59238.patch.88d4e2e51bde@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] gitlab module: fix config handling
+Date: Wed, 10 Apr 2019 00:32:36 +0000
+Message-ID: <59238.patch.1b5403885c1e@nixpkgs.nixlore.dev>
 In-Reply-To: <59238@nixpkgs.nixlore.dev>
 References: <59238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59238/commits/88d4e2e51bde107456990e5a1a8072b97978f3b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59238/commits/1b5403885c1e6e1c268ee9f1687b8e9c53d33aae
 X-GitHub-Login: melazyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package is out-of-date and has no maintainer.
-It should be now possible to just mainline kernel.
-Support for that could be added by copying the right dtb file in our linux_rpi kernel.
-I do not have the hardware to test this.
-
-cc @dezgeg @dhess
 ---
- .../linux/kernel/linux-beagleboard.nix        | 34 -------------------
- pkgs/top-level/all-packages.nix               |  9 -----
- 2 files changed, 43 deletions(-)
- delete mode 100644 pkgs/os-specific/linux/kernel/linux-beagleboard.nix
+ nixos/modules/services/misc/gitlab.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-beagleboard.nix b/pkgs/os-specific/linux/kernel/linux-beagleboard.nix
-deleted file mode 100644
-index e98104f11ca9..000000000000
---- a/pkgs/os-specific/linux/kernel/linux-beagleboard.nix
-+++ /dev/null
-@@ -1,34 +0,0 @@
--{ stdenv, buildPackages, fetchFromGitHub, perl, buildLinux, ubootTools, dtc, ... } @ args:
+diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+index ce1cb6ad37f2..aa72cda70453 100644
+--- a/nixos/modules/services/misc/gitlab.nix
++++ b/nixos/modules/services/misc/gitlab.nix
+@@ -552,10 +552,9 @@ in {
+         gnupg
+       ];
+       preStart = ''
+-        ${pkgs.openssl}/bin/openssl rand -hex 32 > ${cfg.statePath}/config/gitlab_shell_secret
 -
--let
--  modDirVersion = "4.14.12";
--  tag = "r23";
--in
--stdenv.lib.overrideDerivation (buildLinux (args // rec {
--  version = "${modDirVersion}-ti-${tag}";
--  inherit modDirVersion;
--
--  src = fetchFromGitHub {
--    owner = "beagleboard";
--    repo = "linux";
--    rev = "${version}";
--    sha256 = "07hdv2h12gsgafxsqqr7b0fir10rv9k66riklpjba2cg6x0p2nr4";
--  };
--
--  kernelPatches = args.kernelPatches;
--
--  features = {
--    efiBootStub = false;
--  } // (args.features or {});
--
--  extraMeta.hydraPlatforms = [ "armv7l-linux" ];
--} // (args.argsOverride or {}))) (oldAttrs: {
--
--  # This kernel will run mkuboot.sh.
--  postPatch = ''
--    patchShebangs scripts/
--  '';
--
--  nativeBuildInputs = oldAttrs.nativeBuildInputs ++ [ dtc ubootTools ];
--
--})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d647840fc18d..6bdb2be44800 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14212,14 +14212,6 @@ with pkgs;
+         cp -rf ${cfg.packages.gitlab}/share/gitlab/db/* ${cfg.statePath}/db
+-        cp -rf ${cfg.packages.gitlab}/share/gitlab/config.dist/* ${cfg.statePath}/config
++        rm -rf ${cfg.statePath}/config
++        mkdir ${cfg.statePath}/config
+         if [ -e ${cfg.statePath}/lib ]; then
+           rm ${cfg.statePath}/lib
+         fi
+@@ -569,6 +568,8 @@ in {
+           ln -sf ${smtpSettings} ${cfg.statePath}/config/initializers/smtp_settings.rb
+         ''}
+         cp ${cfg.packages.gitlab}/share/gitlab/VERSION ${cfg.statePath}/VERSION
++        cp -rf ${cfg.packages.gitlab}/share/gitlab/config.dist/* ${cfg.statePath}/config
++        ${pkgs.openssl}/bin/openssl rand -hex 32 > ${cfg.statePath}/config/gitlab_shell_secret
  
-   klibcShrunk = lowPrio (callPackage ../os-specific/linux/klibc/shrunk.nix { });
- 
--  linux_beagleboard = callPackage ../os-specific/linux/kernel/linux-beagleboard.nix {
--    kernelPatches =
--      [ kernelPatches.bridge_stp_helper
--        kernelPatches.cpu-cgroup-v2."4.11"
--        kernelPatches.modinst_arg_list_too_long
--      ];
--  };
--
-   linux_mptcp = linux_mptcp_94;
-   linux_mptcp_94 = callPackage ../os-specific/linux/kernel/linux-mptcp.nix {
-     kernelPatches =
-@@ -14510,7 +14502,6 @@ with pkgs;
-   linux_latest = linuxPackages_latest.kernel;
- 
-   # Build the kernel modules for the some of the kernels.
--  linuxPackages_beagleboard = linuxPackagesFor pkgs.linux_beagleboard;
-   linuxPackages_mptcp = linuxPackagesFor pkgs.linux_mptcp;
-   linuxPackages_rpi = linuxPackagesFor pkgs.linux_rpi;
-   linuxPackages_4_4 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_4_4);
+         # JSON is a subset of YAML
+         ln -sf ${pkgs.writeText "gitlab.yml" (builtins.toJSON gitlabConfig)} ${cfg.statePath}/config/gitlab.yml
