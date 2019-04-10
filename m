@@ -1,23 +1,37 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netbsd.mkDerivation: fix darwin build
-Date: Wed, 10 Apr 2019 22:17:17 +0000
-Message-ID: <59278.rc274185800@nixpkgs.nixlore.dev>
-In-Reply-To: <59278.rc274174415@nixpkgs.nixlore.dev>
-References: <59278@nixpkgs.nixlore.dev> <59278.rc274174415@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] afl-qemu: remove unnecessary build dependencies
+Date: Wed, 10 Apr 2019 22:20:55 +0000
+Message-ID: <59286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59278#discussion_r274185800
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59286
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/bsd/netbsd/default.nix b/pkgs/os-specific/bsd/netbsd/default.nix
-> @@ -51,7 +51,7 @@ let
->  
->      AR = "${stdenv'.cc.targetPrefix or ""}ar";
->      CC = "${stdenv'.cc.targetPrefix or ""}cc";
-> -    CPP = if (stdenv'.cc.isClang or false) then "clang-cpp" else "cpp";
-> +    CPP = "${stdenv'.cc.targetPrefix or ""}cpp";
+###### Motivation for this change
 
-I don't know much about cross stuff, but I think cpp knows about the target to be able to define macros like `__i386__` and such (e.g. https://github.com/openbsd/src/blob/master/libexec/tradcpp/config.h)
+This simply removes all the unnecessary build dependencies for the afl-patched qemu. It looks like it was initially a copy of the regular qemu package, but afl only uses qemu in a very minimal manner (e.g. it doesn't even use system mode). So I trimmed this down to what seems to be the bare minimum with a process of trial and error.
+
+Also added myself to the maintainers list for `afl` as I've tinkered with this package quite a bit now.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59286
+base-commit: 38ae3fe584e4ffcc99fe1d8cc607646e984d72c4
