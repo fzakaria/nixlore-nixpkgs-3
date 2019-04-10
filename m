@@ -1,19 +1,20 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "tiberiusf" <tiberiusf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lightdm can't start a GNOME wayland session
-Date: Wed, 10 Apr 2019 02:29:41 +0000
-Message-ID: <56342.c481509259@nixpkgs.nixlore.dev>
-In-Reply-To: <56342@nixpkgs.nixlore.dev>
-References: <56342@nixpkgs.nixlore.dev>
+Subject: Re: go 1.11 fails with crypto/x509 and cgo
+Date: Wed, 10 Apr 2019 15:26:30 +0000
+Message-ID: <56348.c481738341@nixpkgs.nixlore.dev>
+In-Reply-To: <56348@nixpkgs.nixlore.dev>
+References: <56348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56342#issuecomment-481509259
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56348#issuecomment-481738341
+X-GitHub-Login: tiberiusf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, there's some behind the scenes stuff being done depending on where the desktop files reside (ie. `wayland-sesisons/` vs. `xsessions/`)
+*Later edit*: By changing `$PATH` my coworker ended up using the `1.12` version installed through Brew instead of the `NixOS` version, so you can probably disregard what I wrote below.
 
-> GDM still runs the X session for both in NixOS
+---
 
-Works here. `nixos-18.09` doesn't have gnome wayland support, that might be what you're seeing. Otherwise    I would double check that `services.xserver.displayManager.gdm.wayland` is `true` (should be by default). There might be some hardware thing too (eg. nvidia card with the proprietary drivers, don't think we support that yet).
+Someone ran into this at work (also `1.11` on OS X)... this is what fixed it for him:
+> Changing `$PATH` so that `/usr/local/bin/` comes before `$HOME/.nix-profile/bin`
