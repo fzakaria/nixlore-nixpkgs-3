@@ -1,19 +1,16 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] alertmanager: 0.15.3 -> 0.16.2
-Date: Wed, 10 Apr 2019 14:23:32 +0000
-Message-ID: <59264.r225004825@nixpkgs.nixlore.dev>
-In-Reply-To: <59264@nixpkgs.nixlore.dev>
-References: <59264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] tahoe-lafs: clean up inputs
+Date: Wed, 10 Apr 2019 14:25:43 +0000
+Message-ID: <59231.c481713285@nixpkgs.nixlore.dev>
+In-Reply-To: <59231@nixpkgs.nixlore.dev>
+References: <59231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59264#pullrequestreview-225004825
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59231#issuecomment-481713285
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-None-trivial update, but from what I see this looks good.
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Tahoe-lafs seems to build fine on the aarch64 Hydra machine: https://hydra.nixos.org/build/91870347
+You're sure this change is needed?
