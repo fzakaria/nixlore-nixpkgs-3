@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aragorn: init at 1.2.38
-Date: Wed, 10 Apr 2019 03:16:10 +0000
-Message-ID: <58354.r224743210@nixpkgs.nixlore.dev>
-In-Reply-To: <58354@nixpkgs.nixlore.dev>
-References: <58354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Static proot, wafHook cross compilation
+Date: Wed, 10 Apr 2019 05:48:55 +0000
+Message-ID: <58504.c481542933@nixpkgs.nixlore.dev>
+In-Reply-To: <58504@nixpkgs.nixlore.dev>
+References: <58504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58354#pullrequestreview-224743210
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58504#issuecomment-481542933
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@symphorien I pushed a commit to do this. Feel free to drop it if it's not helpful!
