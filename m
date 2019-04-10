@@ -1,29 +1,34 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "sheeldotme" <sheeldotme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] nixos/mautrix-whatsapp: init module Matrix<->WhatsApp Bridge
-Date: Wed, 10 Apr 2019 23:10:40 +0000
-Message-ID: <59211.rc274200776@nixpkgs.nixlore.dev>
-In-Reply-To: <59211.rc273596071@nixpkgs.nixlore.dev>
-References: <59211@nixpkgs.nixlore.dev> <59211.rc273596071@nixpkgs.nixlore.dev>
+Subject: sh: ps: command not found on darwin
+Date: Wed, 10 Apr 2019 23:21:42 +0000
+Message-ID: <59289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59211#discussion_r274200776
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59289
+X-GitHub-Login: sheeldotme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/mautrix-whatsapp.nix b/nixos/modules/services/misc/mautrix-whatsapp.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +        Whether to enable mautrix-whatsapp, a puppeting bridge between Matrix and WhatsApp.
-> +
-> +        See <link xlink:href="https://github.com/tulir/mautrix-whatsapp/wiki/Bridge-setup">here</link> for documentation.
-> +     '';
-> +    };
-> +
-> +    config = mkOption {
-> +      type = types.lines;
+## Issue description
 
-I have to admit that until now I've simply included some config files in a `mautrix-whatsapp.service`. I guess that there's no standardized approach to include/merge multiple yaml files.
+`sh: ps: command not found` when using CMake derivation.  Possible regression of: https://github.com/NixOS/nixpkgs/issues/2561
 
-Unfortunately I can't think of a better solution right now, so I guess that the best approach is to request such a feature at upstream (and probably create a patch for this).
+### Steps to reproduce
+
+`git clone https://github.com/sheeldotme/reproduction-nix-59289.git`
+`cd reproduction-nix-59289`
+`nix-build`
+
+## Technical details
+
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 18.5.0, macOS 10.14.4`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.2.1`
+ - channels(sheelpatel): `"nixpkgs-19.09pre174594.0c0954781e2"`
+ - nixpkgs: `/Users/sheelpatel/.nix-defexpr/channels/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/59289
