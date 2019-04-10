@@ -1,18 +1,37 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] tahoe-lafs: clean up inputs
-Date: Wed, 10 Apr 2019 14:59:19 +0000
-Message-ID: <59231.c481727213@nixpkgs.nixlore.dev>
-In-Reply-To: <59231@nixpkgs.nixlore.dev>
-References: <59231@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "spotify: 1.0.96.181.gf6bc1b6b-12 -> 1.1.0.237.g378f6f25-11"
+Date: Wed, 10 Apr 2019 15:00:18 +0000
+Message-ID: <59269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59231#issuecomment-481727213
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59269
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could that make some difference?
+This reverts commit ea87db215304c948484023f3a3be330d26c24650.
 
-I wouldn't think so. I suggest you run `nix-build -A tahoe-lafs` and check if that works.
-Which git revision of nixpkgs are you using?
+See #57800
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59269
+base-commit: da3ad842c2fe568d64493d1596579b1bd57b63cc
