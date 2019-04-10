@@ -1,15 +1,15 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] alertmanager: 0.15.3 -> 0.16.2
-Date: Wed, 10 Apr 2019 14:45:19 +0000
-Message-ID: <59264.merged.1554907519@nixpkgs.nixlore.dev>
-In-Reply-To: <59264@nixpkgs.nixlore.dev>
-References: <59264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper: make machine configuration configurable
+Date: Wed, 10 Apr 2019 14:46:01 +0000
+Message-ID: <59225.c481721510@nixpkgs.nixlore.dev>
+In-Reply-To: <59225@nixpkgs.nixlore.dev>
+References: <59225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59264
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59225#issuecomment-481721510
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 08d9cf7ad46dde32cc1dbe9b95d7ed43ef3a2faf.
+@matthewbauer perhaps we could make a single list go in the file, rather than a bunch of `>>` statements. That would solve @volth's need for arbitrary `extraFlags`.
