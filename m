@@ -1,21 +1,17 @@
-From: "exarkun" <exarkun@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] tahoe-lafs: clean up inputs
-Date: Wed, 10 Apr 2019 16:48:57 +0000
-Message-ID: <59231.c481771243@nixpkgs.nixlore.dev>
-In-Reply-To: <59231@nixpkgs.nixlore.dev>
-References: <59231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prometheus/alertmanager: use DynamicUser instead of nobody
+Date: Wed, 10 Apr 2019 16:50:20 +0000
+Message-ID: <59270.r225094550@nixpkgs.nixlore.dev>
+In-Reply-To: <59270@nixpkgs.nixlore.dev>
+References: <59270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59231#issuecomment-481771243
-X-GitHub-Login: exarkun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59270#pullrequestreview-225094550
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Which git revision of nixpkgs are you using?
+Approved.
 
-Using nixpkgs-unstable channel.  This seems to be at 19.09pre174594.0c0954781e2
-
-> I wouldn't think so. I suggest you run `nix-build -A tahoe-lafs` and check if that works.
-
-I got a checkout of nixpkgs and ran this.  It succeeds just by fetching from the binary cache.  Not sure how to force it to try actually building locally.
+Reviewed-by: arianvp <arianvp@users.noreply.github.com>
