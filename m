@@ -1,23 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tahoe-lafs: 1.13.0 -> unstable-2019-04-08
-Date: Wed, 10 Apr 2019 13:41:55 +0000
-Message-ID: <59258.rc273965118@nixpkgs.nixlore.dev>
-In-Reply-To: <59258.patch.def4f044c93c@nixpkgs.nixlore.dev>
-References: <59258@nixpkgs.nixlore.dev> <59258.patch.def4f044c93c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] repology: fix homepage for a few packages - nothing else
+Date: Wed, 10 Apr 2019 13:42:16 +0000
+Message-ID: <59265.c481695972@nixpkgs.nixlore.dev>
+In-Reply-To: <59265@nixpkgs.nixlore.dev>
+References: <59265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59258#discussion_r273965118
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59265#issuecomment-481695972
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/txaio/default.nix b/pkgs/development/python-modules/txaio/default.nix
-> @@ -18,7 +18,7 @@ buildPythonPackage rec {
->    '';
->  
->    # Needs some fixing for 3.7
-> -  doCheck = !isPy37;
-> +  doCheck = !isPy3k;
-
-Why did you change this?
+@GrahamcOfBorg build puddletag krename anydesk broadlink-cli
