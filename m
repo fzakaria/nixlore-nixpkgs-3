@@ -1,54 +1,29 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: glibc.static breaks gcc
-Date: Wed, 10 Apr 2019 14:01:27 +0000
-Message-ID: <59267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.nltk: 3.2.5 -> 3.4
+Date: Wed, 10 Apr 2019 14:03:57 +0000
+Message-ID: <59204.rc273977352@nixpkgs.nixlore.dev>
+In-Reply-To: <59204.patch.6dee8a1dee39@nixpkgs.nixlore.dev>
+References: <59204@nixpkgs.nixlore.dev> <59204.patch.6dee8a1dee39@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59267
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59204#discussion_r273977352
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/development/python-modules/nltk/default.nix b/pkgs/development/python-modules/nltk/default.nix
+> @@ -1,15 +1,16 @@
+> [...]
+> +, singledispatch }:
+>  
+>  buildPythonPackage rec {
+> -  version = "3.2.5";
+> +  version = "3.4";
+>    pname = "nltk";
+>  
+>    src = fetchurl {
 
-having `glibc.static` in buildInputs produces broken binaries if gcc is called without -static
-calling the binary results in a segfault:
+```suggestion
+  src = fetchPypi {
 ```
-segmentation fault  /nix/store/bdgyzm53lbslwfx4q41n3wni3m63hlij-test
-```
-
-### Steps to reproduce
-
-```
-{ pkgs }: let
-
-  hello_c = pkgs.writeText "hello.c" ''
-    int main() {
-      return 0;
-    }
-  '';
-
-in pkgs.stdenv.mkDerivation {
-  name = "test";
-  buildInputs = with pkgs; [ glibc.static gcc ];
-  phases = [ "buildPhase" ];
-  buildPhase = ''
-    gcc ${hello_c} -o $out
-    $out
-  '';
-}
-```
-
-## Technical details
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.34, stockholm/NixOS, 19.04.git.2dbdf0185-dirty@mors/19.03.git.67bc63f (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2`
- - channels(root): `""`
- - channels(lass): `""`
- - nixpkgs: `/var/src/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/59267
