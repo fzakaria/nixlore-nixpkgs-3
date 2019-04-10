@@ -1,40 +1,51 @@
-From: "jonafato" <jonafato@users.noreply.github.com>
+From: "Jon Banafato" <jon@jonafato.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnomeExtensions.appindicator: 23.1 -> 28
-Date: Wed, 10 Apr 2019 00:47:39 +0000
-Message-ID: <59239@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnomeExtensions.appindicator: 23.1 -> 28
+Date: Wed, 10 Apr 2019 00:47:40 +0000
+Message-ID: <59239.patch.daed3c9b6579@nixpkgs.nixlore.dev>
+In-Reply-To: <59239@nixpkgs.nixlore.dev>
+References: <59239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59239/commits/daed3c9b6579644fc910e079b07e738b65033332
 X-GitHub-Login: jonafato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
 Update the GNOME appindicator support extension to the latest version.
 See the GitHub page for the full changelog:
 https://github.com/ubuntu/gnome-shell-extension-appindicator/compare/v23...v28
-
-Targeting `staging` with this PR until GNOME 3.32 lands in `master`.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/desktops/gnome-3/extensions/appindicator/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59239
-base-commit: 582c8c5c517085ca95692c77f0af53beb24b4016
+diff --git a/pkgs/desktops/gnome-3/extensions/appindicator/default.nix b/pkgs/desktops/gnome-3/extensions/appindicator/default.nix
+index 834cc7e02833..d8180096d2f0 100644
+--- a/pkgs/desktops/gnome-3/extensions/appindicator/default.nix
++++ b/pkgs/desktops/gnome-3/extensions/appindicator/default.nix
+@@ -1,14 +1,14 @@
+-{ stdenv, fetchFromGitHub }:
++{ stdenv, fetchFromGitHub, gnome3 }:
+ 
+ stdenv.mkDerivation rec {
+   name = "gnome-shell-extension-appindicator-${version}";
+-  version = "23.1";
++  version = "28";
+ 
+   src = fetchFromGitHub {
+     owner = "Ubuntu";
+     repo = "gnome-shell-extension-appindicator";
+     rev = "v${version}";
+-    sha256 = "1v10jdncb9d5f5i0yzir20km4zvsb6ql7p8mv8w9ihw318rzh3qv";
++    sha256 = "03sgb2xkb4lzp8pbb7g56q29y1r764qzpc0j4d4m1gi0sb39sxrl";
+   };
+ 
+   # This package has a Makefile, but it's used for building a zip for
+@@ -28,6 +28,7 @@ stdenv.mkDerivation rec {
+     description = "AppIndicator/KStatusNotifierItem support for GNOME Shell";
+     license = licenses.gpl2Plus;
+     maintainers = with maintainers; [ jonafato ];
++    platforms = gnome3.gnome-shell.meta.platforms;
+     homepage = https://github.com/Ubuntu/gnome-shell-extension-appindicator;
+   };
+ }
