@@ -1,15 +1,18 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "lePerdu" <lePerdu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] demoit: init at unstable-2019-03-29
-Date: Wed, 10 Apr 2019 19:00:05 +0000
-Message-ID: <56234.merged.1554922805@nixpkgs.nixlore.dev>
-In-Reply-To: <56234@nixpkgs.nixlore.dev>
-References: <56234@nixpkgs.nixlore.dev>
+Subject: Re: lightdm can't start a GNOME wayland session
+Date: Wed, 10 Apr 2019 23:04:35 +0000
+Message-ID: <56342.c481899840@nixpkgs.nixlore.dev>
+In-Reply-To: <56342@nixpkgs.nixlore.dev>
+References: <56342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56234
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56342#issuecomment-481899840
+X-GitHub-Login: lePerdu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 29f54684e9e0758597e77617c534e66cf6c6759e.
+I'm on the `nixos-unstable` channel and can start the GNOME wayland session manually with
+```
+env XDG_SESSION_TYPE=wayland dbus-run-session /nix/store/...gnome-session-3.28.1/bin/gnome-session
+```
