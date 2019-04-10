@@ -1,15 +1,27 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "jacereda" <jacereda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lolcat: 99.9.19 -> 99.9.96
-Date: Wed, 10 Apr 2019 20:00:58 +0000
-Message-ID: <59271.merged.1554926458@nixpkgs.nixlore.dev>
-In-Reply-To: <59271@nixpkgs.nixlore.dev>
-References: <59271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lobster: init
+Date: Wed, 10 Apr 2019 20:04:44 +0000
+Message-ID: <59128.rc274134167@nixpkgs.nixlore.dev>
+In-Reply-To: <59128.rc273912298@nixpkgs.nixlore.dev>
+References: <59128@nixpkgs.nixlore.dev> <59128.rc273912298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59271
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59128#discussion_r274134167
+X-GitHub-Login: jacereda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f9084464b93adc0f831eabe7b6c52aae7bbafb3.
+> diff --git a/pkgs/development/interpreters/lobster/default.nix b/pkgs/development/interpreters/lobster/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +      cp -R $src/lobster/$i $out/share/lobster
+> +    done
+> +  '';
+> +  enableParallelBuilding = true;
+> +  meta = {
+> +    homepage="http://strlen.com/lobster";
+> +    description = "The Lobster programming language";
+> +    license = stdenv.lib.licenses.asl20 ;
+
+https://github.com/aardappel/lobster/issues/36
