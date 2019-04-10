@@ -1,24 +1,17 @@
-From: "lightbulbjim" <lightbulbjim@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crawl: 0.22.1 -> 0.23.2
-Date: Wed, 10 Apr 2019 21:45:38 +0000
-Message-ID: <59246.rc274177298@nixpkgs.nixlore.dev>
-In-Reply-To: <59246.rc273936444@nixpkgs.nixlore.dev>
-References: <59246@nixpkgs.nixlore.dev> <59246.rc273936444@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [18.09] flashplayer: 32.0.0.142 -> 32.0.0.171
+Date: Wed, 10 Apr 2019 21:47:27 +0000
+Message-ID: <59282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59246#discussion_r274177298
-X-GitHub-Login: lightbulbjim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59282
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/crawl/default.nix b/pkgs/games/crawl/default.nix
-> @@ -1,17 +1,17 @@
-> -{ stdenv, lib, fetchFromGitHub, which, sqlite, lua5_1, perl, zlib, pkgconfig, ncurses
-> +{ stdenv, lib, fetchFromGitHub, which, sqlite, lua5_1, perl, python37, zlib, pkgconfig, ncurses, curl
+(cherry picked from commit 3eb4e958b43328d2586784a2f49d179a80b6692f)
 
-I went with python37 to be a bit more explicit, but happy to use python3 if it's more idiomatic. Updated.
-
-Oops, curl wasn't supposed to be in there. That was from some earlier testing. Removed.
-
-Thanks!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59282
+base-commit: ed436a6923949024f2d9c55d496920a5071eda17
