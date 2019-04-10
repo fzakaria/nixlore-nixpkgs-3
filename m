@@ -1,35 +1,35 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: =?utf-8?q?Th=C3=A9o_Zimmermann?= <theo.zimmermann@univ-paris-diderot.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dune: 1.8.2 -> 1.9.0
-Date: Wed, 10 Apr 2019 12:42:59 +0000
-Message-ID: <59263@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dune: 1.8.2 -> 1.9.0
+Date: Wed, 10 Apr 2019 12:43:00 +0000
+Message-ID: <59263.patch.fdcce208abf3@nixpkgs.nixlore.dev>
+In-Reply-To: <59263@nixpkgs.nixlore.dev>
+References: <59263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59263/commits/fdcce208abf319801777efa711b5b8e2e1b2e91a
 X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Package update. Personal motivation: Dune 1.9.0 introduces Coq support.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/ocaml/dune/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59263
-base-commit: 180aa21259b666c6b7850aee00c5871c89c0d939
+diff --git a/pkgs/development/tools/ocaml/dune/default.nix b/pkgs/development/tools/ocaml/dune/default.nix
+index 80aeb17bef31..9ea595da3344 100644
+--- a/pkgs/development/tools/ocaml/dune/default.nix
++++ b/pkgs/development/tools/ocaml/dune/default.nix
+@@ -2,10 +2,10 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "dune-${version}";
+-  version = "1.8.2";
++  version = "1.9.0";
+   src = fetchurl {
+     url = "https://github.com/ocaml/dune/releases/download/${version}/dune-${version}.tbz";
+-    sha256 = "1lbgnmzdgb3cp2k2wfhhm5zwlm6dbipab49lh308y2qmh1q6yk6a";
++    sha256 = "18j5afg54bww9az05wc7m5ixzvvq38wfnwq6ni09pi2n848m21ca";
+   };
+ 
+   buildInputs = [ ocaml findlib ];
