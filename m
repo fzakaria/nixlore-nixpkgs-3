@@ -1,15 +1,15 @@
-From: "DIzFer" <DIzFer@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam crashes if "Remember Password" is checked
-Date: Thu, 04 Apr 2019 08:03:23 +0000
-Message-ID: <34844.closed.1554365003@nixpkgs.nixlore.dev>
-In-Reply-To: <34844@nixpkgs.nixlore.dev>
-References: <34844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Nginx formatter
+Date: Wed, 10 Apr 2019 01:26:47 +0000
+Message-ID: <34985.c481497924@nixpkgs.nixlore.dev>
+In-Reply-To: <34985@nixpkgs.nixlore.dev>
+References: <34985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34844
-X-GitHub-Login: DIzFer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34985#issuecomment-481497924
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Maybe this should be closed as https://github.com/NixOS/nixpkgs/pull/57979 was merged?
