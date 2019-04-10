@@ -1,18 +1,27 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "Vskilet" <Vskilet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cocoapods-beta: init at 1.7.0.beta.3
-Date: Wed, 10 Apr 2019 20:28:59 +0000
-Message-ID: <59252.c481849581@nixpkgs.nixlore.dev>
-In-Reply-To: <59252@nixpkgs.nixlore.dev>
-References: <59252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] nixos/mautrix-whatsapp: init module Matrix<->WhatsApp Bridge
+Date: Wed, 10 Apr 2019 20:32:34 +0000
+Message-ID: <59211.rc274143546@nixpkgs.nixlore.dev>
+In-Reply-To: <59211.rc273595576@nixpkgs.nixlore.dev>
+References: <59211@nixpkgs.nixlore.dev> <59211.rc273595576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59252#issuecomment-481849581
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59211#discussion_r274143546
+X-GitHub-Login: Vskilet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've just updated this PR 2 with 2 changes:
+> diff --git a/nixos/modules/services/misc/mautrix-whatsapp.nix b/nixos/modules/services/misc/mautrix-whatsapp.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +        User = "mautrix-whatsapp";
+> +        WorkingDirectory = /var/lib/mautrix-whatsapp;
+> +        ExecStart = "${pkg.mautrix-whatsapp}/bin/mautrix-whatsapp -c ${pkgs.writeText "mwa-config.yaml" cfg.config}";
+> +        Restart = "on-failure";
+> +      };
+> +
+> +      users.users.mautrix-whatsapp = {
+> +        uid = config.ids.uids.mautrix-whatsapp;
 
-- Switched to `bundlerApp` so we stop linking our dependencies into the profile, and can get rid of the broken `sandbox-pod` executable.
-- Tweaked `bundlerApp` to make the `gemdir` parameter optional just like it is in `bundlerEnv`, as it's unnecessary if we're providing all 3 of `gemfile`, `lockfile`, and `gemset`.
+I already heard about DynamicUser but how can I implement this ? Some docs somewhere ? (I didn't found yet)
