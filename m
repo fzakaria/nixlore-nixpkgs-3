@@ -1,41 +1,29 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Emacs packages update: 2019-04-08
-Date: Wed, 10 Apr 2019 22:54:13 +0000
-Message-ID: <59153.rc274197277@nixpkgs.nixlore.dev>
-In-Reply-To: <59153.rc272958787@nixpkgs.nixlore.dev>
-References: <59153@nixpkgs.nixlore.dev> <59153.rc272958787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] nixos/mautrix-whatsapp: init module Matrix<->WhatsApp Bridge
+Date: Wed, 10 Apr 2019 23:10:40 +0000
+Message-ID: <59211.rc274200776@nixpkgs.nixlore.dev>
+In-Reply-To: <59211.rc273596071@nixpkgs.nixlore.dev>
+References: <59211@nixpkgs.nixlore.dev> <59211.rc273596071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59153#discussion_r274197277
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59211#discussion_r274200776
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs-modes/melpa-packages.nix b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
-> @@ -133,11 +133,7 @@ self:
+> diff --git a/nixos/modules/services/misc/mautrix-whatsapp.nix b/nixos/modules/services/misc/mautrix-whatsapp.nix
+> @@ -0,0 +1,48 @@
 > [...]
->  
->        magit =
-> -        (super.magit.override {
-> -          # version of magit-popup needs to match magit
-> -          # https://github.com/magit/magit/issues/3286
-> -          inherit (self.melpaPackages) magit-popup;
-> -        }).overrideAttrs (attrs: {
-> +        super.magit.overrideAttrs (attrs: {
+> +        Whether to enable mautrix-whatsapp, a puppeting bridge between Matrix and WhatsApp.
+> +
+> +        See <link xlink:href="https://github.com/tulir/mautrix-whatsapp/wiki/Bridge-setup">here</link> for documentation.
+> +     '';
+> +    };
+> +
+> +    config = mkOption {
+> +      type = types.lines;
 
-I believe this is an upstream issue.
+I have to admit that until now I've simply included some config files in a `mautrix-whatsapp.service`. I guess that there's no standardized approach to include/merge multiple yaml files.
 
-magithub neither declares `magit-popup` as a dependency nor `(require 'magit-popup)` directly but rather relies on magit to do this.
-And magit dropped `magit-popup` from dependencies now.
-
-You might be able to reproduce the issue without Nix infrastructure using package.el: install magit and magithub (magit-popup won't be installed and you'll get the same issue).
-
-If you need a workaround, simply pulling `magit-popup` into scope seems to fix the issue for me.
-i.e., the following works fine:
-```sh
-nix-shell --pure -p git "
-  with import ./. { config = { }; };
-  emacsWithPackages (epkgs: [ epkgs.magithub epkgs.magit-popup ])
-" --run "HOME=/tmp emacs"
-```
+Unfortunately I can't think of a better solution right now, so I guess that the best approach is to request such a feature at upstream (and probably create a patch for this).
