@@ -1,15 +1,15 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 64: flatpak-1.0.5: 1 advisory
-Date: Wed, 10 Apr 2019 10:55:59 +0000
-Message-ID: <58260.closed.1554893759@nixpkgs.nixlore.dev>
-In-Reply-To: <58260@nixpkgs.nixlore.dev>
-References: <58260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kodi: add Wayland support
+Date: Wed, 10 Apr 2019 11:25:06 +0000
+Message-ID: <58400.closed.1554895506@nixpkgs.nixlore.dev>
+In-Reply-To: <58400@nixpkgs.nixlore.dev>
+References: <58400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58260
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58400
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
