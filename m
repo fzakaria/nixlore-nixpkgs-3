@@ -1,37 +1,33 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Ken Micklas" <kmicklas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Get Android cross working again
-Date: Wed, 10 Apr 2019 05:32:20 +0000
-Message-ID: <59253@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] androidndk-pkgs: Fix cc-wrapper flags
+Date: Wed, 10 Apr 2019 05:32:21 +0000
+Message-ID: <59253.patch.f2bb67c8067e@nixpkgs.nixlore.dev>
+In-Reply-To: <59253@nixpkgs.nixlore.dev>
+References: <59253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59253/commits/f2bb67c8067e40d58630d628607674826fc98735
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be backported to 19.03
-
-Gets the android cross stuff working with the new ndk.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 5f4bf240f51124ffa19a5fa0ac48bf144768d9ff)
 ---
+ pkgs/development/androidndk-pkgs/androidndk-pkgs.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59253
-base-commit: 3463e6ad1793516edd7acecba70116c2d59571a2
+diff --git a/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix b/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
+index e43dacce6250..aa266eb97feb 100644
+--- a/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
++++ b/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
+@@ -100,8 +100,7 @@ rec {
+           $out/bin/${stdenv.targetPlatform.config}-c++ \
+           $out/bin/${stdenv.targetPlatform.config}-gcc \
+           $out/bin/${stdenv.targetPlatform.config}-g++ \
+-          -e '130i    extraBefore+=(-Wl,--fix-cortex-a8)' \
+-          -e 's|^(extraBefore=)\(\)$|\1(${builtins.toString flags})|'
++          -e 's|^(extraBefore=)\((.*)\)$|\1(\2 -Wl,--fix-cortex-a8 ${builtins.toString flags})|'
+       '')
+       # GCC 4.9 is the first relase with "-fstack-protector"
+       + lib.optionalString (lib.versionOlder targetInfo.gccVer "4.9") ''
