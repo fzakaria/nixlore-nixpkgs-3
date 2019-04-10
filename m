@@ -1,37 +1,55 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] afl-qemu: remove unnecessary build dependencies
-Date: Wed, 10 Apr 2019 22:20:55 +0000
-Message-ID: <59286@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] afl-qemu: remove unnecessary build dependencies: this is a minimal build of qemu
+Date: Wed, 10 Apr 2019 22:20:56 +0000
+Message-ID: <59286.patch.b401d8732985@nixpkgs.nixlore.dev>
+In-Reply-To: <59286@nixpkgs.nixlore.dev>
+References: <59286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59286/commits/b401d873298535ac53c012aa1cb9fa59301911ac
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This simply removes all the unnecessary build dependencies for the afl-patched qemu. It looks like it was initially a copy of the regular qemu package, but afl only uses qemu in a very minimal manner (e.g. it doesn't even use system mode). So I trimmed this down to what seems to be the bare minimum with a process of trial and error.
-
-Also added myself to the maintainers list for `afl` as I've tinkered with this package quite a bit now.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/afl/qemu.nix | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59286
-base-commit: 38ae3fe584e4ffcc99fe1d8cc607646e984d72c4
+diff --git a/pkgs/tools/security/afl/qemu.nix b/pkgs/tools/security/afl/qemu.nix
+index a007eb3913db..9e0f19361fb0 100644
+--- a/pkgs/tools/security/afl/qemu.nix
++++ b/pkgs/tools/security/afl/qemu.nix
+@@ -1,7 +1,5 @@
+-{ stdenv, fetchurl, afl, python2, zlib, pkgconfig, glib, ncurses, perl
+-, attr, libcap, vde2, texinfo, libuuid, flex, bison, lzo, snappy
+-, libaio, libcap_ng, gnutls, pixman, autoconf
+-, writeText
++{ stdenv, fetchurl, afl, python2, zlib, pkgconfig, glib, perl
++, texinfo, libuuid, flex, bison, pixman, autoconf
+ }:
+ 
+ with stdenv.lib;
+@@ -41,9 +39,8 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   buildInputs = [
+-    zlib glib pixman ncurses attr libcap
+-    vde2 libuuid lzo snappy libcap_ng gnutls
+-  ] ++ optionals (stdenv.isLinux) [ libaio ];
++    zlib glib pixman libuuid
++  ];
+ 
+   enableParallelBuilding = true;
+ 
+@@ -63,9 +60,9 @@ stdenv.mkDerivation rec {
+       "--disable-gtk"
+       "--disable-sdl"
+       "--disable-vnc"
++      "--disable-kvm"
+       "--target-list=${cpuTarget}"
+       "--enable-pie"
+-      "--enable-kvm"
+       "--sysconfdir=/etc"
+       "--localstatedir=/var"
+     ];
