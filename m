@@ -1,15 +1,23 @@
-From: "ekmecic" <ekmecic@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Clang 8 fails to build on MacOS Mojave
-Date: Wed, 10 Apr 2019 21:32:16 +0000
-Message-ID: <59241.c481873369@nixpkgs.nixlore.dev>
-In-Reply-To: <59241@nixpkgs.nixlore.dev>
-References: <59241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] netbsd.mkDerivation: fix darwin build
+Date: Wed, 10 Apr 2019 21:36:35 +0000
+Message-ID: <59278.rc274174415@nixpkgs.nixlore.dev>
+In-Reply-To: <59278.patch.81ab32e510fc@nixpkgs.nixlore.dev>
+References: <59278@nixpkgs.nixlore.dev> <59278.patch.81ab32e510fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59241#issuecomment-481873369
-X-GitHub-Login: ekmecic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59278#discussion_r274174415
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lilyball my nix install is fresh from [the website](https://nixos.org/nix/download.html). They mention 2.2.1 as the latest version there. I'll take a look at the clang include paths when I have access to my machine later today.
+> diff --git a/pkgs/os-specific/bsd/netbsd/default.nix b/pkgs/os-specific/bsd/netbsd/default.nix
+> @@ -51,7 +51,7 @@ let
+>  
+>      AR = "${stdenv'.cc.targetPrefix or ""}ar";
+>      CC = "${stdenv'.cc.targetPrefix or ""}cc";
+> -    CPP = if (stdenv'.cc.isClang or false) then "clang-cpp" else "cpp";
+> +    CPP = "${stdenv'.cc.targetPrefix or ""}cpp";
+
+@ericson2314 should cpp be prefixed? I feel like it is one case where we don't want the prefixed one. Everyone target could use the same cpp.
