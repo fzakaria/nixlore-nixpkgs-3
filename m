@@ -1,17 +1,26 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rmount: init at 1.0.1
-Date: Tue, 09 Apr 2019 16:48:43 +0000
-Message-ID: <48120.c481331751@nixpkgs.nixlore.dev>
-In-Reply-To: <48120@nixpkgs.nixlore.dev>
-References: <48120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] guacamole: init at 0.9.14
+Date: Wed, 10 Apr 2019 17:20:16 +0000
+Message-ID: <48140.rc274071193@nixpkgs.nixlore.dev>
+In-Reply-To: <48140.rc224704193@nixpkgs.nixlore.dev>
+References: <48140@nixpkgs.nixlore.dev> <48140.rc224704193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48120#issuecomment-481331751
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48140#discussion_r274071193
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Luis-Hebendanz in addition to the 2 requests I have made could you please rewrite the git history to contain 2 commits: the first simply adding yourself to the list of maintainers with an appropriate commit message, and the second commit adding the package?
+> diff --git a/nixos/modules/services/web-apps/guacamole.nix b/nixos/modules/services/web-apps/guacamole.nix
+> @@ -0,0 +1,138 @@
+> +{ config, pkgs, lib, ... }:
+> +
+> +with lib;
+> +
+> +let
+> +  cfg = config.services.guacamole;
+> +  uid = 54201;
+> +  gid = 54201;
 
-After these changes we'll get this merged right away.
+This is actually not needed, NixOS will automatically select a free uid/gid if you don't give it one at all
