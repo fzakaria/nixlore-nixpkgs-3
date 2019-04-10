@@ -1,17 +1,20 @@
 From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Dlang update (ldc: 1.14.0 -> 1.15.0, dmd: 2.084.1 -> 2.085.1, dtools: 2.084.1 -> 2.085.1, dub: 1.13.0 -> 1.14.0)
-Date: Wed, 10 Apr 2019 20:08:16 +0000
-Message-ID: <59197.c481842836@nixpkgs.nixlore.dev>
-In-Reply-To: <59197@nixpkgs.nixlore.dev>
-References: <59197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crawl: 0.22.1 -> 0.23.2
+Date: Wed, 10 Apr 2019 20:12:20 +0000
+Message-ID: <59275.rc274136665@nixpkgs.nixlore.dev>
+In-Reply-To: <59275.rc274121184@nixpkgs.nixlore.dev>
+References: <59275@nixpkgs.nixlore.dev> <59275.rc274121184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59197#issuecomment-481842836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59275#discussion_r274136665
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, both machines are x86_64-linux. I just built  `ldc` again (on one machine) on top of d5cc30b721ea10bd01db69f465e505effba245ad without errors.  
-Unfortunately I cannot reconstruct precisely which master commit the previous failures were based on - it was master around 7 hrs ago... 
-So let's call that a transient issue and hope it doesn't reappear.
+> diff --git a/pkgs/games/crawl/default.nix b/pkgs/games/crawl/default.nix
+> @@ -1,29 +1,36 @@
+> -{ stdenv, lib, fetchFromGitHub, which, sqlite, lua5_1, perl, zlib, pkgconfig, ncurses
+> +{ stdenv, lib, fetchFromGitHub, which, sqlite, lua5_1, perl, zlib, pkgconfig, ncurses, python, pythonPackages
+
+you can use `python.pkgs.pyyaml` in `nativeBuildInputs` so you only need `python` as a parameter here.
