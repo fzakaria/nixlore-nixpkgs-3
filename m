@@ -1,35 +1,75 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] deepin.udisks2-qt5: init at 0.0.1
-Date: Wed, 10 Apr 2019 04:07:42 +0000
-Message-ID: <59247@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] deepin.udisks2-qt5: init at 0.0.1
+Date: Wed, 10 Apr 2019 04:07:43 +0000
+Message-ID: <59247.patch.9fded55a9cbc@nixpkgs.nixlore.dev>
+In-Reply-To: <59247@nixpkgs.nixlore.dev>
+References: <59247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59247/commits/9fded55a9cbcb7ba17ff45e65ec17f1bddd03df5
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add [udisks2-qt5](https://github.com/linuxdeepin/udisks2-qt5), UDisks2 D-Bus interfaces binding for Qt5.
-
-About packaging deepin for NixOS: https://github.com/NixOS/nixpkgs/issues/59023
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/59247
-base-commit: 2b377504e784d5b5ea27d99fb8c2fb8a108bec6a
+ pkgs/desktops/deepin/default.nix             |  1 +
+ pkgs/desktops/deepin/udisks2-qt5/default.nix | 37 ++++++++++++++++++++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/desktops/deepin/udisks2-qt5/default.nix
+
+diff --git a/pkgs/desktops/deepin/default.nix b/pkgs/desktops/deepin/default.nix
+index 019571498ea8..b0d334ff3b49 100644
+--- a/pkgs/desktops/deepin/default.nix
++++ b/pkgs/desktops/deepin/default.nix
+@@ -49,6 +49,7 @@ let
+     qcef = callPackage ./qcef { };
+     qt5dxcb-plugin = callPackage ./qt5dxcb-plugin { };
+     qt5integration = callPackage ./qt5integration { };
++    udisks2-qt5 = callPackage ./udisks2-qt5 { };
+ 
+   };
+ 
+diff --git a/pkgs/desktops/deepin/udisks2-qt5/default.nix b/pkgs/desktops/deepin/udisks2-qt5/default.nix
+new file mode 100644
+index 000000000000..49874b1a48e2
+--- /dev/null
++++ b/pkgs/desktops/deepin/udisks2-qt5/default.nix
+@@ -0,0 +1,37 @@
++{ stdenv, fetchFromGitHub, qmake, deepin }:
++
++stdenv.mkDerivation rec {
++  name = "${pname}-${version}";
++  pname = "udisks2-qt5";
++  version = "0.0.1";
++
++  src = fetchFromGitHub {
++    owner = "linuxdeepin";
++    repo = pname;
++    rev = version;
++    sha256 = "1gk4jmq7mrzk181r6man2rz1iyzkfasz7053a30h4nn24mq8ikig";
++  };
++
++  nativeBuildInputs = [
++    qmake
++    deepin.setupHook
++  ];
++
++  postPatch = ''
++    searchHardCodedPaths
++  '';
++
++  postFixup = ''
++    searchHardCodedPaths $out
++  '';
++
++  passthru.updateScript = deepin.updateScript { inherit name; };
++
++  meta = with stdenv.lib; {
++    description = "UDisks2 D-Bus interfaces binding for Qt5";
++    homepage = https://github.com/linuxdeepin/udisks2-qt5;
++    license = licenses.gpl3;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ romildo ];
++  };
++}
