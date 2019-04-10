@@ -1,16 +1,27 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] tahoe-lafs: clean up inputs
-Date: Wed, 10 Apr 2019 14:25:43 +0000
-Message-ID: <59231.c481713285@nixpkgs.nixlore.dev>
-In-Reply-To: <59231@nixpkgs.nixlore.dev>
-References: <59231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] repology: fix homepage for a few packages - nothing else
+Date: Wed, 10 Apr 2019 14:26:45 +0000
+Message-ID: <59265.rc273989805@nixpkgs.nixlore.dev>
+In-Reply-To: <59265.rc273986238@nixpkgs.nixlore.dev>
+References: <59265@nixpkgs.nixlore.dev> <59265.rc273986238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59231#issuecomment-481713285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59265#discussion_r273989805
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tahoe-lafs seems to build fine on the aarch64 Hydra machine: https://hydra.nixos.org/build/91870347
-You're sure this change is needed?
+> diff --git a/pkgs/applications/misc/krename/default.nix b/pkgs/applications/misc/krename/default.nix
+> @@ -17,15 +17,17 @@ in mkDerivation rec {
+> [...]
+>    };
+>  
+> +  buildInputs = [ taglib exiv2 podofo ];
+> +
+> +  nativeBuildInputs = [ extra-cmake-modules kdoctools wrapGAppsHook ];
+> +
+> +  propagatedBuildInputs = [ kconfig kcrash kinit kjsembed ];
+> +
+
+Indeed, "cleanup" might be a better commit message
