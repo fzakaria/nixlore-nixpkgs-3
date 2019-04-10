@@ -1,27 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tahoe-lafs: 1.13.0 -> unstable-2019-04-08
-Date: Wed, 10 Apr 2019 13:43:04 +0000
-Message-ID: <59258.rc273965675@nixpkgs.nixlore.dev>
-In-Reply-To: <59258.patch.def4f044c93c@nixpkgs.nixlore.dev>
-References: <59258@nixpkgs.nixlore.dev> <59258.patch.def4f044c93c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linux: kernel: Add linux-ck for 4.14, 4.19 and 5.0
+Date: Wed, 10 Apr 2019 13:43:10 +0000
+Message-ID: <59105.c481696333@nixpkgs.nixlore.dev>
+In-Reply-To: <59105@nixpkgs.nixlore.dev>
+References: <59105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59258#discussion_r273965675
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59105#issuecomment-481696333
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/subunitreporter/default.nix b/pkgs/development/python-modules/subunitreporter/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +, twisted
-> +, python-subunit
-> +
-> +, pyrsistent
-> +, boltons
-> +, hypothesis
-> +, testtools
-> +, pytest
+> Hm, I do not understand the borg error message...
 
-Most of these aren't used.
+Maybe once we clean it up it'll magic resolve itself :smile:
