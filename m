@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] c-blosc: 1.14.4 -> 1.16.2
-Date: Wed, 10 Apr 2019 09:31:55 +0000
-Message-ID: <56605.merged.1554888715@nixpkgs.nixlore.dev>
-In-Reply-To: <56605@nixpkgs.nixlore.dev>
-References: <56605@nixpkgs.nixlore.dev>
+Subject: Re: Zero Hydra Failures: 19.03 edition
+Date: Wed, 10 Apr 2019 10:14:35 +0000
+Message-ID: <56826.c481630412@nixpkgs.nixlore.dev>
+In-Reply-To: <56826@nixpkgs.nixlore.dev>
+References: <56826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56605
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56826#issuecomment-481630412
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe88eb233177c38d4bc52b735037e34139625dc0.
+Note: darwin is completely useless atm due to https://github.com/NixOS/nixpkgs/commit/0ddae82e6a6388466a825000139f9fb986b50418
