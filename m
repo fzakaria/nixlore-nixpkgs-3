@@ -1,22 +1,28 @@
-From: "exarkun" <exarkun@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] tahoe-lafs: clean up inputs
-Date: Wed, 10 Apr 2019 14:50:24 +0000
-Message-ID: <59231.c481723376@nixpkgs.nixlore.dev>
-In-Reply-To: <59231@nixpkgs.nixlore.dev>
-References: <59231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brook: init at 20190401
+Date: Wed, 10 Apr 2019 14:51:55 +0000
+Message-ID: <59201.rc274002986@nixpkgs.nixlore.dev>
+In-Reply-To: <59201.patch.0dc78cee774c@nixpkgs.nixlore.dev>
+References: <59201@nixpkgs.nixlore.dev> <59201.patch.0dc78cee774c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59231#issuecomment-481723376
-X-GitHub-Login: exarkun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59201#discussion_r274002986
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Tahoe-lafs seems to build fine on the aarch64 Hydra machine: https://hydra.nixos.org/build/91870347
-> > You're sure this change is needed?
-> 
-> I'm sure of very little. But the build clearly fails in my environment.
+> diff --git a/pkgs/tools/networking/brook/default.nix b/pkgs/tools/networking/brook/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +
+> +  goDeps = ./deps.nix;
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage = https://github.com/txthinking/brook;
+> +    description = "A cross-platform Proxy/VPN software";
+> +    license = with licenses; [ gpl3 ];
+> +    platforms = with platforms; [ linux ];
 
-Maybe I should make it more clear that this build happens in the context of building an aarch64 sd-image?  Could that make some difference?  Like ... the normal/hydra build drags in the wheel dependency by accident somehow so the build works but without the explicit declaration it fails when the sd-image build fails to provide the dependency?
-
-I don't know, wildly guessing here.
+The brackets here are incorrect because `platforms.linux` itself is a list already.  That's why ofborg didn't build anything.
+The correct value is `platforms.linux` as suggested earlier.
