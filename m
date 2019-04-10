@@ -1,27 +1,22 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] alertmanager: 0.15.3 -> 0.16.2
-Date: Wed, 10 Apr 2019 13:59:14 +0000
-Message-ID: <59264.c481702739@nixpkgs.nixlore.dev>
-In-Reply-To: <59264@nixpkgs.nixlore.dev>
-References: <59264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libow: init at 3.2p1
+Date: Wed, 10 Apr 2019 14:00:25 +0000
+Message-ID: <59077.r224989522@nixpkgs.nixlore.dev>
+In-Reply-To: <59077@nixpkgs.nixlore.dev>
+References: <59077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59264#issuecomment-481702739
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59077#pullrequestreview-224989522
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While we're at it, we should remove the use of the `nobody` user and use `DynamicUser` instead. Also see 
-https://github.com/NixOS/nixpkgs/issues/55370
+Approved.
 
-Given that `alertmanager` doesn't store any state on disk, I think this is a safe change.
+builds, links, on non-NixOS, no reverse-dependencies
+New maintainer.
+Previously approved by @matthiasbeyer 
+LGTM
 
-
-could simply be:
-```
-ExecStart=...
-User=alertmanager
-Group=alertmanager
-DynamicUser=true
-```
+Reviewed-by: tomberek <tomberek@users.noreply.github.com>
