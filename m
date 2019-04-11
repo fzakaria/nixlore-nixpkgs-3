@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] unity3d: 2017.4.10f1 -> 2018.3.0f2
-Date: Thu, 11 Apr 2019 15:07:57 +0000
-Message-ID: <57201.merged.1554995277@nixpkgs.nixlore.dev>
-In-Reply-To: <57201@nixpkgs.nixlore.dev>
-References: <57201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python37Packages.zeep: 3.2.0 -> 3.3.0
+Date: Thu, 11 Apr 2019 16:23:34 +0000
+Message-ID: <57469.merged.1554999814@nixpkgs.nixlore.dev>
+In-Reply-To: <57469@nixpkgs.nixlore.dev>
+References: <57469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57201
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57469
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0550927c47d230c008640ce1c33dcf52c6439d3d.
+Merged into master as 5908a0244f493a9c26568d723a77ff3ea417e6d3.
