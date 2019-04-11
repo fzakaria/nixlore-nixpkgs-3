@@ -1,19 +1,23 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gnome3.pomodoro: 0.13.4 -> 0.15.1
-Date: Thu, 11 Apr 2019 20:43:37 +0000
-Message-ID: <59298.r225780161@nixpkgs.nixlore.dev>
-In-Reply-To: <59298@nixpkgs.nixlore.dev>
-References: <59298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] check-meta: don't execute check-meta.nix 15,000 times
+Date: Thu, 11 Apr 2019 20:50:30 +0000
+Message-ID: <59323.rc274645046@nixpkgs.nixlore.dev>
+In-Reply-To: <59323.patch.817c933878d1@nixpkgs.nixlore.dev>
+References: <59323@nixpkgs.nixlore.dev> <59323.patch.817c933878d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59298#pullrequestreview-225780161
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59323#discussion_r274645046
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+> @@ -1,6 +1,13 @@
+>  { lib, config, stdenv }:
+>  
+> -rec {
+> +let
+> +  check-meta = import ./check-meta.nix {
 
-I was able to build and run this. :+1:
-
-Reviewed-by: bobvanderlinden <bobvanderlinden@users.noreply.github.com>
+`check-meta` -> `checkMeta`.
