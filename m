@@ -1,89 +1,32 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "cartazio" <cartazio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vocal: cleanup
-Date: Thu, 11 Apr 2019 01:04:45 +0000
-Message-ID: <59290.patch.991f77b19f82@nixpkgs.nixlore.dev>
-In-Reply-To: <59290@nixpkgs.nixlore.dev>
-References: <59290@nixpkgs.nixlore.dev>
+Subject: remove -msse2 flag from haskell vector for current GHC head onwards
+Date: Thu, 11 Apr 2019 01:32:38 +0000
+Message-ID: <59291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59290/commits/991f77b19f825da5105756255843da34d305eb17
-X-GitHub-Login: jonafato
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59291
+X-GitHub-Login: cartazio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/vocal/default.nix | 36 +++++++++++++++++------
- 1 file changed, 27 insertions(+), 9 deletions(-)
+## Issue description
+so currently in 
+nixpkgs theres
+```
+/.nix-defexpr/channels/nixpkgs/pkgs/development/haskell-modules/configuration-common.nix:
+  149    # sse2 flag due to https://github.com/haskell/vector/issues/47.
+  150    # dontCheck due to https://github.com/haskell/vector/issues/138
+  151:   vector = dontCheck (if pkgs.stdenv.isi686 then appendConfigureFlag super.vector "--ghc-options=-msse2" else super.vector);
+  152  
+```
+a patch I wrote thats now in ghc master  as of today, https://gitlab.haskell.org/ghc/ghc/commit/42504f4a575395a35eec5c3fd7c9ef6e2b54e68e, 
 
-diff --git a/pkgs/applications/audio/vocal/default.nix b/pkgs/applications/audio/vocal/default.nix
-index bbd62a2f9e32..21522f948736 100644
---- a/pkgs/applications/audio/vocal/default.nix
-+++ b/pkgs/applications/audio/vocal/default.nix
-@@ -1,12 +1,29 @@
--{ stdenv, fetchFromGitHub, cmake, ninja, pkgconfig, pantheon, gtk3, libxml2, webkitgtk, clutter-gtk
--, clutter-gst, libunity, libnotify, sqlite, gst_all_1, libsoup, json-glib, gnome3, gobject-introspection, wrapGAppsHook }:
-+{ stdenv
-+, fetchFromGitHub
-+, cmake
-+, ninja
-+, pkgconfig
-+, pantheon
-+, gtk3
-+, glib
-+, libxml2
-+, webkitgtk
-+, clutter-gtk
-+, clutter-gst
-+, libunity
-+, libnotify
-+, sqlite
-+, gst_all_1
-+, libsoup
-+, json-glib
-+, libgee
-+, wrapGAppsHook
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "vocal";
-   version = "2.4.0";
- 
--  name = "${pname}-${version}";
--
-   src = fetchFromGitHub {
-     owner = "needle-and-thread";
-     repo = pname;
-@@ -16,26 +33,27 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [
-     cmake
--    gobject-introspection
-     libxml2
-     ninja
--    pkgconfig
-     pantheon.vala
-+    pkgconfig
-     wrapGAppsHook
-   ];
- 
-   buildInputs = with gst_all_1; [
-     clutter-gst
-     clutter-gtk
--    pantheon.elementary-icon-theme
--    gnome3.libgee
--    pantheon.granite
-+    glib
-     gst-plugins-base
-     gst-plugins-good
-     gstreamer
-+    gtk3
-     json-glib
-+    libgee
-     libnotify
-     libunity
-+    pantheon.elementary-icon-theme
-+    pantheon.granite
-     sqlite
-     webkitgtk
-   ];
+removes x87 support from ghc, and thus on all intel platforms sse2 support is assumed! 
+
+so future ghc releases and future nix snapshots of head neednt set the flag, because its always there already. (i did set it up so that it wont complain/error out if you still set the flag, but seems like good to remove over time). 
+
+this is an FYI, because i'm not sure how one would rearrange the applicable nix code for this..
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/59291
