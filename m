@@ -1,23 +1,19 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Script created by writeScript run at build time
-Date: Thu, 11 Apr 2019 11:45:05 +0000
-Message-ID: <59299.c482081190@nixpkgs.nixlore.dev>
-In-Reply-To: <59299@nixpkgs.nixlore.dev>
-References: <59299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maxx: 1.1.0 -> 2.0.1
+Date: Thu, 11 Apr 2019 11:52:44 +0000
+Message-ID: <59188.rc274384697@nixpkgs.nixlore.dev>
+In-Reply-To: <59188.rc274183006@nixpkgs.nixlore.dev>
+References: <59188@nixpkgs.nixlore.dev> <59188.rc274183006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59299#issuecomment-482081190
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59188#discussion_r274384697
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/a4c15f1b35016e2ee74f2477ccca350bc7407475/pkgs/build-support/trivial-builders.nix#L119
+> diff --git a/pkgs/desktops/maxx/default.nix b/pkgs/desktops/maxx/default.nix
+> @@ -81,7 +73,7 @@ in stdenv.mkDerivation {
+>      homepage = http://www.maxxinteractive.com;
 
-Should that line be:
-
-```
-writeScript = name: text: writeTextFile {inherit name text; destination="/bin/${name}"; executable = true;};
-```
-
-That is, the script should be put under `bin`. That's what the example is saying how it works but as far as I can see, it isn't.
+@markuskowa thanks! Maxx.arcadedaydream.com contains only outdated pages. I've pointed to their facebook instead, which is their current news source
