@@ -1,15 +1,16 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.DBDOracle: init at 1.76 (19.03 backport)
-Date: Thu, 11 Apr 2019 20:02:59 +0000
-Message-ID: <59319.merged.1555012979@nixpkgs.nixlore.dev>
-In-Reply-To: <59319@nixpkgs.nixlore.dev>
-References: <59319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.sqlsrv & phpPackages.pdo_sqlsrv: 5.6.0 -> 5.6.1
+Date: Thu, 11 Apr 2019 20:03:13 +0000
+Message-ID: <59320.c482290691@nixpkgs.nixlore.dev>
+In-Reply-To: <59320@nixpkgs.nixlore.dev>
+References: <59320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59319
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59320#issuecomment-482290691
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.03 as 877504bdbb4a1ba642840f03b3143f9a1d01419e.
+@etu now that 19.03 is out how do you feel about a backport of this to 19.03?
+@Ma27 how about you?
