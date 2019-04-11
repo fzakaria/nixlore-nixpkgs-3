@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [backport] renpy: 7.1.3 -> 7.2.0
-Date: Thu, 11 Apr 2019 16:21:33 +0000
-Message-ID: <59274.c482184469@nixpkgs.nixlore.dev>
-In-Reply-To: <59274@nixpkgs.nixlore.dev>
-References: <59274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next
+Date: Thu, 11 Apr 2019 16:23:15 +0000
+Message-ID: <59098.merged.1554999795@nixpkgs.nixlore.dev>
+In-Reply-To: <59098@nixpkgs.nixlore.dev>
+References: <59098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59274#issuecomment-482184469
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59098
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build renpy pythonPackages.pygame_sdl2
+Merged into master as 993e2b4ec2e670b3bb02b0ad19c83f0ae365c198.
