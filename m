@@ -1,37 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: No manpage for weechat
-Date: Thu, 11 Apr 2019 08:00:00 +0000
-Message-ID: <59300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] quaternion-git: init at 0.0.9.4-rc3
+Date: Thu, 11 Apr 2019 08:01:47 +0000
+Message-ID: <59256.c482010923@nixpkgs.nixlore.dev>
+In-Reply-To: <59256@nixpkgs.nixlore.dev>
+References: <59256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59300
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59256#issuecomment-482010923
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> We usually just want released software in Nixpkgs (although exceptions are possible)
 
-There is no manpage for weechat
-
-### Steps to reproduce
-`nix run nixpkgs.weechat -c man weechat`
-
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.0, NixOS, 19.09.git.c141839 (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2`
- - channels(teto): `""`
- - channels(root): `""`
- - nixpkgs: `/home/teto/nixpkgs`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/59300
+In general I agree with you. But you do have some pieces of software that move so quickly that having multiple versions makes sense. This would be one of those (imho).
