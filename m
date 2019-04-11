@@ -1,15 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] tahoe-lafs: clean up inputs
-Date: Thu, 11 Apr 2019 19:18:51 +0000
-Message-ID: <59231.c482269992@nixpkgs.nixlore.dev>
-In-Reply-To: <59231@nixpkgs.nixlore.dev>
-References: <59231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qbittorrent: add python as a runtime dependency for tracker search
+Date: Thu, 11 Apr 2019 19:19:38 +0000
+Message-ID: <59293.c482270242@nixpkgs.nixlore.dev>
+In-Reply-To: <59293@nixpkgs.nixlore.dev>
+References: <59293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59231#issuecomment-482269992
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59293#issuecomment-482270242
+X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe we should keep `numpy` in `propagatedBuildInputs`? Seems to be an optional requirement: https://github.com/tahoe-lafs/tahoe-lafs/search?q=numpy&unscoped_q=numpy
+In NixOS distribution it is more logical to name things not in terms of qbittorrent, but in terms of user perspective who installs the software.
+Seems like no shorter than:
+`searchTrackersForTorrentsSupport`
+maybe
+`trackersSearchSupport`
+`searchContentOnStackersSupport`
+
+BTW, if you after adding python - just add wrapper.
+
+If you want to have switch for these search on trackers - it seems reasonable only if that support can be disabled at build-time through build keys. So I would say - if you don't need it - don't bother, there is no reason to add and support a feature if it had no user with a reason asking for it.
