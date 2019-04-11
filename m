@@ -1,15 +1,27 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dune: 1.8.2 -> 1.9.0
-Date: Thu, 11 Apr 2019 07:07:15 +0000
-Message-ID: <59263.merged.1554966435@nixpkgs.nixlore.dev>
-In-Reply-To: <59263@nixpkgs.nixlore.dev>
-References: <59263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hpl: init at 2.3
+Date: Thu, 11 Apr 2019 07:10:08 +0000
+Message-ID: <59281.rc274285464@nixpkgs.nixlore.dev>
+In-Reply-To: <59281.rc274243582@nixpkgs.nixlore.dev>
+References: <59281@nixpkgs.nixlore.dev> <59281.rc274243582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59263
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59281#discussion_r274285464
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a926b82a84cba0853f10310cade65b043769653.
+> diff --git a/pkgs/tools/misc/hpl/default.nix b/pkgs/tools/misc/hpl/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +    install -D testing/ptest/HPL.dat $out/share/hpl/HPL.dat
+> +  '';
+> +
+> +  buildInputs = [ openblasCompat mpi ];
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Portable Implementation of the Linpack Benchmark for Distributed-Memory Computers";
+> +    homepage = "http://www.netlib.org/benchmark/hpl/";
+
+fixed
