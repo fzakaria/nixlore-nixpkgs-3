@@ -1,15 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.awkward: 0.8.7 -> 0.8.14, enable more tests
-Date: Thu, 11 Apr 2019 08:55:18 +0000
-Message-ID: <58969.merged.1554972918@nixpkgs.nixlore.dev>
-In-Reply-To: <58969@nixpkgs.nixlore.dev>
-References: <58969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harfbuzz: 2.3.1 -> 2.4.0
+Date: Thu, 11 Apr 2019 10:00:07 +0000
+Message-ID: <58560.r225439654@nixpkgs.nixlore.dev>
+In-Reply-To: <58560@nixpkgs.nixlore.dev>
+References: <58560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58969
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58560#pullrequestreview-225439654
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bbe83c05205b77f4e9f1e2f9f8ae16cbb335efea.
+Approved.
+
+Simple hash-version bump.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
