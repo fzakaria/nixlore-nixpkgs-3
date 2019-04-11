@@ -1,23 +1,33 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] check-meta: don't execute check-meta.nix 15,000 times
-Date: Thu, 11 Apr 2019 20:50:30 +0000
-Message-ID: <59323.rc274645046@nixpkgs.nixlore.dev>
-In-Reply-To: <59323.patch.817c933878d1@nixpkgs.nixlore.dev>
-References: <59323@nixpkgs.nixlore.dev> <59323.patch.817c933878d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.zeromq4-haskell_0_8_0: unbreak
+Date: Thu, 11 Apr 2019 20:59:29 +0000
+Message-ID: <59333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59323#discussion_r274645046
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59333
+X-GitHub-Login: vaibhavsagar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-> @@ -1,6 +1,13 @@
->  { lib, config, stdenv }:
->  
-> -rec {
-> +let
-> +  check-meta = import ./check-meta.nix {
+###### Motivation for this change
 
-`check-meta` -> `checkMeta`.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59333
+base-commit: 2d1fa68c832424ddbd07b0acf69034e2ce56efe2
