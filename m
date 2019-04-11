@@ -1,15 +1,19 @@
-From: "eamsden" <eamsden@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/digital-ocean-image: init
-Date: Thu, 11 Apr 2019 00:18:08 +0000
-Message-ID: <58464.c481918506@nixpkgs.nixlore.dev>
-In-Reply-To: <58464@nixpkgs.nixlore.dev>
-References: <58464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aragorn: init at 1.2.38
+Date: Thu, 11 Apr 2019 00:22:07 +0000
+Message-ID: <58354.rc274220260@nixpkgs.nixlore.dev>
+In-Reply-To: <58354.patch.87a49e4152aa@nixpkgs.nixlore.dev>
+References: <58354@nixpkgs.nixlore.dev> <58354.patch.87a49e4152aa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58464#issuecomment-481918506
-X-GitHub-Login: eamsden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58354#discussion_r274220260
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting. Thank you! It wasn't clear from the Digital Ocean documentation that we could depend on DHCP being enabled and configure networking that way. Since it appears that we can. I'll go with your suggestion as soon as I get time to hack on it again.
+> diff --git a/pkgs/applications/science/biology/aragorn/default.nix b/pkgs/applications/science/biology/aragorn/default.nix
+> @@ -0,0 +1,31 @@
+> +{ stdenv, fetchurl, gcc }:
+
+`gcc` is not required here, already included.
