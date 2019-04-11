@@ -1,27 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] keepassxc: 2.3.4 -> 2.4.0
-Date: Thu, 11 Apr 2019 04:35:49 +0000
-Message-ID: <59296.rc274254761@nixpkgs.nixlore.dev>
-In-Reply-To: <59296.patch.77ce9098c0ca@nixpkgs.nixlore.dev>
-References: <59296@nixpkgs.nixlore.dev> <59296.patch.77ce9098c0ca@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgrouting: init at 2.6.2
+Date: Thu, 11 Apr 2019 04:37:06 +0000
+Message-ID: <59292.rc274254966@nixpkgs.nixlore.dev>
+In-Reply-To: <59292.patch.1f69a954e620@nixpkgs.nixlore.dev>
+References: <59292@nixpkgs.nixlore.dev> <59292.patch.1f69a954e620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59296#discussion_r274254761
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59292#discussion_r274254966
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/keepassx/community.nix b/pkgs/applications/misc/keepassx/community.nix
-> @@ -67,8 +69,8 @@ stdenv.mkDerivation rec {
->    doCheck = true;
->    checkPhase = ''
->      export LC_ALL="en_US.UTF-8"
-> -    make test ARGS+="-E testgui --output-on-failure"
->    '';
-> +    # make test ARGS+="-E testgui --output-on-failure"
+> diff --git a/pkgs/servers/sql/postgresql/ext/pgrouting.nix b/pkgs/servers/sql/postgresql/ext/pgrouting.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    rev    = "refs/tags/v${version}";
+> +    sha256 = "09xy5pmiwq0lxf2m8p4q5r892mfmn32vf8m75p84jnz4707z1l0j";
+> +  };
+> +
+> +  configurePhase = ''
+> +    mkdir -p build
+> +    cd build
+> +    cmake -L ../
 
-You don't have to comment this out. The checkPhase will still be ran.
-
-Just set `doCheck = false;` and add a comment with why it can't be ran.
-(that helps with the next person who may want to enable them)
+You shouldn't need to define a configure phase. cmake has one builtin that works, and adds some useful flags.
