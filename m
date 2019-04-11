@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python: get rid of `--prefix PYTHONPATH`
-Date: Thu, 11 Apr 2019 11:14:18 +0000
-Message-ID: <22688.c482072625@nixpkgs.nixlore.dev>
-In-Reply-To: <22688@nixpkgs.nixlore.dev>
-References: <22688@nixpkgs.nixlore.dev>
+Subject: Re: VirtualBox cannot access OpenGL with Nvidia Drivers as Normal User
+Date: Thu, 11 Apr 2019 18:06:07 +0000
+Message-ID: <22760.c482230610@nixpkgs.nixlore.dev>
+In-Reply-To: <22760@nixpkgs.nixlore.dev>
+References: <22760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22688#issuecomment-482072625
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22760#issuecomment-482230610
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We have a big shell file that gives all the tools into environment. I'll look into `nix run`, thanks!
+The default libGL that everyone should link against is just a glvnd stub now.
