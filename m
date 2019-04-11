@@ -1,15 +1,18 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "Quiark" <Quiark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-generic-builder: disable library-for-ghci by default
-Date: Thu, 11 Apr 2019 07:16:43 +0000
-Message-ID: <59297.c481996622@nixpkgs.nixlore.dev>
-In-Reply-To: <59297@nixpkgs.nixlore.dev>
-References: <59297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] keepassxc: 2.3.4 -> 2.4.0
+Date: Thu, 11 Apr 2019 07:30:41 +0000
+Message-ID: <59296.c482000948@nixpkgs.nixlore.dev>
+In-Reply-To: <59296@nixpkgs.nixlore.dev>
+References: <59296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59297#issuecomment-481996622
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59296#issuecomment-482000948
+X-GitHub-Login: Quiark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Locally, I tried building a bunch of Haskell packages with the change from this PR.  Everything seems to build and run fine.
+official 2.4.0 download from keepassxc website also cannot open my database
+a new database (created with 2.3.4 without keyfile) can be opened in this build
+
+so apparently not a packaging bug
