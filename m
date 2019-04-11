@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Zotero: Fix to use patchelf instead of FHS Env.
-Date: Wed, 10 Apr 2019 22:31:32 +0000
-Message-ID: <56809.merged.1554935492@nixpkgs.nixlore.dev>
-In-Reply-To: <56809@nixpkgs.nixlore.dev>
-References: <56809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkchromecast: init at 0.3.8.1
+Date: Thu, 11 Apr 2019 08:55:30 +0000
+Message-ID: <57033.c482029044@nixpkgs.nixlore.dev>
+In-Reply-To: <57033@nixpkgs.nixlore.dev>
+References: <57033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56809
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57033#issuecomment-482029044
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd50fc942be4a648dfb3a11a848dbd2920358035.
+Good to see this PR already being submitted. Looks very good :D master is actually more stable and supports the latest `PyChromecast` as well. Since it has been more than a month since the request for a new version, I'd suggest using the latest master. You can find the changes in #59280.
