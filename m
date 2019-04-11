@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] physfs: 3.0.1 -> 3.0.2
-Date: Wed, 10 Apr 2019 15:51:46 +0000
-Message-ID: <57937.c481748872@nixpkgs.nixlore.dev>
-In-Reply-To: <57937@nixpkgs.nixlore.dev>
-References: <57937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] drawpile: add build options and split into multiple top-level attrs
+Date: Thu, 11 Apr 2019 02:14:45 +0000
+Message-ID: <57573.c481938500@nixpkgs.nixlore.dev>
+In-Reply-To: <57573@nixpkgs.nixlore.dev>
+References: <57573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57937#issuecomment-481748872
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57573#issuecomment-481938500
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks all :tada:
+It seems like they say that they don't need it. Also you probably don't need to package any special setups unless you use them yourself.
