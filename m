@@ -1,17 +1,17 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [backport] spectral: 2018-09-24 -> 2019-03-03
-Date: Thu, 11 Apr 2019 13:26:52 +0000
-Message-ID: <58119.r225533088@nixpkgs.nixlore.dev>
-In-Reply-To: <58119@nixpkgs.nixlore.dev>
-References: <58119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keepassxc: 2.3.4 -> 2.4.0
+Date: Thu, 11 Apr 2019 15:26:44 +0000
+Message-ID: <58242.c482161757@nixpkgs.nixlore.dev>
+In-Reply-To: <58242@nixpkgs.nixlore.dev>
+References: <58242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58119#pullrequestreview-225533088
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58242#issuecomment-482161757
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I built and tried this out on Arch Linux and everything seems to be working fine. I compared it with the official Arch Linux build and the only difference I noticed is that the official build includes some extra plugins (since it uses `WITH_XC_ALL`).
 
-Missed the darwin failure. This [is apparently already the case on master](https://hydra.nixos.org/job/nixpkgs/trunk/spectral.x86_64-darwin), so it should be sufficient to restrict the `platforms` to linux.
+Unfortunately I don't have a macOS machine to test this on, but I did notice a macOS specific option that was added about a year ago: `WITH_XC_TOUCHID` (https://github.com/keepassxreboot/keepassxc/commit/d9fcdd29202d0850961e25bb1acd2acaff5ed90d). Should this be considered for the macOS build?
