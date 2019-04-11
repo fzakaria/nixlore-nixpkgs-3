@@ -1,38 +1,23 @@
-From: "Anthony Cowley" <acowley@gmail.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vulkan-tools: add dependency on vulkan-headers
-Date: Thu, 11 Apr 2019 17:01:46 +0000
-Message-ID: <59322.patch.570ea1e4277d@nixpkgs.nixlore.dev>
-In-Reply-To: <59322@nixpkgs.nixlore.dev>
-References: <59322@nixpkgs.nixlore.dev>
+Subject: Re: Build for toolchains for CloudABI / WASI
+Date: Thu, 11 Apr 2019 17:03:47 +0000
+Message-ID: <59285.c482202732@nixpkgs.nixlore.dev>
+In-Reply-To: <59285@nixpkgs.nixlore.dev>
+References: <59285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59322/commits/570ea1e4277dea89ed4d2297f68e861b67b7d2ba
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59285#issuecomment-482202732
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the build on NixOS.
----
- pkgs/tools/graphics/vulkan-tools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> best done via an RFC
 
-diff --git a/pkgs/tools/graphics/vulkan-tools/default.nix b/pkgs/tools/graphics/vulkan-tools/default.nix
-index 66efb936aa4c..332fa0c509d3 100644
---- a/pkgs/tools/graphics/vulkan-tools/default.nix
-+++ b/pkgs/tools/graphics/vulkan-tools/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, cmake, python3, vulkan-loader,
-+{ stdenv, fetchFromGitHub, cmake, python3, vulkan-loader, vulkan-headers,
-   glslang, pkgconfig, xlibsWrapper, libxcb, libXrandr, wayland }:
- 
- stdenv.mkDerivation rec {
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [ cmake pkgconfig ];
--  buildInputs = [ python3 vulkan-loader xlibsWrapper libxcb libXrandr wayland ];
-+  buildInputs = [ python3 vulkan-headers vulkan-loader xlibsWrapper libxcb libXrandr wayland ];
-   enableParallelBuilding = true;
- 
-   cmakeFlags = [ "-DBUILD_ICD=OFF" "-DGLSLANG_INSTALL_DIR=${glslang}" ];
+I'm hoping we end up, per https://github.com/NixOS/rfcs/pull/31#issuecomment-466023755, doing just 1 RFC to establish the criteria for supporting any platform.
+
+> suggests that the overhead in supporting this platform would be considerable.
+
+Yes it will be, which is why I suggest treat it like an embedded platform and make no effort to build packages *on* that platform, just tools *for* that platform.
+
+Hopefully that RFC, in pivoting to define the criteria for supporting platforms, defines the "embedded platform level of support" precisely.
