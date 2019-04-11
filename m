@@ -1,15 +1,19 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/glib-networking: init
-Date: Thu, 11 Apr 2019 20:40:26 +0000
-Message-ID: <59185.c482303031@nixpkgs.nixlore.dev>
-In-Reply-To: <59185@nixpkgs.nixlore.dev>
-References: <59185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gnome3.pomodoro: 0.13.4 -> 0.15.1
+Date: Thu, 11 Apr 2019 20:43:37 +0000
+Message-ID: <59298.r225780161@nixpkgs.nixlore.dev>
+In-Reply-To: <59298@nixpkgs.nixlore.dev>
+References: <59298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59185#issuecomment-482303031
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59298#pullrequestreview-225780161
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not against doing this, but I wonder how useful glib-networking is as a standalone module? I mean most users just want *gnome* they aren't going to care about fine tuned things like glib networking service. Perhaps there is some useful part in making things more modular though. But until we have something like https://github.com/NixOS/rfcs/pull/22 there will be a cost for new modules (albeit very small).
+Approved.
+
+I was able to build and run this. :+1:
+
+Reviewed-by: bobvanderlinden <bobvanderlinden@users.noreply.github.com>
