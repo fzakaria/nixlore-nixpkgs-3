@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python37Packages.zeep: 3.2.0 -> 3.3.0
-Date: Thu, 11 Apr 2019 16:23:34 +0000
-Message-ID: <57469.merged.1554999814@nixpkgs.nixlore.dev>
-In-Reply-To: <57469@nixpkgs.nixlore.dev>
-References: <57469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dub: 1.13.0 -> 1.14.0
+Date: Thu, 11 Apr 2019 19:14:23 +0000
+Message-ID: <57228.c482268526@nixpkgs.nixlore.dev>
+In-Reply-To: <57228@nixpkgs.nixlore.dev>
+References: <57228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57469
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57228#issuecomment-482268526
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5908a0244f493a9c26568d723a77ff3ea417e6d3.
+contained in #59197
