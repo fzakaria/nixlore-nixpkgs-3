@@ -1,15 +1,15 @@
-From: "couchemar" <couchemar@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.nltk: 3.2.5 -> 3.4
-Date: Thu, 11 Apr 2019 08:28:42 +0000
-Message-ID: <59204.c482019806@nixpkgs.nixlore.dev>
-In-Reply-To: <59204@nixpkgs.nixlore.dev>
-References: <59204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-generic-builder: disable library-for-ghci by default
+Date: Thu, 11 Apr 2019 08:35:15 +0000
+Message-ID: <59297.merged.1554971715@nixpkgs.nixlore.dev>
+In-Reply-To: <59297@nixpkgs.nixlore.dev>
+References: <59297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59204#issuecomment-482019806
-X-GitHub-Login: couchemar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59297
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda https://github.com/NixOS/nixpkgs/pull/59204/commits/ed004dced5395f9f06b283882576e8446ae74e84 check fixes
+Merged into haskell-updates as .
