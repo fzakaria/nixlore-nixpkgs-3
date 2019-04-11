@@ -1,35 +1,41 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] phpPackages.sqlsrv & phpPackages.pdo_sqlsrv: 5.6.0 -> 5.6.1
-Date: Thu, 11 Apr 2019 16:36:02 +0000
-Message-ID: <59320@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phpPackages.sqlsrv & phpPackages.pdo_sqlsrv: 5.6.0 -> 5.6.1
+Date: Thu, 11 Apr 2019 16:36:03 +0000
+Message-ID: <59320.patch.ef995ffcf608@nixpkgs.nixlore.dev>
+In-Reply-To: <59320@nixpkgs.nixlore.dev>
+References: <59320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59320/commits/ef995ffcf6084b0488c908dd6bdc417ba2127cce
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Version bump.
-Changelog: https://github.com/Microsoft/msphpsql/releases/tag/v5.6.1
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/php-packages.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59320
-base-commit: d27643bc0ae06ed52a5d88aa875d79d1da9ffcb1
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index fb65528c5160..c2a268b8bfed 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -166,14 +166,14 @@ let
+   };
+ 
+   sqlsrv = buildPecl rec {
+-    name = "sqlsrv-5.6.0";
+-    sha256 = "089iy2lz7p3x9c88zaxrg37m74gh3phxqsldr33nj16rpb5d67bc";
++    name = "sqlsrv-5.6.1";
++    sha256 = "0ial621zxn9zvjh7k1h755sm2lc9aafc389yxksqcxcmm7kqmd0a";
+     buildInputs = [ pkgs.unixODBC ];
+   };
+ 
+   pdo_sqlsrv = buildPecl rec {
+-    name = "pdo_sqlsrv-5.6.0";
+-    sha256 = "11g07l6mn804hbcmwqwfd6a4yx5bz54bmk5j2dpm8nil1rq9qb7r";
++    name = "pdo_sqlsrv-5.6.1";
++    sha256 = "02ill1iqffa5fha9iz4y91823scml24ikfk8pn90jyycfwv07x6a";
+     buildInputs = [ pkgs.unixODBC ];
+   };
+ 
