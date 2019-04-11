@@ -1,17 +1,43 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] tahoe-lafs: clean up inputs
-Date: Thu, 11 Apr 2019 20:08:44 +0000
-Message-ID: <59231.c482292446@nixpkgs.nixlore.dev>
-In-Reply-To: <59231@nixpkgs.nixlore.dev>
-References: <59231@nixpkgs.nixlore.dev>
+Subject: [19.03] nix repl errors
+Date: Thu, 11 Apr 2019 20:10:59 +0000
+Message-ID: <59330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59231#issuecomment-482292446
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59330
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, I'll merge this. If someone complains, this is still an easy fix.
+## Issue description
 
-@GrahamcOfBorg build tahoe-lafs
+I just installed 19.03 on my brand new notebook, but when entering nix repl I get:
+```
+> :l <nixpkgs>
+error: attempt to call something which is not a function but a path, at /nix/store/sdpyaycas6msg0nbpjzalw06j48i1nlw-nixos-19.03.172138.5c52b25283a/nixos/lib/fixed-points.nix:66:67
+```
+The same happens when I try to install something with `nix-env`:
+```
+$ nix-env -iA nixos.git-annex
+error: attempt to call something which is not a function but a path, at /nix/store/sdpyaycas6msg0nbpjzalw06j48i1nlw-nixos-19.03.172138.5c52b25283a/nixos/lib/fixed-points.nix:66:67
+```
+Maybe related to #58585
+
+### Steps to reproduce
+
+Not sure.
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+Cannot run this because:
+```
+$ nix-shell -p nix-info --run "nix-info -m"
+error: attempt to call something which is not a function but a path, at /nix/store/sdpyaycas6msg0nbpjzalw06j48i1nlw-nixos-19.03.172138.5c52b25283a/nixos/lib/fixed-points.nix:66:67
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/59330
