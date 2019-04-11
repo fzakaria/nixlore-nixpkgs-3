@@ -1,27 +1,28 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "couchemar" <couchemar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hpl: init at 2.3
-Date: Thu, 11 Apr 2019 07:10:08 +0000
-Message-ID: <59281.rc274285464@nixpkgs.nixlore.dev>
-In-Reply-To: <59281.rc274243582@nixpkgs.nixlore.dev>
-References: <59281@nixpkgs.nixlore.dev> <59281.rc274243582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.nltk: 3.2.5 -> 3.4
+Date: Thu, 11 Apr 2019 07:11:47 +0000
+Message-ID: <59204.rc274286034@nixpkgs.nixlore.dev>
+In-Reply-To: <59204.rc273977444@nixpkgs.nixlore.dev>
+References: <59204@nixpkgs.nixlore.dev> <59204.rc273977444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59281#discussion_r274285464
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59204#discussion_r274286034
+X-GitHub-Login: couchemar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/hpl/default.nix b/pkgs/tools/misc/hpl/default.nix
-> @@ -0,0 +1,31 @@
+> diff --git a/pkgs/development/python-modules/nltk/default.nix b/pkgs/development/python-modules/nltk/default.nix
+> @@ -1,15 +1,16 @@
 > [...]
-> +    install -D testing/ptest/HPL.dat $out/share/hpl/HPL.dat
-> +  '';
-> +
-> +  buildInputs = [ openblasCompat mpi ];
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Portable Implementation of the Linpack Benchmark for Distributed-Memory Computers";
-> +    homepage = "http://www.netlib.org/benchmark/hpl/";
+> +    url = "mirror://pypi/n/nltk/nltk-${version}.zip";
+> +    sha256 = "286f6797204ffdb52525a1d21ec0a221ec68b8e3fa4f2d25f412ac8e63c70e8d";
+>    };
+>  
+> -  propagatedBuildInputs = [ six ];
+> +  propagatedBuildInputs = [ singledispatch six ];
+>  
+>    disabled = pythonOlder "2.7" || pythonOlder "3.4" && (pythonAtLeast "3.0");
 
-fixed
+Partly true. We need to patch `setup.py` to remove this dependency for python3.4+ package
+https://github.com/nltk/nltk/blob/3.4/setup.py#L98
