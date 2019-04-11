@@ -1,19 +1,29 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] HylaFAX: fix ModemGroup, also minor metadata updates
-Date: Thu, 11 Apr 2019 06:56:29 +0000
-Message-ID: <59081.c481990533@nixpkgs.nixlore.dev>
-In-Reply-To: <59081@nixpkgs.nixlore.dev>
-References: <59081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] keepassxc: 2.3.4 -> 2.4.0
+Date: Thu, 11 Apr 2019 07:04:57 +0000
+Message-ID: <59296.rc274283911@nixpkgs.nixlore.dev>
+In-Reply-To: <59296.patch.77ce9098c0ca@nixpkgs.nixlore.dev>
+References: <59296@nixpkgs.nixlore.dev> <59296.patch.77ce9098c0ca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59081#issuecomment-481990533
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59296#discussion_r274283911
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What's the motivation behind switching from sha256 -> sha512?
+> diff --git a/pkgs/applications/misc/keepassx/community.nix b/pkgs/applications/misc/keepassx/community.nix
+> @@ -67,6 +69,7 @@ stdenv.mkDerivation rec {
+>    doCheck = true;
+>    checkPhase = ''
+>      export LC_ALL="en_US.UTF-8"
+> +	export QT_PLUGIN_PATH="${qtbase.bin}/${qtbase.qtPluginPrefix}"
 
-That's just a feeling in my gut that sha512 is certainly no less reliable, possibly more one day. There is not need for this change beyond.
+```suggestion
+    export QT_PLUGIN_PATH="${qtbase.bin}/${qtbase.qtPluginPrefix}"
+    export QT_QPA_PLATFORM=offscreen
+```
 
-We can also drop this commit .. should we? Should I replace the pull request?
+Convert tab to spaces.
+
+The check phase failed for me. It passed when I used `QT_QPA_PLATFORM=offscreen`. I got this suggestion from https://github.com/therecipe/qt/issues/775
