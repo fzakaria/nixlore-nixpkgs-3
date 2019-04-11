@@ -1,35 +1,31 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <infinisil@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/znc: Fix URL XML for config option
-Date: Thu, 11 Apr 2019 15:03:34 +0000
-Message-ID: <59315@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/znc: Fix URL XML for config option
+Date: Thu, 11 Apr 2019 15:03:35 +0000
+Message-ID: <59315.patch.b8dc0f9a5bb2@nixpkgs.nixlore.dev>
+In-Reply-To: <59315@nixpkgs.nixlore.dev>
+References: <59315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59315/commits/b8dc0f9a5bb24702bf63042b87dadf1947974da6
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be backported
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/networking/znc/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59315
-base-commit: 02bb5e35eae8a9e124411270a6790a08f68e905b
+diff --git a/nixos/modules/services/networking/znc/default.nix b/nixos/modules/services/networking/znc/default.nix
+index bce5b15a19ec..1ad8855b86db 100644
+--- a/nixos/modules/services/networking/znc/default.nix
++++ b/nixos/modules/services/networking/znc/default.nix
+@@ -151,7 +151,7 @@ in
+         '';
+         description = ''
+           Configuration for ZNC, see
+-          <literal>https://wiki.znc.in/Configuration</literal> for details. The
++          <link xlink:href="https://wiki.znc.in/Configuration"/> for details. The
+           Nix value declared here will be translated directly to the xml-like
+           format ZNC expects. This is much more flexible than the legacy options
+           under <option>services.znc.confOptions.*</option>, but also can't do
