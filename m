@@ -1,15 +1,15 @@
-From: "exarkun" <exarkun@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] tahoe-lafs: clean up inputs
-Date: Thu, 11 Apr 2019 16:11:05 +0000
-Message-ID: <59231.c482179588@nixpkgs.nixlore.dev>
+Date: Thu, 11 Apr 2019 16:21:03 +0000
+Message-ID: <59231.c482184296@nixpkgs.nixlore.dev>
 In-Reply-To: <59231@nixpkgs.nixlore.dev>
 References: <59231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59231#issuecomment-482179588
-X-GitHub-Login: exarkun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59231#issuecomment-482184296
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe I should suggest these cleanups for https://github.com/NixOS/nixpkgs/pull/59258 ?
+You can simply repon this PR or open a new one. Just remove `wheel` from the expression.
