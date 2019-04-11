@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] groove: init at 5.7.4
-Date: Wed, 10 Apr 2019 00:47:34 +0000
-Message-ID: <53803.r224717025@nixpkgs.nixlore.dev>
-In-Reply-To: <53803@nixpkgs.nixlore.dev>
-References: <53803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] aws-xray-daemon-V3.0.0 | awx-xray-daemon: init at V3.0.0
+Date: Thu, 11 Apr 2019 12:05:29 +0000
+Message-ID: <53565.c482086911@nixpkgs.nixlore.dev>
+In-Reply-To: <53565@nixpkgs.nixlore.dev>
+References: <53565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53803#pullrequestreview-224717025
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53565#issuecomment-482086911
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This pull request has been mentioned on **Nix community**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/18
