@@ -1,15 +1,15 @@
-From: "Qubasa" <Qubasa@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Failed printing to stdout: Broken pipe (os error 32)'
-Date: Wed, 10 Apr 2019 23:18:02 +0000
-Message-ID: <55353.closed.1554938282@nixpkgs.nixlore.dev>
-In-Reply-To: <55353@nixpkgs.nixlore.dev>
-References: <55353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/printers: declarative configuration
+Date: Thu, 11 Apr 2019 03:10:33 +0000
+Message-ID: <55510.c481948167@nixpkgs.nixlore.dev>
+In-Reply-To: <55510@nixpkgs.nixlore.dev>
+References: <55510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55353
-X-GitHub-Login: Qubasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55510#issuecomment-481948167
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Any progress on this?
