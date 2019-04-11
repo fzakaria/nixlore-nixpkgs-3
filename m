@@ -1,18 +1,33 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-make: init at 0.17.1
-Date: Thu, 11 Apr 2019 18:19:30 +0000
-Message-ID: <59302.c482239914@nixpkgs.nixlore.dev>
-In-Reply-To: <59302@nixpkgs.nixlore.dev>
-References: <59302@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jekyll: Switch from bundlerEnv to bundlerApp
+Date: Thu, 11 Apr 2019 18:21:12 +0000
+Message-ID: <59327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59302#issuecomment-482239914
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59327
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pSub Thanks for the review!
-Some tests fail because they need network access.
-However, Travis ensures a proper build.
-See also: https://travis-ci.org/sagiegurari/cargo-make/builds/515874289
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59327
+base-commit: d95c4d799c4e1fc4c8667313a3c63f337f121870
