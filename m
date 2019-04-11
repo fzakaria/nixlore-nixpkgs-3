@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] tahoe-lafs: clean up inputs
-Date: Thu, 11 Apr 2019 15:46:06 +0000
-Message-ID: <59231.c482169797@nixpkgs.nixlore.dev>
-In-Reply-To: <59231@nixpkgs.nixlore.dev>
-References: <59231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin.deepin-screenshot: init at 4.1.8
+Date: Thu, 11 Apr 2019 15:51:14 +0000
+Message-ID: <59242.c482171886@nixpkgs.nixlore.dev>
+In-Reply-To: <59242@nixpkgs.nixlore.dev>
+References: <59242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59231#issuecomment-482169797
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59242#issuecomment-482171886
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not sure how to force it to try actually building locally.
-
-You can use `--check`.
+@GrahamcOfBorg build deepin.deepin-screenshot
