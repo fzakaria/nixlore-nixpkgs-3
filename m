@@ -1,15 +1,17 @@
-From: "erosennin" <erosennin@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [backport] renpy: 7.1.3 -> 7.2.0
-Date: Thu, 11 Apr 2019 15:43:40 +0000
-Message-ID: <59274.c482168827@nixpkgs.nixlore.dev>
-In-Reply-To: <59274@nixpkgs.nixlore.dev>
-References: <59274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] tahoe-lafs: clean up inputs
+Date: Thu, 11 Apr 2019 15:45:49 +0000
+Message-ID: <59231.c482169674@nixpkgs.nixlore.dev>
+In-Reply-To: <59231@nixpkgs.nixlore.dev>
+References: <59231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59274#issuecomment-482168827
-X-GitHub-Login: erosennin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59231#issuecomment-482169674
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace OK, done.
+> do still want to include the cleanups from here?
+
+Yes, that would be nice.
