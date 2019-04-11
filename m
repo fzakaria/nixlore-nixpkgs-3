@@ -1,45 +1,27 @@
-From: "(cdep)illabout" <cdep.illabout@gmail.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell-generic-builder: disable library-for-ghci by default
-Date: Thu, 11 Apr 2019 04:16:18 +0000
-Message-ID: <59297.patch.0698b5438bdb@nixpkgs.nixlore.dev>
-In-Reply-To: <59297@nixpkgs.nixlore.dev>
-References: <59297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] keepassxc: 2.3.4 -> 2.4.0
+Date: Thu, 11 Apr 2019 04:35:49 +0000
+Message-ID: <59296.rc274254761@nixpkgs.nixlore.dev>
+In-Reply-To: <59296.patch.77ce9098c0ca@nixpkgs.nixlore.dev>
+References: <59296@nixpkgs.nixlore.dev> <59296.patch.77ce9098c0ca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59297/commits/0698b5438bdbed31786fe883332408583f8e6535
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59296#discussion_r274254761
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit disables the library-for-ghci flag passed to
-`Setup configure` in the Haskell generic-builder.nix file.
+> diff --git a/pkgs/applications/misc/keepassx/community.nix b/pkgs/applications/misc/keepassx/community.nix
+> @@ -67,8 +69,8 @@ stdenv.mkDerivation rec {
+>    doCheck = true;
+>    checkPhase = ''
+>      export LC_ALL="en_US.UTF-8"
+> -    make test ARGS+="-E testgui --output-on-failure"
+>    '';
+> +    # make test ARGS+="-E testgui --output-on-failure"
 
-This stops the HSfoo.o file from being built.  Building this
-HSfoo.o file caused doctest to take an extremely long time
-to load dependencies when running.
+You don't have to comment this out. The checkPhase will still be ran.
 
-This is a follow-up from https://github.com/NixOS/nixpkgs/pull/58743.
----
- pkgs/development/haskell-modules/generic-builder.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-index a8d530516a5e..8047eee13187 100644
---- a/pkgs/development/haskell-modules/generic-builder.nix
-+++ b/pkgs/development/haskell-modules/generic-builder.nix
-@@ -81,10 +81,10 @@ in
-   # built. Will delay failures, if any, to compile time.
-   allowInconsistentDependencies ? false
- , maxBuildCores ? 4 # GHC usually suffers beyond -j4. https://ghc.haskell.org/trac/ghc/ticket/9221
--, # Build a pre-linked .o file for this Haskell library.  This can make it
--  # slightly faster to load this library into GHCi, but takes extra disk space
--  # and compile time.
--  enableLibraryForGhci ? true
-+, # If set to true, this builds a pre-linked .o file for this Haskell library.
-+  # This can make it slightly faster to load this library into GHCi, but takes
-+  # extra disk space and compile time.
-+  enableLibraryForGhci ? false
- } @ args:
- 
- assert editedCabalFile != null -> revision != null;
+Just set `doCheck = false;` and add a comment with why it can't be ran.
+(that helps with the next person who may want to enable them)
