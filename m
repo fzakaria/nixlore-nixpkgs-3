@@ -1,15 +1,19 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chez: 9.5.1 -> 9.5.2
-Date: Thu, 11 Apr 2019 14:56:08 +0000
-Message-ID: <59314.c482149162@nixpkgs.nixlore.dev>
-In-Reply-To: <59314@nixpkgs.nixlore.dev>
-References: <59314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana: 6.1.2 -> 6.1.3
+Date: Thu, 11 Apr 2019 15:02:42 +0000
+Message-ID: <59307.r225595548@nixpkgs.nixlore.dev>
+In-Reply-To: <59307@nixpkgs.nixlore.dev>
+References: <59307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59314#issuecomment-482149162
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59307#pullrequestreview-225595548
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build chez
+Approved.
+
+Version bump. Tested on Ubuntu. Builds, runs as expected.
+
+Reviewed-by: tomberek <tomberek@users.noreply.github.com>
