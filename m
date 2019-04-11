@@ -1,17 +1,15 @@
-From: "Vskilet" <Vskilet@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] nixos/mautrix-whatsapp: init module Matrix<->WhatsApp Bridge
-Date: Thu, 11 Apr 2019 15:05:59 +0000
-Message-ID: <59211.c482153214@nixpkgs.nixlore.dev>
-In-Reply-To: <59211@nixpkgs.nixlore.dev>
-References: <59211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] keepassxc: 2.3.4 -> 2.4.0
+Date: Thu, 11 Apr 2019 15:15:42 +0000
+Message-ID: <59296.c482157321@nixpkgs.nixlore.dev>
+In-Reply-To: <59296@nixpkgs.nixlore.dev>
+References: <59296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59211#issuecomment-482153214
-X-GitHub-Login: Vskilet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59296#issuecomment-482157321
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @flokli and @Ma27 !
-I try to apply your suggestions. Is the RFC42 mandatory for now ?
-How can I convert easily JSON in YAML config file ?
+@pSub Why did you merge even though @Quiark has reported problems with the new version?
