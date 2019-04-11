@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gitAndTools.git-remote-hg: 0.2 -> 1.0.0
-Date: Thu, 11 Apr 2019 21:52:07 +0000
-Message-ID: <59332.rc274679819@nixpkgs.nixlore.dev>
+Date: Thu, 11 Apr 2019 21:53:33 +0000
+Message-ID: <59332.rc274680227@nixpkgs.nixlore.dev>
 In-Reply-To: <59332.patch.b353f4df1de2@nixpkgs.nixlore.dev>
 References: <59332@nixpkgs.nixlore.dev> <59332.patch.b353f4df1de2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59332#discussion_r274679819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59332#discussion_r274680227
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,19 +15,20 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/version-management/git-and-tools/git-remote-hg/default.nix b/pkgs/applications/version-management/git-and-tools/git-remote-hg/default.nix
 > @@ -1,33 +1,32 @@
 > [...]
->    asciidoc, xmlto, docbook_xsl, docbook_xml_dtd_45, libxslt, libxml2
->  }:
+>      wrapProgram $out/bin/git-remote-hg \
+> -      --prefix PYTHONPATH : "$(echo ${mercurial}/lib/python*/site-packages):$(echo ${mercurial.python}/lib/python*/site-packages)${stdenv.lib.concatMapStrings (x: ":$(echo ${x}/lib/python*/site-packages)") mercurial.pythonPackages or []}"
+> +      --set PYTHONPATH "$(echo ${mercurial}/lib/python*/site-packages):$(echo ${mercurial.python}/lib/python*/site-packages)${stdenv.lib.concatMapStrings (x: ":$(echo ${x}/lib/python*/site-packages)") mercurial.pythonPackages or []}"
+>    '';
 >  
->  stdenv.mkDerivation rec {
-> -  rev = "e716a9e1a9e460a45663694ba4e9e8894a8452b2";
-> -  version = "0.2-${rev}";
-> +  version = "1.0.0";
->    name = "git-remote-hg-${version}";
+>    meta = with stdenv.lib; {
+> -    homepage = https://github.com/felipec/git-remote-hg;
+> +    homepage = https://github.com/mnauw/git-remote-hg;
 
-```suggestion
-  pname = "git-remote-hg";
-```
+I'm seeing lots of url changes here.
 
-Please reuse the attribute where it makes sense
+There's
+* fingolfin
+* felipec
+* mnauw
 
-> stdenv.mkDerivation may now be passed pname and version attributes instead of name, and will now automatically construct the package name by joining them with a dash.
+Which is the proper source, when did these changes happen? (forks?).
