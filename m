@@ -1,15 +1,17 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build for toolchains for CloudABI / WASI
-Date: Thu, 11 Apr 2019 11:31:57 +0000
-Message-ID: <59285.c482077636@nixpkgs.nixlore.dev>
-In-Reply-To: <59285@nixpkgs.nixlore.dev>
-References: <59285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gnome3.pomodoro: 0.13.4 -> 0.15.1
+Date: Thu, 11 Apr 2019 11:38:32 +0000
+Message-ID: <59298.c482079452@nixpkgs.nixlore.dev>
+In-Reply-To: <59298@nixpkgs.nixlore.dev>
+References: <59298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59285#issuecomment-482077636
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59298#issuecomment-482079452
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Discussing whether to add support for another platform (especially a non-POSIX platform) is best done via an RFC. A quick look at the number of patches at https://github.com/NuxiNL/cloudabi-ports/tree/master/packages suggests that the overhead in supporting this platform would be considerable.
+Hmm, I am encountering
+
+https://gitlab.gnome.org/GNOME/gom/issues/22
