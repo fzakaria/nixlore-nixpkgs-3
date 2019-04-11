@@ -1,17 +1,16 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] openjdk8: 1.8.0_121-8.20.0.5 -> 1.8.0_202-8.36.0.1
-Date: Thu, 11 Apr 2019 16:27:23 +0000
-Message-ID: <58990.c482186666@nixpkgs.nixlore.dev>
-In-Reply-To: <58990@nixpkgs.nixlore.dev>
-References: <58990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] arrow-cpp: 0.12.0 -> 0.13.0
+Date: Thu, 11 Apr 2019 18:52:24 +0000
+Message-ID: <59046.c482251335@nixpkgs.nixlore.dev>
+In-Reply-To: <59046@nixpkgs.nixlore.dev>
+References: <59046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58990#issuecomment-482186666
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59046#issuecomment-482251335
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My understanding is that the one being updated here is just a stop-gap until someone can figure out how to make plain vanilla openjdk build on darwin.  I haven't looked into this because I don't have a darwin system.
-
-WRT this specific PR: we should keep `openjdk/8.nix` and `openjdk/darwin/8.nix` at the same version.
+aarch64 should build now
+@GrahamcOfBorg build arrow-cpp python2Packages.pyarrow, python3Packages.pyarrow
