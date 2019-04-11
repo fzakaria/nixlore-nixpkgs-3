@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "exarkun" <exarkun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Script created by writeScript run at build time
-Date: Thu, 11 Apr 2019 16:07:45 +0000
-Message-ID: <59299.reopened.1554998865@nixpkgs.nixlore.dev>
-In-Reply-To: <59299@nixpkgs.nixlore.dev>
-References: <59299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] tahoe-lafs: clean up inputs
+Date: Thu, 11 Apr 2019 16:11:05 +0000
+Message-ID: <59231.c482179588@nixpkgs.nixlore.dev>
+In-Reply-To: <59231@nixpkgs.nixlore.dev>
+References: <59231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59299
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59231#issuecomment-482179588
+X-GitHub-Login: exarkun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Maybe I should suggest these cleanups for https://github.com/NixOS/nixpkgs/pull/59258 ?
