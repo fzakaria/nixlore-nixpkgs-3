@@ -1,27 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "Quiark" <Quiark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lobster: init
-Date: Thu, 11 Apr 2019 06:39:38 +0000
-Message-ID: <59128.rc274276600@nixpkgs.nixlore.dev>
-In-Reply-To: <59128.rc273912189@nixpkgs.nixlore.dev>
-References: <59128@nixpkgs.nixlore.dev> <59128.rc273912189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] keepassxc: 2.3.4 -> 2.4.0
+Date: Thu, 11 Apr 2019 06:45:13 +0000
+Message-ID: <59296.c481987707@nixpkgs.nixlore.dev>
+In-Reply-To: <59296@nixpkgs.nixlore.dev>
+References: <59296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59128#discussion_r274276600
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59296#issuecomment-481987707
+X-GitHub-Login: Quiark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/lobster/default.nix b/pkgs/development/interpreters/lobster/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +    install -d $out/share/lobster
-> +    for i in data docs modules samples shaders tests
-> +    do
-> +      cp -R $src/lobster/$i $out/share/lobster
-> +    done
-> +  '';
-> +  enableParallelBuilding = true;
-> +  meta = {
-
-Ah, well then. Missed that :-)
+wait with merge - this build can't open my database
