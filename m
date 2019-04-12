@@ -1,39 +1,38 @@
 From: "Averell Dalton" <averell+nixpkgs@rxd4.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] jetbrains.idea-ultimate: 2018.3.4 -> 2019.1
-Date: Fri, 12 Apr 2019 12:42:33 +0000
-Message-ID: <59352.patch.9a66b56a3e63@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] jetbrains.phpstorm: 2018.3.3 -> 2019.1
+Date: Fri, 12 Apr 2019 12:42:34 +0000
+Message-ID: <59352.patch.d1f4e6ef2523@nixpkgs.nixlore.dev>
 In-Reply-To: <59352@nixpkgs.nixlore.dev>
 References: <59352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59352/commits/9a66b56a3e6340dd2ddcd06750479ef7a4794f9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59352/commits/d1f4e6ef2523f9a3475eabdde1cb2cdeab30483e
 X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4933eae0d52838cdc1e4ef394dc09574459f0de7)
+(cherry picked from commit 2a328c840f9613f5defa58f463598b8a4a4fbeca)
 ---
- pkgs/applications/editors/jetbrains/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/editors/jetbrains/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-index 0da897636b05..1ed590f823db 100644
+index 1ed590f823db..963c1ee51310 100644
 --- a/pkgs/applications/editors/jetbrains/default.nix
 +++ b/pkgs/applications/editors/jetbrains/default.nix
-@@ -302,12 +302,12 @@ in
+@@ -315,12 +315,12 @@ in
  
-   idea-ultimate = buildIdea rec {
-     name = "idea-ultimate-${version}";
--    version = "2018.3.4"; /* updated by script */
+   phpstorm = buildPhpStorm rec {
+     name = "phpstorm-${version}";
+-    version = "2018.3.3"; /* updated by script */
 +    version = "2019.1"; /* updated by script */
-     description = "Integrated Development Environment (IDE) by Jetbrains, requires paid license";
+     description = "Professional IDE for Web and PHP developers";
      license = stdenv.lib.licenses.unfree;
      src = fetchurl {
--      url = "https://download.jetbrains.com/idea/ideaIU-${version}-no-jdk.tar.gz";
--      sha256 = "0s3r3h1zcwkfqhsfb224fgy62fdhnd4gjgk2h6pyhq1frnh3x5bg"; /* updated by script */
-+      url = "https://download.jetbrains.com/idea/ideaIU-${version}-no-jbr.tar.gz";
-+      sha256 = "0fsdf090cwwrsq3azknc9rpwwsl71cvsx4flivnqwfakb6rh4f1j"; /* updated by script */
+       url = "https://download.jetbrains.com/webide/PhpStorm-${version}.tar.gz";
+-      sha256 = "0znhw83h46a3haspwcin5xjf3ask8ijxla778p9vdbi9xs0zqx39"; /* updated by script */
++      sha256 = "1bv2a16wsc9j82w14qfrfjgszwkihk0jwp8bp8z9618q04c8vmgf"; /* updated by script */
      };
-     wmClass = "jetbrains-idea";
-     update-channel = "IntelliJ IDEA RELEASE";
+     wmClass = "jetbrains-phpstorm";
+     update-channel = "PhpStorm RELEASE";
