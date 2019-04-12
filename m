@@ -1,16 +1,15 @@
-From: "seqizz" <seqizz@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python36Packages.pylint build failure (test phase)
-Date: Fri, 12 Apr 2019 15:49:31 +0000
-Message-ID: <59356.c482625327@nixpkgs.nixlore.dev>
-In-Reply-To: <59356@nixpkgs.nixlore.dev>
-References: <59356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/manual: update 17.03 -> 19.03 in upgrading section
+Date: Fri, 12 Apr 2019 15:55:44 +0000
+Message-ID: <59349.c482627444@nixpkgs.nixlore.dev>
+In-Reply-To: <59349@nixpkgs.nixlore.dev>
+References: <59349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59356#issuecomment-482625327
-X-GitHub-Login: seqizz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59349#issuecomment-482627444
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I thought having it available qualifies it for "supported".
-Thanks anyway, time to upgrade to 3.7 :)
+In these docs is also a "release process" to do list. Could you add this task to that to-do list?
