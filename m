@@ -1,48 +1,41 @@
 From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] tests: make VM mac address deterministic
-Date: Fri, 12 Apr 2019 07:54:34 +0000
-Message-ID: <59342.patch.0886ea7c28c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] tests: fix interface numbering
+Date: Fri, 12 Apr 2019 07:54:35 +0000
+Message-ID: <59342.patch.eda318ad2d44@nixpkgs.nixlore.dev>
 In-Reply-To: <59342@nixpkgs.nixlore.dev>
 References: <59342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59342/commits/0886ea7c28c21d51829615dd99c2c6bb69c7ef69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59342/commits/eda318ad2d441bd85dcff711598d5be4d7a0855b
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+... when qemu.networkingOptions is overriden and thus there is no
+default SLIRP interface.
 ---
- nixos/lib/build-vms.nix  | 1 +
- nixos/lib/qemu-flags.nix | 5 +----
- 2 files changed, 2 insertions(+), 4 deletions(-)
+ nixos/lib/build-vms.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/lib/build-vms.nix b/nixos/lib/build-vms.nix
-index 6c92aa1ffa2f..7eeb2f0f7ab3 100644
+index 7eeb2f0f7ab3..57caafc8ea8f 100644
 --- a/nixos/lib/build-vms.nix
 +++ b/nixos/lib/build-vms.nix
-@@ -63,6 +63,7 @@ rec {
+@@ -57,9 +57,15 @@ rec {
+       nodes_ = flip map machinesNumbered (m: nameValuePair m.fst
+         [ ( { config, nodes, ... }:
+             let
++              # Hack: if eth0 is not used by the default slirp configuration then the first
++              # managed interface should be eth0 and not eth1
++              offset = if config.virtualisation.qemu.networkingOptions != "" then 1 else 0;
+               interfacesNumbered = zipLists config.virtualisation.vlans (range 1 255);
+               interfaces = flip map interfacesNumbered ({ fst, snd }:
+-                nameValuePair "eth${toString snd}" { ipv4.addresses =
++                let
++                  snd2 = snd - offset;
++                in
++                nameValuePair "eth${toString snd2}" { ipv4.addresses =
                    [ { address = "192.168.${toString fst}.${toString m.snd}";
                        prefixLength = 24;
                    } ];
-+                  macAddress = "52:54:00:12:${zeroPad snd}:${zeroPad m.snd}";
-                 });
-             in
-             { key = "ip-address";
-diff --git a/nixos/lib/qemu-flags.nix b/nixos/lib/qemu-flags.nix
-index 779f0377a512..12e7d485c997 100644
---- a/nixos/lib/qemu-flags.nix
-+++ b/nixos/lib/qemu-flags.nix
-@@ -1,11 +1,8 @@
- # QEMU flags shared between various Nix expressions.
- { pkgs }:
- 
--let
-+rec {
-   zeroPad = n: if n < 10 then "0${toString n}" else toString n;
--in
--
--{
- 
-   qemuNICFlags = nic: net: machine:
-     [ "-device virtio-net-pci,netdev=vlan${toString nic},mac=52:54:00:12:${zeroPad net}:${zeroPad machine}"
