@@ -1,22 +1,41 @@
-From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
+From: "seqizz" <seqizz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.zeromq4-haskell_0_8_0: unbreak
-Date: Fri, 12 Apr 2019 14:23:45 +0000
-Message-ID: <59333.rc274928357@nixpkgs.nixlore.dev>
-In-Reply-To: <59333.rc274841657@nixpkgs.nixlore.dev>
-References: <59333@nixpkgs.nixlore.dev> <59333.rc274841657@nixpkgs.nixlore.dev>
+Subject: python36Packages.pylint build failure (test phase)
+Date: Fri, 12 Apr 2019 14:30:40 +0000
+Message-ID: <59356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59333#discussion_r274928357
-X-GitHub-Login: vaibhavsagar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59356
+X-GitHub-Login: seqizz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-> @@ -250373,7 +250373,6 @@ self: {
->         description = "Bindings to ZeroMQ 4.x";
->         license = stdenv.lib.licenses.mit;
->         hydraPlatforms = stdenv.lib.platforms.none;
-> -       broken = true;
+## Issue description
 
-My first guess would be `configuration-hackage2nix.yaml`, but there doesn't seem to be an entry for  `zeromq4-haskell_0_8_0`.
+Switching to 19.03 broke pylint's tests (again? #51394)
+
+### Steps to reproduce
+
+`nix-shell -p python36Packages.pylint`
+
+```
+=================================== FAILURES ===================================
+________________ TestNameChecker.test_assign_to_new_keyword_py3 ________________
+```
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.34, NixOS, 19.03.172138.5c52b25283a (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2`
+ - channels(root): `"nixos-19.03.172138.5c52b25283a"`
+ - channels(myuser): `"home-manager-19.03"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/59356
