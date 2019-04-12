@@ -1,15 +1,35 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvm8: support c++ in cross case
-Date: Fri, 12 Apr 2019 18:09:00 +0000
-Message-ID: <59338.merged.1555092540@nixpkgs.nixlore.dev>
-In-Reply-To: <59338@nixpkgs.nixlore.dev>
-References: <59338@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib: improve the implementation of the unique function
+Date: Fri, 12 Apr 2019 18:10:17 +0000
+Message-ID: <59369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59338
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59369
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7edf2db0fddc64e53e06c95fc0f1efcfe3f714f9.
+###### Motivation for this change
+
+http://gsc.io/graph.unstable.svg
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59369
+base-commit: 6ec937ee839b06ffaa122acce6f48dbc44e47721
