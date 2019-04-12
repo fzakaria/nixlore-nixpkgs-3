@@ -1,15 +1,35 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Script created by writeScript run at build time
-Date: Fri, 12 Apr 2019 08:12:00 +0000
-Message-ID: <59299.c482482027@nixpkgs.nixlore.dev>
-In-Reply-To: <59299@nixpkgs.nixlore.dev>
-References: <59299@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins: update
+Date: Fri, 12 Apr 2019 08:14:30 +0000
+Message-ID: <59343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59299#issuecomment-482482027
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59343
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And also the example for `writeScript` should be fixed then because it incorrectly states that the file goes under `bin/`.
+###### Motivation for this change
+
+Regular update.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59343
+base-commit: 68f7f25706225aef65bcac95dc28c51ccd116941
