@@ -1,125 +1,86 @@
 From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python.pkgs.dm-sonnet: init at 1.30
-Date: Fri, 12 Apr 2019 16:31:50 +0000
-Message-ID: <59363.patch.11801a4d4784@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python.pkgs.graph_nets: init at 1.0.3
+Date: Fri, 12 Apr 2019 16:31:51 +0000
+Message-ID: <59363.patch.d88406a43fe9@nixpkgs.nixlore.dev>
 In-Reply-To: <59363@nixpkgs.nixlore.dev>
 References: <59363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59363/commits/11801a4d4784bcc1e730c599659814860cc0287e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59363/commits/d88406a43fe9a96b0e07cd3e691233af6d822b0f
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needed as a dependency of graph_nets.
 ---
- .../python-modules/dm-sonnet/default.nix      | 85 +++++++++++++++++++
+ .../python-modules/graph_nets/default.nix     | 47 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 87 insertions(+)
- create mode 100644 pkgs/development/python-modules/dm-sonnet/default.nix
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/graph_nets/default.nix
 
-diff --git a/pkgs/development/python-modules/dm-sonnet/default.nix b/pkgs/development/python-modules/dm-sonnet/default.nix
+diff --git a/pkgs/development/python-modules/graph_nets/default.nix b/pkgs/development/python-modules/graph_nets/default.nix
 new file mode 100644
-index 000000000000..718084364179
+index 000000000000..58aa6c84ade3
 --- /dev/null
-+++ b/pkgs/development/python-modules/dm-sonnet/default.nix
-@@ -0,0 +1,85 @@
++++ b/pkgs/development/python-modules/graph_nets/default.nix
+@@ -0,0 +1,47 @@
 +{ lib
-+, fetchFromGitHub
-+, buildBazelPackage
 +, buildPythonPackage
-+, git
-+, python
-+, six
-+, absl-py
-+, semantic-version
-+, contextlib2
-+, wrapt
++, fetchPypi
 +, tensorflow
-+, tensorflow-probability
++, absl-py
++, dm-sonnet
++, networkx
++, numpy
++, setuptools
++, six
++, future
 +}:
 +
-+let
-+  version = "1.30";
++buildPythonPackage rec {
++  pname = "graph_nets";
++  version = "1.0.3";
 +
-+  # first build all binaries and generate setup.py using bazel
-+  bazel-build = buildBazelPackage rec {
-+    name = "dm-sonnet-bazel-${version}";
-+
-+    src = fetchFromGitHub {
-+      owner = "deepmind";
-+      repo = "sonnet";
-+      rev = "v${version}";
-+      sha256 = "1dli4a4arx2gmb4p676pfibvnpag9f13znisrk9381g7xpqqmaw6";
-+    };
-+
-+    nativeBuildInputs = [
-+      git # needed to fetch the bazel deps (protobuf in particular)
-+    ];
-+
-+    # see https://github.com/deepmind/sonnet/blob/master/docs/INSTALL.md
-+    bazelTarget = ":install";
-+
-+    fetchAttrs = {
-+      sha256 = "1qwq6xp6gdmy8f0k96q3nsgqs56adrbgq39g5smwik6griwfx9mr";
-+    };
-+
-+    buildAttrs = {
-+      preBuild = ''
-+        patchShebangs .
-+      '';
-+
-+      installPhase = ''
-+        # do not generate a wheel, instead just copy the generated files to $out to be installed by buildPythonPackage
-+        sed -i 's,.*bdist_wheel.*,cp -rL . "$out"; exit 0,' bazel-bin/install
-+
-+        # the target directory "dist" does not actually matter since we're not generating a wheel
-+        bazel-bin/install dist
-+      '';
-+    };
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "15cbs9smmgqz2n9mnlzdbqj3iv9iw179d2g0f9lnimdy7xl4jqdf";
 +  };
 +
-+# now use pip to install the package prepared by bazel
-+in buildPythonPackage rec {
-+  pname = "dm-sonnet";
-+  inherit version;
++  buildInputs = [];
 +
-+  src = bazel-build;
-+
-+  propagatedBuildInputs = [
-+    six
-+    absl-py
-+    semantic-version
-+    contextlib2
-+    wrapt
-+    tensorflow
-+    tensorflow-probability
-+  ];
-+
-+  # not sure how to properly run the real test suite -- through bazel?
-+  checkPhase = ''
-+    ${python.interpreter} -c "import sonnet"
++  postPatch = ''
++    # https://github.com/deepmind/graph_nets/issues/63
++    sed -i 's/dm-sonnet==1.23/dm-sonnet/' setup.py
 +  '';
 +
++  propagatedBuildInputs = [
++    tensorflow
++    absl-py
++    dm-sonnet
++    networkx
++    numpy
++    setuptools
++    six
++    future
++  ];
++
 +  meta = with lib; {
-+    description = "TensorFlow-based neural network library";
-+    homepage = https://sonnet.dev;
++    description = "Build Graph Nets in Tensorflow";
++    homepage = https://github.com/deepmind/graph_nets;
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ timokau ];
-+    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1de7388833e9..37a3b376cf15 100644
+index 37a3b376cf15..934aa1cb1c9e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4927,6 +4927,8 @@ in {
+@@ -4877,6 +4877,8 @@ in {
  
-   snapperGUI = callPackage ../development/python-modules/snappergui { };
+   graphite_beacon = callPackage ../development/python-modules/graphite_beacon { };
  
-+  dm-sonnet = callPackage ../development/python-modules/dm-sonnet { };
++  graph_nets = callPackage ../development/python-modules/graph_nets { };
 +
-   uncertainties = callPackage ../development/python-modules/uncertainties { };
+   influxgraph = callPackage ../development/python-modules/influxgraph { };
  
-   funcy = callPackage ../development/python-modules/funcy { };
+   graphitepager = callPackage ../development/python-modules/graphitepager { };
