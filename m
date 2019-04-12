@@ -1,15 +1,18 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "pirboazo" <pirboazo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [18.09] thunderbird: 60.5.1 -> 60.6.0
-Date: Fri, 12 Apr 2019 14:05:22 +0000
-Message-ID: <58352.merged.1555077922@nixpkgs.nixlore.dev>
-In-Reply-To: <58352@nixpkgs.nixlore.dev>
-References: <58352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terminator: fix missing gobject bindings
+Date: Fri, 12 Apr 2019 14:25:52 +0000
+Message-ID: <58447.c482594410@nixpkgs.nixlore.dev>
+In-Reply-To: <58447@nixpkgs.nixlore.dev>
+References: <58447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58352
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58447#issuecomment-482594410
+X-GitHub-Login: pirboazo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-18.09 as 28c14967a654803618bb939f37c83cd7b99f7f37.
+Hi 
+After upgrade to 19.03 
+when i launch terminator 
+I receive message install python binding for gobject, gtk , pango.
