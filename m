@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] openmpi: make build reproducible and fix compiler wrappers
-Date: Fri, 12 Apr 2019 20:50:05 +0000
-Message-ID: <58964.rc275059911@nixpkgs.nixlore.dev>
+Date: Fri, 12 Apr 2019 21:55:25 +0000
+Message-ID: <58964.rc275075833@nixpkgs.nixlore.dev>
 In-Reply-To: <58964.rc272819965@nixpkgs.nixlore.dev>
 References: <58964@nixpkgs.nixlore.dev> <58964.rc272819965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58964#discussion_r275059911
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58964#discussion_r275075833
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,8 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    sed -i 's:compiler=.*:compiler=${stdenv.cc}/bin/cc:' $out/share/openmpi/mpicc-wrapper-data.txt
 
-@Ericson2314 could maybe also provide the right expression for `gfortran`.
+Thanks for the insight! Just extrapolating from the expression for gcc:
+```
+${pkgsTargetTarget.gfortran}/bin/${pkgsTargetTarget.gfortran.targetPrefix}gfortran
+```
+Does that make sense? EDIT: it yields the right result when I build locally.
