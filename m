@@ -1,37 +1,20 @@
-From: "locallycompact" <locallycompact@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fish shell segfaults trying to run script in a NixOS docker
-Date: Fri, 12 Apr 2019 14:55:55 +0000
-Message-ID: <59357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buck: 2017.10.01.01 -> 2019.01.10.01
+Date: Fri, 12 Apr 2019 15:04:44 +0000
+Message-ID: <59340.c482608757@nixpkgs.nixlore.dev>
+In-Reply-To: <59340@nixpkgs.nixlore.dev>
+References: <59340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59357
-X-GitHub-Login: locallycompact
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59340#issuecomment-482608757
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, I'm trying to execute a fish script which runs fine on my local machine on NixOS, but fails in a NixOS docker. fish --version works in the docker and returns 3.0.2, but attempting to run a script results in many lines of the form.
-```
-<4> fish: Set status of job 2194 (test ...) to 0 using short circuit
-<3> fish: Created job 2194 from command 'test -f /etc/fish/config.fish' with pgrp -2
-<4> fish: Start job 2194, gid -2 (test -f /etc/fish/config.fish), COMPLETED, NON-INTERACTIVE
-<5> fish: intern /etc/fish/config.fish
-<5> fish: intern /etc/fish/config.fish
-<5> fish: intern /etc/fish/config.fish
-<5> fish: intern /etc/fish/config.fish
-<5> fish: intern /etc/fish/config.fish
-<4> fish: Skipping fork: no output for internal builtin 'test'
-```
-Full Log here:
+> I'm not familiar with buck but the documentation mentions a daemon program `buckd`
 
-https://gitlab.com/zenhaskell/infra-dockers/pipelines/56255895
+the daemon `buckd` is started the [first time `buck` is executed](https://buckbuild.com/concept/buckd.html)
+> [...] Has buckd been removed?
 
-Any script will fail with a segfault. Something as simple as
-```
-#!/usr/bin/env fish
-echo "foo"
-```
-will fail.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/59357
+yes, it was removed https://github.com/facebook/buck/commit/dd7ecf22814b33b61b485f454b846f55cf563d98, also if you download their [binary releases](https://github.com/facebook/buck/releases/tag/v2019.01.10.01), it does not ship `buckd` anymore.
