@@ -1,18 +1,23 @@
-From: "pirboazo" <pirboazo@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terminator: fix missing gobject bindings
-Date: Fri, 12 Apr 2019 14:25:52 +0000
-Message-ID: <58447.c482594410@nixpkgs.nixlore.dev>
-In-Reply-To: <58447@nixpkgs.nixlore.dev>
-References: <58447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/security: don't use sudo.extraRules for wheel rule
+Date: Fri, 12 Apr 2019 15:39:32 +0000
+Message-ID: <58396.rc274961594@nixpkgs.nixlore.dev>
+In-Reply-To: <58396.patch.687062445ee3@nixpkgs.nixlore.dev>
+References: <58396@nixpkgs.nixlore.dev> <58396.patch.687062445ee3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58447#issuecomment-482594410
-X-GitHub-Login: pirboazo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58396#discussion_r274961594
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi 
-After upgrade to 19.03 
-when i launch terminator 
-I receive message install python binding for gobject, gtk , pango.
+> diff --git a/nixos/modules/security/sudo.nix b/nixos/modules/security/sudo.nix
+> @@ -171,12 +171,6 @@ in
+>  
+>    config = mkIf cfg.enable {
+>  
+> -    security.sudo.extraRules = [
+> -      { groups = [ "wheel" ];
+
+I think a `[ (mkBefore { groups = ... }) ]` might work
