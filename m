@@ -1,34 +1,35 @@
-From: "apeyroux" <apeyroux@users.noreply.github.com>
+From: "mogorman" <mogorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: etcd not init etcd.pem with services.kubernetes.roles master
-Date: Fri, 12 Apr 2019 16:33:21 +0000
-Message-ID: <59364@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] (backport) nixos/manual: update 17.03 -> 19.03 in upgrading section
+Date: Fri, 12 Apr 2019 16:34:15 +0000
+Message-ID: <59365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59364
-X-GitHub-Login: apeyroux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59365
+X-GitHub-Login: mogorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+nixos/manual: update 17.03 -> 19.03 in upgrading section
 
-When the `services.kubernetes.roles = ["master"]` is enabled, I have this error when starting the service etcd :
+###### Motivation for this change
 
-`avril 12 18:10:01 xps15.px.io etcd[29989]: open /var/lib/kubernetes/secrets/etcd.pem: no such file or directory`
+###### Things done
 
-### Steps to reproduce
-
-Use `services.kubernetes.roles = ["master"]` in /etc/nixos/configuration.nix
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.34, NixOS, 19.03.172138.5c52b25283a (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2`
- - channels(root): `"nixos-19.03.172138.5c52b25283a"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/59364
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/59365
+base-commit: 8bb9a8addaddf8d090e530cc31b28f2efd73f667
