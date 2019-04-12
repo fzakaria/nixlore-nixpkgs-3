@@ -1,20 +1,15 @@
-From: "mkgvt" <mkgvt@users.noreply.github.com>
+From: "laMudri" <laMudri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] file-rename: removed redundant packaging
-Date: Fri, 12 Apr 2019 12:44:08 +0000
-Message-ID: <57866.c482560414@nixpkgs.nixlore.dev>
-In-Reply-To: <57866@nixpkgs.nixlore.dev>
-References: <57866@nixpkgs.nixlore.dev>
+Subject: Re: Agda doesn't build in master
+Date: Fri, 12 Apr 2019 13:56:48 +0000
+Message-ID: <57746.c482584125@nixpkgs.nixlore.dev>
+In-Reply-To: <57746@nixpkgs.nixlore.dev>
+References: <57746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57866#issuecomment-482560414
-X-GitHub-Login: mkgvt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57746#issuecomment-482584125
+X-GitHub-Login: laMudri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->
->
-> I see the problem. I forgot to remove "rename = callPackage
-../tools/misc/rename { };" from pkgs/top-level/all-packages.nix. I can do
-that. What I don't know how to do is to amend the PR in github with that
-change in it. Pointers to documentation?
+With Agda 2.6.0 released today ([tested on GHC 8.6.4](https://github.com/agda/agda/blob/master/Agda.cabal#L40)), this should fix itself when the next Hackage update happens.
