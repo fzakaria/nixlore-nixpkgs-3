@@ -1,39 +1,41 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ympd service: Allow webPort to be int
-Date: Fri, 12 Apr 2019 15:55:58 +0000
-Message-ID: <59362@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ympd service: Allow webPort to be int
+Date: Fri, 12 Apr 2019 15:55:59 +0000
+Message-ID: <59362.patch.31884f788ed3@nixpkgs.nixlore.dev>
+In-Reply-To: <59362@nixpkgs.nixlore.dev>
+References: <59362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59362/commits/31884f788ed315147417757bccf709b2f1ac424f
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I am lazy and don't want to type `"`. :smile:
-
-I don't see a reason why this should not be allowed to be int.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
+ nixos/modules/services/audio/ympd.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-I did not yet test-build my system with this change.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/59362
-base-commit: e14a706dce788bae4b921980599557109b21b2c9
+diff --git a/nixos/modules/services/audio/ympd.nix b/nixos/modules/services/audio/ympd.nix
+index d34c1c9d83cc..919b76622510 100644
+--- a/nixos/modules/services/audio/ympd.nix
++++ b/nixos/modules/services/audio/ympd.nix
+@@ -15,7 +15,7 @@ in {
+       enable = mkEnableOption "ympd, the MPD Web GUI";
+ 
+       webPort = mkOption {
+-        type = types.string;
++        type = types.either types.str types.port; # string for backwards compat
+         default = "8080";
+         description = "The port where ympd's web interface will be available.";
+         example = "ssl://8080:/path/to/ssl-private-key.pem";
+@@ -49,7 +49,7 @@ in {
+     systemd.services.ympd = {
+       description = "Standalone MPD Web GUI written in C";
+       wantedBy = [ "multi-user.target" ];
+-      serviceConfig.ExecStart = "${pkgs.ympd}/bin/ympd --host ${cfg.mpd.host} --port ${toString cfg.mpd.port} --webport ${cfg.webPort} --user nobody";
++      serviceConfig.ExecStart = "${pkgs.ympd}/bin/ympd --host ${cfg.mpd.host} --port ${toString cfg.mpd.port} --webport ${toString cfg.webPort} --user nobody";
+     };
+ 
+   };
