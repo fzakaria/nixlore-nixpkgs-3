@@ -1,159 +1,79 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] pantheon.wingpanel-indicators: use placeholder
-Date: Fri, 12 Apr 2019 01:18:58 +0000
-Message-ID: <59339.patch.4a690093b1de@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] networkmanagerapplet: hardcode for eap gschema
+Date: Fri, 12 Apr 2019 01:18:59 +0000
+Message-ID: <59339.patch.cb3579d8c413@nixpkgs.nixlore.dev>
 In-Reply-To: <59339@nixpkgs.nixlore.dev>
 References: <59339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59339/commits/4a690093b1def766576ae2c577a55c037f5c8d13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59339/commits/cb3579d8c41383d77e5d4b19604edcd383d43dcf
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is needed for the networking plug in pantheon.switchboard
+and the related indicator in pantheon.wingpanel
 ---
- .../wingpanel-indicators/applications-menu/default.nix        | 4 ++--
- .../desktop/wingpanel-indicators/bluetooth/default.nix        | 2 +-
- .../desktop/wingpanel-indicators/datetime/default.nix         | 2 +-
- .../desktop/wingpanel-indicators/keyboard/default.nix         | 2 +-
- .../pantheon/desktop/wingpanel-indicators/network/default.nix | 2 +-
- .../desktop/wingpanel-indicators/nightlight/default.nix       | 2 +-
- .../desktop/wingpanel-indicators/notifications/default.nix    | 2 +-
- .../pantheon/desktop/wingpanel-indicators/power/default.nix   | 2 +-
- .../pantheon/desktop/wingpanel-indicators/session/default.nix | 2 +-
- .../pantheon/desktop/wingpanel-indicators/sound/default.nix   | 2 +-
- 10 files changed, 11 insertions(+), 11 deletions(-)
+ .../networking/network-manager/applet.nix     |  5 +++
+ .../network-manager/hardcode-gsettings.patch  | 32 +++++++++++++++++++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/tools/networking/network-manager/hardcode-gsettings.patch
 
-diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix
-index e4f7df107ba8..2461ea4875ec 100644
---- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix
-@@ -51,8 +51,8 @@ stdenv.mkDerivation rec {
-     zeitgeist
-    ];
+diff --git a/pkgs/tools/networking/network-manager/applet.nix b/pkgs/tools/networking/network-manager/applet.nix
+index 81dc7558d79b..d9f9e6570acb 100644
+--- a/pkgs/tools/networking/network-manager/applet.nix
++++ b/pkgs/tools/networking/network-manager/applet.nix
+@@ -33,9 +33,14 @@ in stdenv.mkDerivation rec {
  
--  PKG_CONFIG_WINGPANEL_2_0_INDICATORSDIR = "lib/wingpanel";
--  PKG_CONFIG_SWITCHBOARD_2_0_PLUGSDIR = "lib/switchboard";
-+  PKG_CONFIG_WINGPANEL_2_0_INDICATORSDIR = "${placeholder ''out''}/lib/wingpanel";
-+  PKG_CONFIG_SWITCHBOARD_2_0_PLUGSDIR = "${placeholder ''out''}/lib/switchboard";
+   nativeBuildInputs = [ meson ninja intltool pkgconfig wrapGAppsHook gobject-introspection python3 gtk-doc docbook_xsl docbook_xml_dtd_43 libxml2 ];
  
-   patches = [
-     (substituteAll {
-diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/bluetooth/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/bluetooth/default.nix
-index 16f3ae2e28e0..8db8eb5d5e0e 100644
---- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/bluetooth/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/bluetooth/default.nix
-@@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
-     wingpanel
-   ];
- 
--  PKG_CONFIG_WINGPANEL_2_0_INDICATORSDIR = "lib/wingpanel";
-+  PKG_CONFIG_WINGPANEL_2_0_INDICATORSDIR = "${placeholder ''out''}/lib/wingpanel";
- 
++  # Needed for wingpanel-indicator-network and switchboard-plug-network
++  patches = [ ./hardcode-gsettings.patch ];
++
    postPatch = ''
-     chmod +x meson/post_install.py
-diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/datetime/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/datetime/default.nix
-index 5fa95c75ccc9..297e99fe47b1 100644
---- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/datetime/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/datetime/default.nix
-@@ -55,7 +55,7 @@ stdenv.mkDerivation rec {
-     })
-   ];
+     chmod +x meson_post_install.py # patchShebangs requires executable file
+     patchShebangs meson_post_install.py
++
++    substituteInPlace src/wireless-security/eap-method.c --subst-var-by NM_APPLET_GSETTINGS $lib/share/gsettings-schemas/${name}/glib-2.0/schemas
+   '';
  
--  PKG_CONFIG_WINGPANEL_2_0_INDICATORSDIR = "lib/wingpanel";
-+  PKG_CONFIG_WINGPANEL_2_0_INDICATORSDIR = "${placeholder ''out''}/lib/wingpanel";
- 
-   postPatch = ''
-     chmod +x meson/post_install.py
-diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/keyboard/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/keyboard/default.nix
-index be5cd93eb0d6..f34ca29a98bb 100644
---- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/keyboard/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/keyboard/default.nix
-@@ -45,7 +45,7 @@ stdenv.mkDerivation rec {
-     })
-   ];
- 
--  PKG_CONFIG_WINGPANEL_2_0_INDICATORSDIR = "lib/wingpanel";
-+  PKG_CONFIG_WINGPANEL_2_0_INDICATORSDIR = "${placeholder ''out''}/lib/wingpanel";
- 
-   meta = with stdenv.lib; {
-     description = "Keyboard Indicator for Wingpanel";
-diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/network/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/network/default.nix
-index 245e12d45919..2ac05fdc6d82 100644
---- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/network/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/network/default.nix
-@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
-     wingpanel
-   ];
- 
--  PKG_CONFIG_WINGPANEL_2_0_INDICATORSDIR = "lib/wingpanel";
-+  PKG_CONFIG_WINGPANEL_2_0_INDICATORSDIR = "${placeholder ''out''}/lib/wingpanel";
- 
-   meta = with stdenv.lib; {
-     description = "Network Indicator for Wingpanel";
-diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/nightlight/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/nightlight/default.nix
-index 08b0710977fa..8e450726976b 100644
---- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/nightlight/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/nightlight/default.nix
-@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
-     wingpanel
-   ];
- 
--  PKG_CONFIG_WINGPANEL_2_0_INDICATORSDIR = "lib/wingpanel";
-+  PKG_CONFIG_WINGPANEL_2_0_INDICATORSDIR = "${placeholder ''out''}/lib/wingpanel";
- 
-   meta = with stdenv.lib; {
-     description = "Night Light Indicator for Wingpanel";
-diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/notifications/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/notifications/default.nix
-index aff7d9891adf..6a7fcfbb4e03 100644
---- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/notifications/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/notifications/default.nix
-@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
-     wingpanel
-   ];
- 
--  PKG_CONFIG_WINGPANEL_2_0_INDICATORSDIR = "lib/wingpanel";
-+  PKG_CONFIG_WINGPANEL_2_0_INDICATORSDIR = "${placeholder ''out''}/lib/wingpanel";
- 
-   meta = with stdenv.lib; {
-     description = "Notifications Indicator for Wingpanel";
-diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/power/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/power/default.nix
-index d7627c511001..45a4e543b662 100644
---- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/power/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/power/default.nix
-@@ -40,7 +40,7 @@ stdenv.mkDerivation rec {
-     wingpanel
-   ];
- 
--  PKG_CONFIG_WINGPANEL_2_0_INDICATORSDIR = "lib/wingpanel";
-+  PKG_CONFIG_WINGPANEL_2_0_INDICATORSDIR = "${placeholder ''out''}/lib/wingpanel";
- 
-   postPatch = ''
-     chmod +x meson/post_install.py
-diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/session/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/session/default.nix
-index 8227ca6f57ef..a46e001e7a0e 100644
---- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/session/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/session/default.nix
-@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
-     wingpanel
-   ];
- 
--  PKG_CONFIG_WINGPANEL_2_0_INDICATORSDIR = "lib/wingpanel";
-+  PKG_CONFIG_WINGPANEL_2_0_INDICATORSDIR = "${placeholder ''out''}/lib/wingpanel";
- 
-   meta = with stdenv.lib; {
-     description = "Session Indicator for Wingpanel";
-diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/sound/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/sound/default.nix
-index 65a4b1abd2c2..fc40c2faf5ef 100644
---- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/sound/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/sound/default.nix
-@@ -42,7 +42,7 @@ stdenv.mkDerivation rec {
-     wingpanel
-   ];
- 
--  PKG_CONFIG_WINGPANEL_2_0_INDICATORSDIR = "lib/wingpanel";
-+  PKG_CONFIG_WINGPANEL_2_0_INDICATORSDIR = "${placeholder ''out''}/lib/wingpanel";
- 
-   postPatch = ''
-     chmod +x meson/post_install.py
+   passthru = {
+diff --git a/pkgs/tools/networking/network-manager/hardcode-gsettings.patch b/pkgs/tools/networking/network-manager/hardcode-gsettings.patch
+new file mode 100644
+index 000000000000..a480fd6d91e7
+--- /dev/null
++++ b/pkgs/tools/networking/network-manager/hardcode-gsettings.patch
+@@ -0,0 +1,32 @@
++diff --git a/src/wireless-security/eap-method.c b/src/wireless-security/eap-method.c
++index 2e9daa23..6663b3ce 100644
++--- a/src/wireless-security/eap-method.c
+++++ b/src/wireless-security/eap-method.c
++@@ -265,8 +265,11 @@ eap_method_ca_cert_ignore_get (EAPMethod *method, NMConnection *connection)
++ static GSettings *
++ _get_ca_ignore_settings (NMConnection *connection)
++ {
+++	GSettingsSchemaSource *schema_source;
+++	g_autoptr (GSettingsSchema) *schema;
++ 	GSettings *settings;
++-	char *path = NULL;
+++
+++	g_autofree char *path = NULL;
++ 	const char *uuid;
++ 
++ 	g_return_val_if_fail (connection, NULL);
++@@ -274,9 +277,12 @@ _get_ca_ignore_settings (NMConnection *connection)
++ 	uuid = nm_connection_get_uuid (connection);
++ 	g_return_val_if_fail (uuid && *uuid, NULL);
++ 
+++	schema_source = g_settings_schema_source_new_from_directory ("@NM_APPLET_GSETTINGS@", g_settings_schema_source_get_default (), TRUE, NULL);
+++	schema = g_settings_schema_source_lookup (schema_source, "org.gnome.nm-applet.eap", FALSE);
+++	g_settings_schema_source_unref (schema_source);
+++
++ 	path = g_strdup_printf ("/org/gnome/nm-applet/eap/%s/", uuid);
++-	settings = g_settings_new_with_path ("org.gnome.nm-applet.eap", path);
++-	g_free (path);
+++	settings = g_settings_new_full (schema, NULL, path);
++ 
++ 	return settings;
++ }
