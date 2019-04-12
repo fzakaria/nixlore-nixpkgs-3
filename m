@@ -1,15 +1,27 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jazzy: 0.9.5 -> 0.9.6
-Date: Fri, 12 Apr 2019 10:38:01 +0000
-Message-ID: <59145.merged.1555065481@nixpkgs.nixlore.dev>
-In-Reply-To: <59145@nixpkgs.nixlore.dev>
-References: <59145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cocoapods-beta: init at 1.7.0.beta.3
+Date: Fri, 12 Apr 2019 10:45:52 +0000
+Message-ID: <59252.rc274854529@nixpkgs.nixlore.dev>
+In-Reply-To: <59252.patch.ae22f7d35c49@nixpkgs.nixlore.dev>
+References: <59252@nixpkgs.nixlore.dev> <59252.patch.ae22f7d35c49@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59252#discussion_r274854529
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd5afceba71b52fe76a721e2451e654a004d9c86.
+> diff --git a/pkgs/development/mobile/cocoapods/update b/pkgs/development/mobile/cocoapods/update
+> @@ -1,11 +1,15 @@
+> [...]
+> -rm -f Gemfile.lock
+> -bundler package --path "$BUNDIX_CACHE"
+> -bundix --bundle-pack-path="$BUNDIX_CACHE"
+> -
+> -rm -rf "$BUNDIX_CACHE"
+> -rm -rf .bundle
+> +bundler lock --update
+> +# For some reson `bundler lock` doesn't take a `--gemfile` flag
+
+Does the `BUNDLE_GEMFILE` environment variable work?
