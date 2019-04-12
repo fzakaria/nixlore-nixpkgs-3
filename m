@@ -1,13 +1,13 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] aws-xray-daemon-V3.0.0 | awx-xray-daemon: init at V3.0.0
-Date: Thu, 11 Apr 2019 15:18:32 +0000
-Message-ID: <53565.rc274478397@nixpkgs.nixlore.dev>
+Date: Fri, 12 Apr 2019 00:47:48 +0000
+Message-ID: <53565.rc274727885@nixpkgs.nixlore.dev>
 In-Reply-To: <53565.rc253309876@nixpkgs.nixlore.dev>
 References: <53565@nixpkgs.nixlore.dev> <53565.rc253309876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53565#discussion_r274478397
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53565#discussion_r274727885
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      description = "Which aws-xray-daemon package to use";
 > +      default = pkgs.aws-xray-daemon;
 
-<s>I think you have to also delete the `default =` line. Right, @Infinisil ?</s>
+Nah that line should stay, otherwise there's no value set by default.
