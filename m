@@ -1,26 +1,16 @@
-From: "samsalisbury" <samsalisbury@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: go 1.11 fails with crypto/x509 and cgo
-Date: Fri, 12 Apr 2019 14:42:02 +0000
-Message-ID: <56348.c482600258@nixpkgs.nixlore.dev>
-In-Reply-To: <56348@nixpkgs.nixlore.dev>
-References: <56348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gnupg: set SSH_AUTH_SOCK in non-interactive settings
+Date: Fri, 12 Apr 2019 16:10:38 +0000
+Message-ID: <56254.c482632644@nixpkgs.nixlore.dev>
+In-Reply-To: <56254@nixpkgs.nixlore.dev>
+References: <56254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56348#issuecomment-482600258
-X-GitHub-Login: samsalisbury
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56254#issuecomment-482632644
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've got it working by creating a nix shell using this file `shell.nix`:
-```
-with import <nixpkgs> {}; {
-  devEnv = stdenv.mkDerivation {
-    name = "dev";
-    buildInputs = [ stdenv go ];
-    CFLAGS="-I/usr/include";
-    LDFLAGS="-L/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks";
-  };
-}
-```
-Then running `nix-shell shell.nix` and re-running my go build.
+Backported to 19.03 in 8bb9a8addaddf8d090e530cc31b28f2efd73f667
+Backport to 18.09 not needed
