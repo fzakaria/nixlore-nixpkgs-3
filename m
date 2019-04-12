@@ -1,133 +1,78 @@
-From: "Yorick van Pelt" <yorick@yorickvanpelt.nl>
+From: =?utf-8?q?Christian_H=C3=B6ppner?= <christian.hoppner@serokell.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] buildkite-agent2: drop
-Date: Fri, 12 Apr 2019 15:21:01 +0000
-Message-ID: <59358.patch.d209feb4a479@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] buildkite-agent: change option meta-data into tags attrset
+Date: Fri, 12 Apr 2019 15:21:02 +0000
+Message-ID: <59358.patch.bdf692b37fc8@nixpkgs.nixlore.dev>
 In-Reply-To: <59358@nixpkgs.nixlore.dev>
 References: <59358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59358/commits/d209feb4a47935a0305019da5631d9ed0c84be3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59358/commits/bdf692b37fc8a8cb84948a6803f2d2298b5c0b42
 X-GitHub-Login: Lucus16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../buildkite-agent/2.x.nix                   | 12 -----
- .../buildkite-agent/3.x.nix                   | 15 ------
- .../buildkite-agent/default.nix               | 48 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  5 +-
- 4 files changed, 50 insertions(+), 30 deletions(-)
- delete mode 100644 pkgs/development/tools/continuous-integration/buildkite-agent/2.x.nix
- delete mode 100644 pkgs/development/tools/continuous-integration/buildkite-agent/3.x.nix
- create mode 100644 pkgs/development/tools/continuous-integration/buildkite-agent/default.nix
+ nixos/modules/rename.nix                      |  3 +++
+ .../buildkite-agent.nix                       | 19 ++++++++++++-------
+ 2 files changed, 15 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/tools/continuous-integration/buildkite-agent/2.x.nix b/pkgs/development/tools/continuous-integration/buildkite-agent/2.x.nix
-deleted file mode 100644
-index 6a73e2581822..000000000000
---- a/pkgs/development/tools/continuous-integration/buildkite-agent/2.x.nix
-+++ /dev/null
-@@ -1,12 +0,0 @@
--{ callPackage, fetchFromGitHub, ... } @ args:
--
--callPackage ./generic.nix (args // rec {
--  src = fetchFromGitHub {
--    owner = "buildkite";
--    repo = "agent";
--    rev = "v${version}";
--    sha256 = "07065hhhb418w5qlqnyiap45r59paysysbwz1l7dmaw3j4q8m8rg";
--  };
--  version = "2.6.10";
--  hasBootstrapScript = true;
--})
-diff --git a/pkgs/development/tools/continuous-integration/buildkite-agent/3.x.nix b/pkgs/development/tools/continuous-integration/buildkite-agent/3.x.nix
-deleted file mode 100644
-index e8266c2efe2c..000000000000
---- a/pkgs/development/tools/continuous-integration/buildkite-agent/3.x.nix
-+++ /dev/null
-@@ -1,15 +0,0 @@
--{ bash, callPackage, fetchFromGitHub, ... } @ args:
--
--callPackage ./generic.nix (args // rec {
--  src = fetchFromGitHub {
--    owner = "buildkite";
--    repo = "agent";
--    rev = "v${version}";
--    sha256 = "0sr1rxl92d4wdipl66f1yymx5bmyj1y85v6k22v57rzr6yhyfmsf";
--  };
--  version = "3.8.4";
--  hasBootstrapScript = false;
--  postPatch = ''
--    substituteInPlace bootstrap/shell/shell.go --replace /bin/bash ${bash}/bin/bash
--  '';
--})
-diff --git a/pkgs/development/tools/continuous-integration/buildkite-agent/default.nix b/pkgs/development/tools/continuous-integration/buildkite-agent/default.nix
-new file mode 100644
-index 000000000000..98698712a499
---- /dev/null
-+++ b/pkgs/development/tools/continuous-integration/buildkite-agent/default.nix
-@@ -0,0 +1,48 @@
-+{ fetchFromGitHub, stdenv, buildGoPackage,
-+  makeWrapper, coreutils, git, openssh, bash, gnused, gnugrep }:
-+buildGoPackage rec {
-+  name = "buildkite-agent-${version}";
-+  version = "3.8.4";
-+
-+  goPackagePath = "github.com/buildkite/agent";
-+
-+  src = fetchFromGitHub {
-+    owner = "buildkite";
-+    repo = "agent";
-+    rev = "v${version}";
-+    sha256 = "0sr1rxl92d4wdipl66f1yymx5bmyj1y85v6k22v57rzr6yhyfmsf";
-+  };
-+  postPatch = ''
-+    substituteInPlace bootstrap/shell/shell.go --replace /bin/bash ${bash}/bin/bash
-+  '';
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  # on Linux, the TMPDIR is /build which is the same prefix as this package
-+  # remove once #35068 is merged
-+  noAuditTmpdir = stdenv.isLinux;
-+
-+  postInstall = ''
-+    # Fix binary name
-+    mv $bin/bin/{agent,buildkite-agent}
-+
-+    # These are runtime dependencies
-+    wrapProgram $bin/bin/buildkite-agent \
-+      --prefix PATH : '${stdenv.lib.makeBinPath [ openssh git coreutils gnused gnugrep ]}'
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Build runner for buildkite.com";
-+    longDescription = ''
-+      The buildkite-agent is a small, reliable, and cross-platform build runner
-+      that makes it easy to run automated builds on your own infrastructure.
-+      It’s main responsibilities are polling buildkite.com for work, running
-+      build jobs, reporting back the status code and output log of the job,
-+      and uploading the job's artifacts.
-+    '';
-+    homepage = https://buildkite.com/docs/agent;
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ pawelpacana zimbatm rvl ];
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8b082ccf7c98..af0017313399 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9059,9 +9059,8 @@ in
+diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
+index 4ae642222740..c4624c9a626c 100644
+--- a/nixos/modules/rename.nix
++++ b/nixos/modules/rename.nix
+@@ -257,6 +257,9 @@ with lib;
+     (mkRenamedOptionModule [ "networking" "extraResolvconfConf" ] [ "networking" "resolvconf" "extraConfig" ])
+     (mkRenamedOptionModule [ "networking" "resolvconfOptions" ] [ "networking" "resolvconf" "extraOptions" ])
  
-   buck = callPackage ../development/tools/build-managers/buck { };
++    # Buildkite Agent
++    (mkRenamedOptionModule [ "services" "buildkite-agent" "meta-data"] [ "services" "buildkite-agent" "tags" ])
++
+   ] ++ (flip map [ "blackboxExporter" "collectdExporter" "fritzboxExporter"
+                    "jsonExporter" "minioExporter" "nginxExporter" "nodeExporter"
+                    "snmpExporter" "unifiExporter" "varnishExporter" ]
+diff --git a/nixos/modules/services/continuous-integration/buildkite-agent.nix b/nixos/modules/services/continuous-integration/buildkite-agent.nix
+index 96369c73b580..2bbf9eea3987 100644
+--- a/nixos/modules/services/continuous-integration/buildkite-agent.nix
++++ b/nixos/modules/services/continuous-integration/buildkite-agent.nix
+@@ -74,13 +74,17 @@ in
+         '';
+       };
  
--  buildkite-agent = buildkite-agent2;
--  buildkite-agent2 = callPackage ../development/tools/continuous-integration/buildkite-agent/2.x.nix { };
--  buildkite-agent3 = callPackage ../development/tools/continuous-integration/buildkite-agent/3.x.nix { };
-+  buildkite-agent = buildkite-agent3;
-+  buildkite-agent3 = callPackage ../development/tools/continuous-integration/buildkite-agent { };
+-      meta-data = mkOption {
+-        type = types.str;
+-        default = "";
+-        example = "queue=default,docker=true,ruby2=true";
++      tags = mkOption {
++        type = let
++          commasToAttrs = commas: builtins.foldl'
++            (prev: cur: let pair = builtins.split "=" cur; in
++                 prev // {"${lib.head pair}" = lib.last pair; })
++            {} (lib.remove [] (builtins.split "," commas)); in
++          types.coercedTo types.string commasToAttrs (types.attrsOf types.str);
++        default = {};
++        example = { queue = "default"; docker = "true"; ruby2 ="true"; };
+         description = ''
+-          Meta data for the agent. This is a comma-separated list of
+-          <code>key=value</code> pairs.
++          Meta data for the agent.
+         '';
+       };
  
-   libbpf = callPackage ../os-specific/linux/libbpf { };
- 
+@@ -220,6 +224,7 @@ in
+         preStart = let
+           sshDir = "${cfg.dataDir}/.ssh";
+           sshKeyPath = toString cfg.sshKeyPath;
++          tagStr = lib.concatStringsSep "," (lib.mapAttrsToList (name: value: "${name}=${value}") cfg.tags);
+         in
+           ''
+             ${optionalString (cfg.sshKeyPath != null) ''
+@@ -231,7 +236,7 @@ in
+             cat > "${cfg.dataDir}/buildkite-agent.cfg" <<EOF
+             token="$(cat ${toString cfg.tokenPath})"
+             name="${cfg.name}"
+-            meta-data="${cfg.meta-data}"
++            tags="${tagStr}"
+             build-path="${cfg.dataDir}/builds"
+             hooks-path="${cfg.hooksPath}"
+             ${cfg.extraConfig}
